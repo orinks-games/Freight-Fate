@@ -308,6 +308,9 @@ pub struct DrivingObservation {
     /// On a load with a co-driver: the off-duty minutes the restart still
     /// needs on the logbook off the wheel (the player's while they sleep).
     pub off_wheel_restart_rest_left: Option<f64>,
+    /// On a street chain: the next corner, what the keeper is easing for,
+    /// and the clock, as `agent_server::street_readout` words it.
+    pub street: Option<String>,
     /// On a load with a co-driver: the hours rules the logbook off the
     /// wheel is under, and why the co-driver last handed back.
     pub off_wheel_rules: Option<ff_core::sim::hos::HosRules>,
@@ -1485,6 +1488,7 @@ impl App {
                 );
                 (team.shift, left)
             }),
+            street: crate::agent_server::street_readout::street_readout(drive),
             off_wheel_restart_rest_left: drive
                 .team
                 .as_ref()
@@ -1517,7 +1521,7 @@ impl App {
                 .river
                 .last_named
                 .and_then(|i| drive.trip.rivers.get(i))
-                .map(|r| r.name.clone()),
+                .map(|r| format!("{} ({})", r.name, r.kind)),
             bridge: (
                 drive.trip.bridge,
                 drive

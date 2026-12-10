@@ -80,6 +80,14 @@ pub fn apply_leg(
     if !errors.is_empty() {
         return Err(errors);
     }
+    for rec in records {
+        for (mph, from, to) in apply::truck_limits_standing(world_rows, rec) {
+            println!(
+                "  {}: the truck limit {mph} read from mile {from} to {to} stands (truck_limit_stands)",
+                rec.span.name()
+            );
+        }
+    }
     let mut changed = 0.0;
     for rec in records {
         changed += apply::miles_changed(world_rows, rec, miles);

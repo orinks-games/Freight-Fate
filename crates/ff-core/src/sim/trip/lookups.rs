@@ -8,7 +8,7 @@ use crate::data::street_limits::load_street_limits;
 use crate::data::world_models::{lane_word, py_capitalize, Interchange, Leg, Stop};
 use crate::pyfmt::{fmt_f, round_py_int};
 use crate::sim::limit_gaps::{
-    before_first_posting, first_posting_caps, in_canada_at, is_unposted, open_road_mph,
+    before_first_posting, capping_posting, in_canada_at, is_unposted, open_road_mph,
     unposted_limit, unposted_truck_cap, GAP_HOLD_HIGHWAY_MPH,
 };
 use crate::sim::traffic_manager::{
@@ -160,11 +160,11 @@ impl Trip {
 
     /// The vehicle holding `lane_index` beside the truck, or None.
     ///
-    /// The window is the sideswipe test's, widened by `LANE_GAP_MARGIN_MI` at
+    /// The window is the mirror check's, widened by `LANE_GAP_MARGIN_MI` at
     /// both ends and swept `LANE_GAP_ACT_REAL_S` real seconds forward through
     /// the traffic's relative motion: whatever this call misses, the collision
-    /// check misses too, so "open" can never be the more optimistic of the two
-    /// answers -- not now, and not by the time the driver acting on it arrives
+    /// check (`vehicle_alongside_in`, a narrower window) misses too, so
+    /// "open" can never be the more optimistic of the two answers -- not now, and not by the time the driver acting on it arrives
     /// in the lane. One reading for the lane-gap cue, the L key, and the
     /// hazard call's named side.
     pub fn lane_blocker_at(&self, mile: Option<f64>, lane_index: i64) -> Option<&TrafficVehicle> {
@@ -183,6 +183,30 @@ impl Trip {
         // over in the left lane always is. Left out, the right lane read open
         // with a box truck alongside on the ramp (player report, 2026-10-13).
         in_lane(lane_index).or_else(|| (lane_index == 0).then(|| in_lane(-1)).flatten())
+    }
+
+    /// The vehicle a lane change arriving in `lane_index` now touches, or
+    /// None: [`TrafficManager::vehicle_alongside`] over the truck's own
+    /// length ([`Trip::truck_length_ft`]).
+    ///
+    /// [`TrafficManager::vehicle_alongside`]: crate::sim::traffic_manager::TrafficManager::vehicle_alongside
+    pub fn vehicle_alongside_in(&self, lane_index: i64) -> Option<&TrafficVehicle> {
+        self.traffic_manager.vehicle_alongside(
+            self.position_mi,
+            lane_index,
+            self.truck_length_ft() / 5280.0,
+        )
+    }
+
+    /// The truck on the road, front bumper to rear, feet: the hitched
+    /// trailer program's combination (a single, twin 28s or turnpike
+    /// doubles), or the tractor alone running bobtail.
+    pub fn truck_length_ft(&self) -> f64 {
+        if self.truck.trailer_attached {
+            self.truck.trailer_set.length_ft
+        } else {
+            crate::sim::cross_traffic::TRACTOR_LENGTH_FT
+        }
     }
 
     /// Which of the truck's neighbouring lanes a dodge can go into right
@@ -444,11 +468,12 @@ impl Trip {
             Some((cap, _)) => limit.min(cap),
             None => limit,
         };
-        // Short of the first posting nothing was read. The first number
-        // caps the road before it only where it is that road's own
-        // (`first_posting_caps`); elsewhere the unposted rule answers.
-        let capped = baked
-            .filter(|_| first_posting_caps(leg, leg_offset))
+        // Short of the first posting nothing was read. The first posting
+        // long enough to be played caps the road before it only where it
+        // is that road's own (`capping_posting`); elsewhere the unposted
+        // rule answers.
+        let capped = capping_posting(leg, leg_offset)
+            .and_then(|p| truck_capped_speed_limit(leg, p.at_mi))
             .map_or(limit, |first| limit.min(first));
         in_town(capped)
     }

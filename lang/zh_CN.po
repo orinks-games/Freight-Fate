@@ -9347,6 +9347,9 @@ msgstr "新斯科舍省"
 msgid "Prince Edward Island"
 msgstr "爱德华王子岛省"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "这单货物已经预支过工资了。先把它送达。"
 
@@ -10298,9 +10301,6 @@ msgstr "散装燃油"
 msgid "liquid food products"
 msgstr "液体食品"
 
-msgid "intermodal container chassis"
-msgstr "多式联运集装箱底盘"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48英尺收费高速双挂车货物"
 
@@ -10899,25 +10899,20 @@ msgid ""
 "Freight Fate."
 msgstr "这份游戏无法打开这段职业生涯。请使用 Freight Fate 的正式发布版本。"
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "无法验证职业生涯文件：{reason}。"
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr "无法验证职业生涯文件：{reason}。请在“在线”里恢复一份云备份。"
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "在“在线”中恢复云端备份。"
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr "生涯文件未作更改。请重试；如果仍然失败，请用“报告问题”。"
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr "此职业生涯由 1.9.5 或更早版本保存，或已被编辑，无法验证。在“在线”中恢复云端备份。"
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr "此职业生涯文件与游戏保存的内容不一致，无法验证。在“在线”中恢复云端备份。"
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr "此版本无法替换已封存的生涯。请使用正式发布的游戏。"
@@ -15112,6 +15107,12 @@ msgstr "实时"
 
 msgid "Atlantic Time"
 msgstr "大西洋时间"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -30390,14 +30391,26 @@ msgstr "红灯"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "闯过了路口，速度太快了。在入口处停车。"
 
+msgid "Through the light, far too fast."
+msgstr "闯过了路口，速度太快了。"
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "黄灯时通过。在入口处停车。"
+
+msgid "Through on the yellow."
+msgstr "黄灯时通过。"
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "通过路口。在入口处停车。"
 
+msgid "Through the intersection."
+msgstr "通过路口。"
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "绿灯。通过路口。在入口处停车。"
+
+msgid "Green light. Through the intersection."
+msgstr "绿灯。通过路口。"
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -39631,8 +39644,8 @@ msgstr "进入国家公园、国家森林或其他受保护的公共土地时播
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "播报河流和桥梁：{on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "跨过有名字的河流或大桥时播报。"
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -42191,8 +42204,7 @@ msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
 "something is in your lane: move to the side it names, or slow to 30 and "
 "take it. Rockfall or a stopped car needs a stop."
-msgstr ""
-"听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的那一侧，或减到每小时30英里压过去。落石或停着的车需要停下。"
+msgstr "听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的那一侧，或减到每小时30英里压过去。落石或停着的车需要停下。"
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -46624,6 +46636,9 @@ msgstr "{clock} 夏威夷时间"
 msgid "{clock} Atlantic Time"
 msgstr "{clock} 大西洋时间"
 
+msgid "{clock} Newfoundland Time"
+msgstr ""
+
 msgid "{clock} local game time"
 msgstr "{clock} 本地比赛时间"
 
@@ -47436,6 +47451,23 @@ msgstr "{count}厘米"
 #~ "and take it. Rockfall or a stopped car needs a stop."
 #~ msgstr ""
 #~ "听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的空闲车道，或减到每小时30英里压过去。落石或停着的车需要停下。"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "跨过有名字的河流或大桥时播报。"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "多式联运集装箱底盘"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "无法验证职业生涯文件：{reason}。"
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr "无法验证职业生涯文件：{reason}。请在“在线”里恢复一份云备份。"
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "在“在线”中恢复云端备份。"
 
 # same as English
 #~ msgid "inert"

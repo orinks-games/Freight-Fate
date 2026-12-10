@@ -10678,6 +10678,9 @@ msgstr "Nova Scotia"
 msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bạn đã ứng lương cho lô hàng này rồi. Hãy giao hàng xong trước."
 
@@ -11710,9 +11713,6 @@ msgstr "nhiên liệu rời"
 msgid "liquid food products"
 msgstr "thực phẩm lỏng"
 
-msgid "intermodal container chassis"
-msgstr "rơ-moóc khung chở container"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "hàng rơ-moóc đôi cao tốc 48 foot"
 
@@ -12344,29 +12344,27 @@ msgstr ""
 "Bản game này không mở được hồ sơ sự nghiệp này. Hãy dùng phiên bản phát "
 "hành chính thức của Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
-"khôi phục bản sao lưu đám mây."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Tệp hồ sơ sự nghiệp được giữ nguyên. Hãy thử lại; nếu vẫn lỗi, hãy dùng mục "
 "Báo lỗi."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Hồ sơ sự nghiệp này được lưu bằng phiên bản 1.9.5 trở về trước, hoặc đã bị "
+"chỉnh sửa, nên không thể xác minh. Vào mục Trực tuyến để khôi phục bản sao "
+"lưu đám mây."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Tệp hồ sơ sự nghiệp này không khớp với những gì trò chơi đã lưu nên không "
+"thể xác minh. Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -16838,6 +16836,12 @@ msgstr "trực tiếp"
 
 msgid "Atlantic Time"
 msgstr "giờ Đại Tây Dương"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "miền Đông"
@@ -33421,14 +33425,26 @@ msgstr "đèn đỏ"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "Qua đèn giao thông quá nhanh. Dừng tại lối vào."
 
+msgid "Through the light, far too fast."
+msgstr "Qua đèn giao thông quá nhanh."
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "Vừa kịp qua đèn vàng. Dừng tại lối vào."
+
+msgid "Through on the yellow."
+msgstr "Vừa kịp qua đèn vàng."
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "Đã qua giao lộ. Dừng tại lối vào."
 
+msgid "Through the intersection."
+msgstr "Đã qua giao lộ."
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "Đèn xanh. Đã qua giao lộ. Dừng tại lối vào."
+
+msgid "Green light. Through the intersection."
+msgstr "Đèn xanh. Đã qua giao lộ."
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -43592,8 +43608,8 @@ msgstr ""
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "Đọc tên sông và cầu: {on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "Đọc thông báo khi băng qua con sông có tên hoặc một cây cầu lớn."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -46700,11 +46716,7 @@ msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
 "something is in your lane: move to the side it names, or slow to 30 and "
 "take it. Rockfall or a stopped car needs a stop."
-msgstr ""
-"Khi nghe thấy lệnh Phanh ngay, hãy giảm tốc lập tức. Lệnh Chuyển làn hoặc "
-"phanh báo có vật cản trong làn của bạn: chuyển sang bên được nêu tên, hoặc "
-"giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía trước "
-"thì phải phanh dừng lại."
+msgstr "Khi nghe thấy lệnh Phanh ngay, hãy giảm tốc lập tức. Lệnh Chuyển làn hoặc phanh báo có vật cản trong làn của bạn: chuyển sang bên được nêu tên, hoặc giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía trước thì phải phanh dừng lại."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52020,6 +52032,9 @@ msgstr "{clock} giờ Hawaii"
 msgid "{clock} Atlantic Time"
 msgstr "{clock} giờ Đại Tây Dương"
 
+msgid "{clock} Newfoundland Time"
+msgstr ""
+
 msgid "{clock} local game time"
 msgstr "{clock} giờ địa phương trong game"
 
@@ -52850,6 +52865,25 @@ msgstr "{count} xen-ti-mét"
 #~ "phanh báo có vật cản trong làn của bạn: chuyển sang làn trống được nêu tên, "
 #~ "hoặc giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía "
 #~ "trước thì phải phanh dừng lại."
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "Đọc thông báo khi băng qua con sông có tên hoặc một cây cầu lớn."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "rơ-moóc khung chở container"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
+#~ "khôi phục bản sao lưu đám mây."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 # same as English
 #~ msgid "inert"

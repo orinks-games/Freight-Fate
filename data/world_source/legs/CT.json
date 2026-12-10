@@ -826,55 +826,67 @@
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
         "speed_limits": [
           {
-            "at_mi": 3.7,
+            "at_mi": 3.1,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 28.9,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 29.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 33.8,
+            "at_mi": 33.6,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 45.6,
+            "at_mi": 45.2,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 48.2,
+            "at_mi": 47.1,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 51.6,
+            "at_mi": 51.4,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 54.2,
+            "at_mi": 53.9,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
         "landmarks": [
+          {
+            "name": "Pequonnock River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.96,
+            "lat": 41.22193,
+            "lon": -73.17877,
+            "spoken": "Crossing the Pequonnock River",
+            "water": "river",
+            "osm": "way 43403753",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43403753 (Pequonnock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
           {
             "name": "Long Hill",
             "at_mi": 3.0,
@@ -921,6 +933,18 @@
             "spoken": "Passing Pine Rock Park"
           },
           {
+            "name": "Farmill River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 8.22,
+            "lat": 41.27634,
+            "lon": -73.11511,
+            "spoken": "Crossing the Farmill River",
+            "water": "river",
+            "osm": "way 43420089",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43420089 (Farmill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Huntington",
             "at_mi": 8.8,
             "off_mi": 2.01,
@@ -930,16 +954,6 @@
             "spoken": "Passing Huntington"
           },
           {
-            "name": "Housatonic River",
-            "category": "river",
-            "kind": "point",
-            "at_mi": 11.3,
-            "spoken": "Crossing the Housatonic River",
-            "lat": 41.31455,
-            "lon": -73.08656,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1299097501 (Housatonic River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
-          },
-          {
             "name": "Orange",
             "at_mi": 11.3,
             "off_mi": 4.02,
@@ -947,6 +961,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158808352, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Orange"
+          },
+          {
+            "name": "Housatonic River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 11.33,
+            "lat": 41.31455,
+            "lon": -73.08656,
+            "spoken": "Crossing the Housatonic River",
+            "water": "river",
+            "osm": "way 1299097501",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1299097501 (Housatonic River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "East Derby",
@@ -994,6 +1020,18 @@
             "spoken": "Passing Woodbridge"
           },
           {
+            "name": "Naugatuck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 17.13,
+            "lat": 41.39319,
+            "lon": -73.07617,
+            "spoken": "Crossing the Naugatuck River",
+            "water": "river",
+            "osm": "way 28102173",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Seymour",
             "at_mi": 17.3,
             "off_mi": 0.09,
@@ -1001,6 +1039,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158813402, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Seymour"
+          },
+          {
+            "name": "Bladens River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 17.53,
+            "lat": 41.39699,
+            "lon": -73.07137,
+            "spoken": "Crossing the Bladens River",
+            "water": "river",
+            "osm": "way 969689839",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 969689839 (Bladens River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bethany",
@@ -1033,11 +1083,14 @@
             "name": "Naugatuck River",
             "category": "river",
             "kind": "point",
-            "at_mi": 20.9,
-            "spoken": "Crossing the Naugatuck River",
+            "at_mi": 20.87,
             "lat": 41.44412,
             "lon": -73.06713,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 28102173 (Naugatuck River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102173",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Naugatuck",
@@ -1065,6 +1118,70 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158807114, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Middlebury"
+          },
+          {
+            "name": "Naugatuck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 26.56,
+            "lat": 41.51973,
+            "lon": -73.04767,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102173",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Naugatuck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 28.89,
+            "lat": 41.55115,
+            "lon": -73.04936,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102173",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Mad River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 29.68,
+            "lat": 41.55151,
+            "lon": -73.0346,
+            "spoken": "Crossing the Mad River",
+            "water": "river",
+            "osm": "way 583073171",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 583073171 (Mad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mad River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 30.96,
+            "lat": 41.53991,
+            "lon": -73.01752,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102099",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102099 (Mad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Mad River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 31.24,
+            "lat": 41.53911,
+            "lon": -73.01217,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102099",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102099 (Mad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Lake Compounce (eastbound)",
@@ -1140,6 +1257,44 @@
             "spoken": "Entering Plantsville"
           },
           {
+            "name": "Eightmile River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 39.28,
+            "lat": 41.58973,
+            "lon": -72.9006,
+            "spoken": "Crossing the Eightmile River",
+            "water": "river",
+            "osm": "way 505079392",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 505079392 (Eightmile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Eightmile River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 39.42,
+            "lat": 41.59159,
+            "lon": -72.90133,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 505079392",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 505079392 (Eightmile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Eightmile River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 39.88,
+            "lat": 41.59811,
+            "lon": -72.90281,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1013380073",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1013380073 (Eightmile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Southington",
             "at_mi": 40.1,
             "off_mi": 1.24,
@@ -1156,6 +1311,18 @@
             "spoken": "Passing Museum of Fire History"
           },
           {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.33,
+            "lat": 41.62787,
+            "lon": -72.88021,
+            "spoken": "Crossing the Quinnipiac River",
+            "water": "river",
+            "osm": "way 1013378518",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1013378518 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Plainville",
             "at_mi": 45.5,
             "off_mi": 1.15,
@@ -1163,6 +1330,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158901075, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Plainville"
+          },
+          {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 46.81,
+            "lat": 41.66855,
+            "lon": -72.82403,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1012910975",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1012910975 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Mark Twain House (eastbound)",
@@ -2987,37 +3167,37 @@
           {
             "at_mi": 0.3,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.4,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 2.5,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 6.5,
+            "at_mi": 6.0,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 34.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -3025,27 +3205,27 @@
             "mph": null
           },
           {
-            "at_mi": 42.1,
+            "at_mi": 41.7,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 46.4,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 49.2,
+            "at_mi": 49.1,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 50.8,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -3179,21 +3359,25 @@
             "name": "Connecticut River",
             "category": "river",
             "kind": "point",
-            "at_mi": 0.4,
+            "at_mi": 0.43,
             "lat": 41.7657,
             "lon": -72.66522,
             "spoken": "Crossing the Connecticut River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 397546785 (Connecticut River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 397546785",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 397546785 (Connecticut River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hockanum River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.6,
+            "at_mi": 1.59,
             "lat": 41.75623,
             "lon": -72.65127,
             "spoken": "Crossing the Hockanum River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 207992127 (Hockanum River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 207992127",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 207992127 (Hockanum River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Griswoldville",
@@ -3282,11 +3466,25 @@
             "name": "Blackledge River",
             "category": "river",
             "kind": "point",
-            "at_mi": 18.6,
+            "at_mi": 18.62,
             "lat": 41.60198,
             "lon": -72.41989,
             "spoken": "Crossing the Blackledge River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 210883649 (Blackledge River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 210883649",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 210883649 (Blackledge River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Jeremy River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 20.88,
+            "lat": 41.58796,
+            "lon": -72.38666,
+            "spoken": "Crossing the Jeremy River",
+            "water": "river",
+            "osm": "way 210883648",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 210883648 (Jeremy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Amston",
@@ -3315,6 +3513,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158866559, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Colchester"
+          },
+          {
+            "name": "Deep River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 29.1,
+            "lat": 41.56525,
+            "lon": -72.24213,
+            "spoken": "Crossing the Deep River",
+            "water": "river",
+            "osm": "way 1053431667",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1053431667 (Deep River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lebanon",
@@ -3464,11 +3674,13 @@
             "name": "Oxoboxo River",
             "category": "river",
             "kind": "point",
-            "at_mi": 44.2,
+            "at_mi": 44.22,
             "lat": 41.44069,
             "lon": -72.11761,
             "spoken": "Crossing the Oxoboxo River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1027217965 (Oxoboxo River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1027217965",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1027217965 (Oxoboxo River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Chesterfield",
@@ -6880,91 +7092,103 @@
           {
             "at_mi": 0.3,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 0.5,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 1.9,
+            "at_mi": 1.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 5.3,
+            "at_mi": 4.9,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 17.8,
+            "at_mi": 17.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 22.3,
+            "at_mi": 20.1,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 36.1,
+            "at_mi": 35.6,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 41.4,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 66.7,
+            "mph": 65,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 66.9,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 71.2,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 71.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 92.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": true
           },
           {
             "at_mi": 99.2,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 104.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 107.2,
+            "at_mi": 105.1,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 109.0,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -6998,6 +7222,18 @@
             "directions": [
               "reverse"
             ]
+          },
+          {
+            "name": "Mattabesset River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 12.98,
+            "lat": 41.60338,
+            "lon": -72.7055,
+            "spoken": "Crossing the Mattabesset River",
+            "water": "river",
+            "osm": "way 209692987",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 209692987 (Mattabesset River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Plainville",
@@ -7036,6 +7272,18 @@
             "spoken": "Entering Marion"
           },
           {
+            "name": "Muddy River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 33.24,
+            "lat": 41.36376,
+            "lon": -72.86942,
+            "spoken": "Crossing the Muddy River",
+            "water": "river",
+            "osm": "way 127754426",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 127754426 (Muddy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Union City",
             "at_mi": 34.3,
             "off_mi": 0.17,
@@ -7054,14 +7302,40 @@
             "spoken": "Entering Naugatuck"
           },
           {
+            "name": "Little River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 35.13,
+            "lat": 41.33801,
+            "lon": -72.8743,
+            "spoken": "Crossing the Little River",
+            "water": "river",
+            "osm": "way 1180923789",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1180923789 (Little River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Quinnipiac River",
             "category": "river",
             "kind": "point",
-            "at_mi": 36.7,
-            "spoken": "Crossing the Quinnipiac River",
+            "at_mi": 36.66,
             "lat": 41.32112,
             "lon": -72.89058,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 41765701 (Quinnipiac River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Quinnipiac River",
+            "water": "river",
+            "osm": "way 41765701",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41765701 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mill River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 37.45,
+            "lat": 41.31756,
+            "lon": -72.90449,
+            "spoken": "Crossing the Mill River",
+            "water": "river",
+            "osm": "way 49991382",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49991382 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Beacon Falls",
@@ -7073,6 +7347,18 @@
             "spoken": "Entering Beacon Falls"
           },
           {
+            "name": "West River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 40.83,
+            "lat": 41.28371,
+            "lon": -72.93969,
+            "spoken": "Crossing the West River",
+            "water": "river",
+            "osm": "way 41247749",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41247749 (West River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Seymour",
             "at_mi": 41.9,
             "off_mi": 0.09,
@@ -7082,6 +7368,30 @@
             "spoken": "Entering Seymour"
           },
           {
+            "name": "Cove River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.57,
+            "lat": 41.27543,
+            "lon": -72.96899,
+            "spoken": "Crossing the Cove River",
+            "water": "river",
+            "osm": "way 168522886",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 168522886 (Cove River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Oyster River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 44.31,
+            "lat": 41.25871,
+            "lon": -72.99246,
+            "spoken": "Crossing the Oyster River",
+            "water": "river",
+            "osm": "way 1020416858",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1020416858 (Oyster River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Ansonia",
             "at_mi": 45.8,
             "off_mi": 0.72,
@@ -7089,6 +7399,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 3801583727, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Ansonia"
+          },
+          {
+            "name": "Indian River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 47.07,
+            "lat": 41.23378,
+            "lon": -73.0324,
+            "spoken": "Crossing the Indian River",
+            "water": "river",
+            "osm": "way 383046558",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 383046558 (Indian River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Derby",
@@ -7109,14 +7431,29 @@
             "spoken": "Entering East Derby"
           },
           {
+            "name": "Wepawaug River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 48.49,
+            "lat": 41.23694,
+            "lon": -73.05814,
+            "spoken": "Crossing the Wepawaug River",
+            "water": "river",
+            "osm": "way 874892536",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 874892536 (Wepawaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Housatonic River",
             "category": "river",
             "kind": "point",
-            "at_mi": 52.2,
-            "spoken": "Crossing the Housatonic River",
+            "at_mi": 52.15,
             "lat": 41.20491,
             "lon": -73.10992,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 189121285 (Housatonic River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Housatonic River",
+            "water": "river",
+            "osm": "way 189121285",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 189121285 (Housatonic River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 52.33
           },
           {
             "name": "Nichols",
@@ -7135,6 +7472,18 @@
             "spoken": "Passing Housatonic Museum of Art"
           },
           {
+            "name": "Rooster River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 59.55,
+            "lat": 41.16832,
+            "lon": -73.22309,
+            "spoken": "Crossing the Rooster River",
+            "water": "river",
+            "osm": "way 1238417955",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1238417955 (Rooster River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Maritime Aquarium (southbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -7148,11 +7497,14 @@
             "name": "Mill River",
             "category": "river",
             "kind": "point",
-            "at_mi": 63.0,
-            "spoken": "Crossing the Mill River",
+            "at_mi": 63.04,
             "lat": 41.14251,
             "lon": -73.27458,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 43405806 (Mill River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 43405806",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405806 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Fairfield",
@@ -7173,6 +7525,18 @@
             "spoken": "Entering Southport"
           },
           {
+            "name": "Saugatuck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 68.59,
+            "lat": 41.12103,
+            "lon": -73.36875,
+            "spoken": "Crossing the Saugatuck River",
+            "water": "river",
+            "osm": "way 1243706935",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1243706935 (Saugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Saugatuck",
             "at_mi": 70.7,
             "off_mi": 0.06,
@@ -7185,11 +7549,13 @@
             "name": "Norwalk River",
             "category": "river",
             "kind": "point",
-            "at_mi": 71.0,
-            "spoken": "Crossing the Norwalk River",
+            "at_mi": 71.03,
             "lat": 41.10755,
             "lon": -73.41063,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1363644849 (Norwalk River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Norwalk River",
+            "water": "river",
+            "osm": "way 1363644849",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1363644849 (Norwalk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "East Norwalk",
@@ -7204,11 +7570,25 @@
             "name": "Fivemile River",
             "category": "river",
             "kind": "point",
-            "at_mi": 73.7,
-            "spoken": "Crossing the Fivemile River",
+            "at_mi": 73.73,
             "lat": 41.08976,
             "lon": -73.45364,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 43405287 (Fivemile River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Fivemile River",
+            "water": "river",
+            "osm": "way 43405287",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405287 (Fivemile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Goodwives River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 75.19,
+            "lat": 41.07395,
+            "lon": -73.4699,
+            "spoken": "Crossing the Goodwives River",
+            "water": "river",
+            "osm": "way 842022344",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 842022344 (Goodwives River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Darien",
@@ -7229,6 +7609,18 @@
             "spoken": "Passing Tokeneke"
           },
           {
+            "name": "Noroton River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 77.49,
+            "lat": 41.06297,
+            "lon": -73.50866,
+            "spoken": "Crossing the Noroton River",
+            "water": "river",
+            "osm": "way 1199547326",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1199547326 (Noroton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Noroton",
             "at_mi": 78.2,
             "off_mi": 0.58,
@@ -7247,6 +7639,19 @@
             "spoken": "Entering Noroton Heights"
           },
           {
+            "name": "Mill River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 79.81,
+            "lat": 41.04682,
+            "lon": -73.54521,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 43405271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405271 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Maritime Aquarium (northbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -7255,6 +7660,19 @@
             "directions": [
               "reverse"
             ]
+          },
+          {
+            "name": "Mianus River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 82.37,
+            "lat": 41.0365,
+            "lon": -73.59226,
+            "spoken": "Crossing the Mianus River",
+            "water": "river",
+            "osm": "way 509268928",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 509268928 (Mianus River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 82.56
           },
           {
             "name": "Riverside",
@@ -7284,6 +7702,18 @@
             "spoken": "Entering Greenwich"
           },
           {
+            "name": "Byram River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 87.26,
+            "lat": 40.99477,
+            "lon": -73.65946,
+            "spoken": "Crossing the Byram River",
+            "water": "river",
+            "osm": "way 229092667",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 229092667 (Byram River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Port Chester",
             "at_mi": 88.8,
             "off_mi": 0.56,
@@ -7302,6 +7732,18 @@
             "spoken": "Entering Rye"
           },
           {
+            "name": "Mamaroneck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 91.97,
+            "lat": 40.96441,
+            "lon": -73.73042,
+            "spoken": "Crossing the Mamaroneck River",
+            "water": "river",
+            "osm": "way 684263528",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 684263528 (Mamaroneck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Harrison",
             "at_mi": 92.2,
             "off_mi": 0.43,
@@ -7309,6 +7751,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158826938, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Harrison"
+          },
+          {
+            "name": "Sheldrake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 93.73,
+            "lat": 40.94562,
+            "lon": -73.74962,
+            "spoken": "Crossing the Sheldrake River",
+            "water": "river",
+            "osm": "way 1268939153",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1268939153 (Sheldrake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mamaroneck",
@@ -7338,6 +7792,18 @@
             "spoken": "Passing Pelham"
           },
           {
+            "name": "Hutchinson River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 99.79,
+            "lat": 40.88559,
+            "lon": -73.82039,
+            "spoken": "Crossing the Hutchinson River",
+            "water": "river",
+            "osm": "way 394092809",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 394092809 (Hutchinson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Pelham Manor",
             "at_mi": 100.0,
             "off_mi": 0.44,
@@ -7345,6 +7811,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158798327, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Pelham Manor"
+          },
+          {
+            "name": "Bronx River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 107.16,
+            "lat": 40.82288,
+            "lon": -73.88433,
+            "spoken": "Crossing the Bronx River",
+            "water": "river",
+            "osm": "way 393881858",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 393881858 (Bronx River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "restrictions": [
@@ -10127,127 +10605,151 @@
           {
             "at_mi": 0.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 5.7,
+            "at_mi": 5.4,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 6.5,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 6.7,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 7.3,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 8.1,
+            "at_mi": 7.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 8.4,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 12.4,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 14.1,
+            "at_mi": 14.0,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 26.1,
+            "at_mi": 25.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 29.9,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 30.4,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 33.0,
+            "at_mi": 32.8,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 54.1,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 58.5,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 58.8,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 59.0,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 59.3,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 67.5,
-            "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 91.7,
+            "at_mi": 64.5,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 95.0,
+            "at_mi": 67.1,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 91.1,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 94.7,
+            "mph": 65,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 95.5,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 96.0,
+            "mph": 65,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 98.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -10684,6 +11186,31 @@
             "spoken": "Passing Farmington"
           },
           {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 11.32,
+            "lat": 41.68139,
+            "lon": -72.81804,
+            "spoken": "Crossing the Quinnipiac River",
+            "water": "river",
+            "osm": "way 633780178",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 633780178 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 12.32,
+            "lat": 41.66895,
+            "lon": -72.82643,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1012910974",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1012910974 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Plainville",
             "at_mi": 13.4,
             "off_mi": 1.14,
@@ -10705,11 +11232,13 @@
             "name": "Eightmile River",
             "category": "river",
             "kind": "point",
-            "at_mi": 19.2,
+            "at_mi": 19.18,
             "lat": 41.59826,
             "lon": -72.90303,
             "spoken": "Crossing the Eightmile River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1013380073 (Eightmile River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1013380073",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1013380073 (Eightmile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Plantsville",
@@ -10742,21 +11271,38 @@
             "name": "Mad River",
             "category": "river",
             "kind": "point",
-            "at_mi": 27.8,
+            "at_mi": 27.82,
             "lat": 41.53926,
             "lon": -73.01187,
             "spoken": "Crossing the Mad River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 28102099 (Mad River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 28102099",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102099 (Mad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mad River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 28.13,
+            "lat": 41.54016,
+            "lon": -73.01774,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 28102099",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102099 (Mad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Naugatuck River",
             "category": "river",
             "kind": "point",
-            "at_mi": 30.2,
+            "at_mi": 30.23,
             "lat": 41.55167,
             "lon": -73.05043,
             "spoken": "Crossing the Naugatuck River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 28102173",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28102173 (Naugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Middlebury",
@@ -10795,24 +11341,29 @@
             "spoken": "Passing South Britain"
           },
           {
-            "name": "Housatonic River",
-            "category": "river",
+            "name": "Lake Zoar",
+            "category": "water",
             "kind": "point",
-            "at_mi": 44.0,
-            "lat": 41.43903,
-            "lon": -73.24792,
-            "spoken": "Crossing the Housatonic River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 797803513 (Housatonic River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "at_mi": 43.9,
+            "lat": 41.43986,
+            "lon": -73.24827,
+            "spoken": "Crossing Lake Zoar",
+            "water": "lake",
+            "osm": "relation 12306788",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 12306788 (Lake Zoar); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 62.4 times the road over the water, and 91 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 44.03
           },
           {
             "name": "Pootatuck River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.8,
+            "at_mi": 46.79,
             "lat": 41.41628,
             "lon": -73.28241,
             "spoken": "Crossing the Pootatuck River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 43413490 (Pootatuck River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 43413490",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43413490 (Pootatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Everwonder Childrens Museum",
@@ -10852,6 +11403,18 @@
             "spoken": "Entering Beaver Brook"
           },
           {
+            "name": "Still River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 54.18,
+            "lat": 41.41435,
+            "lon": -73.41426,
+            "spoken": "Crossing the Still River",
+            "water": "river",
+            "osm": "way 43413343",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43413343 (Still River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Germantown",
             "at_mi": 55.6,
             "off_mi": 0.44,
@@ -10888,6 +11451,18 @@
             "spoken": "Passing Ridgebury"
           },
           {
+            "name": "Sawmill River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 62.21,
+            "lat": 41.38979,
+            "lon": -73.54001,
+            "spoken": "Crossing the Sawmill River",
+            "water": "river",
+            "osm": "way 406573135",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 406573135 (Sawmill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Peach Lake",
             "at_mi": 64.2,
             "off_mi": 1.1,
@@ -10909,11 +11484,13 @@
             "name": "East Branch Croton River",
             "category": "river",
             "kind": "point",
-            "at_mi": 66.0,
+            "at_mi": 66.04,
             "lat": 41.3993,
             "lon": -73.60125,
             "spoken": "Crossing the East Branch Croton River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 8094278 (East Branch Croton River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 8094278",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 8094278 (East Branch Croton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Brewster Heights",
@@ -11018,11 +11595,14 @@
             "name": "Hudson River",
             "category": "river",
             "kind": "point",
-            "at_mi": 93.3,
+            "at_mi": 92.71,
             "lat": 41.51996,
             "lon": -73.99622,
             "spoken": "Crossing the Hudson River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 239912536 (Hudson River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 239912536",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 239912536 (Hudson River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 93.8
           }
         ],
         "hpms_terrain": {
@@ -12392,21 +12972,25 @@
             "name": "Connecticut River",
             "category": "river",
             "kind": "point",
-            "at_mi": 0.4,
-            "spoken": "Crossing the Connecticut River",
+            "at_mi": 0.43,
             "lat": 41.7657,
             "lon": -72.66522,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 397546785 (Connecticut River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Connecticut River",
+            "water": "river",
+            "osm": "way 397546785",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 397546785 (Connecticut River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hockanum River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.6,
-            "spoken": "Crossing the Hockanum River",
+            "at_mi": 1.61,
             "lat": 41.76384,
             "lon": -72.64318,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 209690418 (Hockanum River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Hockanum River",
+            "water": "river",
+            "osm": "relation 16703373 (way 209690418)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 16703373 (way 209690418) (Hockanum River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Manchester",
@@ -12454,6 +13038,31 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158877693, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Vernon"
+          },
+          {
+            "name": "Hop River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 13.72,
+            "lat": 41.78371,
+            "lon": -72.4319,
+            "spoken": "Crossing the Hop River",
+            "water": "river",
+            "osm": "way 542840050",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 542840050 (Hop River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Hop River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 14.55,
+            "lat": 41.77837,
+            "lon": -72.41805,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 783739541",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 783739541 (Hop River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Bolton",
@@ -12513,31 +13122,38 @@
             "name": "Hop River",
             "category": "river",
             "kind": "point",
-            "at_mi": 23.9,
-            "spoken": "Crossing the Hop River",
+            "at_mi": 23.92,
             "lat": 41.72175,
             "lon": -72.27474,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 799012869 (Hop River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 799012869",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 799012869 (Hop River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Willimantic River",
             "category": "river",
             "kind": "point",
-            "at_mi": 25.1,
-            "spoken": "Crossing the Willimantic River",
+            "at_mi": 25.11,
             "lat": 41.72464,
             "lon": -72.25213,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 799012856 (Willimantic River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Willimantic River",
+            "water": "river",
+            "osm": "way 799012856",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 799012856 (Willimantic River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Natchaug River",
             "category": "river",
             "kind": "point",
-            "at_mi": 28.2,
-            "spoken": "Crossing the Natchaug River",
+            "at_mi": 28.21,
             "lat": 41.73281,
             "lon": -72.19319,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1222772425 (Natchaug River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Natchaug River",
+            "water": "river",
+            "osm": "way 1222772425",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1222772425 (Natchaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Windham Center",
@@ -12594,6 +13210,18 @@
             "spoken": "Passing Hampton"
           },
           {
+            "name": "Little River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 38.01,
+            "lat": 41.7719,
+            "lon": -72.04368,
+            "spoken": "Crossing the Little River",
+            "water": "river",
+            "osm": "way 292783104",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292783104 (Little River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "The Frog Bridge (westbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -12640,6 +13268,30 @@
             "spoken": "Passing Rogers"
           },
           {
+            "name": "Quinebaug River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 46.72,
+            "lat": 41.80195,
+            "lon": -71.88806,
+            "spoken": "Crossing the Quinebaug River",
+            "water": "river",
+            "osm": "way 1419022480",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1419022480 (Quinebaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Five Mile River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 46.78,
+            "lat": 41.8018,
+            "lon": -71.8869,
+            "spoken": "Crossing the Five Mile River",
+            "water": "river",
+            "osm": "way 1419022475",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1419022475 (Five Mile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Killingly",
             "at_mi": 46.9,
             "off_mi": 1.76,
@@ -12674,6 +13326,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158918194, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Foster"
+          },
+          {
+            "name": "Ponaganset River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 57.04,
+            "lat": 41.82122,
+            "lon": -71.70548,
+            "spoken": "Crossing the Ponaganset River",
+            "water": "river",
+            "osm": "way 483724680",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 483724680 (Ponaganset River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "South Foster",
@@ -12712,6 +13376,32 @@
             "spoken": "Passing Scituate"
           },
           {
+            "name": "",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 62.4,
+            "lat": 41.83989,
+            "lon": -71.60676,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 2814208",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2814208 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.0 times the road over the water, and 64 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 62.57,
+            "silent": "unnamed"
+          },
+          {
+            "name": "Moswansicut River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 63.42,
+            "lat": 41.83786,
+            "lon": -71.58745,
+            "spoken": "Crossing the Moswansicut River",
+            "water": "river",
+            "osm": "way 1457836249",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1457836249 (Moswansicut River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "North Scituate",
             "at_mi": 63.6,
             "off_mi": 0.41,
@@ -12737,71 +13427,110 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 2440685822, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Johnston"
+          },
+          {
+            "name": "Woonasquatucket River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 70.43,
+            "lat": 41.82248,
+            "lon": -71.45924,
+            "spoken": "Crossing the Woonasquatucket River",
+            "water": "river",
+            "osm": "way 45368877",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 45368877 (Woonasquatucket River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Woonasquatucket River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 70.68,
+            "lat": 41.82165,
+            "lon": -71.45442,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 45368877",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 45368877 (Woonasquatucket River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "speed_limits": [
           {
             "at_mi": 0.3,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.0,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 3.5,
+            "at_mi": 2.6,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 12.5,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 13.5,
+            "at_mi": 13.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 26.2,
+            "at_mi": 23.7,
+            "mph": 45,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 24.4,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 28.7,
+            "at_mi": 28.5,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 28.9,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 29.3,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 30.4,
-            "mph": null
+            "at_mi": 32.9,
+            "mph": 40,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
           },
           {
             "at_mi": 36.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 39.6,
+            "mph": 45,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -12843,19 +13572,19 @@
           {
             "at_mi": 46.3,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 48.8,
+            "at_mi": 48.7,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 51.9,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -12865,31 +13594,31 @@
           {
             "at_mi": 67.3,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 70.0,
+            "at_mi": 69.2,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 71.6,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 71.9,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 72.5,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -13937,11 +14666,25 @@
             "name": "West River",
             "category": "river",
             "kind": "point",
-            "at_mi": 3.0,
-            "spoken": "Crossing the West River",
+            "at_mi": 2.97,
             "lat": 41.28362,
             "lon": -72.93965,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 41247749 (West River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the West River",
+            "water": "river",
+            "osm": "way 41247749",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41247749 (West River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Cove River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.68,
+            "lat": 41.27543,
+            "lon": -72.96899,
+            "spoken": "Crossing the Cove River",
+            "water": "river",
+            "osm": "way 168522886",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 168522886 (Cove River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Ansonia",
@@ -13962,6 +14705,18 @@
             "spoken": "Passing West Shore"
           },
           {
+            "name": "Oyster River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.4,
+            "lat": 41.25871,
+            "lon": -72.99246,
+            "spoken": "Crossing the Oyster River",
+            "water": "river",
+            "osm": "way 1020416858",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1020416858 (Oyster River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Orange",
             "at_mi": 6.7,
             "off_mi": 2.18,
@@ -13969,6 +14724,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158808352, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Orange"
+          },
+          {
+            "name": "Indian River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 9.11,
+            "lat": 41.23378,
+            "lon": -73.0324,
+            "spoken": "Crossing the Indian River",
+            "water": "river",
+            "osm": "way 383046558",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 383046558 (Indian River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Point Beach",
@@ -13983,11 +14750,13 @@
             "name": "Wepawaug River",
             "category": "river",
             "kind": "point",
-            "at_mi": 10.5,
-            "spoken": "Crossing the Wepawaug River",
+            "at_mi": 10.51,
             "lat": 41.23749,
             "lon": -73.05799,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 874892540 (Wepawaug River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Wepawaug River",
+            "water": "river",
+            "osm": "way 874892540",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 874892540 (Wepawaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "East Derby",
@@ -14081,11 +14850,14 @@
             "name": "Housatonic River",
             "category": "river",
             "kind": "point",
-            "at_mi": 14.2,
-            "spoken": "Crossing the Housatonic River",
+            "at_mi": 14.14,
             "lat": 41.20491,
             "lon": -73.10992,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 189121285 (Housatonic River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Housatonic River",
+            "water": "river",
+            "osm": "way 189121285",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 189121285 (Housatonic River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 14.31
           },
           {
             "name": "Nichols",
@@ -14347,31 +15119,31 @@
           {
             "at_mi": 0.3,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 0.8,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.1,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 3.5,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -15396,25 +16168,25 @@
           {
             "at_mi": 1.3,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 2.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 4.3,
+            "at_mi": 3.9,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 18.8,
+            "at_mi": 18.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -15424,7 +16196,7 @@
           {
             "at_mi": 26.5,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -15432,27 +16204,39 @@
             "mph": null
           },
           {
-            "at_mi": 32.1,
+            "at_mi": 31.7,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 32.7,
+            "at_mi": 32.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 34.4,
+            "mph": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 34.7,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 36.6,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 37.6,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -15497,11 +16281,26 @@
             "name": "Mill River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.5,
-            "spoken": "Crossing the Mill River",
+            "at_mi": 1.46,
             "lat": 41.31567,
             "lon": -72.90664,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 49991382 (Mill River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Mill River",
+            "water": "river",
+            "osm": "way 49991382",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49991382 (Mill River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.58
+          },
+          {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.45,
+            "lat": 41.3207,
+            "lon": -72.88982,
+            "spoken": "Crossing the Quinnipiac River",
+            "water": "river",
+            "osm": "way 41765701",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41765701 (Quinnipiac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Indian Neck",
@@ -15520,6 +16319,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158843894, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Branford"
+          },
+          {
+            "name": "Little River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.05,
+            "lat": 41.32606,
+            "lon": -72.88104,
+            "spoken": "Crossing the Little River",
+            "water": "river",
+            "osm": "way 781442371",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 781442371 (Little River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Foxon",
@@ -15547,6 +16358,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158863869, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Montowese"
+          },
+          {
+            "name": "Muddy River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.82,
+            "lat": 41.36382,
+            "lon": -72.86879,
+            "spoken": "Crossing the Muddy River",
+            "water": "river",
+            "osm": "way 127754426",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 127754426 (Muddy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hamden",
@@ -15676,11 +16499,13 @@
             "name": "Mattabesset River",
             "category": "river",
             "kind": "point",
-            "at_mi": 27.3,
-            "spoken": "Crossing the Mattabesset River",
+            "at_mi": 27.32,
             "lat": 41.63671,
             "lon": -72.73564,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1236098779 (Mattabesset River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Mattabesset River",
+            "water": "river",
+            "osm": "way 1236098779",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1236098779 (Mattabesset River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mark Twain House (northbound)",
@@ -17875,71 +18700,107 @@
           {
             "at_mi": 0.3,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 0.9,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.4,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 3.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 28.8,
+            "mph": 65,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 29.0,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 33.3,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 33.7,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 54.4,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": true
           },
           {
             "at_mi": 61.2,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 66.6,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 69.2,
+            "at_mi": 67.1,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 71.0,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
         "landmarks": [
+          {
+            "name": "West River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.01,
+            "lat": 41.28371,
+            "lon": -72.93969,
+            "spoken": "Crossing the West River",
+            "water": "river",
+            "osm": "way 41247749",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41247749 (West River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Cove River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.74,
+            "lat": 41.27543,
+            "lon": -72.96899,
+            "spoken": "Crossing the Cove River",
+            "water": "river",
+            "osm": "way 168522886",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 168522886 (Cove River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
           {
             "name": "Orange",
             "at_mi": 5.1,
@@ -17950,6 +18811,18 @@
             "spoken": "Passing Orange"
           },
           {
+            "name": "Oyster River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.48,
+            "lat": 41.25871,
+            "lon": -72.99246,
+            "spoken": "Crossing the Oyster River",
+            "water": "river",
+            "osm": "way 1020416858",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1020416858 (Oyster River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "East Derby",
             "at_mi": 8.7,
             "off_mi": 0.01,
@@ -17957,6 +18830,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158906304, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering East Derby"
+          },
+          {
+            "name": "Indian River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 9.22,
+            "lat": 41.23378,
+            "lon": -73.0324,
+            "spoken": "Crossing the Indian River",
+            "water": "river",
+            "osm": "way 383046558",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 383046558 (Indian River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Derby",
@@ -17980,11 +18865,13 @@
             "name": "Wepawaug River",
             "category": "river",
             "kind": "point",
-            "at_mi": 10.6,
-            "spoken": "Crossing the Wepawaug River",
+            "at_mi": 10.64,
             "lat": 41.23694,
             "lon": -73.05814,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 874892536 (Wepawaug River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Wepawaug River",
+            "water": "river",
+            "osm": "way 874892536",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 874892536 (Wepawaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Huntington",
@@ -18017,11 +18904,14 @@
             "name": "Housatonic River",
             "category": "river",
             "kind": "point",
-            "at_mi": 14.4,
-            "spoken": "Crossing the Housatonic River",
+            "at_mi": 14.29,
             "lat": 41.20491,
             "lon": -73.10992,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 189121285 (Housatonic River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Housatonic River",
+            "water": "river",
+            "osm": "way 189121285",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 189121285 (Housatonic River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 14.47
           },
           {
             "name": "Nichols",
@@ -18033,6 +18923,18 @@
             "spoken": "Entering Nichols"
           },
           {
+            "name": "Rooster River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 21.68,
+            "lat": 41.16832,
+            "lon": -73.22309,
+            "spoken": "Crossing the Rooster River",
+            "water": "river",
+            "osm": "way 1238417955",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1238417955 (Rooster River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Maritime Aquarium (southbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -18041,6 +18943,18 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Mill River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 25.16,
+            "lat": 41.14251,
+            "lon": -73.27458,
+            "spoken": "Crossing the Mill River",
+            "water": "river",
+            "osm": "way 43405806",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405806 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Fairfield",
@@ -18065,10 +18979,12 @@
             "category": "river",
             "kind": "point",
             "at_mi": 30.7,
-            "spoken": "Crossing the Saugatuck River",
             "lat": 41.12103,
             "lon": -73.36875,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1243706935 (Saugatuck River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Saugatuck River",
+            "water": "river",
+            "osm": "way 1243706935",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1243706935 (Saugatuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Westport",
@@ -18092,11 +19008,13 @@
             "name": "Norwalk River",
             "category": "river",
             "kind": "point",
-            "at_mi": 33.1,
-            "spoken": "Crossing the Norwalk River",
+            "at_mi": 33.13,
             "lat": 41.10755,
             "lon": -73.41063,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1363644849 (Norwalk River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Norwalk River",
+            "water": "river",
+            "osm": "way 1363644849",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1363644849 (Norwalk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "East Norwalk",
@@ -18111,11 +19029,25 @@
             "name": "Fivemile River",
             "category": "river",
             "kind": "point",
-            "at_mi": 35.8,
-            "spoken": "Crossing the Fivemile River",
+            "at_mi": 35.83,
             "lat": 41.08976,
             "lon": -73.45364,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 43405287 (Fivemile River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Fivemile River",
+            "water": "river",
+            "osm": "way 43405287",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405287 (Fivemile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Goodwives River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 37.28,
+            "lat": 41.07395,
+            "lon": -73.4699,
+            "spoken": "Crossing the Goodwives River",
+            "water": "river",
+            "osm": "way 842022344",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 842022344 (Goodwives River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Darien",
@@ -18148,11 +19080,13 @@
             "name": "Noroton River",
             "category": "river",
             "kind": "point",
-            "at_mi": 39.6,
-            "spoken": "Crossing the Noroton River",
+            "at_mi": 39.57,
             "lat": 41.06297,
             "lon": -73.50866,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1199547326 (Noroton River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Noroton River",
+            "water": "river",
+            "osm": "way 1199547326",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1199547326 (Noroton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Noroton",
@@ -18176,11 +19110,14 @@
             "name": "Mill River",
             "category": "river",
             "kind": "point",
-            "at_mi": 41.9,
-            "spoken": "Crossing the Mill River",
+            "at_mi": 41.89,
             "lat": 41.04682,
             "lon": -73.54521,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 43405271 (Mill River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 43405271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43405271 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Maritime Aquarium (northbound)",
@@ -18196,11 +19133,14 @@
             "name": "Mianus River",
             "category": "river",
             "kind": "point",
-            "at_mi": 44.5,
-            "spoken": "Crossing the Mianus River",
+            "at_mi": 44.44,
             "lat": 41.0365,
             "lon": -73.59226,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 509268928 (Mianus River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Mianus River",
+            "water": "river",
+            "osm": "way 509268928",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 509268928 (Mianus River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 44.63
           },
           {
             "name": "Riverside",
@@ -18228,6 +19168,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158857952, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Greenwich"
+          },
+          {
+            "name": "Byram River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 49.32,
+            "lat": 40.99477,
+            "lon": -73.65946,
+            "spoken": "Crossing the Byram River",
+            "water": "river",
+            "osm": "way 229092667",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 229092667 (Byram River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rye Brook",
@@ -18266,6 +19218,18 @@
             "spoken": "Passing Milton"
           },
           {
+            "name": "Mamaroneck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 54.02,
+            "lat": 40.96441,
+            "lon": -73.73042,
+            "spoken": "Crossing the Mamaroneck River",
+            "water": "river",
+            "osm": "way 684263528",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 684263528 (Mamaroneck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Harrison",
             "at_mi": 54.2,
             "off_mi": 0.43,
@@ -18273,6 +19237,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158826938, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Harrison"
+          },
+          {
+            "name": "Sheldrake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 55.77,
+            "lat": 40.94562,
+            "lon": -73.74962,
+            "spoken": "Crossing the Sheldrake River",
+            "water": "river",
+            "osm": "way 1268939153",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1268939153 (Sheldrake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mamaroneck",
@@ -18302,6 +19278,18 @@
             "spoken": "Passing Pelham"
           },
           {
+            "name": "Hutchinson River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 61.82,
+            "lat": 40.88559,
+            "lon": -73.82039,
+            "spoken": "Crossing the Hutchinson River",
+            "water": "river",
+            "osm": "way 394092809",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 394092809 (Hutchinson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Pelham Manor",
             "at_mi": 61.9,
             "off_mi": 0.44,
@@ -18309,6 +19297,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158798327, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Pelham Manor"
+          },
+          {
+            "name": "Bronx River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 69.17,
+            "lat": 40.82288,
+            "lon": -73.88433,
+            "spoken": "Crossing the Bronx River",
+            "water": "river",
+            "osm": "way 393881858",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 393881858 (Bronx River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "restrictions": [
@@ -19625,6 +20625,18 @@
             "spoken": "Entering Flanders"
           },
           {
+            "name": "Pattagansett River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.88,
+            "lat": 41.35702,
+            "lon": -72.21416,
+            "spoken": "Crossing the Pattagansett River",
+            "water": "river",
+            "osm": "way 1215346851",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1215346851 (Pattagansett River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "East Lyme",
             "at_mi": 7.2,
             "off_mi": 0.6,
@@ -19646,11 +20658,13 @@
             "name": "Fourmile River",
             "category": "river",
             "kind": "point",
-            "at_mi": 10.2,
-            "spoken": "Crossing the Fourmile River",
+            "at_mi": 10.19,
             "lat": 41.32304,
             "lon": -72.25789,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1210438154 (Fourmile River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Fourmile River",
+            "water": "river",
+            "osm": "way 1210438154",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1210438154 (Fourmile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Point O'Woods",
@@ -19671,6 +20685,18 @@
             "spoken": "Passing Sound View"
           },
           {
+            "name": "Black Hall River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 12.48,
+            "lat": 41.3184,
+            "lon": -72.3007,
+            "spoken": "Crossing the Black Hall River",
+            "water": "river",
+            "osm": "way 1211728847",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1211728847 (Black Hall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Lyme",
             "at_mi": 14.1,
             "off_mi": 5.02,
@@ -19678,6 +20704,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 11787143717, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Lyme"
+          },
+          {
+            "name": "Lieutenant River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 14.11,
+            "lat": 41.32335,
+            "lon": -72.3314,
+            "spoken": "Crossing the Lieutenant River",
+            "water": "river",
+            "osm": "way 596183720",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 596183720 (Lieutenant River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Old Lyme",
@@ -19692,11 +20730,14 @@
             "name": "Connecticut River",
             "category": "river",
             "kind": "point",
-            "at_mi": 15.0,
-            "spoken": "Crossing the Connecticut River",
+            "at_mi": 14.84,
             "lat": 41.31898,
             "lon": -72.34743,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 798975718 (Connecticut River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Connecticut River",
+            "water": "river",
+            "osm": "way 798975718",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 798975718 (Connecticut River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 15.16
           },
           {
             "name": "Essex",
@@ -19717,16 +20758,6 @@
             "spoken": "Passing Centerbrook"
           },
           {
-            "name": "Patchogue River",
-            "category": "river",
-            "kind": "point",
-            "at_mi": 20.6,
-            "spoken": "Crossing the Patchogue River",
-            "lat": 41.29191,
-            "lon": -72.44684,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 341273832 (Patchogue River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
-          },
-          {
             "name": "Ivoryton",
             "at_mi": 20.6,
             "off_mi": 3.91,
@@ -19734,6 +20765,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158911701, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Ivoryton"
+          },
+          {
+            "name": "Patchogue River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 20.64,
+            "lat": 41.29191,
+            "lon": -72.44684,
+            "spoken": "Crossing the Patchogue River",
+            "water": "river",
+            "osm": "way 341273832",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 341273832 (Patchogue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Westbrook",
@@ -19748,11 +20791,25 @@
             "name": "Menunketesuck River",
             "category": "river",
             "kind": "point",
-            "at_mi": 23.2,
-            "spoken": "Crossing the Menunketesuck River",
+            "at_mi": 23.24,
             "lat": 41.29152,
             "lon": -72.49599,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 383051915 (Menunketesuck River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Menunketesuck River",
+            "water": "river",
+            "osm": "way 383051915",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 383051915 (Menunketesuck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Indian River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 24.76,
+            "lat": 41.28865,
+            "lon": -72.52494,
+            "spoken": "Crossing the Indian River",
+            "water": "river",
+            "osm": "way 383051916",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 383051916 (Indian River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Clinton",
@@ -19762,6 +20819,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158837487, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Clinton"
+          },
+          {
+            "name": "Hammonasset River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 26.82,
+            "lat": 41.28998,
+            "lon": -72.56457,
+            "spoken": "Crossing the Hammonasset River",
+            "water": "river",
+            "osm": "way 272718025",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 272718025 (Hammonasset River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Killingworth",
@@ -19782,6 +20851,18 @@
             "spoken": "Passing Madison"
           },
           {
+            "name": "Neck River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 29.69,
+            "lat": 41.28818,
+            "lon": -72.61983,
+            "spoken": "Crossing the Neck River",
+            "water": "river",
+            "osm": "way 1238427148",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1238427148 (Neck River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "North Madison",
             "at_mi": 30.7,
             "off_mi": 4.91,
@@ -19789,6 +20870,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 6183294336, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing North Madison"
+          },
+          {
+            "name": "East River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 31.01,
+            "lat": 41.28881,
+            "lon": -72.64546,
+            "spoken": "Crossing the East River",
+            "water": "river",
+            "osm": "way 237923310",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 237923310 (East River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Guilford",
@@ -19818,6 +20911,18 @@
             "spoken": "Passing Pine Orchard"
           },
           {
+            "name": "Branford River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 38.85,
+            "lat": 41.29361,
+            "lon": -72.79547,
+            "spoken": "Crossing the Branford River",
+            "water": "river",
+            "osm": "way 1190188227",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1190188227 (Branford River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Indian Neck",
             "at_mi": 39.9,
             "off_mi": 2.08,
@@ -19836,6 +20941,18 @@
             "spoken": "Passing Foxon"
           },
           {
+            "name": "Farm River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.57,
+            "lat": 41.28205,
+            "lon": -72.86593,
+            "spoken": "Crossing the Farm River",
+            "water": "river",
+            "osm": "way 979918810",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 979918810 (Farm River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Momauguin",
             "at_mi": 42.6,
             "off_mi": 2.13,
@@ -19850,6 +20967,19 @@
             "kind": "point",
             "at_mi": 44.0,
             "spoken": "Billboard: New Haven is ahead, home to Yale and fierce claims that it invented both the hamburger and American apizza. The coal-fired white clam pie is not up for debate."
+          },
+          {
+            "name": "Quinnipiac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 44.87,
+            "lat": 41.29911,
+            "lon": -72.90439,
+            "spoken": "Crossing the Quinnipiac River",
+            "water": "river",
+            "osm": "way 41765701",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 41765701 (Quinnipiac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 45.11
           },
           {
             "name": "Montowese",
@@ -20327,43 +21457,55 @@
           {
             "at_mi": 0.0,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.9,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 4.9,
+            "at_mi": 4.8,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 8.0,
+            "at_mi": 6.7,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 40.6,
+            "mph": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 41.1,
+            "mph": 55,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 42.4,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 43.6,
+            "at_mi": 43.1,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 44.1,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -22342,31 +23484,31 @@
           {
             "at_mi": 0.0,
             "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 0.8,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 1.4,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 2.1,
+            "at_mi": 1.6,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 5.8,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -22374,9 +23516,9 @@
             "mph": null
           },
           {
-            "at_mi": 22.0,
+            "at_mi": 21.6,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -22384,9 +23526,9 @@
             "mph": null
           },
           {
-            "at_mi": 30.1,
+            "at_mi": 29.8,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -22394,9 +23536,9 @@
             "mph": null
           },
           {
-            "at_mi": 48.2,
+            "at_mi": 47.6,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -22404,33 +23546,33 @@
             "mph": null
           },
           {
-            "at_mi": 55.9,
+            "at_mi": 55.0,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 67.2,
             "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 67.7,
+            "at_mi": 67.5,
             "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
-            "at_mi": 70.9,
+            "at_mi": 70.2,
             "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
             "at_mi": 72.4,
             "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
         ],
@@ -22560,11 +23702,13 @@
             "name": "Oxoboxo River",
             "category": "river",
             "kind": "point",
-            "at_mi": 6.4,
+            "at_mi": 6.44,
             "lat": 41.44063,
             "lon": -72.11744,
             "spoken": "Crossing the Oxoboxo River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1027217965 (Oxoboxo River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1027217965",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1027217965 (Oxoboxo River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Montville",
@@ -22597,11 +23741,13 @@
             "name": "Yantic River",
             "category": "river",
             "kind": "point",
-            "at_mi": 14.1,
+            "at_mi": 14.13,
             "lat": 41.54916,
             "lon": -72.10739,
             "spoken": "Crossing the Yantic River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1225320133 (Yantic River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1225320133",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1225320133 (Yantic River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bean Hill",
@@ -22640,14 +23786,17 @@
             "spoken": "Passing Taftville"
           },
           {
-            "name": "Shetucket River",
-            "category": "river",
+            "name": "Shetucket River Reservoir",
+            "category": "water",
             "kind": "point",
-            "at_mi": 18.5,
-            "lat": 41.58489,
-            "lon": -72.0458,
-            "spoken": "Crossing the Shetucket River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 993500433 (Shetucket River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "at_mi": 18.44,
+            "lat": 41.58486,
+            "lon": -72.04624,
+            "spoken": "Crossing the Shetucket River Reservoir",
+            "water": "reservoir",
+            "osm": "relation 1992962",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1992962 (Shetucket River Reservoir); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 33.7 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 18.5
           },
           {
             "name": "Versailles",
@@ -22671,11 +23820,13 @@
             "name": "Quinebaug River",
             "category": "river",
             "kind": "point",
-            "at_mi": 21.6,
+            "at_mi": 21.59,
             "lat": 41.58958,
             "lon": -71.98674,
             "spoken": "Crossing the Quinebaug River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1218782138 (Quinebaug River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1218782138",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1218782138 (Quinebaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Jewett City",
@@ -22699,11 +23850,13 @@
             "name": "Pachaug River",
             "category": "river",
             "kind": "point",
-            "at_mi": 24.1,
+            "at_mi": 24.05,
             "lat": 41.60825,
             "lon": -71.94793,
             "spoken": "Crossing the Pachaug River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 554497479 (Pachaug River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 554497479",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 554497479 (Pachaug River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Plainfield Village",
@@ -22727,11 +23880,13 @@
             "name": "Moosup River",
             "category": "river",
             "kind": "point",
-            "at_mi": 32.3,
+            "at_mi": 32.26,
             "lat": 41.71754,
             "lon": -71.89504,
             "spoken": "Crossing the Moosup River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 553622430 (Moosup River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 553622430",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 553622430 (Moosup River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Central Village",
@@ -22800,11 +23955,13 @@
             "name": "Five Mile River",
             "category": "river",
             "kind": "point",
-            "at_mi": 42.9,
+            "at_mi": 42.86,
             "lat": 41.86285,
             "lon": -71.88622,
             "spoken": "Crossing the Five Mile River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1178793637 (Five Mile River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1178793637",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1178793637 (Five Mile River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Attawaugan",
@@ -22891,11 +24048,13 @@
             "name": "Middle River",
             "category": "river",
             "kind": "point",
-            "at_mi": 70.9,
+            "at_mi": 70.92,
             "lat": 42.24129,
             "lon": -71.81221,
             "spoken": "Crossing the Middle River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 137362128 (Middle River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 137362128",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 137362128 (Middle River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {

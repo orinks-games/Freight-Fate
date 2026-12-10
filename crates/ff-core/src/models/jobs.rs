@@ -18,6 +18,8 @@ use crate::pyfmt::{fmt_f, fmt_grouped, py_str_float, round_py_n};
 use crate::speech_text::{the_city, typed_name};
 
 mod board;
+#[cfg(test)]
+mod board_draw_tests;
 pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
@@ -1031,6 +1033,12 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// loads; a cell whose boards post no load carries no share (6 cells at
 /// the present calibration, so the mean is over 1,590).
 ///
+/// Recalibrated 2026-12-10, after every load began going only to a town
+/// that takes its freight (a pick steps past a spread town that takes
+/// none), with the Newfoundland towns on the map. 551 pairs, 1,653 cells,
+/// 1,647 with loads: 40.50% with no weight, 19.12% at w = 0.17 (19.04% at
+/// 0.168). Pooled, 29.98% of loaded miles.
+///
 /// Recalibrated 2026-12-08, after boards began holding each carrier's
 /// run-band minimum, with the Canadian nationals' minimum lowered from 400
 /// to 250 miles in the same change (Orinks's choice: at 400 a level 1
@@ -1053,7 +1061,7 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.15;
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.17;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {

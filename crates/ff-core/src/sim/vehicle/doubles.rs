@@ -22,6 +22,7 @@ use crate::models::doubles::{
     DOUBLES_NO_REVERSE_TEXT, REAR_TRAILER_FREIGHT_SHARE,
 };
 use crate::pyfmt::fmt_grouped;
+use crate::sim::cross_traffic::COMBINATION_LENGTH_FT;
 use crate::sim::lane::RearSteerLimit;
 use crate::sim::transmission::ShiftResult;
 
@@ -61,6 +62,10 @@ pub struct TrailerSet {
     /// The fixed combination mass the crosswind gust is taken to push,
     /// kilograms (`models::doubles::sway_reference_gross_lb`).
     pub sway_reference_kg: f64,
+    /// Overall length of the tractor and everything behind it, feet: the
+    /// trailer program's `combination_length_ft`, or the WB-67 single
+    /// (`COMBINATION_LENGTH_FT`) where the program has none.
+    pub length_ft: f64,
 }
 
 impl Default for TrailerSet {
@@ -71,6 +76,7 @@ impl Default for TrailerSet {
             legal_gvw_kg: LEGAL_GVW_KG,
             rearward_amplification: 1.0,
             sway_reference_kg: LEGAL_GVW_KG,
+            length_ft: COMBINATION_LENGTH_FT,
         }
     }
 }
@@ -84,6 +90,10 @@ impl TrailerSet {
             legal_gvw_kg: legal_gvw_lb * KG_PER_LB,
             rearward_amplification: rearward_amplification(trailer_key),
             sway_reference_kg: sway_reference_gross_lb(trailer_key) * KG_PER_LB,
+            length_ft: crate::models::trailers::trailer_type(trailer_key)
+                .map(|trailer| trailer.combination_length_ft)
+                .filter(|ft| *ft > 0.0)
+                .unwrap_or(COMBINATION_LENGTH_FT),
         }
     }
 

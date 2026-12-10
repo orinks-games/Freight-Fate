@@ -215,6 +215,7 @@ pub fn read(paths: &[impl AsRef<Path>], cells: &HashSet<Cell>) -> Result<Network
         ways.push(OsmWay {
             id,
             route_ref: road.route_ref.clone(),
+            name: String::new(),
             mph: None,
             hgv: false,
             ca_mph: None,

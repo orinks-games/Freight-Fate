@@ -156,6 +156,44 @@ pub fn limit_ease_mi(
         + real_seconds_mi(margin_s, hold_mph.min(from_mph).max(0.0), clock)
 }
 
+/// The speed the truck may still be doing `ahead_mi` of trip road short of a
+/// street corner and come down to `advise_mph` there, on the profile the
+/// speed keeper's corner window is planned on.
+///
+/// Derivation. The truck sheds at `decel_mps2` and reaches the corner's
+/// number `settle_s` real seconds of road before the corner, so the road
+/// left to shed in is the road to the corner less `settle_s * advise`.
+/// Trip road is real road times the clock's compression, so on a clock at
+/// `scale` the truck has `ahead / scale` of real road. From v^2 = u^2 + 2as,
+/// the speed that lands on the number is
+///
+/// ```text
+/// v = sqrt(advise^2 + 2 * decel * (ahead / scale - settle_s * advise))
+/// ```
+///
+/// never under the advise speed itself. Planned on the same rate, settle
+/// and clock as the window that opened the ease, so the keeper arrives where
+/// that window assumed instead of stepping down to the number at once and
+/// crawling the rest of the road to the corner on the real clock.
+pub fn corner_profile_mph(
+    advise_mph: f64,
+    ahead_mi: f64,
+    scale: f64,
+    decel_mps2: f64,
+    settle_s: f64,
+) -> f64 {
+    const MPH_PER_MPS: f64 = 2.236_936_292_054_402;
+    const METERS_PER_MILE: f64 = 1609.344;
+    let advise = advise_mph.max(0.0) / MPH_PER_MPS;
+    let real_m = ahead_mi.max(0.0) * METERS_PER_MILE / scale.max(1e-6);
+    let shed_m = real_m - settle_s.max(0.0) * advise;
+    if shed_m <= 0.0 {
+        return advise_mph;
+    }
+    let v = (advise * advise + 2.0 * decel_mps2.max(0.0) * shed_m).sqrt();
+    (v * MPH_PER_MPS).max(advise_mph)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -317,5 +355,39 @@ mod tests {
         assert_eq!(slowdown_mi(30.0, 45.0, 2.237, EaseClock::Paced(10.0)), 0.0);
         assert_eq!(slowdown_mi(45.0, 45.0, 2.237, EaseClock::Paced(10.0)), 0.0);
         assert_eq!(slowdown_mi(60.0, 45.0, 0.0, EaseClock::Paced(10.0)), 0.0);
+    }
+
+    #[test]
+    fn corner_profile_table() {
+        // (advise, ahead mi, scale, decel, settle) -> mph
+        let rows: [(f64, f64, f64, f64, f64, f64); 6] = [
+            // Inside the settle road: the number itself.
+            (9.0, 0.002, 1.0, 0.4, 2.0, 9.0),
+            (9.0, 0.0, 1.0, 0.4, 2.0, 9.0),
+            // 0.02 mi real: 32.19 m less 8.05 m settle = 24.14 m to shed in;
+            // sqrt(4.023^2 + 2 * 0.4 * 24.14) = 5.958 m/s = 13.33 mph.
+            (9.0, 0.02, 1.0, 0.4, 2.0, 13.33),
+            // The same trip road on a clock at 2 is half the real road.
+            (9.0, 0.04, 2.0, 0.4, 2.0, 13.33),
+            // A tanker's surge leaves less rate: lower, so it starts earlier.
+            (9.0, 0.02, 1.0, 0.25, 2.0, 11.89),
+            // A long way out it is far over the street's number; the caller
+            // takes the lower.
+            (15.0, 0.25, 1.0, 0.4, 2.0, 42.21),
+        ];
+        for (advise, ahead, scale, decel, settle, want) in rows {
+            let got = corner_profile_mph(advise, ahead, scale, decel, settle);
+            assert!(
+                (got - want).abs() < 0.02,
+                "{advise} {ahead} {scale} {decel}: {got} != {want}"
+            );
+        }
+        // Never under the number, and never rising as the corner comes up.
+        let mut last = f64::INFINITY;
+        for i in (0..=100).rev() {
+            let v = corner_profile_mph(12.0, i as f64 * 0.001, 1.0, 0.4, 2.0);
+            assert!(v >= 12.0 && v <= last + 1e-9);
+            last = v;
+        }
     }
 }

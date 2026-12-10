@@ -776,7 +776,7 @@ fn checking_in_at_a_closed_scale_says_closed_and_names_the_open_one_still_ahead(
     // Back on the road, the open one is named once, after the stop.
     rig.step(2, DT, None);
     let expected =
-        format!("[event] That was {CLOSED_NAME}. {OPEN_NAME} is still ahead, open, 6.0 miles.");
+        format!("[event] That was {CLOSED_NAME}. {OPEN_NAME} is still ahead, open, 6 miles.");
     let heard: Vec<String> = rig
         .transcript()
         .into_iter()

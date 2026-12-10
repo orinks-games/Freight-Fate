@@ -141,9 +141,12 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 19: a corridor carries its named bridges (`bridges`).
 ///
-/// 20: a lane segment says whether its directional counts run with the leg
+/// 20: a landmark carries a water crossing's far shore, kind and why it is
+/// not spoken (`to_mi`, `water`, `silent`).
+///
+/// 21: a lane segment says whether its directional counts run with the leg
 /// (`sides_follow_leg`).
-pub const FORMAT_VERSION: u32 = 20;
+pub const FORMAT_VERSION: u32 = 21;
 
 const HEADER_LEN: usize = 32;
 

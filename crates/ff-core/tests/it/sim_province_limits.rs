@@ -136,14 +136,16 @@ fn limit_line_at(trip: &mut Trip, before: f64, at: f64) -> String {
 fn a_limit_at_blaine_is_said_in_the_units_of_its_sign() {
     // Alpha drive, 2026-11: the Canadian 30 posted just before the line
     // northbound was said as 19 miles per hour, and the American 40 before
-    // the units switched southbound as 64 kilometers per hour.
+    // the units switched southbound as 64 kilometers per hour. Since the
+    // 2026-11-30 read the first American posting southbound is the 25
+    // OpenStreetMap tags on SR 543 at the line.
     let mut north = blaine_trip("blaine_wa_us", "surrey_bc_ca", true, true);
     let line = limit_line_at(&mut north, 25.0, 1.25);
     assert!(line.contains(" to 30 kilometers per hour"), "{line}");
 
     let mut south = blaine_trip("surrey_bc_ca", "blaine_wa_us", false, true);
     let line = limit_line_at(&mut south, 70.0 / MILES_TO_KM, 13.45);
-    assert!(line.contains(" to 40 miles per hour"), "{line}");
+    assert!(line.contains(" to 25 miles per hour"), "{line}");
 
     // Inside the country whose units are in force, the bare number.
     let mut home = blaine_trip("surrey_bc_ca", "blaine_wa_us", true, true);

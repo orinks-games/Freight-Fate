@@ -6,10 +6,10 @@ use crate::sim_support::*;
 use ff_core::data::world_models::{Leg, Route};
 use ff_core::pyrandom::PyRandom;
 use ff_core::sim::traffic_manager::{
-    climb_speed_mph, governed_band, BrakingZone, TrafficManager, TrafficVehicle,
-    CLIMB_MIN_GRADE_PCT, GOVERNED_BOX_TRUCK_BAND_MPH, GOVERNED_CLASSES, GOVERNED_TRUCK_BAND_MPH,
-    MAX_BUBBLE_VEHICLES, MERGE_FREE_START_MI, MERGE_WINDOW_MI, NO_SPAWN_AHEAD_MI,
-    NO_SPAWN_BEHIND_MI, SPAWN_CELL_MI, TRUCK_LENGTH_MI,
+    body_length_ft, climb_speed_mph, governed_band, BrakingZone, TrafficManager, TrafficVehicle,
+    CLIMB_MIN_GRADE_PCT, FREEWAY_CLASSES, GOVERNED_BOX_TRUCK_BAND_MPH, GOVERNED_CLASSES,
+    GOVERNED_TRUCK_BAND_MPH, MAX_BUBBLE_VEHICLES, MERGE_FREE_START_MI, MERGE_WINDOW_MI,
+    NO_SPAWN_AHEAD_MI, NO_SPAWN_BEHIND_MI, SPAWN_CELL_MI, TRUCK_LENGTH_MI,
 };
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::{hourly_volume_fraction, leg_lane_count, DIRECTIONAL_SPLIT};
@@ -154,7 +154,16 @@ fn test_lead_vehicle_reverts_to_origin_lane_once_the_change_target_clears() {
 #[test]
 fn test_lead_vehicle_keeps_overlapping_vehicle_in_player_lane() {
     let mut manager = manager(1);
-    manager.vehicles = vec![v("overlap", 4.9, 20.0, 0, "braking", "semi")];
+    // A semi whose rear is 40 feet behind the truck's front: its body runs
+    // alongside the cab and past it.
+    manager.vehicles = vec![v(
+        "overlap",
+        5.0 - 40.0 / 5280.0,
+        20.0,
+        0,
+        "braking",
+        "semi",
+    )];
     let context = manager.lead_vehicle(5.0, 10.0).expect("a lead");
     assert_eq!(context.lead.key, "overlap");
     assert_eq!(context.gap_mi, 0.0);
@@ -1724,4 +1733,132 @@ fn courteous_driver_yields_or_changes_lanes_for_player_signal() {
         glide_mgr.vehicles[0].lane, 2,
         "courteous driver should move one lane further left when open"
     );
+}
+
+/// A lane change is a sideswipe only with a vehicle alongside: one whose body
+/// overlaps the truck's own length, 19 feet of slack at each end. The mirror
+/// check's third of a mile ahead and sixth behind is for whether the lane is
+/// open, not for whether the truck touched anything (owner, 2026-12-09).
+#[test]
+fn contact_needs_a_vehicle_alongside_the_truck() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    let rig_ft = 73.5;
+    let car_ft = body_length_ft("car");
+    // (case, where the car's rear bumper is, contact)
+    let cases = [
+        ("0.30 miles ahead", front + 0.30, false),
+        ("300 feet ahead", front + 300.0 * FT, false),
+        ("30 feet ahead", front + 30.0 * FT, false),
+        ("15 feet ahead, inside the margin", front + 15.0 * FT, true),
+        ("overlapping the tractor", front - 10.0 * FT, true),
+        ("overlapping the trailer", front - 60.0 * FT, true),
+        (
+            "30 feet behind the trailer",
+            front - (rig_ft + 30.0 + car_ft) * FT,
+            false,
+        ),
+        (
+            "300 feet behind",
+            front - (rig_ft + 300.0 + car_ft) * FT,
+            false,
+        ),
+        (
+            "0.14 miles behind",
+            front - rig_ft * FT - 0.14 - car_ft * FT,
+            false,
+        ),
+    ];
+    for (case, rear_mi, contact) in cases {
+        let mut m = manager(1);
+        m.vehicles = vec![v("car:1", rear_mi, 60.0, -1, "cruising", "car").with_lane(1)];
+        assert_eq!(
+            m.vehicle_alongside(front, 1, rig_ft * FT).is_some(),
+            contact,
+            "{case}"
+        );
+        // The other lane, and oncoming traffic, are never contact.
+        assert!(
+            m.vehicle_alongside(front, 0, rig_ft * FT).is_none(),
+            "{case}"
+        );
+    }
+}
+
+/// A semi's body is a whole combination: one whose rear is 60 feet behind the
+/// truck's rear is still alongside, where a car there would not be.
+#[test]
+fn contact_reads_the_other_vehicles_own_length() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    let rear_mi = front - (73.5 + 60.0) * FT;
+    for (class, contact) in [("car", false), ("semi", true), ("tanker", true)] {
+        let mut m = manager(1);
+        m.vehicles = vec![v("v:1", rear_mi, 60.0, -1, "cruising", class).with_lane(1)];
+        assert_eq!(
+            m.vehicle_alongside(front, 1, 73.5 * FT).is_some(),
+            contact,
+            "{class}"
+        );
+    }
+}
+
+/// Every freeway class has a body length for the sideswipe test, from its
+/// AASHTO design vehicle; a class the table does not know is a car.
+#[test]
+fn every_traffic_class_has_a_body_length() {
+    let expected = [
+        ("car", 19.0),
+        ("SUV", 19.0),
+        ("pickup", 19.0),
+        ("minivan", 19.0),
+        ("sports car", 19.0),
+        ("motorcycle", 7.0),
+        ("RV", 30.0),
+        ("bus", 40.5),
+        ("box truck", 30.0),
+        ("semi", 73.5),
+        ("tanker", 73.5),
+        ("car hauler", 73.5),
+        ("service vehicle", 30.0),
+        ("state trooper", 19.0),
+        ("no such class", 19.0),
+    ];
+    for (class, ft) in expected {
+        assert_eq!(body_length_ft(class), ft, "{class}");
+    }
+    for (class, _) in FREEWAY_CLASSES {
+        assert!(
+            expected.iter().any(|(named, _)| *named == class),
+            "{class} has no row"
+        );
+    }
+}
+
+/// The lead vehicle is one whose body reaches past the truck's front. Its
+/// quarter-mile spacing length made a car behind the truck the lead, and
+/// cruise slowed for it (2026-12-09).
+#[test]
+fn the_lead_vehicle_is_one_whose_body_reaches_past_the_trucks_front() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    // (case, the car's rear bumper against the truck's front, lead)
+    let cases = [
+        ("wholly behind the trailer", -(73.5 + 40.0) * FT, false),
+        ("overlapping the trailer", -60.0 * FT, false),
+        ("overlapping the tractor", -10.0 * FT, true),
+        ("nose just past the front", -15.0 * FT, true),
+        ("well ahead", 0.2, true),
+    ];
+    for (case, rear, lead) in cases {
+        let mut m = manager(1);
+        m.player_lane = 0;
+        m.player_lane_target = None;
+        m.vehicles = vec![v("car:1", front + rear, 60.0, 0, "cruising", "car").with_lane(0)];
+        let found = m.lead_vehicle(front, 60.0);
+        assert_eq!(found.is_some(), lead, "{case}");
+        if let Some(context) = found {
+            assert!((context.gap_mi - rear.max(0.0)).abs() < 1e-9, "{case}");
+        }
+    }
 }

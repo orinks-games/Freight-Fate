@@ -749,18 +749,13 @@ impl DrivingState {
         // Lane keeping's move back, and its move right for an exit, keep a
         // real headway (`pass_return_blocker`) and re-checked it every frame
         // of the move, so dropping in behind a vehicle that just went by is
-        // not contact.
+        // not contact. Anything else is contact only with a vehicle
+        // alongside: one that lands a few hundred feet behind a car is the
+        // following logic's.
         let other = if drop_in {
             self.pass_return_blocker(lane_index)
         } else {
-            self.trip.traffic_manager.vehicle_in_lane(
-                self.trip.position_mi,
-                lane_index,
-                DODGE_CLEARANCE_AHEAD_MI,
-                DODGE_CLEARANCE_BEHIND_MI,
-                0.0,
-                0.0,
-            )
+            self.trip.vehicle_alongside_in(lane_index)
         }
         .map(|vehicle| vehicle.vehicle_class.clone());
         if let Some(vehicle_class) = other {

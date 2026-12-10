@@ -85,14 +85,20 @@ pub const SLOW_CALL_ECHO_MI: f64 = 1.0;
 /// looked for. Rural interstates have an exit every five to ten miles, so
 /// one is nearly always inside this; where none is, the drawn mile stands.
 pub const TURN_OFF_SEARCH_MI: f64 = 15.0;
-// The mirror check before a lane change: the target lane must be clear this
-// far ahead of the truck and this far behind its drive tires, or the arrival
-// is a sideswipe. Read by the dodge's own arrival check, by the lane-gap cue,
-// by the L key, and by the hazard call that names the open side -- one
-// authority, so no two of them can answer differently.
+// The mirror check before a lane change: the target lane is open when it is
+// clear this far ahead of the truck and this far behind its drive tires.
+// Read by the lane-gap cue, by the L key, by the hazard call that names the
+// open side, by the platoon and by the work-zone merge -- one authority, so
+// no two of them can answer differently. Whether an arrival actually touched
+// anything is a narrower question: `TrafficManager::vehicle_alongside`.
 pub const DODGE_CLEARANCE_AHEAD_MI: f64 = 0.35;
 pub const DODGE_CLEARANCE_BEHIND_MI: f64 = 0.15;
-/// How much wider than the sideswipe test a spoken "open" looks. Positional
+/// DERIVED: the slack at each end of the truck within which an arrival in a
+/// lane counts as contact. One passenger car length: the AASHTO P design
+/// vehicle's 19 ft overall (Green Book 2018 Table 2-1a). A vehicle further
+/// off than that is in the lane, not against the truck.
+pub const CONTACT_MARGIN_FT: f64 = 19.0;
+/// How much wider than the mirror check a spoken "open" looks. Positional
 /// slack for what the look-ahead below cannot see -- a vehicle braking harder
 /// inside the horizon than its current speed says. Every mile of it makes the
 /// cue quieter, never more permissive.
@@ -262,6 +268,29 @@ pub const FREEWAY_CLASSES: [(&str, f64); 13] = [
     ("car hauler", 0.15),
     ("service vehicle", 0.3),
 ];
+
+/// A traffic class's own length, bumper to bumper, for the sideswipe test.
+///
+/// READ: the AASHTO design vehicle each class is closest to (Green Book 2018
+/// Table 2-1a): P, 19 ft, for the passenger vehicles; SU-30, 30 ft, for a box
+/// truck or a service vehicle; BUS-40, 40.5 ft; MH, the motor home, 30 ft;
+/// WB-67, 73.5 ft, for every tractor-trailer. ASSUMED: a motorcycle, which the
+/// Green Book has no design vehicle for, 7 ft, and P for a class this table
+/// does not name.
+///
+/// `TrafficVehicle::length_mi` is a quarter mile for every vehicle, the
+/// spacing the following and platoon logic were tuned on, so it cannot say
+/// whether a vehicle is alongside the truck.
+pub fn body_length_ft(vehicle_class: &str) -> f64 {
+    match rig_class(vehicle_class) {
+        "box truck" | "service vehicle" => 30.0,
+        "bus" => 40.5,
+        "RV" => 30.0,
+        "semi" => crate::sim::cross_traffic::COMBINATION_LENGTH_FT,
+        "motorcycle" => 7.0,
+        _ => 19.0,
+    }
+}
 
 /// One draw from [`FREEWAY_CLASSES`].
 pub(crate) fn freeway_class(rng: &mut PyRandom) -> &'static str {
@@ -687,7 +716,12 @@ impl TrafficManager {
                 continue;
             }
             let gap_mi = vehicle.position_mi - position_mi;
-            if gap_mi < -vehicle.length_mi || gap_mi > TRAFFIC_LOOKAHEAD_MI {
+            // Ahead means the vehicle's body reaches past the truck's front.
+            // Its quarter-mile `length_mi` is spacing, not a body: read here
+            // it made a car landing behind the truck the lead, and cruise
+            // slowed for a car it was pulling away from (2026-12-09).
+            let body_mi = body_length_ft(&vehicle.vehicle_class) / 5280.0;
+            if gap_mi < -body_mi || gap_mi > TRAFFIC_LOOKAHEAD_MI {
                 continue;
             }
             let context_gap_mi = gap_mi.max(0.0);
@@ -876,6 +910,45 @@ impl TrafficManager {
         nearest
     }
 
+    /// The vehicle in `lane` that a truck arriving there touches: the
+    /// sideswipe test.
+    ///
+    /// Contact needs a vehicle alongside (owner, 2026-12-09). Positions are
+    /// route miles, and the two ends are not the same point: the truck's
+    /// `position_mi` is its FRONT bumper and it runs `rig_length_mi` back
+    /// from there; a traffic vehicle's `position_mi` is its REAR bumper and
+    /// its body ([`body_length_ft`]) runs forward from there, as
+    /// `lead_vehicle` and the platoon read it. A vehicle whose body overlaps
+    /// the truck's span, widened by `CONTACT_MARGIN_FT` at each end, is hit. The
+    /// mirror check (`vehicle_in_lane` with the `DODGE_CLEARANCE_*` window)
+    /// says whether the lane is open, and reaches a third of a mile ahead:
+    /// it called a truck landing a few hundred feet behind a car a
+    /// collision. A landing that close is the lead-vehicle logic's to handle.
+    pub fn vehicle_alongside(
+        &self,
+        position_mi: f64,
+        lane: i64,
+        rig_length_mi: f64,
+    ) -> Option<&TrafficVehicle> {
+        let margin_mi = CONTACT_MARGIN_FT / 5280.0;
+        let front_mi = position_mi + margin_mi;
+        let rear_mi = position_mi - rig_length_mi - margin_mi;
+        self.vehicles
+            .iter()
+            .filter(|vehicle| !vehicle.oncoming && vehicle.lane == lane)
+            // A vehicle's position is its rear bumper; its body runs forward
+            // from there.
+            .filter(|vehicle| {
+                let body_mi = body_length_ft(&vehicle.vehicle_class) / 5280.0;
+                vehicle.position_mi <= front_mi && vehicle.position_mi + body_mi >= rear_mi
+            })
+            .min_by(|a, b| {
+                (a.position_mi - position_mi)
+                    .abs()
+                    .total_cmp(&(b.position_mi - position_mi).abs())
+            })
+    }
+
     /// Civilian vehicles close by and holding roughly the truck's speed:
     /// traffic cover. Marked units do not count.
     pub fn pack_neighbours(
@@ -1039,11 +1112,16 @@ impl TrafficManager {
 
     /// [`TrafficManager::posted_limit_at`] for an already resolved leg.
     fn posted_limit_on(leg: &Leg, offset: f64) -> f64 {
-        use crate::sim::limit_gaps::{before_first_posting, first_posting_caps};
-        // Short of the first posting, its number holds only where it caps
-        // the road before it, as the truck reads it.
-        let unread = before_first_posting(leg, offset) && !first_posting_caps(leg, offset);
-        if let Some(baked) = leg_speed_limit_at(leg, offset).filter(|_| !unread) {
+        use crate::sim::limit_gaps::{before_first_posting, capping_posting};
+        // Short of the first posting, the first one long enough to be
+        // played holds only where it caps the road before it, as the truck
+        // reads it.
+        let at = if before_first_posting(leg, offset) {
+            capping_posting(leg, offset).map(|p| p.at_mi)
+        } else {
+            Some(offset)
+        };
+        if let Some(baked) = at.and_then(|at| leg_speed_limit_at(leg, at)) {
             return baked;
         }
         let open_road = crate::sim::limit_gaps::open_road_mph(leg, offset, "");

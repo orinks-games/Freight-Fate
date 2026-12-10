@@ -809,6 +809,7 @@ impl DrivingState {
             keeper_zone_limit: None,
             keeper_ease_said: None,
             keeper_ease_target: None,
+            keeper_profile_corner_mi: None,
             keeper_held_mph: None,
             keeper_held_reason: String::new(),
             keeper_snub: 0.0,

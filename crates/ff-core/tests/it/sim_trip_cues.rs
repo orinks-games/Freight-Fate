@@ -1524,7 +1524,10 @@ fn test_traffic_context_and_warning_are_grounded_in_lead_vehicle() {
     assert!(context.closing_mph > 15.0);
     assert_eq!(trip.traffic_target_speed(), Some(45.0));
 
-    let events = trip.update(1.0);
+    // A short step: at this pace a whole second carries the truck a third
+    // of a mile, through the lead, and a vehicle it has passed is not its
+    // lead.
+    let events = trip.update(0.05);
 
     let hazards: Vec<_> = events
         .iter()

@@ -146,6 +146,7 @@ mod gestures;
 mod holder;
 mod lifeline;
 mod protocol;
+pub mod street_readout;
 mod tilt;
 
 pub use ears::{install_ears, Ears, SharedEars};
@@ -407,7 +408,7 @@ fn fatigue_state_line(
     format!(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
          rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
-         touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last river named: {}); bridge {}; road_surface {}, {}; \
+         touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
          air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
@@ -1152,6 +1153,10 @@ impl AgentPolicy {
                                     l.hours_aboard
                                 )
                             });
+                            let street = o
+                                .street
+                                .as_ref()
+                                .map_or(String::new(), |line| format!(" {line}"));
                             let rear =
                                 o.rear_trailer
                                     .map_or(String::new(), |(swing, whip, eased)| {
@@ -1166,7 +1171,7 @@ impl AgentPolicy {
                              {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
-                             {:.2}. {rear}{}{cattle}",
+                             {:.2}. {rear}{}{cattle}{street}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {

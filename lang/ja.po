@@ -9443,6 +9443,9 @@ msgstr "ノバスコシア州"
 msgid "Prince Edward Island"
 msgstr "プリンスエドワードアイランド州"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "この積荷の前払いはすでに受け取っています。先に届けてください。"
 
@@ -10399,9 +10402,6 @@ msgstr "燃料のバルク輸送"
 msgid "liquid food products"
 msgstr "液体食品"
 
-msgid "intermodal container chassis"
-msgstr "インターモーダルのコンテナシャーシ"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48フィートのターンパイク・ダブルス貨物"
 
@@ -11003,25 +11003,21 @@ msgid ""
 "Freight Fate."
 msgstr "このゲームのコピーではこのキャリアを開けません。Freight Fateのリリース版を使ってください。"
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "キャリアファイルを確認できませんでした：{reason}。"
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr "キャリアファイルを確認できませんでした：{reason}。オンラインから、クラウドのバックアップを復元してください。"
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "オンラインから、クラウドのバックアップを復元してください。"
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr "キャリアファイルは変更されていません。もう一度試して、それでも失敗する場合は「問題を報告」を使ってください。"
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"このキャリアはバージョン1.9.5以前で保存されたか、編集されたため、確認できません。オンラインから、クラウドのバックアップを復元してください。"
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr "このキャリアファイルはゲームが保存した内容と一致しないため、確認できません。オンラインから、クラウドのバックアップを復元してください。"
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr "このビルドでは封印されたキャリアを置き換えられません。リリース版のゲームを使ってください。"
@@ -15275,6 +15271,12 @@ msgstr "実際"
 
 msgid "Atlantic Time"
 msgstr "大西洋時間"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -30736,14 +30738,26 @@ msgstr "赤信号"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "スピードの出しすぎで信号を通過しました。入口で停まってください。"
 
+msgid "Through the light, far too fast."
+msgstr "スピードの出しすぎで信号を通過しました。"
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "黄色で通過しました。入口で停まってください。"
+
+msgid "Through on the yellow."
+msgstr "黄色で通過しました。"
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "交差点を通過しました。入口で停まってください。"
 
+msgid "Through the intersection."
+msgstr "交差点を通過しました。"
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "青信号。交差点を通過しました。入口で停まってください。"
+
+msgid "Green light. Through the intersection."
+msgstr "青信号。交差点を通過しました。"
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -40089,8 +40103,8 @@ msgstr "国立公園、国有林、その他の保護された公有地に入る
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "川と橋を読み上げる：{on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "名前のある川や大きな橋を渡るときの案内です。"
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -42766,9 +42780,7 @@ msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
 "something is in your lane: move to the side it names, or slow to 30 and "
 "take it. Rockfall or a stopped car needs a stop."
-msgstr ""
-"「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された側に移るか、時速30マイルま"
-"で落として越えてください。落石や止まった車は停止が必要です。"
+msgstr "「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された側に移るか、時速30マイルまで落として越えてください。落石や止まった車は停止が必要です。"
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -47440,6 +47452,9 @@ msgstr "ハワイ時間{clock}"
 msgid "{clock} Atlantic Time"
 msgstr "大西洋時間{clock}"
 
+msgid "{clock} Newfoundland Time"
+msgstr ""
+
 msgid "{clock} local game time"
 msgstr "現地のゲーム内時刻{clock}"
 
@@ -48257,6 +48272,23 @@ msgstr "{count}センチメートル"
 #~ msgstr ""
 #~ "「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された空いている車線に移るか、時速"
 #~ "30マイルまで落として越えてください。落石や止まった車は停止が必要です。"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "名前のある川や大きな橋を渡るときの案内です。"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "インターモーダルのコンテナシャーシ"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "キャリアファイルを確認できませんでした：{reason}。"
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr "キャリアファイルを確認できませんでした：{reason}。オンラインから、クラウドのバックアップを復元してください。"
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "オンラインから、クラウドのバックアップを復元してください。"
 
 # same as English
 #~ msgid "inert"

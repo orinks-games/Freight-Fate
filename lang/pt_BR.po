@@ -10548,6 +10548,9 @@ msgstr "Nova Escócia"
 msgid "Prince Edward Island"
 msgstr "Ilha do Príncipe Eduardo"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "O adiantamento desta carga já foi feito. Entregue-a primeiro."
 
@@ -11580,9 +11583,6 @@ msgstr "combustível a granel"
 msgid "liquid food products"
 msgstr "produtos alimentícios líquidos"
 
-msgid "intermodal container chassis"
-msgstr "chassi de contêiner intermodal"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "carga de bitrem longo de 48 pés na turnpike"
 
@@ -12214,29 +12214,26 @@ msgstr ""
 "Esta cópia do jogo não consegue abrir esta carreira. Use uma versão lançada "
 "do Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Não foi possível verificar o arquivo da carreira: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Não foi possível verificar o arquivo da carreira: {reason}. Em Online, "
-"restaure um backup na nuvem."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Em Online, restaure um backup da nuvem."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "O arquivo da carreira não foi alterado. Tente de novo; se continuar "
 "falhando, use Relatar um problema."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Esta carreira foi salva pela versão 1.9.5 ou anterior, ou foi editada, e "
+"não pode ser verificada. Em Online, restaure um backup da nuvem."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Este arquivo de carreira não corresponde ao que o jogo salvou e não pode "
+"ser verificado. Em Online, restaure um backup da nuvem."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -16746,6 +16743,12 @@ msgstr "ao vivo"
 
 msgid "Atlantic Time"
 msgstr "Horário do Atlântico"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -33466,14 +33469,26 @@ msgstr "o sinal vermelho"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "Passou pelo semáforo rápido demais. Pare na entrada."
 
+msgid "Through the light, far too fast."
+msgstr "Passou pelo semáforo rápido demais."
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "Passou no amarelo. Pare na entrada."
+
+msgid "Through on the yellow."
+msgstr "Passou no amarelo."
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "Passou pelo cruzamento. Pare na entrada."
 
+msgid "Through the intersection."
+msgstr "Passou pelo cruzamento."
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "Sinal verde. Passou pelo cruzamento. Pare na entrada."
+
+msgid "Green light. Through the intersection."
+msgstr "Sinal verde. Passou pelo cruzamento."
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -43727,8 +43742,8 @@ msgstr ""
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "Falar rios e pontes: {on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "Avisos ao cruzar um rio com nome ou uma ponte grande."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -46850,10 +46865,7 @@ msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
 "something is in your lane: move to the side it names, or slow to 30 and "
 "take it. Rockfall or a stopped car needs a stop."
-msgstr ""
-"Quando ouvir Freie agora, reduza na hora. Mude de faixa ou freie significa "
-"que há algo na sua faixa: passe para o lado indicado, ou reduza para 30 e "
-"passe por cima. Pedras caídas ou um carro parado exigem parar."
+msgstr "Quando ouvir Freie agora, reduza na hora. Mude de faixa ou freie significa que há algo na sua faixa: passe para o lado indicado, ou reduza para 30 e passe por cima. Pedras caídas ou um carro parado exigem parar."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52244,6 +52256,9 @@ msgstr "{clock} horário do Havaí"
 msgid "{clock} Atlantic Time"
 msgstr "{clock} horário do Atlântico"
 
+msgid "{clock} Newfoundland Time"
+msgstr ""
+
 msgid "{clock} local game time"
 msgstr "{clock} horário local do jogo"
 
@@ -53085,6 +53100,25 @@ msgstr "{count} centímetro"
 #~ "Quando ouvir Freie agora, reduza na hora. Mude de faixa ou freie significa "
 #~ "que há algo na sua faixa: passe para a faixa livre indicada, ou reduza para "
 #~ "30 e passe por cima. Pedras caídas ou um carro parado exigem parar."
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "Avisos ao cruzar um rio com nome ou uma ponte grande."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "chassi de contêiner intermodal"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Não foi possível verificar o arquivo da carreira: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Não foi possível verificar o arquivo da carreira: {reason}. Em Online, "
+#~ "restaure um backup na nuvem."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Em Online, restaure um backup da nuvem."
 
 #~ msgid "inert"
 #~ msgstr "inerte"

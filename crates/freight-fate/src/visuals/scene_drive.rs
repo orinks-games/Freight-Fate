@@ -68,9 +68,9 @@ pub struct LaneLook {
     /// How hard the rumble strip is buzzing, 0..1.
     pub rumble: f32,
     /// Traffic holds the lane to the left / right beside the truck: the
-    /// blind-spot lights. Read through the same check the game uses for a
-    /// sideswipe and for the spoken "lane open" cue, so a lane drawn clear
-    /// is one the truck can move into.
+    /// blind-spot lights. Read through the same mirror check the spoken
+    /// "lane open" cue uses, so a lane drawn clear is one the truck can move
+    /// into.
     pub blocked_left: bool,
     pub blocked_right: bool,
 }

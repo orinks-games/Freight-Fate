@@ -559,13 +559,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let own = existing_meta(&path).unwrap_or_else(|| meta.clone());
                 util::write_text(&path, &jsonl(own, &rows))?;
             }
-            let world_now = ff_core::data::world::World::load_from_json(&root.join("data"))
-                .map_err(|e| format!("reloading the world to count folds: {e}"))?;
-            let folds: usize = world_now
-                .legs
-                .iter()
-                .map(|l| l.corridor().speed_limits_folded)
-                .sum();
+            let folds = loader_folds(&root)?;
             let old = meta
                 .get("counts")
                 .and_then(Value::as_object)
@@ -653,18 +647,62 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "fold_ratio" => fold_ratio,
             },
         };
-        for (folder, rows) in super::country::split_rows(&world, artifacts) {
-            let path = super::country::gameplay_dir_of(&folder).join("limit_artifacts.jsonl");
+        let mut meta = meta;
+        let split = super::country::split_rows(&world, artifacts);
+        for (folder, rows) in &split {
+            let path = super::country::gameplay_dir_of(folder).join("limit_artifacts.jsonl");
             if rows.is_empty() && !path.is_file() {
                 continue;
             }
-            util::write_text(&path, &jsonl(meta.clone(), &rows))?;
+            util::write_text(&path, &jsonl(meta.clone(), rows))?;
+        }
+        // The meta's fold count is what the loader folds, as on a partial
+        // run. The screen's own count is an estimate: it reads each posting
+        // at its rounded mph and keeps no country-line sign, where the loader
+        // reads a km/h sign at its own number and keeps the line's first
+        // sign, so a named posting near the dwell bar or at a port of entry
+        // can stand at load.
+        let folds = loader_folds(&root)?;
+        if folds != counts.folds {
+            println!(
+                "Screen: the loader folds {folds} of the {} postings the screen expected to \
+                 fold; the meta records the loader's count.",
+                counts.folds
+            );
+            if let Some(Value::Object(c)) = meta.get_mut("counts") {
+                c.insert("folds", Value::Int(folds as i128));
+                let ratio = if counts.candidates == 0 {
+                    0.0
+                } else {
+                    ff_core::pyfmt::round_py_n(folds as f64 / counts.candidates as f64, 3)
+                };
+                c.insert("fold_ratio", Value::Float(ratio));
+            }
+            for (folder, rows) in &split {
+                let path = super::country::gameplay_dir_of(folder).join("limit_artifacts.jsonl");
+                if rows.is_empty() && !path.is_file() {
+                    continue;
+                }
+                util::write_text(&path, &jsonl(meta.clone(), rows))?;
+            }
         }
     }
     println!(
         "Wrote the world source, world_data/ and the gameplay layers. Re-bake world.ffdata next."
     );
     Ok(0)
+}
+
+/// How many postings the game's loader folds over the whole map, read from
+/// the files just written.
+fn loader_folds(root: &std::path::Path) -> Result<usize> {
+    let world_now = ff_core::data::world::World::load_from_json(&root.join("data"))
+        .map_err(|e| format!("reloading the world to count folds: {e}"))?;
+    Ok(world_now
+        .legs
+        .iter()
+        .map(|l| l.corridor().speed_limits_folded)
+        .sum())
 }
 
 #[cfg(test)]

@@ -115,7 +115,7 @@ mirror!(BakedHpmsTerrain => HpmsTerrain {
 
 mirror!(BakedLandmark => Landmark {
     name: String, at_mi: f64, category: String, kind: String, spoken: String,
-    off_mi: f64, directions: Vec<String>,
+    off_mi: f64, directions: Vec<String>, to_mi: f64, water: String, silent: String,
 });
 
 mirror!(BakedRouteRestriction => RouteRestriction {

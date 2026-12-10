@@ -252,15 +252,23 @@ fn test_a_turn_call_after_the_route_lead_adds_only_the_advisory() {
     let mut d = a_drive(&mut app);
     a_street_chain(&mut d);
     app.clear_speech();
+    // The lead is spoken at a crawl, with time to finish before the call.
     d.trip.position_mi = 0.4;
-    mph(&mut d, 30.0);
+    mph(&mut d, 3.0);
     let cue = d.turn_cue_in_play().expect("a corner is in play");
     let lead = the_route_lead_for(&mut d);
     d.trip
         .announced_navigation
         .insert(format!("{}:advance", cue.key));
     d.handle_trip_event(&mut app.ctx, &lead);
+    assert!(
+        !d.trip
+            .announced_navigation
+            .contains(&format!("{}:lead_skipped", cue.key)),
+        "the lead had time to be heard"
+    );
     clock.advance(5.0); // the lead has been heard
+    mph(&mut d, 30.0);
     d.update_turn_commitment(&mut app.ctx, 0.016);
     assert_eq!(
         app.event_lines().last().map(String::as_str),
@@ -268,6 +276,45 @@ fn test_a_turn_call_after_the_route_lead_adds_only_the_advisory() {
         "{:?}",
         app.event_lines()
     );
+}
+
+/// A lead skipped because the route's act-now call follows right behind it
+/// leaves the corner's own call quiet, and the act-now call carries the
+/// advise speed. Said on its own, the advise speed was cut off by the
+/// act-now call one second later (Carlisle after-drive, 2026-12-10).
+#[test]
+fn test_a_skipped_lead_puts_the_advise_speed_in_the_act_now_call() {
+    let mut app = TestApp::new();
+    let clock = app.fake_pacer_clock();
+    let mut d = a_drive(&mut app);
+    a_street_chain(&mut d);
+    app.clear_speech();
+    d.trip.position_mi = 0.4;
+    mph(&mut d, 30.0);
+    let cue = d.turn_cue_in_play().expect("a corner is in play");
+    let lead = the_route_lead_for(&mut d);
+    d.handle_trip_event(&mut app.ctx, &lead);
+    assert!(
+        d.trip
+            .announced_navigation
+            .contains(&format!("{}:lead_skipped", cue.key)),
+        "the lead lands on the call"
+    );
+    clock.advance(5.0);
+    d.update_turn_commitment(&mut app.ctx, 0.016);
+    assert!(app.event_lines().is_empty(), "{:?}", app.event_lines());
+    let act_now = ff_core::sim::trip_models::TripEvent {
+        kind: TripEventKind::GpsCue,
+        message: ff_core::speech_text::SpokenMessage::new(format!("{}.", cue.text)),
+        data: ff_core::sim::trip_models::TripEventData {
+            cue: Some(cue.clone()),
+            ..Default::default()
+        },
+    };
+    d.handle_trip_event(&mut app.ctx, &act_now);
+    let lines = app.event_lines();
+    assert_eq!(lines.len(), 1, "{lines:?}");
+    assert!(lines[0].ends_with("Advise 14 miles per hour."), "{lines:?}");
 }
 
 #[test]
@@ -381,19 +428,43 @@ fn test_the_planner_sees_past_the_corner_it_is_already_easing_for() {
     mph(&mut d, 25.0);
     let first_target = d.corner_targets_ahead()[0].1;
     assert!(first_target <= side_speed(&first, 90.0, load));
-    assert_eq!(
-        d.keeper_speed_ahead(&mut app.ctx),
-        Some((first_target, "turn".to_string()))
-    );
+    // The keeper's demand is the approach profile toward that number.
+    let expected = approach_profile(&mut d, first_target, first.at_mi);
+    assert_demand(d.keeper_speed_ahead(&mut app.ctx), expected);
 
     // One block on, with the second corner's own window open, the planner
     // takes the slower number rather than riding the first corner's out.
+    // There was never room to build and shed for it, so it is held flat.
     d.trip.position_mi = second.at_mi - 0.03;
     mph(&mut d, 19.0);
-    assert_eq!(
-        d.keeper_speed_ahead(&mut app.ctx),
-        Some((side_speed(&second, 105.0, load), "turn".to_string()))
+    let second_target = side_speed(&second, 105.0, load);
+    assert_demand(d.keeper_speed_ahead(&mut app.ctx), second_target);
+}
+
+fn assert_demand(demand: Option<(f64, String)>, expected: f64) {
+    let (mph, why) = demand.expect("the keeper is easing for the corner");
+    assert_eq!(why, "turn");
+    assert!((mph - expected).abs() < 1e-6, "{mph} for {expected}");
+}
+
+/// The keeper's approach profile toward a corner at `at_mi` with
+/// `advise` (`DrivingState::keeper_corner_profile_mph`), under the street's
+/// limit.
+fn approach_profile(d: &mut DrivingState, advise: f64, at_mi: f64) -> f64 {
+    use freight_fate::states::driving_speed_control::{
+        KEEPER_EASE_DECEL_MPS2, KEEPER_SETTLE_REAL_S,
+    };
+    let decel = KEEPER_EASE_DECEL_MPS2 - d.trip.truck.surge_decel_penalty_mps2();
+    let position = d.trip.position_mi;
+    let limit = d.trip.speed_limit_at(position).0;
+    let profile = ff_core::sim::limit_ease::corner_profile_mph(
+        advise,
+        at_mi - position,
+        d.keeper_turn_ease_scale(),
+        decel,
+        KEEPER_SETTLE_REAL_S,
     );
+    profile.min(limit)
 }
 
 fn turn_chimes(audio: &freight_fate::app::testing::AudioLog) -> Vec<(String, f64)> {
@@ -1709,6 +1780,7 @@ fn a_village(name: &str, at_mi: f64, off_mi: f64) -> Landmark {
         spoken: format!("Passing {name}"),
         off_mi,
         directions: vec!["both".to_string()],
+        ..Landmark::default()
     }
 }
 

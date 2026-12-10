@@ -3,9 +3,12 @@
 //! A port of the speed-limit half of the deleted `bake_curve_geometry.py`
 //! (the sweep that wrote today's `corridor.speed_limits`), reading ways from
 //! a local extract instead of Overpass and the road from the geometry
-//! archive instead of a router. Every quarter mile along the archived line
-//! it takes the limit of the nearest posted way within 90 m, preferring one
-//! that carries the leg's own route number. A run longer than four miles
+//! archive instead of a router. It reads the archived line about every
+//! quarter mile, straight road included ([`sample_points`]): a stored point
+//! takes the limit of the nearest posted way within 90 m, preferring one
+//! that carries the leg's own route number, and a reading between two far
+//! stored points takes only a way on the road its segment is on, or holds
+//! the last limit when there is none ([`bake_leg`]). A run longer than four miles
 //! with no posted way becomes an explicit gap (`mph: null`), so the game
 //! falls back to its highway heuristic there instead of holding the last
 //! posting for miles. Then the old anchor repair runs, so the result is
@@ -15,7 +18,7 @@ use ff_core::pyfmt::round_py_n;
 use regex::Regex;
 use std::sync::LazyLock;
 
-use super::geo::{LegLine, WayIndex, M_PER_MI};
+use super::geo::{LegLine, OsmWay, WayIndex, M_PER_MI};
 use super::region::LegRegions;
 use crate::pyjson::{Object, Value};
 
@@ -164,10 +167,97 @@ pub struct Sample {
 /// longer stretch with nothing read is coverage missing, not the border.
 const BORDER_SNAP_MI: f64 = 1.0;
 
+/// One place the limit is read: metres run, `(lat, lon)`, and for a sample
+/// between two stored points, the index of the point that ends its segment.
+pub type SamplePoint = (f64, (f64, f64), Option<usize>);
+
+/// Where along `line` to read the limit.
+///
+/// The stored line follows OpenStreetMap's nodes, so its points crowd
+/// together in bends and lie miles apart on straight road. A point is read
+/// when it is [`SAMPLE_M`] or more past the last reading, and the last
+/// point always. Inside a segment longer than [`SAMPLE_M`] a reading is
+/// also taken every [`SAMPLE_M`] from the last one, and the segment's end
+/// point is read too, so a change of limit between two far points lands
+/// where the way changes, not at the next point.
+pub fn sample_points(line: &LegLine) -> Vec<SamplePoint> {
+    let n = line.points.len();
+    let mut out: Vec<SamplePoint> = Vec::new();
+    let mut last_m = -1e9;
+    for i in 0..n {
+        let at = line.cum_m[i];
+        let long = i > 0 && at - line.cum_m[i - 1] > SAMPLE_M;
+        if long {
+            // The last reading is no further back than the segment's start
+            // less SAMPLE_M, so the first step lands inside this segment.
+            let mut m = last_m + SAMPLE_M;
+            while m < at - 1.0 {
+                out.push((m, line.point_on_segment(i, m), Some(i)));
+                last_m = m;
+                m += SAMPLE_M;
+            }
+        }
+        if long || at - last_m >= SAMPLE_M || i == n - 1 {
+            out.push((at, line.points[i], None));
+            last_m = at;
+        }
+    }
+    out
+}
+
+/// An OSM `ref`'s route numbers, one per road, spelled one way
+/// ("US-60;SR 77" -> ["US 60", "SR 77"]).
+fn ref_routes(route_ref: &str) -> impl Iterator<Item = String> + '_ {
+    route_ref
+        .split(';')
+        .map(|r| {
+            r.replace('-', " ")
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_uppercase()
+        })
+        .filter(|r| !r.is_empty())
+}
+
+/// Whether two ways are the same road: the same way, a route number in
+/// common, or the same name.
+fn same_road(a: &OsmWay, b: &OsmWay) -> bool {
+    a.id == b.id
+        || ref_routes(&a.route_ref).any(|r| ref_routes(&b.route_ref).any(|s| s == r))
+        || (!a.name.is_empty() && a.name == b.name)
+}
+
+/// The best way a reading has found so far: mph, from the truck tag, on the
+/// leg's route number, distance in metres, the sign's km/h, the way.
+type Candidate<'a> = (f64, bool, bool, f64, Option<i64>, &'a OsmWay);
+
+/// What one reading found: mph, from the truck tag, the source of an
+/// assumed default, the km/h on the sign, and the way it was read from.
+type Reading<'a> = (
+    i64,
+    bool,
+    Option<&'static str>,
+    Option<i64>,
+    Option<&'a OsmWay>,
+);
+
 /// The coverage-aware step function for one leg, before the anchor repair.
 /// `regions` says which samples are in Canada (bare numbers are km/h),
 /// which are in Alaska (no posted way means the 55 mph default), and where
 /// the country borders are (a posting that changes there starts there).
+///
+/// A stored point is a node of the road and reads the nearest posted way,
+/// preferring the leg's own route. A sample between two stored points lies
+/// on a straight chord that can cut a corner of the road, so it reads only
+/// the road its segment is on. When the ways read at both ends carry the
+/// leg's route number, that is a way carrying the route number. Otherwise
+/// it is a way that is the same road as the ways read at both ends (a route
+/// number or a name in common), or one carrying the leg's route number; an
+/// unread end takes the other end's road, and with both ends unread only
+/// the route number qualifies. Finding none, it
+/// is skipped, and the last limit holds as it did when nothing was read
+/// there at all (director's ruling, 2026-12-09).
 pub fn bake_leg(
     highway: &str,
     line: &LegLine,
@@ -202,31 +292,28 @@ pub fn bake_leg(
     let coslat = mean_lat.to_radians().cos();
     let total_mi = mile(line.length_m());
 
-    let mut samples: Vec<Sample> = Vec::new();
-    let mut last_m = -1e9;
-    let mut hole_start: Option<f64> = None;
-    let n = line.points.len();
-    for (i, &(lat, lon)) in line.points.iter().enumerate() {
-        let is_last = i == n - 1;
-        if line.cum_m[i] - last_m < SAMPLE_M && !is_last {
-            continue;
-        }
-        last_m = line.cum_m[i];
-        let at_mi = mile(line.cum_m[i]);
-        if regions.near_border(at_mi) {
-            continue;
-        }
+    // The reading at one place, from the ways `allow` lets through. The
+    // unposted default is taken only when `default_ok`.
+    let read_at = |lat: f64,
+                   lon: f64,
+                   at_mi: f64,
+                   allow: &dyn Fn(&OsmWay) -> bool,
+                   default_ok: bool|
+     -> Option<Reading> {
         let canada = regions.in_canada(at_mi);
+        let near = index.near(lat, lon, MATCH_CORRIDOR_M + 1e-9, coslat);
         // The nearest way that carries the leg's route number, else the
         // nearest of any; ways whose tag has no number do not count.
-        // mph, hgv, on_shield, dist, sign km/h
-        let mut best: Option<(f64, bool, bool, f64, Option<i64>)> = None;
+        let mut best: Option<Candidate> = None;
         let mut on_interstate = interstate;
-        for (way, d) in index.near(lat, lon, MATCH_CORRIDOR_M + 1e-9, coslat) {
+        for &(way, d) in &near {
             if !mixed_interstates.is_empty()
                 && ref_carries_interstate(&way.route_ref, &mixed_interstates)
             {
                 on_interstate = true;
+            }
+            if !allow(way) {
+                continue;
             }
             let Some((mph, hgv)) = way.limit(canada) else {
                 continue;
@@ -234,17 +321,16 @@ pub fn bake_leg(
             let on_shield = ref_matches_shield(&way.route_ref, &shield);
             let better = match best {
                 None => true,
-                Some((_, _, b_on, b_d, _)) => {
+                Some((_, _, b_on, b_d, _, _)) => {
                     (on_shield && !b_on) || (on_shield == b_on && d < b_d)
                 }
             };
             if better {
-                best = Some((mph, hgv, on_shield, d, way.sign_kmh(canada)));
+                best = Some((mph, hgv, on_shield, d, way.sign_kmh(canada), way));
             }
         }
         let beside_interstate = !interstate_nums.is_empty()
-            && index
-                .near(lat, lon, MATCH_CORRIDOR_M + 1e-9, coslat)
+            && near
                 .iter()
                 .any(|(way, _)| ref_matches_shield(&way.route_ref, &interstate_nums));
         // Away from the towns at its ends an Interstate leg keeps the floor
@@ -258,13 +344,63 @@ pub fn bake_leg(
         let floored = beside_interstate || mid_leg || (on_interstate && !interstate);
         let read = best
             .filter(|b| !(floored && b.0 < INTERSTATE_MIN_PLAUSIBLE_MPH))
-            .map(|(mph, hgv, _, _, kmh)| (mph as i64, hgv, None, kmh));
+            .map(|(mph, hgv, _, _, kmh, way)| (mph as i64, hgv, None, kmh, Some(way)));
         let unposted = || {
             regions
                 .unposted_default(at_mi)
-                .map(|(mph, source)| (mph, false, Some(source), None))
+                .filter(|_| default_ok)
+                .map(|(mph, source)| (mph, false, Some(source), None, None))
         };
-        let Some((mph, hgv, assumed, kmh)) = read.or_else(unposted) else {
+        read.or_else(unposted)
+    };
+    let any = |_: &OsmWay| true;
+    let point_reading = |i: usize| {
+        let (lat, lon) = line.points[i];
+        read_at(lat, lon, mile(line.cum_m[i]), &any, true)
+    };
+
+    let mut samples: Vec<Sample> = Vec::new();
+    let mut hole_start: Option<f64> = None;
+    // The readings at the two ends of the segment last sampled between.
+    let mut ends: Option<(usize, [Option<Reading>; 2])> = None;
+    for (at_m, (lat, lon), between) in sample_points(line) {
+        let at_mi = mile(at_m);
+        if regions.near_border(at_mi) {
+            continue;
+        }
+        let reading = match between {
+            None => read_at(lat, lon, at_mi, &any, true),
+            Some(i) => {
+                if ends.as_ref().is_none_or(|(j, _)| *j != i) {
+                    ends = Some((i, [point_reading(i - 1), point_reading(i)]));
+                }
+                let Some((_, end_reads)) = &ends else {
+                    continue;
+                };
+                let end_ways: Vec<&OsmWay> =
+                    end_reads.iter().flatten().filter_map(|r| r.4).collect();
+                let default_ok = end_reads.iter().flatten().any(|r| r.2.is_some());
+                // An unread end takes the other end's road. Both ends on the
+                // leg's route: only the route. Otherwise a road both ends
+                // are on, or the route.
+                let on_route = !end_ways.is_empty()
+                    && end_ways
+                        .iter()
+                        .all(|e| ref_matches_shield(&e.route_ref, &shield));
+                let allow = |way: &OsmWay| {
+                    ref_matches_shield(&way.route_ref, &shield)
+                        || (!on_route
+                            && !end_ways.is_empty()
+                            && end_ways.iter().all(|e| same_road(way, e)))
+                };
+                // Unread between two points: the last limit holds.
+                let Some(read) = read_at(lat, lon, at_mi, &allow, default_ok) else {
+                    continue;
+                };
+                Some(read)
+            }
+        };
+        let Some((mph, hgv, assumed, kmh, _)) = reading else {
             hole_start.get_or_insert(at_mi);
             continue;
         };
@@ -385,342 +521,5 @@ pub fn world_rows(samples: &[Sample], source: &str) -> Vec<Value> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::super::geo::{corridor_cells, OsmWay};
-    use super::*;
-
-    fn parse_maxspeed(raw: &str) -> Option<f64> {
-        parse_maxspeed_in(raw, false)
-    }
-
-    fn way_limit(maxspeed: Option<&str>, hgv: Option<&str>) -> Option<(f64, bool)> {
-        way_limit_in(maxspeed, hgv, false)
-    }
-
-    #[test]
-    fn maxspeed_values_read_as_python_read_them() {
-        assert_eq!(parse_maxspeed("55 mph"), Some(55.0));
-        assert_eq!(parse_maxspeed("55"), Some(55.0));
-        assert_eq!(parse_maxspeed("100 km/h"), Some(60.0));
-        assert_eq!(parse_maxspeed("signals"), None);
-        assert_eq!(parse_maxspeed("none; 45 mph"), Some(45.0));
-        // 52.5 rounds half to even: 50, as Python's round() does.
-        assert_eq!(parse_maxspeed("52.5 mph"), Some(50.0));
-        assert_eq!(parse_maxspeed("57.5 mph"), Some(60.0));
-        assert_eq!(parse_maxspeed("90 mph"), Some(85.0));
-        assert_eq!(parse_maxspeed_in("90", true), Some(55.0));
-        assert_eq!(parse_maxspeed_in("50 mph", true), Some(50.0));
-        assert_eq!(
-            way_limit(Some("70 mph"), Some("65 mph")),
-            Some((65.0, true))
-        );
-        assert_eq!(
-            way_limit(Some("70 mph"), Some("signals")),
-            Some((70.0, false))
-        );
-    }
-
-    fn way(id: i64, route_ref: &str, mph: f64, lat: f64, lon0: f64, lon1: f64) -> OsmWay {
-        OsmWay {
-            id,
-            route_ref: route_ref.to_string(),
-            mph: Some(mph),
-            hgv: false,
-            ca_mph: Some(mph),
-            ca_hgv: false,
-            ca_kmh: None,
-            coords: vec![(lat, lon0), (lat, lon1)],
-        }
-    }
-
-    /// A 20-mile east-west leg along latitude 40.
-    fn leg_line() -> LegLine {
-        let points = (0..=200)
-            .map(|i| (40.0, -100.0 + f64::from(i) * 0.0019))
-            .collect();
-        LegLine::new(points)
-    }
-
-    fn bake(ways: Vec<OsmWay>, highway: &str) -> Vec<Sample> {
-        bake_in(ways, highway, "")
-    }
-
-    /// Bake the test leg with these `state_crossings` (JSON array body).
-    fn bake_in(ways: Vec<OsmWay>, highway: &str, crossings: &str) -> Vec<Sample> {
-        let line = leg_line();
-        let index = WayIndex::build(ways, &corridor_cells(std::iter::once(&line)));
-        let miles = line.length_m() / M_PER_MI;
-        let leg = crate::pyjson::loads(&format!(
-            r#"{{"miles": {miles}, "corridor": {{"state_crossings": [{crossings}]}}}}"#
-        ))
-        .unwrap();
-        let canadian = ["Yukon".to_string(), "British Columbia".to_string()]
-            .into_iter()
-            .collect();
-        let regions = LegRegions::of(&leg, &line, &canadian);
-        bake_leg(highway, &line, miles, &index, &regions)
-    }
-
-    /// A way whose bare "90" reads 85 mph in the US and 55 in Canada.
-    fn bare_ninety(id: i64, lon0: f64, lon1: f64) -> OsmWay {
-        OsmWay {
-            ca_mph: Some(55.0),
-            ca_kmh: Some(90),
-            ..way(id, "1", 85.0, 40.0, lon0, lon1)
-        }
-    }
-
-    #[test]
-    fn a_bare_number_is_kmh_in_canada() {
-        let yukon = r#"{"at_mi": 0.0, "from_state": "Yukon", "state": "Yukon"}"#;
-        let samples = bake_in(vec![bare_ninety(1, -100.1, -99.5)], "AK-2", yukon);
-        assert_eq!(samples.len(), 1, "{samples:?}");
-        assert_eq!(samples[0].mph, Some(55));
-        // The sign's own number is kept beside its rounded conversion.
-        assert_eq!(samples[0].kmh, Some(90));
-        assert!(samples[0].assumed.is_none());
-    }
-
-    #[test]
-    fn a_kmh_reading_keeps_the_number_on_the_sign() {
-        assert_eq!(read_maxspeed("100", true), Some((60.0, Some(100))));
-        assert_eq!(read_maxspeed("70 km/h", false), Some((45.0, Some(70))));
-        assert_eq!(read_maxspeed("55 mph", true), Some((55.0, None)));
-        assert_eq!(read_maxspeed("55", false), Some((55.0, None)));
-        assert_eq!(
-            way_reading_in(Some("100"), Some("90"), true),
-            Some((55.0, true, Some(90)))
-        );
-    }
-
-    #[test]
-    fn alaska_with_no_posted_way_takes_the_55_default() {
-        let alaska = r#"{"at_mi": 0.0, "from_state": "Alaska", "state": "Alaska"}"#;
-        let samples = bake_in(Vec::new(), "AK-2", alaska);
-        assert_eq!(samples.len(), 1, "{samples:?}");
-        assert_eq!((samples[0].at_mi, samples[0].mph), (0.0, Some(55)));
-        assert!(samples[0].assumed.is_some());
-    }
-
-    #[test]
-    fn british_columbia_with_no_posted_way_stays_a_gap() {
-        // An untagged Hart Highway is a posted road OpenStreetMap is silent
-        // on, not an unposted one: no statutory default is filled in.
-        let bc = r#"{"at_mi": 0.0, "from_state": "British Columbia", "state": "British Columbia"}"#;
-        assert!(bake_in(Vec::new(), "Alaska Highway", bc).is_empty());
-    }
-
-    #[test]
-    fn yukon_has_no_fixed_default_so_an_unposted_road_stays_a_gap() {
-        let yukon = r#"{"at_mi": 0.0, "from_state": "Yukon", "state": "Yukon"}"#;
-        assert!(bake_in(Vec::new(), "Alaska Highway", yukon).is_empty());
-    }
-
-    #[test]
-    fn a_limit_that_changes_at_the_border_starts_at_the_border() {
-        // Alaska's 65 to mile ~9.7, a bare Yukon "90" from ~10.3; the line
-        // between them at mile 10.
-        let border = r#"{"at_mi": 10.0, "from_state": "Alaska", "state": "Yukon"}"#;
-        let samples = bake_in(
-            vec![
-                way(1, "AK 2", 65.0, 40.0, -100.01, -99.815),
-                bare_ninety(2, -99.805, -99.5),
-            ],
-            "AK-2",
-            border,
-        );
-        let posted: Vec<(f64, Option<i64>)> = samples.iter().map(|s| (s.at_mi, s.mph)).collect();
-        assert_eq!(posted, vec![(0.0, Some(65)), (10.0, Some(55))]);
-    }
-
-    #[test]
-    fn the_legs_own_route_wins_over_a_nearer_road() {
-        // A 35 street hugging the route and the interstate 60 m off it.
-        let samples = bake(
-            vec![
-                way(1, "", 35.0, 40.0001, -100.1, -99.5),
-                way(2, "I 80", 70.0, 40.00055, -100.1, -99.5),
-            ],
-            "I-80",
-        );
-        assert_eq!(samples.len(), 1);
-        assert_eq!(samples[0].mph, Some(70));
-        assert_eq!(samples[0].at_mi, 0.0);
-    }
-
-    #[test]
-    fn a_long_untagged_run_becomes_a_gap_and_a_short_one_does_not() {
-        // Posted from mile 0 to ~5 and again from ~15; nothing between.
-        let samples = bake(
-            vec![
-                way(1, "US 6", 55.0, 40.0, -100.01, -99.906),
-                way(2, "US 6", 55.0, 40.0, -99.72, -99.5),
-            ],
-            "US-6",
-        );
-        assert_eq!(samples.len(), 3, "{samples:?}");
-        assert_eq!(samples[1].mph, None);
-        assert!(samples[1].at_mi > 4.0 && samples[1].at_mi < 6.0);
-        assert_eq!(samples[2].mph, Some(55));
-    }
-
-    #[test]
-    fn a_street_beside_the_interstate_is_not_its_limit() {
-        // A 30 frontage road 60 m off a 70 mph I-80 that has no other way.
-        let samples = bake(
-            vec![
-                way(1, "", 30.0, 40.0, -100.1, -99.5),
-                way(2, "I 80", 70.0, 40.00055, -100.1, -99.5),
-            ],
-            "I-80",
-        );
-        assert!(samples.iter().all(|s| s.mph != Some(30)), "{samples:?}");
-    }
-
-    #[test]
-    fn an_unposted_interstate_still_marks_the_frontage_road() {
-        let mut interstate = way(2, "I 80", 70.0, 40.00055, -100.1, -99.5);
-        interstate.mph = None;
-        let samples = bake(
-            vec![way(1, "", 30.0, 40.0, -100.1, -99.5), interstate],
-            "I-80",
-        );
-        assert!(samples.iter().all(|s| s.mph != Some(30)), "{samples:?}");
-    }
-
-    #[test]
-    fn town_streets_on_an_interstate_leg_keep_their_postings() {
-        // The leg starts on a 30 town street with no Interstate in reach.
-        let samples = bake(vec![way(1, "", 30.0, 40.0, -100.1, -99.5)], "I-80");
-        assert_eq!(samples.first().and_then(|s| s.mph), Some(30), "{samples:?}");
-        let combined = bake(vec![way(1, "", 30.0, 40.0, -100.1, -99.5)], "MS-7 / I-55");
-        assert_eq!(combined.first().and_then(|s| s.mph), Some(30));
-    }
-
-    #[test]
-    fn interstate_numbers_come_from_every_part_of_the_label() {
-        assert_eq!(interstate_numbers("I-55 / MS-7"), vec!["55"]);
-        assert_eq!(interstate_numbers("US-61 / I-55"), vec!["55"]);
-        assert_eq!(interstate_numbers("I-80"), vec!["80"]);
-        assert!(interstate_numbers("US-60").is_empty());
-    }
-
-    #[test]
-    fn a_combined_label_keeps_town_limits_off_its_interstate() {
-        // The first half is I-55 at 70; the second half is a town street at
-        // 30 with no interstate in the corridor.
-        let ways = vec![
-            way(1, "I 55", 70.0, 40.0, -100.1, -99.81),
-            way(2, "", 30.0, 40.0, -99.81, -99.5),
-        ];
-        let samples = bake(ways.clone(), "I-55 / MS-7");
-        let mph: Vec<_> = samples.iter().map(|s| s.mph).collect();
-        assert_eq!(mph, [Some(70), Some(30)], "{samples:?}");
-        // A whole-interstate label still refuses the street mid-leg, and
-        // keeps it only in the town reach at the leg's end (dev PR 811).
-        let samples = bake(ways, "I-55");
-        let mph: Vec<_> = samples.iter().map(|s| s.mph).collect();
-        assert_eq!(mph, [Some(70), Some(30)], "{samples:?}");
-        let total = leg_line().length_m() / M_PER_MI;
-        assert!(
-            samples[1].at_mi >= total - TOWN_REACH_MI - 0.5,
-            "{samples:?}"
-        );
-    }
-
-    #[test]
-    fn a_combined_label_keeps_the_floor_beside_its_interstate() {
-        // A 30 mph frontage road nearer the line than I-89, which posts no
-        // limit: on the interstate stretch the street reading is refused.
-        let frontage = way(1, "", 30.0, 40.0, -100.1, -99.5);
-        let mut interstate = way(2, "I 89", 65.0, 40.0005, -100.1, -99.5);
-        interstate.mph = None;
-        interstate.ca_mph = None;
-        let samples = bake(vec![frontage, interstate], "US-4 / I-89");
-        assert!(samples.is_empty(), "{samples:?}");
-    }
-
-    #[test]
-    fn interstate_means_every_road_in_the_label() {
-        assert!(is_interstate("I-80"));
-        assert!(is_interstate("I-95 / I-295"));
-        assert!(!is_interstate("I-55 / MS-7"));
-        assert!(!is_interstate("RI-138 / I-95"));
-        assert!(!is_interstate("US-60"));
-        assert_eq!(interstate_numbers("RI-138 / I-95"), ["95"]);
-        assert!(ref_carries_interstate("US 51;I 55", &["55"]));
-        assert!(!ref_carries_interstate("MS 55", &["55"]));
-    }
-
-    #[test]
-    fn repair_drops_a_town_anchor_the_road_contradicts() {
-        let s = |at_mi, mph| Sample {
-            at_mi,
-            mph: Some(mph),
-            hgv: false,
-            assumed: None,
-            kmh: None,
-        };
-        let mut samples = vec![s(0.0, 25), s(22.0, 65)];
-        assert_eq!(repair("US-60", 40.0, &mut samples), 1);
-        assert_eq!(samples, vec![s(22.0, 65)]);
-        let mut town = vec![s(0.0, 25), s(2.0, 65)];
-        assert_eq!(repair("US-60", 40.0, &mut town), 0);
-        // The floor ran in bake_leg; what it kept on an Interstate leg stays.
-        let mut interstate = vec![s(0.0, 30), s(3.0, 70)];
-        assert_eq!(repair("I-55", 40.0, &mut interstate), 0);
-        // A combined label is not an interstate leg: its town limits stay.
-        let mut mixed = vec![s(0.0, 70), s(50.0, 55), s(58.7, 30)];
-        assert_eq!(repair("I-55 / MS-7", 59.0, &mut mixed), 0);
-    }
-
-    #[test]
-    fn world_rows_keep_the_existing_key_order() {
-        let rows = world_rows(
-            &[
-                Sample {
-                    at_mi: 0.0,
-                    mph: Some(65),
-                    hgv: true,
-                    assumed: None,
-                    kmh: None,
-                },
-                Sample {
-                    at_mi: 3.0,
-                    mph: Some(60),
-                    hgv: false,
-                    assumed: None,
-                    kmh: Some(100),
-                },
-                Sample {
-                    at_mi: 6.5,
-                    mph: None,
-                    hgv: false,
-                    assumed: None,
-                    kmh: None,
-                },
-                Sample {
-                    at_mi: 9.0,
-                    mph: Some(55),
-                    hgv: false,
-                    assumed: Some("assumed"),
-                    kmh: None,
-                },
-            ],
-            "src",
-        );
-        let text: Vec<String> = rows
-            .iter()
-            .map(|r| crate::pyjson::dumps(r, &crate::pyjson::Options::compact()))
-            .collect();
-        assert_eq!(
-            text,
-            vec![
-                r#"{"at_mi": 0.0, "mph": 65, "source": "src", "hgv": true}"#,
-                r#"{"at_mi": 3.0, "mph": 60, "kmh": 100, "source": "src", "hgv": false}"#,
-                r#"{"at_mi": 6.5, "mph": null}"#,
-                r#"{"at_mi": 9.0, "mph": 55, "source": "assumed", "hgv": false}"#,
-            ]
-        );
-    }
-}
+#[path = "bake_tests.rs"]
+mod tests;
