@@ -5008,7 +5008,10 @@ in the sections below stay open and do not block 2.0.
       driver who arrives on Vancouver Island can find no load out. The
       island's mills ship lumber and paper, and a receiver for those loads
       is seldom drawn. A dispatch fix is owed; until then dispatch's
-      reposition by ferry is the way off for a company driver.
+      reposition by ferry is the way off for a company driver. A British
+      Columbia carrier's truck on Vancouver Island counts as at home, so
+      dispatch does not steer it off the island; the ferry reposition is
+      the way off.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
