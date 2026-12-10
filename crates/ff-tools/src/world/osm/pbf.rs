@@ -26,6 +26,7 @@ struct RawWay {
     id: i64,
     refs: Vec<i64>,
     route_ref: String,
+    name: String,
     mph: Option<f64>,
     hgv: bool,
     ca_mph: Option<f64>,
@@ -78,6 +79,7 @@ fn ways_of(block: &PrimitiveBlock) -> Vec<RawWay> {
             let mut maxspeed = None;
             let mut maxspeed_hgv = None;
             let mut route_ref = String::new();
+            let mut name = String::new();
             let mut maxspeed_type = "";
             for (k, v) in way.tags() {
                 match k {
@@ -85,6 +87,7 @@ fn ways_of(block: &PrimitiveBlock) -> Vec<RawWay> {
                     "maxspeed" => maxspeed = Some(v),
                     "maxspeed:hgv" => maxspeed_hgv = Some(v),
                     "ref" => route_ref = v.to_string(),
+                    "name" => name = v.trim().to_string(),
                     "maxspeed:type" => maxspeed_type = v,
                     "source:maxspeed" if maxspeed_type.is_empty() => maxspeed_type = v,
                     _ => {}
@@ -116,6 +119,7 @@ fn ways_of(block: &PrimitiveBlock) -> Vec<RawWay> {
                 id: way.id(),
                 refs: way.refs().collect(),
                 route_ref: route_ref.trim().to_string(),
+                name,
                 mph,
                 hgv,
                 ca_mph,
@@ -230,6 +234,7 @@ pub fn read_ways(paths: &[impl AsRef<Path>]) -> Result<Vec<OsmWay>> {
             out.push(OsmWay {
                 id,
                 route_ref: way.route_ref,
+                name: way.name,
                 mph: way.mph,
                 hgv: way.hgv,
                 ca_mph: way.ca_mph,

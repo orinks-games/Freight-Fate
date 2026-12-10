@@ -20,7 +20,6 @@ use ff_core::speech_pacing::SpeechCategory;
 use crate::app::{GameContext, Say, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_turns::TURN_COMMIT_TAIL_MI;
 
 pub use crate::states::driving_events::pending::{
     KEEPER_EASE_UNDERSHOOT_MPH, KEEPER_OVERRUN_MPH, KEEPER_OVERRUN_S, KEEPER_SNUB_DECEL_MPS2,
@@ -64,6 +63,9 @@ pub const KEEPER_EASE_MAX_MI: f64 = 0.75;
 // Scan step for the posted-limit look ahead. A city block is shorter than the
 // tenth of a mile adaptive cruise steps by on the corridor.
 pub const KEEPER_LIMIT_PROBE_MI: f64 = 0.05;
+/// Just short of a corner's milepost, to read the limit in force on the
+/// approach to it rather than on the street it turns onto.
+const CORNER_LIMIT_EPS_MI: f64 = 1e-4;
 
 impl DrivingState {
     /// `_clear_cruise(*, preserve_exit_cap=False)`.
@@ -798,6 +800,8 @@ impl DrivingState {
             .corner_targets_ahead()
             .into_iter()
             .find(|(cue, _)| cue.at_mi - position > 0.0);
+        // The corner ahead and its number, kept for the limit probe below.
+        let corner_ahead = next.as_ref().map(|(cue, advise)| (cue.at_mi, *advise));
         if let Some((cue, advise)) = next {
             let ahead = cue.at_mi - position;
             // A corner too close to build back up to the street's number and
@@ -818,7 +822,15 @@ impl DrivingState {
             // Held through each corner itself, not up to it: releasing on the
             // milepost puts the throttle back on mid-turn, so a run of corners
             // at one number holds to the far side of the last of them.
-            let until = cue.at_mi + TURN_COMMIT_TAIL_MI;
+            //
+            // The far side is where the rear of the combination clears the
+            // corner, not the corner's commit tail. Held for the whole 792 ft
+            // tail, a 73.5 ft truck crawled a tenth of a mile at 8 to 14 mph
+            // on a 35 mph street after every corner, 12 to 21 real seconds
+            // each, and the driveway's 5 was held almost to the gate
+            // (facility streets playtest, 2026-12-09).
+            let clear_mi = self.trip.corner_clear_mi();
+            let until = cue.at_mi + clear_mi;
             // A hold left over from a corner the truck is already past
             // (its tail runs on so the throttle stays off mid-turn) gives way
             // to the next corner's own number, higher or lower: a 792 ft tail
@@ -826,7 +838,7 @@ impl DrivingState {
             // truck to 8.7 for a 13.4 corner.
             let past_held_corner = demand.as_ref().is_some_and(|held| {
                 held.2 == "turn"
-                    && position >= held.0 - TURN_COMMIT_TAIL_MI
+                    && position >= held.0 - clear_mi
                     && cue.at_mi < held.0
                     && held.0 < until
             });
@@ -890,6 +902,21 @@ impl DrivingState {
             let (posted, reason) = self.trip.speed_limit_at(probe);
             let in_window = probe - position <= self.keeper_ease_mi(posted, scale);
             let taper_shed = taper_end.is_some_and(|end| probe <= end + KEEPER_LIMIT_PROBE_MI);
+            // A lower limit that only begins at or past the next corner, when
+            // that corner's own number is at or under it: the corner already
+            // brings the truck down, so easing for the limit ahead of it only
+            // crawls the block. The keeper eased for a yard's 15 from 0.7 mile
+            // out, on a 35 mph street, and the truck was at 5 a quarter mile
+            // short of the driveway turn (Bentonville, 2026-12-09).
+            let past_corner = corner_ahead.is_some_and(|(at_mi, advise)| {
+                at_mi <= probe
+                    && advise <= posted
+                    && self.trip.speed_limit_at(at_mi - CORNER_LIMIT_EPS_MI).0 > posted
+            });
+            if posted < limit && past_corner {
+                probe += KEEPER_LIMIT_PROBE_MI;
+                continue;
+            }
             if posted < limit && (in_window || taper_shed) {
                 let lower = demand.as_ref().is_none_or(|d| posted < d.1);
                 if lower {
@@ -904,7 +931,8 @@ impl DrivingState {
             probe += KEEPER_LIMIT_PROBE_MI;
         }
         self.keeper_ease_target = demand.clone();
-        demand.map(|(_, mph, reason)| (mph, reason))
+        let profiled = self.keeper_corner_profile_mph(demand.as_ref(), corner_ahead, limit);
+        demand.map(|(_, mph, reason)| (profiled.unwrap_or(mph), reason))
     }
 }
 

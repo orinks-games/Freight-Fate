@@ -22,6 +22,7 @@ Two records on one leg may not overlap.
 | `mph` | The limit, in mph. A multiple of 5. |
 | `kmh` | On a span in Canada only: the number on the sign. `mph` is then its reading rounded to 5, as the map carries it (100 km/h is 60, 90 is 55, 80 is 50, 70 is 45). |
 | `hgv` | `true` when the value is a truck limit. |
+| `truck_limit_stands` | Optional, `false` when left out. A car value never overwrites a truck limit, so a car record over a truck posting is refused. Once that collision has been reviewed, `true` lets the record apply its value around the truck postings read inside its span, which stay as read. Changed miles, `confirmed` and `--check` then count the car parts only, and the command prints each truck limit that stands. |
 | `kind` | `"read"` when the agency publishes the value. `"assumed"` when no agency does and the statute default stands in. |
 | `agency` | Who owns the road, for example "Arizona Department of Transportation (ADOT)". |
 | `dataset` | The layer or document the value came from. |

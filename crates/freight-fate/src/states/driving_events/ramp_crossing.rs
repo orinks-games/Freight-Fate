@@ -558,7 +558,7 @@ impl DrivingState {
             if !past_bar {
                 return; // still braking down to the stop bar
             }
-            self.ramp_terminal_done = true;
+            self.crossed_ramp_terminal(ctx);
             self.ramp_waiting_at_light = false;
             // What the run actually meets is the bubble's answer now,
             // not the old certainty: cross traffic flows on the player's
@@ -626,7 +626,7 @@ impl DrivingState {
             self.cite_signal_run(ctx, "the red light", RED_LIGHT_FINE);
             return;
         }
-        self.ramp_terminal_done = true;
+        self.crossed_ramp_terminal(ctx);
         self.ramp_waiting_at_light = false;
         if self.on_street_control() {
             // Through a street's green at the street's own speed: the light
@@ -643,14 +643,26 @@ impl DrivingState {
         if !on_yellow && !(green_heard && speed <= GREEN_ROLL_MPH) {
             ctx.audio.play_with("events/ramp_light_green", 0.7, 0.0);
         }
-        let message = if speed > GREEN_ROLL_MPH {
-            "Through the light, far too fast. Stop at the entrance."
-        } else if on_yellow {
-            "Through on the yellow. Stop at the entrance."
-        } else if green_heard {
-            "Through the intersection. Stop at the entrance."
-        } else {
-            "Green light. Through the intersection. Stop at the entrance."
+        // The entrance is miles of streets away when a chain follows the
+        // ramp: "Stop at the entrance." there was untrue for up to 9 miles
+        // (facility streets playtest, 2026-12-09).
+        let streets_ahead = self.ramp_continues_to_destination_streets(ctx);
+        let message = match (
+            speed > GREEN_ROLL_MPH,
+            on_yellow,
+            green_heard,
+            streets_ahead,
+        ) {
+            (true, _, _, false) => "Through the light, far too fast. Stop at the entrance.",
+            (true, _, _, true) => "Through the light, far too fast.",
+            (false, true, _, false) => "Through on the yellow. Stop at the entrance.",
+            (false, true, _, true) => "Through on the yellow.",
+            (false, false, true, false) => "Through the intersection. Stop at the entrance.",
+            (false, false, true, true) => "Through the intersection.",
+            (false, false, false, false) => {
+                "Green light. Through the intersection. Stop at the entrance."
+            }
+            (false, false, false, true) => "Green light. Through the intersection.",
         };
         self.say_route_confirmation(ctx, message);
     }
@@ -692,7 +704,7 @@ impl DrivingState {
             self.say_route_navigation(ctx, &message);
             return;
         }
-        self.ramp_terminal_done = true;
+        self.crossed_ramp_terminal(ctx);
         // Same honesty as the light: the bubble says what the blown sign
         // actually met. A stop-sign crossroad is often empty -- that is
         // what makes rolling one tempting, and what makes the day a
@@ -867,7 +879,7 @@ impl DrivingState {
         if !at_the_crossroad {
             return; // still rolling down to the crossroad; the gap decides there
         }
-        self.ramp_terminal_done = true;
+        self.crossed_ramp_terminal(ctx);
         let (met, vehicle) = self.yield_meeting(speed);
         let pan = if vehicle
             .as_ref()
@@ -907,11 +919,12 @@ impl DrivingState {
                 ),
             );
         } else if speed > YIELD_ROLL_MPH {
-            let tail = if self.on_street_control() {
-                ""
-            } else {
-                " Stop at the entrance."
-            };
+            let tail =
+                if self.on_street_control() || self.ramp_continues_to_destination_streets(ctx) {
+                    ""
+                } else {
+                    " Stop at the entrance."
+                };
             self.say_route_confirmation(ctx, format!("Through the {noun}, far too fast.{tail}"));
         } else {
             let message =

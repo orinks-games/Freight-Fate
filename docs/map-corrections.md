@@ -61,8 +61,21 @@ The applied posting's source starts "Agency read: " or "Assumed (statute
 default): " and names the agency, the dataset and the day read.
 
 When `osm-speed-limits` re-reads the map, it re-reads a corrected leg like
-any other, then applies the ledger again. It reports, per record, whether
+any other, then applies the ledger again. The reading takes a limit about
+every quarter mile, straight road included, so a posting's ends land within
+a quarter mile of where the way's tag changes. It reports, per record, whether
 OpenStreetMap now agrees with our value. The ledger wins either way.
+
+## A truck limit inside a car record
+
+A car value never overwrites a truck limit. When a span holds a truck
+posting (OpenStreetMap's `maxspeed:hgv`, such as a bridge's truck limit or
+a state's lower freeway limit for trucks), a car record over it is
+refused, by `speed-limit-corrections` and by the re-apply after
+`osm-speed-limits`. Check the truck rule against its source. If it holds,
+add `"truck_limit_stands": true` to the record and say why in its `note`.
+The record's value then applies around the truck postings, which stay as
+read, and the command prints each one that stands.
 
 ## A rejected reading
 
