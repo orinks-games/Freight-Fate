@@ -5581,7 +5581,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       keeps the 25-mile grid, the highest reading within a mile of each
       named pass or summit, and every high or low point more than 200 ft
       (the storage tolerance) off the line between its neighbours; 2,448
-      samples became 4,734.
+      samples became 4,757, and the 32 legs of PRs 994 and 1000 bring the
+      total to 5,100.
 - [x] (Found along the way) The Watson Lake legs in Yukon said two lanes
       each way on a two-lane road. `cargo tools leg-lanes` now derives a
       leg's lanes and divided from its lane record (read miles only) for
@@ -6895,12 +6896,12 @@ a carrier slice (owner, 2026-10-26).
       their HPMS class: 67 percent mean recall (64 on held-out halves),
       against 33 percent for the old grade-derived rule on the same legs.
       Relief reads the same both ways, so Watson Lake to Whitehorse is one
-      class each way. 404 legs (the 400 that start in Canada and four
-      Alaska legs that cross into it): 126 level, 198 rolling, 80
+      class each way. 433 legs (the 429 that start in Canada and four
+      Alaska legs that cross into it): 133 level, 209 rolling, 91
       mountainous; the leg's terrain word follows.
 - [ ] (Found along the way) The curve screen drops a bend tighter than the
       design floor only on legs classed level, one class per leg. With the
-      relief class, 553 bends kept on rolling or mountainous Canadian legs
+      relief class, 557 bends kept on rolling or mountainous Canadian legs
       sit on ground under 40 ft of relief within a mile, the level
       threshold. 66 of them advise below the posted limit (33 by 1 to
       10 mph, 16 by 11 to 20, 17 by more than 20). They cluster where a leg
