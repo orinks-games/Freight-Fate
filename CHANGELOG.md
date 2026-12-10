@@ -209,6 +209,11 @@
 - **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
 - **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
+- **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
+- **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
+- **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
+- **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
+- **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
 - **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
