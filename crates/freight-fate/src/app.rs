@@ -541,15 +541,26 @@ impl PlayerInputFrame<'_> {
                 let fare = fare_for(route, length).unwrap_or(0.0);
                 match sailing {
                     Some(s) => format!(
-                        "{} to {} departs_h {:.2} arrives_h {:.2} fare {fare:.0}",
-                        route.from, route.to, s.departs_h, s.arrives_h
+                        "{} to {} operator {} departs_h {:.2} arrives_h {:.2} fare {fare:.0}",
+                        route.from,
+                        route.to,
+                        data.operator_of(route).operator,
+                        s.departs_h,
+                        s.arrives_h
                     ),
-                    None => format!("{} to {} no sailing", route.from, route.to),
+                    None => format!(
+                        "{} to {} operator {} no sailing",
+                        route.from,
+                        route.to,
+                        data.operator_of(route).operator
+                    ),
                 }
             })
             .collect();
         let road = if data.ferry_only(world, &p.current_city) {
             "no road reaches this town"
+        } else if !world.on_mainland(&p.current_city) {
+            "a road reaches this town; off the mainland"
         } else {
             "a road reaches this town"
         };
@@ -1506,7 +1517,7 @@ impl App {
                 .river
                 .last_named
                 .and_then(|i| drive.trip.rivers.get(i))
-                .map(|r| r.name.clone()),
+                .map(|r| format!("{} ({})", r.name, r.kind)),
             bridge: (
                 drive.trip.bridge,
                 drive

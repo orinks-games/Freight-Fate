@@ -38,8 +38,8 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::{load_world, save_world, source_root};
 
-const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--write] \
-                     | reroute-leg --check";
+const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] \
+                     [--ignore-access] [--write] | reroute-leg --check";
 
 /// A reroute must put at least this share of the leg on its own shield,
 /// unless a curated pin says the route rides a signed connector there.
@@ -192,7 +192,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["leg", "height-m"],
-            flags: &["write", "check", "accept-miles"],
+            flags: &["write", "check", "accept-miles", "ignore-access"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -230,7 +230,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
         ),
         None => None,
     };
-    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), height_m)? else {
+    // `--ignore-access`: OpenStreetMap tags the commercial inspection lanes
+    // at some ports `access=private` (the Cornwall plaza of the Seaway
+    // International Bridge, northbound), which leaves the router no way
+    // across. Pin the leg tightly when using it: the router then ignores
+    // every access tag on the way.
+    let options = valhalla::TruckOptions {
+        height_m,
+        ignore_access: args.flag("ignore-access"),
+    };
+    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), options)? else {
         println!("the router returned no route");
         return Ok(1);
     };

@@ -81,6 +81,35 @@ pub fn bench_road_segments(
     time_scale: f64,
 ) {
     let city = drive.trip.route.cities[0].clone();
+    bench_road_segments_to(drive, limits, grades, time_scale, &city);
+}
+
+/// [`bench_road_segments`] as a highway between two different cities, so
+/// the road is a corridor rather than a facility approach: the posted-limit
+/// pacenote ("drops to") speaks only on a corridor.
+pub fn bench_corridor_segments(
+    drive: &mut DrivingState,
+    limits: &[(f64, f64)],
+    grades: &[(f64, f64, f64)],
+    time_scale: f64,
+) {
+    let origin = drive.trip.route.cities[0].clone();
+    let to = ["Indianapolis", "Nashville"]
+        .into_iter()
+        .find(|city| *city != origin)
+        .expect("two cities to choose from");
+    bench_road_segments_to(drive, limits, grades, time_scale, to);
+}
+
+fn bench_road_segments_to(
+    drive: &mut DrivingState,
+    limits: &[(f64, f64)],
+    grades: &[(f64, f64, f64)],
+    time_scale: f64,
+    to: &str,
+) {
+    let city = drive.trip.route.cities[0].clone();
+    let to = to.to_string();
     let miles = BENCH_MILES;
     let detail = CorridorDetail {
         speed_limits: limits
@@ -100,8 +129,8 @@ pub fn bench_road_segments(
             .collect(),
         ..Default::default()
     };
-    let leg = Leg::new(&city, &city, miles, "I 90", "flat", Vec::new()).with_detail(detail);
-    let route = Route::from_legs(vec![city.clone(), city], vec![leg]);
+    let leg = Leg::new(&city, &to, miles, "I 90", "flat", Vec::new()).with_detail(detail);
+    let route = Route::from_legs(vec![city, to], vec![leg]);
     let truck = drive.trip.truck.clone();
     let mut weather = WeatherSystem::new("heartland", Some(3), None, None, true);
     weather.current = WeatherKind::Clear;

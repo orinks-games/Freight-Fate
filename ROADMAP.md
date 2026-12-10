@@ -82,7 +82,10 @@ bookmarks usable.
   - [x] The game reads short agency zones (2026-12-09). The load-time dwell filter drops a posting that lasts under six real seconds, because an OpenStreetMap posting that short is usually a way boundary. An agency reading is a sign, so three rules were added (`dwell_filter_with_signs`): a posting's run goes on through rows that post the same number; an agency reading is judged against the three-second place bar at any number; and short agency steps on one side of the last kept posting read as one zone at the number held longest, with a source that says it is derived. No constant changed. Without these the game skipped half the ledger and read 75 through Hamilton, Texas. Now it reads 376 of the 547 spans. The 171 it skips, 53 miles, are steps that last under three real seconds; none reads 30 mph or more above the agency. The map holds 21 derived zones among 17,521 kept postings. Four legs with no ledger record changed: on three Alaska legs a 55 starts 0.3 to 1.7 miles earlier, and Minot to Estevan keeps an unposted stretch at mile 94.4. Measure with `ledger_records_the_game_reads` (run by name with `--ignored`).
   - [x] The baseline counts what no agency vouched for (2026-12-09): `sim_limit_baseline` leaves out a mile whose posting is an agency reading or a zone derived from them. Open road under 49 mph that nobody has checked: 2,746 miles on US highways (3,521 before stage 2), 1,236 on state routes (1,502), 808 in Canada (892), 48 on Interstates (71).
   - [x] Bends a raised limit brings the truck to faster (2026-12-09): 16 bends, each driven clean with All assists; the slow test `ledger_bends_are_taken_cleanly_with_all_assists` drives them on every run of the ledger. With Curve assistance off and cruise held at the posted 55, the truck rolls on WV-97 between Beckley and Pikeville at the bends at miles 34.96 and 36.18, where it stayed upright at the old 40. The same road already has a 35 mph bend at mile 31.4 under the map's own 60, and both bends carry an advised 35. West Virginia's 55 is kept.
-  - [ ] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late.
+  - [x] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late. Fixed 2026-12-09: the window is priced in real seconds on the clock the truck slows on (`ff_core::sim::limit_ease`), planned on the brake trim cruise really uses, with a 7 second margin calibrated on a 63-case bench (`cruise_ease_bench`, slow). Measured after: on the number 4.5 to 10 real seconds before the sign at pacing 1, 10 and 20, never more than 0.8 mph over, and the spoken drop warning comes before the ease. Two zones whose eases start within 4 real seconds get one easing line, naming the lower number. "Speed limit raised" was not late: the 3 seconds was the earlier drive script's sampling.
+  - [ ] Work zones and heavy traffic still ease from their spoken warning, 2 miles out: 150 real seconds early at pacing 1, 19 at pacing 10, 15 at pacing 20 (measured 2026-12-09). Pricing the zone from its own start broke five tests that pin the cap from the warning, so it needs its own change.
+  - [ ] After the lane closure near mile 20 on Great Bend to Hays, cruise came back at 55 in a 65 ("Cruise resuming, 55.") and held 55 (agent drives, 2026-12-09). Not yet looked at.
+  - [ ] `cruise_loop.rs` is 1,230 lines after the limit lookahead moved to `cruise_limit_ahead.rs`; split it under the 1,000 line rule.
   - [ ] Left for later passes: Canada's unposted stretches (14 records; Saskatchewan Highway 39, Quebec village zones); confirmed spans for the 24 postings where the agency agreed with the map throughout; truck postings (US-395 Sherwin Grade, where Caltrans posts 45 for southbound trucks and the map has 35; I-5 Grapevine; I-90 in Montana); postings with no agency data (Nevada, Caltrans District 10, British Columbia, Alberta, Manitoba, Yukon); about 17,300 United States miles with no posting where the FHWA layer has one. Seen outside the checked postings: US-82 west of Gordo, Alabama reads 65 where ALDOT has 45, and the leg still follows the old road past the Gordo Bypass opened 2026-07-28; US-17 at Murrells Inlet reads 55 where SCDOT signs 45 from mile 79.6 to 83.8; the Green Bay to Grand Rapids and Hanover to Lancaster leg lines leave their highway for a short loop.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
@@ -183,7 +186,8 @@ bookmarks usable.
 - [x] (Found along the way, 2026-11-29; landed 2026-12-01) The facility endpoint re-sweep is ported: `cargo tools facility-endpoints` re-judges the rows already kept (a passing row stays and its object is reserved, a failing one is replaced or labelled refused, a fallback takes a candidate, an estimated row is never touched), and `--rebuild` assigns afresh. Its first Canadian run kept 434 rows, filled 12, and caught wrong ones: the Ottawa intermodal ramp stood on Belfast Yard, the OC Transpo light-rail shop, and now stands on CN Walkley Yard; the Abbotsford ramp stood on the West Coast Express commuter layover yard, has no freight yard within reach, and is labelled refused, so it keeps the made-up approach.
 - [x] (Found along the way, 2026-12-01, driven by Daniel) A facility no longer stands on another city's site across a provincial or state line. A load for the Gatineau intermodal ramp crossed into Quebec, left the highway in Gatineau, was sent over nine kilometres of downtown Ottawa streets and was told it had arrived in Gatineau, at CN Walkley Yard in Ottawa. The endpoint run now refuses a site that is across the line from its city AND nearer a map city on the far side (both, because the line runs through Lloydminster and Sarnia's plants are nearer Port Huron's centre), and the approach merge drops a chain whose endpoint is refused instead of keeping it. Five Gatineau rows stood on Ottawa sites and one Ottawa row on a Gatineau site: the Gatineau company yard and plant moved to Gatineau sites (Kruger Products, La Soyarie), the Ottawa warehouse to Canada Post's Ottawa centre (its roads do not join the city's streets, so it has no chain and its old chain over Gatineau streets is dropped), and the Gatineau ramp, cross-dock and steel works are refused and keep the made-up approach. Measured over the US rows with the nearer-city half alone, three would be candidates (two piers at Sault Ste. Marie, Michigan, and Wilmington's Amazon PHL1 in New Jersey); the rule applies to them when the US endpoint run is ported.
 - [ ] (Found along the way, 2026-12-01) The site matcher is no longer what keeps the other 791 Canadian facilities off a real site: of the warehouse-named objects still unmatched in a city with a warehouse fallback, about 25 fail on their map tags (`building=commercial`, `office=company`, `building=yes`), and the rest of the cities have no named freight site of the right type within 6.4 miles. Closing that gap means the hand-placed sites (the bullet above) or mapping, not more words.
-- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Owner, 2026-12-09: "Route 138" in Quebec, "Highway 138" elsewhere.
+- [x] (Found along the way, 2026-11-29; landed 2026-12-09) A Canadian street says its route number the way the province signs it, by the exit lines' table: "Boulevard Pierre-Ouellet (Route 138)" in Quebec, "1st Avenue Southeast (Highway 2)" in Saskatchewan, and Route in Newfoundland and Labrador. A number the table cannot name is dropped from a named street ("Stevenson Road South"), since most are county and regional roads; a number the street's name already says is said once ("Highway 2"). The labels are named at load and the stored data stays as read. Of 1,028 bare numbers, 12 Ontario labels that are only a number (37, 2, 58, 101) stay as read.
+- [ ] (Found along the way, 2026-12-09) Canadian street labels with the province's letters on the number, such as "Roy Avenue (NB 144)", "Southampton Road (NS 6)", "Klondike Highway (YK 2)" and "Trans-Canada Highway (TCH 1)", are left as read, so a screen reader spells the letters. Several hundred labels; the exit lines already name "NS 102" as "Highway 102". Halifax refs such as "Bell Road (102 IN)" are left too.
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, and villages by about 160 places. Decide whether to apply those. Low clearances and weight limits were written on 2026-12-09 from the planet of 2026-11-30, after a check of each reading against the National Bridge Inventory and the National Tunnel Inventory: 1,022 confirmed, 318 rejected and pinned in `data/world_source/corrections/restrictions.jsonl`, and 350 kept as unconfirmed readings (210 railroad bridges, 30 road weight classes, 110 in Canada). Still open: no clearance list was read for Canada (Alberta, Saskatchewan and Manitoba publish one; Quebec's structure data may hold one), nor any state's railroad underpass or road weight class list. The game does not speak these records.
 - [ ] (Found along the way, 2026-12-09) Routes that pass under a bridge lower than a truck: 23 legs still drive under a structure lower than 13 ft 6 in, most of them a railroad underpass on a city street in the first or last mile. Re-route them; `data_low_clearance_reroutes.txt` lists them and the whole-map test keeps the list from growing.
@@ -3406,11 +3410,17 @@ mainline behaviour.
       at `EXIT_BLINKER_MI` (0.5 mi, the last advance guide sign). Armed
       farther out the line says "Signal set for ...", "Signal on for ..."
       once it clicks; a new ontology row names the pair.
-- (Found along the way) **Sideswipe window.** `finish_lane_change` calls any
+- [x] (Found along the way) **Sideswipe window.** `finish_lane_change` called any
       vehicle in the new lane from 0.15 mi behind to 0.35 mi ahead a
       sideswipe, the same clearance the lane-open cue uses. A truck landing
-      a few hundred feet behind a car hears it hit. Owner's call whether
-      contact should need overlap.
+      a few hundred feet behind a car heard it hit. Fixed 2026-12-09 (owner:
+      contact needs a vehicle alongside): `TrafficManager::vehicle_alongside`
+      calls it contact only when a vehicle's body overlaps the truck's own
+      length, with 19 feet at each end. The truck's length comes from the
+      hitched trailer program, or the tractor alone running bobtail; each
+      traffic class has a body length from its AASHTO design vehicle
+      (`body_length_ft`). The lane-open cue, the L key, the hazard call's
+      open side, the platoon and the work-zone merge keep the clearance.
 - (Found along the way) **Per-exit ramp grade.** The ramp past the deceleration lane is
       assumed level because nothing records its climb or drop. Needs an
       elevation bake (USGS 3DEP) of each exit's gore and terminal nodes.
@@ -5015,13 +5025,14 @@ Each release after 2.0 carries one feature.
   dangerous goods, port and police terms (money stays in US dollars)
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
-  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
+  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
+  they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
-  not pull ([Canada](#canada-all-routes-in-and-baked)); cattle loads stay
+  not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
   short enough that the 28-hour limit cannot be reached
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
-  a lane change is a sideswipe only when a vehicle is alongside
-  ([moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
+  a lane change is a sideswipe only when a vehicle is alongside (done
+  2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
 
 **After 2.0** (owner, 2026-12-09)
 
@@ -5098,6 +5109,33 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
   billboards (Brock's Monument and the West sheet lines).
 
 - [x] Driving assistance improvements (`ff_core::sim::predictive_cruise`, `lane_change_assist`, `lane_keep_status`, `keeper_follow`, `settings::assists`, `driving_core::assist_cues`): explicit `PredictiveCruiseState` with jake-first crest/downgrade anticipation for cruise and speed keeper plus smooth resume out of work zones and green lights; explicit `AssistedLaneChange` with directional blind-spot chirps on Balanced/All and signal-wait-glide lane changes on All wired to PR #789 courtesy yielding; independent Steering assist and Speed assist settings rows with preset sync and clean save migration; and non-verbal assist handoff earcons for keeper lock-on and curve servo engagement, all exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`. Lane keeping, full or partial, keeps steering in snow and freezing rain (2.0 alpha report and Orinks's ruling, 2026-11-27): the snow/ice dropout handed the wheel back with only a tone, and under All assists (drift cues off) the truck left the road within seconds. Nothing raises `LaneKeepAvailability::DroppedOut` in play today; the machine, its `dropped_out_snow` scenario tag and status key, and the `assist/lane_keep_dropout` tone stay, and a staged dropout still runs as lane keeping off. Fixed pedals an assist writes (cruise's snub and closing trim, the speed keeper's snub ceiling, curve assistance, descent control, the exit gore brake) are carried to the road's grip by `TruckState::assist_brake_pedal` (capped at 0.90, under the ABS threshold), and cruise and the keeper cap their throttle under the drive-wheel traction limit (`assist_throttle_cap`).
+- [ ] (Found along the way) Every highway traffic vehicle is a quarter mile
+      long (`TrafficVehicle::length_mi` defaults to 0.25, carried over from
+      the Python game, and nothing sets a real length). The lead-vehicle
+      gap, the platoon's spacing and passing, the mirror check and the
+      work-zone merge all read it, so a car is still the lead vehicle until
+      its rear is a quarter mile behind the truck's front. Left as it is
+      for 2.0 (2026-12-09): a real length moves following gaps and passing
+      everywhere and needs its own tuning and drives. The sideswipe test
+      alone reads a body length per class (`body_length_ft`), and so does
+      the lead-vehicle rule since the same day: a car landing behind the
+      truck was its lead, and cruise slowed for a car it was pulling away
+      from. On a one-lane bench a faster car coming up behind is snapped
+      back to about 1,400 feet, the quarter mile plus its following gap.
+- [ ] (Found along the way) The speed keeper sheds about 2 mph a second
+      for a stopped vehicle in its lane, so from 45 it needs a fifth of a
+      mile. One staged a hundred feet ahead is run through at about 26 mph
+      (harness bench, 2026-12-09); the queue rule's test had passed only
+      because a quarter-mile vehicle still counted as ahead of a truck
+      already past it.
+- [x] (Found along the way) The mirror glance says "Suv ahead left": its
+      capitalize lowers every letter after the first, so a screen reader
+      reads the class as a word (agent drive, 2026-12-09). Fixed 2026-12-09:
+      the helper keeps the letters after the first as written.
+- [ ] (Found along the way) After a held-wheel lane change that lands 100
+      feet behind a 50 mph car, cruise slowing for it says "Engine at
+      redline." six times in 30 seconds; the same car met without a lane
+      change says none (harness bench, 2026-12-09). Not looked into.
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
 - [x] Chill driving physics default (`ff_core::settings::DrivingPhysicsMode`, `ff_core::sim::vehicle::physics_tuning`, `sim::livestock`, `driving_updates::fatigue`, `lanes`): added a `Driving physics` setting (`Chill` default, `Realistic` optional) under Settings, Gameplay, Difficulty and hours of service, backed by `PhysicsTuning` (`CHILL_TUNING` vs `REALISTIC_TUNING`). `Chill` raises hard-braking and cornering cargo-shift margins, caps fragility multipliers, raises static rollover thresholds, softens tanker surge shove and lateral wave penalty, eases doubles wind/whip and single-trailer sway thresholds, reduces snow/ice wheelspin and ABS intrusion, cuts brake fade heating and abuse wear, replaces severe-fatigue microsleep forced stops with drowsy warnings, raises cattle footing/scramble thresholds while keeping the 28-hour law, and tightens reactive `curve_speed_assist` onto `curve_hold_mph` so assisted bends do not shift freight. Exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`.
@@ -5118,6 +5156,9 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
 - [ ] (Found along the way) The company ladder from 31 to 40 has titles, the larger board and experience pay only.
 - [x] (Found along the way) The level 20 line said LCV training opens, but a Canadian-based driver can take neither doubles nor LCV. A Canadian career now hears the level and title only (`career_ladder::drop_unoffered_unlocks`), and the level 18 career plan leaves LCV out. Fixed 2026-12-07.
 - [x] (Found along the way) River water with no river name (owner report, 2026-11-27, Springfield MA to Fort Frances ON: 11 of 18 crossings he drove played the water silently). The name was thinned like scenery, by the 90-second chatter budget and the 2-mile town spacing. One water sound, one name: the name now comes from the water's own onset (`ff_core::sim::river_crossing::RiverCrossing`), never waits on the budget and still spends it; a named bridge's line covers its crossing, and two rivers whose water runs together get the first name. A withheld name is logged with the reason; the agent server's `status` reports the water and the last river named. Regression: `sim_river_crossings`. Fixed 2026-11-27.
+- [x] (Found along the way) Water named by its kind (owner, 2026-12-09: "Is every body of water named a river? ... It should say lake/bay/etc"). Only rivers were landmarks, and only names ending in "River", so a lake or bay crossing was silent or took the name of the river line under it. `cargo tools osm-water` now places every crossing of a river, lake, reservoir, bay, sound, strait, harbour or inlet from OpenStreetMap water areas and lines: a run over an area counts when the way round the shore is at least twice the road's length over it, or when water lies 60 m to both sides for half a run of 0.05 mile or more; a river line inside a named lake gives way to the lake; creeks, canals, bayous and unnamed water count at 0.10 mile wide or more. A long crossing is a span (`to_mi`): the water plays its whole length and the name is said once at the near shore, "Crossing" plus the name, with "the" where a kind word anywhere in the name takes it, else by the map's kind ("Crossing the Rivière Blanche", "Crossing Kenduskeag Stream", "Crossing the Clark Fork"). A name not in English says its English name where the map has one. A second crossing of water already named on the leg, and unnamed water (a numbered or misspelt map label counts as unnamed), play the water and stay unspoken (`Landmark::silent`). Water named for works (a culvert, conduit, basin) is no crossing, and a landform's name (a canyon, hollow or gulch) is one only where water is mapped under the road. Misspelt names are corrected through `data/world_source/corrections/landmark_names.jsonl`. Regression: `data_water_crossings` (slow) and `sim_river_crossings`.
+- [ ] (Found along the way) A dry riverbed still plays the water sound: 196 named river crossings are tagged intermittent in OpenStreetMap and have no water area under the road. Whether they keep the sound, or keep it only in a wet season, is open.
+- [ ] (Found along the way) The open sea has no water area in the OpenStreetMap cut, only the coastline, so a strait or a sea causeway can be missed from one side: the Strait of Canso is found eastbound only. Building sea areas from the coastline would cover it.
 
 There is no separate 1.10 release: the working-week-and-home slate that
 was planned under that number is the opening slice of 2.0, on the
@@ -5535,9 +5576,21 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Stored elevation samples on rebuilt legs are
       about 25 miles apart, so a pass summit is not among them; the radio's
       elevation reading misses Atigun and Thompson passes.
-- [ ] (Found along the way) The Watson Lake legs in Yukon still say two lanes
-      each way on a two-lane road; with no HPMS in Canada the leg-level lane
-      count needs a rule from the OSM lane tags.
+- [x] (Found along the way) The Watson Lake legs in Yukon said two lanes
+      each way on a two-lane road. `cargo tools leg-lanes` now derives a
+      leg's lanes and divided from its lane record (read miles only) for
+      every leg touching Canada and every Alaska leg: 294 legs changed, the
+      Watson Lake legs are one lane each way (2026-12-09).
+- [ ] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
+      and then `ca-traffic` again: the leg values come from the lane record,
+      and the count rows fall back to the leg's lanes. `osm-refresh` does not
+      run them yet, because its layer table takes only tools that read a cut
+      file.
+- [ ] (Found along the way) 39 legs keep their old leg-level lanes because
+      under half their miles carry an OSM lanes tag (Yellowhead and
+      Highway 16 west of Prince George, Glenn Highway to Delta Junction,
+      Regina to Yorkton, the Sault bridge and others; `leg-lanes` lists
+      them). They need lane tags read or a published lane count.
 - [x] **Alaska's 2026 spring-breakup weight limits.** DOT&PF notices apply
       85% limits to listed corridors by leg; dispatch derives each truck's
       axle cap, filters overweight restricted routes from the route menu, and
@@ -5897,6 +5950,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
+- [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
+      holds a list of operators, each with its own ports, currency, limits,
+      freight rule and routes. Fares may be length bands or a base plus a
+      per-metre or per-foot rate, with a driver charge or the driver
+      included, and a surcharge. A Canadian fare is spoken in Canadian
+      dollars and paid in US dollars. Timetables may be weekly seasons or a
+      calendar of day patterns. Under Canadian rules a crossing over 5 hours
+      is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
+      are derived once, and no carrier hires off the mainland. The Alaska
+      routes behave as before; `docs/ferry-design.md` has the format.
 - [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
       only the towns with a real shipper (owner, 2026-12-09); the Quebec
       ferries are paused.
@@ -6603,11 +6666,18 @@ loudly when mostly assumed.
       The Alaska legs on this branch have no exits yet; they come with the
       route geometry above. The BC and Yukon legs have theirs (41, on
       Highway 1), since a leg touching Canada is read whatever its label.
-- [ ] Curves: the archive builder, so detour and Alcan legs get real bends.
-      The BC and Yukon legs have them (2026-11-21); the Alaska legs not yet.
+- [x] Curves: the archive builder, so detour and Alcan legs get real bends.
+      The BC and Yukon legs have them (2026-11-21). The Alaska legs got
+      theirs when every Alaska road was rebuilt (PR 750, 2026-11-22).
+      Checked 2026-12-09: 4,385 bends on 51 of the 52 Alaska legs, and a
+      drive from Seward toward Soldotna called a sharp right. Bear Valley
+      to Whittier, 3 miles through the straight Anton Anderson tunnel, has
+      none.
 - [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
       elsewhere, labelled.
-- [ ] Lanes, traffic counts (provincial tables for Canada) and landmarks.
+- [ ] Lanes and landmarks. (Canadian traffic counts are read from the
+      provincial tables where one can be placed: see the ca-traffic bullet
+      below.)
 - [ ] Street chains, endpoints, facility and stop approaches from the same
       OSM set, so chains, terminals and ramp ends agree. The streets work
       below needs this one.
@@ -6630,7 +6700,8 @@ and Alaska after the merge.
       pieces), and `osm-restrictions` keeps pins only through its ledger.
 - [x] `cargo tools osm-refresh` (2026-12-09): each layer tool dry-run then
       `--write` over a given cut (`--cut`, a file or a cut folder whose
-      split parts it joins and checks), the planet date from
+      split parts it joins and checks; `osm-water` reads the folder's
+      `water.osm.pbf` and re-applies `landmark_names.jsonl`), the planet date from
       `--extract-date`, the cut's header or its README, one commit per
       layer, `--layers` (monthly by default, `all`, or a list), each
       corrections ledger re-applied and checked after its layer (a table,
@@ -6650,7 +6721,7 @@ and Alaska after the merge.
       hand-curated and checked untouched.
 - [ ] (Found along the way) What the refresh does not do yet: cut the
       planet itself (it takes a cut; each cut's README has the osmium
-      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      recipe), run the check for
       postings above the legal maximum (a named slot in its gate tests;
       speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
       first dry run, 2026-12-09, covered speed limits and lanes only), and
@@ -6716,9 +6787,23 @@ a carrier slice (owner, 2026-10-26).
       readout all use that value. Canadian ramp advisories keep their km/h
       (the US bare-number screen is skipped there). The visual speed sign in
       the drive scene still draws whole mph.
-- [ ] (Found along the way) Provincial traffic counts: no table is read,
-      so Canadian legs take the game's road-class estimate. BC publishes
-      counts in TRADAS; Alberta and Ontario have their own.
+- [x] (Found along the way) Provincial traffic counts: `cargo tools
+      ca-traffic` reads Ontario (MTO 2015 to 2019 AADT), Quebec (MTMD
+      DJMA), New Brunswick (2023 stations) and PEI (2018) onto 204 legs,
+      40% of Canadian miles; the share is in `meta.ca_traffic_bake`. A lone
+      dip between agreeing neighbours is screened at load (2026-12-09).
+- [ ] (Found along the way) Seven provinces and territories publish no
+      count table that can be placed on a road, so their traffic stays
+      assumed from road class: British Columbia (TDP is access only),
+      Alberta and Nova Scotia (tables name sections by place, no
+      geometry), Saskatchewan and Manitoba (PDF only), Yukon (none) and
+      the Northwest Territories (counters by highway kilometre).
+- [ ] (Found along the way) Canadian traffic follow-ups: the Sault Ste.
+      Marie bridge reads HPMS 2020 (1,355 AADT, a border-closure year);
+      Mont-Laurier to Montreal keeps one dip at mile 125 (23,000 between
+      120,000 and 174,000) the load screen lets through; Ontario's truck
+      counts (AADTT) are read but not stored, because the rows hold no
+      truck share.
 - [ ] (Found along the way) Canadian terrain is derived from the leg's own
       grades (no HPMS north of the border), so it cannot catch a bad grade
       profile; a relief class from the Canadian Digital Elevation Model
@@ -6846,12 +6931,31 @@ a carrier slice (owner, 2026-10-26).
       circle round each end city would have dropped 1,516 records, most
       of them real towns beside small cities (Muscle Shoals, Pouce Coupe),
       so they are a named list (`CITY_NEIGHBOURHOODS`).
-- [ ] (Found along the way) A village across water from the road on the
-      same side of the border is still named for Alt+3: Hope (across the
-      Fraser) and Waddington (across the St. Lawrence) were the reports.
-      Needs coastline and water areas in the extract the village tool
-      reads, and a check that the line from the road to the place crosses
-      water.
+- [x] (Found along the way) A village across wide water from the road is not
+      named for Alt+3 (2026-12-09): `osm-villages --water` floods the land
+      between the road and the place on a 50 m grid, with road bridges as
+      links, and drops the place only when the flood finds no way across
+      and no road bridge over that water lies within 4 miles. Water under
+      a quarter mile is ignored. Applied to the stored records with
+      `--stored` from the 2026-11-30 planet: 92 of 44,490 dropped on 75
+      legs, none of the 6,265 within half a mile of the road. Hope,
+      Alaska (4.4 miles across Turnagain Arm) is gone from the Anchorage
+      legs; Waddington was already gone by the border rule. No Hope on any
+      leg sat across the Fraser.
+- [ ] (Found along the way) Towns across water that a bridge to an island
+      or a tributary still keeps: the bridge distance counts a bridge
+      that never reaches the far bank (Chilo and New Richmond, Ohio;
+      Waddington before the border rule). The land flood already sees
+      them; trusting it alone needs bridge ends placed better on the grid
+      (it dropped Cocoa and Key Biscayne, which have bridges).
+- [ ] (Found along the way) Prue, Oklahoma, a place checkpoint on Tulsa to
+      Enid, sits across Keystone Lake with the nearest bridge 4.1 miles
+      off. Checkpoints were left as they are.
+- [ ] (Found along the way) The towns dropped as across water are pinned in
+      `corrections/villages_across_water.jsonl`, which every `osm-villages`
+      run applies, so a refresh keeps them out. A new town across water is
+      only caught when villages runs with the water cut (`--water`); the
+      refresh does not pass it yet.
 - [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
       on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
       the two North Dakota legs it was within reach of.
@@ -6900,11 +7004,19 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Three West stops are assumed, not read:
       Churchbridge and Foam Lake rest areas as overnight stops, and the
       position of the Whitewood Co-op cardlock. Each says so in its source.
-- [ ] (Found along the way) US port hours for Eastport, Pembina, Sumas and
-      Oroville: the CBP pages did not load from the cloud.
+- [x] (Found along the way) US port hours for Eastport, Pembina, Sumas and
+      Oroville (2026-12-09): all four take trucks 24 hours a day. Pembina
+      and Sumas read from CBP's border wait times feed, Eastport and
+      Oroville from CBP's 2024 report on land port hours; each booth's
+      source says which.
 - [ ] (Found along the way) Huntingdon is closed to commercial traffic at
       weekends (CBSA); the hours are stored on the crossing, but on a
       Saturday the booth still clears a truck as on a weekday.
+- [ ] (Found along the way) Edmundston takes trucks into Canada Monday to
+      Friday, 8 AM to 4 PM, not on holidays (CBSA office list, read
+      2026-12-09); the hours are in the booth's source, but the booth
+      clears a truck at any hour. The design for this booth and
+      Huntingdon is in `map-roadmap/brief-3/report.md`.
 - [x] Loads across the border (2026-11-22, brief 7): a US carrier's board
       offers loads from the United States into Canada and from Canada back
       to the United States, never between two Canadian points (cabotage).
@@ -6946,16 +7058,21 @@ a carrier slice (owner, 2026-10-26).
       screen's title and announcement, and "is behind you" now start with
       a capital (2026-11-28); the toll line was already fixed on
       2026-11-22.
-- [ ] (Found along the way) Pigeon River and the Sault Ste. Marie bridge
-      take loads but were not driven for loads across the border.
-- [ ] (Found along the way) Shipping containers are hooked on a flatbed or
+- [x] (Found along the way) Pigeon River and the Sault Ste. Marie bridge
+      take loads across the border (agent drives, 2026-12-09): Duluth to
+      Thunder Bay cleared the Pigeon River booth after a 45-minute
+      secondary inspection and reached the Thunder Bay dock; Sault Ste.
+      Marie, Michigan, to Sault Ste. Marie, Ontario, said "Cleared.
+      Welcome to Canada." and "Delivery complete." Transcripts in
+      `map-roadmap/brief-3/drives/`.
+- [x] (Found along the way) Shipping containers are hooked on a flatbed or
       a dry van at the Surrey and Bellingham terminals. The cause, found
       2026-12-09: the game has no chassis trailer, so container cargo hitches
       a dry van or a flatbed at every site that handles it (72 sites in 59
-      cities by name, plus every port and intermodal yard by its kind), and
-      the load card's equipment for port containers says "intermodal
-      container chassis" while the trailer hitched is a flatbed. A chassis
-      trailer is a new feature for the owner to decide.
+      cities by name, plus every port and intermodal yard by its kind).
+      Fixed 2026-12-09: the load card for port containers now names the
+      flatbed trailer it is hooked on, not a container chassis. A chassis
+      trailer stays a later feature (owner, 2026-12-09).
 - [x] Canadian carriers and home bases, and loads inside Canada for them:
       the next dispatch slice after loads across the border. Carriers, home
       bases and their boards built 2026-11-25 on the shared lane table, with
@@ -6993,9 +7110,11 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
       Newfoundland's half hour arrive with their corridors.
-- [ ] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
+- [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
-      Lansdowne, Cornwall, Lacolle and Stanstead crossings.
+      Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
+      below, Thunder Bay with the Winnipeg corridor, and Cornwall with the
+      border crossings pass (2026-12-09).
 - [x] The Ontario and Quebec trunk, first pass (2026-11-22): 36 cities
       from Windsor to Rivière-du-Loup, Saguenay and Rouyn-Noranda over the
       401, 400, 11, 17, 417, 20, 40 and 117, plus Plattsburgh and St.
@@ -7050,13 +7169,31 @@ a carrier slice (owner, 2026-10-26).
       A-20, Highway 8, County Road 31, Regional Road 60. Emergency detour
       refs ("Highway 401 EDR") are dropped, and French directions read in
       English whatever their case.
-- [ ] (Found along the way) 75 Ontario and Quebec exits still sign a bare
-      number, because no road route relation of that number lies within
-      6 km: mostly roads Hamilton, Kingston and Chatham-Kent number
-      without a county name, plus a few roads whose relation is missing
-      from the cut. Hand fix first: Mississauga to Hamilton says "exit 70
-      for 8 toward East" (Hamilton's road 8; "East" is OSM's destination
-      tag).
+- [x] (Found along the way) Ontario and Quebec exits that signed a bare
+      number name their road (2026-12-09, 2026-11-30 planet). Bare numbers
+      left after the load rule fell from 53 to 21. A number no route
+      relation names is read from the nearest road way carrying it within
+      2 km (calibrated: every true crossroad lay within 908 m, every wrong
+      road of that number 6 km or more away). A name that spells the kind
+      gives it ("Highway 38", "County Road 18"); a city-numbered road says
+      its street ("exit 70 for King Street West"); a street the
+      destinations already name keeps the number, so the line still says
+      which road it is. Road codes are said as words on Canadian exits
+      (PTH 75 is Highway 75, PR 200 Provincial Road 200, CR 15 County
+      Road 15), and a place a sign spells twice is said once, keeping
+      its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
+      compass word as a destination ("toward East") joins the exit's one
+      road or is dropped: 8 exits map-wide.
+- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
+      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
+      Finch Avenue run 7 km and more away), Muskoka's 118 West at
+      Bracebridge (the way of that number is King's Highway 118, 6.6 km
+      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
+      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
+      Five more keep their number because the road is the street the
+      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
+      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
+      Road. Each needs a look at the sign.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -7067,17 +7204,43 @@ a carrier slice (owner, 2026-10-26).
       (Orinks, 2026-11-22): Blue Water into the US CAD 35, Gordie Howe
       CAD 60 both ways, Lewiston-Queenston CAD 48.50. The settlement stays
       in US dollars.
-- [ ] (Found along the way) The Thousand Islands booth at Ivy Lea, on the
-      Canadian side, still says US dollars: no Canadian rate is sourced.
-- [ ] (Found along the way) A provincial traffic table for Ontario (MTO
-      AADT) and Quebec (MTMD DJMA); traffic on the Ontario and Quebec legs
-      is assumed until then.
+- [x] (Found along the way) The Thousand Islands booth at Ivy Lea says
+      the Canadian price (2026-12-09): CAD 23.75 for five axles, from the
+      bridge authority's schedule of 2025-03-01. The US price went from
+      USD 14.00 (the 2021 rate) to USD 18.50, both ways.
+- [x] (Found along the way) A provincial traffic table for Ontario (MTO
+      AADT) and Quebec (MTMD DJMA): both read by `ca-traffic`, 99% and 100%
+      of their miles (2026-12-09).
 - [ ] (Found along the way) Highway 407 ETR as an electronic toll road;
       the Kitchener and Hamilton legs into Mississauga are pinned to 401,
-      403 and the QEW to stay off it.
-- [ ] (Found along the way) The Ambassador Bridge, the Peace Bridge (with a
-      Fort Erie city), Cornwall to Massena and Ogdensburg to Prescott are
-      not on the map; each city pair has one crossing.
+      403 and the QEW to stay off it. What it needs (a per-kilometre rate
+      by zone and hour, a trip toll, a transponder rule, and which road a
+      city pair takes) is in `map-roadmap/brief-3/report.md`.
+- [x] (Found along the way) The border crossings pass (2026-12-09): the
+      Peace Bridge (Buffalo to Fort Erie), the Seaway International Bridge
+      (Cornwall to Massena), Ogdensburg to Prescott and Edmundston to
+      Madawaska. Five new cities (Fort Erie, Prescott, Massena, Ogdensburg,
+      Madawaska) and 22 legs, both directions: Fort Erie to Buffalo and
+      Niagara Falls, Massena to Cornwall, Watertown and Plattsburgh,
+      Ogdensburg to Prescott and Watertown, Prescott to Brockville and
+      Cornwall, Madawaska to Edmundston and Bangor. Each crossing carries
+      its two ports with CBSA and CBP hours read, and its bridge toll at
+      the published five-axle rate (Peace CAD 56 into Canada, Seaway CAD
+      24.75 both ways, Ogdensburg USD 12 both ways). Every layer the
+      recipe builds, counties on the US side. Massena to Cornwall was
+      routed with `reroute-leg --ignore-access`, because OpenStreetMap
+      tags the Cornwall commercial lanes private. Report:
+      `map-roadmap/brief-3/report.md`.
+- [ ] (Found along the way) The Ambassador Bridge is not on the map: a
+      leg is known by its two cities, so Detroit to Windsor holds one
+      crossing (Gordie Howe). A second needs a leg id past the city pair.
+- [ ] (Found along the way) Two long low postings on the border legs, as
+      read from OpenStreetMap: 30 mph for 9 miles on Madawaska to Bangor
+      (US 1 south of Presque Isle, mile 81 to 90) and 30 mph for 6 miles
+      on Plattsburgh to Massena (mile 39 to 45). Neither shows in the
+      other direction; the speed limit work checks them.
+- [ ] (Found along the way) Massena, Ogdensburg and Watertown legs have no
+      placed stops (59 to 94 miles each).
 - [ ] (Found along the way) In-bond transit through the other country:
       a route between two cities of one country stays in it when a road
       that does exists (2026-11-22), so Detroit to Buffalo does not take
@@ -7142,24 +7305,32 @@ a carrier slice (owner, 2026-10-26).
       The load rule names only what a number proves: Quebec's A- comes
       from the list of autoroutes in service, Ontario's Highway only for
       400 to 427, Manitoba's below 200, and anything else stays as read.
-- [ ] (Found along the way) `osm-exit-routes` should read Ontario's
-      county and regional road networks. About 60 Ontario exits carry a
-      bare number the relation pass missed (2, 15, 18, 27, 32, 33, 38,
-      88, 450), mostly county and regional roads, so they speak the bare
-      number.
-- [ ] (Found along the way) New Brunswick's bilingual exit signs ("Air
-      Cargo / Fret", "Village of/de Gagetown") were cut to English by
-      hand in 13 exits; a re-run of `osm-exits` brings the sign text back.
-      `osm-exits` should keep one language of a bilingual sign.
+- [x] (Found along the way) `osm-exit-routes` reads Ontario's county,
+      regional and city roads (2026-12-09): where no relation names the
+      number, the numbered road's own name does. Re-reading the relations
+      from the 2026-11-30 planet found no county relation the 2026-11-16
+      cut had missed; the way names did the work.
+- [x] (Found along the way) Bilingual exit signs keep one language
+      (2026-12-09): `osm-exits` reads a sign's `destination:lang:en` or
+      `:lang:fr` half (French in Quebec, English elsewhere), splits joined
+      text ("Air Cargo / Fret", "105 North/Nord"), and drops a town title
+      ("Village of Gagetown" is Gagetown). The 30 New Brunswick legs were
+      re-read from the 2026-11-30 planet and the 13 exits cut by hand came
+      back unchanged.
 - [ ] (Found along the way) The Cobequid Pass announced doubled rates
       for US-plated trucks on 2025-03-04; the map charges the CAD 3 an
-      axle rate until that is confirmed in force. New Brunswick's planned
+      axle rate until that is confirmed in force (checked again
+      2026-12-09: no source says it took effect, and the operator's page
+      shows no rates to a plain fetch). New Brunswick's planned
       Aulac toll (by 2028) is not modelled.
-- [ ] (Found along the way) A second Atlantic pass: the St. Stephen
-      Ferry Point bridge and the Edmundston-Madawaska crossing, rest
-      areas from New Brunswick and Nova Scotia (no open list read yet),
-      and a 10-hour stop on Woodstock to Bangor (132 miles, the Irving at
-      Hogan Road the only placed stop).
+- [ ] (Found along the way) A second Atlantic pass: rest areas from New
+      Brunswick and Nova Scotia (no open list read yet), and a 10-hour
+      stop on Woodstock to Bangor (132 miles, the Irving at Hogan Road the
+      only placed stop). Edmundston to Madawaska was built in the border
+      crossings pass (2026-12-09). The St. Stephen Ferry Point bridge
+      takes no trucks: CBP ended commercial traffic there on 2014-11-16
+      when the International Avenue port opened, which the map already
+      drives.
 - [x] The north: 63 to Fort McMurray, 16 to Prince Rupert, 37 to the
       Yukon, 3 to Yellowknife, freight nodes only. Built in two halves,
       west and east (below).
@@ -7344,11 +7515,12 @@ a carrier slice (owner, 2026-10-26).
       lake or bay (Nisutlin Bay, the W. R. Bennett floating bridge) plays
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
-- [ ] (Found along the way) No leg drives the Seaway International,
-      Ogdensburg-Prescott, Baudette-Rainy River, International
-      Falls-Fort Frances, Ambassador, Peace, Alex Fraser or Angus L.
-      Macdonald bridges, so they are not on the sheet; a leg over any of
-      them gets its bridge from the next `osm-bridges` run.
+- [ ] (Found along the way) No leg drives the Baudette-Rainy River,
+      International Falls-Fort Frances, Ambassador, Alex Fraser or Angus
+      L. Macdonald bridges, so they are not on the sheet; a leg over any
+      of them gets its bridge from the next `osm-bridges` run. The Peace,
+      Seaway International and Ogdensburg-Prescott bridges were placed on
+      2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 
@@ -8115,9 +8287,9 @@ parked on `feat/street-lights-2-0`. Detail in
 Open work found during the 1.9 gate that does not cost the drive, moved
 here 2026-09-25. Details stay in the linked dated sections.
 
-- [ ] A lane change is called a sideswipe when a vehicle in the new lane is
+- [x] A lane change is called a sideswipe when a vehicle in the new lane is
       anywhere within a third of a mile ahead, not only alongside. Contact
-      needs a vehicle alongside (owner, 2026-12-09)
+      needs a vehicle alongside (owner, 2026-12-09). Fixed 2026-12-09
       ([September 24](#september-24-realistic-interstate-exit)).
 - [ ] Price curve signs by the MUTCD's ball-bank criteria, once the bake's
       minimum radii are re-measured
@@ -8414,4 +8586,4 @@ a public build leaks.
 - [x] Verify packaged migration before release. Checked 2026-11-13 on the Linux x64 packages: a career made in the 1.9.5 release opened in the beta snapshot of 2026-11-12, was sealed, saved and reopened, and its backup matched the 1.9.5 file byte for byte.
 - [x] Verify a production cloud backup and restore from a sealed release build. See [release integration](docs/updater-and-sealed-saves.md). Run on production with the desktop tester build on 2026-11-18; it led to PRs 682 and 690.
 - [x] Careers an older release set aside come back. 1.9.5 cannot read a sealed career and renames it on its save scan, so one start of 1.9.5 on a 1.9.6 saves folder left 1.9.6 with no careers to list (found in the packaged check of 2026-11-13). The save listing now puts a set-aside sealed career back under its own name when no career holds that name and the file opens there.
-- [ ] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09).
+- [x] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09). Done 2026-12-09: the refusal says the career was saved by version 1.9.5 or earlier, or was edited.

@@ -5766,158 +5766,250 @@ msgstr ""
 msgid "{context} has an invalid date {text}"
 msgstr ""
 
+#. placeholders: {code}, {city}
 #: crates/ff-core/src/data/ferries.rs
-msgid "the operator needs a plain spoken name"
+msgid "port {code} names {city}, which is not a map city"
 msgstr ""
 
-#: crates/ff-core/src/data/ferries.rs
-msgid "the file"
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "no operators"
 msgstr ""
 
-#: crates/ff-core/src/data/ferries.rs
-msgid "no ports or no routes"
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "an operator needs a plain spoken name"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "operator {name} is listed twice"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "operator {name}"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "operator {name} has no ports or no routes"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "trailer limit"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "gross limit"
+msgstr ""
+
+#. placeholders: {name}, {what}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "operator {name} {what}"
+msgstr ""
+
+#. placeholders: {name}, {what}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "operator {name} {what} must be positive"
 msgstr ""
 
 #. placeholders: {code}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "port {code}"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} is listed twice"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} position"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} position is not on the globe"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} needs a city and a terminal name"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} terminal is not plain text"
 msgstr ""
 
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "the tractor lengths"
 msgstr ""
 
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "tractor lengths must be positive"
 msgstr ""
 
-#: crates/ff-core/src/data/ferries.rs
-msgid "the trailer limit"
-msgstr ""
-
-#: crates/ff-core/src/data/ferries.rs
-msgid "the gross limit"
-msgstr ""
-
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "the loaded length"
 msgstr ""
 
-#. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
-msgid "{name} must be positive"
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "the loaded length must be positive"
 msgstr ""
 
 #. placeholders: {from}, {to}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "route {from} to {to}"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
-msgid "{name} names a port the file does not list"
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} names a port its operator does not list"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} sails to itself"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} check-in"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} fare"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid ""
+"{name} fare needs a driver fare, or says the vehicle fare includes the "
+"driver"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} fare surcharge"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} has a surcharge out of range"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} fare has both a length rate and length bands"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} has a length rate that is not positive"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} has a fare that is not positive and rising"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} has no sailings"
 msgstr ""
 
 #. placeholders: {name}, {valid_from}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} sailings from {valid_from}"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} is not a range inside 2026"
 msgstr ""
 
 #. placeholders: {context}, {departs}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} has an invalid departure time {departs}"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} vehicle limit"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} has no crossing time"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} has an invalid weekday"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} has an invalid week pattern"
 msgstr ""
 
 #. placeholders: {name}, {from}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} break from {from}"
 msgstr ""
 
 #. placeholders: {context}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{context} ends before it starts"
 msgstr ""
 
 #. placeholders: {name}, {format}, {shift}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid ""
 "{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
 "and no note saying why"
 msgstr ""
 
 #. placeholders: {name}
-#: crates/ff-core/src/data/ferries.rs
+#: crates/ff-core/src/data/ferries_validate.rs
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
-#. placeholders: {code}, {city}
-#: crates/ff-core/src/data/ferries.rs
-msgid "port {code} names {city}, which is not a map city"
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} needs both day patterns and a calendar, or neither"
+msgstr ""
+
+#. placeholders: {name}, {name2}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} day pattern {name2}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} needs a name of its own"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} has an invalid departure time"
+msgstr ""
+
+#. placeholders: {name}, {from}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{name} calendar from {from}"
+msgstr ""
+
+#. placeholders: {context}, {pattern}
+#: crates/ff-core/src/data/ferries_validate.rs
+msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
 
 #: crates/ff-core/src/data/grades.rs crates/ff-core/src/sim/trip_models.rs crates/freight-fate/src/visuals/scene_drive.rs
@@ -12921,10 +13013,6 @@ msgid "liquid food products"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
-msgid "intermodal container chassis"
-msgstr ""
-
-#: crates/ff-core/src/models/jobs/catalog.rs
 msgid "48-foot turnpike doubles freight"
 msgstr ""
 
@@ -13654,28 +13742,22 @@ msgid ""
 "Freight Fate."
 msgstr ""
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid "The career file could not be verified: {reason}."
-msgstr ""
-
-#. placeholders: {reason}
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid "Under Online, restore a cloud backup."
-msgstr ""
-
 #: crates/ff-core/src/models/profile/sealed.rs
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
+msgstr ""
+
+#: crates/ff-core/src/models/profile/sealed.rs
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+
+#: crates/ff-core/src/models/profile/sealed.rs
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
 msgstr ""
 
 #: crates/ff-core/src/models/profile/sealed.rs
@@ -22598,19 +22680,24 @@ msgstr ""
 msgid "state none; no port here"
 msgstr ""
 
-#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+#. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 #: crates/freight-fate/src/app.rs
 msgid ""
-"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+"{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
+"{arrives_h} fare {fare}"
 msgstr ""
 
-#. placeholders: {from}, {to}
+#. placeholders: {from}, {to}, {operator}
 #: crates/freight-fate/src/app.rs
-msgid "{from} to {to} no sailing"
+msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
 #: crates/freight-fate/src/app.rs
 msgid "no road reaches this town"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid "a road reaches this town; off the mainland"
 msgstr ""
 
 #: crates/freight-fate/src/app.rs
@@ -27004,6 +27091,19 @@ msgstr ""
 msgid "Ferry to {city}"
 msgstr ""
 
+#. placeholders: {grouped}, {money_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "The fare is {grouped} Canadian dollars, or {money_text}."
+msgstr ""
+
+#. placeholders: {grouped}, {money_text}, {money_text2}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid ""
+"The fare is {grouped} Canadian dollars, or {money_text}. You have "
+"{money_text2}."
+msgstr ""
+
 #. placeholders: {money_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/ferry.rs
@@ -27032,6 +27132,18 @@ msgstr ""
 msgid "{span_text} off duty."
 msgstr ""
 
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid ""
+"Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{span_text} in the sleeper berth."
+msgstr ""
+
 #: crates/freight-fate/src/states/city/ferry.rs crates/freight-fate/src/states/city/terminal.rs
 msgid " Cycle clock reset."
 msgstr ""
@@ -27049,6 +27161,11 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/ferry.rs
 msgid " The fare goes on what you owe."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Board for {grouped} Canadian dollars"
 msgstr ""
 
 #. placeholders: {grouped}
@@ -27071,6 +27188,23 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/ferry.rs
 msgid "{span_text} off duty.{owed}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid ""
+"Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{span_text} in the sleeper berth.{owed}"
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
 msgstr ""
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
@@ -27121,6 +27255,14 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/ferry.rs
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
+"sleeper berth."
 msgstr ""
 
 #. placeholders: {sails}
@@ -40607,10 +40749,6 @@ msgstr ""
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
-msgid "Board the ferry"
-msgstr ""
-
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
@@ -40620,6 +40758,22 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
 msgid "{span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid ""
+"Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid "{span_text} in the sleeper berth.{fare}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid "Board the ferry"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs crates/freight-fate/src/states/driving_rest_states/short_stay.rs
@@ -49080,7 +49234,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Callouts crossing a named river or a big bridge."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
 
 #. placeholders: {on_off}
