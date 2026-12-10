@@ -334,3 +334,51 @@ fn no_bend_inside_a_held_passed_town_costs_the_truck_at_the_held_limit() {
         failures[..failures.len().min(40)].join("\n")
     );
 }
+
+/// The held passed towns on brief 12's eight roads, for the drive report.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn held_towns_on_the_brief_12_roads() {
+    let roads = [
+        ("fallon_nv_us", "tonopah_nv_us"),
+        ("lewiston_id_us", "coeur_d_alene_id_us"),
+        ("great_bend_ks_us", "hays_ks_us"),
+        ("brownwood_tx_us", "lampasas_tx_us"),
+        ("wolf_point_mt_us", "glendive_mt_us"),
+        ("calgary_ab_ca", "brooks_ab_ca"),
+        ("flagstaff_az_us", "kingman_az_us"),
+        ("everett_wa_us", "wenatchee_wa_us"),
+    ];
+    for (a, b) in roads {
+        let route = world()
+            .supported_route(a, b, None)
+            .ok()
+            .flatten()
+            .expect("a brief 12 road");
+        for scale in [10.0, 20.0] {
+            let trip = trip_on(route.clone(), Some(TownsOnHighway::Hold), scale);
+            for j in trip.judge_town_runs(
+                &trip
+                    .through_towns
+                    .iter()
+                    .filter(|w| w.kind != ThroughTownKind::PassedTown)
+                    .cloned()
+                    .collect::<Vec<_>>(),
+                scale,
+            ) {
+                let lowest = (0..=((j.run.to_mi - j.run.from_mi) / 0.05) as usize)
+                    .map(|k| trip.raw_corridor_limit_at(j.run.from_mi + k as f64 * 0.05))
+                    .fold(f64::INFINITY, f64::min);
+                println!(
+                    "RUN {a} {b} {scale} {:.2} {:.2} posted {lowest:.0} held {:?} real_s {:.0} {:?} pieces {:?}",
+                    j.run.from_mi,
+                    j.run.to_mi,
+                    j.run.held.map(|h| h.0),
+                    j.real_s,
+                    j.verdict,
+                    j.held
+                );
+            }
+        }
+    }
+}

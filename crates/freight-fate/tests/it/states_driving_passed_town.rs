@@ -30,9 +30,11 @@ fn first_held_town() -> (ThroughTown, f64) {
         .flatten()
         .expect("Everett to Wenatchee");
     let total = route.miles();
-    let mut truck = TruckState::default();
-    truck.trailer_attached = true;
-    truck.cargo_kg = 20.0 * KG_PER_TON;
+    let truck = TruckState {
+        trailer_attached: true,
+        cargo_kg: 20.0 * KG_PER_TON,
+        ..Default::default()
+    };
     let trip = Trip::new(
         route,
         truck,
