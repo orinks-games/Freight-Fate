@@ -318,6 +318,18 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "dem-profile",
+        "read Canadian and Alaska ground profiles from NRCan MRDEM and USGS 3DEP and compare the stored grades",
+        world::dem::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "dem-terrain",
+        "class Canadian legs' terrain from elevation-model relief, calibrated on HPMS (dry run unless --write)",
+        world::dem::terrain::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "ca-traffic",
         "read Canadian legs' traffic volumes from the provinces' count tables",
         world::layers::ca_traffic::main,
