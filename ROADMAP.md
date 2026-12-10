@@ -5981,9 +5981,7 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       to mid-October repeats the October pattern, labelled assumed, until
       the 2027 summer timetable is out.
 - [ ] (Found along the way) **The Delta, Nanaimo and Port Alberni legs
-      wait for two re-runs:** `osm-speed-limits` after the sampler fix, and
-      river and lake names from `osm-water` once it lands (their river
-      crossings were left out until then).
+      wait for an `osm-speed-limits` re-run** after the sampler fix.
 - [ ] **Quebec ferries** are paused (owner, 2026-12-09).
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
