@@ -90,9 +90,21 @@ fn each_street_carries_its_limit_and_its_kind() {
         .street_limit_at(0.01)
         .expect("a limit on the first street");
     assert_eq!((pike.mph, pike.source.as_str()), (40.0, "read"));
+    // Re-baked 2026-12-10 by travel time: the chain stays on SR 46 and
+    // takes Jonesville Road (SR 11), read at 45, to the yard's own road at
+    // its assumed 15 (it went by Goeller Boulevard, statutory, before).
     let second = route.legs[0].miles + 0.01;
-    let goeller = trip.street_limit_at(second).expect("a limit on Goeller");
-    assert_eq!(goeller.source, "statutory");
+    let jonesville = trip
+        .street_limit_at(second)
+        .expect("a limit on Jonesville Road");
+    assert_eq!((jonesville.mph, jonesville.source.as_str()), (45.0, "read"));
+    let yard_road = trip
+        .street_limit_at(trip.total_miles() - 0.01)
+        .expect("a limit on the yard's road");
+    assert_eq!(
+        (yard_road.mph, yard_road.source.as_str()),
+        (15.0, "assumed")
+    );
     // Off a facility chain there is none.
     let highway = trip_on(first_route_option(world(), LOUISVILLE, COLUMBUS));
     assert_eq!(highway.street_limit_at(10.0), None);
@@ -198,16 +210,19 @@ fn controls_are_listed_where_osm_reads_them_and_nowhere_else() {
         .facility_exit_route(COLUMBUS, YARD, EXIT_68_TERMINAL)
         .unwrap()
         .unwrap();
-    let first = route.legs[0].miles;
+    // Jonesville Road's signal, 1.58 mile along it.
+    let read_signal = route.legs[0].miles + 1.58;
     let trip = trip_on(route);
     let controls = trip.street_controls_between(0.0, trip.total_miles());
     assert!(controls
         .iter()
         .all(|(_, kind)| *kind == "signal" || ["all_way_stop", "stop", "give_way"].contains(kind)));
-    // The signal at the corner onto Goeller Boulevard stands at the corner.
+    // The signal OSM reads on Jonesville Road stands where it is read. (It
+    // was the corner onto County Road 450 South, then Goeller Boulevard's,
+    // before the 2026-12-10 re-bakes by time at the wheel.)
     assert!(controls
         .iter()
-        .any(|(at, kind)| (*at - first).abs() < 1e-9 && *kind == "signal"));
+        .any(|(at, kind)| (*at - read_signal).abs() < 1e-6 && *kind == "signal"));
     let highway = trip_on(first_route_option(world(), LOUISVILLE, COLUMBUS));
     assert!(highway.street_controls_between(0.0, 72.0).is_empty());
 }

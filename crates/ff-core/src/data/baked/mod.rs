@@ -146,7 +146,9 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 21: an exit carries the code of the state or province it is in
 /// (`state`), so its route refs are said as words.
-pub const FORMAT_VERSION: u32 = 21;
+///
+/// 22: a facility approach carries its outbound chain (`departure`).
+pub const FORMAT_VERSION: u32 = 22;
 
 const HEADER_LEN: usize = 32;
 

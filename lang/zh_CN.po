@@ -6578,6 +6578,10 @@ msgstr "{p}厂区引道{rid}是后备数据，但没有注明原因"
 msgid "{p} facility approach {rid}"
 msgstr "{p}厂区引道{rid}"
 
+#. placeholders: {who}
+msgid "{who} departure"
+msgstr ""
+
 #. placeholders: {p}, {rid}
 msgid "{p} facility approach {rid} has no turn segments"
 msgstr "{p}厂区引道{rid}没有转弯分段"
@@ -40314,10 +40318,8 @@ msgid ""
 "With cruise on, holds a steep downhill grade at the speed your truck and "
 "load can take. It uses the engine brake and short brake applications. On "
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
-"caps every descent at 55 miles per hour and steps in sooner."
+"brakes sooner to hold that speed."
 msgstr ""
-"巡航开启时，以卡车和货物能承受的速度通过陡峭下坡。它使用发动机制动和短促的刹车。在标准和强两档，刹车会设定一个新的、更低的保持速度。强还会把每段下坡限制"
-"在每小时55英里，并更早介入。"
 
 msgid "Exit speed assistance"
 msgstr "出口速度辅助"
@@ -48264,6 +48266,15 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid ""
+#~ "With cruise on, holds a steep downhill grade at the speed your truck and "
+#~ "load can take. It uses the engine brake and short brake applications. On "
+#~ "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
+#~ "caps every descent at 55 miles per hour and steps in sooner."
+#~ msgstr ""
+#~ "巡航开启时，以卡车和货物能承受的速度通过陡峭下坡。它使用发动机制动和短促的刹车。在标准和强两档，刹车会设定一个新的、更低的保持速度。强还会把每段下坡限制"
+#~ "在每小时55英里，并更早介入。"
 
 #~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "

@@ -599,6 +599,14 @@ impl PlaytestHarness {
         start_mi
     }
 
+    /// Put a drive the caller built at the wheel, skipping the menus: a
+    /// pickup, or any phase the board seams below do not build.
+    pub fn start_drive_state(&mut self, drive: DrivingState) {
+        self.app.push_state(drive);
+        self.driving = self.app.state();
+        self.neutralize_random_trip_friction();
+    }
+
     /// Set up a delivery on a specific supported route, skipping the menus.
     ///
     /// Useful for exercising one corridor's routing/data (e.g. a leg whose

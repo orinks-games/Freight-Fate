@@ -33,8 +33,9 @@ use super::common::{self, run_key, Selection};
 use super::endpoints::{source_record, split_list, str_values};
 use super::endpoints_curated::placed_by_name;
 use super::osm_router::{OsmRouter, RouterInputs};
-use super::screen::screen_endpoint;
+use super::screen::{screen_endpoint, BORDER_REFUSAL, MATCHER_REFUSAL, STATE_LINE_REFUSAL};
 use super::street_chain::{exit_terminals, LimitTable};
+use super::street_cost::street_choice_sources;
 use super::town::{StatCanCentres, TownJudge};
 use super::town_census::{self, CensusTowns};
 use crate::cli::{Args, Spec};
@@ -145,6 +146,9 @@ fn block(payload: &Object, key: &str) -> Object {
         .cloned()
         .unwrap_or_default()
 }
+
+/// Refusals only the endpoint row can know: the live tag screen never makes them.
+const ROW_ONLY_REFUSALS: [&str; 3] = [BORDER_REFUSAL, STATE_LINE_REFUSAL, MATCHER_REFUSAL];
 
 /// Facility id -> why the endpoint row says its screen refused it.
 fn endpoint_row_refusals(endpoints: &Object) -> HashMap<String, String> {
@@ -322,7 +326,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     screen_endpoint(&t.facility_type, &t.endpoint_name, found.map(Vec::as_slice));
                 (!accepted).then_some(why)
             }
-            .or_else(|| row_refusals.get(&t.facility_id).cloned());
+            .or_else(|| {
+                // With the object's tags read from an extract, the screen above
+                // is the verdict on them: a tag refusal the endpoint row stored
+                // from an earlier screen does not outlive it. The row's other
+                // refusals (across a border or a state line, another trade under
+                // the matcher) stand.
+                let read_live = !pbfs.is_empty() && tags.contains_key(&t.endpoint_source_ref);
+                row_refusals
+                    .get(&t.facility_id)
+                    .filter(|why| !read_live || ROW_ONLY_REFUSALS.contains(&why.as_str()))
+                    .cloned()
+            });
             outcome = match refusal {
                 Some(why) => RouteOutcome::Failed(RouteFailure::ScreenRefused(why)),
                 None if route => router.route(t),
@@ -418,6 +433,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         run.insert("town_boundary", town_boundary.as_str().into());
     }
     generated.insert(run_key(&sel), Value::Object(run));
+    generated.insert("street_choice", street_choice_sources());
 
     let mut sources: Vec<Value> = payload
         .get("sources")

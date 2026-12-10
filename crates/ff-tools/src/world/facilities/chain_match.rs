@@ -350,6 +350,7 @@ pub fn match_path(
             road: step.road.clone(),
             miles: step.miles,
             mph: step.mph,
+            roundabout: false,
         });
         kinds.push(step.kind);
         nodes.push(step.before.0);
