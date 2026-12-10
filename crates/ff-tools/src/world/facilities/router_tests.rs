@@ -333,7 +333,8 @@ fn a_posted_limit_is_read_in_the_countrys_unit() {
             .segments[0]
             .speed_mph
     };
-    assert_eq!(speed(true), 30.0);
+    // 50 km/h is its exact conversion, so the game speaks it as 50 again.
+    assert_eq!(speed(true), 31.07);
     assert_eq!(speed(false), 50.0);
 }
 
@@ -488,6 +489,51 @@ fn a_gate_on_a_public_way_is_not_routed_through() {
     assert_eq!(got.err(), Some(RouteFailure::Disconnected));
 }
 
+/// A movable bridge's traffic gate drops only while the span is up: Chicago
+/// tags the river bridges' gates as `barrier=lift_gate` nodes on the
+/// approach, and read as gates they closed every bridge downtown.
+#[test]
+fn a_movable_bridges_traffic_gate_does_not_close_the_street() {
+    let mut map = plant();
+    // The bascule span runs from node 3 to node 8; the gate stands on the
+    // approach way (2-3), which shares node 3 with the span.
+    map.nodes.insert(8, (41.0, -86.9796));
+    map.nodes.insert(9, (41.0, -86.995));
+    map.node_tags.insert(9, tags(&[("barrier", "lift_gate")]));
+    let lead: Way = (&[1, 2], &[("highway", "tertiary"), ("name", "Main Street")]);
+    let approach: Way = (
+        &[2, 9, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let span: Way = (
+        &[3, 8],
+        &[
+            ("highway", "tertiary"),
+            ("name", "Main Street"),
+            ("bridge", "movable"),
+            ("bridge:movable", "bascule"),
+        ],
+    );
+    let beyond: Way = (&[8, 4], &[("highway", "tertiary"), ("name", "Main Street")]);
+    let ways = [lead, approach, span, beyond, PUBLIC_PLANT, DOCK_LANE];
+    let routed = map.route(&ways, 7).unwrap();
+    assert_eq!(
+        roads(&routed),
+        vec!["Main Street", "Plant Road", "Dock Lane"]
+    );
+
+    // A way that touches no span keeps its gate closed, and so does a gate
+    // with an access tag of its own.
+    let plain_span: Way = (&[3, 8], &[("highway", "tertiary"), ("name", "Main Street")]);
+    let closed = [lead, approach, plain_span, beyond, PUBLIC_PLANT, DOCK_LANE];
+    assert!(map.route(&closed, 7).is_err());
+    let mut signed = map;
+    signed
+        .node_tags
+        .insert(9, tags(&[("barrier", "lift_gate"), ("access", "private")]));
+    assert!(signed.route(&ways, 7).is_err());
+}
+
 /// Owner ruling 2026-09-20. A way signed against trucks is a FACT about the
 /// road; an untagged gate is a GUESS. The two get their own codes so a merge
 /// can drop a chain for the first and keep one through the second.
@@ -539,4 +585,180 @@ fn the_yard_rule_reads_tags_and_nothing_else() {
         ("barrier", "gate"),
         ("access", "yes")
     ])));
+}
+
+/// Every way of a fixture is its own named tertiary street.
+fn street(name: &str) -> Vec<(&str, &str)> {
+    vec![("highway", "tertiary"), ("name", name)]
+}
+
+#[test]
+fn a_chain_with_fewer_corners_beats_a_staircase_a_little_shorter() {
+    // From 1 to the dock at 20: an L of two streets with one corner, which
+    // dips a little south and so runs 0.07 mile longer, or a staircase of
+    // eight streets and seven corners.
+    let mut nodes = vec![(1, 41.0, -87.0), (10, 40.9995, -86.98), (20, 41.01, -86.98)];
+    for k in 0..8 {
+        let lat = 41.0 + 0.0025 * f64::from((k + 2) / 2);
+        let lon = -87.0 + 0.005 * f64::from((k + 1) / 2);
+        nodes.push((30 + i64::from(k), lat, lon));
+    }
+    let map = Map::new(&nodes);
+    let names: Vec<String> = (0..8).map(|k| format!("Step {k} Street")).collect();
+    let mut stair_refs: Vec<[i64; 2]> = Vec::new();
+    let mut prev = 1;
+    for k in 0..8 {
+        let next = if k == 7 { 20 } else { 30 + k };
+        stair_refs.push([prev, next]);
+        prev = next;
+    }
+    let stair_tags: Vec<Vec<(&str, &str)>> = names.iter().map(|n| street(n)).collect();
+    let main = street("Main Street");
+    let dock = street("Dock Road");
+    let mut ways: Vec<Way> = vec![(&[1, 10], &main), (&[10, 20], &dock)];
+    for (refs, t) in stair_refs.iter().zip(&stair_tags) {
+        ways.push((refs, t));
+    }
+    let routed = map.route(&ways, 20).unwrap();
+    assert_eq!(roads(&routed), vec!["Main Street", "Dock Road"]);
+}
+
+#[test]
+fn a_one_way_street_is_driven_only_its_own_way() {
+    let map = plant();
+    let wrong = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("oneway", "-1"),
+    ];
+    assert!(map.route(&[(&[1, 2, 3, 4], &wrong)], 4).is_err());
+    let right = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("oneway", "yes"),
+    ];
+    assert_eq!(
+        roads(&map.route(&[(&[1, 2, 3, 4], &right)], 4).unwrap()),
+        vec!["Main Street"]
+    );
+}
+
+#[test]
+fn a_low_or_light_street_is_closed_to_the_truck() {
+    let map = plant();
+    let low = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxheight", "12'6\""),
+    ];
+    assert_eq!(
+        map.route(&[(&[1, 2, 3, 4], &low)], 4).unwrap_err(),
+        RouteFailure::TruckBanned
+    );
+    let light = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxweight", "10"),
+    ];
+    assert_eq!(
+        map.route(&[(&[1, 2, 3, 4], &light)], 4).unwrap_err(),
+        RouteFailure::TruckBanned
+    );
+    // 13 ft 6 in is the truck's own legal height, signed as the law.
+    let legal = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxheight", "13'6\""),
+    ];
+    assert!(map.route(&[(&[1, 2, 3, 4], &legal)], 4).is_ok());
+}
+
+#[test]
+fn an_endpoint_on_a_one_way_stub_is_reached_at_the_nearest_legal_node() {
+    // Main Street runs east 1-2-3. The site's nearest node, 4, sits on Exit
+    // Lane, one way out of the site onto Main Street (4 -> 3): the truck
+    // cannot drive in on it, so the chain ends at 3, on Main Street.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0, -86.99),
+        (3, 41.0, -86.98),
+        (4, 41.0006, -86.979),
+    ]);
+    let main: Way = (
+        &[1, 2, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let exit: Way = (
+        &[4, 3],
+        &[
+            ("highway", "service"),
+            ("name", "Exit Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let routed = map.route(&[main, exit], 4).unwrap();
+    assert_eq!(routed.path.nodes.last(), Some(&3));
+    assert_eq!(roads(&routed), vec!["Main Street"]);
+}
+
+#[test]
+fn a_town_centre_on_a_one_way_stub_starts_at_the_nearest_node_that_leaves() {
+    // The town centre's nearest node, 1, is the end of Plaza Lane, one way
+    // into the square (2 -> 1) with no way out. The chain starts at 2.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0006, -86.999),
+        (3, 41.0006, -86.99),
+        (4, 41.0006, -86.98),
+    ]);
+    let plaza: Way = (
+        &[2, 1],
+        &[
+            ("highway", "residential"),
+            ("name", "Plaza Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let main: Way = (
+        &[2, 3, 4],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let routed = map.route(&[plaza, main], 4).unwrap();
+    assert_eq!(routed.path.nodes.first(), Some(&2));
+    assert_eq!(roads(&routed), vec!["Main Street"]);
+}
+
+#[test]
+fn a_resnapped_end_is_one_the_truck_can_also_leave() {
+    // As above, but In Lane (3 -> 5) runs one way into a dead end beside the
+    // site: the truck could drive in and never out, so the chain ends at 3.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0, -86.99),
+        (3, 41.0, -86.98),
+        (4, 41.0006, -86.979),
+        (5, 41.0005, -86.9792),
+    ]);
+    let main: Way = (
+        &[1, 2, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let exit: Way = (
+        &[4, 3],
+        &[
+            ("highway", "service"),
+            ("name", "Exit Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let dead_end: Way = (
+        &[3, 5],
+        &[
+            ("highway", "service"),
+            ("name", "In Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let routed = map.route(&[main, exit, dead_end], 4).unwrap();
+    assert_eq!(routed.path.nodes.last(), Some(&3));
 }

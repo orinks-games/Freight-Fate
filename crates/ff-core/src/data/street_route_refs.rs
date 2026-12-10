@@ -177,7 +177,11 @@ pub(crate) fn name_facility_approaches(approaches: &mut IndexMap<String, Facilit
         };
         approach.approach_road = street_label(&state.0, state.1, &approach.approach_road);
         name_segments(&state, &mut approach.segments);
-        for chain in &mut approach.exit_chains {
+        for chain in approach
+            .exit_chains
+            .iter_mut()
+            .chain(&mut approach.departure)
+        {
             name_segments(&state, &mut chain.segments);
         }
     }

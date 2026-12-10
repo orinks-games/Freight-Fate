@@ -11,8 +11,8 @@ use super::world_constants::{
     FACILITY_APPROACH_ROADS, FACILITY_APPROACH_TRUSTED_MAX_MI,
 };
 use super::world_models::{
-    CityService, DataError, Driveway, FacilityApproach, FacilityEndpoint, Leg, LocalApproach,
-    LocalGeometry, LocalGeometrySegment, Route,
+    CityService, DataError, Driveway, ExitChain, FacilityApproach, FacilityEndpoint, Leg,
+    LocalApproach, LocalGeometry, LocalGeometrySegment, Route,
 };
 use super::world_parsing::crc32;
 use crate::pyfmt::round_py_n;
@@ -149,6 +149,35 @@ fn driveway_leg_index(segments: &[LocalGeometrySegment], at_mi: f64) -> Option<u
         start += segment.miles;
     }
     None
+}
+
+/// A site's stored outbound chain as a route. It was routed from the site,
+/// so its cues, corners and READ controls face the departing truck; its
+/// driveway marks where the yard ends, and every leg before it is yard.
+pub(crate) fn departure_chain_route(city: &str, departure: &ExitChain) -> Route {
+    let yard_to = departure
+        .driveway
+        .as_ref()
+        .and_then(|driveway| driveway_leg_index(&departure.segments, driveway.at_mi));
+    let legs: Vec<Leg> = departure
+        .segments
+        .iter()
+        .enumerate()
+        .map(|(i, segment)| {
+            Leg::local(
+                city,
+                segment.miles,
+                &spoken_road_text(&segment.road),
+                &spoken_road_text(&segment.cue),
+                segment.speed_mph,
+            )
+            .with_turn_deg(segment.turn_deg)
+            .with_street(segment.limit.clone(), segment.controls.clone())
+            .with_yard(yard_to.is_some_and(|to| i < to))
+        })
+        .collect();
+    let cities = vec![city.to_string(); legs.len() + 1];
+    Route::from_legs(cities, legs)
 }
 
 /// The same street chain driven outbound: leg order reversed, and each
@@ -428,6 +457,15 @@ impl World {
             return Ok(None);
         }
         let city = self.resolve_city_key(city);
+        let location = self.facility_location(&city, location_name)?;
+        if let Some(departure) = self
+            .facility_approaches()?
+            .get(&location.id)
+            .and_then(|approach| approach.departure.as_ref())
+            .filter(|departure| !departure.segments.is_empty())
+        {
+            return Ok(Some(departure_chain_route(&city, departure)));
+        }
         let legs = reversed_local_legs(&city, &route.legs);
         let cities = vec![city; legs.len() + 1];
         Ok(Some(Route::from_legs(cities, legs)))
@@ -675,5 +713,55 @@ mod tests {
         // drive measured leaving it.
         let angles: Vec<f64> = out.iter().map(|leg| leg.local_turn_deg).collect();
         assert_eq!(angles, vec![0.0, 0.0, 112.0]);
+    }
+
+    #[test]
+    fn a_stored_departure_starts_in_the_yard_and_keeps_its_own_controls() {
+        // Routed out of the site: its cues, corners and controls already
+        // face the departing truck, and the yard ends at its driveway.
+        use crate::data::world_models::{Driveway as Dw, StreetControl};
+        let seg = |road: &str, miles: f64, cue: &str| LocalGeometrySegment {
+            road: road.to_string(),
+            miles,
+            cue: cue.to_string(),
+            ..LocalGeometrySegment::default()
+        };
+        let mut street = seg(
+            "South Federal Street",
+            0.15,
+            "Continue onto South Federal Street.",
+        );
+        street.controls = vec![StreetControl {
+            at_mi: 0.1,
+            kind: "stop".to_string(),
+        }];
+        let departure = ExitChain {
+            terminal_node: 1,
+            total_miles: 3.11,
+            segments: vec![
+                seg("a service road", 0.07, "Start on a service road."),
+                street,
+                seg(
+                    "South Michigan Avenue",
+                    2.89,
+                    "Turn left onto South Michigan Avenue.",
+                ),
+            ],
+            driveway: Some(Dw {
+                at_mi: 0.07,
+                lat: 41.83,
+                lon: -87.62,
+                kind: "service_road".to_string(),
+                source: "test".to_string(),
+            }),
+        };
+        let route = departure_chain_route("chicago_il_us", &departure);
+        let yard: Vec<bool> = route.legs.iter().map(|leg| leg.local_yard).collect();
+        assert_eq!(yard, vec![true, false, false]);
+        assert_eq!(route.legs[1].local_controls.len(), 1);
+        assert_eq!(
+            route.legs[2].local_cue,
+            "Turn left onto South Michigan Avenue."
+        );
     }
 }

@@ -8,8 +8,8 @@
 //! its own [`RouteGraph`] of the ways touching its box, so a search can never
 //! wander into another city's streets.
 
-use std::cmp::{Ordering, Reverse};
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::cmp::Ordering;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use ff_core::pyfmt::round_py_n;
@@ -19,10 +19,16 @@ use super::clip::{BBox, Clip};
 use super::common::{clean_text, haversine_mi};
 use super::screen::{tag, TagList};
 use super::segments::{
-    collapse_segments, RawEdge, Segment, JUNCTION_LINK, UNNAMED_SERVICE, UNNAMED_STREET,
+    bearing_deg, collapse_segments, RawEdge, Segment, JUNCTION_LINK, TURN_LOOKOUT_MI,
+    UNNAMED_SERVICE, UNNAMED_STREET,
 };
 use super::street_chain::{control_of, ControlKind, Facing};
-use super::yard_roads::{bans_trucks, is_blocking_barrier, is_yard_road, yard_road_path};
+use super::street_cost::fastest;
+use super::yard_roads::{
+    bans_trucks, is_blocking_barrier, is_bridge_traffic_gate, is_movable_bridge, is_yard_road,
+    yard_road_path,
+};
+use crate::world::layers::restrictions::{parse_maxheight_ft, parse_maxweight_tons};
 use crate::world::osm::bake::way_reading_in;
 
 /// How far an endpoint may stand from the nearest road node.
@@ -82,6 +88,19 @@ const UNROUTABLE_SERVICE: [&str; 8] = [
     "emergency_access",
     "bus",
     "slipway",
+];
+/// READ from OSM `service=*`: a service way that is no through road. It may
+/// lead into a yard at either end of a chain but is never driven between two
+/// streets (director ruling 2026-12-10).
+pub const NOT_THROUGH_SERVICE: [&str; 8] = [
+    "driveway",
+    "alley",
+    "parking_aisle",
+    "drive-through",
+    "drive_through",
+    "drive-thru",
+    "drive_thru",
+    "emergency_access",
 ];
 /// READ from OSM `access=*`: values that say the way is closed to a truck
 /// that has not been let in. `customers`, `delivery`, `destination`,
@@ -165,8 +184,14 @@ pub struct Edge {
     pub to: i64,
     pub miles: f64,
     pub road: Arc<str>,
-    /// The way's posted limit, or `None` where the map tags none.
+    /// The way's posted limit, or `None` where the map tags none. A limit
+    /// signed in km/h is its exact conversion, never rounded to 5 mph.
     pub mph: Option<f64>,
+    /// READ from the way geometry: the heading leaving `from` and the
+    /// heading arriving at `to`, each sampled [`TURN_LOOKOUT_MI`] along the
+    /// way as `segments::turn_geometry` samples a corner. Degrees, 0 to 360.
+    pub head_deg: f64,
+    pub tail_deg: f64,
 }
 
 /// The roads around one target.
@@ -194,18 +219,55 @@ pub struct RouteGraph {
     pub street_deg: HashMap<i64, u32>,
     /// The signal, stop and give-way nodes on this graph's roads.
     pub controls: HashMap<i64, (ControlKind, Facing)>,
+    /// The limit an untagged public edge is timed at, keyed by its node pair
+    /// (lower id first): the statute in town or outside, filled by the
+    /// caller that knows the town boundaries. See `street_cost.rs`.
+    pub fill_mph: HashMap<(i64, i64), f64>,
+    /// Public edges on ways tagged `hgv=designated`, both directions.
+    pub designated: HashSet<(i64, i64)>,
+    /// Public edges on `highway=residential` ways, both directions.
+    pub residential: HashSet<(i64, i64)>,
+    /// Public service edges whose `service=*` says they are no through road
+    /// ([`NOT_THROUGH_SERVICE`]), both directions: never driven between two
+    /// streets.
+    pub not_through: HashSet<(i64, i64)>,
+    /// Public edges on `junction=roundabout` or `circular` ways, in the
+    /// direction they are driven.
+    pub roundabout: HashSet<(i64, i64)>,
+    /// Public edges driven against their way's `oneway`: never routed.
+    pub against_oneway: usize,
+    /// Every edge turned around ([`super::outbound::reversed`]): a path
+    /// found here is driven backwards, so each corner falls on the other hand.
+    pub mirrored: bool,
 }
 
 impl RouteGraph {
+    /// Both directions of an edge whose geometry is not known: every corner
+    /// on it reads as straight.
     pub fn add_edge(&mut self, a: i64, b: i64, road: &Arc<str>, miles: f64, mph: Option<f64>) {
         for (from, to) in [(a, b), (b, a)] {
-            self.edges.entry(from).or_default().push(Edge {
-                to,
-                miles,
-                road: Arc::clone(road),
-                mph,
-            });
+            self.add_directed(from, to, road, miles, mph, (0.0, 0.0));
         }
+    }
+
+    /// One direction of an edge, with its (head, tail) headings.
+    pub fn add_directed(
+        &mut self,
+        from: i64,
+        to: i64,
+        road: &Arc<str>,
+        miles: f64,
+        mph: Option<f64>,
+        (head_deg, tail_deg): (f64, f64),
+    ) {
+        self.edges.entry(from).or_default().push(Edge {
+            to,
+            miles,
+            road: Arc::clone(road),
+            mph,
+            head_deg,
+            tail_deg,
+        });
     }
 
     pub fn add_yard_edge(&mut self, a: i64, b: i64, miles: f64) {
@@ -231,6 +293,13 @@ struct NetWay {
     /// The spoken label of a public way; `None` for a yard road.
     road: Option<Arc<str>>,
     no_truck: bool,
+    /// READ: `oneway` (and a roundabout's implied one): which way the way
+    /// may be driven.
+    oneway: Oneway,
+    designated: bool,
+    residential: bool,
+    not_through: bool,
+    roundabout: bool,
     service: bool,
     major: bool,
     mph: Option<f64>,
@@ -273,8 +342,20 @@ impl RoadNet {
                 .map(|(id, _)| *id)
                 .collect();
         }
+        // The nodes of every public movable span, then every node of a public
+        // way that is one or touches one: where a bridge's gates stand.
+        let span_nodes: HashSet<i64> = clip
+            .ways
+            .iter()
+            .filter(|way| is_movable_bridge(&way.tags) && road_label(&way.tags).is_some())
+            .flat_map(|way| way.refs.iter().copied())
+            .collect();
+        let mut bridge_nodes: HashSet<i64> = HashSet::new();
         for way in &clip.ways {
             let road = road_label(&way.tags);
+            if road.is_some() && way.refs.iter().any(|n| span_nodes.contains(n)) {
+                bridge_nodes.extend(way.refs.iter().copied());
+            }
             let private =
                 road.is_none() && opts.yard_roads && is_yard_road(&way.tags, &ROUTABLE_HIGHWAYS);
             if road.is_none() && !private {
@@ -313,7 +394,21 @@ impl RoadNet {
             }
             let highway = tag(&way.tags, "highway").unwrap_or("");
             net.ways.push(NetWay {
-                no_truck: opts.yard_roads && road.is_some() && bans_trucks(&way.tags),
+                no_truck: opts.yard_roads
+                    && road.is_some()
+                    && (bans_trucks(&way.tags) || too_low_or_light(&way.tags)),
+                oneway: oneway_of(&way.tags),
+                designated: tag(&way.tags, "hgv") == Some("designated"),
+                residential: highway == "residential",
+                roundabout: matches!(tag(&way.tags, "junction"), Some("roundabout" | "circular")),
+                not_through: highway == "service"
+                    && NOT_THROUGH_SERVICE.contains(
+                        &tag(&way.tags, "service")
+                            .unwrap_or("")
+                            .trim()
+                            .to_lowercase()
+                            .as_str(),
+                    ),
                 road: road.map(Arc::from),
                 service: highway == "service",
                 major: MAJOR_HIGHWAYS.contains(&highway),
@@ -322,11 +417,16 @@ impl RoadNet {
                     tag(&way.tags, "maxspeed:hgv"),
                     opts.bare_kmh,
                 )
-                .map(|(mph, _, _)| mph),
+                .map(|(mph, _, kmh)| exact_mph(mph, kmh)),
                 pts,
                 bbox,
             });
         }
+        net.barriers.retain(|id| {
+            clip.node_tags
+                .get(id)
+                .is_none_or(|tags| !is_bridge_traffic_gate(tags, bridge_nodes.contains(id)))
+        });
         net
     }
 
@@ -350,22 +450,22 @@ impl RoadNet {
             if b.n < bbox.s || bbox.n < b.s || b.e < bbox.w || bbox.e < b.w {
                 continue;
             }
-            let mut prev: Option<(i64, f64, f64)> = None;
-            for &(node, lat, lon, after_gap) in &way.pts {
+            for (i, &(node, lat, lon, after_gap)) in way.pts.iter().enumerate() {
                 match &way.road {
                     Some(_) => g.nodes.insert(node, (lat, lon)),
                     None => g.yard_nodes.insert(node, (lat, lon)),
                 };
-                if let Some((from, plat, plon)) = prev.filter(|_| !after_gap) {
-                    let miles = haversine_mi(plat, plon, lat, lon);
-                    if miles > 0.0 {
-                        match &way.road {
-                            Some(road) => g.add_public_edge(from, node, road, miles, way),
-                            None => g.add_yard_edge(from, node, miles),
-                        }
+                if i == 0 || after_gap {
+                    continue;
+                }
+                let (from, plat, plon, _) = way.pts[i - 1];
+                let miles = haversine_mi(plat, plon, lat, lon);
+                if miles > 0.0 {
+                    match &way.road {
+                        Some(road) => g.add_public_edge(i - 1, road, miles, way),
+                        None => g.add_yard_edge(from, node, miles),
                     }
                 }
-                prev = Some((node, lat, lon));
             }
         }
         g.barriers = self
@@ -385,11 +485,46 @@ impl RoadNet {
 }
 
 impl RouteGraph {
-    fn add_public_edge(&mut self, a: i64, b: i64, road: &Arc<str>, miles: f64, way: &NetWay) {
-        self.add_edge(a, b, road, miles, way.mph);
+    /// The public edge from `way.pts[i]` to `way.pts[i + 1]`, in each
+    /// direction its `oneway` allows.
+    fn add_public_edge(&mut self, i: usize, road: &Arc<str>, miles: f64, way: &NetWay) {
+        let (a, alat, alon, _) = way.pts[i];
+        let (b, blat, blon, _) = way.pts[i + 1];
+        let ahead = point_on_way(&way.pts, i, true);
+        let behind = point_on_way(&way.pts, i + 1, false);
+        if way.oneway != Oneway::Backward {
+            let headings = (
+                bearing_deg((alat, alon), ahead),
+                bearing_deg(behind, (blat, blon)),
+            );
+            self.add_directed(a, b, road, miles, way.mph, headings);
+        } else {
+            self.against_oneway += 1;
+        }
+        if way.oneway != Oneway::Forward {
+            let headings = (
+                bearing_deg((blat, blon), behind),
+                bearing_deg(ahead, (alat, alon)),
+            );
+            self.add_directed(b, a, road, miles, way.mph, headings);
+        } else {
+            self.against_oneway += 1;
+        }
         let both = [(a, b), (b, a)];
         if way.no_truck {
             self.no_truck.extend(both);
+        }
+        if way.designated {
+            self.designated.extend(both);
+        }
+        if way.residential {
+            self.residential.extend(both);
+        }
+        if way.not_through {
+            self.not_through.extend(both);
+        }
+        if way.roundabout {
+            self.roundabout.extend(both);
         }
         self.forward.insert((a, b));
         if way.major {
@@ -402,6 +537,84 @@ impl RouteGraph {
             *self.street_deg.entry(b).or_default() += 1;
         }
     }
+}
+
+/// Which way a way may be driven.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Oneway {
+    Both,
+    Forward,
+    Backward,
+}
+
+/// READ from OSM `oneway=*`; a roundabout is one way unless tagged
+/// otherwise.
+fn oneway_of(tags: &TagList) -> Oneway {
+    match tag(tags, "oneway").map(|v| v.trim().to_lowercase()) {
+        Some(v) if ["yes", "true", "1"].contains(&v.as_str()) => Oneway::Forward,
+        Some(v) if ["-1", "reverse"].contains(&v.as_str()) => Oneway::Backward,
+        Some(_) => Oneway::Both,
+        None if matches!(tag(tags, "junction"), Some("roundabout" | "circular")) => Oneway::Forward,
+        None => Oneway::Both,
+    }
+}
+
+/// The height of the game's truck, 13 ft 6 in, and the bottom of the band a
+/// tag in that range is read as the dimension law rather than a structure
+/// (`layers::restrictions::LEGAL_HEIGHT_FT`, 13.44 to 13.5 ft).
+const TRUCK_HEIGHT_FLOOR_FT: f64 = 13.44;
+/// The game's truck at its legal gross, 80,000 lb, in short tons.
+const TRUCK_GROSS_TONS: f64 = ff_core::sim::vehicle::LEGAL_GVW_LB / 2000.0;
+
+/// READ: the way is signed lower or lighter than the truck: `maxheight`
+/// under 13 ft 6 in, or `maxweight` (or `maxweight:hgv`) under 40 tons.
+fn too_low_or_light(tags: &TagList) -> bool {
+    let low = tag(tags, "maxheight")
+        .and_then(parse_maxheight_ft)
+        .is_some_and(|ft| ft < TRUCK_HEIGHT_FLOOR_FT);
+    let light = ["maxweight", "maxweight:hgv"].iter().any(|key| {
+        tag(tags, key)
+            .and_then(parse_maxweight_tons)
+            .is_some_and(|tons| tons < TRUCK_GROSS_TONS)
+    });
+    low || light
+}
+
+/// A limit signed in km/h as its exact conversion, to the hundredth (the
+/// way `data/street_limits.json` holds 50 km/h as 31.07): the reader rounds
+/// every limit to 5 mph, which turns a 50 km/h sign into 48.
+fn exact_mph(rounded_mph: f64, kmh: Option<i64>) -> f64 {
+    match kmh {
+        Some(kmh) => round_py_n(kmh as f64 / KMH_PER_MPH, 2),
+        None => rounded_mph,
+    }
+}
+const KMH_PER_MPH: f64 = 1.609_344;
+
+/// The point about [`TURN_LOOKOUT_MI`] along a way from `pts[start]`, never
+/// across a gap the clip left.
+fn point_on_way(pts: &[(i64, f64, f64, bool)], start: usize, forward: bool) -> (f64, f64) {
+    let mut total = 0.0;
+    let mut i = start;
+    loop {
+        let j = if forward {
+            if i + 1 >= pts.len() || pts[i + 1].3 {
+                break;
+            }
+            i + 1
+        } else {
+            if i == 0 || pts[i].3 {
+                break;
+            }
+            i - 1
+        };
+        total += haversine_mi(pts[i].1, pts[i].2, pts[j].1, pts[j].2);
+        i = j;
+        if total >= TURN_LOOKOUT_MI {
+            break;
+        }
+    }
+    (pts[i].1, pts[i].2)
 }
 
 /// The box a target's graph is cut to: its start, its end and any extra
@@ -471,7 +684,7 @@ pub struct Routed {
 
 /// The search gives up past this many miles: 1.8 times the expected road
 /// miles, never under 3.
-fn budget(approach_miles: f64) -> f64 {
+pub(super) fn budget(approach_miles: f64) -> f64 {
     (approach_miles * 1.8).max(3.0)
 }
 
@@ -520,9 +733,10 @@ fn why_disconnected(g: &RouteGraph, start: i64, end: i64) -> RouteFailure {
     }
 }
 
-/// The shortest path from `start` to the road node nearest `end`: over
-/// public roads, or failing that with the facility's own private road as its
-/// last stretch. `approach_miles` is the expected road distance, which sizes
+/// The fastest path for the truck (`street_cost.rs`: limits, corners, one-way
+/// streets and the truck's signs) from `start` to the road node nearest
+/// `end`: over public roads, or failing that with the facility's own private
+/// road as its last stretch. `approach_miles` is the expected road distance, which sizes
 /// the search.
 pub fn shortest(
     g: &RouteGraph,
@@ -546,53 +760,182 @@ pub fn shortest(
         return Err(RouteFailure::NoTargetRoad);
     }
     let limit = budget(approach_miles);
-    let mut dist: HashMap<i64, f64> = HashMap::from([(start_ref, 0.0)]);
-    let mut prev: HashMap<i64, (i64, &Edge)> = HashMap::new();
-    let mut heap = BinaryHeap::from([Reverse((Miles(0.0), start_ref))]);
-    while let Some(Reverse((Miles(miles), node))) = heap.pop() {
-        if node == end_ref {
-            break;
-        }
-        if miles > dist.get(&node).copied().unwrap_or(f64::INFINITY) || miles > limit {
-            continue;
-        }
-        // A gate is reached and never driven through, so a barrier on the
-        // facility's own snap node still lets the chain arrive there.
-        if g.truck_legal && g.barriers.contains(&node) {
-            continue;
-        }
-        for edge in g.edges.get(&node).into_iter().flatten() {
-            if g.truck_legal && g.no_truck.contains(&(node, edge.to)) {
-                continue;
-            }
-            let nd = miles + edge.miles;
-            if nd < dist.get(&edge.to).copied().unwrap_or(f64::INFINITY) {
-                dist.insert(edge.to, nd);
-                prev.insert(edge.to, (node, edge));
-                heap.push(Reverse((Miles(nd), edge.to)));
-            }
-        }
-    }
-    if !dist.contains_key(&end_ref) {
+    let steps = if start_ref == end_ref {
+        Some(Vec::new())
+    } else {
+        fastest(g, start_ref, end_ref, limit)
+    };
+    let Some(steps) = steps else {
         if connected(g, start_ref, end_ref, true, true) {
             return Err(RouteFailure::OverBudget);
         }
-        if !g.yard_edges.is_empty() {
-            return yard_road_route(g, start_ref, end);
+        let failure = if g.yard_edges.is_empty() {
+            why_disconnected(g, start_ref, end_ref)
+        } else {
+            match yard_road_route(g, start_ref, end) {
+                Ok(path) => return Ok(path),
+                Err(failure) => failure,
+            }
+        };
+        // Only a one-way trap is snapped again: start and end meet once
+        // one-way streets are ignored. An endpoint cut off by a way closed
+        // to the truck, or on an island of its own, stays disconnected.
+        if failure == RouteFailure::Disconnected && meet_ignoring_oneway(g, start_ref, end_ref) {
+            if let Some(path) = reachable_snap(g, start_ref, end, limit) {
+                return Ok(path);
+            }
+            if let Start::Near(lat, lon) = start {
+                if let Some(path) = start_snap_reaching(g, (lat, lon), end_ref, limit) {
+                    return Ok(path);
+                }
+            }
         }
-        return Err(why_disconnected(g, start_ref, end_ref));
+        return Err(failure);
+    };
+    Ok(path_of(g, start_ref, &steps))
+}
+
+/// The fallback for an endpoint whose nearest road node the truck cannot
+/// reach on legal streets: a one-way piece entered only from a motorway
+/// ramp, a private way or a parking aisle, or a road island inside the site.
+/// The endpoint is snapped again, to the nearest node the truck can reach
+/// from `start_ref` (one-way streets, gates and truck signs honoured), within
+/// the same radius. The chain then ends at that node; the row says how far
+/// it stands from the endpoint (`end_resnapped`).
+fn reachable_snap(
+    g: &RouteGraph,
+    start_ref: i64,
+    end: (f64, f64),
+    limit: f64,
+) -> Option<RoutePath> {
+    // The node must be one the truck can reach and also leave again for the
+    // start, or the departure fails where the arrival worked.
+    let there = legal_reach(g, start_ref, true);
+    let back = legal_reach(g, start_ref, false);
+    let both: HashMap<i64, (f64, f64)> = there
+        .intersection(&back)
+        .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+        .collect();
+    let (snap, dist) = nearest(&both, end.0, end.1)?;
+    if dist > TARGET_SNAP_RADIUS_MI || snap == start_ref {
+        return None;
     }
-    let mut nodes = vec![end_ref];
-    let mut labels: Vec<(&Arc<str>, Option<f64>)> = Vec::new();
-    let mut node = end_ref;
-    while node != start_ref {
-        let (before, edge) = prev[&node];
-        labels.push((&edge.road, edge.mph));
-        nodes.push(before);
-        node = before;
+    let steps = fastest(g, start_ref, snap, limit)?;
+    Some(path_of(g, start_ref, &steps))
+}
+
+/// The nodes the truck can legally reach from `root` (`forward`), or that
+/// can legally reach it: one-way streets, gates and truck signs honoured. A
+/// gate is arrived at but not driven through.
+fn legal_reach(g: &RouteGraph, root: i64, forward: bool) -> HashSet<i64> {
+    let honour = g.truck_legal;
+    let mut step: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            if honour && g.no_truck.contains(&(*from, edge.to)) {
+                continue;
+            }
+            let (a, b) = if forward {
+                (*from, edge.to)
+            } else {
+                (edge.to, *from)
+            };
+            step.entry(a).or_default().push(b);
+        }
     }
-    nodes.reverse();
-    labels.reverse();
+    let mut seen = HashSet::from([root]);
+    let mut stack = vec![root];
+    while let Some(node) = stack.pop() {
+        if honour && node != root && g.barriers.contains(&node) {
+            continue;
+        }
+        for &next in step.get(&node).into_iter().flatten() {
+            if seen.insert(next) {
+                stack.push(next);
+            }
+        }
+    }
+    if honour {
+        seen.retain(|n| *n == root || !g.barriers.contains(n));
+    }
+    seen
+}
+
+/// Whether `a` and `b` share a component of the public graph with every
+/// edge taken both ways.
+fn meet_ignoring_oneway(g: &RouteGraph, a: i64, b: i64) -> bool {
+    let mut both: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            both.entry(*from).or_default().push(edge.to);
+            both.entry(edge.to).or_default().push(*from);
+        }
+    }
+    let mut seen = HashSet::from([a]);
+    let mut stack = vec![a];
+    while let Some(n) = stack.pop() {
+        if n == b {
+            return true;
+        }
+        for &m in both.get(&n).into_iter().flatten() {
+            if seen.insert(m) {
+                stack.push(m);
+            }
+        }
+    }
+    false
+}
+
+/// The start-side twin of [`reachable_snap`]: a town centre snapped onto a
+/// one-way stub the truck cannot leave is snapped again, to the nearest node
+/// (within the town radius) from which `end_ref` can be reached legally.
+fn start_snap_reaching(
+    g: &RouteGraph,
+    centre: (f64, f64),
+    end_ref: i64,
+    limit: f64,
+) -> Option<RoutePath> {
+    // The start must reach the site, and the departure must get back to it.
+    let to_site = legal_reach(g, end_ref, false);
+    let from_site = legal_reach(g, end_ref, true);
+    let both: HashMap<i64, (f64, f64)> = to_site
+        .intersection(&from_site)
+        .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+        .collect();
+    let (start_ref, dist) = nearest(&both, centre.0, centre.1)?;
+    if dist > CITY_SNAP_RADIUS_MI || start_ref == end_ref {
+        return None;
+    }
+    let steps = fastest(g, start_ref, end_ref, limit)?;
+    Some(path_of(g, start_ref, &steps))
+}
+
+/// The fastest public path from `start_ref` to exactly `end_ref`, within the
+/// budget of `approach_miles`: no snapping, and no yard-road fallback.
+pub fn fastest_between(
+    g: &RouteGraph,
+    start_ref: i64,
+    end_ref: i64,
+    approach_miles: f64,
+) -> Option<RoutePath> {
+    if !g.nodes.contains_key(&start_ref) || !g.nodes.contains_key(&end_ref) {
+        return None;
+    }
+    let steps = if start_ref == end_ref {
+        Vec::new()
+    } else {
+        fastest(g, start_ref, end_ref, budget(approach_miles))?
+    };
+    Some(path_of(g, start_ref, &steps))
+}
+
+fn path_of(g: &RouteGraph, start_ref: i64, steps: &[(i64, Edge)]) -> RoutePath {
+    let mut nodes = vec![start_ref];
+    nodes.extend(steps.iter().map(|(_, edge)| edge.to));
+    let labels: Vec<(&Arc<str>, Option<f64>)> = steps
+        .iter()
+        .map(|(_, edge)| (&edge.road, edge.mph))
+        .collect();
     let coords: Vec<(f64, f64)> = nodes.iter().map(|n| g.nodes[n]).collect();
     let edges = labels
         .iter()
@@ -601,19 +944,20 @@ pub fn shortest(
             road: road.to_string(),
             miles: haversine_mi(coords[i].0, coords[i].1, coords[i + 1].0, coords[i + 1].1),
             mph: *mph,
+            roundabout: g.roundabout.contains(&(nodes[i], nodes[i + 1])),
         })
         .collect();
     let kinds = nodes
         .windows(2)
         .map(|pair| public_kind(g, pair[0], pair[1]))
         .collect();
-    Ok(RoutePath {
+    RoutePath {
         nodes,
         coords,
         edges,
         kinds,
         yard_miles: 0.0,
-    })
+    }
 }
 
 fn public_kind(g: &RouteGraph, a: i64, b: i64) -> EdgeKind {
@@ -655,6 +999,7 @@ fn yard_road_route(
                 road: UNNAMED_SERVICE.to_string(),
                 miles,
                 mph: None,
+                roundabout: false,
             });
             kinds.push(EdgeKind::Private);
             continue;
@@ -672,6 +1017,7 @@ fn yard_road_route(
             road: used.road.to_string(),
             miles,
             mph: used.mph,
+            roundabout: g.roundabout.contains(&(nodes[i], nodes[i + 1])),
         });
         kinds.push(public_kind(g, nodes[i], nodes[i + 1]));
     }
@@ -707,4 +1053,96 @@ pub fn route(
         total_miles,
         path,
     })
+}
+
+/// A diagnostic of the tool, for `FF_DISCONNECT_TRACE`: why a target the
+/// router calls disconnected is cut off. The start's and the end's snaps, the
+/// size of each one's component on the graph with one-way streets ignored,
+/// whether the two meet once one-way streets are ignored, and the end
+/// component's nodes when it is small. Nothing in the bake reads it.
+pub fn disconnect_diag(g: &RouteGraph, start: Start, end: (f64, f64)) -> String {
+    let start_snap = match start {
+        Start::Terminal(node) => Some((node, 0.0)),
+        Start::Near(lat, lon) => nearest(&g.nodes, lat, lon),
+    };
+    let end_snap = nearest(&g.nodes, end.0, end.1);
+    let (Some((s, s_mi)), Some((e, e_mi))) = (start_snap, end_snap) else {
+        return "{\"snap\": \"none\"}".into();
+    };
+    let mut both: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            both.entry(*from).or_default().push(edge.to);
+            both.entry(edge.to).or_default().push(*from);
+        }
+    }
+    for (from, edges) in &g.yard_edges {
+        for (to, _) in edges {
+            both.entry(*from).or_default().push(*to);
+            both.entry(*to).or_default().push(*from);
+        }
+    }
+    let component = |root: i64| {
+        let mut seen = HashSet::from([root]);
+        let mut stack = vec![root];
+        while let Some(n) = stack.pop() {
+            for &m in both.get(&n).into_iter().flatten() {
+                if seen.insert(m) {
+                    stack.push(m);
+                }
+            }
+        }
+        seen
+    };
+    let end_comp = component(e);
+    let start_comp_len = component(s).len();
+    let meet = end_comp.contains(&s);
+    let directed_from_start = {
+        let mut seen = HashSet::from([s]);
+        let mut stack = vec![s];
+        while let Some(n) = stack.pop() {
+            for edge in g.edges.get(&n).into_iter().flatten() {
+                if seen.insert(edge.to) {
+                    stack.push(edge.to);
+                }
+            }
+        }
+        seen.len()
+    };
+    let reach_nodes: HashMap<i64, (f64, f64)> = {
+        let mut seen = HashSet::from([s]);
+        let mut stack = vec![s];
+        while let Some(n) = stack.pop() {
+            if g.truck_legal && g.barriers.contains(&n) && n != s {
+                continue;
+            }
+            for edge in g.edges.get(&n).into_iter().flatten() {
+                if !(g.truck_legal && g.no_truck.contains(&(n, edge.to))) && seen.insert(edge.to) {
+                    stack.push(edge.to);
+                }
+            }
+        }
+        seen.iter()
+            .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+            .collect()
+    };
+    let nearest_reachable_mi = nearest(&reach_nodes, end.0, end.1).map_or(-1.0, |(_, d)| d);
+    let mut small: Vec<i64> = if end_comp.len() <= 400 {
+        end_comp.iter().copied().collect()
+    } else {
+        Vec::new()
+    };
+    small.sort_unstable();
+    let ids: Vec<String> = small.iter().map(i64::to_string).collect();
+    let (elat, elon) = g.nodes[&e];
+    format!(
+        "{{\"start\": {s}, \"start_snap_mi\": {s_mi:.3}, \"end\": {e}, \"end_lat\": {elat}, \
+         \"end_lon\": {elon}, \"end_snap_mi\": {e_mi:.3}, \"start_component\": {start_comp_len}, \
+         \"end_component\": {}, \"meet_ignoring_oneway\": {meet}, \"reached_from_start\": \
+         {directed_from_start}, \"nearest_reachable_mi\": {nearest_reachable_mi:.3}, \
+         \"yard_nodes\": {}, \"end_component_nodes\": [{}]}}",
+        end_comp.len(),
+        g.yard_nodes.len(),
+        ids.join(", ")
+    )
 }
