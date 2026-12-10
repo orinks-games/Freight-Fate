@@ -6,7 +6,7 @@
 
 use serde_json::{json, Value};
 
-use super::segments::TURN_MIN_DEG;
+use super::segments::{Segment, TURN_MIN_DEG};
 use super::street_cost::{link_secs, priced_time_scale, turn_secs};
 use crate::cli::{Args, Spec};
 use crate::util::Result;
@@ -14,20 +14,52 @@ use crate::util::Result;
 const USAGE: &str = "usage: cargo tools facility-wheel-seconds --input FILE [--pacing N]";
 
 /// The wheel seconds of one chain's stored segments at pacing `full`, with
-/// its miles and its priced corners.
+/// its miles and its priced corners. Each street is timed at the limit the
+/// game drives on it (`limit_mph`), or at `speed_mph` in a row baked before
+/// the street detail.
 pub fn chain_wheel_secs(segments: &[Value], full: f64) -> (f64, f64, usize) {
+    streets_wheel_secs(
+        segments.iter().map(|seg| {
+            let mph = seg["limit_mph"]
+                .as_f64()
+                .or_else(|| seg["speed_mph"].as_f64())
+                .unwrap_or(25.0);
+            (
+                seg["miles"].as_f64().unwrap_or(0.0),
+                mph,
+                seg["cue"].as_str().unwrap_or(""),
+                seg["turn_deg"].as_f64().unwrap_or(0.0),
+            )
+        }),
+        full,
+    )
+}
+
+/// [`chain_wheel_secs`] of segments as the router builds them.
+pub fn segments_wheel_secs(segments: &[Segment], full: f64) -> f64 {
+    streets_wheel_secs(
+        segments.iter().map(|seg| {
+            let mph = seg.detail.as_ref().map_or(seg.speed_mph, |d| d.limit_mph);
+            (seg.miles, mph, seg.cue.as_str(), seg.turn_deg)
+        }),
+        full,
+    )
+    .0
+}
+
+/// (miles, mph, cue, turn degrees) per street, priced as the router prices
+/// a path: each street at its limit, each spoken corner by `turn_secs`.
+fn streets_wheel_secs<'a>(
+    streets: impl Iterator<Item = (f64, f64, &'a str, f64)>,
+    full: f64,
+) -> (f64, f64, usize) {
     let mut secs = 0.0;
     let mut miles = 0.0;
     let mut corners = 0;
     let mut prev_mph: Option<f64> = None;
-    for seg in segments {
-        let mi = seg["miles"].as_f64().unwrap_or(0.0);
-        let mph = seg["speed_mph"]
-            .as_f64()
-            .or_else(|| seg["limit_mph"].as_f64())
-            .unwrap_or(25.0);
-        let cue = seg["cue"].as_str().unwrap_or("").to_lowercase();
-        let deg = seg["turn_deg"].as_f64().unwrap_or(0.0).abs();
+    for (mi, mph, cue, deg) in streets {
+        let cue = cue.to_lowercase();
+        let deg = deg.abs();
         if let Some(in_mph) = prev_mph {
             let sign = if cue.contains(" left") { -1.0 } else { 1.0 };
             if deg >= TURN_MIN_DEG && !cue.starts_with("continue") {

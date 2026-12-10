@@ -100,7 +100,7 @@ struct Run {
     roundabout: bool,
 }
 
-fn add_speed(speed_miles: &mut Vec<(f64, f64)>, mph: f64, miles: f64) {
+pub(super) fn add_speed(speed_miles: &mut Vec<(f64, f64)>, mph: f64, miles: f64) {
     match speed_miles.iter_mut().find(|(have, _)| *have == mph) {
         Some(entry) => entry.1 += miles,
         None => speed_miles.push((mph, miles)),
@@ -110,7 +110,7 @@ fn add_speed(speed_miles: &mut Vec<(f64, f64)>, mph: f64, miles: f64) {
 /// The posted limit covering the most miles (ties to the higher limit), or
 /// the default where no way on the run carries one: 25 for a named street,
 /// 15 for a road with no name of its own.
-fn resolve_speed(speed_miles: &[(f64, f64)], road: &str) -> f64 {
+pub(super) fn resolve_speed(speed_miles: &[(f64, f64)], road: &str) -> f64 {
     let mut best: Option<(f64, f64)> = None;
     for &(mph, miles) in speed_miles {
         if best.is_none_or(|(b_mph, b_miles)| (miles, mph) > (b_miles, b_mph)) {

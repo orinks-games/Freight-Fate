@@ -472,6 +472,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         provinces.iter().cloned().collect::<Vec<_>>().join(", "),
         show(&batch_coverage)
     );
+    if let Some(report) = router.report() {
+        println!("{report}");
+    }
     println!("Merge: {}", show(&merge_block));
     println!("Whole file after the merge:\n{}", show(&coverage));
     let corners = coverage.get("corners").and_then(Value::as_i64).unwrap_or(0);
