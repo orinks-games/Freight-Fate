@@ -304,12 +304,19 @@ impl DrivingState {
 
     /// Lane keeping on full takes the exit, and the exit lane opens only
     /// beside the right lane, so it moves there itself: one lane at a time
-    /// from the two-mile anchor in, and only into a lane this same clearance
-    /// reading calls open. It used to hold whatever lane the truck was in, so
-    /// a truck that pulled out around traffic three miles out rode the middle
-    /// lane through the gore and missed the destination exit twice, each
-    /// loop-back promising "lane keeping will take it" (owner's drive, I-94
-    /// into Chicago, 2026-10-01).
+    /// from the two-mile anchor in. It used to hold whatever lane the truck
+    /// was in, so a truck that pulled out around traffic three miles out rode
+    /// the middle lane through the gore and missed the destination exit
+    /// twice, each loop-back promising "lane keeping will take it" (owner's
+    /// drive, I-94 into Chicago, 2026-10-01).
+    ///
+    /// Each move drops in behind traffic the way the move back from a pass
+    /// does: real vehicle lengths and the pass return's headway
+    /// (`pass_return_blocker`), checked on every frame of the move, and an
+    /// ease under a vehicle pacing the truck in that lane. The wide mirror
+    /// footprint never cleared in a stream passing on the right, and the
+    /// truck missed the exit from the left lane of five in 7 of 9 rush-hour
+    /// seeds on I-10 into Phoenix (brief 6 ruling 5b, 2026-12-10).
     pub fn keep_right_for_exit(&mut self, ctx: &mut GameContext, stop: &RoadStop) {
         let ahead = stop.at_mi - self.trip.position_mi;
         if self.in_right_lane_for_exit()
@@ -322,10 +329,18 @@ impl DrivingState {
             return;
         }
         let target = self.lane.lane - 1;
-        if self.lane_closes_ahead(target) || !self.lane_gap_open(target) {
+        if self.lane_closes_ahead(target) {
+            return;
+        }
+        if !self.pass_return_open(target) {
+            // Held by traffic, which is lane keeping's call and not the
+            // driver's: the lane it waits in is excused while it lasts.
+            self.keep_right_excused_s = KEEP_RIGHT_EXCUSE_S;
+            self.ease_for_pacer(target);
             return;
         }
         self.begin_lane_change(target);
+        self.exit_drop_in = true;
         let name = lane_label(target, self.lane.lane_count);
         ctx.say_event_with(
             format!("Changing to the {name} lane for the exit."),
@@ -572,7 +587,7 @@ impl DrivingState {
         }
         let count = self.lane.lane_count;
         let ended = target >= count;
-        let open = if self.pass_returning {
+        let open = if self.pass_returning || self.exit_drop_in {
             self.pass_return_open(target)
         } else {
             self.lane_gap_open(target)
@@ -582,6 +597,7 @@ impl DrivingState {
         }
         self.lane_change_target = None;
         self.keeping_lane_change = false;
+        self.exit_drop_in = false;
         // The truck stays where it is because lane keeping called the move
         // off, so the CB has nothing to say about it being there.
         self.keep_right_excused_s = KEEP_RIGHT_EXCUSE_S;
@@ -689,6 +705,7 @@ impl DrivingState {
         self.lane_change_target = Some(target);
         self.keeping_lane_change = true;
         self.pass_returning = false;
+        self.exit_drop_in = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
         self.lane_signal_timer = 0.0;
     }

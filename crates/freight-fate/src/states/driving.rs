@@ -990,6 +990,9 @@ pub struct DrivingState {
     /// Lane keeping is moving back after a pass: the landing line is the
     /// tail of going around traffic, not a lane change the driver made.
     pub pass_returning: bool,
+    /// Lane keeping is moving right for an exit, so the move keeps the pass
+    /// return's headway rather than the wide mirror footprint.
+    pub exit_drop_in: bool,
     /// Lane keeping chose the change underway, so it keeps watching the lane
     /// it is moving into and calls the move off if that lane fills or ends.
     pub keeping_lane_change: bool,
