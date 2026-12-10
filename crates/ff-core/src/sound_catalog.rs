@@ -844,6 +844,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "It means you braked hard, which you know.",
     ),
     (
+        "vehicle/brake_clunk",
+        "The brake valve as you press the pedal, right after you pressed it.",
+    ),
+    (
         "vehicle/brake_hiss_bed",
         "The air letting off after you released the brake pedal.",
     ),
