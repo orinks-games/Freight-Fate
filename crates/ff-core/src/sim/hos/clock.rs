@@ -273,6 +273,9 @@ pub struct HosClock {
     /// Kilometers this road trip has driven under Canadian rules, toward
     /// the 75 km personal-use allowance ([`super::CANADA_PERSONAL_USE_KM`]).
     pub road_trip_canada_km: f64,
+    /// Which hours rules the clock has been counting under
+    /// ([`super::CountedUnder`]).
+    pub counted_under: super::CountedUnder,
 }
 
 impl Default for HosClock {
@@ -301,6 +304,7 @@ impl Default for HosClock {
             destination_goal: DestinationGoalState::None,
             personal_travel: PersonalTravelState::Inactive,
             road_trip_canada_km: 0.0,
+            counted_under: super::CountedUnder::Unknown,
         }
     }
 }
@@ -1341,6 +1345,9 @@ impl HosClock {
                     json!(self.road_trip_canada_km),
                 );
             }
+            if self.counted_under != super::CountedUnder::Unknown {
+                obj.insert("counted_under".to_string(), json!(self.counted_under.key()));
+            }
         }
         data
     }
@@ -1449,6 +1456,9 @@ impl HosClock {
             destination_goal,
             personal_travel,
             road_trip_canada_km: py_float_or(obj.get("road_trip_canada_km"), 0.0).unwrap_or(0.0),
+            counted_under: super::CountedUnder::from_key(
+                obj.get("counted_under").and_then(Value::as_str),
+            ),
         })
     }
 }

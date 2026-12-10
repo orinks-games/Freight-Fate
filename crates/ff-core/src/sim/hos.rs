@@ -16,6 +16,7 @@
 //! and overnight parking rolls stay here.
 
 mod clock;
+mod counted_under;
 mod duty_log;
 mod hours_state;
 mod parked_rest;
@@ -27,6 +28,8 @@ mod safe_parking;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_relaxed_words;
+#[cfg(test)]
 mod tests_rest;
 #[cfg(test)]
 mod tests_restart;
@@ -34,6 +37,7 @@ mod warnings;
 pub use warnings::HoursNotice;
 
 pub use clock::{CycleEntry, HosClock, HosEvent, HosLimit};
+pub use counted_under::{CountedUnder, CountedUnderEvent};
 pub use duty_log::{DutyLog, DutySegment, DutyTotals};
 pub use hours_state::{hours_text, HoursLeft, HoursLimit, HoursOwed, HoursState};
 pub use parked_rest::{ParkedRest, ParkedRestEvent, RejoinedRest};

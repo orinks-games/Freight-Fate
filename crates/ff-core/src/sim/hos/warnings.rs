@@ -14,6 +14,19 @@ pub struct HoursNotice {
     pub urgent: bool,
 }
 
+impl PartialEq<&str> for HoursNotice {
+    fn eq(&self, other: &&str) -> bool {
+        self.text == *other
+    }
+}
+
+impl std::ops::Deref for HoursNotice {
+    type Target = str;
+    fn deref(&self) -> &str {
+        &self.text
+    }
+}
+
 /// What clears a limit of `kind` under the rules in force, for the
 /// countdown's "Then a 10-hour rest."
 fn owed_for(clock: &HosClock, limit: HoursLimit) -> HoursOwed {

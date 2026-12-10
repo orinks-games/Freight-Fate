@@ -437,7 +437,11 @@ fn tools_list() -> Value {
              A CARRYOVER line \
              gives the carry-over state of a career copied from 1.9 (native, settled \
              or carrier_choice_due), the carrier key, home_city (blank when none is \
-             saved) and home_terminal_city. An HOURS line gives cycle_left (cycle \
+             saved) and home_terminal_city. An HOURS line gives the hours state that \
+             every readout words (hours=not_enforced, paused, can_drive with limit, left \
+             minutes and owed, or out_of_hours with limit, owed and grace), counted_under \
+             (unknown, relaxed or realistic: the rules the clock has counted under), \
+             cycle_left (cycle \
              minutes left, or unenforced), restart_offer (none, fresh or finish: the \
              restart row on offer), restart_rest_left (off-duty minutes the cycle \
              restart still needs), hos_rules (the rules the driver's logbook is under), \

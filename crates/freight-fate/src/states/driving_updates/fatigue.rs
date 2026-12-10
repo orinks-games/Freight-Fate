@@ -76,6 +76,10 @@ impl DrivingState {
     pub fn update_hours_and_fatigue_with_minutes(&mut self, ctx: &mut GameContext, gm: f64) {
         let moving = self.trip.truck.speed_mph() > 5.0;
         let mode = ctx.settings.hos_mode.clone();
+        hos_mut_of(ctx).observe_mode(&mode);
+        if let Some(team) = self.team.as_mut() {
+            team.off_wheel_hos.observe_mode(&mode);
+        }
         let first_jurisdiction_frame = !self.hos_jurisdiction_initialized;
         let jurisdiction = self.current_jurisdiction(ctx);
         let rules = HosRules::for_jurisdiction(&jurisdiction);
