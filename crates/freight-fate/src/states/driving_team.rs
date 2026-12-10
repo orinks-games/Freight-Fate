@@ -75,6 +75,8 @@ pub struct ShiftLog {
     pub miles: f64,
     pub game_minutes: f64,
     pub fuel_stops: Vec<String>,
+    /// What the co-driver's fuel cost the player on this shift.
+    pub fuel_spent: f64,
     pub scales: Vec<String>,
     pub notes: Vec<String>,
     /// The player's cycle restarted while the co-driver held the wheel:
@@ -569,6 +571,11 @@ fn wake_summary(co_driver_name: &str, log: &ShiftLog, distance_text: &str) -> St
         drove.push_str(&format!(" and fueled at {stop}"));
     }
     drove.push('.');
+    if log.fuel_spent > 0.0 {
+        let cost = ff_core::models::solvency::money_text(log.fuel_spent);
+        drove.push(' ');
+        drove.push_str(&format!("Fuel on this shift cost {cost}."));
+    }
     let mut summary = format!("{slept} {drove}");
     for note in &log.notes {
         summary.push(' ');
@@ -708,6 +715,27 @@ impl DrivingState {
 mod tests {
     use super::{summon_line, wake_summary, ShiftLog};
     use ff_core::l10n::{Catalog, Translator};
+
+    #[test]
+    fn the_wake_summary_says_what_the_co_drivers_fuel_cost() {
+        let log = ShiftLog {
+            miles: 324.0,
+            game_minutes: 324.0,
+            fuel_stops: vec!["Pilot Travel Center Stratford".into()],
+            fuel_spent: 1010.4,
+            ..ShiftLog::default()
+        };
+        assert_eq!(
+            wake_summary("Dan", &log, "522 kilometers"),
+            "You slept 5.4 hours. Dan drove 522 kilometers and fueled at \
+             Pilot Travel Center Stratford. Fuel on this shift cost 1,010 dollars."
+        );
+        let unpaid = ShiftLog {
+            fuel_spent: 0.0,
+            ..log
+        };
+        assert!(!wake_summary("Dan", &unpaid, "522 kilometers").contains("dollars"));
+    }
 
     #[test]
     fn june_stays_verbatim_through_handbacks_and_wake_summary() {
