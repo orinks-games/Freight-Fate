@@ -29576,6 +29576,18 @@
             "spoken": "Passing Burnaby"
           },
           {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 16.73,
+            "lat": 49.10418,
+            "lon": -122.76946,
+            "spoken": "Crossing the Serpentine River",
+            "water": "river",
+            "osm": "way 72833284",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72833284 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Langley",
             "at_mi": 18.6,
             "off_mi": 3.54,
@@ -29592,6 +29604,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 52555902, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Langley Township"
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 20.82,
+            "lat": 49.14234,
+            "lon": -122.73471,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 72832949",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72832949 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 21.95,
+            "lat": 49.15891,
+            "lon": -122.73466,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 85465759",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 85465759 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Port Coquitlam",
@@ -30410,6 +30448,32 @@
             "spoken": "Passing Langley"
           },
           {
+            "name": "South Arm Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 15.2,
+            "lat": 49.15975,
+            "lon": -122.94268,
+            "spoken": "Crossing the South Arm Fraser River",
+            "water": "river",
+            "osm": "way 475121622",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 475121622 (South Arm Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 15.44
+          },
+          {
+            "name": "Annacis Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 16.54,
+            "lat": 49.17577,
+            "lon": -122.95521,
+            "spoken": "Crossing the Annacis Channel",
+            "water": "channel",
+            "osm": "way 95307065",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 95307065 (Annacis Channel); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 16.66
+          },
+          {
             "name": "Canadian Lacrosse Hall of Fame",
             "category": "museum",
             "kind": "point",
@@ -30472,6 +30536,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=city node 6006378717, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Richmond"
+          },
+          {
+            "name": "Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 23.98,
+            "lat": 49.20203,
+            "lon": -123.07723,
+            "spoken": "Crossing the Fraser River",
+            "water": "river",
+            "osm": "way 1531995849",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1531995849 (Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 24.51
+          },
+          {
+            "name": "Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 24.47,
+            "lat": 49.20805,
+            "lon": -123.07711,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 72811554",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72811554 (Fraser River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Belcarra",
@@ -70129,6 +70219,18 @@
             "spoken": "Passing Extension"
           },
           {
+            "name": "Millstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.81,
+            "lat": 49.17473,
+            "lon": -123.98417,
+            "spoken": "Crossing the Millstone River",
+            "water": "river",
+            "osm": "way 152277757",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152277757 (Millstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Lantzville",
             "at_mi": 9.8,
             "off_mi": 0.47,
@@ -70145,6 +70247,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 432636152, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Nanoose Bay"
+          },
+          {
+            "name": "Englishman River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 20.7,
+            "lat": 49.30032,
+            "lon": -124.27414,
+            "spoken": "Crossing the Englishman River",
+            "water": "river",
+            "osm": "way 203974895",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 203974895 (Englishman River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Parksville",
@@ -70181,6 +70295,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 52555933, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Hilliers"
+          },
+          {
+            "name": "Cameron River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 39.3,
+            "lat": 49.29109,
+            "lon": -124.65598,
+            "spoken": "Crossing the Cameron River",
+            "water": "river",
+            "osm": "way 152428710",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152428710 (Cameron River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bowser",
@@ -77587,6 +77713,18 @@
             "spoken": "Passing Bowser"
           },
           {
+            "name": "Cameron River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 12.68,
+            "lat": 49.29109,
+            "lon": -124.65597,
+            "spoken": "Crossing the Cameron River",
+            "water": "river",
+            "osm": "way 152428710",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152428710 (Cameron River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Hilliers",
             "at_mi": 21.5,
             "off_mi": 0.45,
@@ -77623,6 +77761,18 @@
             "spoken": "Passing Parksville"
           },
           {
+            "name": "Englishman River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.42,
+            "lat": 49.30026,
+            "lon": -124.27395,
+            "spoken": "Crossing the Englishman River",
+            "water": "river",
+            "osm": "way 203974895",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 203974895 (Englishman River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Nanoose Bay",
             "at_mi": 37.3,
             "off_mi": 0.61,
@@ -77639,6 +77789,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 269838514, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Lantzville"
+          },
+          {
+            "name": "Millstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 50.28,
+            "lat": 49.17469,
+            "lon": -123.98445,
+            "spoken": "Crossing the Millstone River",
+            "water": "river",
+            "osm": "way 152277757",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152277757 (Millstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Extension",
@@ -99824,6 +99986,31 @@
             "spoken": "Passing Anmore"
           },
           {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.08,
+            "lat": 49.15892,
+            "lon": -122.7349,
+            "spoken": "Crossing the Serpentine River",
+            "water": "river",
+            "osm": "way 85465759",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 85465759 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.24,
+            "lat": 49.14209,
+            "lon": -122.73492,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 72832949",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72832949 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Langley Township",
             "at_mi": 3.7,
             "off_mi": 6.99,
@@ -99840,6 +100027,45 @@
             "kind": "point",
             "source": "OpenStreetMap place=city node 3627489932, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Langley"
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 7.27,
+            "lat": 49.10434,
+            "lon": -122.7694,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 72833284",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72833284 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 9.39,
+            "lat": 49.09437,
+            "lon": -122.80116,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 72833284",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72833284 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Serpentine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 13.12,
+            "lat": 49.08698,
+            "lon": -122.84026,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 850229946",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 850229946 (Serpentine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "New Westminster",
@@ -111023,6 +111249,86 @@
             "spoken": "Passing Belcarra"
           },
           {
+            "name": "Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 7.15,
+            "lat": 49.20802,
+            "lon": -123.07725,
+            "spoken": "Crossing the Fraser River",
+            "water": "river",
+            "osm": "way 72811554",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72811554 (Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 7.68
+          },
+          {
+            "name": "Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 7.6,
+            "lat": 49.20201,
+            "lon": -123.07732,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1531995849",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1531995849 (Fraser River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Annacis Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 15.48,
+            "lat": 49.17572,
+            "lon": -122.95536,
+            "spoken": "Crossing the Annacis Channel",
+            "water": "channel",
+            "osm": "way 95307065",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 95307065 (Annacis Channel); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 15.6
+          },
+          {
+            "name": "South Arm Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 16.71,
+            "lat": 49.15963,
+            "lon": -122.94294,
+            "spoken": "Crossing the South Arm Fraser River",
+            "water": "river",
+            "osm": "way 475121622",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 475121622 (South Arm Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 16.94
+          },
+          {
+            "name": "South Arm Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 20.5,
+            "lat": 49.15975,
+            "lon": -122.94269,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 475121622",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 475121622 (South Arm Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 20.73,
+            "silent": "named_before"
+          },
+          {
+            "name": "Annacis Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 21.84,
+            "lat": 49.17577,
+            "lon": -122.95521,
+            "spoken": "",
+            "water": "channel",
+            "osm": "way 95307065",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 95307065 (Annacis Channel); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 21.95,
+            "silent": "named_before"
+          },
+          {
             "name": "Canadian Lacrosse Hall of Fame",
             "category": "museum",
             "kind": "point",
@@ -111094,6 +111400,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=city node 6006378717, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Richmond"
+          },
+          {
+            "name": "South Arm Fraser River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.43,
+            "lat": 49.12175,
+            "lon": -123.07564,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 475121622",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 475121622 (South Arm Fraser River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 33.23,
+            "silent": "named_before"
+          },
+          {
+            "name": "Deas Slough",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 33.19,
+            "lat": 49.11507,
+            "lon": -123.06736,
+            "spoken": "Crossing Deas Slough",
+            "water": "creek",
+            "osm": "way 72835574",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 72835574 (Deas Slough); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "bridges": [
