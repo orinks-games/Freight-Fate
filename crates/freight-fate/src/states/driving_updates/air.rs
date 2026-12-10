@@ -183,6 +183,14 @@ impl DrivingState {
             // pickup completion, see city_pickup.py); the catalog entry and
             // id stay so the cloud validator's allow-list never sees a
             // removed id.
+        } else if self.trip.truck.air_ready() && !self.trip.truck.parking_brake {
+            // Ready with the brake off: the truck is already being driven, so
+            // there is no release left to announce. A trip that began with
+            // the brake off and the air still building never latched this,
+            // and the first stop with the brake set, the delivery gate, said
+            // "Air ready." hours after the air was built (facility streets
+            // playtest, 2026-12-09).
+            self.air_ready_said = true;
         } else if self.trip.truck.air_low_warning() {
             // Re-arm the ready cue only after a genuine depletion (low-air), not
             // the routine 100-125 psi compressor cycling: the parking-release

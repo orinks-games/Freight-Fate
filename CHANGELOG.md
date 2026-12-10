@@ -211,6 +211,11 @@
 
 ### Fixed
 
+- **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp light when facility streets lie ahead, and "Air ready." is no longer said at the delivery gate.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
 - **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
 - **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.

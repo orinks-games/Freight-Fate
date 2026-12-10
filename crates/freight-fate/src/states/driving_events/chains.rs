@@ -142,10 +142,10 @@ impl DrivingState {
         if announce {
             let street = Self::start_street_text(&route);
             ctx.audio.play_with("ui/notify", 0.7, 0.0);
-            let message = format!(
-                "{street}.{first_corner} {} to the facility gate.",
-                self.trip.distance_text(route.miles())
-            );
+            // Quarter steps under a mile and a bit: a 0.51 mile chain was
+            // "1 mile to the facility gate." (New York, 2026-12-09).
+            let distance_text = self.trip.ahead_text(route.miles());
+            let message = format!("{street}.{first_corner} {distance_text} to the facility gate.");
             self.announce_streets(ctx, message, !first_corner.is_empty());
         }
         true
