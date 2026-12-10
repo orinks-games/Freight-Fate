@@ -1,6 +1,7 @@
 //! The no-chains reminder the dispatch board speaks once before it
 //! accepts a load that needs chains the truck does not carry.
 
+use ff_core::data::route_words::spoken_leg_highway;
 use ff_core::models::jobs::Job;
 use ff_core::sim::chain_control::{posted_level, RoadReading};
 use ff_core::sim::real_weather_alerts::{alerts_raise_chain_law, warm_route_alerts};
@@ -44,14 +45,14 @@ pub(super) fn chain_reminder_before_accepting(ctx: &mut GameContext, job: &Job) 
         },
     );
     if let Some(ahead) = posted_chain_law_on_route(ctx, &trip) {
-        let highway = ahead.highway;
+        let highway = spoken_leg_highway(&ahead.state, true, &ahead.highway);
         return Some(format!(
             "A chain law is in effect on {highway} on this route. You have no chains. The \
              garage here sells them. Enter again to accept."
         ));
     }
     let ahead = trip.chain_carry_corridors().into_iter().next()?;
-    let highway = ahead.highway;
+    let highway = spoken_leg_highway(&ahead.state, true, &ahead.highway);
     Some(format!(
         "Trucks on {highway} must carry chains this season. You have no chains. The garage \
          here sells them. Enter again to accept."

@@ -73,7 +73,7 @@ fn the_chain_from_a_terminal_starts_on_the_street_the_ramp_meets() {
         .expect("a chain from exit 68");
     assert_eq!(
         route.legs[0].local_cue,
-        "Start on Jonathan Moore Pike (SR 46)."
+        "Start on Jonathan Moore Pike (State Road 46)."
     );
     assert!(route.legs.len() > 2);
     assert!(w.facility_exit_route(COLUMBUS, YARD, 1).unwrap().is_none());

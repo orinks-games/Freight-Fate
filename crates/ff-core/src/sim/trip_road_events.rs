@@ -109,7 +109,10 @@ impl Trip {
                     start + 0.6,
                     "route_merge",
                     "right",
-                    format!("traffic merging for {}", self.route.legs[i].highway),
+                    format!(
+                        "traffic merging for {}",
+                        self.route.legs[i].spoken_highway()
+                    ),
                 );
             }
         }
