@@ -5742,7 +5742,7 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
-#: crates/ff-core/src/data/data_resources.rs crates/ff-core/src/data/grades.rs crates/ff-core/src/models/jobs/cross_border.rs crates/ff-core/src/sim/hos.rs
+#: crates/ff-core/src/data/data_resources.rs crates/ff-core/src/data/grades.rs crates/ff-core/src/models/country_words.rs crates/ff-core/src/models/jobs/cross_border.rs
 msgid "us"
 msgstr ""
 
@@ -9142,6 +9142,13 @@ msgid ""
 "Apply to a carrier first: a leased-on tractor is leased to a carrier."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/business.rs
+msgid ""
+"Hold a clear {licence}: no lessor puts a suspended or disqualified driver "
+"in a truck."
+msgstr ""
+
 #: crates/ff-core/src/models/business.rs
 msgid ""
 "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a "
@@ -9498,6 +9505,24 @@ msgstr ""
 msgid ""
 "You now hold both the tank vehicle and hazmat endorsements, the X "
 "combination on a real license. Bulk fuel freight is open."
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs
+msgid ""
+"You now hold tank training and the dangerous goods certificate. Bulk fuel "
+"freight is open."
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs
+msgid "Reminder: your tank training is done."
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/trailers.rs
+msgid "tank"
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs
+msgid "Reminder: your doubles training is done."
 msgstr ""
 
 #. placeholders: {gate_label}
@@ -10356,6 +10381,25 @@ msgstr ""
 msgid "The top of the company-driver ladder."
 msgstr ""
 
+#: crates/ff-core/src/models/career_ladder.rs
+msgid ""
+"Dispatch now lets you choose your own loads from the board, with more "
+"machinery, construction, and bulk opportunities."
+msgstr ""
+
+#: crates/ff-core/src/models/career_ladder.rs
+msgid ""
+"Senior company-driver status, the dispatch board grows to seven offers per "
+"visit, and the dangerous goods course opens under Licenses and training."
+msgstr ""
+
+#: crates/ff-core/src/models/career_ladder.rs
+msgid ""
+"The owner-operator buy-in opens once its other requirements are met: you "
+"buy a tractor of your own and haul for the carrier as a leased-on "
+"owner-operator. Port pass enrollment opens under Licenses and training."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/ff-core/src/models/career_ladder.rs
 msgid "Level up!"
@@ -10513,7 +10557,7 @@ msgid ""
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
-msgid "The TWIC port card is open now."
+msgid "The port pass is open now."
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
@@ -10564,6 +10608,12 @@ msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
 msgid "Run like a senior company driver"
+msgstr ""
+
+#: crates/ff-core/src/models/career_level_guidance.rs
+msgid ""
+"Premium lanes and specialized freight are open. Under Licenses and "
+"training, the dangerous goods course finishes while you keep driving."
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
@@ -10800,6 +10850,11 @@ msgstr ""
 
 #: crates/ff-core/src/models/career_training.rs
 msgid ""
+"Keep building seniority, clean service, training, and better carrier lanes."
+msgstr ""
+
+#: crates/ff-core/src/models/career_training.rs
+msgid ""
 "Keep building seniority, clean service, endorsements, and better carrier "
 "lanes."
 msgstr ""
@@ -10943,6 +10998,11 @@ msgstr ""
 #. placeholders: {clears}
 #: crates/ff-core/src/models/carrier_fleet.rs
 msgid " until it clears {clears}"
+msgstr ""
+
+#. placeholders: {licence}, {when}
+#: crates/ff-core/src/models/carrier_fleet.rs
+msgid "your {licence} is suspended{when}"
 msgstr ""
 
 #. placeholders: {when}
@@ -11103,6 +11163,15 @@ msgstr ""
 msgid "working"
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Hold a clear {licence}."
+msgstr ""
+
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Hold a clear CDL."
+msgstr ""
+
 #: crates/ff-core/src/models/carrier_move.rs
 msgid "Finish your current load before changing carriers."
 msgstr ""
@@ -11114,10 +11183,6 @@ msgstr ""
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 #: crates/ff-core/src/models/carrier_move.rs
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
-msgstr ""
-
-#: crates/ff-core/src/models/carrier_move.rs
-msgid "Hold a clear CDL."
 msgstr ""
 
 #: crates/ff-core/src/models/carrier_move.rs
@@ -11369,6 +11434,22 @@ msgstr ""
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr ""
 
+#: crates/ff-core/src/models/country_words.rs crates/ff-core/src/radio/state.rs crates/ff-core/src/settings.rs crates/freight-fate/src/states/driving/lifecycle.rs
+msgid "on"
+msgstr ""
+
+#: crates/ff-core/src/models/country_words.rs
+msgid "canada"
+msgstr ""
+
+#: crates/ff-core/src/models/country_words.rs
+msgid "Class 1 licence"
+msgstr ""
+
+#: crates/ff-core/src/models/country_words.rs
+msgid "AZ licence"
+msgstr ""
+
 #: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/dispatch_fit.rs
 msgid "training"
 msgstr ""
@@ -11508,10 +11589,6 @@ msgid ""
 "trailers, legal nationwide, and the rear one wanders."
 msgstr ""
 
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/trailers.rs
-msgid "tank"
-msgstr ""
-
 #: crates/ff-core/src/models/credentials.rs
 msgid "tank vehicle"
 msgstr ""
@@ -11533,10 +11610,6 @@ msgid ""
 "it, and liquid food at level 21."
 msgstr ""
 
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
-msgid "hazmat"
-msgstr ""
-
 #: crates/ff-core/src/models/credentials.rs
 msgid "hazmat endorsement"
 msgstr ""
@@ -11552,10 +11625,6 @@ msgid ""
 "Your hazmat background check cleared, and the hazmat endorsement, the "
 "letter H, is on your license. Placarded chemical freight is now available. "
 "Placards mean every scale is watching."
-msgstr ""
-
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs
-msgid "twic"
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
@@ -11588,9 +11657,284 @@ msgid ""
 "whose networks allow them."
 msgstr ""
 
+#: crates/ff-core/src/models/credentials.rs
+msgid "doubles training"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "tank training"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "dangerous goods certificate"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "port pass"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "dangerous goods"
+msgstr ""
+
 #. placeholders: {gate_label}
-#: crates/ff-core/src/models/credentials.rs crates/freight-fate/src/states/city_business.rs
+#: crates/ff-core/src/models/credentials.rs
+msgid "the {gate_label}"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"liquid food products from level 21, and bulk fuel once you also hold the "
+"dangerous goods certificate"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"You finished doubles training. Twin-trailer parcel freight is now "
+"available. Two short trailers, and the rear one wanders."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"You finished tank training. Liquid bulk opens from here, bulk fuel once you "
+"also hold the dangerous goods certificate, and liquid food at level 21."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Your dangerous goods training is done, and you hold the dangerous goods "
+"certificate. Placarded chemical freight is now available. Placards mean "
+"every scale is watching."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Your port pass is approved. Container freight out of the port terminals is "
+"now available."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already have tank training."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already have doubles training."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already hold the dangerous goods certificate."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already hold the port pass."
+msgstr ""
+
+#. placeholders: {gate_label}
+#: crates/ff-core/src/models/credentials.rs
 msgid "You already hold the {gate_label}."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires tank training first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires doubles training first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the dangerous goods certificate first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the port pass first."
+msgstr ""
+
+#. placeholders: {gate_label}
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the {gate_label} first."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Matching freight is unlocked."
+msgstr ""
+
+#. placeholders: {left}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr ""
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "You have {grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {wait_days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+" The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+
+#. placeholders: {wait_days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+" The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+
+#. placeholders: {wait_days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+" The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+
+#. placeholders: {py_capitalize}, {days}
+#: crates/ff-core/src/models/credentials.rs
+msgid "{py_capitalize}: training in progress, about {days} days left"
+msgstr ""
+
+#. placeholders: {py_capitalize}, {days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"{py_capitalize}: security clearance in progress, about {days} days left"
+msgstr ""
+
+#. placeholders: {py_capitalize}, {days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"{py_capitalize}: background check in progress, about {days} days left"
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Your dangerous goods training finishes while you drive."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Your port pass security clearance clears while you drive."
+msgstr ""
+
+#. placeholders: {gate_label}
+#: crates/ff-core/src/models/credentials.rs
+msgid "Your {gate_label} background check clears while you drive."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course booked: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course booked: {grouped} dollars. The training takes about {wait_days} days "
+"and finishes while you drive. You have {grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete, application submitted: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The security "
+"clearance takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The background "
+"check takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Your dangerous goods certificate is already in the works. The training is "
+"not done yet."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Your port pass is already in the works. The security clearance has not "
+"cleared yet."
 msgstr ""
 
 #. one sentence of a longer line
@@ -11614,11 +11958,6 @@ msgstr ""
 #. placeholders: {min_level}
 #: crates/ff-core/src/models/credentials.rs
 msgid "The school books this course for level {min_level} drivers and up."
-msgstr ""
-
-#. placeholders: {gate_label}
-#: crates/ff-core/src/models/credentials.rs
-msgid "Requires the {gate_label} first."
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
@@ -11651,11 +11990,6 @@ msgstr ""
 msgid "Course only: {grouped} dollars from level {min_level}."
 msgstr ""
 
-#. placeholders: {gate_label}
-#: crates/ff-core/src/models/credentials.rs
-msgid "the {gate_label}"
-msgstr ""
-
 #: crates/ff-core/src/models/credentials.rs
 msgid "a clean recent record"
 msgstr ""
@@ -11663,13 +11997,6 @@ msgstr ""
 #. placeholders: {join}
 #: crates/ff-core/src/models/credentials.rs
 msgid " Needs {join} first."
-msgstr ""
-
-#. placeholders: {wait_days}
-#: crates/ff-core/src/models/credentials.rs
-msgid ""
-" The background check takes about {wait_days} days and clears while you "
-"drive."
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
@@ -11687,6 +12014,28 @@ msgstr ""
 #. placeholders: {grouped}
 #: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/solvency.rs crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/cat_scale.rs
 msgid "{grouped} dollars"
+msgstr ""
+
+#. placeholders: {wait_days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ", training done in about {wait_days} days"
+msgstr ""
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "training done in about {wait_days} days"
+msgstr ""
+
+#. placeholders: {wait_days}
+#: crates/ff-core/src/models/credentials.rs
+msgid ", security clearance clears in about {wait_days} days"
+msgstr ""
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "security clearance clears in about {wait_days} days"
 msgstr ""
 
 #. placeholders: {wait_days}
@@ -11950,10 +12299,41 @@ msgstr ""
 msgid "{carrier} will not end your seat over your record or what you owe."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Dispatch trust: none."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Dispatch trust: none. With your {licence} disqualified for life there is no "
+"dispatch."
+msgstr ""
+
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "With your {licence} disqualified for life there is no dispatch."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid ""
 "Dispatch trust: none. With a lifetime CDL disqualification there is no "
 "dispatch."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Dispatch trust: last chance. No loads at all while your {licence} is "
+"{status_verb}."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "No loads at all while your {licence} is {status_verb}."
 msgstr ""
 
 #. placeholders: {status_verb}
@@ -12184,10 +12564,49 @@ msgstr ""
 msgid "disqualification"
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Close out this career removes the save."
+msgstr ""
+
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again. "
+"Close out this career removes the save."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid ""
 "Your CDL is disqualified for life, so this career cannot drive again. Close "
 "out this career removes the save."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"A second major offence disqualifies it for life, and there is no waiting it "
+"out."
+msgstr ""
+
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "That was the second major offence on your {licence}."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"That was the second major offence on your {licence}. A second major offence "
+"disqualifies it for life, and there is no waiting it out."
 msgstr ""
 
 #: crates/ff-core/src/models/enforcement.rs
@@ -12219,8 +12638,21 @@ msgid ""
 "new career from the title menu."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Your {licence} is disqualified for life, so the seat is not coming back."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid "Your CDL is disqualified for life, so the seat is not coming back."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}, {status_noun}, {clears}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Your {licence} is {status_verb}, so the yard holds your seat until the "
+"{status_noun} ends {clears}."
 msgstr ""
 
 #. placeholders: {status_verb}, {status_noun}, {clears}
@@ -12334,6 +12766,24 @@ msgstr ""
 msgid "suspended"
 msgstr ""
 
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Record: your {licence} is disqualified for life."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Record: your {licence} is disqualified for life. You cannot take driving "
+"work."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "You cannot take driving work."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid ""
 "Record: your CDL is disqualified for life. You cannot take driving work."
@@ -12343,6 +12793,17 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/ff-core/src/models/enforcement.rs
 msgid "It clears {clears_text}."
+msgstr ""
+
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Record: {licence} {verb}, {left} remaining."
+msgstr ""
+
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Record: {licence} {verb}, {left} remaining. It clears {clears_text}."
 msgstr ""
 
 #. placeholders: {verb}, {left}
@@ -12385,6 +12846,16 @@ msgstr ""
 msgid "major offenses"
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid " One more major offence disqualifies your {licence} for life."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid " One more before your {licence} is suspended for 60 days."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid " One more major offense disqualifies your CDL for life."
 msgstr ""
@@ -12398,21 +12869,40 @@ msgstr ""
 msgid "Record: {join}.{tail}{consequence}"
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Dispatch board."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Dispatch board. Your {licence} is disqualified for life, so there is no "
+"driving work here. The board is listed for reference only."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "The board is listed for reference only."
+msgstr ""
+
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Your {licence} is disqualified for life, so there is no driving work here."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid ""
 "Dispatch board. Your CDL is disqualified for life, so there is no driving "
 "work here. The board is listed for reference only."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/ff-core/src/models/enforcement.rs
-msgid "Dispatch board."
-msgstr ""
-
-#. placeholders: {status_verb}, {clears_text}
+#. placeholders: {licence}, {status_verb}, {clears_text}
 #: crates/ff-core/src/models/enforcement.rs
 msgid ""
-"Dispatch board. Your CDL is {status_verb}. Driving jobs return "
+"Dispatch board. Your {licence} is {status_verb}. Driving jobs return "
 "{clears_text}."
 msgstr ""
 
@@ -12422,14 +12912,46 @@ msgstr ""
 msgid "Driving jobs return {clears_text}."
 msgstr ""
 
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Your {licence} is {status_verb}."
+msgstr ""
+
+#. placeholders: {status_verb}, {clears_text}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"Dispatch board. Your CDL is {status_verb}. Driving jobs return "
+"{clears_text}."
+msgstr ""
+
 #. placeholders: {status_verb}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/enforcement.rs
 msgid "Your CDL is {status_verb}."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"You cannot take driving work. Your {licence} is disqualified for life."
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid "You cannot take driving work with a lifetime CDL disqualification."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "You cannot take this job while your {licence} is {status_verb}."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}, {clears_text}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"You cannot take this job while your {licence} is {status_verb}. It clears "
+"{clears_text}."
 msgstr ""
 
 #. placeholders: {status_verb}
@@ -12449,9 +12971,26 @@ msgstr ""
 msgid "suspension"
 msgstr ""
 
+#. placeholders: {licence}, {status_noun}
+#: crates/ff-core/src/models/enforcement.rs
+msgid "Wait out the {licence} {status_noun}"
+msgstr ""
+
 #. placeholders: {status_noun}
 #: crates/ff-core/src/models/enforcement.rs
 msgid "Wait out the CDL {status_noun}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "You cannot drive, not even without a trailer."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"You cannot drive, not even without a trailer. Your {licence} is "
+"disqualified for life."
 msgstr ""
 
 #: crates/ff-core/src/models/enforcement.rs
@@ -12464,6 +13003,28 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/ff-core/src/models/enforcement.rs
 msgid "The {noun} ends {clears_text}."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}."
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}, {noun}, {clears_text}, {wait_out_label}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}. The {noun} ends {clears_text}. {wait_out_label} is on the "
+"terminal menu."
+msgstr ""
+
+#. placeholders: {wait_out_label}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/enforcement.rs
+msgid "{wait_out_label} is on the terminal menu."
 msgstr ""
 
 #. placeholders: {status_verb}
@@ -12485,13 +13046,20 @@ msgstr ""
 #. placeholders: {wait_out_label}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/enforcement.rs
-msgid "{wait_out_label} is on the terminal menu."
+msgid "Choose {wait_out_label} on this menu to skip ahead."
 msgstr ""
 
-#. placeholders: {wait_out_label}
+#. placeholders: {licence}, {status_noun}, {days_text}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/enforcement.rs
-msgid "Choose {wait_out_label} on this menu to skip ahead."
+msgid "wait out the {licence} {status_noun}, {days_text} remaining."
+msgstr ""
+
+#. placeholders: {licence}, {status_noun}, {days_text}, {wait_out_label}
+#: crates/ff-core/src/models/enforcement.rs
+msgid ""
+"wait out the {licence} {status_noun}, {days_text} remaining. Choose "
+"{wait_out_label} on this menu to skip ahead."
 msgstr ""
 
 #. placeholders: {status_noun}, {days_text}
@@ -12507,13 +13075,28 @@ msgid ""
 "{wait_out_label} on this menu to skip ahead."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid "{licence}: disqualified for life"
+msgstr ""
+
 #: crates/ff-core/src/models/enforcement.rs
 msgid "CDL: disqualified for life"
+msgstr ""
+
+#. placeholders: {licence}, {status_verb}, {left}
+#: crates/ff-core/src/models/enforcement.rs
+msgid "{licence}: {status_verb}, {left} remaining"
 msgstr ""
 
 #. placeholders: {status_verb}, {left}
 #: crates/ff-core/src/models/enforcement.rs
 msgid "CDL: {status_verb}, {left} remaining"
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/ff-core/src/models/enforcement.rs
+msgid "{licence}: clear"
 msgstr ""
 
 #: crates/ff-core/src/models/enforcement.rs
@@ -13008,12 +13591,20 @@ msgstr ""
 msgid "placarded hazardous materials"
 msgstr ""
 
+#: crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
+msgid "hazmat"
+msgstr ""
+
 #: crates/ff-core/src/models/jobs/catalog.rs
 msgid "bulk fuel"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
 msgid "liquid food products"
+msgstr ""
+
+#: crates/ff-core/src/models/jobs/catalog.rs
+msgid "twic"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
@@ -13561,8 +14152,23 @@ msgstr ""
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your {licence} is disqualified for life."
+msgstr ""
+
 #: crates/ff-core/src/models/profile/border_authority.rs
 msgid "Your CDL is disqualified for life."
+msgstr ""
+
+#. placeholders: {licence}, {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your {licence} is disqualified until {clears}."
+msgstr ""
+
+#. placeholders: {licence}, {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your {licence} is suspended until {clears}."
 msgstr ""
 
 #. placeholders: {clears}
@@ -13904,6 +14510,13 @@ msgid ""
 "You keep your career level, your experience, your endorsements, your "
 "driving record, and everything else you own. Nothing about your career was "
 "reset and no save was lost."
+msgstr ""
+
+#: crates/ff-core/src/models/solvency.rs
+msgid ""
+"You keep your career level, your experience, your training, your driving "
+"record, and everything else you own. Nothing about your career was reset "
+"and no save was lost."
 msgstr ""
 
 #. one sentence of a longer line
@@ -15513,10 +16126,6 @@ msgstr ""
 
 #: crates/ff-core/src/radio/state.rs crates/freight-fate/src/states/driving_radio_app.rs
 msgid "favorite"
-msgstr ""
-
-#: crates/ff-core/src/radio/state.rs crates/ff-core/src/settings.rs crates/freight-fate/src/states/driving/lifecycle.rs crates/freight-fate/src/states/driving_controls/info.rs
-msgid "on"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
@@ -18853,6 +19462,14 @@ msgstr ""
 msgid "passing"
 msgstr ""
 
+#: crates/ff-core/src/sim/traffic_manager/vehicle.rs crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_core.rs crates/freight-fate/src/states/driving_lane_gap.rs
+msgid "state trooper"
+msgstr ""
+
+#: crates/ff-core/src/sim/traffic_manager/vehicle.rs
+msgid "police car"
+msgstr ""
+
 #: crates/ff-core/src/sim/traffic_manager/vehicle.rs crates/ff-core/src/sim/trip_models.rs
 msgid "right lane"
 msgstr ""
@@ -18861,8 +19478,8 @@ msgstr ""
 msgid "your lane"
 msgstr ""
 
-#: crates/ff-core/src/sim/traffic_manager/vehicle.rs crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_core.rs crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "state trooper"
+#: crates/ff-core/src/sim/traffic_manager/vehicle.rs
+msgid "police car ahead"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager/vehicle.rs
@@ -19694,6 +20311,10 @@ msgid "hours-of-service violation"
 msgstr ""
 
 #: crates/ff-core/src/sim/trip/update.rs
+msgid "Police in the construction zone clock your speed."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip/update.rs
 msgid "Trooper in the construction zone clocks your speed."
 msgstr ""
 
@@ -19708,7 +20329,18 @@ msgstr ""
 #: crates/ff-core/src/sim/trip/update.rs
 msgid ""
 "It is Roadcheck week. Inspectors are out in force for three days, scales "
+"are open and police are checking paperwork."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip/update.rs
+msgid ""
+"It is Roadcheck week. Inspectors are out in force for three days, scales "
 "are open and troopers are checking paperwork."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip/update.rs
+msgid ""
+"A police officer pulls in behind you for a routine roadside inspection."
 msgstr ""
 
 #: crates/ff-core/src/sim/trip/update.rs
@@ -19725,13 +20357,25 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/ff-core/src/sim/trip/update.rs
-msgid "A trooper stops you for a log check."
+msgid "A police officer stops you for a log check."
 msgstr ""
 
 #. placeholders: {context}
 #. one sentence of a longer line
 #: crates/ff-core/src/sim/trip/update.rs
 msgid "CB reports a patrol on this {context}."
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/sim/trip/update.rs
+msgid ""
+"CB reports a patrol on this {context}. A police officer stops you for a log "
+"check."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/trip/update.rs
+msgid "A trooper stops you for a log check."
 msgstr ""
 
 #. placeholders: {context}
@@ -20219,6 +20863,21 @@ msgstr ""
 
 #. placeholders: {distance}, {side}
 #: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: two drivers say police are working {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: a driver says police are working {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: an old report of police {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
 msgid "{distance}: two drivers say troopers are working {side}."
 msgstr ""
 
@@ -20278,6 +20937,21 @@ msgstr ""
 #. placeholders: {distance}, {side}
 #: crates/ff-core/src/sim/trip_traffic.rs
 msgid "{distance}: an old report of the chain control checking rigs {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: two drivers call a police car {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: a driver reports a police car {side}."
+msgstr ""
+
+#. placeholders: {distance}, {side}
+#: crates/ff-core/src/sim/trip_traffic.rs
+msgid "{distance}: an old report of a police car {side}."
 msgstr ""
 
 #. placeholders: {distance}, {side}
@@ -22593,6 +23267,16 @@ msgstr ""
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
+msgstr ""
+
+#. placeholders: {home}, {police}
+#: crates/freight-fate/src/app.rs
+msgid "; home_words {home}; police_words {police}"
+msgstr ""
+
+#. placeholders: {home}
+#: crates/freight-fate/src/app.rs
+msgid "; home_words {home}"
 msgstr ""
 
 #. placeholders: {i}
@@ -25244,6 +25928,10 @@ msgid "none yet"
 msgstr ""
 
 #: crates/freight-fate/src/states/career_stats.rs
+msgid "Training and certificates"
+msgstr ""
+
+#: crates/freight-fate/src/states/career_stats.rs
 msgid "Endorsements"
 msgstr ""
 
@@ -26512,6 +27200,10 @@ msgid "Pay for driving empty: {grouped} dollars."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board/details.rs
+msgid "No cargo, no trailer program, no training needed."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/board/details.rs
 msgid "No cargo, no trailer program, no endorsement needed."
 msgstr ""
 
@@ -27354,6 +28046,22 @@ msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Nothing to wait out."
+msgstr ""
+
+#. placeholders: {licence}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Your {licence} is clear."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Your {licence} is clear. Nothing to wait out."
+msgstr ""
+
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr ""
@@ -27362,6 +28070,18 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "It is {clock_text}, {time_of_day}."
+msgstr ""
+
+#. placeholders: {py_capitalize}, {licence}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "{py_capitalize} served, {licence} clear."
+msgstr ""
+
+#. placeholders: {py_capitalize}, {licence}, {clock_text}, {time_of_day}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
 msgstr ""
 
 #. placeholders: {py_capitalize}
@@ -27596,6 +28316,12 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid ""
+"Level, reputation, dispatch trust, driving record and licence, balance and "
+"debt, training and certificates, lifetime numbers, and rest."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
 "Level, reputation, dispatch trust, driving record and CDL, balance and "
 "debt, endorsements, lifetime numbers, and rest."
 msgstr ""
@@ -27606,6 +28332,12 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/city_business.rs
 msgid "Licenses and training"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Carrier certificates, licence training, the dangerous goods certificate and "
+"the port pass. Courses cost money and game time, and some add a wait."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -28899,6 +29631,12 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
 msgid ""
+"Enter books a course. Courses take game time, and some finish while you "
+"drive. Escape returns to the terminal."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
 "Enter books a course. Courses take game time, and a background check runs "
 "while you drive. Escape returns to the terminal."
 msgstr ""
@@ -28923,46 +29661,6 @@ msgstr ""
 msgid ""
 "Course complete, and you earned the {gate_label}. Matching freight is "
 "unlocked."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Matching freight is unlocked."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Course complete, application submitted: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}, {wait_days}, {grouped2}
-#: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Course complete, application submitted: {grouped} dollars. The background "
-"check takes about {wait_days} days and clears while you drive. You have "
-"{grouped2} dollars left."
-msgstr ""
-
-#. placeholders: {wait_days}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr ""
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr ""
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-#: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
@@ -29012,20 +29710,23 @@ msgstr ""
 msgid "It unlocks {unlocks}."
 msgstr ""
 
-#. placeholders: {py_capitalize}, {days}
-#: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"{py_capitalize}: background check in progress, about {days} days left"
-msgstr ""
-
-#. placeholders: {gate_label}
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Your {gate_label} background check clears while you drive."
-msgstr ""
-
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business.rs
 msgid "Course done, paperwork filed."
+msgstr ""
+
+#. placeholders: {unlocks}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Course done, paperwork filed. The credential activates when it comes "
+"through, and unlocks {unlocks}."
+msgstr ""
+
+#. placeholders: {unlocks}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"The credential activates when it comes through, and unlocks {unlocks}."
 msgstr ""
 
 #. placeholders: {unlocks}
@@ -29152,12 +29853,6 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/border_authority.rs
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business/border_authority.rs
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -29496,12 +30191,6 @@ msgstr ""
 #. placeholders: {owned}
 #: crates/freight-fate/src/states/city_business/equipment.rs
 msgid " tier {owned}"
-msgstr ""
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business/equipment.rs
-msgid "You have {grouped2} dollars left."
 msgstr ""
 
 #. placeholders: {label}, {tier_part}, {grouped}
@@ -34595,6 +35284,13 @@ msgstr ""
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 #: crates/freight-fate/src/states/driving_core/state_helpers.rs
 msgid ""
+"Police ticketed you for illegal parking, {grouped} "
+"dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
 "A trooper ticketed you for illegal parking, {grouped} "
 "dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
 msgstr ""
@@ -36268,15 +36964,15 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}."
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}."
 msgstr ""
 
 #. placeholders: {reason}, {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}. They are pulling you in for a walk-around inspection."
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}. They are pulling you in for a walk-around inspection."
 msgstr ""
 
 #. one sentence of a longer line
@@ -36288,7 +36984,23 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
+"A trooper on this {reason} looked the truck over as they passed and saw "
+"{detail}."
+msgstr ""
+
+#. placeholders: {reason}, {detail}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"A trooper on this {reason} looked the truck over as they passed and saw "
+"{detail}. They are pulling you in for a walk-around inspection."
+msgstr ""
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"A police officer on this {reason} saw {detail} and wants a look at the "
+"truck."
 msgstr ""
 
 #. one sentence of a longer line
@@ -36304,8 +37016,31 @@ msgstr ""
 #. placeholders: {reason}, {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Double tap to signal, then stop on the "
+"shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgstr ""
+
+#. placeholders: {reason}, {detail}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {detail}, {control_hint}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal with {control_hint} and stop on the "
+"shoulder."
 msgstr ""
 
 #. placeholders: {reason}, {detail}, {control_hint}
@@ -36319,13 +37054,33 @@ msgstr ""
 #. placeholders: {reason}, {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal and stop on the shoulder."
 msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Signal and stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {detail}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+"wants a look at the truck. Signal and stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {what}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "A police officer on this {reason} saw {what}."
+msgstr ""
+
+#. placeholders: {reason}, {what}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Double tap to signal, then stop on the shoulder."
 msgstr ""
 
 #. placeholders: {reason}, {what}
@@ -36344,8 +37099,22 @@ msgstr ""
 #. placeholders: {reason}, {what}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal with {control_hint} and stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {what}, {control_hint}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
 "with {control_hint} and stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {what}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal and stop on the shoulder."
 msgstr ""
 
 #. placeholders: {reason}, {what}
@@ -36366,12 +37135,26 @@ msgstr ""
 #. placeholders: {reason}, {damage_pct}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
+"A police officer on this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+
+#. placeholders: {reason}, {damage_pct}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
 "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid "Back on the highway. Repair the truck at the next safe stop."
+msgstr ""
+
+#. placeholders: {reason}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"A police officer on this {reason} saw you running the chain control without "
+"chains on the drives."
 msgstr ""
 
 #. placeholders: {reason}
@@ -36388,6 +37171,13 @@ msgstr ""
 #. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
+"A police officer on this {reason} watched you close right up on the vehicle "
+"ahead."
+msgstr ""
+
+#. placeholders: {reason}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
 "A trooper on this {reason} watched you close right up on the vehicle ahead."
 msgstr ""
 
@@ -36397,11 +37187,21 @@ msgstr ""
 
 #. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "A police officer on this {reason} saw you running dark."
+msgstr ""
+
+#. placeholders: {reason}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "A trooper on this {reason} saw you running dark."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Back on the highway. Keep your lights on after dark."
+msgstr ""
+
+#. placeholders: {reason}, {what}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "A police officer on this {reason} pulled you over for {what}."
 msgstr ""
 
 #. placeholders: {reason}, {what}
@@ -37955,6 +38755,11 @@ msgstr ""
 
 #. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_events/ramp_crossing.rs crates/freight-fate/src/states/driving_updates/lanes.rs
+msgid "A police officer working this {reason} saw it"
+msgstr ""
+
+#. placeholders: {reason}
+#: crates/freight-fate/src/states/driving_events/ramp_crossing.rs crates/freight-fate/src/states/driving_updates/lanes.rs
 msgid "A trooper working this {reason} saw it"
 msgstr ""
 
@@ -38376,6 +39181,22 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/stops.rs
 msgid "Rest-stop planning unavailable during a police stop."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Resolve the police stop first. Double tap to signal the police stop."
+msgstr ""
+
+#. placeholders: {exit_hint}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Press {exit_hint} to signal the police stop."
+msgstr ""
+
+#. placeholders: {exit_hint}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid ""
+"Resolve the police stop first. Press {exit_hint} to signal the police stop."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/stops.rs
@@ -42149,6 +42970,25 @@ msgstr ""
 msgid "Rest, repairs, and the garage are still open."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "Your money and your truck are safe."
+msgstr ""
+
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "Your {licence} is {verb} for {left}."
+msgstr ""
+
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"Your {licence} is {verb} for {left}. Driving jobs are off the dispatch "
+"board until it ends, {clears_text}. Your money and your truck are safe. "
+"Rest, repairs, and the garage are still open."
+msgstr ""
+
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states.rs
@@ -42163,9 +43003,25 @@ msgid ""
 "repairs, and the garage are still open."
 msgstr ""
 
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states.rs
-msgid "Your money and your truck are safe."
+msgid ""
+"One more inside {SERIOUS_WINDOW_DAYS} days and your {licence} is suspended "
+"for 60 days, and driving jobs stop until it ends."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "That is a serious violation on your record."
+msgstr ""
+
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"That is a serious violation on your record. One more inside "
+"{SERIOUS_WINDOW_DAYS} days and your {licence} is suspended for 60 days, and "
+"driving jobs stop until it ends."
 msgstr ""
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
@@ -42174,11 +43030,6 @@ msgstr ""
 msgid ""
 "One more inside {SERIOUS_WINDOW_DAYS} days and your CDL is suspended for 60 "
 "days, and driving jobs stop until it ends."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states.rs
-msgid "That is a serious violation on your record."
 msgstr ""
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
@@ -42209,6 +43060,13 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"A second major offence disqualifies a commercial licence for life, so this "
+"driver will not drive commercially again."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
 msgid "Everything you learned still applies."
 msgstr ""
 
@@ -42225,6 +43083,30 @@ msgstr ""
 msgid ""
 "Rest, repairs, and the garage still work here, and the dispatch board can "
 "still be read, but there is no driving work and no date this clears."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "That is your second major offence."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"That is your second major offence. A second major offence disqualifies a "
+"commercial licence for life, so this driver will not drive commercially "
+"again. Nothing is taken away: {name} keeps every dollar, the truck, and the "
+"whole record, and you can open this career any time to look back over it. "
+"Rest, repairs, and the garage still work here, and the dispatch board can "
+"still be read, but there is no driving work and no date this clears. When "
+"you want the road again, start a new career from the title menu. Everything "
+"you learned still applies."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"When you want the road again, start a new career from the title menu."
 msgstr ""
 
 #. one sentence of a longer line
@@ -42252,10 +43134,28 @@ msgid ""
 "license for life, so this driver will not drive commercially again."
 msgstr ""
 
+#. placeholders: {licence}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states.rs
 msgid ""
-"When you want the road again, start a new career from the title menu."
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year disqualification."
+msgstr ""
+
+#. placeholders: {licence}, {suspension_text}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year "
+"disqualification. {suspension_text} One more major offence is a lifetime "
+"disqualification."
+msgstr ""
+
+#. placeholders: {suspension_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"{suspension_text} One more major offence is a lifetime disqualification."
 msgstr ""
 
 #. one sentence of a longer line
@@ -42293,9 +43193,11 @@ msgstr ""
 msgid "Ran off the road asleep"
 msgstr ""
 
+#. placeholders: {licence}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states.rs
-msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgid ""
+"Do it again and it becomes a fatigued-driving violation on your {licence}."
 msgstr ""
 
 #. placeholders: {f}
@@ -42304,6 +43206,41 @@ msgstr ""
 msgid ""
 "Running off the road asleep is a preventable safety incident and it goes on "
 "your record: {f} points off your reputation."
+msgstr ""
+
+#. placeholders: {f}, {licence}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"Running off the road asleep is a preventable safety incident and it goes on "
+"your record: {f} points off your reputation. Do it again and it becomes a "
+"fatigued-driving violation on your {licence}."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"Driving impaired by fatigue is a violation, so this one counts against your "
+"licence as well as {f} points off your reputation."
+msgstr ""
+
+#. placeholders: {times_now_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "That is {times_now_text} that you have run off the road asleep."
+msgstr ""
+
+#. placeholders: {times_now_text}, {f}, {serious_violation_text}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid ""
+"That is {times_now_text} that you have run off the road asleep. Driving "
+"impaired by fatigue is a violation, so this one counts against your licence "
+"as well as {f} points off your reputation. {serious_violation_text}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
 msgstr ""
 
 #. placeholders: {f}
@@ -42322,12 +43259,6 @@ msgid ""
 "against your license as well as {f} points off your reputation."
 msgstr ""
 
-#. placeholders: {times_now_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states.rs
-msgid "That is {times_now_text} that you have run off the road asleep."
-msgstr ""
-
 #. placeholders: {times_now_text}, {f}, {serious_violation_text}
 #: crates/freight-fate/src/states/driving_rest_states.rs
 msgid ""
@@ -42338,6 +43269,17 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states.rs crates/freight-fate/src/states/driving_team/overlay.rs
 msgid "roadside"
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "Police pulled {name} over."
+msgstr ""
+
+#. placeholders: {name}, {outcome}
+#: crates/freight-fate/src/states/driving_rest_states.rs
+msgid "Police pulled {name} over. {outcome}"
 msgstr ""
 
 #. placeholders: {name}
@@ -44044,15 +44986,34 @@ msgstr ""
 msgid "Enter or Escape pulls back onto the highway."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
-msgid "The trooper lets it go with a warning."
-msgstr ""
-
 #. placeholders: {over_text}, {limit_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
 msgid "{over_text} over the {limit_text} limit."
+msgstr ""
+
+#. placeholders: {over_text}, {limit_text}
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets it go with a "
+"warning."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid "The officer lets you off with a warning."
+msgstr ""
+
+#. placeholders: {over_text}, {limit_text}
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets you off with a "
+"warning."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid "The trooper lets it go with a warning."
 msgstr ""
 
 #. placeholders: {over_text}, {limit_text}
@@ -44072,6 +45033,18 @@ msgstr ""
 msgid ""
 "{over_text} over the {limit_text} limit. The trooper lets you off with a "
 "warning."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid "You pulled over promptly, so the officer lets it go with a warning."
+msgstr ""
+
+#. placeholders: {over_text}, {limit_text}
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid ""
+"{over_text} over the {limit_text} limit. You pulled over promptly, so the "
+"officer lets it go with a warning."
 msgstr ""
 
 #. one sentence of a longer line
@@ -44234,6 +45207,11 @@ msgid ""
 "Enter or Escape hands the truck to the relief driver and ends the run."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid "{licence} disqualified for life"
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
 msgid "CDL disqualified for life"
 msgstr ""
@@ -44279,10 +45257,33 @@ msgid ""
 "damage{booking}."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you."
+msgstr ""
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {f}, {booking}, {load_text}, {towed_to}
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you. Bond: {grouped} dollars, and a major reputation "
+"hit.{construction_zone_fine_clause} Spike strips added {f} percent truck "
+"damage{booking}. {load_text} You are released after booking. The truck was "
+"towed to {towed_to}."
+msgstr ""
+
 #. placeholders: {towed_to}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
 msgid "The truck was towed to {towed_to}."
+msgstr ""
+
+#. placeholders: {load_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
+msgid "{load_text} You are released after booking."
 msgstr ""
 
 #. one sentence of a longer line
@@ -44300,12 +45301,6 @@ msgid ""
 "reputation hit.{construction_zone_fine_clause} Spike strips added {f} "
 "percent truck damage{booking}. {load_text} You are released after booking. "
 "The truck was towed to {towed_to}."
-msgstr ""
-
-#. placeholders: {load_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/roadside.rs
-msgid "{load_text} You are released after booking."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
@@ -45289,6 +46284,16 @@ msgstr ""
 #. placeholders: {stop}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid " and fueled at {stop}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_team.rs
+msgid "Police have the truck stopped."
+msgstr ""
+
+#. placeholders: {co_driver_name}
+#: crates/freight-fate/src/states/driving_team.rs
+msgid "{co_driver_name} needs you. Police have the truck stopped."
 msgstr ""
 
 #. placeholders: {co_driver_name}, {booth_name}
@@ -46537,6 +47542,13 @@ msgstr ""
 #. placeholders: {reason}, {damage_pct}
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
+"A police officer in this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+
+#. placeholders: {reason}, {damage_pct}
+#: crates/freight-fate/src/states/driving_updates/enforcement.rs
+msgid ""
 "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
@@ -47355,6 +48367,20 @@ msgstr ""
 msgid "Back under control. Damage {damage} percent."
 msgstr ""
 
+#. placeholders: {licence}
+#: crates/freight-fate/src/states/driving_updates/stops.rs
+msgid ""
+"A second major offence disqualifies your {licence} for life, and this "
+"career will not drive again."
+msgstr ""
+
+#. placeholders: {licence}
+#: crates/freight-fate/src/states/driving_updates/stops.rs
+msgid ""
+"It is a criminal offence, it cancels this load, and it disqualifies your "
+"{licence} for a year."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_updates/stops.rs
 msgid ""
 "A second major offense disqualifies your CDL for life, and this career will "
@@ -47411,6 +48437,12 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/stops.rs
 msgid "Failure-to-stop stop"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/stops.rs
+msgid ""
+"Police boxed you in and stopped the truck. Failing to pull over promptly "
+"for an officer is a serious violation."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/stops.rs

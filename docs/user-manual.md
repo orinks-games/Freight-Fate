@@ -821,6 +821,8 @@ If a trooper signals you, press X, or D-pad down on a controller, and brake to a
 
 After the final warning, twelve seconds of highway-speed driving or acceleration without braking triggers pursuit. Fleeing can damage the truck, cancel the load, and add a major offense to your record. You post a bond and spend twelve hours in booking, logged off duty, which counts as a 10-hour reset. The truck is towed to an impound lot in the city where you were stopped, and the terminal reads it parked there until it next drives out.
 
+A career based in Canada hears Canadian words. The licence is a Class 1 licence, or an AZ licence for a career based in Ontario. Hazmat is the dangerous goods certificate. The tank and doubles endorsements are tank training and doubles training. The TWIC port card is the port pass. On Canadian roads every driver is stopped by the police, not by a trooper. The rules, waits and prices are the same.
+
 CB reports tell you what another driver saw and how certain they were. Treat them as information that may be out of date. Alt+C repeats a report with the distance updated; U gives the road-feature readout.
 
 ### What a citation costs

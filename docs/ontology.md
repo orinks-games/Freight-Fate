@@ -268,10 +268,16 @@ from the words, and synonyms cost them a re-read.
 | The level band | rank | tier, grade | `CareerRank` |
 | A group of related achievements | category | group, section, tab | `AchievementCategory` |
 | Any rung of the license-and-training ladder, taken together | credential (menu name "Licenses and training") | qualification, license add-on | `CREDENTIALS` |
-| A real CDL letter earned by written test (doubles T, tank N, hazmat H) | endorsement | certification, licence, permit | `CredentialTier::Endorsement` |
+| A real CDL letter earned by written test (doubles T, tank N, hazmat H) | endorsement (a US career) | certification, licence, permit | `CredentialTier::Endorsement` |
 | Carrier-issued training (refrigerated, flatbed securement, heavy-haul, high-value, LCV) | certificate | certification, endorsement (a certificate is not on the CDL), card | `CredentialTier::Certificate`, `"lcv"` |
 | Holding both the tank and hazmat endorsements | the X combination | X endorsement (it is a combination code, not a third test) | `X_COMBINATION_ANNOUNCEMENT` |
-| The port security card | TWIC port card | TWIC alone (say what it opens), port pass | `CREDENTIALS`, `"twic"` |
+| The port security card | TWIC port card (a US career) | TWIC alone (say what it opens), port pass | `CREDENTIALS`, `"twic"` |
+| The licence a career based in Canada holds, chosen by `CountryWords::home` | Class 1 licence; AZ licence when the home terminal is in Ontario. Spelled "licence" in Canadian lines | CDL (a US career's), Class 1 alone, permit | `CountryWords`, `licence()` |
+| A Canadian career's dangerous goods credential, issued after training | dangerous goods certificate; "dangerous goods" on short rows | hazmat (a US career's), TDG card | `Credential::gate_label_in` |
+| A Canadian career's tank and doubles credentials | tank training; doubles training | tank endorsement, doubles endorsement (a US career's), N, T | `Credential::gate_label_in` |
+| A Canadian career's port credential | port pass | TWIC (a US career's), port card | `Credential::gate_label_in` |
+| The vetting before a Canadian port pass | security clearance | background check (a US career's), MTSC | `Credential::wait_help_in` |
+| Police on a Canadian road, chosen by `CountryWords::road` | police; police officer; police car | trooper, RCMP (one agency of several), Mountie | `CountryWords::road`, `TrafficVehicle::spoken_class` |
 | The federal vetting behind hazmat and the port card | background check | security threat assessment, STA, TSA check (the agency name is fine once, in help) | `PendingCredential` |
 | A purchasable consumable | its own name: "shower", "energy drink" | buff, item, power-up | `Buff` |
 | The tractor a carrier gave you | your assigned truck | your truck (when leased) | `FleetTier` |
@@ -371,7 +377,7 @@ from the words, and synonyms cost them a re-read.
 | An offense that counts toward losing the CDL | serious violation | strike, point, demerit, infraction | `DrivingRecord.record_serious_violation` |
 | The career-long enforcement history | your record | rap sheet, history, file | `DrivingRecord` |
 | A place on the road where an officer may be sitting, and the sounding entry that teaches it | enforcement post | patrol, speed trap, trap, checkpoint, bear | `EnforcementPost` |
-| The officer | trooper on the highway; officer at a scale | cop, bear, smokey, unit, LEO | `EnforcementPost.agency` |
+| The officer | trooper on a US highway; police officer on a Canadian road; officer at a scale | cop, bear, smokey, unit, LEO | `EnforcementPost.agency` |
 | The two rising tones an enforcement post makes before it can see you | Enforcement marker | signature, earcon, warning tone, post ping | `enforcement/signature`, `_mark_post_audible` |
 | A marked police vehicle passing as the truck goes by an enforcement post -- the marker with a whoosh behind it | Police car going by | marked unit pass, patrol car pass, trooper pass | `traffic/trooper_pass`, `_play_marked_unit_pass` |
 | The held siren a driver hears when a trooper is pulling them over | Siren | siren loop, cop siren, alarm tone | `events/police_siren`, `states/driving_siren.py` |

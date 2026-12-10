@@ -315,7 +315,8 @@ impl CityMenuState {
     }
 
     fn endorsement_courses(&mut self, ctx: &mut GameContext) {
-        ctx.push_state(EndorsementCourseState::new());
+        let words = profile(ctx).home_words();
+        ctx.push_state(EndorsementCourseState::new_in(words));
     }
 
     fn pay_advance_label(ctx: &GameContext) -> String {
@@ -536,8 +537,12 @@ impl CityMenuState {
                 enforcement::status_noun(record),
             )
         };
+        let licence = profile(ctx).home_words().licence();
         if hours <= 0.0 {
-            ctx.say("Your CDL is clear. Nothing to wait out.");
+            match licence {
+                Some(licence) => ctx.say(&format!("Your {licence} is clear. Nothing to wait out.")),
+                None => ctx.say("Your CDL is clear. Nothing to wait out."),
+            }
             return;
         }
         let (start, end) = {
@@ -566,12 +571,17 @@ impl CityMenuState {
         ctx.audio.play("ui/notify");
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
-        ctx.say(&format!(
-            "{} served, CDL clear. It is {}, {}.",
-            crate::states::city::py_capitalize(noun),
-            clock_text(hour),
-            time_of_day(hour)
-        ));
+        let py_capitalize = crate::states::city::py_capitalize(noun);
+        let clock_text = clock_text(hour);
+        let time_of_day = time_of_day(hour);
+        ctx.say(&match licence {
+            Some(licence) => format!(
+                "{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+            ),
+            None => {
+                format!("{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}.")
+            }
+        });
         self.refresh(ctx, true);
     }
 
@@ -579,9 +589,10 @@ impl CityMenuState {
         let p = profile(ctx);
         let record = &p.driving_record;
         (record.suspended(p.game_hours) && !record.lifetime_disqualified).then(|| {
-            MenuItem::new(enforcement::wait_out_label(record), |s: &mut Self, ctx| {
-                s.wait_out_suspension(ctx)
-            })
+            MenuItem::new(
+                enforcement::wait_out_label(record, p.home_words()),
+                |s: &mut Self, ctx| s.wait_out_suspension(ctx),
+            )
             .help(format!(
                 "Waits out the {} in one go. The clock jumps to the day it ends. Your \
                  money, truck and record stay as they are.",
@@ -601,9 +612,10 @@ impl CityMenuState {
         let (activated, reminders) = {
             let p = profile_mut(ctx);
             let now = p.game_hours;
-            let mut activated = p.career.activate_pending(now, false);
+            let words = p.home_words();
+            let mut activated = p.career.activate_pending_in(now, false, words);
             activated.extend(p.approve_border_authority_if_due(false));
-            let reminders = p.career.take_unacknowledged_grants();
+            let reminders = p.career.take_unacknowledged_grants_in(words);
             if !activated.is_empty() {
                 p.dispatch_board_cache = None;
             }
@@ -933,7 +945,7 @@ impl Menu for CityMenuState {
             // over says so in full: what stopped, what stays, and the one
             // way to remove it.
             let cdl = if enforcement::career_ended(p) {
-                format!(" {}", enforcement::career_ended_text())
+                format!(" {}", enforcement::career_ended_text(p.home_words()))
             } else if p.driving_record.suspended(p.game_hours) {
                 format!(" {}.", enforcement::career_menu_status(p))
             } else {
@@ -1028,6 +1040,7 @@ impl Menu for CityMenuState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let p = profile(ctx);
+        let canadian = p.home_words().is_canadian();
         if p.carrier_home_time() != CarrierHomeTime::Working {
             return Self::home_time_items(ctx);
         }
@@ -1185,10 +1198,13 @@ impl Menu for CityMenuState {
             ),
         );
         items.push(
-            MenuItem::new("Career stats", |s: &mut Self, ctx| s.stats(ctx)).help(
+            MenuItem::new("Career stats", |s: &mut Self, ctx| s.stats(ctx)).help(if canadian {
+                "Level, reputation, dispatch trust, driving record and licence, balance and debt, \
+                 training and certificates, lifetime numbers, and rest."
+            } else {
                 "Level, reputation, dispatch trust, driving record and CDL, balance and debt, \
-                 endorsements, lifetime numbers, and rest.",
-            ),
+                 endorsements, lifetime numbers, and rest."
+            }),
         );
         items.push(
             MenuItem::new("Achievements", |_s: &mut Self, ctx| {
@@ -1200,11 +1216,14 @@ impl Menu for CityMenuState {
             MenuItem::new("Licenses and training", |s: &mut Self, ctx| {
                 s.endorsement_courses(ctx)
             })
-            .help(
+            .help(if canadian {
+                "Carrier certificates, licence training, the dangerous goods certificate and the \
+                 port pass. Courses cost money and game time, and some add a wait."
+            } else {
                 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV \
                  certificate. Courses cost money and game time, some add a background check \
-                 wait.",
-            ),
+                 wait."
+            }),
         );
         if DRIVING_SCHOOL_ENABLED {
             items.push(

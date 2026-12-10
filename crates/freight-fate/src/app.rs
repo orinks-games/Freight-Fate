@@ -669,6 +669,29 @@ impl PlayerInputFrame<'_> {
         self.app.app_lifecycle()
     }
 
+    /// Which country's words the career and the road use, for `status`:
+    /// `; home_words canada_ontario; police_words us`. The police words
+    /// read where the truck is, and only on a drive.
+    pub fn country_words_state(&self) -> String {
+        let home = self
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .map_or("none", |p| p.home_words().as_str());
+        let police = self.app.state().and_then(|state| {
+            let state = state.borrow();
+            state
+                .as_any()
+                .downcast_ref::<crate::states::driving::DrivingState>()
+                .map(|drive| drive.trip.police_words().as_str())
+        });
+        match police {
+            Some(police) => format!("; home_words {home}; police_words {police}"),
+            None => format!("; home_words {home}"),
+        }
+    }
+
     /// The dispatch board's state for `status`, when the board is on top:
     /// `; board_mode ...; board_offer ...; board_reason ...; board_gate ...;
     /// board_away ...`.

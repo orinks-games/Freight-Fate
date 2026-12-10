@@ -248,7 +248,10 @@ fn hold_cause_phrases<P: CareerProfile + ?Sized>(profile: &P) -> (String, String
             format!(" until it clears {clears}")
         };
         return (
-            format!("your CDL is suspended{when}"),
+            match profile.home_words().licence() {
+                Some(licence) => format!("your {licence} is suspended{when}"),
+                None => format!("your CDL is suspended{when}"),
+            },
             "Get it back".to_string(),
         );
     }

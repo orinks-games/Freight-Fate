@@ -606,7 +606,14 @@ impl DrivingState {
             let distance_text = ctx.settings.distance_text(log.miles, false);
             lines.push(wake_summary(co_driver_name, &log, &distance_text));
         }
-        lines.push(summon_line(co_driver_name, reason));
+        if reason == "roadside" && self.trip.police_words().is_canadian() {
+            // The stop is where the truck is: the country it happened in.
+            lines.push(format!(
+                "{co_driver_name} needs you. Police have the truck stopped."
+            ));
+        } else {
+            lines.push(summon_line(co_driver_name, reason));
+        }
         lines.extend(shoulder);
         let slept_min = (mode == Some(TeamMode::SleepThrough)).then_some(log.game_minutes);
         // Straight after "yours reach the receiver", a line about the rest

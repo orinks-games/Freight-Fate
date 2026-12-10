@@ -832,19 +832,17 @@ impl AgentPolicy {
                                 o.mirror_glance = glance;
                             }
                         }
-                        text.push_str(&fatigue_state_line(
-                            &o,
-                            mode,
-                            self.fingers.phase_key(),
-                            place,
-                        ));
+                        let line = fatigue_state_line(&o, mode, self.fingers.phase_key(), place);
+                        let line = line.strip_suffix('.').unwrap_or(&line);
+                        text.push_str(&format!("{line}{}.", input.country_words_state()));
                     }
                     None => text.push_str(&format!(
-                        "STATE: touch_mode {}; recognizer {}{}; app {}.",
+                        "STATE: touch_mode {}; recognizer {}{}; app {}{}.",
                         mode.key(),
                         self.fingers.phase_key(),
                         input.dispatch_board_state().unwrap_or_default(),
-                        place.key()
+                        place.key(),
+                        input.country_words_state()
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));

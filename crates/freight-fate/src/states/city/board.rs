@@ -167,11 +167,12 @@ pub fn locked_reason(p: &Profile, job: &Job) -> String {
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
     let programs = p.active_trailer_programs();
     let program_refs: Vec<&str> = programs.iter().map(String::as_str).collect();
-    job.locked_reason(
+    job.locked_reason_in(
         &endorsements,
         p.career.level(),
         Some(&program_refs),
         !is_owner_operator(&p.business_status),
+        p.home_words(),
     )
 }
 

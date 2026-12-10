@@ -8246,6 +8246,15 @@ msgstr ""
 "Hãy nộp đơn vào hãng vận tải trước: xe đầu kéo hợp đồng cho hãng phải gắn "
 "với một hãng."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Hold a clear {licence}: no lessor puts a suspended or disqualified driver "
+"in a truck."
+msgstr ""
+"Giữ {licence} hợp lệ: không hãng cho thuê nào giao xe cho tài xế đang bị "
+"đình chỉ hoặc tước bằng."
+
 msgid ""
 "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a "
 "truck."
@@ -8592,6 +8601,22 @@ msgid ""
 msgstr ""
 "Bạn đã có cả hai hạng bổ sung CDL xe bồn và hàng nguy hiểm, tương đương tổ "
 "hợp X trên bằng lái thực tế. Nguồn hàng nhiên liệu bồn đã mở."
+
+msgid ""
+"You now hold tank training and the dangerous goods certificate. Bulk fuel "
+"freight is open."
+msgstr ""
+"Bạn đã có đào tạo xe bồn và chứng chỉ hàng nguy hiểm. Hàng nhiên liệu rời "
+"đã mở."
+
+msgid "Reminder: your tank training is done."
+msgstr "Nhắc lại: bạn đã hoàn thành đào tạo xe bồn."
+
+msgid "tank"
+msgstr "xe bồn"
+
+msgid "Reminder: your doubles training is done."
+msgstr "Nhắc lại: bạn đã hoàn thành đào tạo rơ-moóc đôi."
 
 #. placeholders: {gate_label}
 msgid "Reminder: you hold a new {gate_label}."
@@ -9354,6 +9379,29 @@ msgstr "Cấp bậc cao nhất của nhánh tài xế hãng."
 msgid "The top of the company-driver ladder."
 msgstr "Nấc cao nhất của nhánh tài xế hãng."
 
+msgid ""
+"Dispatch now lets you choose your own loads from the board, with more "
+"machinery, construction, and bulk opportunities."
+msgstr ""
+"Giờ điều phối cho bạn tự chọn lô hàng trên bảng đơn hàng, với nhiều cơ hội "
+"chở máy móc, vật liệu xây dựng và hàng rời hơn."
+
+msgid ""
+"Senior company-driver status, the dispatch board grows to seven offers per "
+"visit, and the dangerous goods course opens under Licenses and training."
+msgstr ""
+"Bạn lên tài xế hãng kỳ cựu, bảng đơn hàng tăng lên bảy đơn mỗi lần xem, và "
+"khóa hàng nguy hiểm mở trong mục Giấy phép và đào tạo."
+
+msgid ""
+"The owner-operator buy-in opens once its other requirements are met: you "
+"buy a tractor of your own and haul for the carrier as a leased-on "
+"owner-operator. Port pass enrollment opens under Licenses and training."
+msgstr ""
+"Bước mua xe lên tài xế chủ xe sẽ mở khi đủ các điều kiện còn lại: bạn mua "
+"xe đầu kéo riêng và chở hàng cho hãng theo hình thức chủ xe hợp đồng cho "
+"hãng. Mục Giấy phép và đào tạo mở đăng ký thẻ ra vào cảng."
+
 #. one sentence of a longer line
 msgid "Level up!"
 msgstr "Lên cấp!"
@@ -9496,8 +9544,8 @@ msgstr ""
 "Hãy tích lũy tiền tiết kiệm, nắm vững kiến thức về rơ-moóc và hiểu rõ yêu "
 "cầu của hàng trực tiếp trước khi xin giấy phép vận tải riêng."
 
-msgid "The TWIC port card is open now."
-msgstr ""
+msgid "The port pass is open now."
+msgstr "Thẻ ra vào cảng đã mở."
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -9544,6 +9592,13 @@ msgstr ""
 
 msgid "Run like a senior company driver"
 msgstr "Chạy như một tài xế hãng kỳ cựu"
+
+msgid ""
+"Premium lanes and specialized freight are open. Under Licenses and "
+"training, the dangerous goods course finishes while you keep driving."
+msgstr ""
+"Các tuyến hàng cao cấp và hàng chuyên dụng đã mở. Trong mục Giấy phép và "
+"đào tạo, khóa hàng nguy hiểm hoàn thành trong lúc bạn tiếp tục lái."
 
 msgid ""
 "Premium lanes and specialized freight are open. Under Licenses and "
@@ -9761,6 +9816,12 @@ msgid "Trusted company guidance"
 msgstr "Định hướng dành cho tài xế hãng tin cậy"
 
 msgid ""
+"Keep building seniority, clean service, training, and better carrier lanes."
+msgstr ""
+"Tiếp tục tích lũy thâm niên, giữ hồ sơ sạch, học thêm đào tạo và lên các "
+"tuyến tốt hơn của hãng."
+
+msgid ""
 "Keep building seniority, clean service, endorsements, and better carrier "
 "lanes."
 msgstr ""
@@ -9875,6 +9936,11 @@ msgstr "Giữ hồ sơ sạch cho tới khi hết hạn giữ {record_review_cle
 #. placeholders: {clears}
 msgid " until it clears {clears}"
 msgstr " cho tới khi được xóa {clears}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {when}
+msgid "your {licence} is suspended{when}"
+msgstr "{licence} của bạn đang bị đình chỉ{when}"
 
 #. placeholders: {when}
 msgid "your CDL is suspended{when}"
@@ -10022,6 +10088,14 @@ msgstr ""
 msgid "working"
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Hold a clear {licence}."
+msgstr "Giữ {licence} hợp lệ."
+
+msgid "Hold a clear CDL."
+msgstr "Giữ bằng CDL hợp lệ."
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -10031,9 +10105,6 @@ msgstr "Thanh toán hết khoản tạm ứng lương trên lô hàng hiện t�
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Đạt cấp {MOVE_UP_LEVEL}: {title}."
-
-msgid "Hold a clear CDL."
-msgstr "Giữ bằng CDL hợp lệ."
 
 msgid "Let your driving record clear the carrier's review."
 msgstr "Chờ hồ sơ vi phạm của bạn qua được kỳ xét duyệt của hãng vận tải."
@@ -10255,6 +10326,20 @@ msgstr "{co_driver_name}, mới từ Meridian về và có chuyện muốn kể.
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr "{co_driver_name}, thầy dạy lái cũ của bạn, đi cùng một lô hàng."
 
+msgid "on"
+msgstr "bật"
+
+msgid "canada"
+msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "Class 1 licence"
+msgstr "bằng lái hạng 1"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "AZ licence"
+msgstr "bằng lái hạng AZ"
+
 msgid "training"
 msgstr "đào tạo"
 
@@ -10380,9 +10465,6 @@ msgstr ""
 "rơ-moóc ngắn được phép chạy toàn quốc, nhưng chiếc phía sau rất dễ văng "
 "đuôi."
 
-msgid "tank"
-msgstr "xe bồn"
-
 msgid "tank vehicle"
 msgstr "xe bồn"
 
@@ -10405,9 +10487,6 @@ msgstr ""
 "thật. Hàng lỏng chở bồn bắt đầu mở từ đây, nhiên liệu rời sẽ mở khi có thêm "
 "hạng bổ sung CDL hàng nguy hiểm, còn thực phẩm lỏng mở ở cấp 21."
 
-msgid "hazmat"
-msgstr "hàng nguy hiểm"
-
 msgid "hazmat endorsement"
 msgstr "hạng bổ sung CDL hàng nguy hiểm"
 
@@ -10427,9 +10506,6 @@ msgstr ""
 "sung CDL hàng nguy hiểm, chữ H, đã được cấp trên bằng lái. Giờ bạn có thể "
 "nhận hàng hóa chất có biển cảnh báo. Gắn biển cảnh báo đồng nghĩa mọi trạm "
 "cân đều sẽ để mắt tới bạn."
-
-msgid "twic"
-msgstr "twic"
 
 msgid "TWIC port card"
 msgstr "thẻ ra vào cảng TWIC"
@@ -10461,9 +10537,278 @@ msgstr ""
 "dài. Giờ bạn có thể nhận đơn hàng rơ-moóc đôi cỡ lớn trên cao tốc, chỉ áp "
 "dụng giữa các bang có mạng lưới đường bộ cho phép."
 
+msgid "doubles training"
+msgstr "đào tạo rơ-moóc đôi"
+
+msgid "tank training"
+msgstr "đào tạo xe bồn"
+
+msgid "dangerous goods certificate"
+msgstr "chứng chỉ hàng nguy hiểm"
+
+msgid "port pass"
+msgstr "thẻ ra vào cảng"
+
+msgid "dangerous goods"
+msgstr "hàng nguy hiểm"
+
+#. placeholders: {gate_label}
+msgid "the {gate_label}"
+msgstr "{gate_label}"
+
+msgid ""
+"liquid food products from level 21, and bulk fuel once you also hold the "
+"dangerous goods certificate"
+msgstr ""
+"thực phẩm lỏng từ cấp độ 21, và nhiên liệu rời khi bạn có thêm chứng chỉ "
+"hàng nguy hiểm"
+
+msgid ""
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
+msgstr ""
+"hàng nguy hiểm có biển cảnh báo, và nhiên liệu rời khi bạn có thêm đào tạo "
+"xe bồn"
+
+msgid ""
+"You finished doubles training. Twin-trailer parcel freight is now "
+"available. Two short trailers, and the rear one wanders."
+msgstr ""
+"Bạn đã xong đào tạo rơ-moóc đôi. Hàng bưu kiện rơ-moóc đôi đã mở. Hai "
+"rơ-moóc ngắn, và chiếc phía sau hay lắc."
+
+msgid ""
+"You finished tank training. Liquid bulk opens from here, bulk fuel once you "
+"also hold the dangerous goods certificate, and liquid food at level 21."
+msgstr ""
+"Bạn đã xong đào tạo xe bồn. Từ giờ hàng lỏng chở rời đã mở, nhiên liệu rời "
+"khi bạn có thêm chứng chỉ hàng nguy hiểm, và thực phẩm lỏng ở cấp độ 21."
+
+msgid ""
+"Your dangerous goods training is done, and you hold the dangerous goods "
+"certificate. Placarded chemical freight is now available. Placards mean "
+"every scale is watching."
+msgstr ""
+"Bạn đã xong đào tạo hàng nguy hiểm và có chứng chỉ hàng nguy hiểm. Hàng hóa "
+"chất có biển cảnh báo đã mở. Có biển cảnh báo nghĩa là trạm cân nào cũng để "
+"mắt tới bạn."
+
+msgid ""
+"Your port pass is approved. Container freight out of the port terminals is "
+"now available."
+msgstr ""
+"Thẻ ra vào cảng của bạn đã được duyệt. Hàng công-ten-nơ từ các bến cảng đã "
+"mở."
+
+msgid "You already have tank training."
+msgstr "Bạn đã hoàn thành đào tạo xe bồn rồi."
+
+msgid "You already have doubles training."
+msgstr "Bạn đã hoàn thành đào tạo rơ-moóc đôi rồi."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Bạn đã có chứng chỉ hàng nguy hiểm."
+
+msgid "You already hold the port pass."
+msgstr "Bạn đã có thẻ ra vào cảng."
+
 #. placeholders: {gate_label}
 msgid "You already hold the {gate_label}."
 msgstr "Bạn đã có {gate_label}."
+
+msgid "Requires tank training first."
+msgstr "Cần hoàn thành đào tạo xe bồn trước."
+
+msgid "Requires doubles training first."
+msgstr "Cần hoàn thành đào tạo rơ-moóc đôi trước."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Cần có chứng chỉ hàng nguy hiểm trước."
+
+msgid "Requires the port pass first."
+msgstr "Cần có thẻ ra vào cảng trước."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Cần có {gate_label} trước."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo xe bồn."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo xe bồn. Các "
+"đơn hàng tương ứng đã được mở khóa. Bạn còn lại {left} đô la."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Các đơn hàng tương ứng đã được mở khóa."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo rơ-moóc đôi."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo rơ-moóc đôi. "
+"Các đơn hàng tương ứng đã được mở khóa. Bạn còn lại {left} đô la."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr "Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}. Các đơn "
+"hàng tương ứng đã được mở khóa. Bạn còn lại {grouped2} đô la."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "Bạn còn {grouped2} đô la."
+
+#. placeholders: {wait_days}
+msgid ""
+" The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+" Khóa đào tạo mất khoảng {wait_days} ngày và hoàn thành trong lúc bạn lái."
+
+#. placeholders: {wait_days}
+msgid ""
+" The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+" Thẩm tra an ninh mất khoảng {wait_days} ngày và hoàn tất trong lúc bạn lái."
+
+#. placeholders: {wait_days}
+msgid ""
+" The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+" Quá trình thẩm tra lý lịch mất khoảng {wait_days} ngày và sẽ tự hoàn tất "
+"trong lúc bạn chạy xe."
+
+#. placeholders: {py_capitalize}, {days}
+msgid "{py_capitalize}: training in progress, about {days} days left"
+msgstr "{py_capitalize}: đang đào tạo, còn khoảng {days} ngày"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: security clearance in progress, about {days} days left"
+msgstr "{py_capitalize}: đang thẩm tra an ninh, còn khoảng {days} ngày"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: background check in progress, about {days} days left"
+msgstr "{py_capitalize}: đang thẩm tra lý lịch, còn khoảng {days} ngày"
+
+msgid "Your dangerous goods training finishes while you drive."
+msgstr "Khóa đào tạo hàng nguy hiểm của bạn hoàn thành trong lúc bạn lái."
+
+msgid "Your port pass security clearance clears while you drive."
+msgstr "Thẩm tra an ninh cho thẻ ra vào cảng hoàn tất trong lúc bạn lái."
+
+#. placeholders: {gate_label}
+msgid "Your {gate_label} background check clears while you drive."
+msgstr ""
+"Hồ sơ thẩm tra lý lịch cho {gate_label} sẽ được duyệt xong trong lúc bạn "
+"lái xe."
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course booked: {grouped} dollars."
+msgstr "Đã đăng ký khóa học: {grouped} đô la."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course booked: {grouped} dollars. The training takes about {wait_days} days "
+"and finishes while you drive. You have {grouped2} dollars left."
+msgstr ""
+"Đã đăng ký khóa học: {grouped} đô la. Khóa đào tạo mất khoảng {wait_days} "
+"ngày và hoàn thành trong lúc bạn lái. Bạn còn lại {grouped2} đô la."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+"Khóa đào tạo mất khoảng {wait_days} ngày và hoàn thành trong lúc bạn lái."
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course complete, application submitted: {grouped} dollars."
+msgstr "Hoàn thành khóa học, đã nộp hồ sơ: {grouped} đô la."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The security "
+"clearance takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"Hoàn thành khóa học, đã nộp hồ sơ: {grouped} đô la. Thẩm tra an ninh mất "
+"khoảng {wait_days} ngày và hoàn tất trong lúc bạn lái. Bạn còn lại "
+"{grouped2} đô la."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+"Thẩm tra an ninh mất khoảng {wait_days} ngày và hoàn tất trong lúc bạn lái."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The background "
+"check takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"Hoàn thành khóa học, đã nộp hồ sơ: {grouped} đô la. Quá trình thẩm tra lý "
+"lịch mất khoảng {wait_days} ngày và sẽ xong trong lúc bạn lái xe. Bạn còn "
+"lại {grouped2} đô la."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+"Quá trình thẩm tra lý lịch mất khoảng {wait_days} ngày và sẽ xong trong lúc "
+"bạn lái xe."
+
+msgid ""
+"Your dangerous goods certificate is already in the works. The training is "
+"not done yet."
+msgstr ""
+"Hồ sơ chứng chỉ hàng nguy hiểm của bạn đang được xử lý. Khóa đào tạo chưa "
+"xong."
+
+msgid ""
+"Your port pass is already in the works. The security clearance has not "
+"cleared yet."
+msgstr ""
+"Hồ sơ thẻ ra vào cảng của bạn đang được xử lý. Thẩm tra an ninh vẫn chưa "
+"được duyệt."
 
 #. one sentence of a longer line
 msgid "The background check has not cleared yet."
@@ -10486,10 +10831,6 @@ msgstr ""
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr ""
 "Trường chỉ nhận đăng ký khóa này cho tài xế từ cấp {min_level} trở lên."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Cần có {gate_label} trước."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -10522,24 +10863,12 @@ msgstr ""
 msgid "Course only: {grouped} dollars from level {min_level}."
 msgstr "Chỉ có khóa tự túc: {grouped} đô la từ cấp {min_level}."
 
-#. placeholders: {gate_label}
-msgid "the {gate_label}"
-msgstr "{gate_label}"
-
 msgid "a clean recent record"
 msgstr "hồ sơ gần đây sạch sẽ"
 
 #. placeholders: {join}
 msgid " Needs {join} first."
 msgstr " Cần {join} trước."
-
-#. placeholders: {wait_days}
-msgid ""
-" The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr ""
-" Quá trình thẩm tra lý lịch mất khoảng {wait_days} ngày và sẽ tự hoàn tất "
-"trong lúc bạn chạy xe."
 
 msgid " Enter books it."
 msgstr " Nhấn Enter để đăng ký."
@@ -10553,6 +10882,24 @@ msgstr "miễn phí"
 #. placeholders: {grouped}
 msgid "{grouped} dollars"
 msgstr "{grouped} đô la"
+
+#. placeholders: {wait_days}
+msgid ", training done in about {wait_days} days"
+msgstr ", đào tạo xong sau khoảng {wait_days} ngày"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "training done in about {wait_days} days"
+msgstr "đào tạo xong sau khoảng {wait_days} ngày"
+
+#. placeholders: {wait_days}
+msgid ", security clearance clears in about {wait_days} days"
+msgstr ", thẩm tra an ninh xong sau khoảng {wait_days} ngày"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "security clearance clears in about {wait_days} days"
+msgstr "thẩm tra an ninh xong sau khoảng {wait_days} ngày"
 
 #. placeholders: {wait_days}
 msgid ", background check clears in about {wait_days} days"
@@ -10794,12 +11141,47 @@ msgid "{carrier} will not end your seat over your record or what you owe."
 msgstr ""
 "{carrier} sẽ không cho bạn nghỉ việc vì hồ sơ hay vì số tiền bạn đang nợ."
 
+#. one sentence of a longer line
+msgid "Dispatch trust: none."
+msgstr "Tín nhiệm điều phối: không có."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch trust: none. With your {licence} disqualified for life there is no "
+"dispatch."
+msgstr ""
+"Tín nhiệm điều phối: không có. Bạn đã bị tước {licence} vĩnh viễn nên điều "
+"phối không giao đơn nào."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "With your {licence} disqualified for life there is no dispatch."
+msgstr ""
+"Bạn đã bị tước {licence} vĩnh viễn nên điều phối không giao đơn nào."
+
 msgid ""
 "Dispatch trust: none. With a lifetime CDL disqualification there is no "
 "dispatch."
 msgstr ""
 "Tín nhiệm điều phối: chưa có. Bị tước bằng CDL vĩnh viễn thì không còn điều "
 "phối."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+msgid ""
+"Dispatch trust: last chance. No loads at all while your {licence} is "
+"{status_verb}."
+msgstr ""
+"Tín nhiệm điều phối: cơ hội cuối. Không có lô hàng nào khi {licence} đang "
+"{status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "No loads at all while your {licence} is {status_verb}."
+msgstr "Không có lô hàng nào khi {licence} đang {status_verb}."
 
 #. placeholders: {status_verb}
 msgid ""
@@ -11005,12 +11387,58 @@ msgstr ""
 msgid "disqualification"
 msgstr "lệnh tước bằng"
 
+#. one sentence of a longer line
+msgid "Close out this career removes the save."
+msgstr "Chọn Khép lại sự nghiệp này để xóa bản lưu."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again."
+msgstr ""
+"Bạn đã bị tước {licence} vĩnh viễn nên sự nghiệp này không thể lái xe được "
+"nữa."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again. "
+"Close out this career removes the save."
+msgstr ""
+"Bạn đã bị tước {licence} vĩnh viễn nên sự nghiệp này không thể lái xe được "
+"nữa. Chọn Khép lại sự nghiệp này để xóa bản lưu."
+
 msgid ""
 "Your CDL is disqualified for life, so this career cannot drive again. Close "
 "out this career removes the save."
 msgstr ""
 "Bằng CDL của bạn đã bị tước vĩnh viễn nên sự nghiệp này không thể lái xe "
 "được nữa. Chọn Khép lại sự nghiệp này để xóa bản lưu."
+
+#. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies it for life, and there is no waiting it "
+"out."
+msgstr ""
+"Vi phạm đặc biệt nghiêm trọng lần hai sẽ bị tước bằng vĩnh viễn, và không "
+"có chuyện chờ cho hết hạn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "That was the second major offence on your {licence}."
+msgstr "Đó là vi phạm đặc biệt nghiêm trọng thứ hai trên {licence} của bạn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"That was the second major offence on your {licence}. A second major offence "
+"disqualifies it for life, and there is no waiting it out."
+msgstr ""
+"Đó là vi phạm đặc biệt nghiêm trọng thứ hai trên {licence} của bạn. Vi phạm "
+"đặc biệt nghiêm trọng lần hai sẽ bị tước bằng vĩnh viễn, và không có chuyện "
+"chờ cho hết hạn."
 
 msgid ""
 "That was the second major offense on your CDL. Under the federal rules a "
@@ -11050,9 +11478,25 @@ msgstr ""
 "sẽ không tự xóa giúp bạn. Khi nào muốn quay lại đường trường, hãy bắt đầu "
 "một sự nghiệp mới từ menu chính."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so the seat is not coming back."
+msgstr ""
+"Bạn đã bị tước {licence} vĩnh viễn nên bạn sẽ không được giao xe lại nữa."
+
 msgid "Your CDL is disqualified for life, so the seat is not coming back."
 msgstr ""
 "Bằng CDL của bạn đã bị tước vĩnh viễn nên bạn sẽ không được giao xe lại nữa."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {status_noun}, {clears}
+msgid ""
+"Your {licence} is {status_verb}, so the yard holds your seat until the "
+"{status_noun} ends {clears}."
+msgstr ""
+"Hiện {licence} của bạn đang {status_verb}, nên bãi xe giữ chỗ cho bạn cho "
+"tới khi {status_noun} kết thúc {clears}."
 
 #. placeholders: {status_verb}, {status_noun}, {clears}
 msgid ""
@@ -11153,6 +11597,25 @@ msgstr "bị tước bằng"
 msgid "suspended"
 msgstr "bị tạm treo"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Record: your {licence} is disqualified for life."
+msgstr "Hồ sơ: bạn đã bị tước {licence} vĩnh viễn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Record: your {licence} is disqualified for life. You cannot take driving "
+"work."
+msgstr ""
+"Hồ sơ: bạn đã bị tước {licence} vĩnh viễn. Bạn không thể nhận việc lái xe "
+"nữa."
+
+#. one sentence of a longer line
+msgid "You cannot take driving work."
+msgstr "Bạn không thể nhận việc lái xe nữa."
+
 msgid ""
 "Record: your CDL is disqualified for life. You cannot take driving work."
 msgstr ""
@@ -11163,6 +11626,18 @@ msgstr ""
 #. one sentence of a longer line
 msgid "It clears {clears_text}."
 msgstr "Hiệu lực kết thúc vào {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Record: {licence} {verb}, {left} remaining."
+msgstr "Hồ sơ: {licence} {verb}, còn {left}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid "Record: {licence} {verb}, {left} remaining. It clears {clears_text}."
+msgstr ""
+"Hồ sơ: {licence} {verb}, còn {left}. Hiệu lực kết thúc vào {clears_text}."
 
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
@@ -11196,6 +11671,18 @@ msgstr "vi phạm đặc biệt nghiêm trọng"
 msgid "major offenses"
 msgstr "vi phạm đặc biệt nghiêm trọng"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more major offence disqualifies your {licence} for life."
+msgstr ""
+" Thêm một vi phạm đặc biệt nghiêm trọng nữa là bạn sẽ bị tước {licence} "
+"vĩnh viễn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more before your {licence} is suspended for 60 days."
+msgstr " Thêm một lần nữa là {licence} của bạn sẽ bị tạm treo 60 ngày."
+
 msgid " One more major offense disqualifies your CDL for life."
 msgstr ""
 " Thêm một vi phạm đặc biệt nghiêm trọng nữa là bằng CDL của bạn sẽ bị tước "
@@ -11208,6 +11695,31 @@ msgstr " Thêm một lần nữa là bằng CDL của bạn sẽ bị tạm treo
 msgid "Record: {join}.{tail}{consequence}"
 msgstr "Hồ sơ: {join}.{tail}{consequence}"
 
+#. one sentence of a longer line
+msgid "Dispatch board."
+msgstr "Bảng đơn hàng."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch board. Your {licence} is disqualified for life, so there is no "
+"driving work here. The board is listed for reference only."
+msgstr ""
+"Bảng đơn hàng. Bạn đã bị tước {licence} vĩnh viễn nên không còn đơn lái xe "
+"nào ở đây. Bảng này chỉ hiển thị để tham khảo."
+
+#. one sentence of a longer line
+msgid "The board is listed for reference only."
+msgstr "Bảng này chỉ hiển thị để tham khảo."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so there is no driving work here."
+msgstr ""
+"Bạn đã bị tước {licence} vĩnh viễn nên không còn đơn lái xe nào ở đây."
+
 msgid ""
 "Dispatch board. Your CDL is disqualified for life, so there is no driving "
 "work here. The board is listed for reference only."
@@ -11215,9 +11727,25 @@ msgstr ""
 "Bảng đơn hàng. Bằng CDL của bạn đã bị tước vĩnh viễn nên không còn đơn lái "
 "xe nào ở đây. Bảng này chỉ hiển thị để tham khảo."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"Dispatch board. Your {licence} is {status_verb}. Driving jobs return "
+"{clears_text}."
+msgstr ""
+"Bảng đơn hàng. Hiện {licence} của bạn đang {status_verb}. Các đơn hàng lái "
+"xe sẽ mở lại vào {clears_text}."
+
+#. placeholders: {clears_text}
 #. one sentence of a longer line
-msgid "Dispatch board."
-msgstr "Bảng đơn hàng."
+msgid "Driving jobs return {clears_text}."
+msgstr "Các đơn hàng lái xe sẽ mở lại vào {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "Your {licence} is {status_verb}."
+msgstr "Hiện {licence} của bạn đang {status_verb}."
 
 #. placeholders: {status_verb}, {clears_text}
 msgid ""
@@ -11227,18 +11755,35 @@ msgstr ""
 "Bảng đơn hàng. Bằng CDL của bạn đang {status_verb}. Các đơn hàng lái xe sẽ "
 "mở lại vào {clears_text}."
 
-#. placeholders: {clears_text}
-#. one sentence of a longer line
-msgid "Driving jobs return {clears_text}."
-msgstr "Các đơn hàng lái xe sẽ mở lại vào {clears_text}."
-
 #. placeholders: {status_verb}
 #. one sentence of a longer line
 msgid "Your CDL is {status_verb}."
 msgstr "Bằng CDL của bạn đang {status_verb}."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot take driving work. Your {licence} is disqualified for life."
+msgstr ""
+"Bạn không thể nhận việc lái xe nữa. Bạn đã bị tước {licence} vĩnh viễn."
+
 msgid "You cannot take driving work with a lifetime CDL disqualification."
 msgstr "Bạn không thể nhận việc lái xe khi bằng CDL đã bị tước vĩnh viễn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "You cannot take this job while your {licence} is {status_verb}."
+msgstr "Bạn không thể nhận đơn hàng này khi {licence} đang {status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"You cannot take this job while your {licence} is {status_verb}. It clears "
+"{clears_text}."
+msgstr ""
+"Bạn không thể nhận đơn hàng này khi {licence} đang {status_verb}. Hiệu lực "
+"kết thúc vào {clears_text}."
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -11256,9 +11801,27 @@ msgstr ""
 msgid "suspension"
 msgstr "lệnh tạm treo bằng"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}
+msgid "Wait out the {licence} {status_noun}"
+msgstr "Chờ hết {status_noun} {licence}"
+
 #. placeholders: {status_noun}
 msgid "Wait out the CDL {status_noun}"
 msgstr "Chờ hết {status_noun} bằng CDL"
+
+#. one sentence of a longer line
+msgid "You cannot drive, not even without a trailer."
+msgstr "Bạn không thể lái xe, kể cả không kéo rơ-moóc."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot drive, not even without a trailer. Your {licence} is "
+"disqualified for life."
+msgstr ""
+"Bạn không thể lái xe, kể cả không kéo rơ-moóc. Bạn đã bị tước {licence} "
+"vĩnh viễn."
 
 msgid ""
 "You cannot drive with a lifetime CDL disqualification, not even without a "
@@ -11271,6 +11834,32 @@ msgstr ""
 #. one sentence of a longer line
 msgid "The {noun} ends {clears_text}."
 msgstr "Thời hạn {noun} kết thúc vào {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}."
+msgstr ""
+"Bạn không thể lái xe, kể cả không kéo rơ-moóc, khi {licence} đang "
+"{status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {noun}, {clears_text}, {wait_out_label}
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}. The {noun} ends {clears_text}. {wait_out_label} is on the "
+"terminal menu."
+msgstr ""
+"Bạn không thể lái xe, kể cả không kéo rơ-moóc, khi {licence} đang "
+"{status_verb}. {noun} kết thúc {clears_text}. {wait_out_label} có trong "
+"menu trạm."
+
+#. placeholders: {wait_out_label}
+#. one sentence of a longer line
+msgid "{wait_out_label} is on the terminal menu."
+msgstr "{wait_out_label} có trong menu trạm."
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -11293,13 +11882,23 @@ msgstr ""
 
 #. placeholders: {wait_out_label}
 #. one sentence of a longer line
-msgid "{wait_out_label} is on the terminal menu."
-msgstr "{wait_out_label} có trong menu trạm."
-
-#. placeholders: {wait_out_label}
-#. one sentence of a longer line
 msgid "Choose {wait_out_label} on this menu to skip ahead."
 msgstr "Chọn {wait_out_label} trong menu này để tua tới."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}
+#. one sentence of a longer line
+msgid "wait out the {licence} {status_noun}, {days_text} remaining."
+msgstr "chờ hết {status_noun} {licence}, còn {days_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}, {wait_out_label}
+msgid ""
+"wait out the {licence} {status_noun}, {days_text} remaining. Choose "
+"{wait_out_label} on this menu to skip ahead."
+msgstr ""
+"chờ hết {status_noun} {licence}, còn {days_text}. Chọn {wait_out_label} "
+"trong menu này để tua tới."
 
 #. placeholders: {status_noun}, {days_text}
 #. one sentence of a longer line
@@ -11314,12 +11913,27 @@ msgstr ""
 "chờ hết {status_noun} bằng CDL, còn {days_text}. Chọn {wait_out_label} "
 "trong menu này để tua tới."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: disqualified for life"
+msgstr "Tình trạng {licence}: bị tước vĩnh viễn"
+
 msgid "CDL: disqualified for life"
 msgstr "CDL: bị tước vĩnh viễn"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {left}
+msgid "{licence}: {status_verb}, {left} remaining"
+msgstr "Tình trạng {licence}: {status_verb}, còn {left}"
 
 #. placeholders: {status_verb}, {left}
 msgid "CDL: {status_verb}, {left} remaining"
 msgstr "CDL: {status_verb}, còn {left}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: clear"
+msgstr "Tình trạng {licence}: hợp lệ"
 
 msgid "CDL: clear"
 msgstr "CDL: hợp lệ"
@@ -11707,11 +12321,17 @@ msgstr "hóa chất công nghiệp đóng gói"
 msgid "placarded hazardous materials"
 msgstr "hàng nguy hiểm có biển cảnh báo"
 
+msgid "hazmat"
+msgstr "hàng nguy hiểm"
+
 msgid "bulk fuel"
 msgstr "nhiên liệu rời"
 
 msgid "liquid food products"
 msgstr "thực phẩm lỏng"
+
+msgid "twic"
+msgstr "twic"
 
 msgid "48-foot turnpike doubles freight"
 msgstr "hàng rơ-moóc đôi cao tốc 48 foot"
@@ -12186,8 +12806,23 @@ msgstr "trạm của bạn ở {city}"
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is disqualified for life."
+msgstr "Bạn đã bị tước {licence} vĩnh viễn."
+
 msgid "Your CDL is disqualified for life."
 msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is disqualified until {clears}."
+msgstr "Bạn bị tước {licence} cho tới {clears}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is suspended until {clears}."
+msgstr "Hiện {licence} của bạn bị đình chỉ cho tới {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
@@ -12485,6 +13120,15 @@ msgstr ""
 "Bạn vẫn giữ nguyên cấp bậc nghề nghiệp, kinh nghiệm, các hạng bổ sung CDL, "
 "hồ sơ vi phạm và toàn bộ tài sản khác của mình. Sự nghiệp không bị đặt lại "
 "và không mất dữ liệu lưu nào."
+
+msgid ""
+"You keep your career level, your experience, your training, your driving "
+"record, and everything else you own. Nothing about your career was reset "
+"and no save was lost."
+msgstr ""
+"Bạn vẫn giữ cấp độ sự nghiệp, kinh nghiệm, các khóa đào tạo, hồ sơ vi phạm "
+"và mọi thứ khác bạn sở hữu. Không có gì trong sự nghiệp bị đặt lại và không "
+"bản lưu nào bị mất."
 
 #. one sentence of a longer line
 msgid "At the terminal, choose Apply to a carrier when you are ready."
@@ -14005,9 +14649,6 @@ msgstr "tệp danh sách phát {file_name} của bạn"
 
 msgid "favorite"
 msgstr "yêu thích"
-
-msgid "on"
-msgstr "bật"
 
 msgid "Favorite"
 msgstr "Trong danh sách yêu thích"
@@ -16638,14 +17279,20 @@ msgstr "đang bám đuôi"
 msgid "passing"
 msgstr "đang vượt"
 
+msgid "state trooper"
+msgstr "cảnh sát tuần tra"
+
+msgid "police car"
+msgstr "xe cảnh sát"
+
 msgid "right lane"
 msgstr "làn phải"
 
 msgid "your lane"
 msgstr "làn của bạn"
 
-msgid "state trooper"
-msgstr "cảnh sát tuần tra"
+msgid "police car ahead"
+msgstr "có xe cảnh sát phía trước"
 
 msgid "state trooper ahead"
 msgstr "có cảnh sát tuần tra phía trước"
@@ -17307,6 +17954,9 @@ msgstr ""
 msgid "hours-of-service violation"
 msgstr "vi phạm giờ lái quy định"
 
+msgid "Police in the construction zone clock your speed."
+msgstr "Cảnh sát trong khu vực công trường đang bắn tốc độ xe bạn."
+
 msgid "Trooper in the construction zone clocks your speed."
 msgstr "Cảnh sát tuần tra trong khu vực công trường đang bắn tốc độ xe bạn."
 
@@ -17318,10 +17968,22 @@ msgstr "roadcheck"
 
 msgid ""
 "It is Roadcheck week. Inspectors are out in force for three days, scales "
+"are open and police are checking paperwork."
+msgstr ""
+"Đang là tuần lễ Roadcheck. Thanh tra ra quân rầm rộ trong ba ngày, các trạm "
+"cân đều mở và cảnh sát đang kiểm tra gắt gao giấy tờ xe."
+
+msgid ""
+"It is Roadcheck week. Inspectors are out in force for three days, scales "
 "are open and troopers are checking paperwork."
 msgstr ""
 "Đang là tuần lễ Roadcheck. Thanh tra ra quân rầm rộ trong ba ngày, các trạm "
 "cân đều mở và cảnh sát tuần tra đang kiểm tra gắt gao giấy tờ xe."
+
+msgid ""
+"A police officer pulls in behind you for a routine roadside inspection."
+msgstr ""
+"Một cảnh sát bám ngay sau xe bạn để kiểm tra an toàn lưu động định kỳ."
 
 msgid "A trooper pulls in behind you for a routine roadside inspection."
 msgstr ""
@@ -17335,13 +17997,25 @@ msgid "patrol corridor"
 msgstr "tuyến đường có tuần tra"
 
 #. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "Một cảnh sát tuần tra dừng xe bạn để kiểm tra nhật ký lái xe."
+msgid "A police officer stops you for a log check."
+msgstr "Một cảnh sát dừng xe bạn để kiểm tra nhật ký lái xe."
 
 #. placeholders: {context}
 #. one sentence of a longer line
 msgid "CB reports a patrol on this {context}."
 msgstr "Trên bộ đàm CB báo có tuần tra trên {context} này."
+
+#. placeholders: {context}
+msgid ""
+"CB reports a patrol on this {context}. A police officer stops you for a log "
+"check."
+msgstr ""
+"Trên bộ đàm CB báo có tuần tra trên {context} này. Một cảnh sát dừng xe bạn "
+"để kiểm tra nhật ký lái xe."
+
+#. one sentence of a longer line
+msgid "A trooper stops you for a log check."
+msgstr "Một cảnh sát tuần tra dừng xe bạn để kiểm tra nhật ký lái xe."
 
 #. placeholders: {context}
 msgid ""
@@ -17712,6 +18386,18 @@ msgid "up ahead"
 msgstr "ở phía trước"
 
 #. placeholders: {distance}, {side}
+msgid "{distance}: two drivers say police are working {side}."
+msgstr "{distance}: hai tài xế báo cảnh sát đang làm nhiệm vụ {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver says police are working {side}."
+msgstr "{distance}: một tài xế báo cảnh sát đang làm nhiệm vụ {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of police {side}."
+msgstr "{distance}: tin báo cũ cho biết có cảnh sát {side}."
+
+#. placeholders: {distance}, {side}
 msgid "{distance}: two drivers say troopers are working {side}."
 msgstr ""
 "{distance}: hai tài xế báo cảnh sát tuần tra đang làm nhiệm vụ {side}."
@@ -17775,6 +18461,18 @@ msgid "{distance}: an old report of the chain control checking rigs {side}."
 msgstr ""
 "{distance}: tin báo cũ cho biết chốt kiểm soát xích lốp đang kiểm tra xe "
 "đầu kéo {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: two drivers call a police car {side}."
+msgstr "{distance}: hai tài xế báo có xe cảnh sát {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver reports a police car {side}."
+msgstr "{distance}: một tài xế báo có xe cảnh sát {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of a police car {side}."
+msgstr "{distance}: tin báo cũ cho biết có xe cảnh sát {side}."
 
 #. placeholders: {distance}, {side}
 msgid "{distance}: two drivers call a trooper {side}."
@@ -19856,6 +20554,14 @@ msgstr ""
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
+msgstr ""
+
+#. placeholders: {home}, {police}
+msgid "; home_words {home}; police_words {police}"
+msgstr ""
+
+#. placeholders: {home}
+msgid "; home_words {home}"
 msgstr ""
 
 #. placeholders: {i}
@@ -22176,6 +22882,9 @@ msgstr "Chứng chỉ đào tạo"
 msgid "none yet"
 msgstr "chưa có"
 
+msgid "Training and certificates"
+msgstr "Đào tạo và chứng chỉ"
+
 msgid "Endorsements"
 msgstr "Hạng bổ sung CDL"
 
@@ -23292,6 +24001,9 @@ msgstr "Điểm đến: {city}."
 msgid "Pay for driving empty: {grouped} dollars."
 msgstr "Tiền công chạy xe rỗng: {grouped} đô la."
 
+msgid "No cargo, no trailer program, no training needed."
+msgstr "Không chở hàng, không chương trình rơ-moóc, không cần đào tạo."
+
 msgid "No cargo, no trailer program, no endorsement needed."
 msgstr ""
 "Không hàng hóa, không cần chương trình rơ-moóc, không cần hạng bổ sung CDL."
@@ -24016,6 +24728,21 @@ msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Nothing to wait out."
+msgstr "Không có gì cần chờ."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Your {licence} is clear."
+msgstr "Hiện {licence} của bạn hợp lệ."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is clear. Nothing to wait out."
+msgstr "Hiện {licence} của bạn hợp lệ, không có án treo bằng nào cần chờ."
+
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr "Bằng CDL của bạn đang sạch, không có án treo bằng nào cần chờ."
 
@@ -24023,6 +24750,20 @@ msgstr "Bằng CDL của bạn đang sạch, không có án treo bằng nào c�
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}."
 msgstr "Bây giờ là {clock_text}, {time_of_day}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}
+#. one sentence of a longer line
+msgid "{py_capitalize} served, {licence} clear."
+msgstr "{py_capitalize} đã chấp hành xong, {licence} không còn vướng."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}, {clock_text}, {time_of_day}
+msgid ""
+"{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+msgstr ""
+"{py_capitalize} đã chấp hành xong, {licence} không còn vướng. Bây giờ là "
+"{clock_text}, {time_of_day}."
 
 #. placeholders: {py_capitalize}
 #. one sentence of a longer line
@@ -24245,6 +24986,13 @@ msgstr ""
 "chủ xe và chuyển sang hãng khác."
 
 msgid ""
+"Level, reputation, dispatch trust, driving record and licence, balance and "
+"debt, training and certificates, lifetime numbers, and rest."
+msgstr ""
+"Cấp độ, uy tín, tín nhiệm điều phối, hồ sơ vi phạm và bằng lái, số dư và "
+"nợ, đào tạo và chứng chỉ, số liệu trọn đời, và nghỉ ngơi."
+
+msgid ""
 "Level, reputation, dispatch trust, driving record and CDL, balance and "
 "debt, endorsements, lifetime numbers, and rest."
 msgstr ""
@@ -24256,6 +25004,14 @@ msgstr "Thành tích"
 
 msgid "Licenses and training"
 msgstr "Giấy phép và đào tạo"
+
+msgid ""
+"Carrier certificates, licence training, the dangerous goods certificate and "
+"the port pass. Courses cost money and game time, and some add a wait."
+msgstr ""
+"Chứng chỉ của hãng, đào tạo cho bằng lái, chứng chỉ hàng nguy hiểm và thẻ "
+"ra vào cảng. Các khóa học tốn tiền và thời gian trong game, một số còn phải "
+"chờ."
 
 msgid ""
 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV "
@@ -25370,6 +26126,13 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "Hãng vận tải cấp rơ-moóc cho mọi lô hàng."
 
 msgid ""
+"Enter books a course. Courses take game time, and some finish while you "
+"drive. Escape returns to the terminal."
+msgstr ""
+"Enter để đăng ký khóa học. Khóa học tốn thời gian trong game, một số hoàn "
+"thành trong lúc bạn lái. Escape để quay lại trạm."
+
+msgid ""
 "Enter books a course. Courses take game time, and a background check runs "
 "while you drive. Escape returns to the terminal."
 msgstr ""
@@ -25397,47 +26160,6 @@ msgid ""
 msgstr ""
 "Hoàn thành khóa học, và bạn đã nhận {gate_label}. Các đơn hàng phù hợp đã "
 "được mở."
-
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Các đơn hàng tương ứng đã được mở khóa."
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-msgid "Course complete, application submitted: {grouped} dollars."
-msgstr "Hoàn thành khóa học, đã nộp hồ sơ: {grouped} đô la."
-
-#. placeholders: {grouped}, {wait_days}, {grouped2}
-msgid ""
-"Course complete, application submitted: {grouped} dollars. The background "
-"check takes about {wait_days} days and clears while you drive. You have "
-"{grouped2} dollars left."
-msgstr ""
-"Hoàn thành khóa học, đã nộp hồ sơ: {grouped} đô la. Quá trình thẩm tra lý "
-"lịch mất khoảng {wait_days} ngày và sẽ xong trong lúc bạn lái xe. Bạn còn "
-"lại {grouped2} đô la."
-
-#. placeholders: {wait_days}
-#. one sentence of a longer line
-msgid ""
-"The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr ""
-"Quá trình thẩm tra lý lịch mất khoảng {wait_days} ngày và sẽ xong trong lúc "
-"bạn lái xe."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr "Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}. Các đơn "
-"hàng tương ứng đã được mở khóa. Bạn còn lại {grouped2} đô la."
 
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr ""
@@ -25478,20 +26200,23 @@ msgstr "Đã có trên bằng lái của bạn. Mục này mở khóa {unlocks}.
 msgid "It unlocks {unlocks}."
 msgstr "Mục này mở khóa {unlocks}."
 
-#. placeholders: {py_capitalize}, {days}
-msgid ""
-"{py_capitalize}: background check in progress, about {days} days left"
-msgstr "{py_capitalize}: đang thẩm tra lý lịch, còn khoảng {days} ngày"
-
-#. placeholders: {gate_label}
-msgid "Your {gate_label} background check clears while you drive."
-msgstr ""
-"Hồ sơ thẩm tra lý lịch cho {gate_label} sẽ được duyệt xong trong lúc bạn "
-"lái xe."
-
 #. one sentence of a longer line
 msgid "Course done, paperwork filed."
 msgstr "Đã học xong và nộp đủ giấy tờ."
+
+#. placeholders: {unlocks}
+msgid ""
+"Course done, paperwork filed. The credential activates when it comes "
+"through, and unlocks {unlocks}."
+msgstr ""
+"Đã học xong và nộp đủ giấy tờ. Giấy phép có hiệu lực khi được duyệt, và mở "
+"khóa {unlocks}."
+
+#. placeholders: {unlocks}
+#. one sentence of a longer line
+msgid ""
+"The credential activates when it comes through, and unlocks {unlocks}."
+msgstr "Giấy phép có hiệu lực khi được duyệt, và mở khóa {unlocks}."
 
 #. placeholders: {unlocks}
 msgid ""
@@ -25595,11 +26320,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -25891,11 +26611,6 @@ msgstr "{label} có giá {grouped} đô la, bạn đang có {grouped2}."
 #. placeholders: {owned}
 msgid " tier {owned}"
 msgstr " bậc {owned}"
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "Bạn còn {grouped2} đô la."
 
 #. placeholders: {label}, {tier_part}, {grouped}
 #. one sentence of a longer line
@@ -30418,6 +31133,14 @@ msgstr ""
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
+"Police ticketed you for illegal parking, {grouped} "
+"dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
+msgstr ""
+"Cảnh sát đã lập biên bản phạt bạn vì đỗ xe trái phép, {grouped} đô "
+"la.{construction_zone_fine_clause} Bạn còn lại {grouped2} đô la."
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
+msgid ""
 "A trooper ticketed you for illegal parking, {grouped} "
 "dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
 msgstr ""
@@ -31985,6 +32708,27 @@ msgstr "chọn"
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}."
+msgstr ""
+"Cảnh sát tại {reason} đã quan sát xe khi chạy ngang qua và phát hiện "
+"{detail}."
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}. They are pulling you in for a walk-around inspection."
+msgstr ""
+"Cảnh sát tại {reason} đã quan sát xe khi chạy ngang qua và phát hiện "
+"{detail}. Họ đang yêu cầu bạn tấp vào để kiểm tra quanh xe."
+
+#. one sentence of a longer line
+msgid "They are pulling you in for a walk-around inspection."
+msgstr "Họ đang yêu cầu bạn tấp vào để kiểm tra quanh xe."
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
 "A trooper on this {reason} looked the truck over as they passed and saw "
 "{detail}."
 msgstr ""
@@ -31999,15 +32743,12 @@ msgstr ""
 "Cảnh sát tuần tra tại {reason} đã quan sát xe khi chạy ngang qua và phát "
 "hiện {detail}. Họ đang yêu cầu bạn tấp vào để kiểm tra quanh xe."
 
-#. one sentence of a longer line
-msgid "They are pulling you in for a walk-around inspection."
-msgstr "Họ đang yêu cầu bạn tấp vào để kiểm tra quanh xe."
-
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
-msgstr "Cảnh sát tuần tra tại {reason} thấy {detail} và muốn kiểm tra xe."
+"A police officer on this {reason} saw {detail} and wants a look at the "
+"truck."
+msgstr "Cảnh sát tại {reason} thấy {detail} và muốn kiểm tra xe."
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -32019,12 +32760,38 @@ msgstr "Có đèn và còi cảnh sát phía sau."
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Double tap to signal, then stop on the "
+"shoulder."
+msgstr ""
+"Có đèn và còi hụ phía sau xe bạn. Một cảnh sát trên {reason} này đã thấy "
+"{detail} và muốn kiểm tra xe. Chạm đúp để bật xi-nhan, rồi dừng trên lề "
+"đường."
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
+"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgstr "Cảnh sát tuần tra tại {reason} thấy {detail} và muốn kiểm tra xe."
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
 "Có đèn và còi hụ phía sau xe bạn. Một cảnh sát tuần tra trên {reason} này "
 "đã thấy {detail} và muốn kiểm tra xe. Chạm đúp để bật xi-nhan, rồi dừng "
 "trên lề đường."
+
+#. placeholders: {reason}, {detail}, {control_hint}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal with {control_hint} and stop on the "
+"shoulder."
+msgstr ""
+"Có đèn và còi cảnh sát phía sau. Cảnh sát tại {reason} thấy {detail} và "
+"muốn kiểm tra xe. Bật xi-nhan bằng {control_hint} rồi dừng hẳn xe ở lề "
+"đường."
 
 #. placeholders: {reason}, {detail}, {control_hint}
 msgid ""
@@ -32038,15 +32805,36 @@ msgstr ""
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal and stop on the shoulder."
+msgstr ""
+"Có đèn và còi cảnh sát phía sau. Cảnh sát tại {reason} thấy {detail} và "
+"muốn kiểm tra xe. Bật xi-nhan rồi dừng hẳn xe ở lề đường."
+
+#. one sentence of a longer line
+msgid "Signal and stop on the shoulder."
+msgstr "Bật xi-nhan rồi dừng hẳn xe ở lề đường."
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Signal and stop on the shoulder."
 msgstr ""
 "Có đèn và còi cảnh sát phía sau. Cảnh sát tuần tra tại {reason} thấy "
 "{detail} và muốn kiểm tra xe. Bật xi-nhan rồi dừng hẳn xe ở lề đường."
 
+#. placeholders: {reason}, {what}
 #. one sentence of a longer line
-msgid "Signal and stop on the shoulder."
-msgstr "Bật xi-nhan rồi dừng hẳn xe ở lề đường."
+msgid "A police officer on this {reason} saw {what}."
+msgstr "Cảnh sát tại {reason} đã phát hiện {what}."
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Double tap to signal, then stop on the shoulder."
+msgstr ""
+"Có đèn và còi hụ phía sau xe bạn. Một cảnh sát trên {reason} này đã thấy "
+"{what}. Chạm đúp để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {reason}, {what}
 #. one sentence of a longer line
@@ -32063,11 +32851,27 @@ msgstr ""
 
 #. placeholders: {reason}, {what}, {control_hint}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal with {control_hint} and stop on the shoulder."
+msgstr ""
+"Có đèn và còi cảnh sát phía sau. Cảnh sát tại {reason} đã phát hiện {what}. "
+"Bật xi-nhan bằng {control_hint} rồi dừng hẳn xe ở lề đường."
+
+#. placeholders: {reason}, {what}, {control_hint}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
 "with {control_hint} and stop on the shoulder."
 msgstr ""
 "Có đèn và còi cảnh sát phía sau. Cảnh sát tuần tra tại {reason} đã phát "
 "hiện {what}. Bật xi-nhan bằng {control_hint} rồi dừng hẳn xe ở lề đường."
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal and stop on the shoulder."
+msgstr ""
+"Có đèn và còi cảnh sát phía sau. Cảnh sát tại {reason} đã phát hiện {what}. "
+"Bật xi-nhan rồi dừng hẳn xe ở lề đường."
 
 #. placeholders: {reason}, {what}
 msgid ""
@@ -32085,6 +32889,14 @@ msgstr "Cảnh sát ra hiệu dừng xe"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer on this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+"Cảnh sát tại {reason} thấy xe đầu kéo hư hỏng rõ rệt ở mức {damage_pct} "
+"phần trăm nên yêu cầu kiểm tra an toàn lưu động."
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
@@ -32093,6 +32905,14 @@ msgstr ""
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "Trở lại đường cao tốc. Hãy sửa xe tại điểm dừng an toàn tiếp theo."
+
+#. placeholders: {reason}
+msgid ""
+"A police officer on this {reason} saw you running the chain control without "
+"chains on the drives."
+msgstr ""
+"Cảnh sát tại {reason} thấy bạn đi qua chốt kiểm tra xích lốp mà không lắp "
+"xích ở trục chủ động."
 
 #. placeholders: {reason}
 msgid ""
@@ -32108,11 +32928,21 @@ msgstr ""
 
 #. placeholders: {reason}
 msgid ""
+"A police officer on this {reason} watched you close right up on the vehicle "
+"ahead."
+msgstr "Cảnh sát tại {reason} thấy bạn bám quá sát xe phía trước."
+
+#. placeholders: {reason}
+msgid ""
 "A trooper on this {reason} watched you close right up on the vehicle ahead."
 msgstr "Cảnh sát tuần tra tại {reason} thấy bạn bám quá sát xe phía trước."
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "Trở lại đường cao tốc. Hãy giữ khoảng cách an toàn."
+
+#. placeholders: {reason}
+msgid "A police officer on this {reason} saw you running dark."
+msgstr "Cảnh sát tại {reason} thấy bạn chạy xe ban đêm không bật đèn."
 
 #. placeholders: {reason}
 msgid "A trooper on this {reason} saw you running dark."
@@ -32121,6 +32951,10 @@ msgstr ""
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "Trở lại đường cao tốc. Nhớ bật đèn xe khi trời tối."
+
+#. placeholders: {reason}, {what}
+msgid "A police officer on this {reason} pulled you over for {what}."
+msgstr "Cảnh sát tại {reason} đã ra hiệu dừng xe vì {what}."
 
 #. placeholders: {reason}, {what}
 msgid "A trooper on this {reason} pulled you over for {what}."
@@ -33410,6 +34244,10 @@ msgstr ""
 "này."
 
 #. placeholders: {reason}
+msgid "A police officer working this {reason} saw it"
+msgstr "Cảnh sát đang trực ở {reason} này đã thấy"
+
+#. placeholders: {reason}
 msgid "A trooper working this {reason} saw it"
 msgstr "Cảnh sát tuần tra đang trực ở {reason} này đã thấy"
 
@@ -33768,6 +34606,23 @@ msgstr "Tầm chạy còn lại chỉ {range_text}."
 
 msgid "Rest-stop planning unavailable during a police stop."
 msgstr "Không thể lên lịch điểm dừng khi đang bị cảnh sát yêu cầu dừng xe."
+
+msgid "Resolve the police stop first. Double tap to signal the police stop."
+msgstr ""
+"Giải quyết việc dừng xe với cảnh sát trước đã. Chạm đúp để bật xi-nhan tấp "
+"lề theo hiệu lệnh cảnh sát."
+
+#. placeholders: {exit_hint}
+#. one sentence of a longer line
+msgid "Press {exit_hint} to signal the police stop."
+msgstr "Nhấn {exit_hint} để bật xi-nhan tấp lề theo hiệu lệnh cảnh sát."
+
+#. placeholders: {exit_hint}
+msgid ""
+"Resolve the police stop first. Press {exit_hint} to signal the police stop."
+msgstr ""
+"Giải quyết việc dừng xe với cảnh sát trước đã. Nhấn {exit_hint} để bật "
+"xi-nhan tấp lề theo hiệu lệnh cảnh sát."
 
 msgid ""
 "Resolve the police stop first. Double tap to signal the trooper stop."
@@ -37018,6 +37873,27 @@ msgstr ""
 msgid "Rest, repairs, and the garage are still open."
 msgstr "Nghỉ ngơi, sửa chữa và xưởng xe vẫn hoạt động bình thường."
 
+#. one sentence of a longer line
+msgid "Your money and your truck are safe."
+msgstr "Tiền và xe đầu kéo của bạn vẫn an toàn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Your {licence} is {verb} for {left}."
+msgstr "Hiện {licence} của bạn {verb} trong {left}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid ""
+"Your {licence} is {verb} for {left}. Driving jobs are off the dispatch "
+"board until it ends, {clears_text}. Your money and your truck are safe. "
+"Rest, repairs, and the garage are still open."
+msgstr ""
+"Hiện {licence} của bạn đang {verb} trong {left}. Đơn hàng lái xe rời bảng "
+"đơn hàng cho tới khi hết hạn, {clears_text}. Tiền và xe của bạn vẫn an "
+"toàn. Vẫn dùng được chỗ nghỉ, sửa xe và xưởng xe."
+
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
 msgid "Your CDL is {verb} for {left}."
@@ -37033,9 +37909,30 @@ msgstr ""
 "hàng cho tới khi hết hạn, {clears_text}. Tiền và xe của bạn vẫn an toàn. "
 "Vẫn dùng được chỗ nghỉ, sửa xe và xưởng xe."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
 #. one sentence of a longer line
-msgid "Your money and your truck are safe."
-msgstr "Tiền và xe đầu kéo của bạn vẫn an toàn."
+msgid ""
+"One more inside {SERIOUS_WINDOW_DAYS} days and your {licence} is suspended "
+"for 60 days, and driving jobs stop until it ends."
+msgstr ""
+"Thêm một vi phạm nữa trong vòng {SERIOUS_WINDOW_DAYS} ngày là {licence} của "
+"bạn bị đình chỉ 60 ngày, và đơn hàng lái xe dừng cho tới khi hết hạn."
+
+#. one sentence of a longer line
+msgid "That is a serious violation on your record."
+msgstr "Đây là một vi phạm nghiêm trọng được ghi vào hồ sơ của bạn."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
+msgid ""
+"That is a serious violation on your record. One more inside "
+"{SERIOUS_WINDOW_DAYS} days and your {licence} is suspended for 60 days, and "
+"driving jobs stop until it ends."
+msgstr ""
+"Hồ sơ của bạn có thêm một vi phạm nghiêm trọng. Thêm một vi phạm nữa trong "
+"vòng {SERIOUS_WINDOW_DAYS} ngày là {licence} của bạn bị đình chỉ 60 ngày, "
+"và đơn hàng lái xe dừng cho tới khi hết hạn."
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 #. one sentence of a longer line
@@ -37045,10 +37942,6 @@ msgid ""
 msgstr ""
 "Thêm một vi phạm nữa trong vòng {SERIOUS_WINDOW_DAYS} ngày là bằng CDL của "
 "bạn bị đình chỉ 60 ngày, và đơn hàng lái xe dừng cho tới khi hết hạn."
-
-#. one sentence of a longer line
-msgid "That is a serious violation on your record."
-msgstr "Đây là một vi phạm nghiêm trọng được ghi vào hồ sơ của bạn."
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 msgid ""
@@ -37080,6 +37973,14 @@ msgid "This driver"
 msgstr "Tài xế này"
 
 #. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies a commercial licence for life, so this "
+"driver will not drive commercially again."
+msgstr ""
+"Vi phạm đặc biệt nghiêm trọng lần hai sẽ bị tước bằng lái thương mại vĩnh "
+"viễn, nên tài xế này sẽ không lái xe thương mại được nữa."
+
+#. one sentence of a longer line
 msgid "Everything you learned still applies."
 msgstr "Mọi kinh nghiệm bạn tích lũy vẫn còn nguyên giá trị."
 
@@ -37099,6 +38000,35 @@ msgid ""
 msgstr ""
 "Nghỉ ngơi, sửa chữa và xưởng xe vẫn dùng được, bảng đơn hàng vẫn xem được, "
 "nhưng không còn việc lái xe và không có ngày gỡ lệnh."
+
+#. one sentence of a longer line
+msgid "That is your second major offence."
+msgstr "Đây là vi phạm đặc biệt nghiêm trọng thứ hai của bạn."
+
+#. placeholders: {name}
+msgid ""
+"That is your second major offence. A second major offence disqualifies a "
+"commercial licence for life, so this driver will not drive commercially "
+"again. Nothing is taken away: {name} keeps every dollar, the truck, and the "
+"whole record, and you can open this career any time to look back over it. "
+"Rest, repairs, and the garage still work here, and the dispatch board can "
+"still be read, but there is no driving work and no date this clears. When "
+"you want the road again, start a new career from the title menu. Everything "
+"you learned still applies."
+msgstr ""
+"Đây là vi phạm đặc biệt nghiêm trọng thứ hai của bạn. Vi phạm đặc biệt "
+"nghiêm trọng lần hai sẽ bị tước bằng lái thương mại vĩnh viễn, nên tài xế "
+"này sẽ không lái xe thương mại được nữa. Không có gì bị lấy đi: {name} vẫn "
+"giữ từng đô la, chiếc xe và toàn bộ hồ sơ, và bạn có thể mở sự nghiệp này "
+"bất cứ lúc nào để xem lại. Nghỉ ngơi, sửa xe và xưởng xe vẫn hoạt động ở "
+"đây, bảng đơn hàng vẫn xem được, nhưng không có việc lái xe và cũng không "
+"có ngày nào được gỡ. Khi muốn quay lại đường, hãy bắt đầu sự nghiệp mới từ "
+"menu chính. Mọi điều bạn đã học vẫn còn dùng được."
+
+#. one sentence of a longer line
+msgid ""
+"When you want the road again, start a new career from the title menu."
+msgstr "Khi muốn trở lại cầm lái, hãy bắt đầu sự nghiệp mới từ menu chính."
 
 #. one sentence of a longer line
 msgid "That is your second major offense."
@@ -37134,10 +38064,37 @@ msgstr ""
 "bằng lái thương mại vĩnh viễn, nên tài xế này sẽ không thể lái xe thương "
 "mại nữa."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
 msgid ""
-"When you want the road again, start a new career from the title menu."
-msgstr "Khi muốn trở lại cầm lái, hãy bắt đầu sự nghiệp mới từ menu chính."
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year disqualification."
+msgstr ""
+"Bỏ chạy khi cảnh sát yêu cầu dừng xe lúc đang lái xe thương mại là tội hình "
+"sự, và là vi phạm đặc biệt nghiêm trọng trên {licence} của bạn, đồng nghĩa "
+"với bị tước bằng một năm."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {suspension_text}
+msgid ""
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year "
+"disqualification. {suspension_text} One more major offence is a lifetime "
+"disqualification."
+msgstr ""
+"Bỏ chạy khi cảnh sát yêu cầu dừng xe lúc đang lái xe thương mại là tội hình "
+"sự, và là vi phạm đặc biệt nghiêm trọng trên {licence} của bạn, đồng nghĩa "
+"với bị tước bằng một năm. {suspension_text} Thêm một vi phạm đặc biệt "
+"nghiêm trọng nữa là bị tước bằng vĩnh viễn."
+
+#. placeholders: {suspension_text}
+#. one sentence of a longer line
+msgid ""
+"{suspension_text} One more major offence is a lifetime disqualification."
+msgstr ""
+"{suspension_text} Thêm một vi phạm đặc biệt nghiêm trọng nữa là bị tước "
+"bằng vĩnh viễn."
 
 #. one sentence of a longer line
 msgid ""
@@ -37176,10 +38133,13 @@ msgstr "đã {count_word} lần rồi"
 msgid "Ran off the road asleep"
 msgstr "Ngủ gật lao xe ra khỏi đường"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
-msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgid ""
+"Do it again and it becomes a fatigued-driving violation on your {licence}."
 msgstr ""
-"Tái phạm lần nữa sẽ bị tính lỗi lái xe khi quá mệt mỏi vào bằng CDL."
+"Tái phạm lần nữa sẽ bị tính lỗi lái xe khi quá mệt mỏi vào {licence}."
 
 #. placeholders: {f}
 #. one sentence of a longer line
@@ -37189,6 +38149,46 @@ msgid ""
 msgstr ""
 "Ngủ gật lao xe ra khỏi đường là sự cố mất an toàn có thể phòng tránh được "
 "và bị ghi vào hồ sơ: trừ {f} điểm uy tín."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {f}, {licence}
+msgid ""
+"Running off the road asleep is a preventable safety incident and it goes on "
+"your record: {f} points off your reputation. Do it again and it becomes a "
+"fatigued-driving violation on your {licence}."
+msgstr ""
+"Ngủ gật lao xe ra khỏi đường là sự cố mất an toàn có thể phòng tránh được "
+"và bị ghi vào hồ sơ: trừ {f} điểm uy tín. Tái phạm lần nữa sẽ bị tính lỗi "
+"lái xe khi quá mệt mỏi vào {licence}."
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid ""
+"Driving impaired by fatigue is a violation, so this one counts against your "
+"licence as well as {f} points off your reputation."
+msgstr ""
+"Lái xe khi quá mệt mỏi là vi phạm, nên lần này vừa bị tính vào bằng lái vừa "
+"bị trừ {f} điểm uy tín."
+
+#. placeholders: {times_now_text}
+#. one sentence of a longer line
+msgid "That is {times_now_text} that you have run off the road asleep."
+msgstr "Bạn {times_now_text} bị ngủ gật lao xe ra khỏi đường."
+
+#. placeholders: {times_now_text}, {f}, {serious_violation_text}
+msgid ""
+"That is {times_now_text} that you have run off the road asleep. Driving "
+"impaired by fatigue is a violation, so this one counts against your licence "
+"as well as {f} points off your reputation. {serious_violation_text}"
+msgstr ""
+"Bạn {times_now_text} bị ngủ gật lao xe ra khỏi đường. Lái xe khi quá mệt "
+"mỏi là vi phạm, nên lần này vừa bị tính vào bằng lái vừa bị trừ {f} điểm uy "
+"tín. {serious_violation_text}"
+
+#. one sentence of a longer line
+msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgstr ""
+"Tái phạm lần nữa sẽ bị tính lỗi lái xe khi quá mệt mỏi vào bằng CDL."
 
 #. placeholders: {f}
 msgid ""
@@ -37209,11 +38209,6 @@ msgstr ""
 "Lái xe trong tình trạng mệt mỏi mất tỉnh táo là vi phạm quy định liên bang, "
 "nên lần này bị tính lỗi vào bằng lái và trừ {f} điểm uy tín."
 
-#. placeholders: {times_now_text}
-#. one sentence of a longer line
-msgid "That is {times_now_text} that you have run off the road asleep."
-msgstr "Bạn {times_now_text} bị ngủ gật lao xe ra khỏi đường."
-
 #. placeholders: {times_now_text}, {f}, {serious_violation_text}
 msgid ""
 "That is {times_now_text} that you have run off the road asleep. Driving "
@@ -37226,6 +38221,15 @@ msgstr ""
 
 msgid "roadside"
 msgstr "ven đường"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Police pulled {name} over."
+msgstr "Cảnh sát đã dừng xe của {name}."
+
+#. placeholders: {name}, {outcome}
+msgid "Police pulled {name} over. {outcome}"
+msgstr "Cảnh sát đã dừng xe của {name}. {outcome}"
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -38759,14 +39763,34 @@ msgstr "{load}, và một tài xế thay ca đưa xe về {city}."
 msgid "Enter or Escape pulls back onto the highway."
 msgstr "Nhấn Enter hoặc Escape để nhập làn trở lại đường cao tốc."
 
-#. one sentence of a longer line
-msgid "The trooper lets it go with a warning."
-msgstr "Cảnh sát tuần tra tha cho bạn và chỉ nhắc nhở."
-
 #. placeholders: {over_text}, {limit_text}
 #. one sentence of a longer line
 msgid "{over_text} over the {limit_text} limit."
 msgstr "Vượt {over_text} so với giới hạn {limit_text}."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets it go with a "
+"warning."
+msgstr ""
+"Vượt {over_text} so với giới hạn {limit_text}. Cảnh sát cho qua với một lời "
+"cảnh cáo."
+
+#. one sentence of a longer line
+msgid "The officer lets you off with a warning."
+msgstr "Cảnh sát tha cho bạn và chỉ nhắc nhở."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets you off with a "
+"warning."
+msgstr ""
+"Vượt {over_text} so với giới hạn {limit_text}. Cảnh sát tha cho bạn và chỉ "
+"nhắc nhở."
+
+#. one sentence of a longer line
+msgid "The trooper lets it go with a warning."
+msgstr "Cảnh sát tuần tra tha cho bạn và chỉ nhắc nhở."
 
 #. placeholders: {over_text}, {limit_text}
 msgid ""
@@ -38787,6 +39811,18 @@ msgid ""
 msgstr ""
 "Vượt {over_text} so với giới hạn {limit_text}. Cảnh sát tuần tra tha cho "
 "bạn và chỉ nhắc nhở."
+
+#. one sentence of a longer line
+msgid "You pulled over promptly, so the officer lets it go with a warning."
+msgstr "Bạn đã tấp vào kịp thời, nên cảnh sát bỏ qua và chỉ nhắc nhở."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. You pulled over promptly, so the "
+"officer lets it go with a warning."
+msgstr ""
+"Vượt {over_text} so với giới hạn {limit_text}. Bạn đã tấp vào kịp thời, nên "
+"cảnh sát bỏ qua và chỉ nhắc nhở."
 
 #. one sentence of a longer line
 msgid "You pulled over promptly, so the trooper lets it go with a warning."
@@ -38948,6 +39984,11 @@ msgid ""
 msgstr ""
 "Enter hoặc Escape để giao xe cho tài xế thay ca và kết thúc chuyến chạy."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence} disqualified for life"
+msgstr "Bị tước {licence} vĩnh viễn"
+
 msgid "CDL disqualified for life"
 msgstr "Bằng CDL bị tước vĩnh viễn"
 
@@ -38987,10 +40028,37 @@ msgstr ""
 "nặng.{construction_zone_fine_clause} Dải gai chặn xe làm xe hư hại thêm {f} "
 "phần trăm{booking}."
 
+#. one sentence of a longer line
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you."
+msgstr ""
+"Cảnh sát đã rải bàn chông ngang làn đường sau khi bạn cố tình chạy tiếp bất "
+"chấp đèn và còi hú phía sau."
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {f}, {booking}, {load_text}, {towed_to}
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you. Bond: {grouped} dollars, and a major reputation "
+"hit.{construction_zone_fine_clause} Spike strips added {f} percent truck "
+"damage{booking}. {load_text} You are released after booking. The truck was "
+"towed to {towed_to}."
+msgstr ""
+"Cảnh sát rải dải gai chặn xe ngang làn đường sau khi bạn vẫn chạy tiếp dù "
+"có đèn và còi hụ phía sau. Tiền bảo lãnh: {grouped} đô la, và uy tín bị "
+"giáng một đòn nặng.{construction_zone_fine_clause} Dải gai chặn xe làm xe "
+"hư hại thêm {f} phần trăm{booking}. {load_text} Bạn được thả sau khi làm "
+"thủ tục bắt giữ. Xe đã bị kéo về {towed_to}."
+
 #. placeholders: {towed_to}
 #. one sentence of a longer line
 msgid "The truck was towed to {towed_to}."
 msgstr "Xe đã bị kéo về {towed_to}."
+
+#. placeholders: {load_text}
+#. one sentence of a longer line
+msgid "{load_text} You are released after booking."
+msgstr "{load_text} Bạn được thả sau khi làm thủ tục bắt giữ."
 
 #. one sentence of a longer line
 msgid ""
@@ -39013,11 +40081,6 @@ msgstr ""
 "giáng một đòn nặng.{construction_zone_fine_clause} Dải gai chặn xe làm xe "
 "hư hại thêm {f} phần trăm{booking}. {load_text} Bạn được thả sau khi làm "
 "thủ tục bắt giữ. Xe đã bị kéo về {towed_to}."
-
-#. placeholders: {load_text}
-#. one sentence of a longer line
-msgid "{load_text} You are released after booking."
-msgstr "{load_text} Bạn được thả sau khi làm thủ tục bắt giữ."
 
 msgid "No loaded trailer to lose, but the assignment is canceled."
 msgstr "Không có rơ-moóc chở hàng nào bị mất, nhưng chuyến chạy đã bị hủy."
@@ -39916,6 +40979,14 @@ msgstr "{co_driver_name} đã lái {distance_text}"
 #. placeholders: {stop}
 msgid " and fueled at {stop}"
 msgstr " và đổ dầu tại {stop}"
+
+#. one sentence of a longer line
+msgid "Police have the truck stopped."
+msgstr "Cảnh sát đang yêu cầu dừng xe."
+
+#. placeholders: {co_driver_name}
+msgid "{co_driver_name} needs you. Police have the truck stopped."
+msgstr "{co_driver_name} cần bạn xử lý. Cảnh sát đang yêu cầu dừng xe."
 
 #. placeholders: {co_driver_name}, {booth_name}
 msgid "{co_driver_name} cleared customs into Canada at {booth_name}."
@@ -41072,6 +42143,14 @@ msgstr "Đã nhập lại cao tốc. Chú ý trạm cân đang mở tiếp theo.
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer in this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+"Cảnh sát ở khu vực {reason} thấy xe bạn hư hỏng rõ rệt ở mức {damage_pct} "
+"phần trăm và yêu cầu kiểm tra an toàn lưu động."
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
@@ -41808,6 +42887,23 @@ msgstr "Đã kiểm soát lại được xe."
 msgid "Back under control. Damage {damage} percent."
 msgstr "Đã kiểm soát lại được xe. Hư hại {damage} phần trăm."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"A second major offence disqualifies your {licence} for life, and this "
+"career will not drive again."
+msgstr ""
+"Vi phạm đặc biệt nghiêm trọng lần hai sẽ tước {licence} vĩnh viễn và chấm "
+"dứt sự nghiệp lái xe này."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"It is a criminal offence, it cancels this load, and it disqualifies your "
+"{licence} for a year."
+msgstr ""
+"Đây là tội hình sự, lô hàng này bị hủy, và bạn bị tước {licence} một năm."
+
 msgid ""
 "A second major offense disqualifies your CDL for life, and this career will "
 "not drive again."
@@ -41867,6 +42963,13 @@ msgstr ""
 
 msgid "Failure-to-stop stop"
 msgstr "Dừng xe xử phạt lỗi không chấp hành hiệu lệnh dừng"
+
+msgid ""
+"Police boxed you in and stopped the truck. Failing to pull over promptly "
+"for an officer is a serious violation."
+msgstr ""
+"Cảnh sát đã khóa đầu chặn dừng xe bạn. Không tấp lề kịp thời theo hiệu lệnh "
+"cảnh sát là vi phạm nghiêm trọng."
 
 msgid ""
 "Troopers boxed you in and stopped the truck. Failing to pull over promptly "

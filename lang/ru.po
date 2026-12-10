@@ -8023,6 +8023,15 @@ msgstr ""
 "Сначала подайте заявку перевозчику: тягач по договору с перевозчиком "
 "сдаётся перевозчику в аренду."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Hold a clear {licence}: no lessor puts a suspended or disqualified driver "
+"in a truck."
+msgstr ""
+"Нужны действующие {licence}: ни один арендодатель не посадит в грузовик "
+"водителя с приостановленными или аннулированными правами."
+
 msgid ""
 "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a "
 "truck."
@@ -8377,6 +8386,22 @@ msgid ""
 msgstr ""
 "Теперь у вас есть обе отметки в правах, на цистерны и на опасные грузы: в "
 "настоящих правах это комбинация X. Перевозка наливного топлива открыта."
+
+msgid ""
+"You now hold tank training and the dangerous goods certificate. Bulk fuel "
+"freight is open."
+msgstr ""
+"Теперь у вас есть обучение для цистерн и сертификат на опасные грузы. "
+"Перевозки наливного топлива открыты."
+
+msgid "Reminder: your tank training is done."
+msgstr "Напоминание: обучение для цистерн пройдено."
+
+msgid "tank"
+msgstr "цистерна"
+
+msgid "Reminder: your doubles training is done."
+msgstr "Напоминание: обучение для двойных прицепов пройдено."
 
 #. placeholders: {gate_label}
 msgid "Reminder: you hold a new {gate_label}."
@@ -9131,6 +9156,30 @@ msgstr "Высший ранг карьеры штатного водителя."
 msgid "The top of the company-driver ladder."
 msgstr "Вершина карьеры штатного водителя."
 
+msgid ""
+"Dispatch now lets you choose your own loads from the board, with more "
+"machinery, construction, and bulk opportunities."
+msgstr ""
+"Теперь диспетчер позволяет вам самим выбирать грузы на доске заказов, и там "
+"больше заказов на технику, стройматериалы и насыпные грузы."
+
+msgid ""
+"Senior company-driver status, the dispatch board grows to seven offers per "
+"visit, and the dangerous goods course opens under Licenses and training."
+msgstr ""
+"Статус старшего штатного водителя: на доске заказов теперь семь предложений "
+"за визит, а в разделе Права и обучение открывается курс по опасным грузам."
+
+msgid ""
+"The owner-operator buy-in opens once its other requirements are met: you "
+"buy a tractor of your own and haul for the carrier as a leased-on "
+"owner-operator. Port pass enrollment opens under Licenses and training."
+msgstr ""
+"Выкуп для водителя-собственника открывается, когда выполнены остальные "
+"условия: вы покупаете собственный тягач и возите грузы как "
+"водитель-собственник по договору с перевозчиком. В разделе Права и обучение "
+"открывается оформление пропуска в порт."
+
 #. one sentence of a longer line
 msgid "Level up!"
 msgstr "Новый уровень!"
@@ -9273,8 +9322,8 @@ msgstr ""
 "Накопите сбережения и знания о прицепах и узнайте, что требуется для прямых "
 "грузов, прежде чем переходить на самостоятельную работу."
 
-msgid "The TWIC port card is open now."
-msgstr ""
+msgid "The port pass is open now."
+msgstr "Пропуск в порт теперь доступен."
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -9321,6 +9370,13 @@ msgstr ""
 
 msgid "Run like a senior company driver"
 msgstr "Работайте как старший штатный водитель"
+
+msgid ""
+"Premium lanes and specialized freight are open. Under Licenses and "
+"training, the dangerous goods course finishes while you keep driving."
+msgstr ""
+"Открыты выгодные направления и специализированные грузы. В разделе Права и "
+"обучение курс по опасным грузам проходит, пока вы в пути."
 
 msgid ""
 "Premium lanes and specialized freight are open. Under Licenses and "
@@ -9534,6 +9590,12 @@ msgid "Trusted company guidance"
 msgstr "Советы доверенному водителю компании"
 
 msgid ""
+"Keep building seniority, clean service, training, and better carrier lanes."
+msgstr ""
+"Продолжайте набирать стаж, держите чистую историю, проходите обучение и "
+"выходите на лучшие направления перевозчика."
+
+msgid ""
 "Keep building seniority, clean service, endorsements, and better carrier "
 "lanes."
 msgstr ""
@@ -9649,6 +9711,11 @@ msgstr ""
 #. placeholders: {clears}
 msgid " until it clears {clears}"
 msgstr " пока их не восстановят {clears}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {when}
+msgid "your {licence} is suspended{when}"
+msgstr "ваши {licence} приостановлены{when}"
 
 #. placeholders: {when}
 msgid "your CDL is suspended{when}"
@@ -9796,6 +9863,14 @@ msgstr ""
 msgid "working"
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Hold a clear {licence}."
+msgstr "Нужны действующие {licence}."
+
+msgid "Hold a clear CDL."
+msgstr "Нужны действующие права CDL."
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -9805,9 +9880,6 @@ msgstr "Погасите аванс по текущему грузу."
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Достигните уровня {MOVE_UP_LEVEL}: {title}."
-
-msgid "Hold a clear CDL."
-msgstr "Нужны действующие права CDL."
 
 msgid "Let your driving record clear the carrier's review."
 msgstr "Дождитесь, пока ваша история вождения пройдёт проверку перевозчика."
@@ -10023,6 +10095,20 @@ msgstr "{co_driver_name}, вернулся из Meridian с историей."
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr "{co_driver_name}, ваш бывший инструктор, едет с вами один рейс."
 
+msgid "on"
+msgstr "включено"
+
+msgid "canada"
+msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "Class 1 licence"
+msgstr "права класса 1"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "AZ licence"
+msgstr "права класса AZ"
+
 msgid "training"
 msgstr "обучение"
 
@@ -10148,9 +10234,6 @@ msgstr ""
 "прицепов. Два коротких прицепа, разрешены по всей стране, и задний так и "
 "норовит вильнуть."
 
-msgid "tank"
-msgstr "цистерна"
-
 msgid "tank vehicle"
 msgstr "цистерна"
 
@@ -10173,9 +10256,6 @@ msgstr ""
 "Отсюда открываются наливные грузы, наливное топливо — когда добавится "
 "отметка на опасные грузы, а жидкие продукты — на уровне 21."
 
-msgid "hazmat"
-msgstr "опасные грузы"
-
 msgid "hazmat endorsement"
 msgstr "отметка в правах на опасные грузы"
 
@@ -10195,9 +10275,6 @@ msgstr ""
 "опасные грузы, буква H, теперь в ваших правах. Теперь доступны химические "
 "грузы со знаками опасности. Знаки опасности означают, что за вами следят "
 "все весы."
-
-msgid "twic"
-msgstr "twic"
 
 msgid "TWIC port card"
 msgstr "портовая карта TWIC"
@@ -10230,9 +10307,302 @@ msgstr ""
 "доступны сдвоенные прицепы для платных магистралей, только между штатами, "
 "где их пропускают."
 
+msgid "doubles training"
+msgstr "обучение для двойных прицепов"
+
+msgid "tank training"
+msgstr "обучение для цистерн"
+
+msgid "dangerous goods certificate"
+msgstr "сертификат на опасные грузы"
+
+msgid "port pass"
+msgstr "пропуск в порт"
+
+msgid "dangerous goods"
+msgstr "опасные грузы"
+
+#. placeholders: {gate_label}
+msgid "the {gate_label}"
+msgstr "{gate_label}"
+
+msgid ""
+"liquid food products from level 21, and bulk fuel once you also hold the "
+"dangerous goods certificate"
+msgstr ""
+"жидкие пищевые продукты с уровня 21, а наливное топливо, когда у вас будет "
+"и сертификат на опасные грузы"
+
+msgid ""
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
+msgstr ""
+"опасные грузы со знаками опасности, а наливное топливо, когда у вас будет и "
+"обучение для цистерн"
+
+msgid ""
+"You finished doubles training. Twin-trailer parcel freight is now "
+"available. Two short trailers, and the rear one wanders."
+msgstr ""
+"Вы прошли обучение для двойных прицепов. Теперь доступны посылочные грузы "
+"на двух прицепах. Два коротких прицепа, и задний виляет."
+
+msgid ""
+"You finished tank training. Liquid bulk opens from here, bulk fuel once you "
+"also hold the dangerous goods certificate, and liquid food at level 21."
+msgstr ""
+"Вы прошли обучение для цистерн. Теперь открыты наливные грузы, наливное "
+"топливо, когда у вас будет и сертификат на опасные грузы, а жидкие пищевые "
+"продукты с уровня 21."
+
+msgid ""
+"Your dangerous goods training is done, and you hold the dangerous goods "
+"certificate. Placarded chemical freight is now available. Placards mean "
+"every scale is watching."
+msgstr ""
+"Обучение по опасным грузам пройдено, и у вас есть сертификат на опасные "
+"грузы. Теперь доступны химические грузы со знаками опасности. Со знаками "
+"опасности за вами следит каждый пункт весового контроля."
+
+msgid ""
+"Your port pass is approved. Container freight out of the port terminals is "
+"now available."
+msgstr ""
+"Ваш пропуск в порт одобрен. Теперь доступны контейнерные грузы из портовых "
+"терминалов."
+
+msgid "You already have tank training."
+msgstr "Обучение для цистерн у вас уже пройдено."
+
+msgid "You already have doubles training."
+msgstr "Обучение для двойных прицепов у вас уже пройдено."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Сертификат на опасные грузы у вас уже есть."
+
+msgid "You already hold the port pass."
+msgstr "Пропуск в порт у вас уже есть."
+
 #. placeholders: {gate_label}
 msgid "You already hold the {gate_label}."
 msgstr "У вас уже есть квалификация: {gate_label}."
+
+msgid "Requires tank training first."
+msgstr "Сначала нужно пройти обучение для цистерн."
+
+msgid "Requires doubles training first."
+msgstr "Сначала нужно пройти обучение для двойных прицепов."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Сначала нужен сертификат на опасные грузы."
+
+msgid "Requires the port pass first."
+msgstr "Сначала нужен пропуск в порт."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Сначала нужна квалификация: {gate_label}."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для цистерн "
+"завершено."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для цистерн "
+"завершено. Подходящие грузы открыты. У вас {left:остался|осталось|осталось} "
+"{left} {left:доллар|доллара|долларов}."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Подходящие грузы открыты."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для двойных "
+"прицепов завершено."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для двойных "
+"прицепов завершено. Подходящие грузы открыты. У вас "
+"{left:остался|осталось|осталось} {left} {left:доллар|доллара|долларов}."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr ""
+"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
+"квалификацию «{gate_label}»."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
+"квалификацию «{gate_label}». Подходящие грузы открыты. У вас "
+"{grouped2:остался|осталось|осталось} {grouped2} "
+"{grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr ""
+"У вас {grouped2:остался|осталось|осталось} {grouped2} "
+"{grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {wait_days}
+msgid ""
+" The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+" Обучение займёт примерно {wait_days} {wait_days:день|дня|дней} и "
+"закончится, пока вы в пути."
+
+#. placeholders: {wait_days}
+msgid ""
+" The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+" Проверка благонадёжности займёт примерно {wait_days} "
+"{wait_days:день|дня|дней} и завершится, пока вы в пути."
+
+#. placeholders: {wait_days}
+msgid ""
+" The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+" Проверка биографии занимает около {wait_days} {wait_days:дня|дней|дней} и "
+"проходит, пока вы ездите."
+
+#. placeholders: {py_capitalize}, {days}
+msgid "{py_capitalize}: training in progress, about {days} days left"
+msgstr ""
+"{py_capitalize}: идёт обучение, осталось примерно {days} "
+"{days:день|дня|дней}"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: security clearance in progress, about {days} days left"
+msgstr ""
+"{py_capitalize}: идёт проверка благонадёжности, осталось примерно {days} "
+"{days:день|дня|дней}"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: background check in progress, about {days} days left"
+msgstr ""
+"{py_capitalize}: идёт проверка биографии, осталось около {days} "
+"{days:дня|дней|дней}"
+
+msgid "Your dangerous goods training finishes while you drive."
+msgstr "Обучение по опасным грузам закончится, пока вы в пути."
+
+msgid "Your port pass security clearance clears while you drive."
+msgstr ""
+"Проверка благонадёжности для пропуска в порт завершится, пока вы в пути."
+
+#. placeholders: {gate_label}
+msgid "Your {gate_label} background check clears while you drive."
+msgstr ""
+"Проверка биографии для квалификации «{gate_label}» проходит, пока вы ездите."
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course booked: {grouped} dollars."
+msgstr "Курс оплачен: {grouped} {grouped:доллар|доллара|долларов}."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course booked: {grouped} dollars. The training takes about {wait_days} days "
+"and finishes while you drive. You have {grouped2} dollars left."
+msgstr ""
+"Курс оплачен: {grouped} {grouped:доллар|доллара|долларов}. Обучение займёт "
+"примерно {wait_days} {wait_days:день|дня|дней} и закончится, пока вы в "
+"пути. У вас осталось {grouped2} {grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The training takes about {wait_days} days and finishes while you drive."
+msgstr ""
+"Обучение займёт примерно {wait_days} {wait_days:день|дня|дней} и "
+"закончится, пока вы в пути."
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course complete, application submitted: {grouped} dollars."
+msgstr ""
+"Курс пройден, заявление подано: {grouped} {grouped:доллар|доллара|долларов}."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The security "
+"clearance takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"Курс пройден, заявка подана: {grouped} {grouped:доллар|доллара|долларов}. "
+"Проверка благонадёжности займёт примерно {wait_days} "
+"{wait_days:день|дня|дней} и завершится, пока вы в пути. У вас осталось "
+"{grouped2} {grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+"Проверка благонадёжности займёт примерно {wait_days} "
+"{wait_days:день|дня|дней} и завершится, пока вы в пути."
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The background "
+"check takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"Курс пройден, заявление подано: {grouped} "
+"{grouped:доллар|доллара|долларов}. Проверка биографии занимает около "
+"{wait_days} {wait_days:дня|дней|дней} и проходит, пока вы ездите. У вас "
+"{grouped2:остался|осталось|осталось} {grouped2} "
+"{grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr ""
+"Проверка биографии занимает около {wait_days} {wait_days:дня|дней|дней} и "
+"проходит, пока вы ездите."
+
+msgid ""
+"Your dangerous goods certificate is already in the works. The training is "
+"not done yet."
+msgstr ""
+"Сертификат на опасные грузы уже оформляется. Обучение ещё не закончено."
+
+msgid ""
+"Your port pass is already in the works. The security clearance has not "
+"cleared yet."
+msgstr ""
+"Пропуск в порт уже оформляется. Проверка благонадёжности ещё не завершена."
 
 #. one sentence of a longer line
 msgid "The background check has not cleared yet."
@@ -10254,10 +10624,6 @@ msgstr ""
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "Школа записывает на этот курс водителей с уровня {min_level}."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Сначала нужна квалификация: {gate_label}."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -10293,24 +10659,12 @@ msgstr ""
 "Только курс: {grouped} {grouped:доллар|доллара|долларов} с уровня "
 "{min_level}."
 
-#. placeholders: {gate_label}
-msgid "the {gate_label}"
-msgstr "{gate_label}"
-
 msgid "a clean recent record"
 msgstr "чистая недавняя история"
 
 #. placeholders: {join}
 msgid " Needs {join} first."
 msgstr " Сначала нужно: {join}."
-
-#. placeholders: {wait_days}
-msgid ""
-" The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr ""
-" Проверка биографии занимает около {wait_days} {wait_days:дня|дней|дней} и "
-"проходит, пока вы ездите."
 
 msgid " Enter books it."
 msgstr " Enter бронирует."
@@ -10324,6 +10678,30 @@ msgstr "бесплатно"
 #. placeholders: {grouped}
 msgid "{grouped} dollars"
 msgstr "{grouped} {grouped:доллар|доллара|долларов}"
+
+#. placeholders: {wait_days}
+msgid ", training done in about {wait_days} days"
+msgstr ""
+", обучение закончится примерно через {wait_days} {wait_days:день|дня|дней}"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "training done in about {wait_days} days"
+msgstr ""
+"обучение закончится примерно через {wait_days} {wait_days:день|дня|дней}"
+
+#. placeholders: {wait_days}
+msgid ", security clearance clears in about {wait_days} days"
+msgstr ""
+", проверка благонадёжности завершится примерно через {wait_days} "
+"{wait_days:день|дня|дней}"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "security clearance clears in about {wait_days} days"
+msgstr ""
+"проверка благонадёжности завершится примерно через {wait_days} "
+"{wait_days:день|дня|дней}"
 
 #. placeholders: {wait_days}
 msgid ", background check clears in about {wait_days} days"
@@ -10568,12 +10946,47 @@ msgstr "Один назначенный груз за раз и никаких �
 msgid "{carrier} will not end your seat over your record or what you owe."
 msgstr "{carrier} не лишит вас места из-за истории вождения или долга."
 
+#. one sentence of a longer line
+msgid "Dispatch trust: none."
+msgstr "Доверие диспетчера: нулевое."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch trust: none. With your {licence} disqualified for life there is no "
+"dispatch."
+msgstr ""
+"Доверие диспетчера: нулевое. Ваши {licence} аннулированы пожизненно, и "
+"заказов от диспетчера нет."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "With your {licence} disqualified for life there is no dispatch."
+msgstr ""
+"Ваши {licence} аннулированы пожизненно, и заказов от диспетчера нет."
+
 msgid ""
 "Dispatch trust: none. With a lifetime CDL disqualification there is no "
 "dispatch."
 msgstr ""
 "Доверие диспетчера: нет. При пожизненном аннулировании прав CDL диспетчера "
 "нет."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+msgid ""
+"Dispatch trust: last chance. No loads at all while your {licence} is "
+"{status_verb}."
+msgstr ""
+"Доверие диспетчера: последний шанс. Никаких грузов, пока ваши {licence} "
+"{status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "No loads at all while your {licence} is {status_verb}."
+msgstr "Никаких грузов, пока ваши {licence} {status_verb}."
 
 #. placeholders: {status_verb}
 msgid ""
@@ -10780,12 +11193,56 @@ msgstr ""
 msgid "disqualification"
 msgstr "дисквалификация"
 
+#. one sentence of a longer line
+msgid "Close out this career removes the save."
+msgstr "Закрытие карьеры удаляет сохранение."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again."
+msgstr ""
+"Ваши {licence} аннулированы пожизненно, и в этой карьере больше нельзя "
+"ездить."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again. "
+"Close out this career removes the save."
+msgstr ""
+"Ваши {licence} аннулированы пожизненно, и в этой карьере больше нельзя "
+"ездить. Закрытие карьеры удаляет сохранение."
+
 msgid ""
 "Your CDL is disqualified for life, so this career cannot drive again. Close "
 "out this career removes the save."
 msgstr ""
 "Ваши права CDL аннулированы пожизненно, и в этой карьере больше нельзя "
 "ездить. Закрытие карьеры удаляет сохранение."
+
+#. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies it for life, and there is no waiting it "
+"out."
+msgstr ""
+"Второе грубое нарушение лишает прав пожизненно, и переждать это нельзя."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "That was the second major offence on your {licence}."
+msgstr "Ваши {licence} получили второе грубое нарушение."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"That was the second major offence on your {licence}. A second major offence "
+"disqualifies it for life, and there is no waiting it out."
+msgstr ""
+"Ваши {licence} получили второе грубое нарушение. Второе грубое нарушение "
+"лишает прав пожизненно, и переждать это нельзя."
 
 msgid ""
 "That was the second major offense on your CDL. Under the federal rules a "
@@ -10824,9 +11281,25 @@ msgstr ""
 "учётной записи. Само ничего не удалится. Когда снова захотите в дорогу, "
 "начните новую карьеру из главного меню."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so the seat is not coming back."
+msgstr ""
+"Ваши {licence} аннулированы пожизненно, так что место за рулём не вернётся."
+
 msgid "Your CDL is disqualified for life, so the seat is not coming back."
 msgstr ""
 "Ваши права CDL аннулированы пожизненно, так что место за рулём не вернётся."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {status_noun}, {clears}
+msgid ""
+"Your {licence} is {status_verb}, so the yard holds your seat until the "
+"{status_noun} ends {clears}."
+msgstr ""
+"Ваши {licence} {status_verb}, поэтому база держит ваше место, пока не "
+"закончится {status_noun}: {clears}."
 
 #. placeholders: {status_verb}, {status_noun}, {clears}
 msgid ""
@@ -10922,6 +11395,25 @@ msgstr "аннулированы"
 msgid "suspended"
 msgstr "приостановлены"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Record: your {licence} is disqualified for life."
+msgstr "История: ваши {licence} аннулированы пожизненно."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Record: your {licence} is disqualified for life. You cannot take driving "
+"work."
+msgstr ""
+"История: ваши {licence} аннулированы пожизненно. Работа водителем вам "
+"недоступна."
+
+#. one sentence of a longer line
+msgid "You cannot take driving work."
+msgstr "Работа водителем вам недоступна."
+
 msgid ""
 "Record: your CDL is disqualified for life. You cannot take driving work."
 msgstr ""
@@ -10932,6 +11424,18 @@ msgstr ""
 #. one sentence of a longer line
 msgid "It clears {clears_text}."
 msgstr "Они восстановятся {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Record: {licence} {verb}, {left} remaining."
+msgstr "История: {licence} {verb}, осталось {left}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid "Record: {licence} {verb}, {left} remaining. It clears {clears_text}."
+msgstr ""
+"История: {licence} {verb}, осталось {left}. Они восстановятся {clears_text}."
 
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
@@ -10965,6 +11469,16 @@ msgstr "грубое нарушение"
 msgid "major offenses"
 msgstr "грубые нарушения"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more major offence disqualifies your {licence} for life."
+msgstr " Ещё одно грубое нарушение, и ваши {licence} аннулируют пожизненно."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more before your {licence} is suspended for 60 days."
+msgstr " Ещё одно, и ваши {licence} приостановят на 60 дней."
+
 msgid " One more major offense disqualifies your CDL for life."
 msgstr " Ещё одно грубое нарушение, и ваши права CDL аннулируют пожизненно."
 
@@ -10975,6 +11489,31 @@ msgstr " Ещё одно, и ваши права CDL приостановят н
 msgid "Record: {join}.{tail}{consequence}"
 msgstr "История: {join}.{tail}{consequence}"
 
+#. one sentence of a longer line
+msgid "Dispatch board."
+msgstr "Доска заказов."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch board. Your {licence} is disqualified for life, so there is no "
+"driving work here. The board is listed for reference only."
+msgstr ""
+"Доска заказов. Ваши {licence} аннулированы пожизненно, поэтому работы "
+"водителем здесь нет. Доска показана только для справки."
+
+#. one sentence of a longer line
+msgid "The board is listed for reference only."
+msgstr "Доска показана только для справки."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so there is no driving work here."
+msgstr ""
+"Ваши {licence} аннулированы пожизненно, поэтому работы водителем здесь нет."
+
 msgid ""
 "Dispatch board. Your CDL is disqualified for life, so there is no driving "
 "work here. The board is listed for reference only."
@@ -10982,9 +11521,25 @@ msgstr ""
 "Доска заказов. Ваши права CDL аннулированы пожизненно, поэтому работы "
 "водителем здесь нет. Доска показана только для справки."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"Dispatch board. Your {licence} is {status_verb}. Driving jobs return "
+"{clears_text}."
+msgstr ""
+"Доска заказов. Ваши {licence} {status_verb}. Заказы на вождение вернутся "
+"{clears_text}."
+
+#. placeholders: {clears_text}
 #. one sentence of a longer line
-msgid "Dispatch board."
-msgstr "Доска заказов."
+msgid "Driving jobs return {clears_text}."
+msgstr "Заказы на вождение вернутся {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "Your {licence} is {status_verb}."
+msgstr "Ваши {licence} {status_verb}."
 
 #. placeholders: {status_verb}, {clears_text}
 msgid ""
@@ -10994,19 +11549,36 @@ msgstr ""
 "Доска заказов. Ваши права CDL {status_verb}. Заказы на вождение вернутся "
 "{clears_text}."
 
-#. placeholders: {clears_text}
-#. one sentence of a longer line
-msgid "Driving jobs return {clears_text}."
-msgstr "Заказы на вождение вернутся {clears_text}."
-
 #. placeholders: {status_verb}
 #. one sentence of a longer line
 msgid "Your CDL is {status_verb}."
 msgstr "Ваши права CDL {status_verb}."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot take driving work. Your {licence} is disqualified for life."
+msgstr ""
+"Работа водителем вам недоступна. Ваши {licence} аннулированы пожизненно."
+
 msgid "You cannot take driving work with a lifetime CDL disqualification."
 msgstr ""
 "С пожизненно аннулированными правами CDL нельзя брать работу водителем."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "You cannot take this job while your {licence} is {status_verb}."
+msgstr "Вы не можете взять этот заказ, пока ваши {licence} {status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"You cannot take this job while your {licence} is {status_verb}. It clears "
+"{clears_text}."
+msgstr ""
+"Вы не можете взять этот заказ, пока ваши {licence} {status_verb}. Они "
+"восстановятся {clears_text}."
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -11024,9 +11596,27 @@ msgstr ""
 msgid "suspension"
 msgstr "приостановка"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}
+msgid "Wait out the {licence} {status_noun}"
+msgstr "Переждать: {status_noun}, {licence}"
+
 #. placeholders: {status_noun}
 msgid "Wait out the CDL {status_noun}"
 msgstr "Переждать: {status_noun} CDL"
+
+#. one sentence of a longer line
+msgid "You cannot drive, not even without a trailer."
+msgstr "Вы не можете ехать, даже без прицепа."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot drive, not even without a trailer. Your {licence} is "
+"disqualified for life."
+msgstr ""
+"Вы не можете ехать, даже без прицепа. Ваши {licence} аннулированы "
+"пожизненно."
 
 msgid ""
 "You cannot drive with a lifetime CDL disqualification, not even without a "
@@ -11037,6 +11627,30 @@ msgstr "С пожизненным лишением CDL водить нельзя
 #. one sentence of a longer line
 msgid "The {noun} ends {clears_text}."
 msgstr "{noun} закончится {clears_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}."
+msgstr ""
+"Вы не можете ехать, даже без прицепа, пока ваши {licence} {status_verb}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {noun}, {clears_text}, {wait_out_label}
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}. The {noun} ends {clears_text}. {wait_out_label} is on the "
+"terminal menu."
+msgstr ""
+"Вы не можете ехать, даже без прицепа, пока ваши {licence} {status_verb}. "
+"{noun} заканчивается: {clears_text}. {wait_out_label} есть в меню терминала."
+
+#. placeholders: {wait_out_label}
+#. one sentence of a longer line
+msgid "{wait_out_label} is on the terminal menu."
+msgstr "{wait_out_label} есть в меню терминала."
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -11057,13 +11671,23 @@ msgstr ""
 
 #. placeholders: {wait_out_label}
 #. one sentence of a longer line
-msgid "{wait_out_label} is on the terminal menu."
-msgstr "{wait_out_label} есть в меню терминала."
-
-#. placeholders: {wait_out_label}
-#. one sentence of a longer line
 msgid "Choose {wait_out_label} on this menu to skip ahead."
 msgstr "Выберите в этом меню {wait_out_label}, чтобы перескочить вперёд."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}
+#. one sentence of a longer line
+msgid "wait out the {licence} {status_noun}, {days_text} remaining."
+msgstr "переждать: {status_noun}, {licence}, осталось {days_text}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}, {wait_out_label}
+msgid ""
+"wait out the {licence} {status_noun}, {days_text} remaining. Choose "
+"{wait_out_label} on this menu to skip ahead."
+msgstr ""
+"переждать: {status_noun}, {licence}, осталось {days_text}. Выберите в этом "
+"меню {wait_out_label}, чтобы перескочить вперёд."
 
 #. placeholders: {status_noun}, {days_text}
 #. one sentence of a longer line
@@ -11078,12 +11702,27 @@ msgstr ""
 "переждать: {status_noun} CDL, осталось {days_text}. Выберите в этом меню "
 "{wait_out_label}, чтобы перескочить вперёд."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: disqualified for life"
+msgstr "Ваши {licence}: аннулированы пожизненно"
+
 msgid "CDL: disqualified for life"
 msgstr "Права CDL: аннулированы пожизненно"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {left}
+msgid "{licence}: {status_verb}, {left} remaining"
+msgstr "Ваши {licence}: {status_verb}, осталось {left}"
 
 #. placeholders: {status_verb}, {left}
 msgid "CDL: {status_verb}, {left} remaining"
 msgstr "Права CDL: {status_verb}, осталось {left}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: clear"
+msgstr "Ваши {licence}: действуют"
 
 msgid "CDL: clear"
 msgstr "Права CDL: действуют"
@@ -11474,11 +12113,17 @@ msgstr "фасованные промышленные химикаты"
 msgid "placarded hazardous materials"
 msgstr "опасные грузы со знаками опасности"
 
+msgid "hazmat"
+msgstr "опасные грузы"
+
 msgid "bulk fuel"
 msgstr "наливное топливо"
 
 msgid "liquid food products"
 msgstr "жидкие пищевые продукты"
+
+msgid "twic"
+msgstr "twic"
 
 msgid "48-foot turnpike doubles freight"
 msgstr "груз для двойных 48-футовых прицепов на платной трассе"
@@ -11955,8 +12600,23 @@ msgstr "ваша база в {city}"
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is disqualified for life."
+msgstr "Ваши {licence} аннулированы пожизненно."
+
 msgid "Your CDL is disqualified for life."
 msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is disqualified until {clears}."
+msgstr "Ваши {licence} аннулированы. Срок окончания: {clears}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is suspended until {clears}."
+msgstr "Ваши {licence} приостановлены. Срок окончания: {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
@@ -12253,6 +12913,15 @@ msgstr ""
 "Вы сохраняете уровень карьеры, опыт, отметки в правах, историю вождения и "
 "всё остальное, что у вас есть. Карьера не сброшена, и ни одно сохранение не "
 "потеряно."
+
+msgid ""
+"You keep your career level, your experience, your training, your driving "
+"record, and everything else you own. Nothing about your career was reset "
+"and no save was lost."
+msgstr ""
+"Вы сохраняете уровень карьеры, опыт, обучение, историю вождения и всё "
+"остальное, что у вас есть. В карьере ничего не сброшено, и ни одно "
+"сохранение не потеряно."
 
 #. one sentence of a longer line
 msgid "At the terminal, choose Apply to a carrier when you are ready."
@@ -13781,9 +14450,6 @@ msgstr "ваш файл плейлиста {file_name}"
 
 msgid "favorite"
 msgstr "в избранном"
-
-msgid "on"
-msgstr "включено"
 
 msgid "Favorite"
 msgstr "В избранном"
@@ -16432,14 +17098,20 @@ msgstr "следует за машиной"
 msgid "passing"
 msgstr "обгоняет"
 
+msgid "state trooper"
+msgstr "полицейский штата"
+
+msgid "police car"
+msgstr "полицейская машина"
+
 msgid "right lane"
 msgstr "правая полоса"
 
 msgid "your lane"
 msgstr "ваша полоса"
 
-msgid "state trooper"
-msgstr "полицейский штата"
+msgid "police car ahead"
+msgstr "впереди полицейская машина"
 
 msgid "state trooper ahead"
 msgstr "впереди полицейский штата"
@@ -17107,6 +17779,9 @@ msgstr ""
 msgid "hours-of-service violation"
 msgstr "нарушение режима труда и отдыха"
 
+msgid "Police in the construction zone clock your speed."
+msgstr "Полиция в зоне ремонта засекает вашу скорость."
+
 msgid "Trooper in the construction zone clocks your speed."
 msgstr "Полицейский в зоне ремонта засекает вашу скорость."
 
@@ -17118,10 +17793,21 @@ msgstr "roadcheck"
 
 msgid ""
 "It is Roadcheck week. Inspectors are out in force for three days, scales "
+"are open and police are checking paperwork."
+msgstr ""
+"Идёт неделя Roadcheck. Инспекторы три дня работают в полную силу, весы "
+"открыты, а полиция проверяет документы."
+
+msgid ""
+"It is Roadcheck week. Inspectors are out in force for three days, scales "
 "are open and troopers are checking paperwork."
 msgstr ""
 "Идёт неделя Roadcheck. Инспекторы три дня работают в полную силу, весы "
 "открыты, а полиция проверяет документы."
+
+msgid ""
+"A police officer pulls in behind you for a routine roadside inspection."
+msgstr "Полицейский пристраивается за вами для обычной проверки на дороге."
 
 msgid "A trooper pulls in behind you for a routine roadside inspection."
 msgstr ""
@@ -17134,13 +17820,25 @@ msgid "patrol corridor"
 msgstr "патрулируемый коридор"
 
 #. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "Полицейский штата останавливает вас для проверки журнала."
+msgid "A police officer stops you for a log check."
+msgstr "Полицейский останавливает вас для проверки журнала."
 
 #. placeholders: {context}
 #. one sentence of a longer line
 msgid "CB reports a patrol on this {context}."
 msgstr "По рации сообщают о патруле, это {context}."
+
+#. placeholders: {context}
+msgid ""
+"CB reports a patrol on this {context}. A police officer stops you for a log "
+"check."
+msgstr ""
+"По рации сообщают о патруле, это {context}. Полицейский останавливает вас "
+"для проверки журнала."
+
+#. one sentence of a longer line
+msgid "A trooper stops you for a log check."
+msgstr "Полицейский штата останавливает вас для проверки журнала."
 
 #. placeholders: {context}
 msgid ""
@@ -17510,6 +18208,18 @@ msgid "up ahead"
 msgstr "впереди"
 
 #. placeholders: {distance}, {side}
+msgid "{distance}: two drivers say police are working {side}."
+msgstr "{distance}: двое водителей говорят, что полиция работает {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver says police are working {side}."
+msgstr "{distance}: водитель говорит, что полиция работает {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of police {side}."
+msgstr "{distance}: старое сообщение о полицейских {side}."
+
+#. placeholders: {distance}, {side}
 msgid "{distance}: two drivers say troopers are working {side}."
 msgstr "{distance}: двое водителей говорят, что полиция работает {side}."
 
@@ -17564,6 +18274,18 @@ msgstr ""
 #. placeholders: {distance}, {side}
 msgid "{distance}: an old report of the chain control checking rigs {side}."
 msgstr "{distance}: старое сообщение о контроле цепей {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: two drivers call a police car {side}."
+msgstr "{distance}: двое водителей сообщают о полицейской машине {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver reports a police car {side}."
+msgstr "{distance}: водитель сообщает о полицейской машине {side}."
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of a police car {side}."
+msgstr "{distance}: старое сообщение о полицейской машине {side}."
 
 #. placeholders: {distance}, {side}
 msgid "{distance}: two drivers call a trooper {side}."
@@ -19660,6 +20382,14 @@ msgstr ""
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
+msgstr ""
+
+#. placeholders: {home}, {police}
+msgid "; home_words {home}; police_words {police}"
+msgstr ""
+
+#. placeholders: {home}
+msgid "; home_words {home}"
 msgstr ""
 
 #. placeholders: {i}
@@ -21992,6 +22722,9 @@ msgstr "Сертификаты"
 msgid "none yet"
 msgstr "пока нет"
 
+msgid "Training and certificates"
+msgstr "Обучение и сертификаты"
+
 msgid "Endorsements"
 msgstr "Отметки в правах"
 
@@ -23118,6 +23851,9 @@ msgid "Pay for driving empty: {grouped} dollars."
 msgstr ""
 "Оплата за порожний перегон: {grouped} {grouped:доллар|доллара|долларов}."
 
+msgid "No cargo, no trailer program, no training needed."
+msgstr "Ни груза, ни программы прицепов, ни обучения не нужно."
+
 msgid "No cargo, no trailer program, no endorsement needed."
 msgstr "Ни груза, ни программы прицепов, ни отметки в правах не нужно."
 
@@ -23843,6 +24579,21 @@ msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Nothing to wait out."
+msgstr "Пережидать нечего."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Your {licence} is clear."
+msgstr "Ваши {licence} в порядке."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is clear. Nothing to wait out."
+msgstr "Ваши {licence} в порядке. Пережидать нечего."
+
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr "Ваши права CDL в порядке. Пережидать нечего."
 
@@ -23850,6 +24601,19 @@ msgstr "Ваши права CDL в порядке. Пережидать нече
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}."
 msgstr "Сейчас {clock_text}, {time_of_day}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}
+#. one sentence of a longer line
+msgid "{py_capitalize} served, {licence} clear."
+msgstr "{py_capitalize} отбыта, {licence} чисты."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}, {clock_text}, {time_of_day}
+msgid ""
+"{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+msgstr ""
+"{py_capitalize} отбыта, {licence} чисты. Сейчас {clock_text}, {time_of_day}."
 
 #. placeholders: {py_capitalize}
 #. one sentence of a longer line
@@ -24072,6 +24836,13 @@ msgstr ""
 "водителя-собственника и переход к другому перевозчику."
 
 msgid ""
+"Level, reputation, dispatch trust, driving record and licence, balance and "
+"debt, training and certificates, lifetime numbers, and rest."
+msgstr ""
+"Уровень, репутация, доверие диспетчера, история вождения и права, баланс и "
+"долг, обучение и сертификаты, общая статистика и отдых."
+
+msgid ""
 "Level, reputation, dispatch trust, driving record and CDL, balance and "
 "debt, endorsements, lifetime numbers, and rest."
 msgstr ""
@@ -24083,6 +24854,14 @@ msgstr "Достижения"
 
 msgid "Licenses and training"
 msgstr "Права и обучение"
+
+msgid ""
+"Carrier certificates, licence training, the dangerous goods certificate and "
+"the port pass. Courses cost money and game time, and some add a wait."
+msgstr ""
+"Сертификаты перевозчика, обучение для прав, сертификат на опасные грузы и "
+"пропуск в порт. Курсы стоят денег и игрового времени, а некоторые требуют "
+"ожидания."
 
 msgid ""
 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV "
@@ -25225,6 +26004,13 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "Перевозчик даёт прицеп для каждого груза."
 
 msgid ""
+"Enter books a course. Courses take game time, and some finish while you "
+"drive. Escape returns to the terminal."
+msgstr ""
+"Enter записывает на курс. Курсы занимают игровое время, а некоторые "
+"заканчиваются, пока вы в пути. Escape возвращает в терминал."
+
+msgid ""
 "Enter books a course. Courses take game time, and a background check runs "
 "while you drive. Escape returns to the terminal."
 msgstr ""
@@ -25250,54 +26036,6 @@ msgid ""
 "Course complete, and you earned the {gate_label}. Matching freight is "
 "unlocked."
 msgstr "Курс пройден. Получено: {gate_label}. Подходящие грузы открыты."
-
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Подходящие грузы открыты."
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-msgid "Course complete, application submitted: {grouped} dollars."
-msgstr ""
-"Курс пройден, заявление подано: {grouped} {grouped:доллар|доллара|долларов}."
-
-#. placeholders: {grouped}, {wait_days}, {grouped2}
-msgid ""
-"Course complete, application submitted: {grouped} dollars. The background "
-"check takes about {wait_days} days and clears while you drive. You have "
-"{grouped2} dollars left."
-msgstr ""
-"Курс пройден, заявление подано: {grouped} "
-"{grouped:доллар|доллара|долларов}. Проверка биографии занимает около "
-"{wait_days} {wait_days:дня|дней|дней} и проходит, пока вы ездите. У вас "
-"{grouped2:остался|осталось|осталось} {grouped2} "
-"{grouped2:доллар|доллара|долларов}."
-
-#. placeholders: {wait_days}
-#. one sentence of a longer line
-msgid ""
-"The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr ""
-"Проверка биографии занимает около {wait_days} {wait_days:дня|дней|дней} и "
-"проходит, пока вы ездите."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr ""
-"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
-"квалификацию «{gate_label}»."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
-"квалификацию «{gate_label}». Подходящие грузы открыты. У вас "
-"{grouped2:остался|осталось|осталось} {grouped2} "
-"{grouped2:доллар|доллара|долларов}."
 
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "После курса вы опасно сонные. Поспите, прежде чем садиться за руль."
@@ -25338,21 +26076,24 @@ msgstr "Уже есть в ваших правах. Открывает: {unlocks
 msgid "It unlocks {unlocks}."
 msgstr "Открывает: {unlocks}."
 
-#. placeholders: {py_capitalize}, {days}
-msgid ""
-"{py_capitalize}: background check in progress, about {days} days left"
-msgstr ""
-"{py_capitalize}: идёт проверка биографии, осталось около {days} "
-"{days:дня|дней|дней}"
-
-#. placeholders: {gate_label}
-msgid "Your {gate_label} background check clears while you drive."
-msgstr ""
-"Проверка биографии для квалификации «{gate_label}» проходит, пока вы ездите."
-
 #. one sentence of a longer line
 msgid "Course done, paperwork filed."
 msgstr "Курс пройден, документы поданы."
+
+#. placeholders: {unlocks}
+msgid ""
+"Course done, paperwork filed. The credential activates when it comes "
+"through, and unlocks {unlocks}."
+msgstr ""
+"Курс пройден, документы поданы. Квалификация начнёт действовать, когда её "
+"оформят, и откроет: {unlocks}."
+
+#. placeholders: {unlocks}
+#. one sentence of a longer line
+msgid ""
+"The credential activates when it comes through, and unlocks {unlocks}."
+msgstr ""
+"Квалификация начнёт действовать, когда её оформят, и откроет: {unlocks}."
 
 #. placeholders: {unlocks}
 msgid ""
@@ -25457,11 +26198,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -25772,13 +26508,6 @@ msgstr ""
 #. placeholders: {owned}
 msgid " tier {owned}"
 msgstr " ступень {owned}"
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr ""
-"У вас {grouped2:остался|осталось|осталось} {grouped2} "
-"{grouped2:доллар|доллара|долларов}."
 
 #. placeholders: {label}, {tier_part}, {grouped}
 #. one sentence of a longer line
@@ -30519,6 +31248,15 @@ msgstr ""
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
+"Police ticketed you for illegal parking, {grouped} "
+"dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
+msgstr ""
+"Полиция выписала вам штраф за незаконную стоянку, {grouped} "
+"{grouped:доллар|доллара|долларов}.{construction_zone_fine_clause} У вас "
+"{grouped2} {grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
+msgid ""
 "A trooper ticketed you for illegal parking, {grouped} "
 "dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
 msgstr ""
@@ -32173,6 +32911,27 @@ msgstr "select"
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}."
+msgstr ""
+"Патрульный на этом участке, {reason}, осмотрел грузовик, проезжая мимо, и "
+"заметил: {detail}."
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}. They are pulling you in for a walk-around inspection."
+msgstr ""
+"Патрульный на этом участке, {reason}, осмотрел грузовик, проезжая мимо, и "
+"заметил: {detail}. Вас останавливают для проверки с осмотром."
+
+#. one sentence of a longer line
+msgid "They are pulling you in for a walk-around inspection."
+msgstr "Вас останавливают для проверки с осмотром."
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
 "A trooper on this {reason} looked the truck over as they passed and saw "
 "{detail}."
 msgstr ""
@@ -32187,14 +32946,11 @@ msgstr ""
 "Патрульный на этом участке, {reason}, осмотрел грузовик, проезжая мимо, и "
 "заметил: {detail}. Вас останавливают для проверки с осмотром."
 
-#. one sentence of a longer line
-msgid "They are pulling you in for a walk-around inspection."
-msgstr "Вас останавливают для проверки с осмотром."
-
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
+"A police officer on this {reason} saw {detail} and wants a look at the "
+"truck."
 msgstr ""
 "Патрульный на этом участке, {reason}, заметил: {detail}, и хочет осмотреть "
 "грузовик."
@@ -32210,12 +32966,40 @@ msgstr "Сзади мигалки и сирена."
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Double tap to signal, then stop on the "
+"shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Полицейский на этом участке, {reason}, заметил: "
+"{detail}, и хочет осмотреть грузовик. Коснитесь дважды, чтобы включить "
+"сигнал, затем остановитесь на обочине."
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
+"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgstr ""
+"Патрульный на этом участке, {reason}, заметил: {detail}, и хочет осмотреть "
+"грузовик."
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
 "Сзади мигалки и сирена. Полицейский штата на этом участке ({reason}) "
 "заметил {detail} и хочет осмотреть грузовик. Коснитесь дважды, чтобы "
 "включить сигнал, затем остановитесь на обочине."
+
+#. placeholders: {reason}, {detail}, {control_hint}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal with {control_hint} and stop on the "
+"shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Патрульный на этом участке, {reason}, заметил: "
+"{detail}, и хочет осмотреть грузовик. Включите сигнал клавишей "
+"{control_hint} и остановитесь на обочине."
 
 #. placeholders: {reason}, {detail}, {control_hint}
 msgid ""
@@ -32229,6 +33013,19 @@ msgstr ""
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal and stop on the shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Полицейский на этом участке, {reason}, заметил: "
+"{detail}, и хочет осмотреть грузовик. Включите сигнал и остановитесь на "
+"обочине."
+
+#. one sentence of a longer line
+msgid "Signal and stop on the shoulder."
+msgstr "Включите сигнал и остановитесь на обочине."
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Signal and stop on the shoulder."
 msgstr ""
@@ -32236,9 +33033,19 @@ msgstr ""
 "заметил {detail} и хочет осмотреть грузовик. Включите сигнал и остановитесь "
 "на обочине."
 
+#. placeholders: {reason}, {what}
 #. one sentence of a longer line
-msgid "Signal and stop on the shoulder."
-msgstr "Включите сигнал и остановитесь на обочине."
+msgid "A police officer on this {reason} saw {what}."
+msgstr "Патрульный на этом участке, {reason}, заметил: {what}."
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Double tap to signal, then stop on the shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Полицейский на этом участке, {reason}, заметил: "
+"{what}. Коснитесь дважды, чтобы включить сигнал, затем остановитесь на "
+"обочине."
 
 #. placeholders: {reason}, {what}
 #. one sentence of a longer line
@@ -32256,11 +33063,27 @@ msgstr ""
 
 #. placeholders: {reason}, {what}, {control_hint}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal with {control_hint} and stop on the shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Патрульный на этом участке, {reason}, заметил: "
+"{what}. Включите сигнал клавишей {control_hint} и остановитесь на обочине."
+
+#. placeholders: {reason}, {what}, {control_hint}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
 "with {control_hint} and stop on the shoulder."
 msgstr ""
 "Сзади мигалки и сирена. Патрульный на этом участке, {reason}, заметил: "
 "{what}. Включите сигнал клавишей {control_hint} и остановитесь на обочине."
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal and stop on the shoulder."
+msgstr ""
+"Сзади мигалки и сирена. Полицейский на этом участке, {reason}, заметил: "
+"{what}. Включите сигнал и остановитесь на обочине."
 
 #. placeholders: {reason}, {what}
 msgid ""
@@ -32278,6 +33101,15 @@ msgstr "Остановка на обочине"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer on this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+"Патрульный на этом участке, {reason}, заметил видимые повреждения "
+"грузовика, {damage_pct} {damage_pct:процент|процента|процентов}, и назначил "
+"проверку безопасности на дороге."
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
@@ -32288,6 +33120,14 @@ msgstr ""
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr ""
 "Снова на трассе. Почините грузовик на следующей безопасной остановке."
+
+#. placeholders: {reason}
+msgid ""
+"A police officer on this {reason} saw you running the chain control without "
+"chains on the drives."
+msgstr ""
+"Патрульный на этом участке, {reason}, увидел, что вы проехали контроль "
+"цепей без цепей на ведущих колёсах."
 
 #. placeholders: {reason}
 msgid ""
@@ -32302,6 +33142,14 @@ msgstr "Снова на трассе. Наденьте цепи до следу�
 
 #. placeholders: {reason}
 msgid ""
+"A police officer on this {reason} watched you close right up on the vehicle "
+"ahead."
+msgstr ""
+"Патрульный на этом участке, {reason}, видел, как вы вплотную прижались к "
+"машине впереди."
+
+#. placeholders: {reason}
+msgid ""
 "A trooper on this {reason} watched you close right up on the vehicle ahead."
 msgstr ""
 "Патрульный на этом участке, {reason}, видел, как вы вплотную прижались к "
@@ -32311,11 +33159,19 @@ msgid "Back on the highway. Leave yourself a gap."
 msgstr "Снова на трассе. Держите дистанцию."
 
 #. placeholders: {reason}
+msgid "A police officer on this {reason} saw you running dark."
+msgstr "Патрульный на этом участке, {reason}, увидел, что вы едете без фар."
+
+#. placeholders: {reason}
 msgid "A trooper on this {reason} saw you running dark."
 msgstr "Патрульный на этом участке, {reason}, увидел, что вы едете без фар."
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "Снова на трассе. Включайте фары после наступления темноты."
+
+#. placeholders: {reason}, {what}
+msgid "A police officer on this {reason} pulled you over for {what}."
+msgstr "Патрульный на этом участке, {reason}, остановил вас: {what}."
 
 #. placeholders: {reason}, {what}
 msgid "A trooper on this {reason} pulled you over for {what}."
@@ -33637,6 +34493,10 @@ msgstr ""
 "предупреждение."
 
 #. placeholders: {reason}
+msgid "A police officer working this {reason} saw it"
+msgstr "Это видел патрульный на этом участке, {reason}"
+
+#. placeholders: {reason}
 msgid "A trooper working this {reason} saw it"
 msgstr "Это видел патрульный на этом участке, {reason}"
 
@@ -33996,6 +34856,24 @@ msgstr "Запас хода всего {range_text}."
 msgid "Rest-stop planning unavailable during a police stop."
 msgstr ""
 "Планировать остановку для отдыха нельзя, пока вас остановила полиция."
+
+msgid "Resolve the police stop first. Double tap to signal the police stop."
+msgstr ""
+"Сначала закончите с полицейской остановкой. Коснитесь дважды, чтобы "
+"включить сигнал для полицейской остановки."
+
+#. placeholders: {exit_hint}
+#. one sentence of a longer line
+msgid "Press {exit_hint} to signal the police stop."
+msgstr ""
+"Нажмите {exit_hint}, чтобы включить сигнал для полицейской остановки."
+
+#. placeholders: {exit_hint}
+msgid ""
+"Resolve the police stop first. Press {exit_hint} to signal the police stop."
+msgstr ""
+"Сначала закончите с полицейской остановкой. Нажмите {exit_hint}, чтобы "
+"включить сигнал для полицейской остановки."
 
 msgid ""
 "Resolve the police stop first. Double tap to signal the trooper stop."
@@ -37319,6 +38197,27 @@ msgstr ""
 msgid "Rest, repairs, and the garage are still open."
 msgstr "Отдых, ремонт и гараж по-прежнему доступны."
 
+#. one sentence of a longer line
+msgid "Your money and your truck are safe."
+msgstr "Ваши деньги и грузовик в сохранности."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Your {licence} is {verb} for {left}."
+msgstr "Ваши {licence} {verb} на {left}."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid ""
+"Your {licence} is {verb} for {left}. Driving jobs are off the dispatch "
+"board until it ends, {clears_text}. Your money and your truck are safe. "
+"Rest, repairs, and the garage are still open."
+msgstr ""
+"Ваши {licence} {verb} на {left}. Рейсы убраны с доски заказов, пока это не "
+"закончится, {clears_text}. Ваши деньги и грузовик в безопасности. Отдых, "
+"ремонт и гараж по-прежнему доступны."
+
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
 msgid "Your CDL is {verb} for {left}."
@@ -37334,9 +38233,30 @@ msgstr ""
 "закончится, {clears_text}. Ваши деньги и грузовик в безопасности. Отдых, "
 "ремонт и гараж по-прежнему доступны."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
 #. one sentence of a longer line
-msgid "Your money and your truck are safe."
-msgstr "Ваши деньги и грузовик в сохранности."
+msgid ""
+"One more inside {SERIOUS_WINDOW_DAYS} days and your {licence} is suspended "
+"for 60 days, and driving jobs stop until it ends."
+msgstr ""
+"Ещё одно в течение {SERIOUS_WINDOW_DAYS} дней, и ваши {licence} будут "
+"приостановлены на 60 дней, а рейсы прекратятся до конца срока."
+
+#. one sentence of a longer line
+msgid "That is a serious violation on your record."
+msgstr "Это серьёзное нарушение в вашей истории вождения."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
+msgid ""
+"That is a serious violation on your record. One more inside "
+"{SERIOUS_WINDOW_DAYS} days and your {licence} is suspended for 60 days, and "
+"driving jobs stop until it ends."
+msgstr ""
+"Это серьёзное нарушение в вашей истории. Ещё одно в течение "
+"{SERIOUS_WINDOW_DAYS} дней, и ваши {licence} будут приостановлены на 60 "
+"дней, а рейсы прекратятся до конца срока."
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 #. one sentence of a longer line
@@ -37346,10 +38266,6 @@ msgid ""
 msgstr ""
 "Ещё одно в течение {SERIOUS_WINDOW_DAYS} дней, и ваши права CDL будут "
 "приостановлены на 60 дней, а рейсы прекратятся до конца срока."
-
-#. one sentence of a longer line
-msgid "That is a serious violation on your record."
-msgstr "Это серьёзное нарушение в вашей истории вождения."
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 msgid ""
@@ -37379,6 +38295,14 @@ msgid "This driver"
 msgstr "Этот водитель"
 
 #. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies a commercial licence for life, so this "
+"driver will not drive commercially again."
+msgstr ""
+"Второе грубое нарушение лишает коммерческих прав пожизненно, так что этот "
+"водитель больше не будет водить коммерческий транспорт."
+
+#. one sentence of a longer line
 msgid "Everything you learned still applies."
 msgstr "Всё, чему вы научились, по-прежнему пригодится."
 
@@ -37398,6 +38322,36 @@ msgid ""
 msgstr ""
 "Отдых, ремонт и гараж здесь по-прежнему работают, доску заказов можно "
 "читать, но работы за рулём нет, и даты, когда это снимут, тоже нет."
+
+#. one sentence of a longer line
+msgid "That is your second major offence."
+msgstr "Это ваше второе грубое нарушение."
+
+#. placeholders: {name}
+msgid ""
+"That is your second major offence. A second major offence disqualifies a "
+"commercial licence for life, so this driver will not drive commercially "
+"again. Nothing is taken away: {name} keeps every dollar, the truck, and the "
+"whole record, and you can open this career any time to look back over it. "
+"Rest, repairs, and the garage still work here, and the dispatch board can "
+"still be read, but there is no driving work and no date this clears. When "
+"you want the road again, start a new career from the title menu. Everything "
+"you learned still applies."
+msgstr ""
+"Это ваше второе грубое нарушение. Второе грубое нарушение лишает "
+"коммерческих прав пожизненно, так что этот водитель больше не будет водить "
+"коммерческий транспорт. Ничего не отнимают: {name} сохраняет все деньги, "
+"грузовик и всю историю, и эту карьеру можно открыть в любой момент, чтобы "
+"оглянуться назад. Отдых, ремонт и гараж здесь по-прежнему работают, доску "
+"заказов можно читать, но работы водителем нет, и даты, когда это "
+"закончится, тоже нет. Когда захотите снова в дорогу, начните новую карьеру "
+"из главного меню. Всё, чему вы научились, по-прежнему пригодится."
+
+#. one sentence of a longer line
+msgid ""
+"When you want the road again, start a new career from the title menu."
+msgstr ""
+"Когда снова захотите в дорогу, начните новую карьеру из главного меню."
 
 #. one sentence of a longer line
 msgid "That is your second major offense."
@@ -37433,11 +38387,37 @@ msgstr ""
 "пожизненно, так что этот водитель больше не будет водить коммерческий "
 "транспорт."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
 msgid ""
-"When you want the road again, start a new career from the title menu."
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year disqualification."
 msgstr ""
-"Когда снова захотите в дорогу, начните новую карьеру из главного меню."
+"Бегство от полицейской остановки на коммерческом транспорте считается "
+"уголовным преступлением и грубым нарушением, за которое ваши {licence} "
+"аннулируют на один год."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {suspension_text}
+msgid ""
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year "
+"disqualification. {suspension_text} One more major offence is a lifetime "
+"disqualification."
+msgstr ""
+"Бегство от полицейской остановки на коммерческом транспорте считается "
+"уголовным преступлением и грубым нарушением, за которое ваши {licence} "
+"аннулируют на один год. {suspension_text} Ещё одно грубое нарушение "
+"означает пожизненное лишение прав."
+
+#. placeholders: {suspension_text}
+#. one sentence of a longer line
+msgid ""
+"{suspension_text} One more major offence is a lifetime disqualification."
+msgstr ""
+"{suspension_text} Ещё одно грубое нарушение означает пожизненное лишение "
+"прав."
 
 #. one sentence of a longer line
 msgid ""
@@ -37477,11 +38457,13 @@ msgstr "уже {count_word} раз"
 msgid "Ran off the road asleep"
 msgstr "Съехал с дороги, уснув за рулём"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
-msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgid ""
+"Do it again and it becomes a fatigued-driving violation on your {licence}."
 msgstr ""
-"Повторите, и это станет нарушением за вождение в усталости в ваших правах "
-"CDL."
+"Повторите, и в ваши {licence} запишут нарушение за вождение в усталости."
 
 #. placeholders: {f}
 #. one sentence of a longer line
@@ -37491,6 +38473,48 @@ msgid ""
 msgstr ""
 "Съезд с дороги во сне — это предотвратимый инцидент безопасности, и он "
 "попадает в ваше личное дело: минус {f} {f:балл|балла|баллов} репутации."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {f}, {licence}
+msgid ""
+"Running off the road asleep is a preventable safety incident and it goes on "
+"your record: {f} points off your reputation. Do it again and it becomes a "
+"fatigued-driving violation on your {licence}."
+msgstr ""
+"Съезд с дороги во сне — это предотвратимый инцидент безопасности, и он "
+"попадает в ваше личное дело: минус {f} {f:балл|балла|баллов} репутации. "
+"Повторите, и в ваши {licence} запишут нарушение за вождение в усталости."
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid ""
+"Driving impaired by fatigue is a violation, so this one counts against your "
+"licence as well as {f} points off your reputation."
+msgstr ""
+"Вождение в состоянии усталости является нарушением, поэтому этот случай "
+"записывается в ваши права и снимает {f} {f:балл|балла|баллов} репутации."
+
+#. placeholders: {times_now_text}
+#. one sentence of a longer line
+msgid "That is {times_now_text} that you have run off the road asleep."
+msgstr "Вы {times_now_text} съезжаете с дороги во сне."
+
+#. placeholders: {times_now_text}, {f}, {serious_violation_text}
+msgid ""
+"That is {times_now_text} that you have run off the road asleep. Driving "
+"impaired by fatigue is a violation, so this one counts against your licence "
+"as well as {f} points off your reputation. {serious_violation_text}"
+msgstr ""
+"Вы {times_now_text} съезжаете с дороги во сне. Вождение в состоянии "
+"усталости является нарушением, поэтому этот случай записывается в ваши "
+"права и снимает {f} {f:балл|балла|баллов} репутации. "
+"{serious_violation_text}"
+
+#. one sentence of a longer line
+msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgstr ""
+"Повторите, и это станет нарушением за вождение в усталости в ваших правах "
+"CDL."
 
 #. placeholders: {f}
 msgid ""
@@ -37513,11 +38537,6 @@ msgstr ""
 "засчитывается против ваших прав, а также минус {f} {f:балл|балла|баллов} "
 "репутации."
 
-#. placeholders: {times_now_text}
-#. one sentence of a longer line
-msgid "That is {times_now_text} that you have run off the road asleep."
-msgstr "Вы {times_now_text} съезжаете с дороги во сне."
-
 #. placeholders: {times_now_text}, {f}, {serious_violation_text}
 msgid ""
 "That is {times_now_text} that you have run off the road asleep. Driving "
@@ -37531,6 +38550,15 @@ msgstr ""
 
 msgid "roadside"
 msgstr "на обочине"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Police pulled {name} over."
+msgstr "Полиция остановила {name}."
+
+#. placeholders: {name}, {outcome}
+msgid "Police pulled {name} over. {outcome}"
+msgstr "Полиция остановила {name}. {outcome}"
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -39124,14 +40152,34 @@ msgstr "{load}, а сменный водитель возвращает груз
 msgid "Enter or Escape pulls back onto the highway."
 msgstr "Enter или Escape возвращают на трассу."
 
-#. one sentence of a longer line
-msgid "The trooper lets it go with a warning."
-msgstr "Полицейский штата ограничивается предупреждением."
-
 #. placeholders: {over_text}, {limit_text}
 #. one sentence of a longer line
 msgid "{over_text} over the {limit_text} limit."
 msgstr "На {over_text} больше ограничения {limit_text}."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets it go with a "
+"warning."
+msgstr ""
+"Превышение {over_text} при ограничении {limit_text}. Полицейский "
+"ограничивается предупреждением."
+
+#. one sentence of a longer line
+msgid "The officer lets you off with a warning."
+msgstr "Патрульный отпускает вас с предупреждением."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets you off with a "
+"warning."
+msgstr ""
+"На {over_text} больше ограничения {limit_text}. Патрульный отпускает вас с "
+"предупреждением."
+
+#. one sentence of a longer line
+msgid "The trooper lets it go with a warning."
+msgstr "Полицейский штата ограничивается предупреждением."
 
 #. placeholders: {over_text}, {limit_text}
 msgid ""
@@ -39152,6 +40200,19 @@ msgid ""
 msgstr ""
 "На {over_text} больше ограничения {limit_text}. Патрульный отпускает вас с "
 "предупреждением."
+
+#. one sentence of a longer line
+msgid "You pulled over promptly, so the officer lets it go with a warning."
+msgstr ""
+"Вы быстро остановились, поэтому патрульный ограничивается предупреждением."
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. You pulled over promptly, so the "
+"officer lets it go with a warning."
+msgstr ""
+"На {over_text} больше ограничения {limit_text}. Вы быстро остановились, "
+"поэтому патрульный ограничивается предупреждением."
 
 #. one sentence of a longer line
 msgid "You pulled over promptly, so the trooper lets it go with a warning."
@@ -39312,6 +40373,11 @@ msgid ""
 msgstr ""
 "Enter или Escape передаёт грузовик сменному водителю и завершает рейс."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence} disqualified for life"
+msgstr "Ваши {licence} отозваны пожизненно"
+
 msgid "CDL disqualified for life"
 msgstr "Права CDL отозваны пожизненно"
 
@@ -39352,10 +40418,38 @@ msgstr ""
 "репутации.{construction_zone_fine_clause} Шипованные ленты добавили {f} "
 "{f:процент|процента|процентов} повреждений грузовика{booking}."
 
+#. one sentence of a longer line
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you."
+msgstr ""
+"Полиция выложила шипы поперёк полосы, потому что вы продолжали ехать, хотя "
+"сзади были мигалки и сирена."
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {f}, {booking}, {load_text}, {towed_to}
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you. Bond: {grouped} dollars, and a major reputation "
+"hit.{construction_zone_fine_clause} Spike strips added {f} percent truck "
+"damage{booking}. {load_text} You are released after booking. The truck was "
+"towed to {towed_to}."
+msgstr ""
+"Полицейские бросили шипы на полосу, потому что за вами ехала машина с "
+"мигалкой и сиреной, а вы продолжали движение. Залог: {grouped} "
+"{grouped:доллар|доллара|долларов} и серьёзный удар по "
+"репутации.{construction_zone_fine_clause} Шипованные ленты добавили {f} "
+"{f:процент|процента|процентов} повреждений грузовика{booking}. {load_text} "
+"После задержания вас отпускают. Грузовик отбуксирован: {towed_to}."
+
 #. placeholders: {towed_to}
 #. one sentence of a longer line
 msgid "The truck was towed to {towed_to}."
 msgstr "Грузовик отбуксирован: {towed_to}."
+
+#. placeholders: {load_text}
+#. one sentence of a longer line
+msgid "{load_text} You are released after booking."
+msgstr "{load_text} После задержания вас отпускают."
 
 #. one sentence of a longer line
 msgid ""
@@ -39379,11 +40473,6 @@ msgstr ""
 "репутации.{construction_zone_fine_clause} Шипованные ленты добавили {f} "
 "{f:процент|процента|процентов} повреждений грузовика{booking}. {load_text} "
 "После задержания вас отпускают. Грузовик отбуксирован: {towed_to}."
-
-#. placeholders: {load_text}
-#. one sentence of a longer line
-msgid "{load_text} You are released after booking."
-msgstr "{load_text} После задержания вас отпускают."
 
 msgid "No loaded trailer to lose, but the assignment is canceled."
 msgstr "Гружёного прицепа терять нечего, но назначение отменено."
@@ -40288,6 +41377,14 @@ msgstr "{co_driver_name}: пройдено {distance_text}"
 #. placeholders: {stop}
 msgid " and fueled at {stop}"
 msgstr " и заправка в {stop}"
+
+#. one sentence of a longer line
+msgid "Police have the truck stopped."
+msgstr "Грузовик остановила полиция."
+
+#. placeholders: {co_driver_name}
+msgid "{co_driver_name} needs you. Police have the truck stopped."
+msgstr "{co_driver_name} зовёт вас. Грузовик остановила полиция."
 
 #. placeholders: {co_driver_name}, {booth_name}
 msgid "{co_driver_name} cleared customs into Canada at {booth_name}."
@@ -41453,6 +42550,15 @@ msgstr "Снова на трассе. Следите за следующими �
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer in this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr ""
+"Патрульный, {reason}, заметил видимые повреждения грузовика, {damage_pct} "
+"{damage_pct:процент|процента|процентов}, и назначил проверку безопасности "
+"на дороге."
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr ""
@@ -42205,6 +43311,24 @@ msgstr ""
 "Снова под контролем. Повреждения {damage} "
 "{damage:процент|процента|процентов}."
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"A second major offence disqualifies your {licence} for life, and this "
+"career will not drive again."
+msgstr ""
+"Второе грубое нарушение, и ваши {licence} аннулируют пожизненно, а в этой "
+"карьере вы больше не сядете за руль."
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"It is a criminal offence, it cancels this load, and it disqualifies your "
+"{licence} for a year."
+msgstr ""
+"Это уголовное преступление: этот груз отменяется, а ваши {licence} "
+"аннулируют на год."
+
 msgid ""
 "A second major offense disqualifies your CDL for life, and this career will "
 "not drive again."
@@ -42263,6 +43387,13 @@ msgstr ""
 
 msgid "Failure-to-stop stop"
 msgstr "Остановка за неподчинение требованию остановиться"
+
+msgid ""
+"Police boxed you in and stopped the truck. Failing to pull over promptly "
+"for an officer is a serious violation."
+msgstr ""
+"Полиция зажала вас и остановила грузовик. Не остановиться сразу по "
+"требованию полицейского является серьёзным нарушением."
 
 msgid ""
 "Troopers boxed you in and stopped the truck. Failing to pull over promptly "

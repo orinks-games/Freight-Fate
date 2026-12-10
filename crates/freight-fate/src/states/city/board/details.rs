@@ -3,7 +3,7 @@
 use ff_core::data::world::air_miles;
 use ff_core::models::business::{is_owner_operator, pay_label};
 use ff_core::models::freight_geography;
-use ff_core::models::jobs::{credentials_clause, facility_text, DescribeOptions, Job};
+use ff_core::models::jobs::{credentials_clause_in, facility_text, DescribeOptions, Job};
 use ff_core::models::market::market_condition;
 use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::timezones::{appointment_text, city_zone};
@@ -156,6 +156,7 @@ pub(super) fn describe_board_row(
         }
     }
     let extra = extras.join(" ");
+    let profile_words = p.home_words();
     let preview = market_preview(&business);
     let mut distance = ctx.settings.distance_text(job.distance_mi, false);
     // A ferry load's miles are the driven ones; the crossing is named. With
@@ -190,6 +191,7 @@ pub(super) fn describe_board_row(
         empty_first: &empty_first,
         extra: &extra,
         metric: !ctx.settings.imperial(),
+        words: profile_words,
     })
 }
 
@@ -455,10 +457,8 @@ impl JobDetailState {
         if !locked.is_empty() {
             lines.push(format!("Locked: {locked}"));
         } else if !job.cargo.credentials.is_empty() {
-            lines.push(format!(
-                "Cleared for it: you hold {}.",
-                credentials_clause(job.cargo.credentials)
-            ));
+            let credentials_clause = credentials_clause_in(job.cargo.credentials, p.home_words());
+            lines.push(format!("Cleared for it: you hold {credentials_clause}."));
         }
         lines
     }
@@ -479,7 +479,12 @@ impl JobDetailState {
                 "Pay for driving empty: {} dollars.",
                 fmt_grouped(job.pay, 0)
             ),
-            "No cargo, no trailer program, no endorsement needed.".to_string(),
+            if profile(ctx).home_words().is_canadian() {
+                "No cargo, no trailer program, no training needed."
+            } else {
+                "No cargo, no trailer program, no endorsement needed."
+            }
+            .to_string(),
         ]
     }
 }

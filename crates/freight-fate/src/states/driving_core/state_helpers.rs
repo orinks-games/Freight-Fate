@@ -439,12 +439,21 @@ pub fn shoulder_risks(
             p.money()
         };
         ctx.audio.play("ui/error");
-        parts.push(format!(
-            "A trooper ticketed you for illegal parking, {} dollars.{} You have {} dollars.",
-            fmt_grouped(fine, 0),
-            construction_zone_fine_clause(zone),
-            fmt_grouped(money, 0)
-        ));
+        parts.push(if driving.trip.police_words().is_canadian() {
+            format!(
+                "Police ticketed you for illegal parking, {} dollars.{} You have {} dollars.",
+                fmt_grouped(fine, 0),
+                construction_zone_fine_clause(zone),
+                fmt_grouped(money, 0)
+            )
+        } else {
+            format!(
+                "A trooper ticketed you for illegal parking, {} dollars.{} You have {} dollars.",
+                fmt_grouped(fine, 0),
+                construction_zone_fine_clause(zone),
+                fmt_grouped(money, 0)
+            )
+        });
     }
     if hos::shoulder_damage_due(driving.trip_seed, anchor_mi) {
         driving.trip.truck.add_damage_from(
