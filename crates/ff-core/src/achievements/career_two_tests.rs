@@ -454,7 +454,7 @@ fn northwest_passage_takes_both_coasts() {
 fn this_land_takes_every_province_with_freight() {
     let world = get_world();
     let provinces = provinces_with_freight(world);
-    for province in ["AB", "BC", "MB", "NB", "NS", "ON", "PE", "QC", "SK"] {
+    for province in ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"] {
         assert!(provinces.contains(province), "{province}: {provinces:?}");
     }
     assert!(!provinces.contains("YT"));
@@ -481,6 +481,32 @@ fn this_land_takes_every_province_with_freight() {
     let mut end = delivery(&r, "summer");
     end.destination = last;
     assert!(drive_end_badges(&mut profile, world, &end).contains(&"every_province"));
+}
+
+#[test]
+fn this_land_stays_earned_when_newfoundland_joins_the_map() {
+    // A career that earned the badge before Newfoundland reached the map
+    // keeps it: an earned badge is never taken back, and a later delivery
+    // to an older province does not award it twice.
+    let world = get_world();
+    let mut profile = TestProfile::default();
+    for province in ["AB", "BC", "MB", "NB", "NS", "ON", "PE", "QC", "SK"] {
+        add_unique_stat(&mut profile, PROVINCES_STAT, province);
+    }
+    profile.achievements.push("every_province".into());
+    assert!(provinces_with_freight(world).contains("NL"));
+    assert!(crate::achievements::award(&mut profile, "every_province").is_none());
+    assert!(profile.achievements.iter().any(|id| id == "every_province"));
+    // A delivery to St. John's, which the island's loads reach by ferry,
+    // completes it for a new career. Only where the load ends matters.
+    let r = route("detroit_mi_us", "windsor_on_ca");
+    let mut fresh = TestProfile::default();
+    for province in ["AB", "BC", "MB", "NB", "NS", "ON", "PE", "QC", "SK"] {
+        add_unique_stat(&mut fresh, PROVINCES_STAT, province);
+    }
+    let mut end = delivery(&r, "summer");
+    end.destination = "st_johns_nl_ca";
+    assert!(drive_end_badges(&mut fresh, world, &end).contains(&"every_province"));
 }
 
 #[test]

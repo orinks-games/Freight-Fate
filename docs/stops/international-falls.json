@@ -1,0 +1,108 @@
+{
+  "about": "Curated stops for the International Falls legs of 2026-12-09 (US 53 to Duluth, US 71 to Bemidji), placed by cargo tools osm-stops --stops.",
+  "truck_access": {
+    "read": 1,
+    "assumed": 3,
+    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source."
+  },
+  "stops": [
+    {
+      "name": "Norman's One Stop Orr",
+      "type": "fuel_station",
+      "lat": 48.05229,
+      "lon": -92.83201,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM way 706717519, OpenStreetMap planet extract 2026-11-30, on US 53 at Orr. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: US 53 is the highway freight to International Falls takes and these are its town stations; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Cook ShortStop",
+      "type": "fuel_station",
+      "lat": 47.84854,
+      "lon": -92.68398,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position, name and diesel read from OSM node 5484735932 (operator Shortstop, fuel:diesel=yes), OpenStreetMap planet extract 2026-11-30, on US 53 at Cook. Year-round opening assumed, not read. Tractor-trailer access assumed: US 53 is the highway freight to International Falls takes and these are its town stations; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Anchor Lake Rest Area",
+      "type": "public_rest_area",
+      "lat": 47.31945,
+      "lon": -92.47068,
+      "reach_mi": 0.5,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "parking_spaces": 8,
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: FHWA Jason's Law truck parking inventory (NTAD via BTS) lists Anchor Lake on US53 at Cotton, MN with 8 truck parking spaces, mile post 50; read 2026-12-09: https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Truck_Stop_Parking/FeatureServer/0/query. Position read from OSM way 1073129496 (highway=rest_area, Anchor Lake Rest Area), OpenStreetMap planet extract 2026-11-30. An overnight stay is assumed, not read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Fisher Petroleum",
+      "type": "fuel_station",
+      "lat": 47.8724,
+      "lon": -94.28159,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM node 6814395193, OpenStreetMap planet extract 2026-11-30, on US 71 north of Blackduck. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: US 71 is the highway between the towns and this is its station between them; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    }
+  ]
+}
