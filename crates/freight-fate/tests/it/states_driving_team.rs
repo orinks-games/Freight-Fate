@@ -2,6 +2,7 @@
 //! own tick, the player's controls, and the screens the road opens.
 
 use ff_core::app_lifecycle::AppEvent;
+use ff_core::models::business::LEASED_OWNER_OPERATOR;
 use ff_core::models::co_driver::{self, PairingReason};
 use ff_core::sim::weather::WeatherKind;
 use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
@@ -646,16 +647,32 @@ fn a_slept_shift_fuels_without_leaving_the_road() {
         (fuel_stops_ahead(d).first().cloned(), exit)
     });
     let first_fuel = first_fuel.expect("this route sells diesel");
-    let (jump, fuel, fueled_at) = harness.with_drive(|d, ctx| {
+    let (jump, fuel, fueled_at, spent, paid) = harness.with_drive(|d, ctx| {
+        if let Some(profile) = ctx.profile.as_mut() {
+            profile.business_status = LEASED_OWNER_OPERATOR.to_string();
+        }
+        let money = |ctx: &GameContext| ctx.profile.as_ref().expect("a career").money();
+        let before = money(ctx);
         let jump = d.sleep_ahead(ctx);
-        let fueled = d
+        let log = d
             .team
             .as_ref()
             .and_then(|team| team.wheel.as_ref())
-            .map(|wheel| wheel.log.fuel_stops.clone())
+            .map(|wheel| wheel.log.clone())
             .unwrap_or_default();
-        (jump, d.truck().fuel_fraction(), fueled)
+        let fuel = d.truck().fuel_fraction();
+        (
+            jump,
+            fuel,
+            log.fuel_stops,
+            before - money(ctx),
+            log.fuel_spent,
+        )
     });
+    // The wake-up summary names what the fuel took from the player's
+    // money, so it has to be all of it (player report, 2026-12-10).
+    assert!(paid > 0.0, "the player paid for the fuel");
+    assert!((spent - paid).abs() < 0.01, "spent {spent}, logged {paid}");
     let jump = jump.expect("the shift passes as time");
     assert!(
         !fueled_at.is_empty(),
