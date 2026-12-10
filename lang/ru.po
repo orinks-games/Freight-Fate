@@ -11480,9 +11480,6 @@ msgstr "наливное топливо"
 msgid "liquid food products"
 msgstr "жидкие пищевые продукты"
 
-msgid "intermodal container chassis"
-msgstr "контейнерные шасси"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "груз для двойных 48-футовых прицепов на платной трассе"
 
@@ -12116,29 +12113,26 @@ msgstr ""
 "Эта копия игры не может открыть эту карьеру. Используйте выпущенную версию "
 "Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Не удалось проверить файл карьеры: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Не удалось проверить файл карьеры: {reason}. В разделе Онлайн восстановите "
-"облачную копию."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "В разделе Онлайн восстановите облачную резервную копию."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Файл карьеры не изменён. Попробуйте ещё раз; если не получится, выберите "
 "Сообщить о проблеме."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Эта карьера сохранена версией 1.9.5 или более ранней либо была изменена, и "
+"её нельзя проверить. В разделе Онлайн восстановите облачную резервную копию."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Этот файл карьеры не совпадает с тем, что сохранила игра, и его нельзя "
+"проверить. В разделе Онлайн восстановите облачную резервную копию."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -43956,10 +43950,8 @@ msgstr ""
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "Озвучивать реки и мосты: {on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
-"Объявления при пересечении реки, у которой есть название, или большого "
-"моста."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -53232,6 +53224,27 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr ""
+#~ "Объявления при пересечении реки, у которой есть название, или большого "
+#~ "моста."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "контейнерные шасси"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Не удалось проверить файл карьеры: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Не удалось проверить файл карьеры: {reason}. В разделе Онлайн восстановите "
+#~ "облачную копию."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "В разделе Онлайн восстановите облачную резервную копию."
 
 #~ msgid "inert"
 #~ msgstr "инертный"

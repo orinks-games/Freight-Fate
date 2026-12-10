@@ -66,7 +66,8 @@ fn left_lane_stream(trip: &mut Trip, behind_mi: f64, count: usize) {
     trip.set_npc_vehicles(cars);
 }
 
-/// What the arrival of a lane change into `lane` finds: the sideswipe test.
+/// What the mirror check finds in `lane` as a lane change arrives there:
+/// wider than the sideswipe test, so a clear answer here is no contact.
 fn sideswipe_in(trip: &Trip, lane: i64) -> Option<String> {
     trip.traffic_manager
         .vehicle_in_lane(

@@ -229,6 +229,26 @@ fn project(geometry: &RouteGeometry, lat: f64, lon: f64) -> (f64, f64) {
     best
 }
 
+/// How far `lat`/`lon` lies from the road between `from_mi` and `to_mi`.
+fn off_road_between(geometry: &RouteGeometry, lat: f64, lon: f64, from_mi: f64, to_mi: f64) -> f64 {
+    let mut best = f64::INFINITY;
+    for (index, pair) in geometry.points.windows(2).enumerate() {
+        let (a, b) = (
+            geometry.cumulative_miles[index],
+            geometry.cumulative_miles[index + 1],
+        );
+        if b < from_mi || a > to_mi {
+            continue;
+        }
+        let one = RouteGeometry {
+            points: pair.to_vec(),
+            cumulative_miles: vec![a, b],
+        };
+        best = best.min(project(&one, lat, lon).1);
+    }
+    best
+}
+
 fn leg(id: &str) -> &'static LegData {
     data()
         .legs
@@ -624,7 +644,7 @@ fn dallas_st_louis_rides_i44() {
     );
 }
 
-/// River callouts happen where the road crosses the river.
+/// Water callouts happen where the road crosses the water.
 #[test]
 fn river_callouts_sit_on_the_crossing() {
     for (id, leg) in &data().legs {
@@ -632,7 +652,7 @@ fn river_callouts_sit_on_the_crossing() {
             continue;
         };
         for landmark in corridor_records(leg, "landmarks") {
-            if text(landmark, "category") != Some("river") {
+            if !matches!(text(landmark, "category"), Some("river" | "water")) {
                 continue;
             }
             let source = text(landmark, "source").unwrap_or_default();
@@ -641,7 +661,9 @@ fn river_callouts_sit_on_the_crossing() {
                     && ((source.contains("tools/place_river_crossings.py")
                         && source.contains("at the crossing of OSM "))
                         // cargo tools osm-landmarks, which replaced it
-                        || source.contains("placed at the crossing of the road with it")),
+                        || source.contains("placed at the crossing of the road with it")
+                        // cargo tools osm-water, which took water over
+                        || source.contains("read from the OpenStreetMap tags of")),
                 "{id}: {} lacks place_river_crossings provenance: {source}",
                 text(landmark, "name").unwrap_or_default()
             );
@@ -650,13 +672,20 @@ fn river_callouts_sit_on_the_crossing() {
             };
             let (projected_mi, off_mi) = project(geometry, lat, lon);
             let at_mi = number(landmark, "at_mi").expect("river mile");
+            // A long crossing's point is where the road meets the water's
+            // line, anywhere on its span.
+            let to_mi = number(landmark, "to_mi").unwrap_or(at_mi);
             assert!(
                 off_mi <= 0.3,
                 "{id}: {} is {off_mi:.2} mi off the road",
                 text(landmark, "name").unwrap_or_default()
             );
+            // A road that bends back past the same water projects to the
+            // wrong pass, so look only along the record's own miles.
+            let near = projected_mi >= at_mi - 0.5 && projected_mi <= to_mi + 0.5
+                || off_road_between(geometry, lat, lon, at_mi - 0.5, to_mi + 0.5) <= 0.3;
             assert!(
-                (projected_mi - at_mi).abs() <= 0.5,
+                near,
                 "{id}: {} at {at_mi:.2}, projected {projected_mi:.2}",
                 text(landmark, "name").unwrap_or_default()
             );
@@ -720,8 +749,11 @@ fn i40_rivers_agree() {
         (hatchie_jackson - hatchie_nashville).abs() <= 1.5,
         "Hatchie River at {hatchie_jackson:.1} and {hatchie_nashville:.1}"
     );
+    // I-40 crosses the Tennessee where it is dammed as Kentucky Lake: the
+    // lake names the crossing, and the river line inside it is not said.
     let tennessee = number(
-        named(landmarks, "Tennessee River", MEMPHIS_TN_TO_NASHVILLE),
+        find_named(landmarks, "Kentucky Lake")
+            .unwrap_or_else(|| named(landmarks, "Tennessee River", MEMPHIS_TN_TO_NASHVILLE)),
         "at_mi",
     )
     .expect("Tennessee River mile");

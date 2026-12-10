@@ -10301,9 +10301,6 @@ msgstr "散装燃油"
 msgid "liquid food products"
 msgstr "液体食品"
 
-msgid "intermodal container chassis"
-msgstr "多式联运集装箱底盘"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48英尺收费高速双挂车货物"
 
@@ -10902,25 +10899,20 @@ msgid ""
 "Freight Fate."
 msgstr "这份游戏无法打开这段职业生涯。请使用 Freight Fate 的正式发布版本。"
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "无法验证职业生涯文件：{reason}。"
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr "无法验证职业生涯文件：{reason}。请在“在线”里恢复一份云备份。"
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "在“在线”中恢复云端备份。"
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr "生涯文件未作更改。请重试；如果仍然失败，请用“报告问题”。"
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr "此职业生涯由 1.9.5 或更早版本保存，或已被编辑，无法验证。在“在线”中恢复云端备份。"
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr "此职业生涯文件与游戏保存的内容不一致，无法验证。在“在线”中恢复云端备份。"
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr "此版本无法替换已封存的生涯。请使用正式发布的游戏。"
@@ -39595,8 +39587,8 @@ msgstr "进入国家公园、国家森林或其他受保护的公共土地时播
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "播报河流和桥梁：{on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "跨过有名字的河流或大桥时播报。"
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -47332,6 +47324,23 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "跨过有名字的河流或大桥时播报。"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "多式联运集装箱底盘"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "无法验证职业生涯文件：{reason}。"
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr "无法验证职业生涯文件：{reason}。请在“在线”里恢复一份云备份。"
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "在“在线”中恢复云端备份。"
 
 # same as English
 #~ msgid "inert"
