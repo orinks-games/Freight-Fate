@@ -23,6 +23,21 @@ pub enum Kind {
     Read,
     /// No agency publishes it; the statute default stands in.
     Assumed,
+    /// Two sources disagree and a stated rule picks the number (the lower
+    /// of an agency layer and a recently edited OpenStreetMap). Neither an
+    /// agency reading nor a statute default: the `dataset` names both
+    /// inputs and the rule, and the `note` says why.
+    Derived,
+}
+
+impl Kind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Kind::Read => "read",
+            Kind::Assumed => "assumed",
+            Kind::Derived => "derived",
+        }
+    }
 }
 
 /// Where the record came from.
@@ -185,9 +200,10 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
     let kind = match text(raw, "kind").as_deref() {
         Some("read") => Kind::Read,
         Some("assumed") => Kind::Assumed,
+        Some("derived") => Kind::Derived,
         other => {
             errors.push(format!(
-                "`kind` must be \"read\" or \"assumed\", not {other:?}"
+                "`kind` must be \"read\", \"assumed\" or \"derived\", not {other:?}"
             ));
             Kind::Assumed
         }
@@ -227,7 +243,7 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
     let url = field("url", &mut errors);
     let date_read = field("date_read", &mut errors);
     let note = field("note", &mut errors);
-    if kind == Kind::Read {
+    if kind != Kind::Assumed {
         for (key, value) in [
             ("agency", &agency),
             ("dataset", &dataset),
@@ -235,9 +251,14 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
             ("date_read", &date_read),
         ] {
             if value.is_empty() {
-                errors.push(format!("a \"read\" record needs `{key}`"));
+                errors.push(format!("a \"{}\" record needs `{key}`", kind.as_str()));
             }
         }
+    }
+    if kind == Kind::Derived && note.is_empty() {
+        errors.push(
+            "a \"derived\" record needs a `note` saying why the rule picks its number".into(),
+        );
     }
     if verdict == Verdict::Confirmed && kind != Kind::Read {
         errors.push(
@@ -251,8 +272,10 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
     if !url.is_empty() && !url.starts_with("https://") && !url.starts_with("http://") {
         errors.push(format!("`url` must be a web address, not {url:?}"));
     }
+    // An empty list is a span on miles the map has no posting for (before a
+    // leg's first posting): it replaced the game's unposted rule, not a row.
     let replaced = match raw.get("replaced").and_then(Value::as_array) {
-        Some(rows) if !rows.is_empty() => {
+        Some(rows) => {
             if rows
                 .iter()
                 .any(|r| r.get("at_mi").and_then(Value::as_f64).is_none())
@@ -261,8 +284,12 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
             }
             rows.clone()
         }
-        _ => {
-            errors.push("`replaced` must list what the span replaced, as it stood".into());
+        None => {
+            errors.push(
+                "`replaced` must list what the span replaced, as it stood (an empty list on \
+                 unposted miles)"
+                    .into(),
+            );
             Vec::new()
         }
     };
@@ -491,7 +518,10 @@ mod tests {
         assert!(parse_limit_ledger(&with("verdict", r#""fixed""#)).is_err());
         assert!(parse_limit_ledger(&with("mph", "62")).is_err());
         assert!(parse_limit_ledger(&with("date_read", r#""9 Dec 2026""#)).is_err());
-        assert!(parse_limit_ledger(&with("replaced", "[]")).is_err());
+        assert!(parse_limit_ledger(&with("replaced", "")).is_err());
+        assert!(parse_limit_ledger(&with("replaced", r#""none""#)).is_err());
+        // An empty list is a span on unposted miles: it replaced no row.
+        assert!(parse_limit_ledger(&with("replaced", "[]")).is_ok());
         assert!(parse_limit_ledger(&with("to_mi", "5.0")).is_err());
     }
 
@@ -541,6 +571,34 @@ mod tests {
         let assumed =
             with("verdict", r#""confirmed""#).replace(r#""kind": "read""#, r#""kind": "assumed""#);
         let err = parse_limit_ledger(&assumed).unwrap_err().join("\n");
+        assert!(err.contains("must be \"read\""), "{err}");
+    }
+
+    #[test]
+    fn a_derived_record_needs_its_sources_and_a_note_and_never_confirms() {
+        let derived = with("kind", r#""derived""#);
+        let err = parse_limit_ledger(&derived).unwrap_err().join("\n");
+        assert!(err.contains("needs a `note`"), "{err}");
+        let derived = with(
+            "note",
+            r#""Highways layer reads 65; OpenStreetMap reads 55.""#,
+        )
+        .replace(r#""kind": "read""#, r#""kind": "derived""#);
+        let got = parse_limit_ledger(&derived).unwrap();
+        assert_eq!(got[0].span.kind, Kind::Derived);
+        for key in ["agency", "dataset", "url", "date_read"] {
+            let without = pyjson::loads(&derived).unwrap();
+            let mut without = without;
+            without.as_object_mut().unwrap().remove(key);
+            let text = pyjson::dumps(&without, &pyjson::Options::compact());
+            let err = parse_limit_ledger(&text).unwrap_err().join("\n");
+            assert!(
+                err.contains(&format!("a \"derived\" record needs `{key}`")),
+                "{key}: {err}"
+            );
+        }
+        let confirmed = derived.replace(r#""verdict": "corrected""#, r#""verdict": "confirmed""#);
+        let err = parse_limit_ledger(&confirmed).unwrap_err().join("\n");
         assert!(err.contains("must be \"read\""), "{err}");
     }
 

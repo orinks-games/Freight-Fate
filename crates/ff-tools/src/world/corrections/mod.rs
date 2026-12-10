@@ -68,8 +68,15 @@ pub fn apply_leg(
     let id = osm::leg_id(leg);
     let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
     let mut errors = Vec::new();
+    let starts: Vec<f64> = records.iter().map(|r| r.span.from_mi).collect();
     for rec in records {
         errors.extend(apply::check_on_leg(rec, leg, line, canadian));
+        errors.extend(apply::unposted_end(world_rows, rec, miles, &starts));
+        if let Some(rows) = gameplay_rows.as_deref().filter(|r| !r.is_empty()) {
+            if let Some(e) = apply::unposted_end(rows, rec, miles, &starts) {
+                errors.push(format!("{e} (gameplay speed_limits.jsonl)"));
+            }
+        }
         errors.extend(apply::truck_guard(world_rows, rec));
         if let Some(rows) = gameplay_rows.as_deref() {
             if let Some(e) = apply::truck_guard(rows, rec) {
@@ -107,6 +114,9 @@ pub fn apply_leg(
 pub fn agreement_line(rec: &LimitRecord, fresh: &[Value]) -> (bool, String) {
     let name = rec.span.name();
     let show = |v: &[apply::Reading]| {
+        if v.is_empty() {
+            return "no posting".to_string();
+        }
         v.iter()
             .map(|(m, hgv)| match (m, hgv) {
                 (None, _) => "unposted".to_string(),
@@ -292,6 +302,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                         match rec.span.kind {
                             Kind::Read => "agency read",
                             Kind::Assumed => "assumed",
+                            Kind::Derived => "derived, lower of two sources",
                         },
                         rec.span.origin.as_str(),
                         match rec.span.verdict {
@@ -339,8 +350,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
         ));
     }
 
-    let read = ledger.iter().filter(|r| r.span.kind == Kind::Read).count();
-    let assumed = ledger.len() - read;
+    let count = |kind: Kind| ledger.iter().filter(|r| r.span.kind == kind).count();
+    let (read, assumed, derived) = (
+        count(Kind::Read),
+        count(Kind::Assumed),
+        count(Kind::Derived),
+    );
     let (confirmed, confirmed_mi) = ledger
         .iter()
         .filter(|r| r.span.verdict == Verdict::Confirmed)
@@ -349,8 +364,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
         });
     println!(
         "{} records: {} legs and {:.1} miles change; {} gameplay legs change. Read {read}, \
-         assumed {assumed}. Corrected or rejected {}; confirmed {confirmed}, \
-         {confirmed_mi:.1} miles.",
+         derived {derived}, assumed {assumed}. Corrected or rejected {}; confirmed \
+         {confirmed}, {confirmed_mi:.1} miles.",
         ledger.len(),
         corridor_changed,
         miles_changed,
