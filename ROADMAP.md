@@ -6897,13 +6897,28 @@ a carrier slice (owner, 2026-10-26).
       900 m; 140 dropped, 223 kept (the Alaska rebuild's 25 included). 179
       of the old records carried no node id and were matched by name
       through Nominatim to the nearest node.
-- [ ] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
+- [x] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
       by that rule: the OpenStreetMap node is the railway summit, 1.5 km
-      from the Klondike Highway's own summit. Curate the highway's crossing
-      if it should be named.
-- [ ] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
+      from the Klondike Highway's own summit. Curated 2026-12-10 in both
+      directions from The Milepost's road log (White Pass Summit at S 14.3,
+      3,292 feet; the border at S 14.7), placed at mile 13.8 from Skagway.
+      "Approaching White Pass." is heard, then "Crossing into British
+      Columbia near White Pass." A record marked `"curation": "curated"`
+      now survives an `osm-landmarks` re-read.
+- [x] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
       tagged as a pass on a cycleway 300 m from the road, and stays in
-      under the 0.4-mile rule.
+      under the 0.4-mile rule. Removed 2026-12-10 with Carlton Notch
+      (Maine, a track): both are rejections in
+      `corrections/landmark_names.jsonl`, which `osm-landmarks` now reads,
+      so a re-read cannot bring them back.
+- [ ] (Found along the way) 50 stored passes that carry an OpenStreetMap
+      node lie south of the 2026-11-30 cut brief 8 read (41.5 N), so the
+      rule that a pass node must sit on a road way, not only on a path or
+      track, was not checked for them. Check them on a cut that covers the
+      southern states.
+- [ ] (Found along the way) 138 stored US pass records carry no
+      OpenStreetMap node and no source, from before the 0.4-mile rule.
+      Each needs its node found, or a road log, before it can be checked.
 - [x] A country line keeps its first speed sign (2026-11-22): the
       loader moves the first posting in the new country's unit to the line
       itself and keeps it however short; a line with no such posting
