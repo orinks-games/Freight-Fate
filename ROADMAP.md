@@ -170,7 +170,9 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-09) The other 39 US cities of that list (140 sites: the missing roads towns, Plattsburgh, Cape May and the rest) still have no street chains. Run `cargo tools facility-approaches --country US --city ...` over a 2026 planet cut of their boxes, after a dry run of `facility-endpoints --curated-by-name` for them (its dry run on 2026-12-09 moved 86 rows by name, a few onto the wrong object before two fixes).
 - [ ] (Found along the way, 2026-12-09) `facility-endpoints` moves a hand-placed site onto the nearest object of its trade, which can be another business (Costco Anchorage onto Greatlands Food, Sourdough Express onto Sourdough Fuel). The `--curated-by-name` flag holds a curated site to an object with its own name or operator within a mile, else a labelled stand-in at its pin; Alaska used it. Re-run the 259 hand-placed Canadian sites with the flag in their own change and review what moves.
 - [x] (Found along the way, 2026-12-09) Hearst and Kapuskasing each keep an older stand-in site ("Hearst Industrial Area", "Kapuskasing Mill Area") on the same pin as a real mill added that day. Kept on purpose, after a check on 2026-12-09: each stand-in is the town's only level 1 shipper of bulk, machinery and construction, and the mills (from level 2) ship only lumber and building materials. Remove a stand-in only once real sites cover those trades from level 1.
-- [ ] (Found along the way, 2026-12-09) Lumber and paper loads seldom reach a board. Probe at level 8, 40 boards of 8, the driver holding every certificate: Kap Paper made 1 load from 31 picks, GreenFirst Kapuskasing 1 from 15 lumber picks, Quesnel River Pulp 4 from 92, West Fraser Quesnel 5 from 103, Sierra Pacific Aberdeen 21 from 298, and Roseburg's Dillard sawmill 6 from 47. Almost every failed pick dies at `destination_location`: the destination drawn from the board's spread has no receiver for lumber_paper. Only 162 of the 841 cities have such a receiver, while 233 ship it. The board draws destinations without checking for a receiver; only a carrier with a highway home state, or a site shipping in-state, looks for one. A dispatch fix of its own, for the owner.
+- [x] (Found along the way, 2026-12-09) Lumber and paper loads reach a board. A pick whose spread town has no receiver for the freight now goes to the next spread town that has one, for every carrier and every cargo. Before, the pick was dropped. At level 8, over 40 boards of 8 with every certificate, a driver on their own authority now gets these lumber and paper loads (before, then after): Kap Paper 3 then 9, GreenFirst Kapuskasing 2 then 6, Quesnel River Pulp 7 then 14, West Fraser Quesnel 9 then 19, Sierra Pacific Aberdeen 29 then 85, and Roseburg's Dillard sawmill 5 then 15. Once one town holds half a board, a pick bound there draws its cargo again from the same site, choosing freight another spread town takes. When no such freight exists, the pick stands. Fixed 2026-12-09.
+- [x] (Found along the way, 2026-12-09) A Canadian driver on their own authority opened an empty board at Surrey on board seed 2. The docks' only freight that needs no certificate is containers, and none of the spread towns took containers. A board that draws nothing now draws once more. That second draw may go to the nearest town in reach that takes the freight. Every rule of the first draw still holds: certificates, authority, the border, the lane and the reach. A sweep of 200 seeds at each of the 141 Canadian home cities had 574 empty boards before the fix and none after. Fixed 2026-12-09.
+- [ ] (Found along the way, 2026-12-09) At level 1, 84 pairs of city and carrier still send more than half of a board's loads to one town (59 before the fix above). Examples are Dickinson to Watertown and Stockton to Riverside. A rookie's reach holds about four towns, and often only one of them takes most freight. More receivers on the map would fix this; a change to the draw would not.
 - [ ] (Found along the way, 2026-12-09) The eight sites added on 2026-12-09 in Kenora, Hearst, Kapuskasing and Thompson have no street chain. The population centre file for `--statcan` is no longer the blocker: the 2021 polygons were read from Agriculture and Agri-Food Canada's republication of the StatCan layer (`/mnt/project-files/map-roadmap/brief-9/statcan-population-centres-2021/`). A run with it routed none, because each site's endpoint is a representative fallback: the mapped buildings they cite carry no name, so the endpoint match does not take them. That is the curated-pin bullet below (the pin kept as its own endpoint).
 - [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design. Since 2026-12-01 (the matcher words and the re-sweep below): 445 at a real mapped site and 4 more whose mapped site is refused, 327 with a chain, 105 cities with at least one, 791 on the representative spot.
 - [ ] (Found along the way, 2026-11-30) 122 Canadian sites at a real mapped location have no chain (counts as of 2026-12-01): 72 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 32 because the path is shorter than the playable floor, 7 over the search budget, 4 refused (the Abbotsford ramp and three Gatineau sites, in the re-sweep bullet below), 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 45 cities have no chain at all. The disconnected ones are worth a look city by city.
@@ -5018,7 +5020,7 @@ Each release after 2.0 carries one feature.
   on their named roads, water names, Newfoundland, Vancouver Island (Delta,
   Nanaimo and Port Alberni), the four border crossings, northern Ontario
   and Manitoba, Canadian grades, Canadian exit names and traffic counts,
-  and lumber and paper loads reaching a board.
+  and lumber and paper loads reaching a board (done 2026-12-09).
 - Home time: the truck parks at the terminal, or at home where the
   carrier allows it, while the driver goes home and comes back to work;
   local carriers paid by the hour or the move, with their own short-haul
@@ -5951,8 +5953,35 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] (Found along the way) **No building-supply receiver in Juneau.** The
       Home Depot at 5201 Commercial Boulevard takes building materials and
       lumber since 2026-12-09.
-- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
-      Basques).
+- [x] **Newfoundland ferry** (2026-12-09). Marine Atlantic sails North
+      Sydney to Port aux Basques all year and to Argentia from June 19 to
+      October 3, fares in Canadian dollars. Eight island towns (Port aux
+      Basques, Corner Brook, Deer Lake, Grand Falls-Windsor, Gander,
+      Clarenville, St. John's, Argentia) and 16 legs on the Trans-Canada
+      Highway and the Argentia road, Newfoundland Time at UTC-3:30 by
+      position, and the island's climate row read at Gander. No carrier
+      hires on the island. Route 510 and the Blanc-Sablon ferry are a
+      report only (map roadmap files, brief 11).
+- [ ] (Found along the way) **Newfoundland side roads.** The Burin and
+      Bonavista peninsulas and the Northern Peninsula (Route 430 to St.
+      Barbe and the Blanc-Sablon ferry) are not on the map.
+- [ ] (Found along the way) **Re-read the Newfoundland speed limits** with
+      `osm-speed-limits` once its sampler reads between the road line's
+      points. The island's legs were read with the old sampler.
+- [ ] (Found along the way) **Marine Atlantic's restricted sailings.** Some
+      06:30 and 17:45 sailings take commercial or dangerous-goods traffic
+      only, and December 24 to 26 run fewer sailings; the game treats every
+      stored sailing as open to any truck.
+- [ ] (Found along the way) **Read real shippers in Gander, Grand
+      Falls-Windsor and Port aux Basques.** Their only read site is a
+      grocery store that ships nothing, so their boards post from template
+      sites (a company yard, a cross-dock, a warehouse, a plant). The rail
+      ramp template is switched off on the island, which has had no railway
+      since 1988.
+- [ ] (Found along the way) **`leg-lanes` can split one road's two
+      directions.** It judges `divided` on each direction's own read share,
+      so St. John's to Clarenville reads undivided while Clarenville to St.
+      John's reads divided.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a
@@ -6906,13 +6935,28 @@ a carrier slice (owner, 2026-10-26).
       900 m; 140 dropped, 223 kept (the Alaska rebuild's 25 included). 179
       of the old records carried no node id and were matched by name
       through Nominatim to the nearest node.
-- [ ] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
+- [x] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
       by that rule: the OpenStreetMap node is the railway summit, 1.5 km
-      from the Klondike Highway's own summit. Curate the highway's crossing
-      if it should be named.
-- [ ] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
+      from the Klondike Highway's own summit. Curated 2026-12-10 in both
+      directions from The Milepost's road log (White Pass Summit at S 14.3,
+      3,292 feet; the border at S 14.7), placed at mile 13.8 from Skagway.
+      "Approaching White Pass." is heard, then "Crossing into British
+      Columbia near White Pass." A record marked `"curation": "curated"`
+      now survives an `osm-landmarks` re-read.
+- [x] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
       tagged as a pass on a cycleway 300 m from the road, and stays in
-      under the 0.4-mile rule.
+      under the 0.4-mile rule. Removed 2026-12-10 with Carlton Notch
+      (Maine, a track): both are rejections in
+      `corrections/landmark_names.jsonl`, which `osm-landmarks` now reads,
+      so a re-read cannot bring them back.
+- [ ] (Found along the way) 50 stored passes that carry an OpenStreetMap
+      node lie south of the 2026-11-30 cut brief 8 read (41.5 N), so the
+      rule that a pass node must sit on a road way, not only on a path or
+      track, was not checked for them. Check them on a cut that covers the
+      southern states.
+- [ ] (Found along the way) 138 stored US pass records carry no
+      OpenStreetMap node and no source, from before the 0.4-mile rule.
+      Each needs its node found, or a road log, before it can be checked.
 - [x] A country line keeps its first speed sign (2026-11-22): the
       loader moves the first posting in the new country's unit to the line
       itself and keeps it however short; a line with no such posting
@@ -7114,9 +7158,10 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
       one. Wording for the director.
-- [ ] (Found along the way) Atlantic and Newfoundland time zones: the
+- [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
-      Newfoundland's half hour arrive with their corridors.
+      Newfoundland's half hour arrive with their corridors. Newfoundland
+      Time (UTC-3:30) landed with the Newfoundland ferry, 2026-12-09.
 - [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
       Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
