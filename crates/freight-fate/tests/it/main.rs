@@ -264,6 +264,7 @@ mod states_online_states;
 mod states_personal_travel;
 mod states_radio_suggest;
 mod synth_music;
+mod traffic_pacing_bench;
 mod transcript_announcements;
 mod transcript_career_arc_playtest;
 mod transcript_career_stats;

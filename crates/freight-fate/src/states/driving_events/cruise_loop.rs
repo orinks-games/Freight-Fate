@@ -701,8 +701,15 @@ impl DrivingState {
             // and the follow cue re-announces itself forever.
             let headway_mi = desired_gap * lead_mph.max(5.0) / 3600.0;
             let approach_m = 0.0f64.max(context.gap_mi - headway_mi) * 1609.344;
+            // Priced on the clock the road runs on: the brakes take the
+            // closing speed off in real seconds while the gap closes at the
+            // pacing, so at twenty times the same slowdown needs twenty times
+            // the road. Planned on the clock before the traffic hold, so cruise
+            // eases off early and the hold (`ff_core::sim::traffic_clock`)
+            // rarely has to pull the clock down far.
+            let scale = self.trip.time_scale_before_traffic().max(1.0);
             let closing_allowed_mph =
-                (2.0 * ACC_FOLLOW_DECEL_MPS2 * approach_m).sqrt() * MPH_PER_MPS;
+                (2.0 * ACC_FOLLOW_DECEL_MPS2 * approach_m / scale).sqrt() * MPH_PER_MPS;
             let follow_mph = lead_mph + closing_allowed_mph;
             if follow_mph < target_mph - 0.5 || context.gap_seconds() <= desired_gap + 1.0 {
                 target_mph = target_mph.min(follow_mph);

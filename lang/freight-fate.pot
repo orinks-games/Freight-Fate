@@ -11588,7 +11588,7 @@ msgstr ""
 msgid " Double tap books it."
 msgstr ""
 
-#: crates/ff-core/src/models/credentials.rs
+#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/sim/traffic_clock.rs
 msgid "free"
 msgstr ""
 
@@ -19009,6 +19009,14 @@ msgstr ""
 
 #: crates/ff-core/src/sim/town_limits.rs
 msgid "this state"
+msgstr ""
+
+#: crates/ff-core/src/sim/traffic_clock.rs
+msgid "closing on traffic"
+msgstr ""
+
+#: crates/ff-core/src/sim/traffic_clock.rs
+msgid "back up to pace after traffic"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs

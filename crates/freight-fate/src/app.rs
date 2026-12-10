@@ -271,6 +271,10 @@ pub struct DrivingObservation {
     pub livestock: Option<LivestockObservation>,
     /// Whether the keeper is matching a slower vehicle ahead.
     pub keeper_following: bool,
+    /// The clock this frame, and the traffic hold's state
+    /// (`ff_core::sim::traffic_clock`).
+    pub time_scale: f64,
+    pub traffic_clock: &'static str,
     /// Engine speed, the gear (0 neutral, negative reverse), the pedal, and
     /// the smoothed load the engine sound mixes pull and coast by.
     pub engine: EngineReadout,
@@ -1438,6 +1442,8 @@ impl App {
                 hours_aboard: load.hours_aboard(),
             }),
             keeper_following: drive.keeper_follow.following(),
+            time_scale: drive.trip.effective_time_scale(),
+            traffic_clock: drive.trip.traffic_clock.label(),
             engine: EngineReadout {
                 rpm: drive.trip.truck.rpm,
                 gear: drive.trip.truck.transmission.gear,
