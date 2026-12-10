@@ -5011,6 +5011,16 @@ in the sections below stay open and do not block 2.0.
       0.07 mile in about six minutes, with only "Drive wheels spinning. Ease
       off the throttle." (brief A, 2026-12-10). Physics, not street
       driving; nothing changed yet.
+- [ ] A truck on All assists ran the red light at the end of exit 49 into
+      Carlisle at 38 mph ("Through the light, far too fast."). The exit assist
+      was not armed for that ramp: there was no "Slowing for the ramp.", and
+      the ramp line led with "Exit speed 38.". The truck then rolled past the
+      Carlisle Cross-Dock gate at 15 mph with no arrival stop (agent drive,
+      2026-12-10, run while two other games and the test suite shared the
+      CPU; transcript
+      /mnt/project-files/facility-approaches/brief-a/drives3/harrisburg-carlisle-p10.txt).
+      Not reproduced in three runs. Suspected, not confirmed: a long frame
+      under CPU load stepped over the window where the exit assist arms.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
