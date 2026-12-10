@@ -471,6 +471,31 @@ impl World {
         Ok(Some(Route::from_legs(cities, legs)))
     }
 
+    /// The empty drive to a shipper in another town: `corridor` into that
+    /// town, with the shipper's street chain joined on when Facility streets
+    /// is on and the facility has one. Otherwise the corridor alone, and the
+    /// truck takes the town's exit to the gate the way a delivery does
+    /// (`ff_core::sim::facility_arrival`). The single synthetic access road
+    /// is never joined on: with streets off it put a 2-mile "service road"
+    /// at 30 and 15 on the end of every pickup (owner's drive into
+    /// Sheridan, Wyoming, 2026-12-10).
+    pub fn pickup_deadhead_route(
+        &self,
+        corridor: &Route,
+        city: &str,
+        location_name: &str,
+        streets: bool,
+    ) -> Route {
+        if streets {
+            if let Ok(approach) = self.facility_approach_route(city, location_name) {
+                if crate::sim::facility_arrival::is_street_chain(&approach) {
+                    return corridor.then(&approach);
+                }
+            }
+        }
+        corridor.clone()
+    }
+
     /// A short, drivable local route from the company terminal to a facility.
     pub fn facility_approach_route(
         &self,

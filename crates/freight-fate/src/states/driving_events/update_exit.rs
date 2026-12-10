@@ -234,7 +234,8 @@ impl DrivingState {
                 }
                 self.trip.position_mi = self.trip.total_miles();
                 self.trip.finished = true;
-                self.open_facility_arrival(ctx);
+                // The dock on a delivery, the check-in on a pickup.
+                self.open_ready_facility_arrival(ctx);
             } else {
                 self.open_poi_stop(ctx, &stop, true, None);
             }
