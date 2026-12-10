@@ -330,7 +330,7 @@ fn what_changed_at_a_line_waits_for_the_player_to_have_the_wheel() {
     let cities = ["fort_nelson_bc_ca", "watson_lake_yt_ca"];
     let mut harness = on_the_road(&cities, 3.0);
     hand_over(&mut harness, TeamMode::RideAlong);
-    let rules_line = hours_rules_line(HosRules::CanadaNorth60);
+    let rules_line = hours_rules_line(HosRules::CanadaNorth60, "relaxed");
     harness.with_drive(move |d, ctx| {
         d.queue_crossing_call("Crossing into Yukon.", None, None);
         d.queue_after_crossing(

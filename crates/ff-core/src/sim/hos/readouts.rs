@@ -31,6 +31,42 @@ impl HosClock {
         }
     }
 
+    /// The lead for an answer on the road ahead. On a Canadian road that
+    /// enters the United States the answer can come from the US counts:
+    /// then it is led "US hours rules.", so a 30-minute break or a 10-hour
+    /// rest is never said under a Canadian lead (ruling Q3).
+    fn rules_lead_ahead(
+        &self,
+        mode: &str,
+        state: &HoursState,
+        road_ahead_stays_in_canada: bool,
+    ) -> Option<&'static str> {
+        if self.rules.is_canadian() && !road_ahead_stays_in_canada && self.us_binds(mode, state) {
+            return Some("US hours rules.");
+        }
+        self.rules_lead()
+    }
+
+    /// Whether the US counts decide `state`: the break is a US rule, and
+    /// otherwise the nearer of the two sets' limits wins.
+    fn us_binds(&self, mode: &str, state: &HoursState) -> bool {
+        let limit = match state {
+            HoursState::CanDrive { next, .. } => next.limit,
+            HoursState::OutOfHours { limit, .. } => *limit,
+            _ => return false,
+        };
+        if limit == HoursLimit::Break {
+            return true;
+        }
+        let least = |limits: Vec<super::clock::HosLimit>| {
+            limits
+                .into_iter()
+                .map(|l| l.remaining_min)
+                .fold(f64::INFINITY, f64::min)
+        };
+        least(self.us_statuses(mode)) < least(self.statuses(mode))
+    }
+
     /// A split rest under way, where it is spoken: under US and Alaska
     /// rules, and under Canadian rules once the road ahead enters the
     /// United States, since the split is a US rule.
@@ -107,7 +143,10 @@ impl HosClock {
         let state = self.hours_state(mode, road_ahead_stays_in_canada);
         let mut parts = Vec::new();
         if !matches!(state, HoursState::NotEnforced) {
-            parts.extend(self.rules_lead().map(str::to_string));
+            parts.extend(
+                self.rules_lead_ahead(mode, &state, road_ahead_stays_in_canada)
+                    .map(str::to_string),
+            );
         }
         parts.extend(self.state_sentences(mode, &state, true));
         if !matches!(state, HoursState::NotEnforced) {

@@ -2530,7 +2530,7 @@ fn test_canadian_road_into_the_us_gives_one_answer() {
     assert_eq!(c.summary_ahead("realistic", true), c.summary("realistic"));
     assert_eq!(
         c.summary_ahead("realistic", false),
-        "Canadian hours rules. 30-minute break overdue. Take it at the next rest stop. 35 minutes of driving left. Then a 10-hour rest."
+        "US hours rules. 30-minute break overdue. Take it at the next rest stop. 35 minutes of driving left. Then a 10-hour rest."
     );
 
     c.sleeper_split_rest(480.0);
@@ -2695,7 +2695,7 @@ fn relaxed_alaska_and_canada_skip_duty_shift_and_cycle_while_enforcing_drive() {
     );
     assert_eq!(
         ca.summary_ahead("relaxed", false),
-        "Canadian hours rules. 30-minute break due in 7 hours. 10 hours of driving left. Then a 10-hour rest. Split rest started: 8 more hours in the sleeper finish it."
+        "US hours rules. 30-minute break due in 7 hours. 10 hours of driving left. Then a 10-hour rest. Split rest started: 8 more hours in the sleeper finish it."
     );
     assert!(!ca.arrival_note("relaxed", 800.0).contains("shift"));
     ca.drive(12.0 * 60.0 + 1.0);

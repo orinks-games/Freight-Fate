@@ -919,7 +919,7 @@ impl HosClock {
     // -- rule queries ----------------------------------------------------------
 
     /// The US limits from the US counts, whatever rules are in force.
-    fn us_statuses(&self, mode: &str) -> Vec<HosLimit> {
+    pub(super) fn us_statuses(&self, mode: &str) -> Vec<HosLimit> {
         let Some((us_drive_limit, us_duty_limit, break_after)) = limits(mode) else {
             return Vec::new();
         };

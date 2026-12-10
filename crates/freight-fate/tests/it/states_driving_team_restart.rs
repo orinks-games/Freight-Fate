@@ -13,7 +13,7 @@ use freight_fate::states::driving_menu_states::DriveRef;
 use freight_fate::states::driving_rest_states::RestStopState;
 use freight_fate::states::driving_team::TeamMode;
 
-const RESTARTED: &str = "Your cycle restarted.";
+const RESTARTED: &str = "Your weekly hours reset.";
 
 /// Blaine to Surrey with the player's cycle spent (70 hours on it) under
 /// `rules`, a worked shift, and the wheel handed to a rested co-driver.

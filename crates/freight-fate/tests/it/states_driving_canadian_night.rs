@@ -4,7 +4,7 @@
 //! to.
 
 use ff_core::models::jobs::plan_hos;
-use ff_core::sim::hos::{FullNight, HosRules};
+use ff_core::sim::hos::{FullNight, HosRules, HoursState};
 use ff_core::sim::trip_models::RoadStop;
 use ff_core::sim::weather::WeatherKind;
 
@@ -156,7 +156,10 @@ fn a_canadian_load_to_fargo_sleeps_ten_hours_in_manitoba_and_crosses_on_a_fresh_
     // Over the line, the US rules find no count running.
     p.hos.set_rules(HosRules::Us);
     assert!(!p.hos.in_violation("realistic"));
-    assert!(p.hos.shift_over_kind("realistic").is_none());
+    assert!(matches!(
+        p.hos.hours_state("realistic", false),
+        HoursState::CanDrive { .. }
+    ));
 }
 
 #[test]
@@ -265,9 +268,10 @@ fn the_ten_hour_night_in_manitoba_still_earns_five_by_two() {
     assert!(earned(&harness, "slept_on_route"));
 }
 
-/// The hours readout under Canadian rules: the US hours line follows the
-/// Canadian sentence where the road ahead enters the United States, and is
-/// not spoken on a road that stays in Canada (director, 2026-11-25).
+/// The hours readout under Canadian rules: where the road ahead enters the
+/// United States one answer comes from the nearer limit of the two rule
+/// sets, led by the rules it comes from; on a road that stays in Canada the
+/// US counts are never spoken (ruling Q3, 2026-12-09).
 #[test]
 fn the_hours_readout_adds_the_us_line_only_when_the_road_enters_the_us() {
     for (cities, us_ahead) in [
@@ -277,30 +281,25 @@ fn the_hours_readout_adds_the_us_line_only_when_the_road_enters_the_us() {
         let mut harness = a_drive(cities, Some("longspur_transport"));
         harness.app.ctx.settings.hos_mode = "realistic".to_string();
         spend_a_shift(&mut harness, 5.0, HosRules::CanadaSouth60, 10.0);
-        let us = "US hours rules. 1 hour of driving and 4 hours on duty left.";
         for full_hours in [true, false] {
             harness.clear_speech();
             harness.with_drive(|d, ctx| d.speak_clock(ctx, full_hours));
             let said = harness.transcript_text();
             assert_eq!(
-                said.contains(us),
-                us_ahead,
+                said.contains("US hours rules."),
+                us_ahead && full_hours,
                 "{cities:?} {full_hours}: {said}"
             );
-            if full_hours {
+            if us_ahead {
+                assert!(!said.contains("Canadian hours rules."), "{said}");
+                assert!(said.contains("30-minute break overdue."), "{said}");
+            } else if full_hours {
                 assert!(said.contains("Canadian hours rules."), "{said}");
-                if us_ahead {
-                    let canadian = said.find("Canadian hours rules.").unwrap();
-                    assert!(said.find(us).unwrap() > canadian, "{said}");
-                }
+                assert!(!said.contains("30-minute break"), "{said}");
             }
         }
         let status = harness.with_drive(|d, ctx| d.status_lines(ctx)).join(" ");
-        assert_eq!(
-            status.contains(us.trim_end_matches('.')),
-            us_ahead,
-            "{status}"
-        );
+        assert_eq!(status.contains("US hours rules."), us_ahead, "{status}");
     }
 }
 
