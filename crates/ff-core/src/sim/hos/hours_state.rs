@@ -82,8 +82,12 @@ impl HoursOwed {
     pub fn noun(self) -> String {
         match self {
             HoursOwed::Break => "a 30-minute break".to_string(),
-            HoursOwed::Rest { hours } => format!("{} {hours}-hour rest", article(hours)),
-            HoursOwed::Restart { hours } => format!("{} {hours}-hour restart", article(hours)),
+            // Whole phrases, one per article, so a translation finds the
+            // number in a hole of its own and the words in the template.
+            HoursOwed::Rest { hours } if takes_an(hours) => format!("an {hours}-hour rest"),
+            HoursOwed::Rest { hours } => format!("a {hours}-hour rest"),
+            HoursOwed::Restart { hours } if takes_an(hours) => format!("an {hours}-hour restart"),
+            HoursOwed::Restart { hours } => format!("a {hours}-hour restart"),
         }
     }
 
@@ -97,11 +101,8 @@ impl HoursOwed {
 }
 
 /// "an" before a number said with a vowel sound (8, 11, 18, 80), else "a".
-fn article(hours: i64) -> &'static str {
-    match hours {
-        8 | 11 | 18 | 80..=89 => "an",
-        _ => "a",
-    }
+fn takes_an(hours: i64) -> bool {
+    matches!(hours, 8 | 11 | 18 | 80..=89)
 }
 
 /// One limit with time still on it.
@@ -211,15 +212,14 @@ pub fn hours_text(minutes: f64) -> String {
     }
     let rounded = whole - whole % 5;
     let (h, m) = (rounded / 60, rounded % 60);
-    let hours = match h {
-        0 => String::new(),
-        1 => "1 hour".to_string(),
-        n => format!("{n} hours"),
-    };
+    // Whole phrases with the numbers in holes of their own, so a translation
+    // finds each in the catalog in one step.
     match (h, m) {
-        (_, 0) => hours,
+        (1, 0) => "1 hour".to_string(),
+        (h, 0) => format!("{h} hours"),
         (0, m) => format!("{m} minutes"),
-        (_, m) => format!("{hours} {m} minutes"),
+        (1, m) => format!("1 hour {m} minutes"),
+        (h, m) => format!("{h} hours {m} minutes"),
     }
 }
 
@@ -329,18 +329,9 @@ impl HosClock {
             .filter(|left| *left <= super::CYCLE_SPEAK_MIN && *left > 0.0)?;
         let hours = (self.restart_threshold_min() / 60.0).round() as i64;
         Some(format!(
-            "Weekly hours: {} left. {} resets them.",
+            "Weekly hours: {} left. A {hours}-hour restart resets them.",
             hours_text(left),
-            capitalise(&HoursOwed::Restart { hours }.noun())
         ))
-    }
-}
-
-fn capitalise(text: &str) -> String {
-    let mut chars = text.chars();
-    match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => String::new(),
     }
 }
 

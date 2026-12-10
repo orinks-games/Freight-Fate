@@ -523,3 +523,31 @@ fn shipped_catalogs_keep_loose_frames_off_whole_lines() {
         );
     }
 }
+
+/// The plain hours readouts are whole lines a catalog can fill: the rest
+/// owed, the duration and each limit's sentence come out in Spanish with no
+/// English left in them (brief 6, 2026-12-10).
+#[test]
+fn shipped_spanish_says_the_hours_readouts_whole() {
+    let tr = shipped_spanish();
+    for line in [
+        "3 hours 20 minutes of driving left. Then a 10-hour rest.",
+        "Out of driving hours. Take a 10-hour rest.",
+        "Out of driving hours. Take an 8-hour rest.",
+        "Your work day is over. Take a 10-hour rest.",
+        "Weekly hours used up. Take a 34-hour restart at a terminal or a stop with parking.",
+        "Weekly hours: 16 hours left. A 34-hour restart resets them.",
+        "30-minute break due in 3 hours. 6 hours of driving left. Then a 10-hour rest.",
+        "30-minute break overdue. Take it at the next rest stop.",
+        "2 hours left in your work day. Then a 10-hour rest.",
+        "7 hours 40 minutes driven since your last rest.",
+        "Out of driving hours. Take a 10-hour rest. Driving on risks fines at inspections.",
+    ] {
+        let out = tr.translate(line);
+        println!("{line} => {out}");
+        let words: Vec<&str> = out.split(|c: char| !c.is_alphabetic()).collect();
+        for english in ["hours", "rest", "driving", "work", "Take", "left", "break"] {
+            assert!(!words.contains(&english), "{line} => {out}");
+        }
+    }
+}

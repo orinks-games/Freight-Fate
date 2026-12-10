@@ -16,10 +16,6 @@ pub const HOURS_OFF: &str = "Hours of service off.";
 /// Said under safe-parking grace (ruling Q5).
 pub const GRACE_LINE: &str = "You may drive to the nearest rest stop to park.";
 
-/// Where a restart can be taken, added after "Weekly hours used up. Take a
-/// 34-hour restart" on Alt D and the summary.
-const RESTART_PLACE: &str = "at a terminal or a stop with parking";
-
 impl HosClock {
     /// The rule-set lead outside the lower 48: "Canadian hours rules."
     fn rules_lead(&self) -> Option<&'static str> {
@@ -107,11 +103,12 @@ impl HosClock {
                 after_break,
             } => {
                 let mut spent = limit.spent_sentence(*owed);
-                if place && *limit == HoursLimit::Weekly {
+                if let (true, HoursLimit::Weekly, HoursOwed::Restart { hours }) =
+                    (place, *limit, *owed)
+                {
                     spent = format!(
-                        "{} Take {} {RESTART_PLACE}.",
-                        limit.spent_lead(),
-                        owed.noun()
+                        "Weekly hours used up. Take a {hours}-hour restart at a terminal or a \
+                         stop with parking."
                     );
                 }
                 out.push(spent);

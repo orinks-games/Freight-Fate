@@ -10402,30 +10402,30 @@ msgstr ""
 
 #. placeholders: {doubles_hook_extra_min}
 msgid ""
-"A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
+"A set of doubles adds {doubles_hook_extra_min} minutes of work: a second "
 "hook-up and a walk-around of both trailers and the converter dolly."
 msgstr ""
 "Двойной автопоезд добавляет {doubles_hook_extra_min} "
-"{doubles_hook_extra_min:минуту|минуты|минут} на смене: вторая сцепка и "
+"{doubles_hook_extra_min:минуту|минуты|минут} работы: второе сцепление и "
 "обход обоих прицепов и тележки-долли."
 
 #. placeholders: {doubles_break_extra_min}
 msgid ""
-"Breaking the set adds about {doubles_break_extra_min} minutes on duty: drop "
+"Breaking the set adds about {doubles_break_extra_min} minutes of work: drop "
 "the rear trailer, park the converter dolly, then drop the lead trailer."
 msgstr ""
-"Расцепка добавляет около {doubles_break_extra_min} "
-"{doubles_break_extra_min:минуты|минут|минут} на смене: отцепите задний "
-"прицеп, поставьте тележку-долли, затем отцепите передний прицеп."
+"Расцепка автопоезда добавляет около {doubles_break_extra_min} "
+"{doubles_break_extra_min:минуты|минут|минут} работы: отцепить задний "
+"прицеп, поставить тележку-долли, затем отцепить передний прицеп."
 
 #. placeholders: {doubles_break_extra_min}
 msgid ""
 "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
-"{doubles_break_extra_min} extra minutes on duty"
+"{doubles_break_extra_min} extra minutes of work"
 msgstr ""
 "Двойной автопоезд: отцепить задний прицеп, поставить тележку-долли, "
-"отцепить передний, ещё {doubles_break_extra_min} "
-"{doubles_break_extra_min:минута|минуты|минут} на смене"
+"отцепить передний, {doubles_break_extra_min} "
+"{doubles_break_extra_min:минута|минуты|минут} работы сверху"
 
 # same as English
 msgid "Yukon"
@@ -14595,6 +14595,23 @@ msgstr "newfoundland and labrador"
 msgid "alaska"
 msgstr "alaska"
 
+#. placeholders: {minutes}
+msgid "{minutes} minutes on duty."
+msgstr "{minutes} {minutes:минута|минуты|минут} на смене."
+
+#. placeholders: {minutes}
+msgid "{minutes} minutes."
+msgstr "{minutes} {minutes:минута|минуты|минут}."
+
+msgid "Driving hours reset."
+msgstr "Часы вождения обнулены."
+
+msgid "Driving hours and work day reset."
+msgstr "Часы вождения и рабочий день обнулены."
+
+msgid "Driving hours, work day and weekly hours reset."
+msgstr "Часы вождения, рабочий день и недельные часы обнулены."
+
 msgid "on duty, not driving"
 msgstr "на смене, не за рулём"
 
@@ -14603,9 +14620,6 @@ msgstr "не на смене"
 
 msgid "sleeper berth"
 msgstr "спальное место"
-
-msgid "1 minute"
-msgstr "1 минута"
 
 #. placeholders: {text}
 msgid "{text} minutes"
@@ -14638,95 +14652,6 @@ msgstr "status"
 msgid "minutes"
 msgstr "минут"
 
-msgid "Hours enforcement off."
-msgstr "Контроль режима труда и отдыха выключен."
-
-msgid "cycle"
-msgstr "цикл"
-
-msgid ""
-"Take 36 hours off to restart your cycle, or wait for hours to age off your "
-"7-day ledger."
-msgstr ""
-"Возьмите 36 часов отдыха, чтобы перезапустить цикл, или подождите, пока "
-"часы уйдут из вашего 7-дневного журнала."
-
-msgid "Take 8 hours off at a rest stop to reset."
-msgstr ""
-"Возьмите 8 часов отдыха на остановке для отдыха, чтобы сбросить счётчик."
-
-msgid ""
-"Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
-msgstr ""
-"Возьмите 34-часовой перезапуск или подождите, пока часы уйдут из вашего "
-"8-дневного журнала."
-
-msgid "Sleep 10 hours at a rest stop to reset."
-msgstr "Поспите 10 часов на остановке для отдыха, чтобы сбросить счётчик."
-
-msgid "out of driving time for this shift"
-msgstr "закончилось время вождения на эту смену"
-
-msgid "Out of driving time for this shift."
-msgstr "Время вождения на эту смену закончилось."
-
-msgid "Your duty window has closed."
-msgstr "Ваше окно смены закрылось."
-
-msgid "duty"
-msgstr "смена"
-
-msgid "past your duty window"
-msgstr "окно смены закрыто"
-
-msgid "past your on-duty limit"
-msgstr "превышен предел времени на смене"
-
-msgid "Your on-duty limit has been reached."
-msgstr "Вы достигли предела времени на смене."
-
-msgid "past your driving limit"
-msgstr "превышен предел времени вождения"
-
-msgid "Your driving limit has been reached."
-msgstr "Вы достигли предела времени вождения."
-
-msgid "shift"
-msgstr "смена"
-
-msgid "past your shift limit"
-msgstr "превышен предел смены"
-
-msgid "Your shift limit has been reached."
-msgstr "Вы достигли предела смены."
-
-msgid "Your 70-hour cycle is used up."
-msgstr "Ваш 70-часовой цикл исчерпан."
-
-msgid "out of cycle hours"
-msgstr "часы цикла закончились"
-
-msgid "Your 80-hour cycle is used up."
-msgstr "Ваш 80-часовой цикл исчерпан."
-
-msgid "Your 70-hour Canadian cycle is used up."
-msgstr "Ваш канадский 70-часовой цикл исчерпан."
-
-msgid "Your 80-hour Canadian cycle is used up."
-msgstr "Ваш канадский 80-часовой цикл исчерпан."
-
-msgid "Your break is overdue."
-msgstr "Ваш перерыв просрочен."
-
-msgid "past your break limit"
-msgstr "превышен предел без перерыва"
-
-msgid "past your hours limit"
-msgstr "превышен предел часов"
-
-msgid "Your hours limit has been reached."
-msgstr "Вы достигли предела часов."
-
 msgid "driving"
 msgstr "вождение"
 
@@ -14736,8 +14661,14 @@ msgstr "вы должны сделать 30-минутный перерыв на
 msgid "your driving time for this shift ends. You need 10 hours of sleep"
 msgstr "закончится ваше время вождения на эту смену. Вам нужно 10 часов сна"
 
+msgid "duty"
+msgstr "смена"
+
 msgid "your duty window closes. You need 10 hours of sleep"
 msgstr "закроется ваше окно смены. Вам нужно 10 часов сна"
+
+msgid "cycle"
+msgstr "цикл"
 
 msgid "your 70-hour cycle is used up. You need a 34-hour restart"
 msgstr "ваш 70-часовой цикл исчерпан. Нужен 34-часовой перезапуск"
@@ -14764,6 +14695,9 @@ msgstr "ваш канадский 70-часовой цикл исчерпан. �
 msgid "your 80-hour Canadian cycle is used up. You need 36 hours off"
 msgstr "ваш канадский 80-часовой цикл исчерпан. Нужно 36 часов отдыха"
 
+msgid "shift"
+msgstr "смена"
+
 msgid ""
 "your shift has run too long since your last 8 hours off. You need 8 hours "
 "off"
@@ -14774,14 +14708,14 @@ msgstr ""
 msgid "you had driven past the 11-hour driving limit"
 msgstr "вы превысили 11-часовой лимит вождения"
 
-msgid "your 14-hour duty window had expired"
-msgstr "ваше 14-часовое окно смены истекло"
+msgid "your 14-hour work day had ended"
+msgstr "ваш 14-часовой рабочий день закончился"
 
 msgid "you were past the 30-minute break requirement"
 msgstr "вы пропустили обязательный 30-минутный перерыв"
 
-msgid "you had used up your 70-hour cycle"
-msgstr "ваш 70-часовой цикл был уже исчерпан"
+msgid "you had used up your 70 weekly hours"
+msgstr "вы израсходовали свои 70 недельных часов"
 
 msgid "you had passed the 15-hour driving limit"
 msgstr "вы превысили 15-часовой предел вождения"
@@ -14789,8 +14723,8 @@ msgstr "вы превысили 15-часовой предел вождения"
 msgid "you had passed the 20-hour on-duty limit"
 msgstr "вы превысили 20-часовой предел времени на смене"
 
-msgid "you had used up your 80-hour cycle"
-msgstr "ваш 80-часовой цикл был уже исчерпан"
+msgid "you had used up your 80 weekly hours"
+msgstr "вы израсходовали свои 80 недельных часов"
 
 msgid "you had passed the 13-hour driving limit"
 msgstr "вы превысили 13-часовой предел вождения"
@@ -14807,472 +14741,11 @@ msgstr "после последних 8 часов отдыха вы отъез�
 msgid "you had driven 20 hours after your last 8 hours off"
 msgstr "после последних 8 часов отдыха вы отъездили 20 часов"
 
-#. one sentence of a longer line
-msgid "US hours rules."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "US hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}
-#. one sentence of a longer line
-msgid "{duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"US hours rules. {duration_text} of driving and {duration_text2} on duty "
-"left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-#. one sentence of a longer line
-msgid "{duration_text} of driving and {duration_text2} on duty left."
-msgstr "Осталось: вождение {duration_text}, на смене {duration_text2}."
-
-msgid "Hours of service: 30-minute break overdue."
-msgstr "Режим труда и отдыха: 30-минутный перерыв просрочен."
-
-msgid ""
-"Hours of service: your 70-hour cycle is used up. Take a 34-hour restart, or "
-"wait for hours to age off your 8-day ledger."
-msgstr ""
-"Режим труда и отдыха: ваш 70-часовой цикл исчерпан. Возьмите 34-часовой "
-"перезапуск или подождите, пока часы уйдут из вашего 8-дневного журнала."
-
-msgid ""
-"Hours of service: past your limit. Sleep 10 hours at a rest stop to reset."
-msgstr ""
-"Режим труда и отдыха: вы превысили предел. Поспите 10 часов на остановке "
-"для отдыха, чтобы сбросить счётчик."
-
-msgid "ELD status driving."
-msgstr "Статус ELD: за рулём."
-
-msgid "ELD status on duty not driving."
-msgstr "Статус ELD: на смене, не за рулём."
-
-msgid "ELD status off duty."
-msgstr "Статус ELD: вне смены."
-
-msgid "ELD status sleeper berth."
-msgstr "Статус ELD: спальное место."
-
-#. placeholders: {replace}
-msgid "ELD status {replace}."
-msgstr "Статус ELD: {replace}."
-
-#. placeholders: {duration_text}
-msgid "Hours of service: {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break overdue."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break due in "
-"{duration_text2}."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Hours of service: {duration_text} of driving left, {duration_text2} left in "
-"the duty window."
-msgstr ""
-"Режим труда и отдыха: осталось {duration_text} вождения и {duration_text2} "
-"в 14-часовом окне."
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break due in "
-"{duration_text2}, {duration_text3} left in the duty window."
-msgstr ""
-"Режим труда и отдыха: осталось {duration_text} вождения, 30-минутный "
-"перерыв через {duration_text2}, {duration_text3} осталось в 14-часовом окне."
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
-msgstr ""
-"Цикл: использовано {duration_text} из 70 часов, осталось {duration_text2}."
-
-msgid "Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-msgid "your 80-hour cycle is used up"
-msgstr "ваш 80-часовой цикл исчерпан"
-
-msgid "your 70-hour Canadian cycle is used up"
-msgstr "ваш канадский 70-часовой цикл исчерпан"
-
-msgid "your 80-hour Canadian cycle is used up"
-msgstr "ваш канадский 80-часовой цикл исчерпан"
-
-#. placeholders: {cycle_text}
-#. one sentence of a longer line
-msgid "Hours of service: {cycle_text}."
-msgstr "Режим труда и отдыха: {cycle_text}."
-
-# leave empty: a frame around whole sentences; "Hours of service: ... left in the duty window." translates whole without it, and the frame left "hours of" English
-#. placeholders: {cycle_text}, {advice}
-msgid "Hours of service: {cycle_text}. {advice}"
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Hours of service: past your limit."
-msgstr "Режим труда и отдыха: предел превышен."
-
-#. placeholders: {advice}
-msgid "Hours of service: past your limit. {advice}"
-msgstr "Режим труда и отдыха: предел превышен. {advice}"
-
-#. one sentence of a longer line
-msgid "Alaska hours rules."
-msgstr "Аляскинские правила режима труда и отдыха."
-
-#. placeholders: {duration_text}
-msgid "Alaska hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "Канадские правила режима труда и отдыха."
-
-#. placeholders: {duration_text}
-msgid "Canadian hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "Правила режима труда и отдыха севернее 60-й параллели."
-
-#. placeholders: {duration_text}
-msgid "North of 60 hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
-"left."
-msgstr ""
-"Аляскинские правила режима труда и отдыха. Осталось: вождение "
-"{duration_text}, на смене {duration_text2}."
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"Canadian hours rules. {duration_text} of driving, {duration_text2} on duty, "
-"and {duration_text3} of shift left."
-msgstr ""
-"Канадские правила режима труда и отдыха. Осталось: вождение "
-"{duration_text}, на смене {duration_text2}, окно смены {duration_text3}."
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-#. one sentence of a longer line
-msgid ""
-"{duration_text} of driving, {duration_text2} on duty, and {duration_text3} "
-"of shift left."
-msgstr ""
-"Осталось: вождение {duration_text}, на смене {duration_text2}, окно смены "
-"{duration_text3}."
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
-"duty, and {duration_text3} of shift left."
-msgstr ""
-"Правила режима труда и отдыха севернее 60-й параллели. Осталось: вождение "
-"{duration_text}, на смене {duration_text2}, окно смены {duration_text3}."
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-" Cycle: {duration_text} used of {duration_text2}, {duration_text3} left."
-msgstr ""
-" Цикл: использовано {duration_text} из {duration_text2}, осталось "
-"{duration_text3}."
-
-msgid " Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "Driving left: {duration_text}."
-msgstr "Оставшееся время вождения: {duration_text}."
-
-msgid "30-minute break overdue."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "30-minute break due in {duration_text}."
-msgstr "30-минутный перерыв через {duration_text}."
-
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "Осталось окна смены: {duration_text}."
-
-#. placeholders: {duration_text}
-msgid "Duty window closes in {duration_text}."
-msgstr "Окно смены закроется через {duration_text}."
-
-msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-msgid "Out of hours."
-msgstr "Время вышло."
-
-msgid "At the wheel: no driving yet"
-msgstr "За рулём: ещё не ездили"
-
-#. placeholders: {driven}
-msgid "At the wheel {driven}"
-msgstr "За рулём {driven}"
-
-msgid "no driving yet"
-msgstr "ещё не ездили"
-
-#. placeholders: {driven}
-msgid "{driven} driving"
-msgstr "{driven} вождения"
-
-#. placeholders: {spent}, {duration_text}
-msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
-msgstr "За рулём пока: {spent}, на смене {duration_text}"
-
-msgid "nothing yet"
-msgstr "пока ничего"
-
-#. placeholders: {spent}
-#. one sentence of a longer line
-msgid "Driven {spent}."
-msgstr "За рулём {spent}."
-
-#. placeholders: {spent}, {duration_text}
-msgid "Driven {spent}. On duty {duration_text}"
-msgstr "За рулём {spent}. На смене {duration_text}"
-
-#. placeholders: {duration_text}
-#. one sentence of a longer line
-msgid "On duty {duration_text}"
-msgstr "На смене {duration_text}"
-
-msgid "Your 30-minute break is overdue."
-msgstr "Ваш 30-минутный перерыв просрочен."
-
-#. one sentence of a longer line
-msgid "Break: none required."
-msgstr "Перерыв: не требуется."
-
-#. placeholders: {ENFORCEMENT_OFF}
-msgid "Break: none required. {ENFORCEMENT_OFF}"
-msgstr "Перерыв: не требуется. {ENFORCEMENT_OFF}"
-
-#. one sentence of a longer line
-msgid "No 30-minute break is required."
-msgstr "30-минутный перерыв не требуется."
-
-#. placeholders: {shift_over}, {reset_advice}
-msgid "No 30-minute break is required. {shift_over} {reset_advice}"
-msgstr "30-минутный перерыв не требуется. {shift_over} {reset_advice}"
-
-msgid "No 30-minute break is required under Alaska hours rules."
-msgstr "По аляскинским правилам 30-минутный перерыв не требуется."
-
-msgid "No 30-minute break is required under Canadian hours rules."
-msgstr "По канадским правилам 30-минутный перерыв не требуется."
-
-msgid "No 30-minute break is required with cattle aboard."
-msgstr "Пока на борту скот, 30-минутный перерыв не требуется."
-
-msgid "Break overdue"
-msgstr "Перерыв просрочен"
-
-msgid " Take a 30 minute break at a rest stop."
-msgstr " Сделайте 30-минутный перерыв на остановке для отдыха."
-
-#. placeholders: {duration_text}, {else}
-msgid "30-minute break due in {duration_text}{else}"
-msgstr "30-минутный перерыв через {duration_text}{else}"
-
-msgid " of driving"
-msgstr " вождения"
-
-#. placeholders: {duration_text}
-msgid ", duty window {duration_text}"
-msgstr ", окно смены {duration_text}"
-
-#. placeholders: {duration_text}
-#. one clause of a longer line
-msgid "duty window {duration_text}"
-msgstr "окно смены {duration_text}"
-
-#. placeholders: {duration_text}
-msgid ", {duration_text} left in the duty window"
-msgstr ", {duration_text} осталось в 14-часовом окне"
-
-#. placeholders: {duration_text}
-#. one clause of a longer line
-msgid "{duration_text} left in the duty window"
-msgstr "{duration_text} осталось в 14-часовом окне"
-
-#. placeholders: {answer}, {shift_over}
-#. one sentence of a longer line
-msgid "{answer}, but you are {shift_over}."
-msgstr "{answer}, но {shift_over}."
-
-#. placeholders: {answer}, {shift_over}, {reset_advice}
-msgid "{answer}, but you are {shift_over}. {reset_advice}"
-msgstr "{answer}, но {shift_over}. {reset_advice}"
-
-#. placeholders: {else}
-msgid "Driving time left: no limit{else}"
-msgstr "Оставшееся время вождения: без ограничений{else}"
-
-msgid ", and no duty window"
-msgstr ", и окна смены нет"
-
-#. one clause of a longer line
-msgid "and no duty window"
-msgstr "и нет окна смены"
-
-#. placeholders: {duration_text}
-msgid "Driving time left: {duration_text}"
-msgstr "Оставшееся время вождения: {duration_text}"
-
-#. placeholders: {duration_text}
-msgid "On-duty time left: {duration_text}"
-msgstr "Осталось на смене: {duration_text}"
-
-#. placeholders: {duration_text}
-msgid "Shift time left: {duration_text}"
-msgstr "Осталось до конца смены: {duration_text}"
-
-msgid ", break overdue"
-msgstr ", перерыв просрочен"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "перерыв просрочен"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr ". Ваш 30-минутный перерыв просрочен, и он идёт первым"
-
-#. placeholders: {text}
-msgid "{text}. Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "Duty window closes in {duration_text}"
-msgstr "Окно смены закроется через {duration_text}"
-
-#. placeholders: {duration_text}, {drive_text}
-msgid "Duty window {duration_text}, {drive_text}"
-msgstr "Окно смены {duration_text}, {drive_text}"
-
-#. placeholders: {drive_text}, {duration_text}
-msgid "{drive_text}, duty window {duration_text}"
-msgstr "{drive_text}, окно смены {duration_text}"
-
-msgid "your Alaska driving limit runs out"
-msgstr "закончится аляскинский предел вождения"
-
-msgid "your 20-hour on-duty limit runs out"
-msgstr "закончится 20-часовой предел времени на смене"
-
-msgid "your 80-hour cycle runs out"
-msgstr "закончится ваш 80-часовой цикл"
-
-msgid "80-hour cycle"
-msgstr "80-часовой цикл"
-
-msgid "your Canadian driving limit runs out"
-msgstr "закончится канадский предел вождения"
-
-msgid "your Canadian on-duty limit runs out"
-msgstr "закончится канадский предел времени на смене"
-
-msgid "your 70-hour Canadian cycle runs out"
-msgstr "закончится ваш канадский 70-часовой цикл"
-
-msgid "70-hour Canadian cycle"
-msgstr "канадский 70-часовой цикл"
-
-msgid "your 80-hour Canadian cycle runs out"
-msgstr "закончится ваш канадский 80-часовой цикл"
-
-msgid "80-hour Canadian cycle"
-msgstr "канадский 80-часовой цикл"
-
-msgid "driving limit"
-msgstr "предел времени вождения"
-
-msgid "on-duty limit"
-msgstr "предел времени на смене"
-
-msgid "your shift reaches 16 hours after your last 8 hours off"
-msgstr "ваша смена достигнет 16 часов после последних 8 часов отдыха"
-
-msgid "your shift reaches 20 hours after your last 8 hours off"
-msgstr "ваша смена достигнет 20 часов после последних 8 часов отдыха"
-
-msgid "shift limit"
-msgstr "предел смены"
-
-#. placeholders: {nearest}
-msgid " You would arrive before {nearest}."
-msgstr " Вы приедете раньше, чем {nearest}."
-
-#. placeholders: {nearest}, {duration_text}
-msgid ""
-" Your {nearest} comes about {duration_text} before you would reach it."
-msgstr " Вы упрётесь в {nearest} примерно за {duration_text} до прибытия."
-
-msgid "your driving time for this shift runs out"
-msgstr "закончится ваше время вождения на эту смену"
-
-msgid "your duty window closes"
-msgstr "закроется ваше окно смены"
-
-msgid "your 70-hour cycle runs out"
-msgstr "закончится ваш 70-часовой цикл"
-
-msgid "your 30-minute break is due"
-msgstr "подойдёт срок вашего 30-минутного перерыва"
-
-#. placeholders: {phrase}
-msgid " You would arrive before {phrase}."
-msgstr " Вы приедете раньше, чем {phrase}."
-
-msgid "driving-time limit"
-msgstr "предел времени вождения"
-
-msgid "duty window"
-msgstr "окно смены"
-
-msgid "70-hour cycle"
-msgstr "70-часовой цикл"
-
-#. placeholders: {limit_name}, {duration_text}
-msgid ""
-" Your {limit_name} comes about {duration_text} before you would reach it."
-msgstr ""
-" Вы упрётесь в {limit_name} примерно за {duration_text} до прибытия."
-
-msgid ""
-"Split rest started: 2 more hours off duty or in the sleeper finish it."
-msgstr ""
-"Разделённый отдых начат: ещё 2 часа вне смены или в спальнике, чтобы его "
-"дополнить."
-
-msgid ""
-"Split rest started: 3 more hours off duty or in the sleeper finish it."
-msgstr ""
-"Разделённый отдых начат: ещё 3 часа вне смены или в спальнике, чтобы его "
-"дополнить."
+msgid "Split rest started: 2 more hours of rest finish it."
+msgstr "Разделённый отдых начат: ещё 2 часа отдыха завершат его."
+
+msgid "Split rest started: 3 more hours of rest finish it."
+msgstr "Разделённый отдых начат: ещё 3 часа отдыха завершат его."
 
 msgid "Split rest started: 7 more hours in the sleeper finish it."
 msgstr ""
@@ -15299,6 +14772,258 @@ msgstr "неизвестное место"
 
 msgid "segments"
 msgstr "segments"
+
+msgid "weekly"
+msgstr ""
+
+msgid "30-minute break overdue. Take it at the next rest stop."
+msgstr ""
+"30-минутный перерыв просрочен. Сделайте его на ближайшей остановке для "
+"отдыха."
+
+#. placeholders: {noun}
+msgid "Out of driving hours. Take {noun}."
+msgstr "Часы вождения закончились. Нужен {noun}."
+
+#. placeholders: {noun}
+#. one sentence of a longer line
+msgid "Take {noun}."
+msgstr "Нужен {noun}."
+
+#. placeholders: {noun}
+msgid "Your work day is over. Take {noun}."
+msgstr "Ваш рабочий день окончен. Нужен {noun}."
+
+#. placeholders: {noun}
+msgid "Weekly hours used up. Take {noun}."
+msgstr "Недельные часы израсходованы. Нужен {noun}."
+
+msgid "30-minute break overdue."
+msgstr ""
+
+msgid "Out of driving hours."
+msgstr "Часы вождения закончились."
+
+msgid "Your work day is over."
+msgstr "Ваш рабочий день окончен."
+
+msgid "Weekly hours used up."
+msgstr "Недельные часы израсходованы."
+
+msgid "a 30-minute break"
+msgstr "30-минутный перерыв"
+
+#. placeholders: {hours}
+msgid "an {hours}-hour rest"
+msgstr "{hours}-часовой отдых"
+
+#. placeholders: {hours}
+msgid "a {hours}-hour rest"
+msgstr "{hours}-часовой отдых"
+
+#. placeholders: {hours}
+msgid "an {hours}-hour restart"
+msgstr "{hours}-часовой перезапуск"
+
+#. placeholders: {hours}
+msgid "a {hours}-hour restart"
+msgstr "{hours}-часовой перезапуск"
+
+#. placeholders: {left_lead}, {noun}
+msgid "{left_lead} Then {noun}."
+msgstr "{left_lead} Затем {noun}."
+
+#. placeholders: {t}
+msgid "30-minute break due in {t}."
+msgstr "30-минутный перерыв через {t}."
+
+#. placeholders: {t}
+msgid "{t} of driving left."
+msgstr "Осталось {t} вождения."
+
+#. placeholders: {t}
+msgid "{t} left in your work day."
+msgstr "До конца рабочего дня {t}."
+
+#. placeholders: {t}
+msgid "Weekly hours: {t} left."
+msgstr "Недельные часы: осталось {t}."
+
+msgid "paused"
+msgstr ""
+
+#. placeholders: {key}, {left_min}, {key2}
+msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
+msgstr ""
+
+#. placeholders: {key}, {key2}, {grace}
+msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
+msgstr ""
+
+msgid "1 minute"
+msgstr "1 минута"
+
+#. placeholders: {whole}
+msgid "{whole} minutes"
+msgstr "{whole} {whole:минута|минуты|минут}"
+
+msgid "1 hour"
+msgstr "1 час"
+
+#. placeholders: {h}
+msgid "{h} hours"
+msgstr "{h} {h:час|часа|часов}"
+
+#. placeholders: {m}
+msgid "{m} minutes"
+msgstr "{m} {m:минута|минуты|минут}"
+
+#. placeholders: {m}
+msgid "1 hour {m} minutes"
+msgstr "1 час {m} {m:минута|минуты|минут}"
+
+#. placeholders: {h}, {m}
+msgid "{h} hours {m} minutes"
+msgstr "{h} {h:час|часа|часов} {m} {m:минута|минуты|минут}"
+
+#. placeholders: {hours}
+#. one sentence of a longer line
+msgid "A {hours}-hour restart resets them."
+msgstr "{hours}-часовой перезапуск их обнуляет."
+
+#. placeholders: {hours_text}
+#. one sentence of a longer line
+msgid "Weekly hours: {hours_text} left."
+msgstr "Недельные часы: осталось {hours_text}."
+
+#. placeholders: {hours_text}, {hours}
+msgid "Weekly hours: {hours_text} left. A {hours}-hour restart resets them."
+msgstr ""
+"Недельные часы: осталось {hours_text}. {hours}-часовой перезапуск их "
+"обнуляет."
+
+msgid "Hours of service off."
+msgstr "Режим труда и отдыха выключен."
+
+msgid "You may drive to the nearest rest stop to park."
+msgstr ""
+"Можно доехать до ближайшей остановки для отдыха, чтобы встать на стоянку."
+
+msgid "Alaska hours rules."
+msgstr "Аляскинские правила режима труда и отдыха."
+
+msgid "Canadian hours rules."
+msgstr "Канадские правила режима труда и отдыха."
+
+msgid "North of 60 hours rules."
+msgstr "Правила режима труда и отдыха севернее 60-й параллели."
+
+msgid "US hours rules."
+msgstr ""
+
+msgid "Personal road trip, hours of service paused."
+msgstr "Личная поездка, режим труда и отдыха на паузе."
+
+#. placeholders: {hours}
+#. one sentence of a longer line
+msgid "Take a {hours}-hour restart at a terminal or a stop with parking."
+msgstr ""
+"Возьмите {hours}-часовой перезапуск на терминале или на остановке со "
+"стоянкой."
+
+#. placeholders: {hours}
+msgid ""
+"Weekly hours used up. Take a {hours}-hour restart at a terminal or a stop "
+"with parking."
+msgstr ""
+"Недельные часы израсходованы. Возьмите {hours}-часовой перезапуск на "
+"терминале или на остановке со стоянкой."
+
+msgid "No 30-minute break is required under Alaska hours rules."
+msgstr "По аляскинским правилам 30-минутный перерыв не требуется."
+
+msgid "No 30-minute break is required under Canadian hours rules."
+msgstr "По канадским правилам 30-минутный перерыв не требуется."
+
+msgid "No 30-minute break is required with cattle aboard."
+msgstr "Пока на борту скот, 30-минутный перерыв не требуется."
+
+#. placeholders: {noun_possessive}
+msgid "No break needed before {noun_possessive}."
+msgstr "Перерыв до {noun_possessive} не нужен."
+
+msgid "No driving since your last rest."
+msgstr "С последнего отдыха вы не ехали."
+
+#. placeholders: {hours_text}
+msgid "{hours_text} driven since your last rest."
+msgstr "{hours_text} за рулём с последнего отдыха."
+
+#. placeholders: {hours_text}
+msgid "Your work day started {hours_text} ago."
+msgstr "Ваш рабочий день начался {hours_text} назад."
+
+#. placeholders: {hours_text}
+msgid "Driving left: {hours_text}."
+msgstr "Осталось вождения: {hours_text}."
+
+#. placeholders: {hours_text}
+msgid "30-minute break due in {hours_text}."
+msgstr "30-минутный перерыв через {hours_text}."
+
+#. placeholders: {hours_text}
+msgid "Work day ends in {hours_text}."
+msgstr "Рабочий день закончится через {hours_text}."
+
+#. placeholders: {whole_hours_text}, {limit}, {hours_text}
+msgid ""
+"Weekly hours: {whole_hours_text} of {limit} hours used, {hours_text} left."
+msgstr ""
+"Недельные часы: использовано {whole_hours_text} из {limit} "
+"{limit:часа|часов|часов}, осталось {hours_text}."
+
+msgid "your 30-minute break is due"
+msgstr "подойдёт срок вашего 30-минутного перерыва"
+
+msgid "Your 30-minute break comes due"
+msgstr "Подойдёт срок вашего 30-минутного перерыва"
+
+msgid "Your driving hours run out"
+msgstr "Ваши часы вождения закончатся"
+
+msgid "your driving hours run out"
+msgstr "закончатся ваши часы вождения"
+
+msgid "Your work day ends"
+msgstr "Ваш рабочий день закончится"
+
+msgid "your work day ends"
+msgstr "закончится ваш рабочий день"
+
+msgid "Your weekly hours run out"
+msgstr "Ваши недельные часы закончатся"
+
+msgid "your weekly hours run out"
+msgstr "закончатся ваши недельные часы"
+
+#. placeholders: {before}
+msgid " You would arrive before {before}."
+msgstr " Вы приедете раньше, чем {before}."
+
+#. placeholders: {after}, {hours_text}
+msgid " {after} about {hours_text} before you would reach it."
+msgstr " {after} примерно за {hours_text} до того, как вы туда доберётесь."
+
+msgid "your 30-minute break"
+msgstr "вашего 30-минутного перерыва"
+
+#. placeholders: {hours}
+msgid "your {hours}-hour rest"
+msgstr "вашего {hours}-часового отдыха"
+
+#. placeholders: {hours}
+msgid "your {hours}-hour restart"
+msgstr "вашего {hours}-часового перезапуска"
 
 msgid "fresh"
 msgstr ""
@@ -15364,29 +15089,25 @@ msgstr ""
 "Отдохнуть ещё {duration_text}, чтобы завершить {hours}-часовой перезапуск в "
 "номере мотеля, за {cost} {cost:доллар|доллара|долларов}"
 
-#. one sentence of a longer line
-msgid "A fresh cycle and fresh hours of service."
-msgstr ""
-
-#. placeholders: {span}
-msgid ""
-"A fresh cycle and fresh hours of service. Sleep takes off 8 points of "
-"fatigue an hour. Clock advances {span}."
-msgstr ""
-
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
 msgstr ""
 
 #. one sentence of a longer line
-msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgid "Resets your weekly hours and your driving hours."
+msgstr "Обнуляет ваши недельные часы и часы вождения."
 
 #. placeholders: {span}
 msgid ""
-"A fresh cycle and fresh hours of service. Sleep takes off 8 points of "
-"fatigue an hour. Clock and deadline advance {span}."
+"Resets your weekly hours and your driving hours. Sleep takes off 8 points "
+"of fatigue an hour. Clock advances {span}."
+msgstr ""
+"Обнуляет ваши недельные часы и часы вождения. Сон снимает 8 очков усталости "
+"в час. Часы идут вперёд на {span}."
+
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour."
 msgstr ""
 
 #. placeholders: {span}
@@ -15394,17 +15115,30 @@ msgstr ""
 msgid "Clock and deadline advance {span}."
 msgstr ""
 
+#. placeholders: {span}
+msgid ""
+"Resets your weekly hours and your driving hours. Sleep takes off 8 points "
+"of fatigue an hour. Clock and deadline advance {span}."
+msgstr ""
+"Обнуляет ваши недельные часы и часы вождения. Сон снимает 8 очков усталости "
+"в час. Часы и срок доставки идут вперёд на {span}."
+
 #. one sentence of a longer line
 msgid ""
-"A fresh cycle with poor rest: 5 points of fatigue off an hour, never below "
-"30."
+"Resets your weekly hours and your driving hours, with poor rest: 5 points "
+"of fatigue off an hour, never below 30."
 msgstr ""
+"Обнуляет ваши недельные часы и часы вождения, но отдых плохой: минус 5 "
+"очков усталости в час, не ниже 30."
 
 #. placeholders: {span}
 msgid ""
-"A fresh cycle with poor rest: 5 points of fatigue off an hour, never below "
-"30. Clock and deadline advance {span}."
+"Resets your weekly hours and your driving hours, with poor rest: 5 points "
+"of fatigue off an hour, never below 30. Clock and deadline advance {span}."
 msgstr ""
+"Обнуляет ваши недельные часы и часы вождения, но отдых плохой: минус 5 "
+"очков усталости в час, не ниже 30. Часы и срок доставки идут вперёд на "
+"{span}."
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
@@ -15412,12 +15146,13 @@ msgstr ""
 
 #. placeholders: {span}
 msgid ""
-"A real bed, paid from your own pocket. A fresh cycle and fresh hours of "
-"service. Sleep takes off 8 points of fatigue an hour. Clock and deadline "
-"advance {span}."
+"A real bed, paid from your own pocket. Resets your weekly hours and your "
+"driving hours. Sleep takes off 8 points of fatigue an hour. Clock and "
+"deadline advance {span}."
 msgstr ""
-"Настоящая кровать, за ваш счёт. Новый цикл и новые часы работы. Сон снимает "
-"8 пунктов усталости в час. Часы и срок доставки сдвигаются на {span}."
+"Настоящая кровать за ваш счёт. Обнуляет ваши недельные часы и часы "
+"вождения. Сон снимает 8 очков усталости в час. Часы и срок доставки идут "
+"вперёд на {span}."
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
@@ -15425,10 +15160,6 @@ msgstr ""
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Cycle clock reset."
 msgstr ""
 
 #. placeholders: {clock}, {time_of_day}
@@ -15442,8 +15173,15 @@ msgid "Rested {span} more."
 msgstr ""
 
 #. placeholders: {span}, {clock}, {time_of_day}
-msgid "Rested {span} more. It is {clock}, {time_of_day}. Cycle clock reset."
+msgid ""
+"Rested {span} more. It is {clock}, {time_of_day}. Weekly hours reset."
 msgstr ""
+"Вы отдохнули ещё {span}. Сейчас {clock}, {time_of_day}. Недельные часы "
+"обнулены."
+
+#. one sentence of a longer line
+msgid "Weekly hours reset."
+msgstr "Недельные часы обнулены."
 
 #. placeholders: {span}
 #. one sentence of a longer line
@@ -15451,8 +15189,9 @@ msgid "Rested {span}."
 msgstr ""
 
 #. placeholders: {span}, {clock}, {time_of_day}
-msgid "Rested {span}. It is {clock}, {time_of_day}. Cycle clock reset."
+msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
 msgstr ""
+"Вы отдохнули {span}. Сейчас {clock}, {time_of_day}. Недельные часы обнулены."
 
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
@@ -15473,23 +15212,27 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid ""
-"{hours} hours off in a row restart your cycle and reset your driving hours "
-"and legal driving window."
+"{hours} hours off in a row reset your weekly hours, your driving hours and "
+"your work day."
 msgstr ""
+"{hours} {hours:час|часа|часов} отдыха подряд обнулили ваши недельные часы, "
+"часы вождения и рабочий день."
 
 #. placeholders: {duration_text}
 #. one sentence of a longer line
-msgid "Rest {duration_text} more to restart it."
-msgstr ""
+msgid "Rest {duration_text} more to finish the restart."
+msgstr "Отдохните ещё {duration_text}, чтобы завершить перезапуск."
 
 #. one sentence of a longer line
-msgid "Your cycle is still used up."
-msgstr ""
+msgid "Weekly hours still used up."
+msgstr "Недельные часы всё ещё израсходованы."
 
 #. placeholders: {duration_text}
 msgid ""
-"Your cycle is still used up. Rest {duration_text} more to restart it."
+"Weekly hours still used up. Rest {duration_text} more to finish the restart."
 msgstr ""
+"Недельные часы всё ещё израсходованы. Отдохните ещё {duration_text}, чтобы "
+"завершить перезапуск."
 
 msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
@@ -15499,34 +15242,43 @@ msgstr ""
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
-msgid "2 hours"
-msgstr "2 часа"
-
-msgid "1 hour"
-msgstr "1 час"
-
-msgid "30 minutes"
-msgstr "30 минут"
-
-#. one sentence of a longer line
-msgid "Driving on risks fines at inspections."
-msgstr "Если ехать дальше, на проверках могут оштрафовать."
-
-#. placeholders: {due}
-#. one sentence of a longer line
-msgid "Hours of service violation: {due}."
-msgstr "Нарушение режима труда и отдыха: {due}."
-
-#. placeholders: {due}
-msgid ""
-"Hours of service violation: {due}. Driving on risks fines at inspections."
+msgid "restart"
 msgstr ""
-"Нарушение режима труда и отдыха: {due}. Если ехать дальше, на проверках "
-"могут оштрафовать."
 
-#. placeholders: {phrase}, {due}
-msgid "Hours of service: {phrase} until {due}."
-msgstr "Режим труда и отдыха: через {phrase} {due}."
+msgid "window"
+msgstr "окно"
+
+msgid "work day"
+msgstr ""
+
+msgid "break near"
+msgstr ""
+
+msgid "driving binds"
+msgstr ""
+
+msgid "long day"
+msgstr ""
+
+msgid "long week"
+msgstr ""
+
+msgid "out of driving"
+msgstr ""
+
+msgid "grace"
+msgstr ""
+
+msgid "break overdue"
+msgstr "перерыв просрочен"
+
+msgid "split"
+msgstr ""
+
+#. placeholders: {spent_sentence}
+msgid "{spent_sentence} Driving on risks fines at inspections."
+msgstr ""
+"{spent_sentence} Если ехать дальше, на проверках можно получить штраф."
 
 msgid "untold"
 msgstr "без счёта"
@@ -17940,9 +17692,17 @@ msgstr "Вы ждёте около {wait_text}."
 msgid "{text} You wait {wait_text} on duty, until {clock_text}."
 msgstr "{text} Вы ждёте {wait_text} на смене, до {clock_text}."
 
+#. placeholders: {text}, {wait_text}, {clock_text}
+msgid "{text} You wait {wait_text}, until {clock_text}."
+msgstr "{text} Вы ждёте {wait_text}, до {clock_text}."
+
 #. placeholders: {text}, {wait_text}
 msgid "{text} You wait {wait_text} on duty."
 msgstr "{text} Вы ждёте {wait_text} на смене."
+
+#. placeholders: {text}, {wait_text}
+msgid "{text} You wait {wait_text}."
+msgstr "{text} Вы ждёте {wait_text}."
 
 #. placeholders: {text}, {text2}, {clock_text}, {wait_text}, {clock_text2}
 msgid ""
@@ -17952,12 +17712,24 @@ msgstr ""
 "{text} {text2} Вы ждёте на смене до {clock_text}, затем {wait_text} "
 "сопровождение, и можете проехать в {clock_text2}."
 
+#. placeholders: {text}, {text2}, {clock_text}, {wait_text}, {clock_text2}
+msgid ""
+"{text} {text2} You wait until {clock_text}, then {wait_text} for the "
+"escort, and may cross at {clock_text2}."
+msgstr ""
+"{text} {text2} Вы ждёте до {clock_text}, затем {wait_text} ждёте "
+"сопровождение и можете проехать в {clock_text2}."
+
 msgid "The wind has dropped. You may cross."
 msgstr "Ветер стих. Можно проезжать."
 
 #. placeholders: {text}, {wait_text}
 msgid "{text} You wait {wait_text} on duty for the wind to drop."
 msgstr "{text} Вы ждёте {wait_text} на смене, пока ветер не стихнет."
+
+#. placeholders: {text}, {wait_text}
+msgid "{text} You wait {wait_text} for the wind to drop."
+msgstr "{text} Вы ждёте {wait_text}, пока стихнет ветер."
 
 #. placeholders: {city}
 #. one sentence of a longer line
@@ -19712,11 +19484,12 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}, {status_value}, {key4}
+#. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
-"cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
-"planned_tour={tour}; destination_goal={status_value}; personal_travel={key4}"
+"{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
+"{key2}; restart_rest_left {restart_remaining_min} min; hos_rules {key3}; "
+"safe_parking_grace={key4}; planned_tour={tour}; "
+"destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
 msgid "unenforced"
@@ -19920,9 +19693,6 @@ msgstr " Меню терминала открыто; слушайте его."
 #. placeholders: {version}
 msgid "Freight Fate {version}"
 msgstr "Freight Fate {version}"
-
-msgid "window"
-msgstr "окно"
 
 msgid "speech"
 msgstr "речь"
@@ -23656,6 +23426,15 @@ msgid "{span_text} off duty."
 msgstr ""
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
+msgstr "У рампы в {city}. {weekday}, {time}. {span_text} отдыха."
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} of rest."
+msgstr "{span_text} отдыха."
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
 msgstr ""
@@ -23665,8 +23444,8 @@ msgstr ""
 msgid "{span_text} in the sleeper berth."
 msgstr ""
 
-msgid " Cycle clock reset."
-msgstr " Часы цикла сброшены."
+msgid " Weekly hours reset."
+msgstr " Недельные часы обнулены."
 
 #. placeholders: {grouped}
 msgid ""
@@ -24117,8 +23896,13 @@ msgid "Take time off here"
 msgstr ""
 
 msgid ""
-"Take one to three days off duty. Two or more days reset the weekly cycle."
+"Take one to three days off. Two or more days reset your weekly hours."
 msgstr ""
+"Возьмите от одного до трёх выходных. Два дня или больше обнуляют ваши "
+"недельные часы."
+
+msgid "Take one to three days off."
+msgstr "Возьмите от одного до трёх выходных."
 
 msgid "Destination request: none"
 msgstr ""
@@ -24202,18 +23986,13 @@ msgid ""
 "A pre-trip walk-around: what a roadside inspector would find on the tractor."
 msgstr "Предрейсовый осмотр: то, что найдёт на тягаче инспектор на дороге."
 
-#. placeholders: {f}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "A pre-trip walk-around: what a roadside inspector would find on the "
-"tractor. {f} minutes on duty."
+"tractor. {work_minutes_sentence}"
 msgstr ""
-"Предрейсовый осмотр: то, что найдёт на тягаче инспектор на дороге. {f} "
-"{f:минута|минуты|минут} на смене."
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "{f} minutes on duty."
-msgstr "{f} {f:минута|минуты|минут} рабочего времени."
+"Предрейсовый осмотр: что нашёл бы на тягаче инспектор на дороге. "
+"{work_minutes_sentence}"
 
 msgid "Clock, career day, and the conditions outside."
 msgstr "Часы, день карьеры и погода снаружи."
@@ -24381,8 +24160,8 @@ msgstr ""
 msgid "Sleep or take time off here before another road trip."
 msgstr ""
 
-msgid "Sleep or take time off here before driving on duty."
-msgstr ""
+msgid "Sleep or take time off here before you drive for work."
+msgstr "Поспите или отдохните здесь, прежде чем ехать по работе."
 
 msgid "No route to that city."
 msgstr "До этого города нет маршрута."
@@ -24512,19 +24291,14 @@ msgstr ""
 msgid "Back to regions"
 msgstr ""
 
-msgid ""
-"Take one to three days off duty. Two or more days reset the weekly cycle. "
-"Escape returns to the terminal."
-msgstr ""
+msgid "Take one to three days off. Escape returns to the terminal."
+msgstr "Возьмите от одного до трёх выходных. Escape возвращает на терминал."
 
 msgid "time off"
 msgstr ""
 
 msgid "days"
 msgstr "дней"
-
-msgid " Weekly cycle reset."
-msgstr ""
 
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
@@ -24570,20 +24344,32 @@ msgstr ""
 msgid "Take 1 day off: 24 hours"
 msgstr ""
 
-msgid "Advance 24 hours off duty with full rest."
-msgstr ""
+msgid "Advance 24 hours with full rest."
+msgstr "Пропустить 24 часа с полным отдыхом."
 
-msgid "Take 2 days off: 48 hours, resets weekly cycle"
-msgstr ""
+msgid "Take 2 days off: 48 hours, resets weekly hours"
+msgstr "Взять 2 выходных: 48 часов, обнуляет недельные часы"
 
-msgid "Advance 48 hours off duty with full rest and weekly cycle reset."
-msgstr ""
+msgid "Advance 48 hours with full rest. Resets your weekly hours."
+msgstr "Пропустить 48 часов с полным отдыхом. Обнуляет ваши недельные часы."
 
-msgid "Take 3 days off: 72 hours, resets weekly cycle"
-msgstr ""
+msgid "Take 2 days off: 48 hours"
+msgstr "Взять 2 выходных: 48 часов"
 
-msgid "Advance 72 hours off duty with full rest and weekly cycle reset."
-msgstr ""
+msgid "Advance 48 hours with full rest."
+msgstr "Пропустить 48 часов с полным отдыхом."
+
+msgid "Take 3 days off: 72 hours, resets weekly hours"
+msgstr "Взять 3 выходных: 72 часа, обнуляет недельные часы"
+
+msgid "Advance 72 hours with full rest. Resets your weekly hours."
+msgstr "Пропустить 72 часа с полным отдыхом. Обнуляет ваши недельные часы."
+
+msgid "Take 3 days off: 72 hours"
+msgstr "Взять 3 выходных: 72 часа"
+
+msgid "Advance 72 hours with full rest."
+msgstr "Пропустить 72 часа с полным отдыхом."
 
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
@@ -24633,20 +24419,22 @@ msgid "Drive without a trailer to {spoken}"
 msgstr ""
 
 msgid ""
-"Choose empty commercial move on duty, or personal road trip off duty. "
-"Escape goes back."
+"Choose an empty commercial move, which uses driving hours, or a personal "
+"road trip, which uses none. Escape goes back."
 msgstr ""
+"Выберите коммерческий переезд без груза, который тратит часы вождения, или "
+"личную поездку, которая их не тратит. Escape возвращает назад."
 
-msgid "Empty reposition (on duty)"
-msgstr ""
+msgid "Empty reposition, uses driving hours"
+msgstr "Переезд без груза, тратит часы вождения"
 
 msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
 msgstr ""
 
-msgid "Personal road trip (off duty)"
-msgstr ""
+msgid "Personal road trip, uses no hours"
+msgstr "Личная поездка, часы не тратит"
 
 #. one sentence of a longer line
 msgid ""
@@ -26014,6 +25802,12 @@ msgstr ""
 " Мастерская перевозчика сначала устранила {f} процентов повреждений, {f2} "
 "минут на смене."
 
+#. placeholders: {f}, {f2}
+msgid " The carrier shop repaired {f} percent damage first, {f2} minutes."
+msgstr ""
+" Сначала мастерская перевозчика устранила {f} процентов повреждений, {f2} "
+"{f2:минута|минуты|минут}."
+
 #. one sentence of a longer line
 msgid "The unpaid balance is debt."
 msgstr "Неоплаченный остаток становится долгом."
@@ -27211,10 +27005,10 @@ msgstr "Состояние: {state}"
 #. placeholders: {f}
 msgid ""
 "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {f} "
-"extra minutes on duty"
+"extra minutes of work"
 msgstr ""
-"Двойной автопоезд: две сцепки и обход обоих прицепов и тележки-долли, ещё "
-"{f} {f:минута|минуты|минут} на смене"
+"Двойной автопоезд: два сцепления и обход обоих прицепов и тележки-долли, "
+"{f} {f:минута|минуты|минут} работы сверху"
 
 #. placeholders: {hud_speed_text}
 msgid "Speed: {hud_speed_text}"
@@ -28632,8 +28426,8 @@ msgid "{now} Pickup {facility}, {remaining}.{tail}"
 msgstr "{now} Погрузка в {facility}, {remaining}.{tail}"
 
 #. one sentence of a longer line
-msgid "Off duty, hours of service paused, no deadline."
-msgstr ""
+msgid "Hours of service paused, no deadline."
+msgstr "Режим труда и отдыха на паузе, срока нет."
 
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
@@ -28642,9 +28436,11 @@ msgstr ""
 
 #. placeholders: {now}, {eta}
 msgid ""
-"{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
-"service paused, no deadline."
+"{now} Personal road trip, arrival in {eta} hours. Hours of service paused, "
+"no deadline."
 msgstr ""
+"{now} Личная поездка, прибытие через {eta} {eta:час|часа|часов}. Режим "
+"труда и отдыха на паузе, срока нет."
 
 #. one sentence of a longer line
 msgid ""
@@ -28713,25 +28509,6 @@ msgstr ""
 "{now} {verdict}. Прибытие через {eta} {eta:час|часа|часов} {basis}. Срок "
 "доставки {remaining}, к {appointment}.{tail}"
 
-msgid "Break overdue."
-msgstr "Перерыв просрочен."
-
-#. placeholders: {left}
-msgid "30-minute break due in {left}."
-msgstr "30-минутный перерыв через {left}."
-
-#. placeholders: {left}
-msgid "Driving time left: {left}."
-msgstr "Оставшееся время вождения: {left}."
-
-#. placeholders: {left}
-msgid "Shift time left: {left}."
-msgstr "Осталось до конца смены: {left}."
-
-#. placeholders: {left}
-msgid "Duty window closes in {left}."
-msgstr "Окно смены закроется через {left}."
-
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
 " Hours of service moved to {control_name}, {control_name2}, and "
@@ -28739,9 +28516,6 @@ msgid ""
 msgstr ""
 " Режим труда и отдыха перенесён на {control_name}, {control_name2} и "
 "{control_name3}."
-
-msgid "Personal road trip, off duty, hours of service paused."
-msgstr ""
 
 msgid "Fatigue is severe, and no route stop is nearby."
 msgstr "Сильная усталость, а остановок на маршруте поблизости нет."
@@ -30566,12 +30340,6 @@ msgid "You are now {remaining} hours past the deadline."
 msgstr ""
 "Срок доставки уже прошёл {remaining} {remaining:час|часа|часов} назад."
 
-#. placeholders: {after_clocks}
-#. one sentence of a longer line
-msgid ""
-"Driving and duty clocks reset, but you are still tired.{after_clocks}"
-msgstr ""
-
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid ""
@@ -30581,12 +30349,20 @@ msgstr ""
 "{engine_off}Вы плохо спите на площадке у пункта контроля, вас снова и снова "
 "будят проезжающие грузовики."
 
-#. placeholders: {engine_off}, {clock_text}, {after_clocks}
+#. placeholders: {engine_off}, {clock_text}, {hours_reset_text}, {after_clocks}
 msgid ""
 "{engine_off}You sleep poorly at the chain control, woken again and again by "
-"passing trucks. It is {clock_text}. Driving and duty clocks reset, but you "
-"are still tired.{after_clocks}"
+"passing trucks. It is {clock_text}. {hours_reset_text} You are still "
+"tired.{after_clocks}"
 msgstr ""
+"{engine_off}Вы плохо спите у контроля цепей, проходящие грузовики будят вас "
+"снова и снова. Сейчас {clock_text}. {hours_reset_text} Вы всё ещё "
+"устали.{after_clocks}"
+
+#. placeholders: {hours_reset_text}, {after_clocks}
+#. one sentence of a longer line
+msgid "{hours_reset_text} You are still tired.{after_clocks}"
+msgstr "{hours_reset_text} Вы всё ещё устали.{after_clocks}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -30597,12 +30373,15 @@ msgstr ""
 "{engine_off}Вы плохо спите на обочине, вас снова и снова будят проезжающие "
 "грузовики."
 
-#. placeholders: {engine_off}, {clock_text}, {after_clocks}
+#. placeholders: {engine_off}, {clock_text}, {hours_reset_text}, {after_clocks}
 msgid ""
 "{engine_off}You sleep poorly on the shoulder, woken again and again by "
-"passing trucks. It is {clock_text}. Driving and duty clocks reset, but you "
-"are still tired.{after_clocks}"
+"passing trucks. It is {clock_text}. {hours_reset_text} You are still "
+"tired.{after_clocks}"
 msgstr ""
+"{engine_off}Вы плохо спите на обочине, проходящие грузовики будят вас снова "
+"и снова. Сейчас {clock_text}. {hours_reset_text} Вы всё ещё "
+"устали.{after_clocks}"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -31875,22 +31654,13 @@ msgstr ""
 "В этом режиме вождения контроль рабочего времени выключен. Планируйте "
 "отдых, который нужен против усталости."
 
-#. placeholders: {due}
 #. one sentence of a longer line
-msgid "Park safely now; {due}."
-msgstr "Безопасно припаркуйтесь сейчас; {due}."
+msgid "Park safely now."
+msgstr "Безопасно встаньте на стоянку сейчас."
 
-#. one sentence of a longer line
-msgid "You are out of legal time."
-msgstr "Законное время вышло."
-
-#. placeholders: {due}
-msgid "You are out of legal time. Park safely now; {due}."
-msgstr "Законное время вышло. Безопасно припаркуйтесь сейчас; {due}."
-
-#. placeholders: {duration_text}, {due}
-msgid "Your next limit is in about {duration_text}: {due}."
-msgstr "Следующий лимит примерно через {duration_text}: {due}."
+#. placeholders: {spent_sentence}
+msgid "Park safely now. {spent_sentence}"
+msgstr "Безопасно встаньте на стоянку сейчас. {spent_sentence}"
 
 #. one sentence of a longer line
 msgid "I have no active weather warning on your current stretch."
@@ -32874,55 +32644,141 @@ msgstr ""
 msgid "{state_word} It is {clock_text}."
 msgstr "{state_word} Сейчас {clock_text}."
 
+msgid "Chain broke. Pulling over to fix it with a spare link"
+msgstr ""
+"Цепь порвалась. Съезжаю на обочину, чтобы починить её запасным звеном"
+
+msgid "Chain slapping. Pulling over to tighten"
+msgstr "Цепь бьёт. Съезжаю на обочину, чтобы подтянуть"
+
+msgid "Bare road. Taking chains off"
+msgstr "Чистая дорога. Снимаю цепи"
+
 #. one sentence of a longer line
 msgid "Chain broke."
 msgstr "Цепь порвалась."
 
-#. placeholders: {f}
+#. placeholders: {m}
 msgid ""
-"Chain broke. Pulling over to fix it with a spare link, about {f} minutes on "
+"Chain broke. Pulling over to fix it with a spare link, about {m} minutes on "
 "duty."
 msgstr ""
-"Цепь порвалась. Встаём на обочину, чтобы починить её запасным звеном, "
-"примерно {f} {f:минута|минуты|минут} на смене."
+"Цепь порвалась. Съезжаю на обочину, чтобы починить её запасным звеном, "
+"около {m} {m:минуты|минут|минут} на смене."
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Pulling over to fix it with a spare link, about {f} minutes on duty."
+msgid "Pulling over to fix it with a spare link, about {m} minutes on duty."
 msgstr ""
-"Встаём на обочину, чтобы починить её запасным звеном, примерно {f} "
-"{f:минута|минуты|минут} на смене."
+"Съезжаю на обочину, чтобы починить её запасным звеном, около {m} "
+"{m:минуты|минут|минут} на смене."
 
 #. one sentence of a longer line
 msgid "Chain slapping."
 msgstr "Цепь бьётся."
 
-#. placeholders: {f}
-msgid "Chain slapping. Pulling over to tighten, about {f} minutes on duty."
+#. placeholders: {m}
+msgid "Chain slapping. Pulling over to tighten, about {m} minutes on duty."
 msgstr ""
-"Цепь бьётся. Встаём на обочину, чтобы подтянуть, примерно {f} "
-"{f:минута|минуты|минут} на смене."
+"Цепь бьёт. Съезжаю на обочину, чтобы подтянуть, около {m} "
+"{m:минуты|минут|минут} на смене."
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Pulling over to tighten, about {f} minutes on duty."
+msgid "Pulling over to tighten, about {m} minutes on duty."
 msgstr ""
-"Встаём на обочину, чтобы подтянуть, примерно {f} {f:минута|минуты|минут} на "
+"Съезжаю на обочину, чтобы подтянуть, около {m} {m:минуты|минут|минут} на "
 "смене."
 
 #. one sentence of a longer line
 msgid "Bare road."
 msgstr "Чистая дорога."
 
-#. placeholders: {f}
-msgid "Bare road. Taking chains off, about {f} minutes on duty."
+#. placeholders: {m}
+msgid "Bare road. Taking chains off, about {m} minutes on duty."
 msgstr ""
-"Чистая дорога. Снимаем цепи, примерно {f} {f:минута|минуты|минут} на смене."
+"Чистая дорога. Снимаю цепи, около {m} {m:минуты|минут|минут} на смене."
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Taking chains off, about {f} minutes on duty."
-msgstr "Снимаем цепи, примерно {f} {f:минута|минуты|минут} на смене."
+msgid "Taking chains off, about {m} minutes on duty."
+msgstr "Снимаю цепи, около {m} {m:минуты|минут|минут} на смене."
+
+msgid "Stopping to put chains on"
+msgstr "Останавливаюсь, чтобы надеть цепи"
+
+#. placeholders: {m}
+msgid "Stopping to put chains on, about {m} minutes on duty."
+msgstr ""
+"Останавливаюсь, чтобы надеть цепи, около {m} {m:минуты|минут|минут} на "
+"смене."
+
+msgid "Chain-up area. Stopping to put chains on"
+msgstr "Площадка для установки цепей. Останавливаюсь, чтобы надеть цепи"
+
+#. one sentence of a longer line
+msgid "Chain-up area."
+msgstr "Площадка для установки цепей."
+
+#. placeholders: {m}
+msgid "Chain-up area. Stopping to put chains on, about {m} minutes on duty."
+msgstr ""
+"Площадка для установки цепей. Останавливаюсь, чтобы надеть цепи, около {m} "
+"{m:минуты|минут|минут} на смене."
+
+#. placeholders: {m}
+msgid ""
+"Chain broke. Pulling over to fix it with a spare link, about {m} minutes."
+msgstr ""
+"Цепь порвалась. Съезжаю на обочину, чтобы починить её запасным звеном, "
+"около {m} {m:минуты|минут|минут}."
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Pulling over to fix it with a spare link, about {m} minutes."
+msgstr ""
+"Съезжаю на обочину, чтобы починить её запасным звеном, около {m} "
+"{m:минуты|минут|минут}."
+
+#. placeholders: {m}
+msgid "Chain slapping. Pulling over to tighten, about {m} minutes."
+msgstr ""
+"Цепь бьёт. Съезжаю на обочину, чтобы подтянуть, около {m} "
+"{m:минуты|минут|минут}."
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Pulling over to tighten, about {m} minutes."
+msgstr ""
+"Съезжаю на обочину, чтобы подтянуть, около {m} {m:минуты|минут|минут}."
+
+#. placeholders: {m}
+msgid "Bare road. Taking chains off, about {m} minutes."
+msgstr "Чистая дорога. Снимаю цепи, около {m} {m:минуты|минут|минут}."
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Taking chains off, about {m} minutes."
+msgstr "Снимаю цепи, около {m} {m:минуты|минут|минут}."
+
+#. placeholders: {m}
+msgid "Stopping to put chains on, about {m} minutes."
+msgstr ""
+"Останавливаюсь, чтобы надеть цепи, около {m} {m:минуты|минут|минут}."
+
+#. placeholders: {m}
+msgid "Chain-up area. Stopping to put chains on, about {m} minutes."
+msgstr ""
+"Площадка для установки цепей. Останавливаюсь, чтобы надеть цепи, около {m} "
+"{m:минуты|минут|минут}."
+
+#. placeholders: {lead}, {m}
+msgid "{lead}, about {m} minutes on duty."
+msgstr "{lead}, около {m} {m:минуты|минут|минут} на смене."
+
+#. placeholders: {lead}, {m}
+msgid "{lead}, about {m} minutes."
+msgstr "{lead}, около {m} {m:минуты|минут|минут}."
 
 msgid "No chains aboard. Facility stopping can't chain you up."
 msgstr ""
@@ -32930,38 +32786,24 @@ msgstr ""
 
 #. placeholders: {f}, {f2}
 #. one sentence of a longer line
-msgid "Chain-up needs about {f} minutes and your duty window has {f2} left."
+msgid ""
+"Chain-up needs about {f} minutes and your work day has {f2} minutes left."
 msgstr ""
-"На установку цепей нужно примерно {f} {f:минута|минуты|минут}, а в "
-"14-часовом окне осталось {f2}."
+"Установка цепей займёт около {f} {f:минуты|минут|минут}, а до конца "
+"рабочего дня осталось {f2} {f2:минута|минуты|минут}."
 
 #. placeholders: {f}, {f2}
 msgid ""
-"Chain-up needs about {f} minutes and your duty window has {f2} left. Find a "
-"place to stop."
+"Chain-up needs about {f} minutes and your work day has {f2} minutes left. "
+"Find a place to stop."
 msgstr ""
-"На установку цепей нужно примерно {f} {f:минута|минуты|минут}, а в "
-"14-часовом окне осталось {f2}. Найдите, где остановиться."
+"Установка цепей займёт около {f} {f:минуты|минут|минут}, а до конца "
+"рабочего дня осталось {f2} {f2:минута|минуты|минут}. Найдите место для "
+"остановки."
 
 #. one sentence of a longer line
 msgid "Find a place to stop."
 msgstr "Найдите, где остановиться."
-
-#. placeholders: {f}
-msgid "Stopping to put chains on, about {f} minutes on duty."
-msgstr ""
-"Останавливаемся, чтобы надеть цепи, примерно {f} {f:минута|минуты|минут} на "
-"смене."
-
-#. one sentence of a longer line
-msgid "Chain-up area."
-msgstr "Площадка для установки цепей."
-
-#. placeholders: {f}
-msgid "Chain-up area. Stopping to put chains on, about {f} minutes on duty."
-msgstr ""
-"Площадка для установки цепей. Останавливаемся, чтобы надеть цепи, примерно "
-"{f} {f:минута|минуты|минут} на смене."
 
 msgid "Chain stop canceled. Chains are yours."
 msgstr "Остановка для цепей отменена. С цепями решайте сами."
@@ -33943,8 +33785,10 @@ msgstr "Остановка для заправки и сна запланиро�
 msgid "Food stop planned"
 msgstr "Остановка для еды запланирована"
 
-msgid "Sleep stop planned, the last one before your cycle limit"
+msgid "Sleep stop planned, the last one before your weekly hours run out"
 msgstr ""
+"Запланирована остановка на сон, последняя до того, как закончатся ваши "
+"недельные часы"
 
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "Остановка для сна запланирована, последняя до предела сна"
@@ -34187,8 +34031,8 @@ msgstr "Круиз-контроль держит {keeper}."
 msgid "Back on the highway after the 30-minute break."
 msgstr "Снова на трассе после 30-минутного перерыва."
 
-msgid "Back on the highway with a fresh cycle."
-msgstr "Снова на трассе, с новым циклом."
+msgid "Back on the highway with fresh weekly hours."
+msgstr "Снова на трассе с новыми недельными часами."
 
 msgid "Back on the highway with a reset clock."
 msgstr "Снова на трассе со сброшенными часами."
@@ -36150,8 +35994,8 @@ msgstr ""
 msgid "Time: {clock}, {deadline_text}"
 msgstr "Время: {clock}, {deadline_text}"
 
-msgid "Off duty, hours of service paused (personal road trip)."
-msgstr ""
+msgid "Hours of service paused for the personal road trip."
+msgstr "Режим труда и отдыха на паузе на время личной поездки."
 
 #. placeholders: {driver_name}
 msgid "Driver: {driver_name}"
@@ -36413,11 +36257,12 @@ msgid "Wait for the chain law to lift"
 msgstr "Ждать отмены закона о цепях"
 
 msgid ""
-"Waits on duty, not driving, half an hour at a time, up to 8 hours or until "
-"your duty window runs out."
-msgstr ""
-"Ожидание на смене, без вождения, по полчаса, до 8 часов или пока не "
-"закончится 14-часовое окно."
+"Waits on duty, half an hour at a time, up to 8 hours or until your work day "
+"ends."
+msgstr "Ожидание на смене по полчаса, до 8 часов или до конца рабочего дня."
+
+msgid "Waits half an hour at a time, up to 8 hours."
+msgstr "Ожидание по полчаса, до 8 часов."
 
 #. placeholders: {city}
 msgid "Turn back to {city}"
@@ -37575,15 +37420,15 @@ msgstr "{name} превысил"
 msgid "you had driven past"
 msgstr "вы превысили"
 
-msgid "Your 14-hour duty window"
-msgstr "Ваше 14-часовое окно смены"
+msgid "Your 14-hour work day"
+msgstr "Ваш 14-часовой рабочий день"
 
 #. placeholders: {name}
-msgid "{name}'s 14-hour duty window"
-msgstr "14-часовое окно смены напарника {name}"
+msgid "{name}'s 14-hour work day"
+msgstr "{name}: 14-часовой рабочий день"
 
-msgid "your 14-hour duty window"
-msgstr "ваше 14-часовое окно смены"
+msgid "your 14-hour work day"
+msgstr "ваш 14-часовой рабочий день"
 
 msgid "You were past the 30-minute"
 msgstr "Вы пропустили обязательный 30-минутный"
@@ -37680,15 +37525,15 @@ msgstr ""
 "Заполняет бак по указанной цене дизеля плюс сбор за обслуживание 35 "
 "долларов."
 
-#. placeholders: {f}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "Fills the tank at the posted diesel price plus a 35 dollar service fee. "
-"Buys what you can afford if cash is short. Engine must be off. {f} minutes "
-"on duty."
+"Buys what you can afford if cash is short. Engine must be off. "
+"{work_minutes_sentence}"
 msgstr ""
-"Заполняет бак по указанной цене дизеля плюс сбор за обслуживание 35 "
-"долларов. Если денег не хватает, покупает сколько сможете оплатить. "
-"Двигатель должен быть заглушен. {f} {f:минута|минуты|минут} на смене."
+"Заправляет полный бак по цене дизеля на табло плюс сервисный сбор 35 "
+"долларов. Если денег мало, покупает сколько хватит. Двигатель должен быть "
+"заглушен. {work_minutes_sentence}"
 
 msgid "You cannot afford fuel here."
 msgstr "Здесь вам не по карману топливо."
@@ -37907,16 +37752,19 @@ msgstr ""
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
 msgstr ""
 
-#. placeholders: {engine_off}, {grouped}, {clock_text}, {grouped2}, {control_hint}
+#. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
-"{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. Driving and "
-"duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+"{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. "
+"{hours_reset_text} {grouped2} dollars. {control_hint} starts the engine."
 msgstr ""
+"{engine_off}Мотель, {grouped} {grouped:доллар|доллара|долларов}, 8 часов. "
+"{clock_text}. {hours_reset_text} {grouped2} "
+"{grouped2:доллар|доллара|долларов}. {control_hint} запускает двигатель."
 
-#. placeholders: {grouped2}
+#. placeholders: {hours_reset_text}, {grouped2}
 #. one sentence of a longer line
-msgid "{grouped2} dollars."
-msgstr "У вас {grouped2} {grouped2:доллар|доллара|долларов}."
+msgid "{hours_reset_text} {grouped2} dollars."
+msgstr "{hours_reset_text} {grouped2} {grouped2:доллар|доллара|долларов}."
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
@@ -37924,14 +37772,14 @@ msgid "{engine_off}Motel, {grouped} dollars, 10 hours."
 msgstr ""
 "{engine_off}Мотель, {grouped} {grouped:доллар|доллара|долларов}, 10 часов."
 
-#. placeholders: {engine_off}, {grouped}, {clock_text}, {grouped2}, {control_hint}
+#. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
-"{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. Driving and "
-"duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+"{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. "
+"{hours_reset_text} {grouped2} dollars. {control_hint} starts the engine."
 msgstr ""
 "{engine_off}Мотель, {grouped} {grouped:доллар|доллара|долларов}, 10 часов. "
-"{clock_text}. Часы вождения и смены сброшены. У вас {grouped2} "
-"{grouped2:доллар|доллара|долларов}. {control_hint} заводит двигатель."
+"{clock_text}. {hours_reset_text} {grouped2} "
+"{grouped2:доллар|доллара|долларов}. {control_hint} запускает двигатель."
 
 #. placeholders: {control_hint}
 msgid "{control_hint} starts the engine."
@@ -37965,71 +37813,58 @@ msgstr ""
 msgid "A full 10-hour sleep resets your driving hours."
 msgstr ""
 
-msgid ""
-"A full 8-hour sleep resets your driving hours and legal driving window."
-msgstr ""
+msgid "A full 8-hour sleep resets your driving hours and your work day."
+msgstr "Полный 8-часовой сон обнуляет ваши часы вождения и рабочий день."
 
-msgid ""
-"A full 10-hour sleep resets your driving hours and legal driving window."
-msgstr ""
-"Полный 10-часовой сон сбрасывает ваши часы вождения и законное окно "
-"вождения."
+msgid "A full 10-hour sleep resets your driving hours and your work day."
+msgstr "Полный 10-часовой сон обнуляет ваши часы вождения и рабочий день."
 
 msgid "This finishes a split rest, and both parts count."
 msgstr "Это завершает разделённый отдых, и обе части засчитываются."
 
 msgid ""
-"Your legal driving window pauses while you sleep. This rest alone does not "
-"restore driving time. Pairing the split can."
+"Your work day pauses while you sleep. This rest alone does not restore "
+"driving time. Pairing the split can."
 msgstr ""
-"Ваше законное окно вождения стоит на паузе, пока вы спите. Сам по себе этот "
-"отдых не восстанавливает время вождения. Это может сделать пара для "
-"разделённого отдыха."
+"Пока вы спите, рабочий день стоит на паузе. Сам по себе этот отдых не "
+"возвращает время вождения. Вторая часть разделённого отдыха может вернуть."
 
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
 msgstr ""
 
 msgid ""
-"This sleep alone does not restore driving time. Your legal driving window "
-"keeps counting until the split is paired."
+"This sleep alone does not restore driving time. Your work day keeps "
+"counting until the split is paired."
 msgstr ""
-"Сам по себе этот сон не восстанавливает время вождения. Ваше законное окно "
-"вождения продолжает идти, пока разделённый отдых не будет завершён парой."
+"Сам по себе этот сон не возвращает время вождения. Рабочий день продолжает "
+"идти, пока разделённый отдых не завершён второй частью."
 
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
 msgstr ""
 
-#. placeholders: {f}
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "После этого лимит вождения {f} {f:час|часа|часов}."
+#. placeholders: {hours_text}
+msgid "Afterward, {hours_text} of driving left."
+msgstr "После этого останется {hours_text} вождения."
 
-#. placeholders: {f}
-msgid ""
-"Afterward, driving allowance is {f} hours, but your legal driving window is "
-"closed."
+#. placeholders: {hours_text}
+msgid "Afterward, {hours_text} of driving left, but your work day is over."
 msgstr ""
-"После этого лимит вождения {f} {f:час|часа|часов}, но ваше законное окно "
-"вождения закрыто."
+"После этого останется {hours_text} вождения, но ваш рабочий день окончен."
 
-#. placeholders: {f}, {f2}, {cutoff}
+#. placeholders: {hours_text}, {hours_text2}, {cutoff}
 msgid ""
-"Afterward, driving allowance is {f} hours. Your legal driving window closes "
-"in {f2} hours at {cutoff}."
+"Afterward, {hours_text} of driving left. Your work day ends in "
+"{hours_text2} at {cutoff}."
 msgstr ""
-"После этого лимит вождения {f} {f:час|часа|часов}. Ваше законное окно "
-"вождения закроется через {f2} {f2:час|часа|часов}, в {cutoff}."
+"После этого останется {hours_text} вождения. Рабочий день закончится через "
+"{hours_text2}, в {cutoff}."
 
-#. placeholders: {f2}, {cutoff}
+#. placeholders: {hours_text2}, {cutoff}
 #. one sentence of a longer line
-msgid "Your legal driving window closes in {f2} hours at {cutoff}."
-msgstr ""
-"Ваше законное окно вождения закроется через {f2} {f2:час|часа|часов}, в "
-"{cutoff}."
-
-msgid "Hours of service enforcement is off."
-msgstr "Контроль режима труда и отдыха выключен."
+msgid "Your work day ends in {hours_text2} at {cutoff}."
+msgstr "Рабочий день закончится через {hours_text2}, в {cutoff}."
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -38286,18 +38121,13 @@ msgid ""
 "trailer."
 msgstr "Предрейсовый осмотр: то, что найдёт инспектор на тягаче и прицепе."
 
-#. placeholders: {walk_min}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "A pre-trip walk-around: what an inspector would find on the tractor and the "
-"trailer. {walk_min} minutes on duty."
+"trailer. {work_minutes_sentence}"
 msgstr ""
-"Предрейсовый осмотр: что нашёл бы инспектор на тягаче и прицепе. {walk_min} "
-"{walk_min:минута|минуты|минут} на смене."
-
-#. placeholders: {walk_min}
-#. one sentence of a longer line
-msgid "{walk_min} minutes on duty."
-msgstr "{walk_min} {walk_min:минута|минуты|минут} на смене."
+"Предрейсовый осмотр: что нашёл бы инспектор на тягаче и прицепе. "
+"{work_minutes_sentence}"
 
 msgid "Cash against this load, repaid from the delivery settlement."
 msgstr "Деньги под этот груз, погашаются из расчёта за доставку."
@@ -38324,9 +38154,6 @@ msgstr ""
 "Аванс {grouped} {grouped:доллар|доллара|долларов} под груз в {destination}, "
 "погашается при доставке. У вас {grouped2}, долг {grouped3}."
 
-msgid "Driving and duty clocks reset. "
-msgstr "Часы вождения и смены сброшены. "
-
 #. one sentence of a longer line
 msgid "Sleeper split credited."
 msgstr "Разделённый отдых засчитан."
@@ -38337,6 +38164,14 @@ msgstr "Разделённый отдых засчитан. {summary} "
 
 msgid "Sleeper berth rest recorded."
 msgstr "Отдых на спальном месте записан."
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "Этот сон НЕ сбросил ваши часы."
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "Этот сон не обнулил ваши часы. {pending} "
 
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish a 10-hour reset"
@@ -38359,56 +38194,50 @@ msgstr "Завершите разделённый отдых или {reset}, п�
 
 #. one sentence of a longer line
 msgid ""
-"Warning: this sleep did not reset your hours, and your duty window has "
-"closed."
-msgstr ""
-"Внимание: Этот сон НЕ сбросил ваши часы, а ваше окно смены закрылось."
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr "Внимание: этот сон не обнулил ваши часы, а рабочий день окончен."
 
 #. placeholders: {reset}
 msgid ""
-"Warning: this sleep did not reset your hours, and your duty window has "
-"closed. Finish the split or {reset} before driving. "
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
 msgstr ""
-"Внимание: Этот сон НЕ сбросил ваши часы, а ваше окно смены закрылось. "
-"Завершите разделённый отдых или {reset}, прежде чем ехать. "
+"Внимание: этот сон не обнулил ваши часы, а рабочий день окончен. Завершите "
+"разделённый отдых или {reset}, прежде чем ехать. "
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 #. one sentence of a longer line
-msgid "It closes in {f} hours, at {closes}."
-msgstr "Оно закроется через {f} {f:час|часа|часов}, в {closes}."
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "Он закончится через {hours_text}, в {closes}."
 
 #. one sentence of a longer line
 msgid ""
-"This sleep did not reset your hours, but your duty window paused while you "
+"This sleep did not reset your hours, but your work day paused while you "
 "slept."
 msgstr ""
-"Этот сон НЕ сбросил ваши часы, но ваше окно смены стояло на паузе, пока вы "
+"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
 "спали."
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 msgid ""
-"This sleep did not reset your hours, but your duty window paused while you "
-"slept. It closes in {f} hours, at {closes}. "
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
 msgstr ""
-"Этот сон НЕ сбросил ваши часы, но ваше окно смены стояло на паузе, пока вы "
-"спали. Оно закроется через {f} {f:час|часа|часов}, в {closes}. "
+"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
+"спали. Он закончится через {hours_text}, в {closes}. "
 
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "Этот сон НЕ сбросил ваши часы."
-
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 msgid ""
-"This sleep did not reset your hours. Your duty window closes in {f} hours, "
-"at {closes}. "
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
 msgstr ""
-"Этот сон НЕ сбросил ваши часы. Ваше окно смены закроется через {f} "
-"{f:час|часа|часов}, в {closes}. "
+"Этот сон не обнулил ваши часы. Рабочий день закончится через {hours_text}, "
+"в {closes}. "
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 #. one sentence of a longer line
-msgid "Your duty window closes in {f} hours, at {closes}."
-msgstr "Ваше окно смены закроется через {f} {f:час|часа|часов}, в {closes}."
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "Рабочий день закончится через {hours_text}, в {closes}."
 
 #. placeholders: {engine_off}, {hours}
 #. one sentence of a longer line
@@ -38561,12 +38390,6 @@ msgstr ""
 msgid "Resting at a stop"
 msgstr "Отдых на остановке"
 
-msgid "Driving, duty and cycle clocks reset."
-msgstr "Счётчики вождения, смены и цикла сброшены."
-
-msgid "Driving and duty clocks reset."
-msgstr "Часы вождения и смены сброшены."
-
 #. placeholders: {grouped}, {rest}
 msgid "{grouped} dollars and {rest} cents"
 msgstr ""
@@ -38594,14 +38417,14 @@ msgstr ""
 "Талон весов CAT Scale: рулевая ось, ведущие оси, прицеп и полная масса, до "
 "весов штата."
 
-#. placeholders: {dollars_and_cents}, {f}
+#. placeholders: {dollars_and_cents}, {work_minutes_sentence}
 msgid ""
 "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale. "
-"Reweigh within 24 hours is {dollars_and_cents}. {f} minutes on duty."
+"Reweigh within 24 hours is {dollars_and_cents}. {work_minutes_sentence}"
 msgstr ""
-"Талон весов CAT Scale: рулевая ось, ведущие оси, прицеп и полная масса, до "
-"весов штата. Повторное взвешивание в течение 24 часов стоит "
-"{dollars_and_cents}. {f} {f:минута|минуты|минут} на смене."
+"Талон CAT Scale: рулевая ось, ведущие оси, прицеп и общая масса, перед "
+"пунктом весового контроля штата. Повторное взвешивание в течение 24 часов "
+"стоит {dollars_and_cents}. {work_minutes_sentence}"
 
 #. placeholders: {dollars_and_cents}
 #. one sentence of a longer line
@@ -38643,10 +38466,16 @@ msgstr "{ticket} {billing} Сейчас {clock_text}."
 msgid "Check the cattle"
 msgstr "Проверить скот"
 
+#. one sentence of a longer line
+msgid "Walk the trailer and count the cattle on their feet."
+msgstr "Обойдите прицеп и посчитайте, сколько голов стоит на ногах."
+
+#. placeholders: {work_minutes_sentence}
 msgid ""
-"Walk the trailer and count the cattle on their feet. 5 minutes on duty."
+"Walk the trailer and count the cattle on their feet. {work_minutes_sentence}"
 msgstr ""
-"Обойти прицеп и пересчитать скот, стоящий на ногах. 5 минут на смене."
+"Обойдите прицеп и посчитайте, сколько голов стоит на ногах. "
+"{work_minutes_sentence}"
 
 msgid "checked the cattle"
 msgstr "скот проверен"
@@ -38663,11 +38492,10 @@ msgstr "Купить цепи противоскольжения, за счёт 
 msgid "A new set with two spare repair links."
 msgstr "Новый комплект с двумя запасными ремонтными звеньями."
 
-#. placeholders: {f}
-msgid "A new set with two spare repair links. {f} minutes on duty."
+#. placeholders: {work_minutes_sentence}
+msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr ""
-"Новый комплект с двумя запасными ремонтными звеньями. {f} "
-"{f:минута|минуты|минут} на смене."
+"Новый комплект и два запасных ремонтных звена. {work_minutes_sentence}"
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -39272,20 +39100,20 @@ msgstr ""
 #. placeholders: {wake_air_instruction}
 #. one sentence of a longer line
 msgid ""
-"The order is served after 34 hours, your 70-hour cycle is fresh, and the "
+"The order is served after 34 hours, your weekly hours are reset, and the "
 "delivery deadline kept counting.{wake_air_instruction}"
 msgstr ""
-"Предписание отбыто через 34 часа, ваш 70-часовой цикл обновлён, а срок "
+"Предписание отбыто через 34 часа, ваши недельные часы обнулены, а срок "
 "доставки всё это время шёл.{wake_air_instruction}"
 
 #. placeholders: {why}, {clock_text}, {wake_air_instruction}
 msgid ""
-"{why} It is {clock_text}. The order is served after 34 hours, your 70-hour "
-"cycle is fresh, and the delivery deadline kept "
+"{why} It is {clock_text}. The order is served after 34 hours, your weekly "
+"hours are reset, and the delivery deadline kept "
 "counting.{wake_air_instruction}"
 msgstr ""
-"{why} Сейчас {clock_text}. Предписание отбыто через 34 часа, ваш 70-часовой "
-"цикл обновлён, а срок доставки всё это время шёл.{wake_air_instruction}"
+"{why} Сейчас {clock_text}. Предписание отбыто через 34 часа, ваши недельные "
+"часы обнулены, а срок доставки всё это время шёл.{wake_air_instruction}"
 
 #. placeholders: {wake_air_instruction}
 #. one sentence of a longer line
@@ -40047,8 +39875,8 @@ msgstr ""
 "{title} У вас уже есть запланированная остановка: {where_}. Перенести план "
 "на {target}, через {ahead}? {current}"
 
-msgid "Your cycle restarted."
-msgstr "Ваш цикл начался заново."
+msgid "Your weekly hours reset."
+msgstr "Ваши недельные часы обнулены."
 
 msgid "reason"
 msgstr "причина"
@@ -41125,18 +40953,17 @@ msgstr "Поспите у пункта контроля из меню паузы
 
 #. placeholders: {waited_text}
 #. one sentence of a longer line
-msgid "You waited {waited_text}, and your duty window is nearly used up."
-msgstr "Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано."
+msgid "You waited {waited_text}, and your work day is nearly over."
+msgstr "Вы прождали {waited_text}, и рабочий день почти окончен."
 
 #. placeholders: {waited_text}
 msgid ""
-"You waited {waited_text}, and your duty window is nearly used up. The chain "
-"law still stands. Sleep at the chain control from the pause menu, or turn "
-"back."
+"You waited {waited_text}, and your work day is nearly over. The chain law "
+"still stands. Sleep at the chain control from the pause menu, or turn back."
 msgstr ""
-"Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано. Закон о "
-"цепях всё ещё действует. Поспите у пункта контроля из меню паузы или "
-"поверните назад."
+"Вы прождали {waited_text}, и рабочий день почти окончен. Закон о цепях всё "
+"ещё действует. Переночуйте у контроля цепей через меню паузы или поверните "
+"назад."
 
 #. one sentence of a longer line
 msgid "Sleep at the chain control from the pause menu."
@@ -41144,25 +40971,25 @@ msgstr "Поспите у пункта контроля из меню паузы
 
 #. placeholders: {waited_text}
 msgid ""
-"You waited {waited_text}, and your duty window is nearly used up. The chain "
-"law still stands. Sleep at the chain control from the pause menu."
+"You waited {waited_text}, and your work day is nearly over. The chain law "
+"still stands. Sleep at the chain control from the pause menu."
 msgstr ""
-"Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано. Закон о "
-"цепях всё ещё действует. Поспите у пункта контроля из меню паузы."
+"Вы прождали {waited_text}, и рабочий день почти окончен. Закон о цепях всё "
+"ещё действует. Переночуйте у контроля цепей через меню паузы."
 
 msgid ""
-"Your duty window is nearly used up. The chain law still stands. Sleep at "
-"the chain control from the pause menu, or turn back."
+"Your work day is nearly over. The chain law still stands. Sleep at the "
+"chain control from the pause menu, or turn back."
 msgstr ""
-"14-часовое окно смены почти исчерпано. Закон о цепях всё ещё действует. "
-"Поспите у пункта контроля из меню паузы или поверните назад."
+"Рабочий день почти окончен. Закон о цепях всё ещё действует. Переночуйте у "
+"контроля цепей через меню паузы или поверните назад."
 
 msgid ""
-"Your duty window is nearly used up. The chain law still stands. Sleep at "
-"the chain control from the pause menu."
+"Your work day is nearly over. The chain law still stands. Sleep at the "
+"chain control from the pause menu."
 msgstr ""
-"14-часовое окно смены почти исчерпано. Закон о цепях всё ещё действует. "
-"Поспите у пункта контроля из меню паузы."
+"Рабочий день почти окончен. Закон о цепях всё ещё действует. Переночуйте у "
+"контроля цепей через меню паузы."
 
 #. one sentence of a longer line
 msgid "Wait again, or turn back."
@@ -41511,11 +41338,18 @@ msgid "Pulling over to the shoulder."
 msgstr "Съезжаем на обочину."
 
 msgid ""
-"US hours rules: 11 hours of driving in a 14-hour window, and a 30-minute "
+"US hours rules: 11 hours of driving in a 14-hour work day, and a 30-minute "
 "break after 8 hours of driving."
 msgstr ""
-"Американские правила режима труда и отдыха: 11 часов вождения в 14-часовом "
-"окне и 30-минутный перерыв после 8 часов вождения."
+"Правила США: 11 часов вождения в 14-часовой рабочий день и 30-минутный "
+"перерыв после 8 часов вождения."
+
+msgid ""
+"US hours rules: 11 hours of driving, then a 10-hour rest, and a 30-minute "
+"break after 8 hours of driving."
+msgstr ""
+"Правила США: 11 часов вождения, затем 10-часовой отдых и 30-минутный "
+"перерыв после 8 часов вождения."
 
 msgid ""
 "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute "
@@ -41525,18 +41359,33 @@ msgstr ""
 "без 30-минутного перерыва."
 
 msgid ""
-"Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour "
-"window."
+"Alaska hours rules: 15 hours of driving, then a 10-hour rest, with no "
+"30-minute break."
 msgstr ""
-"Канадские правила режима труда и отдыха: 13 часов вождения и 14 на смене в "
-"16-часовом окне."
+"Аляскинские правила: 15 часов вождения, затем 10-часовой отдых, без "
+"30-минутного перерыва."
+
+msgid ""
+"Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work "
+"day."
+msgstr ""
+"Канадские правила: 13 часов вождения и 14 на смене в 16-часовой рабочий "
+"день."
+
+msgid "Canadian hours rules: 13 hours of driving, then an 8-hour rest."
+msgstr "Канадские правила: 13 часов вождения, затем 8-часовой отдых."
 
 msgid ""
 "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour "
-"window."
+"work day."
 msgstr ""
-"Правила режима труда и отдыха севернее 60-й параллели: 15 часов вождения и "
-"18 на смене в 20-часовом окне."
+"Правила к северу от 60-й параллели: 15 часов вождения и 18 на смене в "
+"20-часовой рабочий день."
+
+msgid "North of 60 hours rules: 15 hours of driving, then an 8-hour rest."
+msgstr ""
+"Правила к северу от 60-й параллели: 15 часов вождения, затем 8-часовой "
+"отдых."
 
 msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
@@ -43725,18 +43574,18 @@ msgid ""
 "On the last stretch to a facility, rest stop or open weigh station, it "
 "works the throttle and brakes: up to 12 miles per hour, a slow creep for "
 "the last 200 feet, then a stop. It never picks an exit, enters a yard or "
-"docks. In a chain-law area it also stops to put chains on, about 30 minutes "
-"on duty, and to take them off, about 10. It never buys chains. Realistic "
+"docks. In a chain-law area it also stops to put chains on, about 30 "
+"minutes, and to take them off, about 10. It never buys chains. Realistic "
 "leaves it off. Balanced and All assists turn it on."
 msgstr ""
-"На последнем отрезке до объекта, зоны отдыха или открытого пункта весового "
-"контроля он работает газом и тормозами: до 12 миль в час, медленный накат "
-"на последних 200 футах, затем остановка. Он никогда не выбирает съезд, не "
-"заезжает на площадку и не встаёт к доку. В зоне с требованием цепей он "
-"также останавливается, чтобы надеть цепи, это около 30 минут на смене, и "
-"чтобы снять их, около 10. Он никогда не покупает цепи. «Реалистичный» "
-"оставляет его выключенным. «Сбалансированный» и «Все помощники» включают "
-"его."
+"На последнем отрезке до объекта, остановки для отдыха или открытого пункта "
+"весового контроля он управляет газом и тормозами: до 12 миль в час, "
+"медленно ползком последние 200 футов, затем остановка. Он никогда не "
+"выбирает съезд, не заезжает во двор и не встаёт к рампе. В зоне действия "
+"закона о цепях он также останавливается, чтобы надеть цепи, около 30 минут, "
+"и чтобы снять их, около 10. Он никогда не покупает цепи. В режиме "
+"«Реалистичный» он выключен. «Сбалансированный» и «Все помощники» его "
+"включают."
 
 msgid "Curve assistance"
 msgstr "Помощь в поворотах"
@@ -44154,11 +44003,15 @@ msgid "Hours of service: {hos_label}"
 msgstr "Режим труда и отдыха: {hos_label}"
 
 msgid ""
-"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
-"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
-"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
-"30-minute break, and 70-hour 8-day cycle."
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
 msgstr ""
+"Спокойный: дневной лимит вождения, 30-минутный перерыв и ночной отдых. "
+"Штрафы мягче, проверок меньше. Реалистичный добавляет рабочий день и "
+"недельные часы, которые обнуляет 34-часовой перезапуск. Лимиты зависят от "
+"страны, по которой вы едете."
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
@@ -46583,25 +46436,29 @@ msgstr "{control_hos_break} говорит, когда нужен перерыв
 #. placeholders: {control_hos_drive}
 #. one sentence of a longer line
 msgid ""
-"{control_hos_drive} reads what ends the shift and reachable legal rest."
+"{control_hos_drive} reads what ends your shift, what clears it, and the "
+"rest stops you can reach."
 msgstr ""
-"{control_hos_drive} говорит, что закончит смену и где можно законно "
-"отдохнуть."
+"{control_hos_drive} сообщает, что завершит вашу смену, что её восстановит и "
+"до каких остановок для отдыха вы успеете доехать."
 
 #. placeholders: {control_hos_wheel}
 #. one sentence of a longer line
-msgid "{control_hos_wheel} speaks time at the wheel and on duty."
-msgstr "{control_hos_wheel} называет время за рулём и на смене."
+msgid ""
+"{control_hos_wheel} reads how long you have driven since your last rest."
+msgstr ""
+"{control_hos_wheel} сообщает, сколько вы за рулём с последнего отдыха."
 
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 msgid ""
-"{control_hos_wheel} speaks time at the wheel and on duty. "
+"{control_hos_wheel} reads how long you have driven since your last rest. "
 "{control_hos_break} reads when the break is due. {control_hos_drive} reads "
-"what ends the shift and reachable legal rest."
+"what ends your shift, what clears it, and the rest stops you can reach."
 msgstr ""
-"{control_hos_wheel} называет время за рулём и на смене. {control_hos_break} "
-"говорит, когда нужен перерыв. {control_hos_drive} говорит, что закончит "
-"смену и где можно законно отдохнуть."
+"{control_hos_wheel} сообщает, сколько вы за рулём с последнего отдыха. "
+"{control_hos_break} сообщает, когда нужен перерыв. {control_hos_drive} "
+"сообщает, что завершит вашу смену, что её восстановит и до каких остановок "
+"для отдыха вы успеете доехать."
 
 #. one sentence of a longer line
 msgid "A planned stop changes the distance to that stop."
@@ -47208,34 +47065,45 @@ msgid "Hours, fatigue, and rest stops"
 msgstr "Режим труда и отдыха, усталость и остановки"
 
 msgid ""
-"The hours clock permits eleven driving hours after ten hours off, inside a "
-"fourteen-hour duty window. A thirty-minute break is due after eight "
-"cumulative driving hours."
+"Hours of service limit your driving. On Relaxed, the default, you may drive "
+"11 hours after a 10-hour rest. A 30-minute break is due after 8 hours of "
+"driving. Canada and Alaska have their own numbers, and the game says them "
+"when you cross."
 msgstr ""
-"Часы режима разрешают одиннадцать часов вождения после десяти часов отдыха "
-"в пределах четырнадцатичасового окна смены. Тридцатиминутный перерыв нужен "
-"после восьми часов вождения в сумме."
+"Режим труда и отдыха ограничивает вождение. В режиме «Спокойный», он по "
+"умолчанию, можно ехать 11 часов после 10-часового отдыха. 30-минутный "
+"перерыв нужен после 8 часов вождения. У Канады и Аляски свои цифры, и игра "
+"называет их, когда вы пересекаете границу."
 
 msgid ""
-"Any thirty minutes in a row without driving count as that break, including "
-"loading or inspection. They do not necessarily reset the duty window."
+"Any 30 minutes in a row away from the wheel count as that break, including "
+"loading or an inspection."
 msgstr ""
-"Любые полчаса подряд без езды засчитываются как этот перерыв, включая "
-"погрузку или проверку. Окно смены они не обязательно сбрасывают."
+"Любые 30 минут подряд не за рулём считаются этим перерывом, включая "
+"погрузку или проверку."
 
 msgid ""
-"Realistic and Relaxed hours use the same limits. Relaxed brings lighter "
-"fines, fewer inspections, and rare road hazards. A warning comes before "
-"each limit: at one hour left on Relaxed pacing and two hours on Standard. "
-"Real time warns at two hours, one hour and thirty minutes. No warning comes "
-"for a limit you will not reach before the trip ends."
+"Realistic adds two limits. Your work day ends 14 hours after your last "
+"rest, however much of it you drove. Weekly hours allow 70 hours of work in "
+"8 days, and a 34-hour restart resets them."
 msgstr ""
-"Реалистичный и Спокойный учёт времени используют одни и те же пределы. "
-"Спокойный даёт мягкие штрафы, меньше проверок и редкие опасности на дороге. "
-"Перед каждым пределом звучит предупреждение: за час при темпе Спокойный и "
-"за два часа при темпе Стандартный. Реальное время предупреждает за два "
-"часа, час и тридцать минут. Для предела, до которого вы не доберётесь до "
-"конца рейса, предупреждения нет."
+"Реалистичный добавляет два лимита. Рабочий день заканчивается через 14 "
+"часов после последнего отдыха, сколько бы вы из них ни ехали. Недельные "
+"часы позволяют 70 часов работы за 8 дней, и 34-часовой перезапуск их "
+"обнуляет."
+
+msgid ""
+"Relaxed also brings lighter fines, fewer inspections, and rare road "
+"hazards. A warning comes before each limit: at one hour left on Relaxed "
+"pacing and two hours on Standard. Real time warns at two hours, one hour "
+"and thirty minutes. No warning comes for a limit you will not reach before "
+"the trip ends."
+msgstr ""
+"В режиме «Спокойный» также мягче штрафы, меньше проверок и редкие опасности "
+"на дороге. Перед каждым лимитом звучит предупреждение: за час в спокойном "
+"темпе и за два часа в стандартном. В реальном времени предупреждения звучат "
+"за два часа, за час и за тридцать минут. Для лимита, до которого вы не "
+"дойдёте до конца рейса, предупреждения нет."
 
 #. one sentence of a longer line
 msgid "Check again as traffic or weather changes."
@@ -47244,45 +47112,48 @@ msgstr "Проверяйте снова, когда меняется движе�
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 #. one sentence of a longer line
 msgid ""
-"{control_hos_wheel} reads time used, {control_hos_break} the break, and "
-"{control_hos_drive} the shift limits and reachable rest."
+"{control_hos_wheel} reads time driven, {control_hos_break} the break, and "
+"{control_hos_drive} what ends your shift and the rest you can reach."
 msgstr ""
-"{control_hos_wheel} называет использованное время, {control_hos_break} "
-"перерыв, а {control_hos_drive} пределы смены и достижимый отдых."
+"{control_hos_wheel} сообщает время за рулём, {control_hos_break} — перерыв, "
+"а {control_hos_drive} — что завершит вашу смену и до какого отдыха вы "
+"успеете доехать."
 
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 msgid ""
-"{control_hos_wheel} reads time used, {control_hos_break} the break, and "
-"{control_hos_drive} the shift limits and reachable rest. Check again as "
-"traffic or weather changes."
+"{control_hos_wheel} reads time driven, {control_hos_break} the break, and "
+"{control_hos_drive} what ends your shift and the rest you can reach. Check "
+"again as traffic or weather changes."
 msgstr ""
-"{control_hos_wheel} называет использованное время, {control_hos_break} "
-"перерыв, а {control_hos_drive} пределы смены и достижимый отдых. Проверяйте "
-"снова, когда меняется движение или погода."
+"{control_hos_wheel} сообщает время за рулём, {control_hos_break} — перерыв, "
+"а {control_hos_drive} — что завершит вашу смену и до какого отдыха вы "
+"успеете доехать. Проверяйте снова, когда меняется движение или погода."
 
 msgid ""
-"Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
-"or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part "
-"pauses the duty window. The short part does not, until the pair is done."
+"A 10-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
+"or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. Under Realistic "
+"the long part pauses your work day, and the short part does not until the "
+"pair is done."
 msgstr ""
-"Десять часов сна это самый простой сброс. Стоянки со спальником также "
-"предлагают 2, 3, 7 или 8 часов. Сочетайте 8 с 2 или 7 с 3 для разделённого "
-"отдыха. Длинная часть ставит окно смены на паузу. Короткая нет, пока пара "
-"не завершена."
+"10-часовой сон — самый простой способ обнулить часы. Стоянка со спальным "
+"местом также предлагает 2, 3, 7 или 8 часов. Сочетайте 8 с 2 или 7 с 3 для "
+"разделённого отдыха. В режиме «Реалистичный» длинная часть ставит рабочий "
+"день на паузу, а короткая — нет, пока пара не завершена."
 
-msgid "A nap that is not part of a split leaves the duty window running."
-msgstr "Короткий сон вне разделённого отдыха оставляет окно смены идти."
+msgid "A nap that is not part of a split does not reset your hours."
+msgstr ""
+"Короткий сон, который не входит в разделённый отдых, не обнуляет ваши часы."
 
 msgid ""
-"Fatigue rises faster at night and reduces reaction time. On-duty time at a "
-"stop, such as fueling, a dock or an inspection, builds it at a third of the "
+"Fatigue rises faster at night and reduces reaction time. Work at a stop, "
+"such as fueling, a dock or an inspection, builds it at a third of the "
 "driving rate. Respond to nod-off warnings by steering or braking. Repeated "
 "misses can force you off the road."
 msgstr ""
-"Ночью усталость растёт быстрее и замедляет реакцию. Время на смене во время "
-"остановки, например на заправке, у рампы или на проверке, копит её втрое "
-"медленнее, чем вождение. На предупреждения о засыпании отвечайте рулём или "
-"тормозом. Повторные промахи могут увести вас с дороги."
+"Усталость растёт быстрее ночью и замедляет реакцию. Работа на остановке, "
+"например заправка, рампа или проверка, накапливает её в три раза медленнее, "
+"чем вождение. На предупреждения о засыпании отвечайте рулём или тормозом. "
+"Если пропускать их снова и снова, можно слететь с дороги."
 
 msgid ""
 "Job details and the departure line say how many hours of a run fall at "
@@ -49022,12 +48893,13 @@ msgstr "В пункте «Грузовик» «Топливо» называет
 
 msgid ""
 "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
-"limit. Time at the wheel adds time on duty. What ends this shift adds "
-"reachable legal rest."
+"limit. Time at the wheel reads how long you have driven since your last "
+"rest. What ends this shift adds the rest stops you can reach."
 msgstr ""
-"В пункте «Часы и время» «Часы» называет время, срок доставки и ближайший "
-"предел режима труда и отдыха. «Время за рулём» добавляет время на смене. "
-"«Что завершит эту смену» добавляет достижимый законный отдых."
+"В разделе «Часы и время» пункт «Часы» сообщает время, срок доставки и "
+"ближайший лимит часов. «Время за рулём» сообщает, сколько вы за рулём с "
+"последнего отдыха. «Что завершит эту смену» добавляет остановки для отдыха, "
+"до которых вы успеете доехать."
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -53212,6 +53084,914 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "{n} hours"
+#~ msgstr "{n} {n:час|часа|часов}"
+
+#~ msgid "{hours} {m} minutes"
+#~ msgstr "{hours} {m} {m:минута|минуты|минут}"
+
+#~ msgid ""
+#~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
+#~ "hook-up and a walk-around of both trailers and the converter dolly."
+#~ msgstr ""
+#~ "Двойной автопоезд добавляет {doubles_hook_extra_min} "
+#~ "{doubles_hook_extra_min:минуту|минуты|минут} на смене: вторая сцепка и "
+#~ "обход обоих прицепов и тележки-долли."
+
+#~ msgid ""
+#~ "Breaking the set adds about {doubles_break_extra_min} minutes on duty: drop "
+#~ "the rear trailer, park the converter dolly, then drop the lead trailer."
+#~ msgstr ""
+#~ "Расцепка добавляет около {doubles_break_extra_min} "
+#~ "{doubles_break_extra_min:минуты|минут|минут} на смене: отцепите задний "
+#~ "прицеп, поставьте тележку-долли, затем отцепите передний прицеп."
+
+#~ msgid ""
+#~ "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
+#~ "{doubles_break_extra_min} extra minutes on duty"
+#~ msgstr ""
+#~ "Двойной автопоезд: отцепить задний прицеп, поставить тележку-долли, "
+#~ "отцепить передний, ещё {doubles_break_extra_min} "
+#~ "{doubles_break_extra_min:минута|минуты|минут} на смене"
+
+#~ msgid "Hours enforcement off."
+#~ msgstr "Контроль режима труда и отдыха выключен."
+
+#~ msgid ""
+#~ "Take 36 hours off to restart your cycle, or wait for hours to age off your "
+#~ "7-day ledger."
+#~ msgstr ""
+#~ "Возьмите 36 часов отдыха, чтобы перезапустить цикл, или подождите, пока "
+#~ "часы уйдут из вашего 7-дневного журнала."
+
+#~ msgid "Take 8 hours off at a rest stop to reset."
+#~ msgstr ""
+#~ "Возьмите 8 часов отдыха на остановке для отдыха, чтобы сбросить счётчик."
+
+#~ msgid ""
+#~ "Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
+#~ msgstr ""
+#~ "Возьмите 34-часовой перезапуск или подождите, пока часы уйдут из вашего "
+#~ "8-дневного журнала."
+
+#~ msgid "Sleep 10 hours at a rest stop to reset."
+#~ msgstr "Поспите 10 часов на остановке для отдыха, чтобы сбросить счётчик."
+
+#~ msgid "out of driving time for this shift"
+#~ msgstr "закончилось время вождения на эту смену"
+
+#~ msgid "Out of driving time for this shift."
+#~ msgstr "Время вождения на эту смену закончилось."
+
+#~ msgid "Your duty window has closed."
+#~ msgstr "Ваше окно смены закрылось."
+
+#~ msgid "past your duty window"
+#~ msgstr "окно смены закрыто"
+
+#~ msgid "past your on-duty limit"
+#~ msgstr "превышен предел времени на смене"
+
+#~ msgid "Your on-duty limit has been reached."
+#~ msgstr "Вы достигли предела времени на смене."
+
+#~ msgid "past your driving limit"
+#~ msgstr "превышен предел времени вождения"
+
+#~ msgid "Your driving limit has been reached."
+#~ msgstr "Вы достигли предела времени вождения."
+
+#~ msgid "past your shift limit"
+#~ msgstr "превышен предел смены"
+
+#~ msgid "Your shift limit has been reached."
+#~ msgstr "Вы достигли предела смены."
+
+#~ msgid "Your 70-hour cycle is used up."
+#~ msgstr "Ваш 70-часовой цикл исчерпан."
+
+#~ msgid "out of cycle hours"
+#~ msgstr "часы цикла закончились"
+
+#~ msgid "Your 80-hour cycle is used up."
+#~ msgstr "Ваш 80-часовой цикл исчерпан."
+
+#~ msgid "Your 70-hour Canadian cycle is used up."
+#~ msgstr "Ваш канадский 70-часовой цикл исчерпан."
+
+#~ msgid "Your 80-hour Canadian cycle is used up."
+#~ msgstr "Ваш канадский 80-часовой цикл исчерпан."
+
+#~ msgid "Your break is overdue."
+#~ msgstr "Ваш перерыв просрочен."
+
+#~ msgid "past your break limit"
+#~ msgstr "превышен предел без перерыва"
+
+#~ msgid "past your hours limit"
+#~ msgstr "превышен предел часов"
+
+#~ msgid "Your hours limit has been reached."
+#~ msgstr "Вы достигли предела часов."
+
+#~ msgid "your 14-hour duty window had expired"
+#~ msgstr "ваше 14-часовое окно смены истекло"
+
+#~ msgid "you had used up your 70-hour cycle"
+#~ msgstr "ваш 70-часовой цикл был уже исчерпан"
+
+#~ msgid "you had used up your 80-hour cycle"
+#~ msgstr "ваш 80-часовой цикл был уже исчерпан"
+
+#~ msgid "{duration_text} of driving and {duration_text2} on duty left."
+#~ msgstr "Осталось: вождение {duration_text}, на смене {duration_text2}."
+
+#~ msgid "Hours of service: 30-minute break overdue."
+#~ msgstr "Режим труда и отдыха: 30-минутный перерыв просрочен."
+
+#~ msgid ""
+#~ "Hours of service: your 70-hour cycle is used up. Take a 34-hour restart, or "
+#~ "wait for hours to age off your 8-day ledger."
+#~ msgstr ""
+#~ "Режим труда и отдыха: ваш 70-часовой цикл исчерпан. Возьмите 34-часовой "
+#~ "перезапуск или подождите, пока часы уйдут из вашего 8-дневного журнала."
+
+#~ msgid ""
+#~ "Hours of service: past your limit. Sleep 10 hours at a rest stop to reset."
+#~ msgstr ""
+#~ "Режим труда и отдыха: вы превысили предел. Поспите 10 часов на остановке "
+#~ "для отдыха, чтобы сбросить счётчик."
+
+#~ msgid "ELD status driving."
+#~ msgstr "Статус ELD: за рулём."
+
+#~ msgid "ELD status on duty not driving."
+#~ msgstr "Статус ELD: на смене, не за рулём."
+
+#~ msgid "ELD status off duty."
+#~ msgstr "Статус ELD: вне смены."
+
+#~ msgid "ELD status sleeper berth."
+#~ msgstr "Статус ELD: спальное место."
+
+#~ msgid "ELD status {replace}."
+#~ msgstr "Статус ELD: {replace}."
+
+#~ msgid ""
+#~ "Hours of service: {duration_text} of driving left, {duration_text2} left in "
+#~ "the duty window."
+#~ msgstr ""
+#~ "Режим труда и отдыха: осталось {duration_text} вождения и {duration_text2} "
+#~ "в 14-часовом окне."
+
+#~ msgid ""
+#~ "Hours of service: {duration_text} of driving left, 30-minute break due in "
+#~ "{duration_text2}, {duration_text3} left in the duty window."
+#~ msgstr ""
+#~ "Режим труда и отдыха: осталось {duration_text} вождения, 30-минутный "
+#~ "перерыв через {duration_text2}, {duration_text3} осталось в 14-часовом окне."
+
+#~ msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
+#~ msgstr ""
+#~ "Цикл: использовано {duration_text} из 70 часов, осталось {duration_text2}."
+
+#~ msgid "your 80-hour cycle is used up"
+#~ msgstr "ваш 80-часовой цикл исчерпан"
+
+#~ msgid "your 70-hour Canadian cycle is used up"
+#~ msgstr "ваш канадский 70-часовой цикл исчерпан"
+
+#~ msgid "your 80-hour Canadian cycle is used up"
+#~ msgstr "ваш канадский 80-часовой цикл исчерпан"
+
+#~ msgid "Hours of service: {cycle_text}."
+#~ msgstr "Режим труда и отдыха: {cycle_text}."
+
+#~ msgid "Hours of service: past your limit."
+#~ msgstr "Режим труда и отдыха: предел превышен."
+
+#~ msgid "Hours of service: past your limit. {advice}"
+#~ msgstr "Режим труда и отдыха: предел превышен. {advice}"
+
+#~ msgid ""
+#~ "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
+#~ "left."
+#~ msgstr ""
+#~ "Аляскинские правила режима труда и отдыха. Осталось: вождение "
+#~ "{duration_text}, на смене {duration_text2}."
+
+#~ msgid ""
+#~ "Canadian hours rules. {duration_text} of driving, {duration_text2} on duty, "
+#~ "and {duration_text3} of shift left."
+#~ msgstr ""
+#~ "Канадские правила режима труда и отдыха. Осталось: вождение "
+#~ "{duration_text}, на смене {duration_text2}, окно смены {duration_text3}."
+
+#~ msgid ""
+#~ "{duration_text} of driving, {duration_text2} on duty, and {duration_text3} "
+#~ "of shift left."
+#~ msgstr ""
+#~ "Осталось: вождение {duration_text}, на смене {duration_text2}, окно смены "
+#~ "{duration_text3}."
+
+#~ msgid ""
+#~ "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
+#~ "duty, and {duration_text3} of shift left."
+#~ msgstr ""
+#~ "Правила режима труда и отдыха севернее 60-й параллели. Осталось: вождение "
+#~ "{duration_text}, на смене {duration_text2}, окно смены {duration_text3}."
+
+#~ msgid ""
+#~ " Cycle: {duration_text} used of {duration_text2}, {duration_text3} left."
+#~ msgstr ""
+#~ " Цикл: использовано {duration_text} из {duration_text2}, осталось "
+#~ "{duration_text3}."
+
+#~ msgid "Driving left: {duration_text}."
+#~ msgstr "Оставшееся время вождения: {duration_text}."
+
+#~ msgid "30-minute break due in {duration_text}."
+#~ msgstr "30-минутный перерыв через {duration_text}."
+
+#~ msgid "Duty window left: {duration_text}."
+#~ msgstr "Осталось окна смены: {duration_text}."
+
+#~ msgid "Duty window closes in {duration_text}."
+#~ msgstr "Окно смены закроется через {duration_text}."
+
+#~ msgid "Out of hours."
+#~ msgstr "Время вышло."
+
+#~ msgid "At the wheel: no driving yet"
+#~ msgstr "За рулём: ещё не ездили"
+
+#~ msgid "At the wheel {driven}"
+#~ msgstr "За рулём {driven}"
+
+#~ msgid "no driving yet"
+#~ msgstr "ещё не ездили"
+
+#~ msgid "{driven} driving"
+#~ msgstr "{driven} вождения"
+
+#~ msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
+#~ msgstr "За рулём пока: {spent}, на смене {duration_text}"
+
+#~ msgid "nothing yet"
+#~ msgstr "пока ничего"
+
+#~ msgid "Driven {spent}."
+#~ msgstr "За рулём {spent}."
+
+#~ msgid "Driven {spent}. On duty {duration_text}"
+#~ msgstr "За рулём {spent}. На смене {duration_text}"
+
+#~ msgid "On duty {duration_text}"
+#~ msgstr "На смене {duration_text}"
+
+#~ msgid "Your 30-minute break is overdue."
+#~ msgstr "Ваш 30-минутный перерыв просрочен."
+
+#~ msgid "Break: none required."
+#~ msgstr "Перерыв: не требуется."
+
+#~ msgid "Break: none required. {ENFORCEMENT_OFF}"
+#~ msgstr "Перерыв: не требуется. {ENFORCEMENT_OFF}"
+
+#~ msgid "No 30-minute break is required."
+#~ msgstr "30-минутный перерыв не требуется."
+
+#~ msgid "No 30-minute break is required. {shift_over} {reset_advice}"
+#~ msgstr "30-минутный перерыв не требуется. {shift_over} {reset_advice}"
+
+#~ msgid "Break overdue"
+#~ msgstr "Перерыв просрочен"
+
+#~ msgid " Take a 30 minute break at a rest stop."
+#~ msgstr " Сделайте 30-минутный перерыв на остановке для отдыха."
+
+#~ msgid "30-minute break due in {duration_text}{else}"
+#~ msgstr "30-минутный перерыв через {duration_text}{else}"
+
+#~ msgid " of driving"
+#~ msgstr " вождения"
+
+#~ msgid ", duty window {duration_text}"
+#~ msgstr ", окно смены {duration_text}"
+
+#~ msgid "duty window {duration_text}"
+#~ msgstr "окно смены {duration_text}"
+
+#~ msgid ", {duration_text} left in the duty window"
+#~ msgstr ", {duration_text} осталось в 14-часовом окне"
+
+#~ msgid "{duration_text} left in the duty window"
+#~ msgstr "{duration_text} осталось в 14-часовом окне"
+
+#~ msgid "{answer}, but you are {shift_over}."
+#~ msgstr "{answer}, но {shift_over}."
+
+#~ msgid "{answer}, but you are {shift_over}. {reset_advice}"
+#~ msgstr "{answer}, но {shift_over}. {reset_advice}"
+
+#~ msgid "Driving time left: no limit{else}"
+#~ msgstr "Оставшееся время вождения: без ограничений{else}"
+
+#~ msgid ", and no duty window"
+#~ msgstr ", и окна смены нет"
+
+#~ msgid "and no duty window"
+#~ msgstr "и нет окна смены"
+
+#~ msgid "Driving time left: {duration_text}"
+#~ msgstr "Оставшееся время вождения: {duration_text}"
+
+#~ msgid "On-duty time left: {duration_text}"
+#~ msgstr "Осталось на смене: {duration_text}"
+
+#~ msgid "Shift time left: {duration_text}"
+#~ msgstr "Осталось до конца смены: {duration_text}"
+
+#~ msgid ", break overdue"
+#~ msgstr ", перерыв просрочен"
+
+#~ msgid ". Your 30-minute break is overdue and comes first"
+#~ msgstr ". Ваш 30-минутный перерыв просрочен, и он идёт первым"
+
+#~ msgid "Duty window closes in {duration_text}"
+#~ msgstr "Окно смены закроется через {duration_text}"
+
+#~ msgid "Duty window {duration_text}, {drive_text}"
+#~ msgstr "Окно смены {duration_text}, {drive_text}"
+
+#~ msgid "{drive_text}, duty window {duration_text}"
+#~ msgstr "{drive_text}, окно смены {duration_text}"
+
+#~ msgid "your Alaska driving limit runs out"
+#~ msgstr "закончится аляскинский предел вождения"
+
+#~ msgid "your 20-hour on-duty limit runs out"
+#~ msgstr "закончится 20-часовой предел времени на смене"
+
+#~ msgid "your 80-hour cycle runs out"
+#~ msgstr "закончится ваш 80-часовой цикл"
+
+#~ msgid "80-hour cycle"
+#~ msgstr "80-часовой цикл"
+
+#~ msgid "your Canadian driving limit runs out"
+#~ msgstr "закончится канадский предел вождения"
+
+#~ msgid "your Canadian on-duty limit runs out"
+#~ msgstr "закончится канадский предел времени на смене"
+
+#~ msgid "your 70-hour Canadian cycle runs out"
+#~ msgstr "закончится ваш канадский 70-часовой цикл"
+
+#~ msgid "70-hour Canadian cycle"
+#~ msgstr "канадский 70-часовой цикл"
+
+#~ msgid "your 80-hour Canadian cycle runs out"
+#~ msgstr "закончится ваш канадский 80-часовой цикл"
+
+#~ msgid "80-hour Canadian cycle"
+#~ msgstr "канадский 80-часовой цикл"
+
+#~ msgid "driving limit"
+#~ msgstr "предел времени вождения"
+
+#~ msgid "on-duty limit"
+#~ msgstr "предел времени на смене"
+
+#~ msgid "your shift reaches 16 hours after your last 8 hours off"
+#~ msgstr "ваша смена достигнет 16 часов после последних 8 часов отдыха"
+
+#~ msgid "your shift reaches 20 hours after your last 8 hours off"
+#~ msgstr "ваша смена достигнет 20 часов после последних 8 часов отдыха"
+
+#~ msgid "shift limit"
+#~ msgstr "предел смены"
+
+#~ msgid " You would arrive before {nearest}."
+#~ msgstr " Вы приедете раньше, чем {nearest}."
+
+#~ msgid ""
+#~ " Your {nearest} comes about {duration_text} before you would reach it."
+#~ msgstr " Вы упрётесь в {nearest} примерно за {duration_text} до прибытия."
+
+#~ msgid "your driving time for this shift runs out"
+#~ msgstr "закончится ваше время вождения на эту смену"
+
+#~ msgid "your duty window closes"
+#~ msgstr "закроется ваше окно смены"
+
+#~ msgid "your 70-hour cycle runs out"
+#~ msgstr "закончится ваш 70-часовой цикл"
+
+#~ msgid " You would arrive before {phrase}."
+#~ msgstr " Вы приедете раньше, чем {phrase}."
+
+#~ msgid "driving-time limit"
+#~ msgstr "предел времени вождения"
+
+#~ msgid "duty window"
+#~ msgstr "окно смены"
+
+#~ msgid "70-hour cycle"
+#~ msgstr "70-часовой цикл"
+
+#~ msgid ""
+#~ " Your {limit_name} comes about {duration_text} before you would reach it."
+#~ msgstr ""
+#~ " Вы упрётесь в {limit_name} примерно за {duration_text} до прибытия."
+
+#~ msgid ""
+#~ "Split rest started: 2 more hours off duty or in the sleeper finish it."
+#~ msgstr ""
+#~ "Разделённый отдых начат: ещё 2 часа вне смены или в спальнике, чтобы его "
+#~ "дополнить."
+
+#~ msgid ""
+#~ "Split rest started: 3 more hours off duty or in the sleeper finish it."
+#~ msgstr ""
+#~ "Разделённый отдых начат: ещё 3 часа вне смены или в спальнике, чтобы его "
+#~ "дополнить."
+
+#~ msgid ""
+#~ "A real bed, paid from your own pocket. A fresh cycle and fresh hours of "
+#~ "service. Sleep takes off 8 points of fatigue an hour. Clock and deadline "
+#~ "advance {span}."
+#~ msgstr ""
+#~ "Настоящая кровать, за ваш счёт. Новый цикл и новые часы работы. Сон снимает "
+#~ "8 пунктов усталости в час. Часы и срок доставки сдвигаются на {span}."
+
+#~ msgid "2 hours"
+#~ msgstr "2 часа"
+
+#~ msgid "30 minutes"
+#~ msgstr "30 минут"
+
+#~ msgid "Driving on risks fines at inspections."
+#~ msgstr "Если ехать дальше, на проверках могут оштрафовать."
+
+#~ msgid "Hours of service violation: {due}."
+#~ msgstr "Нарушение режима труда и отдыха: {due}."
+
+#~ msgid ""
+#~ "Hours of service violation: {due}. Driving on risks fines at inspections."
+#~ msgstr ""
+#~ "Нарушение режима труда и отдыха: {due}. Если ехать дальше, на проверках "
+#~ "могут оштрафовать."
+
+#~ msgid "Hours of service: {phrase} until {due}."
+#~ msgstr "Режим труда и отдыха: через {phrase} {due}."
+
+#~ msgid " Cycle clock reset."
+#~ msgstr " Часы цикла сброшены."
+
+#~ msgid ""
+#~ "A pre-trip walk-around: what a roadside inspector would find on the "
+#~ "tractor. {f} minutes on duty."
+#~ msgstr ""
+#~ "Предрейсовый осмотр: то, что найдёт на тягаче инспектор на дороге. {f} "
+#~ "{f:минута|минуты|минут} на смене."
+
+#~ msgid "{f} minutes on duty."
+#~ msgstr "{f} {f:минута|минуты|минут} рабочего времени."
+
+#~ msgid ""
+#~ "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {f} "
+#~ "extra minutes on duty"
+#~ msgstr ""
+#~ "Двойной автопоезд: две сцепки и обход обоих прицепов и тележки-долли, ещё "
+#~ "{f} {f:минута|минуты|минут} на смене"
+
+#~ msgid "Break overdue."
+#~ msgstr "Перерыв просрочен."
+
+#~ msgid "30-minute break due in {left}."
+#~ msgstr "30-минутный перерыв через {left}."
+
+#~ msgid "Driving time left: {left}."
+#~ msgstr "Оставшееся время вождения: {left}."
+
+#~ msgid "Shift time left: {left}."
+#~ msgstr "Осталось до конца смены: {left}."
+
+#~ msgid "Duty window closes in {left}."
+#~ msgstr "Окно смены закроется через {left}."
+
+#~ msgid "Park safely now; {due}."
+#~ msgstr "Безопасно припаркуйтесь сейчас; {due}."
+
+#~ msgid "You are out of legal time."
+#~ msgstr "Законное время вышло."
+
+#~ msgid "You are out of legal time. Park safely now; {due}."
+#~ msgstr "Законное время вышло. Безопасно припаркуйтесь сейчас; {due}."
+
+#~ msgid "Your next limit is in about {duration_text}: {due}."
+#~ msgstr "Следующий лимит примерно через {duration_text}: {due}."
+
+#~ msgid ""
+#~ "Chain broke. Pulling over to fix it with a spare link, about {f} minutes on "
+#~ "duty."
+#~ msgstr ""
+#~ "Цепь порвалась. Встаём на обочину, чтобы починить её запасным звеном, "
+#~ "примерно {f} {f:минута|минуты|минут} на смене."
+
+#~ msgid "Pulling over to fix it with a spare link, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Встаём на обочину, чтобы починить её запасным звеном, примерно {f} "
+#~ "{f:минута|минуты|минут} на смене."
+
+#~ msgid "Chain slapping. Pulling over to tighten, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Цепь бьётся. Встаём на обочину, чтобы подтянуть, примерно {f} "
+#~ "{f:минута|минуты|минут} на смене."
+
+#~ msgid "Pulling over to tighten, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Встаём на обочину, чтобы подтянуть, примерно {f} {f:минута|минуты|минут} на "
+#~ "смене."
+
+#~ msgid "Bare road. Taking chains off, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Чистая дорога. Снимаем цепи, примерно {f} {f:минута|минуты|минут} на смене."
+
+#~ msgid "Taking chains off, about {f} minutes on duty."
+#~ msgstr "Снимаем цепи, примерно {f} {f:минута|минуты|минут} на смене."
+
+#~ msgid "Chain-up needs about {f} minutes and your duty window has {f2} left."
+#~ msgstr ""
+#~ "На установку цепей нужно примерно {f} {f:минута|минуты|минут}, а в "
+#~ "14-часовом окне осталось {f2}."
+
+#~ msgid ""
+#~ "Chain-up needs about {f} minutes and your duty window has {f2} left. Find a "
+#~ "place to stop."
+#~ msgstr ""
+#~ "На установку цепей нужно примерно {f} {f:минута|минуты|минут}, а в "
+#~ "14-часовом окне осталось {f2}. Найдите, где остановиться."
+
+#~ msgid "Stopping to put chains on, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Останавливаемся, чтобы надеть цепи, примерно {f} {f:минута|минуты|минут} на "
+#~ "смене."
+
+#~ msgid "Chain-up area. Stopping to put chains on, about {f} minutes on duty."
+#~ msgstr ""
+#~ "Площадка для установки цепей. Останавливаемся, чтобы надеть цепи, примерно "
+#~ "{f} {f:минута|минуты|минут} на смене."
+
+#~ msgid "Back on the highway with a fresh cycle."
+#~ msgstr "Снова на трассе, с новым циклом."
+
+#~ msgid ""
+#~ "Waits on duty, not driving, half an hour at a time, up to 8 hours or until "
+#~ "your duty window runs out."
+#~ msgstr ""
+#~ "Ожидание на смене, без вождения, по полчаса, до 8 часов или пока не "
+#~ "закончится 14-часовое окно."
+
+#~ msgid "Your 14-hour duty window"
+#~ msgstr "Ваше 14-часовое окно смены"
+
+#~ msgid "{name}'s 14-hour duty window"
+#~ msgstr "14-часовое окно смены напарника {name}"
+
+#~ msgid "your 14-hour duty window"
+#~ msgstr "ваше 14-часовое окно смены"
+
+#~ msgid ""
+#~ "Fills the tank at the posted diesel price plus a 35 dollar service fee. "
+#~ "Buys what you can afford if cash is short. Engine must be off. {f} minutes "
+#~ "on duty."
+#~ msgstr ""
+#~ "Заполняет бак по указанной цене дизеля плюс сбор за обслуживание 35 "
+#~ "долларов. Если денег не хватает, покупает сколько сможете оплатить. "
+#~ "Двигатель должен быть заглушен. {f} {f:минута|минуты|минут} на смене."
+
+#~ msgid "{grouped2} dollars."
+#~ msgstr "У вас {grouped2} {grouped2:доллар|доллара|долларов}."
+
+#~ msgid ""
+#~ "{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. Driving and "
+#~ "duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+#~ msgstr ""
+#~ "{engine_off}Мотель, {grouped} {grouped:доллар|доллара|долларов}, 10 часов. "
+#~ "{clock_text}. Часы вождения и смены сброшены. У вас {grouped2} "
+#~ "{grouped2:доллар|доллара|долларов}. {control_hint} заводит двигатель."
+
+#~ msgid ""
+#~ "A full 10-hour sleep resets your driving hours and legal driving window."
+#~ msgstr ""
+#~ "Полный 10-часовой сон сбрасывает ваши часы вождения и законное окно "
+#~ "вождения."
+
+#~ msgid ""
+#~ "Your legal driving window pauses while you sleep. This rest alone does not "
+#~ "restore driving time. Pairing the split can."
+#~ msgstr ""
+#~ "Ваше законное окно вождения стоит на паузе, пока вы спите. Сам по себе этот "
+#~ "отдых не восстанавливает время вождения. Это может сделать пара для "
+#~ "разделённого отдыха."
+
+#~ msgid ""
+#~ "This sleep alone does not restore driving time. Your legal driving window "
+#~ "keeps counting until the split is paired."
+#~ msgstr ""
+#~ "Сам по себе этот сон не восстанавливает время вождения. Ваше законное окно "
+#~ "вождения продолжает идти, пока разделённый отдых не будет завершён парой."
+
+#~ msgid "Afterward, driving allowance is {f} hours."
+#~ msgstr "После этого лимит вождения {f} {f:час|часа|часов}."
+
+#~ msgid ""
+#~ "Afterward, driving allowance is {f} hours, but your legal driving window is "
+#~ "closed."
+#~ msgstr ""
+#~ "После этого лимит вождения {f} {f:час|часа|часов}, но ваше законное окно "
+#~ "вождения закрыто."
+
+#~ msgid ""
+#~ "Afterward, driving allowance is {f} hours. Your legal driving window closes "
+#~ "in {f2} hours at {cutoff}."
+#~ msgstr ""
+#~ "После этого лимит вождения {f} {f:час|часа|часов}. Ваше законное окно "
+#~ "вождения закроется через {f2} {f2:час|часа|часов}, в {cutoff}."
+
+#~ msgid "Your legal driving window closes in {f2} hours at {cutoff}."
+#~ msgstr ""
+#~ "Ваше законное окно вождения закроется через {f2} {f2:час|часа|часов}, в "
+#~ "{cutoff}."
+
+#~ msgid "Hours of service enforcement is off."
+#~ msgstr "Контроль режима труда и отдыха выключен."
+
+#~ msgid ""
+#~ "A pre-trip walk-around: what an inspector would find on the tractor and the "
+#~ "trailer. {walk_min} minutes on duty."
+#~ msgstr ""
+#~ "Предрейсовый осмотр: что нашёл бы инспектор на тягаче и прицепе. {walk_min} "
+#~ "{walk_min:минута|минуты|минут} на смене."
+
+#~ msgid "{walk_min} minutes on duty."
+#~ msgstr "{walk_min} {walk_min:минута|минуты|минут} на смене."
+
+#~ msgid "Driving and duty clocks reset. "
+#~ msgstr "Часы вождения и смены сброшены. "
+
+#~ msgid ""
+#~ "Warning: this sleep did not reset your hours, and your duty window has "
+#~ "closed."
+#~ msgstr ""
+#~ "Внимание: Этот сон НЕ сбросил ваши часы, а ваше окно смены закрылось."
+
+#~ msgid ""
+#~ "Warning: this sleep did not reset your hours, and your duty window has "
+#~ "closed. Finish the split or {reset} before driving. "
+#~ msgstr ""
+#~ "Внимание: Этот сон НЕ сбросил ваши часы, а ваше окно смены закрылось. "
+#~ "Завершите разделённый отдых или {reset}, прежде чем ехать. "
+
+#~ msgid "It closes in {f} hours, at {closes}."
+#~ msgstr "Оно закроется через {f} {f:час|часа|часов}, в {closes}."
+
+#~ msgid ""
+#~ "This sleep did not reset your hours, but your duty window paused while you "
+#~ "slept."
+#~ msgstr ""
+#~ "Этот сон НЕ сбросил ваши часы, но ваше окно смены стояло на паузе, пока вы "
+#~ "спали."
+
+#~ msgid ""
+#~ "This sleep did not reset your hours, but your duty window paused while you "
+#~ "slept. It closes in {f} hours, at {closes}. "
+#~ msgstr ""
+#~ "Этот сон НЕ сбросил ваши часы, но ваше окно смены стояло на паузе, пока вы "
+#~ "спали. Оно закроется через {f} {f:час|часа|часов}, в {closes}. "
+
+#~ msgid ""
+#~ "This sleep did not reset your hours. Your duty window closes in {f} hours, "
+#~ "at {closes}. "
+#~ msgstr ""
+#~ "Этот сон НЕ сбросил ваши часы. Ваше окно смены закроется через {f} "
+#~ "{f:час|часа|часов}, в {closes}. "
+
+#~ msgid "Your duty window closes in {f} hours, at {closes}."
+#~ msgstr "Ваше окно смены закроется через {f} {f:час|часа|часов}, в {closes}."
+
+#~ msgid "Driving, duty and cycle clocks reset."
+#~ msgstr "Счётчики вождения, смены и цикла сброшены."
+
+#~ msgid "Driving and duty clocks reset."
+#~ msgstr "Часы вождения и смены сброшены."
+
+#~ msgid ""
+#~ "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale. "
+#~ "Reweigh within 24 hours is {dollars_and_cents}. {f} minutes on duty."
+#~ msgstr ""
+#~ "Талон весов CAT Scale: рулевая ось, ведущие оси, прицеп и полная масса, до "
+#~ "весов штата. Повторное взвешивание в течение 24 часов стоит "
+#~ "{dollars_and_cents}. {f} {f:минута|минуты|минут} на смене."
+
+#~ msgid ""
+#~ "Walk the trailer and count the cattle on their feet. 5 minutes on duty."
+#~ msgstr ""
+#~ "Обойти прицеп и пересчитать скот, стоящий на ногах. 5 минут на смене."
+
+#~ msgid "A new set with two spare repair links. {f} minutes on duty."
+#~ msgstr ""
+#~ "Новый комплект с двумя запасными ремонтными звеньями. {f} "
+#~ "{f:минута|минуты|минут} на смене."
+
+#~ msgid ""
+#~ "The order is served after 34 hours, your 70-hour cycle is fresh, and the "
+#~ "delivery deadline kept counting.{wake_air_instruction}"
+#~ msgstr ""
+#~ "Предписание отбыто через 34 часа, ваш 70-часовой цикл обновлён, а срок "
+#~ "доставки всё это время шёл.{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{why} It is {clock_text}. The order is served after 34 hours, your 70-hour "
+#~ "cycle is fresh, and the delivery deadline kept "
+#~ "counting.{wake_air_instruction}"
+#~ msgstr ""
+#~ "{why} Сейчас {clock_text}. Предписание отбыто через 34 часа, ваш 70-часовой "
+#~ "цикл обновлён, а срок доставки всё это время шёл.{wake_air_instruction}"
+
+#~ msgid "Your cycle restarted."
+#~ msgstr "Ваш цикл начался заново."
+
+#~ msgid "You waited {waited_text}, and your duty window is nearly used up."
+#~ msgstr "Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано."
+
+#~ msgid ""
+#~ "You waited {waited_text}, and your duty window is nearly used up. The chain "
+#~ "law still stands. Sleep at the chain control from the pause menu, or turn "
+#~ "back."
+#~ msgstr ""
+#~ "Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано. Закон о "
+#~ "цепях всё ещё действует. Поспите у пункта контроля из меню паузы или "
+#~ "поверните назад."
+
+#~ msgid ""
+#~ "You waited {waited_text}, and your duty window is nearly used up. The chain "
+#~ "law still stands. Sleep at the chain control from the pause menu."
+#~ msgstr ""
+#~ "Вы прождали {waited_text}, и 14-часовое окно смены почти исчерпано. Закон о "
+#~ "цепях всё ещё действует. Поспите у пункта контроля из меню паузы."
+
+#~ msgid ""
+#~ "Your duty window is nearly used up. The chain law still stands. Sleep at "
+#~ "the chain control from the pause menu, or turn back."
+#~ msgstr ""
+#~ "14-часовое окно смены почти исчерпано. Закон о цепях всё ещё действует. "
+#~ "Поспите у пункта контроля из меню паузы или поверните назад."
+
+#~ msgid ""
+#~ "Your duty window is nearly used up. The chain law still stands. Sleep at "
+#~ "the chain control from the pause menu."
+#~ msgstr ""
+#~ "14-часовое окно смены почти исчерпано. Закон о цепях всё ещё действует. "
+#~ "Поспите у пункта контроля из меню паузы."
+
+#~ msgid ""
+#~ "US hours rules: 11 hours of driving in a 14-hour window, and a 30-minute "
+#~ "break after 8 hours of driving."
+#~ msgstr ""
+#~ "Американские правила режима труда и отдыха: 11 часов вождения в 14-часовом "
+#~ "окне и 30-минутный перерыв после 8 часов вождения."
+
+#~ msgid ""
+#~ "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour "
+#~ "window."
+#~ msgstr ""
+#~ "Канадские правила режима труда и отдыха: 13 часов вождения и 14 на смене в "
+#~ "16-часовом окне."
+
+#~ msgid ""
+#~ "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour "
+#~ "window."
+#~ msgstr ""
+#~ "Правила режима труда и отдыха севернее 60-й параллели: 15 часов вождения и "
+#~ "18 на смене в 20-часовом окне."
+
+#~ msgid ""
+#~ "On the last stretch to a facility, rest stop or open weigh station, it "
+#~ "works the throttle and brakes: up to 12 miles per hour, a slow creep for "
+#~ "the last 200 feet, then a stop. It never picks an exit, enters a yard or "
+#~ "docks. In a chain-law area it also stops to put chains on, about 30 minutes "
+#~ "on duty, and to take them off, about 10. It never buys chains. Realistic "
+#~ "leaves it off. Balanced and All assists turn it on."
+#~ msgstr ""
+#~ "На последнем отрезке до объекта, зоны отдыха или открытого пункта весового "
+#~ "контроля он работает газом и тормозами: до 12 миль в час, медленный накат "
+#~ "на последних 200 футах, затем остановка. Он никогда не выбирает съезд, не "
+#~ "заезжает на площадку и не встаёт к доку. В зоне с требованием цепей он "
+#~ "также останавливается, чтобы надеть цепи, это около 30 минут на смене, и "
+#~ "чтобы снять их, около 10. Он никогда не покупает цепи. «Реалистичный» "
+#~ "оставляет его выключенным. «Сбалансированный» и «Все помощники» включают "
+#~ "его."
+
+#~ msgid ""
+#~ "{control_hos_drive} reads what ends the shift and reachable legal rest."
+#~ msgstr ""
+#~ "{control_hos_drive} говорит, что закончит смену и где можно законно "
+#~ "отдохнуть."
+
+#~ msgid "{control_hos_wheel} speaks time at the wheel and on duty."
+#~ msgstr "{control_hos_wheel} называет время за рулём и на смене."
+
+#~ msgid ""
+#~ "{control_hos_wheel} speaks time at the wheel and on duty. "
+#~ "{control_hos_break} reads when the break is due. {control_hos_drive} reads "
+#~ "what ends the shift and reachable legal rest."
+#~ msgstr ""
+#~ "{control_hos_wheel} называет время за рулём и на смене. {control_hos_break} "
+#~ "говорит, когда нужен перерыв. {control_hos_drive} говорит, что закончит "
+#~ "смену и где можно законно отдохнуть."
+
+#~ msgid ""
+#~ "The hours clock permits eleven driving hours after ten hours off, inside a "
+#~ "fourteen-hour duty window. A thirty-minute break is due after eight "
+#~ "cumulative driving hours."
+#~ msgstr ""
+#~ "Часы режима разрешают одиннадцать часов вождения после десяти часов отдыха "
+#~ "в пределах четырнадцатичасового окна смены. Тридцатиминутный перерыв нужен "
+#~ "после восьми часов вождения в сумме."
+
+#~ msgid ""
+#~ "Any thirty minutes in a row without driving count as that break, including "
+#~ "loading or inspection. They do not necessarily reset the duty window."
+#~ msgstr ""
+#~ "Любые полчаса подряд без езды засчитываются как этот перерыв, включая "
+#~ "погрузку или проверку. Окно смены они не обязательно сбрасывают."
+
+#~ msgid ""
+#~ "Realistic and Relaxed hours use the same limits. Relaxed brings lighter "
+#~ "fines, fewer inspections, and rare road hazards. A warning comes before "
+#~ "each limit: at one hour left on Relaxed pacing and two hours on Standard. "
+#~ "Real time warns at two hours, one hour and thirty minutes. No warning comes "
+#~ "for a limit you will not reach before the trip ends."
+#~ msgstr ""
+#~ "Реалистичный и Спокойный учёт времени используют одни и те же пределы. "
+#~ "Спокойный даёт мягкие штрафы, меньше проверок и редкие опасности на дороге. "
+#~ "Перед каждым пределом звучит предупреждение: за час при темпе Спокойный и "
+#~ "за два часа при темпе Стандартный. Реальное время предупреждает за два "
+#~ "часа, час и тридцать минут. Для предела, до которого вы не доберётесь до "
+#~ "конца рейса, предупреждения нет."
+
+#~ msgid ""
+#~ "{control_hos_wheel} reads time used, {control_hos_break} the break, and "
+#~ "{control_hos_drive} the shift limits and reachable rest."
+#~ msgstr ""
+#~ "{control_hos_wheel} называет использованное время, {control_hos_break} "
+#~ "перерыв, а {control_hos_drive} пределы смены и достижимый отдых."
+
+#~ msgid ""
+#~ "{control_hos_wheel} reads time used, {control_hos_break} the break, and "
+#~ "{control_hos_drive} the shift limits and reachable rest. Check again as "
+#~ "traffic or weather changes."
+#~ msgstr ""
+#~ "{control_hos_wheel} называет использованное время, {control_hos_break} "
+#~ "перерыв, а {control_hos_drive} пределы смены и достижимый отдых. Проверяйте "
+#~ "снова, когда меняется движение или погода."
+
+#~ msgid ""
+#~ "Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
+#~ "or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part "
+#~ "pauses the duty window. The short part does not, until the pair is done."
+#~ msgstr ""
+#~ "Десять часов сна это самый простой сброс. Стоянки со спальником также "
+#~ "предлагают 2, 3, 7 или 8 часов. Сочетайте 8 с 2 или 7 с 3 для разделённого "
+#~ "отдыха. Длинная часть ставит окно смены на паузу. Короткая нет, пока пара "
+#~ "не завершена."
+
+#~ msgid "A nap that is not part of a split leaves the duty window running."
+#~ msgstr "Короткий сон вне разделённого отдыха оставляет окно смены идти."
+
+#~ msgid ""
+#~ "Fatigue rises faster at night and reduces reaction time. On-duty time at a "
+#~ "stop, such as fueling, a dock or an inspection, builds it at a third of the "
+#~ "driving rate. Respond to nod-off warnings by steering or braking. Repeated "
+#~ "misses can force you off the road."
+#~ msgstr ""
+#~ "Ночью усталость растёт быстрее и замедляет реакцию. Время на смене во время "
+#~ "остановки, например на заправке, у рампы или на проверке, копит её втрое "
+#~ "медленнее, чем вождение. На предупреждения о засыпании отвечайте рулём или "
+#~ "тормозом. Повторные промахи могут увести вас с дороги."
+
+#~ msgid ""
+#~ "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
+#~ "limit. Time at the wheel adds time on duty. What ends this shift adds "
+#~ "reachable legal rest."
+#~ msgstr ""
+#~ "В пункте «Часы и время» «Часы» называет время, срок доставки и ближайший "
+#~ "предел режима труда и отдыха. «Время за рулём» добавляет время на смене. "
+#~ "«Что завершит эту смену» добавляет достижимый законный отдых."
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr ""
