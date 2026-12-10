@@ -211,7 +211,6 @@
 
 ### Fixed
 
-- **Speed limits on long straight roads now change where the signs do, instead of miles early or late.**
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
 - **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
@@ -233,6 +232,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
+- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 
