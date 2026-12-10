@@ -216,7 +216,7 @@
   },
   "ca_traffic_bake": {
     "kind": "read where a province publishes a placeable count table, assumed elsewhere",
-    "read_share": 0.395,
+    "read_share": 0.379,
     "provinces": {
       "Alberta": {
         "read_mi": 0.0,
@@ -228,11 +228,15 @@
       },
       "Manitoba": {
         "read_mi": 0.0,
-        "assumed_mi": 2100.2
+        "assumed_mi": 3038.2
       },
       "New Brunswick": {
         "read_mi": 1918.5,
         "assumed_mi": 2.1
+      },
+      "Newfoundland and Labrador": {
+        "read_mi": 0.0,
+        "assumed_mi": 1487.0
       },
       "Northwest Territories": {
         "read_mi": 0.0,
@@ -243,8 +247,8 @@
         "assumed_mi": 918.6
       },
       "Ontario": {
-        "read_mi": 8607.8,
-        "assumed_mi": 106.5
+        "read_mi": 9021.8,
+        "assumed_mi": 110.7
       },
       "Prince Edward Island": {
         "read_mi": 199.1,
@@ -263,6 +267,6 @@
         "assumed_mi": 2022.8
       }
     },
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-10"
   }
 }
