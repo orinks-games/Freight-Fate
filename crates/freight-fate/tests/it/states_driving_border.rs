@@ -523,8 +523,12 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
     harness.with_drive(|drive, ctx| {
         drive.trip.time_scale = 10.0;
         drive.trip.position_mi = booth.at_mi - 0.45;
-        // Under the call speed of the bends at the Alcan booth (a 50 mph
-        // bend starts at the booth), so only the booth pins the clock.
+        // Under the call speed of the bends at the Alcan booth, so only the
+        // booth pins the clock. The bends are real: the archived road turns
+        // about 37 degrees at the 141st meridian (62.6146, -140.9996) and
+        // about 50 more at the port (62.6205, -141.0072), both 50 mph signs.
+        // The curve screen dropped them while Haines Junction to Tok read
+        // level; the elevation model reads it mountainous.
         drive.trip.truck.velocity_mps = mph_to_mps(45.0);
         drive.check_border_approach(ctx);
         assert_eq!(drive.trip.border_reminder_hold_mi, Some(booth.at_mi));
