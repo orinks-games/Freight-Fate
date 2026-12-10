@@ -1245,11 +1245,13 @@
             "name": "Northeast River",
             "category": "river",
             "kind": "point",
-            "at_mi": 9.9,
+            "at_mi": 9.93,
             "lat": 47.28402,
             "lon": -53.81676,
             "spoken": "Crossing the Northeast River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119033236 (Northeast River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119033236",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119033236 (Northeast River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Long Harbour-Mount Arlington Heights",
@@ -1259,6 +1261,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1449247795, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Long Harbour-Mount Arlington Heights"
+          },
+          {
+            "name": "Fitzgeralds Pond",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 16.53,
+            "lat": 47.34714,
+            "lon": -53.71854,
+            "spoken": "Crossing Fitzgeralds Pond",
+            "water": "pond",
+            "osm": "relation 2034461",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2034461 (Fitzgeralds Pond); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.4 times the road over the water, and 56 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 16.64
           },
           {
             "name": "Colinet",
@@ -1351,14 +1366,28 @@
             "spoken": "Passing Sunnyside"
           },
           {
+            "name": "Deep Bight River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 84.91,
+            "lat": 48.09764,
+            "lon": -53.94842,
+            "spoken": "Crossing the Deep Bight River",
+            "water": "river",
+            "osm": "way 132305188",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132305188 (Deep Bight River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Lower Shoal Harbour River",
             "category": "river",
             "kind": "point",
-            "at_mi": 89.7,
+            "at_mi": 89.69,
             "lat": 48.15163,
             "lon": -53.96213,
             "spoken": "Crossing the Lower Shoal Harbour River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 132340995",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "George's Brook",
@@ -2610,11 +2639,13 @@
             "name": "Northeast River",
             "category": "river",
             "kind": "point",
-            "at_mi": 9.9,
+            "at_mi": 9.91,
             "lat": 47.28402,
             "lon": -53.81676,
             "spoken": "Crossing the Northeast River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119033236 (Northeast River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119033236",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119033236 (Northeast River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Long Harbour-Mount Arlington Heights",
@@ -2626,6 +2657,19 @@
             "spoken": "Passing Long Harbour-Mount Arlington Heights"
           },
           {
+            "name": "Fitzgeralds Pond",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 16.49,
+            "lat": 47.34714,
+            "lon": -53.71854,
+            "spoken": "Crossing Fitzgeralds Pond",
+            "water": "pond",
+            "osm": "relation 2034461",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2034461 (Fitzgeralds Pond); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.4 times the road over the water, and 56 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 16.6
+          },
+          {
             "name": "Chapel Arm",
             "at_mi": 27.9,
             "off_mi": 7.19,
@@ -2633,15 +2677,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1452535373, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Chapel Arm"
-          },
-          {
-            "name": "Dildo",
-            "at_mi": 28.0,
-            "off_mi": 8.19,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1452579483, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Dildo"
           },
           {
             "name": "Blaketown",
@@ -2788,6 +2823,18 @@
             "spoken": "Passing Conception Bay South"
           },
           {
+            "name": "Manuels River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 67.35,
+            "lat": 47.46276,
+            "lon": -52.92002,
+            "spoken": "Crossing the Manuels River",
+            "water": "river",
+            "osm": "way 128816919",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 128816919 (Manuels River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Bay Bulls",
             "at_mi": 68.4,
             "off_mi": 10.57,
@@ -2804,33 +2851,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1291572865, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Paradise"
-          },
-          {
-            "name": "Lance Cove",
-            "at_mi": 72.4,
-            "off_mi": 8.75,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1432146852, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Lance Cove"
-          },
-          {
-            "name": "Freshwater",
-            "at_mi": 72.4,
-            "off_mi": 9.71,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1431434730, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Freshwater"
-          },
-          {
-            "name": "Wabana",
-            "at_mi": 72.4,
-            "off_mi": 10.37,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 13506478265, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Wabana"
           },
           {
             "name": "Portugal Cove - St. Philip's",
@@ -2858,6 +2878,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 470734493, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Petty Harbour-Maddox Cove"
+          },
+          {
+            "name": "Waterford River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 81.14,
+            "lat": 47.55356,
+            "lon": -52.71225,
+            "spoken": "Crossing the Waterford River",
+            "water": "river",
+            "osm": "way 109941615",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 109941615 (Waterford River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Torbay",
@@ -4148,11 +4180,25 @@
             "name": "Lower Shoal Harbour River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.3,
+            "at_mi": 1.32,
             "lat": 48.15163,
             "lon": -53.96213,
             "spoken": "Crossing the Lower Shoal Harbour River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 132340995",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Deep Bight River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.15,
+            "lat": 48.09764,
+            "lon": -53.94842,
+            "spoken": "Crossing the Deep Bight River",
+            "water": "river",
+            "osm": "way 132305188",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132305188 (Deep Bight River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sunnyside",
@@ -4248,11 +4294,13 @@
             "name": "Northeast River",
             "category": "river",
             "kind": "point",
-            "at_mi": 75.0,
+            "at_mi": 75.03,
             "lat": 47.34742,
             "lon": -53.71813,
             "spoken": "Crossing the Northeast River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 131819689 (Northeast River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 131819689",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 131819689 (Northeast River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Long Harbour-Mount Arlington Heights",
@@ -5365,6 +5413,18 @@
         "restrictions": [],
         "landmarks": [
           {
+            "name": "Shoal Harbour River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.53,
+            "lat": 48.19909,
+            "lon": -54.02812,
+            "spoken": "Crossing the Shoal Harbour River",
+            "water": "river",
+            "osm": "way 133880194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 133880194 (Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "George's Brook",
             "at_mi": 4.8,
             "off_mi": 3.96,
@@ -5387,11 +5447,13 @@
             "name": "Northwest River",
             "category": "river",
             "kind": "point",
-            "at_mi": 23.1,
+            "at_mi": 23.14,
             "lat": 48.3956,
             "lon": -54.19835,
             "spoken": "Crossing the Northwest River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 153912488 (Northwest River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 153912488",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 153912488 (Northwest River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Charlottetown",
@@ -5460,11 +5522,13 @@
             "name": "Terra Nova River",
             "category": "river",
             "kind": "point",
-            "at_mi": 51.8,
+            "at_mi": 51.77,
             "lat": 48.63884,
             "lon": -54.03996,
             "spoken": "Crossing the Terra Nova River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119682364 (Terra Nova River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119682364",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119682364 (Terra Nova River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glovertown",
@@ -5479,11 +5543,13 @@
             "name": "Gambo River",
             "category": "river",
             "kind": "point",
-            "at_mi": 63.8,
+            "at_mi": 63.77,
             "lat": 48.73648,
             "lon": -54.23101,
             "spoken": "Crossing the Gambo River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 315152363 (Gambo River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 315152363",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 315152363 (Gambo River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Gambo",
@@ -7482,11 +7548,25 @@
             "name": "Lower Shoal Harbour River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.3,
+            "at_mi": 1.32,
             "lat": 48.15163,
             "lon": -53.96213,
             "spoken": "Crossing the Lower Shoal Harbour River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 132340995",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Deep Bight River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.14,
+            "lat": 48.09764,
+            "lon": -53.94842,
+            "spoken": "Crossing the Deep Bight River",
+            "water": "river",
+            "osm": "way 132305188",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132305188 (Deep Bight River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sunnyside",
@@ -7541,15 +7621,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1452535373, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Chapel Arm"
-          },
-          {
-            "name": "Long Harbour-Mount Arlington Heights",
-            "at_mi": 58.0,
-            "off_mi": 7.52,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1449247795, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Long Harbour-Mount Arlington Heights"
           },
           {
             "name": "Dildo",
@@ -7687,6 +7758,18 @@
             "spoken": "Passing Conception Bay South"
           },
           {
+            "name": "Manuels River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 103.22,
+            "lat": 47.46276,
+            "lon": -52.92002,
+            "spoken": "Crossing the Manuels River",
+            "water": "river",
+            "osm": "way 128816919",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 128816919 (Manuels River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Paradise",
             "at_mi": 108.3,
             "off_mi": 1.51,
@@ -7694,24 +7777,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1291572865, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Paradise"
-          },
-          {
-            "name": "Lance Cove",
-            "at_mi": 108.3,
-            "off_mi": 8.75,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1432146852, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Lance Cove"
-          },
-          {
-            "name": "Freshwater",
-            "at_mi": 108.3,
-            "off_mi": 9.71,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1431434730, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Freshwater"
           },
           {
             "name": "Portugal Cove - St. Philip's",
@@ -7739,6 +7804,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 470734493, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Petty Harbour-Maddox Cove"
+          },
+          {
+            "name": "Waterford River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 117.14,
+            "lat": 47.55356,
+            "lon": -52.71225,
+            "spoken": "Crossing the Waterford River",
+            "water": "river",
+            "osm": "way 109941615",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 109941615 (Waterford River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Torbay",
@@ -8449,33 +8526,6 @@
             "spoken": "Passing Mount Moriah"
           },
           {
-            "name": "Meadows",
-            "at_mi": 0.2,
-            "off_mi": 5.58,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1506496857, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Meadows"
-          },
-          {
-            "name": "Gillams",
-            "at_mi": 0.2,
-            "off_mi": 6.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408920, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Gillams"
-          },
-          {
-            "name": "McIver's",
-            "at_mi": 0.2,
-            "off_mi": 11.57,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408925, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing McIver's"
-          },
-          {
             "name": "Pasadena",
             "at_mi": 18.7,
             "off_mi": 0.52,
@@ -8483,15 +8533,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1557837236, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Pasadena"
-          },
-          {
-            "name": "Cormack",
-            "at_mi": 32.9,
-            "off_mi": 8.29,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4220117666, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Cormack"
           }
         ],
         "hpms_terrain": {
@@ -10020,33 +10061,6 @@
             "spoken": "Passing Mount Moriah"
           },
           {
-            "name": "Meadows",
-            "at_mi": 0.2,
-            "off_mi": 5.58,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1506496857, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Meadows"
-          },
-          {
-            "name": "Gillams",
-            "at_mi": 0.2,
-            "off_mi": 6.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408920, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Gillams"
-          },
-          {
-            "name": "McIver's",
-            "at_mi": 0.2,
-            "off_mi": 11.57,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408925, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing McIver's"
-          },
-          {
             "name": "Gallants",
             "at_mi": 28.3,
             "off_mi": 2.86,
@@ -10074,15 +10088,6 @@
             "spoken": "Passing Stephenville Crossing"
           },
           {
-            "name": "Noels Pond",
-            "at_mi": 49.1,
-            "off_mi": 9.54,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1415626164, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Noels Pond"
-          },
-          {
             "name": "Barachois Brook",
             "at_mi": 50.3,
             "off_mi": 1.23,
@@ -10090,15 +10095,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1669684801, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Barachois Brook"
-          },
-          {
-            "name": "Stephenville",
-            "at_mi": 50.8,
-            "off_mi": 10.78,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1500709744, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Stephenville"
           },
           {
             "name": "St. George's",
@@ -10113,11 +10109,13 @@
             "name": "Robinsons River",
             "category": "river",
             "kind": "point",
-            "at_mi": 72.2,
+            "at_mi": 72.21,
             "lat": 48.2376,
             "lon": -58.73704,
             "spoken": "Crossing the Robinsons River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119196584 (Robinsons River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119196584",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119196584 (Robinsons River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Crabbes River",
@@ -10127,17 +10125,33 @@
             "lat": 48.17334,
             "lon": -58.77405,
             "spoken": "Crossing the Crabbes River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1117550200 (Crabbes River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1117550200",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1117550200 (Crabbes River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Highlands River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 83.07,
+            "lat": 48.10675,
+            "lon": -58.78047,
+            "spoken": "Crossing the Highlands River",
+            "water": "river",
+            "osm": "way 413626667",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 413626667 (Highlands River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Little Codroy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 115.9,
+            "at_mi": 115.87,
             "lat": 47.7947,
             "lon": -59.22427,
             "spoken": "Crossing the Little Codroy River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 134707542 (Little Codroy River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 134707542",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 134707542 (Little Codroy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Codroy Valley",
@@ -10158,6 +10172,18 @@
             "spoken": "Entering Wreckhouse"
           },
           {
+            "name": "Barachois River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 129.79,
+            "lat": 47.64265,
+            "lon": -59.23255,
+            "spoken": "Crossing the Barachois River",
+            "water": "river",
+            "osm": "way 119377379",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 119377379 (Barachois River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Table Mountains",
             "at_mi": 131.7,
             "off_mi": 0.07,
@@ -10167,6 +10193,19 @@
             "spoken": "Entering Table Mountains"
           },
           {
+            "name": "Grand Bay",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 135.38,
+            "lat": 47.59235,
+            "lon": -59.16441,
+            "spoken": "Crossing Grand Bay",
+            "water": "bay",
+            "osm": "relation 13552252",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13552252 (Grand Bay); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 149.4 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 135.41
+          },
+          {
             "name": "Fox Roost",
             "at_mi": 137.0,
             "off_mi": 4.51,
@@ -10174,15 +10213,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1253948267, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Fox Roost"
-          },
-          {
-            "name": "Isle aux Morts",
-            "at_mi": 137.0,
-            "off_mi": 7.85,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1493885004, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Isle aux Morts"
           }
         ],
         "hpms_terrain": {
@@ -10882,15 +10912,6 @@
         "restrictions": [],
         "landmarks": [
           {
-            "name": "Cormack",
-            "at_mi": 1.2,
-            "off_mi": 7.76,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4220117666, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Cormack"
-          },
-          {
             "name": "Pasadena",
             "at_mi": 15.9,
             "off_mi": 0.53,
@@ -10907,33 +10928,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1506496858, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Mount Moriah"
-          },
-          {
-            "name": "Meadows",
-            "at_mi": 33.8,
-            "off_mi": 5.58,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1506496857, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Meadows"
-          },
-          {
-            "name": "Gillams",
-            "at_mi": 33.8,
-            "off_mi": 6.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408920, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Gillams"
-          },
-          {
-            "name": "McIver's",
-            "at_mi": 33.8,
-            "off_mi": 11.57,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408925, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing McIver's"
           }
         ],
         "hpms_terrain": {
@@ -11997,15 +11991,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1555024286, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Sheppardville"
-          },
-          {
-            "name": "King's Point",
-            "at_mi": 72.2,
-            "off_mi": 7.33,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1554365684, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing King's Point"
           },
           {
             "name": "Springdale",
@@ -13222,11 +13207,13 @@
             "name": "Gambo River",
             "category": "river",
             "kind": "point",
-            "at_mi": 27.2,
+            "at_mi": 27.22,
             "lat": 48.73648,
             "lon": -54.23101,
             "spoken": "Crossing the Gambo River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 315152363 (Gambo River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 315152363",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 315152363 (Gambo River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glovertown",
@@ -13241,11 +13228,13 @@
             "name": "Terra Nova River",
             "category": "river",
             "kind": "point",
-            "at_mi": 39.2,
+            "at_mi": 39.22,
             "lat": 48.63884,
             "lon": -54.03997,
             "spoken": "Crossing the Terra Nova River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119682364 (Terra Nova River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119682364",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119682364 (Terra Nova River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Terra Nova National Park",
@@ -13324,11 +13313,13 @@
             "name": "Northwest River",
             "category": "river",
             "kind": "point",
-            "at_mi": 67.8,
+            "at_mi": 67.85,
             "lat": 48.3956,
             "lon": -54.19835,
             "spoken": "Crossing the Northwest River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 153912488 (Northwest River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 153912488",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 153912488 (Northwest River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "George's Brook",
@@ -13338,6 +13329,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 9060351514, projected onto the leg's checked-in route geometry",
             "spoken": "Passing George's Brook"
+          },
+          {
+            "name": "Shoal Harbour River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 86.45,
+            "lat": 48.19909,
+            "lon": -54.02812,
+            "spoken": "Crossing the Shoal Harbour River",
+            "water": "river",
+            "osm": "way 133880194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 133880194 (Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -14090,11 +14093,13 @@
             "name": "Gander River",
             "category": "river",
             "kind": "point",
-            "at_mi": 13.4,
+            "at_mi": 13.41,
             "lat": 48.99626,
             "lon": -54.86673,
             "spoken": "Crossing the Gander River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 886315298 (Gander River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 886315298",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 886315298 (Gander River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glenwood",
@@ -14104,6 +14109,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1487628938, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Glenwood"
+          },
+          {
+            "name": "Salmon River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 16.13,
+            "lat": 49.01076,
+            "lon": -54.91793,
+            "spoken": "Crossing the Salmon River",
+            "water": "river",
+            "osm": "way 384269425",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 384269425 (Salmon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lewisporte",
@@ -14133,15 +14150,6 @@
             "spoken": "Passing Brown's Arm"
           },
           {
-            "name": "Point of Bay",
-            "at_mi": 31.9,
-            "off_mi": 10.25,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1524163735, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Point of Bay"
-          },
-          {
             "name": "Laurenceton",
             "at_mi": 32.3,
             "off_mi": 6.8,
@@ -14169,41 +14177,17 @@
             "spoken": "Passing Norris Arm"
           },
           {
-            "name": "Peterview",
-            "at_mi": 37.5,
-            "off_mi": 5.0,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1520526229, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Peterview"
-          },
-          {
-            "name": "Botwood",
-            "at_mi": 37.5,
-            "off_mi": 6.27,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 107362093, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Botwood"
-          },
-          {
-            "name": "Northern Arm",
-            "at_mi": 37.5,
-            "off_mi": 8.84,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1520526221, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Northern Arm"
-          },
-          {
             "name": "Exploits River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.7,
+            "at_mi": 46.59,
             "lat": 49.0228,
             "lon": -55.4477,
             "spoken": "Crossing the Exploits River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 886594212 (Exploits River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 886594212",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 886594212 (Exploits River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 46.71
           },
           {
             "name": "Bishops Falls",
@@ -15308,6 +15292,20 @@
             "spoken": "Passing Bishops Falls"
           },
           {
+            "name": "",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 4.54,
+            "lat": 48.94225,
+            "lon": -55.75013,
+            "spoken": "",
+            "water": "lake",
+            "osm": "way 143979801",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 143979801 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.0 times the road over the water, and 73 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 4.81,
+            "silent": "unnamed"
+          },
+          {
             "name": "Badger",
             "at_mi": 18.2,
             "off_mi": 0.42,
@@ -15335,15 +15333,6 @@
             "spoken": "Passing Springdale"
           },
           {
-            "name": "King's Point",
-            "at_mi": 58.3,
-            "off_mi": 7.34,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1554365684, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing King's Point"
-          },
-          {
             "name": "Sheppardville",
             "at_mi": 69.8,
             "off_mi": 0.28,
@@ -15351,6 +15340,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1555024286, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Sheppardville"
+          },
+          {
+            "name": "Birchy Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 83.22,
+            "lat": 49.3415,
+            "lon": -56.67041,
+            "spoken": "Crossing Birchy Lake",
+            "water": "lake",
+            "osm": "relation 6606239",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 6606239 (Birchy Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 196.0 times the road over the water, and 50 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 83.24
           },
           {
             "name": "Hampden",
@@ -16149,38 +16151,14 @@
             "name": "Exploits River",
             "category": "river",
             "kind": "point",
-            "at_mi": 12.6,
+            "at_mi": 12.55,
             "lat": 49.02279,
             "lon": -55.44771,
             "spoken": "Crossing the Exploits River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 886594212 (Exploits River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
-          },
-          {
-            "name": "Peterview",
-            "at_mi": 21.7,
-            "off_mi": 5.0,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1520526229, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Peterview"
-          },
-          {
-            "name": "Botwood",
-            "at_mi": 21.7,
-            "off_mi": 6.27,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 107362093, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Botwood"
-          },
-          {
-            "name": "Northern Arm",
-            "at_mi": 21.7,
-            "off_mi": 8.84,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1520526221, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Northern Arm"
+            "water": "river",
+            "osm": "way 886594212",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 886594212 (Exploits River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 12.68
           },
           {
             "name": "Norris Arm",
@@ -16210,15 +16188,6 @@
             "spoken": "Passing Laurenceton"
           },
           {
-            "name": "Point of Bay",
-            "at_mi": 27.3,
-            "off_mi": 10.25,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1524163735, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Point of Bay"
-          },
-          {
             "name": "Brown's Arm",
             "at_mi": 29.4,
             "off_mi": 8.44,
@@ -16246,6 +16215,18 @@
             "spoken": "Passing Lewisporte"
           },
           {
+            "name": "Salmon River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.96,
+            "lat": 49.01073,
+            "lon": -54.91798,
+            "spoken": "Crossing the Salmon River",
+            "water": "river",
+            "osm": "way 384269425",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 384269425 (Salmon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Glenwood",
             "at_mi": 45.4,
             "off_mi": 0.29,
@@ -16258,11 +16239,13 @@
             "name": "Gander River",
             "category": "river",
             "kind": "point",
-            "at_mi": 45.7,
+            "at_mi": 45.66,
             "lat": 48.99626,
             "lon": -54.86673,
             "spoken": "Crossing the Gander River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 886315298 (Gander River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 886315298",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 886315298 (Gander River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Appleton",
@@ -17781,13 +17764,17 @@
             "spoken": "Passing Fox Roost"
           },
           {
-            "name": "Isle aux Morts",
-            "at_mi": 0.0,
-            "off_mi": 7.85,
-            "category": "village",
+            "name": "Grand Bay",
+            "category": "water",
             "kind": "point",
-            "source": "OpenStreetMap place=town node 1493885004, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Isle aux Morts"
+            "at_mi": 1.6,
+            "lat": 47.5922,
+            "lon": -59.16429,
+            "spoken": "Crossing Grand Bay",
+            "water": "bay",
+            "osm": "relation 13552252",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13552252 (Grand Bay); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 149.5 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.62
           },
           {
             "name": "Table Mountains",
@@ -17797,6 +17784,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 33952815, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Table Mountains"
+          },
+          {
+            "name": "Barachois River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 7.22,
+            "lat": 47.64261,
+            "lon": -59.23266,
+            "spoken": "Crossing the Barachois River",
+            "water": "river",
+            "osm": "way 119377379",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 119377379 (Barachois River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Wreckhouse",
@@ -17820,31 +17819,49 @@
             "name": "Little Codroy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 21.1,
+            "at_mi": 21.13,
             "lat": 47.79467,
             "lon": -59.22443,
             "spoken": "Crossing the Little Codroy River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 134707542 (Little Codroy River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 134707542",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 134707542 (Little Codroy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Highlands River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 53.91,
+            "lat": 48.10676,
+            "lon": -58.78062,
+            "spoken": "Crossing the Highlands River",
+            "water": "river",
+            "osm": "way 413626667",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 413626667 (Highlands River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Crabbes River",
             "category": "river",
             "kind": "point",
-            "at_mi": 58.9,
+            "at_mi": 58.87,
             "lat": 48.17336,
             "lon": -58.77448,
             "spoken": "Crossing the Crabbes River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1117550200 (Crabbes River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1117550200",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1117550200 (Crabbes River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Robinsons River",
             "category": "river",
             "kind": "point",
-            "at_mi": 64.7,
+            "at_mi": 64.74,
             "lat": 48.23782,
             "lon": -58.73731,
             "spoken": "Crossing the Robinsons River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1119196584 (Robinsons River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1119196584",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1119196584 (Robinsons River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "St. George's",
@@ -17856,15 +17873,6 @@
             "spoken": "Passing St. George's"
           },
           {
-            "name": "Stephenville",
-            "at_mi": 86.1,
-            "off_mi": 10.79,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1500709744, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Stephenville"
-          },
-          {
             "name": "Barachois Brook",
             "at_mi": 86.6,
             "off_mi": 1.24,
@@ -17872,15 +17880,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1669684801, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Barachois Brook"
-          },
-          {
-            "name": "Noels Pond",
-            "at_mi": 87.8,
-            "off_mi": 9.54,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1415626164, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Noels Pond"
           },
           {
             "name": "Stephenville Crossing",
@@ -17910,6 +17909,20 @@
             "spoken": "Passing Gallants"
           },
           {
+            "name": "",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 119.71,
+            "lat": 48.79724,
+            "lon": -58.06207,
+            "spoken": "",
+            "water": "river",
+            "osm": "relation 2866542",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2866542 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 11.8 times the road over the water, and 0 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 120.09,
+            "silent": "unnamed"
+          },
+          {
             "name": "Mount Moriah",
             "at_mi": 136.8,
             "off_mi": 4.43,
@@ -17917,33 +17930,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1506496858, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Mount Moriah"
-          },
-          {
-            "name": "Meadows",
-            "at_mi": 136.8,
-            "off_mi": 5.58,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1506496857, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Meadows"
-          },
-          {
-            "name": "Gillams",
-            "at_mi": 136.8,
-            "off_mi": 6.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408920, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Gillams"
-          },
-          {
-            "name": "McIver's",
-            "at_mi": 136.8,
-            "off_mi": 11.57,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 4188408925, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing McIver's"
           }
         ],
         "hpms_terrain": {
@@ -19361,6 +19347,18 @@
             "spoken": "Passing Flatrock"
           },
           {
+            "name": "Waterford River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 0.95,
+            "lat": 47.55347,
+            "lon": -52.71235,
+            "spoken": "Crossing the Waterford River",
+            "water": "river",
+            "osm": "way 109941615",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 109941615 (Waterford River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Petty Harbour-Maddox Cove",
             "at_mi": 4.4,
             "off_mi": 3.82,
@@ -19388,24 +19386,6 @@
             "spoken": "Passing Paradise"
           },
           {
-            "name": "Lance Cove",
-            "at_mi": 9.9,
-            "off_mi": 8.48,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1432146852, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Lance Cove"
-          },
-          {
-            "name": "Freshwater",
-            "at_mi": 9.9,
-            "off_mi": 9.46,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1431434730, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Freshwater"
-          },
-          {
             "name": "Portugal Cove - St. Philip's",
             "at_mi": 10.0,
             "off_mi": 4.27,
@@ -19415,15 +19395,6 @@
             "spoken": "Passing Portugal Cove - St. Philip's"
           },
           {
-            "name": "Wabana",
-            "at_mi": 10.0,
-            "off_mi": 10.09,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 13506478265, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Wabana"
-          },
-          {
             "name": "Bay Bulls",
             "at_mi": 14.3,
             "off_mi": 10.58,
@@ -19431,6 +19402,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 1389879936, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Bay Bulls"
+          },
+          {
+            "name": "Manuels River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 15.26,
+            "lat": 47.46377,
+            "lon": -52.91985,
+            "spoken": "Crossing the Manuels River",
+            "water": "river",
+            "osm": "way 128816922",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 128816922 (Manuels River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Conception Bay South",
@@ -19586,23 +19569,16 @@
             "spoken": "Passing Chapel Arm"
           },
           {
-            "name": "Dildo",
-            "at_mi": 54.7,
-            "off_mi": 8.17,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1452579483, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Dildo"
-          },
-          {
             "name": "Northeast River",
             "category": "river",
             "kind": "point",
-            "at_mi": 66.2,
+            "at_mi": 66.19,
             "lat": 47.34742,
             "lon": -53.71813,
             "spoken": "Crossing the Northeast River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 131819689 (Northeast River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 131819689",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 131819689 (Northeast River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Long Harbour-Mount Arlington Heights",
@@ -21756,6 +21732,18 @@
             "spoken": "Passing Torbay"
           },
           {
+            "name": "Waterford River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 0.96,
+            "lat": 47.55347,
+            "lon": -52.71235,
+            "spoken": "Crossing the Waterford River",
+            "water": "river",
+            "osm": "way 109941615",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 109941615 (Waterford River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Petty Harbour-Maddox Cove",
             "at_mi": 4.4,
             "off_mi": 3.82,
@@ -21783,24 +21771,6 @@
             "spoken": "Passing Paradise"
           },
           {
-            "name": "Lance Cove",
-            "at_mi": 9.9,
-            "off_mi": 8.48,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1432146852, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Lance Cove"
-          },
-          {
-            "name": "Freshwater",
-            "at_mi": 9.9,
-            "off_mi": 9.46,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1431434730, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Freshwater"
-          },
-          {
             "name": "Portugal Cove - St. Philip's",
             "at_mi": 10.0,
             "off_mi": 4.27,
@@ -21808,6 +21778,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 3797254175, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Portugal Cove - St. Philip's"
+          },
+          {
+            "name": "Manuels River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 15.31,
+            "lat": 47.46377,
+            "lon": -52.91985,
+            "spoken": "Crossing the Manuels River",
+            "water": "river",
+            "osm": "way 128816922",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 128816922 (Manuels River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Conception Bay South",
@@ -21945,15 +21927,6 @@
             "spoken": "Passing Dildo"
           },
           {
-            "name": "Long Harbour-Mount Arlington Heights",
-            "at_mi": 60.3,
-            "off_mi": 7.52,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 1449247795, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Long Harbour-Mount Arlington Heights"
-          },
-          {
             "name": "Chapel Arm",
             "at_mi": 62.1,
             "off_mi": 1.69,
@@ -22008,14 +21981,28 @@
             "spoken": "Passing Sunnyside"
           },
           {
+            "name": "Deep Bight River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 111.9,
+            "lat": 48.09764,
+            "lon": -53.94842,
+            "spoken": "Crossing the Deep Bight River",
+            "water": "river",
+            "osm": "way 132305188",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132305188 (Deep Bight River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Lower Shoal Harbour River",
             "category": "river",
             "kind": "point",
-            "at_mi": 116.7,
+            "at_mi": 116.69,
             "lat": 48.15163,
             "lon": -53.96213,
             "spoken": "Crossing the Lower Shoal Harbour River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 132340995",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 132340995 (Lower Shoal Harbour River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "George's Brook",
