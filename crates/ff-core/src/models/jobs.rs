@@ -1033,6 +1033,15 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// loads; a cell whose boards post no load carries no share (6 cells at
 /// the present calibration, so the mean is over 1,590).
 ///
+/// Recalibrated 2026-12-10, after every load began going only to a town
+/// that takes its freight (a pick steps past a spread town that takes
+/// none). The fleet is now 551 pairs, 1,653 cells, 1,647 with loads:
+/// 40.91% with no weight, and 0.15 fell to 18.34%. Bisection puts p at
+/// about w = 0.163, which rounds to 0.16; 0.16 measures 19.00%, on the
+/// floor of the survey range, and fails the range test. w = 0.17, the
+/// nearest two-figure value inside the range, measures 19.64% of loads,
+/// 30.94% of loaded miles pooled.
+///
 /// Recalibrated 2026-12-08, after boards began holding each carrier's
 /// run-band minimum, with the Canadian nationals' minimum lowered from 400
 /// to 250 miles in the same change (Orinks's choice: at 400 a level 1
@@ -1055,7 +1064,7 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.15;
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.17;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {
