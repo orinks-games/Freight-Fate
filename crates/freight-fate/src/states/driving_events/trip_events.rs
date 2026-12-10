@@ -1107,7 +1107,7 @@ impl DrivingState {
         ctx: &mut GameContext,
         event: &TripEvent,
     ) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || event.kind != TripEventKind::GpsCue {
+        if !self.arrives_by_town_exit() || event.kind != TripEventKind::GpsCue {
             return false;
         }
         let Some(cue) = event.data.cue.as_ref() else {
@@ -1128,14 +1128,15 @@ impl DrivingState {
     /// delivery leaves the highway at the destination exit at least a mile
     /// before that, so its 15 mile per hour limit was announced two miles out
     /// and then never took effect -- the driver slowed for a sign that never
-    /// came (playtest transcript, 2026-07-20). Pickup legs and facility
-    /// approach chains do drive to the gate, and keep their warning.
+    /// came (playtest transcript, 2026-07-20). A drive that runs its route to
+    /// the gate (a same-town pickup, a pickup on the shipper's streets) does
+    /// drive into it, and keeps its warning.
     pub fn should_ignore_unreachable_zone_cue(
         &mut self,
         ctx: &mut GameContext,
         event: &TripEvent,
     ) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || event.kind != TripEventKind::GpsCue {
+        if !self.arrives_by_town_exit() || event.kind != TripEventKind::GpsCue {
             return false;
         }
         let Some(zone) = event.data.zone.as_ref() else {
@@ -1427,7 +1428,7 @@ impl DrivingState {
 
     /// `_should_ignore_untaken_destination_facility_event(event)`.
     pub fn should_ignore_untaken_destination_facility_event(&self, event: &TripEvent) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || self.destination_exit_taken {
+        if !self.arrives_by_town_exit() || self.destination_exit_taken {
             return false;
         }
         let Some(zone) = event.data.zone.as_ref() else {

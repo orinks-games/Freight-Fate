@@ -764,6 +764,7 @@ pub struct BakedFacilityApproach {
     pub source_note: String,
     pub driveway: Option<BakedDriveway>,
     pub exit_chains: Vec<BakedExitChain>,
+    pub departure: Option<BakedExitChain>,
 }
 
 impl From<&FacilityApproach> for BakedFacilityApproach {
@@ -794,6 +795,7 @@ impl From<&FacilityApproach> for BakedFacilityApproach {
             source_note: value.source_note.clone(),
             driveway: value.driveway.as_ref().map(BakedDriveway::from),
             exit_chains: to_mirror(&value.exit_chains),
+            departure: value.departure.as_ref().map(BakedExitChain::from),
         }
     }
 }
@@ -826,6 +828,7 @@ impl From<BakedFacilityApproach> for FacilityApproach {
             source_note: value.source_note,
             driveway: value.driveway.map(Driveway::from),
             exit_chains: from_mirror(value.exit_chains),
+            departure: value.departure.map(ExitChain::from),
         }
     }
 }

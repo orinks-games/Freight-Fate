@@ -10,9 +10,35 @@ use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
 impl DrivingState {
+    /// Whether this drive leaves the highway at its arrival town's exit:
+    /// every delivery, and a pickup in another town whose shipper's streets
+    /// are not on the route (`ff_core::sim::facility_arrival`).
+    pub fn arrives_by_town_exit(&self) -> bool {
+        self.arrival_way.by_town_exit()
+    }
+
+    /// The town and facility this drive ends at: the shipper on a pickup,
+    /// the receiver otherwise.
+    pub fn arrival_facility(&self) -> (&str, &str) {
+        if self.phase == DRIVE_PHASE_PICKUP {
+            (&self.job.origin, &self.job.origin_location)
+        } else {
+            (&self.job.destination, &self.job.destination_location)
+        }
+    }
+
+    /// The spoken name of the facility this drive ends at.
+    pub fn arrival_facility_text(&self, ctx: &GameContext) -> String {
+        if self.phase == DRIVE_PHASE_PICKUP {
+            self.pickup_facility_text(ctx)
+        } else {
+            self.destination_facility_text(ctx)
+        }
+    }
+
     /// `_destination_exit_stop()`.
     pub fn destination_exit_stop(&mut self, ctx: &mut GameContext) -> Option<RoadStop> {
-        if self.phase != DRIVE_PHASE_DELIVERY || self.destination_exit_taken {
+        if !self.arrives_by_town_exit() || self.destination_exit_taken {
             return None;
         }
         if self.departure_chain {
@@ -38,7 +64,7 @@ impl DrivingState {
             return None;
         }
         let mut stop = RoadStop::new(
-            &self.destination_facility_text(ctx),
+            &self.arrival_facility_text(ctx),
             at_mi,
             "delivery_destination",
         );
@@ -54,7 +80,7 @@ impl DrivingState {
     /// mile before the end sat at the terminal on a one-mile approach, and
     /// every miss looped back onto it (Ketchikan agent drive, 2026-12-03).
     pub fn off_the_highway_from_the_start(&mut self, ctx: &GameContext) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || !self.all_town_streets() {
+        if !self.arrives_by_town_exit() || !self.all_town_streets() {
             return false;
         }
         if !self.destination_exit_taken {
@@ -260,12 +286,11 @@ impl DrivingState {
             .and_then(|(_, found)| found.clone())
     }
 
-    /// Where the delivery leaves the road, for the agent server's `status`:
+    /// Where the drive leaves the road, for the agent server's `status`:
     /// None once the destination exit is taken, on the origin's streets and
-    /// outside the delivery phase.
+    /// on a drive that runs its route to the gate.
     pub fn destination_arrival_ahead(&self, ctx: &GameContext) -> Option<DestinationArrival> {
-        if self.phase != DRIVE_PHASE_DELIVERY || self.destination_exit_taken || self.departure_chain
-        {
+        if !self.arrives_by_town_exit() || self.destination_exit_taken || self.departure_chain {
             return None;
         }
         Some(destination_arrival(ctx.world, &self.trip, false))

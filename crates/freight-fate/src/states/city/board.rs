@@ -132,34 +132,40 @@ pub fn job_origin_is_this_yard(ctx: &GameContext, job: &Job, terminal_name: &str
 }
 
 /// Driving hours from the board to the shipper's dock: nothing for a load
-/// from this yard, else the facility approach, after the corridor to the
-/// origin city when dispatch relayed the load from a nearby one.
+/// from this yard, else the facility approach, or the corridor to the origin
+/// city when dispatch relayed the load from a nearby one (with the shipper's
+/// streets on its end when the drive takes them).
 fn pickup_drive_hours(ctx: &GameContext, job: &Job) -> f64 {
     if job_origin_is_this_yard(ctx, job, &parked_at(ctx).name) {
         return 0.0;
     }
     let here = ctx.world.resolve_city_key(&profile(ctx).current_city);
     let origin = ctx.world.resolve_city_key(&job.origin);
-    let corridor_h = if origin != here {
+    let route = if origin != here {
         ctx.world
             .supported_route(&here, &origin, None)
             .ok()
             .flatten()
-            .map(|corridor| route_drive_hours(Some(&corridor), 0.0, Some(ctx.world)))
-            .unwrap_or(0.0)
+            .map(|corridor| {
+                ctx.world.pickup_deadhead_route(
+                    &corridor,
+                    &origin,
+                    &job.origin_location,
+                    ctx.settings.facility_streets,
+                )
+            })
     } else {
-        0.0
-    };
-    corridor_h
-        + ctx
-            .world
+        ctx.world
             .facility_approach_route_with(
                 &job.origin,
                 &job.origin_location,
                 ctx.settings.facility_streets,
             )
-            .map(|approach| route_drive_hours(Some(&approach), 0.0, Some(ctx.world)))
-            .unwrap_or(0.0)
+            .ok()
+    };
+    route
+        .map(|route| route_drive_hours(Some(&route), 0.0, Some(ctx.world)))
+        .unwrap_or(0.0)
 }
 
 /// `JobBoardState._locked_reason`: why this driver cannot take the job, or "".
@@ -945,15 +951,13 @@ impl JobBoardState {
             ctx.say("That load's city is no longer on the network. Dispatch pulled the offer.");
             return;
         };
-        // A shipper with no baked approach is reached at the city itself.
-        let route = match ctx.world.facility_approach_route_with(
+        // Off at the town's exit, unless the drive takes the shipper's streets.
+        let route = ctx.world.pickup_deadhead_route(
+            &corridor,
             &origin,
             &job.origin_location,
             ctx.settings.facility_streets,
-        ) {
-            Ok(approach) => corridor.then(&approach),
-            Err(_) => corridor.clone(),
-        };
+        );
         let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
         profile_mut(ctx).dispatch_board_cache = None;
         // The facility text already names its city; whole miles for a run
@@ -1217,14 +1221,12 @@ fn dispatch_accepted_board_job(ctx: &mut GameContext, job: Job) {
             ctx.say("That load's city is no longer on the network. Dispatch pulled the offer.");
             return;
         };
-        let route = match ctx.world.facility_approach_route_with(
+        let route = ctx.world.pickup_deadhead_route(
+            &corridor,
             &origin,
             &job.origin_location,
             ctx.settings.facility_streets,
-        ) {
-            Ok(approach) => corridor.then(&approach),
-            Err(_) => corridor.clone(),
-        };
+        );
         let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
         profile_mut(ctx).dispatch_board_cache = None;
         let line = format!(

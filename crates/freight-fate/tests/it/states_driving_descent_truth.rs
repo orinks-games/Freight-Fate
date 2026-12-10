@@ -22,7 +22,7 @@
 //! to five miles an hour a second, on dips a quarter of a mile long. The
 //! sentence fired on a single frame's arithmetic -- speed more than ten over
 //! the ceiling interactive descent control had just imposed
-//! ([`DESCENT_SAFE_MAX_MPH`], 55) -- which on a 75 mph road with cruise set at
+//! (a flat 55 then) -- which on a 75 mph road with cruise set at
 //! 80 is true on the FIRST frame of every dip, before the control has done
 //! anything at all, and while it is about to do it successfully.
 //!

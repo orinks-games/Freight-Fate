@@ -1552,8 +1552,8 @@ fn test_descent_control_holds_the_set_speed_under_the_safe_ceiling() {
     let mut d = a_real_drive(&mut app);
     d.cruise_mph = Some(65.0);
     assert_eq!(d.descent_hold_mph(), 65.0);
-    d.cruise_descent_mph = Some(DESCENT_SAFE_MAX_MPH);
-    assert_eq!(d.descent_hold_mph(), DESCENT_SAFE_MAX_MPH);
+    d.cruise_descent_mph = Some(55.0);
+    assert_eq!(d.descent_hold_mph(), 55.0);
 }
 
 #[test]

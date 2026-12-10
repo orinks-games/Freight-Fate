@@ -434,7 +434,7 @@ pub fn match_roles(tags: &TagList, name: &str) -> BTreeMap<String, RoleMatch> {
 
 /// The object's own naming tags, lowercased, for whole-word tests; the given
 /// name when it carries none.
-fn naming_text(tags: &TagList, name: &str) -> String {
+pub(super) fn naming_text(tags: &TagList, name: &str) -> String {
     let named = ["name", "operator", "brand"]
         .iter()
         .any(|key| tag(tags, key).is_some_and(|v| !v.is_empty()));
@@ -772,6 +772,72 @@ mod tests {
             &[("building", "warehouse"), ("shop", "wholesale")]
         ));
         assert!(!screen_endpoint("cross_dock", "Gone", None).0);
+        // Director ruling 2026-12-10: four places the screen was too broad.
+        // A wholesale distributor's warehouse, named as one, is a site.
+        assert!(accepted(
+            "grocery_retail_dc",
+            "Best Value Wholesale Distribution Incorporated",
+            &[("building", "warehouse"), ("shop", "wholesale")]
+        ));
+        assert!(accepted(
+            "company_yard",
+            "Shamrock Foodservice Warehouse",
+            &[("shop", "wholesale")]
+        ));
+        // A warehouse club is still a shop (Costco, above).
+        // A building of no stated kind, named for the trade.
+        assert!(accepted(
+            "parcel_hub",
+            "UPS Chicago Hub",
+            &[("building", "yes"), ("operator", "UPS")]
+        ));
+        assert!(!accepted(
+            "dry_warehouse",
+            "Ames Lab - Warehouse",
+            &[("building", "university")]
+        ));
+        assert!(!accepted(
+            "parcel_hub",
+            "Main Street Bakery",
+            &[("building", "yes")]
+        ));
+        assert!(!accepted(
+            "manufacturing_plant",
+            "Ralls Hall: Electronics Engineering Technology & Automotive Manufacturing Technology",
+            &[("building", "yes")]
+        ));
+        // An industrial building with a historic tag.
+        assert!(accepted(
+            "grocery_retail_dc",
+            "Glorioso's Importers & Distributors of Specialty Foods",
+            &[("building", "industrial"), ("historic", "building")]
+        ));
+        assert!(!accepted(
+            "port_terminal",
+            "The 1833 Buffalo Lighthouse",
+            &[("historic", "lighthouse")]
+        ));
+        // A rail-served site's own spur; never a main line, never for a
+        // warehouse.
+        assert!(accepted(
+            "intermodal_ramp",
+            "",
+            &[
+                ("railway", "rail"),
+                ("service", "spur"),
+                ("usage", "industrial")
+            ]
+        ));
+        assert!(!accepted(
+            "dry_warehouse",
+            "",
+            &[("railway", "rail"), ("service", "spur")]
+        ));
+        assert!(!accepted(
+            "intermodal_ramp",
+            "Red Rock Subdivision",
+            &[("railway", "rail"), ("usage", "main")]
+        ));
         assert!(accepted(
             "cold_storage",
             "Americold",

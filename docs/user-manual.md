@@ -1061,7 +1061,7 @@ Settings save as you change them. Use Up or Down to choose a setting, then Right
 
 ### Driving assistance and speed keeper
 
-Choose how much driving you'd like to handle yourself. Realistic keeps safety support but leaves you to steer, while Balanced adds help following the road and stopping at facilities. All assists keeps the truck centered in its lane, takes route exits, and limits assisted descents to 55 miles per hour.
+Choose how much driving you'd like to handle yourself. Realistic keeps safety support but leaves you to steer, while Balanced adds help following the road and stopping at facilities. All assists keeps the truck centered in its lane and takes route exits.
 
 Adjusting an assistance setting changes the preset name to Custom. Your driving pace, legal hours, transmission, weather and traffic sources, and separate options stay as they are. On the first-launch screen, Escape keeps your selection.
 
