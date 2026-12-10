@@ -342,11 +342,10 @@ impl SettingsCategoryState {
             SpeechSpec {
                 label: dyn_label(|s| format!("Place callouts: {}", s.place_callouts)),
                 action: adjust(|s, ctx, d| s.cycle_place_callouts(ctx, d)),
-                help: "Place names along the road. Sparse speaks only the town \
-                       names that explain a speed limit change, like Entering \
-                       Strawberry before its 35. All adds the towns the route \
-                       passes. Off silences place names. Speed limits are never \
-                       affected.",
+                help: "Place names along the road. Sparse speaks only the towns \
+                       with a speed limit of their own, like Entering \
+                       Strawberry. All adds the towns the route passes. Off \
+                       silences place names. Speed limits are never affected.",
             },
             SpeechSpec {
                 label: dyn_label(|s| {
