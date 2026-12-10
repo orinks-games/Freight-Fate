@@ -41,6 +41,8 @@ use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_
 
 use super::router::{Edge, Miles, RouteGraph};
 use super::segments::{is_named, street_name, JUNCTION_LINK, TURN_MIN_DEG};
+use crate::pyjson::Value;
+use crate::pyobj;
 
 /// The load a corner is priced at: full. A chain is baked once for every
 /// trip, and the loaded corner is the slower one.
@@ -85,6 +87,30 @@ pub fn street_stem(road: &str) -> String {
         words.pop();
     }
     words.join(" ")
+}
+
+/// The layer's provenance for how a chain's streets are chosen, written to
+/// `generated.street_choice` on every run.
+pub fn street_choice_sources() -> Value {
+    Value::Object(pyobj! {
+        "cost" => "derived: the fastest path by travel time. Each edge is timed at its read \
+            maxspeed (a km/h sign converted exactly), else 25 mph on a named street and 15 mph \
+            on a nameless one (assumed). A change of street that turns 28 degrees or more adds \
+            the truck's corner losses: braking from the street's speed to the loaded corner \
+            speed of ff_core's corner model at 0.4 m/s2, and building back at 0.4 m/s2. The \
+            search runs on edges, so no chain turns back on itself.",
+        "truck_rules" => "read: oneway=* (a roundabout is one way unless tagged), maxheight \
+            under 13 ft 6 in, maxweight or maxweight:hgv under 40 tons, hgv, motor_vehicle, \
+            vehicle or goods=no, closed access, and blocking barrier nodes. derived: a gate \
+            within 150 ft of a movable bridge on a public road is the bridge's traffic gate \
+            and does not close the street.",
+        "departure" => "derived: each chain's departure is routed out of the site to the node \
+            its arrival starts from, under the same rules, so it keeps to one-way streets; a \
+            row without one departs on its arrival reversed.",
+        "counted_not_weighed" => "read and counted in coverage.streets: miles on \
+            highway=residential and on hgv=designated ways. The router weighs neither \
+            (rulings of 2026-12-10).",
+    })
 }
 
 /// The limit an edge is timed at, in mph.

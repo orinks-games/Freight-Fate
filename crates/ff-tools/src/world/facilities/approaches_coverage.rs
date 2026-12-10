@@ -76,6 +76,8 @@ struct Block {
     ambiguous: i64,
     conflicts: i64,
     driveways: i64,
+    residential_mi: f64,
+    designated_mi: f64,
 }
 
 impl Block {
@@ -101,6 +103,8 @@ impl Block {
             ambiguous: 0,
             conflicts: 0,
             driveways: 0,
+            residential_mi: 0.0,
+            designated_mi: 0.0,
         }
     }
 
@@ -174,6 +178,14 @@ impl Block {
         self.conflicts += count("conflicts");
         self.town_line += count("crosses_town_line");
         self.driveways += i64::from(truthy(chain.get("driveway")));
+        let miles = |k: &str| {
+            counts
+                .and_then(|c| c.get(k))
+                .and_then(Value::as_f64)
+                .unwrap_or(0.0)
+        };
+        self.residential_mi += miles("residential_mi");
+        self.designated_mi += miles("designated_mi");
     }
 
     fn into_object(self) -> Object {
@@ -222,17 +234,39 @@ impl Block {
         );
         o.insert("driveways", self.driveways.into());
         o.insert("limit_read_ratio", ratio.into());
+        // Shares of chain miles, READ from the way tags (2026-12-10 rulings:
+        // counted, not weighed by the router).
+        let share = |part: f64| {
+            if miles != 0.0 {
+                round_py_n(part / miles, 4)
+            } else {
+                0.0
+            }
+        };
+        o.insert(
+            "residential_miles",
+            round_py_n(self.residential_mi, 2).into(),
+        );
+        o.insert("residential_share", share(self.residential_mi).into());
+        o.insert(
+            "hgv_designated_miles",
+            round_py_n(self.designated_mi, 2).into(),
+        );
+        o.insert("hgv_designated_share", share(self.designated_mi).into());
         o
     }
 }
 
 /// The `streets` block: per chain family, the limits, controls and turns.
 fn street_coverage(rows: &Object) -> Value {
-    let (mut default, mut exits) = (Block::new(), Block::new());
+    let (mut default, mut exits, mut departures) = (Block::new(), Block::new(), Block::new());
     let mut failed: BTreeMap<String, i64> = BTreeMap::new();
     for (_, row) in rows.iter() {
         if truthy(row.get("turn_level")) {
             default.add(row);
+            if let Some(departure) = row.get("departure").filter(|d| d.as_object().is_some()) {
+                departures.add(departure);
+            }
         }
         for chain in row
             .get("exit_chains")
@@ -258,6 +292,7 @@ fn street_coverage(rows: &Object) -> Value {
     let mut o = Object::new();
     o.insert("default_chains", Value::Object(default.into_object()));
     o.insert("exit_chains", Value::Object(exit_obj));
+    o.insert("departure_chains", Value::Object(departures.into_object()));
     Value::Object(o)
 }
 

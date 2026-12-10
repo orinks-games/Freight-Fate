@@ -55,6 +55,7 @@ pub fn reversed(g: &RouteGraph) -> RouteGraph {
         controls: g.controls.clone(),
         fill_mph: g.fill_mph.clone(),
         designated: g.designated.clone(),
+        residential: g.residential.clone(),
         against_oneway: g.against_oneway,
         mirrored: !g.mirrored,
     }

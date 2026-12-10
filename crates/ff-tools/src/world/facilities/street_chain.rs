@@ -198,7 +198,7 @@ impl Driveway {
 }
 
 /// The intersection counts of one chain, for the layer's accounting.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct StreetCounts {
     pub intersections: usize,
     pub controlled: usize,
@@ -210,6 +210,12 @@ pub struct StreetCounts {
     /// Edges on a public street: zero is a ramp that leads straight into a lot.
     pub street_edges: usize,
     pub crosses_town_line: usize,
+    /// READ: miles on `highway=residential` ways, and on ways tagged
+    /// `hgv=designated`. Counted for the layer's meta; the router weighs
+    /// neither (director ruling 2026-12-10: a road class is not a truck ban,
+    /// and a designation has no sourced weight).
+    pub residential_mi: f64,
+    pub designated_mi: f64,
 }
 
 impl StreetCounts {
@@ -221,6 +227,8 @@ impl StreetCounts {
             "conflicts" => self.conflicts,
             "street_edges" => self.street_edges,
             "crosses_town_line" => self.crosses_town_line,
+            "residential_mi" => round_py_n(self.residential_mi, 2),
+            "designated_mi" => round_py_n(self.designated_mi, 2),
         })
     }
 }
@@ -397,8 +405,15 @@ pub fn annotate_way(
         ..StreetCounts::default()
     };
     let mut along = vec![0.0];
-    for edge in &path.edges {
+    for (i, edge) in path.edges.iter().enumerate() {
         along.push(along[along.len() - 1] + edge.miles);
+        let pair = (nodes[i], nodes[i + 1]);
+        if g.residential.contains(&pair) {
+            counts.residential_mi += edge.miles;
+        }
+        if g.designated.contains(&pair) {
+            counts.designated_mi += edge.miles;
+        }
     }
     let mut kinds_at: BTreeMap<usize, BTreeSet<ControlKind>> = BTreeMap::new();
     for k in 1..n {

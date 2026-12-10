@@ -35,6 +35,7 @@ use super::endpoints_curated::placed_by_name;
 use super::osm_router::{OsmRouter, RouterInputs};
 use super::screen::screen_endpoint;
 use super::street_chain::{exit_terminals, LimitTable};
+use super::street_cost::street_choice_sources;
 use super::town::{StatCanCentres, TownJudge};
 use super::town_census::{self, CensusTowns};
 use crate::cli::{Args, Spec};
@@ -418,6 +419,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         run.insert("town_boundary", town_boundary.as_str().into());
     }
     generated.insert(run_key(&sel), Value::Object(run));
+    generated.insert("street_choice", street_choice_sources());
 
     let mut sources: Vec<Value> = payload
         .get("sources")

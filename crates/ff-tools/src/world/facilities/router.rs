@@ -212,6 +212,8 @@ pub struct RouteGraph {
     pub fill_mph: HashMap<(i64, i64), f64>,
     /// Public edges on ways tagged `hgv=designated`, both directions.
     pub designated: HashSet<(i64, i64)>,
+    /// Public edges on `highway=residential` ways, both directions.
+    pub residential: HashSet<(i64, i64)>,
     /// Public edges driven against their way's `oneway`: never routed.
     pub against_oneway: usize,
     /// Every edge turned around ([`super::outbound::reversed`]): a path
@@ -275,6 +277,7 @@ struct NetWay {
     /// may be driven.
     oneway: Oneway,
     designated: bool,
+    residential: bool,
     service: bool,
     major: bool,
     mph: Option<f64>,
@@ -389,6 +392,7 @@ impl RoadNet {
                     && (bans_trucks(&way.tags) || too_low_or_light(&way.tags)),
                 oneway: oneway_of(&way.tags),
                 designated: tag(&way.tags, "hgv") == Some("designated"),
+                residential: highway == "residential",
                 road: road.map(Arc::from),
                 service: highway == "service",
                 major: MAJOR_HIGHWAYS.contains(&highway),
@@ -505,6 +509,9 @@ impl RouteGraph {
         }
         if way.designated {
             self.designated.extend(both);
+        }
+        if way.residential {
+            self.residential.extend(both);
         }
         self.forward.insert((a, b));
         if way.major {
