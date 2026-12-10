@@ -285,7 +285,7 @@ fn corner_secs(g: &RouteGraph, delta: f64, in_mph: f64, out_mph: f64, full: f64)
 /// came by, while it stays on the street being left (or a junction link),
 /// until [`TURN_LOOKOUT_MI`] is covered. The node itself comes first.
 fn back_points(g: &RouteGraph, best: &HashMap<State, Reached>, state: State) -> Vec<(f64, f64)> {
-    let (from, idx, _) = state;
+    let (from, idx, ..) = state;
     let edge = &g.edges[&from][idx as usize];
     let (Some(&end), Some(&start)) = (g.nodes.get(&edge.to), g.nodes.get(&from)) else {
         return Vec::new();
@@ -297,7 +297,7 @@ fn back_points(g: &RouteGraph, best: &HashMap<State, Reached>, state: State) -> 
         let Some(prev) = best.get(&cur).and_then(|r| r.prev) else {
             break;
         };
-        let (pf, pi, _) = prev;
+        let (pf, pi, ..) = prev;
         let pe = &g.edges[&pf][pi as usize];
         let on_street = pe.road.as_ref() == JUNCTION_LINK
             || street.as_ref().is_none_or(|s| !new_street(s, &pe.road));
@@ -427,9 +427,12 @@ pub fn new_street(current: &str, next: &str) -> bool {
     street_name(current) != street_name(next) && street_stem(current) != street_stem(next)
 }
 
-/// One search state: the edge `edges[from][idx]` just driven, and where
-/// the chain stands in [`Stretch`] order.
-type State = (i64, u32, Stretch);
+/// One search state: the edge `edges[from][idx]` just driven, where the
+/// chain stands in [`Stretch`] order, and the corner still waiting on its
+/// lookout ([`Pending::key`], 0 for none). The waiting corner is part of
+/// the state because its price is added later: a path that has paid its
+/// corners must not lose this edge to one that only owes them.
+type State = (i64, u32, Stretch, u64);
 
 /// A public service way belongs at a chain's ends, where a yard or a ramp
 /// is reached; a chain that leaves a street for one and comes back to a
@@ -594,7 +597,12 @@ fn fastest_with(
             link_mi: 0.0,
             pending: None,
         };
-        offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
+        offer(
+            &mut best,
+            &mut heap,
+            (start, idx as u32, stretch, 0),
+            reached,
+        );
     }
     let mut done: Option<State> = None;
     while let Some(Reverse((Miles(secs), state))) = heap.pop() {
@@ -602,7 +610,7 @@ fn fastest_with(
         if secs > at.secs {
             continue;
         }
-        let (from, idx, stretch) = state;
+        let (from, idx, stretch, _) = state;
         let edge = &g.edges[&from][idx as usize];
         let node = edge.to;
         if node == end {
@@ -688,10 +696,11 @@ fn fastest_with(
                 link_mi: if link { link_mi + next.miles } else { 0.0 },
                 pending,
             };
+            let waits = reached.pending.as_ref().map_or(0, Pending::key);
             offer(
                 &mut best,
                 &mut heap,
-                (node, next_idx as u32, next_stretch),
+                (node, next_idx as u32, next_stretch, waits),
                 reached,
             );
         }
@@ -699,7 +708,7 @@ fn fastest_with(
     let mut state = done?;
     let mut steps = Vec::new();
     loop {
-        let (from, idx, _) = state;
+        let (from, idx, ..) = state;
         steps.push((from, g.edges[&from][idx as usize].clone()));
         match best[&state].prev {
             Some(prev) => state = prev,
@@ -894,6 +903,37 @@ mod tests {
         let turned = path_secs(&g, &[1, 2, 3], &raw(3), full, None);
         assert!((straight - links).abs() < 1e-9);
         assert!((turned - links - turn_secs(90.0, 25.0, 25.0, full)).abs() < 0.5);
+    }
+
+    #[test]
+    fn a_corner_still_owed_does_not_cost_a_path_its_edge() {
+        // Two ways from 0 onto Oak Street east of 2: straight along Oak
+        // (0-2, 0.8 mile), or up Elm Street (0-7-2, 0.2 mile) and a sharp
+        // left at 2. The left is read only past the lookout, 2-5 is shorter,
+        // so on 2-5 the Elm path still owes it. It must not take the edge
+        // from the Oak path, which has paid all it owes and is quicker.
+        let mut g = RouteGraph::default();
+        let oak: Arc<str> = Arc::from("Oak Street");
+        let elm: Arc<str> = Arc::from("Elm Street");
+        g.nodes.insert(0, (0.0, -0.0116));
+        g.nodes.insert(7, (0.002, 0.001));
+        g.nodes.insert(2, (0.0, 0.0));
+        g.nodes.insert(5, (0.0, 0.0003));
+        g.nodes.insert(6, (0.0, 0.0046));
+        g.add_directed(0, 7, &elm, 0.1, Some(25.0), (60.0, 60.0));
+        g.add_directed(7, 2, &elm, 0.1, Some(25.0), (207.0, 207.0));
+        g.add_directed(0, 2, &oak, 0.8, Some(25.0), (90.0, 90.0));
+        g.add_directed(2, 5, &oak, 0.02, Some(25.0), (90.0, 90.0));
+        g.add_directed(5, 6, &oak, 0.3, Some(25.0), (90.0, 90.0));
+        let full = priced_time_scale();
+        let left = turn_secs(-117.0, 25.0, 25.0, full);
+        assert!(left > link_secs(0.6, 25.0, full));
+        let nodes: Vec<i64> = fastest(&g, 0, 6, 5.0)
+            .unwrap()
+            .iter()
+            .map(|(_, edge)| edge.to)
+            .collect();
+        assert_eq!(nodes, vec![2, 5, 6]);
     }
 
     #[test]

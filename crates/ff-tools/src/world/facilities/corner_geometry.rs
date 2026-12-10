@@ -44,6 +44,20 @@ impl Pending {
         self.ahead_mi >= TURN_LOOKOUT_MI
     }
 
+    /// Which corner waits: its junction, where the path behind it starts,
+    /// and its speeds. Never 0, which stands for no corner waiting.
+    pub fn key(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        for (lat, lon) in [self.back.first(), self.back.last()].into_iter().flatten() {
+            lat.to_bits().hash(&mut h);
+            lon.to_bits().hash(&mut h);
+        }
+        self.in_mph.to_bits().hash(&mut h);
+        self.out_mph.to_bits().hash(&mut h);
+        h.finish().max(1)
+    }
+
     pub fn delta(&self) -> f64 {
         corner_delta(&self.back, &self.ahead)
     }
