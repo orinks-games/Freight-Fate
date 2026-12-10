@@ -221,12 +221,10 @@
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
 - **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
-- **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
-- **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
+- **The engine brake no longer comes on for short dips, mild grades or a lower limit on flat road.** It still comes on for long descents. (Reported by Armstrong25)
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
-- **A town's speed limit no longer applies to the open road leading to it.** Long stretches of US-2, US-54 and the Yellowknife Highway now read highway speed.
+- **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **About 1,000 miles of highway now read the limit the state or province posts.** Most had kept a town speed long after the town.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 
