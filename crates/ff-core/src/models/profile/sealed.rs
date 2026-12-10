@@ -1,6 +1,6 @@
 //! Local encryption surrounds the existing signed save container. Cloud payloads
 //! stay portable JSON and retain their independent server verification.
-use hearken_seal::{Opened, Vault};
+use hearken_seal::{Opened, Tamper, Vault};
 use std::collections::HashMap;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -39,12 +39,31 @@ pub fn read(path: &Path) -> io::Result<(Vec<u8>, bool)> {
         )),
         Opened::Tampered(reason) => Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            format!("The career file could not be verified: {reason}. Under Online, restore a cloud backup."),
+            refusal(reason),
         )),
         Opened::Failed(error) => {
             log::warn!("Could not read career {}: {error}", path.display());
             Err(io::Error::new(error.kind(), "The career file was left unchanged. Try again; if it still fails, use Report a problem."))
         },
+    }
+}
+
+/// The spoken refusal of a career the seal will not vouch for, one full line
+/// per reason so each can be translated whole.
+///
+/// `Unsealed` is a plain file in a folder this game has already sealed: most
+/// often a career made by 1.9.5 or earlier, copied in after an upgrade, which
+/// cannot be told from a hand-edited one.
+fn refusal(reason: Tamper) -> &'static str {
+    match reason {
+        Tamper::Unsealed => {
+            "This career was saved by version 1.9.5 or earlier, or was edited, \
+             and cannot be verified. Under Online, restore a cloud backup."
+        }
+        Tamper::Forged => {
+            "This career file does not match what the game saved and cannot be \
+             verified. Under Online, restore a cloud backup."
+        }
     }
 }
 
@@ -441,6 +460,44 @@ mod tests {
             );
             std::fs::write(&path, original).unwrap();
             assert!(read(&path).is_err());
+        });
+    }
+    #[test]
+    fn an_old_plain_career_in_a_sealed_folder_is_refused_saying_why() {
+        crate::models::profile::tests::with_data_dir(|_| {
+            let _key = sealing();
+            // A release has sealed here, so the folder holds the marker.
+            Profile::named("Current").save().unwrap();
+            // Then a career written by 1.9.5 or earlier is copied in.
+            let mut old = Profile::named("Copied");
+            old.created_line = "1.9".into();
+            let path = old.path();
+            let plain = encode_save_bytes(&old.to_dict());
+            std::fs::write(&path, &plain).unwrap();
+            let err = read(&path).unwrap_err();
+            assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+            assert_eq!(
+                err.to_string(),
+                "This career was saved by version 1.9.5 or earlier, or was edited, \
+                 and cannot be verified. Under Online, restore a cloud backup."
+            );
+            assert_eq!(std::fs::read(&path).unwrap(), plain);
+        });
+    }
+    #[test]
+    fn a_sealed_career_that_was_changed_is_refused() {
+        crate::models::profile::tests::with_data_dir(|_| {
+            let _key = sealing();
+            let path = Profile::new().save().unwrap();
+            let mut bad = std::fs::read(&path).unwrap();
+            let last = bad.len() - 1;
+            bad[last] ^= 1;
+            std::fs::write(&path, &bad).unwrap();
+            assert_eq!(
+                read(&path).unwrap_err().to_string(),
+                "This career file does not match what the game saved and cannot be \
+                 verified. Under Online, restore a cloud backup."
+            );
         });
     }
     #[test]

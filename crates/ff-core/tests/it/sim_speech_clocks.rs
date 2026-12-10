@@ -192,6 +192,8 @@ fn a_placed_attraction_sign_is_read_even_right_after_a_joke_board() {
     trip.announced_landmarks.clear();
     trip.last_chatter_s = None;
     trip.posts = Vec::new();
+    // Only the two planted signs: a river's name spends the budget too.
+    trip.rivers = Vec::new();
     let events = drive_miles(&mut trip, 5.0, 0.25);
     let spoken: Vec<String> = events
         .iter()

@@ -118,3 +118,65 @@ that no agency data confirmed.
 2. Check the reading against the owner's data and write one line here.
 3. Run the tool again with `--write`. Then run `cargo tools index-world`
    and `cargo tools index-world --check`.
+
+## landmark_names.jsonl
+
+One JSON record per line. Each record corrects a water name that
+OpenStreetMap misspells. `cargo tools osm-water` reads it on every run and
+renames every water element whose `name` tag equals `osm_name`. The
+record's source goes into the landmark's `source`. When OpenStreetMap fixes
+the name, the record matches nothing and can be removed.
+
+### Fields
+
+- `osm_name`: the name exactly as OpenStreetMap tags it.
+- `name`: the name the game says.
+- `osm`: the element where the misspelling was found, for reference.
+- `leg`: a leg that crosses it, for reference.
+- `agency`, `dataset`, `url`, `date_read`: the official record checked,
+  and when. For a US name, the USGS Geographic Names Information System.
+- `origin`: the work that added the record.
+- `note`: free text, optional.
+
+### Adding a record
+
+1. Check the name against the official gazetteer.
+2. Write one line here.
+3. Run `cargo tools osm-water` with `--write`, then run
+   `cargo tools index-world` and `cargo tools index-world --check`.
+
+## villages_across_water.jsonl
+
+One JSON record per line, one village left out because it is across wide
+water from the road, sorted by leg, then node. `cargo tools osm-villages`
+reads it on every run: a village whose leg and node are here is not stored,
+whether or not the run has the water files. So a re-read of the villages
+layer cannot bring a dropped town back.
+
+A run with `--water` judges the towns itself and rewrites the records of the
+legs it ran from its own verdicts. Only such a run catches a new town across
+water.
+
+### Fields
+
+- `leg`: `from_id:to_id`, in the leg's stored direction.
+- `name`: the village name as stored.
+- `osm_node`: the OpenStreetMap place node.
+- `water_kind`: `sea`, `bay`, `lake` or `river`.
+- `water`: the water's name in OpenStreetMap, empty when it has none.
+- `width_mi`: miles of that water on the straight line from the road to the
+  town.
+- `nearest_bridge_mi`: miles from that stretch to the nearest road bridge or
+  tunnel over the same water; `null` when none is within 15 miles.
+- `planet`: the date of the OpenStreetMap planet the water was read from.
+- `rule`: the rule that dropped it. `town-water-1` drops a town when a
+  quarter mile of water is on the line, the land between road and town finds
+  no way across by land or bridge, and no road bridge over that water lies
+  within 4 miles.
+
+### Changing a record
+
+Do not edit records by hand. Run `cargo tools osm-villages --pbf FILE
+--water FILE ... --stored --write` with the water cut (see
+`/mnt/project-files/map-cleanup/water-cut/README.txt` for how it is made).
+Then run `cargo tools index-world` and `cargo tools index-world --check`.

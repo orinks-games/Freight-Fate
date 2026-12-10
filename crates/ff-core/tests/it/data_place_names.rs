@@ -230,3 +230,62 @@ fn no_village_is_named_with_a_reserve_number() {
     }
     assert!(found.is_empty(), "{found:#?}");
 }
+
+/// A town across wide water with no bridge near is not named (2026-12-09):
+/// Alt+3 named Hope, Alaska, 4.4 miles across Turnagain Arm from the Seward
+/// Highway, and Waddington, New York, across the St. Lawrence from the 401.
+/// The map tool drops a village when the line from the road to it crosses a
+/// quarter mile of water and no land or bridge joins the two within four
+/// miles; the border rule drops Waddington too.
+#[test]
+fn a_town_across_wide_water_with_no_bridge_is_not_named() {
+    let across: &[(&str, &[&str])] = &[
+        (
+            "Hope",
+            &[
+                "anchorage_ak_us",
+                "seward_ak_us",
+                "soldotna_ak_us",
+                "bear_valley_ak_us",
+            ],
+        ),
+        (
+            "Waddington",
+            &["brockville_on_ca", "cornwall_on_ca", "ottawa_on_ca"],
+        ),
+    ];
+    let mut found = Vec::new();
+    for leg in &world().legs {
+        for (town, ends) in across {
+            if !(ends.contains(&leg.a.as_str()) && ends.contains(&leg.b.as_str())) {
+                continue;
+            }
+            let named = leg.landmarks().iter().any(|l| l.name == *town)
+                || leg.checkpoints().iter().any(|c| c.name == *town);
+            if named {
+                found.push(format!("{}:{} names {town}", leg.a, leg.b));
+            }
+        }
+    }
+    assert!(found.is_empty(), "{found:#?}");
+}
+
+/// A river town with a bridge close by is still named: Duncannon and
+/// Marysville sit across the Susquehanna from US 22 and US 322, with the
+/// Clarks Ferry Bridge between them.
+#[test]
+fn a_river_town_with_a_bridge_is_still_named() {
+    let leg = world()
+        .legs
+        .iter()
+        .find(|l| l.a == "state_college_pa_us" && l.b == "harrisburg_pa_us")
+        .expect("State College to Harrisburg is on the map");
+    for town in ["Duncannon", "Marysville"] {
+        assert!(
+            leg.landmarks()
+                .iter()
+                .any(|l| l.category == "village" && l.name == town),
+            "{town} is not named on State College to Harrisburg"
+        );
+    }
+}

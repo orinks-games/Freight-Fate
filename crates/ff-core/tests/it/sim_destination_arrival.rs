@@ -100,9 +100,14 @@ fn no_single_leg_trip_ends_more_than_eight_miles_short() {
                 }
                 DestinationArrival::InTown { .. } => {
                     in_town += 1;
+                    // Under a mile only past a customs booth or bridge toll
+                    // in the last mile (Fort Erie, Edmundston, Madawaska).
+                    let country = |key: &str| world().cities[key].country.clone();
+                    let booth_in_last_mile = country(from) != country(to);
                     assert!(
                         (short - DESTINATION_LOCAL_APPROACH_MI).abs() < 1e-9
-                            || trip.total_miles() < DESTINATION_LOCAL_APPROACH_MI,
+                            || trip.total_miles() < DESTINATION_LOCAL_APPROACH_MI
+                            || (booth_in_last_mile && short < DESTINATION_LOCAL_APPROACH_MI),
                         "{from} to {to}: in town {short:.1} mi short"
                     );
                 }
@@ -113,6 +118,34 @@ fn no_single_leg_trip_ends_more_than_eight_miles_short() {
         exits > 1000 && in_town > 100,
         "{exits} exits, {in_town} in town"
     );
+}
+
+/// A delivery never leaves the road before the last customs booth: Fort
+/// Erie sits 0.8 miles past the Peace Bridge booth, and a trip that left a
+/// mile out reached the dock without clearing customs (agent drive,
+/// 2026-12-09).
+#[test]
+fn no_delivery_leaves_the_road_before_its_customs_booth() {
+    let mut checked = 0;
+    for leg in &world().legs {
+        if leg.a == leg.b {
+            continue;
+        }
+        let trip = trip_over(&leg.a, &leg.b, Arc::clone(leg));
+        let Some(booth) = trip.border_booths.iter().map(|b| b.at_mi).reduce(f64::max) else {
+            continue;
+        };
+        checked += 1;
+        let arrival = destination_arrival(world(), &trip, true);
+        assert!(
+            arrival.at_mi() > booth,
+            "{} to {}: leaves the road at {:.2} mi, booth at {booth:.2} ({arrival:?})",
+            leg.a,
+            leg.b,
+            arrival.at_mi()
+        );
+    }
+    assert!(checked > 50, "{checked} trips over a booth");
 }
 
 /// Once the truck is past the named exit, the plan is the next exit inside
