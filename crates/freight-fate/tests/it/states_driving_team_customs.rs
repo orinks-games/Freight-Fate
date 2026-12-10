@@ -161,7 +161,7 @@ const NORTH: &[&str] = &[
 const HUNTINGDON: &str = "Abbotsford-Huntingdon Port of Entry";
 
 const CA_RULES_LINE: &str =
-    "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour window.";
+    "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day.";
 const KM_LINE: &str = "Speeds and distances are in kilometers now.";
 
 fn booth_cleared(harness: &PlaytestHarness, booth: &BorderBooth) -> bool {

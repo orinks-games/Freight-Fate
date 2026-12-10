@@ -287,7 +287,7 @@ fn the_hours_readout_adds_the_us_line_only_when_the_road_enters_the_us() {
             let said = harness.transcript_text();
             assert_eq!(
                 said.contains("US hours rules."),
-                us_ahead && full_hours,
+                us_ahead,
                 "{cities:?} {full_hours}: {said}"
             );
             if us_ahead {
