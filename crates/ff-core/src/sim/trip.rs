@@ -393,6 +393,10 @@ pub struct Trip {
     /// nothing.
     pub border_reminder_hold_mi: Option<f64>,
     pub exit_approach_release_s: f64,
+    /// How hard the clock is held while the truck closes on a slower
+    /// vehicle in its lane; the driving state feeds it every frame
+    /// (`ff_core::sim::traffic_clock`).
+    pub traffic_clock: crate::sim::traffic_clock::TrafficClock,
     pub announced_chain_law: HashSet<String>,
     /// Whether a chain law is posted (`chain_control`): moved only by
     /// `refresh_chain_control`, read by `chain_law_level`.
@@ -609,6 +613,7 @@ impl Trip {
             scale_reminder_hold_mi: None,
             border_reminder_hold_mi: None,
             exit_approach_release_s: 0.0,
+            traffic_clock: Default::default(),
             announced_chain_law: HashSet::new(),
             chain_control: Default::default(),
             chain_law_lift_to_speak: None,
@@ -745,6 +750,22 @@ impl Trip {
     /// with the brake set. Everything that converts real seconds to game
     /// time must read this, never `time_scale`.
     pub fn effective_time_scale(&self) -> f64 {
+        let full = self.time_scale;
+        let scale = self.time_scale_before_traffic();
+        // Closing on a slower vehicle: no more compression than the road left
+        // can take the closing speed off in (`traffic_clock`).
+        match self.traffic_clock.cap(full) {
+            Some(cap) => scale.min(cap.max(full.min(1.0))),
+            None => scale,
+        }
+    }
+
+    /// [`Trip::effective_time_scale`] before the traffic hold: the clock the
+    /// road would run on with no slower vehicle ahead. Adaptive cruise plans
+    /// its approach on this one, so it starts easing off while the clock is
+    /// still compressed instead of holding its speed until the hold has
+    /// dragged the clock down to real time.
+    pub fn time_scale_before_traffic(&self) -> f64 {
         let full = self.time_scale;
         if self.waiting && self.truck.parking_brake && self.truck.speed_mph() < 1.0 {
             // Deliberate waiting fast-forwards the compressed pacings. Real

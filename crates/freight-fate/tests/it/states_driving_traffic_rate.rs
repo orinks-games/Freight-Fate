@@ -326,6 +326,12 @@ pub struct Run {
     /// sample sees is dwell time times this; only THIS number says whether a
     /// change moved how much traffic is placed.
     pub keys: std::collections::HashSet<String>,
+    /// Slower vehicles the truck caught up to: in its lane, under the
+    /// warning gap. Since the clock is held while the truck closes on one
+    /// (`ff_core::sim::traffic_clock`), the truck meets them as it would at
+    /// real time, where the hill or the driver often takes the closing speed
+    /// off before a "Brake!" call; this counts the meeting either way.
+    pub caught_up: std::collections::HashSet<String>,
 }
 
 impl Run {
@@ -446,6 +452,14 @@ pub fn drive_corridor(corridor: &Corridor, seed: i64, hour: f64, max_miles: f64)
             run.multi_mi += moved;
         }
 
+        if let Some(key) = harness.read_drive(|d| {
+            d.trip
+                .traffic_context()
+                .filter(|c| c.gap_seconds() <= TRAFFIC_WARNING_GAP_S)
+                .map(|c| c.lead.key.clone())
+        }) {
+            run.caught_up.insert(key);
+        }
         if census_tick.is_multiple_of(30) {
             harness.read_drive(|d| {
                 for v in &d.trip.traffic_manager.vehicles {
@@ -1235,22 +1249,30 @@ fn assist_response_by_lane_count_sweep() {
 /// A bounded version of the sweep for the normal suite: fewer corridors,
 /// fewer seeds, shorter runs, same roads.
 fn bounded_sweep() -> (Vec<Forced>, Vec<Census>, f64, usize) {
+    let (events, census, miles, placed, _) = bounded_sweep_caught_up();
+    (events, census, miles, placed)
+}
+
+/// [`bounded_sweep`] with how many slower vehicles the truck caught up to.
+fn bounded_sweep_caught_up() -> (Vec<Forced>, Vec<Census>, f64, usize, usize) {
     let world = get_world();
     let (single, multi) = corridors(world, 3);
     let mut events: Vec<Forced> = Vec::new();
     let mut census: Vec<Census> = Vec::new();
     let mut miles = 0.0;
     let mut placed = 0usize;
+    let mut caught_up = 0usize;
     for corridor in single.iter().chain(multi.iter()) {
         for (i, seed) in SEEDS.iter().take(2).enumerate() {
             let run = drive_corridor(corridor, *seed, HOURS[i % HOURS.len()], 60.0);
             miles += run.miles();
             placed += run.keys.len();
+            caught_up += run.caught_up.len();
             events.extend(run.forced);
             census.extend(run.census);
         }
     }
-    (events, census, miles, placed)
+    (events, census, miles, placed, caught_up)
 }
 
 #[test]
@@ -1334,7 +1356,7 @@ fn the_road_still_has_traffic_on_it() {
     // bubble places about 42 vehicles per hundred miles and its own model
     // would carry several times that at once -- so this catches a road being
     // emptied without pretending to know the right number.
-    let (events, _, miles, placed) = bounded_sweep();
+    let (_, _, miles, placed, caught_up) = bounded_sweep_caught_up();
     assert!(miles > 500.0, "the sweep only drove {miles:.0} miles");
     assert!(
         per_hundred(placed, miles) >= 20.0,
@@ -1342,8 +1364,8 @@ fn the_road_still_has_traffic_on_it() {
         per_hundred(placed, miles)
     );
     assert!(
-        !events.is_empty(),
-        "not one vehicle held the truck up in {miles:.0} miles: traffic that never \
+        caught_up > 0,
+        "the truck caught up to not one vehicle in {miles:.0} miles: traffic that never \
          costs anything is not traffic"
     );
 }
