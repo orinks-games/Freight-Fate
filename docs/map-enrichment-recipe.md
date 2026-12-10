@@ -876,6 +876,15 @@ What each of those needs to be told:
   crossings included.
 - `osm-speed-limits` writes a fold count the loader is tested against, so
   run it after every other layer or the count goes stale.
+- `osm-speed-limits` reads the stored line about every quarter mile, on
+  straight road too: where two stored points lie far apart it reads between
+  them, so a change of limit lands where the way changes and not at the
+  next point miles on. A stored point reads the nearest posted way within
+  90 m, preferring the leg's own route number. A reading between points
+  reads only a way on the road both ends of its segment are on (a route
+  number or name in common, or the leg's own route number); finding none,
+  it is skipped and the last limit holds. A run over four miles with no
+  posted way at all becomes a gap.
 
 ### By hand, after the tools
 
