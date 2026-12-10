@@ -63,6 +63,7 @@ mod data_surface_streets;
 mod data_texas_louisiana;
 mod data_upper_midwest;
 mod data_village_sides;
+mod data_water_crossings;
 mod data_world;
 mod data_world_overlay;
 mod economy;

@@ -82,6 +82,9 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "/data/climate",
     // The default-limit table: province names and statute citations, never spoken.
     "/data/province_limits",
+    // Water kind words matched in map names; the crossing line is
+    // translated by its "Crossing the " or "Crossing " lead-in.
+    "/data/water_names",
     // The carry-over state machine: save keys, never spoken.
     "/models/carryover.rs",
     // The profile's test modules: fixture names and keys.

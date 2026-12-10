@@ -575,9 +575,9 @@ impl Trip {
                 {
                     continue;
                 }
-                // A river's name comes with its water (`Trip::check_rivers`),
+                // Water's name comes with its sound (`Trip::check_rivers`),
                 // never thinned like scenery.
-                if landmark.category == "river" {
+                if landmark.is_water() {
                     continue;
                 }
                 let mut callout = RoadsideCallout::new(
