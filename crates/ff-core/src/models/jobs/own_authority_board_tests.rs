@@ -77,7 +77,10 @@ fn an_independents_board_is_the_same_whichever_canadian_key_they_carry() {
         "great_shield_transport",
         "longspur_owner_operator",
     ];
-    for (city, seed) in [("regina_sk_ca", 5), ("surrey_bc_ca", 2)] {
+    // Surrey's seed moved from 2 to 3 when the northern Ontario and
+    // Manitoba cities joined the map (2026-12-09): the new cities change the
+    // board's draw, and seed 2 now draws no lane this independent may haul.
+    for (city, seed) in [("regina_sk_ca", 5), ("surrey_bc_ca", 3)] {
         let first = own_board(city, seed, 25, keys[0], CarrierBase::Ca, true);
         assert!(!first.is_empty(), "{city}: an empty board");
         for key in &keys[1..] {

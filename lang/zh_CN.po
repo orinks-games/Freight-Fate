@@ -9344,6 +9344,9 @@ msgstr "新斯科舍省"
 msgid "Prince Edward Island"
 msgstr "爱德华王子岛省"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "这单货物已经预支过工资了。先把它送达。"
 
@@ -14793,6 +14796,12 @@ msgstr "实时"
 
 msgid "Atlantic Time"
 msgstr "大西洋时间"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -21461,6 +21470,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -30511,9 +30526,9 @@ msgid "Sleep stop planned"
 msgstr "计划停止睡眠"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
-msgstr ""
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
+msgstr "已规划最近的睡眠停靠点，但在每周工时用完之前一个也到不了。请提前在安全的地方停车"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -46396,6 +46411,9 @@ msgstr "{clock} 夏威夷时间"
 
 msgid "{clock} Atlantic Time"
 msgstr "{clock} 大西洋时间"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "{clock} 本地比赛时间"

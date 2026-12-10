@@ -10278,6 +10278,9 @@ msgstr "Nova Scotia"
 msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bu yük için ücret avansı zaten alındı. Önce yükü teslim edin."
 
@@ -16079,6 +16082,12 @@ msgstr "canlı"
 
 msgid "Atlantic Time"
 msgstr "Atlantik saati"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "doğu"
@@ -23213,6 +23222,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -33016,9 +33031,11 @@ msgid "Sleep stop planned"
 msgstr "Uyku yeri planlandı"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
 msgstr ""
+"En yakın uyku molası planlandı, ancak haftalık çalışma süreniz bitmeden "
+"hiçbirine ulaşılamıyor. Daha önce güvenli bir yerde durun"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -51108,6 +51125,9 @@ msgstr "{clock} Hawaii Saati"
 
 msgid "{clock} Atlantic Time"
 msgstr "{clock} Atlantik Saati"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "{clock} yerel oyun saati"

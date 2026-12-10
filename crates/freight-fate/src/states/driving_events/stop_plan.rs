@@ -215,8 +215,8 @@ impl DrivingState {
                     plain(
                         stop,
                         if is_cycle {
-                            "Nearest sleep stop planned, but none is reachable before your cycle \
-                             limit. Stop somewhere safe sooner"
+                            "Nearest sleep stop planned, but none is reachable before your weekly \
+                             hours run out. Stop somewhere safe sooner"
                         } else {
                             "Nearest sleep stop planned, but none is reachable before your hours \
                              limit. Stop somewhere safe sooner"

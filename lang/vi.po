@@ -10675,6 +10675,9 @@ msgstr "Nova Scotia"
 msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bạn đã ứng lương cho lô hàng này rồi. Hãy giao hàng xong trước."
 
@@ -16524,6 +16527,12 @@ msgstr "trực tiếp"
 
 msgid "Atlantic Time"
 msgstr "giờ Đại Tây Dương"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "miền Đông"
@@ -23721,6 +23730,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -33577,9 +33592,11 @@ msgid "Sleep stop planned"
 msgstr "Đã lên lịch điểm ngủ nghỉ"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
 msgstr ""
+"Đã lên kế hoạch điểm dừng ngủ gần nhất, nhưng không điểm nào đến kịp trước "
+"khi hết giờ làm trong tuần. Hãy dừng sớm hơn ở nơi an toàn"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -51810,6 +51827,9 @@ msgstr "{clock} giờ Hawaii"
 
 msgid "{clock} Atlantic Time"
 msgstr "{clock} giờ Đại Tây Dương"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "{clock} giờ địa phương trong game"

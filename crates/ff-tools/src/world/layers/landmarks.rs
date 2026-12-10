@@ -558,6 +558,67 @@ impl Catalog {
     }
 }
 
+/// A landmark the corrections ledger rejects: its category, its name as
+/// OpenStreetMap tags it, and the element it was found on ("node
+/// 277308818"), when the record names one.
+pub struct Rejection {
+    pub category: String,
+    pub osm_name: String,
+    pub osm: Option<String>,
+}
+
+/// The landmarks the corrections ledger rejects. A rejected feature is
+/// never placed, so a re-read cannot bring it back. See
+/// `corrections/README.md`.
+pub fn rejected() -> Result<Vec<Rejection>> {
+    let path = crate::world::source_root().join(super::water::write::NAME_LEDGER);
+    let Ok(text) = std::fs::read_to_string(&path) else {
+        return Ok(Vec::new());
+    };
+    let mut out = Vec::new();
+    for (n, line) in text
+        .lines()
+        .enumerate()
+        .filter(|(_, l)| !l.trim().is_empty())
+    {
+        let row: serde_json::Value =
+            serde_json::from_str(line).map_err(|e| format!("{}:{}: {e}", path.display(), n + 1))?;
+        let get = |k: &str| row.get(k).and_then(|v| v.as_str()).unwrap_or("");
+        if get("reject").is_empty() {
+            continue;
+        }
+        if get("osm_name").is_empty() {
+            return Err(format!(
+                "{}:{}: a rejection needs osm_name",
+                path.display(),
+                n + 1
+            ));
+        }
+        out.push(Rejection {
+            category: get("reject").to_string(),
+            osm_name: get("osm_name").to_string(),
+            osm: Some(get("osm").to_string()).filter(|o| !o.is_empty()),
+        });
+    }
+    Ok(out)
+}
+
+/// Drop the features a ledger rejection names: same category and name, and
+/// the same element where the record names one, so a real pass of the same
+/// name on another road stays.
+fn without_rejected(features: Vec<Feature>, rejected: &[Rejection]) -> Vec<Feature> {
+    features
+        .into_iter()
+        .filter(|f| {
+            !rejected.iter().any(|r| {
+                r.category == f.category.name()
+                    && r.osm_name == f.name
+                    && r.osm.as_ref().is_none_or(|osm| *osm == f.osm)
+            })
+        })
+        .collect()
+}
+
 pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
     fn has<'a>(t: &[(&'a str, &'a str)], k: &str) -> Option<&'a str> {
         t.iter().find(|(tk, _)| *tk == k).map(|(_, v)| *v)
@@ -581,10 +642,13 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
             relation: Some(&relation),
         },
     )?;
-    Ok(Catalog::new(collect(found)))
+    Ok(Catalog::new(without_rejected(collect(found), &rejected()?)))
 }
 
-/// Replace a leg's OpenStreetMap landmarks, keeping the curated ones.
+/// Replace a leg's OpenStreetMap landmarks, keeping the curated ones: the
+/// curated categories, and any record marked `"curation": "curated"` (a
+/// pass read from a road log, such as White Pass, whose OpenStreetMap node
+/// lies off the road).
 pub fn merge(corridor: &mut Object, placed: &[Placed]) -> bool {
     let mut rows: Vec<Value> = corridor
         .get("landmarks")
@@ -595,6 +659,7 @@ pub fn merge(corridor: &mut Object, placed: &[Placed]) -> bool {
             lm.get("category")
                 .and_then(Value::as_str)
                 .is_some_and(|c| CURATED.contains(&c))
+                || lm.get("curation").and_then(Value::as_str) == Some("curated")
         })
         .cloned()
         .collect();
@@ -770,5 +835,58 @@ mod tests {
         let placed = Catalog::new(features).bake(&route, 8, "");
         let names: Vec<&str> = placed.iter().map(|p| p.name.as_str()).collect();
         assert_eq!(names, ["Depot Museum", "Road Pass"]);
+    }
+
+    #[test]
+    fn a_rejected_pass_is_not_placed() {
+        let point = |osm: &str, name: &str| Feature {
+            osm: osm.into(),
+            category: Category::MountainPass,
+            name: name.into(),
+            shape: Shape::Point(46.12, -74.46),
+        };
+        let rejection = |osm: Option<&str>| Rejection {
+            category: "mountain_pass".into(),
+            osm_name: "pic de Melette".into(),
+            osm: osm.map(str::to_string),
+        };
+        let features = || {
+            vec![
+                point("node 277308818", "pic de Melette"),
+                point("node 9", "pic de Melette"),
+                point("node 2", "Road Pass"),
+            ]
+        };
+        // A record that names its node rejects that node only: a pass of
+        // the same name on another road stays.
+        let kept = without_rejected(features(), &[rejection(Some("node 277308818"))]);
+        let ids: Vec<&str> = kept.iter().map(|f| f.osm.as_str()).collect();
+        assert_eq!(ids, ["node 9", "node 2"]);
+        // One with no node rejects the name map-wide.
+        let kept = without_rejected(features(), &[rejection(None)]);
+        let ids: Vec<&str> = kept.iter().map(|f| f.osm.as_str()).collect();
+        assert_eq!(ids, ["node 2"]);
+    }
+
+    #[test]
+    fn a_curated_pass_survives_a_re_read() {
+        let mut corridor = Object::new();
+        let curated = Value::Object(crate::pyobj! {
+            "name" => "White Pass",
+            "category" => "mountain_pass",
+            "curation" => "curated",
+            "at_mi" => 13.8,
+        });
+        let osm = Value::Object(crate::pyobj! {
+            "name" => "Some Pass",
+            "category" => "mountain_pass",
+            "at_mi" => 40.0,
+        });
+        corridor.insert("landmarks", Value::Array(vec![curated.clone(), osm]));
+        assert!(merge(&mut corridor, &[]));
+        assert_eq!(
+            corridor.get("landmarks"),
+            Some(&Value::Array(vec![curated]))
+        );
     }
 }

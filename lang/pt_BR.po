@@ -10545,6 +10545,9 @@ msgstr "Nova Escócia"
 msgid "Prince Edward Island"
 msgstr "Ilha do Príncipe Eduardo"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "O adiantamento desta carga já foi feito. Entregue-a primeiro."
 
@@ -16427,6 +16430,12 @@ msgstr "ao vivo"
 
 msgid "Atlantic Time"
 msgstr "Horário do Atlântico"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -23657,6 +23666,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -33626,9 +33641,11 @@ msgid "Sleep stop planned"
 msgstr "Parada para dormir planejada"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
 msgstr ""
+"Parada para dormir mais próxima planejada, mas nenhuma é alcançável antes "
+"de suas horas semanais acabarem. Pare antes em um lugar seguro"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -52057,6 +52074,9 @@ msgstr "{clock} horário do Havaí"
 
 msgid "{clock} Atlantic Time"
 msgstr "{clock} horário do Atlântico"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "{clock} horário local do jogo"

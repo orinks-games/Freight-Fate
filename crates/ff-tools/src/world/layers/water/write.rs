@@ -60,6 +60,11 @@ pub fn apply_name_corrections(catalog: &mut Catalog) -> Result<usize> {
                 .unwrap_or("")
                 .to_string()
         };
+        // A rejection names a landmark that is never placed; `osm-landmarks`
+        // reads those.
+        if !get("reject").is_empty() {
+            continue;
+        }
         let (from, to) = (get("osm_name"), get("name"));
         if from.is_empty() || to.is_empty() {
             return Err(format!(

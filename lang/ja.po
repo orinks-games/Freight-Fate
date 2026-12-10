@@ -9438,6 +9438,9 @@ msgstr "ノバスコシア州"
 msgid "Prince Edward Island"
 msgstr "プリンスエドワードアイランド州"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "この積荷の前払いはすでに受け取っています。先に届けてください。"
 
@@ -14954,6 +14957,12 @@ msgstr "実際"
 
 msgid "Atlantic Time"
 msgstr "大西洋時間"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -21710,6 +21719,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -30857,9 +30872,9 @@ msgid "Sleep stop planned"
 msgstr "睡眠の停車地を計画しました"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
-msgstr ""
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
+msgstr "最寄りの睡眠停車地を計画しましたが、週間時間が尽きる前に着ける場所はありません。もっと早く安全な場所で停車してください"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -47214,6 +47229,9 @@ msgstr "ハワイ時間{clock}"
 
 msgid "{clock} Atlantic Time"
 msgstr "大西洋時間{clock}"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "現地のゲーム内時刻{clock}"

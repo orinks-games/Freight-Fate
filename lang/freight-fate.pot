@@ -11818,6 +11818,10 @@ msgstr ""
 msgid "Prince Edward Island"
 msgstr ""
 
+#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 #: crates/ff-core/src/models/economy.rs
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr ""
@@ -18704,6 +18708,14 @@ msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
 msgid "Atlantic Time"
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "newfoundland"
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland Time"
 msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
@@ -26989,6 +27001,13 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/ferry.rs
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -38145,8 +38164,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/stop_plan.rs
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/stop_plan.rs
@@ -57208,6 +57227,10 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "{clock} Atlantic Time"
+msgstr ""
+
+#: lang/extra.pot
+msgid "{clock} Newfoundland Time"
 msgstr ""
 
 #: lang/extra.pot

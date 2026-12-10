@@ -10451,6 +10451,9 @@ msgstr "Nova Scotia"
 msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Аванс за этот груз уже взят. Сначала доставьте его."
 
@@ -16318,6 +16321,12 @@ msgstr "в реальном времени"
 
 msgid "Atlantic Time"
 msgstr "атлантическое время"
+
+msgid "newfoundland"
+msgstr ""
+
+msgid "Newfoundland Time"
+msgstr ""
 
 msgid "eastern"
 msgstr "eastern"
@@ -23543,6 +23552,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -33806,9 +33821,11 @@ msgid "Sleep stop planned"
 msgstr "Остановка для сна запланирована"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
 msgstr ""
+"Ближайшая стоянка для сна запланирована, но ни одна не достижима до того, "
+"как закончатся недельные часы. Остановитесь раньше в безопасном месте"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -52303,6 +52320,9 @@ msgstr "{clock} по гавайскому времени"
 
 msgid "{clock} Atlantic Time"
 msgstr "{clock} по атлантическому времени"
+
+msgid "{clock} Newfoundland Time"
+msgstr ""
 
 msgid "{clock} local game time"
 msgstr "{clock} по местному игровому времени"
