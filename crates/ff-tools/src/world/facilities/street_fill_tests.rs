@@ -7,7 +7,7 @@ use super::clip::{Clip, ClipWay};
 use super::router::*;
 use super::street_chain::*;
 use super::street_cost::edge_mph;
-use super::street_fill::fill_limits;
+use super::street_fill::{fill_limits, TownCache};
 use super::town::TownJudge;
 use crate::util::repo_root;
 
@@ -23,7 +23,9 @@ impl TownJudge for InTown {
     }
 }
 
-fn tags(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+type Tags = Vec<(String, String)>;
+
+fn tags(pairs: &[(&str, &str)]) -> Tags {
     pairs
         .iter()
         .map(|(k, v)| (k.to_string(), v.to_string()))
@@ -51,7 +53,7 @@ fn town(south: Option<&str>, north: Option<&str>) -> Clip {
         }
         t
     };
-    let ways: [(&[i64], Vec<(String, String)>); 3] = [
+    let ways: [(&[i64], Tags); 3] = [
         (&[1, 2, 21], road(south)),
         (&[21, 3, 4], road(north)),
         (
@@ -89,7 +91,13 @@ fn stored_and_priced(clip: &Clip) -> Vec<(String, f64, Vec<f64>)> {
     let bounds = target_bounds((41.0, -87.0), WAREHOUSE, &[]);
     let limits = LimitTable::load(&repo_root().join("data/street_limits.json")).unwrap();
     let mut g = RoadNet::new(clip, opts).graph(&bounds);
-    fill_limits(&mut g, &InTown, &limits, "Illinois");
+    fill_limits(
+        &mut g,
+        &InTown,
+        &limits,
+        "Illinois",
+        &mut TownCache::default(),
+    );
     let mut routed = route(&g, Start::Terminal(1), WAREHOUSE, 1.2, None).unwrap();
     annotate(
         &mut routed.segments,

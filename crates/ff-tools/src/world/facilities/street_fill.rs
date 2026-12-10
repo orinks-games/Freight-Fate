@@ -27,9 +27,28 @@ struct StreetMiles {
     miles: f64,
 }
 
+/// Whether each edge's midpoint is in town, by node pair, for one state:
+/// the graphs of one city's sites overlap, and the boundary test is the
+/// slow part of a fill.
+#[derive(Default)]
+pub struct TownCache {
+    state: String,
+    in_town: HashMap<(i64, i64), bool>,
+}
+
 /// Fill `g.fill_mph` with the limit the game will drive on every public
 /// edge but a junction link, which takes the street it leaves.
-pub fn fill_limits(g: &mut RouteGraph, judge: &dyn TownJudge, limits: &LimitTable, state: &str) {
+pub fn fill_limits(
+    g: &mut RouteGraph,
+    judge: &dyn TownJudge,
+    limits: &LimitTable,
+    state: &str,
+    cache: &mut TownCache,
+) {
+    if cache.state != state {
+        cache.state = state.to_string();
+        cache.in_town.clear();
+    }
     let mut streets: HashMap<Arc<str>, StreetMiles> = HashMap::new();
     let mut pairs: Vec<(i64, i64, Arc<str>, f64)> = Vec::new();
     for (&from, edges) in &g.edges {
@@ -68,7 +87,11 @@ pub fn fill_limits(g: &mut RouteGraph, judge: &dyn TownJudge, limits: &LimitTabl
             };
             let lat = round_py_n((pa.0 + pb.0) / 2.0, 4);
             let lon = round_py_n((pa.1 + pb.1) / 2.0, 4);
-            if judge.in_town_in(state, lat, lon) {
+            let in_town = *cache
+                .in_town
+                .entry((a.min(b), a.max(b)))
+                .or_insert_with(|| judge.in_town_in(state, lat, lon));
+            if in_town {
                 place.town_mi = miles;
             } else {
                 place.rural_mi = miles;
