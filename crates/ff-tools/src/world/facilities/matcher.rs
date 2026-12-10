@@ -801,6 +801,11 @@ mod tests {
             "Main Street Bakery",
             &[("building", "yes")]
         ));
+        assert!(!accepted(
+            "manufacturing_plant",
+            "Ralls Hall: Electronics Engineering Technology & Automotive Manufacturing Technology",
+            &[("building", "yes")]
+        ));
         // An industrial building with a historic tag.
         assert!(accepted(
             "grocery_retail_dc",

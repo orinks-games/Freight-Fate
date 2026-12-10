@@ -37,9 +37,8 @@ use regex::Regex;
 
 use super::matcher::naming_text;
 use super::matcher_tables::{
-    AIR_CARGO_NAME, CIVIC_NAME, FOOD_NAME, GROCER_NAME, MANUFACTURING_NAME, MANUFACTURING_TYPES,
-    NOT_PARCEL_NAME, PARCEL_NAME, PORT_NAME, RETAIL_DC_TYPES, SELF_STORAGE_NAME, UTILITY_NAME,
-    WAREHOUSE_NAME, WAREHOUSE_TYPES,
+    CIVIC_NAME, GROCER_NAME, NOT_PARCEL_NAME, PARCEL_NAME, RETAIL_DC_TYPES, SELF_STORAGE_NAME,
+    UTILITY_NAME, WAREHOUSE_NAME, WAREHOUSE_TYPES,
 };
 
 /// A tag list as the clip reader returns it. A repeated key resolves to its
@@ -375,9 +374,11 @@ fn rail_spur(facility_type: &str, tags: &TagList) -> bool {
 }
 
 /// READ: a building of no stated kind (`building=yes`) whose name, operator
-/// or brand carries this facility's trade words from the matcher's own
-/// tables (its carrier list among them). A utility, civic or self-storage
-/// name never counts.
+/// or brand carries this facility's freight words from the matcher's own
+/// tables (its carrier list among them), for the warehouse, distribution and
+/// parcel types. Words of what a plant makes are left out: a college hall
+/// named for manufacturing technology carries them too. A utility, civic or
+/// self-storage name never counts.
 fn untyped_building_of_the_trade(facility_type: &str, name: &str, tags: &TagList) -> bool {
     if !tag_is(tags, "building", "yes") {
         return false;
@@ -393,19 +394,11 @@ fn untyped_building_of_the_trade(facility_type: &str, name: &str, tags: &TagList
         &[&WAREHOUSE_NAME]
     } else if RETAIL_DC_TYPES.contains(&facility_type) {
         &[&WAREHOUSE_NAME, &GROCER_NAME]
-    } else if MANUFACTURING_TYPES.contains(&facility_type) {
-        &[&MANUFACTURING_NAME]
     } else if facility_type == "parcel_hub" {
         if NOT_PARCEL_NAME.is_match(&text) {
             return false;
         }
         &[&PARCEL_NAME]
-    } else if facility_type == "air_cargo" {
-        &[&AIR_CARGO_NAME]
-    } else if facility_type == "food_processor" {
-        &[&FOOD_NAME]
-    } else if PORT_TYPES.contains(&facility_type) {
-        &[&PORT_NAME]
     } else {
         return false;
     };
