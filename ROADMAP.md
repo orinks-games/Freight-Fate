@@ -5155,6 +5155,9 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
 - [ ] (Found along the way) The company ladder from 31 to 40 has titles, the larger board and experience pay only.
 - [x] (Found along the way) The level 20 line said LCV training opens, but a Canadian-based driver can take neither doubles nor LCV. A Canadian career now hears the level and title only (`career_ladder::drop_unoffered_unlocks`), and the level 18 career plan leaves LCV out. Fixed 2026-12-07.
 - [x] (Found along the way) River water with no river name (owner report, 2026-11-27, Springfield MA to Fort Frances ON: 11 of 18 crossings he drove played the water silently). The name was thinned like scenery, by the 90-second chatter budget and the 2-mile town spacing. One water sound, one name: the name now comes from the water's own onset (`ff_core::sim::river_crossing::RiverCrossing`), never waits on the budget and still spends it; a named bridge's line covers its crossing, and two rivers whose water runs together get the first name. A withheld name is logged with the reason; the agent server's `status` reports the water and the last river named. Regression: `sim_river_crossings`. Fixed 2026-11-27.
+- [x] (Found along the way) Water named by its kind (owner, 2026-12-09: "Is every body of water named a river? ... It should say lake/bay/etc"). Only rivers were landmarks, and only names ending in "River", so a lake or bay crossing was silent or took the name of the river line under it. `cargo tools osm-water` now places every crossing of a river, lake, reservoir, bay, sound, strait, harbour or inlet from OpenStreetMap water areas and lines: a run over an area counts when the way round the shore is at least twice the road's length over it, or when water lies 60 m to both sides for half a run of 0.05 mile or more; a river line inside a named lake gives way to the lake; creeks, canals, bayous and unnamed water count at 0.10 mile wide or more. A long crossing is a span (`to_mi`): the water plays its whole length and the name is said once at the near shore, "Crossing" plus the name, with "the" where a kind word anywhere in the name takes it, else by the map's kind ("Crossing the Rivière Blanche", "Crossing Kenduskeag Stream", "Crossing the Clark Fork"). A name not in English says its English name where the map has one. A second crossing of water already named on the leg, and unnamed water (a numbered or misspelt map label counts as unnamed), play the water and stay unspoken (`Landmark::silent`). Water named for works (a culvert, conduit, basin) is no crossing, and a landform's name (a canyon, hollow or gulch) is one only where water is mapped under the road. Misspelt names are corrected through `data/world_source/corrections/landmark_names.jsonl`. Regression: `data_water_crossings` (slow) and `sim_river_crossings`.
+- [ ] (Found along the way) A dry riverbed still plays the water sound: 196 named river crossings are tagged intermittent in OpenStreetMap and have no water area under the road. Whether they keep the sound, or keep it only in a wet season, is open.
+- [ ] (Found along the way) The open sea has no water area in the OpenStreetMap cut, only the coastline, so a strait or a sea causeway can be missed from one side: the Strait of Canso is found eastbound only. Building sea areas from the coastline would cover it.
 
 There is no separate 1.10 release: the working-week-and-home slate that
 was planned under that number is the opening slice of 2.0, on the
@@ -6697,7 +6700,8 @@ and Alaska after the merge.
       pieces), and `osm-restrictions` keeps pins only through its ledger.
 - [x] `cargo tools osm-refresh` (2026-12-09): each layer tool dry-run then
       `--write` over a given cut (`--cut`, a file or a cut folder whose
-      split parts it joins and checks), the planet date from
+      split parts it joins and checks; `osm-water` reads the folder's
+      `water.osm.pbf` and re-applies `landmark_names.jsonl`), the planet date from
       `--extract-date`, the cut's header or its README, one commit per
       layer, `--layers` (monthly by default, `all`, or a list), each
       corrections ledger re-applied and checked after its layer (a table,
@@ -6717,7 +6721,7 @@ and Alaska after the merge.
       hand-curated and checked untouched.
 - [ ] (Found along the way) What the refresh does not do yet: cut the
       planet itself (it takes a cut; each cut's README has the osmium
-      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      recipe), run the check for
       postings above the legal maximum (a named slot in its gate tests;
       speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
       first dry run, 2026-12-09, covered speed limits and lanes only), and

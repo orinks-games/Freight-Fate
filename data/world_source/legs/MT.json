@@ -7039,14 +7039,28 @@
         ],
         "landmarks": [
           {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.83,
+            "lat": 45.79641,
+            "lon": -108.46997,
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393030194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030194 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Bighorn River",
             "category": "river",
             "kind": "point",
-            "at_mi": 47.4,
-            "spoken": "Crossing the Bighorn River",
+            "at_mi": 47.39,
             "lat": 45.73653,
             "lon": -107.57462,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 143485996 (Bighorn River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Bighorn River",
+            "water": "river",
+            "osm": "way 143485996",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 143485996 (Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Little Bighorn Battlefield (southbound)",
@@ -7071,11 +7085,39 @@
             "name": "Little Bighorn River",
             "category": "river",
             "kind": "point",
-            "at_mi": 66.8,
+            "at_mi": 58.87,
+            "lat": 45.59653,
+            "lon": -107.46188,
             "spoken": "Crossing the Little Bighorn River",
+            "water": "river",
+            "osm": "way 70194375",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70194375 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Little Bighorn River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 60.91,
+            "lat": 45.56837,
+            "lon": -107.45196,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 49286979",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49286979 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Bighorn River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 66.8,
             "lat": 45.49427,
             "lon": -107.39339,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 49286979 (Little Bighorn River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 49286979",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49286979 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Little Bighorn Battlefield (northbound)",
@@ -7110,11 +7152,13 @@
             "name": "Tongue River",
             "category": "river",
             "kind": "point",
-            "at_mi": 120.2,
-            "spoken": "Crossing the Tongue River",
+            "at_mi": 120.17,
             "lat": 44.90015,
             "lon": -107.02093,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 192140981 (Tongue River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Tongue River",
+            "water": "river",
+            "osm": "way 192140981",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192140981 (Tongue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "King's Saddlery (northbound)",
@@ -7179,31 +7223,37 @@
             "name": "North Fork Powder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 203.4,
-            "spoken": "Crossing the North Fork Powder River",
+            "at_mi": 203.43,
             "lat": 43.78127,
             "lon": -106.62566,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 312876833 (North Fork Powder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the North Fork Powder River",
+            "water": "river",
+            "osm": "way 312876833",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 312876833 (North Fork Powder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Middle Fork Powder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 208.4,
-            "spoken": "Crossing the Middle Fork Powder River",
+            "at_mi": 208.42,
             "lat": 43.7125,
             "lon": -106.64413,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 315251990 (Middle Fork Powder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Middle Fork Powder River",
+            "water": "river",
+            "osm": "way 315251990",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 315251990 (Middle Fork Powder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "South Fork Powder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 216.1,
-            "spoken": "Crossing the South Fork Powder River",
+            "at_mi": 216.14,
             "lat": 43.628,
             "lon": -106.57317,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 48869975 (South Fork Powder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the South Fork Powder River",
+            "water": "river",
+            "osm": "way 48869975",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 48869975 (South Fork Powder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Edgerton",
@@ -7256,10 +7306,12 @@
             "category": "river",
             "kind": "point",
             "at_mi": 274.6,
-            "spoken": "Crossing the North Platte River",
             "lat": 42.85704,
             "lon": -106.32833,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 407208029 (North Platte River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the North Platte River",
+            "water": "river",
+            "osm": "way 407208029",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 407208029 (North Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Casper Mountain",
@@ -7310,6 +7362,19 @@
             ]
           },
           {
+            "name": "North Platte River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 337.22,
+            "lat": 42.64663,
+            "lon": -105.19088,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 49071485",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49071485 (North Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Glendo",
             "at_mi": 351.2,
             "off_mi": 0.22,
@@ -7342,11 +7407,25 @@
             "name": "North Laramie River",
             "category": "river",
             "kind": "point",
-            "at_mi": 375.6,
-            "spoken": "Crossing the North Laramie River",
+            "at_mi": 375.64,
             "lat": 42.15657,
             "lon": -105.00044,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 49151742 (North Laramie River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the North Laramie River",
+            "water": "river",
+            "osm": "way 49151742",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49151742 (North Laramie River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Laramie River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 378.71,
+            "lat": 42.11418,
+            "lon": -104.99053,
+            "spoken": "Crossing the Laramie River",
+            "water": "river",
+            "osm": "way 49152257",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49152257 (Laramie River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Chugwater",
@@ -7375,6 +7454,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151965788, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Ranchettes"
+          },
+          {
+            "name": "Lake Absarraca",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 450.31,
+            "lat": 41.16156,
+            "lon": -104.83945,
+            "spoken": "Crossing Lake Absarraca",
+            "water": "lake",
+            "osm": "relation 398879",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 398879 (Lake Absarraca); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 999.0 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 450.42
           },
           {
             "name": "Old West Museum (northbound)",
@@ -7421,6 +7513,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 151747684, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Windsor"
+          },
+          {
+            "name": "Cache la Poudre River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 495.03,
+            "lat": 40.58149,
+            "lon": -105.05872,
+            "spoken": "Crossing the Cache la Poudre River",
+            "water": "river",
+            "osm": "way 55385893",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 55385893 (Cache la Poudre River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Laporte",
@@ -10034,11 +10138,13 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.8,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 1.83,
             "lat": 45.79641,
             "lon": -108.46997,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393030194 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393030194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030194 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Pompeys Pillar (eastbound)",
@@ -10064,11 +10170,13 @@
             "name": "Bighorn River",
             "category": "river",
             "kind": "point",
-            "at_mi": 57.4,
-            "spoken": "Crossing the Bighorn River",
+            "at_mi": 57.39,
             "lat": 46.14404,
             "lon": -107.46346,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1411166094 (Bighorn River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Bighorn River",
+            "water": "river",
+            "osm": "way 1411166094",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1411166094 (Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hysham",
@@ -10083,11 +10191,13 @@
             "name": "Tongue River",
             "category": "river",
             "kind": "point",
-            "at_mi": 143.1,
-            "spoken": "Crossing the Tongue River",
+            "at_mi": 143.06,
             "lat": 46.4035,
             "lon": -105.85866,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 296135240 (Tongue River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Tongue River",
+            "water": "river",
+            "osm": "way 296135240",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 296135240 (Tongue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "speed_limits": [
@@ -14097,6 +14207,32 @@
         "restrictions": [],
         "landmarks": [
           {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.84,
+            "lat": 45.79641,
+            "lon": -108.46997,
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393030194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030194 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.07,
+            "lat": 45.7928,
+            "lon": -108.47151,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1393030194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030194 (Yellowstone River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 3.22,
+            "silent": "named_before"
+          },
+          {
             "name": "Laurel",
             "at_mi": 21.1,
             "off_mi": 0.45,
@@ -14118,11 +14254,14 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 57.0,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 57.02,
             "lat": 45.68303,
             "lon": -109.43151,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393030189 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1393030189",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030189 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Reed Point",
@@ -14154,6 +14293,18 @@
             ]
           },
           {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 86.02,
+            "lat": 45.82646,
+            "lon": -109.9447,
+            "spoken": "Crossing the Boulder River",
+            "water": "river",
+            "osm": "way 39283716",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283716 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Big Timber",
             "at_mi": 86.6,
             "off_mi": 0.6,
@@ -14161,6 +14312,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 151548460, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Big Timber"
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 121.39,
+            "lat": 45.64457,
+            "lon": -110.56072,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 722794204",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794204 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 121.44,
+            "lat": 45.64456,
+            "lon": -110.56179,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 722794207",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794207 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Bozeman Pass",
@@ -14217,6 +14394,18 @@
             "spoken": "Entering Gallatin Gateway"
           },
           {
+            "name": "Gallatin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 165.79,
+            "lat": 45.52207,
+            "lon": -111.25026,
+            "spoken": "Crossing the Gallatin River",
+            "water": "river",
+            "osm": "way 39277466",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277466 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Custer Gallatin National Forest",
             "category": "national_forest",
             "kind": "zone",
@@ -14227,11 +14416,65 @@
             "name": "Gallatin River",
             "category": "river",
             "kind": "point",
-            "at_mi": 186.4,
-            "spoken": "Crossing the Gallatin River",
+            "at_mi": 174.85,
+            "lat": 45.40776,
+            "lon": -111.22614,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39277823",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277823 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Gallatin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 186.44,
             "lat": 45.28181,
             "lon": -111.22568,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39278121 (Gallatin River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39278121",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39278121 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "West Fork Gallatin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 188.26,
+            "lat": 45.26543,
+            "lon": -111.25304,
+            "spoken": "Crossing the West Fork Gallatin River",
+            "water": "river",
+            "osm": "way 39283718",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283718 (West Fork Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Gallatin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 203.48,
+            "lat": 45.06517,
+            "lon": -111.18235,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39277910",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277910 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Gallatin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 212.6,
+            "lat": 44.97114,
+            "lon": -111.07854,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1361294349",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1361294349 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Grizzly and Wolf Discovery Center (southbound)",
@@ -14242,6 +14485,18 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Madison River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 232.39,
+            "lat": 44.71565,
+            "lon": -111.10291,
+            "spoken": "Crossing the Madison River",
+            "water": "river",
+            "osm": "way 1423887946",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1423887946 (Madison River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "West Yellowstone",
@@ -14260,6 +14515,18 @@
             "spoken": "Entering Caribou-Targhee National Forest"
           },
           {
+            "name": "South Fork Madison River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 240.92,
+            "lat": 44.67945,
+            "lon": -111.19452,
+            "spoken": "Crossing the South Fork Madison River",
+            "water": "river",
+            "osm": "way 39283578",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283578 (South Fork Madison River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Grizzly and Wolf Discovery Center (northbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -14273,11 +14540,26 @@
             "name": "Henrys Fork Snake River",
             "category": "river",
             "kind": "point",
-            "at_mi": 252.9,
-            "spoken": "Crossing the Henrys Fork Snake River",
+            "at_mi": 252.92,
             "lat": 44.58519,
             "lon": -111.33652,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 361626617 (Henrys Fork Snake River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Henrys Fork Snake River",
+            "water": "river",
+            "osm": "way 361626617",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 361626617 (Henrys Fork Snake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Henrys Fork Snake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 258.89,
+            "lat": 44.50098,
+            "lon": -111.33641,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 345623080",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 345623080 (Henrys Fork Snake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Island Park",
@@ -14289,6 +14571,18 @@
             "spoken": "Entering Island Park"
           },
           {
+            "name": "Buffalo River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 264.64,
+            "lat": 44.42213,
+            "lon": -111.37144,
+            "spoken": "Crossing the Buffalo River",
+            "water": "river",
+            "osm": "way 345634868",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 345634868 (Buffalo River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Ashton",
             "at_mi": 291.0,
             "off_mi": 0.38,
@@ -14296,6 +14590,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150936746, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Ashton"
+          },
+          {
+            "name": "Fall River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 297.58,
+            "lat": 44.00749,
+            "lon": -111.5461,
+            "spoken": "Crossing the Fall River",
+            "water": "river",
+            "osm": "way 1221898867",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1221898867 (Fall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "St. Anthony",
@@ -14310,11 +14616,13 @@
             "name": "Teton River",
             "category": "river",
             "kind": "point",
-            "at_mi": 311.3,
-            "spoken": "Crossing the Teton River",
+            "at_mi": 311.31,
             "lat": 43.88958,
             "lon": -111.74422,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 257182444 (Teton River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Teton River",
+            "water": "river",
+            "osm": "way 257182444",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 257182444 (Teton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sugar City",
@@ -14329,11 +14637,25 @@
             "name": "South Teton River",
             "category": "river",
             "kind": "point",
-            "at_mi": 316.4,
-            "spoken": "Crossing the South Teton River",
+            "at_mi": 316.36,
             "lat": 43.83936,
             "lon": -111.81116,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 257207991 (South Teton River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the South Teton River",
+            "water": "river",
+            "osm": "way 257207991",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 257207991 (South Teton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Snake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 324.54,
+            "lat": 43.73151,
+            "lon": -111.86859,
+            "spoken": "Crossing the Snake River",
+            "water": "river",
+            "osm": "way 883231752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 883231752 (Snake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rigby",
@@ -14352,6 +14674,33 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150940826, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Ucon"
+          },
+          {
+            "name": "Snake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 342.79,
+            "lat": 43.50664,
+            "lon": -112.05023,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1420168354",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1420168354 (Snake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Snake River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 368.1,
+            "lat": 43.22234,
+            "lon": -112.3433,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1515706274",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1515706274 (Snake River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 368.21,
+            "silent": "named_before"
           },
           {
             "name": "Idaho Potato Museum (southbound)",
@@ -14374,6 +14723,18 @@
             ]
           },
           {
+            "name": "Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 372.27,
+            "lat": 43.17153,
+            "lon": -112.38645,
+            "spoken": "Crossing the Blackfoot River",
+            "water": "river",
+            "osm": "way 149083288",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 149083288 (Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Inkom",
             "at_mi": 405.3,
             "off_mi": 0.14,
@@ -14381,6 +14742,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150948921, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Inkom"
+          },
+          {
+            "name": "Portneuf River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 406.96,
+            "lat": 42.78232,
+            "lon": -112.23082,
+            "spoken": "Crossing the Portneuf River",
+            "water": "river",
+            "osm": "way 135066527",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 135066527 (Portneuf River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "McCammon",
@@ -14410,6 +14783,18 @@
             "spoken": "Passing Malad"
           },
           {
+            "name": "Malad River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 472.27,
+            "lat": 41.86522,
+            "lon": -112.17004,
+            "spoken": "Crossing the Malad River",
+            "water": "river",
+            "osm": "way 805425637",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 805425637 (Malad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Elwood",
             "at_mi": 486.7,
             "off_mi": 0.63,
@@ -14417,6 +14802,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150949763, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Elwood"
+          },
+          {
+            "name": "Bear River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 489.39,
+            "lat": 41.65128,
+            "lon": -112.1148,
+            "spoken": "Crossing the Bear River",
+            "water": "river",
+            "osm": "way 33727399",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 33727399 (Bear River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Golden Spike (southbound)",
@@ -14465,6 +14862,18 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Weber River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 519.05,
+            "lat": 41.23729,
+            "lon": -112.01447,
+            "spoken": "Crossing the Weber River",
+            "water": "river",
+            "osm": "way 806194834",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 806194834 (Weber River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Roy",
@@ -19722,21 +20131,25 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.8,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 1.84,
             "lat": 45.79641,
             "lon": -108.46997,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393030194 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393030194",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030194 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bighorn River",
             "category": "river",
             "kind": "point",
-            "at_mi": 47.6,
-            "spoken": "Crossing the Bighorn River",
+            "at_mi": 47.62,
             "lat": 45.73701,
             "lon": -107.57382,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 143485996 (Bighorn River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Bighorn River",
+            "water": "river",
+            "osm": "way 143485996",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 143485996 (Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Big Horn County Historical Museum",
@@ -19768,11 +20181,39 @@
             "name": "Little Bighorn River",
             "category": "river",
             "kind": "point",
-            "at_mi": 67.1,
+            "at_mi": 59.14,
+            "lat": 45.59654,
+            "lon": -107.46184,
             "spoken": "Crossing the Little Bighorn River",
+            "water": "river",
+            "osm": "way 70194375",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70194375 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Little Bighorn River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 61.19,
+            "lat": 45.56831,
+            "lon": -107.45217,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 49286979",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49286979 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Bighorn River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 67.09,
             "lat": 45.49427,
             "lon": -107.39342,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 49286979 (Little Bighorn River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 49286979",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 49286979 (Little Bighorn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Little Bighorn Battlefield (northbound)",
@@ -19797,11 +20238,13 @@
             "name": "Tongue River",
             "category": "river",
             "kind": "point",
-            "at_mi": 120.7,
-            "spoken": "Crossing the Tongue River",
+            "at_mi": 120.72,
             "lat": 44.90057,
             "lon": -107.02048,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 192140981 (Tongue River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Tongue River",
+            "water": "river",
+            "osm": "way 192140981",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192140981 (Tongue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "King's Saddlery (southbound)",
@@ -21697,11 +22140,26 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 25.6,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 25.61,
             "lat": 45.64437,
             "lon": -110.56169,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 722794207 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 722794207",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794207 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 25.66,
+            "lat": 45.64438,
+            "lon": -110.56072,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 722794204",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794204 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Victorian Village Museum",
@@ -21714,11 +22172,13 @@
             "name": "Boulder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 61.1,
+            "at_mi": 61.11,
+            "lat": 45.82641,
+            "lon": -109.94471,
             "spoken": "Crossing the Boulder River",
-            "lat": 45.8264,
-            "lon": -109.9449,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM river polygon relation 10543432 (Boulder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 39283716",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283716 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Greycliff Prairie Dog Town (eastbound)",
@@ -21757,6 +22217,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151947728, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Absarokee"
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 90.19,
+            "lat": 45.68275,
+            "lon": -109.43133,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1393030189",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030189 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Joliet",
@@ -23802,11 +24275,13 @@
             "name": "Boulder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 33.7,
-            "spoken": "Crossing the Boulder River",
+            "at_mi": 33.67,
             "lat": 45.87027,
             "lon": -111.94272,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 53785001 (Boulder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Boulder River",
+            "water": "river",
+            "osm": "way 53785001",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 53785001 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Missouri Headwaters (eastbound)",
@@ -23831,21 +24306,25 @@
             "name": "Jefferson River",
             "category": "river",
             "kind": "point",
-            "at_mi": 54.1,
-            "spoken": "Crossing the Jefferson River",
+            "at_mi": 54.13,
             "lat": 45.90993,
             "lon": -111.54763,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 192681839 (Jefferson River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Jefferson River",
+            "water": "river",
+            "osm": "way 192681839",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192681839 (Jefferson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Madison River",
             "category": "river",
             "kind": "point",
-            "at_mi": 55.6,
-            "spoken": "Crossing the Madison River",
+            "at_mi": 55.56,
             "lat": 45.89882,
             "lon": -111.52375,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39283242 (Madison River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Madison River",
+            "water": "river",
+            "osm": "way 39283242",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283242 (Madison River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Missouri Headwaters (westbound)",
@@ -23870,11 +24349,13 @@
             "name": "Gallatin River",
             "category": "river",
             "kind": "point",
-            "at_mi": 69.0,
-            "spoken": "Crossing the Gallatin River",
+            "at_mi": 69.04,
             "lat": 45.8236,
             "lon": -111.27201,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39277466 (Gallatin River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Gallatin River",
+            "water": "river",
+            "osm": "way 39277466",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277466 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Museum of the Rockies (eastbound)",
@@ -25191,6 +25672,96 @@
             ]
           },
           {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 26.03,
+            "lat": 46.26039,
+            "lon": -112.3384,
+            "spoken": "Crossing the Boulder River",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 28.18,
+            "lat": 46.26514,
+            "lon": -112.29565,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 28.61,
+            "lat": 46.26225,
+            "lon": -112.28767,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 28.79,
+            "lat": 46.26347,
+            "lon": -112.28469,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 29.13,
+            "lat": 46.26813,
+            "lon": -112.28479,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 29.59,
+            "lat": 46.27001,
+            "lon": -112.27564,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 30.05,
+            "lat": 46.26972,
+            "lon": -112.26613,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Basin",
             "at_mi": 30.2,
             "off_mi": 0.09,
@@ -25203,11 +25774,79 @@
             "name": "Boulder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 37.1,
-            "spoken": "Crossing the Boulder River",
+            "at_mi": 32.4,
+            "lat": 46.26902,
+            "lon": -112.21828,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 34.9,
+            "lat": 46.25689,
+            "lon": -112.18522,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 35.4,
+            "lat": 46.25189,
+            "lon": -112.17761,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 35.71,
+            "lat": 46.24768,
+            "lon": -112.17541,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 35.94,
+            "lat": 46.24518,
+            "lon": -112.17211,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 37.05,
             "lat": 46.23628,
             "lon": -112.15425,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 292129509 (Boulder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 292129509",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 292129509 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Clancy",
@@ -27016,21 +27655,25 @@
             "name": "Big Hole River",
             "category": "river",
             "kind": "point",
-            "at_mi": 41.0,
-            "spoken": "Crossing the Big Hole River",
+            "at_mi": 41.01,
             "lat": 45.53058,
             "lon": -112.70374,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 333013721 (Big Hole River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Big Hole River",
+            "water": "river",
+            "osm": "way 333013721",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 333013721 (Big Hole River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Beaverhead River",
             "category": "river",
             "kind": "point",
-            "at_mi": 62.6,
-            "spoken": "Crossing the Beaverhead River",
+            "at_mi": 62.61,
             "lat": 45.22972,
             "lon": -112.64141,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1509803690 (Beaverhead River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Beaverhead River",
+            "water": "river",
+            "osm": "way 1509803690",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1509803690 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bannack State Park (southbound)",
@@ -27043,6 +27686,19 @@
             ]
           },
           {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 66.66,
+            "lat": 45.18491,
+            "lon": -112.6893,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1509803706",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1509803706 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Bannack State Park (northbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -27053,14 +27709,81 @@
             ]
           },
           {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 73.76,
+            "lat": 45.10296,
+            "lon": -112.77345,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 84259656",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 84259656 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 74.03,
+            "lat": 45.10004,
+            "lon": -112.77698,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 84259656",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 84259656 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 77.02,
+            "lat": 45.06593,
+            "lon": -112.80173,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 84259656",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 84259656 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 80.86,
+            "lat": 45.01802,
+            "lon": -112.83922,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1509803716",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1509803716 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Beaverhead River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 81.85,
+            "lat": 45.00557,
+            "lon": -112.84936,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1509803727",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1509803727 (Beaverhead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Red Rock River",
             "category": "river",
             "kind": "point",
-            "at_mi": 88.4,
-            "spoken": "Crossing the Red Rock River",
+            "at_mi": 88.37,
             "lat": 44.91599,
             "lon": -112.82454,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 648861121 (Red Rock River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Red Rock River",
+            "water": "river",
+            "osm": "way 648861121",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 648861121 (Red Rock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lima",
@@ -27174,11 +27897,13 @@
             "name": "Snake River",
             "category": "river",
             "kind": "point",
-            "at_mi": 208.2,
-            "spoken": "Crossing the Snake River",
+            "at_mi": 208.19,
             "lat": 43.46728,
             "lon": -112.06573,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 757486673 (Snake River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Snake River",
+            "water": "river",
+            "osm": "way 757486673",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 757486673 (Snake River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "speed_limits": [
@@ -30290,11 +31015,13 @@
             "name": "Little Missouri River",
             "category": "river",
             "kind": "point",
-            "at_mi": 60.7,
-            "spoken": "Crossing the Little Missouri River",
+            "at_mi": 60.71,
             "lat": 46.93117,
             "lon": -103.54811,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 55070432 (Little Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Missouri River",
+            "water": "river",
+            "osm": "way 55070432",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 55070432 (Little Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Medora",
@@ -30347,10 +31074,12 @@
             "category": "river",
             "kind": "point",
             "at_mi": 78.3,
-            "spoken": "Crossing the Heart River",
             "lat": 46.89693,
             "lon": -103.19917,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 58724036 (Heart River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Heart River",
+            "water": "river",
+            "osm": "way 58724036",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 58724036 (Heart River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "South Heart",
@@ -31874,11 +32603,14 @@
             "name": "Missouri River",
             "category": "river",
             "kind": "point",
-            "at_mi": 2.4,
-            "spoken": "Crossing the Missouri River",
+            "at_mi": 2.26,
             "lat": 47.52138,
             "lon": -111.2816,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39978043 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Missouri River",
+            "water": "river",
+            "osm": "way 39978043",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39978043 (Missouri River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 2.44
           },
           {
             "name": "The Great Falls",
@@ -31910,11 +32642,13 @@
             "name": "Marias River",
             "category": "river",
             "kind": "point",
-            "at_mi": 51.6,
-            "spoken": "Crossing the Marias River",
+            "at_mi": 51.63,
             "lat": 47.93179,
             "lon": -110.50694,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393414421 (Marias River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Marias River",
+            "water": "river",
+            "osm": "way 1393414421",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393414421 (Marias River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rocky Boy's Agency",
@@ -32715,11 +33449,14 @@
             "name": "Missouri River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.0,
-            "spoken": "Crossing the Missouri River",
+            "at_mi": 0.96,
             "lat": 47.50689,
             "lon": -111.31233,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39978043 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Missouri River",
+            "water": "river",
+            "osm": "way 39978043",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39978043 (Missouri River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.12
           },
           {
             "name": "Giant Springs (southbound)",
@@ -32744,21 +33481,25 @@
             "name": "Teton River",
             "category": "river",
             "kind": "point",
-            "at_mi": 39.7,
-            "spoken": "Crossing the Teton River",
+            "at_mi": 39.71,
             "lat": 47.92282,
             "lon": -111.73195,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 45929849 (Teton River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Teton River",
+            "water": "river",
+            "osm": "way 45929849",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 45929849 (Teton River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Marias River",
             "category": "river",
             "kind": "point",
-            "at_mi": 77.7,
-            "spoken": "Crossing the Marias River",
+            "at_mi": 77.68,
             "lat": 48.42748,
             "lon": -111.89102,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 140313145 (Marias River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Marias River",
+            "water": "river",
+            "osm": "way 140313145",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 140313145 (Marias River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "speed_limits": [
@@ -34237,11 +34978,13 @@
             "name": "Milk River",
             "category": "river",
             "kind": "point",
-            "at_mi": 15.9,
-            "spoken": "Crossing the Milk River",
+            "at_mi": 15.89,
             "lat": 48.59429,
             "lon": -109.36416,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 95226259 (Milk River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Milk River",
+            "water": "river",
+            "osm": "way 95226259",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 95226259 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Harlem",
@@ -34253,11 +34996,37 @@
             "spoken": "Entering Harlem"
           },
           {
+            "name": "Milk River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 45.95,
+            "lat": 48.48895,
+            "lon": -108.75996,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 842239078",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 842239078 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Pictorial Museum",
             "category": "museum",
             "kind": "point",
             "at_mi": 46.5,
             "spoken": "Passing Pictorial Museum"
+          },
+          {
+            "name": "Milk River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 68.78,
+            "lat": 48.40249,
+            "lon": -108.2936,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1030208947",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1030208947 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Dodson",
@@ -34269,6 +35038,19 @@
             "spoken": "Entering Dodson"
           },
           {
+            "name": "Milk River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 88.36,
+            "lat": 48.36194,
+            "lon": -107.87593,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 95179209",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 95179209 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Saco",
             "at_mi": 115.6,
             "off_mi": 0.01,
@@ -34276,6 +35058,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151413026, projected onto the leg's OpenRouteService driving-hgv route, placed ahead of the speed zone it explains",
             "spoken": "Entering Saco"
+          },
+          {
+            "name": "Milk River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 131.14,
+            "lat": 48.39872,
+            "lon": -107.05189,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 328326434",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 328326434 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "speed_limits": [
@@ -35472,11 +36267,26 @@
             "name": "Missouri River",
             "category": "river",
             "kind": "point",
-            "at_mi": 44.7,
+            "at_mi": 32.66,
+            "lat": 46.3353,
+            "lon": -111.53177,
             "spoken": "Crossing the Missouri River",
+            "water": "river",
+            "osm": "way 39976440",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39976440 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 44.7,
             "lat": 46.17419,
             "lon": -111.44562,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39976440 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39976440",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39976440 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Radersburg",
@@ -35507,6 +36317,30 @@
             "spoken": "Entering Wheatland"
           },
           {
+            "name": "Jefferson River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 67.07,
+            "lat": 45.90993,
+            "lon": -111.54763,
+            "spoken": "Crossing the Jefferson River",
+            "water": "river",
+            "osm": "way 192681839",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192681839 (Jefferson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Madison River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 68.51,
+            "lat": 45.89882,
+            "lon": -111.52375,
+            "spoken": "Crossing the Madison River",
+            "water": "river",
+            "osm": "way 39283242",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283242 (Madison River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Manhattan Area Museum",
             "category": "museum",
             "kind": "point",
@@ -35527,11 +36361,13 @@
             "name": "Gallatin River",
             "category": "river",
             "kind": "point",
-            "at_mi": 82.0,
-            "spoken": "Crossing the Gallatin River",
+            "at_mi": 82.01,
             "lat": 45.82385,
             "lon": -111.27194,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39277466 (Gallatin River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Gallatin River",
+            "water": "river",
+            "osm": "way 39277466",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277466 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Belgrade",
@@ -36950,11 +37786,90 @@
             "name": "Missouri River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.6,
-            "spoken": "Crossing the Missouri River",
+            "at_mi": 46.62,
             "lat": 47.10048,
             "lon": -111.9496,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1347782634 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Missouri River",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 49.57,
+            "lat": 47.1278,
+            "lon": -111.91193,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Dearborn River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 49.59,
+            "lat": 47.12793,
+            "lon": -111.91156,
+            "spoken": "Crossing the Dearborn River",
+            "water": "river",
+            "osm": "way 310732113",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 310732113 (Dearborn River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 50.87,
+            "lat": 47.13266,
+            "lon": -111.88624,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 51.42,
+            "lat": 47.13159,
+            "lon": -111.87463,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 52.3,
+            "lat": 47.13872,
+            "lon": -111.86122,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 56.93,
+            "lat": 47.17776,
+            "lon": -111.81249,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347782634",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347782634 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Cascade",
@@ -36992,6 +37907,20 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150978692, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Sun Prairie"
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 90.59,
+            "lat": 47.49322,
+            "lon": -111.31294,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39978043",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39978043 (Missouri River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 90.74,
+            "silent": "named_before"
           }
         ],
         "speed_limits": [
@@ -38846,21 +39775,25 @@
             "name": "Little Bitterroot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 25.1,
-            "spoken": "Crossing the Little Bitterroot River",
+            "at_mi": 25.08,
             "lat": 48.04954,
             "lon": -114.70448,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1343083740 (Little Bitterroot River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Bitterroot River",
+            "water": "river",
+            "osm": "way 1343083740",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1343083740 (Little Bitterroot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Pleasant Valley Fisher River",
             "category": "river",
             "kind": "point",
-            "at_mi": 50.2,
-            "spoken": "Crossing the Pleasant Valley Fisher River",
+            "at_mi": 50.16,
             "lat": 48.08708,
             "lon": -115.16366,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 184904567 (Pleasant Valley Fisher River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Pleasant Valley Fisher River",
+            "water": "river",
+            "osm": "way 184904567",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 184904567 (Pleasant Valley Fisher River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Kootenai National Forest",
@@ -38873,11 +39806,13 @@
             "name": "Fisher River",
             "category": "river",
             "kind": "point",
-            "at_mi": 64.1,
-            "spoken": "Crossing the Fisher River",
+            "at_mi": 64.11,
             "lat": 48.07023,
             "lon": -115.3748,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 182601449 (Fisher River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Fisher River",
+            "water": "river",
+            "osm": "way 182601449",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 182601449 (Fisher River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "speed_limits": [
@@ -40541,11 +41476,13 @@
             "name": "Little Bitterroot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 54.8,
+            "at_mi": 54.75,
             "lat": 47.72051,
             "lon": -114.622,
             "spoken": "Crossing the Little Bitterroot River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1387615637 (Little Bitterroot River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1387615637",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1387615637 (Little Bitterroot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hot Springs",
@@ -40595,6 +41532,45 @@
             "spoken": "Entering Paradise"
           },
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 87.51,
+            "lat": 47.3825,
+            "lon": -114.79991,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150846789",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846789 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 87.69
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 89.61,
+            "lat": 47.35621,
+            "lon": -114.78365,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150846846",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846846 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 99.07,
+            "lat": 47.32221,
+            "lon": -114.89199,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150846824",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846824 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Saint Regis",
             "at_mi": 111.2,
             "off_mi": 0.13,
@@ -40607,11 +41583,66 @@
             "name": "St. Regis River",
             "category": "river",
             "kind": "point",
-            "at_mi": 111.6,
+            "at_mi": 111.59,
             "lat": 47.29533,
             "lon": -115.09871,
             "spoken": "Crossing the St. Regis River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 150549176 (St. Regis River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 150549176",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549176 (St. Regis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 112.01,
+            "lat": 47.2917,
+            "lon": -115.09147,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832384",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832384 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 117.96,
+            "lat": 47.23259,
+            "lon": -115.01799,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832380",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832380 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 120.95,
+            "lat": 47.22077,
+            "lon": -114.96113,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347696428",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347696428 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 121.09,
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 122.6,
+            "lat": 47.2078,
+            "lon": -114.93485,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832387",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832387 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "interchanges": [
@@ -42001,11 +43032,38 @@
             "name": "Kootenai River",
             "category": "river",
             "kind": "point",
-            "at_mi": 20.8,
-            "spoken": "Crossing the Kootenai River",
+            "at_mi": 20.75,
             "lat": 48.49527,
             "lon": -115.91816,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1509841247 (Kootenai River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Kootenai River",
+            "water": "river",
+            "osm": "way 1509841247",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1509841247 (Kootenai River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 20.86
+          },
+          {
+            "name": "Yaak River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 26.07,
+            "lat": 48.56179,
+            "lon": -115.97204,
+            "spoken": "Crossing the Yaak River",
+            "water": "river",
+            "osm": "way 229816604",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 229816604 (Yaak River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Moyie River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.48,
+            "lat": 48.72842,
+            "lon": -116.1779,
+            "spoken": "Crossing the Moyie River",
+            "water": "river",
+            "osm": "way 229769378",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 229769378 (Moyie River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Moyie Springs",
@@ -42015,6 +43073,20 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 150971897, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Moyie Springs"
+          },
+          {
+            "name": "Kootenai River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 50.89,
+            "lat": 48.69938,
+            "lon": -116.3128,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 829047214",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 829047214 (Kootenai River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 51.07,
+            "silent": "named_before"
           },
           {
             "name": "Boundary County Museum",
@@ -42036,11 +43108,13 @@
             "name": "Pack River",
             "category": "river",
             "kind": "point",
-            "at_mi": 73.1,
-            "spoken": "Crossing the Pack River",
+            "at_mi": 73.13,
             "lat": 48.41994,
             "lon": -116.50244,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1348762005 (Pack River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Pack River",
+            "water": "river",
+            "osm": "way 1348762005",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1348762005 (Pack River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sagle",
@@ -44069,11 +45143,39 @@
             "name": "Bull River",
             "category": "river",
             "kind": "point",
-            "at_mi": 37.8,
+            "at_mi": 37.79,
             "lat": 48.14818,
             "lon": -115.86625,
             "spoken": "Crossing the Bull River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 150854298 (Bull River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 150854298",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150854298 (Bull River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Bull River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 42.36,
+            "lat": 48.11188,
+            "lon": -115.80989,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150854298",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150854298 (Bull River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Cabinet Gorge Reservoir",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 50.65,
+            "lat": 48.02886,
+            "lon": -115.84556,
+            "spoken": "Crossing the Cabinet Gorge Reservoir",
+            "water": "reservoir",
+            "osm": "relation 2418747",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2418747 (Cabinet Gorge Reservoir); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 44.5 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 50.67
           },
           {
             "name": "Noxon",
@@ -44085,6 +45187,19 @@
             "spoken": "Passing Noxon"
           },
           {
+            "name": "Noxon Rapids Reservoir",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 67.74,
+            "lat": 47.85476,
+            "lon": -115.61172,
+            "spoken": "Crossing the Noxon Rapids Reservoir",
+            "water": "reservoir",
+            "osm": "relation 2417959",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2417959 (Noxon Rapids Reservoir); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 113.8 times the road over the water, and 86 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 67.91
+          },
+          {
             "name": "Trout Creek",
             "at_mi": 69.1,
             "off_mi": 0.27,
@@ -44092,6 +45207,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 9221529634, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Trout Creek"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 89.05,
+            "lat": 47.60474,
+            "lon": -115.375,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150854331",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150854331 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 89.19
           },
           {
             "name": "Thompson Falls",
@@ -44106,11 +45234,13 @@
             "name": "Thompson River",
             "category": "river",
             "kind": "point",
-            "at_mi": 96.0,
+            "at_mi": 96.03,
             "lat": 47.57973,
             "lon": -115.23689,
             "spoken": "Crossing the Thompson River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 222708823 (Thompson River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 222708823",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 222708823 (Thompson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lolo National Forest",
@@ -44141,6 +45271,46 @@
             "spoken": "Entering Paradise"
           },
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 122.46,
+            "lat": 47.3825,
+            "lon": -114.79991,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150846789",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846789 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 122.64,
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 124.57,
+            "lat": 47.35621,
+            "lon": -114.78365,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150846846",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846846 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 134.04,
+            "lat": 47.32221,
+            "lon": -114.89199,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150846824",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150846824 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Saint Regis",
             "at_mi": 146.2,
             "off_mi": 0.13,
@@ -44153,11 +45323,66 @@
             "name": "St. Regis River",
             "category": "river",
             "kind": "point",
-            "at_mi": 146.6,
+            "at_mi": 146.57,
             "lat": 47.29533,
             "lon": -115.09871,
             "spoken": "Crossing the St. Regis River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 150549176 (St. Regis River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 150549176",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549176 (St. Regis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 147.0,
+            "lat": 47.2917,
+            "lon": -115.09147,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832384",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832384 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 152.95,
+            "lat": 47.23259,
+            "lon": -115.01799,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832380",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832380 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 155.95,
+            "lat": 47.22077,
+            "lon": -114.96113,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347696428",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347696428 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 156.08,
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 157.6,
+            "lat": 47.2078,
+            "lon": -114.93485,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832387",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832387 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "interchanges": [
@@ -45134,11 +46359,13 @@
             "name": "Powder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 31.6,
-            "spoken": "Crossing the Powder River",
+            "at_mi": 31.56,
             "lat": 46.73256,
             "lon": -105.41867,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1416326400 (Powder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Powder River",
+            "water": "river",
+            "osm": "way 1416326400",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1416326400 (Powder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Prairie County Museum",
@@ -45157,6 +46384,19 @@
             "spoken": "Entering Fallon"
           },
           {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 48.75,
+            "lat": 46.8558,
+            "lon": -105.11708,
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393101200",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393101200 (Yellowstone River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 48.89
+          },
+          {
             "name": "Makoshika State Park (eastbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -45170,11 +46410,15 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 76.6,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 76.54,
             "lat": 47.10725,
             "lon": -104.71966,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393101206 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1393101206",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393101206 (Yellowstone River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 76.67,
+            "silent": "named_before"
           }
         ],
         "speed_limits": [
@@ -49835,6 +51079,81 @@
             "spoken": "Passing Lolo"
           },
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.28,
+            "lat": 46.87217,
+            "lon": -113.93141,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.41,
+            "lat": 46.87822,
+            "lon": -113.90926,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.66,
+            "lat": 46.87168,
+            "lon": -113.8869,
+            "spoken": "Crossing the Blackfoot River",
+            "water": "river",
+            "osm": "way 206341478",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 206341478 (Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.46,
+            "lat": 46.70041,
+            "lon": -113.4462,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 43.44,
+            "lat": 46.70155,
+            "lon": -113.24189,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 69.71,
+            "lat": 46.51546,
+            "lon": -112.79576,
+            "spoken": "Crossing the Little Blackfoot River",
+            "water": "river",
+            "osm": "way 86196053",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86196053 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Old Montana Prison (eastbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -49843,6 +51162,19 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 81.79,
+            "lat": 46.37607,
+            "lon": -112.7359,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293291689",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293291689 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Old Montana Prison (westbound)",
@@ -49887,11 +51219,13 @@
             "name": "Boulder River",
             "category": "river",
             "kind": "point",
-            "at_mi": 149.9,
-            "spoken": "Crossing the Boulder River",
+            "at_mi": 149.93,
             "lat": 45.87027,
             "lon": -111.94272,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 53785001 (Boulder River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Boulder River",
+            "water": "river",
+            "osm": "way 53785001",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 53785001 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Missouri Headwaters (eastbound)",
@@ -49923,21 +51257,25 @@
             "name": "Jefferson River",
             "category": "river",
             "kind": "point",
-            "at_mi": 170.3,
-            "spoken": "Crossing the Jefferson River",
+            "at_mi": 170.33,
             "lat": 45.9099,
             "lon": -111.54774,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 192681839 (Jefferson River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Jefferson River",
+            "water": "river",
+            "osm": "way 192681839",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192681839 (Jefferson River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Madison River",
             "category": "river",
             "kind": "point",
-            "at_mi": 171.8,
-            "spoken": "Crossing the Madison River",
+            "at_mi": 171.76,
             "lat": 45.89882,
             "lon": -111.52375,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39283242 (Madison River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Madison River",
+            "water": "river",
+            "osm": "way 39283242",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283242 (Madison River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Missouri Headwaters (westbound)",
@@ -49962,11 +51300,13 @@
             "name": "Gallatin River",
             "category": "river",
             "kind": "point",
-            "at_mi": 185.2,
-            "spoken": "Crossing the Gallatin River",
+            "at_mi": 185.21,
             "lat": 45.82393,
             "lon": -111.27191,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 39277466 (Gallatin River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Gallatin River",
+            "water": "river",
+            "osm": "way 39277466",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39277466 (Gallatin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Belgrade",
@@ -50028,11 +51368,39 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 225.6,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 225.64,
             "lat": 45.64437,
             "lon": -110.56169,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 722794207 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 722794207",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794207 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 225.69,
+            "lat": 45.64438,
+            "lon": -110.56072,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 722794204",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 722794204 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Boulder River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 260.91,
+            "lat": 45.82621,
+            "lon": -109.94478,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 39283716",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 39283716 (Boulder River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Greycliff Prairie Dog Town (eastbound)",
@@ -50062,6 +51430,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151959583, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Reed Point"
+          },
+          {
+            "name": "Yellowstone River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 289.78,
+            "lat": 45.68275,
+            "lon": -109.43133,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1393030189",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393030189 (Yellowstone River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Absarokee",
@@ -51826,14 +53207,79 @@
             "spoken": "Passing Lolo"
           },
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.28,
+            "lat": 46.87177,
+            "lon": -113.93157,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.42,
+            "lat": 46.87813,
+            "lon": -113.90909,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.68,
+            "lat": 46.87167,
+            "lon": -113.88691,
+            "spoken": "Crossing the Blackfoot River",
+            "water": "river",
+            "osm": "way 206341478",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 206341478 (Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.55,
+            "lat": 46.70041,
+            "lon": -113.44619,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 43.54,
+            "lat": 46.7014,
+            "lon": -113.24201,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Little Blackfoot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 69.9,
-            "spoken": "Crossing the Little Blackfoot River",
+            "at_mi": 69.87,
             "lat": 46.51547,
             "lon": -112.79574,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 86196053 (Little Blackfoot River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Blackfoot River",
+            "water": "river",
+            "osm": "way 86196053",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86196053 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Old Montana Prison (eastbound)",
@@ -51844,6 +53290,19 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 81.96,
+            "lat": 46.37605,
+            "lon": -112.73587,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293291689",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293291689 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Yesterdays Playthings Doll and Toy Museum",
@@ -53685,6 +55144,69 @@
             "spoken": "Passing Lolo"
           },
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.3,
+            "lat": 46.87217,
+            "lon": -113.93141,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.43,
+            "lat": 46.87822,
+            "lon": -113.90926,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150549179",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150549179 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.69,
+            "lat": 46.87168,
+            "lon": -113.8869,
+            "spoken": "Crossing the Blackfoot River",
+            "water": "river",
+            "osm": "way 206341478",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 206341478 (Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.64,
+            "lat": 46.70041,
+            "lon": -113.4462,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 43.68,
+            "lat": 46.70155,
+            "lon": -113.24189,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 293377666",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 293377666 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Deer Lodge",
             "at_mi": 71.9,
             "off_mi": 9.47,
@@ -53697,11 +55219,65 @@
             "name": "Little Blackfoot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 74.4,
-            "spoken": "Crossing the Little Blackfoot River",
+            "at_mi": 74.39,
             "lat": 46.53948,
             "lon": -112.70544,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 86196053 (Little Blackfoot River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Blackfoot River",
+            "water": "river",
+            "osm": "way 86196053",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86196053 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Little Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 75.87,
+            "lat": 46.54822,
+            "lon": -112.67829,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 86196053",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86196053 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 81.5,
+            "lat": 46.59823,
+            "lon": -112.61579,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 374492287",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 374492287 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 82.82,
+            "lat": 46.59611,
+            "lon": -112.58816,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 374492287",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 374492287 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Little Blackfoot River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 91.87,
+            "lat": 46.55667,
+            "lon": -112.40933,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 374492287",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 374492287 (Little Blackfoot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Montana City",
@@ -55565,11 +57141,13 @@
             "name": "Jocko River",
             "category": "river",
             "kind": "point",
-            "at_mi": 28.7,
-            "spoken": "Crossing the Jocko River",
+            "at_mi": 28.73,
             "lat": 47.17752,
             "lon": -114.09923,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 707076174 (Jocko River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Jocko River",
+            "water": "river",
+            "osm": "way 707076174",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 707076174 (Jocko River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Charlo",
@@ -55613,6 +57191,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 82762322, projected onto the leg's OpenRouteService driving-hgv route, placed ahead of the speed zone it explains",
             "spoken": "Entering Polson"
+          },
+          {
+            "name": "Flathead Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 70.79,
+            "lat": 47.69456,
+            "lon": -114.1659,
+            "spoken": "Crossing Flathead Lake",
+            "water": "lake",
+            "osm": "relation 1206321",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1206321 (Flathead Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 34.2 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 71.08
           },
           {
             "name": "Elmo",
@@ -58856,14 +60447,30 @@
             "spoken": "Entering Browning"
           },
           {
+            "name": "",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 66.24,
+            "lat": 48.4722,
+            "lon": -113.14848,
+            "spoken": "",
+            "water": "lake",
+            "osm": "way 83454534",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 83454534 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.0 times the road over the water, and 53 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 66.45,
+            "silent": "unnamed"
+          },
+          {
             "name": "Two Medicine River",
             "category": "river",
             "kind": "point",
-            "at_mi": 69.3,
-            "spoken": "Crossing the Two Medicine River",
+            "at_mi": 69.33,
             "lat": 48.44994,
             "lon": -113.20646,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 83454939 (Two Medicine River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Two Medicine River",
+            "water": "river",
+            "osm": "way 83454939",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 83454939 (Two Medicine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "East Glacier Park Village",
@@ -58885,11 +60492,13 @@
             "name": "Middle Fork Flathead River",
             "category": "river",
             "kind": "point",
-            "at_mi": 97.5,
-            "spoken": "Crossing the Middle Fork Flathead River",
+            "at_mi": 97.52,
             "lat": 48.27483,
             "lon": -113.60456,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1348715538 (Middle Fork Flathead River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Middle Fork Flathead River",
+            "water": "river",
+            "osm": "way 1348715538",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1348715538 (Middle Fork Flathead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Flathead National Forest",
@@ -58897,6 +60506,30 @@
             "kind": "zone",
             "at_mi": 111.3,
             "spoken": "Entering Flathead National Forest"
+          },
+          {
+            "name": "Wahoo Creek",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 112.19,
+            "lat": 48.4249,
+            "lon": -113.79005,
+            "spoken": "Crossing Wahoo Creek",
+            "water": "creek",
+            "osm": "way 1305086205",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1305086205 (Wahoo Creek); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Rescue Creek",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 112.39,
+            "lat": 48.42664,
+            "lon": -113.79357,
+            "spoken": "Crossing Rescue Creek",
+            "water": "creek",
+            "osm": "way 1305086200",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1305086200 (Rescue Creek); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glacier National Park (westbound)",
@@ -58921,11 +60554,13 @@
             "name": "Flathead River",
             "category": "river",
             "kind": "point",
-            "at_mi": 131.1,
-            "spoken": "Crossing the Flathead River",
+            "at_mi": 131.11,
             "lat": 48.46535,
             "lon": -114.07157,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1348632724 (Flathead River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Flathead River",
+            "water": "river",
+            "osm": "way 1348632724",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1348632724 (Flathead River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glacier National Park (eastbound)",
@@ -58968,11 +60603,13 @@
             "name": "Stillwater River",
             "category": "river",
             "kind": "point",
-            "at_mi": 157.1,
-            "spoken": "Crossing the Stillwater River",
+            "at_mi": 157.07,
             "lat": 48.21101,
             "lon": -114.28714,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 192582982 (Stillwater River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Stillwater River",
+            "water": "river",
+            "osm": "way 192582982",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 192582982 (Stillwater River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Somers",
@@ -60425,11 +62062,13 @@
             "name": "Milk River",
             "category": "river",
             "kind": "point",
-            "at_mi": 47.7,
+            "at_mi": 47.72,
             "lat": 49.14332,
             "lon": -112.08341,
             "spoken": "Crossing the Milk River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 259861525 (Milk River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 259861525",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 259861525 (Milk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Warner",
@@ -61746,6 +63385,70 @@
         ],
         "landmarks": [
           {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.83,
+            "lat": 47.17348,
+            "lon": -114.8637,
+            "spoken": "Crossing the Clark Fork",
+            "water": "river",
+            "osm": "way 150832383",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832383 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.17,
+            "lat": 47.13126,
+            "lon": -114.79702,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 150832383",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150832383 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 11.04,
+            "lat": 47.06863,
+            "lon": -114.76472,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1347694890",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1347694890 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 18.82,
+            "lat": 47.01903,
+            "lon": -114.65826,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 152172089",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152172089 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 22.78,
+            "lat": 47.00421,
+            "lon": -114.57836,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 152172089",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152172089 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Alberton",
             "at_mi": 28.6,
             "off_mi": 0.11,
@@ -61753,6 +63456,33 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 150965063, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Alberton"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 32.78,
+            "lat": 47.013,
+            "lon": -114.40921,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 152172078",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152172078 (Clark Fork); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 32.92,
+            "silent": "named_before"
+          },
+          {
+            "name": "Clark Fork",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 34.35,
+            "lat": 47.02194,
+            "lon": -114.38348,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1348092626",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1348092626 (Clark Fork); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Lolo",
@@ -62684,20 +64414,24 @@
             "category": "river",
             "kind": "point",
             "at_mi": 11.0,
-            "spoken": "Crossing the Missouri River",
             "lat": 48.06657,
             "lon": -105.53548,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 40707960 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Missouri River",
+            "water": "river",
+            "osm": "way 40707960",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 40707960 (Missouri River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Redwater River",
             "category": "river",
             "kind": "point",
-            "at_mi": 57.5,
-            "spoken": "Crossing the Redwater River",
+            "at_mi": 57.53,
             "lat": 47.4246,
             "lon": -105.571,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1055480695 (Redwater River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Redwater River",
+            "water": "river",
+            "osm": "way 1055480695",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1055480695 (Redwater River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Makoshika State Park (from Wolf Point)",
@@ -62713,11 +64447,14 @@
             "name": "Yellowstone River",
             "category": "river",
             "kind": "point",
-            "at_mi": 105.6,
-            "spoken": "Crossing the Yellowstone River",
+            "at_mi": 105.55,
             "lat": 47.10725,
             "lon": -104.71966,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1393101206 (Yellowstone River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Yellowstone River",
+            "water": "river",
+            "osm": "way 1393101206",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1393101206 (Yellowstone River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 105.67
           }
         ],
         "speed_limits": [
@@ -63598,11 +65335,13 @@
             "name": "Poplar River",
             "category": "river",
             "kind": "point",
-            "at_mi": 20.5,
-            "spoken": "Crossing the Poplar River",
+            "at_mi": 20.55,
             "lat": 48.11292,
             "lon": -105.21474,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 325050271 (Poplar River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Poplar River",
+            "water": "river",
+            "osm": "way 325050271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 325050271 (Poplar River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Brockton",
