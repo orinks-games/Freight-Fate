@@ -454,7 +454,10 @@ fn a_span_on_unposted_miles_writes_the_first_posting() {
     let fifty_five = record(2.0, 3.0, r#", "mph": 55"#);
     // Each ends at a posting or where the other starts.
     assert_eq!(unposted_end(&before, &forty, miles(), &[1.0, 2.0]), None);
-    assert_eq!(unposted_end(&before, &fifty_five, miles(), &[1.0, 2.0]), None);
+    assert_eq!(
+        unposted_end(&before, &fifty_five, miles(), &[1.0, 2.0]),
+        None
+    );
     // Alone, the 40 would end on unposted miles.
     let alone = unposted_end(&before, &forty, miles(), &[1.0]).unwrap();
     assert!(alone.contains("ends at mile 2"), "{alone}");

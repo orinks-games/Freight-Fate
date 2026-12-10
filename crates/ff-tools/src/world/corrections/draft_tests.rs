@@ -299,7 +299,10 @@ fn spans_on_unposted_miles_draft_when_they_end_at_a_posting_or_another_span() {
         // Nothing was posted there: the span replaced no row.
         assert!(d.record.span.replaced.is_empty(), "{:?}", d.raw);
         assert_eq!(
-            d.raw.get("replaced").and_then(Value::as_array).map(Vec::len),
+            d.raw
+                .get("replaced")
+                .and_then(Value::as_array)
+                .map(Vec::len),
             Some(0)
         );
     }

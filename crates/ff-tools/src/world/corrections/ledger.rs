@@ -256,7 +256,9 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
         }
     }
     if kind == Kind::Derived && note.is_empty() {
-        errors.push("a \"derived\" record needs a `note` saying why the rule picks its number".into());
+        errors.push(
+            "a \"derived\" record needs a `note` saying why the rule picks its number".into(),
+        );
     }
     if verdict == Verdict::Confirmed && kind != Kind::Read {
         errors.push(
@@ -577,8 +579,11 @@ mod tests {
         let derived = with("kind", r#""derived""#);
         let err = parse_limit_ledger(&derived).unwrap_err().join("\n");
         assert!(err.contains("needs a `note`"), "{err}");
-        let derived = with("note", r#""Highways layer reads 65; OpenStreetMap reads 55.""#)
-            .replace(r#""kind": "read""#, r#""kind": "derived""#);
+        let derived = with(
+            "note",
+            r#""Highways layer reads 65; OpenStreetMap reads 55.""#,
+        )
+        .replace(r#""kind": "read""#, r#""kind": "derived""#);
         let got = parse_limit_ledger(&derived).unwrap();
         assert_eq!(got[0].span.kind, Kind::Derived);
         for key in ["agency", "dataset", "url", "date_read"] {

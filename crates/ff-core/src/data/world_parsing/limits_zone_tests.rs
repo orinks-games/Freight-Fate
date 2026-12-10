@@ -413,5 +413,9 @@ fn a_derived_lower_of_two_posting_is_a_sign_like_an_agency_reading() {
     let mut osm_only = samples.clone();
     osm_only[1] = osm(2.25, 45.0);
     let kept = dwell_filter_speed_limits(&osm_only, 30.0, &[]);
-    assert!(kept.iter().all(|s| s.mph != Some(45.0)), "{:?}", read(&kept));
+    assert!(
+        kept.iter().all(|s| s.mph != Some(45.0)),
+        "{:?}",
+        read(&kept)
+    );
 }
