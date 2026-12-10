@@ -211,8 +211,8 @@
 
 ### Fixed
 
-- **Rebuilt facility street routes follow one-way streets, arriving and leaving.** Almost every facility with streets got one, with fewer turns and no shortcuts through parking lots.
-- **About 470 facilities whose map point was a rail line, substation or shop now use the plain access road.** Their old street routes led to the wrong place.
+- **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
+- **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
 - **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
 - **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
