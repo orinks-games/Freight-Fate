@@ -154,7 +154,7 @@ impl DrivingState {
             pace_text(requested),
             self.trip.position_mi,
         );
-        self.trip.time_scale = requested;
+        self.trip.set_driving_mode(requested);
     }
 
     /// The slow-merge handoff's start: the truck reached the taper of the

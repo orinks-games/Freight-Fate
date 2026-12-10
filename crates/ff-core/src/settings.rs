@@ -696,7 +696,8 @@ settings_fields! {
     chatter_billboards: bool = true => bool_strict,
     /// Place names along the road. "sparse" speaks only the names that
     /// explain a speed limit change ("Entering Strawberry" right before the
-    /// 35); "all" adds the towns the route passes; "off" silences place
+    /// 35) or name a held passed town (`sim::town_pass`); "all" adds the
+    /// towns the route passes; "off" silences place
     /// names entirely. The full baked place layer is never read aloud at any
     /// tier -- it exists to answer on-demand orientation questions.
     place_callouts: String = "sparse" => str_checked,

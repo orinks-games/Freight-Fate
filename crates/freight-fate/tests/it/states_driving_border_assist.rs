@@ -46,6 +46,10 @@ fn approach_beaver_creek(preset: &str, lead_mi: f64) -> (PlaytestHarness, Border
         d.trip.hazard_check_mi = 1e9;
         d.trip.inspection_check_mi = 1e9;
         d.trip.set_patrols(Vec::new());
+        // No work or traffic zone: the trip's are random here, and one that
+        // ends just past the booth adds its own "Cruise resuming" line
+        // (seen once in a full run, 2026-12-10).
+        d.trip.zones = Vec::new();
         d.trip.position_mi = at - lead_mi;
         d.trip.truck.velocity_mps = 50.0 * MPS_PER_MPH;
         d.engage_cruise(ctx, 50.0, false);

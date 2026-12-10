@@ -18,6 +18,9 @@ mod data_support;
 mod sim_named_bridges;
 mod sim_stray_posting;
 mod sim_support;
+mod sim_town_pass;
+mod sim_town_pass_baseline;
+mod sim_town_runs_inventory;
 
 mod canadian_border_share;
 mod canadian_start;

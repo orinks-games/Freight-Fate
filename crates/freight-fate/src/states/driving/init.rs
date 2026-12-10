@@ -264,6 +264,7 @@ impl DrivingState {
                 destination_label,
                 destination_approach_mi,
                 local_state,
+                hold_passed_towns: true,
                 ..Default::default()
             },
         );

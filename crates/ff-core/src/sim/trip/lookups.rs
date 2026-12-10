@@ -332,7 +332,7 @@ impl Trip {
             return (false, None);
         }
         // On the Interstate past a town: the posting the held limit is.
-        let mile = self.lane_road_mile(mile);
+        let mile = self.limit_road_mile(mile);
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
