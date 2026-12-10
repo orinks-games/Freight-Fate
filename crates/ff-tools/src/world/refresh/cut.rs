@@ -7,7 +7,8 @@
 //! ```text
 //! roads.osm.pbf          highway ways with all their tags (or roads.osm.pbf.part-NN,
 //!                        joined and checked against roads.sha256)
-//! places-stops.osm.pbf   places, parks, rivers, passes and stops
+//! places-stops.osm.pbf   places, parks, passes and stops
+//! water.osm.pbf          water areas and lines, bridges and tunnels, near the legs
 //! boundaries.osm.pbf     state and province boundary relations
 //! raw.osm.pbf            the whole cut, standing in for any file missing
 //! README.txt             the planet date, read when --extract-date is not given
@@ -29,6 +30,7 @@ use crate::util::{self, Result};
 pub struct Cut {
     pub roads: Option<PathBuf>,
     pub places: Option<PathBuf>,
+    pub water: Option<PathBuf>,
     pub boundaries: Option<PathBuf>,
     /// The planet date the cut's README gives.
     pub readme_date: Option<String>,
@@ -39,6 +41,7 @@ impl Cut {
         match input {
             Input::Roads => self.roads.as_deref(),
             Input::Places => self.places.as_deref(),
+            Input::Water => self.water.as_deref(),
         }
     }
 }
@@ -110,7 +113,8 @@ pub fn open(path: &Path, work: &Path) -> Result<Cut> {
         let p = Some(path.to_path_buf());
         return Ok(Cut {
             roads: p.clone(),
-            places: p,
+            places: p.clone(),
+            water: p,
             boundaries: None,
             readme_date: None,
         });
@@ -132,6 +136,7 @@ pub fn open(path: &Path, work: &Path) -> Result<Cut> {
         }
     }
     let places = Some(path.join("places-stops.osm.pbf")).filter(|p| p.is_file());
+    let water = Some(path.join("water.osm.pbf")).filter(|p| p.is_file());
     let boundaries = ["boundaries.osm.pbf", "boundaries-all.osm.pbf"]
         .iter()
         .map(|n| path.join(n))
@@ -141,7 +146,8 @@ pub fn open(path: &Path, work: &Path) -> Result<Cut> {
         .and_then(|t| readme_date(&t));
     Ok(Cut {
         roads: roads.or_else(|| raw.clone()),
-        places: places.or(raw),
+        places: places.or_else(|| raw.clone()),
+        water: water.or(raw),
         boundaries,
         readme_date,
     })

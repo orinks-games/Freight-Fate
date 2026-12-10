@@ -11818,6 +11818,10 @@ msgstr ""
 msgid "Prince Edward Island"
 msgstr ""
 
+#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland and Labrador"
+msgstr ""
+
 #: crates/ff-core/src/models/economy.rs
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr ""
@@ -19011,6 +19015,14 @@ msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
 msgid "Atlantic Time"
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "newfoundland"
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland Time"
 msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
@@ -49234,7 +49246,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Callouts crossing a named river or a big bridge."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
 
 #. placeholders: {on_off}
@@ -57397,6 +57409,10 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "{clock} Atlantic Time"
+msgstr ""
+
+#: lang/extra.pot
+msgid "{clock} Newfoundland Time"
 msgstr ""
 
 #: lang/extra.pot

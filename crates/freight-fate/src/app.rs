@@ -1517,7 +1517,7 @@ impl App {
                 .river
                 .last_named
                 .and_then(|i| drive.trip.rivers.get(i))
-                .map(|r| r.name.clone()),
+                .map(|r| format!("{} ({})", r.name, r.kind)),
             bridge: (
                 drive.trip.bridge,
                 drive

@@ -15,8 +15,11 @@ use crate::util::Result;
 pub enum Input {
     /// Highway ways with all their tags (`roads.osm.pbf`).
     Roads,
-    /// Places, parks, rivers, passes and stops (`places-stops.osm.pbf`).
+    /// Places, parks, passes and stops (`places-stops.osm.pbf`).
     Places,
+    /// Water areas, water lines, bridges and tunnels near the legs
+    /// (`water.osm.pbf`).
+    Water,
 }
 
 /// One layer tool the refresh can run.
@@ -88,6 +91,14 @@ pub const LAYERS: &[Layer] = &[
         monthly: false,
     },
     Layer {
+        name: "water",
+        command: "osm-water",
+        input: Input::Water,
+        boundaries: false,
+        report: false,
+        monthly: false,
+    },
+    Layer {
         name: "villages",
         command: "osm-villages",
         input: Input::Places,
@@ -139,8 +150,9 @@ pub const LEDGERS: &[Ledger] = &[
         apply: Apply::ByLayer,
         check: None,
     },
-    // Water named by kind (PR 985): `osm-water` reads it. The refresh does
-    // not run `osm-water` until that tool is on this branch.
+    // Misspelt water names: `osm-water` reads it on every run. Its
+    // rejections (a peak tagged as a pass) are read by `osm-landmarks` on
+    // every run too, which never places them.
     Ledger {
         file: "landmark_names.jsonl",
         layer: "water",
@@ -232,12 +244,12 @@ mod tests {
 
     #[test]
     fn a_subset_keeps_run_order_and_an_unknown_name_fails() {
-        let names: Vec<&str> = select(Some("villages,landmarks"))
+        let names: Vec<&str> = select(Some("villages,water,landmarks"))
             .unwrap()
             .iter()
             .map(|l| l.name)
             .collect();
-        assert_eq!(names, ["landmarks", "villages"]);
+        assert_eq!(names, ["landmarks", "water", "villages"]);
         assert!(select(Some("lanes,ferries")).is_err());
     }
 
@@ -261,7 +273,7 @@ mod tests {
         assert!(ledgers_in(&dir).unwrap_err().contains("bridges.jsonl"));
         std::fs::remove_file(dir.join("bridges.jsonl")).unwrap();
         std::fs::write(dir.join("landmark_names.jsonl"), "").unwrap();
-        assert!(ledgers_in(&dir).unwrap_err().contains("water"));
+        assert_eq!(ledgers_in(&dir).unwrap().len(), 2);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }
