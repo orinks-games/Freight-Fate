@@ -148,8 +148,9 @@
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
-- **Hours readouts now say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
-- **Relaxed hours of service no longer mentions a work day, weekly hours or a restart.** Realistic keeps them, named work day and weekly hours.
+- **Hours readouts say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
+- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** It tracks driving hours, the break and the nightly rest.
+- **Realistic hours of service says work day and weekly hours.** They replace duty window and cycle in every readout.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
@@ -214,6 +215,10 @@
 ### Fixed
 
 - **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.
+- **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
+- **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
+- **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
+- **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
 - **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
