@@ -56,9 +56,15 @@ pub struct JointSpan {
 impl JointSpan {
     /// The assumed span around a river point.
     pub fn river(at_mi: f64) -> JointSpan {
+        JointSpan::water(at_mi, at_mi)
+    }
+
+    /// The assumed span over water from `from_mi` to `to_mi` (a river point
+    /// is both), widened by [`RIVER_SPAN_MI`] at each shore.
+    pub fn water(from_mi: f64, to_mi: f64) -> JointSpan {
         JointSpan {
-            from_mi: at_mi - RIVER_SPAN_MI,
-            to_mi: at_mi + RIVER_SPAN_MI,
+            from_mi: from_mi - RIVER_SPAN_MI,
+            to_mi: to_mi + RIVER_SPAN_MI,
             origin: SpanOrigin::RiverAssumed,
         }
     }

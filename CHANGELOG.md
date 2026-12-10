@@ -17,6 +17,7 @@
 ### Added
 
 - **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
+- **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
 - **Kenora, Hearst and Kapuskasing have their real mills.** Weyerhaeuser, GreenFirst, Columbia Forest Products and Kap Paper ship from level 2.
 - **Gardewine's terminals in Kenora and Thompson now post general freight.**
 - **The Home Depot in Juneau now takes building materials and lumber.**
