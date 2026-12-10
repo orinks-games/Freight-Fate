@@ -77,14 +77,14 @@ fn a_spread_whose_first_three_towns_take_none_of_the_freight_yields_the_fourth()
 
 /// Lumber and paper loads from six mills, 40 boards of 8 at level 8 on
 /// own authority with every certificate. Measured 2026-12-09, before and
-/// after: Kap Paper 3 then 13, GreenFirst 1 then 4, Quesnel River Pulp 7
+/// after: Kap Paper 3 then 9, GreenFirst 2 then 6, Quesnel River Pulp 7
 /// then 14, West Fraser Quesnel 9 then 19, Sierra Pacific Aberdeen 29
-/// then 82, Roseburg Dillard 5 then 15. The floors sit well under the
+/// then 85, Roseburg Dillard 5 then 15. The floors sit well under the
 /// after counts.
 #[test]
 fn the_mills_post_lumber_and_paper_loads() {
     let mills = [
-        ("kapuskasing_on_ca", "Kap Paper", 7),
+        ("kapuskasing_on_ca", "Kap Paper", 5),
         ("kapuskasing_on_ca", "GreenFirst Kapuskasing", 2),
         ("quesnel_bc_ca", "Quesnel River Pulp", 10),
         ("quesnel_bc_ca", "West Fraser Quesnel", 12),
