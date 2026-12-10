@@ -41,6 +41,7 @@
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
 - **The Sticky 89.9, a rap station hosted by Tasha V, is a new optional download.**
 - **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
+- **Four more border crossings are open: the Peace Bridge, the Seaway International Bridge, Ogdensburg-Prescott and Edmundston-Madawaska.** Fort Erie, Prescott, Massena, Ogdensburg and Madawaska take deliveries.
 - **Live weather now covers Canada.** Canadian roads get current conditions and weather alerts from Environment and Climate Change Canada.
 - **Canadian live weather reads the real weather stations.** The Weather app names the station and adds wind, gusts, visibility and a forecast.
 - **Predictive cruise now prepares the jake brake before crests and downgrades.** It also resumes smoothly out of work zones and green lights.
@@ -136,6 +137,9 @@
 ### Changed
 
 - **A career based in Canada now hears a Class 1 or AZ licence, dangerous goods, training and port pass words.** On Canadian roads, police stop you instead of troopers.
+- **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
+- **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
+- **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
@@ -202,10 +206,21 @@
 
 ### Fixed
 
+- **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
+- **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
+- **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
+- **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
+- **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
+- **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
+- **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
+- **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
+- **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
+- **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.

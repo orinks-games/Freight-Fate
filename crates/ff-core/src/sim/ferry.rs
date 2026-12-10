@@ -34,8 +34,9 @@
 //! - Canada, SOR/2005-313 section 17: on a crossing over 5 hours the 8
 //!   consecutive hours off may be made up of sleeper berth rest at the
 //!   terminal, in rest accommodations aboard and at a stop within 25 km of
-//!   the landing, logged as sleeper berth. None of these routes touches
-//!   Canada, so the rule is recorded for the crossings that will.
+//!   the landing, logged as sleeper berth. Under Canadian rules at boarding
+//!   such a passage is logged as sleeper berth ([`passage_duty_status`]);
+//!   the game assumes the driver books the berth the rule asks for.
 //!
 //! The exact wording of both rules, with links, is in `docs/ferry-design.md`.
 
@@ -233,7 +234,7 @@ pub fn next_sailing(
         let day_local = day_start + f64::from(day) * 24.0;
         let day_cal = day_local - from_zone.offset_h;
         for departure in route.departures_on(clock.day(day_cal + 12.0, from_zone)) {
-            if departure.pattern.vehicle_limit.max_length_ft + 1e-9 < length_ft {
+            if departure.vehicle_limit.max_length_ft + 1e-9 < length_ft {
                 continue;
             }
             let departs_cal = day_cal + f64::from(departure.departs_minute) / 60.0;
@@ -263,12 +264,12 @@ pub fn port_zone(world: &World, data: &FerryData, code: &str) -> TimeZone {
 
 /// The overall length the fare is charged on and the ship must take: the
 /// tractor by its cab when it runs alone, and a published tractor with a
-/// 48-foot semitrailer when it is under a load (`LoadLimits::loaded_length_ft`).
+/// 48-foot semitrailer when it is under a load (`FerryData::loaded_length_ft`).
 /// Tractor and trailer lengths are never added end to end: they overlap over
 /// the fifth wheel.
 pub fn truck_length_ft(data: &FerryData, truck_key: &str, loaded: bool) -> f64 {
     if loaded {
-        return data.load_limits.loaded_length_ft.value;
+        return data.loaded_length_ft();
     }
     let lengths = &data.tractor_length_ft;
     match truck_model(truck_key) {
@@ -351,6 +352,8 @@ pub fn span_text(minutes: f64) -> String {
 #[derive(Debug, Clone, PartialEq)]
 pub struct PassageOutcome {
     pub span_min: f64,
+    /// How the logbook recorded the span.
+    pub duty: PassageDuty,
     pub fare_usd: f64,
     pub cycle_restarted: bool,
     /// The far port's hours rules, when they differ from the ones before.
@@ -359,6 +362,42 @@ pub struct PassageOutcome {
     pub zone_changed: Option<TimeZone>,
     pub from_city: String,
     pub to_city: String,
+}
+
+/// How the logbook records a passage: the wait at the terminal and the
+/// crossing, as one span.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PassageDuty {
+    OffDuty,
+    SleeperBerth,
+}
+
+impl PassageDuty {
+    /// The logbook status key.
+    pub fn key(self) -> &'static str {
+        match self {
+            PassageDuty::OffDuty => "off_duty",
+            PassageDuty::SleeperBerth => "sleeper_berth",
+        }
+    }
+}
+
+/// The longest crossing Canada's rule leaves off duty: past it, SOR/2005-313
+/// section 17 lets the rest be recorded as sleeper berth.
+pub const CANADA_FERRY_SLEEPER_OVER_MIN: f64 = 5.0 * 60.0;
+
+/// How a passage is logged under the rules in force when the truck boards.
+/// Under Canadian rules, a crossing of more than 5 hours is sleeper berth
+/// (SOR/2005-313 s. 17: the 8 consecutive hours off may be made up of
+/// sleeper berth rest at the terminal, aboard and near the landing, logged
+/// as sleeper berth). Every other passage is off duty (FMCSA guidance on 49
+/// CFR 395.2, question 12, never sleeper berth).
+pub fn passage_duty_status(rules: HosRules, crossing_min: f64) -> PassageDuty {
+    if rules.is_canadian() && crossing_min > CANADA_FERRY_SLEEPER_OVER_MIN {
+        PassageDuty::SleeperBerth
+    } else {
+        PassageDuty::OffDuty
+    }
 }
 
 /// Who pays a fare when the ship sails.
@@ -396,12 +435,16 @@ fn cross(
     if payer == FarePayer::Driver {
         profile.spend(fare_usd);
     }
+    let status = passage_duty_status(profile.hos.rules, sailing.crossing_minutes());
     profile
         .duty_log
-        .record("off_duty", start, end, place, FERRY_DUTY_NOTE);
+        .record(status.key(), start, end, place, FERRY_DUTY_NOTE);
     profile.game_hours = end;
     let cycle_before = profile.hos.cycle_used_min();
-    profile.hos.off_duty(span_min);
+    match status {
+        PassageDuty::OffDuty => profile.hos.off_duty(span_min),
+        PassageDuty::SleeperBerth => profile.hos.sleeper(span_min),
+    }
     let cycle_restarted = profile.hos.cycle_restarted_since(cycle_before);
     profile.fatigue = hos::rest_sleep(profile.fatigue, span_min);
     profile.repay_stimulant_loan(end);
@@ -415,6 +458,7 @@ fn cross(
     let rules_changed = profile.hos.set_rules(rules).then_some(rules);
     Some(PassageOutcome {
         span_min,
+        duty: status,
         fare_usd,
         cycle_restarted,
         rules_changed,
