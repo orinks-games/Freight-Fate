@@ -21,7 +21,8 @@ use crate::states::driving::DrivingState;
 /// above. Orinks's ear sets it; it starts where the demo he heard sat,
 /// about 10 dB over the road loop's peaks at 65 mph. The 2.0 alpha turned
 /// it down to 0.16 and muffled the cuts (PRs 858 and 860); Orinks asked for
-/// the bumps back on 2026-12-10, so the level and the cuts are 1.9's again.
+/// the bumps back on 2026-12-10 and kept the muffled cuts, raised in the
+/// pack to the 1.9 cuts' loudness, so the level is 1.9's again.
 pub const SEAM_LEVEL: f64 = 0.5;
 /// The drive tandem lands a little harder than the steer axle.
 pub const DRIVE_AXLE_GAIN: f64 = 1.25;
