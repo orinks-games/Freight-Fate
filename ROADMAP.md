@@ -5036,16 +5036,6 @@ in the sections below stay open and do not block 2.0.
       0.07 mile in about six minutes, with only "Drive wheels spinning. Ease
       off the throttle." (brief A, 2026-12-10). Physics, not street
       driving; nothing changed yet.
-- [ ] A truck on All assists ran the red light at the end of exit 49 into
-      Carlisle at 38 mph ("Through the light, far too fast."). The exit assist
-      was not armed for that ramp: there was no "Slowing for the ramp.", and
-      the ramp line led with "Exit speed 38.". The truck then rolled past the
-      Carlisle Cross-Dock gate at 15 mph with no arrival stop (agent drive,
-      2026-12-10, run while two other games and the test suite shared the
-      CPU; transcript
-      /mnt/project-files/facility-approaches/brief-a/drives3/harrisburg-carlisle-p10.txt).
-      Not reproduced in three runs. Suspected, not confirmed: a long frame
-      under CPU load stepped over the window where the exit assist arms.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
@@ -5185,6 +5175,14 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       feet behind a 50 mph car, cruise slowing for it says "Engine at
       redline." six times in 30 seconds; the same car met without a lane
       change says none (harness bench, 2026-12-09). Not looked into.
+- [ ] (Found along the way) On Light speed assists (speed keeper on,
+      destination approach assistance off), the keeper holds a yard's 15
+      mph right up to the delivery gate and hands the pedals back only
+      there ("Stop at the gate. Cruise off."), so the driver has no road
+      left to stop in. The truck rolls past the gate and hears "Still at
+      ... Stop to dock." every ten seconds until it stops (agent drive into
+      Virginia Beach Company Yard, 2026-12-10). Left as it is for 2.0: a
+      handback a stopping distance before the gate would be its own change.
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
 - [x] Chill driving physics default (`ff_core::settings::DrivingPhysicsMode`, `ff_core::sim::vehicle::physics_tuning`, `sim::livestock`, `driving_updates::fatigue`, `lanes`): added a `Driving physics` setting (`Chill` default, `Realistic` optional) under Settings, Gameplay, Difficulty and hours of service, backed by `PhysicsTuning` (`CHILL_TUNING` vs `REALISTIC_TUNING`). `Chill` raises hard-braking and cornering cargo-shift margins, caps fragility multipliers, raises static rollover thresholds, softens tanker surge shove and lateral wave penalty, eases doubles wind/whip and single-trailer sway thresholds, reduces snow/ice wheelspin and ABS intrusion, cuts brake fade heating and abuse wear, replaces severe-fatigue microsleep forced stops with drowsy warnings, raises cattle footing/scramble thresholds while keeping the 28-hour law, and tightens reactive `curve_speed_assist` onto `curve_hold_mph` so assisted bends do not shift freight. Exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`.
