@@ -303,6 +303,7 @@ fn one_street(state: &str, town: bool, major: bool) -> StreetDetail {
             road: "IA 175".to_string(),
             miles: 0.15,
             mph: None,
+            roundabout: false,
         })
         .collect();
     let mut segments = collapse_segments(&edges, None, None);
@@ -389,6 +390,7 @@ fn mid_block(control: (ControlKind, Facing), drawn_forward: bool) -> Vec<Control
             road: "A".to_string(),
             miles,
             mph: None,
+            roundabout: false,
         })
         .collect();
     let mut segments = collapse_segments(&edges, None, None);

@@ -78,6 +78,7 @@ struct Block {
     driveways: i64,
     residential_mi: f64,
     designated_mi: f64,
+    service_between_streets: i64,
 }
 
 impl Block {
@@ -105,6 +106,7 @@ impl Block {
             driveways: 0,
             residential_mi: 0.0,
             designated_mi: 0.0,
+            service_between_streets: 0,
         }
     }
 
@@ -186,6 +188,7 @@ impl Block {
         };
         self.residential_mi += miles("residential_mi");
         self.designated_mi += miles("designated_mi");
+        self.service_between_streets += count("service_between_streets");
     }
 
     fn into_object(self) -> Object {
@@ -253,6 +256,10 @@ impl Block {
             round_py_n(self.designated_mi, 2).into(),
         );
         o.insert("hgv_designated_share", share(self.designated_mi).into());
+        o.insert(
+            "chains_with_service_way_between_streets",
+            self.service_between_streets.into(),
+        );
         o
     }
 }

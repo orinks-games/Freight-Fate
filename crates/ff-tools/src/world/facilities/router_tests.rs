@@ -495,11 +495,14 @@ fn a_gate_on_a_public_way_is_not_routed_through() {
 #[test]
 fn a_movable_bridges_traffic_gate_does_not_close_the_street() {
     let mut map = plant();
-    // The bascule span runs from node 3 to node 8, some 110 ft east.
+    // The bascule span runs from node 3 to node 8; the gate stands on the
+    // approach way (2-3), which shares node 3 with the span.
     map.nodes.insert(8, (41.0, -86.9796));
-    map.node_tags.insert(3, tags(&[("barrier", "lift_gate")]));
+    map.nodes.insert(9, (41.0, -86.995));
+    map.node_tags.insert(9, tags(&[("barrier", "lift_gate")]));
+    let lead: Way = (&[1, 2], &[("highway", "tertiary"), ("name", "Main Street")]);
     let approach: Way = (
-        &[1, 2, 3],
+        &[2, 9, 3],
         &[("highway", "tertiary"), ("name", "Main Street")],
     );
     let span: Way = (
@@ -512,18 +515,23 @@ fn a_movable_bridges_traffic_gate_does_not_close_the_street() {
         ],
     );
     let beyond: Way = (&[8, 4], &[("highway", "tertiary"), ("name", "Main Street")]);
-    let ways = [approach, span, beyond, PUBLIC_PLANT, DOCK_LANE];
+    let ways = [lead, approach, span, beyond, PUBLIC_PLANT, DOCK_LANE];
     let routed = map.route(&ways, 7).unwrap();
     assert_eq!(
         roads(&routed),
         vec!["Main Street", "Plant Road", "Dock Lane"]
     );
 
-    // The same gate half a mile from any bridge still closes the street.
-    let mut far = map;
-    far.node_tags.remove(&3);
-    far.node_tags.insert(2, tags(&[("barrier", "lift_gate")]));
-    assert!(far.route(&ways, 7).is_err());
+    // A way that touches no span keeps its gate closed, and so does a gate
+    // with an access tag of its own.
+    let plain_span: Way = (&[3, 8], &[("highway", "tertiary"), ("name", "Main Street")]);
+    let closed = [lead, approach, plain_span, beyond, PUBLIC_PLANT, DOCK_LANE];
+    assert!(map.route(&closed, 7).is_err());
+    let mut signed = map;
+    signed
+        .node_tags
+        .insert(9, tags(&[("barrier", "lift_gate"), ("access", "private")]));
+    assert!(signed.route(&ways, 7).is_err());
 }
 
 /// Owner ruling 2026-09-20. A way signed against trucks is a FACT about the

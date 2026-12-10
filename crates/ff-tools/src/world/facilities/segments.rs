@@ -44,6 +44,8 @@ pub struct RawEdge {
     pub road: String,
     pub miles: f64,
     pub mph: Option<f64>,
+    /// READ: the edge is on a `junction=roundabout` (or `circular`) way.
+    pub roundabout: bool,
 }
 
 /// One spoken street of a chain.
@@ -94,6 +96,8 @@ struct Run {
     end_edge: usize,
     /// (posted mph, miles carrying it), in first-seen order.
     speed_miles: Vec<(f64, f64)>,
+    /// Every edge of the run is on a roundabout.
+    roundabout: bool,
 }
 
 fn add_speed(speed_miles: &mut Vec<(f64, f64)>, mph: f64, miles: f64) {
@@ -148,6 +152,7 @@ fn join(first: &Run, second: &Run) -> Run {
         first_edge: first.first_edge,
         end_edge: second.end_edge,
         speed_miles,
+        roundabout: first.roundabout && second.roundabout,
     }
 }
 
@@ -191,11 +196,20 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
             runs.splice(i - 1..=i, [joined]);
             continue;
         }
+        // A piece between two runs of one street is that street: a gap in
+        // its name tag or a ref-only way, or a differently named piece no
+        // longer than the "now" distance with the truck straight at both
+        // ends (a divided road's median crossing), each run straight through;
+        // or a roundabout the truck leaves on the street it came in on, at
+        // any length, since `junction=roundabout` is the reading.
         let gap = (1..runs.len().saturating_sub(1)).find(|&i| {
-            (!is_named(&runs[i].road) || ref_of(&runs[i].road, &runs[i - 1].road))
-                && same_street(&runs[i - 1], &runs[i + 1])
-                && straight_into(&runs, i)
-                && straight_into(&runs, i + 1)
+            same_street(&runs[i - 1], &runs[i + 1])
+                && (runs[i].roundabout
+                    || ((!is_named(&runs[i].road)
+                        || ref_of(&runs[i].road, &runs[i - 1].road)
+                        || runs[i].miles <= START_STUB_MI)
+                        && straight_into(&runs, i)
+                        && straight_into(&runs, i + 1)))
         });
         let Some(i) = gap else {
             return runs;
@@ -334,6 +348,7 @@ pub fn collapse_segments(
             Some(run) if run.road == edge.road => {
                 run.miles += edge.miles;
                 run.end_edge = i + 1;
+                run.roundabout &= edge.roundabout;
             }
             _ => {
                 runs.push(Run {
@@ -343,6 +358,7 @@ pub fn collapse_segments(
                     first_edge: if lead_link_miles != 0.0 { 0 } else { i },
                     end_edge: i + 1,
                     speed_miles: Vec::new(),
+                    roundabout: edge.roundabout,
                 });
                 lead_link_miles = 0.0;
             }
@@ -409,6 +425,7 @@ mod tests {
             road: road.to_string(),
             miles,
             mph: None,
+            roundabout: false,
         }
     }
 
@@ -548,6 +565,57 @@ mod tests {
     }
 
     #[test]
+    fn a_short_median_piece_straight_through_is_the_street() {
+        // BC 11's divided carriageways, with the 0.04 mile median piece
+        // tagged McCallum Road, all due east.
+        let east: Vec<(f64, f64)> = [0.0, 0.004, 0.0048, 0.009]
+            .iter()
+            .map(|d| (49.05, -122.3 + d))
+            .collect();
+        let chain = [
+            edge("Abbotsford-Mission Highway (BC 11)", 0.18),
+            edge("McCallum Road", 0.04),
+            edge("Abbotsford-Mission Highway (BC 11)", 0.2),
+        ];
+        let folded = collapse_segments(&chain, Some(&east), None);
+        assert_eq!(roads(&folded), vec!["Abbotsford-Mission Highway (BC 11)"]);
+        // A longer piece is a street of its own.
+        let long = [
+            chain[0].clone(),
+            edge("McCallum Road", 0.06),
+            chain[2].clone(),
+        ];
+        assert_eq!(collapse_segments(&long, Some(&east), None).len(), 3);
+    }
+
+    #[test]
+    fn a_roundabout_left_on_the_same_street_is_that_street() {
+        // Vye Road through the Riverside Roundabout: in, round, and out on
+        // Vye Road again, however it bends.
+        let coords = [
+            (49.0, -122.3),
+            (49.0, -122.29),
+            (49.001, -122.289),
+            (49.0, -122.288),
+            (49.0, -122.28),
+        ];
+        let mut round = edge("Riverside Roundabout", 0.05);
+        round.roundabout = true;
+        let chain = [
+            edge("Vye Road", 0.5),
+            round.clone(),
+            round,
+            edge("Vye Road", 0.4),
+        ];
+        let folded = collapse_segments(&chain, Some(&coords), None);
+        assert_eq!(roads(&folded), vec!["Vye Road"]);
+        // Leaving on another street keeps the roundabout's own name.
+        let mut away = chain.clone();
+        away[3] = edge("Riverside Road", 0.4);
+        assert_eq!(collapse_segments(&away, Some(&coords), None).len(), 3);
+    }
+
+    #[test]
     fn a_quadrant_change_straight_on_is_one_street() {
         let east: Vec<(f64, f64)> = (0..3)
             .map(|i| (41.0, -87.0 + 0.005 * f64::from(i)))
@@ -571,6 +639,7 @@ mod tests {
             road: "Dock Road".to_string(),
             miles,
             mph,
+            roundabout: false,
         };
         let seg = collapse_segments(
             &[

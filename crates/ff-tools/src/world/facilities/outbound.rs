@@ -56,6 +56,8 @@ pub fn reversed(g: &RouteGraph) -> RouteGraph {
         fill_mph: g.fill_mph.clone(),
         designated: g.designated.clone(),
         residential: g.residential.clone(),
+        not_through: g.not_through.clone(),
+        roundabout: g.roundabout.iter().map(|&(a, b)| (b, a)).collect(),
         against_oneway: g.against_oneway,
         mirrored: !g.mirrored,
     }
@@ -91,6 +93,7 @@ fn driven_backwards(g: &RouteGraph, path: &RoutePath) -> Option<RoutePath> {
                 road: path.edges[path.edges.len() - 1 - i].road.clone(),
                 miles,
                 mph: None,
+                roundabout: false,
             },
             _ => {
                 // The real edge the truck drives: the shortest between the pair.
@@ -104,6 +107,7 @@ fn driven_backwards(g: &RouteGraph, path: &RoutePath) -> Option<RoutePath> {
                     road: edge.road.to_string(),
                     miles,
                     mph: edge.mph,
+                    roundabout: g.roundabout.contains(&(pair[0], pair[1])),
                 }
             }
         };

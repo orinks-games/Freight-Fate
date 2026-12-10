@@ -180,8 +180,50 @@ pub fn new_street(current: &str, next: &str) -> bool {
     street_name(current) != street_name(next) && street_stem(current) != street_stem(next)
 }
 
-/// One search state: the edge `edges[from][idx]` just driven.
-type State = (i64, u32);
+/// One search state: the edge `edges[from][idx]` just driven, and where
+/// the chain stands in [`Stretch`] order.
+type State = (i64, u32, Stretch);
+
+/// A public service way belongs at a chain's ends, where a yard or a ramp
+/// is reached; a chain that leaves a street for one and comes back to a
+/// street cuts through somebody's lot (director ruling 2026-12-10).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+enum Stretch {
+    /// Only service ways so far: the yard a departure starts in.
+    Lead,
+    /// A street has been driven.
+    Streets,
+    /// Untyped service ways after the streets. A street may follow only
+    /// where no path keeps them at the end (port and industrial park roads
+    /// are often untyped).
+    Tail,
+    /// A service way tagged no through road after the streets
+    /// (`router::NOT_THROUGH_SERVICE`). No street ever follows.
+    ClosedTail,
+}
+
+/// The kind of way an edge runs on, for [`Stretch`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Way {
+    Street,
+    Service,
+    NotThrough,
+}
+
+impl Stretch {
+    /// The stretch after driving a `way` edge, or `None` where the rule
+    /// forbids it. `lenient` lets an untyped service way lie between streets.
+    fn next(self, way: Way, lenient: bool) -> Option<Stretch> {
+        match (self, way) {
+            (Stretch::Lead, Way::Service | Way::NotThrough) => Some(Stretch::Lead),
+            (Stretch::Lead | Stretch::Streets, Way::Street) => Some(Stretch::Streets),
+            (Stretch::Streets | Stretch::Tail, Way::Service) => Some(Stretch::Tail),
+            (_, Way::NotThrough) | (Stretch::ClosedTail, Way::Service) => Some(Stretch::ClosedTail),
+            (Stretch::Tail, Way::Street) => lenient.then_some(Stretch::Streets),
+            (Stretch::ClosedTail, Way::Street) => None,
+        }
+    }
+}
 
 struct Reached {
     secs: f64,
@@ -194,8 +236,31 @@ struct Reached {
 
 /// The fastest path, as nodes and the edges between them, from `start` to
 /// `end`, never past `limit_mi` road miles. `None` when the end is not
-/// reached.
+/// reached. Service ways stay at the chain's ends ([`Stretch`]). An untyped
+/// one may lie between streets only where no path keeps it at the end; one
+/// tagged no through road never does.
 pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Vec<(i64, Edge)>> {
+    fastest_with(g, start, end, limit_mi, true)
+        .or_else(|| fastest_with(g, start, end, limit_mi, false))
+}
+
+fn fastest_with(
+    g: &RouteGraph,
+    start: i64,
+    end: i64,
+    limit_mi: f64,
+    service_at_ends: bool,
+) -> Option<Vec<(i64, Edge)>> {
+    let stretch_after = |stretch: Stretch, from: i64, to: i64| {
+        let way = if g.not_through.contains(&(from, to)) {
+            Way::NotThrough
+        } else if g.service.contains(&(from, to)) {
+            Way::Service
+        } else {
+            Way::Street
+        };
+        stretch.next(way, !service_at_ends)
+    };
     let mut best: HashMap<State, Reached> = HashMap::new();
     let mut heap: BinaryHeap<Reverse<(Miles, State)>> = BinaryHeap::new();
     let allowed =
@@ -216,6 +281,9 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
         if !allowed(start, edge) {
             continue;
         }
+        let Some(stretch) = stretch_after(Stretch::Lead, start, edge.to) else {
+            continue;
+        };
         let street = (edge.road.as_ref() != JUNCTION_LINK).then(|| Arc::clone(&edge.road));
         let reached = Reached {
             secs: link_secs(edge.miles, edge_mph(g, start, edge)),
@@ -223,7 +291,7 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
             prev: None,
             street,
         };
-        offer(&mut best, &mut heap, (start, idx as u32), reached);
+        offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
     }
     let mut done: Option<State> = None;
     while let Some(Reverse((Miles(secs), state))) = heap.pop() {
@@ -231,7 +299,7 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
         if secs > at.secs {
             continue;
         }
-        let (from, idx) = state;
+        let (from, idx, stretch) = state;
         let edge = &g.edges[&from][idx as usize];
         let node = edge.to;
         if node == end {
@@ -248,6 +316,9 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
             if next.to == from || !allowed(node, next) {
                 continue;
             }
+            let Some(next_stretch) = stretch_after(stretch, node, next.to) else {
+                continue;
+            };
             let out_mph = edge_mph(g, node, next);
             let link = next.road.as_ref() == JUNCTION_LINK;
             let turn = match &street {
@@ -275,13 +346,18 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
                     Some(Arc::clone(&next.road))
                 },
             };
-            offer(&mut best, &mut heap, (node, next_idx as u32), reached);
+            offer(
+                &mut best,
+                &mut heap,
+                (node, next_idx as u32, next_stretch),
+                reached,
+            );
         }
     }
     let mut state = done?;
     let mut steps = Vec::new();
     loop {
-        let (from, idx) = state;
+        let (from, idx, _) = state;
         steps.push((from, g.edges[&from][idx as usize].clone()));
         match best[&state].prev {
             Some(prev) => state = prev,
@@ -295,6 +371,37 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_service_way_stays_at_the_chains_ends() {
+        // Main Street (1-2-3) and a driveway shortcut (2-5-4) to Oak Street
+        // (4-6), against the long way round on Main and Oak (3-4).
+        let mut g = RouteGraph::default();
+        let main: Arc<str> = Arc::from("Main Street");
+        let oak: Arc<str> = Arc::from("Oak Street");
+        let lane: Arc<str> = Arc::from("a service road");
+        g.add_edge(1, 2, &main, 0.1, Some(25.0));
+        g.add_edge(2, 3, &main, 0.5, Some(25.0));
+        g.add_edge(3, 4, &oak, 0.5, Some(25.0));
+        g.add_edge(4, 6, &oak, 0.1, Some(25.0));
+        g.add_edge(2, 5, &lane, 0.05, Some(25.0));
+        g.add_edge(5, 4, &lane, 0.05, Some(25.0));
+        for pair in [(2, 5), (5, 2), (5, 4), (4, 5)] {
+            g.service.insert(pair);
+        }
+        let nodes = |steps: Vec<(i64, Edge)>| -> Vec<i64> {
+            steps.iter().map(|(_, edge)| edge.to).collect()
+        };
+        assert_eq!(nodes(fastest(&g, 1, 6, 5.0).unwrap()), vec![2, 3, 4, 6]);
+        // Into a yard at the end, the service way is the way in.
+        assert_eq!(nodes(fastest(&g, 1, 5, 5.0).unwrap()), vec![2, 5]);
+        // Where only the cut-through connects, an untyped service way stands
+        // in; a driveway never does.
+        g.edges.get_mut(&3).unwrap().retain(|edge| edge.to != 4);
+        assert_eq!(nodes(fastest(&g, 1, 6, 5.0).unwrap()), vec![2, 5, 4, 6]);
+        g.not_through.extend([(2, 5), (5, 2)]);
+        assert!(fastest(&g, 1, 6, 5.0).is_none());
+    }
 
     #[test]
     fn a_square_right_off_a_25_street_costs_the_shed_and_the_build() {

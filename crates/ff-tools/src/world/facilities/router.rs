@@ -26,7 +26,7 @@ use super::street_chain::{control_of, ControlKind, Facing};
 use super::street_cost::fastest;
 use super::yard_roads::{
     bans_trucks, is_blocking_barrier, is_bridge_traffic_gate, is_movable_bridge, is_yard_road,
-    yard_road_path, BRIDGE_GATE_RADIUS_FT,
+    yard_road_path,
 };
 use crate::world::layers::restrictions::{parse_maxheight_ft, parse_maxweight_tons};
 use crate::world::osm::bake::way_reading_in;
@@ -88,6 +88,19 @@ const UNROUTABLE_SERVICE: [&str; 8] = [
     "emergency_access",
     "bus",
     "slipway",
+];
+/// READ from OSM `service=*`: a service way that is no through road. It may
+/// lead into a yard at either end of a chain but is never driven between two
+/// streets (director ruling 2026-12-10).
+pub const NOT_THROUGH_SERVICE: [&str; 8] = [
+    "driveway",
+    "alley",
+    "parking_aisle",
+    "drive-through",
+    "drive_through",
+    "drive-thru",
+    "drive_thru",
+    "emergency_access",
 ];
 /// READ from OSM `access=*`: values that say the way is closed to a truck
 /// that has not been let in. `customers`, `delivery`, `destination`,
@@ -214,6 +227,13 @@ pub struct RouteGraph {
     pub designated: HashSet<(i64, i64)>,
     /// Public edges on `highway=residential` ways, both directions.
     pub residential: HashSet<(i64, i64)>,
+    /// Public service edges whose `service=*` says they are no through road
+    /// ([`NOT_THROUGH_SERVICE`]), both directions: never driven between two
+    /// streets.
+    pub not_through: HashSet<(i64, i64)>,
+    /// Public edges on `junction=roundabout` or `circular` ways, in the
+    /// direction they are driven.
+    pub roundabout: HashSet<(i64, i64)>,
     /// Public edges driven against their way's `oneway`: never routed.
     pub against_oneway: usize,
     /// Every edge turned around ([`super::outbound::reversed`]): a path
@@ -278,6 +298,8 @@ struct NetWay {
     oneway: Oneway,
     designated: bool,
     residential: bool,
+    not_through: bool,
+    roundabout: bool,
     service: bool,
     major: bool,
     mph: Option<f64>,
@@ -293,18 +315,6 @@ pub struct RoadNet {
     barriers: HashSet<i64>,
     controls: HashMap<i64, (ControlKind, Facing)>,
     truck_legal: bool,
-}
-
-/// A grid cell 0.002 degree across, for the bridge-gate lookup: at least
-/// 249 ft east to west as far north as 70 degrees (cos 70 = 0.342), wider
-/// than [`BRIDGE_GATE_RADIUS_FT`], so a cell and its neighbours cover it.
-fn gate_cell(lat: f64, lon: f64) -> (i64, i64) {
-    const CELL_DEG: f64 = 0.002;
-    const _: () = assert!(BRIDGE_GATE_RADIUS_FT < CELL_DEG * 69.0 * 5280.0 * 0.342);
-    (
-        (lat / CELL_DEG).floor() as i64,
-        (lon / CELL_DEG).floor() as i64,
-    )
 }
 
 fn cell_of(v: f64) -> i32 {
@@ -332,22 +342,19 @@ impl RoadNet {
                 .map(|(id, _)| *id)
                 .collect();
         }
-        let mut public_nodes: HashSet<i64> = HashSet::new();
-        let mut span_cells: HashMap<(i64, i64), Vec<(f64, f64)>> = HashMap::new();
+        // The nodes of every public movable span, then every node of a public
+        // way that is one or touches one: where a bridge's gates stand.
+        let span_nodes: HashSet<i64> = clip
+            .ways
+            .iter()
+            .filter(|way| is_movable_bridge(&way.tags) && road_label(&way.tags).is_some())
+            .flat_map(|way| way.refs.iter().copied())
+            .collect();
+        let mut bridge_nodes: HashSet<i64> = HashSet::new();
         for way in &clip.ways {
             let road = road_label(&way.tags);
-            if road.is_some() && is_movable_bridge(&way.tags) {
-                for node in &way.refs {
-                    if let Some(&(lat, lon)) = clip.nodes.get(node) {
-                        span_cells
-                            .entry(gate_cell(lat, lon))
-                            .or_default()
-                            .push((lat, lon));
-                    }
-                }
-            }
-            if road.is_some() && opts.yard_roads {
-                public_nodes.extend(way.refs.iter().copied());
+            if road.is_some() && way.refs.iter().any(|n| span_nodes.contains(n)) {
+                bridge_nodes.extend(way.refs.iter().copied());
             }
             let private =
                 road.is_none() && opts.yard_roads && is_yard_road(&way.tags, &ROUTABLE_HIGHWAYS);
@@ -393,6 +400,15 @@ impl RoadNet {
                 oneway: oneway_of(&way.tags),
                 designated: tag(&way.tags, "hgv") == Some("designated"),
                 residential: highway == "residential",
+                roundabout: matches!(tag(&way.tags, "junction"), Some("roundabout" | "circular")),
+                not_through: highway == "service"
+                    && NOT_THROUGH_SERVICE.contains(
+                        &tag(&way.tags, "service")
+                            .unwrap_or("")
+                            .trim()
+                            .to_lowercase()
+                            .as_str(),
+                    ),
                 road: road.map(Arc::from),
                 service: highway == "service",
                 major: MAJOR_HIGHWAYS.contains(&highway),
@@ -407,18 +423,9 @@ impl RoadNet {
             });
         }
         net.barriers.retain(|id| {
-            let (Some(tags), Some(&(lat, lon))) = (clip.node_tags.get(id), clip.nodes.get(id))
-            else {
-                return true;
-            };
-            let (cy, cx) = gate_cell(lat, lon);
-            let gap_ft = (cy - 1..=cy + 1)
-                .flat_map(|y| (cx - 1..=cx + 1).map(move |x| (y, x)))
-                .filter_map(|cell| span_cells.get(&cell))
-                .flatten()
-                .map(|&(slat, slon)| haversine_mi(lat, lon, slat, slon) * 5280.0)
-                .fold(f64::INFINITY, f64::min);
-            !is_bridge_traffic_gate(tags, public_nodes.contains(id), gap_ft)
+            clip.node_tags
+                .get(id)
+                .is_none_or(|tags| !is_bridge_traffic_gate(tags, bridge_nodes.contains(id)))
         });
         net
     }
@@ -512,6 +519,12 @@ impl RouteGraph {
         }
         if way.residential {
             self.residential.extend(both);
+        }
+        if way.not_through {
+            self.not_through.extend(both);
+        }
+        if way.roundabout {
+            self.roundabout.extend(both);
         }
         self.forward.insert((a, b));
         if way.major {
@@ -775,6 +788,7 @@ pub fn shortest(
             road: road.to_string(),
             miles: haversine_mi(coords[i].0, coords[i].1, coords[i + 1].0, coords[i + 1].1),
             mph: *mph,
+            roundabout: g.roundabout.contains(&(nodes[i], nodes[i + 1])),
         })
         .collect();
     let kinds = nodes
@@ -829,6 +843,7 @@ fn yard_road_route(
                 road: UNNAMED_SERVICE.to_string(),
                 miles,
                 mph: None,
+                roundabout: false,
             });
             kinds.push(EdgeKind::Private);
             continue;
@@ -846,6 +861,7 @@ fn yard_road_route(
             road: used.road.to_string(),
             miles,
             mph: used.mph,
+            roundabout: g.roundabout.contains(&(nodes[i], nodes[i + 1])),
         });
         kinds.push(public_kind(g, nodes[i], nodes[i + 1]));
     }

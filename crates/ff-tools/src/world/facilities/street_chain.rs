@@ -216,6 +216,9 @@ pub struct StreetCounts {
     /// and a designation has no sourced weight).
     pub residential_mi: f64,
     pub designated_mi: f64,
+    /// 1 where an untyped service way lies between two streets: the search
+    /// found no path that keeps it at the chain's end.
+    pub service_between_streets: usize,
 }
 
 impl StreetCounts {
@@ -229,6 +232,7 @@ impl StreetCounts {
             "crosses_town_line" => self.crosses_town_line,
             "residential_mi" => round_py_n(self.residential_mi, 2),
             "designated_mi" => round_py_n(self.designated_mi, 2),
+            "service_between_streets" => self.service_between_streets,
         })
     }
 }
@@ -404,6 +408,12 @@ pub fn annotate_way(
             .count(),
         ..StreetCounts::default()
     };
+    let first_street = path.kinds.iter().position(|k| *k == EdgeKind::Street);
+    let last_street = path.kinds.iter().rposition(|k| *k == EdgeKind::Street);
+    if let (Some(a), Some(b)) = (first_street, last_street) {
+        counts.service_between_streets =
+            usize::from(path.kinds[a..b].iter().any(|k| *k == EdgeKind::Service));
+    }
     let mut along = vec![0.0];
     for (i, edge) in path.edges.iter().enumerate() {
         along.push(along[along.len() - 1] + edge.miles);
