@@ -105,7 +105,8 @@ pub const TEMPLATE_PORT_TERMINAL_CITY_KEYS: &[&str] = &[
 // Cities with no rail intermodal service within practical dray reach: the
 // template intermodal_ramp is suppressed here (curated rail facilities are
 // never affected). Sourced from the class-I railroads' published terminal
-// networks; uncertain cases keep their ramp.
+// networks; uncertain cases keep their ramp. Newfoundland's towns have had
+// no railway since 1988.
 pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "aberdeen_sd_us",
     "abilene_tx_us",
@@ -116,6 +117,7 @@ pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "altus_ok_us",
     "ames_ia_us",
     "anderson_in_us",
+    "argentia_nl_ca",
     "astoria_or_us",
     "atlantic_city_nj_us",
     "atoka_ok_us",
@@ -150,14 +152,17 @@ pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "chillicothe_oh_us",
     "chippewa_falls_wi_us",
     "clarendon_tx_us",
+    "clarenville_nl_ca",
     "coffeyville_ks_us",
     "colby_ks_us",
     "columbia_mo_us",
     "columbus_in_us",
     "columbus_ne_us",
     "coos_bay_or_us",
+    "corner_brook_nl_ca",
     "corvallis_or_us",
     "crescent_city_ca_us",
+    "deer_lake_nl_ca",
     "delta_co_us",
     "devils_lake_nd_us",
     "dickinson_nd_us",
@@ -185,11 +190,13 @@ pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "fort_dodge_ia_us",
     "fortuna_ca_us",
     "galesburg_il_us",
+    "gander_nl_ca",
     "garden_city_ks_us",
     "gillette_wy_us",
     "glasgow_mt_us",
     "glendive_mt_us",
     "glenwood_springs_co_us",
+    "grand_falls_windsor_nl_ca",
     "grand_forks_nd_us",
     "grand_island_ne_us",
     "grand_rapids_mn_us",
@@ -289,6 +296,7 @@ pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "ponca_city_ok_us",
     "poplar_bluff_mo_us",
     "port_angeles_wa_us",
+    "port_aux_basques_nl_ca",
     "quincy_il_us",
     "rapid_city_sd_us",
     "rawlins_wy_us",
@@ -317,6 +325,7 @@ pub const TEMPLATE_INTERMODAL_RAMP_DENYLIST_CITY_KEYS: &[&str] = &[
     "sioux_city_ia_us",
     "sioux_falls_sd_us",
     "spearfish_sd_us",
+    "st_johns_nl_ca",
     "state_college_pa_us",
     "stephenville_tx_us",
     "stillwater_ok_us",
@@ -424,6 +433,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "thompson_mb_ca",
     "baie_comeau_qc_ca",
     "sept_iles_qc_ca",
+    // Northern Ontario and Manitoba roads (2026-12-09): International Falls
+    // (the PCA mill and Menards), The Pas (the Manitoulin terminal and a
+    // building supply) and Flin Flon (the Co-op food store).
+    "international_falls_mn_us",
+    "the_pas_mb_ca",
+    "flin_flon_mb_ca",
     // The north, west half (corridor 5, 2026-11-22): towns with named sites.
     "fort_mcmurray_ab_ca",
     "peace_river_ab_ca",
@@ -502,6 +517,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "delta_bc_ca",
     "nanaimo_bc_ca",
     "port_alberni_bc_ca",
+    // Newfoundland (brief 11, 2026-12-09): St. John's keeps the Oceanex
+    // terminal, Saputo's Mount Pearl distribution centre and a store; Corner
+    // Brook its paper mill, port and a store. The other island towns keep
+    // the template market beside what was read for them.
+    "st_johns_nl_ca",
+    "corner_brook_nl_ca",
 ];
 
 /// Whether this city keeps only its authored freight locations. See

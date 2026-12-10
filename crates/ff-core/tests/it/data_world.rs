@@ -101,16 +101,39 @@ fn test_world_loads() {
     assert!(world.legs.len() >= 80);
 }
 
-/// Every city the mainland's roads reach: all but the towns only a ferry
-/// reaches (Juneau, Ketchikan), which have no leg by design, and the towns
-/// on an island's own roads (Nanaimo and Port Alberni on Vancouver Island),
-/// which the island test checks.
+/// The cities a road joins to the mainland: not the ferry-only towns, and
+/// not an island with roads of its own (Newfoundland, Vancouver Island),
+/// which [`test_newfoundland_is_one_road_part_off_the_mainland`] and
+/// [`test_vancouver_island_towns_are_off_the_mainland_and_reached_by_ferry`]
+/// cover.
 fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
-    world
+    let mut names: Vec<String> = world
         .city_names()
         .into_iter()
         .filter(|c| world.on_mainland(c))
-        .collect()
+        .collect();
+    names.sort();
+    names
+}
+
+#[test]
+fn test_newfoundland_is_one_road_part_off_the_mainland() {
+    let world = world();
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    let island: Vec<String> = world
+        .city_names()
+        .into_iter()
+        .filter(|c| world.cities[c].state_code.eq_ignore_ascii_case("NL"))
+        .filter(|c| !world.on_mainland(c) && !ferries.ferry_only(world, c))
+        .collect();
+    assert_eq!(island.len(), 8, "{island:?}");
+    for city in &island {
+        assert!(world.same_road_part(city, "st_johns_nl_ca"), "{city}");
+        assert!(
+            world.same_road_part(city, "port_aux_basques_nl_ca"),
+            "{city}"
+        );
+    }
 }
 
 #[test]
@@ -2991,7 +3014,8 @@ fn test_legs_are_sane_and_unique() {
         // province line (Port Huron and Sarnia, Ottawa and Gatineau) are a
         // bridge apart, so they may sit closer. The shortest is Madawaska to
         // Edmundston, 2 miles over the Saint John River bridge; Buffalo to
-        // Fort Erie over the Peace Bridge is 4.
+        // Fort Erie over the Peace Bridge is 4, and Fort Frances to
+        // International Falls over the Rainy River 3.
         let state = |key: &str| world.cities[key].state.as_str();
         let floor = if state(&leg.a) != state(&leg.b) {
             2.0

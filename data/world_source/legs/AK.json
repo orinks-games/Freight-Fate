@@ -37911,6 +37911,17 @@
             "source": "derived: name and kind read from the OpenStreetMap tags of way 151443810 (Skagway River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
+            "name": "White Pass",
+            "category": "mountain_pass",
+            "kind": "point",
+            "at_mi": 13.8,
+            "lat": 59.62238,
+            "lon": -135.16363,
+            "spoken": "Approaching White Pass",
+            "curation": "curated",
+            "source": "read: White Pass Summit at mile S 14.3 of the South Klondike Highway, elevation 3,292 feet (1,003 m), with the US-Canada border at S 14.7, from The Milepost's South Klondike Highway log (https://themilepost.com/?p=217, read 2026-12-10). Summit point 59.6231 N, 135.1637 W read from passbagger.org (https://passbagger.org/pb-ak-klondike-hwy-summit.htm). Derived: placed at the nearest point of the leg's route geometry to the summit (0.05 mile off), rescaled to leg miles. Curated: OpenStreetMap's White Pass node lies off the road, so osm-landmarks does not place it."
+          },
+          {
             "name": "Yukon Suspension Bridge (Skagway to Whitehorse)",
             "category": "billboard_sign",
             "kind": "point",

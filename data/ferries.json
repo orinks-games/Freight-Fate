@@ -4416,6 +4416,450 @@
       ]
     },
     {
+      "operator": "Marine Atlantic",
+      "source_url": "https://www.marineatlantic.ca/commercial-services",
+      "access_date": "2026-12-09",
+      "kind": "read",
+      "currency": "CAD",
+      "freight": "all_but_placarded",
+      "border_loads": true,
+      "ports": [
+        {
+          "code": "NSY",
+          "city": "north_sydney_ns_ca",
+          "terminal": "North Sydney Terminal",
+          "source_url": "https://www.marineatlantic.ca/sailing-information/terminals/north-sydney-ns",
+          "access_date": "2026-12-09",
+          "kind": "read",
+          "note": "The terminal's name as the map's North Sydney site already gives it (OpenStreetMap way 5047870). The port codes here are the game's own."
+        },
+        {
+          "code": "PAB",
+          "city": "port_aux_basques_nl_ca",
+          "terminal": "Port aux Basques Terminal",
+          "source_url": "https://www.marineatlantic.ca/sailing-information/terminals/port-aux-basques-nl",
+          "access_date": "2026-12-09",
+          "kind": "read"
+        },
+        {
+          "code": "ARG",
+          "city": "argentia_nl_ca",
+          "terminal": "Argentia Terminal",
+          "source_url": "https://www.marineatlantic.ca/sailing-information/terminals/argentia-nl",
+          "access_date": "2026-12-09",
+          "kind": "read"
+        }
+      ],
+      "load_limits": {
+        "max_trailer_ft": {
+          "value": 53,
+          "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-rates/port-aux-basques-nl-north-sydney-ns",
+          "access_date": "2026-12-09",
+          "kind": "derived",
+          "note": "The operator publishes no trailer limit; its rates run past 80 feet overall and units up to 90 feet sail on an open booking, so the longest trailer the game hauls, 53 feet, rides."
+        },
+        "max_gross_lb": {
+          "value": 140000,
+          "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+          "access_date": "2026-12-09",
+          "kind": "assumed",
+          "note": "The commercial page states no weight limit. Set above any gross the game's single-trailer loads carry, so the road's legal gross governs."
+        }
+      },
+      "routes": [
+        {
+          "from": "NSY",
+          "to": "PAB",
+          "check_in_minutes": 120,
+          "check_in": {
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "The operator gives commercial check-in for premium bookings as 'three hours before departure for drop units and two hours for live units', and seafood 'a minimum of two hours prior'; the game's truck is a live unit, so two hours."
+          },
+          "fare": {
+            "driver": 63.92,
+            "bands": [
+              {
+                "up_to_ft": 31,
+                "amount": 243.37
+              },
+              {
+                "up_to_ft": 40,
+                "amount": 307.02
+              },
+              {
+                "up_to_ft": 50,
+                "amount": 403.92
+              },
+              {
+                "up_to_ft": 60,
+                "amount": 485.19
+              },
+              {
+                "up_to_ft": 70,
+                "amount": 575.23
+              },
+              {
+                "up_to_ft": 80,
+                "amount": 643.59
+              }
+            ],
+            "per_foot_over": 11.02,
+            "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-rates/port-aux-basques-nl-north-sydney-ns",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "Commercial vehicle rates by overall length, one way, totals with the 13 percent fuel surcharge as published (rates reflect the reduction of August 1, 2025), read. The driver part is derived: the adult driver fare total 21.92 (fare, fuel surcharge and 1.75 security fee) plus the trucker's berth, 42.00, since a crossing over 5 hours is logged as sleeper berth under Canada's rule, which asks for rest accommodations aboard. Canadian dollars; HST does not apply to vehicle or passenger rates."
+          },
+          "sailings": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "11:45",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "17:45",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "23:15",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            }
+          ]
+        },
+        {
+          "from": "PAB",
+          "to": "NSY",
+          "check_in_minutes": 120,
+          "check_in": {
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "The operator gives commercial check-in for premium bookings as 'three hours before departure for drop units and two hours for live units', and seafood 'a minimum of two hours prior'; the game's truck is a live unit, so two hours."
+          },
+          "fare": {
+            "driver": 63.92,
+            "bands": [
+              {
+                "up_to_ft": 31,
+                "amount": 243.37
+              },
+              {
+                "up_to_ft": 40,
+                "amount": 307.02
+              },
+              {
+                "up_to_ft": 50,
+                "amount": 403.92
+              },
+              {
+                "up_to_ft": 60,
+                "amount": 485.19
+              },
+              {
+                "up_to_ft": 70,
+                "amount": 575.23
+              },
+              {
+                "up_to_ft": 80,
+                "amount": 643.59
+              }
+            ],
+            "per_foot_over": 11.02,
+            "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-rates/port-aux-basques-nl-north-sydney-ns",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "Commercial vehicle rates by overall length, one way, totals with the 13 percent fuel surcharge as published (rates reflect the reduction of August 1, 2025), read. The driver part is derived: the adult driver fare total 21.92 (fare, fuel surcharge and 1.75 security fee) plus the trucker's berth, 42.00, since a crossing over 5 hours is logged as sleeper berth under Canada's rule, which asks for rest accommodations aboard. Canadian dollars; HST does not apply to vehicle or passenger rates."
+          },
+          "sailings": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "06:30",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "11:45",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "departs": "23:30",
+              "crossing_minutes": 420,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Departure times read from the commercial schedule's year-round tables (06:30, 11:45 and 23:30 from Port aux Basques; 11:45, 17:45 and 23:15 from North Sydney), which direction each set sails confirmed by the operator's travel advisory of 2026-12-08 (https://www.marineatlantic.ca/node/1197). The tables printed cover October 2026 to September 2027 with the same times; they are applied to all of 2026 (derived). Crossing about 7 hours, read. The reduced sailings of December 24 to 26 are not stored. Some 06:30 and 17:45 sailings are restricted (commercial only, or dangerous goods); every sailing is treated as taking a truck."
+            }
+          ]
+        },
+        {
+          "from": "NSY",
+          "to": "ARG",
+          "check_in_minutes": 120,
+          "check_in": {
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "The operator gives commercial check-in for premium bookings as 'three hours before departure for drop units and two hours for live units', and seafood 'a minimum of two hours prior'; the game's truck is a live unit, so two hours."
+          },
+          "fare": {
+            "driver": 114.4,
+            "bands": [
+              {
+                "up_to_ft": 31,
+                "amount": 693.2
+              },
+              {
+                "up_to_ft": 40,
+                "amount": 836.09
+              },
+              {
+                "up_to_ft": 50,
+                "amount": 1150.85
+              },
+              {
+                "up_to_ft": 60,
+                "amount": 1284.53
+              },
+              {
+                "up_to_ft": 70,
+                "amount": 1588.84
+              },
+              {
+                "up_to_ft": 80,
+                "amount": 1731.67
+              }
+            ],
+            "per_foot_over": 34.47,
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-rates/argentia-nl-north-sydney-ns",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "Commercial vehicle rates by overall length, one way, totals with fuel surcharge as published, read. The driver part is derived: the adult driver fare total 60.40 plus the trucker's berth, 54.00, as on the Port aux Basques route. Canadian dollars."
+          },
+          "gap_note": "Argentia is a summer service: no sailing from October 4 to June 18.",
+          "sailings": [
+            {
+              "valid_from": "2026-06-19",
+              "valid_to": "2026-10-03",
+              "weekdays": [
+                "Sunday",
+                "Wednesday",
+                "Friday"
+              ],
+              "departs": "17:30",
+              "crossing_minutes": 990,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Season June 19 to October 3, 2026, three overnight sailings a week, about 16.5 hours, read from the 2026 Argentia page (https://www.marineatlantic.ca/argentia-2026). Weekdays and times from the commercial schedule's summer tables (Monday, Thursday and Saturday at 17:00; Sunday, Wednesday and Friday at 17:30), printed for 2027 and applied to 2026; which direction each sails from the operator's 2019-20 printed guide, where North Sydney to Argentia leaves at 17:30 (https://www.marineatlantique.ca/sites/default/files/2020-01/MAT100-16_PDF_update_2019_20_Schedule_and_Rates_Print%20Guide_FR%20%281%29.pdf). Derived."
+            }
+          ]
+        },
+        {
+          "from": "ARG",
+          "to": "NSY",
+          "check_in_minutes": 120,
+          "check_in": {
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "The operator gives commercial check-in for premium bookings as 'three hours before departure for drop units and two hours for live units', and seafood 'a minimum of two hours prior'; the game's truck is a live unit, so two hours."
+          },
+          "fare": {
+            "driver": 114.4,
+            "bands": [
+              {
+                "up_to_ft": 31,
+                "amount": 693.2
+              },
+              {
+                "up_to_ft": 40,
+                "amount": 836.09
+              },
+              {
+                "up_to_ft": 50,
+                "amount": 1150.85
+              },
+              {
+                "up_to_ft": 60,
+                "amount": 1284.53
+              },
+              {
+                "up_to_ft": 70,
+                "amount": 1588.84
+              },
+              {
+                "up_to_ft": 80,
+                "amount": 1731.67
+              }
+            ],
+            "per_foot_over": 34.47,
+            "source_url": "https://marineatlantic.ca/commercial-services/commercial-rates/argentia-nl-north-sydney-ns",
+            "access_date": "2026-12-09",
+            "kind": "derived",
+            "note": "Commercial vehicle rates by overall length, one way, totals with fuel surcharge as published, read. The driver part is derived: the adult driver fare total 60.40 plus the trucker's berth, 54.00, as on the Port aux Basques route. Canadian dollars."
+          },
+          "gap_note": "Argentia is a summer service: no sailing from October 4 to June 18.",
+          "sailings": [
+            {
+              "valid_from": "2026-06-19",
+              "valid_to": "2026-10-03",
+              "weekdays": [
+                "Monday",
+                "Thursday",
+                "Saturday"
+              ],
+              "departs": "17:00",
+              "crossing_minutes": 990,
+              "vehicle_limit": {
+                "max_length_ft": 90,
+                "source_url": "https://marineatlantic.ca/commercial-services/commercial-traffic",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "Overlong units are 'any units greater than 90 feet (27.43 metres) in length' and need a reservation and a six-hour check-in; up to 90 feet a unit sails on an open booking."
+              },
+              "source_url": "https://www.marineatlantic.ca/commercial-services/commercial-schedule",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Season June 19 to October 3, 2026, three overnight sailings a week, about 16.5 hours, read from the 2026 Argentia page (https://www.marineatlantic.ca/argentia-2026). Weekdays and times from the commercial schedule's summer tables (Monday, Thursday and Saturday at 17:00; Sunday, Wednesday and Friday at 17:30), printed for 2027 and applied to 2026; which direction each sails from the operator's 2019-20 printed guide, where North Sydney to Argentia leaves at 17:30 (https://www.marineatlantique.ca/sites/default/files/2020-01/MAT100-16_PDF_update_2019_20_Schedule_and_Rates_Print%20Guide_FR%20%281%29.pdf). Derived."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "operator": "BC Ferries",
       "source_url": "https://www.bcferries.com/",
       "access_date": "2026-12-09",

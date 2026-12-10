@@ -5413,9 +5413,10 @@ in the audited Windows run.
       `alaska-canada-freight/canadian-carriers-proposed.md`.
 - [ ] **Canadian homes waiting for freight sites (Found along the way).**
       Watson Lake, Haines Junction, Fort St. John, Dawson Creek, Fort Nelson,
-      Terrace, Smithers, Kitimat and Sept-Îles wait for real freight sites:
-      none ships a load a new driver can take (the last four ship only
-      flatbed lumber or steel).
+      Terrace, Smithers, Kitimat, Sept-Îles and Flin Flon wait for real
+      freight sites: none ships a load a new driver can take (Terrace,
+      Smithers, Kitimat and Sept-Îles ship only flatbed lumber or steel;
+      Flin Flon's one site, the Co-op food store, only receives).
 - [ ] **The first-load rule in the United States (Found along the way).**
       Run over the United States, the home rule would close 27 homes offered
       today: Blaine, Cape May, Coldfoot, Delta Junction, Denton, Elmira, Fort
@@ -5952,8 +5953,35 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] (Found along the way) **No building-supply receiver in Juneau.** The
       Home Depot at 5201 Commercial Boulevard takes building materials and
       lumber since 2026-12-09.
-- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
-      Basques).
+- [x] **Newfoundland ferry** (2026-12-09). Marine Atlantic sails North
+      Sydney to Port aux Basques all year and to Argentia from June 19 to
+      October 3, fares in Canadian dollars. Eight island towns (Port aux
+      Basques, Corner Brook, Deer Lake, Grand Falls-Windsor, Gander,
+      Clarenville, St. John's, Argentia) and 16 legs on the Trans-Canada
+      Highway and the Argentia road, Newfoundland Time at UTC-3:30 by
+      position, and the island's climate row read at Gander. No carrier
+      hires on the island. Route 510 and the Blanc-Sablon ferry are a
+      report only (map roadmap files, brief 11).
+- [ ] (Found along the way) **Newfoundland side roads.** The Burin and
+      Bonavista peninsulas and the Northern Peninsula (Route 430 to St.
+      Barbe and the Blanc-Sablon ferry) are not on the map.
+- [ ] (Found along the way) **Re-read the Newfoundland speed limits** with
+      `osm-speed-limits` once its sampler reads between the road line's
+      points. The island's legs were read with the old sampler.
+- [ ] (Found along the way) **Marine Atlantic's restricted sailings.** Some
+      06:30 and 17:45 sailings take commercial or dangerous-goods traffic
+      only, and December 24 to 26 run fewer sailings; the game treats every
+      stored sailing as open to any truck.
+- [ ] (Found along the way) **Read real shippers in Gander, Grand
+      Falls-Windsor and Port aux Basques.** Their only read site is a
+      grocery store that ships nothing, so their boards post from template
+      sites (a company yard, a cross-dock, a warehouse, a plant). The rail
+      ramp template is switched off on the island, which has had no railway
+      since 1988.
+- [ ] (Found along the way) **`leg-lanes` can split one road's two
+      directions.** It judges `divided` on each direction's own read share,
+      so St. John's to Clarenville reads undivided while Clarenville to St.
+      John's reads divided.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a
@@ -6919,13 +6947,28 @@ a carrier slice (owner, 2026-10-26).
       900 m; 140 dropped, 223 kept (the Alaska rebuild's 25 included). 179
       of the old records carried no node id and were matched by name
       through Nominatim to the nearest node.
-- [ ] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
+- [x] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
       by that rule: the OpenStreetMap node is the railway summit, 1.5 km
-      from the Klondike Highway's own summit. Curate the highway's crossing
-      if it should be named.
-- [ ] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
+      from the Klondike Highway's own summit. Curated 2026-12-10 in both
+      directions from The Milepost's road log (White Pass Summit at S 14.3,
+      3,292 feet; the border at S 14.7), placed at mile 13.8 from Skagway.
+      "Approaching White Pass." is heard, then "Crossing into British
+      Columbia near White Pass." A record marked `"curation": "curated"`
+      now survives an `osm-landmarks` re-read.
+- [x] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
       tagged as a pass on a cycleway 300 m from the road, and stays in
-      under the 0.4-mile rule.
+      under the 0.4-mile rule. Removed 2026-12-10 with Carlton Notch
+      (Maine, a track): both are rejections in
+      `corrections/landmark_names.jsonl`, which `osm-landmarks` now reads,
+      so a re-read cannot bring them back.
+- [ ] (Found along the way) 50 stored passes that carry an OpenStreetMap
+      node lie south of the 2026-11-30 cut brief 8 read (41.5 N), so the
+      rule that a pass node must sit on a road way, not only on a path or
+      track, was not checked for them. Check them on a cut that covers the
+      southern states.
+- [ ] (Found along the way) 138 stored US pass records carry no
+      OpenStreetMap node and no source, from before the 0.4-mile rule.
+      Each needs its node found, or a road log, before it can be checked.
 - [x] A country line keeps its first speed sign (2026-11-22): the
       loader moves the first posting in the new country's unit to the line
       itself and keeps it however short; a line with no such posting
@@ -7127,9 +7170,10 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
       one. Wording for the director.
-- [ ] (Found along the way) Atlantic and Newfoundland time zones: the
+- [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
-      Newfoundland's half hour arrive with their corridors.
+      Newfoundland's half hour arrive with their corridors. Newfoundland
+      Time (UTC-3:30) landed with the Newfoundland ferry, 2026-12-09.
 - [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
       Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
@@ -7292,10 +7336,14 @@ a carrier slice (owner, 2026-10-26).
       Cartier). Earlier text: no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
-- [ ] (Found along the way) Not built in the first pass: Fort Frances to
+- [x] (Found along the way) Not built in the first pass: Fort Frances to
       International Falls (CBSA and CBP both 24 hours), and Highway 101
       from Wawa through Chapleau to Timmins, which needs Chapleau as a
-      fuel town.
+      fuel town. Built 2026-12-09 (map roadmap brief 1): International
+      Falls is a Minnesota city (the PCA mill, Menards) with US-53 to
+      Duluth and US-71 to Bemidji; the toll bridge (USD 22 for five axles,
+      northbound only) and both ports, 24 hours; Chapleau is a fuel town
+      (Esso, 7 AM to 9 PM) on Wawa to Timmins.
 - [x] Atlantic Canada, Rivière-du-Loup to Halifax, Charlottetown and
       Sydney (2026-11-22): 19 cities in New Brunswick, Nova Scotia and
       Prince Edward Island (Kentville and Bridgewater added for the
@@ -7399,10 +7447,48 @@ a carrier slice (owner, 2026-10-26).
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
-      Sept-Îles to Havre-Saint-Pierre; Highway 10 to The Pas and Flin Flon
-      and Highway 39 to Thompson; Route 155 through La Tuque to Lac
-      Saint-Jean. Thompson has no named freight site in OpenStreetMap (its
-      pins are unnamed industrial land and the CN yard).
+      Sept-Îles to Havre-Saint-Pierre; Route 155 through La Tuque to Lac
+      Saint-Jean; Highway 39 to Thompson. Highway 10 to The Pas and Flin
+      Flon was built 2026-12-09 (map roadmap brief 1): Dauphin, Swan River,
+      The Pas and Flin Flon are cities, and Brandon reaches Dauphin on
+      Highways 10, 16 and 5, because Highway 10 through Riding Mountain
+      National Park is closed to trucks. Thompson has no named freight site
+      in OpenStreetMap (its pins are unnamed industrial land and the CN
+      yard).
+- [ ] (Found along the way) Northern Manitoba after brief 1: Highway 10
+      from Dauphin to The Pas and Flin Flon has no 10-hour stop with a
+      source, and every new Manitoba stop's truck access is assumed; The
+      Pas to Flin Flon has no posted limit in OpenStreetMap; the Canadian
+      Kraft Paper mill at The Pas is not mapped in OpenStreetMap, so The
+      Pas has no mill site.
+- [ ] (Found along the way) `osm-speed-limits` samples only at the
+      archived road's vertices, which are miles apart on straight rural
+      road, so a change of limit lands at the next vertex and a short
+      posting between two vertices is lost (found 2026-12-09: 60 km/h at
+      St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
+      the same at Neepawa and north of Brandon). Sampling every 402 m
+      along each segment, then a map-wide re-read, fixes it.
+- [ ] (Found along the way) After the `osm-speed-limits` sampler fix,
+      re-run it on the 16 brief 1 legs (Fort Frances to International
+      Falls and on to Duluth and Bemidji, Highway 101 Wawa to Timmins,
+      Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
+      through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
+      88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
+- [ ] (Found along the way) Southbound from Fort Frances to International
+      Falls, the bridge's name is not spoken (found 2026-12-09). The water
+      and the deck play, but the turn-off approach for International Falls
+      starts before the bridge, and the name waits behind it. Northbound,
+      the name is spoken.
+- [ ] (Found along the way) Some route lines are spoken twice (found
+      2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
+      0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
+      on it." at the wheel, then again a few seconds later; the leg's data
+      holds one route start. The ramp line on in-town ramps: "300 meters of
+      ramp, stop at the end." is said twice at Fort Erie and Prescott, once
+      cutting in and once again. Both come from the game, not the map.
+- [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
+      16 needs the Portage la Prairie to Yorkton leg split, with a retired
+      leg entry; left for a pass when no other thread edits that leg.
 - [ ] Held for a pass after the ferry work (director, 2026-11-22): Route
       389 and the Trans-Labrador Highway, and the James Bay Road (Route 109
       and the Billy Diamond Highway).
@@ -7536,11 +7622,10 @@ a carrier slice (owner, 2026-10-26).
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
 - [ ] (Found along the way) No leg drives the Baudette-Rainy River,
-      International Falls-Fort Frances, Ambassador, Alex Fraser or Angus
-      L. Macdonald bridges, so they are not on the sheet; a leg over any
-      of them gets its bridge from the next `osm-bridges` run. The Peace,
-      Seaway International and Ogdensburg-Prescott bridges were placed on
-      2026-12-09.
+      Ambassador, Alex Fraser or Angus L. Macdonald bridges, so they are not
+      on the sheet; a leg over any of them gets its bridge from the next
+      `osm-bridges` run. The Peace, Seaway International, Ogdensburg-Prescott
+      and Fort Frances-International Falls bridges were placed on 2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 
