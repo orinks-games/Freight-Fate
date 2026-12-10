@@ -110,6 +110,10 @@ impl RouteFailure {
     }
 }
 
+/// The `street_choice` a freshly routed row carries: fastest by travel
+/// time, under the one-way and truck rules of 2026-12-10.
+pub const STREET_CHOICE: &str = "fastest_by_time_2026_12";
+
 /// A routed path: the segments as they will be cleaned and written, plus
 /// the optional row blocks the router measured.
 #[derive(Clone, Debug, PartialEq)]
@@ -401,6 +405,9 @@ pub fn approach_record(t: &ApproachTarget, outcome: &RouteOutcome) -> Value {
                 row.insert(key, v.clone());
             }
         }
+        // Marks a chain this router made, so a turn-level row kept from an
+        // older bake is never read as one (coverage counts the rest).
+        row.insert("street_choice", STREET_CHOICE.into());
     }
     let route_failure = match outcome {
         RouteOutcome::Failed(f) => f.text(),

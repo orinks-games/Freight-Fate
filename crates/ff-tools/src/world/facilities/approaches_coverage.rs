@@ -335,6 +335,19 @@ pub fn approach_coverage(rows: &Object) -> Value {
     );
     o.insert("road_snapped", count(&|r| flag(r, "road_snapped")).into());
     o.insert("turn_level", count(&|r| flag(r, "turn_level")).into());
+    // Chains this router did not make: kept from an older bake because the
+    // fresh route failed, so never checked against one-way streets.
+    let kept = |ca: bool| {
+        count(&|r| {
+            flag(r, "turn_level")
+                && r.get("street_choice").is_none()
+                && r.get("city")
+                    .and_then(Value::as_str)
+                    .is_some_and(|c| c.ends_with("_ca") == ca)
+        })
+    };
+    o.insert("turn_level_kept_from_older_router_us", kept(false).into());
+    o.insert("turn_level_kept_from_older_router_ca", kept(true).into());
     o.insert(
         "nearest_road_fallback",
         count(&|r| flag(r, "endpoint_source_backed") && !flag(r, "road_snapped")).into(),
