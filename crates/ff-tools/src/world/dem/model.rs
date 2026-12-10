@@ -59,11 +59,14 @@ pub enum Source {
     Usgs,
 }
 
+/// Each 3DEP tile once opened, or None where the tile does not exist.
+type TileCache = Mutex<HashMap<(i32, i32), Option<Arc<Cog>>>>;
+
 pub struct Models {
     cache: PathBuf,
     mrdem: Option<Cog>,
     usgs: Usgs,
-    tiles: Mutex<HashMap<(i32, i32), Option<Arc<Cog>>>>,
+    tiles: TileCache,
 }
 
 impl Models {

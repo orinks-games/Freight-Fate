@@ -6040,6 +6040,26 @@ msgid ""
 "(freight_fate.data.grades)."
 msgstr ""
 
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 #: crates/ff-core/src/data/grades.rs
 msgid ""

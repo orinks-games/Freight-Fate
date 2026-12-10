@@ -229,7 +229,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let (disagree_mi, worst, worst_at) = disagreement(&stored_t, &model_t, margin);
                 let (bridge_mi, tunnel_mi) = p.structure_miles();
                 let n = done.fetch_add(1, Ordering::Relaxed) + 1;
-                if n % 25 == 0 {
+                if n.is_multiple_of(25) {
                     println!("  {n} of {} read", legs.len());
                 }
                 let update = update_for(leg, &p, &segs, today.as_str());

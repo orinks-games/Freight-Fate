@@ -324,8 +324,8 @@ impl Cog {
         let mut out = Vec::with_capacity(pixels);
         match self.predictor {
             1 => {
-                for c in bytes.chunks_exact(4) {
-                    out.push(clean(f32::from_le_bytes([c[0], c[1], c[2], c[3]])));
+                for c in bytes.as_chunks::<4>().0 {
+                    out.push(clean(f32::from_le_bytes(*c)));
                 }
             }
             3 => {
