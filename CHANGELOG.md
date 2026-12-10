@@ -16,6 +16,7 @@
 
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **The terminal's Logbook help now says it reads your hours left to drive.** Those lines come first, before the recent entries.
 
 ### Improved
 

@@ -853,7 +853,7 @@ impl Menu for CityMenuState {
         );
         items.push(
             MenuItem::new("Logbook", |s: &mut Self, ctx| s.logbook(ctx))
-                .help("Recent logbook entries."),
+                .help("Your hours left to drive, then recent logbook entries."),
         );
         items.push(
             MenuItem::new("Sleep 10 hours", |s: &mut Self, ctx| s.sleep(ctx)).help(
