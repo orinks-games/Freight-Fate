@@ -415,6 +415,12 @@ pub struct FacilityApproach {
     pub driveway: Option<Driveway>,
     /// One chain per ramp terminal a delivery can arrive at, whole.
     pub exit_chains: Vec<ExitChain>,
+    /// The chain driven out of the site, routed outbound so it keeps to
+    /// one-way streets: `terminal_node` is the node `segments` starts from,
+    /// and `driveway` marks where the yard ENDS (a departure starts in it).
+    /// `None` in data baked before it existed; a departure then drives
+    /// `segments` reversed.
+    pub departure: Option<ExitChain>,
 }
 
 /// A roadside stop (truck stop, rest area, weigh station, ...) along a leg.

@@ -214,6 +214,9 @@ pub struct RouteGraph {
     pub designated: HashSet<(i64, i64)>,
     /// Public edges driven against their way's `oneway`: never routed.
     pub against_oneway: usize,
+    /// Every edge turned around ([`super::outbound::reversed`]): a path
+    /// found here is driven backwards, so each corner falls on the other hand.
+    pub mirrored: bool,
 }
 
 impl RouteGraph {

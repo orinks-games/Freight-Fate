@@ -16,9 +16,10 @@ use super::approaches_record::{
 };
 use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
+use super::outbound::{departure_path, reversed};
 use super::router::{nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
-use super::street_chain::{annotate, exit_budget_mi, ExitTerminal, LimitTable};
+use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
 use super::town::TownJudge;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
@@ -126,6 +127,43 @@ impl OsmRouter {
             fields.insert("driveway", driveway.to_value());
         }
         Ok((routed, fields))
+    }
+
+    /// The chain out of the site to where `arrival` starts, routed on its
+    /// own so it keeps to one-way streets (`outbound.rs`).
+    fn departure(
+        &self,
+        g: &RouteGraph,
+        t: &ApproachTarget,
+        arrival: &Routed,
+        approach_miles: f64,
+    ) -> Option<Value> {
+        let start = *arrival.path.nodes.first()?;
+        let turned = reversed(g);
+        let (path, mut segments) = departure_path(
+            g,
+            &turned,
+            start,
+            (t.lat, t.lon),
+            approach_miles,
+            Some(MAX_SPOKEN_SEGMENTS),
+        )?;
+        let limits = (
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            t.state.as_str(),
+        );
+        let (driveway, counts) = annotate_way(&mut segments, &path, g, limits, true);
+        let mut chain = pyobj! {
+            "terminal_node" => start,
+            "total_miles" => round_py_n(segments.iter().map(|s| s.miles).sum(), 2),
+            "segments" => written(&segments),
+            "street_counts" => counts.to_value(),
+        };
+        if let Some(driveway) = driveway {
+            chain.insert("driveway", driveway.to_value());
+        }
+        Some(Value::Object(chain))
     }
 
     fn exit_chains(&self, g: &RouteGraph, t: &ApproachTarget) -> Object {
@@ -248,6 +286,9 @@ impl Router for OsmRouter {
                 if routed.path.yard_miles != 0.0 {
                     let block = yard_road_block(t, &routed, &self.inputs.accessed);
                     fields.insert("yard_road", block);
+                }
+                if let Some(departure) = self.departure(&g, t, &routed, miles) {
+                    fields.insert("departure", departure);
                 }
                 RouteOutcome::Chain(Chain {
                     segments: routed.segments.iter().map(Segment::to_value).collect(),

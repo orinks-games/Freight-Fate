@@ -225,11 +225,18 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
             let out_mph = edge_mph(g, node, next);
             let link = next.road.as_ref() == JUNCTION_LINK;
             let turn = match &street {
-                Some(current) if !link && new_street(current, &next.road) => turn_secs(
-                    heading_change(edge.tail_deg, next.head_deg),
-                    in_mph,
-                    out_mph,
-                ),
+                Some(current) if !link && new_street(current, &next.road) => {
+                    let delta = heading_change(edge.tail_deg, next.head_deg);
+                    // On a turned-around graph the truck drives this corner
+                    // the other way, onto `edge`'s street from `next`'s, and
+                    // the angle is the same on the other hand. The two
+                    // streets' speeds swap ends as well.
+                    if g.mirrored {
+                        turn_secs(-delta, out_mph, in_mph)
+                    } else {
+                        turn_secs(delta, in_mph, out_mph)
+                    }
+                }
                 _ => 0.0,
             };
             let reached = Reached {

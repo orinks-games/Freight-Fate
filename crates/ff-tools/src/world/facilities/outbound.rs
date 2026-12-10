@@ -1,0 +1,195 @@
+//! A site's departure chain, routed out of the site.
+//!
+//! The game used to drive a departure as the arrival chain reversed. Once
+//! arrivals keep to one-way streets, a reversed chain drives every one-way
+//! block of it the wrong way: 54 of the 61 default chains of the ten-city
+//! pilot (2026-12-10). A departure is now routed on its own, from the site to
+//! the node the arrival chain starts from, and stored beside it.
+//!
+//! The search runs on the graph with every edge turned around
+//! ([`reversed`]), from the arrival's start node to the site, so it reuses
+//! the arrival's snap, yard-road fallback and budget unchanged; the path it
+//! finds is then driven backwards. Each turn is costed on the hand the truck
+//! really takes it (`RouteGraph::mirrored`), and the spoken chain, its
+//! corners, limits and controls are read off the real graph along the
+//! outbound path, so a stop sign facing the departing truck is the one it
+//! hears.
+
+use std::collections::HashMap;
+
+use super::common::haversine_mi;
+use super::router::{route, Edge, EdgeKind, RouteGraph, RoutePath, Start};
+use super::segments::{collapse_segments, RawEdge, Segment};
+
+/// The graph with every public edge turned around. Its headings are the
+/// real ones plus 180 degrees, so a corner reads the same angle on the
+/// other hand; edges keep their way order for a deterministic search.
+pub fn reversed(g: &RouteGraph) -> RouteGraph {
+    let mut edges: HashMap<i64, Vec<Edge>> = HashMap::new();
+    let mut from_nodes: Vec<&i64> = g.edges.keys().collect();
+    from_nodes.sort_unstable();
+    for &from in from_nodes {
+        for edge in &g.edges[&from] {
+            edges.entry(edge.to).or_default().push(Edge {
+                to: from,
+                miles: edge.miles,
+                road: edge.road.clone(),
+                mph: edge.mph,
+                head_deg: (edge.tail_deg + 180.0).rem_euclid(360.0),
+                tail_deg: (edge.head_deg + 180.0).rem_euclid(360.0),
+            });
+        }
+    }
+    RouteGraph {
+        nodes: g.nodes.clone(),
+        edges,
+        yard_nodes: g.yard_nodes.clone(),
+        yard_edges: g.yard_edges.clone(),
+        no_truck: g.no_truck.clone(),
+        barriers: g.barriers.clone(),
+        truck_legal: g.truck_legal,
+        forward: g.forward.iter().map(|&(a, b)| (b, a)).collect(),
+        service: g.service.clone(),
+        major: g.major.clone(),
+        street_deg: g.street_deg.clone(),
+        controls: g.controls.clone(),
+        fill_mph: g.fill_mph.clone(),
+        designated: g.designated.clone(),
+        against_oneway: g.against_oneway,
+        mirrored: !g.mirrored,
+    }
+}
+
+/// The departure from the target at `end` to the node `start`, routed on
+/// `turned` (the [`reversed`] graph of `g`), as the real path on `g` and its
+/// spoken segments. `None` where no legal path leaves the site.
+pub fn departure_path(
+    g: &RouteGraph,
+    turned: &RouteGraph,
+    start: i64,
+    end: (f64, f64),
+    approach_miles: f64,
+    max_segments: Option<usize>,
+) -> Option<(RoutePath, Vec<Segment>)> {
+    let back = route(turned, Start::Terminal(start), end, approach_miles, None).ok()?;
+    let path = driven_backwards(g, &back.path)?;
+    let segments = collapse_segments(&path.edges, Some(&path.coords), max_segments);
+    (!segments.is_empty()).then_some((path, segments))
+}
+
+/// `path`, found on the turned-around graph, as the truck drives it on `g`.
+fn driven_backwards(g: &RouteGraph, path: &RoutePath) -> Option<RoutePath> {
+    let nodes: Vec<i64> = path.nodes.iter().rev().copied().collect();
+    let coords: Vec<(f64, f64)> = path.coords.iter().rev().copied().collect();
+    let kinds: Vec<EdgeKind> = path.kinds.iter().rev().copied().collect();
+    let mut edges = Vec::with_capacity(kinds.len());
+    for (i, pair) in nodes.windows(2).enumerate() {
+        let miles = haversine_mi(coords[i].0, coords[i].1, coords[i + 1].0, coords[i + 1].1);
+        let raw = match kinds[i] {
+            EdgeKind::Private => RawEdge {
+                road: path.edges[path.edges.len() - 1 - i].road.clone(),
+                miles,
+                mph: None,
+            },
+            _ => {
+                // The real edge the truck drives: the shortest between the pair.
+                let edge = g
+                    .edges
+                    .get(&pair[0])?
+                    .iter()
+                    .filter(|edge| edge.to == pair[1])
+                    .min_by(|a, b| a.miles.total_cmp(&b.miles))?;
+                RawEdge {
+                    road: edge.road.to_string(),
+                    miles,
+                    mph: edge.mph,
+                }
+            }
+        };
+        edges.push(raw);
+    }
+    Some(RoutePath {
+        nodes,
+        coords,
+        edges,
+        kinds,
+        yard_miles: path.yard_miles,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use super::*;
+
+    /// First Street runs one way, east, from the city (1) to the site (3);
+    /// Second Street loops back north of it both ways (3-4-5-1).
+    fn one_way_town() -> RouteGraph {
+        let mut g = RouteGraph {
+            truck_legal: true,
+            ..RouteGraph::default()
+        };
+        for (id, lat, lon) in [
+            (1, 41.0, -87.00),
+            (2, 41.0, -86.99),
+            (3, 41.0, -86.98),
+            (4, 41.005, -86.98),
+            (5, 41.005, -87.00),
+        ] {
+            g.nodes.insert(id, (lat, lon));
+        }
+        let first: Arc<str> = Arc::from("First Street");
+        let second: Arc<str> = Arc::from("Second Street");
+        let mi = |a: i64, b: i64, g: &RouteGraph| {
+            let (p, q) = (g.nodes[&a], g.nodes[&b]);
+            haversine_mi(p.0, p.1, q.0, q.1)
+        };
+        for (a, b) in [(1, 2), (2, 3)] {
+            let miles = mi(a, b, &g);
+            g.add_directed(a, b, &first, miles, Some(25.0), (90.0, 90.0));
+        }
+        for (a, b) in [(3, 4), (4, 5), (5, 1)] {
+            let miles = mi(a, b, &g);
+            g.add_edge(a, b, &second, miles, Some(25.0));
+        }
+        g
+    }
+
+    #[test]
+    fn a_departure_keeps_to_one_way_streets() {
+        let g = one_way_town();
+        let site = g.nodes[&3];
+        let arrival = route(&g, Start::Terminal(1), site, 3.0, None).unwrap();
+        assert_eq!(arrival.path.nodes, vec![1, 2, 3]);
+
+        let turned = reversed(&g);
+        assert!(turned.mirrored);
+        let (path, segments) = departure_path(&g, &turned, 1, site, 3.0, None).unwrap();
+        // Reversed, the arrival would drive First Street west, against it.
+        assert_eq!(path.nodes, vec![3, 4, 5, 1]);
+        let roads: Vec<&str> = segments.iter().map(|s| s.road.as_str()).collect();
+        assert_eq!(roads, vec!["Second Street"]);
+    }
+
+    #[test]
+    fn a_turned_graph_turns_back_to_the_original() {
+        let g = one_way_town();
+        let back = reversed(&reversed(&g));
+        assert!(!back.mirrored);
+        let pairs = |g: &RouteGraph| {
+            let mut out: Vec<(i64, i64, u64, u64)> = g
+                .edges
+                .iter()
+                .flat_map(|(from, edges)| {
+                    edges
+                        .iter()
+                        .map(move |e| (*from, e.to, e.head_deg.to_bits(), e.tail_deg.to_bits()))
+                })
+                .collect();
+            out.sort_unstable();
+            out
+        };
+        assert_eq!(pairs(&back), pairs(&g));
+    }
+}

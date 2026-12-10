@@ -139,7 +139,11 @@ pub(crate) fn name_facility_approaches(approaches: &mut IndexMap<String, Facilit
         };
         approach.approach_road = canadian_street_label(&province, &approach.approach_road);
         name_segments(&province, &mut approach.segments);
-        for chain in &mut approach.exit_chains {
+        for chain in approach
+            .exit_chains
+            .iter_mut()
+            .chain(&mut approach.departure)
+        {
             name_segments(&province, &mut chain.segments);
         }
     }

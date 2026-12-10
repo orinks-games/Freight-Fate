@@ -35,6 +35,7 @@ pub mod matcher;
 mod matcher_canada_tests;
 pub mod matcher_tables;
 pub mod osm_router;
+pub mod outbound;
 // The chain build (the command's `OsmRouter`) is the first caller of the
 // router, the segments and the yard-road rule.
 #[allow(dead_code)]

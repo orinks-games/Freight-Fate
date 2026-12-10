@@ -35,6 +35,10 @@ use crate::util::Result;
 pub const DRIVEWAY_SOURCE: &str =
     "derived from OpenStreetMap road class: the first node of the chain's final \
      run of highway=service or access=private ways; no property line is mapped";
+/// The same reading on a departure chain, which starts in the yard.
+pub const DEPARTURE_DRIVEWAY_SOURCE: &str =
+    "derived from OpenStreetMap road class: the last node of the departure chain's \
+     first run of highway=service or access=private ways; no property line is mapped";
 
 /// A traffic control, strongest first: where one intersection carries more
 /// than one kind, the strongest governs.
@@ -176,6 +180,8 @@ pub struct Driveway {
     pub lat: f64,
     pub lon: f64,
     pub private: bool,
+    /// Where a departure leaves the yard, not where an arrival enters it.
+    pub outbound: bool,
 }
 
 impl Driveway {
@@ -186,7 +192,7 @@ impl Driveway {
             "lat" => self.lat,
             "lon" => self.lon,
             "kind" => if self.private { "private_road" } else { "service_road" },
-            "source" => DRIVEWAY_SOURCE,
+            "source" => if self.outbound { DEPARTURE_DRIVEWAY_SOURCE } else { DRIVEWAY_SOURCE },
         })
     }
 }
@@ -337,6 +343,16 @@ fn driveway_edge(kinds: &[EdgeKind]) -> Option<usize> {
     (0 < j && j < kinds.len()).then_some(j)
 }
 
+/// Index of the first street edge after the leading non-street run: where
+/// a departure leaves the yard, when a public street follows it.
+fn departure_driveway_edge(kinds: &[EdgeKind]) -> Option<usize> {
+    let j = kinds
+        .iter()
+        .position(|kind| *kind == EdgeKind::Street)
+        .unwrap_or(kinds.len());
+    (0 < j && j < kinds.len()).then_some(j)
+}
+
 /// Fill each segment's limit, its provenance and its controls, and return
 /// the path's driveway and intersection counts. `segments` are the
 /// [`collapse_segments`](super::segments::collapse_segments) of `path`.
@@ -348,9 +364,25 @@ pub fn annotate(
     limits: &LimitTable,
     state: &str,
 ) -> (Option<Driveway>, StreetCounts) {
+    annotate_way(segments, path, g, (judge, limits, state), false)
+}
+
+/// [`annotate`] for a chain driven `outbound` (a departure, which starts in
+/// the yard) or inbound.
+pub fn annotate_way(
+    segments: &mut [Segment],
+    path: &RoutePath,
+    g: &RouteGraph,
+    (judge, limits, state): (&dyn TownJudge, &LimitTable, &str),
+    outbound: bool,
+) -> (Option<Driveway>, StreetCounts) {
     let nodes = &path.nodes;
     let n = nodes.len().saturating_sub(1);
-    let driveway_at = driveway_edge(&path.kinds);
+    let driveway_at = if outbound {
+        departure_driveway_edge(&path.kinds)
+    } else {
+        driveway_edge(&path.kinds)
+    };
     let mut junctions: BTreeSet<usize> = (1..n)
         .filter(|&k| g.street_deg.get(&nodes[k]).copied().unwrap_or(0) >= 3)
         .collect();
@@ -422,7 +454,8 @@ pub fn annotate(
     let mut driveway: Option<Driveway> = None;
     for (i, seg) in segments.iter_mut().enumerate() {
         let (first, end) = (seg.first_edge, seg.end_edge);
-        let past_driveway = driveway_at.is_some_and(|d| first >= d);
+        let past_driveway =
+            driveway_at.is_some_and(|d| if outbound { end <= d } else { first >= d });
         let (limit_mph, limit_source, limit_basis) =
             if seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles {
                 (seg.speed_mph, LimitSource::Read, None)
@@ -480,7 +513,8 @@ pub fn annotate(
                 node: nodes[d],
                 lat: round_py_n(path.coords[d].0, 7),
                 lon: round_py_n(path.coords[d].1, 7),
-                private: path.kinds[d] == EdgeKind::Private,
+                private: path.kinds[if outbound { d - 1 } else { d }] == EdgeKind::Private,
+                outbound,
             });
         }
         offset += seg.miles;

@@ -143,7 +143,9 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 20: a landmark carries a water crossing's far shore, kind and why it is
 /// not spoken (`to_mi`, `water`, `silent`).
-pub const FORMAT_VERSION: u32 = 20;
+///
+/// 21: a facility approach carries its outbound chain (`departure`).
+pub const FORMAT_VERSION: u32 = 21;
 
 const HEADER_LEN: usize = 32;
 
