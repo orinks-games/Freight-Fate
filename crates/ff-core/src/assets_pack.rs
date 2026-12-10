@@ -1221,12 +1221,14 @@ mod tests {
         // one sound is not a failure, so size and hash are not pinned.
         let pack = SoundPack::open(&path).unwrap();
         // Synthesized cues are not packed: the guide tone publishes itself
-        // here, and enforcement/ is the game crate's siren signature.
+        // here, enforcement/ is the game crate's siren signature, and assist/
+        // is the game crate's assist earcons (states/driving_core/assist_cues.rs).
         crate::lane_guide_tone::register_lane_guide_tone();
         let ships = |key: &str| {
             !key.is_empty()
                 && (key.starts_with("engine_stereo/")
                     || key.starts_with("enforcement/")
+                    || key.starts_with("assist/")
                     || ["ogg", "wav"]
                         .iter()
                         .any(|ext| pack.has(&format!("{key}.{ext}")))

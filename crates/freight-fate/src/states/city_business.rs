@@ -841,12 +841,21 @@ impl Default for EndorsementCourseState {
 
 impl EndorsementCourseState {
     pub fn new() -> Self {
+        Self::new_in(ff_core::models::country_words::CountryWords::Us)
+    }
+
+    /// The courses menu, its help in the career's words.
+    pub fn new_in(words: ff_core::models::country_words::CountryWords) -> Self {
+        let help = if words.is_canadian() {
+            "Enter books a course. Courses take game time, and some finish while you drive. \
+             Escape returns to the terminal."
+        } else {
+            "Enter books a course. Courses take game \
+             time, and a background check runs while you drive. Escape returns to the \
+             terminal."
+        };
         EndorsementCourseState {
-            menu: MenuCore::new("Licenses and training").with_intro_help(
-                "Enter books a course. Courses take game \
-                 time, and a background check runs while you drive. Escape returns to the \
-                 terminal.",
-            ),
+            menu: MenuCore::new("Licenses and training").with_intro_help(help),
         }
     }
 
@@ -873,6 +882,7 @@ impl EndorsementCourseState {
             &held,
             &pending,
             Self::clean_record(ctx),
+            p.home_words(),
         )
     }
 
@@ -885,10 +895,10 @@ impl EndorsementCourseState {
             return;
         }
         if profile(ctx).money() < cred.course_cost {
+            let label = cred.label_in(profile(ctx).home_words());
             ctx.audio.play("ui/error");
             ctx.say(&format!(
-                "The {} course costs {} dollars and you have {}.",
-                cred.label,
+                "The {label} course costs {} dollars and you have {}.",
                 fmt_grouped(cred.course_cost, 0),
                 fmt_grouped(profile(ctx).money(), 0)
             ));
@@ -909,6 +919,7 @@ impl EndorsementCourseState {
         // menu reads out, not the Eastern reference clock.
         let start_local = to_local(start, city_local_zone(ctx));
         let fatigue_mode_rate = tuning_for_time_scale(ctx.settings.time_scale).fatigue_rate;
+        let words = profile(ctx).home_words();
         let money = {
             let p = profile_mut(ctx);
             // Off duty on the hours clock: a stretch of 10+ hours still resets
@@ -937,14 +948,15 @@ impl EndorsementCourseState {
             } else {
                 let before = p.career.endorsements();
                 p.career.purchased_endorsements.push(cred.key.to_string());
-                announcements.push(cred.announcement.to_string());
+                announcements.push(cred.announcement_in(words).to_string());
                 let after = p.career.endorsements();
                 if after.contains("tank")
                     && after.contains("hazmat")
                     && !(before.contains("tank") && before.contains("hazmat"))
                 {
-                    announcements
-                        .push(ff_core::models::career::X_COMBINATION_ANNOUNCEMENT.to_string());
+                    announcements.push(
+                        ff_core::models::career::x_combination_announcement(words).to_string(),
+                    );
                 }
             }
             p.dispatch_board_cache = None;
@@ -952,28 +964,16 @@ impl EndorsementCourseState {
         };
         ctx.save_profile();
         let free = cred.course_cost <= 0.0;
+        let gate_label = cred.gate_label_in(words);
         ctx.audio.play(if free { "ui/notify" } else { "ui/cash" });
         let mut complete = if free {
             format!(
-                "Course complete, and you earned the {}. Matching freight is unlocked.",
-                cred.gate_label
+                "Course complete, and you earned the {gate_label}. Matching freight is unlocked."
             )
         } else if cred.wait_days > 0.0 {
-            format!(
-                "Course complete, application submitted: {} dollars. The background check \
-                 takes about {} days and clears while you drive. You have {} dollars left.",
-                fmt_grouped(cred.course_cost, 0),
-                cred.wait_days as i64,
-                fmt_grouped(money, 0)
-            )
+            cred.booked_with_wait_in(words, money)
         } else {
-            format!(
-                "Course complete: {} dollars, and you earned the {}. Matching freight is \
-                 unlocked. You have {} dollars left.",
-                fmt_grouped(cred.course_cost, 0),
-                cred.gate_label,
-                fmt_grouped(money, 0)
-            )
+            cred.course_complete_line(words, money)
         };
         if let Some(cue) = course_fatigue_cue(profile(ctx).fatigue) {
             complete.push(' ');
@@ -1025,10 +1025,12 @@ impl Menu for EndorsementCourseState {
         let career = &p.career;
         let earned = career.endorsements();
         let now_h = p.game_hours;
+        let words = p.home_words();
         let mut items: Vec<MenuItem<Self>> = Vec::new();
         for cred in CREDENTIALS {
             let key: &'static str = cred.key;
             if earned.contains(key) {
+                let unlocks = cred.unlocks_in(words);
                 let how = if career.purchased_endorsements.iter().any(|k| k == key) {
                     "self-paid course"
                 } else {
@@ -1036,16 +1038,17 @@ impl Menu for EndorsementCourseState {
                 };
                 items.push(
                     MenuItem::new(
-                        format!("{}: earned, {how}", py_capitalize(cred.gate_label)),
+                        format!(
+                            "{}: earned, {how}",
+                            py_capitalize(cred.gate_label_in(words))
+                        ),
                         move |_s: &mut Self, ctx| {
                             let cred = credential(key).expect("a ladder credential key");
-                            ctx.say(&format!("You already hold the {}.", cred.gate_label))
+                            let words = profile(ctx).home_words();
+                            ctx.say(&cred.already_held_line(words))
                         },
                     )
-                    .help(format!(
-                        "Already on your license. It unlocks {}.",
-                        cred.unlocks
-                    )),
+                    .help(format!("Already on your license. It unlocks {unlocks}.")),
                 );
                 continue;
             }
@@ -1053,25 +1056,29 @@ impl Menu for EndorsementCourseState {
                 let days = ((pending.ready_at_h - now_h) / HOURS_PER_DAY)
                     .ceil()
                     .max(0.0) as i64;
-                items.push(
-                    MenuItem::new(
-                        format!(
-                            "{}: background check in progress, about {days} days left",
-                            py_capitalize(cred.gate_label)
-                        ),
-                        move |_s: &mut Self, ctx| {
-                            let cred = credential(key).expect("a ladder credential key");
-                            ctx.say(&format!(
-                                "Your {} background check clears while you drive.",
-                                cred.gate_label
-                            ))
-                        },
+                let help = if words.is_canadian() {
+                    let unlocks = cred.unlocks_in(words);
+                    format!(
+                        "Course done, paperwork filed. The credential activates when it comes \
+                         through, and unlocks {unlocks}."
                     )
-                    .help(format!(
+                } else {
+                    format!(
                         "Course done, paperwork filed. The credential activates when the \
                          check clears, and unlocks {}.",
                         cred.unlocks
-                    )),
+                    )
+                };
+                items.push(
+                    MenuItem::new(
+                        cred.pending_row_in(words, days),
+                        move |_s: &mut Self, ctx| {
+                            let cred = credential(key).expect("a ladder credential key");
+                            let words = profile(ctx).home_words();
+                            ctx.say(&cred.pending_select_in(words))
+                        },
+                    )
+                    .help(help),
                 );
                 continue;
             }
@@ -1082,13 +1089,13 @@ impl Menu for EndorsementCourseState {
                 MenuItem::new(
                     format!(
                         "{} course: {}",
-                        py_capitalize(cred.gate_label),
-                        course_offer_text(cred)
+                        py_capitalize(cred.gate_label_in(words)),
+                        course_offer_text(cred, words)
                     ),
                     move |s: &mut Self, ctx| s.buy(ctx, key),
                 )
-                .help(course_help_text(cred))
-                .touch_help(course_touch_help_text(cred)),
+                .help(course_help_text(cred, words))
+                .touch_help(course_touch_help_text(cred, words)),
             );
         }
         items.push(

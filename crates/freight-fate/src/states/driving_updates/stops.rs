@@ -138,11 +138,23 @@ impl DrivingState {
         let message = if final_warning {
             // The one line that has to be heard: what running is, and what
             // it costs this driver. The pursuit tracker starts on it.
-            let cost = if profile_of(ctx).driving_record.major_count() >= 1 {
-                "A second major offense disqualifies your CDL for life, and this career will \
-                 not drive again."
-            } else {
-                "It is a felony, it cancels this load, and it disqualifies your CDL for a year."
+            let p = profile_of(ctx);
+            let second = p.driving_record.major_count() >= 1;
+            let cost = match (p.home_words().licence(), second) {
+                (Some(licence), true) => format!(
+                    "A second major offence disqualifies your {licence} for life, and this career \
+                     will not drive again."
+                ),
+                (Some(licence), false) => format!(
+                    "It is a criminal offence, it cancels this load, and it disqualifies your \
+                     {licence} for a year."
+                ),
+                (None, true) => "A second major offense disqualifies your CDL for life, and this \
+                                 career will not drive again."
+                    .to_string(),
+                (None, false) => "It is a felony, it cancels this load, and it disqualifies your \
+                                  CDL for a year."
+                    .to_string(),
             };
             format!("Final warning. Slow down now or you are running from the police. {cost}")
         } else if self.pull_over_signaled {
@@ -338,9 +350,14 @@ impl DrivingState {
             ctx,
             EnforcementStopParams {
                 title: "Failure-to-stop stop".to_string(),
-                summary: "Troopers boxed you in and stopped the truck. Failing to pull over \
-                          promptly for an officer is a serious violation."
-                    .to_string(),
+                summary: if self.trip.police_words().is_canadian() {
+                    "Police boxed you in and stopped the truck. Failing to pull over promptly for \
+                     an officer is a serious violation."
+                } else {
+                    "Troopers boxed you in and stopped the truck. Failing to pull over \
+                     promptly for an officer is a serious violation."
+                }
+                .to_string(),
                 fine: FAILURE_TO_STOP_CITATION_FINE,
                 reputation_hit: hos::HOS_REPUTATION_HIT * 2.0,
                 signaled,

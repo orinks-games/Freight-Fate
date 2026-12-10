@@ -143,12 +143,19 @@
 
 ### Changed
 
+- **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
+- **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
+- **Cattle loads now fit the 28-hour limit with a 10-hour rest on the way.** The longest run is about 800 miles.
+- **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
-- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
+- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
+- **Hours readouts say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
+- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** It tracks driving hours, the break and the nightly rest.
+- **Realistic hours of service says work day and weekly hours.** They replace duty window and cycle in every readout.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
@@ -212,6 +219,20 @@
 
 ### Fixed
 
+- **Twenty-seven legs go back on the road they are named for.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
+- **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
+- **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
+- **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
+- **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.
+- **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
+- **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
+- **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
+- **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
+- **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp light when facility streets lie ahead, and "Air ready." is no longer said at the delivery gate.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
 - **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
 - **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.

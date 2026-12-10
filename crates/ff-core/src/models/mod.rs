@@ -18,6 +18,7 @@ pub mod carrier_move;
 pub mod carriers;
 pub mod carryover;
 pub mod co_driver;
+pub mod country_words;
 pub mod credentials;
 pub mod destination_goal;
 pub mod dispatch_board;

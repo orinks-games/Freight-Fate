@@ -156,8 +156,14 @@ impl FerryTerminalState {
                 String::new()
             };
             let help = match crate::states::city::ferry::duty_of(ctx, &sailing) {
+                PassageDuty::OffDuty if ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode) => {
+                    format!(
+                        "Sails {sails}. You arrive {arrives}. {} off duty.{fare}",
+                        span_text(span)
+                    )
+                }
                 PassageDuty::OffDuty => format!(
-                    "Sails {sails}. You arrive {arrives}. {} off duty.{fare}",
+                    "Sails {sails}. You arrive {arrives}. {} of rest.{fare}",
                     span_text(span)
                 ),
                 PassageDuty::SleeperBerth => format!(

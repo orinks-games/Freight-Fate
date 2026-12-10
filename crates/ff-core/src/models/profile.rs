@@ -733,6 +733,21 @@ impl Profile {
         crate::models::jobs::cross_border::carrier_base(&self.carrier_key).code()
     }
 
+    /// The licence, training and port words this career hears: its base
+    /// country, with the home terminal city's province (else the home
+    /// city's) picking Ontario's licence name. An own-authority driver has
+    /// no terminal, so the home city answers.
+    pub fn home_words(&self) -> crate::models::country_words::CountryWords {
+        let own_authority =
+            self.business_stage() == crate::models::business_stage::BusinessStage::OwnAuthority;
+        let city = if own_authority || self.home_terminal_city.trim().is_empty() {
+            &self.home_city
+        } else {
+            &self.home_terminal_city
+        };
+        crate::models::country_words::CountryWords::home(self.base_country(), city)
+    }
+
     /// Re-derive `home_terminal_city` for the current hiring carrier: kept
     /// when it is already one of that carrier's terminal cities, otherwise
     /// the carrier's nearest terminal city to it (or to `current_city` when

@@ -570,7 +570,7 @@ fn stop_plan_sleep_checks_cycle_limit_in_realistic_and_ignores_it_in_relaxed() {
     });
     let realistic_said = app.main_lines().join(" ");
     assert!(
-        realistic_said.contains("none is reachable before your cycle limit"),
+        realistic_said.contains("none is reachable before your weekly hours run out"),
         "{realistic_said}"
     );
 

@@ -71,7 +71,9 @@ fn test_the_disqualification_notice_reads_once_at_the_terminal() {
     {
         let record = &mut profile_mut(&mut app).driving_record;
         record.setback_notice_kind = SETBACK_DISQUALIFICATION.to_string();
-        record.setback_notice_lines = enforcement::disqualification_notice_lines();
+        record.setback_notice_lines = enforcement::disqualification_notice_lines(
+            ff_core::models::country_words::CountryWords::Us,
+        );
     }
     let city = CityMenuState::new(&app.ctx, false);
     app.push_state(city);
@@ -98,7 +100,10 @@ fn test_what_still_works_names_no_row_a_company_driver_lacks() {
     assert!(!rows.iter().any(|r| r == "Truck dealer"), "{rows:?}");
     let hours = profile(&app).game_hours;
     for text in [
-        enforcement::disqualification_notice_lines().join(" "),
+        enforcement::disqualification_notice_lines(
+            ff_core::models::country_words::CountryWords::Us,
+        )
+        .join(" "),
         suspension_text(&app.ctx, hours, "suspended"),
         major_offense_text(&app.ctx, enforcement::SUSPENSION_LIFETIME, hours),
     ] {
