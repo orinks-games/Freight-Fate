@@ -176,7 +176,25 @@ water.
 
 ### Changing a record
 
-Do not edit records by hand. Run `cargo tools osm-villages --pbf FILE
---water FILE ... --stored --write` with the water cut (see
-`/mnt/project-files/map-cleanup/water-cut/README.txt` for how it is made).
-Then run `cargo tools index-world` and `cargo tools index-world --check`.
+Do not edit records by hand. Run the water check over the stored villages
+with the water cut of the 2026-11-30 planet (see
+`/mnt/project-files/map-cleanup/water-cut/2026-11-30/README.txt` for how it
+is made). Name every file: the three water parts go to `--water`, and the
+bridges and places extract goes to both `--pbf` (the place nodes) and
+`--bridges` (the bridges and tunnels):
+
+```
+cargo tools osm-villages --stored \
+  --pbf bridges-places15.osm.pbf \
+  --water water-only15-west.osm.pbf \
+  --water water-only15-central.osm.pbf \
+  --water water-only15-atlantic.osm.pbf \
+  --bridges bridges-places15.osm.pbf \
+  --extract-date 2026-11-30 --write
+```
+
+Add `--only "from:to;from:to"` to judge some legs only. The run line says
+how many road bridges and tunnels it read; on this cut it is 62,375. The
+tool refuses `--water` without `--bridges`, and a `--bridges` file with no
+road on a bridge or in a tunnel. Then run `cargo tools index-world` and
+`cargo tools index-world --check`.

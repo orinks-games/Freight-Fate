@@ -323,6 +323,20 @@ fn seg_mi(p: Pt, a: Pt, b: Pt) -> f64 {
     haversine_m(p.0, p.1, foot.0, foot.1) / M_PER_MI
 }
 
+/// Fails when the `--bridges` extracts hold no driven road on a bridge or
+/// in a tunnel: every town would then lose its way across, and drop.
+pub fn bridges_found(ways: usize, paths: &[PathBuf]) -> Result<()> {
+    if ways > 0 {
+        return Ok(());
+    }
+    let names: Vec<String> = paths.iter().map(|p| p.display().to_string()).collect();
+    Err(format!(
+        "the --bridges files ({}) hold no driven road on a bridge or in a tunnel; \
+         pass the water cut's bridges and places extract (bridges-places15.osm.pbf)",
+        names.join(", ")
+    ))
+}
+
 impl Water {
     /// Water from `bodies` (each a kind, a name and its ways' points) and
     /// road crossings (each a bridge or tunnel way's points).
@@ -478,32 +492,44 @@ impl Water {
     /// water tags (`natural=water|coastline|bay|strait`, `water=*`,
     /// `waterway=riverbank|dock`) and the driven highways on a bridge or in
     /// a tunnel.
-    pub fn read(paths: &[PathBuf]) -> Result<Self> {
-        let way = |t: &[(&str, &str)]| water_kind(t).is_some() || is_crossing(t);
+    /// Water areas and lines from the `water` extracts, and the road bridges
+    /// and tunnels over them from the `bridges` extracts only. A bridge or
+    /// tunnel way inside a water extract is not read: a water cut that
+    /// happens to hold a few would pass for a bridge set and leave every
+    /// town without its bridge.
+    pub fn read(water: &[PathBuf], bridges: &[PathBuf]) -> Result<Self> {
+        let way = |t: &[(&str, &str)]| water_kind(t).is_some();
         let relation = |t: &[(&str, &str)]| {
             let has = |k: &str| t.iter().find(|(tk, _)| *tk == k).map(|(_, v)| *v);
             matches!(has("type"), Some("multipolygon")) && water_kind(t).is_some()
         };
         let found = features::read(
-            paths,
+            water,
             &Select {
                 node: None,
                 way: Some(&way),
                 relation: Some(&relation),
             },
         )?;
+        let crossing = |t: &[(&str, &str)]| is_crossing(t);
+        let structures = features::read(
+            bridges,
+            &Select {
+                node: None,
+                way: Some(&crossing),
+                relation: None,
+            },
+        )?;
+        let crossings: Vec<Vec<Pt>> = structures.ways.into_iter().map(|w| w.coords).collect();
+        bridges_found(crossings.len(), bridges)?;
         let mut sea: Vec<Vec<Pt>> = Vec::new();
         let mut bodies: Vec<(Kind, String, Vec<Vec<Pt>>)> = Vec::new();
-        let mut crossings = Vec::new();
         for w in found.ways {
             let t: Vec<(&str, &str)> = w
                 .tags
                 .iter()
                 .map(|(k, v)| (k.as_str(), v.as_str()))
                 .collect();
-            if is_crossing(&t) {
-                crossings.push(w.coords.clone());
-            }
             match water_kind(&t) {
                 Some(Kind::Sea) => sea.push(w.coords),
                 Some(kind) if w.coords.len() > 3 && w.coords.first() == w.coords.last() => {

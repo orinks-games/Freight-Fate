@@ -164,10 +164,16 @@ fn rides_label(route: &valhalla::Route, highway: &str) -> (f64, String) {
     (if total > 0.0 { on / total } else { 0.0 }, dominant)
 }
 
+/// Adds `note` to the row's source once: a leg re-routed again must not
+/// repeat the same derivation note (Washington to Richmond's rest area
+/// carried it five times by 2026-12-09).
 fn append_source(row: &mut Value, note: &str) {
     if let Some(o) = row.as_object_mut() {
         let old = o.get("source").map(Value::py_str).unwrap_or_default();
         let old = old.trim().trim_end_matches(';').trim_end();
+        if old.contains(note) {
+            return;
+        }
         let joined = if old.is_empty() {
             note.to_string()
         } else {
@@ -664,5 +670,16 @@ mod tests {
         assert!(twice.contains("0.10 mi off-route"));
         let bare = checkpoint_source("", "BC 97", "a", "b", 0.0);
         assert!(bare.starts_with("Real town on BC 97 between a and b"));
+    }
+
+    #[test]
+    fn a_derivation_note_is_added_once() {
+        let mut stop = crate::pyjson::loads(r#"{"source": "OpenStreetMap."}"#).unwrap();
+        append_source(&mut stop, "at_mi derived");
+        append_source(&mut stop, "at_mi derived");
+        assert_eq!(
+            stop.get("source").map(Value::py_str).as_deref(),
+            Some("OpenStreetMap.; at_mi derived")
+        );
     }
 }

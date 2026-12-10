@@ -6952,15 +6952,24 @@ a carrier slice (owner, 2026-10-26).
       that never reaches the far bank (Chilo and New Richmond, Ohio;
       Waddington before the border rule). The land flood already sees
       them; trusting it alone needs bridge ends placed better on the grid
-      (it dropped Cocoa and Key Biscayne, which have bridges).
+      (it dropped Cocoa and Key Biscayne, which have bridges). The same gap
+      keeps island towns that only a ferry reaches: any small road bridge or
+      tunnel over the same sea within 4 miles keeps them (Wabana, Lance Cove
+      and Freshwater on Bell Island, Newfoundland, kept by a structure at the
+      ferry landing). A fix would count a bridge only when it lands on the
+      town's side or spans most of the water on the line, with the bar
+      measured over the whole map.
 - [ ] (Found along the way) Prue, Oklahoma, a place checkpoint on Tulsa to
       Enid, sits across Keystone Lake with the nearest bridge 4.1 miles
       off. Checkpoints were left as they are.
 - [ ] (Found along the way) The towns dropped as across water are pinned in
       `corrections/villages_across_water.jsonl`, which every `osm-villages`
       run applies, so a refresh keeps them out. A new town across water is
-      only caught when villages runs with the water cut (`--water`); the
-      refresh does not pass it yet.
+      only caught when villages runs with the water cut (`--water` and
+      `--bridges`); the refresh does not pass them yet. A whole-map check on
+      2026-12-10 kept the 92 and found 4 new: Olamon on Bangor to Madawaska
+      both ways, and Maitland on Ogdensburg to Prescott both ways (not
+      written; legs added after the ledger).
 - [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
       on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
       the two North Dakota legs it was within reach of.

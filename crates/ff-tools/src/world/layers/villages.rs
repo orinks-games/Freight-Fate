@@ -38,7 +38,7 @@ use crate::world::osm::geo::{haversine_m, M_PER_MI};
 use crate::world::osm::region::{canadian_states, LegRegions};
 
 const USAGE: &str = "usage: osm-villages --pbf FILE [--pbf FILE ...] [--boundaries FILE] \
-                     [--water FILE ...] [--stored] [--report FILE] [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
+                     [--water FILE ... --bridges FILE ...] [--stored] [--report FILE] [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
 
 pub const CATCHMENT_MI: f64 = 12.0;
 pub const CITY_DEDUPE_MI: f64 = 4.0;
@@ -615,6 +615,25 @@ pub fn read_places(pbfs: &[std::path::PathBuf]) -> Result<Vec<Place>> {
         .collect())
 }
 
+/// The water and bridge extracts of a run, or `None` for a run with no water
+/// check. Water without bridges is refused: the bridges are what keep a town
+/// with a way across, so a run without them drops towns it should keep.
+fn water_inputs(
+    water: &[String],
+    bridges: &[String],
+) -> Result<Option<(Vec<std::path::PathBuf>, Vec<std::path::PathBuf>)>> {
+    let paths = |v: &[String]| v.iter().map(std::path::PathBuf::from).collect::<Vec<_>>();
+    match (water.is_empty(), bridges.is_empty()) {
+        (true, true) => Ok(None),
+        (false, true) => Err(format!(
+            "--water needs --bridges FILE: bridges and tunnels are read only from the \
+             --bridges files (the water cut's bridges-places15.osm.pbf)\n{USAGE}"
+        )),
+        (true, false) => Err(format!("--bridges needs --water FILE\n{USAGE}")),
+        (false, false) => Ok(Some((paths(water), paths(bridges)))),
+    }
+}
+
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
@@ -623,6 +642,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "pbf",
                 "boundaries",
                 "water",
+                "bridges",
                 "report",
                 "only",
                 "extract-date",
@@ -633,6 +653,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
     let pbfs = pbf_paths(&args, USAGE)?;
+    let water_files = water_inputs(args.all("water"), args.all("bridges"))?;
     let _ = super::extract_date(&args, &pbfs)?;
     let only = Only::parse(&args);
     let mut run = Run::load()?;
@@ -672,25 +693,25 @@ pub fn main(argv: &[String]) -> Result<i32> {
             None
         }
     };
-    let water_paths: Vec<std::path::PathBuf> = args
-        .all("water")
-        .iter()
-        .map(std::path::PathBuf::from)
-        .collect();
-    let water = if water_paths.is_empty() {
-        println!(
-            "WARNING: no --water file, so places across wide water from the road are not dropped."
-        );
-        None
-    } else {
-        let w = Water::read(&water_paths)?;
-        println!(
-            "Water check from {} bodies of water ({} edges) and {} road bridges and tunnels over them",
-            w.bodies.len(),
-            w.edge_count(),
-            w.crossing_count()
-        );
-        Some(w)
+    let water = match water_files {
+        None => {
+            println!(
+                "WARNING: no --water file, so places across wide water from the road are not \
+                 dropped."
+            );
+            None
+        }
+        Some((water_paths, bridge_paths)) => {
+            let w = Water::read(&water_paths, &bridge_paths)?;
+            println!(
+                "Water check from {} bodies of water ({} edges) and {} road bridges and tunnels \
+                 over them",
+                w.bodies.len(),
+                w.edge_count(),
+                w.crossing_count()
+            );
+            Some(w)
+        }
     };
     let by_id: HashMap<i64, usize> = found
         .places
@@ -844,139 +865,5 @@ pub fn main(argv: &[String]) -> Result<i32> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_reread_without_water_does_not_bring_a_ledger_town_back() {
-        let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("villages_across_water.jsonl");
-        let hope = Drop {
-            leg: "anchorage_ak_us:seward_ak_us".into(),
-            name: "Hope".into(),
-            node: 150936432,
-            kind: super::super::town_water::Kind::Bay,
-            water: "Turnagain Arm".into(),
-            span_mi: 4.43,
-            crossing_mi: Some(5.16),
-        };
-        let text = Ledger::default().rewritten(
-            &HashSet::from([hope.leg.clone()]),
-            std::slice::from_ref(&hope),
-            "2026-11-16",
-        );
-        std::fs::write(&file, text).unwrap();
-        let ledger = Ledger::read(&file).unwrap();
-        let record = |name: &str, node: i64| -> Object {
-            crate::pyobj! {
-                "name" => name,
-                "category" => "village",
-                "source" => format!("OpenStreetMap place=village node {node}, projected"),
-            }
-        };
-        let mut records = vec![record("Hope", 150936432), record("Girdwood", 150940000)];
-        let left_out = leave_out_pinned(&hope.leg, &mut records, &ledger);
-        assert_eq!(left_out, 1);
-        let names: Vec<_> = records
-            .iter()
-            .map(|r| r.get("name").map(Value::py_str))
-            .collect();
-        assert_eq!(names, [Some("Girdwood".to_string())]);
-        // The same town on another leg is not the ledger's to drop.
-        let mut other = vec![record("Hope", 150936432)];
-        assert_eq!(
-            leave_out_pinned("seward_ak_us:soldotna_ak_us", &mut other, &ledger),
-            0
-        );
-    }
-
-    #[test]
-    fn cities_are_named_on_canadian_legs_only() {
-        let world = crate::pyjson::loads(
-            r#"{"cities": {"surrey_bc_ca": {"country": "CA"}, "hope_bc_ca": {"country": "CA"},
-                "blaine_wa_us": {"country": "US"}, "seattle_wa_us": {"country": "US"}}}"#,
-        )
-        .unwrap();
-        let world = world.as_object().unwrap();
-        let leg = |a: &str, b: &str| {
-            crate::pyjson::loads(&format!(r#"{{"from": "{a}", "to": "{b}"}}"#)).unwrap()
-        };
-        assert!(names_cities(&leg("surrey_bc_ca", "hope_bc_ca"), world));
-        assert!(names_cities(&leg("blaine_wa_us", "surrey_bc_ca"), world));
-        assert!(!names_cities(&leg("seattle_wa_us", "blaine_wa_us"), world));
-    }
-
-    #[test]
-    fn a_village_moves_ahead_of_the_drop_it_explains() {
-        assert_eq!(paired_mile(10.0, &[10.6, 30.0]), Some(10.4));
-        assert_eq!(paired_mile(10.0, &[12.0]), None);
-        assert_eq!(paired_mile(0.1, &[0.2]), Some(0.0));
-    }
-
-    #[test]
-    fn only_steps_down_into_a_town_zone_count() {
-        let leg = crate::pyjson::loads(
-            r#"{"corridor": {"speed_limits": [
-                {"at_mi": 0.0, "mph": 65}, {"at_mi": 5.0, "mph": 45},
-                {"at_mi": 6.0, "mph": 35}, {"at_mi": 7.0, "mph": 45},
-                {"at_mi": 9.0, "mph": null}, {"at_mi": 12.0, "mph": 40}]}}"#,
-        )
-        .unwrap();
-        assert_eq!(zone_starts(&leg), vec![5.0, 6.0, 12.0]);
-    }
-
-    #[test]
-    fn ghost_towns_are_not_read_as_places() {
-        let live = [
-            ("place", "village"),
-            ("name", "Savage"),
-            ("population", "269"),
-        ];
-        assert!(!is_gone(&live));
-        assert!(!is_gone(&[
-            ("place", "town"),
-            ("name", "Pine"),
-            ("disused", "no")
-        ]));
-        assert!(!is_gone(&[
-            ("place", "village"),
-            ("name", "Bean Hill"),
-            ("historic", "district")
-        ]));
-        for gone in [
-            ("historic", "ghost_town"),
-            ("abandoned", "yes"),
-            ("abandoned:place", "village"),
-            ("end_date", "1958"),
-            ("population", "0"),
-        ] {
-            assert!(
-                is_gone(&[("place", "village"), ("name", "Bodie"), gone]),
-                "{gone:?}"
-            );
-        }
-        assert!(is_gone(&[
-            ("place", "village"),
-            ("name", "Ore'q (historical)")
-        ]));
-    }
-
-    #[test]
-    fn a_reserve_number_is_dropped_and_a_lot_number_kept() {
-        assert_eq!(reserve_number_dropped("Chapel Island 5"), "Chapel Island");
-        assert_eq!(reserve_number_dropped("Okanagan 1"), "Okanagan");
-        assert_eq!(reserve_number_dropped("Stoney 142B"), "Stoney");
-        assert_eq!(reserve_number_dropped("Belmont Lot 16"), "Belmont Lot 16");
-        assert_eq!(reserve_number_dropped("Lot 16"), "Lot 16");
-        assert_eq!(reserve_number_dropped("Sahhaltkum"), "Sahhaltkum");
-        assert_eq!(reserve_number_dropped("100 Mile House"), "100 Mile House");
-    }
-
-    #[test]
-    fn slashed_names_are_not_spoken() {
-        assert!(!speakable("Camp Verde / Matthi:wa"));
-        assert!(speakable("Pine"));
-        assert_eq!(spoken("Pine", 0.2), "Entering Pine");
-        assert_eq!(spoken("Pine", 3.0), "Passing Pine");
-    }
-}
+#[path = "villages_tests.rs"]
+mod tests;
