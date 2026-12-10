@@ -1,0 +1,106 @@
+{
+  "about": "Curated stops for the northern Manitoba roads of 2026-12-09 (Highway 10 from Brandon through Dauphin to The Pas and Flin Flon, with Highways 16 and 5 south of Dauphin), placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out.",
+  "truck_access": {
+    "read": 0,
+    "assumed": 4,
+    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source. These are town stations on long two-lane highways with no truck source either way."
+  },
+  "stops": [
+    {
+      "name": "Fas Gas Ste. Rose du Lac",
+      "type": "fuel_station",
+      "lat": 51.05054,
+      "lon": -99.50183,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM way 79878434, OpenStreetMap planet extract 2026-11-30, on Highway 5 at Ste. Rose du Lac. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Tempo Mafeking",
+      "type": "fuel_station",
+      "lat": 52.68408,
+      "lon": -101.1103,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM way 534024206 (addr 305 Main Street East, Mafeking), OpenStreetMap planet extract 2026-11-30, on Highway 10 at Mafeking. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "We Ste General Store Wanless",
+      "type": "fuel_station",
+      "lat": 54.18031,
+      "lon": -101.36127,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM way 453786855, OpenStreetMap planet extract 2026-11-30, on Highway 10 at Wanless. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "MnB's Gas Bar Cranberry Portage",
+      "type": "fuel_station",
+      "lat": 54.58215,
+      "lon": -101.3734,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM way 98684284, OpenStreetMap planet extract 2026-11-30, on Highway 10 at Cranberry Portage. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    }
+  ]
+}

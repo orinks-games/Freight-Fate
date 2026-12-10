@@ -5409,9 +5409,10 @@ in the audited Windows run.
       `alaska-canada-freight/canadian-carriers-proposed.md`.
 - [ ] **Canadian homes waiting for freight sites (Found along the way).**
       Watson Lake, Haines Junction, Fort St. John, Dawson Creek, Fort Nelson,
-      Terrace, Smithers, Kitimat and Sept-Îles wait for real freight sites:
-      none ships a load a new driver can take (the last four ship only
-      flatbed lumber or steel).
+      Terrace, Smithers, Kitimat, Sept-Îles and Flin Flon wait for real
+      freight sites: none ships a load a new driver can take (Terrace,
+      Smithers, Kitimat and Sept-Îles ship only flatbed lumber or steel;
+      Flin Flon's one site, the Co-op food store, only receives).
 - [ ] **The first-load rule in the United States (Found along the way).**
       Run over the United States, the home rule would close 27 homes offered
       today: Blaine, Cape May, Coldfoot, Delta Junction, Denton, Elmira, Fort
@@ -7272,10 +7273,14 @@ a carrier slice (owner, 2026-10-26).
       Cartier). Earlier text: no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
-- [ ] (Found along the way) Not built in the first pass: Fort Frances to
+- [x] (Found along the way) Not built in the first pass: Fort Frances to
       International Falls (CBSA and CBP both 24 hours), and Highway 101
       from Wawa through Chapleau to Timmins, which needs Chapleau as a
-      fuel town.
+      fuel town. Built 2026-12-09 (map roadmap brief 1): International
+      Falls is a Minnesota city (the PCA mill, Menards) with US-53 to
+      Duluth and US-71 to Bemidji; the toll bridge (USD 22 for five axles,
+      northbound only) and both ports, 24 hours; Chapleau is a fuel town
+      (Esso, 7 AM to 9 PM) on Wawa to Timmins.
 - [x] Atlantic Canada, Rivière-du-Loup to Halifax, Charlottetown and
       Sydney (2026-11-22): 19 cities in New Brunswick, Nova Scotia and
       Prince Edward Island (Kentville and Bridgewater added for the
@@ -7379,10 +7384,48 @@ a carrier slice (owner, 2026-10-26).
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
-      Sept-Îles to Havre-Saint-Pierre; Highway 10 to The Pas and Flin Flon
-      and Highway 39 to Thompson; Route 155 through La Tuque to Lac
-      Saint-Jean. Thompson has no named freight site in OpenStreetMap (its
-      pins are unnamed industrial land and the CN yard).
+      Sept-Îles to Havre-Saint-Pierre; Route 155 through La Tuque to Lac
+      Saint-Jean; Highway 39 to Thompson. Highway 10 to The Pas and Flin
+      Flon was built 2026-12-09 (map roadmap brief 1): Dauphin, Swan River,
+      The Pas and Flin Flon are cities, and Brandon reaches Dauphin on
+      Highways 10, 16 and 5, because Highway 10 through Riding Mountain
+      National Park is closed to trucks. Thompson has no named freight site
+      in OpenStreetMap (its pins are unnamed industrial land and the CN
+      yard).
+- [ ] (Found along the way) Northern Manitoba after brief 1: Highway 10
+      from Dauphin to The Pas and Flin Flon has no 10-hour stop with a
+      source, and every new Manitoba stop's truck access is assumed; The
+      Pas to Flin Flon has no posted limit in OpenStreetMap; the Canadian
+      Kraft Paper mill at The Pas is not mapped in OpenStreetMap, so The
+      Pas has no mill site.
+- [ ] (Found along the way) `osm-speed-limits` samples only at the
+      archived road's vertices, which are miles apart on straight rural
+      road, so a change of limit lands at the next vertex and a short
+      posting between two vertices is lost (found 2026-12-09: 60 km/h at
+      St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
+      the same at Neepawa and north of Brandon). Sampling every 402 m
+      along each segment, then a map-wide re-read, fixes it.
+- [ ] (Found along the way) After the `osm-speed-limits` sampler fix,
+      re-run it on the 16 brief 1 legs (Fort Frances to International
+      Falls and on to Duluth and Bemidji, Highway 101 Wawa to Timmins,
+      Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
+      through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
+      88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
+- [ ] (Found along the way) Southbound from Fort Frances to International
+      Falls, the bridge's name is not spoken (found 2026-12-09). The water
+      and the deck play, but the turn-off approach for International Falls
+      starts before the bridge, and the name waits behind it. Northbound,
+      the name is spoken.
+- [ ] (Found along the way) Some route lines are spoken twice (found
+      2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
+      0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
+      on it." at the wheel, then again a few seconds later; the leg's data
+      holds one route start. The ramp line on in-town ramps: "300 meters of
+      ramp, stop at the end." is said twice at Fort Erie and Prescott, once
+      cutting in and once again. Both come from the game, not the map.
+- [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
+      16 needs the Portage la Prairie to Yorkton leg split, with a retired
+      leg entry; left for a pass when no other thread edits that leg.
 - [ ] Held for a pass after the ferry work (director, 2026-11-22): Route
       389 and the Trans-Labrador Highway, and the James Bay Road (Route 109
       and the Billy Diamond Highway).
@@ -7516,11 +7559,10 @@ a carrier slice (owner, 2026-10-26).
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
 - [ ] (Found along the way) No leg drives the Baudette-Rainy River,
-      International Falls-Fort Frances, Ambassador, Alex Fraser or Angus
-      L. Macdonald bridges, so they are not on the sheet; a leg over any
-      of them gets its bridge from the next `osm-bridges` run. The Peace,
-      Seaway International and Ogdensburg-Prescott bridges were placed on
-      2026-12-09.
+      Ambassador, Alex Fraser or Angus L. Macdonald bridges, so they are not
+      on the sheet; a leg over any of them gets its bridge from the next
+      `osm-bridges` run. The Peace, Seaway International, Ogdensburg-Prescott
+      and Fort Frances-International Falls bridges were placed on 2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 
