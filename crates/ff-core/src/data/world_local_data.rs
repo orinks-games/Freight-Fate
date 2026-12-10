@@ -790,6 +790,8 @@ struct FacilityApproachEntry {
     driveway: Option<RawDriveway>,
     #[serde(default)]
     exit_chains: Vec<RawExitChain>,
+    #[serde(default)]
+    departure: Option<RawExitChain>,
 }
 
 #[derive(Deserialize)]
@@ -839,6 +841,7 @@ pub fn load_facility_approaches(
         let segments = facility_segments(&who, &entry.segments)?;
         let total_miles = round_py_n(entry.total_miles, 2);
         let driveway = facility_driveway(&who, entry.driveway.as_ref(), total_miles)?;
+        let departure = exit_chains(&format!("{who} departure"), entry.departure.as_slice())?.pop();
         let exit_chains = exit_chains(&who, &entry.exit_chains)?;
         if entry.turn_level && segments.is_empty() {
             return Err(DataError::value(format!(
@@ -873,6 +876,7 @@ pub fn load_facility_approaches(
                 source_note: s(&entry.source_note),
                 driveway,
                 exit_chains,
+                departure,
             },
         );
     }

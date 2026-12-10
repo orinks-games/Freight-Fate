@@ -35,6 +35,10 @@ use crate::util::Result;
 pub const DRIVEWAY_SOURCE: &str =
     "derived from OpenStreetMap road class: the first node of the chain's final \
      run of highway=service or access=private ways; no property line is mapped";
+/// The same reading on a departure chain, which starts in the yard.
+pub const DEPARTURE_DRIVEWAY_SOURCE: &str =
+    "derived from OpenStreetMap road class: the last node of the departure chain's \
+     first run of highway=service or access=private ways; no property line is mapped";
 
 /// A traffic control, strongest first: where one intersection carries more
 /// than one kind, the strongest governs.
@@ -176,6 +180,8 @@ pub struct Driveway {
     pub lat: f64,
     pub lon: f64,
     pub private: bool,
+    /// Where a departure leaves the yard, not where an arrival enters it.
+    pub outbound: bool,
 }
 
 impl Driveway {
@@ -186,13 +192,13 @@ impl Driveway {
             "lat" => self.lat,
             "lon" => self.lon,
             "kind" => if self.private { "private_road" } else { "service_road" },
-            "source" => DRIVEWAY_SOURCE,
+            "source" => if self.outbound { DEPARTURE_DRIVEWAY_SOURCE } else { DRIVEWAY_SOURCE },
         })
     }
 }
 
 /// The intersection counts of one chain, for the layer's accounting.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct StreetCounts {
     pub intersections: usize,
     pub controlled: usize,
@@ -204,6 +210,15 @@ pub struct StreetCounts {
     /// Edges on a public street: zero is a ramp that leads straight into a lot.
     pub street_edges: usize,
     pub crosses_town_line: usize,
+    /// READ: miles on `highway=residential` ways, and on ways tagged
+    /// `hgv=designated`. Counted for the layer's meta; the router weighs
+    /// neither (director ruling 2026-12-10: a road class is not a truck ban,
+    /// and a designation has no sourced weight).
+    pub residential_mi: f64,
+    pub designated_mi: f64,
+    /// 1 where an untyped service way lies between two streets: the search
+    /// found no path that keeps it at the chain's end.
+    pub service_between_streets: usize,
 }
 
 impl StreetCounts {
@@ -215,6 +230,9 @@ impl StreetCounts {
             "conflicts" => self.conflicts,
             "street_edges" => self.street_edges,
             "crosses_town_line" => self.crosses_town_line,
+            "residential_mi" => round_py_n(self.residential_mi, 2),
+            "designated_mi" => round_py_n(self.designated_mi, 2),
+            "service_between_streets" => self.service_between_streets,
         })
     }
 }
@@ -337,6 +355,16 @@ fn driveway_edge(kinds: &[EdgeKind]) -> Option<usize> {
     (0 < j && j < kinds.len()).then_some(j)
 }
 
+/// Index of the first street edge after the leading non-street run: where
+/// a departure leaves the yard, when a public street follows it.
+fn departure_driveway_edge(kinds: &[EdgeKind]) -> Option<usize> {
+    let j = kinds
+        .iter()
+        .position(|kind| *kind == EdgeKind::Street)
+        .unwrap_or(kinds.len());
+    (0 < j && j < kinds.len()).then_some(j)
+}
+
 /// Fill each segment's limit, its provenance and its controls, and return
 /// the path's driveway and intersection counts. `segments` are the
 /// [`collapse_segments`](super::segments::collapse_segments) of `path`.
@@ -348,9 +376,25 @@ pub fn annotate(
     limits: &LimitTable,
     state: &str,
 ) -> (Option<Driveway>, StreetCounts) {
+    annotate_way(segments, path, g, (judge, limits, state), false)
+}
+
+/// [`annotate`] for a chain driven `outbound` (a departure, which starts in
+/// the yard) or inbound.
+pub fn annotate_way(
+    segments: &mut [Segment],
+    path: &RoutePath,
+    g: &RouteGraph,
+    (judge, limits, state): (&dyn TownJudge, &LimitTable, &str),
+    outbound: bool,
+) -> (Option<Driveway>, StreetCounts) {
     let nodes = &path.nodes;
     let n = nodes.len().saturating_sub(1);
-    let driveway_at = driveway_edge(&path.kinds);
+    let driveway_at = if outbound {
+        departure_driveway_edge(&path.kinds)
+    } else {
+        driveway_edge(&path.kinds)
+    };
     let mut junctions: BTreeSet<usize> = (1..n)
         .filter(|&k| g.street_deg.get(&nodes[k]).copied().unwrap_or(0) >= 3)
         .collect();
@@ -364,9 +408,21 @@ pub fn annotate(
             .count(),
         ..StreetCounts::default()
     };
+    let first_street = path.kinds.iter().position(|k| *k == EdgeKind::Street);
+    let last_street = path.kinds.iter().rposition(|k| *k == EdgeKind::Street);
+    if let (Some(a), Some(b)) = (first_street, last_street) {
+        counts.service_between_streets = usize::from(path.kinds[a..b].contains(&EdgeKind::Service));
+    }
     let mut along = vec![0.0];
-    for edge in &path.edges {
+    for (i, edge) in path.edges.iter().enumerate() {
         along.push(along[along.len() - 1] + edge.miles);
+        let pair = (nodes[i], nodes[i + 1]);
+        if g.residential.contains(&pair) {
+            counts.residential_mi += edge.miles;
+        }
+        if g.designated.contains(&pair) {
+            counts.designated_mi += edge.miles;
+        }
     }
     let mut kinds_at: BTreeMap<usize, BTreeSet<ControlKind>> = BTreeMap::new();
     for k in 1..n {
@@ -422,7 +478,8 @@ pub fn annotate(
     let mut driveway: Option<Driveway> = None;
     for (i, seg) in segments.iter_mut().enumerate() {
         let (first, end) = (seg.first_edge, seg.end_edge);
-        let past_driveway = driveway_at.is_some_and(|d| first >= d);
+        let past_driveway =
+            driveway_at.is_some_and(|d| if outbound { end <= d } else { first >= d });
         let (limit_mph, limit_source, limit_basis) =
             if seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles {
                 (seg.speed_mph, LimitSource::Read, None)
@@ -480,7 +537,8 @@ pub fn annotate(
                 node: nodes[d],
                 lat: round_py_n(path.coords[d].0, 7),
                 lon: round_py_n(path.coords[d].1, 7),
-                private: path.kinds[d] == EdgeKind::Private,
+                private: path.kinds[if outbound { d - 1 } else { d }] == EdgeKind::Private,
+                outbound,
             });
         }
         offset += seg.miles;

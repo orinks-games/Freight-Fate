@@ -219,6 +219,9 @@
 
 ### Fixed
 
+- **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
+- **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
+- **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
 - **Twenty-seven legs go back on the road they are named for.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
 - **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
 - **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**

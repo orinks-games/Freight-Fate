@@ -292,7 +292,9 @@ fn test_facility_chains_never_say_unnamed_public_road() {
     // named street -- which is the better answer, and the pairing below is
     // what this test is actually for.
     assert_eq!(last.highway, "North Williams Street");
-    assert_eq!(last.local_cue, "Turn right onto North Williams Street.");
+    // A left since the 2026-12-10 re-bake by time at the wheel, which
+    // comes in from the other end of the street.
+    assert_eq!(last.local_cue, "Turn left onto North Williams Street.");
     let departure = w
         .facility_departure_route("amarillo_tx_us", "Route 66 Truck Terminal")
         .expect("departure route")

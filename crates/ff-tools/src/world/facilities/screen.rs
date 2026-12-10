@@ -10,10 +10,17 @@
 //!    `amenity` except a post depot; any `railway` except a yard; a
 //!    lifecycle-prefixed site (`disused:`, `abandoned:` ...). A `barrier` is not
 //!    refused: a fenced industrial area is often drawn as its own fence.
+//!    Three exceptions (director ruling 2026-12-10): a `shop=wholesale`
+//!    object named as a warehouse or distributor, for the warehouse and
+//!    distribution types; a `historic` tag on a warehouse, industrial or
+//!    factory building; and a spur, siding or yard track (`service=*`) for
+//!    the rail-served types. Main and branch lines stay refused.
 //! 2. Accepted as a freight site: `building` = warehouse, industrial, factory
 //!    or manufacture; `landuse=industrial`; `man_made=works`; any
 //!    `industrial=*`; `office` = logistics or freight_forwarder;
-//!    `amenity=post_depot`. A rail yard or railway land also serves the
+//!    `amenity=post_depot`; a `building=yes` whose name, operator or brand
+//!    the matcher reads as the facility's trade; the three exceptions above.
+//!    A rail yard or railway land also serves the
 //!    intermodal types, harbour or port land the port types, a silo the grain
 //!    elevators, quarry land the quarries and aggregate yards, and
 //!    `craft=sawmill` the lumber and paper sites.
@@ -27,6 +34,12 @@
 use std::sync::LazyLock;
 
 use regex::Regex;
+
+use super::matcher::naming_text;
+use super::matcher_tables::{
+    CIVIC_NAME, GROCER_NAME, NOT_PARCEL_NAME, PARCEL_NAME, RETAIL_DC_TYPES, SELF_STORAGE_NAME,
+    UTILITY_NAME, WAREHOUSE_NAME, WAREHOUSE_TYPES,
+};
 
 /// A tag list as the clip reader returns it. A repeated key resolves to its
 /// last value, as a map built from the list would.
@@ -56,6 +69,20 @@ pub const ELEVATOR_TYPES: &[&str] = &["farm_elevator"];
 pub const QUARRY_TYPES: &[&str] = &["mine_quarry"];
 pub const MATERIALS_TYPES: &[&str] = &["construction_materials_yard"];
 pub const FOREST_TYPES: &[&str] = &["lumber_paper"];
+/// Types whose trade is served by rail: a spur, siding or yard track at one
+/// is the site's own track.
+pub const RAIL_SERVED_TYPES: &[&str] = &[
+    "intermodal_ramp",
+    "intermodal",
+    "rail",
+    "port",
+    "port_terminal",
+    "farm_elevator",
+    "mine_quarry",
+    "lumber_paper",
+    "steel_industrial",
+    "chemical_petroleum_terminal",
+];
 
 /// The twenty-eight facility types an endpoint can be sourced for.
 pub const TARGET_FACILITY_TYPES: &[&str] = &[
@@ -235,8 +262,14 @@ pub fn screen_endpoint(facility_type: &str, name: &str, tags: Option<&TagList>) 
             "The endpoint's source object is no longer in the local extract.".into(),
         );
     };
+    let wholesale = wholesale_distributor(facility_type, name, tags);
+    let spur = rail_spur(facility_type, tags);
+    let site_building = tag_in(tags, "building", SITE_BUILDINGS);
     for key in REFUSED_KEYS {
-        if has(tags, key) {
+        // A wholesale distributor's warehouse is a freight site, and an
+        // industrial building stays one with a historic tag.
+        let excused = (*key == "shop" && wholesale) || (*key == "historic" && site_building);
+        if has(tags, key) && !excused {
             return (
                 false,
                 format!(
@@ -263,7 +296,7 @@ pub fn screen_endpoint(facility_type: &str, name: &str, tags: Option<&TagList>) 
         );
     }
     let railway = tag(tags, "railway").filter(|v| !v.is_empty());
-    if railway.is_some_and(|r| r != "yard") {
+    if railway.is_some_and(|r| r != "yard") && !spur {
         return (
             false,
             "The sourced endpoint is railway track or a station, not a freight site.".into(),
@@ -275,7 +308,10 @@ pub fn screen_endpoint(facility_type: &str, name: &str, tags: Option<&TagList>) 
         || tag_is(tags, "man_made", "works")
         || has(tags, "industrial")
         || tag_in(tags, "office", LOGISTICS_OFFICES)
-        || amenity == Some("post_depot");
+        || amenity == Some("post_depot")
+        || wholesale
+        || spur
+        || untyped_building_of_the_trade(facility_type, name, tags);
     if INTERMODAL_TYPES.contains(&facility_type) {
         site = site || railway == Some("yard") || tag_is(tags, "landuse", "railway");
     }
@@ -317,6 +353,56 @@ pub fn screen_endpoint(facility_type: &str, name: &str, tags: Option<&TagList>) 
         true,
         "The sourced endpoint is tagged as a warehouse, industrial or works site.".into(),
     )
+}
+
+/// READ: a `shop=wholesale` object whose name or operator says it is a
+/// warehouse or distributor (the matcher's own freight words), for the
+/// warehouse and distribution types. A warehouse club stays retail.
+fn wholesale_distributor(facility_type: &str, name: &str, tags: &TagList) -> bool {
+    tag_is(tags, "shop", "wholesale")
+        && (WAREHOUSE_TYPES.contains(&facility_type) || RETAIL_DC_TYPES.contains(&facility_type))
+        && WAREHOUSE_NAME.is_match(&naming_text(tags, name))
+}
+
+/// READ: track that serves a site rather than carries traffic
+/// (`service=spur`, `siding` or `yard`), for the types that are rail-served by
+/// their trade. Main and branch lines stay refused for every type.
+fn rail_spur(facility_type: &str, tags: &TagList) -> bool {
+    tag_is(tags, "railway", "rail")
+        && tag_in(tags, "service", &["spur", "siding", "yard"])
+        && RAIL_SERVED_TYPES.contains(&facility_type)
+}
+
+/// READ: a building of no stated kind (`building=yes`) whose name, operator
+/// or brand carries this facility's freight words from the matcher's own
+/// tables (its carrier list among them), for the warehouse, distribution and
+/// parcel types. Words of what a plant makes are left out: a college hall
+/// named for manufacturing technology carries them too. A utility, civic or
+/// self-storage name never counts.
+fn untyped_building_of_the_trade(facility_type: &str, name: &str, tags: &TagList) -> bool {
+    if !tag_is(tags, "building", "yes") {
+        return false;
+    }
+    let text = naming_text(tags, name);
+    if UTILITY_NAME.is_match(&text)
+        || CIVIC_NAME.is_match(&text)
+        || SELF_STORAGE_NAME.is_match(&text)
+    {
+        return false;
+    }
+    let words: &[&LazyLock<Regex>] = if WAREHOUSE_TYPES.contains(&facility_type) {
+        &[&WAREHOUSE_NAME]
+    } else if RETAIL_DC_TYPES.contains(&facility_type) {
+        &[&WAREHOUSE_NAME, &GROCER_NAME]
+    } else if facility_type == "parcel_hub" {
+        if NOT_PARCEL_NAME.is_match(&text) {
+            return false;
+        }
+        &[&PARCEL_NAME]
+    } else {
+        return false;
+    };
+    words.iter().all(|w| w.is_match(&text))
 }
 
 fn spoken(key: &str) -> &str {
