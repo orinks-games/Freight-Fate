@@ -6966,10 +6966,7 @@ a carrier slice (owner, 2026-10-26).
       `corrections/villages_across_water.jsonl`, which every `osm-villages`
       run applies, so a refresh keeps them out. A new town across water is
       only caught when villages runs with the water cut (`--water` and
-      `--bridges`); the refresh does not pass them yet. A whole-map check on
-      2026-12-10 kept the 92 and found 4 new: Olamon on Bangor to Madawaska
-      both ways, and Maitland on Ogdensburg to Prescott both ways (not
-      written; legs added after the ledger).
+      `--bridges`); the refresh does not pass them yet.
 - [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
       on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
       the two North Dakota legs it was within reach of.
