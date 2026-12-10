@@ -142,6 +142,7 @@
 
 ### Changed
 
+- **Cattle loads now fit the 28-hour limit with a 10-hour rest on the way.** The longest run is about 800 miles.
 - **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.

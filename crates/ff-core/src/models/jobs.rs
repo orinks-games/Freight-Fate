@@ -20,6 +20,8 @@ use crate::speech_text::{the_city, typed_name};
 mod board;
 #[cfg(test)]
 mod board_draw_tests;
+#[cfg(test)]
+mod cattle_sweep_tests;
 pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
