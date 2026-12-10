@@ -6,17 +6,17 @@
 //! router the corner the cue will call and the truck will slow for.
 //!
 //! Behind the junction the router knows the path it came by. Ahead it does
-//! not yet, so it follows the new street the straightest way on, which is
-//! where the cue's own lookout runs unless the chain turns again within
-//! 0.04 mile.
+//! not yet, so it follows the straightest way on, by the bearing to each
+//! next node. That is where the cue's own lookout runs unless the chain
+//! turns again within 0.04 mile, which the bake's price check counts.
 
 use super::router::{Edge, RouteGraph};
-use super::segments::{turn_geometry, Turn, JUNCTION_LINK, TURN_LOOKOUT_MI};
-use super::street_cost::{heading_change, new_street};
+use super::segments::{bearing_deg, turn_geometry, Turn, TURN_LOOKOUT_MI};
+use super::street_cost::heading_change;
 
-/// Points from the junction `at` ahead along `first` and the street it is
-/// on, until [`TURN_LOOKOUT_MI`] is covered or the street ends. The
-/// junction comes first.
+/// Points from the junction `at` ahead along `first` and then the
+/// straightest way on, until [`TURN_LOOKOUT_MI`] is covered or the road
+/// ends. The junction comes first.
 pub fn ahead_points(g: &RouteGraph, at: i64, first: &Edge) -> Vec<(f64, f64)> {
     let mut points = Vec::with_capacity(4);
     let Some(&start) = g.nodes.get(&at) else {
@@ -27,26 +27,27 @@ pub fn ahead_points(g: &RouteGraph, at: i64, first: &Edge) -> Vec<(f64, f64)> {
         return points;
     };
     points.push(to);
-    let (mut total, mut prev, mut cur, mut heading) = (first.miles, at, first.to, first.tail_deg);
+    let (mut total, mut prev, mut cur) = (first.miles, at, first.to);
     while total < TURN_LOOKOUT_MI {
+        let here = points[points.len() - 1];
+        let heading = bearing_deg(points[points.len() - 2], here);
+        // The straightest way on, by the bearing to its next node: the way
+        // a truck that turns again only after the lookout drives.
         let on = g
             .edges
             .get(&cur)
             .into_iter()
             .flatten()
-            .filter(|e| e.to != prev && e.road.as_ref() != JUNCTION_LINK)
-            .filter(|e| !new_street(&first.road, &e.road))
-            .min_by(|a, b| {
-                let turn = |e: &Edge| heading_change(heading, e.head_deg).abs();
+            .filter(|e| e.to != prev)
+            .filter_map(|e| g.nodes.get(&e.to).map(|&at| (e, at)))
+            .min_by(|(_, a), (_, b)| {
+                let turn = |p: &(f64, f64)| heading_change(heading, bearing_deg(here, *p)).abs();
                 turn(a).total_cmp(&turn(b))
             });
-        let Some(on) = on else { break };
-        let Some(&next) = g.nodes.get(&on.to) else {
-            break;
-        };
+        let Some((on, next)) = on else { break };
         points.push(next);
         total += on.miles;
-        (prev, cur, heading) = (cur, on.to, on.tail_deg);
+        (prev, cur) = (cur, on.to);
     }
     points
 }
