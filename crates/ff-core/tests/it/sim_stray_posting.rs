@@ -509,12 +509,12 @@ fn past_grand_junction_the_business_route_reads_the_interstates_50() {
 fn new_orleans_to_houston_stays_on_i10_past_beaumont_with_no_stray_run() {
     // Until 2026-12-09 the leg left I-10 near Beaumont for US 90 through
     // China, where a stray 45 ran from mile 268.1 to 281.4 and TxDOT's
-    // readings for US 90 replaced it. The leg now stays on I-10: the
-    // Beaumont 55 runs to mile 276.4 and the 75 follows. Neither is held
-    // as a stray run.
+    // readings for US 90 replaced it. The leg now stays on I-10. Read
+    // along the road (2026-12-10), Beaumont's 55 is at mile 262 and the 75
+    // starts at 267.1, through mile 281. Neither is held as a stray run.
     let trip = loaded("new_orleans_la_us", "houston_tx_us");
     assert_eq!(trip.route.cities.len(), 2);
-    for (mile, mph) in [(270.5, 55.0), (278.5, 75.0), (281.35, 75.0)] {
+    for (mile, mph) in [(262.0, 55.0), (270.5, 75.0), (278.5, 75.0), (281.35, 75.0)] {
         assert_eq!(trip.raw_corridor_limit_at(mile), mph, "raw {mile}");
         assert_eq!(trip.corridor_limit_at(mile), mph, "{mile}");
     }
