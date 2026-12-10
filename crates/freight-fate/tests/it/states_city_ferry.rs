@@ -524,6 +524,9 @@ fn a_shipper_beside_the_terminal_is_a_quarter_mile_not_zero() {
         freight_fate::states::city_pickup::route_departure_summary(&route, &app.ctx.settings);
     // The plant has had a street chain since 2026-12-09, so the trip is the
     // chain's last stretch on Glacier Highway, no longer the quarter-mile floor.
-    assert_eq!(line, "Loaded trip is 2 miles via Glacier Highway (AK 7).");
+    assert_eq!(
+        line,
+        "Loaded trip is 2 miles via Glacier Highway (Alaska 7)."
+    );
     assert!(!line.contains(" 0 miles"));
 }

@@ -160,7 +160,9 @@ impl DrivingState {
         };
 
         let heading = leg_heading(ctx.world, &leg.highway, &from_city, &toward_city);
-        let road = format!("{} {heading}", leg.highway).trim().to_string();
+        let road = format!("{} {heading}", leg.spoken_highway())
+            .trim()
+            .to_string();
         let state = {
             let read = leg_state_at(&leg, native_offset);
             if read.is_empty() {
@@ -371,7 +373,7 @@ impl DrivingState {
             &frame.from_city,
             &frame.toward_city,
         );
-        let mut place = format!("{} {heading}", frame.leg.highway)
+        let mut place = format!("{} {heading}", frame.leg.spoken_highway())
             .trim()
             .to_string();
         if let Some(town) = self.nearest_town(ctx, &frame) {
@@ -431,7 +433,7 @@ impl DrivingState {
             &frame.from_city,
             &frame.toward_city,
         );
-        let road = format!("{} {heading}", frame.leg.highway)
+        let road = format!("{} {heading}", frame.leg.spoken_highway())
             .trim()
             .to_string();
         if road.is_empty() {
@@ -629,15 +631,22 @@ impl DrivingState {
     /// "facility access road", which is not a street name and must not be
     /// spoken as one.
     pub fn street_under_the_wheels(&self) -> String {
+        self.leg_under_the_wheels()
+            .map(|leg| leg.spoken_highway())
+            .unwrap_or_default()
+    }
+
+    /// The street leg the truck is on right now, when it is on one.
+    pub(crate) fn leg_under_the_wheels(&self) -> Option<&ff_core::data::world_models::Leg> {
         if self.trip.route.legs.is_empty() {
-            return String::new();
+            return None;
         }
         let (leg_index, _) = self.trip.leg_at_mile(self.trip.position_mi);
         let leg = &self.trip.route.legs[leg_index];
         if leg.local_speed_mph <= 0.0 && leg.local_cue.is_empty() {
-            return String::new();
+            return None;
         }
-        leg.highway.clone()
+        Some(leg)
     }
 
     /// `_local_where_text()`: where the truck is on a local street route,
@@ -663,7 +672,7 @@ impl DrivingState {
             .as_ref()
             .and_then(|trip| trip.route.legs.first());
         match first {
-            Some(leg) => format!("the {} on-ramp", leg.highway),
+            Some(leg) => format!("the {} on-ramp", leg.spoken_highway()),
             None => "the highway on-ramp".to_string(),
         }
     }

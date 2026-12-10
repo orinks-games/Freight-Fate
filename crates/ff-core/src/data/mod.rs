@@ -26,6 +26,7 @@ pub mod place_article;
 pub mod province_limits;
 pub mod regions;
 pub mod retired_legs;
+pub mod route_words;
 pub mod seasonal_weight;
 pub mod state_welcome;
 pub mod stop_bounds;
