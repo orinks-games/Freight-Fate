@@ -511,6 +511,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     // Harbor's Terminal 4 and AGP's export terminal, the Sierra Pacific
     // sawmill, a shopping centre and a Westport cold store, each surveyed.
     "aberdeen_wa_us",
+    // Vancouver Island by ferry (map roadmap brief 12, 2026-12-09): Deltaport
+    // and a Lineage cold store at Delta, the Harmac pulp mill and the Duke
+    // Point sawmill at Nanaimo, and the Port Alberni paper mill.
+    "delta_bc_ca",
+    "nanaimo_bc_ca",
+    "port_alberni_bc_ca",
     // Newfoundland (brief 11, 2026-12-09): St. John's keeps the Oceanex
     // terminal, Saputo's Mount Pearl distribution centre and a store; Corner
     // Brook its paper mill, port and a store. The other island towns keep

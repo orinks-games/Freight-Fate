@@ -23,26 +23,39 @@ Two records on one leg may not overlap.
 | `kmh` | On a span in Canada only: the number on the sign. `mph` is then its reading rounded to 5, as the map carries it (100 km/h is 60, 90 is 55, 80 is 50, 70 is 45). |
 | `hgv` | `true` when the value is a truck limit. |
 | `truck_limit_stands` | Optional, `false` when left out. A car value never overwrites a truck limit, so a car record over a truck posting is refused. Once that collision has been reviewed, `true` lets the record apply its value around the truck postings read inside its span, which stay as read. Changed miles, `confirmed` and `--check` then count the car parts only, and the command prints each truck limit that stands. |
-| `kind` | `"read"` when the agency publishes the value. `"assumed"` when no agency does and the statute default stands in. |
+| `kind` | `"read"` when the agency publishes the value. `"assumed"` when no agency does and the statute default stands in. `"derived"` when two sources disagree and a stated rule picks the number, such as the lower of a state's layer and a recently edited OpenStreetMap: `dataset` names both inputs and the rule, and `note` says why. |
 | `agency` | Who owns the road, for example "Arizona Department of Transportation (ADOT)". |
 | `dataset` | The layer or document the value came from. |
 | `url` | Where to find it. |
 | `date_read` | The day it was read, as `YYYY-MM-DD`. |
-| `replaced` | What the span replaced, each entry as it stood in the map: `at_mi`, `mph`, `kmh` if any, `hgv`, `source`. |
+| `replaced` | What the span replaced, each entry as it stood in the map: `at_mi`, `mph`, `kmh` if any, `hgv`, `source`. An empty list means the span lies on miles the map had no posting for, before a leg's first posting: it replaced the game's unposted rule, not a posting, and it writes the first posting there. |
 | `origin` | `"audit"`, `"player report"` or `"refresh flag"`. |
 | `verdict` | `"corrected"`: our map was wrong and this value replaces it. `"rejected"`: a re-read offered another value and it was refused. Our value stays, and `replaced` holds the refused reading. `"confirmed"`: the agency reads the map's own number. The number stays, the posting's source becomes the agency reading, and `replaced` holds the rows as they stood. Only a `read` record can be confirmed. |
 | `note` | Optional. Anything a later reader needs: the road's name, a gap in the agency data, how old the data is. |
 
-A `read` record must have `agency`, `dataset`, `url` and `date_read`.
+A `read` or `derived` record must have `agency`, `dataset`, `url` and
+`date_read`. A `derived` record must also have a `note`, and cannot be
+`confirmed`.
+
+A span may start on miles the map has no posting for, but it must end at a
+posting or where another span of the same leg starts. A step function cannot
+go back to "no posting", so a span that would end on unposted miles is
+refused.
 
 ### The source an applied posting carries
 
 The command writes each span into the map as one posting. Its `source`
-starts with one of two prefixes, then names the agency, the dataset and the
+starts with one of three prefixes, then names the agency, the dataset and the
 day read:
 
 - `Agency read: ` for a `read` record.
+- `Derived (lower of two sources): ` for a `derived` record.
 - `Assumed (statute default): ` for an `assumed` record.
+
+`Agency read: ` and `Derived (lower of two sources): ` postings take the
+game's shorter bar for how long a posting must hold to be played: both
+sources read a sign there. Only an `Agency read: ` posting counts as an
+agency's own number (`sim_limit_baseline` leaves those miles out).
 
 `osm-speed-limits` re-reads a leg with these postings like any other leg,
 then applies the ledger again.
@@ -65,8 +78,12 @@ By hand:
 
 The command refuses the whole run, and writes nothing, when a record names
 a leg that does not exist, an end is off the road, two records overlap, a
-car value would cover a truck limit, or a `read` record lacks its agency,
-dataset, link or date.
+car value would cover a truck limit, a span would end on unposted miles, or
+a `read` or `derived` record lacks its agency, dataset, link or date.
+
+`--draft` adds to the ledger as it stands: the `--out` file holds every
+existing line unchanged, with the drafts sorted in. A candidate over an
+existing record is refused as an overlap, and the existing record stays.
 
 ## restrictions.jsonl
 

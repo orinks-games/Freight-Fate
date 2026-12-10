@@ -47,6 +47,7 @@ use ff_core::radio::RadioState;
 use ff_core::sim::alertness::{Alertness, NodState};
 use ff_core::sim::cross_traffic::CrossTraffic;
 use ff_core::sim::enforcement_observe::Observation;
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::fatigue_costs::RestCall;
 use ff_core::sim::lane::LaneKeeping;
 use ff_core::sim::lane_guidance::LaneGuidance;
@@ -683,6 +684,11 @@ pub struct DrivingState {
     // change in Settings applies from the next drive and a resumed chain
     // rebuilds as it was driven.
     pub facility_streets_on: bool,
+    // How this drive reaches its facility, decided once as it starts
+    // (`ff_core::sim::facility_arrival`): by the town's exit, or by driving
+    // the route to the gate. Read wherever the exit machinery used to ask
+    // whether the drive was a delivery.
+    pub arrival_way: ArrivalWay,
     pub highway_trip: Option<Trip>,
     // Departure chain: the mirror. A loaded run out of a chain-capable
     // origin facility starts on its streets and merges onto the highway.
@@ -997,6 +1003,9 @@ pub struct DrivingState {
     /// Lane keeping is moving back after a pass: the landing line is the
     /// tail of going around traffic, not a lane change the driver made.
     pub pass_returning: bool,
+    /// Lane keeping is moving right for an exit, so the move keeps the pass
+    /// return's headway rather than the wide mirror footprint.
+    pub exit_drop_in: bool,
     /// Lane keeping chose the change underway, so it keeps watching the lane
     /// it is moving into and calls the move off if that lane fills or ends.
     pub keeping_lane_change: bool,

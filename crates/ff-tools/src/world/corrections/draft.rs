@@ -203,18 +203,12 @@ fn draft_one(
     let start = line.point_at(from, miles);
     let end = line.point_at(to.min(miles), miles);
     let rows = corridor_rows(leg);
-    let mut replaced: Vec<Value> = apply::covered(&rows, from, to)
+    // Empty before the leg's first posting: the span replaced the game's
+    // unposted rule, not a posting.
+    let replaced: Vec<Value> = apply::covered(&rows, from, to)
         .into_iter()
         .cloned()
         .collect();
-    if replaced.is_empty() {
-        // Before the leg's first posting: the span replaced the unposted
-        // rule, recorded as an unposted posting at its start.
-        let mut gap = Object::new();
-        gap.insert("at_mi", Value::Float(from));
-        gap.insert("mph", Value::Null);
-        replaced.push(Value::Object(gap));
-    }
     let raw = full_record(cand, start, end, replaced, verdict);
     let record = ledger::parse_limit(&raw, line_no).map_err(|e| format!("{at}: {e}"))?;
     let mut problems = apply::check_on_leg(&record, leg, Some(line), map.canadian);
@@ -272,6 +266,24 @@ pub fn draft(text: &str, existing: &[LimitRecord], map: &MapView) -> Result<Draf
             Err(e) => out.refused.push(e),
         }
     }
+    // A span on unposted miles must end at a posting or where another span
+    // starts; refusing one can strand the span before it, so repeat.
+    while let Some((i, why)) = out.drafted.iter().enumerate().find_map(|(i, d)| {
+        let id = &d.record.span.leg;
+        let leg = map.legs.get(id)?;
+        let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
+        let starts: Vec<f64> = existing
+            .iter()
+            .map(|r| &r.span)
+            .chain(out.drafted.iter().map(|x| &x.record.span))
+            .filter(|s| &s.leg == id)
+            .map(|s| s.from_mi)
+            .collect();
+        apply::unposted_end(&corridor_rows(leg), &d.record, miles, &starts).map(|e| (i, e))
+    }) {
+        out.drafted.remove(i);
+        out.refused.push(why);
+    }
     Ok(out)
 }
 
@@ -322,7 +334,11 @@ pub fn summary(d: &Draft) -> String {
             .map(|x| x.miles)
             .fold(0.0, |a, b| a + b)
     };
-    let (read, assumed) = (miles(Kind::Read), miles(Kind::Assumed));
+    let (read, derived, assumed) = (
+        miles(Kind::Read),
+        miles(Kind::Derived),
+        miles(Kind::Assumed),
+    );
     let (n_confirmed, confirmed_mi) = d
         .drafted
         .iter()
@@ -330,13 +346,14 @@ pub fn summary(d: &Draft) -> String {
         .fold((0, 0.0), |(n, m), x| (n + 1, m + x.miles));
     let mut out = format!(
         "{} candidates read: {} drafted, {} refused. {:.1} miles would change: {:.1} read, \
-         {:.1} assumed. {n_confirmed} confirmed spans, {confirmed_mi:.1} miles, change no \
-         number.",
+         {:.1} derived, {:.1} assumed. {n_confirmed} confirmed spans, {confirmed_mi:.1} \
+         miles, change no number.",
         d.read,
         d.drafted.len(),
         d.refused.len(),
-        read + assumed,
+        read + derived + assumed,
         read,
+        derived,
         assumed
     );
     if assumed > read {

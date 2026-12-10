@@ -84,6 +84,7 @@ const REPLACEABLE_SOURCES: &[&str] = &[
     "Coarse ",
     pin::READ_PREFIX,
     pin::ASSUMED_PREFIX,
+    pin::DERIVED_PREFIX,
 ];
 
 fn world_source_note(snapshot: &str, date: &str, road: &str) -> String {

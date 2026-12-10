@@ -20,6 +20,7 @@ use ff_core::radio::{
     default_radio_catalog, load_personal_playlists, RadioState, RadioStation, PLAYLISTS_DIR_NAME,
 };
 use ff_core::radio_rotation::initial_airtime_s;
+use ff_core::sim::facility_arrival::{ArrivalWay, DriveKind};
 use ff_core::sim::lane_guidance::{HAIRPIN_ADVISORY_MPH, STRIP_LEAD_MI};
 use ff_core::sim::livestock::{CattleKind, LivestockLoad, LIVESTOCK_CARGO_KEY};
 use ff_core::sim::real_traffic::RealTrafficProvider;
@@ -305,7 +306,14 @@ impl DrivingState {
             trip.start_hour = reference_hour;
             trip.traffic_manager.start_hour = reference_hour;
         }
-        if phase == DRIVE_PHASE_DELIVERY {
+        let drive_kind = match phase {
+            DRIVE_PHASE_PICKUP => DriveKind::Pickup,
+            DRIVE_PHASE_DELIVERY => DriveKind::Delivery,
+            _ => DriveKind::School,
+        };
+        let arrival_way =
+            ArrivalWay::for_drive(drive_kind, trip.facility_approach_start_leg().is_some());
+        if arrival_way.by_town_exit() {
             // The destination exit, ramp terminal, and street chain own the
             // arrival speeds now. The trip's legacy last-miles arrival zones
             // were already silenced as freeway chatter, but they stayed
@@ -731,6 +739,7 @@ impl DrivingState {
             stop_chain_end_said: false,
             stop_streets_on: crate::states::driving_events::chains::STOP_STREETS_IN_PLAY,
             facility_streets_on: ctx.settings.facility_streets,
+            arrival_way,
             highway_trip: None,
             departure_chain: false,
             departure_checked: false,
@@ -878,6 +887,7 @@ impl DrivingState {
             passing: None,
             pass_clear_mi: None,
             pass_returning: false,
+            exit_drop_in: false,
             keeping_lane_change: false,
             pass_return_ease_mph: None,
             keep_right_excused_s: 0.0,

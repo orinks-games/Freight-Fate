@@ -563,7 +563,7 @@ impl DrivingState {
         if self.pull_over.is_some() {
             return true;
         }
-        if self.phase == DRIVE_PHASE_DELIVERY && self.destination_exit_taken {
+        if self.arrives_by_town_exit() && self.destination_exit_taken {
             let remaining = self.trip.total_miles() - self.trip.position_mi;
             return remaining <= FACILITY_GATE_ZONE_MI;
         }

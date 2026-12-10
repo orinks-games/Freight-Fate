@@ -564,7 +564,7 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | Alt+4 | Driving commands | Report the direction you are travelling, as the shields sign it, "Eastbound". A city street has no signed direction and it says so. |
 | Alt+5 | Driving commands | Report the county you are in, "In Lake County". Louisiana's parishes and Virginia's independent cities are named the same way. On city streets it names the county the city is in. |
 | V | D-pad left | Report weather and forecast. |
-| L | Driving commands | Report which lane you are in, whether you are centered, drifting, or at an edge, and whether the lane beside you is open or blocked. |
+| L | Driving commands | Report which lane you are in, whether you are centered, drifting, or at an edge, and whether there is room on your left and right. On a road with four or more lanes your side, lanes between the right and left lanes are counted from the right: the second lane, the third lane. |
 | Left / Right arrow | Left stick; with lane keeping on full, push it left or right to change one lane | With lane keeping on partial or off, steer; steer across the line to change lanes. Hold to move across the lane: the truck angles over only as far as a lane change needs, so it crosses a lane in about two and a half seconds however long you hold, and a tap is a nudge. Let go and the truck squares itself with the road and stays where you put it in the lane, so there is no wheel to unwind. Once a bend, ramp curve or street corner has been called, hold the arrow toward the turn. The truck follows the road and keeps its lane until you let go: straight until the turn begins, round with it, and straight after. Steering the other way still widens the line. On a controller the left stick steers as far as you push it, and pushed toward a called turn it follows the road the same way. With lane keeping on full, tap to change one lane in that direction, and the signal clicks while the truck moves over. |
 | Slash, hold | Let go of the left stick | Straighten up. With lane keeping on partial or off, the truck squares itself with the road and stops drifting across the lane, wherever in the lane it is. Letting go of the arrows does the same; Slash does it while you keep another key held. |
 | A | Driving commands | Repeat the last route announcement, the last thing with consequences, even if other speech came after it. |
@@ -1061,7 +1061,7 @@ Settings save as you change them. Use Up or Down to choose a setting, then Right
 
 ### Driving assistance and speed keeper
 
-Choose how much driving you'd like to handle yourself. Realistic keeps safety support but leaves you to steer, while Balanced adds help following the road and stopping at facilities. All assists keeps the truck centered in its lane, takes route exits, and limits assisted descents to 55 miles per hour.
+Choose how much driving you'd like to handle yourself. Realistic keeps safety support but leaves you to steer, while Balanced adds help following the road and stopping at facilities. All assists keeps the truck centered in its lane and takes route exits.
 
 Adjusting an assistance setting changes the preset name to Custom. Your driving pace, legal hours, transmission, weather and traffic sources, and separate options stay as they are. On the first-launch screen, Escape keeps your selection.
 

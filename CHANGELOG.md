@@ -16,6 +16,7 @@
 
 ### Added
 
+- **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
 - **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
 - **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
 - **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
@@ -142,6 +143,8 @@
 
 ### Changed
 
+- **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
+- **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
 - **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
 - **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
 - **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
@@ -219,6 +222,12 @@
 
 ### Fixed
 
+- **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
+- **The road no longer loses lanes for a short stretch where the map's lane data had a hole.**
+- **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
+- **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
+- **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
+- **Highway seams and bridge joints thump again, as loudly as in 1.9.** The seams keep the softer recorded sound from earlier alphas.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
@@ -294,7 +303,7 @@
 - **Call dispatch now includes a Back button,** and saving a radio station to favorites keeps you in the list you were browsing instead of jumping to Favorites.
 - **Hours of service now uses the same elapsed frame time as the trip clock when turn pacing slows the clock.**
 - **Night insects through a closed cab window are now quieter at highway speed.**
-- **Reworked driving audio to remove train-like road clunks, dryer-like seam clicks, idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
+- **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
 - **Partial lane keeping now eases your steering with a set of doubles.** Lane changes no longer whip the rear trailer.
 - **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
 - **A fuel row that gives the Canadian price a liter now gives the fuel in liters too,** with Units set to Imperial.

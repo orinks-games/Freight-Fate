@@ -1947,6 +1947,11 @@ repository root; Markdown links are relative to this document.
       fewer lanes: `MAX_DRIVABLE_LANES = 3`, applied in `Trip.lane_count_at`,
       the documented single source for "how many lanes the driver has".
 
+      Lifted 2026-12-09 (owner approved): the drive takes the map's count,
+      up to nine a side, and inner lanes on four or more are counted from
+      the right ("the second lane"). See ROADMAP, "Every lane the real road
+      has".
+
       The cap is deliberately NOT in the bakes and NOT in `leg_aadt_at`. HPMS
       records real per-direction counts up to six and those stay true; traffic
       capacity keeps dividing by the real number, because how much road there

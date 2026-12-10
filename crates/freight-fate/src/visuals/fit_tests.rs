@@ -160,7 +160,19 @@ fn the_speed_limit_and_road_work_words_fit_their_signs_in_any_language() {
 fn the_lane_line_fits_its_column_for_every_lane_and_mode_in_any_language() {
     use ff_core::settings::LANE_KEEPING_MODES;
     use ff_core::sim::lane::lane_label;
-    let lanes = [(1, 3), (1, 2), (0, 2), (0, 1)];
+    let lanes = [
+        (1, 3),
+        (1, 2),
+        (0, 2),
+        (0, 1),
+        (1, 9),
+        (2, 9),
+        (3, 9),
+        (4, 9),
+        (5, 9),
+        (6, 9),
+        (7, 9),
+    ];
     let mut problems = Vec::new();
     for (code, mut text) in every_language() {
         for (index, count) in lanes {

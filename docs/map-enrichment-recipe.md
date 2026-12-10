@@ -484,7 +484,9 @@ cargo tools osm-exits        --pbf roads.osm.pbf --only "$L" --write
 cargo tools osm-exit-routes  --pbf canada-alaska-raw.osm.pbf --only "$L" --extract-date D --write
 cargo tools osm-stops        --pbf canada-alaska-raw.osm.pbf --only "$L"   # leads only
 cargo tools osm-stops        --stops docs/stops/canada-alaska.json --only "$L" --write
-cargo tools hpms-terrain     --only "$L" --write
+cargo tools dem-profile      --only "$L" --pbf roads.osm.pbf --write
+cargo tools dem-terrain      --profiles .route-cache/dem/profiles --only "$L" --write  # Canadian legs
+cargo tools hpms-terrain     --only "$L" --write                                      # Alaska legs
 cargo tools hpms-traffic     --only "$L" --write
 cargo tools index-world --check
 cargo run -p ff-core --bin ff-bake -- --data-dir data --out dist/freight_fate/data/world.ffdata
@@ -541,9 +543,40 @@ lines for now. A leg with no `counties` is quiet, not broken.
 - **Exits.** Every Canadian leg is read, whatever its label (there are no
   Interstates); exits appear where the road is a freeway with
   `motorway_junction` nodes, numbered as signed.
-- **Grades.** Valhalla `/height`, which answers north of 60.
-- **Terrain.** No HPMS: derived from the leg's own grade profile (the
-  terrain it spends most miles in), and so no independent check on it.
+- **Grades.** `dem-profile` reads the ground every 0.1 mile along the
+  archived road: Natural Resources Canada's MRDEM-30 terrain model in
+  Canada, USGS 3DEP 1/3 arc-second in Alaska and past the border. Both are
+  read over HTTP ranges and cached in `.route-cache/dem/tiles/`. Bridges
+  and tunnels tagged in `roads.osm.pbf` are bridged by a straight line, and
+  so is a lone reading more than 20 percent off both neighbours. It also
+  stores elevation samples: the 25-mile grid, the high point at each named
+  pass or summit, and each high or low point more than 200 ft off the line
+  (the storage tolerance). Without `--write` it prints how far the model
+  and the stored grades differ.
+- **Terrain.** No HPMS north of the border. `dem-terrain` derives the
+  class from relief, the median height range within a mile either side of
+  each tenth of a mile: rolling from 40 ft, mountainous from 100 ft. The
+  boundaries were fitted on 238 US legs against HPMS (67 percent mean
+  recall). Alaska legs keep HPMS; `dem-terrain` lists where relief
+  disagrees and writes nothing there.
+- **Published grades.** The model was checked against every agency grade
+  found. The load screen holds the two stretches marked "screen" to the
+  published figure (`POSTED_GRADE_MAX` in `ff-core/src/data/grades.rs`).
+
+  | Pass | Published | Model | Source |
+  |---|---|---|---|
+  | Rogers Pass, Hwy 1 | 6.0 | 6.0 | BC Ministry of Transportation grade profile `hwy_1_rogers_pass.pdf` |
+  | Kicking Horse, Hwy 1 (screen, Golden to the Alberta line) | 8 | 7.2 | BC Ministry of Transportation grade profile `hwy_1_kicking_horse.pdf` |
+  | Kootenay Pass, Hwy 3 | 7.4 | 7.3 | BC Ministry of Transportation grade profile `hwy_3_kootenay_pass.pdf` |
+  | Coquihalla, Hwy 5 (screen, Hope to Merritt) | 8.5 | 7.8 | BC Ministry of Transportation grade profile `hwy_5_coquihalla_pass.pdf`; TranBC, Snow Shed Hill 8 percent |
+  | Pennask Summit, Hwy 97C | 6.5 | 7.2 | BC Ministry of Transportation grade profile `hwy_97c_pennask_pass.pdf` |
+  | Summit Pass, Hwy 97 | 7.0 | 6.2 | BC Ministry of Transportation grade profile `hwy_97_summit_pass.pdf` |
+  | Atigun Pass, Dalton | 10 to 12 | 9.7 (IfSAR 5 m: 10.9 over a quarter mile) | BLM Dalton Highway Visitor Guide, 2024 |
+
+  The BC profiles are at
+  `https://www2.gov.bc.ca/assets/gov/driving-and-transportation/driving/elevations/`.
+  The model column is the steepest one-mile grade within 15 miles of the
+  pass. No Quebec or Maritime agency grade was found.
 - **Traffic.** No HPMS and no provincial table read yet: the leg keeps no
   counts and the game assumes its road-class volume.
 - **Towns.** OpenStreetMap `place=town|village` and, on a leg touching

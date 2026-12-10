@@ -285,9 +285,7 @@ impl DrivingState {
             return;
         }
         self.lane_gap_cue_s = LANE_GAP_CUE_MIN_GAP_S;
-        let name = lane_label(watch, self.lane.lane_count);
-        let capitalized = capitalize(name);
-        let message = format!("{capitalized} lane open.");
+        let message = side_open_line(watch, self.lane.lane).to_string();
         ctx.play_event_cue(Some(SpeechCategory::Status), "ui/notify", 0.45, 0.0);
         // ROUTE priority: "the lane you were boxed out of is open" is the
         // transition a driver is actively waiting on to merge back, and at
@@ -306,12 +304,19 @@ impl DrivingState {
 
     /// Lane keeping on full takes the exit, and the exit lane opens only
     /// beside the right lane, so it moves there itself: one lane at a time
-    /// from the two-mile anchor in, and only into a lane this same clearance
-    /// reading calls open. It used to hold whatever lane the truck was in, so
-    /// a truck that pulled out around traffic three miles out rode the middle
-    /// lane through the gore and missed the destination exit twice, each
-    /// loop-back promising "lane keeping will take it" (owner's drive, I-94
-    /// into Chicago, 2026-10-01).
+    /// from the two-mile anchor in. It used to hold whatever lane the truck
+    /// was in, so a truck that pulled out around traffic three miles out rode
+    /// the middle lane through the gore and missed the destination exit
+    /// twice, each loop-back promising "lane keeping will take it" (owner's
+    /// drive, I-94 into Chicago, 2026-10-01).
+    ///
+    /// Each move drops in behind traffic the way the move back from a pass
+    /// does: real vehicle lengths and the pass return's headway
+    /// (`pass_return_blocker`), checked on every frame of the move, and an
+    /// ease under a vehicle pacing the truck in that lane. The wide mirror
+    /// footprint never cleared in a stream passing on the right, and the
+    /// truck missed the exit from the left lane of five in 7 of 9 rush-hour
+    /// seeds on I-10 into Phoenix (brief 6 ruling 5b, 2026-12-10).
     pub fn keep_right_for_exit(&mut self, ctx: &mut GameContext, stop: &RoadStop) {
         let ahead = stop.at_mi - self.trip.position_mi;
         if self.in_right_lane_for_exit()
@@ -324,10 +329,18 @@ impl DrivingState {
             return;
         }
         let target = self.lane.lane - 1;
-        if self.lane_closes_ahead(target) || !self.lane_gap_open(target) {
+        if self.lane_closes_ahead(target) {
+            return;
+        }
+        if !self.pass_return_open(target) {
+            // Held by traffic, which is lane keeping's call and not the
+            // driver's: the lane it waits in is excused while it lasts.
+            self.keep_right_excused_s = KEEP_RIGHT_EXCUSE_S;
+            self.ease_for_pacer(target);
             return;
         }
         self.begin_lane_change(target);
+        self.exit_drop_in = true;
         let name = lane_label(target, self.lane.lane_count);
         ctx.say_event_with(
             format!("Changing to the {name} lane for the exit."),
@@ -574,7 +587,7 @@ impl DrivingState {
         }
         let count = self.lane.lane_count;
         let ended = target >= count;
-        let open = if self.pass_returning {
+        let open = if self.pass_returning || self.exit_drop_in {
             self.pass_return_open(target)
         } else {
             self.lane_gap_open(target)
@@ -584,6 +597,7 @@ impl DrivingState {
         }
         self.lane_change_target = None;
         self.keeping_lane_change = false;
+        self.exit_drop_in = false;
         // The truck stays where it is because lane keeping called the move
         // off, so the CB has nothing to say about it being there.
         self.keep_right_excused_s = KEEP_RIGHT_EXCUSE_S;
@@ -605,12 +619,7 @@ impl DrivingState {
         let text = if ended {
             format!("The road narrows to {}.", lane_count_words(count))
         } else {
-            match lane_label(home, count) {
-                "left" => "Staying in the left lane.",
-                "right" => "Staying in the right lane.",
-                _ => "Staying in the middle lane.",
-            }
-            .to_string()
+            ff_core::sim::lane::staying_in_lane_line(home, count).to_string()
         };
         ctx.say_event_with(
             text,
@@ -696,6 +705,7 @@ impl DrivingState {
         self.lane_change_target = Some(target);
         self.keeping_lane_change = true;
         self.pass_returning = false;
+        self.exit_drop_in = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
         self.lane_signal_timer = 0.0;
     }
@@ -712,35 +722,61 @@ impl DrivingState {
             if !(0..lane_count).contains(&neighbour) {
                 continue;
             }
-            let name = capitalize(lane_label(neighbour, lane_count));
+            let left = neighbour > self.lane.lane;
             if self.lane_gap_closed_by_zone(neighbour) {
-                parts.push(format!("{name} lane closed for construction."));
+                parts.push(
+                    if left {
+                        "Closed on your left for construction."
+                    } else {
+                        "Closed on your right for construction."
+                    }
+                    .to_string(),
+                );
                 continue;
             }
             match self.lane_blocked_text(neighbour) {
-                None => parts.push(format!("{name} lane open.")),
+                None => parts.push(side_open_line(neighbour, self.lane.lane).to_string()),
                 Some(blocked) => parts.push(blocked),
             }
+        }
+        // Both sides open is one line, the hazard call's own (brief 6
+        // ruling 1, 2026-12-09).
+        if parts.len() == 3 && parts[1..].iter().all(|p| p.starts_with("Open on your")) {
+            parts.truncate(1);
+            parts.push("Open on both sides.".to_string());
         }
         parts.join(" ")
     }
 
-    /// "Right lane blocked by a state trooper.", or None while that lane
+    /// "Blocked on your right by a state trooper.", or None while that lane
     /// is open: the L key's reading, and the answer to a lane change on
-    /// full lane keeping that has to wait.
+    /// full lane keeping that has to wait. Named by side, like every answer
+    /// about which way is open (owner approved, 2026-12-09).
     pub fn lane_blocked_text(&self, lane_index: i64) -> Option<String> {
         let blocker = self.lane_gap_blocker(lane_index)?;
-        let name = capitalize(lane_label(lane_index, self.lane.lane_count));
         let vehicle = if blocker.vehicle_class.is_empty() {
             "vehicle".to_string()
         } else {
             blocker.vehicle_class
         };
-        if ff_core::speech_text::vehicle_takes_an(&vehicle) {
-            Some(format!("{name} lane blocked by an {vehicle}."))
-        } else {
-            Some(format!("{name} lane blocked by a {vehicle}."))
-        }
+        let an = ff_core::speech_text::vehicle_takes_an(&vehicle);
+        // Each side's line whole, so a translation places the side itself.
+        Some(match (lane_index > self.lane.lane, an) {
+            (true, true) => format!("Blocked on your left by an {vehicle}."),
+            (true, false) => format!("Blocked on your left by a {vehicle}."),
+            (false, true) => format!("Blocked on your right by an {vehicle}."),
+            (false, false) => format!("Blocked on your right by a {vehicle}."),
+        })
+    }
+}
+
+/// "Open on your left." for a lane beside the truck: the side, never the
+/// lane's name (owner approved, 2026-12-09).
+fn side_open_line(lane_index: i64, truck_lane: i64) -> &'static str {
+    if lane_index > truck_lane {
+        "Open on your left."
+    } else {
+        "Open on your right."
     }
 }
 

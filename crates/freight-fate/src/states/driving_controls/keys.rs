@@ -426,6 +426,7 @@ impl DrivingState {
         }
         self.lane_change_target = Some(target);
         self.pass_returning = false; // the driver's own move now
+        self.exit_drop_in = false;
         self.keeping_lane_change = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
         self.lane_signal_timer = 0.0;

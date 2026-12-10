@@ -617,9 +617,6 @@ pub const CRUISE_CLOSE_MAX_BRAKE: f64 = 0.65;
 /// Closing on a lower target, the service trim is a dry pedal of the
 /// overspeed over this many mph, capped at `CRUISE_CLOSE_MAX_BRAKE`.
 pub const CRUISE_CLOSE_FULL_TRIM_MPH: f64 = 30.0;
-// Interactive descent control's ceiling while a grade lasts. A cap on the
-// working target only -- it must never be written into the set speed.
-pub const DESCENT_SAFE_MAX_MPH: f64 = 55.0;
 
 /// Closing on a lower target, cruise's service trim fades in from this far
 /// over and reaches its full over/30 a mile an hour later. A switched edge

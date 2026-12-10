@@ -75,6 +75,13 @@ bookmarks usable.
 - [x] (Found along the way) What the through-town windows left (2026-12-08), cleared the same day: Grand Junction's 45 business route now reads the Interstate's 50 (the window scan is unchanged). Leaving Chicago toward Indianapolis, I-65 holds 55 from mile 3.2 to 8.6. I-70 from Silverthorne holds 55 on a trip that passes Denver; a trip that ends in Denver keeps the 30, which is the start of its in-town streets.
 - [ ] (Found along the way) What the stray-posting screen leaves (2026-12-09): a held run is now split at each costly bend, which keeps the run's own posting over the bend and the road the truck needs to slow for it; a held piece between two ramps shorter than about 5.5 miles at Standard stays low, because the raise and the next drop warning would overlap. Over the 841 Interstate legs: 53 runs held whole, 41 split, 3 left for a bend, 276.5 miles held, and 56.2 Interstate miles still read under 50 more than 10 miles from a leg end (147.2 before the split). On the 54 long routes, 25.0 such miles (56.6 before). The longest left: Albany to Hartford on I-90, 45 for 15.3 miles from leg mile 81.6, a stretch with nine ramps; Redding to Ukiah on I-5, 6.4 miles; Sacramento to Portland on I-5, 5.9 miles; Charlotte to Knoxville on I-40, 4.9 miles; Johnstown to Carlisle on I-76, 3.2 miles. Quebec autoroutes and Canadian miles are left out, since the 50 rests on the United States' design standard. The screen would misread an older Interstate segment truly posted under 50 as a stray posting.
 - [x] (Found along the way) Short one-lane stretches on Interstates that the road does not have (2026-12-08). Chicago toward Cleveland, near Gary, the lane layer reads one lane for half a mile at exit 10, where the Indiana Toll Road has two each way and only a ramp is tagged one lane. A truck in the left lane is moved into the right lane and hears "The road narrows to one lane." The lane layer has 571 one-lane pieces under a mile between two-lane pieces, on 361 Interstate legs. Likely the lanes bake matched a ramp beside the mainline. Screen them at load or re-read the mainline's own ways. Fixed 2026-12-09: `osm-lanes` now reads the road way the archived route follows (direction checked, the higher road class first, ramps beside it and ways closed to trucks skipped, an off-and-on through an interchange read as the road), re-read from the 2026-11-30 planet. The 688 short pieces were 574 matcher faults; the 591 left are ramps and connectors the route really takes, roads off the Interstate, toll-plaza roadways and business routes. HPMS agreement on Interstates went from 88.1% to 91.6%. A slow test holds the count (`map_baselines.json`).
+- [x] Every lane the real road has (owner asked 2026-12-09: "Up to 5 I've seen and it even says it on the map page"). The three-lane cap is gone: the truck, traffic and speech use the map's count, up to nine a side. Lanes are named right, left and middle on three, and on four or more the inner lanes count from the right ("the second lane"). Answers about room beside the truck name the side ("Open on your left."). A change of lane count is spoken only when the truck's lane ends or the road goes to or from one lane. Traffic spreads over every lane, faster cars further left, trucks in the two right lanes. A two-way road with a climbing lane gives the truck its own side's count where the lane layer stored the split with the leg. The exit lead stays 2 miles. A slow data test holds the map to nine lanes a side.
+- [ ] (Found along the way, 2026-12-09) Carpool and express lanes beside the main lanes: decide whether a truck can see them and whether they count as lanes.
+- [ ] (Found along the way, 2026-12-09) States that keep trucks out of the left lane on roads three or more wide (California, Texas, and others). The citation is already in `enforcement_observe` and never fires; decide the rule.
+- [ ] (Found along the way, 2026-12-09) Left exits. Every exit is taken from the right lane today.
+- [ ] (Found along the way, 2026-12-09) Which lane really ends at a drop. The game always takes it from the left.
+- [ ] (Found along the way, 2026-12-10) A gap of a mile or more in the lane data, or at a leg's end, still reads the leg's own count, which can be lower than the road around it. Gaps under a mile read the lower side since 2026-12-10; 1,859 longer gaps, 9,233 miles, remain.
+- [ ] (Found along the way, 2026-12-10) At standard pacing in rush hour, the driver's own lane change (the tap) checks the mirror and can find no gap for miles. Lane keeping on full now drops in behind a vehicle; the tap does not.
 - [x] (Found along the way) Highway speed past cities on every highway, and on the open road before a town (stage 1, 2026-12-09; owner: "For most of the highway it should be at highway speed"). A leg's first posting no longer caps the whole road before it: it does only when it is a highway number (55, or 80 km/h in Canada), when it stands within 6 miles of the start, or when it is 45 or more and 10 miles or less ahead; otherwise the unposted rule answers (`ff_core::sim::limit_gaps::first_posting_caps`). Miles more than 10 from both leg ends reading under 49 because of a far first posting went from 648.6 on 17 legs to 38.4 on 5; 766.8 miles on 20 legs changed, among them US-54 Liberal to Dodge City, US-2 and the Yellowknife Highway. The through-town window at a passed city now covers US, state and Canadian highways too (`ff_core::sim::through_town`): a side reads streets under 45 mph on a US or state route (owner's rule 2026-12-08: a real 45 to 50 drop stays, never 25 to 30) and under 70 km/h in Canada, the held limit never under that side's figure, and a bend that costs the truck at the held limit keeps the road's posting. Calibration of the 45, US routes mid-leg: 2,114 miles at 45, 474 at 40, 785 at 35, 310 at 30, 206 at 25; state routes 780, 232, 340, 101, 73; Canada 448 miles at 70 km/h, 202 at 60, 426 at 50. Over 90 routes both ways: 300 passed nodes, 6 at a border, a window at each of the 294 others (154 Interstate, 38 mixed, 66 US or state, 36 Canadian); under 55 held only at the road's own posting (Muskogee, Atoka, Charlottesville 45; McAlester, Bakersfield 50; Brandon, Nipigon, Mississauga 70 km/h). Joplin onto US-69 now holds 70, where the truck slowed to 29. A passed city's line is no longer dropped behind the change-of-highway cue. Regression: `sim_passed_city`, `sim_town_limits`, `states_driving_through_town`.
 - [ ] (Found along the way) Stage 2: low postings read from the map in open country, about 6,100 miles, of which about 2,300 sit in runs of 5 miles or more (187 such postings on United States legs, 1,594 miles). Each long run is being checked against the agency that owns the road: the state highway department's posted-limit data, and provincial data in Canada (found for Ontario, Quebec, New Brunswick, Prince Edward Island and Saskatchewan; statute defaults only elsewhere). The map is corrected only where that data disagrees, with the source recorded. FHWA's national posted-limit layer (2022 study, 2020 linework) only points at suspects: checked 2026-12-09, it is behind in Arkansas, Oklahoma and North Dakota, differs from Louisiana's own data at about half of 80 sampled points, misses town zones where its values are filled in, carries one value per divided highway and no truck limits.
   - [x] Stage 2 tooling (2026-12-09): a per-span corrections ledger, `data/world_source/corrections/speed_limits.jsonl`, applied by `cargo tools speed-limit-corrections` (dry run, `--write`, `--check`, and `--draft` to build records from a reviewed list of spans). Verdicts are `corrected`, `confirmed` and `rejected`. Each record names the agency, dataset, link and day read; the applied posting's source starts "Agency read: " or "Assumed (statute default): ". `osm-speed-limits` re-reads a ledger leg like any other, applies the ledger again and reports per record whether OpenStreetMap now agrees; a pin covers its span, not the whole leg. The map cause and passed-city probes are now slow tests held to a baseline that only moves down (`sim_limit_baseline`). How to fix a value: `docs/map-corrections.md`.
@@ -98,6 +105,21 @@ bookmarks usable.
   - [ ] (Found along the way) The Mackinac Bridge's 20 mph truck limit applies only to vehicles over 30 tons (60,000 lb), by the Mackinac Bridge Authority's Rules and Regulations page (mackinacbridge.org). The map reads OpenStreetMap's `maxspeed:hgv` there and applies 20 to every truck.
   - [ ] (Found along the way) Truck limits are read only where OpenStreetMap tags them (`maxspeed:hgv`), so Michigan's 65 mph freeway limit for trucks and California's 55 mph for trucks appear on some stretches and not on others.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
+  - [x] Stage 3 tooling (2026-12-10): a third kind of record, `derived`, for a number a stated rule picks from two sources (the lower of a state's layer and a recently edited OpenStreetMap); it names both inputs and the rule, needs a note, cannot be confirmed, and its posting's source starts "Derived (lower of two sources): ". The load-time dwell filter treats such a posting as a sign, like an agency reading, without counting it as the agency's own number. A span may now start on town miles before a leg's first posting (`replaced` is an empty list); it must end at a posting or where another span starts. `--draft` adds to the ledger as it stands.
+  - [x] The first and last 10 miles of legs, read from each state's own layer by a script and re-read by a second checker (2026-12-10): 312 spans on 96 legs from 25 agencies, added to the stage 2 ledger. 154 raise a number (287.7 miles), 50 lower one (50.6), 12 do both (19.4), 91 are confirmed (122.2), and 5 sit on town miles the map had no posting for (the Liberty Memorial Bridge out of Bismarck is 40; Great Falls to Havre). 309 are agency readings, 2 derived (Denver's 6th Avenue Freeway, which no longer plays Denver's 30 to mile 11.7), 1 assumed (Minnesota's 70 on I-90 from the state line at mile 17.7). The re-read had already fixed 43 candidates; the 39 the second checker re-read are confirmed records, and 4 derived ones were left out. Spans on the 2026-12-10 re-routed legs were placed on the new lines; Kalamazoo to Detroit (4 spans) and one Longview to Texarkana span no longer sit on the road and were dropped.
+  - [x] US-2 from Everett to Wenatchee (player report, 2026-12-10): WSDOT's legal speed limits, read twice from the State Highway Log layer with both directions agreeing, placed by the coordinates of each milepost end. The 50 stretches between Sultan, Startup and Gold Bar now play at pacing 20 and 10 (driven 2026-12-10). Three WSDOT postings are still too short to play: 0.64 mile of 55 west of Monroe (the 45 after it starts there), and 50s of 0.72 mile at milepost 48.49 and 0.67 mile at milepost 84.25.
+  - [ ] (Found along the way) With all assists on, the truck held about 40 through each 50 between Sultan and Gold Bar: each is 1.1 to 1.2 miles long, and "Speed limit drops to 35 in 1 mile" came at or just after "Speed limit raised to 50" (at mile 25.15 the raise was not said at pacing 20). Whether cruise should take a 50 that short is a design question.
+  - [ ] Held back from stage 3 (director's ruling 2026-12-10: accepted): Great Falls to Shelby's six town spans (with them in, Great Falls' 30 became the leg's first posting and played on I-15 to mile 12.1, because every short posting after it, the map's car and truck rows included, folds at load), and the Yellowknife Highway's assumed 90 km/h, written against an older map (with it in, 70 km/h played from mile 98 to Fort Providence), and CDOT's 0.93 mile of 55 on the Grand Junction business route of I-70 (with it in, the 45 before it folded into it and the 45 after it was held at 55 as a stray run, where the map held 50). And five records whose new number was carried past them by a fold, a hold or the unposted-miles rule, over miles where the state reads lower: Carlsbad to Fort Stockton 6.79-10.4 and Carlsbad to Odessa 6.79-11.3 (their 65 ran on over unposted miles where NMDOT reads 65 down to Loving's 30), Amarillo to Albuquerque 2.35-3.33 and 3.33-4.3 (they made the 45 after them a stray run held at 50; TxDOT reads 45), and McKinney to Tyler 100.5-103.89 (its 60 ran on over 0.7 mile where TxDOT reads 45).
+  - [x] Silverthorne to Denver: with Denver's 30 gone from the 6th Avenue Freeway, the ramp between I-70 and US 6 reads the map's own 65 for it (CDOT reads 65 on both roads it joins) instead of the 55 the stray-posting hold gave it. Director's ruling 2026-12-10: a limit is not lowered for a bend; its advisory and curve assistance do that. `sim_stray_posting` now pins that nothing is held there, and the slow bend test drives the bends under every limit raised outside the ledger's spans, this ramp among them.
+  - [ ] Where the game's limit differs from a new span by 10 mph or more, or moved outside the spans, at 0.1-mile samples: 61 runs inside spans and 15 outside, nearly all short agency steps the load-time dwell filter folds into the posting beside them (Midland to Lubbock plays 75 to mile 116.0 over TxDOT's 0.5 mile of 45; McKinney to Tyler plays 60 over 1.4 miles of 50 and 45). Listed in the brief 10 notes; how short a posting plays is the loader's rule.
+  - [ ] Left for later: 82 leg-end postings in states with no speed layer read so far (Georgia 20, Illinois 13, California 8, Nevada 7, Wisconsin 6, Kentucky 4, Missouri 4, and others), and two in New York whose service did not answer.
+  - [ ] Left for later: 312 leg-end postings where the federal layer disagrees on only 1 to 2 miles.
+  - [ ] Left for later: Canada's leg ends, and leg-end miles with no posting on legs other than Bismarck to Dickinson, Great Falls to Shelby and Great Falls to Havre.
+  - [ ] Left for later: eight records withdrawn at the second reading, where the state layer and a recently edited OpenStreetMap disagree and the state's number is the doubtful one (Indiana US-41 and SR-46, Houma, Muscle Shoals, the Pennsylvania Turnpike at Cranberry, which reads 65 in PennDOT's layer and went to 70 in 2016).
+  - [ ] Left for later: Yellowknife Highway miles 100.3 to 100.45 keep 30 km/h until a sign check.
+  - [ ] Left for later: a screen for postings above the state's highest legal limit, with a cited table of those limits and a count that may not rise. The refresh gate's slot "postings above the legal maximum" waits for this test. Two short ones are in the map now: San Francisco to Portland miles 13.0 to 13.3 (85 for trucks in California) and Winchester to Hagerstown miles 35.5 to 36.0 (75 at the Maryland line).
+  - [ ] Left for later: on a fresh OpenStreetMap cut, `osm-speed-limits` writes a fold count its own output does not match (`data_limit_artifacts::the_loader_folds_as_many_postings_as_the_screen_counted`: the screen counts 142, the loader folds 133). Found by the refresh command's dry run on the 2026-11-30 cut; the base data passes.
+  - [ ] For a second reading before the ledger: Washington to Richmond, the Rochambeau Bridge (I-395 southbound, about miles 2.2 to 2.8) reads 45 in DDOT's roadway layer where the map has 40; the 25 at the leg's start is on 14th Street NW, where DDOT also reads 25. New Orleans to Houston past Beaumont: TxDOT's westbound roadway reads 55 from about mile 261.6 to 269.3 and 65 from there to about 319, where the map reads 60 to 75 and then 75.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
 - [ ] (Found along the way) A co-driver with no chains aboard still drives into a staffed chain control and is cited before waking the player.
 - [x] (Found along the way) Chains used right cost the base rate (owner report, 2026-11-23: chains put on for a posted law still wore out and damaged the truck). Measured on Donner: one clean use (8 miles of snow at the cruise cap, then the assist taking them off 0.9 mile into bare road) cost 15 to 17 percent of a set. Cruise holding 30 sat a hair over and paid the overspeed rate, and bare road paid 40 times the base rate from the first foot. Now the overspeed rate starts over 32, the same number as "Too fast for chains.", and each bare stretch has a 2 mile grace at the base rate, counted on the truck (`TruckState::chain_bare_mi`); `ChainSet` reads it and reports `on_bare_wearing` past the grace. The same use now costs under 2 percent; chains left on bare road at chain speed still slap at about 12.6 miles and snap at about 14.5. Fixed 2026-11-23.
@@ -194,6 +216,8 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-10) 105 facility street chains (100 US, 5 Canadian) still come from the older router, which ignored one-way streets: the 2026-12-10 re-bake could not route them again. In the first re-bake, 31 of the 228 chains then kept could be reproduced on today's map, and 16 of those drove against a one-way street arriving, 18 leaving. Re-source their endpoints. The layer's meta counts them (`turn_level_kept_from_older_router_us` and `_ca`); a fresh row carries `street_choice`. Traces: /mnt/project-files/facility-approaches/brief-b/kept-rows/.
 - [ ] (Found along the way, 2026-12-10) 467 US facilities lost their street chain in the 2026-12-10 re-bake: the map object their endpoint stands on is not a freight site, so they get the plain access-road leg until a real site is found. By reason: railway track 189, power grid 82, shops 54, no site tag 37, roads 36, public amenities 22, another trade 21, transit 11, other 15. List and examples: /mnt/project-files/facility-approaches/brief-b/dropped-by-screen.md.
 - [ ] (Found along the way, 2026-12-10) A facility's street route can start at an exit farther from it than another exit of the same road. Carlisle Cross-Dock is 8.2 street miles from I-81 exit 49 (4.9 miles in a straight line), while exit 57 is 2.4 miles away. 410 sites (553 chains) have a chain over 5 miles where another exit of the same leg stands nearer in a straight line; at 334 of them it is a mile or more nearer. Counted from the 2026-12-10 bake by `facility-approaches/tools/exitchoice.py` in the project files.
+- [x] (Found along the way, 2026-12-10; landed 2026-12-10) A pickup in another town drove a two-mile synthetic "service road" on the end of its route, with Facility streets off and at every shipper without a street chain. Its 30 and 15 sat at the end of the interstate, so cruise braked for them miles out (owner's drive, Buffalo to the Sheridan Company Yard on I-90). Such a pickup now takes the town's exit like a delivery, and the ramp ends at the gate. How a drive arrives is one value fixed at its start (`ff_core::sim::facility_arrival::ArrivalWay`). A pickup in the town the truck is already in still drives the access road.
+- [x] (Found along the way, 2026-12-10; landed 2026-12-10) Strong descent control capped every grade of 2.5 percent or more at 55 mph, whatever the truck weighed. On the same drive an empty pickup braked from 62 to 55 on each 4 to 5 percent dip of I-90, and the cruise readout named no reason. Strong now holds the hill's safe descent speed for the truck's weight and brakes (the same number Standard holds) and brakes sooner to keep it.
 - [x] (Found along the way, 2026-12-01, driven by Daniel) "Through the intersection. Stop at the entrance." is spoken at the end of the exit ramp on some deliveries with a street chain still ahead: 6 kilometres of streets to the Gatineau Manufacturing Plant, 4 miles to the Niagara Frontier Food Terminal in Buffalo. The entrance is not next, so the line is untrue there. Regina's ramp said "Slowing for the ramp." in the same place and the Gatineau Company Yard run said neither, so what picks the line has not been found. Game code, not data; owner may promote. Fixed 2026-12-10 (brief A): the line is chosen by whether the delivery's streets follow the ramp, and with streets ahead the light, sign and yield lines end at what happened ("Through the intersection."). Lines with no streets ahead are unchanged.
 - [ ] (Found along the way, 2026-12-01, driven by Daniel) The chain to the Gatineau Company Yard (Kruger Products) names Boulevard Fournier and Boulevard Maisonneuve twice each, so the driver hears three "Continue onto" lines in about a kilometre. The chain has Fournier 1.29 miles, Maisonneuve 0.05, Fournier 0.19, Maisonneuve 0.51; whether the road really changes name back and forth or the path hops between two carriageways has not been checked against the map.
 - [x] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote. Mostly fixed 2026-12-10 (facility streets playtest, brief A): the keeper held each corner's number 0.15 mile past it (now until the trailer clears, 73.5 feet), and stepped down to the number as the corner's window opened, then crawled the rest at 9 mph for 10 to 16 real seconds (now it sheds along a profile that meets the number two seconds before the corner; 3 to 7 real seconds at the number in the Albert Lea bench at pacing 1, 10 and 20). What is left is below.
@@ -984,6 +1008,12 @@ into the release gate. Details stay in the linked dated sections, marked
 
 Everything found before 2026-09-25 moved to
 [2.0](#found-along-the-way-in-19-moved-to-20) that day.
+
+- [ ] (Found along the way) Flagstaff to Kingman played 65 for the whole drive though the stored profile has 75 from mile 7.1, and "Speed limit raised to 75" was never said (brief 12 drives, 2026-12-10). Traced: the 65 is Arizona's truck limit in the game's statute table (A.R.S. 28-709, `STATE_TRUCK_MAX_MPH`, audited in `docs/truck-speed-limit-audit.md`), which holds a loaded truck to 65 over ADOT's posted 75. Working as recorded; whether the statute reads as the table says is the audit's to confirm.
+- [ ] (Found along the way) Six speed limit lines were said twice with nothing new between them on the brief 12 drives (2026-12-10; each one is listed in that report).
+- [ ] (Found along the way) At pacing 20 a 40 took force near Leavenworth on US-2 with no line about it (brief 12 drives, 2026-12-10).
+- [ ] (Found along the way) A town's name is said at the town's pin, and only when a limit change falls within 1.5 miles of the pin (`village_explains_drop`), so Monroe, Sultan and Luning got no name with their limit (brief 12 drives, 2026-12-10).
+- [ ] (Found along the way) After a hazard says "Cruise paused.", cruise stays off when the hazard clears, and the truck coasts to a stop unless the driver acts (brief 12 drives, 2026-12-10).
 
 - [ ] (Found along the way) Interstate runs under 50 kept for their ramps, the longest 15.3 miles on I-90 with nine ramps (2026-12-09; detail under "What the stray-posting screen leaves").
 - [ ] (Found along the way) The Vietnamese full `Date: June 29, summer` line keeps `June` in English; standalone `June` is translated.
@@ -5040,6 +5070,16 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [x] (Release gate) Vancouver Island boards are never empty for a driver
+      the mainland can send there. Costco Nanaimo and Walmart Port Alberni
+      ship general freight back to the mainland (assumed: store returns and
+      empties), which any driver may haul, so a level 1 driver sent over
+      has a load back. 2026-12-10, 50 seeds each: no empty board at levels
+      1 and 8, with or without credentials, for Annacis Island Cartage,
+      Longspur or own authority; at level 10 with flatbed securement the
+      mills still post 43 to 65 percent of island loads. A British Columbia
+      carrier's truck on Vancouver Island counts as at home, so dispatch
+      does not steer it off the island.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
@@ -5622,9 +5662,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Alaska pays the driven road length now, a mile
       or two off the milepost reckoning on most roads (Glennallen–Palmer is
       140, mileposts say 145). Owner, 2026-12-09: keep the driven miles.
-- [ ] (Found along the way) Stored elevation samples on rebuilt legs are
-      about 25 miles apart, so a pass summit is not among them; the radio's
-      elevation reading misses Atigun and Thompson passes.
+- [x] (Found along the way) Stored elevation samples on rebuilt legs were
+      about 25 miles apart, so a pass summit was not among them and the
+      radio's elevation reading missed Atigun and Thompson passes. Fixed
+      2026-12-09 (`cargo tools dem-profile`): each Canadian and Alaska leg
+      keeps the 25-mile grid, the highest reading within a mile of each
+      named pass or summit, and every high or low point more than 200 ft
+      (the storage tolerance) off the line between its neighbours; 2,448
+      samples became 4,757, the 32 legs of PRs 994 and 1000 bring the
+      total to 5,100, and the six Delta and Nanaimo legs of PR 1004 to
+      5,136.
 - [x] (Found along the way) The Watson Lake legs in Yukon said two lanes
       each way on a two-lane road. `cargo tools leg-lanes` now derives a
       leg's lanes and divided from its lane record (read miles only) for
@@ -6036,9 +6083,25 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
       are derived once, and no carrier hires off the mainland. The Alaska
       routes behave as before; `docs/ferry-design.md` has the format.
-- [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
-      only the towns with a real shipper (owner, 2026-12-09); the Quebec
-      ferries are paused.
+- [x] **Vancouver Island ferry.** BC Ferries' Tsawwassen to Duke Point
+      route, a two-hour crossing, carries the truck between Delta and
+      Nanaimo. Only towns with a real shipper were added (owner,
+      2026-12-09): Delta (GCT Deltaport, a Lineage cold store), Nanaimo
+      (Harmac Pacific, the Duke Point sawmill) and Port Alberni (the Domtar
+      paper mill), with legs Delta to Surrey and to Vancouver and Nanaimo to
+      Port Alberni. Fares are read in Canadian dollars (8 dollars a foot, 21
+      for the driver, a 5 percent fuel surcharge); no placarded load rides
+      (BC Ferries sends those by barge); check-in closes 30 minutes before
+      a sailing. No carrier hires in Nanaimo or Port Alberni. Costco
+      Nanaimo and Walmart Port Alberni take food, retail and general freight
+      from the mainland.
+- [ ] (Found along the way) **Tsawwassen to Duke Point summer sailings are
+      assumed.** BC Ferries publishes only October 2026 to March 2027; April
+      to mid-October repeats the October pattern, labelled assumed, until
+      the 2027 summer timetable is out.
+- [ ] (Found along the way) **The Delta, Nanaimo and Port Alberni legs
+      wait for an `osm-speed-limits` re-run** after the sampler fix.
+- [ ] **Quebec ferries** are paused (owner, 2026-12-09).
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.
@@ -6164,9 +6227,20 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       chains. The rest sit on a hand-placed pin with no mapped object, or a
       fuel stop outside the routed kinds, and keep the representative
       approach.
-- [ ] (Found along the way) The Dalton's 12% grade cap cites the BLM guide's
-      "10% to 12%" steep grades; a surveyed profile should still replace the
-      DEM-derived Atigun and mi 149 segments.
+- [x] (Found along the way) The Dalton's 12% grade cap cited the BLM guide's
+      "10% to 12%" steep grades in place of a surveyed profile. Replaced
+      2026-12-09 by a measurement: USGS's 5 m IfSAR model (the Alaska
+      Mid-Accuracy DEM) reads Atigun's steepest quarter mile at 10.9
+      percent (half mile 10.5) and the mile 150 pitch north of Coldfoot at
+      12.5 percent over a quarter mile (7.7 over a half). The grades now come
+      from the 3DEP 1/3 arc-second layer, which agrees with the IfSAR to a
+      tenth of a point at both; the load screen's 12 percent ceiling for a
+      state road in mountain terrain still holds the mile 150 pitch to 12.
+- [ ] (Found along the way) The load screen's 12 percent ceiling clamps the
+      Dalton's measured 12.5 percent quarter mile at mile 150 north of
+      Coldfoot. The stored grade stays 12.5. Decide whether a measured grade
+      from a 5 m model should pass the ceiling, or the ceiling should rise
+      for a state road in mountain terrain.
 - [x] (Found along the way) Kenai's seafood plant carries its operating name,
       Inlet Fish Producers. North Pacific Seafoods has been owned by the
       Canadian Fishing Company since June 2021 (SeafoodNews, 2021-06-09). The
@@ -6716,7 +6790,9 @@ loudly when mostly assumed.
       the planet cut with truck costing, points every quarter mile; re-sweep
       the US legs baked against straight chords. The British Columbia and
       Yukon legs, Blaine to Surrey and Tok to Whitehorse are done
-      (2026-11-21, Canada tools pilot below); the other Alaska legs are not.
+      (2026-11-21, Canada tools pilot below), and the Alaska legs since the
+      rebuild of 2026-11-22 (checked 2026-12-09: all but Bear Valley to
+      Whittier, the tunnel leg).
 - [x] The Python Alcan speed bake, ported into `osm-speed-limits`: a leg
       with no geometry archive is read along the Valhalla truck route
       through its route points (`--valhalla`, cached outside the repo), a
@@ -6766,8 +6842,42 @@ loudly when mostly assumed.
       drive from Seward toward Soldotna called a sharp right. Bear Valley
       to Whittier, 3 miles through the straight Anton Anderson tunnel, has
       none.
-- [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
-      elsewhere, labelled.
+- [x] Grades: Canada and Alaska read from a real elevation model, labelled
+      (2026-12-09, `cargo tools dem-profile`): Natural Resources Canada's
+      MRDEM-30 terrain model in Canada, USGS 3DEP 1/3 arc-second in Alaska,
+      every 0.1 mile along the archived road, with OpenStreetMap bridges and
+      tunnels bridged by a straight line, and so is a lone reading more
+      than 20 percent off both neighbours (three on the map). The lower 48
+      keep their screened profile (the 3DEP screen of September 19). The
+      load screen also holds a stretch to its agency's published steepest
+      grade: BC Highway 5, Hope to Merritt, at 8.5 percent and Highway 1,
+      Golden to the Alberta line, at 8.
+- [ ] (Found along the way) The elevation model reads 127 short humps and
+      pits on Canadian and Alaska legs: 100 ft or more up and back within
+      0.6 mile. The worst are Hope to Merritt at mile 34 (226 ft, held by
+      the published maximum), Cranbrook to Lethbridge at mile 93 (215 ft)
+      and Kamloops to Valemount at mile 135 (196 ft). Some are real hills;
+      others are the 30 m model catching a cut, a gully or a valley wall
+      beside the road. Their quarter miles over 12 percent are held to 12 by
+      the load screen; nothing yet tells a real short hill from an artifact.
+- [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
+      grades. After each such leg merges, run
+      `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
+      on it (and `cargo tools dem-terrain --profiles DIR --only ... --write`
+      for a Canadian leg).
+- [ ] (Found along the way) No grade a road agency publishes was found for
+      a Quebec or Maritime road on the map, so the model is checked there
+      only against Valhalla; the BC ministry's six pass profiles and the BLM
+      Dalton guide are the published checks (report:
+      `/mnt/project-files/map-roadmap/brief-7/report.md`).
+- [ ] (Found along the way) Alaska keeps HPMS for its terrain class, but on
+      24 Alaska legs the relief class reads otherwise (the Anchorage area
+      legs read rolling where HPMS says level; the Dalton north of Coldfoot
+      reads rolling where HPMS says mountainous; Fairbanks to Coldfoot,
+      Fort Knox and Glennallen to Palmer read mountainous where HPMS says
+      rolling). Listed by `cargo tools dem-terrain`; HPMS's leg class is a
+      modal vote over a bounding box (see the Harrisburg item), so a check
+      of the sections on the road itself decides which is wrong.
 - [ ] Lanes and landmarks. (Canadian traffic counts are read from the
       provincial tables where one can be placed: see the ca-traffic bullet
       below.)
@@ -6901,11 +7011,35 @@ a carrier slice (owner, 2026-10-26).
       120,000 and 174,000) the load screen lets through; Ontario's truck
       counts (AADTT) are read but not stored, because the rows hold no
       truck share.
-- [ ] (Found along the way) Canadian terrain is derived from the leg's own
-      grades (no HPMS north of the border), so it cannot catch a bad grade
-      profile; a relief class from the Canadian Digital Elevation Model
-      would. It also reads level one way and rolling the other between
-      Watson Lake and Whitehorse, a near tie.
+- [x] (Found along the way) Canadian terrain was derived from the leg's own
+      grades (no HPMS north of the border), so it could not catch a bad
+      grade profile, and it read level one way and rolling the other between
+      Watson Lake and Whitehorse. Fixed 2026-12-09 (`cargo tools
+      dem-terrain`): the class is now the median height range of the ground
+      within a mile either side of each tenth of a mile, read from MRDEM-30,
+      with rolling from 40 ft and mountainous from 100 ft. The boundaries
+      were fitted on 238 US legs profiled from 3DEP 1 arc-second against
+      their HPMS class: 67 percent mean recall (64 on held-out halves),
+      against 33 percent for the old grade-derived rule on the same legs.
+      Relief reads the same both ways, so Watson Lake to Whitehorse is one
+      class each way. 439 legs (the 435 that start in Canada and four
+      Alaska legs that cross into it): 137 level, 209 rolling, 93
+      mountainous; the leg's terrain word follows.
+- [ ] (Found along the way) The curve screen drops a bend tighter than the
+      design floor only on legs classed level, one class per leg. With the
+      relief class, 557 bends kept on rolling or mountainous Canadian legs
+      sit on ground under 40 ft of relief within a mile, the level
+      threshold. 65 of them advise below the posted limit (30 by 1 to
+      10 mph, 17 by 11 to 20, 18 by more than 20). They cluster where a leg
+      is mountainous at one end: Lethbridge to Cranbrook (26, and 24 the
+      other way), Slave Lake to Edmonton (19 and 17), Golden to Cranbrook
+      (15). Judging a stretch by the leg's relief rule needs heights every
+      0.1 mile at load, which the leg does not store; list in
+      `/mnt/project-files/map-roadmap/brief-7/new-bends.json`.
+- [ ] (Found along the way) The 22 legs filed in US shards that cross into
+      Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
+      grade-derived class and Valhalla grades; brief 7 covered the Canadian
+      and Alaska shards only. Run `dem-profile` and `dem-terrain` on them.
 - [x] Stops on the BC, Yukon and Alaska legs (2026-11-22): 108 stops on 32
       legs from a curated list (`docs/stops/canada-alaska.json`) placed by
       `cargo tools osm-stops`. BC rest areas from the province's open data

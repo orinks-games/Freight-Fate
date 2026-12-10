@@ -280,6 +280,59 @@ fn full_lane_keeping_waits_for_the_right_lane_to_open() {
 }
 
 #[test]
+fn full_lane_keeping_drops_in_behind_a_car_that_has_gone_by() {
+    // Brief 6 ruling 5b (2026-12-10): the move right for an exit keeps the
+    // pass return's headway, not the quarter-mile mirror footprint. A car a
+    // few hundred feet up the right lane and pulling away leaves room to drop
+    // in behind it; the wide footprint never cleared in a stream like that,
+    // and the truck missed exits at rush hour.
+    let (mut harness, stop) = rig("full", 1, 1.9);
+    harness.press_key(Key::X, None);
+    harness.with_drive(|d, _| {
+        let at = d.trip.position_mi + 0.12;
+        let mph = d.truck().speed_mph() + 8.0;
+        d.trip.set_npc_vehicles(vec![TrafficVehicle::new(
+            "npc:gone-by",
+            at,
+            mph,
+            mph,
+            0,
+            "cruising",
+            "car",
+        )
+        .with_lane(0)]);
+    });
+    let mut moved_with_car_ahead_mi = None;
+    for _ in 0..(30 * 10) {
+        frame(&mut harness);
+        let (moving, gap) = harness.read_drive(|d| {
+            let car = d
+                .trip
+                .traffic_manager
+                .vehicles
+                .iter()
+                .find(|v| v.key == "npc:gone-by");
+            (
+                d.lane_change_target == Some(0),
+                car.map(|v| v.position_mi - d.trip.position_mi),
+            )
+        });
+        if moving {
+            moved_with_car_ahead_mi = gap;
+            break;
+        }
+    }
+    let gap = moved_with_car_ahead_mi.expect("lane keeping never moved right");
+    assert!(gap < 0.25, "waited until the car was {gap:.2} mi ahead");
+    drive_until(&mut harness, "took the exit", |h| {
+        h.read_drive(|d| d.ramp_mi.is_some())
+    });
+    assert!(harness.read_drive(|d| d.trip.position_mi) >= stop.at_mi - 0.5);
+    assert_eq!(count(&harness, "sideswiped"), 0, "{:?}", heard(&harness));
+    assert_eq!(count(&harness, "missed"), 0, "{:?}", heard(&harness));
+}
+
+#[test]
 fn right_lane_traffic_is_never_in_the_exit_lane() {
     // The mirror check calls any vehicle within a third of a mile of a lane
     // change a sideswipe. The exit lane is an auxiliary lane with no through
@@ -349,7 +402,7 @@ fn the_lane_readout_holds_steady_where_the_lane_count_does() {
     let (mut harness, _stop) = rig("partial", 0, 1.2);
     harness.press_key(Key::X, None);
     let first = neighbour_readout(&mut harness);
-    assert!(first.ends_with("lane open."), "{first}");
+    assert!(first.starts_with("Open on"), "{first}");
     let mut exit_lane_seen = false;
     for step in 0..(30 * 90) {
         if harness.read_drive(|d| d.ramp_mi.is_some()) {

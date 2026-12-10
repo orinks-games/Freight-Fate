@@ -840,13 +840,17 @@ impl DrivingState {
             } else if self.stop_chain.is_some() {
                 // At a road stop's lot, off its own streets.
                 self.handle_stop_chain_end(ctx);
-            } else if self.phase == DRIVE_PHASE_PICKUP {
+            } else if self.phase == DRIVE_PHASE_PICKUP && !self.arrives_by_town_exit() {
+                // A pickup that drove its route to the gate.
                 self.update_pickup_gate(ctx, dt);
             } else if self.ramp_mi.is_some() {
                 // The ramp watch owns the arrival, so a trip that finishes
                 // under the truck here is not the gate (Python `return`).
             } else if !self.destination_exit_taken && !self.off_the_highway_from_the_start(ctx) {
                 self.handle_missed_destination_exit(ctx);
+            } else if self.phase == DRIVE_PHASE_PICKUP {
+                // Off the town's exit and through the shipper's streets.
+                self.update_pickup_gate(ctx, dt);
             } else {
                 self.update_arrival_gate(ctx, dt);
             }
