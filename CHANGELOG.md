@@ -16,6 +16,10 @@
 
 ### Added
 
+- **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
+- **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
+- **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
+- **A Canadian ferry crossing over 5 hours goes in the logbook as sleeper berth.** Under US rules a crossing stays off duty.
 - **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
 - **Kenora, Hearst and Kapuskasing have their real mills.** Weyerhaeuser, GreenFirst, Columbia Forest Products and Kap Paper ship from level 2.
 - **Gardewine's terminals in Kenora and Thompson now post general freight.**
@@ -211,6 +215,8 @@
 - **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
 - **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
+- **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
+- **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
 - **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
 - **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
