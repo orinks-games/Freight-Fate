@@ -433,6 +433,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "thompson_mb_ca",
     "baie_comeau_qc_ca",
     "sept_iles_qc_ca",
+    // Northern Ontario and Manitoba roads (2026-12-09): International Falls
+    // (the PCA mill and Menards), The Pas (the Manitoulin terminal and a
+    // building supply) and Flin Flon (the Co-op food store).
+    "international_falls_mn_us",
+    "the_pas_mb_ca",
+    "flin_flon_mb_ca",
     // The north, west half (corridor 5, 2026-11-22): towns with named sites.
     "fort_mcmurray_ab_ca",
     "peace_river_ab_ca",

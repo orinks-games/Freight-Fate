@@ -4407,6 +4407,143 @@
       "lat": 49.93189,
       "lon": -74.37927
     },
+    "chapleau_on_ca": {
+      "spoken_city": "Chapleau",
+      "state": "ON",
+      "country": "CA",
+      "region": "upper_midwest",
+      "locations": [
+        {
+          "name": "Esso Chapleau",
+          "type": "travel_center",
+          "lat": 47.81963,
+          "lon": -83.3976,
+          "source_note": "Esso station at 418 Pineland Road (Highway 129), Chapleau. Position read from OpenStreetMap node 4954790112 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/4954790112). Diesel and opening hours (07:00 to 21:00 daily) read from Esso's station page (https://www.esso.ca/en-ca/find-station/esso-chapleau-on-esso-200303067, read 2026-12-09). A fuel town: a pass-through stop with fuel, no freight."
+        }
+      ],
+      "lat": 47.81963,
+      "lon": -83.3976
+    },
+    "dauphin_mb_ca": {
+      "spoken_city": "Dauphin",
+      "state": "MB",
+      "country": "CA",
+      "region": "heartland",
+      "locations": [
+        {
+          "name": "Petro-Pass Dauphin",
+          "type": "travel_center",
+          "lat": 51.15561,
+          "lon": -100.06084,
+          "source_note": "Petro-Pass cardlock beside the Petro-Canada station on Highway 10 at Dauphin. Name and position read from OpenStreetMap node 9127699248 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/9127699248)."
+        }
+      ],
+      "lat": 51.1494,
+      "lon": -100.05
+    },
+    "swan_river_mb_ca": {
+      "spoken_city": "Swan River",
+      "state": "MB",
+      "country": "CA",
+      "region": "heartland",
+      "locations": [
+        {
+          "name": "Swan Valley Co-op Cardlock",
+          "type": "travel_center",
+          "lat": 52.11136,
+          "lon": -101.25016,
+          "source_note": "Swan Valley Co-op cardlock on Kelsey Trail (Highway 10), Swan River. Name, operator, position and diesel read from OpenStreetMap way 1251050677 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/1251050677) (fuel:diesel=yes)."
+        }
+      ],
+      "lat": 52.11156,
+      "lon": -101.25014
+    },
+    "the_pas_mb_ca": {
+      "spoken_city": "The Pas",
+      "state": "MB",
+      "country": "CA",
+      "region": "heartland",
+      "locations": [
+        {
+          "name": "Manitoulin Transport The Pas (36 Industrial Road)",
+          "type": "cross_dock",
+          "lat": 53.76638,
+          "lon": -101.22964,
+          "ships": [
+            "general"
+          ],
+          "receives": [
+            "general"
+          ],
+          "cargo": [
+            "general"
+          ],
+          "source_note": "Manitoulin Transport's terminal at 36 Industrial Road, The Pas, opened in 2020 to serve The Pas and the area around it (Truck News, 2020-06-03). Position read from the building named Manitoulin Transport (building=industrial) in the OpenStreetMap planet file of 2026-11-30."
+        },
+        {
+          "name": "TRU Hardware The Pas",
+          "type": "construction_materials_yard",
+          "lat": 53.82348,
+          "lon": -101.2506,
+          "ships": [],
+          "receives": [
+            "construction",
+            "retail"
+          ],
+          "cargo": [
+            "construction",
+            "retail"
+          ],
+          "source_note": "TRU Hardware in The Pas, on Fischer Avenue. Position read from OpenStreetMap node 5427458310 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/5427458310) (shop=doityourself). Receive-only building supplies. The Canadian Kraft Paper mill in The Pas operates (Manitoba Environmental Approvals registry, company letter of 2024-02-08) but OpenStreetMap does not map it, so it is not pinned."
+        },
+        {
+          "name": "Petro-Canada The Pas (521 Fischer Avenue)",
+          "type": "travel_center",
+          "lat": 53.82138,
+          "lon": -101.24998,
+          "source_note": "Petro-Canada station at 521 Fischer Avenue (Highway 10), The Pas. Name, brand and position read from OpenStreetMap node 5179954959 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/5179954959)."
+        }
+      ],
+      "lat": 53.82138,
+      "lon": -101.24998
+    },
+    "flin_flon_mb_ca": {
+      "spoken_city": "Flin Flon",
+      "state": "MB",
+      "country": "CA",
+      "region": "heartland",
+      "locations": [
+        {
+          "name": "Co-op Flin Flon Food Store",
+          "type": "retail_distribution",
+          "lat": 54.76459,
+          "lon": -101.87533,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "North of 53 Co-op's Flin Flon Food Store on Highway 10A (100 Highway), Flin Flon. Position, operator and opening hours read from OpenStreetMap node 1752780684 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/1752780684). Receive-only grocery. Hudbay's Flin Flon mine closed in 2022 and its ore now goes to the Stall and New Britannia mills at Snow Lake (Hudbay second quarter 2025 report), so no mine site is pinned in Flin Flon."
+        },
+        {
+          "name": "Esso Flin Flon (520 Main Street South)",
+          "type": "travel_center",
+          "lat": 54.76199,
+          "lon": -101.87641,
+          "source_note": "Esso station at 520 Main Street South, Flin Flon. Name, brand and position read from OpenStreetMap way 534020636 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/534020636)."
+        }
+      ],
+      "lat": 54.76459,
+      "lon": -101.87533
+    },
     "fort_erie_on_ca": {
       "spoken_city": "Fort Erie",
       "state": "ON",
