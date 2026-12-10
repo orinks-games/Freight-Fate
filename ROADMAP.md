@@ -98,6 +98,21 @@ bookmarks usable.
   - [ ] (Found along the way) The Mackinac Bridge's 20 mph truck limit applies only to vehicles over 30 tons (60,000 lb), by the Mackinac Bridge Authority's Rules and Regulations page (mackinacbridge.org). The map reads OpenStreetMap's `maxspeed:hgv` there and applies 20 to every truck.
   - [ ] (Found along the way) Truck limits are read only where OpenStreetMap tags them (`maxspeed:hgv`), so Michigan's 65 mph freeway limit for trucks and California's 55 mph for trucks appear on some stretches and not on others.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
+  - [x] Stage 3 tooling (2026-12-10): a third kind of record, `derived`, for a number a stated rule picks from two sources (the lower of a state's layer and a recently edited OpenStreetMap); it names both inputs and the rule, needs a note, cannot be confirmed, and its posting's source starts "Derived (lower of two sources): ". The load-time dwell filter treats such a posting as a sign, like an agency reading, without counting it as the agency's own number. A span may now start on town miles before a leg's first posting (`replaced` is an empty list); it must end at a posting or where another span starts. `--draft` adds to the ledger as it stands.
+  - [x] The first and last 10 miles of legs, read from each state's own layer by a script and re-read by a second checker (2026-12-10): 312 spans on 96 legs from 25 agencies, added to the stage 2 ledger. 154 raise a number (287.7 miles), 50 lower one (50.6), 12 do both (19.4), 91 are confirmed (122.2), and 5 sit on town miles the map had no posting for (the Liberty Memorial Bridge out of Bismarck is 40; Great Falls to Havre). 309 are agency readings, 2 derived (Denver's 6th Avenue Freeway, which no longer plays Denver's 30 to mile 11.7), 1 assumed (Minnesota's 70 on I-90 from the state line at mile 17.7). The re-read had already fixed 43 candidates; the 39 the second checker re-read are confirmed records, and 4 derived ones were left out. Spans on the 2026-12-10 re-routed legs were placed on the new lines; Kalamazoo to Detroit (4 spans) and one Longview to Texarkana span no longer sit on the road and were dropped.
+  - [x] US-2 from Everett to Wenatchee (player report, 2026-12-10): WSDOT's legal speed limits, read twice from the State Highway Log layer with both directions agreeing, placed by the coordinates of each milepost end. The 50 stretches between Sultan, Startup and Gold Bar now play at pacing 20 and 10 (driven 2026-12-10). Three WSDOT postings are still too short to play: 0.64 mile of 55 west of Monroe (the 45 after it starts there), and 50s of 0.72 mile at milepost 48.49 and 0.67 mile at milepost 84.25.
+  - [ ] (Found along the way) With all assists on, the truck held about 40 through each 50 between Sultan and Gold Bar: each is 1.1 to 1.2 miles long, and "Speed limit drops to 35 in 1 mile" came at or just after "Speed limit raised to 50" (at mile 25.15 the raise was not said at pacing 20). Whether cruise should take a 50 that short is a design question.
+  - [ ] Held back from stage 3 (director's ruling 2026-12-10: accepted): Great Falls to Shelby's six town spans (with them in, Great Falls' 30 became the leg's first posting and played on I-15 to mile 12.1, because every short posting after it, the map's car and truck rows included, folds at load), and the Yellowknife Highway's assumed 90 km/h, written against an older map (with it in, 70 km/h played from mile 98 to Fort Providence), and CDOT's 0.93 mile of 55 on the Grand Junction business route of I-70 (with it in, the 45 before it folded into it and the 45 after it was held at 55 as a stray run, where the map held 50). And five records whose new number was carried past them by a fold, a hold or the unposted-miles rule, over miles where the state reads lower: Carlsbad to Fort Stockton 6.79-10.4 and Carlsbad to Odessa 6.79-11.3 (their 65 ran on over unposted miles where NMDOT reads 65 down to Loving's 30), Amarillo to Albuquerque 2.35-3.33 and 3.33-4.3 (they made the 45 after them a stray run held at 50; TxDOT reads 45), and McKinney to Tyler 100.5-103.89 (its 60 ran on over 0.7 mile where TxDOT reads 45).
+  - [x] Silverthorne to Denver: with Denver's 30 gone from the 6th Avenue Freeway, the ramp between I-70 and US 6 reads the map's own 65 for it (CDOT reads 65 on both roads it joins) instead of the 55 the stray-posting hold gave it. Director's ruling 2026-12-10: a limit is not lowered for a bend; its advisory and curve assistance do that. `sim_stray_posting` now pins that nothing is held there, and the slow bend test drives the bends under every limit raised outside the ledger's spans, this ramp among them.
+  - [ ] Where the game's limit differs from a new span by 10 mph or more, or moved outside the spans, at 0.1-mile samples: 61 runs inside spans and 15 outside, nearly all short agency steps the load-time dwell filter folds into the posting beside them (Midland to Lubbock plays 75 to mile 116.0 over TxDOT's 0.5 mile of 45; McKinney to Tyler plays 60 over 1.4 miles of 50 and 45). Listed in the brief 10 notes; how short a posting plays is the loader's rule.
+  - [ ] Left for later: 82 leg-end postings in states with no speed layer read so far (Georgia 20, Illinois 13, California 8, Nevada 7, Wisconsin 6, Kentucky 4, Missouri 4, and others), and two in New York whose service did not answer.
+  - [ ] Left for later: 312 leg-end postings where the federal layer disagrees on only 1 to 2 miles.
+  - [ ] Left for later: Canada's leg ends, and leg-end miles with no posting on legs other than Bismarck to Dickinson, Great Falls to Shelby and Great Falls to Havre.
+  - [ ] Left for later: eight records withdrawn at the second reading, where the state layer and a recently edited OpenStreetMap disagree and the state's number is the doubtful one (Indiana US-41 and SR-46, Houma, Muscle Shoals, the Pennsylvania Turnpike at Cranberry, which reads 65 in PennDOT's layer and went to 70 in 2016).
+  - [ ] Left for later: Yellowknife Highway miles 100.3 to 100.45 keep 30 km/h until a sign check.
+  - [ ] Left for later: a screen for postings above the state's highest legal limit, with a cited table of those limits and a count that may not rise. The refresh gate's slot "postings above the legal maximum" waits for this test. Two short ones are in the map now: San Francisco to Portland miles 13.0 to 13.3 (85 for trucks in California) and Winchester to Hagerstown miles 35.5 to 36.0 (75 at the Maryland line).
+  - [ ] Left for later: on a fresh OpenStreetMap cut, `osm-speed-limits` writes a fold count its own output does not match (`data_limit_artifacts::the_loader_folds_as_many_postings_as_the_screen_counted`: the screen counts 142, the loader folds 133). Found by the refresh command's dry run on the 2026-11-30 cut; the base data passes.
+  - [ ] For a second reading before the ledger: Washington to Richmond, the Rochambeau Bridge (I-395 southbound, about miles 2.2 to 2.8) reads 45 in DDOT's roadway layer where the map has 40; the 25 at the leg's start is on 14th Street NW, where DDOT also reads 25. New Orleans to Houston past Beaumont: TxDOT's westbound roadway reads 55 from about mile 261.6 to 269.3 and 65 from there to about 319, where the map reads 60 to 75 and then 75.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
 - [ ] (Found along the way) A co-driver with no chains aboard still drives into a staffed chain control and is cited before waking the player.
 - [x] (Found along the way) Chains used right cost the base rate (owner report, 2026-11-23: chains put on for a posted law still wore out and damaged the truck). Measured on Donner: one clean use (8 miles of snow at the cruise cap, then the assist taking them off 0.9 mile into bare road) cost 15 to 17 percent of a set. Cruise holding 30 sat a hair over and paid the overspeed rate, and bare road paid 40 times the base rate from the first foot. Now the overspeed rate starts over 32, the same number as "Too fast for chains.", and each bare stretch has a 2 mile grace at the base rate, counted on the truck (`TruckState::chain_bare_mi`); `ChainSet` reads it and reports `on_bare_wearing` past the grace. The same use now costs under 2 percent; chains left on bare road at chain speed still slap at about 12.6 miles and snap at about 14.5. Fixed 2026-11-23.
@@ -986,6 +1001,12 @@ into the release gate. Details stay in the linked dated sections, marked
 
 Everything found before 2026-09-25 moved to
 [2.0](#found-along-the-way-in-19-moved-to-20) that day.
+
+- [ ] (Found along the way) Flagstaff to Kingman played 65 for the whole drive though the stored profile has 75 from mile 7.1, and "Speed limit raised to 75" was never said (brief 12 drives, 2026-12-10). Traced: the 65 is Arizona's truck limit in the game's statute table (A.R.S. 28-709, `STATE_TRUCK_MAX_MPH`, audited in `docs/truck-speed-limit-audit.md`), which holds a loaded truck to 65 over ADOT's posted 75. Working as recorded; whether the statute reads as the table says is the audit's to confirm.
+- [ ] (Found along the way) Six speed limit lines were said twice with nothing new between them on the brief 12 drives (2026-12-10; each one is listed in that report).
+- [ ] (Found along the way) At pacing 20 a 40 took force near Leavenworth on US-2 with no line about it (brief 12 drives, 2026-12-10).
+- [ ] (Found along the way) A town's name is said at the town's pin, and only when a limit change falls within 1.5 miles of the pin (`village_explains_drop`), so Monroe, Sultan and Luning got no name with their limit (brief 12 drives, 2026-12-10).
+- [ ] (Found along the way) After a hazard says "Cruise paused.", cruise stays off when the hazard clears, and the truck coasts to a stop unless the driver acts (brief 12 drives, 2026-12-10).
 
 - [ ] (Found along the way) Interstate runs under 50 kept for their ramps, the longest 15.3 miles on I-90 with nine ramps (2026-12-09; detail under "What the stray-posting screen leaves").
 - [ ] (Found along the way) The Vietnamese full `Date: June 29, summer` line keeps `June` in English; standalone `June` is translated.
@@ -5052,6 +5073,16 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [x] (Release gate) Vancouver Island boards are never empty for a driver
+      the mainland can send there. Costco Nanaimo and Walmart Port Alberni
+      ship general freight back to the mainland (assumed: store returns and
+      empties), which any driver may haul, so a level 1 driver sent over
+      has a load back. 2026-12-10, 50 seeds each: no empty board at levels
+      1 and 8, with or without credentials, for Annacis Island Cartage,
+      Longspur or own authority; at level 10 with flatbed securement the
+      mills still post 43 to 65 percent of island loads. A British Columbia
+      carrier's truck on Vancouver Island counts as at home, so dispatch
+      does not steer it off the island.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
@@ -6046,9 +6077,25 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
       are derived once, and no carrier hires off the mainland. The Alaska
       routes behave as before; `docs/ferry-design.md` has the format.
-- [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
-      only the towns with a real shipper (owner, 2026-12-09); the Quebec
-      ferries are paused.
+- [x] **Vancouver Island ferry.** BC Ferries' Tsawwassen to Duke Point
+      route, a two-hour crossing, carries the truck between Delta and
+      Nanaimo. Only towns with a real shipper were added (owner,
+      2026-12-09): Delta (GCT Deltaport, a Lineage cold store), Nanaimo
+      (Harmac Pacific, the Duke Point sawmill) and Port Alberni (the Domtar
+      paper mill), with legs Delta to Surrey and to Vancouver and Nanaimo to
+      Port Alberni. Fares are read in Canadian dollars (8 dollars a foot, 21
+      for the driver, a 5 percent fuel surcharge); no placarded load rides
+      (BC Ferries sends those by barge); check-in closes 30 minutes before
+      a sailing. No carrier hires in Nanaimo or Port Alberni. Costco
+      Nanaimo and Walmart Port Alberni take food, retail and general freight
+      from the mainland.
+- [ ] (Found along the way) **Tsawwassen to Duke Point summer sailings are
+      assumed.** BC Ferries publishes only October 2026 to March 2027; April
+      to mid-October repeats the October pattern, labelled assumed, until
+      the 2027 summer timetable is out.
+- [ ] (Found along the way) **The Delta, Nanaimo and Port Alberni legs
+      wait for an `osm-speed-limits` re-run** after the sampler fix.
+- [ ] **Quebec ferries** are paused (owner, 2026-12-09).
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.

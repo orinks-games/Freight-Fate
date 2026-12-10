@@ -16,6 +16,7 @@
 
 ### Added
 
+- **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
 - **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
 - **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
 - **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
@@ -220,6 +221,7 @@
 
 ### Fixed
 
+- **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Highway seams and bridge joints thump again, as loudly as in 1.9.** The seams keep the softer recorded sound from earlier alphas.

@@ -533,3 +533,346 @@ fn ledger_bends_are_taken_cleanly_with_all_assists() {
     );
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+/// Limits the ledger raised OUTSIDE its own spans, kept because the game
+/// now plays the leg's own stored posting there (brief 10, 2026-12-10):
+/// `(a, b, from_mi, to_mi, mph before, mph now)`, leg miles driven a to b.
+const OUTSIDE_RAISED_RUNS: [(&str, &str, f64, f64, f64, f64); 5] = [
+    ("altus_ok_us", "lawton_ok_us", 2.35, 2.85, 35.0, 40.0),
+    ("billings_mt_us", "miles_city_mt_us", 0.35, 0.55, 25.0, 35.0),
+    ("clovis_nm_us", "hobbs_nm_us", 2.85, 3.25, 25.0, 55.0),
+    (
+        "daytona_beach_fl_us",
+        "palm_bay_fl_us",
+        6.65,
+        7.05,
+        45.0,
+        55.0,
+    ),
+    // The ramp between US 6 and I-70 west of Denver.
+    (
+        "denver_co_us",
+        "silverthorne_co_us",
+        11.25,
+        11.65,
+        30.0,
+        65.0,
+    ),
+];
+
+/// One approach to a bend on the route the harness builds from `origin`
+/// to `destination`, on cruise at a set speed from far enough back that the
+/// truck is at that speed before any assist acts.
+#[derive(Debug, Clone)]
+pub(crate) struct Approach {
+    pub start_mi: f64,
+    /// Fastest in the mile before the bend, then at its start, then the
+    /// slowest inside it.
+    pub before: f64,
+    pub at_start: f64,
+    pub slowest_in: f64,
+    pub damage: f64,
+    pub cargo: f64,
+    pub rolled: bool,
+    pub reached: bool,
+    pub lines: Vec<String>,
+}
+
+impl Approach {
+    pub fn clean(&self) -> bool {
+        !self.rolled && self.damage == 0.0 && self.cargo == 0.0 && self.reached
+    }
+
+    pub fn line(&self) -> String {
+        format!(
+            "start {:.2} | before {:.1} at start {:.1} slowest in {:.1} | damage {:.2} cargo {:.2} rolled {} reached {} | {}",
+            self.start_mi,
+            self.before,
+            self.at_start,
+            self.slowest_in,
+            self.damage,
+            self.cargo,
+            self.rolled,
+            self.reached,
+            self.lines.join(" / ")
+        )
+    }
+}
+
+/// Where the leg `a:b`'s miles `from..to` lie on the route from `origin` to
+/// `destination`, in travel order, or None when that route does not run
+/// the leg either way.
+pub(crate) fn on_route(
+    origin: &str,
+    destination: &str,
+    a: &str,
+    b: &str,
+    from: f64,
+    to: f64,
+) -> Option<(f64, f64, f64)> {
+    let route = get_world()
+        .supported_route(origin, destination, None)
+        .ok()??;
+    let k = route.legs.iter().position(|l| l.a == a && l.b == b)?;
+    let offset: f64 = route.legs[..k].iter().map(|l| l.miles).sum();
+    let forward = route.cities[k] == a;
+    let miles = route.legs[k].miles;
+    let (s, e) = if forward {
+        (offset + from, offset + to)
+    } else {
+        (offset + miles - to, offset + miles - from)
+    };
+    Some((s, e, route.miles()))
+}
+
+/// Drive one bend at `cruise`: loaded, the All assists preset, Standard
+/// pace, Facility streets off, staged `LEAD_MI` before the bend (moved back
+/// off any other bend the truck could not take at `cruise`).
+pub(crate) fn approach(
+    origin: &str,
+    destination: &str,
+    bend_from: f64,
+    bend_to: f64,
+    total: f64,
+    cruise: f64,
+) -> Option<Approach> {
+    let route = get_world()
+        .supported_route(origin, destination, None)
+        .ok()??;
+    let trip = Trip::new(
+        route,
+        loaded_truck(),
+        WeatherSystem::new("heartland", Some(1), None, None, true),
+        TripOptions {
+            seed: Some(7),
+            world: Some(get_world()),
+            ..Default::default()
+        },
+    );
+    let floor = (bend_from - 4.0 * LEAD_MI).max(0.0);
+    let mut at = (bend_from - LEAD_MI).max(0.0);
+    while at > floor
+        && trip.curves.iter().any(|c| {
+            let safe = trip.stray_bend_safe_mph(c);
+            c.start_mi < bend_from - 0.05
+                && safe < cruise
+                && c.end_mi >= at
+                && c.start_mi <= at + approach_shed_mi(cruise, safe)
+        })
+    {
+        at -= 0.05;
+    }
+    let start = at.max(floor);
+    let end = (bend_to + PAST_MI).min(total - 0.05);
+    let opts = RoadOptions {
+        origin: Some(origin.to_string()),
+        destination: Some(destination.to_string()),
+        seed: Some(7),
+        trip_seed: Some(7),
+        cargo: 20.0,
+        cargo_type: "general".to_string(),
+        lead: Some(bend_from - start),
+        cruise: 0.0,
+        speed: 0.0,
+        sandbox: false,
+        assists: Some("all".to_string()),
+        curve_assist: Some(true),
+        ..Default::default()
+    };
+    let hit = Hit {
+        origin: origin.to_string(),
+        destination: destination.to_string(),
+        at_mi: bend_from,
+        total_mi: total,
+        magnitude: 0.0,
+        run_mi: 0.0,
+        limit_mph: cruise,
+        label: "raised bend".to_string(),
+        trip_seed: Some(7),
+        origin_location: None,
+    };
+    let mut harness = PlaytestHarness::new();
+    {
+        let s = &mut harness.app.ctx.settings;
+        s.facility_streets = false;
+        s.time_scale = 20.0;
+    }
+    harness.start_road_feature(&hit, &opts);
+    let start_mi = harness.with_drive(|d, ctx| {
+        d.trip
+            .zones
+            .retain(|z| z.end_mi < bend_from - LEAD_MI - 4.0 || z.start_mi > end + 1.0);
+        d.trip.time_scale = 20.0;
+        d.truck_mut().velocity_mps = cruise / MPH_PER_MPS;
+        d.engage_cruise(ctx, cruise, false);
+        assert!(
+            d.trip
+                .curves
+                .iter()
+                .any(|c| (c.start_mi - bend_from).abs() < 0.02),
+            "the bend is on the harness route at {bend_from:.2}: {:?}",
+            d.trip
+                .curves
+                .iter()
+                .filter(|c| (c.start_mi - bend_from).abs() < 1.5)
+                .map(|c| (c.start_mi, c.end_mi, c.advisory_mph))
+                .collect::<Vec<_>>()
+        );
+        d.trip.position_mi
+    });
+    harness.clear_speech();
+    let (mut before, mut at_start, mut slowest_in) = (0.0_f64, None, f64::INFINITY);
+    let mut mile = start_mi;
+    for _ in 0..(FRAMES_PER_S * 60 * 20) {
+        frame(&mut harness);
+        if !harness.has_drive() {
+            break;
+        }
+        let (m, mph) = harness.read_drive(|d| (d.trip.position_mi, d.truck().speed_mph()));
+        mile = m;
+        if mile < bend_from && mile >= bend_from - 1.0 {
+            before = before.max(mph);
+        }
+        if mile >= bend_from {
+            at_start.get_or_insert(mph);
+        }
+        if mile >= bend_from && mile <= bend_to {
+            slowest_in = slowest_in.min(mph);
+        }
+        if mile >= end {
+            break;
+        }
+    }
+    let (damage, cargo) = if harness.has_drive() {
+        harness.read_drive(|d| (d.truck().damage_pct, d.truck().cargo_damage_pct))
+    } else {
+        (f64::NAN, f64::NAN)
+    };
+    let text = harness.transcript_text();
+    let lines = harness
+        .transcript()
+        .into_iter()
+        .filter(|l| {
+            let l = l.to_lowercase();
+            l.contains("curve")
+                || l.contains("bend")
+                || l.contains("advise")
+                || l.contains("cruise")
+                || l.contains("limit")
+        })
+        .collect();
+    Some(Approach {
+        start_mi,
+        before,
+        at_start: at_start.unwrap_or(f64::NAN),
+        slowest_in,
+        damage,
+        cargo,
+        rolled: text.contains(ROLLED),
+        reached: mile >= end,
+        lines,
+    })
+}
+
+/// The guard for those runs: every bend under one is approached on cruise
+/// at the raised limit, staged far enough back to be at that speed before
+/// any assist acts. Loaded, the All assists preset: no damage, no cargo
+/// damage, no rollover, and reached, the same rule as the ledger's spans.
+#[test]
+#[cfg_attr(
+    not(feature = "slow-tests"),
+    ignore = "slow: drives every bend under a limit raised outside the ledger's spans"
+)]
+fn bends_under_limits_raised_outside_the_ledger_are_taken_cleanly_with_all_assists() {
+    let mut driven = 0;
+    let mut failures = Vec::new();
+    for (a, b, from_mi, to_mi, before, now) in OUTSIDE_RAISED_RUNS {
+        let trip = leg_trip(a, b).unwrap_or_else(|| panic!("{a}:{b} is on the map"));
+        // Driven a to b only. Where that arrives from a lower limit (Billings
+        // leaves town at 25), the other side cannot be driven here: a trip
+        // that ends in `a` stops for its yard before these miles, and a trip
+        // through `a` has no bend there (brief 10 report, 2026-12-10).
+        let ways = [(a.to_string(), b.to_string())];
+        for bend in trip
+            .curves
+            .iter()
+            .filter(|c| c.end_mi >= from_mi && c.start_mi <= to_mi)
+        {
+            for (origin, destination) in &ways {
+                let what = format!(
+                    "{a}:{b} bend {:.2}-{:.2} advisory {} safe {:.1} | {before:.0} -> {now:.0} | driven {origin} to {destination}",
+                    bend.start_mi,
+                    bend.end_mi,
+                    bend.advisory_mph,
+                    trip.stray_bend_safe_mph(bend)
+                );
+                let Some((s, e, total)) =
+                    on_route(origin, destination, a, b, bend.start_mi, bend.end_mi)
+                else {
+                    failures.push(format!("not on a route: {what}"));
+                    continue;
+                };
+                let Some(d) = approach(origin, destination, s, e, total, now) else {
+                    failures.push(format!("not staged: {what}"));
+                    continue;
+                };
+                driven += 1;
+                println!("OUTSIDE {what}\n    {}", d.line());
+                if !d.clean() {
+                    failures.push(format!("{what}\n    {}", d.line()));
+                }
+            }
+        }
+    }
+    println!("bends under outside raised runs driven {driven}");
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// The older guard stages each bend on cruise at the limit where it starts
+/// the truck, which can be under the record's raised number. Drives every
+/// flagged bend whose start was more than 5 mph under its record again,
+/// on cruise at the record's number, with the same pass rule.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn ledger_bends_at_the_raised_limit() {
+    let (_, flags, _) = flagged();
+    let mut failures = Vec::new();
+    for f in &flags {
+        let Some(d) = drive(f, true, None) else {
+            continue;
+        };
+        let under = f.record.mph - d.start_mph;
+        println!(
+            "GUARD {} bend {:.2} record {:.0} advisory {} | started at {:.0} (under by {under:.0}) | at bend {:.1}",
+            f.record.leg(),
+            f.bend.start_mi,
+            f.record.mph,
+            f.bend.advisory_mph,
+            d.start_mph,
+            d.at_bend
+        );
+        if under <= 5.0 {
+            continue;
+        }
+        let Some((s, e, total)) = on_route(
+            &f.record.a,
+            &f.record.b,
+            &f.record.a,
+            &f.record.b,
+            f.bend.start_mi,
+            f.bend.end_mi,
+        ) else {
+            failures.push(format!("not on a route: {}", flagged_line(f)));
+            continue;
+        };
+        let Some(a) = approach(&f.record.a, &f.record.b, s, e, total, f.record.mph) else {
+            failures.push(format!("not staged: {}", flagged_line(f)));
+            continue;
+        };
+        println!("AGAIN {}\n    {}", flagged_line(f), a.line());
+        if !a.clean() {
+            failures.push(format!("{}\n    {}", flagged_line(f), a.line()));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

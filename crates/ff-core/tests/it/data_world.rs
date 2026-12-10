@@ -101,11 +101,11 @@ fn test_world_loads() {
     assert!(world.legs.len() >= 80);
 }
 
-/// Every city a road reaches: all but the towns only a ferry reaches
-/// (Juneau, Ketchikan), which have no leg by design.
 /// The cities a road joins to the mainland: not the ferry-only towns, and
-/// not an island with roads of its own (Newfoundland), which
-/// [`test_newfoundland_is_one_road_part_off_the_mainland`] covers.
+/// not an island with roads of its own (Newfoundland, Vancouver Island),
+/// which [`test_newfoundland_is_one_road_part_off_the_mainland`] and
+/// [`test_vancouver_island_towns_are_off_the_mainland_and_reached_by_ferry`]
+/// cover.
 fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
     let mut names: Vec<String> = world
         .city_names()
@@ -3353,4 +3353,18 @@ fn load_time_of_the_shipped_world_is_reported() {
         world.legs.len()
     );
     assert!(world.legs.len() > 1000);
+}
+
+#[test]
+fn test_vancouver_island_towns_are_off_the_mainland_and_reached_by_ferry() {
+    let world = world();
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    for key in ["nanaimo_bc_ca", "port_alberni_bc_ca"] {
+        assert!(!world.on_mainland(key), "{key} is on the mainland");
+        assert!(!ferries.ferry_only(world, key), "{key} has no road");
+    }
+    assert!(world.same_road_part("nanaimo_bc_ca", "port_alberni_bc_ca"));
+    assert!(world.on_mainland("delta_bc_ca"));
+    assert!(ferries.port_in("nanaimo_bc_ca").is_some());
+    assert!(ferries.port_in("delta_bc_ca").is_some());
 }
