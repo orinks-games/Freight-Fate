@@ -213,14 +213,20 @@ impl OsmRouter {
 /// facility, where it started and the node path, for comparing two bakes
 /// street by street. A diagnostic of the tool; nothing in the bake reads it.
 fn trace_path(t: &ApproachTarget, start: Start, routed: &Routed) {
-    let Some(path) = std::env::var_os("FF_CHAIN_TRACE") else {
-        return;
-    };
     let from = match start {
         Start::Terminal(node) => node.to_string(),
         Start::Near(..) => "city".to_string(),
     };
-    let nodes: Vec<String> = routed.path.nodes.iter().map(i64::to_string).collect();
+    trace_nodes(t, &from, &routed.path.nodes);
+}
+
+/// One trace line: `from` is the start terminal, `city`, or `matched` for an
+/// older chain read back off the map.
+fn trace_nodes(t: &ApproachTarget, from: &str, path_nodes: &[i64]) {
+    let Some(path) = std::env::var_os("FF_CHAIN_TRACE") else {
+        return;
+    };
+    let nodes: Vec<String> = path_nodes.iter().map(i64::to_string).collect();
     let line = format!(
         "{{\"facility\": \"{}\", \"city\": \"{}\", \"from\": \"{from}\", \"nodes\": [{}]}}\n",
         t.facility_id,
@@ -316,6 +322,7 @@ impl Router for OsmRouter {
             Ok(path) => path,
             Err(code) => return failure(code),
         };
+        trace_nodes(t, "matched", &path.nodes);
         let mut segments = collapse_segments(&path.edges, Some(&path.coords), None);
         let (driveway, counts) = annotate(
             &mut segments,
