@@ -218,6 +218,10 @@
 
 ### Fixed
 
+- **Twenty-seven legs go back on the road they are named for.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
+- **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
+- **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
+- **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
 - **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.
 - **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
 - **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.

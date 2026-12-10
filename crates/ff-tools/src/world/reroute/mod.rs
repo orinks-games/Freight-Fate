@@ -16,6 +16,7 @@
 //! across, and [`enrich`] for the layers the second rebuilds and the rule
 //! that refuses to call a leg finished when a layer came back empty or thin.
 
+pub mod audit;
 pub mod carry;
 pub mod enrich;
 pub mod grades;
@@ -196,6 +197,18 @@ pub fn city_point(world: &Object, slug: &str) -> Option<(f64, f64)> {
 /// The curated `route_via` pins, in source order, as `(lat, lon)`.
 pub fn route_via(leg: &Value) -> Vec<(f64, f64)> {
     leg.get("route_via")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|p| Some((p.get("lat")?.as_f64()?, p.get("lon")?.as_f64()?)))
+        .collect()
+}
+
+/// The curated `route_avoid` points, as `(lat, lon)`: each lies on a
+/// roadway the leg must not use (an express or carpool lane beside the
+/// general lanes), and the router leaves out the road nearest it.
+pub fn route_avoid(leg: &Value) -> Vec<(f64, f64)> {
+    leg.get("route_avoid")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
