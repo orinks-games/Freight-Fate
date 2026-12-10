@@ -16,6 +16,7 @@
 
 ### Added
 
+- **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
 - **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
 - **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
 - **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.

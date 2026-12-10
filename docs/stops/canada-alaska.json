@@ -2956,6 +2956,55 @@
         "diesel"
       ],
       "source": "Left out until its season is confirmed."
+    },
+    {
+      "name": "Nanoose rest area",
+      "type": "public_rest_area",
+      "lat": 49.253591,
+      "lon": -124.171829,
+      "reach_mi": 0.3,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "source": "Read: BC provincial rest area R0009 Nanoose on Highway 19, 8.9km north of nanaimo, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 3 toilets, on the southbound side, access restriction northbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Nordel truck parking",
+      "type": "truck_parking",
+      "lat": 49.145132,
+      "lon": -122.94105,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "source": "Read: BC provincial rest area R0012 Nordel Truck Stop off Highway 91 at Nordel Way, Delta, 10.0km south of new westminster, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): commercial vehicles only (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, access restriction no restriction; OpenStreetMap way 444350143 tags it hgv=designated, open 24/7 (planet file of 2026-11-30). Reached from the Nordel Way interchange, so both directions of Highway 91 use it. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
     }
   ]
 }

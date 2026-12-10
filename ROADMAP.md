@@ -5076,6 +5076,16 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [x] (Release gate) Vancouver Island boards are never empty for a driver
+      the mainland can send there. Costco Nanaimo and Walmart Port Alberni
+      ship general freight back to the mainland (assumed: store returns and
+      empties), which any driver may haul, so a level 1 driver sent over
+      has a load back. 2026-12-10, 50 seeds each: no empty board at levels
+      1 and 8, with or without credentials, for Annacis Island Cartage,
+      Longspur or own authority; at level 10 with flatbed securement the
+      mills still post 43 to 65 percent of island loads. A British Columbia
+      carrier's truck on Vancouver Island counts as at home, so dispatch
+      does not steer it off the island.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
@@ -6064,9 +6074,25 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
       are derived once, and no carrier hires off the mainland. The Alaska
       routes behave as before; `docs/ferry-design.md` has the format.
-- [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
-      only the towns with a real shipper (owner, 2026-12-09); the Quebec
-      ferries are paused.
+- [x] **Vancouver Island ferry.** BC Ferries' Tsawwassen to Duke Point
+      route, a two-hour crossing, carries the truck between Delta and
+      Nanaimo. Only towns with a real shipper were added (owner,
+      2026-12-09): Delta (GCT Deltaport, a Lineage cold store), Nanaimo
+      (Harmac Pacific, the Duke Point sawmill) and Port Alberni (the Domtar
+      paper mill), with legs Delta to Surrey and to Vancouver and Nanaimo to
+      Port Alberni. Fares are read in Canadian dollars (8 dollars a foot, 21
+      for the driver, a 5 percent fuel surcharge); no placarded load rides
+      (BC Ferries sends those by barge); check-in closes 30 minutes before
+      a sailing. No carrier hires in Nanaimo or Port Alberni. Costco
+      Nanaimo and Walmart Port Alberni take food, retail and general freight
+      from the mainland.
+- [ ] (Found along the way) **Tsawwassen to Duke Point summer sailings are
+      assumed.** BC Ferries publishes only October 2026 to March 2027; April
+      to mid-October repeats the October pattern, labelled assumed, until
+      the 2027 summer timetable is out.
+- [ ] (Found along the way) **The Delta, Nanaimo and Port Alberni legs
+      wait for an `osm-speed-limits` re-run** after the sampler fix.
+- [ ] **Quebec ferries** are paused (owner, 2026-12-09).
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.
