@@ -19,6 +19,7 @@ use super::world_constants::{
 
 mod crossing;
 mod interchange;
+mod lane_gaps;
 mod leg;
 mod street;
 pub use crossing::{
@@ -29,6 +30,7 @@ pub use interchange::{
     destinations_without_via, format_route_ref, join_destinations, name_provincial_routes,
     provincial_route, route_token, Interchange,
 };
+pub use lane_gaps::{LanePiece, SHORT_LANE_GAP_MI};
 pub use leg::{BillboardBan, CorridorBuilder, CorridorDetail, DetailSource, Leg, Route, NO_LEG_ID};
 pub use street::{Driveway, ExitChain, LocalGeometrySegment, StreetControl, StreetLimit};
 

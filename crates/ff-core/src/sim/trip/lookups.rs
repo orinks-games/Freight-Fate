@@ -87,12 +87,7 @@ impl Trip {
         let forward = self.route.cities[leg_i] == leg.a;
         let offset = (sample_mile - leg_start).clamp(0.0, leg.miles.max(0.0));
         let sample_offset = if forward { offset } else { leg.miles - offset };
-        for seg in leg.lane_segments() {
-            if seg.start_mi <= sample_offset && sample_offset <= seg.end_mi {
-                return Some((seg.your_side_toward(forward), seg.divided()));
-            }
-        }
-        None
+        leg.lanes_toward(sample_offset, forward)
     }
 
     /// Lanes on our side at a route mile, from the best data available.
@@ -1369,12 +1364,9 @@ impl Trip {
         for (i, leg) in self.route.legs.iter().enumerate() {
             let leg_start = self.leg_starts[i];
             let forward = self.route.cities[i] == leg.a;
-            let segs: Vec<_> = if forward {
-                leg.lane_segments().iter().collect()
-            } else {
-                leg.lane_segments().iter().rev().collect()
-            };
-            for seg in segs {
+            // Short holes in the lane layer come back filled with the lower
+            // side (`Leg::lane_pieces_toward`), as `lanes_at` reads them.
+            for seg in leg.lane_pieces_toward(forward) {
                 let (s, e) = if forward {
                     (leg_start + seg.start_mi, leg_start + seg.end_mi)
                 } else {
@@ -1386,8 +1378,8 @@ impl Trip {
                 runs.push(LaneRun {
                     start_mi: s,
                     end_mi: e,
-                    lanes: seg.your_side_toward(forward),
-                    divided: seg.divided(),
+                    lanes: seg.lanes,
+                    divided: seg.divided,
                 });
             }
         }

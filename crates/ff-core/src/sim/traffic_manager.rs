@@ -983,10 +983,8 @@ impl TrafficManager {
 
     /// [`TrafficManager::lane_count_at`] for an already resolved leg.
     fn lane_count_on(leg: &Leg, offset: f64, forward: bool) -> i64 {
-        for seg in leg.lane_segments() {
-            if seg.start_mi <= offset && offset <= seg.end_mi {
-                return seg.your_side_toward(forward).max(1);
-            }
+        if let Some((lanes, _)) = leg.lanes_toward(offset, forward) {
+            return lanes.max(1);
         }
         if leg.divided == Some(false) {
             return 1;
