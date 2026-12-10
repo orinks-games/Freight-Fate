@@ -370,7 +370,7 @@ fn wind_trip(from: &str, to: &str, cargo_kg: f64) -> Trip {
     truck.cargo_key = "general".into();
     truck.cargo_kg = cargo_kg;
     truck.velocity_mps = 10.0;
-    Trip::new(
+    let mut trip = Trip::new(
         route,
         truck,
         default_weather(),
@@ -378,7 +378,10 @@ fn wind_trip(from: &str, to: &str, cargo_kg: f64) -> Trip {
             world: Some(world),
             ..TripOptions::seeded(93)
         },
-    )
+    );
+    // Under the full rules a wait names its time on duty.
+    trip.full_hours_rules = true;
+    trip
 }
 
 #[derive(Clone)]
@@ -594,7 +597,7 @@ fn golden_gate_trip(
     truck.placarded_hazmat = true;
     truck.hazard_class = class;
     truck.velocity_mps = 10.0;
-    Trip::new(
+    let mut trip = Trip::new(
         route,
         truck,
         default_weather(),
@@ -604,7 +607,10 @@ fn golden_gate_trip(
             career_hours,
             ..TripOptions::seeded(93)
         },
-    )
+    );
+    // Under the full rules a wait names its time on duty.
+    trip.full_hours_rules = true;
+    trip
 }
 
 #[test]
@@ -1424,10 +1430,16 @@ fn test_gps_traffic_cue_deduplicates() {
 fn test_toll_cues_and_charges_deduplicate() {
     let mut trip = make_trip(world(), "New York", "Philadelphia", 2);
 
-    // The Turnpike settles where the truck leaves it, at interchange 6.
+    // The Turnpike settles where the truck leaves it, at interchange 6. An
+    // exit-traffic line for the next interchange can share the quiet mile;
+    // only the toll lines are pinned there.
     trip.position_mi = 73.6;
     let quiet = trip.update(0.0);
-    assert!(gps_events(&quiet).is_empty());
+    assert!(
+        !gps_messages(&quiet).iter().any(|m| m.contains("toll")),
+        "{:?}",
+        gps_messages(&quiet)
+    );
 
     trip.position_mi = 74.7;
     let advance = trip.update(0.0);
@@ -1439,7 +1451,7 @@ fn test_toll_cues_and_charges_deduplicate() {
     );
     assert!(gps_events(&repeat).is_empty());
 
-    trip.position_mi = 76.5;
+    trip.position_mi = 76.9;
     let charged = trip.update(0.0);
     let charged_again = trip.update(0.0);
 

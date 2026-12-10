@@ -895,7 +895,8 @@ fn test_job_details_say_the_hours_and_fuel_the_run_needs() {
     let trip = rows.iter().find(|r| r.starts_with("Trip hours: about "));
     assert!(trip.is_some(), "{rows:?}");
     assert!(
-        rows.iter().any(|r| r.starts_with("Driving time left: ")),
+        rows.iter()
+            .any(|r| r.contains(" of driving left. Then a 10-hour rest.")),
         "{rows:?}"
     );
     let fuel = rows

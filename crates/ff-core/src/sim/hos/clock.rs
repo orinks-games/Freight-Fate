@@ -2,18 +2,17 @@
 
 use serde_json::{json, Value};
 
-use super::pyjson::{py_float_or, py_iter, py_max, py_repr_str, py_str, py_str_or};
+use super::pyjson::{py_float_or, py_iter, py_repr_str, py_str, py_str_or};
 use super::{
-    cycle_limit, duration_text, enforces_shift_window, is_duty_status, is_non_enforced, limits,
-    positive_minutes, FullNight, HosRules, PersonalTravelEvent, PersonalTravelState,
-    SafeParkingEvent, SafeParkingGrace, SafeParkingNotice, ALASKA_CYCLE_LIMIT_MIN,
-    ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN, ALASKA_RESTART_MIN, BREAK_MIN,
-    CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN, CANADA_NORTH_DRIVE_LIMIT_MIN,
-    CANADA_NORTH_ON_DUTY_LIMIT_MIN, CANADA_NORTH_SHIFT_LIMIT_MIN, CANADA_RESTART_MIN,
-    CANADA_SOUTH_CYCLE_LIMIT_MIN, CANADA_SOUTH_DRIVE_LIMIT_MIN, CANADA_SOUTH_ON_DUTY_LIMIT_MIN,
-    CANADA_SOUTH_SHIFT_LIMIT_MIN, CYCLE_SPEAK_MIN, CYCLE_WINDOW_MIN, HOS_HISTORY_MAX,
-    HOS_SPLIT_REST_HISTORY_MAX, RESTART_MIN, SLEEP_MIN, SPLIT_LONG_ALT_MIN, SPLIT_LONG_MIN,
-    SPLIT_SHORT_ALT_MIN, SPLIT_SHORT_MIN,
+    cycle_limit, enforces_shift_window, is_duty_status, limits, positive_minutes, FullNight,
+    HosRules, PersonalTravelEvent, PersonalTravelState, SafeParkingEvent, SafeParkingGrace,
+    SafeParkingNotice, ALASKA_CYCLE_LIMIT_MIN, ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN,
+    ALASKA_RESTART_MIN, BREAK_MIN, CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN,
+    CANADA_NORTH_DRIVE_LIMIT_MIN, CANADA_NORTH_ON_DUTY_LIMIT_MIN, CANADA_NORTH_SHIFT_LIMIT_MIN,
+    CANADA_RESTART_MIN, CANADA_SOUTH_CYCLE_LIMIT_MIN, CANADA_SOUTH_DRIVE_LIMIT_MIN,
+    CANADA_SOUTH_ON_DUTY_LIMIT_MIN, CANADA_SOUTH_SHIFT_LIMIT_MIN, CYCLE_WINDOW_MIN,
+    HOS_HISTORY_MAX, HOS_SPLIT_REST_HISTORY_MAX, RESTART_MIN, SLEEP_MIN, SPLIT_LONG_ALT_MIN,
+    SPLIT_LONG_MIN, SPLIT_SHORT_ALT_MIN, SPLIT_SHORT_MIN,
 };
 use crate::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
 use crate::pyfmt::py_str_float;
@@ -136,14 +135,14 @@ pub struct HosLimit {
 }
 
 #[derive(Clone, Copy)]
-struct RuleLimits {
-    drive_limit: f64,
-    duty_limit: f64,
-    shift_limit: Option<f64>,
-    cycle_limit: f64,
-    drive_used: f64,
-    duty_used: f64,
-    shift_used: f64,
+pub(super) struct RuleLimits {
+    pub(super) drive_limit: f64,
+    pub(super) duty_limit: f64,
+    pub(super) shift_limit: Option<f64>,
+    pub(super) cycle_limit: f64,
+    pub(super) drive_used: f64,
+    pub(super) duty_used: f64,
+    pub(super) shift_used: f64,
 }
 
 /// One on-duty span on the 8-day cycle ledger. `end_min` is where the
@@ -220,67 +219,6 @@ fn keep_last<T>(items: &mut Vec<T>, max: usize) {
     }
 }
 
-const ENFORCEMENT_OFF: &str = "Hours enforcement off.";
-fn reset_advice(kind: &str, rules: HosRules) -> &'static str {
-    match (rules, kind) {
-        (HosRules::CanadaSouth60 | HosRules::CanadaNorth60, "cycle") => {
-            "Take 36 hours off to restart your cycle, or wait for hours to age off your 7-day ledger."
-        }
-        (HosRules::CanadaSouth60 | HosRules::CanadaNorth60, _) => {
-            "Take 8 hours off at a rest stop to reset."
-        }
-        (HosRules::Alaska, "cycle") => {
-            "Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
-        }
-        (HosRules::Us, "cycle") => {
-            "Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
-        }
-        _ => "Sleep 10 hours at a rest stop to reset.",
-    }
-}
-
-/// kind -> (clause after "you are", sentence that can lead a readout)
-fn shift_over(kind: &str, rules: HosRules) -> (&'static str, &'static str) {
-    match (rules, kind) {
-        (HosRules::Us, "drive") | (HosRules::Alaska, "drive") => (
-            "out of driving time for this shift",
-            "Out of driving time for this shift.",
-        ),
-        (HosRules::Us, "duty") => ("past your duty window", "Your duty window has closed."),
-        (HosRules::Alaska, "duty") => (
-            "past your on-duty limit",
-            "Your on-duty limit has been reached.",
-        ),
-        (HosRules::CanadaSouth60 | HosRules::CanadaNorth60, "drive") => (
-            "past your driving limit",
-            "Your driving limit has been reached.",
-        ),
-        (HosRules::CanadaSouth60 | HosRules::CanadaNorth60, "duty") => (
-            "past your on-duty limit",
-            "Your on-duty limit has been reached.",
-        ),
-        (HosRules::CanadaSouth60 | HosRules::CanadaNorth60, "shift") => (
-            "past your shift limit",
-            "Your shift limit has been reached.",
-        ),
-        (HosRules::Us, "cycle") => ("out of cycle hours", "Your 70-hour cycle is used up."),
-        (HosRules::Alaska, "cycle") => ("out of cycle hours", "Your 80-hour cycle is used up."),
-        (HosRules::CanadaSouth60, "cycle") => (
-            "out of cycle hours",
-            "Your 70-hour Canadian cycle is used up.",
-        ),
-        (HosRules::CanadaNorth60, "cycle") => (
-            "out of cycle hours",
-            "Your 80-hour Canadian cycle is used up.",
-        ),
-        (_, "break") => ("past your break limit", "Your break is overdue."),
-        _ => (
-            "past your hours limit",
-            "Your hours limit has been reached.",
-        ),
-    }
-}
-
 /// One jurisdiction-selected ELD shift ledger, in game minutes.
 ///
 /// Under US rules, `duty_min` is the elapsed 14-hour window since the last
@@ -335,6 +273,9 @@ pub struct HosClock {
     /// Kilometers this road trip has driven under Canadian rules, toward
     /// the 75 km personal-use allowance ([`super::CANADA_PERSONAL_USE_KM`]).
     pub road_trip_canada_km: f64,
+    /// Which hours rules the clock has been counting under
+    /// ([`super::CountedUnder`]).
+    pub counted_under: super::CountedUnder,
 }
 
 impl Default for HosClock {
@@ -363,6 +304,7 @@ impl Default for HosClock {
             destination_goal: DestinationGoalState::None,
             personal_travel: PersonalTravelState::Inactive,
             road_trip_canada_km: 0.0,
+            counted_under: super::CountedUnder::Unknown,
         }
     }
 }
@@ -702,14 +644,14 @@ impl HosClock {
         Some((self.cycle_window_min() / (24.0 * 60.0)).round() as usize)
     }
 
-    fn cycle_window_min(&self) -> f64 {
+    pub(super) fn cycle_window_min(&self) -> f64 {
         match self.rules {
             HosRules::CanadaSouth60 | HosRules::CanadaNorth60 => CANADA_CYCLE_WINDOW_MIN,
             HosRules::Us | HosRules::Alaska => CYCLE_WINDOW_MIN,
         }
     }
 
-    fn non_us_limits(&self) -> Option<RuleLimits> {
+    pub(super) fn non_us_limits(&self) -> Option<RuleLimits> {
         Some(match self.rules {
             HosRules::Us => return None,
             HosRules::Alaska => RuleLimits {
@@ -977,7 +919,7 @@ impl HosClock {
     // -- rule queries ----------------------------------------------------------
 
     /// The US limits from the US counts, whatever rules are in force.
-    fn us_statuses(&self, mode: &str) -> Vec<HosLimit> {
+    pub(super) fn us_statuses(&self, mode: &str) -> Vec<HosLimit> {
         let Some((us_drive_limit, us_duty_limit, break_after)) = limits(mode) else {
             return Vec::new();
         };
@@ -1009,6 +951,20 @@ impl HosClock {
             });
         }
         limits
+    }
+
+    /// Every enforced limit on the road ahead: under Canadian rules on a
+    /// road that enters the United States the US limits count too.
+    pub(super) fn statuses_ahead(
+        &self,
+        mode: &str,
+        road_ahead_stays_in_canada: bool,
+    ) -> Vec<HosLimit> {
+        let mut statuses = self.statuses(mode);
+        if self.rules.is_canadian() && !road_ahead_stays_in_canada {
+            statuses.extend(self.us_statuses(mode));
+        }
+        statuses
     }
 
     /// The limit that comes first on the road ahead. Under Canadian rules on
@@ -1245,18 +1201,20 @@ impl HosClock {
                     (HosRules::Us, "drive") => {
                         "you had driven past the 11-hour driving limit".to_string()
                     }
-                    (HosRules::Us, "duty") => "your 14-hour duty window had expired".to_string(),
+                    (HosRules::Us, "duty") => "your 14-hour work day had ended".to_string(),
                     (HosRules::Us, "break") => {
                         "you were past the 30-minute break requirement".to_string()
                     }
-                    (HosRules::Us, "cycle") => "you had used up your 70-hour cycle".to_string(),
+                    (HosRules::Us, "cycle") => "you had used up your 70 weekly hours".to_string(),
                     (HosRules::Alaska, "drive") => {
                         "you had passed the 15-hour driving limit".to_string()
                     }
                     (HosRules::Alaska, "duty") => {
                         "you had passed the 20-hour on-duty limit".to_string()
                     }
-                    (HosRules::Alaska, "cycle") => "you had used up your 80-hour cycle".to_string(),
+                    (HosRules::Alaska, "cycle") => {
+                        "you had used up your 80 weekly hours".to_string()
+                    }
                     (HosRules::CanadaSouth60, "drive") => {
                         "you had passed the 13-hour driving limit".to_string()
                     }
@@ -1276,743 +1234,16 @@ impl HosClock {
                         "you had driven 20 hours after your last 8 hours off".to_string()
                     }
                     (HosRules::CanadaSouth60, "cycle") => {
-                        "you had used up your 70-hour cycle".to_string()
+                        "you had used up your 70 weekly hours".to_string()
                     }
                     (HosRules::CanadaNorth60, "cycle") => {
-                        "you had used up your 80-hour cycle".to_string()
+                        "you had used up your 80 weekly hours".to_string()
                     }
                     (_, _) => return None,
                 };
                 Some(cause)
             })
             .collect()
-    }
-
-    /// Spoken status for the C key and Tab report.
-    pub fn summary(&self, mode: &str) -> String {
-        self.summary_with(mode, true)
-    }
-
-    /// The hours readout with the road ahead in it: under Canadian rules on
-    /// a road that enters the United States, the US hours line (and a split
-    /// rest under way, after it) follows the Canadian sentence, because the
-    /// US counts decide once the truck crosses (director, 2026-11-25). On a
-    /// road that stays in Canada, and under any other rules, it is
-    /// [`Self::summary`].
-    pub fn summary_ahead(&self, mode: &str, road_ahead_stays_in_canada: bool) -> String {
-        let summary = self.summary(mode);
-        if !self.rules.is_canadian() || road_ahead_stays_in_canada {
-            return summary;
-        }
-        match self.us_hours_readout(mode) {
-            Some(us) => format!("{summary} {us}"),
-            None => summary,
-        }
-    }
-
-    /// "US hours rules. {} of driving and {} on duty left.", from the US
-    /// counts whatever rules are in force, in the shape of the Alaska line;
-    /// None with enforcement off.
-    pub fn us_hours_line(&self, mode: &str) -> Option<String> {
-        if is_non_enforced(mode) {
-            return None;
-        }
-        let (drive_limit, duty_limit, _) = limits(mode)?;
-        if !enforces_shift_window(mode) {
-            return Some(format!(
-                "US hours rules. {} of driving left.",
-                duration_text(py_max(0.0, drive_limit - self.driving_min) / 60.0),
-            ));
-        }
-        Some(format!(
-            "US hours rules. {} of driving and {} on duty left.",
-            duration_text(py_max(0.0, drive_limit - self.driving_min) / 60.0),
-            duration_text(py_max(0.0, duty_limit - self.duty_min) / 60.0),
-        ))
-    }
-
-    /// [`Self::us_hours_line`] with a US split rest under way after it: the
-    /// one place a split sentence is spoken under Canadian rules.
-    pub fn us_hours_readout(&self, mode: &str) -> Option<String> {
-        let line = self.us_hours_line(mode)?;
-        Some(match self.split_pending_summary() {
-            Some(pending) => format!("{line} {pending}"),
-            None => line,
-        })
-    }
-
-    /// [`Self::split_pending_summary`] where it is spoken on its own: under
-    /// US and Alaska rules. The split is a US rule, so under Canadian rules
-    /// it is said only after the US hours line ([`Self::us_hours_readout`]).
-    pub fn split_pending_spoken(&self) -> Option<&'static str> {
-        if self.rules.is_canadian() {
-            None
-        } else {
-            self.split_pending_summary()
-        }
-    }
-
-    /// The summary without the ELD status sentence: the hours alone, for a
-    /// warning where the status tells the driver nothing.
-    pub fn hours_summary(&self, mode: &str) -> String {
-        self.summary_with(mode, false)
-    }
-
-    fn summary_with(&self, mode: &str, with_status: bool) -> String {
-        if is_non_enforced(mode) {
-            return ENFORCEMENT_OFF.to_string();
-        }
-        if self.rules != HosRules::Us {
-            return self.summary_non_us(mode);
-        }
-        let (drive_limit, duty_limit, break_after) =
-            limits(mode).expect("HOS mode is realistic or relaxed");
-        let drive_left = py_max(0.0, drive_limit - self.driving_min) / 60.0;
-        let duty_left = py_max(0.0, duty_limit - self.duty_min) / 60.0;
-        let break_left = self.break_left_h(break_after);
-        if self.in_violation(mode) {
-            let blown: Vec<&str> = self
-                .statuses(mode)
-                .iter()
-                .filter(|s| self.limit_is_blown(s.remaining_min))
-                .map(|s| s.kind)
-                .collect();
-            if blown == ["break"] {
-                return "Hours of service: 30-minute break overdue.".to_string();
-            }
-            if blown == ["cycle"] {
-                return "Hours of service: your 70-hour cycle is used up. \
-                        Take a 34-hour restart, or wait for hours to age off your \
-                        8-day ledger."
-                    .to_string();
-            }
-            return "Hours of service: past your limit. Sleep 10 hours at a rest stop to reset."
-                .to_string();
-        }
-        // The status is its own whole sentence per status, so a catalog
-        // translates "on duty not driving" with the sentence around it rather
-        // than as a loose fragment.
-        let status = match self.status.as_str() {
-            "driving" => "ELD status driving.".to_string(),
-            "on_duty_not_driving" => "ELD status on duty not driving.".to_string(),
-            "off_duty" => "ELD status off duty.".to_string(),
-            "sleeper_berth" => "ELD status sleeper berth.".to_string(),
-            other => format!("ELD status {}.", other.replace('_', " ")),
-        };
-        let hours = if !enforces_shift_window(mode) {
-            if self.break_waived {
-                format!(
-                    "Hours of service: {} of driving left.",
-                    duration_text(drive_left),
-                )
-            } else if break_left <= 0.0 {
-                format!(
-                    "Hours of service: {} of driving left, 30-minute break overdue.",
-                    duration_text(drive_left),
-                )
-            } else {
-                format!(
-                    "Hours of service: {} of driving left, 30-minute break due in {}.",
-                    duration_text(drive_left),
-                    duration_text(break_left),
-                )
-            }
-        } else if duty_left <= break_left {
-            format!(
-                "Hours of service: {} of driving left, {} left in the duty window.",
-                duration_text(drive_left),
-                duration_text(duty_left),
-            )
-        } else {
-            format!(
-                "Hours of service: {} of driving left, 30-minute break due in {}, \
-                 {} left in the duty window.",
-                duration_text(drive_left),
-                duration_text(break_left),
-                duration_text(duty_left),
-            )
-        };
-        let mut sentences = if with_status {
-            vec![status, hours]
-        } else {
-            vec![hours]
-        };
-        if let Some(remaining) = self
-            .cycle_remaining_min(mode)
-            .filter(|r| *r <= CYCLE_SPEAK_MIN)
-        {
-            sentences.push(format!(
-                "Cycle: {} of 70 hours used, {} left.",
-                duration_text(self.cycle_used_min() / 60.0),
-                duration_text(remaining / 60.0),
-            ));
-        }
-        if let Some(pending) = self.split_pending_summary() {
-            sentences.push(pending.to_string());
-        }
-        if self.safe_parking_grace == SafeParkingGrace::Active {
-            sentences.push("Safe-parking grace active to the nearest rest stop.".to_string());
-        }
-        sentences.join(" ")
-    }
-
-    fn summary_non_us(&self, mode: &str) -> String {
-        let rule_limits = self.non_us_limits().expect("non-US rules selected");
-        if self.in_violation(mode) {
-            let blown: Vec<&str> = self
-                .statuses(mode)
-                .iter()
-                .filter(|status| self.limit_is_blown(status.remaining_min))
-                .map(|status| status.kind)
-                .collect();
-            let advice = reset_advice(blown.first().copied().unwrap_or("drive"), self.rules);
-            if blown == ["cycle"] {
-                let cycle_text = match self.rules {
-                    HosRules::Alaska => "your 80-hour cycle is used up",
-                    HosRules::CanadaSouth60 => "your 70-hour Canadian cycle is used up",
-                    HosRules::CanadaNorth60 => "your 80-hour Canadian cycle is used up",
-                    HosRules::Us => unreachable!(),
-                };
-                return format!("Hours of service: {cycle_text}. {advice}");
-            }
-            return format!("Hours of service: past your limit. {advice}");
-        }
-
-        let drive_left = py_max(0.0, rule_limits.drive_limit - rule_limits.drive_used) / 60.0;
-        let duty_left = py_max(0.0, rule_limits.duty_limit - rule_limits.duty_used) / 60.0;
-        let shift_left = rule_limits
-            .shift_limit
-            .map(|limit| py_max(0.0, limit - rule_limits.shift_used) / 60.0);
-        let lead = if !enforces_shift_window(mode) {
-            match self.rules {
-                HosRules::Alaska => format!(
-                    "Alaska hours rules. {} of driving left.",
-                    duration_text(drive_left),
-                ),
-                HosRules::CanadaSouth60 => format!(
-                    "Canadian hours rules. {} of driving left.",
-                    duration_text(drive_left),
-                ),
-                HosRules::CanadaNorth60 => format!(
-                    "North of 60 hours rules. {} of driving left.",
-                    duration_text(drive_left),
-                ),
-                HosRules::Us => unreachable!(),
-            }
-        } else {
-            match (self.rules, shift_left) {
-                (HosRules::Alaska, _) => format!(
-                    "Alaska hours rules. {} of driving and {} on duty left.",
-                    duration_text(drive_left),
-                    duration_text(duty_left),
-                ),
-                (HosRules::CanadaSouth60, Some(shift_left)) => format!(
-                    "Canadian hours rules. {} of driving, {} on duty, and {} of shift left.",
-                    duration_text(drive_left),
-                    duration_text(duty_left),
-                    duration_text(shift_left),
-                ),
-                (HosRules::CanadaNorth60, Some(shift_left)) => format!(
-                    "North of 60 hours rules. {} of driving, {} on duty, and {} of shift left.",
-                    duration_text(drive_left),
-                    duration_text(duty_left),
-                    duration_text(shift_left),
-                ),
-                (HosRules::Us, _) | (_, None) => unreachable!(),
-            }
-        };
-        let status = self.status.replace('_', " ");
-        let cycle_clause = match self.cycle_remaining_min(mode) {
-            Some(remaining) if remaining <= CYCLE_SPEAK_MIN => format!(
-                " Cycle: {} used of {}, {} left.",
-                duration_text(self.cycle_used_min_within(self.cycle_window_min()) / 60.0),
-                duration_text(rule_limits.cycle_limit / 60.0),
-                duration_text(remaining / 60.0),
-            ),
-            _ => String::new(),
-        };
-        let suffix = if self.rules == HosRules::Alaska {
-            self.split_pending_summary()
-                .map(|pending| format!(" {pending}"))
-                .unwrap_or_default()
-        } else {
-            String::new()
-        };
-        let grace = if self.safe_parking_grace == SafeParkingGrace::Active {
-            " Safe-parking grace active to the nearest rest stop."
-        } else {
-            ""
-        };
-        format!("{lead} ELD status {status}.{cycle_clause}{suffix}{grace}")
-    }
-
-    // -- the one-answer readouts ------------------------------------------------
-    //
-    // `summary` speaks the whole picture; these three answer one question each,
-    // for the Alt A, Alt S, and Alt D keys (see DrivingControlsMixin). None may
-    // go silent -- a blind driver cannot tell a quiet key from a dead one -- and
-    // none names a limit in hours: remaining time is read from the live
-    // clock so the spoken number stays true if the limits ever move.
-
-    /// (driving, duty window, break) hours left, floored at zero.
-    /// The summary one limit per line, for the logbook: driving left, the
-    /// break, the duty window, and a pending split. Enforcement off and a
-    /// violation each stay one line, because each is one fact.
-    pub fn summary_lines(&self, mode: &str) -> Vec<String> {
-        if self.rules != HosRules::Us {
-            return vec![self.summary(mode)];
-        }
-        if is_non_enforced(mode) || self.in_violation(mode) {
-            return vec![self.summary(mode)];
-        }
-        let (drive_left, duty_left, break_left) = self.hours_left(mode);
-        let mut lines = vec![format!("Driving left: {}.", duration_text(drive_left))];
-        if !enforces_shift_window(mode) {
-            if !self.break_waived {
-                if break_left <= 0.0 {
-                    lines.push("30-minute break overdue.".to_string());
-                } else {
-                    lines.push(format!(
-                        "30-minute break due in {}.",
-                        duration_text(break_left)
-                    ));
-                }
-            }
-        } else if duty_left <= break_left {
-            lines.push(format!("Duty window left: {}.", duration_text(duty_left)));
-        } else {
-            lines.push(format!(
-                "30-minute break due in {}.",
-                duration_text(break_left)
-            ));
-            lines.push(format!(
-                "Duty window closes in {}.",
-                duration_text(duty_left)
-            ));
-        }
-        if let Some(remaining) = self.cycle_remaining_min(mode) {
-            if remaining <= CYCLE_SPEAK_MIN {
-                lines.push(format!(
-                    "Cycle: {} of 70 hours used, {} left.",
-                    duration_text(self.cycle_used_min() / 60.0),
-                    duration_text(remaining / 60.0),
-                ));
-            }
-        }
-        if let Some(pending) = self.split_pending_summary() {
-            lines.push(pending.to_string());
-        }
-        if self.safe_parking_grace == SafeParkingGrace::Active {
-            lines.push("Safe-parking grace active to the nearest rest stop.".to_string());
-        }
-        lines
-    }
-
-    fn hours_left(&self, mode: &str) -> (f64, f64, f64) {
-        let (drive_limit, duty_limit, break_after) =
-            limits(mode).expect("HOS mode is realistic or relaxed");
-        (
-            py_max(0.0, drive_limit - self.driving_min) / 60.0,
-            py_max(0.0, duty_limit - self.duty_min) / 60.0,
-            self.break_left_h(break_after),
-        )
-    }
-
-    /// Hours until the 30-minute break, or infinity while it is waived.
-    fn break_left_h(&self, break_after: f64) -> f64 {
-        if self.break_waived {
-            f64::INFINITY
-        } else {
-            py_max(0.0, break_after - self.since_break_min) / 60.0
-        }
-    }
-
-    /// Which blown limit ended the shift, or None; the driving clock leads.
-    pub fn shift_over_kind(&self, mode: &str) -> Option<&'static str> {
-        let statuses = self.statuses(mode);
-        let blown = |kind: &str| {
-            statuses
-                .iter()
-                .any(|s| s.kind == kind && self.limit_is_blown(s.remaining_min))
-        };
-        if blown("drive") {
-            Some("drive")
-        } else if blown("duty") {
-            Some("duty")
-        } else if blown("shift") {
-            Some("shift")
-        } else if blown("cycle") {
-            Some("cycle")
-        } else {
-            None
-        }
-    }
-
-    /// Alt A's note when the shift is spent. Under safe-parking grace the
-    /// driver may still roll to the nearest rest stop, and the readout says
-    /// so: "Out of hours." alone read as parked for the night.
-    fn out_of_hours_note(&self) -> &'static str {
-        if self.safe_parking_grace == SafeParkingGrace::Active {
-            "Out of hours. Safe-parking grace active to the nearest rest stop."
-        } else {
-            "Out of hours."
-        }
-    }
-
-    /// Alt A: how much of this shift is spent -- not the hours on this run.
-    pub fn wheel_time_summary(&self, mode: &str, terse: bool) -> String {
-        if let Some(rule_limits) = self.non_us_limits() {
-            let fresh = rule_limits.drive_used <= 0.0;
-            let driven = duration_text(rule_limits.drive_used / 60.0);
-            let lead = if terse {
-                if fresh {
-                    "At the wheel: no driving yet".to_string()
-                } else {
-                    format!("At the wheel {driven}")
-                }
-            } else {
-                let spent = if fresh {
-                    "no driving yet".to_string()
-                } else {
-                    format!("{driven} driving")
-                };
-                format!(
-                    "At the wheel so far: {spent}, {} on duty this shift",
-                    duration_text(rule_limits.duty_used / 60.0)
-                )
-            };
-            let note = if limits(mode).is_none() {
-                ENFORCEMENT_OFF
-            } else if self.shift_over_kind(mode).is_some() {
-                self.out_of_hours_note()
-            } else {
-                ""
-            };
-            return format!("{lead}. {note}").trim_end().to_string();
-        }
-        let fresh = self.driving_min <= 0.0;
-        let driven = duration_text(self.driving_min / 60.0);
-        let lead = if terse {
-            if fresh {
-                "At the wheel: no driving yet".to_string()
-            } else {
-                format!("At the wheel {driven}")
-            }
-        } else {
-            let spent = if fresh {
-                "nothing yet".to_string()
-            } else {
-                driven.clone()
-            };
-            format!(
-                "Driven {spent}. On duty {}",
-                duration_text(self.duty_min / 60.0)
-            )
-        };
-        let note = if limits(mode).is_none() {
-            ENFORCEMENT_OFF
-        } else if self.shift_over_kind(mode).is_some() {
-            self.out_of_hours_note()
-        } else if self.hours_left(mode).2 <= 0.0 {
-            "Your 30-minute break is overdue."
-        } else {
-            ""
-        };
-        format!("{lead}. {note}").trim_end().to_string()
-    }
-
-    /// Alt S: when the 30-minute break comes due.
-    pub fn break_summary(&self, mode: &str, terse: bool) -> String {
-        if self.rules != HosRules::Us {
-            if limits(mode).is_none() {
-                return format!("Break: none required. {ENFORCEMENT_OFF}");
-            }
-            if let Some(kind) = self.shift_over_kind(mode) {
-                return format!(
-                    "No 30-minute break is required. {} {}",
-                    shift_over(kind, self.rules).1,
-                    reset_advice(kind, self.rules),
-                );
-            }
-            return match self.rules {
-                HosRules::Alaska => {
-                    "No 30-minute break is required under Alaska hours rules.".to_string()
-                }
-                HosRules::CanadaSouth60 | HosRules::CanadaNorth60 => {
-                    "No 30-minute break is required under Canadian hours rules.".to_string()
-                }
-                HosRules::Us => unreachable!(),
-            };
-        }
-        if limits(mode).is_none() {
-            return format!("Break: none required. {ENFORCEMENT_OFF}");
-        }
-        if self.break_waived && self.shift_over_kind(mode).is_none() {
-            return "No 30-minute break is required with cattle aboard.".to_string();
-        }
-        let (_drive_left, duty_left, break_left) = self.hours_left(mode);
-        let over = self.shift_over_kind(mode);
-        let mut answer;
-        let detail;
-        if break_left <= 0.0 {
-            answer = "Break overdue".to_string();
-            detail = if terse {
-                ""
-            } else {
-                " Take a 30 minute break at a rest stop."
-            };
-        } else {
-            answer = format!(
-                "30-minute break due in {}{}",
-                duration_text(break_left),
-                if terse { "" } else { " of driving" }
-            );
-            detail = "";
-            if enforces_shift_window(mode) && over.is_none() && duty_left <= break_left {
-                // summary drops the break when the window closes first; a key
-                // pressed for the break answers it, then the overriding fact.
-                answer.push_str(&if terse {
-                    format!(", duty window {}", duration_text(duty_left))
-                } else {
-                    format!(", {} left in the duty window", duration_text(duty_left))
-                });
-            }
-        }
-        if let Some(kind) = over {
-            return format!(
-                "{answer}, but you are {}. {}",
-                shift_over(kind, self.rules).0,
-                reset_advice(kind, self.rules)
-            );
-        }
-        format!("{answer}.{detail}")
-    }
-
-    /// Alt D: what ends this shift. Both clocks are named; the binding one leads.
-    pub fn drive_time_summary(&self, mode: &str, terse: bool) -> String {
-        if limits(mode).is_none() {
-            let no_limit = format!(
-                "Driving time left: no limit{}",
-                if terse { "" } else { ", and no duty window" }
-            );
-            return format!("{no_limit}. {ENFORCEMENT_OFF}");
-        }
-        if let Some(rule_limits) = self.non_us_limits() {
-            if let Some(kind) = self.shift_over_kind(mode) {
-                let mut text = format!(
-                    "{} {}",
-                    shift_over(kind, self.rules).1,
-                    reset_advice(kind, self.rules)
-                );
-                if self.safe_parking_grace == SafeParkingGrace::Active {
-                    text.push_str(" Safe-parking grace active to the nearest rest stop.");
-                }
-                return text;
-            }
-            let drive_left = py_max(0.0, rule_limits.drive_limit - rule_limits.drive_used) / 60.0;
-            let duty_left = py_max(0.0, rule_limits.duty_limit - rule_limits.duty_used) / 60.0;
-            let mut clauses = vec![format!("Driving time left: {}", duration_text(drive_left))];
-            if enforces_shift_window(mode) {
-                clauses.push(format!("On-duty time left: {}", duration_text(duty_left)));
-                if let Some(shift_limit) = rule_limits.shift_limit {
-                    let shift_left = py_max(0.0, shift_limit - rule_limits.shift_used) / 60.0;
-                    clauses.push(format!("Shift time left: {}", duration_text(shift_left)));
-                }
-            }
-            let mut text = if terse {
-                format!("{}.", clauses.join(", "))
-            } else {
-                format!("{}.", clauses.join(". "))
-            };
-            if self.safe_parking_grace == SafeParkingGrace::Active {
-                text.push_str(" Safe-parking grace active to the nearest rest stop.");
-            }
-            return text;
-        }
-        let (drive_left, duty_left, break_left) = self.hours_left(mode);
-        if let Some(kind) = self.shift_over_kind(mode) {
-            let mut text = format!(
-                "{} {}",
-                shift_over(kind, self.rules).1,
-                reset_advice(kind, self.rules)
-            );
-            if self.safe_parking_grace == SafeParkingGrace::Active {
-                text.push_str(" Safe-parking grace active to the nearest rest stop.");
-            }
-            return text;
-        }
-        let drive_text = format!("Driving time left: {}", duration_text(drive_left));
-        if !enforces_shift_window(mode) {
-            let mut text = drive_text;
-            if break_left <= 0.0 {
-                text.push_str(if terse {
-                    ", break overdue"
-                } else {
-                    ". Your 30-minute break is overdue and comes first"
-                });
-            }
-            if self.safe_parking_grace == SafeParkingGrace::Active {
-                return format!("{text}. Safe-parking grace active to the nearest rest stop.");
-            }
-            return match self.split_pending_spoken() {
-                Some(pending) => format!("{text}. {pending}"),
-                None => format!("{text}."),
-            };
-        }
-        let duty_text = format!("Duty window closes in {}", duration_text(duty_left));
-        let duty_binds = duty_left <= drive_left; // the window, not the wheel, ends this shift
-        let mut text = if terse {
-            if duty_binds {
-                format!(
-                    "Duty window {}, {}",
-                    duration_text(duty_left),
-                    drive_text.to_lowercase()
-                )
-            } else {
-                format!("{drive_text}, duty window {}", duration_text(duty_left))
-            }
-        } else if duty_binds {
-            format!("{duty_text}. {drive_text}")
-        } else {
-            format!("{drive_text}. {duty_text}")
-        };
-        if break_left <= 0.0 {
-            text.push_str(if terse {
-                ", break overdue"
-            } else {
-                ". Your 30-minute break is overdue and comes first"
-            });
-        }
-        if self.safe_parking_grace == SafeParkingGrace::Active {
-            return format!("{text}. Safe-parking grace active to the nearest rest stop.");
-        }
-        match self.split_pending_spoken() {
-            Some(pending) => format!("{text}. {pending}"),
-            None => format!("{text}."),
-        }
-    }
-
-    /// One clause relating an ETA to the nearest HOS limit, or ''.
-    ///
-    /// Used by the stop details screen: says whether the player would reach
-    /// the stop before the limit that matters most right now. Mirrors
-    /// `summary`'s omission rule -- when the duty window closes before the
-    /// break is due, the break is irrelevant and never mentioned.
-    pub fn arrival_note(&self, mode: &str, eta_min: f64) -> String {
-        if is_non_enforced(mode) || self.in_violation(mode) {
-            return String::new();
-        }
-        if let Some(rule_limits) = self.non_us_limits() {
-            let (drive_phrase, duty_phrase, cycle_phrase, cycle_name) = match self.rules {
-                HosRules::Alaska => (
-                    "your Alaska driving limit runs out",
-                    "your 20-hour on-duty limit runs out",
-                    "your 80-hour cycle runs out",
-                    "80-hour cycle",
-                ),
-                HosRules::CanadaSouth60 => (
-                    "your Canadian driving limit runs out",
-                    "your Canadian on-duty limit runs out",
-                    "your 70-hour Canadian cycle runs out",
-                    "70-hour Canadian cycle",
-                ),
-                HosRules::CanadaNorth60 => (
-                    "your Canadian driving limit runs out",
-                    "your Canadian on-duty limit runs out",
-                    "your 80-hour Canadian cycle runs out",
-                    "80-hour Canadian cycle",
-                ),
-                HosRules::Us => unreachable!(),
-            };
-            let mut candidates = vec![(
-                "drive",
-                rule_limits.drive_limit - rule_limits.drive_used,
-                drive_phrase,
-                "driving limit",
-            )];
-            if enforces_shift_window(mode) {
-                candidates.push((
-                    "duty",
-                    rule_limits.duty_limit - rule_limits.duty_used,
-                    duty_phrase,
-                    "on-duty limit",
-                ));
-                if let Some(shift_limit) = rule_limits.shift_limit {
-                    let shift_phrase = match self.rules {
-                        HosRules::CanadaSouth60 => {
-                            "your shift reaches 16 hours after your last 8 hours off"
-                        }
-                        HosRules::CanadaNorth60 => {
-                            "your shift reaches 20 hours after your last 8 hours off"
-                        }
-                        _ => unreachable!(),
-                    };
-                    candidates.push((
-                        "shift",
-                        shift_limit - rule_limits.shift_used,
-                        shift_phrase,
-                        "shift limit",
-                    ));
-                }
-            }
-            if let Some(cycle_left) = self.cycle_remaining_min(mode) {
-                candidates.push(("cycle", cycle_left, cycle_phrase, cycle_name));
-            }
-            let mut nearest = candidates[0];
-            for candidate in &candidates[1..] {
-                if candidate.1 < nearest.1 {
-                    nearest = *candidate;
-                }
-            }
-            if eta_min < nearest.1 {
-                return format!(" You would arrive before {}.", nearest.2);
-            }
-            return format!(
-                " Your {} comes about {} before you would reach it.",
-                nearest.3,
-                duration_text((eta_min - nearest.1) / 60.0),
-            );
-        }
-        let (drive_limit, duty_limit, break_after) =
-            limits(mode).expect("HOS mode is realistic or relaxed");
-        let drive_left = drive_limit - self.driving_min;
-        let duty_left = duty_limit - self.duty_min;
-        let break_left = break_after - self.since_break_min;
-        let mut candidates = vec![(
-            "drive",
-            drive_left,
-            "your driving time for this shift runs out",
-        )];
-        if enforces_shift_window(mode) {
-            candidates.push(("duty", duty_left, "your duty window closes"));
-        }
-        if let Some(cycle_left) = self.cycle_remaining_min(mode) {
-            candidates.push(("cycle", cycle_left, "your 70-hour cycle runs out"));
-        }
-        if (!enforces_shift_window(mode) || duty_left > break_left) && !self.break_waived {
-            candidates.push(("break", break_left, "your 30-minute break is due"));
-        }
-        let mut nearest = candidates[0];
-        for candidate in &candidates[1..] {
-            if candidate.1 < nearest.1 {
-                nearest = *candidate;
-            }
-        }
-        let (kind, nearest_min, phrase) = nearest;
-        if eta_min < nearest_min {
-            return format!(" You would arrive before {phrase}.");
-        }
-        let gap_h = (eta_min - nearest_min) / 60.0;
-        let limit_name = match kind {
-            "drive" => "driving-time limit",
-            "duty" => "duty window",
-            "cycle" => "70-hour cycle",
-            _ => "break",
-        };
-        format!(
-            " Your {limit_name} comes about {} before you would reach it.",
-            duration_text(gap_h)
-        )
     }
 
     pub fn split_pending_summary(&self) -> Option<&'static str> {
@@ -2029,10 +1260,10 @@ impl HosClock {
         }
         let last = rest_events.last()?;
         if last.status == "sleeper_berth" && last.minutes >= SPLIT_LONG_ALT_MIN {
-            return Some("Split rest started: 2 more hours off duty or in the sleeper finish it.");
+            return Some("Split rest started: 2 more hours of rest finish it.");
         }
         if last.status == "sleeper_berth" && last.minutes >= SPLIT_LONG_MIN {
-            return Some("Split rest started: 3 more hours off duty or in the sleeper finish it.");
+            return Some("Split rest started: 3 more hours of rest finish it.");
         }
         if last.minutes >= SPLIT_SHORT_ALT_MIN {
             return Some("Split rest started: 7 more hours in the sleeper finish it.");
@@ -2113,6 +1344,9 @@ impl HosClock {
                     "road_trip_canada_km".to_string(),
                     json!(self.road_trip_canada_km),
                 );
+            }
+            if self.counted_under != super::CountedUnder::Unknown {
+                obj.insert("counted_under".to_string(), json!(self.counted_under.key()));
             }
         }
         data
@@ -2222,6 +1456,9 @@ impl HosClock {
             destination_goal,
             personal_travel,
             road_trip_canada_km: py_float_or(obj.get("road_trip_canada_km"), 0.0).unwrap_or(0.0),
+            counted_under: super::CountedUnder::from_key(
+                obj.get("counted_under").and_then(Value::as_str),
+            ),
         })
     }
 }

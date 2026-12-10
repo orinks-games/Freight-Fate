@@ -451,7 +451,7 @@ pub fn motel_rest_deadline_crunch() -> Outcome {
     }
     // The shorter rest lines (2026-10-17) say what the sleep reset rather
     // than "you wake fresh".
-    if !confirmation.contains("clocks reset") {
+    if !confirmation.contains("hours reset") && !confirmation.contains("work day reset") {
         findings.push("motel confirmation line dropped what the sleep reset".to_string());
     }
     outcome(

@@ -170,20 +170,20 @@ impl RestartOffer {
         let body = match (self, place) {
             (Self::None, _) => return None,
             (_, RestartPlace::Terminal) => format!(
-                "A fresh cycle and fresh hours of service. Sleep takes off 8 points of fatigue \
-                 an hour. Clock advances {span}."
+                "Resets your weekly hours and your driving hours. Sleep takes off 8 points of \
+                 fatigue an hour. Clock advances {span}."
             ),
             (_, RestartPlace::Sleeper) => format!(
-                "A fresh cycle and fresh hours of service. Sleep takes off 8 points of fatigue \
-                 an hour. Clock and deadline advance {span}."
+                "Resets your weekly hours and your driving hours. Sleep takes off 8 points of \
+                 fatigue an hour. Clock and deadline advance {span}."
             ),
             (_, RestartPlace::Lot) => format!(
-                "A fresh cycle with poor rest: 5 points of fatigue off an hour, never below 30. \
-                 Clock and deadline advance {span}."
+                "Resets your weekly hours and your driving hours, with poor rest: 5 points of \
+                 fatigue off an hour, never below 30. Clock and deadline advance {span}."
             ),
             (_, RestartPlace::Motel) => format!(
-                "A real bed, paid from your own pocket. A fresh cycle and fresh hours of \
-                 service. Sleep takes off 8 points of fatigue an hour. Clock and deadline \
+                "A real bed, paid from your own pocket. Resets your weekly hours and your \
+                 driving hours. Sleep takes off 8 points of fatigue an hour. Clock and deadline \
                  advance {span}."
             ),
         };
@@ -198,9 +198,9 @@ impl RestartOffer {
         let span = self.span();
         match self {
             Self::Finish { .. } => {
-                format!("Rested {span} more. It is {clock}, {time_of_day}. Cycle clock reset.")
+                format!("Rested {span} more. It is {clock}, {time_of_day}. Weekly hours reset.")
             }
-            _ => format!("Rested {span}. It is {clock}, {time_of_day}. Cycle clock reset."),
+            _ => format!("Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."),
         }
     }
 
@@ -224,8 +224,8 @@ impl RestartOffer {
     pub fn effect_text(self) -> String {
         let hours = self.hours().unwrap_or(0);
         format!(
-            "{hours} hours off in a row restart your cycle and reset your driving hours and legal \
-             driving window."
+            "{hours} hours off in a row reset your weekly hours, your driving hours and your \
+             work day."
         )
     }
 }
@@ -278,7 +278,7 @@ impl HosClock {
         let left = self.cycle_remaining_min(mode)?;
         (left <= 0.0).then(|| {
             format!(
-                "Your cycle is still used up. Rest {} more to restart it.",
+                "Weekly hours still used up. Rest {} more to finish the restart.",
                 duration_text(self.restart_remaining_min() / 60.0)
             )
         })

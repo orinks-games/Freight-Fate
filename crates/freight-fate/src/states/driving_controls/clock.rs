@@ -115,9 +115,6 @@ impl DrivingState {
             } else {
                 format!(" {clause}")
             };
-            if let Some(us) = self.us_hours_ahead(ctx) {
-                tail.push_str(&format!(" {us}"));
-            }
             tail.push_str(&self.hos_key_notice(ctx));
             tail
         };
@@ -139,8 +136,8 @@ impl DrivingState {
             };
             if self.road_trip_off_duty(ctx) {
                 ctx.say(&format!(
-                    "{now} Personal road trip, arrival in {eta:.1} hours. Off duty, hours of \
-                     service paused, no deadline."
+                    "{now} Personal road trip, arrival in {eta:.1} hours. Hours of service \
+                     paused, no deadline."
                 ));
             } else {
                 ctx.say(&format!(
@@ -225,40 +222,12 @@ impl DrivingState {
         if let Some(clause) = self.co_driver_clock_clause(ctx) {
             return clause;
         }
-        let Some(limit) = hos_of(ctx).next_limit(&ctx.settings.hos_mode) else {
-            return String::new();
-        };
-        if limit.remaining_min <= 0.0 {
-            return match limit.kind {
-                "break" => "Break overdue.",
-                "drive" => "Out of driving time for this shift.",
-                "shift" => "Your shift limit has been reached.",
-                _ => "Your duty window has closed.",
-            }
-            .to_string();
-        }
-        let left = hos::duration_text(limit.remaining_min / 60.0);
-        match limit.kind {
-            "break" => format!("30-minute break due in {left}."),
-            "drive" => format!("Driving time left: {left}."),
-            "shift" => format!("Shift time left: {left}."),
-            _ => format!("Duty window closes in {left}."),
-        }
-    }
-
-    /// The US hours line, and a US split under way, for the C key under
-    /// Canadian rules on a road that enters the United States (director,
-    /// 2026-11-25); None with the co-driver at the wheel or on a road that
-    /// stays in Canada.
-    fn us_hours_ahead(&self, ctx: &GameContext) -> Option<String> {
-        if self.co_driver_clock_clause(ctx).is_some() {
-            return None;
-        }
-        let hos = hos_of(ctx);
-        if !hos.rules.is_canadian() || self.trip.road_ahead_stays_in_canada() {
-            return None;
-        }
-        hos.us_hours_readout(&ctx.settings.hos_mode)
+        let terse = self.terse_speech(ctx);
+        hos_of(ctx).clock_clause(
+            &ctx.settings.hos_mode,
+            self.trip.road_ahead_stays_in_canada(),
+            terse,
+        )
     }
 
     /// `_hos_key_notice()`: where the hours detail went, for the first few
@@ -287,24 +256,26 @@ impl DrivingState {
     /// behind you.
     pub fn speak_hos_wheel_time(&mut self, ctx: &mut GameContext) {
         if self.road_trip_off_duty(ctx) {
-            ctx.say("Personal road trip, off duty, hours of service paused.");
+            ctx.say("Personal road trip, hours of service paused.");
             return;
         }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let text = hos_of(ctx).wheel_time_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let text = hos_of(ctx).wheel_time_summary_ahead(&mode, stays, terse);
         ctx.say(&text);
     }
 
     /// `_speak_hos_break()`: Alt S -- when the 30-minute break comes due.
     pub fn speak_hos_break(&mut self, ctx: &mut GameContext) {
         if self.road_trip_off_duty(ctx) {
-            ctx.say("Personal road trip, off duty, hours of service paused.");
+            ctx.say("Personal road trip, hours of service paused.");
             return;
         }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let text = hos_of(ctx).break_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let text = hos_of(ctx).break_summary(&mode, stays, terse);
         ctx.say(&text);
     }
 
@@ -312,12 +283,13 @@ impl DrivingState {
     /// can legally stop before it.
     pub fn speak_hos_drive_left(&mut self, ctx: &mut GameContext) {
         if self.road_trip_off_duty(ctx) {
-            ctx.say("Personal road trip, off duty, hours of service paused.");
+            ctx.say("Personal road trip, hours of service paused.");
             return;
         }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let mut text = hos_of(ctx).drive_time_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let mut text = hos_of(ctx).drive_time_summary(&mode, stays, terse);
         if !terse {
             let route = self.hos_route_context(ctx);
             if !route.is_empty() {

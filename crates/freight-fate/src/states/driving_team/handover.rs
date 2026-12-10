@@ -3,18 +3,67 @@
 use ff_core::models::business_constants::is_owner_operator;
 use ff_core::models::co_driver::{self, Pairing};
 use ff_core::models::jobs::Job;
-use ff_core::sim::hos::{self, HosClock};
+use ff_core::sim::hos::{self, HosClock, ParkedRestEvent, RejoinedRest};
 
 use crate::app::{GameContext, Say};
 use crate::states::base::MenuItem;
 use crate::states::driving::DrivingState;
-use crate::states::driving_core::profile_of;
+use crate::states::driving_core::{hos_of, profile_mut_of, profile_of};
 use crate::states::driving_pause_states::PauseMenuState;
 
 use super::pilot::StopPurpose;
 use super::TeamMode;
 
+/// Below this the truck has not moved: the creep of a parked truck on a
+/// grade is not a drive.
+const PARKED_MPH: f64 = 0.5;
+
 impl DrivingState {
+    /// Move the held rest ([`ParkedRest`]); a handover from a held rest
+    /// hands back the rest to rejoin.
+    pub fn parked_rest_event(&mut self, event: ParkedRestEvent) -> Option<RejoinedRest> {
+        let (next, rejoined) = std::mem::take(&mut self.parked_rest).next(event);
+        self.parked_rest = next;
+        rejoined
+    }
+
+    /// Each frame with the player at the wheel, before the frame's minutes
+    /// are booked: moving or starting the engine breaks a held rest, and
+    /// the first parked frame after a rest holds it.
+    pub(crate) fn track_parked_rest(&mut self, ctx: &GameContext, frame_min: f64) {
+        if self.co_driver_driving() {
+            return;
+        }
+        let event = if self.trip.truck.speed_mph() > PARKED_MPH {
+            ParkedRestEvent::Moved
+        } else if self.trip.truck.engine_on {
+            ParkedRestEvent::EngineStarted
+        } else if !self.parked_rest.is_held() && hos_of(ctx).resting() {
+            ParkedRestEvent::ParkedAfterRest {
+                clock: Box::new(hos_of(ctx).clone()),
+                now_h: self.absolute_game_hour(ctx, None) - frame_min / 60.0,
+            }
+        } else {
+            return;
+        };
+        self.parked_rest_event(event);
+    }
+
+    /// A handover from a truck that has sat parked with the engine off
+    /// since a rest rejoins that rest (owner ruling 2026-12-09): the
+    /// parked minutes go back on the clock and the logbook as more of the
+    /// rest, so the berth time after the handover continues it.
+    pub(crate) fn rejoin_parked_rest(&mut self, ctx: &mut GameContext) {
+        let Some(rest) = self.parked_rest_event(ParkedRestEvent::HandedOver) else {
+            return;
+        };
+        let now_h = self.absolute_game_hour(ctx, None);
+        let parked_min = ((now_h - rest.rest_ended_h) * 60.0).max(0.0);
+        let p = profile_mut_of(ctx);
+        p.hos = HosClock::rejoin_rest(&rest.at_rest_end, parked_min);
+        p.duty_log.rejoin_rest(rest.rest_ended_h, now_h);
+    }
+
     /// Who would take the wheel: this load's co-driver, or the one dispatch
     /// would pair.
     pub fn team_pairing(&self, ctx: &GameContext) -> Pairing {

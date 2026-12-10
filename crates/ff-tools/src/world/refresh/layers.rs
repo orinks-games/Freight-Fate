@@ -98,6 +98,9 @@ pub const LAYERS: &[Layer] = &[
         report: false,
         monthly: false,
     },
+    // Runs with `--pbf` only: the ledger keeps towns across water out. A
+    // fresh water judgement takes `--water` and `--bridges` as well; see the
+    // villages_across_water.jsonl section of the corrections README.
     Layer {
         name: "villages",
         command: "osm-villages",

@@ -8,26 +8,29 @@
 //! "Golden Gate") takes its article from the kind the map tags it with:
 //! "Crossing the Rivière Blanche.", "Crossing Lac Saint-Jean.".
 //!
-//! The rule (director, brief 5 and its two rulings, 2026-12-09). A kind
-//! word matches anywhere in the name, as a whole word, case aside:
+//! The rule (director, brief 5 and its two rulings, 2026-12-09; rule 4
+//! reworded 2026-12-10). A kind word matches anywhere in the name, as a
+//! whole word, case aside:
 //!
 //! 1. A name that starts with The takes no added article. One that starts
 //!    with Le, La, Les or L' takes none unless it holds an English kind word
-//!    from rule 4 ("Crossing Le Petit Bras", "Crossing the La Plata River").
-//! 2. A name that starts with Lake or Lac takes none ("Crossing Lake of the
-//!    Woods", "Crossing Lake Washington Ship Canal").
+//!    from the "the" list below ("Crossing Le Petit Bras", "Crossing the La
+//!    Plata River", "Crossing La Belle Rivière").
+//! 2. A name that starts with Lake or Lac takes none when no other kind word
+//!    follows ("Crossing Lake of the Woods"). With one after it, rule 4
+//!    decides ("Crossing the Lac qui Parle River").
 //! 3. A name that begins "Bay of", "Gulf of", "Strait of" or "Straits of"
 //!    takes "the".
-//! 4. A name that holds River, Rio, Rivière, Canal, Channel, Strait,
-//!    Reservoir, Waterway, Narrows, Passage, Cut, Cutoff, Overflow,
-//!    Spillway, Floodway, Forebay, Pool, Flowage, Estuary or Seaway takes
-//!    "the" ("Crossing the South Fork Rio Grande", "Crossing the Indian
-//!    River Lagoon").
-//! 5. A name that holds Lake, Lac, Bay, Baie, Sound, Harbor, Harbour, Havre,
-//!    Inlet, Creek, Brook, Stream, Run, Ruisseau, Bayou, Lagoon, Pond,
-//!    Millpond, Cove, Outlet, Pit, Cours d'eau, Décharge, Kill, Branch,
-//!    Slough, Bight, Wash, Falls, Roads or Rapids takes none ("Crossing
-//!    Kenduskeag Stream").
+//! 4. Otherwise the last kind word in the name decides. River, Rio,
+//!    Rivière, Canal, Channel, Strait, Reservoir, Waterway, Narrows,
+//!    Passage, Cut, Cutoff, Overflow, Spillway, Floodway, Forebay, Pool,
+//!    Flowage, Estuary and Seaway take "the" ("Crossing the South Fork Rio
+//!    Grande", "Crossing the Lake Peosta Channel"). Lake, Lac, Bay, Baie,
+//!    Sound, Harbor, Harbour, Havre, Inlet, Creek, Brook, Stream, Run,
+//!    Ruisseau, Bayou, Lagoon, Pond, Millpond, Cove, Outlet, Pit, Décharge,
+//!    Kill, Branch, Slough, Bight, Wash, Falls, Roads and Rapids take none
+//!    ("Crossing Old River Lake", "Crossing Indian River Lagoon").
+//! 5. A name whose only kind word is Cours d'eau takes none.
 //! 6. Any other name takes the article of the map's kind: "the" for a
 //!    river, canal, channel, strait, reservoir, waterway, passage or narrows
 //!    ("Crossing the Rio Grande", "Crossing the Clark Fork", "Crossing the
@@ -169,21 +172,27 @@ fn words(low: &str) -> Vec<&str> {
 /// and the map's kind must decide.
 pub fn article_from_name(name: &str) -> Option<&'static str> {
     let low = name.trim().to_lowercase();
-    if low.starts_with("the ") || BARE_FIRST.iter().any(|p| low.starts_with(p)) {
+    let w = words(&low);
+    let is_kind = |x: &str| THE_WORDS.contains(&x) || BARE_WORDS.contains(&x);
+    if low.starts_with("the ") {
+        return Some("");
+    }
+    if BARE_FIRST.iter().any(|p| low.starts_with(p)) && !w.iter().skip(1).any(|x| is_kind(x)) {
         return Some("");
     }
     if FRENCH_ARTICLE.iter().any(|p| low.starts_with(p)) {
-        let english = words(&low).iter().any(|w| ENGLISH_THE_WORDS.contains(w));
+        let english = w.iter().any(|w| ENGLISH_THE_WORDS.contains(w));
         return Some(if english { "the " } else { "" });
     }
     if THE_FIRST.iter().any(|p| low.starts_with(p)) {
         return Some("the ");
     }
-    let w = words(&low);
-    if w.iter().any(|w| THE_WORDS.contains(w)) {
-        return Some("the ");
+    // The last kind word decides: "Old River Lake" is a lake, "Lake Peosta
+    // Channel" a channel.
+    if let Some(last) = w.iter().rev().find(|x| is_kind(x)) {
+        return Some(if THE_WORDS.contains(last) { "the " } else { "" });
     }
-    if w.iter().any(|w| BARE_WORDS.contains(w)) || BARE_PHRASES.iter().any(|p| low.contains(p)) {
+    if BARE_PHRASES.iter().any(|p| low.contains(p)) {
         return Some("");
     }
     None
@@ -242,7 +251,7 @@ mod tests {
             (
                 "Lake Washington Ship Canal",
                 "canal",
-                "Crossing Lake Washington Ship Canal",
+                "Crossing the Lake Washington Ship Canal",
             ),
             ("Lake of the Woods", "lake", "Crossing Lake of the Woods"),
             ("Bayou Teche", "river", "Crossing Bayou Teche"),
@@ -251,8 +260,21 @@ mod tests {
             (
                 "Indian River Lagoon",
                 "lagoon",
-                "Crossing the Indian River Lagoon",
+                "Crossing Indian River Lagoon",
             ),
+            ("Old River Lake", "lake", "Crossing Old River Lake"),
+            ("Cooper River Lake", "lake", "Crossing Cooper River Lake"),
+            (
+                "Lake Peosta Channel",
+                "river",
+                "Crossing the Lake Peosta Channel",
+            ),
+            (
+                "Lac qui Parle River",
+                "river",
+                "Crossing the Lac qui Parle River",
+            ),
+            ("La Belle Rivière", "river", "Crossing La Belle Rivière"),
             ("Big Creek", "creek", "Crossing Big Creek"),
             (
                 "Bonnet Carre Spillway",
@@ -341,9 +363,10 @@ mod tests {
         assert!(is_french("Rivière des Prairies"));
         assert!(!is_french("Lachine Canal"));
         assert!(!is_french("Grande Ronde River"));
+        // The last kind word decides (2026-12-10): a river named for a lake.
         assert_eq!(
             line("Lac qui Parle River", "river"),
-            "Crossing Lac qui Parle River"
+            "Crossing the Lac qui Parle River"
         );
     }
 }

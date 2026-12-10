@@ -464,7 +464,13 @@ fn test_speed_keeper_is_under_the_turn_speed_before_the_corner() {
         "the keeper never reached the corner speed"
     );
     let first_under = under.iter().cloned().fold(f64::INFINITY, f64::min);
-    assert!(cue.at_mi - first_under >= 0.01);
+    // At least the settling tail: the approach profile meets the number
+    // KEEPER_SETTLE_REAL_S before the corner and holds it from there.
+    let under_s = (cue.at_mi - first_under) * 3600.0 / advise;
+    assert!(
+        under_s >= KEEPER_SETTLE_REAL_S - 0.25,
+        "under the corner's number only {under_s:.1} s before it"
+    );
     assert!(harness.read_drive(|d| d.truck().speed_mph()) <= advise);
     // And the corner is made without the loop-back, with the session intact.
     frame(&mut harness, DT);

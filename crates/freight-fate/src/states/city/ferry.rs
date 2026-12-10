@@ -307,9 +307,14 @@ pub(crate) fn arrival_line(
     // sailing was read on, so it agrees with the confirm page.
     let weekday = ff_core::sim::ferry::day_text(clock, docked_cal, docked_cal, zone);
     let time = clock_text(to_local(docked_cal, zone));
+    let full_rules = hos::says_on_duty(&ctx.settings.hos_mode);
     let mut line = match outcome.duty {
-        PassageDuty::OffDuty => format!(
+        PassageDuty::OffDuty if full_rules => format!(
             "Docked in {city}. {weekday}, {time}. {} off duty.",
+            span_text(outcome.span_min)
+        ),
+        PassageDuty::OffDuty => format!(
+            "Docked in {city}. {weekday}, {time}. {} of rest.",
             span_text(outcome.span_min)
         ),
         PassageDuty::SleeperBerth => format!(
@@ -317,8 +322,8 @@ pub(crate) fn arrival_line(
             span_text(outcome.span_min)
         ),
     };
-    if outcome.cycle_restarted {
-        line.push_str(" Cycle clock reset.");
+    if outcome.cycle_restarted && full_rules {
+        line.push_str(" Weekly hours reset.");
     }
     if let Some(zone) = outcome.zone_changed {
         line.push_str(&format!(" {}.", zone.name));
@@ -326,7 +331,7 @@ pub(crate) fn arrival_line(
     if let Some(rules) = outcome.rules_changed {
         if !hos::HOS_NON_ENFORCED_MODES.contains(&mode) {
             line.push(' ');
-            line.push_str(hours_rules_line(rules));
+            line.push_str(hours_rules_line(rules, &ctx.settings.hos_mode));
         }
     }
     line
@@ -377,8 +382,14 @@ impl Menu for FerrySailingsState {
             return vec![
                 MenuItem::new(board_label, |s: &mut Self, ctx| s.board(ctx)).help(
                     match duty_of(ctx, &offer.sailing) {
+                        PassageDuty::OffDuty if hos::says_on_duty(&ctx.settings.hos_mode) => {
+                            format!(
+                                "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
+                                span_text(span)
+                            )
+                        }
                         PassageDuty::OffDuty => format!(
-                            "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
+                            "Sails {sails}. You arrive {arrives}. {} of rest.{owed}",
                             span_text(span)
                         ),
                         PassageDuty::SleeperBerth => format!(
@@ -490,10 +501,17 @@ pub(crate) fn reposition_help(ctx: &mut GameContext, job: &Job) -> Option<String
     let now = profile(ctx).game_hours;
     let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
     let span = (sailing.arrives_h - now) * 60.0;
+    let full_rules = hos::says_on_duty(&ctx.settings.hos_mode);
     Some(match duty_of(ctx, &sailing) {
-        PassageDuty::OffDuty => format!(
+        PassageDuty::OffDuty if full_rules => format!(
             "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
                  {sails}. You arrive {arrives}. {} off duty.",
+            job.spoken_destination(),
+            span_text(span)
+        ),
+        PassageDuty::OffDuty => format!(
+            "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
+                 {sails}. You arrive {arrives}. {} of rest.",
             job.spoken_destination(),
             span_text(span)
         ),
