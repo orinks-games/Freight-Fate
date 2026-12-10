@@ -411,8 +411,7 @@ pub fn annotate_way(
     let first_street = path.kinds.iter().position(|k| *k == EdgeKind::Street);
     let last_street = path.kinds.iter().rposition(|k| *k == EdgeKind::Street);
     if let (Some(a), Some(b)) = (first_street, last_street) {
-        counts.service_between_streets =
-            usize::from(path.kinds[a..b].iter().any(|k| *k == EdgeKind::Service));
+        counts.service_between_streets = usize::from(path.kinds[a..b].contains(&EdgeKind::Service));
     }
     let mut along = vec![0.0];
     for (i, edge) in path.edges.iter().enumerate() {
