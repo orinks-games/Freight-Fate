@@ -103,13 +103,37 @@ fn test_world_loads() {
 
 /// Every city a road reaches: all but the towns only a ferry reaches
 /// (Juneau, Ketchikan), which have no leg by design.
+/// The cities a road joins to the mainland: not the ferry-only towns, and
+/// not an island with roads of its own (Newfoundland), which
+/// [`test_newfoundland_is_one_road_part_off_the_mainland`] covers.
 fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
-    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
-    world
+    let mut names: Vec<String> = world
         .city_names()
         .into_iter()
-        .filter(|c| !ferries.ferry_only(world, c))
-        .collect()
+        .filter(|c| world.on_mainland(c))
+        .collect();
+    names.sort();
+    names
+}
+
+#[test]
+fn test_newfoundland_is_one_road_part_off_the_mainland() {
+    let world = world();
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    let island: Vec<String> = world
+        .city_names()
+        .into_iter()
+        .filter(|c| world.cities[c].state_code.eq_ignore_ascii_case("NL"))
+        .filter(|c| !world.on_mainland(c) && !ferries.ferry_only(world, c))
+        .collect();
+    assert_eq!(island.len(), 8, "{island:?}");
+    for city in &island {
+        assert!(world.same_road_part(city, "st_johns_nl_ca"), "{city}");
+        assert!(
+            world.same_road_part(city, "port_aux_basques_nl_ca"),
+            "{city}"
+        );
+    }
 }
 
 #[test]
@@ -232,7 +256,10 @@ fn test_northeast_corridors_prefer_i95_not_inland_loops() {
         philly_boston[0].cities,
         vec!["philadelphia_pa_us", "new_york_ny_us", "boston_ma_us"]
     );
-    assert_eq!(philly_boston[0].highways(), vec!["I-95"]);
+    assert_eq!(
+        philly_boston[0].highways(),
+        vec!["I-95", "I-95 / I-84 / I-90"]
+    );
     assert!(philly_boston
         .iter()
         .all(|route| !route.cities.iter().any(|c| c == "pittsburgh_pa_us")));
@@ -2990,7 +3017,8 @@ fn test_legs_are_sane_and_unique() {
         // province line (Port Huron and Sarnia, Ottawa and Gatineau) are a
         // bridge apart, so they may sit closer. The shortest is Madawaska to
         // Edmundston, 2 miles over the Saint John River bridge; Buffalo to
-        // Fort Erie over the Peace Bridge is 4.
+        // Fort Erie over the Peace Bridge is 4, and Fort Frances to
+        // International Falls over the Rainy River 3.
         let state = |key: &str| world.cities[key].state.as_str();
         let floor = if state(&leg.a) != state(&leg.b) {
             2.0

@@ -22,6 +22,7 @@ Two records on one leg may not overlap.
 | `mph` | The limit, in mph. A multiple of 5. |
 | `kmh` | On a span in Canada only: the number on the sign. `mph` is then its reading rounded to 5, as the map carries it (100 km/h is 60, 90 is 55, 80 is 50, 70 is 45). |
 | `hgv` | `true` when the value is a truck limit. |
+| `truck_limit_stands` | Optional, `false` when left out. A car value never overwrites a truck limit, so a car record over a truck posting is refused. Once that collision has been reviewed, `true` lets the record apply its value around the truck postings read inside its span, which stay as read. Changed miles, `confirmed` and `--check` then count the car parts only, and the command prints each truck limit that stands. |
 | `kind` | `"read"` when the agency publishes the value. `"assumed"` when no agency does and the statute default stands in. |
 | `agency` | Who owns the road, for example "Arizona Department of Transportation (ADOT)". |
 | `dataset` | The layer or document the value came from. |
@@ -145,6 +146,20 @@ the name, the record matches nothing and can be removed.
 3. Run `cargo tools osm-water` with `--write`, then run
    `cargo tools index-world` and `cargo tools index-world --check`.
 
+### Rejections
+
+A record with a `reject` field instead of `name` rejects a landmark.
+`reject` is the landmark's category, such as `mountain_pass`.
+`cargo tools osm-landmarks` never places a feature of that category whose
+`name` tag equals `osm_name` and that is the element `osm` names, so a
+re-read cannot bring it back. A pass of the same name on another element
+is still placed. A record with no `osm` rejects the name everywhere.
+`osm-water` skips these records. Use a rejection for a feature that
+OpenStreetMap tags as a landmark but that the road does not pass, such as a
+peak tagged as a pass. The `agency`, `dataset`, `url` and `date_read` fields
+name what was checked. When a rejection is added, delete the stored
+landmark records it names from the legs in the same change.
+
 ## villages_across_water.jsonl
 
 One JSON record per line, one village left out because it is across wide
@@ -176,7 +191,25 @@ water.
 
 ### Changing a record
 
-Do not edit records by hand. Run `cargo tools osm-villages --pbf FILE
---water FILE ... --stored --write` with the water cut (see
-`/mnt/project-files/map-cleanup/water-cut/README.txt` for how it is made).
-Then run `cargo tools index-world` and `cargo tools index-world --check`.
+Do not edit records by hand. Run the water check over the stored villages
+with the water cut of the 2026-11-30 planet (see
+`/mnt/project-files/map-cleanup/water-cut/2026-11-30/README.txt` for how it
+is made). Name every file: the three water parts go to `--water`, and the
+bridges and places extract goes to both `--pbf` (the place nodes) and
+`--bridges` (the bridges and tunnels):
+
+```
+cargo tools osm-villages --stored \
+  --pbf bridges-places15.osm.pbf \
+  --water water-only15-west.osm.pbf \
+  --water water-only15-central.osm.pbf \
+  --water water-only15-atlantic.osm.pbf \
+  --bridges bridges-places15.osm.pbf \
+  --extract-date 2026-11-30 --write
+```
+
+Add `--only "from:to;from:to"` to judge some legs only. The run line says
+how many road bridges and tunnels it read; on this cut it is 62,375. The
+tool refuses `--water` without `--bridges`, and a `--bridges` file with no
+road on a bridge or in a tunnel. Then run `cargo tools index-world` and
+`cargo tools index-world --check`.

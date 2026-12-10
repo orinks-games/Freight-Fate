@@ -38,8 +38,10 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::{load_world, save_world, source_root};
 
-const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] \
-                     [--ignore-access] [--write] | reroute-leg --check";
+const USAGE: &str =
+    "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--weight-t T] \
+                     [--axle-t T] [--ignore-access] [--write] \
+                     | reroute-leg --check";
 
 /// A reroute must put at least this share of the leg on its own shield,
 /// unless a curated pin says the route rides a signed connector there.
@@ -162,10 +164,16 @@ fn rides_label(route: &valhalla::Route, highway: &str) -> (f64, String) {
     (if total > 0.0 { on / total } else { 0.0 }, dominant)
 }
 
+/// Adds `note` to the row's source once: a leg re-routed again must not
+/// repeat the same derivation note (Washington to Richmond's rest area
+/// carried it five times by 2026-12-09).
 fn append_source(row: &mut Value, note: &str) {
     if let Some(o) = row.as_object_mut() {
         let old = o.get("source").map(Value::py_str).unwrap_or_default();
         let old = old.trim().trim_end_matches(';').trim_end();
+        if old.contains(note) {
+            return;
+        }
         let joined = if old.is_empty() {
             note.to_string()
         } else {
@@ -191,7 +199,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["leg", "height-m"],
+            values: &["leg", "height-m", "weight-t", "axle-t"],
             flags: &["write", "check", "accept-miles", "ignore-access"],
         },
     )
@@ -223,23 +231,33 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let highway = leg.get("highway").map(Value::py_str).unwrap_or_default();
     let old_miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
 
-    let height_m = match args.value("height-m") {
-        Some(v) => Some(
-            v.parse::<f64>()
-                .map_err(|_| format!("--height-m wants metres, got {v}\n{USAGE}"))?,
-        ),
-        None => None,
+    let number = |key: &str, unit: &str| -> Result<Option<f64>> {
+        args.value(key)
+            .map(|v| {
+                v.parse::<f64>()
+                    .map_err(|_| format!("--{key} wants {unit}, got {v}\n{USAGE}"))
+            })
+            .transpose()
     };
     // `--ignore-access`: OpenStreetMap tags the commercial inspection lanes
     // at some ports `access=private` (the Cornwall plaza of the Seaway
     // International Bridge, northbound), which leaves the router no way
     // across. Pin the leg tightly when using it: the router then ignores
     // every access tag on the way.
-    let options = valhalla::TruckOptions {
-        height_m,
+    let truck = valhalla::Truck {
+        height_m: number("height-m", "metres")?,
+        weight_t: number("weight-t", "metric tons")?,
+        axle_t: number("axle-t", "metric tons")?,
         ignore_access: args.flag("ignore-access"),
     };
-    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), options)? else {
+    let Some(route) = valhalla::route(
+        start,
+        end,
+        &super::route_via(&leg),
+        &super::route_avoid(&leg),
+        truck,
+    )?
+    else {
         println!("the router returned no route");
         return Ok(1);
     };
@@ -652,5 +670,16 @@ mod tests {
         assert!(twice.contains("0.10 mi off-route"));
         let bare = checkpoint_source("", "BC 97", "a", "b", 0.0);
         assert!(bare.starts_with("Real town on BC 97 between a and b"));
+    }
+
+    #[test]
+    fn a_derivation_note_is_added_once() {
+        let mut stop = crate::pyjson::loads(r#"{"source": "OpenStreetMap."}"#).unwrap();
+        append_source(&mut stop, "at_mi derived");
+        append_source(&mut stop, "at_mi derived");
+        assert_eq!(
+            stop.get("source").map(Value::py_str).as_deref(),
+            Some("OpenStreetMap.; at_mi derived")
+        );
     }
 }

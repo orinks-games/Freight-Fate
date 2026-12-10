@@ -643,11 +643,10 @@ fn test_alt_a_s_and_d_each_answer_one_hours_question() {
     app.clear_speech();
     d.handle_key_event(&mut app.ctx, &alt(Key::A));
     assert!(
-        last(&app).starts_with("Driven "),
+        last(&app).starts_with("5 hours driven."),
         "{}",
         last(&app)
     );
-    assert!(last(&app).contains("Driven 5 hours"), "{}", last(&app));
 
     app.clear_speech();
     d.handle_key_event(&mut app.ctx, &alt(Key::S));
@@ -660,12 +659,12 @@ fn test_alt_a_s_and_d_each_answer_one_hours_question() {
     app.clear_speech();
     d.handle_key_event(&mut app.ctx, &alt(Key::D));
     assert!(
-        last(&app).starts_with("Driving time left: 6 hours"),
+        last(&app).starts_with("30-minute break due in 3 hours."),
         "{}",
         last(&app)
     );
     assert!(
-        last(&app).contains("Duty window closes in 9 hours"),
+        last(&app).contains("6 hours of driving left. Then a 10-hour rest."),
         "{}",
         last(&app)
     );
@@ -761,7 +760,8 @@ fn test_controller_clock_button_keeps_the_whole_hours_report() {
     // A pad has nowhere to put three more info buttons, so this one press must
     // still carry the hours a keyboard player gets from Alt A/S/D.
     assert!(
-        last(&app).contains("duty window"),
+        last(&app).contains("30-minute break due in 3 hours.")
+            && last(&app).contains("6 hours of driving left."),
         "{}",
         last(&app)
     );

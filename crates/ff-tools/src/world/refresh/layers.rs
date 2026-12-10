@@ -98,6 +98,9 @@ pub const LAYERS: &[Layer] = &[
         report: false,
         monthly: false,
     },
+    // Runs with `--pbf` only: the ledger keeps towns across water out. A
+    // fresh water judgement takes `--water` and `--bridges` as well; see the
+    // villages_across_water.jsonl section of the corrections README.
     Layer {
         name: "villages",
         command: "osm-villages",
@@ -150,7 +153,9 @@ pub const LEDGERS: &[Ledger] = &[
         apply: Apply::ByLayer,
         check: None,
     },
-    // Misspelt water names: `osm-water` reads it on every run.
+    // Misspelt water names: `osm-water` reads it on every run. Its
+    // rejections (a peak tagged as a pass) are read by `osm-landmarks` on
+    // every run too, which never places them.
     Ledger {
         file: "landmark_names.jsonl",
         layer: "water",

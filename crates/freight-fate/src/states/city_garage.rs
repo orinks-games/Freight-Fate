@@ -76,11 +76,19 @@ pub fn carrier_shop_before_dispatch(ctx: &mut GameContext) -> String {
         (start, p.game_hours)
     };
     record_terminal_duty(ctx, start, end, "carrier shop repair");
-    format!(
-        " The carrier shop repaired {} percent damage first, {} minutes on duty.",
-        fmt_f(damage, 0),
-        fmt_f(TERMINAL_REPAIR_MIN, 0)
-    )
+    if ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode) {
+        format!(
+            " The carrier shop repaired {} percent damage first, {} minutes on duty.",
+            fmt_f(damage, 0),
+            fmt_f(TERMINAL_REPAIR_MIN, 0)
+        )
+    } else {
+        format!(
+            " The carrier shop repaired {} percent damage first, {} minutes.",
+            fmt_f(damage, 0),
+            fmt_f(TERMINAL_REPAIR_MIN, 0)
+        )
+    }
 }
 
 fn save_equipment_change(ctx: &mut GameContext) {

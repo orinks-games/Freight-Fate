@@ -167,11 +167,12 @@ pub fn locked_reason(p: &Profile, job: &Job) -> String {
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
     let programs = p.active_trailer_programs();
     let program_refs: Vec<&str> = programs.iter().map(String::as_str).collect();
-    job.locked_reason(
+    job.locked_reason_in(
         &endorsements,
         p.career.level(),
         Some(&program_refs),
         !is_owner_operator(&p.business_status),
+        p.home_words(),
     )
 }
 
@@ -724,12 +725,7 @@ impl JobBoardState {
             first_drive_route(ctx.world, job),
             Some(route) if !cross_border::route_stays_in_canada(&route)
         );
-        if hos.rules.is_canadian() && enters_us {
-            if let Some(us) = hos.us_hours_readout(mode) {
-                return us;
-            }
-        }
-        hos.hours_summary(mode)
+        hos.summary_ahead(mode, !(hos.rules.is_canadian() && enters_us))
     }
 
     fn job_exceeds_current_hos(&self, ctx: &GameContext, job: &Job) -> bool {

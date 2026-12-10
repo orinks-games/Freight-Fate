@@ -291,6 +291,10 @@ pub struct Trip {
     pub waiting: bool,
     /// set by the UI layer; gates inspections
     pub hos_violation: bool,
+    /// The full hours rules are in force (Realistic), so a wait is worded
+    /// as on-duty time. Under Relaxed on-duty time limits nothing and goes
+    /// unsaid (Orinks, 2026-12-09). The game sets it every frame.
+    pub full_hours_rules: bool,
     /// How much more often than a clean driver a routine roadside inspection
     /// stops this truck (`roadside_inspection::roadside_inspection_scale`):
     /// set by the UI layer from the safety record, the hours mode and the
@@ -557,6 +561,7 @@ impl Trip {
             facility_leg: 0,
             waiting: false,
             hos_violation: false,
+            full_hours_rules: false,
             roadside_inspection_scale: 1.0,
             roadcheck_blitz: false,
             seed,
@@ -681,7 +686,17 @@ impl Trip {
         // the city mileposts, so they are placed after all of them.
         trip.posts = trip.place_enforcement_posts();
         let posts = trip.posts.clone();
-        trip.traffic_manager.add_enforcement_traffic(&posts);
+        let police_words: Vec<(f64, crate::models::country_words::CountryWords)> = posts
+            .iter()
+            .map(|post| (post.at_mi, trip.police_words_at(post.at_mi)))
+            .collect();
+        trip.traffic_manager
+            .add_enforcement_traffic_in(&posts, |at_mi| {
+                police_words.iter().find(|(at, _)| *at == at_mi).map_or(
+                    crate::models::country_words::CountryWords::Us,
+                    |(_, words)| *words,
+                )
+            });
         trip.curves = trip.place_curves();
         trip.drop_through_town_bends();
         if trip.outbound {

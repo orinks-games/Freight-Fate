@@ -525,6 +525,17 @@ impl Trip {
             .unwrap_or_default()
     }
 
+    /// The police words of the country the truck is in at a trip milepost:
+    /// a trooper in the US, the police in Canada.
+    pub fn police_words_at(&self, at: f64) -> crate::models::country_words::CountryWords {
+        crate::models::country_words::CountryWords::road(&self.country_at(at))
+    }
+
+    /// [`Trip::police_words_at`] where the truck is now.
+    pub fn police_words(&self) -> crate::models::country_words::CountryWords {
+        self.police_words_at(self.position_mi)
+    }
+
     /// The two-letter country of a state or province by name or code, as
     /// the crossing calls name them; empty when no city on the map is there.
     pub fn country_of_state(&self, state: &str) -> String {

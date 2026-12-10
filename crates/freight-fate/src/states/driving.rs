@@ -244,6 +244,9 @@ pub struct DrivingState {
     pub fatigue_cue_gm: f64, // game minutes since the last drowsy cue
     /// The nod-off severe fatigue brings on: its count, window and misses.
     pub nod: NodState,
+    /// The rest that just ended at a stop, while a parked handover can
+    /// still rejoin it.
+    pub parked_rest: ff_core::sim::hos::ParkedRest,
     /// Past the runaway speed or not, and the two lines its edges speak.
     pub runaway: ff_core::sim::runaway::Runaway,
     /// A nod a play tester asked for (or a trip saved mid-nod), opened on
@@ -861,6 +864,10 @@ pub struct DrivingState {
     // latch for the posted-limit version of that cue.
     pub keeper_ease_said: Option<f64>,
     pub keeper_ease_target: Option<(f64, f64, String)>,
+    // The corner (by its route mile) whose approach profile the keeper took
+    // up while there was room to build and shed; only that corner keeps its
+    // profile once "no room" comes true on the way down.
+    pub keeper_profile_corner_mi: Option<f64>,
     // What the keeper is holding RIGHT NOW and why, published by the loop
     // for the status keys (the cruise loop's `cruise_held_*` pair, for the
     // other controller). The reason is empty unless a lead vehicle set the

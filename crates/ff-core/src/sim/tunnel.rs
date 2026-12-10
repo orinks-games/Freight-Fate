@@ -392,31 +392,54 @@ impl Trip {
             (None, None) => return,
             (Some(hours), None) => (
                 hours.minutes as f64,
-                format!(
-                    "{} You wait {} on duty, until {}.",
-                    hours.text,
-                    wait_text(hours.minutes),
-                    clock_text(hours.until)
-                ),
+                if self.full_hours_rules {
+                    format!(
+                        "{} You wait {} on duty, until {}.",
+                        hours.text,
+                        wait_text(hours.minutes),
+                        clock_text(hours.until)
+                    )
+                } else {
+                    format!(
+                        "{} You wait {}, until {}.",
+                        hours.text,
+                        wait_text(hours.minutes),
+                        clock_text(hours.until)
+                    )
+                },
             ),
             (None, Some(text)) => (
                 ESCORT_WAIT_MINUTES,
-                format!(
-                    "{text} You wait {} on duty.",
-                    wait_text(ESCORT_WAIT_MINUTES as i64)
-                ),
+                if self.full_hours_rules {
+                    format!(
+                        "{text} You wait {} on duty.",
+                        wait_text(ESCORT_WAIT_MINUTES as i64)
+                    )
+                } else {
+                    format!("{text} You wait {}.", wait_text(ESCORT_WAIT_MINUTES as i64))
+                },
             ),
             (Some(hours), Some(text)) => {
                 let go = hours.until + Duration::minutes(ESCORT_WAIT_MINUTES as i64);
                 (
                     hours.minutes as f64 + ESCORT_WAIT_MINUTES,
-                    format!(
-                        "{} {text} You wait on duty until {}, then {} for the escort, and may cross at {}.",
-                        hours.text,
-                        clock_text(hours.until),
-                        wait_text(ESCORT_WAIT_MINUTES as i64),
-                        clock_text(go)
-                    ),
+                    if self.full_hours_rules {
+                        format!(
+                            "{} {text} You wait on duty until {}, then {} for the escort, and may cross at {}.",
+                            hours.text,
+                            clock_text(hours.until),
+                            wait_text(ESCORT_WAIT_MINUTES as i64),
+                            clock_text(go)
+                        )
+                    } else {
+                        format!(
+                            "{} {text} You wait until {}, then {} for the escort, and may cross at {}.",
+                            hours.text,
+                            clock_text(hours.until),
+                            wait_text(ESCORT_WAIT_MINUTES as i64),
+                            clock_text(go)
+                        )
+                    },
                 )
             }
         };
@@ -497,13 +520,15 @@ impl Trip {
         if !refused {
             self.game_minutes += ESCORT_WAIT_MINUTES;
             self.weather.update(ESCORT_WAIT_MINUTES);
-            self.log_wind_wait(
-                ESCORT_WAIT_MINUTES,
+            let said = if self.full_hours_rules {
                 format!(
                     "{text} You wait {} on duty.",
                     wait_text(ESCORT_WAIT_MINUTES as i64)
-                ),
-            );
+                )
+            } else {
+                format!("{text} You wait {}.", wait_text(ESCORT_WAIT_MINUTES as i64))
+            };
+            self.log_wind_wait(ESCORT_WAIT_MINUTES, said);
             return WindGate::Escorted;
         }
         let mut waited = 0.0;
@@ -518,13 +543,18 @@ impl Trip {
                 break;
             }
         }
-        self.log_wind_wait(
-            waited,
+        let said = if self.full_hours_rules {
             format!(
                 "{text} You wait {} on duty for the wind to drop.",
                 wait_text(waited.round() as i64)
-            ),
-        );
+            )
+        } else {
+            format!(
+                "{text} You wait {} for the wind to drop.",
+                wait_text(waited.round() as i64)
+            )
+        };
+        self.log_wind_wait(waited, said);
         match self.wind_call(leg_index, load) {
             Some((true, _)) => {}
             Some((false, _)) => return self.process_wind_gate(leg_index, load),

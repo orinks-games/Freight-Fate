@@ -97,8 +97,14 @@ const NOAA: &str = "NOAA NCEI U.S. Climate Normals 1991-2020, monthly \
 const ECCC: &str = "Environment and Climate Change Canada, Canadian Climate \
                     Normals 1991-2020 (climate.weather.gc.ca)";
 
-/// Thompson's normals: the Meteorological Service's API serves the
-/// 1981-2010 period for this station, not 1991-2020.
+/// Gander's normals, as the same API serves them (1981-2010).
+const ECCC_1981_GANDER: &str = "Environment and Climate Change Canada, Canadian \
+                                Climate Normals 1981-2010 (api.weather.gc.ca, \
+                                collection climate-normals, read 2026-12-09)";
+
+/// Thompson's and La Grande Riviere's normals: the Meteorological Service's
+/// API serves the 1981-2010 period for these stations, not 1991-2020
+/// (La Grande Riviere read 2026-12-09).
 const ECCC_1981: &str = "Environment and Climate Change Canada, Canadian Climate \
                          Normals 1981-2010 (api.weather.gc.ca, collection \
                          climate-normals, read 2026-11-22)";
@@ -190,8 +196,8 @@ pub const NORTHERN_STATIONS: &[StationNormals] = &[
         july: f(16.2, 23.1, 9.1),
     },
     // The boreal belt east of Lake Superior: northern Ontario and Quebec,
-    // Labrador. Kapuskasing reads January -17.4, Val-d'Or -16.3, Rouyn
-    // -15.1, Bagotville -15.1, Goose Bay -17.0.
+    // and Labrador's Lake Melville. Kapuskasing reads January -17.4,
+    // Val-d'Or -16.3, Rouyn -15.1, Bagotville -15.1, Goose Bay -17.6.
     StationNormals {
         key: "northern_forest_east",
         station: "Timmins Victor Power (6078282)",
@@ -199,6 +205,19 @@ pub const NORTHERN_STATIONS: &[StationNormals] = &[
         unit: NormalsUnit::Celsius,
         january: f(-16.4, -10.4, -22.3),
         july: f(17.7, 24.4, 10.9),
+    },
+    // The Quebec and Labrador plateau north of 51.5: the James Bay Road to
+    // Radisson, Route 389 past Manic-5 to Fermont, and western Labrador to
+    // Churchill Falls. Wabush Lake A reads January -22.2 (1981 to 2010),
+    // 6 C colder than the Timmins row; 1991 to 2020 normals are not served
+    // for either station.
+    StationNormals {
+        key: "quebec_labrador_north",
+        station: "La Grande Riviere A (7093715)",
+        source: ECCC_1981,
+        unit: NormalsUnit::Celsius,
+        january: f(-23.2, -18.5, -28.0),
+        july: f(14.2, 20.4, 8.0),
     },
     // The Thompson, Okanagan and West Kootenay valleys: Kamloops, Kelowna
     // (January -2.6), Creston (-1.4).
@@ -265,9 +284,19 @@ pub const NORTHERN_STATIONS: &[StationNormals] = &[
         january: f(-9.2, -5.0, -13.5),
         july: f(21.7, 26.7, 16.7),
     },
-    // New Brunswick, Nova Scotia, Prince Edward Island and the island of
-    // Newfoundland: Moncton (January -8.4), Fredericton (-9.2), Halifax
-    // (-5.7), Gander (-6.6), St. John's (-4.2).
+    // The island of Newfoundland, read at Gander on the TCH's middle: July
+    // runs 3 C cooler than Charlottetown, January near it. St. John's reads
+    // January -4.2 and Corner Brook milder than Gander.
+    StationNormals {
+        key: "newfoundland_island",
+        station: "Gander Int'l A (8401700)",
+        source: ECCC_1981_GANDER,
+        unit: NormalsUnit::Celsius,
+        january: f(-7.1, -3.1, -11.0),
+        july: f(16.3, 21.6, 11.0),
+    },
+    // New Brunswick, Nova Scotia and Prince Edward Island: Moncton (January
+    // -8.4), Fredericton (-9.2), Halifax (-5.7).
     StationNormals {
         key: "atlantic_canada",
         station: "Charlottetown A (8300300)",
@@ -379,17 +408,21 @@ pub fn climate_region(state: &str, lat: f64, lon: f64) -> Result<&'static str, D
             }
         }
         "QC" => {
-            if lat >= 49.5 || (lat >= 47.5 && lon < -70.0) {
+            if lat >= 51.5 {
+                "quebec_labrador_north"
+            } else if lat >= 49.5 || (lat >= 47.5 && lon < -70.0) {
                 "northern_forest_east"
             } else {
                 "st_lawrence"
             }
         }
         "NL" => {
-            if lat >= 51.7 {
-                "northern_forest_east" // Labrador
+            if lat >= 51.7 && lon < -62.0 {
+                "quebec_labrador_north" // western Labrador, Churchill Falls
+            } else if lat >= 51.7 {
+                "northern_forest_east" // Lake Melville, Goose Bay
             } else {
-                "atlantic_canada"
+                "newfoundland_island"
             }
         }
         "NB" | "NS" | "PE" => "atlantic_canada",

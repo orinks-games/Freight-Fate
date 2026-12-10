@@ -13,6 +13,7 @@ use std::collections::HashSet;
 use sha2::{Digest, Sha256};
 
 use crate::data::world_models::{Leg, Route};
+use crate::models::country_words::CountryWords;
 use crate::pyfmt::fmt_f;
 use crate::pyrandom::PyRandom;
 use crate::sim::enforcement_posts::{seed_text, EnforcementPost};
@@ -654,6 +655,16 @@ impl TrafficManager {
     /// enforcement layer's own cues. The intent is `patrolling`, not
     /// `cruising`, so the trooper pass-by sound can actually play.
     pub fn add_enforcement_traffic(&mut self, posts: &[EnforcementPost]) {
+        self.add_enforcement_traffic_in(posts, |_| CountryWords::Us);
+    }
+
+    /// [`TrafficManager::add_enforcement_traffic`], with each patrol car
+    /// told the police words of the country its post is in.
+    pub fn add_enforcement_traffic_in(
+        &mut self,
+        posts: &[EnforcementPost],
+        police_words_at: impl Fn(f64) -> CountryWords,
+    ) {
         let mut existing_keys: HashSet<String> =
             self.vehicles.iter().map(|v| v.key.clone()).collect();
         for post in posts {
@@ -666,7 +677,7 @@ impl TrafficManager {
             }
             // A roving patrol runs with traffic, which is the posted number.
             let speed = self.posted_limit_at(post.at_mi);
-            self.vehicles.push(TrafficVehicle::new(
+            let mut vehicle = TrafficVehicle::new(
                 &key,
                 post.at_mi,
                 speed,
@@ -674,7 +685,9 @@ impl TrafficManager {
                 0,
                 "patrolling",
                 "state trooper",
-            ));
+            );
+            vehicle.police_words = police_words_at(post.at_mi);
+            self.vehicles.push(vehicle);
             existing_keys.insert(key);
         }
         sort_by_position(&mut self.vehicles);
@@ -1061,11 +1074,16 @@ impl TrafficManager {
 
     /// [`TrafficManager::posted_limit_at`] for an already resolved leg.
     fn posted_limit_on(leg: &Leg, offset: f64) -> f64 {
-        use crate::sim::limit_gaps::{before_first_posting, first_posting_caps};
-        // Short of the first posting, its number holds only where it caps
-        // the road before it, as the truck reads it.
-        let unread = before_first_posting(leg, offset) && !first_posting_caps(leg, offset);
-        if let Some(baked) = leg_speed_limit_at(leg, offset).filter(|_| !unread) {
+        use crate::sim::limit_gaps::{before_first_posting, capping_posting};
+        // Short of the first posting, the first one long enough to be
+        // played holds only where it caps the road before it, as the truck
+        // reads it.
+        let at = if before_first_posting(leg, offset) {
+            capping_posting(leg, offset).map(|p| p.at_mi)
+        } else {
+            Some(offset)
+        };
+        if let Some(baked) = at.and_then(|at| leg_speed_limit_at(leg, at)) {
             return baked;
         }
         let open_road = crate::sim::limit_gaps::open_road_mph(leg, offset, "");

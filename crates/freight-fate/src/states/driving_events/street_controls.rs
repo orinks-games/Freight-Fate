@@ -98,6 +98,20 @@ fn is_turn_cue(cue: &str) -> bool {
 }
 
 impl DrivingState {
+    /// The truck has crossed the ramp's light, sign or yield on the move.
+    ///
+    /// Driven on as a release from a stop is: the pull-ahead takes the truck
+    /// to the ramp's end where streets follow. Only the stopped release armed
+    /// it, so a green crossed rolling left nobody driving and the truck
+    /// coasted to a stop past the light, six ramps out of six (facility
+    /// streets playtest, 2026-12-09). A street's own control is the keeper's.
+    pub(crate) fn crossed_ramp_terminal(&mut self, ctx: &GameContext) {
+        self.ramp_terminal_done = true;
+        if !self.on_street_control() && self.approach_pull_ahead_available(ctx) {
+            self.approach_pull_ahead = true;
+        }
+    }
+
     /// Whether a stop bar is live: a ramp terminal, or a street control.
     pub fn terminal_live(&self) -> bool {
         self.ramp_mi.is_some() || self.street_bar_mi.is_some()

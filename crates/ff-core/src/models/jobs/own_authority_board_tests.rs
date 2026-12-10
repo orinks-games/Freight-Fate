@@ -77,6 +77,8 @@ fn an_independents_board_is_the_same_whichever_canadian_key_they_carry() {
         "great_shield_transport",
         "longspur_owner_operator",
     ];
+    // Surrey at seed 2 drew an empty board until a load could step past a
+    // spread town that takes none of the freight (2026-12-10).
     for (city, seed) in [("regina_sk_ca", 5), ("surrey_bc_ca", 2)] {
         let first = own_board(city, seed, 25, keys[0], CarrierBase::Ca, true);
         assert!(!first.is_empty(), "{city}: an empty board");

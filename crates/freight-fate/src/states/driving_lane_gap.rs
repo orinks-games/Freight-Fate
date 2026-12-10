@@ -176,7 +176,7 @@ impl DrivingState {
             let kind = if blocker.vehicle_class.is_empty() {
                 "vehicle"
             } else {
-                blocker.vehicle_class.as_str()
+                blocker.spoken_class()
             };
             let dist_ft = (blocker.position_mi - self.trip.position_mi) * 5280.0;
             let rel_mph = blocker.speed_mph - self.trip.truck.speed_mph();

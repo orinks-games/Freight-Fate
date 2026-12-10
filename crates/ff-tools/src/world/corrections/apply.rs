@@ -121,6 +121,54 @@ pub fn covered(rows: &[Value], from: f64, to: f64) -> Vec<&Value> {
         .collect()
 }
 
+fn is_truck(row: &Value) -> bool {
+    hgv_of(row) && mph_of(row).is_some()
+}
+
+/// Whether the record leaves truck postings inside its span standing.
+fn keeps_trucks(rec: &LimitRecord) -> bool {
+    rec.truck_limit_stands && !rec.hgv
+}
+
+/// The span cut at every posting that starts inside it: `(from, to, row in
+/// force)`. `sorted` must be sorted by `at_mi`.
+fn pieces(sorted: &[Value], from: f64, to: f64) -> Vec<(f64, f64, Option<&Value>)> {
+    let mut bounds: Vec<f64> = vec![from];
+    bounds.extend(
+        sorted
+            .iter()
+            .map(at)
+            .filter(|m| *m > from + EPS && *m < to - EPS),
+    );
+    bounds.push(to);
+    bounds
+        .windows(2)
+        .map(|w| (w[0], w[1], in_force(sorted, w[0])))
+        .collect()
+}
+
+/// The truck limits a `truck_limit_stands` record leaves standing in its
+/// span: `(mph, from, to)`, cut to the span.
+pub fn truck_limits_standing(rows: &[Value], rec: &LimitRecord) -> Vec<(i64, f64, f64)> {
+    if !keeps_trucks(rec) {
+        return Vec::new();
+    }
+    let mut sorted: Vec<Value> = rows.to_vec();
+    sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
+    let mut out: Vec<(i64, f64, f64)> = Vec::new();
+    for (a, b, row) in pieces(&sorted, rec.span.from_mi, rec.span.to_mi) {
+        let Some(row) = row.filter(|r| is_truck(r)) else {
+            continue;
+        };
+        let mph = mph_of(row).unwrap_or_default();
+        match out.last_mut() {
+            Some(last) if last.0 == mph && (last.2 - a).abs() < EPS => last.2 = b,
+            _ => out.push((mph, a, b)),
+        }
+    }
+    out
+}
+
 /// `rows` with the record applied. `leg_miles` is the leg's length: a span
 /// that runs to the end needs nothing to resume.
 pub fn apply(rows: &[Value], rec: &LimitRecord, leg_miles: f64, shape: RowShape) -> Vec<Value> {
@@ -143,11 +191,41 @@ pub fn apply(rows: &[Value], rec: &LimitRecord, leg_miles: f64, shape: RowShape)
             None => gap_row(to, shape),
         })
     };
+    let inside: Vec<Value> = if keeps_trucks(rec) {
+        // The car value around each truck posting, the truck postings as
+        // they were read.
+        let mut inside: Vec<Value> = Vec::new();
+        let mut car_open = false;
+        for (a, _, row) in pieces(&sorted, from, to) {
+            match row.filter(|r| is_truck(r)) {
+                // A truck posting that began before the span runs on.
+                Some(truck) => {
+                    if at(truck) >= a - EPS {
+                        inside.push(truck.clone());
+                    }
+                    car_open = false;
+                }
+                None => {
+                    if !car_open {
+                        let mut r = posting_row(rec, shape);
+                        if let Some(o) = r.as_object_mut() {
+                            o.insert("at_mi", Value::Float(a));
+                        }
+                        inside.push(r);
+                    }
+                    car_open = true;
+                }
+            }
+        }
+        inside
+    } else {
+        vec![posting_row(rec, shape)]
+    };
     let mut out: Vec<Value> = sorted
         .into_iter()
         .filter(|r| at(r) < from - EPS || at(r) >= to - EPS)
         .collect();
-    out.push(posting_row(rec, shape));
+    out.extend(inside);
     out.extend(resume);
     out.sort_by(|a, b| at(a).total_cmp(&at(b)));
     out
@@ -156,7 +234,7 @@ pub fn apply(rows: &[Value], rec: &LimitRecord, leg_miles: f64, shape: RowShape)
 /// A car value must never overwrite a truck limit. `Some(message)` when the
 /// record is a car value and a truck posting runs inside its span.
 pub fn truck_guard(rows: &[Value], rec: &LimitRecord) -> Option<String> {
-    if rec.hgv {
+    if rec.hgv || rec.truck_limit_stands {
         return None;
     }
     let mut sorted: Vec<Value> = rows.to_vec();
@@ -179,25 +257,18 @@ pub fn miles_changed(rows: &[Value], rec: &LimitRecord, leg_miles: f64) -> f64 {
     let mut sorted: Vec<Value> = rows.to_vec();
     sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
     let (from, to) = (rec.span.from_mi, rec.span.to_mi.min(leg_miles));
-    let mut bounds: Vec<f64> = vec![from];
-    bounds.extend(
-        sorted
-            .iter()
-            .map(at)
-            .filter(|m| *m > from + EPS && *m < to - EPS),
-    );
-    bounds.push(to);
-    bounds
-        .windows(2)
-        .filter(|w| {
-            let row = in_force(&sorted, w[0]);
+    pieces(&sorted, from, to)
+        .into_iter()
+        // A truck posting that stands is not the record's to change.
+        .filter(|(_, _, row)| !(keeps_trucks(rec) && row.is_some_and(is_truck)))
+        .filter(|(_, _, row)| {
             !row.is_some_and(|r| {
                 mph_of(r) == Some(rec.mph)
                     && hgv_of(r) == rec.hgv
                     && r.get("kmh").and_then(Value::as_i64) == rec.kmh
             })
         })
-        .map(|w| w[1] - w[0])
+        .map(|(a, b, _)| b - a)
         .sum()
 }
 
@@ -222,7 +293,13 @@ pub enum Agreement {
 pub fn agreement(rows: &[Value], rec: &LimitRecord) -> Agreement {
     let mut sorted: Vec<Value> = rows.to_vec();
     sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
-    let covered = covered(&sorted, rec.span.from_mi, rec.span.to_mi);
+    let covered: Vec<&Value> = covered(&sorted, rec.span.from_mi, rec.span.to_mi)
+        .into_iter()
+        .filter(|r| !(keeps_trucks(rec) && is_truck(r)))
+        .collect();
+    if covered.is_empty() && keeps_trucks(rec) {
+        return Agreement::Agrees;
+    }
     let values: Vec<Reading> = covered.iter().map(|r| reading(r)).collect();
     if !covered.is_empty() && values.iter().all(|v| *v == (Some(rec.mph), rec.hgv)) {
         Agreement::Agrees

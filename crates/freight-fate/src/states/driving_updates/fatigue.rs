@@ -19,20 +19,37 @@ use crate::states::driving_updates::after_crossing::AfterCrossing;
 
 /// The line spoken when a jurisdiction's hours rules take over, after the
 /// crossing call. One shape for all four (director, 2026-11-22).
-pub fn hours_rules_line(rules: HosRules) -> &'static str {
-    match rules {
-        HosRules::Us => {
-            "US hours rules: 11 hours of driving in a 14-hour window, and a 30-minute break \
+/// Under Relaxed the line names driving and the rest only: the work day is
+/// a full-rules limit (Orinks, 2026-12-09).
+pub fn hours_rules_line(rules: HosRules, mode: &str) -> &'static str {
+    let full = hos::says_on_duty(mode);
+    match (rules, full) {
+        (HosRules::Us, true) => {
+            "US hours rules: 11 hours of driving in a 14-hour work day, and a 30-minute break \
              after 8 hours of driving."
         }
-        HosRules::Alaska => {
+        (HosRules::Us, false) => {
+            "US hours rules: 11 hours of driving, then a 10-hour rest, and a 30-minute break \
+             after 8 hours of driving."
+        }
+        (HosRules::Alaska, true) => {
             "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute break."
         }
-        HosRules::CanadaSouth60 => {
-            "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour window."
+        (HosRules::Alaska, false) => {
+            "Alaska hours rules: 15 hours of driving, then a 10-hour rest, with no 30-minute \
+             break."
         }
-        HosRules::CanadaNorth60 => {
-            "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour window."
+        (HosRules::CanadaSouth60, true) => {
+            "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day."
+        }
+        (HosRules::CanadaSouth60, false) => {
+            "Canadian hours rules: 13 hours of driving, then an 8-hour rest."
+        }
+        (HosRules::CanadaNorth60, true) => {
+            "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour work day."
+        }
+        (HosRules::CanadaNorth60, false) => {
+            "North of 60 hours rules: 15 hours of driving, then an 8-hour rest."
         }
     }
 }
@@ -59,6 +76,10 @@ impl DrivingState {
     pub fn update_hours_and_fatigue_with_minutes(&mut self, ctx: &mut GameContext, gm: f64) {
         let moving = self.trip.truck.speed_mph() > 5.0;
         let mode = ctx.settings.hos_mode.clone();
+        hos_mut_of(ctx).observe_mode(&mode);
+        if let Some(team) = self.team.as_mut() {
+            team.off_wheel_hos.observe_mode(&mode);
+        }
         let first_jurisdiction_frame = !self.hos_jurisdiction_initialized;
         let jurisdiction = self.current_jurisdiction(ctx);
         let rules = HosRules::for_jurisdiction(&jurisdiction);
@@ -78,7 +99,7 @@ impl DrivingState {
             // Spoken after the crossing call has finished, never over it.
             self.queue_after_crossing(
                 AfterCrossing::HoursRules,
-                hours_rules_line(rules),
+                hours_rules_line(rules, &mode),
                 Some(SpeechCategory::Status),
             );
         }
@@ -109,6 +130,9 @@ impl DrivingState {
             }
         }
         let road_trip_off_duty = self.road_trip_off_duty(ctx);
+        if !road_trip_off_duty && !cattle_exempt {
+            self.track_parked_rest(ctx, gm);
+        }
         if road_trip_off_duty || cattle_exempt {
             hos_mut_of(ctx).exempt(gm);
         } else if moving {
@@ -139,7 +163,8 @@ impl DrivingState {
                 destination_min
                     .is_some_and(|minutes| minutes + HOS_STOP_MARGIN_MIN <= limit.remaining_min)
             });
-            for mut message in warnings {
+            for notice in warnings {
+                let mut message = notice.text;
                 // A wait with the parking brake set runs the clock at double
                 // pace, fast enough to spend an hours limit before the driver
                 // looks up (owner ruling, 2026-11-26). The notice drops it to
@@ -158,7 +183,7 @@ impl DrivingState {
                 // like any menu notice). Only a violation cuts in.
                 ctx.audio.play("ui/warning");
                 ctx.controller.rumble.alert();
-                let urgent = hos::warning_is_urgent(&message);
+                let urgent = notice.urgent;
                 let opts = SayEvent::new()
                     .interrupt(urgent)
                     .priority(if urgent {
@@ -173,6 +198,10 @@ impl DrivingState {
                     });
                 ctx.say_event_with(message, opts);
             }
+        }
+        self.trip.full_hours_rules = hos::enforces_shift_window(&mode);
+        if let Some(highway) = self.highway_trip.as_mut() {
+            highway.full_hours_rules = self.trip.full_hours_rules;
         }
         self.trip.hos_violation = !road_trip_off_duty
             && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())

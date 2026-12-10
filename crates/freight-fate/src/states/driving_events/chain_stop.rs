@@ -422,10 +422,10 @@ impl DrivingState {
                 Self::say_chain_stop(
                     ctx,
                     worker,
-                    format!(
-                        "Chain broke. Pulling over to fix it with a spare link, about {} \
-                         minutes on duty.",
-                        fmt_f(self.hand_work_min(ctx, CHAIN_REPAIR_MIN), 0)
+                    Self::chain_work_line(
+                        ctx,
+                        "Chain broke. Pulling over to fix it with a spare link",
+                        self.hand_work_min(ctx, CHAIN_REPAIR_MIN),
                     ),
                 );
                 return;
@@ -446,9 +446,10 @@ impl DrivingState {
                 Self::say_chain_stop(
                     ctx,
                     worker,
-                    format!(
-                        "Chain slapping. Pulling over to tighten, about {} minutes on duty.",
-                        fmt_f(self.hand_work_min(ctx, CHAIN_TIGHTEN_MIN), 0)
+                    Self::chain_work_line(
+                        ctx,
+                        "Chain slapping. Pulling over to tighten",
+                        self.hand_work_min(ctx, CHAIN_TIGHTEN_MIN),
                     ),
                 );
                 return;
@@ -476,12 +477,58 @@ impl DrivingState {
                 Self::say_chain_stop(
                     ctx,
                     worker,
-                    format!(
-                        "Bare road. Taking chains off, about {} minutes on duty.",
-                        fmt_f(self.hand_work_min(ctx, CHAIN_REMOVE_MIN), 0)
+                    Self::chain_work_line(
+                        ctx,
+                        "Bare road. Taking chains off",
+                        self.hand_work_min(ctx, CHAIN_REMOVE_MIN),
                     ),
                 );
             }
+        }
+    }
+
+    /// "Bare road. Taking chains off, about 15 minutes on duty." under the
+    /// full rules; "about 15 minutes." under Relaxed, where on-duty time
+    /// limits nothing. Each lead is its own template, so it translates whole.
+    fn chain_work_line(ctx: &GameContext, lead: &str, minutes: f64) -> String {
+        let m = fmt_f(minutes, 0);
+        // Whole format strings, one per line, so each translates whole.
+        match (
+            lead,
+            ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode),
+        ) {
+            ("Chain broke. Pulling over to fix it with a spare link", true) => format!(
+                "Chain broke. Pulling over to fix it with a spare link, about {m} minutes on duty."
+            ),
+            ("Chain slapping. Pulling over to tighten", true) => {
+                format!("Chain slapping. Pulling over to tighten, about {m} minutes on duty.")
+            }
+            ("Bare road. Taking chains off", true) => {
+                format!("Bare road. Taking chains off, about {m} minutes on duty.")
+            }
+            ("Stopping to put chains on", true) => {
+                format!("Stopping to put chains on, about {m} minutes on duty.")
+            }
+            ("Chain-up area. Stopping to put chains on", true) => {
+                format!("Chain-up area. Stopping to put chains on, about {m} minutes on duty.")
+            }
+            ("Chain broke. Pulling over to fix it with a spare link", false) => {
+                format!("Chain broke. Pulling over to fix it with a spare link, about {m} minutes.")
+            }
+            ("Chain slapping. Pulling over to tighten", false) => {
+                format!("Chain slapping. Pulling over to tighten, about {m} minutes.")
+            }
+            ("Bare road. Taking chains off", false) => {
+                format!("Bare road. Taking chains off, about {m} minutes.")
+            }
+            ("Stopping to put chains on", false) => {
+                format!("Stopping to put chains on, about {m} minutes.")
+            }
+            ("Chain-up area. Stopping to put chains on", false) => {
+                format!("Chain-up area. Stopping to put chains on, about {m} minutes.")
+            }
+            (_, true) => format!("{lead}, about {m} minutes on duty."),
+            (_, false) => format!("{lead}, about {m} minutes."),
         }
     }
 
@@ -508,15 +555,17 @@ impl DrivingState {
         }
         let minutes = self.chain_install_min(ctx);
         if worker == ChainWorker::Assist {
+            // Under Relaxed the work day limits nothing (Orinks, 2026-12-09).
             let window = limits(&ctx.settings.hos_mode)
+                .filter(|_| ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode))
                 .map(|(_, duty_limit, _)| duty_limit - hos_of(ctx).duty_min);
             if let Some(left) = window.filter(|left| *left < minutes + CHAIN_STOP_HOS_MARGIN_MIN) {
                 Self::say_chain_stop(
                     ctx,
                     worker,
                     format!(
-                        "Chain-up needs about {} minutes and your duty window has {} \
-                         left. Find a place to stop.",
+                        "Chain-up needs about {} minutes and your work day has {} \
+                         minutes left. Find a place to stop.",
                         fmt_f(minutes, 0),
                         fmt_f(left.max(0.0), 0)
                     ),
@@ -540,15 +589,9 @@ impl DrivingState {
         );
         // On the grade there is no chain-up area to name.
         let line = if on_grade {
-            format!(
-                "Stopping to put chains on, about {} minutes on duty.",
-                fmt_f(minutes, 0)
-            )
+            Self::chain_work_line(ctx, "Stopping to put chains on", minutes)
         } else {
-            format!(
-                "Chain-up area. Stopping to put chains on, about {} minutes on duty.",
-                fmt_f(minutes, 0)
-            )
+            Self::chain_work_line(ctx, "Chain-up area. Stopping to put chains on", minutes)
         };
         Self::say_chain_stop(ctx, worker, line);
     }
