@@ -1073,9 +1073,15 @@ pub fn distance_text_for(miles: f64, imperial: bool, precise: bool) -> String {
 /// [`Settings::short_distance_text`] with the unit setting passed rather than
 /// borrowed. See [`distance_text_for`].
 pub fn short_distance_text_for(miles: f64, imperial: bool) -> String {
+    // A whole distance is read whole, "2 miles", the way the other lines say
+    // it, never "2.0 miles".
+    let tenths = |miles: f64| {
+        let whole = fmt_f(to_distance(miles, imperial), 1).ends_with(".0");
+        distance_text_for(miles, imperial, !whole)
+    };
     if imperial {
         if miles > 1.125 {
-            return distance_text_for(miles, imperial, true);
+            return tenths(miles);
         }
         let quarters = round_py_int(miles * 4.0).max(1);
         return match quarters {
@@ -1083,12 +1089,12 @@ pub fn short_distance_text_for(miles: f64, imperial: bool) -> String {
             2 => "half a mile".to_string(),
             3 => "three quarters of a mile".to_string(),
             4 => "one mile".to_string(),
-            _ => distance_text_for(miles, imperial, true),
+            _ => tenths(miles),
         };
     }
     let km = miles * MILES_TO_KM;
     if km >= 0.95 {
-        return distance_text_for(miles, imperial, true);
+        return tenths(miles);
     }
     let meters = round_py_int(km * 10.0).max(1) * 100;
     format!("{meters} meters")

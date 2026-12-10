@@ -329,6 +329,7 @@ mod tests {
         let way = OsmWay {
             id: 1,
             route_ref: way_ref.into(),
+            name: String::new(),
             mph: Some(way_mph),
             hgv: false,
             ca_mph: Some(way_mph),

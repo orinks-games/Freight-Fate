@@ -65,6 +65,19 @@ impl LegLine {
         self.cum_m.last().copied().unwrap_or(0.0)
     }
 
+    /// `(lat, lon)` at `m` metres along the line, on the segment that ends
+    /// at point `i` (so `cum_m[i - 1] <= m <= cum_m[i]`).
+    pub fn point_on_segment(&self, i: usize, m: f64) -> (f64, f64) {
+        let (m0, m1) = (self.cum_m[i - 1], self.cum_m[i]);
+        let t = if m1 <= m0 {
+            0.0
+        } else {
+            ((m - m0) / (m1 - m0)).clamp(0.0, 1.0)
+        };
+        let (a, b) = (self.points[i - 1], self.points[i]);
+        (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1))
+    }
+
     /// `(lat, lon)` at `mile` on the leg's own mileage scale.
     pub fn point_at(&self, mile: f64, leg_miles: f64) -> (f64, f64) {
         let raw_mi = self.length_m() / M_PER_MI;
@@ -162,6 +175,8 @@ pub struct OsmWay {
     pub id: i64,
     /// The way's `ref` tag (`"US 19;GA 300"`), or empty.
     pub route_ref: String,
+    /// The way's `name` tag, or empty.
+    pub name: String,
     /// The posted limit in mph, `maxspeed:hgv` before `maxspeed`; `None`
     /// when the tag is there but carries no number ("signals", "none").
     pub mph: Option<f64>,
@@ -297,6 +312,7 @@ mod tests {
         let way = |id, lat: f64| OsmWay {
             id,
             route_ref: String::new(),
+            name: String::new(),
             mph: Some(55.0),
             hgv: false,
             ca_mph: Some(55.0),
