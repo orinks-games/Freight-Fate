@@ -250,7 +250,7 @@ pub fn scan_route_construction(
             report.blocked |= blocked;
             report.delay_h += delay_h;
             report.spots.push(ConstructionSpot {
-                road: leg.highway.clone(),
+                road: leg.spoken_highway(),
                 near_city,
                 closure: event.closure.clone(),
                 length_mi,

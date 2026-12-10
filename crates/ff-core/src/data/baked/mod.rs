@@ -144,6 +144,9 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// 20: a landmark carries a water crossing's far shore, kind and why it is
 /// not spoken (`to_mi`, `water`, `silent`).
 ///
+/// 21: an exit carries the code of the state or province it is in
+/// (`state`), so its route refs are said as words.
+///
 /// 22: a lane segment says whether its directional counts run with the leg
 /// (`sides_follow_leg`).
 pub const FORMAT_VERSION: u32 = 22;

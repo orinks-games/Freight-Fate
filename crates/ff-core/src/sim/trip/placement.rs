@@ -195,7 +195,7 @@ impl Trip {
                 if street_leg && self.route.legs[i - 1].a != self.route.legs[i - 1].b {
                     // Off the corridor onto the chain: its "Start on" is
                     // where a chain driven on its own begins, not a corner.
-                    let text = format!("Continue onto {}", leg.highway);
+                    let text = format!("Continue onto {}", leg.spoken_highway());
                     cues.push(
                         NavigationCue::new(
                             &format!("local:join:{i}"),
@@ -208,7 +208,7 @@ impl Trip {
                     );
                 } else if i == 0 {
                     let raw = if leg.local_cue.is_empty() {
-                        format!("Start on {}.", leg.highway)
+                        format!("Start on {}.", leg.spoken_highway())
                     } else {
                         leg.local_cue.clone()
                     };
@@ -230,7 +230,7 @@ impl Trip {
                     );
                 } else if self.route.legs[i - 1].highway != leg.highway {
                     let raw = if leg.local_cue.is_empty() {
-                        format!("Turn onto {}.", leg.highway)
+                        format!("Turn onto {}.", leg.spoken_highway())
                     } else {
                         leg.local_cue.clone()
                     };
@@ -249,7 +249,9 @@ impl Trip {
                 continue;
             }
             let heading = leg_heading(self.world, &leg.highway, &self.route.cities[i], toward_key);
-            let shield = format!("{} {heading}", leg.highway).trim().to_string();
+            let shield = format!("{} {heading}", leg.spoken_highway())
+                .trim()
+                .to_string();
             let segment_miles = leg.miles;
             if i == 0 {
                 cues.push(NavigationCue::new(
@@ -275,7 +277,7 @@ impl Trip {
                     at_mi,
                     &format!(
                         "Continue on {} for {} toward {toward}.",
-                        leg.highway,
+                        leg.spoken_highway(),
                         self.distance_text(start + segment_miles - at_mi)
                     ),
                     "",
@@ -352,9 +354,9 @@ impl Trip {
                     format!(", {}", checkpoint.state)
                 };
                 let highway = if checkpoint.highway.is_empty() {
-                    &leg.highway
+                    leg.spoken_highway()
                 } else {
-                    &checkpoint.highway
+                    crate::data::route_words::spoken_road(&leg.a, &leg.b, &checkpoint.highway)
                 };
                 cues.push(NavigationCue::new(
                     &format!("checkpoint:{i}:{}:{place}", py_str_float(checkpoint.at_mi)),
