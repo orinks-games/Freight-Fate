@@ -207,6 +207,8 @@
 
 ### Fixed
 
+- **Facility streets now follow one-way streets, arriving and leaving.** Routes take fewer turns and no longer cut through driveways or parking lots.
+- **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
 - **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
 - **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
