@@ -144,6 +144,7 @@
 ### Changed
 
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
+- **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
 - **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
 - **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
 - **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
@@ -221,6 +222,8 @@
 
 ### Fixed
 
+- **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
+- **The road no longer loses lanes for a short stretch where the map's lane data had a hole.**
 - **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.

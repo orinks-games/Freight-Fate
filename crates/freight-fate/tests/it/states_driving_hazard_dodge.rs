@@ -275,7 +275,7 @@ fn a_lead_vehicle_with_a_lane_open_keeps_both_its_offer_and_its_allowance() {
     let event = lead_vehicle_hazard(3);
     assert_eq!(
         event.text(),
-        "Change lanes or brake! Brake lights. Middle lane open."
+        "Change lanes or brake! Brake lights. Open on your left."
     );
     assert_eq!(event.data.dodgeable, Some(true));
     assert_eq!(event.data.in_lane, Some(true));
@@ -350,7 +350,7 @@ fn a_fixed_obstacle_is_dodgeable_where_a_lane_is_open_and_the_call_says_so() {
     let open = drawn_hazard(3, "A ladder fallen from a truck in the lane");
     assert_eq!(
         open.text(),
-        "Change lanes or brake! A ladder fallen from a truck in the lane. Middle lane open."
+        "Change lanes or brake! A ladder fallen from a truck in the lane. Open on your left."
     );
     assert_eq!(open.data.dodgeable, Some(true));
     assert_eq!(open.data.in_lane, Some(true));

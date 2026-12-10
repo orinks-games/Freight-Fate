@@ -7662,6 +7662,9 @@ msgstr "bảy"
 msgid "eight"
 msgstr "tám"
 
+msgid "nine"
+msgstr "chín"
+
 msgid "highway change"
 msgstr "đổi tuyến xa lộ"
 
@@ -11573,9 +11576,6 @@ msgstr "{line} Trả bớt nợ sẽ kéo tín nhiệm lên lại."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Chạy đúng giờ, không sự cố sẽ giúp gây dựng lại tín nhiệm."
-
-msgid "nine"
-msgstr "chín"
 
 msgid "no"
 msgstr "không"
@@ -16170,6 +16170,9 @@ msgstr "đơn"
 msgid "middle"
 msgstr "giữa"
 
+msgid "eighth"
+msgstr "thứ tám"
+
 msgid "the lane"
 msgstr "làn đường"
 
@@ -16188,6 +16191,64 @@ msgstr "Đang ở làn trái"
 
 msgid "In the middle lane"
 msgstr "Đang ở làn giữa"
+
+msgid "In the second lane"
+msgstr "Đang ở làn thứ hai"
+
+msgid "In the third lane"
+msgstr "Đang ở làn thứ ba"
+
+msgid "In the fourth lane"
+msgstr "Đang ở làn thứ tư"
+
+msgid "In the fifth lane"
+msgstr "Đang ở làn thứ năm"
+
+msgid "In the sixth lane"
+msgstr "Đang ở làn thứ sáu"
+
+msgid "In the seventh lane"
+msgstr "Đang ở làn thứ bảy"
+
+msgid "In the eighth lane"
+msgstr "Đang ở làn thứ tám"
+
+msgid "Staying in the lane."
+msgstr "Giữ nguyên làn."
+
+msgid "Staying in the right lane."
+msgstr "Giữ nguyên làn phải."
+
+msgid "Staying in the left lane."
+msgstr "Giữ nguyên làn trái."
+
+msgid "Staying in the middle lane."
+msgstr "Giữ nguyên làn giữa."
+
+msgid "Staying in the second lane."
+msgstr "Giữ nguyên làn thứ hai."
+
+msgid "Staying in the third lane."
+msgstr "Giữ nguyên làn thứ ba."
+
+msgid "Staying in the fourth lane."
+msgstr "Giữ nguyên làn thứ tư."
+
+msgid "Staying in the fifth lane."
+msgstr "Giữ nguyên làn thứ năm."
+
+msgid "Staying in the sixth lane."
+msgstr "Giữ nguyên làn thứ sáu."
+
+msgid "Staying in the seventh lane."
+msgstr "Giữ nguyên làn thứ bảy."
+
+msgid "Staying in the eighth lane."
+msgstr "Giữ nguyên làn thứ tám."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "làn {lane_label} trong {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -18104,21 +18165,17 @@ msgstr "nhiều xe tải chạy nối đuôi"
 msgid "slow car ahead"
 msgstr "xe con chạy chậm phía trước"
 
-msgid "Left lane open."
-msgstr "Làn trái trống."
+msgid "Open on your left."
+msgstr "Bên trái trống."
 
-msgid "Right lane open."
-msgstr "Làn phải trống."
+msgid "Open on your right."
+msgstr "Bên phải trống."
 
-msgid "Either lane open."
-msgstr "Cả hai làn đều trống."
+msgid "Open on both sides."
+msgstr "Cả hai bên đều trống."
 
 msgid "No lane open."
 msgstr "Không còn làn trống."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Làn {name} trống."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "một chiếc thang rơi từ xe tải xuống làn đường"
@@ -35185,10 +35242,6 @@ msgstr "{kind_cap} phía trước bên {side_lower}."
 msgid "{side_word} clear."
 msgstr "Bên {side_word} trống."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "Làn {capitalized} trống."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Đang chuyển sang làn {name} để vào lối ra."
@@ -35201,26 +35254,27 @@ msgstr "Đang chuyển sang làn {name} vì phía trước đóng làn."
 msgid "The road narrows to {lane_count_words}."
 msgstr "Đường thu hẹp còn {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Giữ nguyên làn trái."
+msgid "Closed on your left for construction."
+msgstr "Bên trái đang đóng để thi công."
 
-msgid "Staying in the right lane."
-msgstr "Giữ nguyên làn phải."
+msgid "Closed on your right for construction."
+msgstr "Bên phải đang đóng để thi công."
 
-msgid "Staying in the middle lane."
-msgstr "Giữ nguyên làn giữa."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Bên trái đang bị {vehicle} chắn."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Làn {name} đang đóng để thi công."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Bên trái đang bị {vehicle} chắn."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Làn {name} đang bị {vehicle} chắn."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Bên phải đang bị {vehicle} chắn."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Làn {name} đang bị {vehicle} chắn."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Bên phải đang bị {vehicle} chắn."
 
 msgid "Load running sideways. Ease off."
 msgstr "Chất lỏng đang dồn ngang. Giảm tốc lại."
@@ -41555,18 +41609,9 @@ msgstr "Lỡ khúc rẽ. Đã chạy vòng khu phố."
 msgid "one lane"
 msgstr "một làn"
 
-msgid "two lanes"
-msgstr "hai làn"
-
-msgid "three lanes"
-msgstr "ba làn"
-
-msgid "four lanes"
-msgstr "bốn làn"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} làn"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} làn"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Hãy nổ máy trước khi nhả phanh."
@@ -47775,13 +47820,13 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Khi nghe thấy lệnh Phanh ngay, hãy giảm tốc lập tức. Lệnh Chuyển làn hoặc "
-"phanh báo có vật cản trong làn của bạn: chuyển sang làn trống được nêu tên, "
-"hoặc giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía "
-"trước thì phải phanh dừng lại."
+"phanh báo có vật cản trong làn của bạn: chuyển sang bên được nêu tên, hoặc "
+"giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía trước "
+"thì phải phanh dừng lại."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52250,16 +52295,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape để hủy, Tab để nghe tiến độ."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Làn giữa  ·  giữ làn {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Làn phải  ·  giữ làn {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Làn trái  ·  giữ làn {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Làn phải  ·  giữ làn {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Làn giữa  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ hai  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ ba  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ tư  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ năm  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ sáu  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ bảy  ·  giữ làn {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Làn thứ tám  ·  giữ làn {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -53862,6 +53935,52 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid "Left lane open."
+#~ msgstr "Làn trái trống."
+
+#~ msgid "Right lane open."
+#~ msgstr "Làn phải trống."
+
+#~ msgid "Either lane open."
+#~ msgstr "Cả hai làn đều trống."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Làn {name} trống."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "Làn {capitalized} trống."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Làn {name} đang đóng để thi công."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Làn {name} đang bị {vehicle} chắn."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Làn {name} đang bị {vehicle} chắn."
+
+#~ msgid "two lanes"
+#~ msgstr "hai làn"
+
+#~ msgid "three lanes"
+#~ msgstr "ba làn"
+
+#~ msgid "four lanes"
+#~ msgstr "bốn làn"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} làn"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Khi nghe thấy lệnh Phanh ngay, hãy giảm tốc lập tức. Lệnh Chuyển làn hoặc "
+#~ "phanh báo có vật cản trong làn của bạn: chuyển sang làn trống được nêu tên, "
+#~ "hoặc giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía "
+#~ "trước thì phải phanh dừng lại."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

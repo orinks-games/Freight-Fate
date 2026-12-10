@@ -206,7 +206,7 @@ pub fn terse_silent(normal: impl Into<String>) -> SpokenMessage {
 /// slow -- but the order is the recommendation, and at a hazard the first
 /// word is the one that gets acted on. This call is only ever used where a
 /// lane is genuinely open: `Trip::open_side_at` gates it, and the line ends
-/// by NAMING that lane ("Left lane open.") so one tap is enough (owner,
+/// by NAMING that lane ("Open on your left.", by side since 2026-12-09) so one tap is enough (owner,
 /// 2026-09-01). A stretch with nowhere to go gets a bare "Brake!" and "No
 /// lane open." instead. See [`in_lane_hazard_call`].
 pub const HAZARD_DODGE_CALL: &str = "Change lanes or brake!";
@@ -250,7 +250,7 @@ pub fn hazard_call(call: &str, body: &str) -> SpokenMessage {
 ///
 /// "Change lanes or brake!" used to leave a blind driver guessing whether a
 /// lane change was even possible, and reaching for one on a road that had
-/// nowhere to go. Now the line ends with the side ("Left lane open."), in the
+/// nowhere to go. Now the line ends with the side ("Open on your left."), in the
 /// L key's own words, so one tap of that arrow is the whole answer; where
 /// both neighbours are held or there is one lane this side it is "Brake!"
 /// and "No lane open.", so the driver brakes without reaching for a move
@@ -920,16 +920,16 @@ mod tests {
         let pair = in_lane_hazard_call("Slow car.", OpenSide::Left);
         assert_eq!(
             pair.normal,
-            "Change lanes or brake! Slow car. Left lane open."
+            "Change lanes or brake! Slow car. Open on your left."
         );
-        assert_eq!(pair.terse.as_deref(), Some("Slow car. Left lane open."));
+        assert_eq!(pair.terse.as_deref(), Some("Slow car. Open on your left."));
         assert_eq!(
             in_lane_hazard_call("Debris on the road.", OpenSide::Right).normal,
-            "Change lanes or brake! Debris on the road. Right lane open."
+            "Change lanes or brake! Debris on the road. Open on your right."
         );
         assert_eq!(
             in_lane_hazard_call("Debris on the road.", OpenSide::Either).normal,
-            "Change lanes or brake! Debris on the road. Either lane open."
+            "Change lanes or brake! Debris on the road. Open on both sides."
         );
     }
 
@@ -939,8 +939,8 @@ mod tests {
         // braked for, so the call asks for nothing and terse is the same.
         assert_eq!(small_debris_body("the tire debris"), "Tire debris.");
         assert_eq!(small_debris_body("the debris"), "Debris.");
-        let pair = small_debris_call("Tire debris.", "Left lane open.");
-        assert_eq!(pair.normal, "Tire debris. Left lane open.");
+        let pair = small_debris_call("Tire debris.", "Open on your left.");
+        assert_eq!(pair.normal, "Tire debris. Open on your left.");
         assert_eq!(pair.terse, None);
         assert_eq!(
             small_debris_call("Tire debris.", "No lane open.").normal,
@@ -949,23 +949,34 @@ mod tests {
     }
 
     #[test]
-    fn test_on_a_road_three_wide_the_call_names_the_lane_a_tap_lands_in() {
+    fn test_the_call_names_the_side_on_every_road() {
         // Agent drive to Uvalde, 2026-10-06: from the right lane of three the
         // call said "Left lane open." and the tap then said "Changing to the
-        // middle lane." The answer names the lane the L key would.
-        assert_eq!(OpenSide::Left.spoken_from(0, 3), "Middle lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(2, 3), "Middle lane open.");
-        assert_eq!(OpenSide::Left.spoken_from(1, 3), "Left lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(1, 3), "Right lane open.");
-        assert_eq!(OpenSide::Either.spoken_from(1, 3), "Either lane open.");
-        // Two wide, nothing changes.
-        assert_eq!(OpenSide::Left.spoken_from(0, 2), "Left lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(1, 2), "Right lane open.");
+        // middle lane.", two names for one lane. Since 2026-12-09 the answer
+        // names the side on every road (owner approved), so it never names a
+        // lane at all, and a road five wide needs no sum.
+        for count in 2..=9 {
+            for lane in 0..count {
+                assert_eq!(
+                    OpenSide::Left.spoken_from(lane, count),
+                    "Open on your left."
+                );
+                assert_eq!(
+                    OpenSide::Right.spoken_from(lane, count),
+                    "Open on your right."
+                );
+                assert_eq!(
+                    OpenSide::Either.spoken_from(lane, count),
+                    "Open on both sides."
+                );
+                assert_eq!(OpenSide::Neither.spoken_from(lane, count), "No lane open.");
+            }
+        }
         let named = OpenSide::Left.spoken_from(0, 3);
         assert_eq!(
             in_lane_hazard_call_named("A sudden lane closure ahead.", OpenSide::Left, &named)
                 .normal,
-            "Change lanes or brake! A sudden lane closure ahead. Middle lane open."
+            "Change lanes or brake! A sudden lane closure ahead. Open on your left."
         );
     }
 

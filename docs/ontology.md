@@ -294,8 +294,9 @@ from the words, and synonyms cost them a re-read.
 | A load's full pay before costs and wages | pay for the load | gross, carrier gross, direct gross, gross revenue | `business::pay_label` |
 | One vehicle in the traffic, by kind, as the traffic calls name it ("Merging SUV, 0.4 miles.", "Slow tanker 0.3 miles ahead") | car, SUV, pickup, minivan, sports car, motorcycle, RV, bus, box truck, semi, tanker, car hauler, service vehicle, state trooper; with "an" before SUV and RV | sedan, truck (on its own it is the player's), tractor-trailer, 18-wheeler, big rig, motorhome, camper, coach, fuel truck | `FREEWAY_CLASSES`, `rig_class`, `TrafficVehicle::vehicle_class`, `vehicle_takes_an` |
 | Room cruise leaves to the vehicle ahead | following gap, always with its seconds ("close, two and a half seconds") | following distance, headway, gap on its own (bare "gap" is the lane row below, and the two are different things) | `settings.acc_following_gap`, `ACC_GAP_CHOICES` |
-| Room to move into the next lane over | the lane is open ("right lane open"); held by somebody, it is blocked ("right lane blocked by a semi"); at a hazard call the same words name the lane a dodge can go ("Left lane open.", "Either lane open.", "No lane open."; on a road three wide, the neighbour by the L key's name for it, "Middle lane open.") | clear (that is what the truck is clear OF -- the vehicle passed), safe, free, gap, "open lane on the left" | `Trip::open_side_at`, `Trip::lane_blocker_at`, `states/driving_lane_gap.rs` |
-| Debris the truck takes rather than stops for (owner, 2026-11-09). Small debris, tire tread and loose junk, is called as a heads-up with the lane answer and driven over: "Tire debris. Left lane open." Big debris, a ladder, lumber, a mattress, boxes, a tarp, tumbleweeds, keeps the hazard call and is taken at 30 or under with no damage. Rockfall, a spun-out car and a stopped vehicle are hard objects and keep the stop | tire debris, debris, the thing's own noun ("the ladder"); "taken at 30" | tread, carcass, road gator, obstacle, "nearly stop" (the retired hint line) | `HazardDef::debris`, `DebrisClass`, `small_debris_body`, `small_debris_call`, `DrivingState::debris_outcome` |
+| Which lane the truck is in, by the lanes on its side (owner approved, 2026-12-09) | one lane: the lane ("In the lane."); two: the right lane, the left lane; three: right, middle, left; four or more: the right lane, inner lanes counted from the right (the second lane, the third lane, up to the eighth lane), the left lane. Five lanes are right, second, third, fourth, left. A lane change names the lane it goes to ("Changing to the second lane.", "In the second lane.") | lane one, lane two, the inside or outside lane, the fast lane, the slow lane, "middle" on a road four or more wide | `sim::lane::lane_label`, `in_lane_phrase`, `staying_in_lane_line` |
+| Room to move into the next lane over, named by the side it is on, never by the lane (owner approved, 2026-12-09) | open on your left / open on your right ("Open on your left."); held by somebody, it is blocked ("Blocked on your right by a semi."); coned off, "Closed on your left for construction."; at a hazard call the same words: "Open on your left.", "Open on your right.", "Open on both sides.", "No lane open." | clear (that is what the truck is clear OF -- the vehicle passed), safe, free, gap, "open lane on the left", "left lane open" and "middle lane open" (retired 2026-12-09: on a road five wide a lane's name is a sum to do in the middle of a hazard) | `Trip::open_side_at`, `OpenSide::spoken`, `Trip::lane_blocker_at`, `states/driving_lane_gap.rs` |
+| Debris the truck takes rather than stops for (owner, 2026-11-09). Small debris, tire tread and loose junk, is called as a heads-up with the lane answer and driven over: "Tire debris. Open on your left." Big debris, a ladder, lumber, a mattress, boxes, a tarp, tumbleweeds, keeps the hazard call and is taken at 30 or under with no damage. Rockfall, a spun-out car and a stopped vehicle are hard objects and keep the stop | tire debris, debris, the thing's own noun ("the ladder"); "taken at 30" | tread, carcass, road gator, obstacle, "nearly stop" (the retired hint line) | `HazardDef::debris`, `DebrisClass`, `small_debris_body`, `small_debris_call`, `DrivingState::debris_outcome` |
 | Lane keeping on full moving into the open lane around a slow vehicle the hazard call named, and back to the right lane once it is behind | passing ("Passing on the left.", "In the left lane, passing the slow car.") | overtaking, going around, swerving (the driver's own dodge), dodge | `DrivingState::pass_for_hazard`, `update_pass_return`, `passing_hazard_call` |
 | Incidents reported ahead | delays, road reports | traffic (unqualified) | `RealTrafficProvider` |
 | A parking space at a stop | parking | slot, spot | `TruckParkingLocation` |
@@ -759,9 +760,10 @@ the truck itself is slowing for the ramp, not reacting to someone else's
 merge.
 
 **The dodgeable hazard call is "Change lanes or brake!", and it ends by
-naming the open lane.** The same phrase the help teaches, followed by the
-lane answer in the L key's own words: "Left lane open.", "Right lane open.",
-or "Either lane open." (owner, 2026-09-01, on I-90 with adaptive cruise on:
+naming the open side.** The same phrase the help teaches, followed by the
+lane answer in the L key's own words: "Open on your left.", "Open on your
+right.", or "Open on both sides." (side words since 2026-12-09, when roads
+got every lane the map has; it named the lane before. Owner, 2026-09-01, on I-90 with adaptive cruise on:
 the bare call left a blind driver guessing whether a lane change was even
 possible, and the game already knew). The side is read the way a lane change
 is refused -- the lane exists, it is not coned off, and nobody is holding it
@@ -769,8 +771,8 @@ over the window the change takes -- so the call never names a lane a tap
 would refuse. Where nothing is open, on a one-lane road or with both
 neighbours held, the call is "Brake!" and ends "No lane open.", and the
 hazard is not dodgeable at all. Terse keeps the thing and the lane answer
-and drops the opener ("Slow car right ahead. Left lane open."): the named
-lane says everything the opener did. "Brake or swerve!" was a terse-only
+and drops the opener ("Slow car right ahead. Open on your left."): the named
+side says everything the opener did. "Brake or swerve!" was a terse-only
 synonym for the game's most safety-critical cue and is exactly what this
 table exists to prevent. The lane change leads the braking (owner,
 2026-08-17): both actions stay on offer, because a driver who cannot see the

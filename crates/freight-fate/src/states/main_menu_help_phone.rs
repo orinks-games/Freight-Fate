@@ -252,7 +252,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and stops on the three-finger tap list, tells you which neighboring lanes are available. Check before changing lanes or returning after a pass.",
             "A passing vehicle grows louder alongside you, then fades ahead. Listen for which side it is on, but use the lane check before moving over.",
             "Mainline traffic stays to your left on an on-ramp. The distant freeway sound follows traffic activity, so busy and quiet stretches sound different.",
-            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the open lane it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
+            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the side it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
             "Tire debris is called out and driven over. Nothing brakes for it. Full lane keeping moves over for debris and slow vehicles when a lane is open, and avoids starting a pass near an exit.",
             "Leave a coned lane when warned. Driving through barrels causes damage, a citation, and a serious violation.",
             "Weather changes grip, visibility, safe speed, following distance, and fuel use. Weather, under Road and stops on the list, reports conditions. Snow and ice need gentler braking and steering.",

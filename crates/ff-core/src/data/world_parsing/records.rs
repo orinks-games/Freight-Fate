@@ -205,6 +205,7 @@ pub fn parse_lane_segment(
         lanes_forward: opt_lanes("lanes_forward")?,
         lanes_backward: opt_lanes("lanes_backward")?,
         oneway: get_bool(raw, "oneway", false),
+        sides_follow_leg: get_str(raw, "lanes_sides") == "leg",
         source: get_str(raw, "source"),
     })
 }

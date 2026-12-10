@@ -131,7 +131,7 @@ mirror!(BakedBillboardBan => BillboardBan {
 
 mirror!(BakedLaneSegment => LaneSegment {
     start_mi: f64, end_mi: f64, lanes: i64, lanes_forward: i64,
-    lanes_backward: i64, oneway: bool, source: String,
+    lanes_backward: i64, oneway: bool, sides_follow_leg: bool, source: String,
 });
 
 /// A pavement run, its enums stored by name so the wire form reads the same

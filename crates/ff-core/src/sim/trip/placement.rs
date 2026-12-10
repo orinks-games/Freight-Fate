@@ -1175,8 +1175,13 @@ impl Trip {
         );
     }
 
-    /// Announce when the lane count in the travel direction changes, once
-    /// per boundary. Divided-only changes stay quiet.
+    /// Announce when the road goes down to one lane your side or opens up
+    /// from one, once per boundary (owner approved, 2026-12-09). Every other
+    /// change of count is silent: the road readout still says the count on
+    /// request, and a truck whose own lane ends hears the driving state's
+    /// "The road narrows to ..." line, which names the lane it is in now.
+    /// So a drop to one lane under a truck that was not in the right lane is
+    /// left to that line too, and said once. Divided-only changes stay quiet.
     pub fn check_lane_changes(&mut self) {
         if self.lane_runs.is_none() {
             let runs = self.build_lane_runs();
@@ -1204,7 +1209,7 @@ impl Trip {
             self.announced_lane_changes.insert(key);
             let prev_side = runs[idx - 1].lanes;
             let new_side = runs[idx].lanes;
-            if new_side == prev_side {
+            if !Self::lane_change_is_spoken(prev_side, new_side, self.traffic_manager.player_lane) {
                 continue;
             }
             if behind <= 1.0 {
