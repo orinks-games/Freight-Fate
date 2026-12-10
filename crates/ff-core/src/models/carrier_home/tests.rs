@@ -78,19 +78,23 @@ fn todays_map_gives_the_lower_48_and_alaska() {
 }
 
 #[test]
-fn a_truck_is_away_only_on_the_other_side_of_alaska_line() {
-    // The two cases the rule is for, and nowhere else on today's map: a
-    // lower 48 carrier's truck in Alaska, and an Alaska carrier's truck in
-    // the lower 48.
+fn a_truck_is_away_only_off_its_carriers_road_part() {
+    // A lower 48 carrier's truck in Alaska, an Alaska carrier's truck in the
+    // lower 48, and a Canadian carrier's truck on the island of
+    // Newfoundland, which no carrier's terminal shares a road with. A truck
+    // in another country is never away by this rule.
     let world = get_world();
     for c in carrier_catalog().values() {
         let home = home_states(world, c);
         let alaskan = home.states.len() == 1 && home.states.contains("AK");
         for city in world.cities.values() {
             let away = truck_is_away(world, c, &city.key);
-            let expected = c.home_country() == "US"
-                && city.country == "US"
-                && (city.state_code == "AK") != alaskan;
+            let island = city.country == "CA" && !world.on_mainland(&city.key);
+            let expected = city.country == c.home_country()
+                && match city.country.as_str() {
+                    "US" => (city.state_code == "AK") != alaskan,
+                    _ => island,
+                };
             assert_eq!(away, expected, "{} in {}", c.key, city.key);
         }
     }
