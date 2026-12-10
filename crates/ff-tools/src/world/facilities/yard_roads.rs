@@ -18,6 +18,11 @@
 //!   trucks ([`bans_trucks`]), and a barrier node met on a PUBLIC way. A gate
 //!   on the yard's own private stretch, or where the private road meets the
 //!   street, is the yard's gate and is fine.
+//! * READ, by topology: a `barrier=lift_gate` node with no access tag, on a
+//!   movable bridge's own way or on a public way sharing a node with it, is
+//!   that bridge's traffic gate. It closes only while the span is raised, so
+//!   it does not close the street ([`is_bridge_traffic_gate`]). Chicago tags
+//!   each river bascule bridge's gates this way on the approach.
 //! * DERIVED: the private stretch is ONLY AT THE FACILITY END. The search
 //!   grows outward from the endpoint over private ways and stops at the first
 //!   node the city context reaches over public roads. The public search never
@@ -70,6 +75,22 @@ pub fn is_yard_road(tags: &TagList, routable_highways: &[&str]) -> bool {
         return false;
     }
     !bans_trucks(tags)
+}
+
+/// READ: the way is a movable bridge (`bridge=movable`, or any
+/// `bridge:movable=*` kind).
+pub fn is_movable_bridge(tags: &TagList) -> bool {
+    tag(tags, "bridge") == Some("movable") || tag(tags, "bridge:movable").is_some()
+}
+
+/// READ, by topology: a lift gate with no access tag that stands on a
+/// public way of a movable bridge, or on a public way sharing a node with
+/// one (`on_span_or_approach`), is the bridge's traffic gate. No distance is
+/// assumed: the map's own way graph says which gates belong to the span.
+pub fn is_bridge_traffic_gate(tags: &TagList, on_span_or_approach: bool) -> bool {
+    on_span_or_approach
+        && tag(tags, "barrier") == Some("lift_gate")
+        && tag(tags, "access").is_none()
 }
 
 /// READ: a node that stops a vehicle on the way it sits on.

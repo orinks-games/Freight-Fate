@@ -829,8 +829,10 @@ fn test_a_departure_corner_is_never_approached_at_compressed_pace() {
             ));
         }
     }
+    // 100 judged corners until the 2026-12-10 re-bake by travel time, which
+    // cut turns per mile from 2.11 to 1.20: these 25 departures now hold 85.
     assert!(
-        corners >= 100,
+        corners >= 80,
         "only {corners} judged corners across {PER_KIND} chain departures: the sweep has lost \
          the coverage it was built for"
     );

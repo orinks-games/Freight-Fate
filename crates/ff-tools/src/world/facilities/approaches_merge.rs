@@ -1,7 +1,7 @@
 //! Folding a batch of fresh approach rows into the committed file without
 //! losing a chain, and the guard that refuses a write that would lose one.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use super::chain_match::apply_match;
 use super::screen::SCREEN_REFUSAL_PREFIX;
@@ -42,6 +42,10 @@ pub struct MergeSummary {
     /// chains whose streets could not be found again.
     pub matched: i64,
     pub match_failed: i64,
+    /// Kept chains from an older bake, by why this run's fresh route for
+    /// the facility failed: they were never checked against the rules of
+    /// the router that made this run (one-way streets among them).
+    pub kept_why: BTreeMap<String, i64>,
 }
 
 impl MergeSummary {
@@ -77,6 +81,13 @@ impl MergeSummary {
         if self.matched > 0 || self.match_failed > 0 {
             o.insert("kept_chain_street_detail_matched", self.matched.into());
             o.insert("kept_chain_street_match_failed", self.match_failed.into());
+        }
+        if !self.kept_why.is_empty() {
+            let mut why = Object::new();
+            for (k, v) in &self.kept_why {
+                why.insert(k.clone(), Value::from(*v));
+            }
+            o.insert("kept_turn_level_fresh_route_failed", Value::Object(why));
         }
         Value::Object(o)
     }
@@ -211,6 +222,12 @@ pub fn merge_existing(
                 row = apply_match(&row, found);
             }
             summary.kept_turn_level += 1;
+            let why = match text(record, "route_failure") {
+                "" if f.attempted => "fresh_route_not_turn_level",
+                "" => "not_attempted",
+                why => why,
+            };
+            *summary.kept_why.entry(why.to_string()).or_insert(0) += 1;
             row
         } else if f.attempted
             || (batch_states.contains(text(record, "state"))

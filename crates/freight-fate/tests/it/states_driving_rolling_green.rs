@@ -171,6 +171,6 @@ fn test_a_green_crossed_on_the_move_is_driven_on_to_the_streets() {
     assert!(heard.contains("Through the intersection."), "{heard}");
     assert!(!heard.contains("Stop at the entrance"), "{heard}");
     // The streets were driven, every corner of them, to the gate.
-    assert!(heard.contains("Start on East Main Street"), "{heard}");
+    assert!(heard.contains("Start on Hamilton Avenue"), "{heard}");
     assert!(heard.contains("Holding at the entrance."), "{heard}");
 }
