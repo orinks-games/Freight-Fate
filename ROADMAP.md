@@ -6563,6 +6563,11 @@ with Facility streets off (transcripts in the project's
       circle, and none is that close. It still receives calves. Either a
       beef plant nearby or leaving the town's feed yard as a receiver only
       would settle it (found 2026-12-09, before and after the cattle cap).
+- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      fell from 2,124 to 1,803 when every board pick began stepping past a
+      town with no receiver (PR 1014). The drop is spread over the cattle
+      towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
+      its loads. The cause was not looked into (found 2026-12-10).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it
