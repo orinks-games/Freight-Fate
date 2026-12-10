@@ -344,6 +344,39 @@ mod tests {
     }
 
     #[test]
+    fn a_45_after_a_short_first_posting_does_not_cap_the_short_gap() {
+        // Natchitoches to Ruston: a 0.3 mile 35 at 32.2, then a 1.5 mile 45.
+        let leg = profile(
+            "Louisiana",
+            "US-167",
+            77.0,
+            &[
+                (32.2, Some(35.0)),
+                (32.5, Some(45.0)),
+                (34.0, Some(55.0)),
+                (34.5, Some(65.0)),
+            ],
+        );
+        assert_eq!(cap_mph(&leg, 25.0), None);
+        assert_eq!(cap_mph(&leg, 32.0), None);
+        // Mount Sterling to Hazard: a 1.5 mile 55 at 19.2, then a 1.8 mile
+        // 45 and a gap.
+        let leg = profile(
+            "Kentucky",
+            "Mountain Parkway",
+            93.0,
+            &[
+                (19.2, Some(55.0)),
+                (20.7, Some(45.0)),
+                (22.5, None),
+                (43.0, Some(55.0)),
+            ],
+        );
+        assert_eq!(cap_mph(&leg, 15.0), None);
+        assert_eq!(cap_mph(&leg, 19.0), None);
+    }
+
+    #[test]
     fn a_45_long_enough_to_be_played_still_caps_the_short_gap() {
         let leg = profile(
             "Montana",
