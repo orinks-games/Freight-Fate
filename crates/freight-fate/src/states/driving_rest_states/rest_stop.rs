@@ -484,7 +484,7 @@ impl RestStopState {
             items.push(item);
         }
         if d.livestock().is_some_and(|load| load.aboard()) {
-            items.push(self.check_cattle_item());
+            items.push(self.check_cattle_item(ctx));
         }
         let walk_min = fmt_f(d.hand_work_min(ctx, walk_around_minutes(d)), 0);
         if d.trip.truck.doubles_hooked() {
@@ -509,7 +509,11 @@ impl RestStopState {
                 })
                 .help(format!(
                     "A pre-trip walk-around: what an inspector would find on the tractor and the \
-                     trailer. {walk_min} minutes on duty."
+                     trailer. {}",
+                    hos::work_minutes_sentence(
+                        &ctx.settings.hos_mode,
+                        d.hand_work_min(ctx, walk_around_minutes(d))
+                    )
                 )),
             );
         }
@@ -615,7 +619,7 @@ impl RestStopState {
             }
             let mode = ctx.settings.hos_mode.clone();
             let status = if full_reset {
-                "Driving and duty clocks reset. ".to_string()
+                format!("{} ", hos::hours_reset_text(&mode, false))
             } else if completed {
                 format!("Sleeper split credited. {} ", hos_of(ctx).summary(&mode))
             } else {
@@ -632,6 +636,9 @@ impl RestStopState {
                     .to_string();
                 if hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
                     format!("{pending} ")
+                } else if !hos::says_on_duty(&mode) {
+                    // Relaxed has no work day to report (Orinks, 2026-12-09).
+                    format!("This sleep did not reset your hours. {pending} ")
                 } else {
                     let duty_limit = hos::limits(&mode).map(|(_, duty, _)| duty).unwrap_or(0.0);
                     let duty_left_h = (duty_limit - hos_of(ctx).duty_min).max(0.0) / 60.0;
@@ -651,8 +658,8 @@ impl RestStopState {
                             (None, true) => "take a full 8-hour reset".to_string(),
                         };
                         format!(
-                            "Warning: this sleep did not reset your hours, and your duty window \
-                             has closed. Finish the split or {reset} before driving. "
+                            "Warning: this sleep did not reset your hours, and your work day \
+                             is over. Finish the split or {reset} before driving. "
                         )
                     } else {
                         let closes = clock_text((d.trip.local_hour() + duty_left_h) % 24.0);
@@ -662,15 +669,15 @@ impl RestStopState {
                             // the driver wakes with the hours they went to
                             // bed with, and is told so.
                             format!(
-                                "This sleep did not reset your hours, but your duty window \
-                                 paused while you slept. It closes in {} hours, at {closes}. ",
-                                fmt_f(duty_left_h, 1)
+                                "This sleep did not reset your hours, but your work day paused \
+                                 while you slept. It ends in {}, at {closes}. ",
+                                hos::hours_text(duty_left_h * 60.0)
                             )
                         } else {
                             format!(
-                                "This sleep did not reset your hours. Your duty window closes \
-                                 in {} hours, at {closes}. ",
-                                fmt_f(duty_left_h, 1)
+                                "This sleep did not reset your hours. Your work day ends in {}, \
+                                 at {closes}. ",
+                                hos::hours_text(duty_left_h * 60.0)
                             )
                         }
                     };
@@ -717,7 +724,10 @@ impl RestStopState {
             settle_lift_before_sleep(d, ctx);
             let cycle_before = hos_of(ctx).cycle_used_min();
             hos_mut_of(ctx).rest_reset(night);
-            let clocks = clocks_reset_text(hos_of(ctx).cycle_restarted_since(cycle_before));
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             // Sleep takes fatigue off by the hour, so a driver who went to
             // bed exhausted can wake with some left.
             let rested = {
@@ -805,7 +815,10 @@ impl RestStopState {
             settle_lift_before_sleep(d, ctx);
             let cycle_before = hos_of(ctx).cycle_used_min();
             hos_mut_of(ctx).rest_reset(night);
-            let clocks = clocks_reset_text(hos_of(ctx).cycle_restarted_since(cycle_before));
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             {
                 let p = profile_mut_of(ctx);
                 p.fatigue = hos::rest_sleep(p.fatigue, reset_min);
@@ -868,7 +881,10 @@ impl RestStopState {
             settle_lift_before_sleep(d, ctx);
             let cycle_before = hos_of(ctx).cycle_used_min();
             hos_mut_of(ctx).rest_reset(night);
-            let clocks = clocks_reset_text(hos_of(ctx).cycle_restarted_since(cycle_before));
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             {
                 let p = profile_mut_of(ctx);
                 p.fatigue = hos::rest_poor_sleep(p.fatigue, reset_min);
@@ -1162,10 +1178,6 @@ pub fn walk_around_minutes(d: &DrivingState) -> f64 {
 /// What a full night resets. A sleep that finished a cycle restart says so
 /// (R1 review, 2026-11-22): before, the cycle cleared without a word, and
 /// the logbook was the only place to learn the week had started over.
-fn clocks_reset_text(cycle_restarted: bool) -> &'static str {
-    if cycle_restarted {
-        "Driving, duty and cycle clocks reset."
-    } else {
-        "Driving and duty clocks reset."
-    }
+fn clocks_reset_text(mode: &str, cycle_restarted: bool) -> &'static str {
+    hos::hours_reset_text(mode, cycle_restarted && hos::cycle_limit(mode).is_some())
 }

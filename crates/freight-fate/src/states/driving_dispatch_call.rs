@@ -430,14 +430,15 @@ fn hours_response(ctx: &GameContext) -> (&'static str, String, JsonObject) {
             JsonObject::new(),
         );
     };
-    let message = if limit.remaining_min <= 0.0 {
-        format!("You are out of legal time. Park safely now; {}.", limit.due)
-    } else {
-        format!(
-            "Your next limit is in about {}: {}.",
-            duration_text(limit.remaining_min),
-            limit.due
-        )
+    let message = match hos_of(ctx).hours_state(&ctx.settings.hos_mode, true) {
+        ff_core::sim::hos::HoursState::OutOfHours { limit, owed, .. } => {
+            format!("Park safely now. {}", limit.spent_sentence(owed))
+        }
+        ff_core::sim::hos::HoursState::CanDrive { next, after_break } => match after_break {
+            Some(after) => format!("{} {}", next.left_sentence(), after.left_sentence()),
+            None => next.left_sentence(),
+        },
+        _ => hos_of(ctx).summary(&ctx.settings.hos_mode),
     };
     (
         if limit.remaining_min <= 0.0 {

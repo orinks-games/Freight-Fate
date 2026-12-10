@@ -1423,7 +1423,7 @@ impl Menu for PickupFacilityState {
                 format!("Wait for pickup at {when} ({} hours)", fmt_f(wait_h, 0)),
                 |s: &mut Self, ctx| s.wait_for_pickup(ctx),
             )
-            .help("Rests off duty in the berth until the shipping office opens.")
+            .help("Rests in the berth until the shipping office opens.")
         });
         let primary = if self.loaded {
             MenuItem::new("Depart for destination", |s: &mut Self, ctx| {
@@ -1527,7 +1527,7 @@ impl Menu for PickupFacilityState {
         if is_doubles_cargo(self.job.cargo.key) {
             lines.push(format!(
                 "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {} \
-                 extra minutes on duty",
+                 extra minutes of work",
                 fmt_f(doubles_hook_extra_min(self.job.cargo.key), 0)
             ));
         }

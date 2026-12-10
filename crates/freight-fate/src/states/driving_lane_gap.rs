@@ -176,7 +176,7 @@ impl DrivingState {
             let kind = if blocker.vehicle_class.is_empty() {
                 "vehicle"
             } else {
-                blocker.vehicle_class.as_str()
+                blocker.spoken_class()
             };
             let dist_ft = (blocker.position_mi - self.trip.position_mi) * 5280.0;
             let rel_mph = blocker.speed_mph - self.trip.truck.speed_mph();
@@ -690,7 +690,7 @@ impl DrivingState {
     /// What every change lane keeping makes on its own needs: no change
     /// already underway, on the highway, awake, and rolling with the engine
     /// on -- the same conditions a tap is refused for.
-    fn lane_keeping_may_change_lanes(&self) -> bool {
+    pub(crate) fn lane_keeping_may_change_lanes(&self) -> bool {
         self.lane_change_target.is_none()
             && self.ramp_mi.is_none()
             && !self.nod.demands_driver()

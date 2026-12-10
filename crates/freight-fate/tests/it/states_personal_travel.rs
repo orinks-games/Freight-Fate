@@ -199,7 +199,7 @@ fn destination_request_picker_steers_dispatch_and_time_off_resets_goal() {
     );
 
     app.clear_speech();
-    select::<TimeOffState>(&mut app, "Take 2 days off: 48 hours, resets weekly cycle");
+    select::<TimeOffState>(&mut app, "Take 2 days off: 48 hours, resets weekly hours");
     assert!(is::<CityMenuState>(&app));
 
     let p = profile(&app);
@@ -257,17 +257,21 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
 
     let modes = labels::<BobtailModeState>(&app);
     assert!(
-        modes.iter().any(|l| l == "Empty reposition (on duty)"),
+        modes
+            .iter()
+            .any(|l| l == "Empty reposition, uses driving hours"),
         "{modes:?}"
     );
     assert!(
-        modes.iter().any(|l| l == "Personal road trip (off duty)"),
+        modes
+            .iter()
+            .any(|l| l == "Personal road trip, uses no hours"),
         "{modes:?}"
     );
 
     // Phoenix is past the one-day cap, so the road trip is refused there.
     app.clear_speech();
-    select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
+    select::<BobtailModeState>(&mut app, "Personal road trip, uses no hours");
     assert!(is::<BobtailModeState>(&app));
     assert!(
         app.main_lines().iter().any(|l| l.starts_with(
@@ -285,7 +289,7 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
     assert!(is::<BobtailRegionPickerState>(&app));
     select::<BobtailRegionPickerState>(&mut app, "Southwest");
     select::<BobtailCityPickerState>(&mut app, "Albuquerque");
-    select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
+    select::<BobtailModeState>(&mut app, "Personal road trip, uses no hours");
     assert!(is::<DrivingState>(&app));
     assert_eq!(
         profile(&app).hos.personal_travel,
@@ -366,19 +370,19 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
     select::<BobtailRegionPickerState>(&mut app, "Southwest");
     select::<BobtailCityPickerState>(&mut app, "Tucson");
     app.clear_speech();
-    select::<BobtailModeState>(&mut app, "Empty reposition (on duty)");
+    select::<BobtailModeState>(&mut app, "Empty reposition, uses driving hours");
     assert!(is::<BobtailModeState>(&app));
     assert!(
         app.main_lines()
             .iter()
-            .any(|l| l.contains("Sleep or take time off here before driving on duty.")),
+            .any(|l| l.contains("Sleep or take time off here before you drive for work.")),
         "{:?}",
         app.main_lines()
     );
     // A second road trip waits for the same rest, so trips cannot chain
     // past the one-day cap.
     app.clear_speech();
-    select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
+    select::<BobtailModeState>(&mut app, "Personal road trip, uses no hours");
     assert!(is::<BobtailModeState>(&app));
     assert!(
         app.main_lines()

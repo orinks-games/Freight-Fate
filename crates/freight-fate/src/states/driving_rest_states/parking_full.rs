@@ -234,19 +234,21 @@ impl ParkingFullState {
             let control_hint = ff_core::speech_text::sentence_start(&ctx.control_hint("engine"));
             let text = if canadian_reset {
                 format!(
-                    "{engine_off}Motel, {} dollars, 8 hours. {}. Driving and duty clocks reset. \
+                    "{engine_off}Motel, {} dollars, 8 hours. {}. {} \
                      {} dollars. {} starts the engine.",
                     fmt_grouped(MOTEL_COST, 0),
                     clock_text(d.trip.local_hour()),
+                    ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
                     fmt_grouped(money, 0),
                     control_hint
                 )
             } else {
                 format!(
-                    "{engine_off}Motel, {} dollars, 10 hours. {}. Driving and duty clocks reset. \
+                    "{engine_off}Motel, {} dollars, 10 hours. {}. {} \
                      {} dollars. {} starts the engine.",
                     fmt_grouped(MOTEL_COST, 0),
                     clock_text(d.trip.local_hour()),
+                    ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
                     fmt_grouped(money, 0),
                     control_hint
                 )

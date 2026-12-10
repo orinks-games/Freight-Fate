@@ -391,12 +391,15 @@ fn the_song_rides_the_road_surface_volume() {
 }
 
 #[test]
-fn the_main_street_bridge_grating_hums_and_the_road_past_it_is_quiet() {
+fn an_sr_40_lift_bridge_grating_hums_and_the_road_past_it_is_quiet() {
+    // Jacksonville to Miami crossed the Main Street Bridge's grating until it
+    // went back onto I-95 on 2026-12-09. Daytona Beach to Ocala crosses the
+    // open-grating span of NBI 12-110077 on SR-40 from mile 37.346 to 37.369.
     use ff_core::sim::road_texture::song::Underfoot;
     let mut app = TestApp::new();
-    let (mut drive, log) = a_drive(&mut app, "Jacksonville", "Miami", 0.85);
-    assert_eq!(drive.trip.underfoot_at(0.95), Underfoot::Grating);
-    // At route pacing the 0.07 mile grating passes in well under a second;
+    let (mut drive, log) = a_drive(&mut app, "Daytona Beach", "Ocala", 37.28);
+    assert_eq!(drive.trip.underfoot_at(37.357), Underfoot::Grating);
+    // At route pacing the 0.02 mile grating passes in well under a second;
     // the hum holds its three real seconds and then goes.
     let mut hummed_s = 0.0;
     for _ in 0..600 {
@@ -405,7 +408,7 @@ fn the_main_street_bridge_grating_hums_and_the_road_past_it_is_quiet() {
             hummed_s += FRAME;
         }
     }
-    assert!(drive.trip.position_mi > 1.05);
+    assert!(drive.trip.position_mi > 37.48);
     assert!((hummed_s - HUM_MIN_S).abs() < 0.1, "hummed {hummed_s} s");
     assert_eq!(drive.road_texture.song.sound(), None);
 }

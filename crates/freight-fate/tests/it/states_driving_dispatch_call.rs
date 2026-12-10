@@ -82,7 +82,7 @@ fn test_hours_call_answers_on_the_menu_speech_channel() {
     app.clear_speech();
     activate(&mut call, &mut app.ctx, "Ask about hours");
     assert!(last(&app).starts_with("Dispatch:"), "{}", last(&app));
-    assert!(last(&app).contains("next limit"), "{}", last(&app));
+    assert!(last(&app).contains(" of driving left."), "{}", last(&app));
 }
 
 #[test]

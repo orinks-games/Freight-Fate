@@ -394,7 +394,7 @@ fn tools_list() -> Value {
              open), on a load with a co-driver co_driver_shift (bunk, driving, \
              ending_rested, ending_last_lot, ending_hours_short or shoulder: where \
              their shift stands) and co_driver_left (the driving time or duty \
-             window their own logbook has left, in minutes, or hours off) and off_wheel_restart_rest_left (the off-duty minutes the restart still needs on the logbook off the wheel), off_wheel_rules (us, alaska, canada_south_60 or canada_north_60: the rules that logbook is under) and, once the co-driver has handed back, co_driver_handback (why: gate, hours up, ...), and jake_zone (what the driver has heard about the no \
+             window their own logbook has left, in minutes, or hours off) and off_wheel_restart_rest_left (the off-duty minutes the restart still needs on the logbook off the wheel), off_wheel_rules (us, alaska, canada_south_60 or canada_north_60: the rules that logbook is under) and, once the co-driver has handed back, co_driver_handback (why: gate, hours up, ...), parked_rest (held while the truck has sat parked with the engine off since a rest, so a handover keeps the off-duty count; otherwise broken), and jake_zone (what the driver has heard about the no \
              engine brake zone ahead or under the truck: untold, heads_up, \
              inside_untold or inside_told), touch_mode (menu, field, wheel or \
              practice: how a gesture is read on this screen), road_offer (what a \
@@ -437,7 +437,11 @@ fn tools_list() -> Value {
              A CARRYOVER line \
              gives the carry-over state of a career copied from 1.9 (native, settled \
              or carrier_choice_due), the carrier key, home_city (blank when none is \
-             saved) and home_terminal_city. An HOURS line gives cycle_left (cycle \
+             saved) and home_terminal_city. An HOURS line gives the hours state that \
+             every readout words (hours=not_enforced, paused, can_drive with limit, left \
+             minutes and owed, or out_of_hours with limit, owed and grace), counted_under \
+             (unknown, relaxed or realistic: the rules the clock has counted under), \
+             cycle_left (cycle \
              minutes left, or unenforced), restart_offer (none, fresh or finish: the \
              restart row on offer), restart_rest_left (off-duty minutes the cycle \
              restart still needs), hos_rules (the rules the driver's logbook is under), \

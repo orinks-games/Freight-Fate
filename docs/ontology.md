@@ -268,10 +268,16 @@ from the words, and synonyms cost them a re-read.
 | The level band | rank | tier, grade | `CareerRank` |
 | A group of related achievements | category | group, section, tab | `AchievementCategory` |
 | Any rung of the license-and-training ladder, taken together | credential (menu name "Licenses and training") | qualification, license add-on | `CREDENTIALS` |
-| A real CDL letter earned by written test (doubles T, tank N, hazmat H) | endorsement | certification, licence, permit | `CredentialTier::Endorsement` |
+| A real CDL letter earned by written test (doubles T, tank N, hazmat H) | endorsement (a US career) | certification, licence, permit | `CredentialTier::Endorsement` |
 | Carrier-issued training (refrigerated, flatbed securement, heavy-haul, high-value, LCV) | certificate | certification, endorsement (a certificate is not on the CDL), card | `CredentialTier::Certificate`, `"lcv"` |
 | Holding both the tank and hazmat endorsements | the X combination | X endorsement (it is a combination code, not a third test) | `X_COMBINATION_ANNOUNCEMENT` |
-| The port security card | TWIC port card | TWIC alone (say what it opens), port pass | `CREDENTIALS`, `"twic"` |
+| The port security card | TWIC port card (a US career) | TWIC alone (say what it opens), port pass | `CREDENTIALS`, `"twic"` |
+| The licence a career based in Canada holds, chosen by `CountryWords::home` | Class 1 licence; AZ licence when the home terminal is in Ontario. Spelled "licence" in Canadian lines | CDL (a US career's), Class 1 alone, permit | `CountryWords`, `licence()` |
+| A Canadian career's dangerous goods credential, issued after training | dangerous goods certificate; "dangerous goods" on short rows | hazmat (a US career's), TDG card | `Credential::gate_label_in` |
+| A Canadian career's tank and doubles credentials | tank training; doubles training | tank endorsement, doubles endorsement (a US career's), N, T | `Credential::gate_label_in` |
+| A Canadian career's port credential | port pass | TWIC (a US career's), port card | `Credential::gate_label_in` |
+| The vetting before a Canadian port pass | security clearance | background check (a US career's), MTSC | `Credential::wait_help_in` |
+| Police on a Canadian road, chosen by `CountryWords::road` | police; police officer; police car | trooper, RCMP (one agency of several), Mountie | `CountryWords::road`, `TrafficVehicle::spoken_class` |
 | The federal vetting behind hazmat and the port card | background check | security threat assessment, STA, TSA check (the agency name is fine once, in help) | `PendingCredential` |
 | A purchasable consumable | its own name: "shower", "energy drink" | buff, item, power-up | `Buff` |
 | The tractor a carrier gave you | your assigned truck | your truck (when leased) | `FleetTier` |
@@ -313,12 +319,12 @@ from the words, and synonyms cost them a re-read.
 | The short code a player reads and types into a browser to connect a computer | activation code | user code, device code, pairing code | `Activation.user_code` |
 | The legal driving clock as a whole | hours of service | HOS, the ELD rules, your logbook hours | `HosClock`, `settings.hos_mode` |
 | The driving a dispatch will take, deadhead included, estimated before you accept | trip hours ("Trip hours: about 6.5 driving hours, with a 10-hour sleep.") | run time, drive estimate, trip length | `board::briefing::hours_lines` |
-| The 11-hour clock that limits time at the wheel | driving time left | drive clock, hours left, hours remaining | `HosClock.drive_time_summary` |
-| Driving time already spent this shift | at the wheel | hours driven, drive time used, hours on the road (that is the run) | `HosClock.wheel_time_summary` |
-| The 14-hour clock that starts when you go on duty | duty window | 14-hour clock, on-duty clock, shift window | `HosClock.duty_min` |
+| The daily limit on time at the wheel: 11 hours after a 10-hour rest in the lower 48 | driving time left ("3 hours 20 minutes of driving left. Then a 10-hour rest."); spent: "Out of driving hours" | drive clock, hours left, hours remaining | `HosClock.drive_time_summary`, `HoursLimit::Driving` |
+| Driving time already spent since the last rest | driven ("7 hours 40 minutes driven since your last rest.") | hours driven, drive time used, hours on the road (that is the run) | `HosClock.wheel_time_summary` |
+| Realistic only: the 14 hours after the last rest in which driving is allowed, however much of it was driving | work day ("2 hours left in your work day. Then a 10-hour rest."); spent: "Your work day is over" | duty window (retired 2026-12-10), 14-hour clock, on-duty clock, shift window | `HosClock.duty_min`, `HoursLimit::WorkDay` |
 | The 30 minutes off the wheel the law requires | break | rest break, 30, half-hour rest | `HosClock.break_summary` |
-| The on-duty limit over several days: 70 hours in 8 days in the lower 48 | cycle, 70-hour cycle ("Your cycle is still used up.") | week limit, weekly hours | `HosClock.cycle_remaining_min`, `cycle_entries` |
-| The long rest that starts a fresh cycle: 34 hours off in a row, 36 in Canada | 34-hour restart ("Take a 34-hour restart"); in Canada, 36 hours off ("Take 36 hours off") | reset (that is the 10-hour night), weekly reset | `HosClock.restart_offer`, `RestartOffer`, `HosClock.finish_restart` |
+| Realistic only: the limit on work over several days: 70 hours in 8 days in the lower 48 | weekly hours ("Weekly hours: 16 hours left. Then a 34-hour restart."); spent: "Weekly hours used up" | cycle, 70-hour cycle (retired 2026-12-10), week limit | `HosClock.cycle_remaining_min`, `cycle_entries`, `HoursLimit::Weekly` |
+| Realistic only: the long rest that resets weekly hours: 34 hours off in a row, 36 in Canada | 34-hour restart ("Take a 34-hour restart"); in Canada, 36 hours off ("Take 36 hours off") | reset (that is the 10-hour night), weekly reset | `HosClock.restart_offer`, `RestartOffer`, `HosClock.finish_restart` |
 | An optional chosen city dispatch works toward | destination request ("Destination request: Phoenix"); "This load works you toward Phoenix." / "This load takes you to Phoenix." | waypoint, route target, home request | `DestinationGoalState`, `FitReason::TowardDestination` |
 | One to three days off duty in a destination city | Take time off here ("Took 2 days off in Phoenix.") | vacation, skip days, HOS holiday | `TimeOffState`, `HosClock::take_time_off` |
 | An owner-operator driving empty off duty across the map | Personal road trip (off duty); "Personal road trip to Phoenix..." | personal conveyance, PC, off-duty ELD toggle | `PersonalTravelState`, `BobtailModeState` |
@@ -372,7 +378,7 @@ from the words, and synonyms cost them a re-read.
 | An offense that counts toward losing the CDL | serious violation | strike, point, demerit, infraction | `DrivingRecord.record_serious_violation` |
 | The career-long enforcement history | your record | rap sheet, history, file | `DrivingRecord` |
 | A place on the road where an officer may be sitting, and the sounding entry that teaches it | enforcement post | patrol, speed trap, trap, checkpoint, bear | `EnforcementPost` |
-| The officer | trooper on the highway; officer at a scale | cop, bear, smokey, unit, LEO | `EnforcementPost.agency` |
+| The officer | trooper on a US highway; police officer on a Canadian road; officer at a scale | cop, bear, smokey, unit, LEO | `EnforcementPost.agency` |
 | The two rising tones an enforcement post makes before it can see you | Enforcement marker | signature, earcon, warning tone, post ping | `enforcement/signature`, `_mark_post_audible` |
 | A marked police vehicle passing as the truck goes by an enforcement post -- the marker with a whoosh behind it | Police car going by | marked unit pass, patrol car pass, trooper pass | `traffic/trooper_pass`, `_play_marked_unit_pass` |
 | The held siren a driver hears when a trooper is pulling them over | Siren | siren loop, cop siren, alarm tone | `events/police_siren`, `states/driving_siren.py` |
@@ -474,6 +480,9 @@ from the words, and synonyms cost them a re-read.
 | A turn signal relay's tick and softer tock, one flasher cycle per 0.9 s beat, following steering position or assisted lane-change direction; an armed exit repeats on the right from half a mile out (`EXIT_BLINKER_MI`) until ramp entry, cancellation, or a missed exit | Mechanical blinker | indicator tick, automatic locator | `vehicle/turn_signal` |
 | The turn signal stalk clicking back, centred and quieter, when the steering cue ends, the exit position is set, or a running exit blinker is canceled; assisted lane changes instead finish with Lane line crossed | Blinker off | signal tone (a different sound since 2026-09-29), cancel chime, all-clear, "exit lane set" tone | `vehicle/turn_signal_off` |
 | One rumble hit with nothing held after it, unattached to a steering correction -- fatigue or a momentary catch | Rumble strip, single hit | single tap, fatigue rumble | `vehicle/rumble_strip` |
+| A quick high double chirp from one side: a vehicle is in the lane on that side and the driver is steering or signaling toward it, on lane keeping partial or full | Blind spot chirp | blind spot warning, lane change warning, side alert | `assist/blind_spot_chirp`, `driving_core/assist_cues.rs` |
+| The low rising two-note tone when low-speed cruise locks onto a slower vehicle ahead and starts matching its speed | Cruise following | keeper lock, follow lock, lead lock, adaptive cruise lock | `assist/keeper_lock`, `sim::keeper_follow::KeeperFollow` |
+| The soft falling two-note tone when curve assistance starts braking for a bend | Curve assistance slowing | curve servo (code only), bend tone, curve brake tone | `assist/curve_servo`, `driving_updates/curve_servo.rs` |
 | Grouped bars cut across a whole lane, placed only ahead of a curve that has killed people | Transverse strips | rumble bars, wake-up strips, dead-man's-curve strips | `vehicle/transverse_strips`, `sim/lane_guidance.TRANSVERSE_KEY` |
 | The tick that speeds up as the truck closes on a ramp's stop bar, handing over to the stop bar tone once the bar is close enough that the truck must already be stopping | Stop bar countdown | curve chime (retired 2026-09-18 -- the bend chime no longer exists, and this sound is all that still uses the key), curve bink, bend warning, bar tick | `vehicle/curve_bink`, `DrivingState::update_ramp_bar_audio` |
 | A short confirmation from the side of a deliberate lane crossing, shoulder pull-over, ramp merge, or route exit | Signal tone | confirmation tone, manoeuvre tone | `vehicle/signal_tone` |
@@ -482,7 +491,7 @@ from the words, and synonyms cost them a re-read.
 | Air pressure fallen too low to brake safely | Low air buzzer | low-pressure alarm, air warning | `vehicle/low_air_buzzer` |
 | The parking brake engaging: a hard mechanical clunk of air dumping | Parking brake set | brake set, park brake on | `vehicle/brake_set` |
 | The parking brake releasing, freeing the truck to roll | Parking brake released | brake release, park brake off | `vehicle/brake_release` |
-| The driver's side window, lowered or raised by its motor; with it down the wind rushes in and the outside sounds louder; with it up the birds, insects and rivers outside are muffled | driver window; "Driver window down." / "Driver window up." | window (alone: "window" is also the duty window), cab window, open/closed | `sim/cab.rs CabState` and `Window`, `cab/window_motor`, `cab/wind` |
+| The driver's side window, lowered or raised by its motor; with it down the wind rushes in and the outside sounds louder; with it up the birds, insects and rivers outside are muffled | driver window; "Driver window down." / "Driver window up." | window (alone: it named the retired duty window), cab window, open/closed | `sim/cab.rs CabState` and `Window`, `cab/window_motor`, `cab/wind` |
 | The thumps of pavement seams and bridge joints under the wheels, the tires' hum on steel grate decks, and their volume row | road surface; "Road surface volume" | road texture, road joints, road bumps | `vehicle/seam_steer`, `vehicle/seam_drive`, `vehicle/bridge_joint`, `vehicle/grate_hum`, `Category::Road` |
 | The birds, insects and rivers heard outside the truck, and their volume row | outside sounds; "Outside sounds volume" | nature sounds, ambience, outdoor ambience | `CH_OUTSIDE`, `Category::Outside` |
 | The cab blower, off, low, medium or high | fan; "Fan low." | blower, vent, climate fan | `sim/cab.rs FanSpeed`, `cab/fan` |
@@ -559,8 +568,8 @@ Notes on the entries that are not simple:
 **"On duty" does double service, and that is a deliberate accepted cost.** It
 is already the player's own regulatory duty status -- `sim/hos.rs` speaks
 *"on duty, not driving"*, the logbook reads *"Today's totals: driving...,
-on duty not driving..."*, and the duty window is *"the 14-hour clock that
-starts when you go on duty"* two tables up. *Drivers on duty* uses the same
+on duty not driving..."* under Realistic, and the work day is the 14 hours
+after the last rest, two tables up. *Drivers on duty* uses the same
 two words for a different subject: whether somebody ELSE is out working.
 
 Both alternatives were worse. *Drivers board* takes a noun dispatch already
@@ -659,14 +668,17 @@ Every spoken string goes through `Buff.label`, which is what makes that work.
 Game-shop jargon in a trucking sim breaks the fiction and, more practically,
 tells a screen reader user nothing about what they just bought.
 
-**The hours clocks are three separate nouns, and they never share a first
-word.** "At the wheel" is time already driven this shift, "driving time left"
-is what remains of the 11-hour clock, and the "duty window" is the 14-hour one
-that can close first. The dedicated keys lead with those nouns so a driver
-knows which key landed before any number arrives; "hours left", "hours driven",
-and "hours until a break" all open on "hours" and are exactly what not to say.
-Hours at the wheel are not "hours on the road" either: the run's clock is a
-different number, and a shift can span several runs.
+**Each hours limit has one sentence while time is left and one when it is
+spent.** Driving time, the break, the work day and weekly hours each say
+"{time} of driving left. Then a 10-hour rest." or "Out of driving hours. Take
+a 10-hour rest." in the same words on every key, notice and summary
+(`HoursLimit`, `HoursState` in `sim/hos/hours_state.rs`). Time already driven
+is "driven", and the run's clock is a different number: a shift can span
+several runs. "Hours left", "hours driven" and "hours until a break" are what
+not to say. Under Relaxed no spoken line outside the logbook names the work
+day, weekly hours, a restart or duty, and a test enforces it
+(`sim/hos/tests_relaxed_words.rs`). "Duty window" and "cycle" were retired on
+2026-12-10 because players could not tell them from driving time.
 
 **"Traffic" needs a qualifier.** Simulated vehicles around the truck and
 reported incidents on the road ahead are different systems the player can act

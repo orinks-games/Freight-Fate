@@ -3144,8 +3144,15 @@ fn test_toll_cues_and_charges_deduplicate() {
     use crate::sim::trip_models::TripEventKind;
 
     let mut trip = make_trip_on("New York", "Philadelphia", seeded(2));
+    // An exit-traffic line for the next interchange can share this mile;
+    // only the toll lines are pinned here.
     trip.position_mi = 73.6;
-    assert!(gps_events(&trip.update(0.0)).is_empty());
+    let before = trip.update(0.0);
+    assert!(
+        !gps_messages(&before).iter().any(|m| m.contains("toll")),
+        "{:?}",
+        gps_messages(&before)
+    );
 
     trip.position_mi = 74.7;
     let advance = trip.update(0.0);
@@ -3156,7 +3163,7 @@ fn test_toll_cues_and_charges_deduplicate() {
     );
     assert!(gps_events(&repeat).is_empty());
 
-    trip.position_mi = 76.5;
+    trip.position_mi = 76.9;
     let charged = trip.update(0.0);
     let charged_again = trip.update(0.0);
     assert_eq!(

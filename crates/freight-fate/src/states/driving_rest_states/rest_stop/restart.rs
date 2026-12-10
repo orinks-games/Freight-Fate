@@ -120,7 +120,7 @@ pub(in crate::states::driving_rest_states) fn rest_out_restart(
             fmt_grouped(cost, 0),
             offer.woke_line(rested),
             clock_text(d.trip.local_hour()),
-            clocks_reset_text(true),
+            clocks_reset_text(&ctx.settings.hos_mode, true),
             fmt_grouped(profile_of(ctx).money(), 0),
             deadline_text(d, ctx),
             wake_air_instruction(d)
@@ -130,7 +130,7 @@ pub(in crate::states::driving_rest_states) fn rest_out_restart(
         "{engine_off}{} It is {}. {} {}{}",
         offer.woke_line(rested),
         clock_text(d.trip.local_hour()),
-        clocks_reset_text(true),
+        clocks_reset_text(&ctx.settings.hos_mode, true),
         deadline_text(d, ctx),
         wake_air_instruction(d)
     )

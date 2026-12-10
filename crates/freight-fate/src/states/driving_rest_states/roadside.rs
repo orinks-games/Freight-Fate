@@ -249,6 +249,21 @@ impl TrafficStopState {
             || (rep >= 70.0 && self.signaled && self.over < 20.0);
         let over_text = ctx.settings.speed_text(self.over);
         let limit_text = ctx.settings.speed_text(self.limit);
+        let canadian = d.trip.police_words().is_canadian();
+        if warning && canadian {
+            self.outcome_text = if d.fatigue_order_due(ctx) {
+                format!(
+                    "{over_text} over the {limit_text} limit. The officer lets it go with a \
+                     warning."
+                )
+            } else {
+                format!(
+                    "{over_text} over the {limit_text} limit. The officer lets you off with a \
+                     warning."
+                )
+            };
+            return;
+        }
         if warning {
             // "Lets you off" cannot lead into an order to stay parked.
             self.outcome_text = if d.fatigue_order_due(ctx) {
@@ -274,6 +289,13 @@ impl TrafficStopState {
             fmt_f(d.trip.position_mi, 1)
         );
         let waiver_roll = PyRandom::new_from_str(&waiver_key).random();
+        if self.clean_stop && waiver_roll < PULL_OVER_CLEAN_STOP_WARN_CHANCE && canadian {
+            self.outcome_text = format!(
+                "{over_text} over the {limit_text} limit. You pulled over promptly, so the \
+                 officer lets it go with a warning."
+            );
+            return;
+        }
         if self.clean_stop && waiver_roll < PULL_OVER_CLEAN_STOP_WARN_CHANCE {
             self.outcome_text = format!(
                 "{over_text} over the {limit_text} limit. You pulled over promptly, so the \
@@ -586,8 +608,8 @@ impl EnforcementStopState {
                 )
             } else if minutes >= hos::RESTART_MIN {
                 format!(
-                    "{why} It is {}. The order is served after 34 hours, your 70-hour cycle is \
-                     fresh, and the delivery deadline kept counting.{}",
+                    "{why} It is {}. The order is served after 34 hours, your weekly hours are \
+                     reset, and the delivery deadline kept counting.{}",
                     clock_text(d.trip.local_hour()),
                     wake_air_instruction(d)
                 )
@@ -724,11 +746,15 @@ pub struct LicencePulledState {
 impl LicencePulledState {
     pub fn new(ctx: &mut GameContext, driving: &mut DrivingState) -> Self {
         let title = {
-            let record = &profile_of(ctx).driving_record;
-            if record.lifetime_disqualified {
-                "CDL disqualified for life".to_string()
-            } else {
-                format!("CDL {}", enforcement::status_verb(record))
+            let p = profile_of(ctx);
+            let record = &p.driving_record;
+            match (p.home_words().licence(), record.lifetime_disqualified) {
+                (Some(licence), true) => format!("{licence} disqualified for life"),
+                (Some(licence), false) => {
+                    format!("{licence} {}", enforcement::status_verb(record))
+                }
+                (None, true) => "CDL disqualified for life".to_string(),
+                (None, false) => format!("CDL {}", enforcement::status_verb(record)),
             }
         };
         let mut state = LicencePulledState {
@@ -886,14 +912,26 @@ impl FelonyStopState {
         } else {
             String::new()
         };
-        self.summary = format!(
-            "Troopers laid spike strips across the lane after you kept driving with lights and \
-             siren behind you. Bond: {} dollars, and a major reputation hit.{} Spike strips \
-             added {} percent truck damage{booking}. {load_text} You are released after booking. The truck was towed to {towed_to}.",
-            fmt_grouped(fine, 0),
-            construction_zone_fine_clause(zone),
-            fmt_f(FAILURE_TO_STOP_DAMAGE_PCT, 0),
-        );
+        self.summary = if d.trip.police_words().is_canadian() {
+            format!(
+                "Police laid spike strips across the lane after you kept driving with lights and \
+                 siren behind you. Bond: {} dollars, and a major reputation hit.{} Spike strips \
+                 added {} percent truck damage{booking}. {load_text} You are released after \
+                 booking. The truck was towed to {towed_to}.",
+                fmt_grouped(fine, 0),
+                construction_zone_fine_clause(zone),
+                fmt_f(FAILURE_TO_STOP_DAMAGE_PCT, 0),
+            )
+        } else {
+            format!(
+                "Troopers laid spike strips across the lane after you kept driving with lights and \
+                 siren behind you. Bond: {} dollars, and a major reputation hit.{} Spike strips \
+                 added {} percent truck damage{booking}. {load_text} You are released after booking. The truck was towed to {towed_to}.",
+                fmt_grouped(fine, 0),
+                construction_zone_fine_clause(zone),
+                fmt_f(FAILURE_TO_STOP_DAMAGE_PCT, 0),
+            )
+        };
         if !self.standing_text.is_empty() {
             self.summary.push_str(&format!(" {}", self.standing_text));
         }

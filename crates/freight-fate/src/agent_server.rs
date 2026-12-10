@@ -401,8 +401,9 @@ fn fatigue_state_line(
                 format!("; co_driver_handback {reason}")
             });
         format!(
-            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}",
-            shift.key()
+            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}; parked_rest {}",
+            shift.key(),
+            o.parked_rest
         )
     });
     format!(
@@ -831,19 +832,17 @@ impl AgentPolicy {
                                 o.mirror_glance = glance;
                             }
                         }
-                        text.push_str(&fatigue_state_line(
-                            &o,
-                            mode,
-                            self.fingers.phase_key(),
-                            place,
-                        ));
+                        let line = fatigue_state_line(&o, mode, self.fingers.phase_key(), place);
+                        let line = line.strip_suffix('.').unwrap_or(&line);
+                        text.push_str(&format!("{line}{}.", input.country_words_state()));
                     }
                     None => text.push_str(&format!(
-                        "STATE: touch_mode {}; recognizer {}{}; app {}.",
+                        "STATE: touch_mode {}; recognizer {}{}; app {}{}.",
                         mode.key(),
                         self.fingers.phase_key(),
                         input.dispatch_board_state().unwrap_or_default(),
-                        place.key()
+                        place.key(),
+                        input.country_words_state()
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));
@@ -1168,7 +1167,7 @@ impl AgentPolicy {
                             format!(
                                 "INSPECTOR (ground truth, not ears): mile {:.2}. Speed {:.0} mph, \
                              limit {}. Air ready: {}. Parking brake: {}. Speed control armed: \
-                             {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
+                             {}. Keeper: {}. Cruise: {}. Clock: x{:.1}, {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
                              {:.2}. {rear}{}{cattle}{street}",
@@ -1190,6 +1189,8 @@ impl AgentPolicy {
                                 )),
                                 o.cruise_set_mph
                                     .map_or("off".to_string(), |mph| format!("set {mph:.0}")),
+                                o.time_scale,
+                                o.traffic_clock,
                                 o.hazard_active,
                                 o.pull_over_active,
                                 o.off_pavement,

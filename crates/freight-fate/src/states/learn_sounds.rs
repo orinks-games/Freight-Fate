@@ -20,6 +20,7 @@ use crate::app::{GameContext, Say};
 use crate::audio::{asset_length_s, Audio};
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
+use crate::states::driving_core::assist_cues::register_assist_cues;
 use crate::states::driving_core::siren::register_enforcement_sounds;
 
 /// The audio facade as the demo sequencer drives it. It lives beside its
@@ -191,8 +192,8 @@ impl Menu for LearnSoundCategoryState {
 
     /// Open the screen, ready to play everything the catalog names.
     ///
-    /// The enforcement signature and the two ladder earcons are synthesized
-    /// rather than shipped, and nothing else publishes the earcons at all --
+    /// The enforcement signature, the two ladder earcons and the assist
+    /// earcons are synthesized rather than shipped, and nothing else publishes the earcons at all --
     /// the ladder does not yet sound anything in gameplay, only this screen
     /// does. Opening this screen from the main menu would otherwise land on
     /// an entry that resolved to nothing -- a cue demonstrated as silence,
@@ -205,6 +206,7 @@ impl Menu for LearnSoundCategoryState {
     fn enter(&mut self, ctx: &mut GameContext) {
         register_enforcement_sounds();
         register_lane_guide_tone();
+        register_assist_cues();
         self.stop_demo(ctx);
         // The base `Menu::enter`: rebuild the rows, play the open sound,
         // announce.

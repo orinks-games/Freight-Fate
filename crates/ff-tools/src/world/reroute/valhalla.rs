@@ -40,17 +40,25 @@ fn base(var: &str) -> String {
 /// height as a clearance: Maine and the Maritimes tag `maxheight=4.1` on
 /// whole road networks (see `osm-restrictions`), which at 4.11 m leaves New
 /// Brunswick and Nova Scotia with no truck road at all.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct TruckOptions {
+/// What a run may change about the routing truck. Every field left `None`
+/// keeps the loaded 80,000 lb tractor-trailer below.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Truck {
     pub height_m: Option<f64>,
+    /// Gross weight in metric tons, for a crossing whose OpenStreetMap tags
+    /// give its general limit but not the permit an articulated truck rides
+    /// on (the George Washington Bridge: `maxweight=50000 lbs`,
+    /// `maxweight:hgv_articulated=80000 lbs`, which the router does not read).
+    pub weight_t: Option<f64>,
+    pub axle_t: Option<f64>,
     /// Route through ways whose access tags would refuse the truck.
     pub ignore_access: bool,
 }
 
-fn truck_options(options: TruckOptions) -> serde_json::Value {
+fn truck_options(truck: Truck) -> serde_json::Value {
     serde_json::json!({
-        "height": options.height_m.unwrap_or(4.11),
-        "ignore_access": options.ignore_access,
+        "height": truck.height_m.unwrap_or(4.11),
+        "ignore_access": truck.ignore_access,
         "width": 2.59,
         "length": 21.64,
         // 80,000 lb is 36.287 t, and a bridge tagged maxweight=40 st (40
@@ -58,8 +66,8 @@ fn truck_options(options: TruckOptions) -> serde_json::Value {
         // the truck was 3 kg over every such posting, so legal roads were
         // refused (Charleston to Pikeville went 150 miles round instead of
         // 108 on US 119).
-        "weight": 36.28,
-        "axle_load": 15.42,
+        "weight": truck.weight_t.unwrap_or(36.28),
+        "axle_load": truck.axle_t.unwrap_or(15.42),
         "hazmat": false,
         "use_tolls": 1.0,
     })
@@ -141,30 +149,106 @@ pub struct Route {
     pub maneuvers: Vec<(Vec<String>, f64)>,
 }
 
+/// Valhalla's public server answers at most this many locations a request.
+const MAX_LOCATIONS: usize = 10;
+
+/// Compass bearing in degrees from `a` to `b`, both `(lat, lon)`.
+fn bearing(a: (f64, f64), b: (f64, f64)) -> f64 {
+    let (la, lb) = (a.0.to_radians(), b.0.to_radians());
+    let dl = (b.1 - a.1).to_radians();
+    let y = dl.sin() * lb.cos();
+    let x = la.cos() * lb.sin() - la.sin() * lb.cos() * dl.cos();
+    (y.atan2(x).to_degrees() + 360.0) % 360.0
+}
+
 /// The truck route between two points through the curated `via` pins.
+///
+/// More pins than one request takes are routed in pieces that meet at a
+/// pin. Each meeting pin carries the heading from the location before it
+/// to the one after, so the two pieces join on the same carriageway.
+/// `avoid` points are Valhalla `exclude_locations`: the road nearest each
+/// is left out of every piece.
 pub fn route(
     start: (f64, f64),
     end: (f64, f64),
     via: &[(f64, f64)],
-    options: TruckOptions,
+    avoid: &[(f64, f64)],
+    truck: Truck,
 ) -> Result<Option<Route>> {
-    if via.len() + 2 > 10 {
-        return Err("Valhalla routes at most 10 locations, endpoints included".into());
+    let mut points = vec![start];
+    points.extend_from_slice(via);
+    points.push(end);
+    let mut whole = Route {
+        shape: Vec::new(),
+        miles: 0.0,
+        has_toll: false,
+        maneuvers: Vec::new(),
+    };
+    let mut from = 0;
+    while from + 1 < points.len() {
+        let to = (from + MAX_LOCATIONS - 1).min(points.len() - 1);
+        let heading = |i: usize| {
+            (i > 0 && i + 1 < points.len()).then(|| bearing(points[i - 1], points[i + 1]))
+        };
+        let Some(piece) =
+            route_piece(&points[from..=to], heading(from), heading(to), avoid, truck)?
+        else {
+            return Ok(None);
+        };
+        let mut shape = piece.shape;
+        if let (Some(last), Some(first)) = (whole.shape.last(), shape.first()) {
+            if last == first {
+                shape.remove(0);
+            }
+        }
+        whole.shape.extend(shape);
+        whole.miles += piece.miles;
+        whole.has_toll |= piece.has_toll;
+        whole.maneuvers.extend(piece.maneuvers);
+        from = to;
     }
-    let mut locations = vec![serde_json::json!({"lat": start.0, "lon": start.1})];
-    for &(lat, lon) in via {
+    Ok(Some(whole))
+}
+
+/// One request: the first and last points are the ends, the rest pins. An
+/// end that is itself a pin of the whole route carries its heading.
+fn route_piece(
+    points: &[(f64, f64)],
+    start_heading: Option<f64>,
+    end_heading: Option<f64>,
+    avoid: &[(f64, f64)],
+    truck: Truck,
+) -> Result<Option<Route>> {
+    let end_point = |p: (f64, f64), heading: Option<f64>| match heading {
+        Some(h) => serde_json::json!({
+            "lat": p.0, "lon": p.1, "heading": h.round(), "heading_tolerance": 60,
+            "search_filter": {"min_road_class": "primary", "exclude_ramp": true},
+        }),
+        None => serde_json::json!({"lat": p.0, "lon": p.1}),
+    };
+    let (Some(&start), Some(&end)) = (points.first(), points.last()) else {
+        return Ok(None);
+    };
+    let mut locations = vec![end_point(start, start_heading)];
+    for &(lat, lon) in &points[1..points.len() - 1] {
         locations.push(serde_json::json!({
             "lat": lat, "lon": lon, "type": "through",
             "search_filter": {"min_road_class": "primary", "exclude_ramp": true},
         }));
     }
-    locations.push(serde_json::json!({"lat": end.0, "lon": end.1}));
-    let body = serde_json::json!({
+    locations.push(end_point(end, end_heading));
+    let mut body = serde_json::json!({
         "locations": locations,
         "costing": "truck",
-        "costing_options": {"truck": truck_options(options)},
+        "costing_options": {"truck": truck_options(truck)},
         "directions_options": {"units": "miles"},
     });
+    if !avoid.is_empty() {
+        body["exclude_locations"] = avoid
+            .iter()
+            .map(|&(lat, lon)| serde_json::json!({"lat": lat, "lon": lon}))
+            .collect();
+    }
     let Some(result) = post(&base("FF_VALHALLA_URL"), "/route", &body)? else {
         return Ok(None);
     };

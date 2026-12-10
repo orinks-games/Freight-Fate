@@ -512,7 +512,7 @@ fn hos_north_of_60_notice_names_the_federal_canadian_rules() {
     );
     assert_eq!(
         spoken,
-        "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour window."
+        "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour work day."
     );
     assert!(!spoken.contains("Yukon"), "{spoken}");
 }
@@ -532,7 +532,7 @@ fn hos_south_of_60_notice_counts_sixteen_hours_from_the_break() {
     let spoken = switch_announcement(harness, HosRules::Us, HosRules::CanadaSouth60);
     assert_eq!(
         spoken,
-        "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour window."
+        "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day."
     );
 }
 
@@ -588,7 +588,7 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
     let calls = harness.app.event_calls();
     let warning = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service: 30 minutes"))
+        .find(|(text, _)| text.starts_with("30 minutes of driving left."))
         .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
     assert!(!warning.1, "the countdown must not cut the driver off");
     assert!(
@@ -615,7 +615,7 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
     let calls = harness.app.event_calls();
     let violation = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service violation:"))
+        .find(|(text, _)| text.ends_with("Driving on risks fines at inspections."))
         .unwrap_or_else(|| panic!("the violation was never spoken: {calls:?}"));
     assert!(violation.1, "a violation interrupts");
     assert!(played("ui/warning"), "a violation sounds the alarm");
@@ -893,7 +893,7 @@ fn test_split_sleeper_rest_action_advances_clock_and_speaks_status() {
             )
         });
     assert!(completed.contains("of driving left"), "{completed}");
-    assert!(completed.contains("duty window"), "{completed}");
+    assert!(completed.contains("Then a 10-hour rest."), "{completed}");
 }
 
 /// The long half of a split stops the duty window while it runs. A tester
@@ -953,10 +953,10 @@ fn test_long_sleeper_period_pauses_duty_window_and_says_so() {
         .into_iter()
         .find(|line| line.contains("You slept 8 hours"))
         .unwrap_or_else(|| panic!("no wake-up line: {:#?}", spoken(&harness)));
-    let left = ff_core::pyfmt::fmt_f((14.0 * 60.0 - before.duty_min) / 60.0, 1);
+    let left = ff_core::sim::hos::hours_text(14.0 * 60.0 - before.duty_min);
     assert!(
         woke.contains(&format!(
-            "your duty window paused while you slept. It closes in {left} hours"
+            "your work day paused while you slept. It ends in {left}, at "
         )),
         "{woke}"
     );
@@ -1929,7 +1929,7 @@ fn test_an_hours_notice_in_a_parked_wait_drops_the_clock_to_normal_speed() {
     let calls = harness.app.event_calls();
     let notice = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service: 30 minutes"))
+        .find(|(text, _)| text.starts_with("30 minutes left in your work day."))
         .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
     assert!(
         notice.0.ends_with(" The clock is back to normal speed."),
@@ -1952,7 +1952,7 @@ fn test_an_hours_notice_in_a_parked_wait_drops_the_clock_to_normal_speed() {
     let calls = harness.app.event_calls();
     let notice = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service: 30 minutes"))
+        .find(|(text, _)| text.starts_with("30 minutes left in your work day."))
         .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
     assert!(!notice.0.contains("normal speed"), "{}", notice.0);
 }
@@ -2132,7 +2132,7 @@ fn test_relaxed_hos_allows_14h_duty_enforces_11h_drive_and_separates_road_hazard
         .app
         .event_calls()
         .iter()
-        .all(|(text, _)| !text.starts_with("Hours of service violation:")));
+        .all(|(text, _)| !text.ends_with("Driving on risks fines at inspections.")));
 
     // 11h driving limit IS enforced in relaxed mode.
     {
@@ -2147,7 +2147,7 @@ fn test_relaxed_hos_allows_14h_duty_enforces_11h_drive_and_separates_road_hazard
         .app
         .event_calls()
         .iter()
-        .any(|(text, _)| text.starts_with("Hours of service violation:")));
+        .any(|(text, _)| text.ends_with("Driving on risks fines at inspections.")));
 
     // 10h sleep resets driving hours in relaxed mode.
     harness.app.ctx.profile.as_mut().unwrap().hos.sleep();
@@ -2173,7 +2173,7 @@ fn test_rest_preview_in_relaxed_mode_omits_window_and_never_speaks_nan() {
         "{preview}"
     );
     assert!(
-        preview.contains("Afterward, driving allowance is 11.0 hours."),
+        preview.contains("Afterward, 11 hours of driving left."),
         "{preview}"
     );
     assert!(!preview.contains("legal driving window"), "{preview}");
@@ -2280,7 +2280,7 @@ fn test_safe_parking_grace_after_unload_protects_empty_return_until_passed_stop_
         .app
         .event_calls()
         .iter()
-        .all(|(text, _)| !text.starts_with("Hours of service violation:")));
+        .all(|(text, _)| !text.ends_with("Driving on risks fines at inspections.")));
     let report = bobtail.inspection_report(&harness.app.ctx, InspectionLevel::Full);
     assert!(
         report
