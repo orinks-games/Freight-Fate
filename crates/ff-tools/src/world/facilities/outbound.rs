@@ -19,7 +19,7 @@ use std::collections::HashMap;
 
 use super::common::haversine_mi;
 use super::router::{budget, fastest_between, Edge, EdgeKind, RouteGraph, RoutePath};
-use super::segments::{collapse_segments, RawEdge, Segment};
+use super::segments::{collapse_segments_from, RawEdge, Segment};
 
 /// The graph with every public edge turned around. Its headings are the
 /// real ones plus 180 degrees, so a corner reads the same angle on the
@@ -112,7 +112,7 @@ pub fn departure_path(
     if path.edges.iter().map(|e| e.miles).sum::<f64>() > budget(approach_miles) {
         return None;
     }
-    let segments = collapse_segments(&path.edges, Some(&path.coords), max_segments);
+    let segments = collapse_segments_from(&path.edges, Some(&path.coords), max_segments, yard == 0);
     (!segments.is_empty()).then_some((path, segments))
 }
 
@@ -252,6 +252,7 @@ mod tests {
         assert_eq!(path.kinds[0], EdgeKind::Private);
         assert_eq!(path.yard_miles, 0.03);
         let roads: Vec<&str> = segments.iter().map(|s| s.road.as_str()).collect();
+        assert_eq!(roads.first(), Some(&"a service road"));
         assert_eq!(roads.last(), Some(&"Second Street"));
     }
 

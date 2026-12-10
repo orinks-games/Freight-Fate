@@ -331,6 +331,18 @@ pub fn collapse_segments(
     coords: Option<&[(f64, f64)]>,
     max_segments: Option<usize>,
 ) -> Vec<Segment> {
+    collapse_segments_from(edges, coords, max_segments, true)
+}
+
+/// [`collapse_segments`], with `fold_start` false for a chain that starts on
+/// a yard's own road (a departure): that first stretch is the yard, not the
+/// stub where a ramp meets the street, and it stays its own segment.
+pub fn collapse_segments_from(
+    edges: &[RawEdge],
+    coords: Option<&[(f64, f64)]>,
+    max_segments: Option<usize>,
+    fold_start: bool,
+) -> Vec<Segment> {
     let mut runs: Vec<Run> = Vec::new();
     let mut lead_link_miles = 0.0;
     for (i, edge) in edges.iter().enumerate() {
@@ -367,7 +379,12 @@ pub fn collapse_segments(
             add_speed(&mut run.speed_miles, mph, edge.miles);
         }
     }
-    let runs = fold_start_stub(merge_same_street(runs, coords));
+    let runs = merge_same_street(runs, coords);
+    let runs = if fold_start {
+        fold_start_stub(runs)
+    } else {
+        runs
+    };
     let mut out: Vec<Segment> = Vec::with_capacity(runs.len());
     for (i, run) in runs.iter().enumerate() {
         let road = &run.road;

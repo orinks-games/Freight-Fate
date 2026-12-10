@@ -31,6 +31,13 @@
 //! that never reaches the street's speed between them spends. The search
 //! never turns back on the edge it arrived on: a combination cannot U-turn
 //! on a street.
+//!
+//! Nor does it turn around through a short connector: two corners that bring
+//! the truck back onto the street it just left, heading the other way, with
+//! no more than [`TURNAROUND_MAX_MI`] between them. That is a U-turn through
+//! a median opening or around a short cross piece, which a combination
+//! cannot make. The search allows one only where no other path reaches the
+//! end.
 
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
@@ -52,6 +59,14 @@ pub const PLANNED_LOAD_FRACTION: f64 = 1.0;
 pub const ASSUMED_NAMED_MPH: f64 = 25.0;
 /// The same for a road with no name of its own.
 pub const ASSUMED_NAMELESS_MPH: f64 = 15.0;
+
+/// The longest connector a turnaround is counted through: 420 ft, the
+/// short block of the facility-streets playtest survey. Of the reversals
+/// the time search first baked, 296 of 303 ran through a piece this short or
+/// shorter; the shortest-by-miles router had made 7.
+pub const TURNAROUND_MAX_MI: f64 = 420.0 / 5280.0;
+/// The heading swing, across both corners, that counts as turning around.
+pub const TURNAROUND_DEG: f64 = 150.0;
 
 /// The leading or trailing compass word of a street name: "Northwest 36th
 /// Street" and "North 36th Street" are one street whose quadrant changed.
@@ -239,6 +254,10 @@ struct Reached {
     /// The street the truck is on; `None` before the first named street
     /// (a junction link at the very start joins the street after it).
     street: Option<Arc<str>>,
+    /// Miles driven on `street` so far.
+    street_mi: f64,
+    /// The street before `street`, and the heading the truck left it on.
+    before: Option<(Arc<str>, f64)>,
 }
 
 /// The fastest path, as nodes and the edges between them, from `start` to
@@ -246,9 +265,31 @@ struct Reached {
 /// reached. Service ways stay at the chain's ends ([`Stretch`]). An untyped
 /// one may lie between streets only where no path keeps it at the end; one
 /// tagged no through road never does.
+///
+/// A turnaround through a short connector ([`TURNAROUND_MAX_MI`]) is taken
+/// only where no path without one reaches the end.
 pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Vec<(i64, Edge)>> {
-    fastest_with(g, start, end, limit_mi, true)
-        .or_else(|| fastest_with(g, start, end, limit_mi, false))
+    fastest_with(g, start, end, limit_mi, true, true)
+        .or_else(|| fastest_with(g, start, end, limit_mi, false, true))
+        .or_else(|| fastest_with(g, start, end, limit_mi, true, false))
+        .or_else(|| fastest_with(g, start, end, limit_mi, false, false))
+}
+
+/// Does turning, after `street_mi` on the current street, onto `next`, at heading
+/// `next_head`, bring the truck back onto the street it just left, the
+/// other way, through a connector of [`TURNAROUND_MAX_MI`] or less?
+fn turns_around(
+    street_mi: f64,
+    before: Option<&(Arc<str>, f64)>,
+    next: &str,
+    next_head: f64,
+) -> bool {
+    let Some((left, left_heading)) = before else {
+        return false;
+    };
+    street_mi <= TURNAROUND_MAX_MI
+        && !new_street(left, next)
+        && heading_change(*left_heading, next_head).abs() >= TURNAROUND_DEG
 }
 
 fn fastest_with(
@@ -257,6 +298,7 @@ fn fastest_with(
     end: i64,
     limit_mi: f64,
     service_at_ends: bool,
+    no_turnaround: bool,
 ) -> Option<Vec<(i64, Edge)>> {
     let stretch_after = |stretch: Stretch, from: i64, to: i64| {
         let way = if g.not_through.contains(&(from, to)) {
@@ -297,6 +339,8 @@ fn fastest_with(
             miles: edge.miles,
             prev: None,
             street,
+            street_mi: edge.miles,
+            before: None,
         };
         offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
     }
@@ -318,6 +362,7 @@ fn fastest_with(
             continue;
         }
         let (miles, street) = (at.miles, at.street.clone());
+        let (street_mi, before) = (at.street_mi, at.before.clone());
         let in_mph = edge_mph(g, from, edge);
         for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
             if next.to == from || !allowed(node, next) {
@@ -328,8 +373,16 @@ fn fastest_with(
             };
             let out_mph = edge_mph(g, node, next);
             let link = next.road.as_ref() == JUNCTION_LINK;
+            let changes =
+                matches!(&street, Some(current) if !link && new_street(current, &next.road));
+            if changes
+                && no_turnaround
+                && turns_around(street_mi, before.as_ref(), &next.road, next.head_deg)
+            {
+                continue;
+            }
             let turn = match &street {
-                Some(current) if !link && new_street(current, &next.road) => {
+                Some(current) if changes => {
                     let delta = heading_change(edge.tail_deg, next.head_deg);
                     // On a turned-around graph the truck drives this corner
                     // the other way, onto `edge`'s street from `next`'s, and
@@ -351,6 +404,15 @@ fn fastest_with(
                     street.clone()
                 } else {
                     Some(Arc::clone(&next.road))
+                },
+                street_mi: if changes {
+                    next.miles
+                } else {
+                    street_mi + next.miles
+                },
+                before: match &street {
+                    Some(current) if changes => Some((Arc::clone(current), edge.tail_deg)),
+                    _ => before.clone(),
                 },
             };
             offer(
@@ -408,6 +470,42 @@ mod tests {
         assert_eq!(nodes(fastest(&g, 1, 6, 5.0).unwrap()), vec![2, 5, 4, 6]);
         g.not_through.extend([(2, 5), (5, 2)]);
         assert!(fastest(&g, 1, 6, 5.0).is_none());
+    }
+
+    #[test]
+    fn the_truck_does_not_turn_around_through_a_median_opening() {
+        // A divided Main Street: east carriageway 1-2-3-4, west 14-13-12-11,
+        // a 0.02 mile opening 2-12. The end, 11, lies back west. The opening
+        // is the quick way; the long way round leaves at 4 by Oak Street
+        // (4-5, 5-6) and comes back on Elm Street (6-13).
+        let mut g = RouteGraph::default();
+        let main: Arc<str> = Arc::from("Main Street");
+        let gap: Arc<str> = Arc::from("Cross Street");
+        let oak: Arc<str> = Arc::from("Oak Street");
+        let elm: Arc<str> = Arc::from("Elm Street");
+        let mut one_way = |a: i64, b: i64, road: &Arc<str>, mi: f64, head: f64| {
+            g.add_directed(a, b, road, mi, Some(25.0), (head, head));
+        };
+        one_way(1, 2, &main, 0.1, 90.0);
+        one_way(2, 3, &main, 0.1, 90.0);
+        one_way(3, 4, &main, 0.1, 90.0);
+        one_way(14, 13, &main, 0.1, 270.0);
+        one_way(13, 12, &main, 0.1, 270.0);
+        one_way(12, 11, &main, 0.1, 270.0);
+        one_way(2, 12, &gap, 0.02, 0.0);
+        one_way(4, 5, &oak, 0.3, 0.0);
+        one_way(5, 6, &oak, 0.3, 270.0);
+        one_way(6, 13, &elm, 0.2, 180.0);
+        let nodes = |steps: Vec<(i64, Edge)>| -> Vec<i64> {
+            steps.iter().map(|(_, edge)| edge.to).collect()
+        };
+        assert_eq!(
+            nodes(fastest(&g, 1, 11, 5.0).unwrap()),
+            vec![2, 3, 4, 5, 6, 13, 12, 11]
+        );
+        // With no way round, the opening is still taken.
+        g.edges.get_mut(&4).unwrap().clear();
+        assert_eq!(nodes(fastest(&g, 1, 11, 5.0).unwrap()), vec![2, 12, 11]);
     }
 
     #[test]
