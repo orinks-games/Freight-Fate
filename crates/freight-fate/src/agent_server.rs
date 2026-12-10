@@ -146,6 +146,7 @@ mod gestures;
 mod holder;
 mod lifeline;
 mod protocol;
+pub mod street_readout;
 mod tilt;
 
 pub use ears::{install_ears, Ears, SharedEars};

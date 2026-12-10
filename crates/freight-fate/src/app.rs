@@ -309,7 +309,7 @@ pub struct DrivingObservation {
     /// needs on the logbook off the wheel (the player's while they sleep).
     pub off_wheel_restart_rest_left: Option<f64>,
     /// On a street chain: the next corner, what the keeper is easing for,
-    /// and the clock, as `DrivingState::street_observation` words it.
+    /// and the clock, as `agent_server::street_readout` words it.
     pub street: Option<String>,
     /// On a load with a co-driver: the hours rules the logbook off the
     /// wheel is under, and why the co-driver last handed back.
@@ -1488,7 +1488,7 @@ impl App {
                 );
                 (team.shift, left)
             }),
-            street: drive.street_observation(),
+            street: crate::agent_server::street_readout::street_readout(drive),
             off_wheel_restart_rest_left: drive
                 .team
                 .as_ref()

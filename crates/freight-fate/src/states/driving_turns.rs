@@ -113,7 +113,7 @@ pub const ADVICE_IN_CALL: &str = "advice";
 
 /// The `announced_navigation` half that says the route's early warning for
 /// a corner was skipped because the turn call came too soon behind it.
-pub const TURN_LEAD_SKIPPED: &str = "lead-skipped";
+pub const TURN_LEAD_SKIPPED: &str = "lead_skipped";
 
 /// `_is_judged_turn(cue)`: a baked street maneuver with a real side to it.
 ///
@@ -487,35 +487,6 @@ impl DrivingState {
             KEEPER_SETTLE_REAL_S,
         );
         Some(profile.min(limit_mph))
-    }
-
-    /// The agent server's street readout: the next corner, what the keeper
-    /// is easing for, and the clock with its pin. None off the streets.
-    pub fn street_observation(&self) -> Option<String> {
-        if !self.surface_chain && !self.trip.is_facility_approach_route() {
-            return None;
-        }
-        let corner = self
-            .turn_cue_in_play_read()
-            .map_or("none".to_string(), |cue| {
-                format!(
-                    "{} at {:.3} advise {:.0}",
-                    cue.direction,
-                    cue.at_mi,
-                    self.turn_speed_mph(&cue)
-                )
-            });
-        let easing = self
-            .keeper_ease_target
-            .as_ref()
-            .map_or("nothing".to_string(), |(at, mph, why)| {
-                format!("{mph:.0} for {why} to {at:.3}")
-            });
-        Some(format!(
-            "Street: corner {corner}; keeper easing {easing}; clock x{:.1} {}.",
-            self.trip.effective_time_scale(),
-            self.trip.real_time_override().unwrap_or("paced")
-        ))
     }
 
     /// `_turn_window_mi()`: how far out the corner is called -- a full spoken
