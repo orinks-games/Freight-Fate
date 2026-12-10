@@ -351,3 +351,47 @@ fn test_a_town_posting_inside_the_start_town_still_caps_the_streets_before_it() 
         mile += 0.1;
     }
 }
+
+/// Stage 3 (2026-12-10): the corrections ledger writes agency postings on
+/// town miles the map had none for, before a leg's first posting (the
+/// Liberty Memorial Bridge out of Bismarck is 40). The town stretch must end
+/// at or before the new first posting, the miles before it must not read
+/// above it, and no town bend on the miles the old town stretch covered
+/// may now carry a highway number.
+#[test]
+fn test_agency_postings_before_the_old_first_posting_end_the_town_there() {
+    for (a, b, old_first_mi) in [
+        ("bismarck_nd_us", "dickinson_nd_us", 2.3),
+        ("great_falls_mt_us", "havre_mt_us", 3.6),
+    ] {
+        let leg = world_leg(a, b);
+        let first = leg.speed_limits()[0].clone();
+        assert!(
+            first.at_mi < old_first_mi && first.source.starts_with("Agency read: "),
+            "{a}: the first posting is the agency's, before mile {old_first_mi}: {first:?}"
+        );
+        let curves = leg_curves(&format!("{a}:{b}"), false);
+        let start = town_ends(&leg, &curves).start.expect("a town stretch");
+        assert!(start.to_mi <= first.at_mi, "{a}: town to {}", start.to_mi);
+        let trip = one_leg_trip(&leg, true);
+        let mut mile = 0.0;
+        while mile < first.at_mi {
+            assert!(
+                trip.corridor_limit_at(mile) <= first.mph.unwrap(),
+                "{a} at {mile:.1}"
+            );
+            mile += 0.05;
+        }
+        for bend in curves.iter().filter(|c| {
+            c.start_mi < old_first_mi.min(URBAN_RADIUS_MI)
+                && (c.connector || c.advisory_mph <= TOWN_BEND_MAX_ADVISORY_MPH)
+        }) {
+            let limit = trip.corridor_limit_at(bend.start_mi);
+            assert!(
+                limit < GAP_HOLD_HIGHWAY_MPH,
+                "{a}: town bend at {:.2} reads {limit}",
+                bend.start_mi
+            );
+        }
+    }
+}
