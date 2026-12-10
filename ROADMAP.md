@@ -7421,10 +7421,6 @@ a carrier slice (owner, 2026-10-26).
       holds one route start. The ramp line on in-town ramps: "300 meters of
       ramp, stop at the end." is said twice at Fort Erie and Prescott, once
       cutting in and once again. Both come from the game, not the map.
-- [ ] (Found along the way) The legs added on 2026-12-09 (northern roads,
-      border crossings, Newfoundland, Vancouver Island) have no water
-      landmarks, and their villages are not screened for water. One pass
-      with an extended water cut runs after the water-by-kind change merges.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
