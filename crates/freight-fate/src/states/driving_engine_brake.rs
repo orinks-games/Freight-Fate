@@ -353,6 +353,39 @@ impl DrivingState {
         true
     }
 
+    /// Is the downgrade at `at_mi` part of one descent of `want_mi` or more,
+    /// counting the road behind that point as well as the road past it?
+    ///
+    /// [`Self::descent_runs_from`] looks forward only, which is the question
+    /// for a hill not yet entered. Asked of a hill the truck is already on,
+    /// it stops counting the hill `want_mi` before the bottom: the last three
+    /// quarters of a mile of I-70's 5.8 percent into Denver lost its safe
+    /// descent speed, the retarder walked down from full to nothing, and came
+    /// straight back up for the seven percent below it (descent bench,
+    /// 2026-12-09).
+    pub(crate) fn descent_spans(&self, at_mi: f64, want_mi: f64) -> bool {
+        let total = self.trip.total_miles();
+        let same_descent = |mi: f64| self.trip.grade_at(mi) * 100.0 <= -GRADE_WARN_CLEAR_PCT;
+        let mut run = 0.0;
+        let mut probe = at_mi + GRADE_WARN_STEP_MI;
+        while probe < total && same_descent(probe) {
+            run += GRADE_WARN_STEP_MI;
+            if run >= want_mi {
+                return true;
+            }
+            probe += GRADE_WARN_STEP_MI;
+        }
+        let mut probe = at_mi - GRADE_WARN_STEP_MI;
+        while probe >= 0.0 && same_descent(probe) {
+            run += GRADE_WARN_STEP_MI;
+            if run >= want_mi {
+                return true;
+            }
+            probe -= GRADE_WARN_STEP_MI;
+        }
+        false
+    }
+
     /// May an assist stage the retarder from the road BEFORE a descent?
     ///
     /// Predictive cruise and the speed keeper put the retarder on ahead of a

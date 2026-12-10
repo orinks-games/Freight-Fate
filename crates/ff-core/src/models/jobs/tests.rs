@@ -1321,6 +1321,12 @@ fn check_whole_board_never_offers_unsupported_route_legs(shard: usize) {
         let city = city.as_str();
         for seed in 0..4 {
             for job in offers(seed, city, ALL, 6) {
+                // A ferry load drives to its departure port, not over a road
+                // to the receiver: Haines to Juneau has no road at all. The
+                // ferry lane tests cover those.
+                if job.ferry.is_some() {
+                    continue;
+                }
                 let key = (job.origin.clone(), job.destination.clone());
                 let route = routes
                     .entry(key)
@@ -1687,9 +1693,12 @@ const LADDER: &[&str] = &[
     "hazmat",
 ];
 
-/// One board in every eighth city across the map (a stride keeps this under
-/// twenty seconds; the whole map took two minutes): `(offers, count per
-/// cargo key)`.
+/// One board in every fourth US city (a stride keeps this under twenty
+/// seconds; the whole map took two minutes): `(offers, count per cargo
+/// key)`. Every eighth city gave about 430 offers, where one load moves the
+/// bulk fuel share by a quarter of a point against its 2 percent floor, so
+/// five new cities on the map flipped it (2026-12-09: 1.86 percent sampled,
+/// 2.07 percent over every second city).
 fn cargo_mix(
     endorsements: &[&str],
     level: i64,
@@ -1703,7 +1712,7 @@ fn cargo_mix(
         .cities
         .iter()
         .filter(|(_, city)| city.country == "US");
-    for (index, (key, _)) in us_cities.enumerate().step_by(8) {
+    for (index, (key, _)) in us_cities.enumerate().step_by(4) {
         for job in offers(index as i64 * 7 + 1, key, endorsements, level) {
             *mix.entry(job.cargo.key).or_insert(0) += 1;
             total += 1;

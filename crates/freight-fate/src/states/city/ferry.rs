@@ -2,15 +2,15 @@
 //! with the truck and the career resumes at the far port after the crossing.
 //! The passage itself is `ff_core::sim::ferry`.
 
-use ff_core::data::ferries::{ferries, FerryData, FerryRoute};
+use ff_core::data::ferries::{ferries, Currency, FerryData, FerryRoute};
 use ff_core::models::business::is_owner_operator;
 use ff_core::models::jobs::Job;
 use ff_core::models::solvency::money_text;
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::ferry::{
-    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, next_sailing, port_zone,
-    span_text, truck_length_ft, FarePayer, FerryClock, FerryEvent, FerryMenuEvent, FerryMenuPage,
-    FerryPassage, PassageOutcome, Sailing,
+    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, next_sailing,
+    passage_duty_status, port_zone, span_text, truck_length_ft, FarePayer, FerryClock, FerryEvent,
+    FerryMenuEvent, FerryMenuPage, FerryPassage, PassageDuty, PassageOutcome, Sailing,
 };
 use ff_core::sim::hos::{self, clock_text};
 use ff_core::sim::timezones::to_local;
@@ -83,7 +83,13 @@ struct Offer {
     to_code: String,
     to_city: String,
     sailing: Sailing,
+    /// What the career pays, US dollars.
     fare: f64,
+    /// The operator's own price, whole dollars, when it is in Canadian
+    /// dollars: the terminal speaks it, as a Canadian toll booth does.
+    fare_cad: Option<f64>,
+    /// The operator, as spoken.
+    operator: String,
 }
 
 pub struct FerrySailingsState {
@@ -114,11 +120,16 @@ fn route_offer(
     let length = truck_length_ft(data, &p.active_truck_key(), false);
     let sailing = next_sailing(route, zone, p.game_hours, clock, length)?;
     let fare = fare_for(route, length)?;
+    let fare_cad = (route.currency == Currency::Cad)
+        .then(|| route.fare_local(length).map(f64::round))
+        .flatten();
     Some(Offer {
         to_code: route.to.clone(),
         to_city: data.port(&route.to)?.city.clone(),
         sailing,
         fare,
+        fare_cad,
+        operator: data.operator_of(route).operator.clone(),
     })
 }
 
@@ -220,11 +231,20 @@ impl FerrySailingsState {
         let cash = profile(ctx).money();
         if cash < offer.fare && !boards_on_debt(ctx, &offer.to_code) {
             ctx.audio.play("ui/error");
-            ctx.say(&format!(
-                "The fare is {}. You have {}.",
-                money_text(offer.fare),
-                money_text(cash)
-            ));
+            let line = match offer.fare_cad {
+                Some(cad) => format!(
+                    "The fare is {} Canadian dollars, or {}. You have {}.",
+                    fmt_grouped(cad, 0),
+                    money_text(offer.fare),
+                    money_text(cash)
+                ),
+                None => format!(
+                    "The fare is {}. You have {}.",
+                    money_text(offer.fare),
+                    money_text(cash)
+                ),
+            };
+            ctx.say(&line);
             return;
         }
         let Some(data) = ferries() else {
@@ -288,16 +308,19 @@ pub(crate) fn arrival_line(
     let weekday = ff_core::sim::ferry::day_text(clock, docked_cal, docked_cal, zone);
     let time = clock_text(to_local(docked_cal, zone));
     let full_rules = hos::says_on_duty(&ctx.settings.hos_mode);
-    let mut line = if full_rules {
-        format!(
+    let mut line = match outcome.duty {
+        PassageDuty::OffDuty if full_rules => format!(
             "Docked in {city}. {weekday}, {time}. {} off duty.",
             span_text(outcome.span_min)
-        )
-    } else {
-        format!(
+        ),
+        PassageDuty::OffDuty => format!(
             "Docked in {city}. {weekday}, {time}. {} of rest.",
             span_text(outcome.span_min)
-        )
+        ),
+        PassageDuty::SleeperBerth => format!(
+            "Docked in {city}. {weekday}, {time}. {} in the sleeper berth.",
+            span_text(outcome.span_min)
+        ),
     };
     if outcome.cycle_restarted && full_rules {
         line.push_str(" Weekly hours reset.");
@@ -352,29 +375,46 @@ impl Menu for FerrySailingsState {
             } else {
                 String::new()
             };
+            let board_label = match offer.fare_cad {
+                Some(cad) => format!("Board for {} Canadian dollars", fmt_grouped(cad, 0)),
+                None => format!("Board for {} dollars", fmt_grouped(offer.fare, 0)),
+            };
             return vec![
-                MenuItem::new(
-                    format!("Board for {} dollars", fmt_grouped(offer.fare, 0)),
-                    |s: &mut Self, ctx| s.board(ctx),
-                )
-                .help(format!(
-                    "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
-                    span_text(span)
-                )),
+                MenuItem::new(board_label, |s: &mut Self, ctx| s.board(ctx)).help(
+                    match passage_duty_status(
+                        profile(ctx).hos.rules,
+                        offer.sailing.crossing_minutes(),
+                    ) {
+                        PassageDuty::OffDuty => format!(
+                            "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
+                            span_text(span)
+                        ),
+                        PassageDuty::SleeperBerth => format!(
+                            "Sails {sails}. You arrive {arrives}. {} in the sleeper berth.{owed}",
+                            span_text(span)
+                        ),
+                    },
+                ),
                 MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
             ];
         }
-        let operator = ferries().map(|d| d.operator.clone()).unwrap_or_default();
         let mut items: Vec<MenuItem<Self>> = Vec::new();
         for offer in self.offers.clone() {
             let (sails, arrives) = sail_and_arrive(ctx, &offer.sailing);
             let city = ctx.world.spoken_city(&offer.to_city, Some(true));
-            let label = format!(
-                "{city}: sails {sails}, arrives {arrives}, {} dollars",
-                fmt_grouped(offer.fare, 0)
-            );
+            let label = match offer.fare_cad {
+                Some(cad) => format!(
+                    "{city}: sails {sails}, arrives {arrives}, {} Canadian dollars",
+                    fmt_grouped(cad, 0)
+                ),
+                None => format!(
+                    "{city}: sails {sails}, arrives {arrives}, {} dollars",
+                    fmt_grouped(offer.fare, 0)
+                ),
+            };
             let help = format!(
-                "{operator}. {} aboard.",
+                "{}. {} aboard.",
+                offer.operator,
                 span_text(offer.sailing.crossing_minutes())
             );
             let code = offer.to_code.clone();
@@ -451,12 +491,22 @@ pub(crate) fn reposition_help(ctx: &mut GameContext, job: &Job) -> Option<String
     let now = profile(ctx).game_hours;
     let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
     let span = (sailing.arrives_h - now) * 60.0;
-    Some(format!(
-        "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails {sails}. \
-         You arrive {arrives}. {} off duty.",
-        job.spoken_destination(),
-        span_text(span)
-    ))
+    Some(
+        match passage_duty_status(profile(ctx).hos.rules, sailing.crossing_minutes()) {
+            PassageDuty::OffDuty => format!(
+                "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
+                 {sails}. You arrive {arrives}. {} off duty.",
+                job.spoken_destination(),
+                span_text(span)
+            ),
+            PassageDuty::SleeperBerth => format!(
+                "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
+                 {sails}. You arrive {arrives}. {} in the sleeper berth.",
+                job.spoken_destination(),
+                span_text(span)
+            ),
+        },
+    )
 }
 
 /// Accept a reposition by ferry: board the booked sailing, the carrier

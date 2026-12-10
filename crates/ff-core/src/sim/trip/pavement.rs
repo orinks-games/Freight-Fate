@@ -83,9 +83,10 @@ impl Trip {
 
     /// Every span with a bridge joint at each end, in route miles and mile
     /// order (see `sim::road_texture::joints`). A leg with the layer gives
-    /// its bridges and causeways, and an assumed span at each river point
+    /// its bridges and causeways, and an assumed span at each water crossing
     /// with no structure within [`RIVER_SPAN_MI`]; a leg without it gives an
-    /// assumed span at every river point. A named bridge the structures
+    /// assumed span at every water crossing (a river point, or a lake's
+    /// whole span). A named bridge the structures
     /// mostly miss gives its own whole span in their place, and a river
     /// point on it no assumed one. Empty on a facility approach.
     pub fn bridge_joint_spans(&self) -> Vec<JointSpan> {
@@ -137,17 +138,18 @@ impl Trip {
                 }
             }
             for landmark in leg.landmarks() {
-                if landmark.category != "river" || !landmark.applies_to_direction(forward) {
+                if !landmark.is_water() || !landmark.applies_to_direction(forward) {
                     continue;
                 }
-                let at = landmark.at_mi;
+                let (lo, hi) = landmark.water_span();
                 let near = structures
                     .iter()
                     .map(|s| (s.0, s.1))
                     .chain(named.iter().copied())
-                    .any(|(a, b)| a - RIVER_SPAN_MI <= at && at <= b + RIVER_SPAN_MI);
+                    .any(|(a, b)| a - RIVER_SPAN_MI <= hi && lo <= b + RIVER_SPAN_MI);
                 if !near {
-                    spans.push(JointSpan::river(route(at)));
+                    let (a, b) = (route(lo), route(hi));
+                    spans.push(JointSpan::water(a.min(b), a.max(b)));
                 }
             }
         }

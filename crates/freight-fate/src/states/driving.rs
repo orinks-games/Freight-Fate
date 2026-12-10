@@ -789,6 +789,10 @@ pub struct DrivingState {
     pub acc_weather_gap_said: bool,
     pub acc_limit_capped: bool,
     pub acc_limit_cap_said: Option<f64>,
+    /// A lower posting close behind the one cruise is easing for, whose own
+    /// ease would start within a few real seconds: the easing line names
+    /// its number instead, so a stair of two postings is one line.
+    pub acc_limit_stair_mph: Option<f64>,
     pub acc_weather_cap_said: Option<f64>,
     // (end mile, limit, reason) of a restricted zone cruise has begun
     // slowing for -- a work zone or heavy traffic.
@@ -799,14 +803,15 @@ pub struct DrivingState {
     /// window shrinks.
     pub construction_taper_stage: Option<(f64, f64)>,
     /// A lower posted limit adaptive cruise is already easing for:
-    /// `(start_mi, limit_mph, reason)`, held until the truck reaches it.
+    /// `(start_mi, limit_mph, reason, open_mph)`, held until the truck
+    /// reaches it; `open_mph` is the speed the ease began from.
     /// The lookahead is a braking distance that shrinks as cruise slows,
     /// so without this the drop slipped out of the window, the cap lifted,
     /// the truck wound back up, and the drop came back -- four brake-and-
     /// surge cycles and four "Posted limit lower" lines on one approach
     /// (agent drive, RI-146, 2026-09-02). The construction hold above is
     /// the same shape for the same reason.
-    pub acc_limit_hold: Option<(f64, f64, Option<String>)>,
+    pub acc_limit_hold: Option<(f64, f64, Option<String>, f64)>,
     pub acc_follow_cue_s: f64, // quiet window between "Traffic ahead" cues
     /// Real seconds left in which the traffic-slowing earcon has just
     /// played and a second route event must not play it again.

@@ -1,5 +1,6 @@
-//! Where the route crosses a river: the water under the bridge and the
-//! river's name, moved together by one state (`sim::river_crossing`).
+//! Where the route crosses water (a river, lake, reservoir, bay...): the
+//! water under the road and its name, moved together by one state
+//! (`sim::river_crossing`).
 
 use super::Trip;
 use crate::sim::outside::RIVER_SPAN_MI;
@@ -13,8 +14,10 @@ use crate::speech_text::SpokenMessage;
 const TRANSCRIPT_TARGET: &str = "freight_fate.transcript";
 
 impl Trip {
-    /// Every `river` landmark on the route in route miles, sorted, resolved
-    /// by direction the way [`Trip::place_landmarks`] places scenery. No
+    /// Every water landmark (`river` and `water`) on the route in route
+    /// miles, sorted by where the truck reaches it, resolved by direction the
+    /// way [`Trip::place_landmarks`] places scenery. A span runs from the
+    /// shore the truck reaches first to the far one. No
     /// spacing and no chatter budget thin them: each river's water plays, and
     /// its name is said as the water starts (see [`Trip::check_rivers`]).
     /// Empty on a facility approach route. Reads `self.bridges`, so it runs
@@ -32,12 +35,15 @@ impl Trip {
         {
             let forward = self.route.cities[i] == leg.a;
             for landmark in leg.landmarks() {
-                if landmark.category != "river" || !landmark.applies_to_direction(forward) {
+                if !landmark.is_water() || !landmark.applies_to_direction(forward) {
                     continue;
                 }
-                let at_mi = start + stop_offset_for_direction(landmark.at_mi, leg.miles, forward);
-                // One name per crossing: a named bridge over the river's
-                // water says the bridge (or its toll line did).
+                let (lo, hi) = landmark.water_span();
+                let a = start + stop_offset_for_direction(lo, leg.miles, forward);
+                let b = start + stop_offset_for_direction(hi, leg.miles, forward);
+                let (at_mi, to_mi) = (a.min(b), a.max(b));
+                // One name per crossing: a named bridge at the water's near
+                // shore says the bridge (or its toll line did).
                 let under_bridge = self
                     .bridges
                     .iter()
@@ -49,8 +55,18 @@ impl Trip {
                 };
                 rivers.push(RouteRiver {
                     at_mi,
+                    to_mi,
                     name: landmark.name.clone(),
-                    spoken,
+                    kind: if landmark.water.is_empty() {
+                        landmark.category.clone()
+                    } else {
+                        landmark.water.clone()
+                    },
+                    spoken: if landmark.silent.is_empty() {
+                        spoken
+                    } else {
+                        String::new()
+                    },
                     under_bridge,
                 });
             }
@@ -59,7 +75,7 @@ impl Trip {
         rivers
     }
 
-    /// Every route mile where the water plays, sorted.
+    /// Every route mile where the truck reaches water, sorted.
     pub fn river_crossing_miles(&self) -> Vec<f64> {
         self.rivers.iter().map(|r| r.at_mi).collect()
     }
@@ -96,6 +112,14 @@ impl Trip {
                     self.rivers[i].name
                 );
             }
+            Some(RiverCall::Withheld(i, Withheld::NoLine)) => {
+                log::info!(
+                    target: TRANSCRIPT_TARGET,
+                    "[river] withheld: {} {} (no line)",
+                    self.rivers[i].kind,
+                    self.rivers[i].name
+                );
+            }
             Some(RiverCall::Say(i)) => {
                 let line = self.rivers[i].spoken.clone();
                 self.emit(
@@ -112,7 +136,7 @@ impl Trip {
         }
     }
 
-    /// Put the river state where the truck already is, saying nothing.
+    /// Put the water state where the truck already is, saying nothing.
     pub(crate) fn settle_rivers(&mut self) {
         let event = RiverEvent::Placed {
             at_mi: self.position_mi,

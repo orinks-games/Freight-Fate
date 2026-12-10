@@ -783,6 +783,7 @@ impl DrivingState {
             acc_weather_gap_said: false,
             acc_limit_capped: false,
             acc_limit_cap_said: None,
+            acc_limit_stair_mph: None,
             acc_weather_cap_said: None,
             construction_slowdown: None,
             construction_taper_stage: None,

@@ -209,8 +209,12 @@ pub fn format_route_ref(value: &str) -> String {
 
 /// The province code ("NB") for a code or an English name ("New
 /// Brunswick"), from the provincial diesel table, which lists every
-/// province and territory the map reaches.
+/// province and territory the map reaches, and Newfoundland and Labrador,
+/// whose roads are being added.
 fn province_code(province: &str) -> Option<&'static str> {
+    if matches!(province, "NL" | "Newfoundland and Labrador") {
+        return Some("NL");
+    }
     crate::models::economy::CANADA_DIESEL_CENTS_PER_L
         .iter()
         .find(|(code, name, _)| *code == province || *name == province)
@@ -237,7 +241,8 @@ const QUEBEC_AUTOROUTES: &[u32] = &[
 /// rule cannot name for certain.
 ///
 /// - Quebec: Route for 100 to 399, A- for a number on [`QUEBEC_AUTOROUTES`].
-/// - New Brunswick and Prince Edward Island: Route.
+/// - New Brunswick, Prince Edward Island, and Newfoundland and Labrador:
+///   Route.
 /// - Nova Scotia: Highway for 100 to 199, Trunk below 100, Route from 200.
 /// - Ontario: Highway for the 400-series, 400 to 427, or behind its own
 ///   "ON" code. Other bare numbers are mostly county and regional roads the
@@ -266,7 +271,7 @@ pub fn provincial_route(province: &str, via: &str) -> Option<String> {
     let word = match code {
         "QC" if (100..400).contains(&number) => "Route ",
         "QC" if QUEBEC_AUTOROUTES.contains(&number) => "A-",
-        "NB" | "PE" => "Route ",
+        "NB" | "PE" | "NL" => "Route ",
         "NS" => match number {
             100..=199 => "Highway ",
             0..=99 => "Trunk ",
@@ -446,6 +451,9 @@ mod tests {
             ("Alberta", "2A South", "Highway 2A South"),
             ("Saskatchewan", "11A North", "Highway 11A North"),
             ("Yukon", "2", "Highway 2"),
+            // Newfoundland and Labrador signs every number as a Route.
+            ("Newfoundland and Labrador", "1", "Route 1"),
+            ("NL", "430", "Route 430"),
             // A lettered number keeps its letter; two letters are not a route.
             ("Prince Edward Island", "1A", "Route 1A"),
             ("Nova Scotia", "7A", "Trunk 7A"),
