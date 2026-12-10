@@ -34,7 +34,7 @@ use freight_fate::states::driving_core::{
 use freight_fate::states::driving_rest_states::{ParkingFullState, RestStopState};
 
 use crate::transcript_cruise_support::{
-    bench_road, bench_road_with, frame, hold, quiet, release_keys, spoken, start_drive, DT,
+    bench_road, bench_road_with, frame, hold, quiet, release_keys, spoken, start_drive_ranked, DT,
     MPS_PER_MPH,
 };
 
@@ -51,7 +51,21 @@ fn a_drive(name: &str) -> PlaytestHarness {
 /// The same drive with the road left as dispatch drew it, for the cases that
 /// place their own traffic pressures (`quiet` clears them).
 fn a_drive_noisy(name: &str) -> PlaytestHarness {
-    let mut harness = start_drive(name);
+    a_drive_noisy_ranked(name, 0)
+}
+
+/// [`a_drive`] with the first load from board row 1, for the cases that
+/// need a destination exit with a number: the first row goes to Owatonna,
+/// whose exit has none (board draw, 2026-12-09).
+fn a_labeled_drive(name: &str) -> PlaytestHarness {
+    let mut harness = a_drive_noisy_ranked(name, 1);
+    harness.with_drive(|d, _| quiet(&mut d.trip));
+    harness.clear_speech();
+    harness
+}
+
+fn a_drive_noisy_ranked(name: &str, job_rank: usize) -> PlaytestHarness {
+    let mut harness = start_drive_ranked(name, None, job_rank);
     harness.with_drive(|d, _| {
         d.trip.set_npc_vehicles(Vec::new());
         d.trip.traffic_manager.rolling_bubble = false;
@@ -478,7 +492,7 @@ fn test_a_canceled_destination_exit_is_taken_after_the_loop_back() {
 
 #[test]
 fn test_destination_exit_auto_arms_and_takes_ramp_with_valid_setup() {
-    let mut harness = a_drive("Exits");
+    let mut harness = a_labeled_drive("Exits");
     harness.app.ctx.settings.lane_keeping = "full".to_string();
     let stop = destination_exit(&mut harness);
     let at = stop.at_mi;
@@ -523,7 +537,7 @@ fn test_full_lane_keeping_still_calls_the_destination_exit() {
     // The reported bug: exits took themselves with nothing said. The callout
     // names the exit; what lane keeping does with it is the manual's
     // (owner, 2026-10-14).
-    let mut harness = a_drive("Exits");
+    let mut harness = a_labeled_drive("Exits");
     harness.app.ctx.settings.lane_keeping = "full".to_string();
     let stop = destination_exit(&mut harness);
     let at = stop.at_mi;
