@@ -174,7 +174,7 @@
 - **The career start rows now speak in the units of the home city you are picking,** kilometers for a Canadian city on Automatic.
 - **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.
 - **Automatic trucks now shift the low gears near 1,800 RPM and skip gears pulling away on level ground, as a Mack mDRIVE does.** Gearshifts and the engine brake are real truck recordings.
-- **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
+- **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.**
 - **Slick roads, high crosswinds, and tight ramps now trigger ABS, wheelspin, trailer sway, and off-tracking.** Automatic shifts also hold lower gears longer on downgrades.
 - **The owner-operator buy-in now buys a tractor you choose, at its dealer price.** Tractors you already own stay yours.
 - **The heavy hauler costs 78,000 dollars.** One you already own is not affected.
@@ -219,6 +219,7 @@
 
 ### Fixed
 
+- **Highway seams and bridge joints thump again, as loudly as in 1.9.** The 2.0 alphas had made the seams almost silent.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
@@ -294,7 +295,7 @@
 - **Call dispatch now includes a Back button,** and saving a radio station to favorites keeps you in the list you were browsing instead of jumping to Favorites.
 - **Hours of service now uses the same elapsed frame time as the trip clock when turn pacing slows the clock.**
 - **Night insects through a closed cab window are now quieter at highway speed.**
-- **Reworked driving audio to remove train-like road clunks, dryer-like seam clicks, idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
+- **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
 - **Partial lane keeping now eases your steering with a set of doubles.** Lane changes no longer whip the rear trailer.
 - **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
 - **A fuel row that gives the Canadian price a liter now gives the fuel in liters too,** with Units set to Imperial.
