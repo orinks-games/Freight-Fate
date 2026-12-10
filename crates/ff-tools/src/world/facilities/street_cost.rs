@@ -369,14 +369,18 @@ pub fn path_secs(
             (None, Some(edge)) => step_mph(g, from, edge, street.is_some().then_some(mph_on)),
             (None, None) => raw.get(i).and_then(|e| e.mph).unwrap_or(15.0),
         };
-        if matches!(&street, Some(current) if !link && new_street(current, &road)) {
+        let new = matches!(&street, Some(current) if !link && new_street(current, &road));
+        let named_on = matches!(&street, Some(current) if !link && quadrant_only(current, &road));
+        if new || named_on {
             let ahead = match found {
                 Some(edge) => ahead_points(g, from, edge),
                 None => nodes[i..].iter().filter_map(|&n| point(n)).collect(),
             };
             let delta = corner_delta(&back_from(i, street_from), &ahead);
-            secs += corner_secs(g, delta, mph_on, mph, full);
-            street_from = i;
+            if new || delta != 0.0 {
+                secs += corner_secs(g, delta, mph_on, mph, full);
+                street_from = i;
+            }
         }
         secs += link_secs(miles, mph, full);
         if !(link && street.is_some()) {
@@ -395,6 +399,15 @@ pub fn path_secs(
 /// Does going from the street `current` onto `next` start a new spoken
 /// street? The same rule `collapse_segments` joins runs by: the same label,
 /// or one named street whose route ref or compass word changed.
+/// Is `next` the street `current` under another compass word, quadrant or
+/// suffix ("Enterprise Drive" and "West Enterprise Drive")? Not a new
+/// street ([`new_street`]), but the cue joins the two only where the truck
+/// runs straight on (`segments::merge_same_street`): where it turns, the cue
+/// calls the turn and the truck slows for it, so the router prices it.
+fn quadrant_only(current: &str, next: &str) -> bool {
+    !new_street(current, next) && street_name(current) != street_name(next)
+}
+
 pub fn new_street(current: &str, next: &str) -> bool {
     if current == next {
         return false;
@@ -602,8 +615,15 @@ fn fastest_with(
             };
             let link = next.road.as_ref() == JUNCTION_LINK;
             let out_mph = step_mph(g, node, next, street.is_some().then_some(in_mph));
-            let changes =
-                matches!(&street, Some(current) if !link && new_street(current, &next.road));
+            let named_on =
+                matches!(&street, Some(current) if !link && quadrant_only(current, &next.road));
+            let mut delta = None;
+            if named_on {
+                let back = back.get_or_insert_with(|| back_points(g, &best, state));
+                delta = Some(corner_delta(back, &ahead_points(g, node, next)));
+            }
+            let changes = matches!(&street, Some(current) if !link && new_street(current, &next.road))
+                || delta.is_some_and(|d| d != 0.0);
             if changes
                 && no_turnaround
                 && turns_around(street_mi, before.as_ref(), &next.road, next.head_deg)
@@ -611,8 +631,13 @@ fn fastest_with(
                 continue;
             }
             let turn = if changes {
-                let back = back.get_or_insert_with(|| back_points(g, &best, state));
-                let delta = corner_delta(back, &ahead_points(g, node, next));
+                let delta = match delta {
+                    Some(d) => d,
+                    None => {
+                        let back = back.get_or_insert_with(|| back_points(g, &best, state));
+                        corner_delta(back, &ahead_points(g, node, next))
+                    }
+                };
                 corner_secs(g, delta, in_mph, out_mph, full)
             } else {
                 0.0
@@ -817,6 +842,38 @@ mod tests {
             "{priced} against {}",
             links + corner
         );
+    }
+
+    #[test]
+    fn a_turn_onto_the_same_street_under_a_compass_word_is_a_corner() {
+        // Enterprise Drive east (1-2), then West Enterprise Drive: south
+        // from 2 to 3 (a square right the cue calls), or straight on east
+        // from 2 to 4 (one street, no cue).
+        let mut g = RouteGraph::default();
+        let main: Arc<str> = Arc::from("Enterprise Drive");
+        let west: Arc<str> = Arc::from("West Enterprise Drive");
+        g.nodes.insert(1, (0.0, -0.003));
+        g.nodes.insert(2, (0.0, 0.0));
+        g.nodes.insert(3, (-0.003, 0.0));
+        g.nodes.insert(4, (0.0, 0.003));
+        g.add_directed(1, 2, &main, 0.2, Some(25.0), (90.0, 90.0));
+        g.add_directed(2, 3, &west, 0.2, Some(25.0), (180.0, 180.0));
+        g.add_directed(2, 4, &west, 0.2, Some(25.0), (90.0, 90.0));
+        assert!(!new_street("Enterprise Drive", "West Enterprise Drive"));
+        let raw = |to: i64| {
+            [(&main, 1), (&west, to)].map(|(road, _)| RawEdge {
+                road: road.to_string(),
+                miles: 0.2,
+                mph: Some(25.0),
+                roundabout: false,
+            })
+        };
+        let full = priced_time_scale();
+        let links = 2.0 * link_secs(0.2, 25.0, full);
+        let straight = path_secs(&g, &[1, 2, 4], &raw(4), full, None);
+        let turned = path_secs(&g, &[1, 2, 3], &raw(3), full, None);
+        assert!((straight - links).abs() < 1e-9);
+        assert!((turned - links - turn_secs(90.0, 25.0, 25.0, full)).abs() < 0.5);
     }
 
     #[test]
