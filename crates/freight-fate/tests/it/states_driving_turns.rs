@@ -434,11 +434,11 @@ fn test_the_planner_sees_past_the_corner_it_is_already_easing_for() {
 
     // One block on, with the second corner's own window open, the planner
     // takes the slower number rather than riding the first corner's out.
+    // There was never room to build and shed for it, so it is held flat.
     d.trip.position_mi = second.at_mi - 0.03;
     mph(&mut d, 19.0);
     let second_target = side_speed(&second, 105.0, load);
-    let expected = approach_profile(&mut d, second_target, second.at_mi);
-    assert_demand(d.keeper_speed_ahead(&mut app.ctx), expected);
+    assert_demand(d.keeper_speed_ahead(&mut app.ctx), second_target);
 }
 
 fn assert_demand(demand: Option<(f64, String)>, expected: f64) {

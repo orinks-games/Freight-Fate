@@ -458,13 +458,17 @@ impl DrivingState {
     /// it; anything lower that won the demand stands. Where there is no room
     /// to build and shed between corners, a truck already at the corner's
     /// number is held flat at it, as before: that hold is what stops the
-    /// build-and-brake see-saw. A truck still above the number sheds along
-    /// the profile. "No room" comes true part way down from the limit, as
-    /// soon as the truck is under it, and snapping to the corner's number
-    /// there undid the profile half way through (corner profile bench,
-    /// 2026-12-10). The snub keeps its own rate, the margin over this plan.
+    /// build-and-brake see-saw. A truck that took up this corner's profile
+    /// while there was room, and is still above the number, keeps shedding
+    /// along it. "No room" comes true part way down from the limit, as soon
+    /// as the truck is under it, and snapping to the corner's number there
+    /// undid the profile half way through (corner profile bench,
+    /// 2026-12-10). A truck leaving one corner above the next one's number
+    /// never had room for that next one, so it holds flat: the profile there
+    /// let it build back to the limit on a quarter-mile block. The snub keeps
+    /// its own rate, the margin over this plan.
     pub(crate) fn keeper_corner_profile_mph(
-        &self,
+        &mut self,
         demand: Option<&(f64, f64, String)>,
         corner_ahead: Option<(f64, f64)>,
         limit_mph: f64,
@@ -476,9 +480,15 @@ impl DrivingState {
             return None;
         }
         let scale = self.keeper_turn_ease_scale();
-        let shedding = self.trip.truck.speed_mph() > advise + KEEPER_SNUB_OVER_MPH;
-        if !shedding && ahead <= self.keeper_build_and_shed_mi(limit_mph, advise, scale) {
-            return None; // no room: the corner's number, held flat
+        let this_corner =
+            |latched: Option<f64>| latched.is_some_and(|mi| (mi - at_mi).abs() < 1e-9);
+        if ahead > self.keeper_build_and_shed_mi(limit_mph, advise, scale) {
+            self.keeper_profile_corner_mi = Some(at_mi);
+        } else {
+            let shedding = self.trip.truck.speed_mph() > advise + KEEPER_SNUB_OVER_MPH;
+            if !(shedding && this_corner(self.keeper_profile_corner_mi)) {
+                return None; // no room: the corner's number, held flat
+            }
         }
         let decel = (KEEPER_EASE_DECEL_MPS2 - self.trip.truck.surge_decel_penalty_mps2())
             .max(MIN_STOPPING_DECEL_MPS2);

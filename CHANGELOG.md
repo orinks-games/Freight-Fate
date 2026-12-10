@@ -213,6 +213,7 @@
 
 - **On facility streets cruise builds back to the limit once the trailer clears each corner,** instead of crawling a tenth of a mile.
 - **Cruise slows into a facility street corner on a smooth approach,** reaching the advised speed just before the turn instead of crawling up to it.
+- **Cruise no longer slows early for a lower speed limit that starts past a street corner.** The corner's own slowdown covers it.
 - **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
 - **"Stop at the entrance." is no longer said at the ramp's light when facility streets still lie ahead.**
 - **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
