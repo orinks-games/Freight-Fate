@@ -173,7 +173,7 @@ impl DrivingState {
         // note says what it cost (player report, 2026-12-10).
         let line = if paid > 0.0 {
             let cost = format!("The fuel cost {}.", money_text(paid));
-            format!("{line} ")
+            format!("{line} {cost}")
         } else {
             line
         };
