@@ -10532,9 +10532,10 @@ msgstr ""
 "das Gefahrgut-Zertifikat hast"
 
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr ""
-"gekennzeichnetes Gefahrgut und Massengut-Kraftstoff, sobald du auch die "
+"gekennzeichnete Gefahrstoffe und Massengut-Kraftstoff, sobald du auch die "
 "Tankschulung hast"
 
 msgid ""
@@ -10568,6 +10569,98 @@ msgid ""
 msgstr ""
 "Dein Hafenausweis ist genehmigt. Containerfracht aus den Hafenterminals ist "
 "jetzt verfügbar."
+
+msgid "You already have tank training."
+msgstr "Du hast die Tankschulung schon."
+
+msgid "You already have doubles training."
+msgstr "Du hast die Doppelauflieger-Schulung schon."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Du hast das Gefahrgut-Zertifikat schon."
+
+msgid "You already hold the port pass."
+msgstr "Du hast den Hafenausweis schon."
+
+#. placeholders: {gate_label}
+msgid "You already hold the {gate_label}."
+msgstr "Du hast die {gate_label} schon."
+
+msgid "Requires tank training first."
+msgstr "Erfordert zuerst die Tankschulung."
+
+msgid "Requires doubles training first."
+msgstr "Erfordert zuerst die Doppelauflieger-Schulung."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Erfordert zuerst das Gefahrgut-Zertifikat."
+
+msgid "Requires the port pass first."
+msgstr "Erfordert zuerst den Hafenausweis."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Erfordert zuerst die {gate_label}."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+"Kurs abgeschlossen: {cost} Dollar, und du hast die Tankschulung "
+"abgeschlossen."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Kurs abgeschlossen: {cost} Dollar, und du hast die Tankschulung "
+"abgeschlossen. Passende Fracht ist freigeschaltet. Du hast noch {left} "
+"Dollar."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Passende Fracht ist freigeschaltet."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+"Kurs abgeschlossen: {cost} Dollar, und du hast die Doppelauflieger-Schulung "
+"abgeschlossen."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Kurs abgeschlossen: {cost} Dollar, und du hast die Doppelauflieger-Schulung "
+"abgeschlossen. Passende Fracht ist freigeschaltet. Du hast noch {left} "
+"Dollar."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr ""
+"Kurs abgeschlossen: {grouped} Dollar, und du hast {gate_label} erworben."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Kurs abgeschlossen: {grouped} Dollar, und du hast {gate_label} erworben. "
+"Passende Fracht ist freigeschaltet. Du hast noch {grouped2} Dollar."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "Du hast noch {grouped2} Dollar."
 
 #. placeholders: {wait_days}
 msgid ""
@@ -10641,11 +10734,6 @@ msgstr ""
 "Die Schulung dauert etwa {wait_days} Tage und wird fertig, während du "
 "fährst."
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "Du hast noch {grouped2} Dollar."
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Course complete, application submitted: {grouped} dollars."
@@ -10689,10 +10777,6 @@ msgstr ""
 "Die Hintergrundprüfung dauert etwa {wait_days} {wait_days:Tag|Tage} und "
 "läuft, während du fährst."
 
-#. placeholders: {gate_label}
-msgid "You already hold the {gate_label}."
-msgstr "Du hast die {gate_label} schon."
-
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
 "not done yet."
@@ -10727,10 +10811,6 @@ msgstr ""
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "Die Schule bucht diesen Kurs für Fahrer ab Level {min_level}."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Erfordert zuerst die {gate_label}."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -26298,24 +26378,6 @@ msgstr ""
 "Kurs abgeschlossen. Erworben: {gate_label}. Passende Fracht ist "
 "freigeschaltet."
 
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Passende Fracht ist freigeschaltet."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr ""
-"Kurs abgeschlossen: {grouped} Dollar, und du hast {gate_label} erworben."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Kurs abgeschlossen: {grouped} Dollar, und du hast {gate_label} erworben. "
-"Passende Fracht ist freigeschaltet. Du hast noch {grouped2} Dollar."
-
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "Du bist nach dem Kurs gefährlich müde. Schlaf, bevor du fährst."
 
@@ -26477,11 +26539,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -54431,6 +54488,12 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#~ msgid ""
+#~ "placarded dangerous goods, and bulk fuel once you also have tank training"
+#~ msgstr ""
+#~ "gekennzeichnetes Gefahrgut und Massengut-Kraftstoff, sobald du auch die "
+#~ "Tankschulung hast"
 
 #~ msgid "intermodal container chassis"
 #~ msgstr "Container-Chassis für den kombinierten Verkehr"

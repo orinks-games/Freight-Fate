@@ -10171,7 +10171,8 @@ msgstr ""
 "olduğunda dökme yakıt"
 
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr "levhalı tehlikeli madde, tanker eğitiminiz de olduğunda dökme yakıt"
 
 msgid ""
@@ -10203,6 +10204,91 @@ msgid ""
 msgstr ""
 "Liman giriş kartınız onaylandı. Liman terminallerinden konteyner yükleri "
 "artık açık."
+
+msgid "You already have tank training."
+msgstr "Tanker eğitiminiz zaten var."
+
+msgid "You already have doubles training."
+msgstr "Çift dorse eğitiminiz zaten var."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Tehlikeli madde sertifikası zaten sizde."
+
+msgid "You already hold the port pass."
+msgstr "Liman giriş kartı zaten sizde."
+
+#. placeholders: {gate_label}
+msgid "You already hold the {gate_label}."
+msgstr "{gate_label} zaten sizde."
+
+msgid "Requires tank training first."
+msgstr "Önce tanker eğitimi gerekli."
+
+msgid "Requires doubles training first."
+msgstr "Önce çift dorse eğitimi gerekli."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Önce tehlikeli madde sertifikası gerekli."
+
+msgid "Requires the port pass first."
+msgstr "Önce liman giriş kartı gerekli."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Önce şu gerekli: {gate_label}."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr "Kurs bitti: {cost} dolar. Tanker eğitiminiz tamamlandı."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Kurs bitti: {cost} dolar. Tanker eğitiminiz tamamlandı. Uygun yükler "
+"açıldı. {left} dolarınız kaldı."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Uygun yükler açıldı."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr "Kurs bitti: {cost} dolar. Çift dorse eğitiminiz tamamlandı."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Kurs bitti: {cost} dolar. Çift dorse eğitiminiz tamamlandı. Uygun yükler "
+"açıldı. {left} dolarınız kaldı."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr "Kurs bitti: {grouped} dolar. Kazandığınız: {gate_label}."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Kurs bitti: {grouped} dolar. Kazandığınız: {gate_label}. Uygun yükler "
+"açıldı. {grouped2} dolarınız kaldı."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "{grouped2} dolarınız kaldı."
 
 #. placeholders: {wait_days}
 msgid ""
@@ -10268,11 +10354,6 @@ msgid ""
 "The training takes about {wait_days} days and finishes while you drive."
 msgstr "Eğitim yaklaşık {wait_days} gün sürer ve siz sürerken tamamlanır."
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "{grouped2} dolarınız kaldı."
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Course complete, application submitted: {grouped} dollars."
@@ -10315,10 +10396,6 @@ msgid ""
 msgstr ""
 "Geçmiş kontrolü yaklaşık {wait_days} gün sürer ve siz sürerken tamamlanır."
 
-#. placeholders: {gate_label}
-msgid "You already hold the {gate_label}."
-msgstr "{gate_label} zaten sizde."
-
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
 "not done yet."
@@ -10352,10 +10429,6 @@ msgstr ""
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "Okul bu kursu seviye {min_level} ve üstü şoförlere açıyor."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Önce şu gerekli: {gate_label}."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -25632,23 +25705,6 @@ msgid ""
 "unlocked."
 msgstr "Kurs tamamlandı. Kazanılan: {gate_label}. Uygun yükler açıldı."
 
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Uygun yükler açıldı."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr "Kurs bitti: {grouped} dolar. Kazandığınız: {gate_label}."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Kurs bitti: {grouped} dolar. Kazandığınız: {gate_label}. Uygun yükler "
-"açıldı. {grouped2} dolarınız kaldı."
-
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "Kurstan sonra tehlikeli derecede uykulusunuz. Sürmeden önce uyuyun."
 
@@ -25806,11 +25862,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -53086,6 +53137,10 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid ""
+#~ "placarded dangerous goods, and bulk fuel once you also have tank training"
+#~ msgstr "levhalı tehlikeli madde, tanker eğitiminiz de olduğunda dökme yakıt"
 
 #~ msgid "intermodal container chassis"
 #~ msgstr "intermodal konteyner şasisi"

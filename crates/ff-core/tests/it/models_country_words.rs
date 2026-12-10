@@ -64,6 +64,26 @@ fn canadian_credential_words() {
         "You now hold tank training and the dangerous goods certificate. Bulk fuel freight is open."
     );
     assert_eq!(
+        tank.already_held_line(words),
+        "You already have tank training."
+    );
+    assert_eq!(
+        hazmat.already_held_line(words),
+        "You already hold the dangerous goods certificate."
+    );
+    assert_eq!(
+        doubles.required_first_line(words),
+        "Requires doubles training first."
+    );
+    assert_eq!(
+        tank.course_complete_line(words, 940.0),
+        "Course complete: 2,400 dollars, and you finished tank training. Matching freight is \
+         unlocked. You have 940 dollars left."
+    );
+    assert!(hazmat
+        .unlocks_in(words)
+        .starts_with("placarded hazardous materials"));
+    assert_eq!(
         career_ended_text(CountryWords::CanadaOntario),
         "Your AZ licence is disqualified for life, so this career cannot drive again. Close out \
          this career removes the save."
@@ -102,6 +122,23 @@ fn us_words_change_nothing() {
         );
         assert_eq!(rank.unlock_in(us), rank.unlock);
     }
+    for cred in CREDENTIALS {
+        let gate_label = cred.gate_label;
+        assert_eq!(
+            cred.already_held_line(us),
+            format!("You already hold the {gate_label}.")
+        );
+        assert_eq!(
+            cred.required_first_line(us),
+            format!("Requires the {gate_label} first.")
+        );
+    }
+    let tank = credential("tank").expect("tank");
+    assert_eq!(
+        tank.course_complete_line(us, 940.0),
+        "Course complete: 2,400 dollars, and you earned the tank vehicle endorsement. Matching \
+         freight is unlocked. You have 940 dollars left."
+    );
     assert_eq!(x_combination_announcement(us), X_COMBINATION_ANNOUNCEMENT);
     assert_eq!(
         career_ended_text(us),

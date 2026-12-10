@@ -11690,7 +11690,8 @@ msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
@@ -11716,6 +11717,104 @@ msgstr ""
 msgid ""
 "Your port pass is approved. Container freight out of the port terminals is "
 "now available."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already have tank training."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already have doubles training."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already hold the dangerous goods certificate."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already hold the port pass."
+msgstr ""
+
+#. placeholders: {gate_label}
+#: crates/ff-core/src/models/credentials.rs
+msgid "You already hold the {gate_label}."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires tank training first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires doubles training first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the dangerous goods certificate first."
+msgstr ""
+
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the port pass first."
+msgstr ""
+
+#. placeholders: {gate_label}
+#: crates/ff-core/src/models/credentials.rs
+msgid "Requires the {gate_label} first."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Matching freight is unlocked."
+msgstr ""
+
+#. placeholders: {left}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr ""
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+#: crates/ff-core/src/models/credentials.rs
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/credentials.rs
+msgid "You have {grouped2} dollars left."
 msgstr ""
 
 #. placeholders: {wait_days}
@@ -11788,12 +11887,6 @@ msgid ""
 "The training takes about {wait_days} days and finishes while you drive."
 msgstr ""
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-#: crates/ff-core/src/models/credentials.rs
-msgid "You have {grouped2} dollars left."
-msgstr ""
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/credentials.rs
@@ -11832,11 +11925,6 @@ msgid ""
 "drive."
 msgstr ""
 
-#. placeholders: {gate_label}
-#: crates/ff-core/src/models/credentials.rs crates/freight-fate/src/states/city_business.rs
-msgid "You already hold the {gate_label}."
-msgstr ""
-
 #: crates/ff-core/src/models/credentials.rs
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
@@ -11870,11 +11958,6 @@ msgstr ""
 #. placeholders: {min_level}
 #: crates/ff-core/src/models/credentials.rs
 msgid "The school books this course for level {min_level} drivers and up."
-msgstr ""
-
-#. placeholders: {gate_label}
-#: crates/ff-core/src/models/credentials.rs
-msgid "Requires the {gate_label} first."
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
@@ -29679,24 +29762,6 @@ msgid ""
 "unlocked."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Matching freight is unlocked."
-msgstr ""
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business.rs
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr ""
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-#: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-
 #: crates/freight-fate/src/states/city_business.rs
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr ""
@@ -29887,12 +29952,6 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/border_authority.rs
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_business/border_authority.rs
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}

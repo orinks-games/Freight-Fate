@@ -10334,7 +10334,8 @@ msgstr ""
 "и сертификат на опасные грузы"
 
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr ""
 "опасные грузы со знаками опасности, а наливное топливо, когда у вас будет и "
 "обучение для цистерн"
@@ -10369,6 +10370,103 @@ msgid ""
 msgstr ""
 "Ваш пропуск в порт одобрен. Теперь доступны контейнерные грузы из портовых "
 "терминалов."
+
+msgid "You already have tank training."
+msgstr "Обучение для цистерн у вас уже пройдено."
+
+msgid "You already have doubles training."
+msgstr "Обучение для двойных прицепов у вас уже пройдено."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Сертификат на опасные грузы у вас уже есть."
+
+msgid "You already hold the port pass."
+msgstr "Пропуск в порт у вас уже есть."
+
+#. placeholders: {gate_label}
+msgid "You already hold the {gate_label}."
+msgstr "У вас уже есть квалификация: {gate_label}."
+
+msgid "Requires tank training first."
+msgstr "Сначала нужно пройти обучение для цистерн."
+
+msgid "Requires doubles training first."
+msgstr "Сначала нужно пройти обучение для двойных прицепов."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Сначала нужен сертификат на опасные грузы."
+
+msgid "Requires the port pass first."
+msgstr "Сначала нужен пропуск в порт."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Сначала нужна квалификация: {gate_label}."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для цистерн "
+"завершено."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для цистерн "
+"завершено. Подходящие грузы открыты. У вас {left:остался|осталось|осталось} "
+"{left} {left:доллар|доллара|долларов}."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Подходящие грузы открыты."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для двойных "
+"прицепов завершено."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Курс пройден: {cost} {cost:доллар|доллара|долларов}, обучение для двойных "
+"прицепов завершено. Подходящие грузы открыты. У вас "
+"{left:остался|осталось|осталось} {left} {left:доллар|доллара|долларов}."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr ""
+"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
+"квалификацию «{gate_label}»."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
+"квалификацию «{gate_label}». Подходящие грузы открыты. У вас "
+"{grouped2:остался|осталось|осталось} {grouped2} "
+"{grouped2:доллар|доллара|долларов}."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr ""
+"У вас {grouped2:остался|осталось|осталось} {grouped2} "
+"{grouped2:доллар|доллара|долларов}."
 
 #. placeholders: {wait_days}
 msgid ""
@@ -10447,13 +10545,6 @@ msgstr ""
 "Обучение займёт примерно {wait_days} {wait_days:день|дня|дней} и "
 "закончится, пока вы в пути."
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr ""
-"У вас {grouped2:остался|осталось|осталось} {grouped2} "
-"{grouped2:доллар|доллара|долларов}."
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Course complete, application submitted: {grouped} dollars."
@@ -10501,10 +10592,6 @@ msgstr ""
 "Проверка биографии занимает около {wait_days} {wait_days:дня|дней|дней} и "
 "проходит, пока вы ездите."
 
-#. placeholders: {gate_label}
-msgid "You already hold the {gate_label}."
-msgstr "У вас уже есть квалификация: {gate_label}."
-
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
 "not done yet."
@@ -10537,10 +10624,6 @@ msgstr ""
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "Школа записывает на этот курс водителей с уровня {min_level}."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Сначала нужна квалификация: {gate_label}."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -26032,27 +26115,6 @@ msgid ""
 "unlocked."
 msgstr "Курс пройден. Получено: {gate_label}. Подходящие грузы открыты."
 
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Подходящие грузы открыты."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr ""
-"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
-"квалификацию «{gate_label}»."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Курс пройден: {grouped} {grouped:доллар|доллара|долларов}, и вы получили "
-"квалификацию «{gate_label}». Подходящие грузы открыты. У вас "
-"{grouped2:остался|осталось|осталось} {grouped2} "
-"{grouped2:доллар|доллара|долларов}."
-
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "После курса вы опасно сонные. Поспите, прежде чем садиться за руль."
 
@@ -26214,11 +26276,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -54313,6 +54370,12 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid ""
+#~ "placarded dangerous goods, and bulk fuel once you also have tank training"
+#~ msgstr ""
+#~ "опасные грузы со знаками опасности, а наливное топливо, когда у вас будет и "
+#~ "обучение для цистерн"
 
 #~ msgid "intermodal container chassis"
 #~ msgstr "контейнерные шасси"

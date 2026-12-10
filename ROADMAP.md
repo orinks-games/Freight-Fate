@@ -5432,6 +5432,10 @@ in the audited Windows run.
       hears every line as before. The rules, waits and prices are the same
       in both countries. The agent server's status names both axes
       (`home_words`, `police_words`).
+- [ ] **Stop lines put the post's kind after "on this" (Found along the
+      way).** A stop reads "A trooper on this highway enforcement saw ..."
+      or "A police officer on this highway enforcement saw ...", because the
+      post's reason follows "on this". It reads oddly in both countries.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would

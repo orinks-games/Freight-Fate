@@ -973,12 +973,7 @@ impl EndorsementCourseState {
         } else if cred.wait_days > 0.0 {
             cred.booked_with_wait_in(words, money)
         } else {
-            format!(
-                "Course complete: {} dollars, and you earned the {gate_label}. Matching freight is \
-                 unlocked. You have {} dollars left.",
-                fmt_grouped(cred.course_cost, 0),
-                fmt_grouped(money, 0)
-            )
+            cred.course_complete_line(words, money)
         };
         if let Some(cue) = course_fatigue_cue(profile(ctx).fatigue) {
             complete.push(' ');
@@ -1050,8 +1045,7 @@ impl Menu for EndorsementCourseState {
                         move |_s: &mut Self, ctx| {
                             let cred = credential(key).expect("a ladder credential key");
                             let words = profile(ctx).home_words();
-                            let gate_label = cred.gate_label_in(words);
-                            ctx.say(&format!("You already hold the {gate_label}."))
+                            ctx.say(&cred.already_held_line(words))
                         },
                     )
                     .help(format!("Already on your license. It unlocks {unlocks}.")),

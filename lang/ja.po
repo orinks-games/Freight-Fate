@@ -9334,7 +9334,8 @@ msgid ""
 msgstr "レベル21からは液体食品、危険物の修了証も取得すれば燃料のバルク輸送"
 
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr "標識付きの危険物、タンク車両の研修も受ければ燃料のバルク輸送"
 
 msgid ""
@@ -9360,6 +9361,86 @@ msgid ""
 "Your port pass is approved. Container freight out of the port terminals is "
 "now available."
 msgstr "港湾通行証が承認されました。港のターミナルから出るコンテナ貨物が受けられるようになりました。"
+
+msgid "You already have tank training."
+msgstr "タンク車両の研修はすでに修了しています。"
+
+msgid "You already have doubles training."
+msgstr "ダブルスの研修はすでに修了しています。"
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "危険物の修了証はすでに持っています。"
+
+msgid "You already hold the port pass."
+msgstr "港湾通行証はすでに持っています。"
+
+#. placeholders: {gate_label}
+msgid "You already hold the {gate_label}."
+msgstr "{gate_label}はすでに持っています。"
+
+msgid "Requires tank training first."
+msgstr "先にタンク車両の研修が必要です。"
+
+msgid "Requires doubles training first."
+msgstr "先にダブルスの研修が必要です。"
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "先に危険物の修了証が必要です。"
+
+msgid "Requires the port pass first."
+msgstr "先に港湾通行証が必要です。"
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "先に{gate_label}が必要です。"
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr "講習を修了しました：{cost}ドル、タンク車両の研修を修了しました。"
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr "講習を修了しました：{cost}ドル、タンク車両の研修を修了しました。合う貨物が解放されました。残りは{left}ドルです。"
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "合う貨物が解放されました。"
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr "講習を修了しました：{cost}ドル、ダブルスの研修を修了しました。"
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr "講習を修了しました：{cost}ドル、ダブルスの研修を修了しました。合う貨物が解放されました。残りは{left}ドルです。"
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr "講習を修了しました：{grouped}ドル、{gate_label}を取得しました。"
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"講習を修了しました：{grouped}ドル、{gate_label}を取得しました。合う貨物が解放されました。残りは{grouped2}ドルです。"
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "残りは{grouped2}ドルです。"
 
 #. placeholders: {wait_days}
 msgid ""
@@ -9420,11 +9501,6 @@ msgid ""
 "The training takes about {wait_days} days and finishes while you drive."
 msgstr "研修には約{wait_days}日かかり、運転している間に終わります。"
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "残りは{grouped2}ドルです。"
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Course complete, application submitted: {grouped} dollars."
@@ -9462,10 +9538,6 @@ msgid ""
 "drive."
 msgstr "身元調査には約{wait_days}日かかり、運転している間に通ります。"
 
-#. placeholders: {gate_label}
-msgid "You already hold the {gate_label}."
-msgstr "{gate_label}はすでに持っています。"
-
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
 "not done yet."
@@ -9494,10 +9566,6 @@ msgstr "{gate_label}はすでに手続き中です。身元調査はまだ通っ
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "この講習は、レベル{min_level}以上のドライバーが予約できます。"
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "先に{gate_label}が必要です。"
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -23972,22 +24040,6 @@ msgid ""
 "unlocked."
 msgstr "講座を修了し、{gate_label}を取得しました。対応する貨物が解放されました。"
 
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "合う貨物が解放されました。"
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr "講習を修了しました：{grouped}ドル、{gate_label}を取得しました。"
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"講習を修了しました：{grouped}ドル、{gate_label}を取得しました。合う貨物が解放されました。残りは{grouped2}ドルです。"
-
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "講習の後で、危険なほど眠くなっています。運転する前に寝てください。"
 
@@ -24140,11 +24192,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -49068,6 +49115,10 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ "placarded dangerous goods, and bulk fuel once you also have tank training"
+#~ msgstr "標識付きの危険物、タンク車両の研修も受ければ燃料のバルク輸送"
 
 #~ msgid "intermodal container chassis"
 #~ msgstr "インターモーダルのコンテナシャーシ"

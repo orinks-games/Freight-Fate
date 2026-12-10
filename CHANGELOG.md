@@ -136,7 +136,8 @@
 
 ### Changed
 
-- **A career based in Canada now hears a Class 1 or AZ licence, dangerous goods, training and port pass words.** On Canadian roads, police stop you instead of troopers.
+- **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
+- **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.

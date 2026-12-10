@@ -359,7 +359,9 @@ impl Credential {
                 "liquid food products from level 21, and bulk fuel once you also hold the \
                  dangerous goods certificate"
             }
-            "hazmat" => "placarded dangerous goods, and bulk fuel once you also have tank training",
+            "hazmat" => {
+                "placarded hazardous materials, and bulk fuel once you also have tank training"
+            }
             _ => self.unlocks,
         }
     }
@@ -402,6 +404,68 @@ impl Credential {
         } else {
             CanadianWait::Training
         })
+    }
+
+    /// "You already hold the hazmat endorsement.", a whole sentence in this
+    /// career's words: a Canadian career has tank training, not "the" tank
+    /// training.
+    pub fn already_held_line(&self, words: CountryWords) -> String {
+        if words.is_canadian() {
+            match self.key {
+                "tank" => return "You already have tank training.".to_string(),
+                "doubles_triples" => return "You already have doubles training.".to_string(),
+                "hazmat" => {
+                    return "You already hold the dangerous goods certificate.".to_string();
+                }
+                "twic" => return "You already hold the port pass.".to_string(),
+                _ => {}
+            }
+        }
+        let gate_label = self.gate_label;
+        format!("You already hold the {gate_label}.")
+    }
+
+    /// "Requires the doubles endorsement first.", as a prerequisite of
+    /// another course, in this career's words.
+    pub fn required_first_line(&self, words: CountryWords) -> String {
+        if words.is_canadian() {
+            match self.key {
+                "tank" => return "Requires tank training first.".to_string(),
+                "doubles_triples" => return "Requires doubles training first.".to_string(),
+                "hazmat" => {
+                    return "Requires the dangerous goods certificate first.".to_string();
+                }
+                "twic" => return "Requires the port pass first.".to_string(),
+                _ => {}
+            }
+        }
+        let gate_label = self.gate_label;
+        format!("Requires the {gate_label} first.")
+    }
+
+    /// The line after paying for a course with no wait.
+    pub fn course_complete_line(&self, words: CountryWords, money_left: f64) -> String {
+        let cost = fmt_grouped(self.course_cost, 0);
+        let left = fmt_grouped(money_left, 0);
+        match (words.is_canadian(), self.key) {
+            (true, "tank") => format!(
+                "Course complete: {cost} dollars, and you finished tank training. Matching \
+                 freight is unlocked. You have {left} dollars left."
+            ),
+            (true, "doubles_triples") => format!(
+                "Course complete: {cost} dollars, and you finished doubles training. Matching \
+                 freight is unlocked. You have {left} dollars left."
+            ),
+            _ => {
+                let gate_label = self.gate_label_in(words);
+                format!(
+                    "Course complete: {} dollars, and you earned the {gate_label}. Matching \
+                     freight is unlocked. You have {} dollars left.",
+                    fmt_grouped(self.course_cost, 0),
+                    fmt_grouped(money_left, 0)
+                )
+            }
+        }
     }
 
     /// The help sentence for the wait, with its leading space.
@@ -532,8 +596,7 @@ pub fn course_eligibility(
 ) -> (bool, Vec<String>) {
     let mut reasons: Vec<String> = Vec::new();
     if held.contains(cred.key) {
-        let gate_label = cred.gate_label_in(words);
-        reasons.push(format!("You already hold the {gate_label}."));
+        reasons.push(cred.already_held_line(words));
     }
     if pending.iter().any(|k| k == cred.key) {
         reasons.push(match cred.canadian_wait(words) {
@@ -559,8 +622,7 @@ pub fn course_eligibility(
     for prereq in cred.prereqs {
         if !held.contains(prereq) {
             if let Some(needed) = credential(prereq) {
-                let gate_label = needed.gate_label_in(words);
-                reasons.push(format!("Requires the {gate_label} first."));
+                reasons.push(needed.required_first_line(words));
             }
         }
     }

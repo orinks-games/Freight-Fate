@@ -10564,7 +10564,8 @@ msgstr ""
 "hàng nguy hiểm"
 
 msgid ""
-"placarded dangerous goods, and bulk fuel once you also have tank training"
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
 msgstr ""
 "hàng nguy hiểm có biển cảnh báo, và nhiên liệu rời khi bạn có thêm đào tạo "
 "xe bồn"
@@ -10598,6 +10599,93 @@ msgid ""
 msgstr ""
 "Thẻ ra vào cảng của bạn đã được duyệt. Hàng công-ten-nơ từ các bến cảng đã "
 "mở."
+
+msgid "You already have tank training."
+msgstr "Bạn đã hoàn thành đào tạo xe bồn rồi."
+
+msgid "You already have doubles training."
+msgstr "Bạn đã hoàn thành đào tạo rơ-moóc đôi rồi."
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "Bạn đã có chứng chỉ hàng nguy hiểm."
+
+msgid "You already hold the port pass."
+msgstr "Bạn đã có thẻ ra vào cảng."
+
+#. placeholders: {gate_label}
+msgid "You already hold the {gate_label}."
+msgstr "Bạn đã có {gate_label}."
+
+msgid "Requires tank training first."
+msgstr "Cần hoàn thành đào tạo xe bồn trước."
+
+msgid "Requires doubles training first."
+msgstr "Cần hoàn thành đào tạo rơ-moóc đôi trước."
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "Cần có chứng chỉ hàng nguy hiểm trước."
+
+msgid "Requires the port pass first."
+msgstr "Cần có thẻ ra vào cảng trước."
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "Cần có {gate_label} trước."
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo xe bồn."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo xe bồn. Các "
+"đơn hàng tương ứng đã được mở khóa. Bạn còn lại {left} đô la."
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "Các đơn hàng tương ứng đã được mở khóa."
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo rơ-moóc đôi."
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {cost} đô la, bạn đã hoàn thành đào tạo rơ-moóc đôi. "
+"Các đơn hàng tương ứng đã được mở khóa. Bạn còn lại {left} đô la."
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr "Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}."
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr ""
+"Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}. Các đơn "
+"hàng tương ứng đã được mở khóa. Bạn còn lại {grouped2} đô la."
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "Bạn còn {grouped2} đô la."
 
 #. placeholders: {wait_days}
 msgid ""
@@ -10666,11 +10754,6 @@ msgid ""
 msgstr ""
 "Khóa đào tạo mất khoảng {wait_days} ngày và hoàn thành trong lúc bạn lái."
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "Bạn còn {grouped2} đô la."
-
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Course complete, application submitted: {grouped} dollars."
@@ -10713,10 +10796,6 @@ msgstr ""
 "Quá trình thẩm tra lý lịch mất khoảng {wait_days} ngày và sẽ xong trong lúc "
 "bạn lái xe."
 
-#. placeholders: {gate_label}
-msgid "You already hold the {gate_label}."
-msgstr "Bạn đã có {gate_label}."
-
 msgid ""
 "Your dangerous goods certificate is already in the works. The training is "
 "not done yet."
@@ -10752,10 +10831,6 @@ msgstr ""
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr ""
 "Trường chỉ nhận đăng ký khóa này cho tài xế từ cấp {min_level} trở lên."
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "Cần có {gate_label} trước."
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -26164,23 +26239,6 @@ msgstr ""
 "Hoàn thành khóa học, và bạn đã nhận {gate_label}. Các đơn hàng phù hợp đã "
 "được mở."
 
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "Các đơn hàng tương ứng đã được mở khóa."
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr "Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}."
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr ""
-"Hoàn thành khóa học: {grouped} đô la, bạn đã đạt được {gate_label}. Các đơn "
-"hàng tương ứng đã được mở khóa. Bạn còn lại {grouped2} đô la."
-
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr ""
 "Bạn đang buồn ngủ đến mức nguy hiểm sau khóa học. Hãy ngủ nghỉ trước khi "
@@ -26340,11 +26398,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -53800,6 +53853,12 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid ""
+#~ "placarded dangerous goods, and bulk fuel once you also have tank training"
+#~ msgstr ""
+#~ "hàng nguy hiểm có biển cảnh báo, và nhiên liệu rời khi bạn có thêm đào tạo "
+#~ "xe bồn"
 
 #~ msgid "intermodal container chassis"
 #~ msgstr "rơ-moóc khung chở container"
