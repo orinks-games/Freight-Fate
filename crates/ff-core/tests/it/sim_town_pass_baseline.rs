@@ -1,5 +1,5 @@
 //! The limit baseline's open-road line (`sim_limit_baseline`) measured with
-//! Towns on the highway at Hold highway speed, at 10x and 20x. A report, not
+//! passed towns held, at 10x and 20x. A report, not
 //! a baseline: the baseline stays the game's posted limits, which the
 //! default trip options still play. Same definitions as the baseline's
 //! sweep: open road is more than 10 miles from both leg ends, a mile under
@@ -13,7 +13,6 @@ use std::sync::Arc;
 
 use ff_core::data::world_models::Route;
 use ff_core::data::world_parsing::is_agency_read;
-use ff_core::sim::town_pass::TownsOnHighway;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::highway_class;
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
@@ -24,7 +23,7 @@ const LOW_MPH: f64 = 49.0;
 const OPEN_ROAD_MI: f64 = 10.0;
 const STEP_MI: f64 = 0.1;
 
-fn loaded_trip(route: Route, towns: TownsOnHighway, time_scale: f64) -> Trip {
+fn loaded_trip(route: Route, hold_passed_towns: bool, time_scale: f64) -> Trip {
     let mut truck = TruckState::default();
     truck.transmission.automatic = true;
     truck.trailer_attached = true;
@@ -37,7 +36,7 @@ fn loaded_trip(route: Route, towns: TownsOnHighway, time_scale: f64) -> Trip {
         TripOptions {
             seed: Some(1),
             world: Some(world()),
-            towns_on_highway: towns,
+            hold_passed_towns,
             time_scale,
             ..Default::default()
         },
@@ -51,9 +50,9 @@ fn loaded_trip(route: Route, towns: TownsOnHighway, time_scale: f64) -> Trip {
 fn open_road_miles_under_49_with_passed_towns_held() {
     let w = world();
     let cases = [
-        ("slow for towns 20x", TownsOnHighway::Slow, 20.0),
-        ("hold 10x", TownsOnHighway::Hold, 10.0),
-        ("hold 20x", TownsOnHighway::Hold, 20.0),
+        ("posted 20x", false, 20.0),
+        ("hold 10x", true, 10.0),
+        ("hold 20x", true, 20.0),
     ];
     let mut by_case: Vec<BTreeMap<String, f64>> = vec![BTreeMap::new(); cases.len()];
     for leg in &w.legs {

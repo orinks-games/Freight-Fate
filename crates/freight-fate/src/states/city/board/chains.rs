@@ -41,6 +41,7 @@ pub(super) fn chain_reminder_before_accepting(ctx: &mut GameContext, job: &Job) 
             seed: Some(1),
             career_hours: Some(profile(ctx).game_hours),
             world: Some(ctx.world),
+            hold_passed_towns: true,
             ..Default::default()
         },
     );

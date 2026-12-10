@@ -1,6 +1,5 @@
-//! Bends inside a held passed town: with Towns on the highway at Hold
-//! highway speed, a short town the route only passes keeps the lower
-//! neighbour's limit (`ff_core::sim::town_pass`). Every such town with a
+//! Bends inside a held passed town: at Relaxed and Standard, a short town
+//! the route only passes keeps the lower neighbour's limit (`ff_core::sim::town_pass`). Every such town with a
 //! mainline bend inside is driven here the way the ledger's raised limits
 //! are (`ledger_bends::drive`): loaded, cruise at the limit where it is
 //! staged, so at the held limit through the town, the All
@@ -17,7 +16,6 @@ use std::sync::Arc;
 use ff_core::data::world::get_world;
 use ff_core::data::world_models::Route;
 use ff_core::sim::through_town::ThroughTownKind;
-use ff_core::sim::town_pass::TownsOnHighway;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
 use ff_core::sim::weather::WeatherSystem;
@@ -49,7 +47,7 @@ fn held_bends() -> Vec<Flagged> {
             TripOptions {
                 seed: Some(1),
                 world: Some(world),
-                towns_on_highway: TownsOnHighway::Hold,
+                hold_passed_towns: true,
                 time_scale: 20.0,
                 ..Default::default()
             },

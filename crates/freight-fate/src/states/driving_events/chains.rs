@@ -204,6 +204,7 @@ impl DrivingState {
             destination_label: self.trip.destination_label.clone(),
             local_state,
             road_stop,
+            hold_passed_towns: true,
             ..Default::default()
         };
         let mut surface = Trip::new(
@@ -442,6 +443,7 @@ impl DrivingState {
             // Driven outbound: the gate is the first thing behind you,
             // and this chain ends at the on-ramp.
             outbound: true,
+            hold_passed_towns: true,
             ..Default::default()
         };
         let merge_highway = self

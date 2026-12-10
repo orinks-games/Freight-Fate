@@ -17056,12 +17056,6 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
-msgid "hold"
-msgstr ""
-
-msgid "slow"
-msgstr ""
-
 msgid "posted"
 msgstr ""
 
@@ -44655,12 +44649,6 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
-msgid "Hold highway speed"
-msgstr ""
-
-msgid "Slow for towns"
-msgstr ""
-
 msgid "percentage only"
 msgstr "только процент"
 
@@ -45255,6 +45243,131 @@ msgstr "Голос речи: {voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "Каким из установленных голосов говорит игра."
 
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "Режим вождения: {pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Как быстро идут часы и как сильно давит дорога. «Спокойный» проходит около "
+"десяти минут дороги и часов за каждую реальную минуту, даёт больше времени "
+"на реакцию на опасности, мягче повреждения и усталость, спокойнее речь. "
+"«Стандартный» держит обычную нагрузку, около двадцати минут за реальную "
+"минуту. «Реальное время» держит нагрузку «Стандартного» и пускает часы с "
+"реальной скоростью, по дате и времени этого устройства. Переключение "
+"никогда не меняет ваш режим труда и отдыха и время, оставшееся на доставку. "
+"Переключить можно и из меню паузы во время поездки. Изменение начнётся при "
+"следующей остановке грузовика."
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Как быстро идут часы и как сильно давит дорога. «Спокойный» проходит около "
+"десяти минут дороги и часов за каждую реальную минуту, даёт больше времени "
+"на реакцию на опасности, мягче повреждения и усталость, спокойнее речь. "
+"«Стандартный» держит обычную нагрузку, около двадцати минут за реальную "
+"минуту. «Реальное время» держит нагрузку «Стандартного» и пускает часы с "
+"реальной скоростью, по дате и времени вашего компьютера. Переключение "
+"никогда не меняет ваш режим труда и отдыха и время, оставшееся на доставку. "
+"Переключить можно и из меню паузы во время поездки. Изменение начнётся при "
+"следующей остановке грузовика."
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "Режим труда и отдыха: {hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"Спокойный: дневной лимит вождения, 30-минутный перерыв и ночной отдых. "
+"Штрафы мягче, проверок меньше. Реалистичный добавляет рабочий день и "
+"недельные часы, которые обнуляет 34-часовой перезапуск. Лимиты зависят от "
+"страны, по которой вы едете."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "Подсказки по планированию режима труда и отдыха: {else}"
+
+msgid "Off"
+msgstr "Выключено"
+
+msgid "On"
+msgstr "Включено"
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"Заранее советует остановиться на перерыв или сон, пока ещё есть время, и "
+"называет последнюю остановку, до которой вы успеваете по закону. В движении "
+"{control_rest} планирует рекомендованную остановку, а повторное нажатие "
+"отменяет её. Когда речь в пути стоит на «стандартная», перед следующим "
+"предупреждением о часах звучит одна подсказка. На «тихая» или «только "
+"срочное» подсказки нет. Также предупреждает о требовании цепей. На доске "
+"заказов предупреждает, когда груз пойдёт по дороге, где нужны цепи, а гараж "
+"терминала ещё может продать вам комплект. В дороге предупреждает, когда "
+"объявленное требование цепей касается вашего грузовика. Он никогда ничего "
+"не покупает. Предупреждения о часах и клавиши показаний работают и с этой "
+"настройкой, и без неё."
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr ""
+"Предупреждения о времени и клавиши справки работают, включено это или нет."
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr ""
+"В движении {control_rest} планирует рекомендованную остановку, а повторное "
+"нажатие отменяет её."
+
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "Источник погоды: {else}"
@@ -45801,183 +45914,6 @@ msgstr ""
 "Переназначьте любое действие вождения на другую кнопку геймпада, отдельно "
 "или с удержанием right bumper."
 
-msgid ""
-"Hold highway speed keeps the highway's limit through a town the route only "
-"passes. Slow for towns plays every posted limit. Real time always plays "
-"every posted limit."
-msgstr ""
-
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "Режим вождения: {pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Как быстро идут часы и как сильно давит дорога. «Спокойный» проходит около "
-"десяти минут дороги и часов за каждую реальную минуту, даёт больше времени "
-"на реакцию на опасности, мягче повреждения и усталость, спокойнее речь. "
-"«Стандартный» держит обычную нагрузку, около двадцати минут за реальную "
-"минуту. «Реальное время» держит нагрузку «Стандартного» и пускает часы с "
-"реальной скоростью, по дате и времени этого устройства. Переключение "
-"никогда не меняет ваш режим труда и отдыха и время, оставшееся на доставку. "
-"Переключить можно и из меню паузы во время поездки. Изменение начнётся при "
-"следующей остановке грузовика."
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Как быстро идут часы и как сильно давит дорога. «Спокойный» проходит около "
-"десяти минут дороги и часов за каждую реальную минуту, даёт больше времени "
-"на реакцию на опасности, мягче повреждения и усталость, спокойнее речь. "
-"«Стандартный» держит обычную нагрузку, около двадцати минут за реальную "
-"минуту. «Реальное время» держит нагрузку «Стандартного» и пускает часы с "
-"реальной скоростью, по дате и времени вашего компьютера. Переключение "
-"никогда не меняет ваш режим труда и отдыха и время, оставшееся на доставку. "
-"Переключить можно и из меню паузы во время поездки. Изменение начнётся при "
-"следующей остановке грузовика."
-
-#. placeholders: {towns_on_highway_label}
-msgid "Towns on the highway: {towns_on_highway_label}"
-msgstr ""
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "Режим труда и отдыха: {hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"Спокойный: дневной лимит вождения, 30-минутный перерыв и ночной отдых. "
-"Штрафы мягче, проверок меньше. Реалистичный добавляет рабочий день и "
-"недельные часы, которые обнуляет 34-часовой перезапуск. Лимиты зависят от "
-"страны, по которой вы едете."
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "Подсказки по планированию режима труда и отдыха: {else}"
-
-msgid "Off"
-msgstr "Выключено"
-
-msgid "On"
-msgstr "Включено"
-
-#. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr ""
-"На доске заказов предупреждает, когда груз пойдёт по дороге, где нужны "
-"цепи, а гараж терминала ещё может продать вам комплект."
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr ""
-"Заранее советует остановиться на перерыв или сон, пока ещё есть время, и "
-"называет последнюю остановку, до которой вы успеваете по закону."
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"Заранее советует остановиться на перерыв или сон, пока ещё есть время, и "
-"называет последнюю остановку, до которой вы успеваете по закону. В движении "
-"{control_rest} планирует рекомендованную остановку, а повторное нажатие "
-"отменяет её. Когда речь в пути стоит на «стандартная», перед следующим "
-"предупреждением о часах звучит одна подсказка. На «тихая» или «только "
-"срочное» подсказки нет. Также предупреждает о требовании цепей. На доске "
-"заказов предупреждает, когда груз пойдёт по дороге, где нужны цепи, а гараж "
-"терминала ещё может продать вам комплект. В дороге предупреждает, когда "
-"объявленное требование цепей касается вашего грузовика. Он никогда ничего "
-"не покупает. Предупреждения о часах и клавиши показаний работают и с этой "
-"настройкой, и без неё."
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr ""
-"Предупреждения о времени и клавиши справки работают, включено это или нет."
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "Также предупреждает о требовании цепей."
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "Он никогда ничего не покупает."
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "На «тихая» или «только срочное» подсказки нет."
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr ""
-"В дороге предупреждает, когда объявленное требование цепей касается вашего "
-"грузовика."
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr ""
-"В движении {control_rest} планирует рекомендованную остановку, а повторное "
-"нажатие отменяет её."
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr ""
-"Когда речь в пути стоит на «стандартная», перед следующим предупреждением о "
-"часах звучит одна подсказка."
-
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "Канал обновлений: {_}"
@@ -46338,8 +46274,24 @@ msgid "On full, flick left or right to change lanes."
 msgstr "При полном смахните влево или вправо, чтобы сменить полосу."
 
 #. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr ""
+"На доске заказов предупреждает, когда груз пойдёт по дороге, где нужны "
+"цепи, а гараж терминала ещё может продать вам комплект."
+
+#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "Сделайте это ещё раз, чтобы отменить."
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr ""
+"Заранее советует остановиться на перерыв или сон, пока ещё есть время, и "
+"называет последнюю остановку, до которой вы успеваете по закону."
 
 #. placeholders: {rest}
 msgid ""
@@ -46367,6 +46319,32 @@ msgstr ""
 #. one sentence of a longer line
 msgid "Hours warnings and readouts work whether this is on or off."
 msgstr "Предупреждения о часах и сводки работают, включено это или нет."
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "Также предупреждает о требовании цепей."
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "Он никогда ничего не покупает."
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "На «тихая» или «только срочное» подсказки нет."
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr ""
+"В дороге предупреждает, когда объявленное требование цепей касается вашего "
+"грузовика."
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr ""
+"Когда речь в пути стоит на «стандартная», перед следующим предупреждением о "
+"часах звучит одна подсказка."
 
 #. placeholders: {rest}
 #. one sentence of a longer line

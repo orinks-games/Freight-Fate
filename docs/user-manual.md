@@ -1098,7 +1098,6 @@ Choose the driving pace first. Relaxed gives you more time to react, Standard co
 | Setting | Purpose |
 | --- | --- |
 | Driving mode | Choose Relaxed, Standard, or Real time. |
-| Towns on the highway | Hold highway speed (the default) keeps the highway's limit through a town the route only passes. Slow for towns plays every posted limit. Real time always plays every posted limit. |
 | Driving physics | Choose Chill (default, gentler bends, stops, and slick roads, with severe fatigue warning only) or Realistic (full simulation). |
 | Hours of service | Choose Relaxed (the default: 11 hours of driving, a 30-minute break and a 10-hour rest, or 8 in Canada, with lighter fines and fewer inspections) or Realistic (adds the 14-hour work day and 70 weekly hours in 8 days, which a 34-hour restart resets). The limits follow the country you are driving in. |
 | Road hazards | Choose Normal (default: standard random road hazards like debris, wildlife, and sudden obstructions ahead) or Rare (much less frequent random road hazards; profiles carried over from older Relaxed hours of service settings keep Rare). |
@@ -1118,7 +1117,7 @@ You can change modes from the pause menu during a trip. The new pace takes effec
 
 #### Passed towns
 
-In Relaxed and Standard, a small town the route only passes goes by in a few real seconds, while slowing for it and climbing back to speed takes about a minute. With Towns on the highway set to Hold highway speed, the truck keeps the highway's limit through a passed town it would be inside for less than a minute. You still hear the town's name, and the bends in it still slow you. The towns where your trip starts and ends, work zones, truck limits and border crossings keep their own limits. Set Slow for towns to play every posted limit, or drive in Real time, which always does.
+In Relaxed and Standard, a small town the route only passes goes by in a few real seconds, while slowing for it and climbing back to speed takes about a minute. So in those modes the truck keeps the highway's limit through a passed town it would be inside for less than a minute. You still hear the town's name, and the bends in it still slow you. The towns where your trip starts and ends, work zones, truck limits and border crossings keep their own limits. Real time plays every posted limit.
 
 ### World and traffic
 

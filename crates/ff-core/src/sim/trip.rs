@@ -190,10 +190,11 @@ pub struct TripOptions {
     pub road_stop: bool,
     /// The world the route names its cities in; the session world when None.
     pub world: Option<&'static World>,
-    /// Towns on the highway. Slow for towns by default, so a trip reads
-    /// every posted limit unless it asks; the game passes the player's
-    /// setting (`sim::town_pass`).
-    pub towns_on_highway: crate::sim::town_pass::TownsOnHighway,
+    /// Hold the highway's limit through short towns the route only passes,
+    /// at a compressed driving mode (`sim::town_pass`). Off by default, so a
+    /// trip reads every posted limit unless it asks; the game sets it on
+    /// every trip.
+    pub hold_passed_towns: bool,
 }
 
 impl Default for TripOptions {
@@ -216,7 +217,7 @@ impl Default for TripOptions {
             outbound: false,
             road_stop: false,
             world: None,
-            towns_on_highway: crate::sim::town_pass::TownsOnHighway::Slow,
+            hold_passed_towns: false,
         }
     }
 }
@@ -548,7 +549,10 @@ impl Trip {
             weather_refresh_issue_announced: false,
             windshield_clarity: 1.0,
             time_scale: opts.time_scale,
-            town_pass: crate::sim::town_pass::TownPass::new(opts.towns_on_highway, opts.time_scale),
+            town_pass: crate::sim::town_pass::TownPass::new(
+                opts.hold_passed_towns,
+                opts.time_scale,
+            ),
             hazard_scale,
             start_hour,
             career_hours: opts.career_hours,

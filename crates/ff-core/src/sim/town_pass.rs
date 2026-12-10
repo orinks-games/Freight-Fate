@@ -1,6 +1,6 @@
-//! A town the route only passes, under a compressed driving mode: the truck
-//! holds the highway's limit through it (Towns on the highway, Hold highway
-//! speed).
+//! A town the route only passes, under a compressed driving mode (Relaxed
+//! or Standard): the truck holds the highway's limit through it. Real time
+//! plays every posted limit.
 //!
 //! The owner, 2026-12-09: "I want time compression but also would like it
 //! to where I'm crusing at 70/80, highway speed, for a long time unless
@@ -16,8 +16,9 @@
 //! highway limit on both sides (50 mph or more; 70 km/h or more in Canada),
 //! inside one leg. It is held at the lower of the two neighbours when:
 //!
-//! - the trip's state is [`TownPass::Held`]: the setting is Hold highway
-//!   speed and the driving mode is compressed;
+//! - the trip's state is [`TownPass::Held`]: the trip holds passed towns
+//!   (`TripOptions::hold_passed_towns`, which the game always sets) and the
+//!   driving mode is compressed;
 //! - the truck would spend under [`TOWN_PASS_MAX_REAL_S`] real seconds
 //!   inside it at its posted limits ([`real_seconds_inside`]);
 //! - no limit in it is a truck posting, and it is not on a customs booth's
@@ -58,57 +59,17 @@ pub const TOWN_PASS_BOOTH_APPROACH_MI: f64 = 1.5;
 /// A neighbour at or over this, in the United States, is the highway.
 pub const TOWN_PASS_HIGHWAY_MPH: f64 = 50.0;
 
-/// The setting: Towns on the highway.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum TownsOnHighway {
-    /// Hold highway speed: a passed town's limit is not played under a
-    /// compressed driving mode. The player's default.
-    #[default]
-    Hold,
-    /// Slow for towns: every posted limit plays.
-    Slow,
-}
-
-/// The settings tags, in menu order.
-pub const TOWNS_ON_HIGHWAY_MODES: [&str; 2] = ["hold", "slow"];
-
-impl TownsOnHighway {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Hold => "hold",
-            Self::Slow => "slow",
-        }
-    }
-
-    pub fn from_tag(tag: &str) -> Option<Self> {
-        match tag {
-            "hold" => Some(Self::Hold),
-            "slow" => Some(Self::Slow),
-            _ => None,
-        }
-    }
-
-    /// The other value: the row has two.
-    pub const fn next(self) -> Self {
-        match self {
-            Self::Hold => Self::Slow,
-            Self::Slow => Self::Hold,
-        }
-    }
-}
-
 /// Whether this trip holds passed towns: the one place that state moves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum TownPass {
-    /// Slow for towns, or a trip built without the setting: every posted
-    /// limit plays. `TripOptions`' default, so a test reads postings unless
-    /// it asks.
+    /// A trip built not to hold passed towns: every posted limit plays.
+    /// `TripOptions`' default, so a test reads postings unless it asks.
     #[default]
     Posted,
-    /// Hold highway speed at a compressed driving mode.
+    /// Held, at a compressed driving mode (Relaxed or Standard).
     Held,
-    /// Hold highway speed at real time: every posted limit plays until the
-    /// driving mode is compressed again.
+    /// Real time: every posted limit plays until the driving mode is
+    /// compressed again.
     RealTime,
 }
 
@@ -121,11 +82,13 @@ pub enum TownPassEvent {
 
 impl TownPass {
     /// The state a trip starts in.
-    pub fn new(setting: TownsOnHighway, time_scale: f64) -> Self {
-        match setting {
-            TownsOnHighway::Slow => Self::Posted,
-            TownsOnHighway::Hold if compressed(time_scale) => Self::Held,
-            TownsOnHighway::Hold => Self::RealTime,
+    pub fn new(hold_passed_towns: bool, time_scale: f64) -> Self {
+        if !hold_passed_towns {
+            Self::Posted
+        } else if compressed(time_scale) {
+            Self::Held
+        } else {
+            Self::RealTime
         }
     }
 

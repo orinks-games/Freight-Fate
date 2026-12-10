@@ -19408,14 +19408,6 @@ msgid "this state"
 msgstr ""
 
 #: crates/ff-core/src/sim/town_pass.rs
-msgid "hold"
-msgstr ""
-
-#: crates/ff-core/src/sim/town_pass.rs
-msgid "slow"
-msgstr ""
-
-#: crates/ff-core/src/sim/town_pass.rs
 msgid "posted"
 msgstr ""
 
@@ -49829,14 +49821,6 @@ msgid "Chill"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_actions.rs
-msgid "Hold highway speed"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_actions.rs
-msgid "Slow for towns"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_actions.rs
 msgid "percentage only"
 msgstr ""
 
@@ -50423,6 +50407,110 @@ msgstr ""
 msgid "Which installed voice the game speaks with."
 msgstr ""
 
+#. placeholders: {pace_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving mode: {pace_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+
+#. placeholders: {driving_physics_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Hours of service: {hos_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+
+#. placeholders: {road_hazards_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Hours of service planning hints: {else}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Off"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "On"
+msgstr ""
+
+#. placeholders: {control_rest}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr ""
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr ""
+
 #. placeholders: {else}
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid "Weather source: {else}"
@@ -50967,163 +51055,6 @@ msgid ""
 "bumper held."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Hold highway speed keeps the highway's limit through a town the route only "
-"passes. Slow for towns plays every posted limit. Real time always plays "
-"every posted limit."
-msgstr ""
-
-#. placeholders: {pace_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Driving mode: {pace_label}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-
-#. placeholders: {towns_on_highway_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Towns on the highway: {towns_on_highway_label}"
-msgstr ""
-
-#. placeholders: {driving_physics_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Hours of service: {hos_label}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-
-#. placeholders: {road_hazards_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Hours of service planning hints: {else}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Off"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "On"
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr ""
-
-#. placeholders: {control_rest}
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "It also warns about chain laws."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "It never buys anything."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr ""
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/difficulty.rs
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr ""
-
 #. placeholders: {_}
 #: crates/freight-fate/src/states/main_menu/settings_items/dynamic.rs
 msgid "Update channel: {_}"
@@ -51427,7 +51358,21 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid "Do it again to cancel."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
 msgstr ""
 
 #. placeholders: {rest}
@@ -51447,6 +51392,33 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid "Hours warnings and readouts work whether this is on or off."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "It also warns about chain laws."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "It never buys anything."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
 msgstr ""
 
 #. placeholders: {rest}

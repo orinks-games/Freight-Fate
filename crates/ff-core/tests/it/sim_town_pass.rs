@@ -1,13 +1,13 @@
-//! Towns on the highway: under a compressed driving mode, Hold highway
-//! speed keeps the highway's limit through a short town the route only
-//! passes (`sim::town_pass`). Real time, Slow for towns, and a trip built
-//! without the setting play every posted limit.
+//! Passed towns: under a compressed driving mode, a trip that holds passed
+//! towns keeps the highway's limit through a short town the route only
+//! passes (`sim::town_pass`). Real time, and a trip built without the
+//! switch, play every posted limit.
 
 use std::sync::Arc;
 
 use ff_core::data::world_models::{CorridorDetail, Leg, Route, SpeedLimitSample, StateMileage};
 use ff_core::sim::through_town::ThroughTownKind;
-use ff_core::sim::town_pass::{TownPass, TownsOnHighway};
+use ff_core::sim::town_pass::TownPass;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
 
@@ -50,16 +50,14 @@ fn loaded_truck() -> TruckState {
     truck
 }
 
-fn trip_on(route: Route, setting: Option<TownsOnHighway>, time_scale: f64) -> Trip {
-    let mut options = TripOptions {
+fn trip_on(route: Route, hold_passed_towns: bool, time_scale: f64) -> Trip {
+    let options = TripOptions {
         seed: Some(1),
         world: Some(world()),
         time_scale,
+        hold_passed_towns,
         ..Default::default()
     };
-    if let Some(setting) = setting {
-        options.towns_on_highway = setting;
-    }
     let mut trip = Trip::new(route, loaded_truck(), weather("heartland", 1), options);
     trip.traffic_manager.rolling_bubble = false;
     trip
@@ -68,7 +66,7 @@ fn trip_on(route: Route, setting: Option<TownsOnHighway>, time_scale: f64) -> Tr
 #[test]
 fn a_short_passed_town_holds_the_highway_limit_under_compression() {
     for scale in [10.0, 20.0] {
-        let trip = trip_on(town_leg(town()), Some(TownsOnHighway::Hold), scale);
+        let trip = trip_on(town_leg(town()), true, scale);
         assert_eq!(trip.town_pass, TownPass::Held);
         assert_eq!(trip.raw_corridor_limit_at(30.7), 35.0);
         assert_eq!(trip.corridor_limit_at(30.7), 65.0, "at {scale}x");
@@ -81,32 +79,24 @@ fn a_short_passed_town_holds_the_highway_limit_under_compression() {
 }
 
 #[test]
-fn real_time_slow_for_towns_and_the_default_play_the_posting() {
+fn real_time_and_a_trip_without_the_switch_play_the_posting() {
     let cases = [
-        (Some(TownsOnHighway::Hold), 1.0, TownPass::RealTime),
-        (Some(TownsOnHighway::Slow), 20.0, TownPass::Posted),
-        (Some(TownsOnHighway::Slow), 10.0, TownPass::Posted),
-        (None, 20.0, TownPass::Posted),
+        (true, 1.0, TownPass::RealTime),
+        (false, 20.0, TownPass::Posted),
+        (false, 10.0, TownPass::Posted),
     ];
-    for (setting, scale, state) in cases {
-        let trip = trip_on(town_leg(town()), setting, scale);
-        assert_eq!(trip.town_pass, state, "{setting:?} at {scale}x");
-        assert_eq!(
-            trip.corridor_limit_at(30.7),
-            35.0,
-            "{setting:?} at {scale}x"
-        );
+    for (hold, scale, state) in cases {
+        let trip = trip_on(town_leg(town()), hold, scale);
+        assert_eq!(trip.town_pass, state, "{hold:?} at {scale}x");
+        assert_eq!(trip.corridor_limit_at(30.7), 35.0, "{hold:?} at {scale}x");
         assert!(trip.passed_town_at(30.7).is_none());
     }
-    assert_eq!(
-        TripOptions::default().towns_on_highway,
-        TownsOnHighway::Slow
-    );
+    assert!(!TripOptions::default().hold_passed_towns);
 }
 
 #[test]
 fn a_driving_mode_change_at_a_stop_places_and_drops_the_hold() {
-    let mut trip = trip_on(town_leg(town()), Some(TownsOnHighway::Hold), 20.0);
+    let mut trip = trip_on(town_leg(town()), true, 20.0);
     assert_eq!(trip.corridor_limit_at(30.7), 65.0);
     trip.set_driving_mode(1.0);
     assert_eq!(trip.town_pass, TownPass::RealTime);
@@ -117,8 +107,8 @@ fn a_driving_mode_change_at_a_stop_places_and_drops_the_hold() {
     assert_eq!(trip.town_pass, TownPass::Held);
     assert_eq!(trip.corridor_limit_at(30.7), 65.0);
     assert_eq!(trip.traffic_manager.posted_limit_at(30.7), 65.0);
-    // Slow for towns never moves.
-    let mut slow = trip_on(town_leg(town()), Some(TownsOnHighway::Slow), 20.0);
+    // A trip without the switch never moves.
+    let mut slow = trip_on(town_leg(town()), false, 20.0);
     slow.set_driving_mode(10.0);
     assert_eq!(slow.corridor_limit_at(30.7), 35.0);
 }
@@ -127,12 +117,12 @@ fn a_driving_mode_change_at_a_stop_places_and_drops_the_hold() {
 fn a_town_the_truck_is_inside_for_a_minute_or_more_is_road_to_drive() {
     // Twelve miles at 35: minutes at either driving mode.
     let long = vec![sample(0.0, 65.0), sample(20.0, 35.0), sample(32.0, 65.0)];
-    let trip = trip_on(town_leg(long), Some(TownsOnHighway::Hold), 20.0);
+    let trip = trip_on(town_leg(long), true, 20.0);
     assert_eq!(trip.corridor_limit_at(25.0), 35.0);
     // The same town at 45 for a mile and a half is short at both.
     let short = vec![sample(0.0, 65.0), sample(20.0, 45.0), sample(21.5, 65.0)];
     for scale in [10.0, 20.0] {
-        let trip = trip_on(town_leg(short.clone()), Some(TownsOnHighway::Hold), scale);
+        let trip = trip_on(town_leg(short.clone()), true, scale);
         assert_eq!(trip.corridor_limit_at(20.7), 65.0, "{scale}x");
     }
 }
@@ -141,7 +131,7 @@ fn a_town_the_truck_is_inside_for_a_minute_or_more_is_road_to_drive() {
 fn a_truck_posting_or_a_low_neighbour_is_not_a_town_to_pass() {
     let mut hgv = town();
     hgv[1].hgv = true;
-    let trip = trip_on(town_leg(hgv), Some(TownsOnHighway::Hold), 20.0);
+    let trip = trip_on(town_leg(hgv), true, 20.0);
     assert_eq!(trip.corridor_limit_at(30.7), 35.0);
     // A 45 before the town: the run runs from it, and its neighbour is
     // not highway.
@@ -152,7 +142,7 @@ fn a_truck_posting_or_a_low_neighbour_is_not_a_town_to_pass() {
         sample(31.5, 40.0),
         sample(33.0, 65.0),
     ];
-    let trip = trip_on(town_leg(low), Some(TownsOnHighway::Hold), 20.0);
+    let trip = trip_on(town_leg(low), true, 20.0);
     assert_eq!(
         trip.corridor_limit_at(30.7),
         65.0,
@@ -164,7 +154,7 @@ fn a_truck_posting_or_a_low_neighbour_is_not_a_town_to_pass() {
         sample(30.0, 35.0),
         sample(31.5, 65.0),
     ];
-    let trip = trip_on(town_leg(lower), Some(TownsOnHighway::Hold), 20.0);
+    let trip = trip_on(town_leg(lower), true, 20.0);
     assert_eq!(
         trip.corridor_limit_at(30.7),
         35.0,
@@ -174,8 +164,8 @@ fn a_truck_posting_or_a_low_neighbour_is_not_a_town_to_pass() {
 
 #[test]
 fn traffic_runs_the_held_limit_and_the_town_keeps_its_lanes() {
-    let held = trip_on(town_leg(town()), Some(TownsOnHighway::Hold), 20.0);
-    let posted = trip_on(town_leg(town()), Some(TownsOnHighway::Slow), 20.0);
+    let held = trip_on(town_leg(town()), true, 20.0);
+    let posted = trip_on(town_leg(town()), false, 20.0);
     assert_eq!(held.traffic_manager.posted_limit_at(30.7), 65.0);
     assert_eq!(posted.traffic_manager.posted_limit_at(30.7), 35.0);
     assert_eq!(held.lane_road_mile(30.7), 30.7);
@@ -207,8 +197,8 @@ fn sultan_on_us_2_is_said_at_sparse_once_its_town_is_held() {
             .find(|c| c.place == "Sultan")
             .map(|c| c.explains_limit)
     };
-    let held = trip_on(route.clone(), Some(TownsOnHighway::Hold), 20.0);
-    let posted = trip_on(route, Some(TownsOnHighway::Slow), 20.0);
+    let held = trip_on(route.clone(), true, 20.0);
+    let posted = trip_on(route, false, 20.0);
     assert_eq!(sultan(&posted), Some(false));
     assert_eq!(sultan(&held), Some(true));
     let mid = held
@@ -231,31 +221,28 @@ fn every_leg(mut each: impl FnMut(&Route)) {
     }
 }
 
-/// Over every leg: Slow for towns and real time read today's limits, and
-/// what is held never touches a leg end or the trip's own towns.
+/// Over every leg: real time reads the same limits as a trip without the
+/// switch, and what is held never touches a leg end or the trip's own towns.
 #[test]
 #[cfg_attr(
     not(feature = "slow-tests"),
     ignore = "a sweep over every leg of the map; cargo test-all runs it"
 )]
-fn off_and_real_time_change_nothing_and_no_held_town_touches_a_trip_end() {
+fn real_time_changes_nothing_and_no_held_town_touches_a_trip_end() {
     let mut failures = Vec::new();
     let mut held_legs = 0;
     every_leg(|route| {
-        let today = trip_on(route.clone(), None, 20.0);
-        let slow = trip_on(route.clone(), Some(TownsOnHighway::Slow), 20.0);
-        let real = trip_on(route.clone(), Some(TownsOnHighway::Hold), 1.0);
-        let held = trip_on(route.clone(), Some(TownsOnHighway::Hold), 20.0);
+        let today = trip_on(route.clone(), false, 20.0);
+        let real = trip_on(route.clone(), true, 1.0);
+        let held = trip_on(route.clone(), true, 20.0);
         let total = today.total_miles();
         let label = format!("{} to {}", route.cities[0], route.cities[1]);
         let mut m = 0.0;
         while m <= total {
             let want = today.corridor_limit_at(m);
-            for (name, trip) in [("slow for towns", &slow), ("real time", &real)] {
-                let got = trip.corridor_limit_at(m);
-                if got != want {
-                    failures.push(format!("{label} {name} at {m:.2}: {got} not {want}"));
-                }
+            let got = real.corridor_limit_at(m);
+            if got != want {
+                failures.push(format!("{label} real time at {m:.2}: {got} not {want}"));
             }
             m += 0.1;
         }
@@ -307,7 +294,7 @@ fn no_bend_inside_a_held_passed_town_costs_the_truck_at_the_held_limit() {
     let mut failures = Vec::new();
     for scale in [10.0, 20.0] {
         every_leg(|route| {
-            let trip = trip_on(route.clone(), Some(TownsOnHighway::Hold), scale);
+            let trip = trip_on(route.clone(), true, scale);
             for w in trip
                 .through_towns
                 .iter()
@@ -356,7 +343,7 @@ fn held_towns_on_the_brief_12_roads() {
             .flatten()
             .expect("a brief 12 road");
         for scale in [10.0, 20.0] {
-            let trip = trip_on(route.clone(), Some(TownsOnHighway::Hold), scale);
+            let trip = trip_on(route.clone(), true, scale);
             for j in trip.judge_town_runs(
                 &trip
                     .through_towns

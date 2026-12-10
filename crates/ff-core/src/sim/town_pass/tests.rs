@@ -27,23 +27,12 @@ fn the_state_moves_only_through_next() {
     for (from, event, to) in table {
         assert_eq!(from.next(event), to, "{from:?} on {event:?}");
     }
-    assert_eq!(TownPass::new(TownsOnHighway::Hold, 10.0), Held);
-    assert_eq!(TownPass::new(TownsOnHighway::Hold, 20.0), Held);
-    assert_eq!(TownPass::new(TownsOnHighway::Hold, 1.0), RealTime);
-    assert_eq!(TownPass::new(TownsOnHighway::Slow, 20.0), Posted);
+    assert_eq!(TownPass::new(true, 10.0), Held);
+    assert_eq!(TownPass::new(true, 20.0), Held);
+    assert_eq!(TownPass::new(true, 1.0), RealTime);
+    assert_eq!(TownPass::new(false, 20.0), Posted);
     assert!(Held.holds() && !Posted.holds() && !RealTime.holds());
     assert_eq!(TownPass::default(), Posted);
-}
-
-#[test]
-fn the_setting_round_trips_its_tags() {
-    for tag in TOWNS_ON_HIGHWAY_MODES {
-        let mode = TownsOnHighway::from_tag(tag).expect(tag);
-        assert_eq!(mode.as_str(), tag);
-        assert_eq!(mode.next().next(), mode);
-    }
-    assert_eq!(TownsOnHighway::default(), TownsOnHighway::Hold);
-    assert_eq!(TownsOnHighway::from_tag("fast"), None);
 }
 
 #[test]

@@ -147,34 +147,6 @@ fn facility_streets_row_toggles_and_persists() {
 }
 
 #[test]
-fn towns_on_highway_follows_driving_mode_toggles_and_persists() {
-    let mut app = TestApp::new();
-    assert_eq!(app.ctx.settings.towns_on_highway, "hold");
-    open_settings_category(&mut app, "Difficulty and hours of service");
-    let rows = cat_rows(&mut app, "difficulty");
-    assert!(rows[0].0.starts_with("Driving mode"), "{rows:?}");
-    assert!(rows[1].0.starts_with("Towns on the highway"), "{rows:?}");
-    assert_eq!(
-        rows[1].1,
-        "Hold highway speed keeps the highway's limit through a town the route only passes. \
-         Slow for towns plays every posted limit. Real time always plays every posted limit."
-    );
-    move_to::<Cat>(&mut app, "Towns on the highway");
-    assert_eq!(
-        current_label::<Cat>(&app),
-        "Towns on the highway: Hold highway speed"
-    );
-    key(&mut app, Key::Return);
-    assert_eq!(
-        current_label::<Cat>(&app),
-        "Towns on the highway: Slow for towns"
-    );
-    assert_eq!(Settings::load().towns_on_highway, "slow");
-    key(&mut app, Key::Left);
-    assert_eq!(Settings::load().towns_on_highway, "hold");
-}
-
-#[test]
 fn test_settings_menu_cycles_lane_keeping() {
     let mut app = TestApp::new();
     assert_eq!(app.ctx.settings.lane_keeping, "full"); // the all-assists default
@@ -302,7 +274,6 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
         ],
         "difficulty" => &[
             "Driving mode",
-            "Towns on the highway",
             "Driving physics",
             "Hours of service",
             "Road hazards",
@@ -1347,8 +1318,6 @@ fn test_driving_physics_defaults_to_chill_and_cycles() {
         ff_core::settings::DrivingPhysicsMode::Chill
     );
     open_settings_category(&mut app, "Difficulty and hours of service");
-    // Past Driving mode and Towns on the highway.
-    key(&mut app, Key::Down);
     key(&mut app, Key::Down);
     assert_eq!(current_label::<Cat>(&app), "Driving physics: Chill");
 

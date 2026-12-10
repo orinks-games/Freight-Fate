@@ -1,12 +1,11 @@
-//! Towns on the highway, in the game: the player's setting reaches the trip.
-//! With the new default, Hold highway speed, a Relaxed drive east on US-2
-//! from Everett holds the highway's limit through the first short town the
-//! route only passes, and says no limit under the held one there. Slow for
-//! towns and the Real time driving mode play the posting.
+//! Passed towns, in the game: a Relaxed drive east on US-2 from Everett
+//! holds the highway's limit through the first short town the route only
+//! passes, and says no limit under the held one there. The Real time
+//! driving mode plays the posting.
 
 use ff_core::data::world::get_world;
 use ff_core::sim::through_town::{ThroughTown, ThroughTownKind};
-use ff_core::sim::town_pass::{TownPass, TownsOnHighway};
+use ff_core::sim::town_pass::TownPass;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::MPH_PER_MPS;
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
@@ -42,7 +41,7 @@ fn first_held_town() -> (ThroughTown, f64) {
         TripOptions {
             seed: Some(7),
             world: Some(world),
-            towns_on_highway: TownsOnHighway::Hold,
+            hold_passed_towns: true,
             time_scale: 10.0,
             ..Default::default()
         },
@@ -95,13 +94,9 @@ fn staged(
 }
 
 #[test]
-fn the_default_holds_a_passed_town_and_says_no_drop_there() {
+fn relaxed_holds_a_passed_town_and_says_no_drop_there() {
     let (town, total) = first_held_town();
-    let mut harness = staged(&town, total, |_| {});
-    assert_eq!(
-        harness.app.ctx.settings.towns_on_highway(),
-        TownsOnHighway::Hold
-    );
+    let mut harness = staged(&town, total, |h| h.app.ctx.settings.time_scale = 10.0);
     let held = harness.with_drive(|d, ctx| {
         assert_eq!(d.trip.town_pass, TownPass::Held);
         let held = d
@@ -154,29 +149,17 @@ fn the_default_holds_a_passed_town_and_says_no_drop_there() {
 }
 
 #[test]
-fn slow_for_towns_and_real_time_play_the_posting_there() {
+fn real_time_plays_the_posting_there() {
     let (town, total) = first_held_town();
     let mid = (town.from_mi + town.to_mi) / 2.0;
-    let cases = [
-        ("slow", 10.0, TownPass::Posted),
-        ("hold", 1.0, TownPass::RealTime),
-    ];
-    for (setting, scale, state) in cases {
-        let mut harness = staged(&town, total, |h| {
-            h.app.ctx.settings.towns_on_highway = setting.to_string();
-            h.app.ctx.settings.time_scale = scale;
-        });
-        harness.with_drive(|d, _| {
-            assert_eq!(d.trip.town_pass, state, "{setting} at {scale}x");
-            assert!(
-                d.trip.passed_town_at(mid).is_none(),
-                "{setting} at {scale}x"
-            );
-            assert!(
-                d.trip.corridor_limit_at(mid) < town.held_mph,
-                "{setting} at {scale}x reads {} in town",
-                d.trip.corridor_limit_at(mid)
-            );
-        });
-    }
+    let mut harness = staged(&town, total, |h| h.app.ctx.settings.time_scale = 1.0);
+    harness.with_drive(|d, _| {
+        assert_eq!(d.trip.town_pass, TownPass::RealTime);
+        assert!(d.trip.passed_town_at(mid).is_none());
+        assert!(
+            d.trip.corridor_limit_at(mid) < town.held_mph,
+            "real time reads {} in town",
+            d.trip.corridor_limit_at(mid)
+        );
+    });
 }

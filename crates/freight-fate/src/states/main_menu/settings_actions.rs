@@ -12,7 +12,6 @@ use ff_core::settings::{
 };
 use ff_core::sim::hos::clock_text;
 use ff_core::sim::season::{date_text, real_clock_game_hours};
-use ff_core::sim::town_pass::TownsOnHighway;
 use ff_core::speech_pacing::DRIVING_SPEECH_MODES;
 use ff_core::units::UnitsMode;
 
@@ -138,14 +137,6 @@ pub(super) fn driving_physics_label(s: &Settings) -> &'static str {
     match s.physics_mode() {
         DrivingPhysicsMode::Chill => "Chill",
         DrivingPhysicsMode::Realistic => "Realistic",
-    }
-}
-
-/// The Towns on the highway row's value.
-pub(super) fn towns_on_highway_label(s: &Settings) -> &'static str {
-    match s.towns_on_highway() {
-        TownsOnHighway::Hold => "Hold highway speed",
-        TownsOnHighway::Slow => "Slow for towns",
     }
 }
 
@@ -463,13 +454,6 @@ impl SettingsCategoryState {
 
     pub(super) fn toggle_hos_planning_hints(&mut self, ctx: &mut GameContext, _d: i64) {
         ctx.settings.hos_planning_hints = !ctx.settings.hos_planning_hints;
-        self.announce(ctx);
-    }
-
-    pub(super) fn toggle_towns_on_highway(&mut self, ctx: &mut GameContext) {
-        let next = ctx.settings.towns_on_highway().next();
-        ctx.settings.set_towns_on_highway(next);
-        save_settings(&ctx.settings);
         self.announce(ctx);
     }
 

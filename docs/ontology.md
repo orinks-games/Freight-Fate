@@ -109,7 +109,6 @@ belongs to the truck you own in this game, not to the driver.
 | The lane you came out of being open again | `LaneGapMixin` | `states/driving_lane_gap.py` |
 | Driving mode tuning | `DrivingModeTuning` | `sim/driving_modes.py` |
 | Driving mode (the setting): relaxed, standard, real time | `time_scale`, `TIME_SCALES` | `settings.py`, `states/main_menu.py` |
-| Towns on the highway (the setting): Hold highway speed, Slow for towns | `towns_on_highway`, `TownsOnHighway`, `TownPass` | `settings.rs`, `sim/town_pass.rs`, `sim/trip/town_passes.rs` |
 | Pedal latch | `PedalLatch` | `sim/pedal_latch.py` |
 | A tank load and its sloshing wave | `LiquidLoad`, `SloshAxis` | `sim/surge.py` |
 | A live cattle load and its five machines (load phase, footing, 28-hour limit, hours exemption, heat) | `LivestockLoad` | `sim/livestock.rs` |
@@ -252,7 +251,7 @@ from the words, and synonyms cost them a re-read.
 | One city-to-city stretch | leg | segment, hop | `Leg` |
 | The real highway a leg follows | corridor | -- | -- |
 | How far the truck stays on the road it just turned or merged onto | then «distance» on it ("Turn right onto Palm Street, then half a mile on it") | a bare trailing distance ("; half a mile" right after a countdown to the turn reads as the turn moving away), for, stretch, segment length | `Trip::surface_distance_tail` |
-| A town the route goes through without stopping; its limit is not played when Towns on the highway is set to Hold highway speed (Relaxed and Standard only) | passed town (the manual's word; never spoken at the wheel, where the town is named by its own name) | bypassed town, skipped town, held town, through town | `ThroughTownKind::PassedTown`, `sim::town_pass` |
+| A town the route goes through without stopping; in Relaxed and Standard its limit is not played when the truck would be inside it for under a minute of real time | passed town (the manual's word; never spoken at the wheel, where the town is named by its own name) | bypassed town, skipped town, held town, through town | `ThroughTownKind::PassedTown`, `TownPass`, `sim::town_pass` |
 | A populated place beside the corridor, spoken when the driver asks where they are | town ("In Pine", "Nearest town: Cicero") | village (that is the bake's category name, not a spoken word), settlement, locality, place | `Landmark.category == "village"`, `DrivingLocationMixin._speak_current_town` |
 | Water the road crosses (a river, lake, reservoir, bay, sound, strait or harbour), named once where the truck reaches it, with its sound for the whole crossing | the water by its own name, with "the" where English wants it: "Crossing Tampa Bay.", "Crossing Kentucky Lake.", "Crossing the Rio Grande." (at terse, "Tampa Bay.") | river (for water that is not one), body of water, waterway, lake crossing | `Landmark.category == "river"` or `"water"`, `data::water_names::crossing_line`, `sim::river_crossing::RiverCrossing`, `Trip::check_rivers` |
 | A big bridge the road crosses, named once as the truck drives onto it | bridge, by its own name: "Crossing the Confederation Bridge." (at terse, "Confederation Bridge.") | span, structure, overpass, crossing (a crossing is the border) | `data::bridges::NamedBridge`, `sim::bridges::BridgeCrossing`, `Trip::check_bridges` |

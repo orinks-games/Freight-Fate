@@ -15414,12 +15414,6 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
-msgid "hold"
-msgstr ""
-
-msgid "slow"
-msgstr ""
-
 msgid "posted"
 msgstr ""
 
@@ -40132,12 +40126,6 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
-msgid "Hold highway speed"
-msgstr ""
-
-msgid "Slow for towns"
-msgstr ""
-
 msgid "percentage only"
 msgstr "仅百分比"
 
@@ -40646,6 +40634,105 @@ msgstr "语音：{voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "游戏使用哪个已安装的语音说话。"
 
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "驾驶模式：{pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"时钟走多快，道路压力有多大。轻松档每过一分钟现实时间，道路和时钟走约十分钟，有更多时间应对危险，损坏和疲劳更轻，播报更平和。标准档保持正常压力，每分钟现"
+"实时间约走二十分钟。实时档保持标准档的压力，让时钟按真实速度走，并与这台设备的日期和时间对齐。切换从不改变你的驾驶工时，也不改变交货剩余时间。行驶中也可"
+"以在暂停菜单里切换。改动从卡车下一次停下时开始。"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"时钟走多快，道路压力有多大。轻松档每过一分钟现实时间，道路和时钟走约十分钟，有更多时间应对危险，损坏和疲劳更轻，播报更平和。标准档保持正常压力，每分钟现"
+"实时间约走二十分钟。实时档保持标准档的压力，让时钟按真实速度走，并与电脑的日期和时间对齐。切换从不改变你的驾驶工时，也不改变交货剩余时间。行驶中也可以在"
+"暂停菜单里切换。改动从卡车下一次停下时开始。"
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "驾驶工时：{hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"轻松：每日驾驶上限、30分钟休息和夜间休息。罚款更轻，检查更少。写实再加上工作日和每周工时，34小时重置可将其清零。这些限制按你所在的国家执行。"
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "驾驶工时规划提示：{else}"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "On"
+msgstr "开启"
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"在你还有时间时提前建议停下中途休息或睡觉，并说出你依法能到达的最后一个停靠点。行驶中，{control_rest}会规划推荐的停靠点，再按一次取消。驾驶"
+"播报为标准时，下一次工时警告之前会有一条提示。安静或仅紧急时，没有提示。它也会提醒链条管制。在调度板上，当货物要经过需要链条的道路、而总站车库还能卖给你"
+"一套时，它会提醒。在路上，当张贴的链条管制适用于你的卡车时，它会提醒。它从不购买任何东西。无论这一项开或关，工时警告和读数键都照常工作。"
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr "无论这项打开还是关闭，工时警告和朗读键都照常工作。"
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr "行驶中，{control_rest}会规划推荐的停靠点，再按一次取消。"
+
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "天气来源：{else}"
@@ -41105,149 +41192,6 @@ msgid ""
 "bumper held."
 msgstr "把任何驾驶控制移到另一个手柄按键，可以单按，也可以在按住right bumper时按。"
 
-msgid ""
-"Hold highway speed keeps the highway's limit through a town the route only "
-"passes. Slow for towns plays every posted limit. Real time always plays "
-"every posted limit."
-msgstr ""
-
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "驾驶模式：{pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"时钟走多快，道路压力有多大。轻松档每过一分钟现实时间，道路和时钟走约十分钟，有更多时间应对危险，损坏和疲劳更轻，播报更平和。标准档保持正常压力，每分钟现"
-"实时间约走二十分钟。实时档保持标准档的压力，让时钟按真实速度走，并与这台设备的日期和时间对齐。切换从不改变你的驾驶工时，也不改变交货剩余时间。行驶中也可"
-"以在暂停菜单里切换。改动从卡车下一次停下时开始。"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"时钟走多快，道路压力有多大。轻松档每过一分钟现实时间，道路和时钟走约十分钟，有更多时间应对危险，损坏和疲劳更轻，播报更平和。标准档保持正常压力，每分钟现"
-"实时间约走二十分钟。实时档保持标准档的压力，让时钟按真实速度走，并与电脑的日期和时间对齐。切换从不改变你的驾驶工时，也不改变交货剩余时间。行驶中也可以在"
-"暂停菜单里切换。改动从卡车下一次停下时开始。"
-
-#. placeholders: {towns_on_highway_label}
-msgid "Towns on the highway: {towns_on_highway_label}"
-msgstr ""
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "驾驶工时：{hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"轻松：每日驾驶上限、30分钟休息和夜间休息。罚款更轻，检查更少。写实再加上工作日和每周工时，34小时重置可将其清零。这些限制按你所在的国家执行。"
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "驾驶工时规划提示：{else}"
-
-msgid "Off"
-msgstr "关闭"
-
-msgid "On"
-msgstr "开启"
-
-#. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr "在调度板上，当货物要经过需要链条的道路、而总站车库还能卖给你一套时，它会提醒。"
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr "在你还有时间时提前建议停下中途休息或睡觉，并说出你依法能到达的最后一个停靠点。"
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"在你还有时间时提前建议停下中途休息或睡觉，并说出你依法能到达的最后一个停靠点。行驶中，{control_rest}会规划推荐的停靠点，再按一次取消。驾驶"
-"播报为标准时，下一次工时警告之前会有一条提示。安静或仅紧急时，没有提示。它也会提醒链条管制。在调度板上，当货物要经过需要链条的道路、而总站车库还能卖给你"
-"一套时，它会提醒。在路上，当张贴的链条管制适用于你的卡车时，它会提醒。它从不购买任何东西。无论这一项开或关，工时警告和读数键都照常工作。"
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr "无论这项打开还是关闭，工时警告和朗读键都照常工作。"
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "它也会提醒链条管制。"
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "它从不购买任何东西。"
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "安静或仅紧急时，没有提示。"
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr "在路上，当张贴的链条管制适用于你的卡车时，它会提醒。"
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr "行驶中，{control_rest}会规划推荐的停靠点，再按一次取消。"
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr "驾驶播报为标准时，下一次工时警告之前会有一条提示。"
-
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "更新频道：{_}"
@@ -41528,8 +41472,20 @@ msgid "On full, flick left or right to change lanes."
 msgstr "完全档下，向左或向右轻扫就会变道。"
 
 #. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr "在调度板上，当货物要经过需要链条的道路、而总站车库还能卖给你一套时，它会提醒。"
+
+#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "再做一次即可取消。"
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr "在你还有时间时提前建议停下中途休息或睡觉，并说出你依法能到达的最后一个停靠点。"
 
 #. placeholders: {rest}
 msgid ""
@@ -41550,6 +41506,28 @@ msgstr ""
 #. one sentence of a longer line
 msgid "Hours warnings and readouts work whether this is on or off."
 msgstr "无论这项打开还是关闭，工时警告和查询都照常工作。"
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "它也会提醒链条管制。"
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "它从不购买任何东西。"
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "安静或仅紧急时，没有提示。"
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr "在路上，当张贴的链条管制适用于你的卡车时，它会提醒。"
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr "驾驶播报为标准时，下一次工时警告之前会有一条提示。"
 
 #. placeholders: {rest}
 #. one sentence of a longer line

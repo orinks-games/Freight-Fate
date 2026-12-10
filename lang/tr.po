@@ -16775,12 +16775,6 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
-msgid "hold"
-msgstr ""
-
-msgid "slow"
-msgstr ""
-
 msgid "posted"
 msgstr ""
 
@@ -43580,12 +43574,6 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
-msgid "Hold highway speed"
-msgstr ""
-
-msgid "Slow for towns"
-msgstr ""
-
 msgid "percentage only"
 msgstr "yalnızca yüzde"
 
@@ -44176,6 +44164,128 @@ msgstr "Konuşma sesi: {voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "Oyunun hangi yüklü sesle konuşacağı."
 
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "Sürüş modu: {pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Saatin ne kadar hızlı aktığı ve yolun ne kadar zorladığı. Rahat, her gerçek "
+"dakikada yaklaşık on dakikalık yol ve saat geçirir; tehlikelere tepki için "
+"daha çok zaman, daha hafif hasar ve yorgunluk ve daha sakin konuşma sunar. "
+"Standart normal baskıyı her gerçek dakikada yaklaşık yirmi dakikayla korur. "
+"Gerçek zamanlı, Standart'ın baskısını korur ve saati bu cihazın tarih ve "
+"saatine göre gerçek hızda çalıştırır. Geçiş yapmak çalışma ve dinlenme "
+"sürelerinizi ya da bir teslimatta kalan süreyi asla değiştirmez. Sürüş "
+"sırasında duraklatma menüsünden de geçiş yapabilirsiniz. Değişiklik tır bir "
+"sonraki durduğunda başlar."
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Saatin ne kadar hızlı aktığı ve yolun ne kadar bastırdığı. Rahat her gerçek "
+"dakikada yaklaşık on dakika yol ve saat geçirir, tehlikelere tepki için "
+"daha fazla zaman, daha hafif hasar ve yorgunluk, daha sakin konuşma ile. "
+"Standart normal baskıyı her gerçek dakikada yaklaşık yirmi dakikada tutar. "
+"Gerçek zamanlı Standart'ın baskısını korur ve saati gerçek hızda, "
+"bilgisayarınızın tarih ve saatine göre işletir. Değiştirmek çalışma ve "
+"dinlenme sürelerinizi ya da bir teslimatta kalan süreyi asla değiştirmez. "
+"Bir sürüş sırasında duraklatma menüsünden de değiştirebilirsiniz. "
+"Değişiklik kamyon bir sonraki durduğunda başlar."
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "Çalışma ve dinlenme süreleri: {hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"Rahat: günlük sürüş sınırı, 30 dakikalık mola ve gece dinlenmesi. Cezalar "
+"daha hafif, denetimler daha seyrek. Gerçekçi, iş gününü ve 34 saatlik "
+"yeniden başlatmayla sıfırlanan haftalık çalışma süresini ekler. Sınırlar, "
+"sürdüğünüz ülkeye göre değişir."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "Çalışma ve dinlenme süreleri planlama ipuçları: {else}"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "On"
+msgstr "Açık"
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"Hâlâ zamanınız varken mola ya da uyku için durmanız için erken öneri, "
+"ayrıca yasal olarak ulaşabileceğiniz son durak. Yoldayken {control_rest} "
+"önerilen durağı planlar, yeniden basmak iptal eder. Sürüş konuşması "
+"standart iken bir sonraki saat uyarısından önce bir ipucu gelir. Sessiz ya "
+"da yalnızca acil iken ipucu yoktur. Zincir kuralları hakkında da uyarır. İş "
+"panosunda, yük zincir gerektiren bir yoldan geçtiğinde ve terminal garajı "
+"size hâlâ bir takım satabildiğinde uyarır. Yolda, işaretlenmiş bir zincir "
+"kuralı kamyonunuzu kapsadığında uyarır. Asla bir şey satın almaz. Saat "
+"uyarıları ve okuma tuşları bu açık da olsa kapalı da olsa çalışır."
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr ""
+"Süre uyarıları ve okuma tuşları bu açık da olsa kapalı da olsa çalışır."
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr ""
+"Yoldayken {control_rest} önerilen durağı planlar, yeniden basmak iptal eder."
+
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "Hava kaynağı: {else}"
@@ -44719,179 +44829,6 @@ msgstr ""
 "Herhangi bir sürüş kontrolünü kumandada başka bir düğmeye taşıyın, tek "
 "başına ya da sağ omuz tuşu basılıyken."
 
-msgid ""
-"Hold highway speed keeps the highway's limit through a town the route only "
-"passes. Slow for towns plays every posted limit. Real time always plays "
-"every posted limit."
-msgstr ""
-
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "Sürüş modu: {pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Saatin ne kadar hızlı aktığı ve yolun ne kadar zorladığı. Rahat, her gerçek "
-"dakikada yaklaşık on dakikalık yol ve saat geçirir; tehlikelere tepki için "
-"daha çok zaman, daha hafif hasar ve yorgunluk ve daha sakin konuşma sunar. "
-"Standart normal baskıyı her gerçek dakikada yaklaşık yirmi dakikayla korur. "
-"Gerçek zamanlı, Standart'ın baskısını korur ve saati bu cihazın tarih ve "
-"saatine göre gerçek hızda çalıştırır. Geçiş yapmak çalışma ve dinlenme "
-"sürelerinizi ya da bir teslimatta kalan süreyi asla değiştirmez. Sürüş "
-"sırasında duraklatma menüsünden de geçiş yapabilirsiniz. Değişiklik tır bir "
-"sonraki durduğunda başlar."
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Saatin ne kadar hızlı aktığı ve yolun ne kadar bastırdığı. Rahat her gerçek "
-"dakikada yaklaşık on dakika yol ve saat geçirir, tehlikelere tepki için "
-"daha fazla zaman, daha hafif hasar ve yorgunluk, daha sakin konuşma ile. "
-"Standart normal baskıyı her gerçek dakikada yaklaşık yirmi dakikada tutar. "
-"Gerçek zamanlı Standart'ın baskısını korur ve saati gerçek hızda, "
-"bilgisayarınızın tarih ve saatine göre işletir. Değiştirmek çalışma ve "
-"dinlenme sürelerinizi ya da bir teslimatta kalan süreyi asla değiştirmez. "
-"Bir sürüş sırasında duraklatma menüsünden de değiştirebilirsiniz. "
-"Değişiklik kamyon bir sonraki durduğunda başlar."
-
-#. placeholders: {towns_on_highway_label}
-msgid "Towns on the highway: {towns_on_highway_label}"
-msgstr ""
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "Çalışma ve dinlenme süreleri: {hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"Rahat: günlük sürüş sınırı, 30 dakikalık mola ve gece dinlenmesi. Cezalar "
-"daha hafif, denetimler daha seyrek. Gerçekçi, iş gününü ve 34 saatlik "
-"yeniden başlatmayla sıfırlanan haftalık çalışma süresini ekler. Sınırlar, "
-"sürdüğünüz ülkeye göre değişir."
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "Çalışma ve dinlenme süreleri planlama ipuçları: {else}"
-
-msgid "Off"
-msgstr "Kapalı"
-
-msgid "On"
-msgstr "Açık"
-
-#. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr ""
-"İş panosunda, yük zincir gerektiren bir yoldan geçtiğinde ve terminal "
-"garajı size hâlâ bir takım satabildiğinde uyarır."
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr ""
-"Hâlâ zamanınız varken mola ya da uyku için durmanız için erken öneri, "
-"ayrıca yasal olarak ulaşabileceğiniz son durak."
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"Hâlâ zamanınız varken mola ya da uyku için durmanız için erken öneri, "
-"ayrıca yasal olarak ulaşabileceğiniz son durak. Yoldayken {control_rest} "
-"önerilen durağı planlar, yeniden basmak iptal eder. Sürüş konuşması "
-"standart iken bir sonraki saat uyarısından önce bir ipucu gelir. Sessiz ya "
-"da yalnızca acil iken ipucu yoktur. Zincir kuralları hakkında da uyarır. İş "
-"panosunda, yük zincir gerektiren bir yoldan geçtiğinde ve terminal garajı "
-"size hâlâ bir takım satabildiğinde uyarır. Yolda, işaretlenmiş bir zincir "
-"kuralı kamyonunuzu kapsadığında uyarır. Asla bir şey satın almaz. Saat "
-"uyarıları ve okuma tuşları bu açık da olsa kapalı da olsa çalışır."
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr ""
-"Süre uyarıları ve okuma tuşları bu açık da olsa kapalı da olsa çalışır."
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "Zincir kuralları hakkında da uyarır."
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "Asla bir şey satın almaz."
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "Sessiz ya da yalnızca acil iken ipucu yoktur."
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr ""
-"Yolda, işaretlenmiş bir zincir kuralı kamyonunuzu kapsadığında uyarır."
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr ""
-"Yoldayken {control_rest} önerilen durağı planlar, yeniden basmak iptal eder."
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr ""
-"Sürüş konuşması standart iken bir sonraki saat uyarısından önce bir ipucu "
-"gelir."
-
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "Güncelleme kanalı: {_}"
@@ -45240,8 +45177,24 @@ msgid "On full, flick left or right to change lanes."
 msgstr "Tam iken şerit değiştirmek için sola ya da sağa kısa kaydırın."
 
 #. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr ""
+"İş panosunda, yük zincir gerektiren bir yoldan geçtiğinde ve terminal "
+"garajı size hâlâ bir takım satabildiğinde uyarır."
+
+#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "İptal etmek için yeniden yapın."
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr ""
+"Hâlâ zamanınız varken mola ya da uyku için durmanız için erken öneri, "
+"ayrıca yasal olarak ulaşabileceğiniz son durak."
 
 #. placeholders: {rest}
 msgid ""
@@ -45269,6 +45222,31 @@ msgstr ""
 msgid "Hours warnings and readouts work whether this is on or off."
 msgstr ""
 "Saat uyarıları ve bilgi okumaları bu açık da olsa kapalı da olsa çalışır."
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "Zincir kuralları hakkında da uyarır."
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "Asla bir şey satın almaz."
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "Sessiz ya da yalnızca acil iken ipucu yoktur."
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr ""
+"Yolda, işaretlenmiş bir zincir kuralı kamyonunuzu kapsadığında uyarır."
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr ""
+"Sürüş konuşması standart iken bir sonraki saat uyarısından önce bir ipucu "
+"gelir."
 
 #. placeholders: {rest}
 #. one sentence of a longer line
