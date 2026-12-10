@@ -10,7 +10,7 @@ use freight_fate::speech::EventPriority;
 use freight_fate::states::driving_updates::after_crossing::AfterCrossing;
 
 const HOURS_LINE: &str =
-    "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour window.";
+    "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day.";
 const CUTTER: &str = "Lights behind you. Signal and stop on the shoulder.";
 
 fn a_drive() -> PlaytestHarness {

@@ -136,16 +136,19 @@ fn most_long_bridges_carry_a_deck_reading_and_none_contradicts_itself() {
 }
 
 #[test]
-fn the_main_street_bridge_grating_is_its_lift_span() {
+fn a_miami_lift_bridge_grating_is_its_lift_span() {
+    // Jacksonville to Miami crossed the Main Street Bridge (NBI 12-720022)
+    // on US-1 until it went back onto I-95 on 2026-12-09; the open-grating
+    // lift bridge at its Miami end is the one it still crosses.
     let world = world();
     let p = leg(&world.legs, "jacksonville_fl_us", "miami_fl_us")
         .pavement()
-        .expect("HPMS reads US-1 in Jacksonville");
+        .expect("HPMS reads the leg's road");
     let s = p
         .structures
         .iter()
-        .find(|s| s.nbi.as_deref() == Some("12-720022"))
-        .expect("the Main Street Bridge, NBI 12-720022");
+        .find(|s| s.nbi.as_deref() == Some("12-870759"))
+        .expect("the lift bridge NBI 12-870759");
     let (a, z) = s.grate.expect("a lift bridge has a movable span");
     assert!(s.from_mi < a && z < s.to_mi, "{a} {z} inside {s:?}");
     let mid = (a + z) / 2.0;

@@ -43,14 +43,20 @@
 use crate::speech::EventPriority;
 use ff_core::data::corners::{corner_radius_ft, ASSUMED_TURN_DEG};
 use ff_core::data::curves::RouteCurve;
-use ff_core::sim::trip_models::{NavigationCue, FACILITY_ACCESS_LIMIT_MPH};
+use ff_core::sim::trip::NAV_LEAD_MIN_MI;
+use ff_core::sim::trip_models::{
+    NavigationCue, TripEvent, TripEventKind, APPROACH_REACTION_S, FACILITY_ACCESS_LIMIT_MPH,
+};
 use ff_core::sim::turn_guide::{TurnShape, TurnSide};
+use ff_core::sim::vehicle::MIN_STOPPING_DECEL_MPS2;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_speed_control::{KEEPER_EASE_REAL_S, KEEPER_SETTLE_REAL_S};
+use crate::states::driving_speed_control::{
+    KEEPER_EASE_DECEL_MPS2, KEEPER_EASE_REAL_S, KEEPER_SETTLE_REAL_S, KEEPER_SNUB_OVER_MPH,
+};
 
 /// The approach call is sized in REAL seconds of hearing-and-braking time, the
 /// same budget the exit callout gets, then converted to game miles at the
@@ -104,6 +110,13 @@ pub const RAMP_GUIDE_DEMAND: f64 = 0.45;
 /// The `announced_navigation` half that says a corner's advise speed went
 /// out inside the route's own act-now call for it.
 pub const ADVICE_IN_CALL: &str = "advice";
+
+/// The `announced_navigation` half that says the route's early warning for
+/// a corner was skipped because the turn call came too soon behind it.
+pub const TURN_LEAD_SKIPPED: &str = "lead_skipped";
+/// Marks a corner whose advise speed waits for the route's act-now call,
+/// because that call follows the corner's own call too closely for both.
+pub const ADVICE_DEFERRED: &str = "advice_deferred";
 
 /// `_is_judged_turn(cue)`: a baked street maneuver with a real side to it.
 ///
@@ -334,7 +347,7 @@ impl DrivingState {
         let legs = &self.trip.route.legs;
         if let Some(leg) = legs.get(index) {
             if !leg.highway.is_empty() {
-                return leg.highway.clone();
+                return leg.spoken_highway();
             }
         }
         "the next street".to_string()
@@ -434,6 +447,61 @@ impl DrivingState {
         out
     }
 
+    /// The speed keeper's target on the way into the next corner: the
+    /// profile its corner window is planned on (`corner_profile_mph`), not a
+    /// step down to the corner's number as the window opens. That step shed
+    /// at the snub's firmer rate, reached the number 0.02 to 0.04 mile early
+    /// and crawled the rest on the real clock, 10 to 16 real seconds a corner
+    /// (facility streets playtest, 2026-12-09).
+    ///
+    /// Only for the corner the demand is for, while the truck is short of
+    /// it; anything lower that won the demand stands. Where there is no room
+    /// to build and shed between corners, a truck already at the corner's
+    /// number is held flat at it, as before: that hold is what stops the
+    /// build-and-brake see-saw. A truck that took up this corner's profile
+    /// while there was room, and is still above the number, keeps shedding
+    /// along it. "No room" comes true part way down from the limit, as soon
+    /// as the truck is under it, and snapping to the corner's number there
+    /// undid the profile half way through (corner profile bench,
+    /// 2026-12-10). A truck leaving one corner above the next one's number
+    /// never had room for that next one, so it holds flat: the profile there
+    /// let it build back to the limit on a quarter-mile block. The snub keeps
+    /// its own rate, the margin over this plan.
+    pub(crate) fn keeper_corner_profile_mph(
+        &mut self,
+        demand: Option<&(f64, f64, String)>,
+        corner_ahead: Option<(f64, f64)>,
+        limit_mph: f64,
+    ) -> Option<f64> {
+        let (_, mph, why) = demand?;
+        let (at_mi, advise) = corner_ahead?;
+        let ahead = at_mi - self.trip.position_mi;
+        if why != "turn" || ahead <= 0.0 || (advise - mph).abs() > 1e-9 {
+            return None;
+        }
+        let scale = self.keeper_turn_ease_scale();
+        let this_corner =
+            |latched: Option<f64>| latched.is_some_and(|mi| (mi - at_mi).abs() < 1e-9);
+        if ahead > self.keeper_build_and_shed_mi(limit_mph, advise, scale) {
+            self.keeper_profile_corner_mi = Some(at_mi);
+        } else {
+            let shedding = self.trip.truck.speed_mph() > advise + KEEPER_SNUB_OVER_MPH;
+            if !(shedding && this_corner(self.keeper_profile_corner_mi)) {
+                return None; // no room: the corner's number, held flat
+            }
+        }
+        let decel = (KEEPER_EASE_DECEL_MPS2 - self.trip.truck.surge_decel_penalty_mps2())
+            .max(MIN_STOPPING_DECEL_MPS2);
+        let profile = ff_core::sim::limit_ease::corner_profile_mph(
+            advise,
+            ahead,
+            scale,
+            decel,
+            KEEPER_SETTLE_REAL_S,
+        );
+        Some(profile.min(limit_mph))
+    }
+
     /// `_turn_window_mi()`: how far out the corner is called -- a full spoken
     /// window, so there is road left to brake in once it has been heard.
     pub fn turn_window_mi(&self) -> f64 {
@@ -446,12 +514,47 @@ impl DrivingState {
     /// the ramp-arrival rule -- a corner is never failed while its own cue is
     /// still being spoken.
     pub fn turn_grace_seconds(&self, ctx: &GameContext, message: &str) -> f64 {
-        let speech_rate = if ctx.settings.sapi_events && ctx.speech.event_supports_rate() {
+        ramp_arrival_grace_seconds(message, Self::event_speech_rate(ctx))
+    }
+
+    fn event_speech_rate(ctx: &GameContext) -> f64 {
+        if ctx.settings.sapi_events && ctx.speech.event_supports_rate() {
             ctx.settings.speech_rate
         } else {
             0.0
+        }
+    }
+
+    /// Whether the route's early warning for a street corner would still be
+    /// speaking, or would leave no time to act on, when the call at the turn
+    /// follows it: the time to say it plus the approach reaction seconds,
+    /// against the real seconds to the call at the current speed and pacing.
+    /// "In 200 meters, turn right onto a service road." was cut off by "Turn
+    /// right onto a service road." one second later (Toronto, 2026-12-09).
+    /// The skip is marked so the corner's own call still says it whole.
+    pub fn turn_lead_lands_on_call(&mut self, ctx: &GameContext, event: &TripEvent) -> bool {
+        if event.kind != TripEventKind::GpsCue || event.data.advance != Some(true) {
+            return false;
+        }
+        let Some(cue) = event.data.cue.as_ref().filter(|cue| is_judged_turn(cue)) else {
+            return false;
         };
-        ramp_arrival_grace_seconds(message, speech_rate)
+        let to_call_mi = cue.at_mi - NAV_LEAD_MIN_MI - self.trip.position_mi;
+        let mph = self.trip.truck.speed_mph() * self.trip.effective_time_scale();
+        let to_call_s = if mph > 0.0 {
+            to_call_mi.max(0.0) * 3600.0 / mph
+        } else {
+            f64::INFINITY
+        };
+        let needs_s = modeled_speech_seconds(event.text(), Self::event_speech_rate(ctx))
+            + APPROACH_REACTION_S;
+        if to_call_s >= needs_s {
+            return false;
+        }
+        self.trip
+            .announced_navigation
+            .insert(format!("{}:{TURN_LEAD_SKIPPED}", cue.key));
+        true
     }
 
     /// `_turn_miss_suspended()`: something else owns the wheel -- a hazard
@@ -607,6 +710,17 @@ impl DrivingState {
                     && (ctx.settings.speaks(Some(category)) || !ctx.ladder_applies())
             };
             let near_heard = heard(self, "near", SpeechCategory::Navigation);
+            let lead_skipped = self
+                .trip
+                .announced_navigation
+                .contains(&format!("{}:{TURN_LEAD_SKIPPED}", cue.key));
+            // A lead skipped because the route's act-now call follows right
+            // behind it: the full call in its place met that act-now call and
+            // was cut off by it, advise speed and all (Virginia Beach
+            // after-drive, 2026-12-10), and so was the advise speed alone
+            // (Carlisle re-drive). The corner's call keeps quiet and the
+            // act-now call carries the advise speed, as one line.
+            let defer_advice = lead_skipped && !near_heard && ahead > TURN_NOW_MI;
             let lead_heard = (ahead > TURN_NOW_MI
                 && heard(self, "advance", SpeechCategory::NavigationAdvisory))
                 || near_heard;
@@ -614,7 +728,12 @@ impl DrivingState {
                 .trip
                 .announced_navigation
                 .contains(&format!("{}:{ADVICE_IN_CALL}", cue.key));
-            let message = if advice_in_call {
+            if defer_advice && !advice_in_call {
+                self.trip
+                    .announced_navigation
+                    .insert(format!("{}:{ADVICE_DEFERRED}", cue.key));
+            }
+            let message = if advice_in_call || defer_advice {
                 String::new()
             } else if lead_heard {
                 self.turn_advice_text(ctx, &cue)

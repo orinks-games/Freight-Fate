@@ -130,7 +130,7 @@ fn test_northeast_short_corridor_deadline_uses_direct_route() {
         .collect();
 
     assert!(!ny_jobs.is_empty());
-    assert!(ny_jobs.iter().all(|job| job.distance_mi == 107.0));
+    assert!(ny_jobs.iter().all(|job| job.distance_mi == 108.0));
     // A flexible delivery's window runs wider; the others stay tight.
     assert!(ny_jobs.iter().all(|job| {
         let ceiling = if job.urgency == LoadUrgency::Flexible {
@@ -1693,12 +1693,11 @@ const LADDER: &[&str] = &[
     "hazmat",
 ];
 
-/// One board in every fourth US city (a stride keeps this under twenty
-/// seconds; the whole map took two minutes): `(offers, count per cargo
-/// key)`. Every eighth city gave about 430 offers, where one load moves the
-/// bulk fuel share by a quarter of a point against its 2 percent floor, so
-/// five new cities on the map flipped it (2026-12-09: 1.86 percent sampled,
-/// 2.07 percent over every second city).
+/// One board in every US city: `(offers, count per cargo key)`. A sample
+/// of every fourth or every second city read the bulk fuel share about
+/// half a point under the whole map's (2026-12-10: 1.6 percent over every
+/// second city, 2.06 percent over all of them), so the sweep reads the
+/// whole map, in about half a minute.
 fn cargo_mix(
     endorsements: &[&str],
     level: i64,
@@ -1712,7 +1711,7 @@ fn cargo_mix(
         .cities
         .iter()
         .filter(|(_, city)| city.country == "US");
-    for (index, (key, _)) in us_cities.enumerate().step_by(4) {
+    for (index, (key, _)) in us_cities.enumerate() {
         for job in offers(index as i64 * 7 + 1, key, endorsements, level) {
             *mix.entry(job.cargo.key).or_insert(0) += 1;
             total += 1;
@@ -1743,8 +1742,12 @@ fn hazmat_and_tank_holders_see_placarded_and_fuel_freight_map_wide() {
         share(&held, "hazardous"),
         held.0
     );
+    // The fuel floor guards that fix against a slide back to fractions of a
+    // percent. Fuel measured 2.6 percent when it was set at 2; it read 2.06
+    // as the map grew, then 1.94 once every load went only to a town that
+    // takes its freight (2026-12-10), so the floor is 1.5.
     assert!(
-        share(&held, "fuel_bulk") >= 0.02,
+        share(&held, "fuel_bulk") >= 0.015,
         "bulk fuel share {:.3} of {} offers",
         share(&held, "fuel_bulk"),
         held.0

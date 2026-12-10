@@ -115,6 +115,7 @@ const BOTH_SIDES_ENTRIES: &[&str] = &[
     "Lane locator",
     "Signal tone",
     "Police car going by",
+    "Blind spot chirp",
 ];
 
 #[test]
@@ -138,10 +139,11 @@ const EXPECTED_CATEGORIES: &[&str] = &[
     "Hazards and the road",
     "Enforcement",
     "The load",
+    "Windshield",
 ];
 
 #[test]
-fn test_all_seven_categories_are_present_in_order() {
+fn test_all_categories_are_present_in_order() {
     let names: Vec<&str> = CATALOG.iter().map(|c| c.name).collect();
     assert_eq!(names, EXPECTED_CATEGORIES);
 }
@@ -236,6 +238,11 @@ const SETTINGS_GATED_ENTRIES: &[&str] = &[
     "Overspeed chime",
     "Gear grind",
     "Police car going by",
+    "Blind spot chirp",
+    "Cruise following",
+    "Curve assistance slowing",
+    "Windshield frosting",
+    "Windshield fogging",
 ];
 
 #[test]

@@ -187,29 +187,25 @@ fn restart_labels_and_help_lines() {
     assert_eq!(
         fresh.help(P::Terminal).as_deref(),
         Some(
-            "A fresh cycle and fresh hours of service. Sleep takes off 8 points of fatigue an \
-             hour. Clock advances 34 hours."
+            "Resets your weekly hours and your driving hours. Sleep takes off 8 points of fatigue an hour. Clock advances 34 hours."
         )
     );
     assert_eq!(
         fresh.help(P::Sleeper).as_deref(),
         Some(
-            "A fresh cycle and fresh hours of service. Sleep takes off 8 points of fatigue an \
-             hour. Clock and deadline advance 34 hours."
+            "Resets your weekly hours and your driving hours. Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 34 hours."
         )
     );
     assert_eq!(
         fresh.help(P::Lot).as_deref(),
         Some(
-            "A fresh cycle with poor rest: 5 points of fatigue off an hour, never below 30. \
-             Clock and deadline advance 34 hours."
+            "Resets your weekly hours and your driving hours, with poor rest: 5 points of fatigue off an hour, never below 30. Clock and deadline advance 34 hours."
         )
     );
     assert_eq!(
         finish.help(P::Terminal).as_deref(),
         Some(
-            "Your rest so far counts. A fresh cycle and fresh hours of service. Sleep takes off \
-             8 points of fatigue an hour. Clock advances 24 hours."
+            "Your rest so far counts. Resets your weekly hours and your driving hours. Sleep takes off 8 points of fatigue an hour. Clock advances 24 hours."
         )
     );
 }
@@ -223,11 +219,11 @@ fn restart_result_lines() {
     };
     assert_eq!(
         fresh.rested_line("4 PM", "afternoon"),
-        "Rested 34 hours. It is 4 PM, afternoon. Cycle clock reset."
+        "Rested 34 hours. It is 4 PM, afternoon. Weekly hours reset."
     );
     assert_eq!(
         finish.rested_line("4 PM", "afternoon"),
-        "Rested 24 hours more. It is 4 PM, afternoon. Cycle clock reset."
+        "Rested 24 hours more. It is 4 PM, afternoon. Weekly hours reset."
     );
     assert_eq!(
         fresh.woke_line(true),
@@ -251,8 +247,7 @@ fn restart_result_lines() {
     );
     assert_eq!(
         fresh.effect_text(),
-        "34 hours off in a row restart your cycle and reset your driving hours and legal \
-         driving window."
+        "34 hours off in a row reset your weekly hours, your driving hours and your work day."
     );
 }
 
@@ -262,7 +257,7 @@ fn a_sleep_that_leaves_the_cycle_used_up_says_so() {
     c.sleep();
     assert_eq!(
         c.cycle_still_used_up_text("realistic").as_deref(),
-        Some("Your cycle is still used up. Rest 24 hours more to restart it.")
+        Some("Weekly hours still used up. Rest 24 hours more to finish the restart.")
     );
     assert_eq!(c.cycle_still_used_up_text("debug_off"), None);
     // Not blown: nothing said.
@@ -310,8 +305,7 @@ fn motel_restart_rows_name_the_room_and_its_nights() {
     assert_eq!(
         fresh.help(P::Motel).as_deref(),
         Some(
-            "A real bed, paid from your own pocket. A fresh cycle and fresh hours of service. \
-             Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 34 hours."
+            "A real bed, paid from your own pocket. Resets your weekly hours and your driving hours. Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 34 hours."
         )
     );
     assert_eq!(O::None.label(P::Motel), None);

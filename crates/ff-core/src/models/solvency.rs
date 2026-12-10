@@ -493,6 +493,20 @@ pub const KEPT_LINE: &str = "You keep your career level, your experience, your e
                              driving record, and everything else you own. Nothing about your career \
                              was reset and no save was lost.";
 
+/// [`KEPT_LINE`] for a Canadian career.
+pub const CANADIAN_KEPT_LINE: &str = "You keep your career level, your experience, your training, \
+                                      your driving record, and everything else you own. Nothing \
+                                      about your career was reset and no save was lost.";
+
+/// The kept line in this career's words.
+fn kept_line<P: StandingProfile + ?Sized>(profile: &P) -> String {
+    if profile.home_words().is_canadian() {
+        CANADIAN_KEPT_LINE.to_string()
+    } else {
+        KEPT_LINE.to_string()
+    }
+}
+
 /// Spoken when no carrier near `near` (see
 /// `SolvencyProfile::let_go_near_phrase`) can take a driver on.
 pub fn no_seat_line(near: &str) -> String {
@@ -551,7 +565,7 @@ pub fn apply_company_termination<P: SolvencyProfile + ?Sized>(profile: &mut P) -
         "That balance is closed. You do not owe it to anyone any more, and \
          your cash is back to zero."
             .to_string(),
-        KEPT_LINE.to_string(),
+        kept_line(profile),
     ];
     lines.extend(new_seat_lines(&former, taken_on.as_deref(), &near));
     let record = profile.driving_record_mut();
@@ -600,7 +614,7 @@ pub fn apply_repossession<P: SolvencyProfile + ?Sized>(profile: &mut P) -> Vec<S
         ),
         "The sale closes the loan. What you owed is settled and your cash is back to zero."
             .to_string(),
-        KEPT_LINE.to_string(),
+        kept_line(profile),
     ];
     if hiring.is_empty() {
         lines.push(

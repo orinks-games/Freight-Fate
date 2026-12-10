@@ -121,7 +121,7 @@ pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bo
         ctx.say(if personal {
             "Sleep or take time off here before another road trip."
         } else {
-            "Sleep or take time off here before driving on duty."
+            "Sleep or take time off here before you drive for work."
         });
         return;
     }
@@ -420,9 +420,8 @@ impl Default for TimeOffState {
 impl TimeOffState {
     pub fn new() -> Self {
         TimeOffState {
-            menu: MenuCore::new("Take time off here").with_intro_help(
-                "Take one to three days off duty. Two or more days reset the weekly cycle. Escape returns to the terminal.",
-            ),
+            menu: MenuCore::new("Take time off here")
+                .with_intro_help("Take one to three days off. Escape returns to the terminal."),
             relocate_armed: false,
         }
     }
@@ -471,8 +470,10 @@ impl TimeOffState {
         let local_hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         let city_spoken = ctx.world.spoken_city(&city_key, None);
         let day_word = if days == 1 { "day" } else { "days" };
-        let cycle_note = if cycle_restarted {
-            " Weekly cycle reset."
+        let cycle_note = if cycle_restarted
+            && ff_core::sim::hos::cycle_limit(&ctx.settings.hos_mode).is_some()
+        {
+            " Weekly hours reset."
         } else {
             ""
         };
@@ -568,21 +569,38 @@ impl Menu for TimeOffState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let p = profile(ctx);
+        // Weekly hours are named only under the full rules: Relaxed has
+        // none (Orinks, 2026-12-09).
+        let weekly = ff_core::sim::hos::cycle_limit(&ctx.settings.hos_mode).is_some();
         let mut items = vec![
             MenuItem::new("Take 1 day off: 24 hours", |s: &mut Self, ctx| {
                 s.take_days(ctx, 1)
             })
-            .help("Advance 24 hours off duty with full rest."),
-            MenuItem::new(
-                "Take 2 days off: 48 hours, resets weekly cycle",
-                |s: &mut Self, ctx| s.take_days(ctx, 2),
-            )
-            .help("Advance 48 hours off duty with full rest and weekly cycle reset."),
-            MenuItem::new(
-                "Take 3 days off: 72 hours, resets weekly cycle",
-                |s: &mut Self, ctx| s.take_days(ctx, 3),
-            )
-            .help("Advance 72 hours off duty with full rest and weekly cycle reset."),
+            .help("Advance 24 hours with full rest."),
+            if weekly {
+                MenuItem::new(
+                    "Take 2 days off: 48 hours, resets weekly hours",
+                    |s: &mut Self, ctx| s.take_days(ctx, 2),
+                )
+                .help("Advance 48 hours with full rest. Resets your weekly hours.")
+            } else {
+                MenuItem::new("Take 2 days off: 48 hours", |s: &mut Self, ctx| {
+                    s.take_days(ctx, 2)
+                })
+                .help("Advance 48 hours with full rest.")
+            },
+            if weekly {
+                MenuItem::new(
+                    "Take 3 days off: 72 hours, resets weekly hours",
+                    |s: &mut Self, ctx| s.take_days(ctx, 3),
+                )
+                .help("Advance 72 hours with full rest. Resets your weekly hours.")
+            } else {
+                MenuItem::new("Take 3 days off: 72 hours", |s: &mut Self, ctx| {
+                    s.take_days(ctx, 3)
+                })
+                .help("Advance 72 hours with full rest.")
+            },
         ];
         if can_relocate_home_base(
             ctx.world,
@@ -760,7 +778,7 @@ impl BobtailModeState {
         let title = format!("Drive without a trailer to {spoken}");
         BobtailModeState {
             menu: MenuCore::new(&title).with_intro_help(
-                "Choose empty commercial move on duty, or personal road trip off duty. Escape goes back.",
+                "Choose an empty commercial move, which uses driving hours, or a personal road trip, which uses none. Escape goes back.",
             ),
             dest: dest_key,
         }
@@ -781,13 +799,13 @@ impl Menu for BobtailModeState {
             .settings
             .distance_text(PERSONAL_ROAD_TRIP_MAX_MILES, false);
         vec![
-            MenuItem::new("Empty reposition (on duty)", |s: &mut Self, ctx| {
+            MenuItem::new("Empty reposition, uses driving hours", |s: &mut Self, ctx| {
                 launch_empty_drive(ctx, &s.dest, false);
             })
             .help(
                 "Commercial empty move. Costs fuel and hours of service. Opens the destination dispatch board on arrival.",
             ),
-            MenuItem::new("Personal road trip (off duty)", |s: &mut Self, ctx| {
+            MenuItem::new("Personal road trip, uses no hours", |s: &mut Self, ctx| {
                 launch_empty_drive(ctx, &s.dest, true);
             })
             .help(format!(

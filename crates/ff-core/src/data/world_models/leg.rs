@@ -189,6 +189,13 @@ pub struct Leg {
 }
 
 impl Leg {
+    /// The road's name as the GPS says it, route codes as words ("Oregon
+    /// 58", "Highway 401"). `highway` stays as read: routing, traffic feeds
+    /// and the trip models match on it.
+    pub fn spoken_highway(&self) -> String {
+        crate::data::route_words::spoken_road(&self.a, &self.b, &self.highway)
+    }
+
     /// A leg with no corridor detail (every deferred field empty), as Python's
     /// plain `Leg(a, b, miles, highway, terrain, stops)`.
     pub fn new(

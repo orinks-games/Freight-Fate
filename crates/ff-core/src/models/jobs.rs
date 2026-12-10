@@ -18,6 +18,10 @@ use crate::pyfmt::{fmt_f, fmt_grouped, py_str_float, round_py_n};
 use crate::speech_text::{the_city, typed_name};
 
 mod board;
+#[cfg(test)]
+mod board_draw_tests;
+#[cfg(test)]
+mod cattle_sweep_tests;
 pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
@@ -61,9 +65,9 @@ pub use urgency::{
 
 mod catalog;
 pub use catalog::{
-    cargo_type, credentials_clause, endorsement_label, facility_cargo, facility_cargo_table,
-    market_tag_cargo_bonus, CargoType, CARGO_CATALOG, FACILITY_SELECTION_WEIGHTS,
-    MARKET_TAG_CARGO_BONUS,
+    cargo_type, credentials_clause, credentials_clause_in, endorsement_label, facility_cargo,
+    facility_cargo_table, market_tag_cargo_bonus, CargoType, CARGO_CATALOG,
+    FACILITY_SELECTION_WEIGHTS, MARKET_TAG_CARGO_BONUS,
 };
 
 pub fn facility_label(location_type: &str) -> String {
@@ -237,6 +241,9 @@ pub struct DescribeOptions<'a> {
     /// Say the load's weight in metric tonnes, for a player whose readouts
     /// are in kilometers; US tons otherwise.
     pub metric: bool,
+    /// The career's licence and training words, for the credentials a load
+    /// requires.
+    pub words: crate::models::country_words::CountryWords,
 }
 
 /// "Buffalo to Jamestown, New York", naming the state once when both
@@ -404,7 +411,8 @@ impl Job {
         let endorsement = if self.cargo.credentials.is_empty() {
             String::new()
         } else {
-            format!(" Requires {}.", credentials_clause(self.cargo.credentials))
+            let credentials_clause = credentials_clause_in(self.cargo.credentials, opts.words);
+            format!(" Requires {credentials_clause}.")
         };
         // Whole sentences, so a catalog has each one with its words.
         let tons = fmt_f(self.weight_tons, 0);
@@ -562,12 +570,32 @@ impl Job {
         trailer_programs: Option<&[S]>,
         carrier_trailer_support: bool,
     ) -> String {
+        self.locked_reason_in(
+            endorsements,
+            level,
+            trailer_programs,
+            carrier_trailer_support,
+            crate::models::country_words::CountryWords::Us,
+        )
+    }
+
+    /// [`Job::locked_reason`] with missing credentials named in the
+    /// career's words.
+    pub fn locked_reason_in<S: AsRef<str>>(
+        &self,
+        endorsements: &[S],
+        level: i64,
+        trailer_programs: Option<&[S]>,
+        carrier_trailer_support: bool,
+        words: crate::models::country_words::CountryWords,
+    ) -> String {
         if level < self.cargo.min_level {
             return format!("Level {} drivers unlock this cargo.", self.cargo.min_level);
         }
         let missing = self.cargo.missing_credentials(endorsements);
         if !missing.is_empty() {
-            return format!("Requires {}.", credentials_clause(&missing));
+            let credentials_clause = credentials_clause_in(&missing, words);
+            return format!("Requires {credentials_clause}.");
         }
         if !carrier_trailer_support {
             if let Some(programs) = trailer_programs {
@@ -1031,6 +1059,12 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// loads; a cell whose boards post no load carries no share (6 cells at
 /// the present calibration, so the mean is over 1,590).
 ///
+/// Recalibrated 2026-12-10, after every load began going only to a town
+/// that takes its freight (a pick steps past a spread town that takes
+/// none), with the Newfoundland towns on the map. 551 pairs, 1,653 cells,
+/// 1,647 with loads: 40.50% with no weight, 19.12% at w = 0.17 (19.04% at
+/// 0.168). Pooled, 29.98% of loaded miles.
+///
 /// Recalibrated 2026-12-08, after boards began holding each carrier's
 /// run-band minimum, with the Canadian nationals' minimum lowered from 400
 /// to 250 miles in the same change (Orinks's choice: at 400 a level 1
@@ -1053,7 +1087,7 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.15;
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.17;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {

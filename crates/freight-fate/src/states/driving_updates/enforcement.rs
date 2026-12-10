@@ -759,11 +759,19 @@ impl DrivingState {
         }
         self.unsafe_damage_stop_key = key.clone();
         self.enforcement_events.insert(key);
-        let summary = format!(
-            "A trooper in this {reason} saw visible truck damage at {:.0} percent and ordered a \
-             roadside safety inspection.",
-            self.trip.truck.damage_pct
-        );
+        let summary = if self.trip.police_words().is_canadian() {
+            format!(
+                "A police officer in this {reason} saw visible truck damage at {:.0} percent and \
+                 ordered a roadside safety inspection.",
+                self.trip.truck.damage_pct
+            )
+        } else {
+            format!(
+                "A trooper in this {reason} saw visible truck damage at {:.0} percent and ordered a \
+                 roadside safety inspection.",
+                self.trip.truck.damage_pct
+            )
+        };
         let lights_message = if self.driving_hints(ctx) && ctx.touch_hints() {
             "Unsafe equipment stop. Lights and siren behind you. Double tap to signal, then stop \
              on the shoulder."

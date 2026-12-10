@@ -113,7 +113,8 @@ and kilometers in Canada, fuel in liters and loads in tonnes there, and
 Canadian prices at pumps and booths. Chapter 5.
 
 **Hours follow the place.** Alaska, Canada south of 60 and north of 60
-each have their own limits and cycles. Chapter 6.
+each have their own limits. Relaxed keeps only driving, the break and the
+nightly rest. Chapter 6.
 
 **Carriers decide where you start.** Fifty-four carriers. A new career
 picks a region, a home city and a carrier, and starts at that carrier's
@@ -451,44 +452,57 @@ fuel row that gives the price a liter gives the fuel in liters too.
 
 ### 6.1 The rules lines
 
-Listen for, as you cross into each place:
+Listen for, under Relaxed, as you cross into each place:
 
-- "US hours rules: 11 hours of driving in a 14-hour window, and a
+- "US hours rules: 11 hours of driving, then a 10-hour rest, and a
   30-minute break after 8 hours of driving."
-- "Alaska hours rules: 15 hours of driving and 20 on duty, with no
+- "Alaska hours rules: 15 hours of driving, then a 10-hour rest, with no
   30-minute break."
-- "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour
-  window."
-- "North of 60 hours rules: 15 hours of driving and 18 on duty in a
-  20-hour window." (the Yukon and the Northwest Territories)
+- "Canadian hours rules: 13 hours of driving, then an 8-hour rest."
+- "North of 60 hours rules: 15 hours of driving, then an 8-hour rest."
+  (the Yukon and the Northwest Territories)
+
+Under Realistic the lines name the work day instead, such as "US hours
+rules: 11 hours of driving in a 14-hour work day, and a 30-minute break
+after 8 hours of driving."
 
 Pass when: each is said once at its line, after the crossing call.
 
 ### 6.2 The readouts agree
 
 Do: in each place, press C, Alt+A, Alt+S and Alt+D, and open the ELD app.
+Do it once under Relaxed and once under Realistic.
 
-Pass when: each reads the rules you are under ("Canadian hours rules. 13
-hours of driving, 14 hours on duty, and 16 hours of shift left."). Report
-any readout that names a 30-minute break in Alaska or Canada.
+Listen for: one sentence for the limit that comes first, the same words on
+every key, such as "3 hours 20 minutes of driving left. Then a 10-hour
+rest." Alt+A says "7 hours 40 minutes driven since your last rest." Out of
+hours, C says "Out of driving hours. Take a 10-hour rest."
 
-### 6.3 The cycle and the restart
+Pass when: each reads the rules you are under. Under Relaxed no line names
+the work day, weekly hours, a restart or duty; the logbook is the one
+exception. Report any readout that names a 30-minute break in Alaska or
+Canada.
 
-Setup: a career late in its week (60 or more hours on duty in the last
-8 days).
+### 6.3 Weekly hours and the restart
 
-Listen for: the ELD status line saying a day of cycle hours is left; the
-"Take a 34-hour restart" row ("Take 36 hours off" in Canada) right after
-the sleep row at the terminal and at any stop where you can sleep; a sleep
-that leaves the cycle used up ending "Your cycle is still used up. Rest 24
-hours more to restart it.", and the row then reading "Rest 24 hours more
-to finish a 34-hour restart"; at a stop with no sleeper spot, and at a
-full lot, "Take a 34-hour restart in a motel room for 190 dollars" after
-the motel row; the sleep or restart that finishes 34 hours off (36 in
-Canada) saying "Cycle clock reset."
+Setup: Hours of service on Realistic, and a career late in its week (60
+or more hours worked in the last 8 days).
 
-Pass when: the restart clears the cycle, and Sunday Morning Coming Down
-is earned; at your home terminal, Take Me Home, Country Roads too.
+Listen for: the ELD status line saying a day of weekly hours is left; C
+and Alt+D saying "Weekly hours: 6 hours left. Then a 34-hour restart."
+once weekly hours come first; the "Take a 34-hour restart" row ("Take 36
+hours off" in Canada) right after the sleep row at the terminal and at any
+stop where you can sleep; a sleep that leaves weekly hours used up ending
+"Weekly hours still used up. Rest 24 hours more to finish the restart.",
+and the row then reading "Rest 24 hours more to finish a 34-hour restart";
+at a stop with no sleeper spot, and at a full lot, "Take a 34-hour restart
+in a motel room for 190 dollars" after the motel row; the sleep or restart
+that finishes 34 hours off (36 in Canada) saying "Weekly hours reset."
+
+Pass when: the restart resets weekly hours, and Sunday Morning Coming Down
+is earned; at your home terminal, Take Me Home, Country Roads too. Then
+switch Hours of service to Relaxed: no restart row, and no weekly hours
+in any readout outside the logbook.
 
 ### 6.4 Sleeping in Canada
 
