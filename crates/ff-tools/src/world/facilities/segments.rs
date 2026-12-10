@@ -192,7 +192,7 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
             continue;
         }
         let gap = (1..runs.len().saturating_sub(1)).find(|&i| {
-            !is_named(&runs[i].road)
+            (!is_named(&runs[i].road) || ref_of(&runs[i].road, &runs[i - 1].road))
                 && same_street(&runs[i - 1], &runs[i + 1])
                 && straight_into(&runs, i)
                 && straight_into(&runs, i + 1)
@@ -205,6 +205,36 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
         let joined = join(&folded, &runs[i + 1]);
         runs.splice(i - 1..=i + 1, [joined]);
     }
+}
+
+/// Is `label` only a route ref that `street` carries: "US 66 Hist" inside
+/// "Central Avenue Northwest (US 66 Hist)"? A way tagged with the ref and no
+/// name is a gap in that street's name tag, not another street.
+fn ref_of(label: &str, street: &str) -> bool {
+    let Some(refs) = street
+        .strip_suffix(')')
+        .and_then(|s| s.rfind(" (").map(|at| &s[at + 2..]))
+    else {
+        return false;
+    };
+    refs.split(';').any(|r| r.trim() == label)
+}
+
+/// A first street this short is heard as "Start on X. Then turn right now
+/// onto Y.": the game says "now" for a turn this close (`TURN_NOW_MI` in
+/// `driving_turns.rs`, 0.05 mile). A nameless one is the stub where the
+/// ramp meets the street, and it joins the street after it.
+pub const START_STUB_MI: f64 = 0.05;
+
+/// Fold a nameless first run no longer than [`START_STUB_MI`] into the
+/// street after it, so the chain starts where the ramp meets that street.
+fn fold_start_stub(mut runs: Vec<Run>) -> Vec<Run> {
+    if runs.len() > 1 && !is_named(&runs[0].road) && runs[0].miles <= START_STUB_MI {
+        let mut joined = join(&runs[0], &runs[1]);
+        joined.road = runs[1].road.clone();
+        runs.splice(0..=1, [joined]);
+    }
+    runs
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -321,7 +351,7 @@ pub fn collapse_segments(
             add_speed(&mut run.speed_miles, mph, edge.miles);
         }
     }
-    let runs = merge_same_street(runs, coords);
+    let runs = fold_start_stub(merge_same_street(runs, coords));
     let mut out: Vec<Segment> = Vec::with_capacity(runs.len());
     for (i, run) in runs.iter().enumerate() {
         let road = &run.road;
@@ -477,6 +507,44 @@ mod tests {
         assert_eq!(turned[2].cue, "Turn right onto Main Street.");
         // Without coordinates there is no way to tell, so nothing is folded.
         assert_eq!(collapse_segments(&gap, None, Some(8)).len(), 3);
+    }
+
+    #[test]
+    fn a_ref_only_way_inside_a_named_street_is_that_street() {
+        let east: Vec<(f64, f64)> = (0..4)
+            .map(|i| (35.08, -106.65 + 0.005 * f64::from(i)))
+            .collect();
+        let gap = [
+            edge("Central Avenue Northwest (US 66 Hist)", 0.3),
+            edge("US 66 Hist", 0.26),
+            edge("Central Avenue Northwest (US 66 Hist)", 0.3),
+        ];
+        let folded = collapse_segments(&gap, Some(&east), None);
+        assert_eq!(
+            roads(&folded),
+            vec!["Central Avenue Northwest (US 66 Hist)"]
+        );
+    }
+
+    #[test]
+    fn a_nameless_stub_at_the_start_joins_the_first_street() {
+        let stub = collapse_segments(
+            &[edge(UNNAMED_STREET, 0.04), edge("Clearbrook Road", 0.6)],
+            None,
+            None,
+        );
+        assert_eq!(roads_miles(&stub), vec![("Clearbrook Road", 0.64)]);
+        assert_eq!(stub[0].cue, "Start on Clearbrook Road.");
+        // A named first street is where the ramp really lands: kept.
+        let named = collapse_segments(
+            &[
+                edge("South Canal Street", 0.04),
+                edge("West Harrison Street", 0.6),
+            ],
+            None,
+            None,
+        );
+        assert_eq!(named.len(), 2);
     }
 
     #[test]

@@ -190,7 +190,11 @@ fn trace_path(t: &ApproachTarget, start: Start, routed: &Routed) {
         nodes.join(", ")
     );
     use std::io::Write;
-    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
         let _ = file.write_all(line.as_bytes());
     }
 }
