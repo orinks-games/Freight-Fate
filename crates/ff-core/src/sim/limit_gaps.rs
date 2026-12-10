@@ -141,7 +141,9 @@ pub fn speaking_first_posting(leg: &Leg) -> Option<&SpeedLimitSample> {
 /// 2. `s` is within [`URBAN_RADIUS_MI`] of the leg's start: the posting
 ///    begins in the start town, so it is that town's own.
 /// 3. `v` is at least [`GAP_HOLD_SHORT_MIN_MPH`] and `s - o` is at most
-///    [`GAP_HOLD_SHORT_MAX_MI`]: the short-gap rule.
+///    [`GAP_HOLD_SHORT_MAX_MI`]: the short-gap rule. Only when the posting
+///    is the leg's actual first: a shorter posting before it is evidence
+///    the limit changes there.
 ///
 /// Anywhere else nothing was read and the unposted rule answers, ASSUMED.
 pub fn capping_posting(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
@@ -163,9 +165,15 @@ pub fn capping_posting(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
     } else {
         GAP_HOLD_HIGHWAY_MPH
     };
+    // The short-gap rule reads only the leg's actual first posting. A
+    // posting too short to play is still evidence that the limit changes
+    // there, so the posting after it says nothing about the road before the
+    // short one (Natchitoches: a 35 sits before the 45; Mount Sterling: a
+    // 55 sits before the 45).
+    let is_first = std::ptr::eq(posting, first);
     let caps = v >= highway
         || s <= URBAN_RADIUS_MI
-        || (v >= GAP_HOLD_SHORT_MIN_MPH && s - offset_mi <= GAP_HOLD_SHORT_MAX_MI);
+        || (is_first && v >= GAP_HOLD_SHORT_MIN_MPH && s - offset_mi <= GAP_HOLD_SHORT_MAX_MI);
     caps.then_some(posting)
 }
 
