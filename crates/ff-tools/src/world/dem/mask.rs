@@ -112,14 +112,14 @@ impl Structures {
 }
 
 /// Compass bearing of the step `a` to `b`, `(lat, lon)` points.
-fn heading(a: (f64, f64), b: (f64, f64)) -> f64 {
+pub(super) fn heading(a: (f64, f64), b: (f64, f64)) -> f64 {
     let dx = (b.1 - a.1) * a.0.to_radians().cos();
     let dy = b.0 - a.0;
     dx.atan2(dy).to_degrees()
 }
 
 /// The angle between two lines, ignoring which way each runs (0 to 90).
-fn axis_diff(a: f64, b: f64) -> f64 {
+pub(super) fn axis_diff(a: f64, b: f64) -> f64 {
     let d = (a - b).rem_euclid(180.0);
     d.min(180.0 - d)
 }
