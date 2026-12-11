@@ -16857,6 +16857,9 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -40426,6 +40429,10 @@ msgstr "{co_driver_name} {distance_text} sürdü"
 msgid " and fueled at {stop}"
 msgstr " ve yakıt aldı: {stop}"
 
+#. placeholders: {cost}
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
 msgstr "Polis tırı durdurdu."
@@ -40909,6 +40916,10 @@ msgstr "{co_driver_name}, {place} konumunda 30 dakikalık mola verdi."
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} stopped at {place}."
 msgstr "{co_driver_name}, {place} konumunda durdu."
+
+#. placeholders: {money_text}
+msgid "The fuel cost {money_text}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -44106,15 +44117,14 @@ msgid "Place callouts: {place_callouts}"
 msgstr "Yer anonsları: {place_callouts}"
 
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
 msgstr ""
-"Yol boyunca yer adları. Seyrek yalnızca bir hız sınırı değişikliğini "
-"açıklayan kasaba adlarını söyler, örneğin 35'inden önce Strawberry'ye "
-"giriliyor gibi. Tümü rotanın geçtiği kasabaları ekler. Kapalı yer adlarını "
-"susturur. Hız sınırları asla etkilenmez."
+"Yol boyunca yer adları. Seyrek yalnızca kendi hız sınırı olan kasabaları "
+"söyler, örneğin Strawberry'ye giriliyor gibi. Tümü rotanın geçtiği "
+"kasabaları ekler. Kapalı yer adlarını susturur. Hız sınırları asla "
+"etkilenmez."
 
 #. placeholders: {on_off}
 msgid "Menu position announcements: {on_off}"
@@ -53272,6 +53282,17 @@ msgstr "{count} santimetre"
 #~ "yapın, şeridinizde bir şey olduğu anlamına gelir: söylenen boş şeride geçin "
 #~ "ya da 30'a inip üzerinden geçin. Kaya düşmesi ya da duran bir araba durmayı "
 #~ "gerektirir."
+
+#~ msgid ""
+#~ "Place names along the road. Sparse speaks only the town names that explain "
+#~ "a speed limit change, like Entering Strawberry before its 35. All adds the "
+#~ "towns the route passes. Off silences place names. Speed limits are never "
+#~ "affected."
+#~ msgstr ""
+#~ "Yol boyunca yer adları. Seyrek yalnızca bir hız sınırı değişikliğini "
+#~ "açıklayan kasaba adlarını söyler, örneğin 35'inden önce Strawberry'ye "
+#~ "giriliyor gibi. Tümü rotanın geçtiği kasabaları ekler. Kapalı yer adlarını "
+#~ "susturur. Hız sınırları asla etkilenmez."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

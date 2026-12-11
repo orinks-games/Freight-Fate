@@ -17,8 +17,7 @@
 ### Added
 
 - **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
-- **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
-- **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
+- **Newfoundland is on the map, with eight towns from Port aux Basques to St. John's.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
 - **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
 - **A Canadian ferry crossing over 5 hours goes in the logbook as sleeper berth.** Under US rules a crossing stays off duty.
 - **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
@@ -143,6 +142,7 @@
 
 ### Changed
 
+- **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
 - **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
@@ -157,8 +157,7 @@
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
 - **Hours readouts say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
-- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** It tracks driving hours, the break and the nightly rest.
-- **Realistic hours of service says work day and weekly hours.** They replace duty window and cycle in every readout.
+- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** Realistic says work day and weekly hours instead of duty window and cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
@@ -222,19 +221,19 @@
 
 ### Fixed
 
+- **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
 - **The road no longer loses lanes for a short stretch where the map's lane data had a hole.**
 - **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
+- **A loaded truck no longer stops where a steep downgrade eases.** Descent control lets it run up to the easier grade's speed.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Highway seams and bridge joints thump again, as loudly as in 1.9.** The seams keep the softer recorded sound from earlier alphas.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
 - **Many facility street routes were rebuilt with fewer turns.** The route builder had treated some turns as free.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
-- **Twenty-seven legs go back on the road they are named for.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
-- **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
-- **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
+- **Seventy-three legs move back onto the road they are named for, out of express and carpool lanes, and away from bridges too low for the truck.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
 - **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.
 - **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.

@@ -15496,6 +15496,9 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -37318,6 +37321,10 @@ msgstr "{co_driver_name}开了{distance_text}"
 msgid " and fueled at {stop}"
 msgstr " 并在{stop}加了油"
 
+#. placeholders: {cost}
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
 msgstr "警察拦停了卡车。"
@@ -37744,6 +37751,10 @@ msgstr "{co_driver_name}在{place}中途休息了30分钟。"
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} stopped at {place}."
 msgstr "{co_driver_name}在{place}停靠。"
+
+#. placeholders: {money_text}
+msgid "The fuel cost {money_text}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -40595,12 +40606,10 @@ msgid "Place callouts: {place_callouts}"
 msgstr "地名播报：{place_callouts}"
 
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
-msgstr ""
-"沿路的地名。稀疏只播报能说明限速变化的城镇名，比如限速35之前的“进入Strawberry”。全部会加上路线经过的城镇。关闭会静音地名。限速从不受影响。"
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
+msgstr "沿路的地名。稀疏只播报有自己限速的城镇名，比如“进入Strawberry”。全部会加上路线经过的城镇。关闭会静音地名。限速从不受影响。"
 
 #. placeholders: {on_off}
 msgid "Menu position announcements: {on_off}"
@@ -48382,6 +48391,14 @@ msgstr "{count}厘米"
 #~ "and take it. Rockfall or a stopped car needs a stop."
 #~ msgstr ""
 #~ "听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的空闲车道，或减到每小时30英里压过去。落石或停着的车需要停下。"
+
+#~ msgid ""
+#~ "Place names along the road. Sparse speaks only the town names that explain "
+#~ "a speed limit change, like Entering Strawberry before its 35. All adds the "
+#~ "towns the route passes. Off silences place names. Speed limits are never "
+#~ "affected."
+#~ msgstr ""
+#~ "沿路的地名。稀疏只播报能说明限速变化的城镇名，比如限速35之前的“进入Strawberry”。全部会加上路线经过的城镇。关闭会静音地名。限速从不受影响。"
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

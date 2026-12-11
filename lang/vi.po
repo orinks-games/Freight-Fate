@@ -17319,6 +17319,9 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -41061,6 +41064,10 @@ msgstr "{co_driver_name} đã lái {distance_text}"
 msgid " and fueled at {stop}"
 msgstr " và đổ dầu tại {stop}"
 
+#. placeholders: {cost}
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
 msgstr "Cảnh sát đang yêu cầu dừng xe."
@@ -41535,6 +41542,10 @@ msgstr "{co_driver_name} đã nghỉ 30 phút giữa ca tại {place}."
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} stopped at {place}."
 msgstr "{co_driver_name} đã dừng tại {place}."
+
+#. placeholders: {money_text}
+msgid "The fuel cost {money_text}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -44746,15 +44757,14 @@ msgid "Place callouts: {place_callouts}"
 msgstr "Báo tên địa phương: {place_callouts}"
 
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
 msgstr ""
-"Đọc tên địa phương dọc đường. Mức thưa chỉ đọc tên thị trấn nơi có thay đổi "
-"giới hạn tốc độ, ví dụ Sắp vào Strawberry trước đoạn giới hạn 35. Mức tất "
-"cả đọc thêm các thị trấn tuyến đường đi qua. Mức tắt sẽ im lặng tên địa "
-"phương. Cảnh báo giới hạn tốc độ không bị ảnh hưởng."
+"Đọc tên địa phương dọc đường. Mức thưa chỉ đọc tên thị trấn có giới hạn tốc "
+"độ riêng, ví dụ Sắp vào Strawberry. Mức tất cả đọc thêm các thị trấn tuyến "
+"đường đi qua. Mức tắt sẽ im lặng tên địa phương. Cảnh báo giới hạn tốc độ "
+"không bị ảnh hưởng."
 
 #. placeholders: {on_off}
 msgid "Menu position announcements: {on_off}"
@@ -53981,6 +53991,17 @@ msgstr "{count} xen-ti-mét"
 #~ "phanh báo có vật cản trong làn của bạn: chuyển sang làn trống được nêu tên, "
 #~ "hoặc giảm xuống 30 dặm/giờ rồi tấp sang. Gặp đá lở hay xe dừng hẳn phía "
 #~ "trước thì phải phanh dừng lại."
+
+#~ msgid ""
+#~ "Place names along the road. Sparse speaks only the town names that explain "
+#~ "a speed limit change, like Entering Strawberry before its 35. All adds the "
+#~ "towns the route passes. Off silences place names. Speed limits are never "
+#~ "affected."
+#~ msgstr ""
+#~ "Đọc tên địa phương dọc đường. Mức thưa chỉ đọc tên thị trấn nơi có thay đổi "
+#~ "giới hạn tốc độ, ví dụ Sắp vào Strawberry trước đoạn giới hạn 35. Mức tất "
+#~ "cả đọc thêm các thị trấn tuyến đường đi qua. Mức tắt sẽ im lặng tên địa "
+#~ "phương. Cảnh báo giới hạn tốc độ không bị ảnh hưởng."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

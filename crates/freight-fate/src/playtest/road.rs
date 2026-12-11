@@ -556,6 +556,7 @@ pub fn build_trip(
         WeatherSystem::new("", seed, None, None, false),
         TripOptions {
             seed,
+            hold_passed_towns: true,
             ..Default::default()
         },
     ))

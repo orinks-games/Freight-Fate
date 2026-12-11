@@ -17138,6 +17138,9 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -41459,6 +41462,10 @@ msgstr "{co_driver_name}: пройдено {distance_text}"
 msgid " and fueled at {stop}"
 msgstr " и заправка в {stop}"
 
+#. placeholders: {cost}
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
 msgstr "Грузовик остановила полиция."
@@ -41937,6 +41944,10 @@ msgstr "{co_driver_name} сделал 30-минутный перерыв: {place
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} stopped at {place}."
 msgstr "{co_driver_name} остановился: {place}."
+
+#. placeholders: {money_text}
+msgid "The fuel cost {money_text}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -45184,15 +45195,14 @@ msgid "Place callouts: {place_callouts}"
 msgstr "Названия мест: {place_callouts}"
 
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
 msgstr ""
-"Названия мест вдоль дороги. «Редко» называет только города, которые "
-"объясняют смену ограничения скорости, например «Въезд в Strawberry» перед "
-"его 35. «Все» добавляет города, через которые идёт маршрут. «Выключено» "
-"убирает названия мест. Ограничения скорости не затрагиваются никогда."
+"Названия мест вдоль дороги. «Редко» называет только города со своим "
+"ограничением скорости, например «Въезд в Strawberry». «Все» добавляет "
+"города, через которые идёт маршрут. «Выключено» убирает названия мест. "
+"Ограничения скорости не затрагиваются никогда."
 
 #. placeholders: {on_off}
 msgid "Menu position announcements: {on_off}"
@@ -54517,6 +54527,17 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 #~ "тормозите» значит, что в вашей полосе что-то есть: перестройтесь в "
 #~ "названную свободную полосу или сбросьте до 30 и проезжайте. Камнепад или "
 #~ "стоящая машина требуют остановки."
+
+#~ msgid ""
+#~ "Place names along the road. Sparse speaks only the town names that explain "
+#~ "a speed limit change, like Entering Strawberry before its 35. All adds the "
+#~ "towns the route passes. Off silences place names. Speed limits are never "
+#~ "affected."
+#~ msgstr ""
+#~ "Названия мест вдоль дороги. «Редко» называет только города, которые "
+#~ "объясняют смену ограничения скорости, например «Въезд в Strawberry» перед "
+#~ "его 35. «Все» добавляет города, через которые идёт маршрут. «Выключено» "
+#~ "убирает названия мест. Ограничения скорости не затрагиваются никогда."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

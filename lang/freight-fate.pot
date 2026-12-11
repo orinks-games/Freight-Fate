@@ -9027,7 +9027,7 @@ msgstr ""
 msgid "pending"
 msgstr ""
 
-#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/sim/hos/parked_rest.rs crates/ff-core/src/sim/road_texture.rs crates/freight-fate/src/app/key_probe.rs
+#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/sim/hos/parked_rest.rs crates/ff-core/src/sim/road_texture.rs crates/ff-core/src/sim/town_pass.rs
 msgid "held"
 msgstr ""
 
@@ -19511,6 +19511,10 @@ msgstr ""
 
 #: crates/ff-core/src/sim/town_limits.rs
 msgid "this state"
+msgstr ""
+
+#: crates/ff-core/src/sim/town_pass.rs
+msgid "posted"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_clock.rs
@@ -46391,6 +46395,11 @@ msgstr ""
 msgid " and fueled at {stop}"
 msgstr ""
 
+#. placeholders: {cost}
+#: crates/freight-fate/src/states/driving_team.rs
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
 msgid "Police have the truck stopped."
@@ -46904,6 +46913,11 @@ msgstr ""
 #. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
 msgid "{co_driver_name} stopped at {place}."
+msgstr ""
+
+#. placeholders: {money_text}
+#: crates/freight-fate/src/states/driving_team/stop_work.rs
+msgid "The fuel cost {money_text}."
 msgstr ""
 
 #. one sentence of a longer line
@@ -50375,10 +50389,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
 msgstr ""
 
 #. placeholders: {on_off}

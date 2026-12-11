@@ -17,6 +17,7 @@ use std::sync::Arc;
 use ff_core::data::curves::RouteCurve;
 use ff_core::data::world::get_world;
 use ff_core::data::world_models::Route;
+use ff_core::sim::through_town::ThroughTownKind;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::{approach_shed_mi, MPH_PER_MPS};
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
@@ -265,6 +266,8 @@ pub(crate) struct Drive {
     pub start_mi: f64,
     /// Route mile of the first damage, if any.
     pub hurt_at: Option<f64>,
+    /// The drive's trip holds a passed town over part of the bend.
+    pub held_at_bend: bool,
     pub lines: Vec<String>,
 }
 
@@ -346,7 +349,7 @@ pub(crate) fn drive(f: &Flagged, curve_assist: bool, cruise: Option<f64>) -> Opt
         s.time_scale = 20.0;
     }
     harness.start_road_feature(&hit, &opts);
-    let (start, start_mph) = harness.with_drive(|d, ctx| {
+    let (start, start_mph, held_at_bend) = harness.with_drive(|d, ctx| {
         // A work zone's limit is the zone's, not the record's.
         d.trip
             .zones
@@ -363,7 +366,10 @@ pub(crate) fn drive(f: &Flagged, curve_assist: bool, cruise: Option<f64>) -> Opt
                 .any(|c| (c.start_mi - bend_from).abs() < 0.02),
             "the bend is on the harness route at {bend_from:.2}"
         );
-        (start, limit)
+        let held = d.trip.through_towns.iter().any(|w| {
+            w.kind == ThroughTownKind::PassedTown && w.from_mi < bend_to && w.to_mi > bend_from
+        });
+        (start, limit, held)
     });
     harness.clear_speech();
     let mut slowest = f64::INFINITY;
@@ -429,6 +435,7 @@ pub(crate) fn drive(f: &Flagged, curve_assist: bool, cruise: Option<f64>) -> Opt
         start_mph,
         start_mi: start,
         hurt_at,
+        held_at_bend,
         lines,
     })
 }

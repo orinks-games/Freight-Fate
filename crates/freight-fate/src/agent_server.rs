@@ -411,7 +411,7 @@ fn fatigue_state_line(
          rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
-         predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
+         predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
          air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
         o.alertness.key(),
         o.nod.key(),
@@ -459,6 +459,8 @@ fn fatigue_state_line(
         o.assisted_lane_change.key(),
         o.lane_keep_availability.key(),
         o.driving_physics.as_str(),
+        o.town_pass.as_str(),
+        o.in_passed_town,
         o.chain_worker.key(),
         o.chain_stop.map_or("none", |kind| kind.key()),
         o.chain_wear_pct,

@@ -166,6 +166,11 @@ pub enum ThroughTownKind {
     /// to slow for (`sim::stray_posting`). Not a town: its bends stay on the
     /// road, and `node` is the route leg it is on.
     StrayPosting,
+    /// A short town inside a leg that the route only passes, held under a
+    /// compressed driving mode (`sim::town_pass`). The truck is on the
+    /// town's road: its bends and lanes stay the town's own. `node` is the
+    /// route leg it is on.
+    PassedTown,
 }
 
 /// One stretch of route miles where the truck is on the highway though the
@@ -205,6 +210,9 @@ pub struct HeldRoad {
     pub from_mi: f64,
     pub to_mi: f64,
     pub source_mi: f64,
+    /// The lanes are the road's own here; only the limit is read at
+    /// `source_mi` (a passed town).
+    pub own_lanes: bool,
 }
 
 /// The mile to read the road at for `mile`: the source of the held span that
@@ -213,6 +221,15 @@ pub fn held_road_mile(spans: &[HeldRoad], mile: f64) -> f64 {
     spans
         .iter()
         .find(|s| s.from_mi <= mile && mile <= s.to_mi)
+        .map_or(mile, |s| s.source_mi)
+}
+
+/// The mile to read the lanes at for `mile`: the source of a held span
+/// that covers it and reads the lanes elsewhere, or `mile` itself.
+pub fn held_lane_mile(spans: &[HeldRoad], mile: f64) -> f64 {
+    spans
+        .iter()
+        .find(|s| !s.own_lanes && s.from_mi <= mile && mile <= s.to_mi)
         .map_or(mile, |s| s.source_mi)
 }
 

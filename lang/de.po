@@ -17385,6 +17385,9 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -41477,6 +41480,10 @@ msgstr "{co_driver_name} ist {distance_text} gefahren"
 msgid " and fueled at {stop}"
 msgstr " und hat bei {stop} getankt"
 
+#. placeholders: {cost}
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
 msgstr "Die Polizei hat den Lkw angehalten."
@@ -41958,6 +41965,10 @@ msgstr "{co_driver_name} hat bei {place} eine 30-minütige Pause gemacht."
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} stopped at {place}."
 msgstr "{co_driver_name} hat bei {place} gehalten."
+
+#. placeholders: {money_text}
+msgid "The fuel cost {money_text}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -45222,15 +45233,14 @@ msgid "Place callouts: {place_callouts}"
 msgstr "Ortsansagen: {place_callouts}"
 
 msgid ""
-"Place names along the road. Sparse speaks only the town names that explain "
-"a speed limit change, like Entering Strawberry before its 35. All adds the "
-"towns the route passes. Off silences place names. Speed limits are never "
-"affected."
+"Place names along the road. Sparse speaks only the towns with a speed limit "
+"of their own, like Entering Strawberry. All adds the towns the route "
+"passes. Off silences place names. Speed limits are never affected."
 msgstr ""
-"Ortsnamen entlang der Straße. Spärlich nennt nur die Ortsnamen, die eine "
-"Änderung des Tempolimits erklären, etwa Ortseingang Strawberry vor seinem "
-"35er. Alles fügt die Orte hinzu, durch die die Route führt. Aus schaltet "
-"Ortsnamen stumm. Tempolimits sind nie betroffen."
+"Ortsnamen entlang der Straße. Spärlich nennt nur die Orte mit eigenem "
+"Tempolimit, etwa Ortseingang Strawberry. Alles fügt die Orte hinzu, durch "
+"die die Route führt. Aus schaltet Ortsnamen stumm. Tempolimits sind nie "
+"betroffen."
 
 #. placeholders: {on_off}
 msgid "Menu position announcements: {on_off}"
@@ -54624,6 +54634,17 @@ msgstr "{count} Zentimeter"
 #~ "bremsen heißt, dass etwas in deiner Spur ist: wechsle auf die freie Spur, "
 #~ "die genannt wird, oder geh auf 30 runter und nimm es. Ein Steinschlag oder "
 #~ "ein stehendes Auto verlangt einen Halt."
+
+#~ msgid ""
+#~ "Place names along the road. Sparse speaks only the town names that explain "
+#~ "a speed limit change, like Entering Strawberry before its 35. All adds the "
+#~ "towns the route passes. Off silences place names. Speed limits are never "
+#~ "affected."
+#~ msgstr ""
+#~ "Ortsnamen entlang der Straße. Spärlich nennt nur die Ortsnamen, die eine "
+#~ "Änderung des Tempolimits erklären, etwa Ortseingang Strawberry vor seinem "
+#~ "35er. Alles fügt die Orte hinzu, durch die die Route führt. Aus schaltet "
+#~ "Ortsnamen stumm. Tempolimits sind nie betroffen."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "
