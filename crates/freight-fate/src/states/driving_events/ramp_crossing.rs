@@ -809,10 +809,10 @@ impl DrivingState {
         };
         self.ticket_fines_paid += fine;
         let saw_it = match self.trip.active_post_at(self.trip.position_mi) {
-            Some(post) if self.trip.police_words().is_canadian() => {
-                format!("A police officer working this {} saw it", post.reason())
+            Some(_) if self.trip.police_words().is_canadian() => {
+                "A police officer saw it".to_string()
             }
-            Some(post) => format!("A trooper working this {} saw it", post.reason()),
+            Some(_) => "A trooper saw it".to_string(),
             None => "A patrol car sitting at the crossroad saw it".to_string(),
         };
         // Not a serious violation under 49 CFR 383.51 Table 2: the citation

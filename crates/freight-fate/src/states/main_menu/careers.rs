@@ -226,8 +226,7 @@ pub struct CareerActionsState {
 impl CareerActionsState {
     pub fn new(path: PathBuf, profile: Profile) -> Self {
         Self {
-            menu: MenuCore::new("Career actions")
-                .with_intro_help("Reset and delete both ask for confirmation. Escape goes back."),
+            menu: MenuCore::new("Career actions").with_intro_help("Escape goes back."),
             path,
             profile,
         }

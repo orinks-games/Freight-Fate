@@ -14,7 +14,7 @@ use crate::data::world_constants::{
 use crate::data::world_models::{
     BillboardBan, DataError, ElevationSample, GradeSegment, HpmsTerrain, Interchange, Landmark,
     LaneSegment, RouteCheckpoint, RoutePoint, RouteRestriction, StateCrossing, StateMileage,
-    TollEvent, TrafficVolumeSample,
+    TerrainStretch, TollEvent, TrafficVolumeSample,
 };
 use crate::pyfmt::{fmt_f, py_str_float};
 
@@ -448,12 +448,56 @@ pub fn parse_hpms_terrain(
         Some(v) if super::py_truthy(v) => py_int_of(v)?,
         _ => 0,
     };
+    let stretches = parse_terrain_stretches(raw.get("stretches"), from_city, to_city)?;
     Ok(Some(HpmsTerrain {
         terrain_type: code as i64,
         name: get_str_raw(raw, "name"),
         sections,
         source: get_str_raw(raw, "source"),
+        stretches,
     }))
+}
+
+/// A leg's terrain stretches, `"start-end:type, ..."` in order.
+fn parse_terrain_stretches(
+    raw: Option<&Value>,
+    from_city: &str,
+    to_city: &str,
+) -> Result<Vec<TerrainStretch>, DataError> {
+    let Some(text) = raw.and_then(Value::as_str) else {
+        return Ok(Vec::new());
+    };
+    let bad = |what: &str| {
+        DataError::value(format!(
+            "{from_city} to {to_city} hpms_terrain stretches: {what}"
+        ))
+    };
+    let mut out: Vec<TerrainStretch> = Vec::new();
+    for entry in text.split(',').map(str::trim).filter(|e| !e.is_empty()) {
+        let parsed = entry.split_once(':').and_then(|(span, kind)| {
+            let (start, end) = span.split_once('-')?;
+            Some((
+                start.parse::<f64>().ok()?,
+                end.parse::<f64>().ok()?,
+                kind.parse::<i64>().ok()?,
+            ))
+        });
+        let Some((start_mi, end_mi, terrain_type)) = parsed else {
+            return Err(bad(&format!("{entry:?} is not start-end:type")));
+        };
+        if !(1..=3).contains(&terrain_type) {
+            return Err(bad(&format!("type {terrain_type} is not 1, 2 or 3")));
+        }
+        if end_mi <= start_mi || out.last().is_some_and(|p| start_mi < p.end_mi) {
+            return Err(bad("stretches must run forward without overlapping"));
+        }
+        out.push(TerrainStretch {
+            start_mi,
+            end_mi,
+            terrain_type,
+        });
+    }
+    Ok(out)
 }
 
 /// Parse the baked HPMS AADT profile, ordered along the leg.
@@ -1079,6 +1123,24 @@ mod tests {
         let repaired = screen_lane_contradictions(samples, "a", "b");
         assert_eq!(repaired[0].lanes, 3);
         assert_eq!(repaired[0].aadt, 69000.0);
+    }
+
+    #[test]
+    fn hpms_terrain_stretches_parse_in_order() {
+        let t = parse_hpms_terrain(
+            Some(&json!({"type": 2, "stretches": "0.0-10.76:1, 10.76-191.0:3"})),
+            "a",
+            "b",
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(t.stretches.len(), 2);
+        assert_eq!(t.type_at(5.0), 1);
+        assert_eq!(t.type_at(100.0), 3);
+        for bad in ["0-5:4", "5-2:1", "0-5:1, 4-8:2", "0-5"] {
+            let raw = json!({"type": 2, "stretches": bad});
+            assert!(parse_hpms_terrain(Some(&raw), "a", "b").is_err(), "{bad}");
+        }
     }
 
     #[test]

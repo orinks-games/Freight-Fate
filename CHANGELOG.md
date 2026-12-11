@@ -207,6 +207,9 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
+- **Cruise no longer converts a speed limit from across the border.** Past a change of units it says "for the lower limit ahead."
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
 ### Improved
 
@@ -221,13 +224,16 @@
 
 ### Fixed
 
-- **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
-- **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
-- **Bridge and water names are no longer skipped near a town's exit.** Southbound from Fort Frances, you now hear the International Bridge named.
+- **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
+- **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
+- **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
+- **Bridge and water names are no longer skipped near a town's exit.** Southbound from Fort Frances, you now hear the International Bridge named.
 - **The road no longer loses lanes for a short stretch where the map's lane data had a hole.**
 - **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
@@ -273,7 +279,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
+- **Speed limits now change at the right mile on long straight roads, Newfoundland included.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

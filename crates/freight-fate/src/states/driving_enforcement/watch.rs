@@ -8,7 +8,8 @@ use ff_core::pyfmt::{py_str_float, round_py_n};
 use ff_core::pyrandom::PyRandom;
 use ff_core::sim::enforcement_observe::{
     observe, Observation, RoadSample, COVER_RADIUS_MI, COVER_SPEED_TOLERANCE_MPH, TAILGATE_GAP_S,
-    WHAT_CHAINS, WHAT_DAMAGE, WHAT_EQUIPMENT, WHAT_FOLLOWING, WHAT_LIGHTS, WHAT_SPEEDING,
+    WHAT_CHAINS, WHAT_DAMAGE, WHAT_EQUIPMENT, WHAT_FOLLOWING, WHAT_LANE, WHAT_LIGHTS,
+    WHAT_SPEEDING,
 };
 use ff_core::sim::enforcement_posts::{
     post_seed, EnforcementPost, METHOD_PACING, PACING_WINDOW_MI,
@@ -527,7 +528,6 @@ impl DrivingState {
     pub fn begin_observed_stop(&mut self, ctx: &mut GameContext, observation: &Observation) {
         let canadian = self.trip.police_words().is_canadian();
         let post_id = observation.post.id();
-        let reason = observation.post.reason();
         self.cut_radio_for_stop(ctx);
         self.over_limit_mi = 0.0;
         self.closed_up_mi = 0.0;
@@ -555,13 +555,13 @@ impl DrivingState {
             // walk-around, and the report prices it, not this stop.
             let summary = if canadian {
                 format!(
-                "A police officer on this {reason} looked the truck over as they passed and saw {}. \
+                    "A police officer looked the truck over as they passed and saw {}. \
                  They are pulling you in for a walk-around inspection.",
-                observation.detail
-            )
+                    observation.detail
+                )
             } else {
                 format!(
-                    "A trooper on this {reason} looked the truck over as they passed and saw {}. \
+                    "A trooper looked the truck over as they passed and saw {}. \
                  They are pulling you in for a walk-around inspection.",
                     observation.detail
                 )
@@ -570,25 +570,25 @@ impl DrivingState {
             let lights_message = if self.driving_hints(ctx) && ctx.touch_hints() {
                 if canadian {
                     format!(
-                    "Lights and siren behind you. A police officer on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A police officer saw {detail} and \
                      wants a look at the truck. Double tap to signal, then stop on the shoulder."
-                )
+                    )
                 } else {
                     format!(
-                        "Lights and siren behind you. A trooper on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A trooper saw {detail} and \
                      wants a look at the truck. Double tap to signal, then stop on the shoulder."
                     )
                 }
             } else if self.driving_hints(ctx) {
                 if canadian {
                     format!(
-                    "Lights and siren behind you. A police officer on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A police officer saw {detail} and \
                      wants a look at the truck. Signal with {} and stop on the shoulder.",
-                    ctx.control_hint("take_exit")
-                )
+                        ctx.control_hint("take_exit")
+                    )
                 } else {
                     format!(
-                        "Lights and siren behind you. A trooper on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A trooper saw {detail} and \
                      wants a look at the truck. Signal with {} and stop on the shoulder.",
                         ctx.control_hint("take_exit")
                     )
@@ -596,12 +596,12 @@ impl DrivingState {
             } else {
                 if canadian {
                     format!(
-                    "Lights and siren behind you. A police officer on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A police officer saw {detail} and \
                      wants a look at the truck. Signal and stop on the shoulder."
-                )
+                    )
                 } else {
                     format!(
-                        "Lights and siren behind you. A trooper on this {reason} saw {detail} and \
+                        "Lights and siren behind you. A trooper saw {detail} and \
                      wants a look at the truck. Signal and stop on the shoulder."
                     )
                 }
@@ -619,44 +619,44 @@ impl DrivingState {
             return;
         }
         let (summary, fine, return_message) = self.observed_stop_terms(observation);
-        let what = &observation.what;
+        let seen = saw_you(&observation.what);
         let lights_message = if self.driving_hints(ctx) && ctx.touch_hints() {
             if canadian {
                 format!(
-                "Lights and siren behind you. A police officer on this {reason} saw {what}. Double tap \
+                    "Lights and siren behind you. A police officer saw {seen}. Double tap \
                  to signal, then stop on the shoulder."
-            )
+                )
             } else {
                 format!(
-                "Lights and siren behind you. A trooper on this {reason} saw {what}. Double tap \
+                    "Lights and siren behind you. A trooper saw {seen}. Double tap \
                  to signal, then stop on the shoulder."
-            )
+                )
             }
         } else if self.driving_hints(ctx) {
             if canadian {
                 format!(
-                "Lights and siren behind you. A police officer on this {reason} saw {what}. Signal with \
+                    "Lights and siren behind you. A police officer saw {seen}. Signal with \
                  {} and stop on the shoulder.",
-                ctx.control_hint("take_exit")
-            )
+                    ctx.control_hint("take_exit")
+                )
             } else {
                 format!(
-                "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal with \
+                    "Lights and siren behind you. A trooper saw {seen}. Signal with \
                  {} and stop on the shoulder.",
-                ctx.control_hint("take_exit")
-            )
+                    ctx.control_hint("take_exit")
+                )
             }
         } else {
             if canadian {
                 format!(
-                "Lights and siren behind you. A police officer on this {reason} saw {what}. Signal and \
+                    "Lights and siren behind you. A police officer saw {seen}. Signal and \
                  stop on the shoulder."
-            )
+                )
             } else {
                 format!(
-                "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal and \
+                    "Lights and siren behind you. A trooper saw {seen}. Signal and \
                  stop on the shoulder."
-            )
+                )
             }
         };
         self.begin_enforcement_pull_over(
@@ -672,20 +672,19 @@ impl DrivingState {
     }
 
     pub fn observed_stop_terms(&self, observation: &Observation) -> (String, f64, String) {
-        let reason = observation.post.reason();
         let canadian = self.trip.police_words().is_canadian();
         let what = observation.what.as_str();
         if what == WHAT_DAMAGE {
             return (
                 if canadian {
                     format!(
-                    "A police officer on this {reason} saw visible truck damage at {:.0} percent and \
+                        "A police officer saw visible truck damage at {:.0} percent and \
                      ordered a roadside safety inspection.",
-                    self.trip.truck.damage_pct
-                )
+                        self.trip.truck.damage_pct
+                    )
                 } else {
                     format!(
-                        "A trooper on this {reason} saw visible truck damage at {:.0} percent and \
+                        "A trooper saw visible truck damage at {:.0} percent and \
                      ordered a roadside safety inspection.",
                         self.trip.truck.damage_pct
                     )
@@ -697,15 +696,13 @@ impl DrivingState {
         if what == WHAT_CHAINS {
             return (
                 if canadian {
-                    format!(
-                    "A police officer on this {reason} saw you running the chain control without chains \
+                    "A police officer saw you running the chain control without chains \
                      on the drives."
-                )
+                        .to_string()
                 } else {
-                    format!(
-                    "A trooper on this {reason} saw you running the chain control without chains \
+                    "A trooper saw you running the chain control without chains \
                      on the drives."
-                )
+                        .to_string()
                 },
                 chain_law_fine(self.trip.state_code_at(self.trip.position_mi).as_deref()),
                 "Back on the highway. Chain up before the next control.".to_string(),
@@ -714,13 +711,9 @@ impl DrivingState {
         if what == WHAT_FOLLOWING {
             return (
                 if canadian {
-                    format!(
-                    "A police officer on this {reason} watched you close right up on the vehicle ahead."
-                )
+                    "A police officer watched you close right up on the vehicle ahead.".to_string()
                 } else {
-                    format!(
-                    "A trooper on this {reason} watched you close right up on the vehicle ahead."
-                )
+                    "A trooper watched you close right up on the vehicle ahead.".to_string()
                 },
                 FOLLOWING_TOO_CLOSE_FINE,
                 "Back on the highway. Leave yourself a gap.".to_string(),
@@ -729,9 +722,9 @@ impl DrivingState {
         if what == WHAT_LIGHTS {
             return (
                 if canadian {
-                    format!("A police officer on this {reason} saw you running dark.")
+                    "A police officer saw you running dark.".to_string()
                 } else {
-                    format!("A trooper on this {reason} saw you running dark.")
+                    "A trooper saw you running dark.".to_string()
                 },
                 LIGHTS_FINE,
                 "Back on the highway. Keep your lights on after dark.".to_string(),
@@ -739,12 +732,26 @@ impl DrivingState {
         }
         (
             if canadian {
-                format!("A police officer on this {reason} pulled you over for {what}.")
+                format!("A police officer pulled you over for {what}.")
             } else {
-                format!("A trooper on this {reason} pulled you over for {what}.")
+                format!("A trooper pulled you over for {what}.")
             },
             LANE_MISUSE_FINE,
             "Back on the highway. Keep right except to pass.".to_string(),
         )
+    }
+}
+
+/// What the officer saw, as the clause after "saw" in the lights-and-siren
+/// line: "A trooper saw you following too close." The offense names
+/// themselves ("lane misuse") do not follow "saw" (director, 2026-12-11).
+pub fn saw_you(what: &str) -> &'static str {
+    match what {
+        WHAT_LIGHTS => "you running with no lights",
+        WHAT_FOLLOWING => "you following too close",
+        WHAT_LANE => "you in a left lane closed to trucks",
+        WHAT_CHAINS => "you running without chains",
+        WHAT_DAMAGE => "you driving with visible damage",
+        _ => "you",
     }
 }
