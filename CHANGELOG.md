@@ -221,6 +221,8 @@
 
 ### Fixed
 
+- **Job details plan a placarded or twin-trailer load's trip hours on the road dispatch sends it.**
+- **Dispatch no longer sends a company driver over the Million Dollar Highway when the board posted the way round.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
