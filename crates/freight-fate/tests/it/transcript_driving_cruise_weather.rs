@@ -853,10 +853,8 @@ fn test_speed_keeper_ignores_a_slower_vehicle_miles_up_the_road() {
     }
 
     // Right behind it, the queue rule still applies all the way to a stop,
-    // short of the vehicle. The keeper sheds about 2 mph a second, so it
-    // needs a fifth of a mile from 45; at a fiftieth it ran through the
-    // stopped vehicle and only stopped because a quarter-mile vehicle was
-    // still "ahead" of a truck past it.
+    // short of the vehicle. A fifth of a mile is inside the keeper's comfort
+    // snub; closer stops are pinned in `states_driving_stopped_lead`.
     let stop_at_mi = harness.read_drive(|d| d.trip.position_mi) + 0.2;
     for _ in 0..(60 * 60) {
         harness.with_drive(move |d, _| {

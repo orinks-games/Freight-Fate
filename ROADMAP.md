@@ -5211,20 +5211,48 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       truck was its lead, and cruise slowed for a car it was pulling away
       from. On a one-lane bench a faster car coming up behind is snapped
       back to about 1,400 feet, the quarter mile plus its following gap.
-- [ ] (Found along the way) The speed keeper sheds about 2 mph a second
+- [x] (Found along the way) The speed keeper sheds about 2 mph a second
       for a stopped vehicle in its lane, so from 45 it needs a fifth of a
       mile. One staged a hundred feet ahead is run through at about 26 mph
       (harness bench, 2026-12-09); the queue rule's test had passed only
       because a quarter-mile vehicle still counted as ahead of a truck
-      already past it.
+      already past it. Measured 2026-12-11 at 45 on a street, with default
+      assists: a car stopped 100, 200, 300 and 500 feet ahead was run
+      through at 42, 39, 36 and 29 mph, with automatic braking on or off
+      alike, because a street raises no hazard call for automatic braking to
+      act on. Fixed the same day: behind a slower vehicle with too little
+      road for its comfort brake, the keeper brakes as the other stopping
+      assists do, the deceleration that stops it a queue gap short, on one
+      held application. It now stops 72 feet short from 300 feet, 111 from
+      500 and 239 from 1,000, air never under 119 psi; from 200 feet it
+      reaches the car at 9 mph and from 100 at 32, inside any service brake's
+      stopping distance from 45.
 - [x] (Found along the way) The mirror glance says "Suv ahead left": its
       capitalize lowers every letter after the first, so a screen reader
       reads the class as a word (agent drive, 2026-12-09). Fixed 2026-12-09:
       the helper keeps the letters after the first as written.
-- [ ] (Found along the way) After a held-wheel lane change that lands 100
+- [x] (Found along the way) After a held-wheel lane change that lands 100
       feet behind a 50 mph car, cruise slowing for it says "Engine at
       redline." six times in 30 seconds; the same car met without a lane
-      change says none (harness bench, 2026-12-09). Not looked into.
+      change says none (harness bench, 2026-12-09). Looked into 2026-12-11:
+      the bench left the truck in first gear at 65 mph, so the automatic
+      spent fifteen seconds upshifting out of an engine far past redline;
+      cruise and the engine brake had no part in it. Staged in the gear a
+      truck at 65 is in, the bench says no redline line. Each upshift's
+      torque break had also ended the redline event, so the line came once
+      a gear; a shift no longer counts as leaving redline, and the warning
+      is said once.
+- [ ] (Found along the way) Adaptive cruise at 45 on a one-lane highway
+      does not stop for a car stopped in its lane: from 1,000 feet and from
+      half a mile it slows to about 6 mph and creeps through it with no
+      call. Closer, from 100 to 500 feet, "Brake! Slow car. No lane open."
+      and automatic braking come, but the truck reaches the car at 36, 30,
+      21 and 10 mph and hears "Clear of the slow car."; with automatic
+      braking off the same cases are collisions. The traffic call fires
+      when the gap is 2.2 seconds at the lead's own speed, which for a
+      stopped car is a few feet (harness bench, 2026-12-11). The bench
+      places the stopped car by hand; traffic the game draws itself is not
+      known to stop in the truck's lane.
 - [ ] (Found along the way) On Light speed assists (speed keeper on,
       destination approach assistance off), the keeper holds a yard's 15
       mph right up to the delivery gate and hands the pedals back only
