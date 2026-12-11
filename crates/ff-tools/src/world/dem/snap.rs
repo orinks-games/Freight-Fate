@@ -45,13 +45,25 @@ const NOT_A_HIGHWAY: &[&str] = &["CR", "RR", "COUNTY", "REGIONAL", "RD"];
 /// in a leg's `highway` text, such as "Hwy 97 / Cariboo Highway".
 pub fn leg_keys(highway: &str) -> Vec<String> {
     let mut out = Vec::new();
-    for part in highway.split('/') {
+    for part in highway.split('/').flat_map(|p| p.split(" and ")) {
         let p = part.trim();
         if p.is_empty() {
             continue;
         }
         let mut num = None;
-        for prefix in ["Hwy ", "Highway ", "Route ", "Trunk ", "Autoroute ", "A-", "SR "] {
+        for prefix in [
+            "Hwy ",
+            "Highway ",
+            "Route ",
+            "Trunk ",
+            "Autoroute ",
+            "A-",
+            "SR ",
+            "I-",
+            "US ",
+            "NY-",
+            "AK-",
+        ] {
             if let Some(rest) = p.strip_prefix(prefix) {
                 num = Some(rest.trim());
                 break;
@@ -76,10 +88,7 @@ pub fn way_keys(tags: &[(&str, &str)]) -> Vec<String> {
     let get = |k: &str| tags.iter().find(|(key, _)| *key == k).map(|(_, v)| *v);
     let mut out = Vec::new();
     for r in get("ref").into_iter().flat_map(|r| r.split(';')) {
-        let parts: Vec<&str> = r
-            .split([' ', '-'])
-            .filter(|s| !s.is_empty())
-            .collect();
+        let parts: Vec<&str> = r.split([' ', '-']).filter(|s| !s.is_empty()).collect();
         let key = match parts.as_slice() {
             [one] => Some(one.to_ascii_uppercase()),
             [first, rest @ ..]
@@ -241,13 +250,7 @@ fn dir_diff(a: f64, b: f64) -> f64 {
 }
 
 /// The nearest point of the segment `a`-`b` to `(lat, lon)`, and how far.
-fn nearest_on(
-    lat: f64,
-    lon: f64,
-    a: (f64, f64),
-    b: (f64, f64),
-    coslat: f64,
-) -> ((f64, f64), f64) {
+fn nearest_on(lat: f64, lon: f64, a: (f64, f64), b: (f64, f64), coslat: f64) -> ((f64, f64), f64) {
     let kx = EARTH_R_M * coslat * std::f64::consts::PI / 180.0;
     let ky = EARTH_R_M * std::f64::consts::PI / 180.0;
     let (ax, ay) = ((a.1 - lon) * kx, (a.0 - lat) * ky);
@@ -279,6 +282,7 @@ mod tests {
         );
         assert_eq!(leg_keys("A-20 / QEW"), vec!["#20", "#QEW"]);
         assert_eq!(leg_keys("Route 1A"), vec!["#1A"]);
+        assert_eq!(leg_keys("Hwy 401 / I-81"), vec!["#401", "#81"]);
         let k = tags(&[("ref", "CN 3;BC 95"), ("name", "Crowsnest Highway")]);
         assert!(k.contains(&"#3".to_string()) && k.contains(&"#95".to_string()));
         assert!(k.contains(&"n:crowsnest highway".to_string()));
@@ -302,7 +306,9 @@ mod tests {
             (south, vec!["#5".into()], 1),
             (other, vec!["#7".into()], 0),
         ]);
-        let leg: Vec<(f64, f64)> = (0..=10).map(|i| (45.0 + i as f64 * 0.001, -100.0)).collect();
+        let leg: Vec<(f64, f64)> = (0..=10)
+            .map(|i| (45.0 + i as f64 * 0.001, -100.0))
+            .collect();
         let snaps = roads.nearest(&leg, &["#5".to_string()]);
         for s in &snaps {
             let s = s.expect("snapped");
@@ -314,7 +320,10 @@ mod tests {
         let snaps = roads.nearest(&back, &["#5".to_string()]);
         assert!(snaps.iter().all(|s| s.unwrap().at.1 < -100.0));
         // A leg on route 9 finds nothing here.
-        assert!(roads.nearest(&leg, &["#9".to_string()]).iter().all(Option::is_none));
+        assert!(roads
+            .nearest(&leg, &["#9".to_string()])
+            .iter()
+            .all(Option::is_none));
     }
 
     #[test]
@@ -324,7 +333,9 @@ mod tests {
             vec!["#5".into()],
             0,
         )]);
-        let leg: Vec<(f64, f64)> = (0..=10).map(|i| (45.0 + i as f64 * 0.001, -100.0)).collect();
+        let leg: Vec<(f64, f64)> = (0..=10)
+            .map(|i| (45.0 + i as f64 * 0.001, -100.0))
+            .collect();
         assert!(roads
             .nearest(&leg, &["#5".to_string()])
             .iter()

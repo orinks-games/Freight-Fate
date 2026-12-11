@@ -2,7 +2,7 @@
 //! and compare it with the grades the map stores.
 //!
 //! ```text
-//! cargo tools dem-profile [--only a:b;c:d] [--pbf roads.osm.pbf]
+//! cargo tools dem-profile [--only a:b;c:d] [--pbf roads.osm.pbf[,more.osm.pbf]]
 //!                         [--usgs third|one] [--margin 2.0]
 //!                         [--out DIR] [--compare FILE.md]
 //! ```
@@ -52,9 +52,15 @@ const USAGE: &str = "usage: dem-profile [--only from:to;from:to] [--pbf FILE] [-
                      [--snap-limit M] [--snap-stats FILE.tsv] [--write]";
 
 /// How far an archived point may be from the leg's own road and still be
-/// moved onto it. See `snap-limit.md` in the brief 4 folder for the
-/// calibration this comes from.
-pub const SNAP_LIMIT_M: f64 = 100.0;
+/// moved onto it. Calibrated on every Canadian and Alaska leg
+/// (2026-12-11, 577,885 points with the road within 500 m): a snap that
+/// jumps to another road shows as a step to its neighbours' snaps more
+/// than 50 percent off the archived step. That share is under 3 percent
+/// to 70 m, 10 to 11 percent from 80 to 86 m, then 19 percent at 86 to
+/// 88 m, 25 at 88 to 90 and about 50 past 90, where the nearest numbered
+/// road is a chance one. The widest bend chords seen on the lidar check
+/// were 84 m off the road.
+pub const SNAP_LIMIT_M: f64 = 86.0;
 
 /// A leg whose points mostly kept their archived place is printed loudly.
 pub const LOUD_FALLBACK: f64 = 0.5;
@@ -220,13 +226,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
     };
     let (structures, roads) = match args.value("pbf") {
         Some(p) => {
-            let s = mask::Structures::read(&[PathBuf::from(p)])?;
+            // One extract or several, comma-separated (the main cut stops
+            // at 58.5 W, so Newfoundland comes from its own cut).
+            let pbfs: Vec<PathBuf> = p.split(',').map(PathBuf::from).collect();
+            let s = mask::Structures::read(&pbfs)?;
             println!("{} bridge and tunnel ways read from {p}.", s.len());
             let wanted: std::collections::HashSet<String> = legs
                 .iter()
                 .flat_map(|l| snap::leg_keys(&highway_of(l)))
                 .collect();
-            let r = snap::Roads::read(&[PathBuf::from(p)], &wanted)?;
+            let r = snap::Roads::read(&pbfs, &wanted)?;
             println!(
                 "{} road ways carrying the legs' route numbers or names read from {p}; \
                  heights are read on them within {snap_limit} m.",
@@ -461,7 +470,10 @@ fn update_for(
             ff_core::pyfmt::round_py_n(p.fallback_share() * 100.0, 1)
         )
     } else {
-        format!("every {} mi along the leg's archived road", grades::ELEVATION_STEP_MI)
+        format!(
+            "every {} mi along the leg's archived road",
+            grades::ELEVATION_STEP_MI
+        )
     };
     let heights = format!(
         "Heights read from {dataset} on {today}, {place}; stretches OpenStreetMap (planet of \
