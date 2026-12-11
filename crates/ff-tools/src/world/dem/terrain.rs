@@ -327,8 +327,9 @@ pub fn meta(rolling: f64, mountain: f64, tally: &BTreeMap<&str, usize>) -> Value
         "mean_recall" => RECALL.0,
         "mean_recall_held_out" => RECALL.1,
         "classes" => Value::Object(classes),
-        "source" => "Canadian legs' hpms_terrain and terrain word, from ground relief read from \
-            Natural Resources Canada MRDEM-30; boundaries fitted to FHWA HPMS Terrain_Type on US \
+        "source" => "hpms_terrain and terrain word of the legs that start in Canada or cross \
+            into it from the lower 48, from ground relief read from Natural Resources Canada \
+            MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada); boundaries fitted to FHWA HPMS Terrain_Type on US \
             legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS.",
     })
 }

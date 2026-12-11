@@ -69,6 +69,17 @@ pub fn leg_keys(highway: &str) -> Vec<String> {
                 break;
             }
         }
+        if num.is_none() {
+            // Any other state or province prefix: "US-11", "ME 11", "M-25".
+            num = p.split_once(['-', ' ']).and_then(|(head, rest)| {
+                let rest = rest.trim();
+                (head.len() <= 4
+                    && head.chars().all(|c| c.is_ascii_uppercase())
+                    && !NOT_A_HIGHWAY.contains(&head)
+                    && rest.starts_with(|c: char| c.is_ascii_digit()))
+                .then_some(rest)
+            });
+        }
         match num {
             Some(n) if n.chars().any(|c| c.is_ascii_digit()) => {
                 out.push(format!("#{}", n.to_ascii_uppercase()));
@@ -286,6 +297,12 @@ mod tests {
         assert_eq!(leg_keys("A-20 / QEW"), vec!["#20", "#QEW"]);
         assert_eq!(leg_keys("Route 1A"), vec!["#1A"]);
         assert_eq!(leg_keys("Hwy 401 / I-81"), vec!["#401", "#81"]);
+        // Lower-48 route numbers: "US-11" is ref "US 11", "ME 11" is "ME 11".
+        assert_eq!(leg_keys("US-11 / NY-37"), vec!["#11", "#37"]);
+        assert_eq!(leg_keys("ME 11 and M-25"), vec!["#11", "#25"]);
+        assert_eq!(tags(&[("ref", "US 11")]), vec!["#11"]);
+        // A county road on the leg side names no highway number either.
+        assert_eq!(leg_keys("CR-3"), vec!["n:cr-3"]);
         let k = tags(&[("ref", "CN 3;BC 95"), ("name", "Crowsnest Highway")]);
         assert!(k.contains(&"#3".to_string()) && k.contains(&"#95".to_string()));
         assert!(k.contains(&"n:crowsnest highway".to_string()));

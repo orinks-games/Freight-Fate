@@ -7044,7 +7044,10 @@ loudly when mostly assumed.
       Highway 4, Nanaimo to Port Alberni mile 30.2: a 150 ft slot in the
       lidar along the road, with no structure in the BC inventory.
 - [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
-      grades. After each such leg merges, run
+      grades. The eight lower-48 legs added on 2026-12-09 and 10 (Bangor and
+      Madawaska, Massena with Plattsburgh and Watertown, Ogdensburg and
+      Watertown, both ways) were read 2026-12-11; they keep their HPMS
+      terrain. After each new leg merges, run
       `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
       on it (and `cargo tools dem-terrain --profiles DIR --only ... --write`
       for a Canadian leg).
@@ -7222,10 +7225,26 @@ a carrier slice (owner, 2026-10-26).
       where the road turns, and stay. Five stay 1 to 4 mph under the limit,
       and Sudbury to Sault Ste. Marie mile 185.1 is a real 70 degree turn in
       town.
-- [ ] (Found along the way) The 22 legs filed in US shards that cross into
+- [ ] (Found along the way) Burlington to Saint-Jean-sur-Richelieu reads
+      7.15 percent uphill on I-89 at miles 15.2 to 15.5, steeper than the
+      Interstate standard. One reading there (mile 15.16) found no I-89 way
+      within the snap limit, so it was read on the archived line, 64 ft below
+      the readings either side. The next two snapped 80 m and 52 m off, where
+      wrong snaps are common. The reverse leg reads 3.0 percent on the same
+      ground, and the game calls "a 7.2 percent uphill grade" there. The
+      reading is left as read; it needs the archived line moved onto I-89
+      or a structures record.
+- [x] (Found along the way) The 22 legs filed in US shards that cross into
       Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian
-      and Alaska shards only. Run `dem-profile` and `dem-terrain` on them.
+      and Alaska shards only. Done 2026-12-11: `dem-profile` and
+      `dem-terrain` now take any leg that crosses into Canada, and a
+      whole-map run read 23 such legs (International Falls to Fort Frances
+      too). Each now has the same terrain class as its reverse leg; 13
+      moved from level to rolling and two to mountainous (Bangor to
+      St. Stephen, St. Johnsbury to Sherbrooke). The height tool also
+      missed lower-48 route numbers written "US-11" or "ME 11", so legs on
+      them were read off the road; fixed.
 - [x] Stops on the BC, Yukon and Alaska legs (2026-11-22): 108 stops on 32
       legs from a curated list (`docs/stops/canada-alaska.json`) placed by
       `cargo tools osm-stops`. BC rest areas from the province's open data

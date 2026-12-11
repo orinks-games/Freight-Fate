@@ -22,7 +22,7 @@
 //! segments and elevation samples ([`samples`]) on the legs it read,
 //! labelled with the model and the date, then runs `index-world`.
 //!
-//! Without `--only` it reads every leg that starts in Canada or Alaska.
+//! Without `--only` it reads every leg that starts in Canada or Alaska or crosses into Canada.
 
 pub mod cog;
 pub mod lcc;
@@ -71,12 +71,15 @@ pub const LOUD_FALLBACK: f64 = 0.5;
 /// can carry over a mile of 30 m cells.
 const MARGIN_PTS: f64 = 2.0;
 
-/// Does this leg belong to the task: it starts in Canada or Alaska.
+/// Does this leg belong to the task: it starts in Canada or Alaska, or it
+/// crosses into Canada from the lower 48 (Blaine to Surrey, Detroit to
+/// Windsor). A border leg filed in a US shard runs partly on Canadian
+/// ground, which the lower 48's Valhalla heights do not cover as well.
 pub fn is_north(world: &crate::pyjson::Object, leg: &Value) -> bool {
-    let from = leg.get("from").and_then(Value::as_str).unwrap_or_default();
-    if super::country::city_country(world, from) == "CA" {
+    if super::country::leg_touches(world, leg, "CA") {
         return true;
     }
+    let from = leg.get("from").and_then(Value::as_str).unwrap_or_default();
     world
         .get("cities")
         .and_then(|c| c.get(from))
@@ -420,7 +423,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "tunnel_mi" => ff_core::pyfmt::round_py_n(sum(&|r| r.tunnel_mi), 1),
                 "elevation_samples" => added as i64,
                 "source" => "Grade segments and elevation samples of the legs that start in Canada \
-                    or Alaska, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
+                    or Alaska or cross into Canada, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
                     arc-second (elsewhere), read every 0.1 mi along each leg, at the nearest point \
                     of the leg's own road in OpenStreetMap (planet of 2026-11-30); a point with \
                     no such road within the snap limit is read on the archived road \
