@@ -433,8 +433,16 @@ fn a_queued_time_zone_line_does_not_cut_a_navigation_call() {
         1,
         "the exit call was cut and handed back: {calls:?}"
     );
-    assert_eq!(AfterCrossing::TimeZone.priority(), None);
-    assert_eq!(AfterCrossing::Units.priority(), None);
+    // Every line at a crossing is released at Important since the Blaine
+    // playtest (2026-12-11); the queue still waits for a quiet voice.
+    assert_eq!(
+        AfterCrossing::TimeZone.priority(),
+        Some(EventPriority::Important)
+    );
+    assert_eq!(
+        AfterCrossing::Units.priority(),
+        Some(EventPriority::Important)
+    );
     assert_eq!(
         AfterCrossing::Crossing.priority(),
         Some(EventPriority::Important)
