@@ -7717,9 +7717,17 @@ a carrier slice (owner, 2026-10-26).
       read-out. The read-out presses the speed key while the line is still
       being said, the key's answer cuts it, and the line is handed back in
       full after the answer, as the event voice is meant to do. Driven
-      without the read-out, ten leg starts and twelve town ramps in both
-      countries said each line once. Regression:
-      `states_driving_route_lines_once`.
+      without the read-out in both countries, nine of ten leg starts and
+      eighteen of nineteen town ramps logged their line once. The ramp
+      left over was cut by the drive script's own cruise key. At Prince
+      George the merge was logged twice: the speed-limit line was still
+      playing, and a line that came next flushed the queue. The game log
+      shows the merge handed back before it had started, so it was heard
+      once. One cutter was a real fault: a weather alert found in the first
+      frames of a drive interrupted the road voice, and a merge it cut
+      mid-sentence was said again from the top. Alerts now wait for a quiet
+      road voice. Regression: `states_driving_route_lines_once` and
+      `test_a_warning_waits_for_the_line_it_arrives_on`.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
