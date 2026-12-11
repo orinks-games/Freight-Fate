@@ -17,52 +17,57 @@
 //!    both sides, so no statute reaches it: the same reading both sides
 //!    gives that reading, two readings give the lower (DERIVED).
 //! 4. An untagged stretch at an end of the street with a reading on one
-//!    side takes that reading (DERIVED) when it is no longer than the
-//!    cutoff for the reading's class ([`END_GAP_CUTOFF_MI`]); a longer one,
-//!    or one with no reading beside it, takes what [`street_limit`] gives
-//!    an untagged street there: the statute in town or outside, else
-//!    assumed. Most such ends are a junction sliver of a posted road, left
-//!    untagged where the way was split (Columbus, Indiana: SR 46 posted 40
-//!    ended in 0.22 mile of rural 55).
+//!    side takes that reading (DERIVED) when both hold: (a) it is no
+//!    longer than the cutoff for the reading's class
+//!    ([`END_GAP_CUTOFF_MI`]), and (b) it is no longer than the run of
+//!    that reading beside it, counted across gaps that rule 3 fills with
+//!    the same reading, so the reading covers half or more of what it
+//!    ends up governing. Otherwise it takes what [`street_limit`] gives an
+//!    untagged street there: the statute in town or outside, else assumed.
+//!    Most such ends are a junction sliver of a posted road, left untagged
+//!    where the way was split (Columbus, Indiana: SR 46 posted 40 ended in
+//!    0.22 mile of rural 55). Condition (b) keeps a short tag from setting
+//!    a long street: East Rice Street in Sioux Falls has 0.07 mile tagged
+//!    45 at its end and 1.37 untagged miles, which keep the town's 25.
 //!
 //!    CALIBRATED 2026-12-11 (director ruling) on 3,240 streets tagged end
 //!    to end in 32 sample regions (`FF_SPAN_CALIBRATION`, 140,252 points
-//!    every 0.02 mile). Persistence: the share of points where the reading
-//!    L miles along the same street, either way, is the same reading.
-//!    Statute match: the share where the statutory or assumed fill for the
-//!    spot equals its reading. A class takes the reading up to the longest
-//!    L at which persistence leads clearly; past 2 miles nothing was
-//!    measured, so the statute holds.
+//!    every 0.02 mile). For each point with a reading and each length L,
+//!    the point L miles along the same street, either way, is compared:
+//!    persistence is the share where its reading is the same reading;
+//!    statute match is the share where its statutory or assumed fill
+//!    equals its reading. An end gap of length L takes the reading where
+//!    persistence leads. Past 2 miles nothing was measured, so the statute
+//!    holds.
 //!
 //!    | class (mph)  |  L mi | points  | persistence | statute match |
 //!    |--------------|-------|---------|-------------|---------------|
-//!    | 21 and under |  0.1  |     808 |   88.1%     |    5.4%       |
-//!    |              |  0.25 |     515 |   75.3%     |    7.2%       |
-//!    |              |  0.5  |     274 |   62.8%     |    8.8%       |
-//!    |              |  1.0  |      89 |   62.9%     |    0.0%       |
-//!    | 22 to 32     |  0.1  |  76,017 |   95.7%     |   60.9%       |
-//!    |              |  0.25 |  58,570 |   89.2%     |   60.4%       |
-//!    |              |  0.5  |  40,864 |   77.9%     |   59.5%       |
-//!    |              |  1.0  |  21,158 |   58.4%     |   56.9%       |
-//!    |              |  2.0  |   6,403 |   34.2%     |   54.7%       |
-//!    | 33 to 47     |  0.1  | 145,336 |   95.4%     |    3.5%       |
-//!    |              |  0.25 | 126,966 |   88.9%     |    3.3%       |
-//!    |              |  0.5  | 102,591 |   79.6%     |    3.0%       |
-//!    |              |  1.0  |  65,817 |   64.7%     |    2.1%       |
-//!    |              |  2.0  |  26,531 |   45.0%     |    0.8%       |
-//!    | over 47      |  0.1  |  27,733 |   96.8%     |   29.6%       |
-//!    |              |  0.25 |  25,390 |   93.0%     |   29.7%       |
-//!    |              |  0.5  |  22,145 |   88.0%     |   29.8%       |
-//!    |              |  1.0  |  16,698 |   79.4%     |   29.1%       |
-//!    |              |  2.0  |   9,070 |   64.7%     |   25.4%       |
+//!    | 21 and under |  0.1  |     808 |   88.1%     |   15.0%       |
+//!    |              |  0.25 |     515 |   75.3%     |   25.0%       |
+//!    |              |  0.5  |     274 |   62.8%     |   28.1%       |
+//!    |              |  1.0  |      89 |   62.9%     |   37.1%       |
+//!    | 22 to 32     |  0.1  |  76,017 |   95.7%     |   59.0%       |
+//!    |              |  0.25 |  58,570 |   89.2%     |   55.4%       |
+//!    |              |  0.5  |  40,864 |   77.9%     |   48.5%       |
+//!    |              |  1.0  |  21,158 |   58.4%     |   35.7%       |
+//!    |              |  2.0  |   6,403 |   34.2%     |   19.0%       |
+//!    | 33 to 47     |  0.1  | 145,336 |   95.4%     |    4.5%       |
+//!    |              |  0.25 | 126,966 |   88.9%     |    5.6%       |
+//!    |              |  0.5  | 102,591 |   79.6%     |    7.6%       |
+//!    |              |  1.0  |  65,817 |   64.7%     |    9.5%       |
+//!    |              |  2.0  |  26,531 |   45.0%     |   10.0%       |
+//!    | over 47      |  0.1  |  27,733 |   96.8%     |   29.2%       |
+//!    |              |  0.25 |  25,390 |   93.0%     |   28.8%       |
+//!    |              |  0.5  |  22,145 |   88.0%     |   28.2%       |
+//!    |              |  1.0  |  16,698 |   79.4%     |   26.7%       |
+//!    |              |  2.0  |   9,070 |   64.7%     |   23.7%       |
 //!
-//!    Cutoffs: 1 mile for 21 mph and under (the 1-mile row rests on 89
-//!    points; nothing longer was measured), 0.5 mile for 22 to 32 (at 1
-//!    mile the two shares sit 1.5 points apart, and the statute leads at
-//!    2), 2 miles for 33 to 47 and over 47. The bounds put 50 km/h (31.07
-//!    mph) with 25 and 30 mph, and 80 km/h (49.7 mph) with 50 and over.
-//!    Phillips Avenue opens with 1.29 untagged miles before its 15, past
-//!    the 1-mile cutoff, so it keeps the town's 25 there.
+//!    Persistence leads at every length in every class, and the two never
+//!    cross. Cutoffs: 1 mile for 21 mph and under (no street that slow
+//!    was measured past a mile), 2 miles for the rest. The bounds put
+//!    50 km/h (31.07 mph) with 25 and 30 mph, and 80 km/h (49.7 mph) with
+//!    50 and over. Phillips Avenue opens with 1.29 untagged miles before
+//!    its 15, past the 1-mile cutoff, so it keeps the town's 25 there.
 //! 5. A run of one limit shorter than [`TURNAROUND_MAX_MI`] (420 feet, the
 //!    shortest block the router knows) takes the lower limit beside it
 //!    (DERIVED). A change every few hundred feet is noise, and the lower
@@ -164,13 +169,17 @@ pub struct SpanCounts {
     /// and those that kept the statute or the assumed figure.
     pub end_gaps_to_reading: usize,
     pub end_gaps_to_statute: usize,
+    /// Of `end_gaps_to_statute`: longer than the cutoff for the reading's
+    /// class, and (the rest) longer than the run of the reading beside it.
+    pub end_gaps_past_cutoff: usize,
+    pub end_gaps_longer_than_reading: usize,
 }
 
 /// Rule 4's cutoffs: the longest end gap that takes the reading beside it,
 /// by the reading's class (an upper bound in mph, the cutoff in miles).
 /// CALIBRATED 2026-12-11, see the module doc.
 pub const END_GAP_CUTOFF_MI: [(f64, f64); 4] =
-    [(21.0, 1.0), (32.0, 0.5), (47.0, 2.0), (f64::INFINITY, 2.0)];
+    [(21.0, 1.0), (32.0, 2.0), (47.0, 2.0), (f64::INFINITY, 2.0)];
 
 /// The cutoff for an end gap beside `reading`.
 pub fn end_gap_cutoff_mi(reading: f64) -> f64 {
@@ -178,6 +187,27 @@ pub fn end_gap_cutoff_mi(reading: f64) -> f64 {
         .iter()
         .find(|(upper, _)| reading <= *upper)
         .map_or(0.0, |(_, cutoff)| *cutoff)
+}
+
+/// Miles of the reading `mph` on the street beside run `k`, walking away
+/// from it on `side` (-1 before, 1 after): runs of that reading, and the
+/// gaps between two of them, which rule 3 fills with it.
+fn reading_run_mi(runs: &[Run], starts: &[f64], k: usize, side: isize, mph: f64) -> f64 {
+    let at = |j: isize| usize::try_from(j).ok().and_then(|j| runs.get(j));
+    let mut miles = 0.0;
+    let mut j = k as isize + side;
+    while let Some(run) = at(j) {
+        let carries = match run.reading {
+            Some(r) => r == mph,
+            None => at(j + side).is_some_and(|next| next.reading == Some(mph)),
+        };
+        if !carries {
+            break;
+        }
+        miles += starts[run.end] - starts[run.start];
+        j += side;
+    }
+    miles
 }
 
 /// A stretch: a run of edges with one reading, or none.
@@ -265,7 +295,14 @@ pub fn street_spans(
                     ),
                     (Some(a), None) | (None, Some(a)) => {
                         let gap = starts[run.end] - starts[run.start];
-                        if gap <= end_gap_cutoff_mi(a) {
+                        let side = if before.is_some() { -1 } else { 1 };
+                        let reading_mi = reading_run_mi(&runs, &starts, k, side, a);
+                        if gap > end_gap_cutoff_mi(a) {
+                            counts.end_gaps_past_cutoff += 1;
+                        } else if gap > reading_mi {
+                            counts.end_gaps_longer_than_reading += 1;
+                        }
+                        if gap <= end_gap_cutoff_mi(a) && gap <= reading_mi {
                             counts.end_gaps_to_reading += 1;
                             (
                                 a,

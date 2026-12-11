@@ -179,8 +179,8 @@ fn a_short_untagged_end_takes_the_reading_and_is_priced_at_the_statute() {
 #[test]
 fn a_reading_on_part_of_a_street_holds_only_there() {
     // Tagged 25 on the last 0.22 mile: the untagged 0.6 mile before it is
-    // past the half-mile cutoff for 25, so it takes the statute, 30, stored
-    // and priced, and the tagged stretch keeps its 25.
+    // longer than that reading, so it takes the statute, 30, stored and
+    // priced, and the tagged stretch keeps its 25.
     let streets = stored_and_priced(&town_from(40.9961, None, Some("25 mph")));
     every_edge_priced_as_stored(&streets);
     assert_eq!(limits_along(&streets[0].1), vec![30.0, 25.0]);

@@ -95,6 +95,56 @@ fn a_long_gap_at_the_end_of_a_street_takes_the_statute() {
 }
 
 #[test]
+fn a_short_reading_does_not_set_a_longer_end_gap() {
+    // Sioux Falls, East Rice Street: 1.37 untagged miles, then 0.07 mile
+    // tagged 45 at the gate. The gap is inside the 2-mile cutoff for 45 but
+    // longer than the reading, so it keeps the town's 25, and the 0.07
+    // mile of 45 is then a short stretch that takes the 25 beside it.
+    let (spans, counts) = spans_of(&[town(1.37, None), town(0.07, Some(45.0))]);
+    assert_eq!(
+        shape(&spans),
+        vec![
+            (0.0, 25.0, LimitSource::Statutory),
+            (1.37, 25.0, LimitSource::Derived)
+        ]
+    );
+    assert_eq!(spans[1].input, Some(SpanInput::ShortStretch));
+    assert_eq!(
+        (
+            counts.end_gaps_to_reading,
+            counts.end_gaps_to_statute,
+            counts.end_gaps_past_cutoff,
+            counts.end_gaps_longer_than_reading
+        ),
+        (0, 1, 0, 1)
+    );
+}
+
+#[test]
+fn an_end_gap_counts_the_reading_across_a_filled_gap() {
+    // 0.3 of 30, 0.05 untagged, 0.3 of 30: the reading beside the 0.5-mile
+    // end gap runs 0.65 mile, so the gap takes it.
+    let (spans, counts) = spans_of(&[
+        town(0.3, Some(30.0)),
+        town(0.05, None),
+        town(0.3, Some(30.0)),
+        town(0.5, None),
+    ]);
+    assert_eq!(
+        spans.iter().map(|s| s.mph).collect::<Vec<_>>(),
+        vec![30.0; spans.len()]
+    );
+    assert_eq!(
+        spans.last().unwrap().input,
+        Some(SpanInput::EndGapAdjacentReading)
+    );
+    assert_eq!(
+        (counts.end_gaps_to_reading, counts.end_gaps_to_statute),
+        (1, 0)
+    );
+}
+
+#[test]
 fn a_short_gap_at_the_end_of_a_street_takes_the_reading_beside_it() {
     // Columbus, Indiana: SR 46 posted 40 ends in a 0.22-mile untagged
     // sliver at the Jonesville junction, outside town (55 by statute).
@@ -117,7 +167,7 @@ fn a_short_gap_at_the_end_of_a_street_takes_the_reading_beside_it() {
     );
     // A 15 carries a mile; past it the statute holds.
     assert_eq!(end_gap_cutoff_mi(15.0), 1.0);
-    assert_eq!(end_gap_cutoff_mi(31.07), 0.5);
+    assert_eq!(end_gap_cutoff_mi(31.07), 2.0);
     assert_eq!(end_gap_cutoff_mi(45.0), 2.0);
     assert_eq!(end_gap_cutoff_mi(55.0), 2.0);
 }

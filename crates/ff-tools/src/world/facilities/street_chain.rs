@@ -268,6 +268,8 @@ impl StreetCounts {
             "short_stretches_folded" => self.spans.short_folded,
             "end_gaps_to_reading" => self.spans.end_gaps_to_reading,
             "end_gaps_to_statute" => self.spans.end_gaps_to_statute,
+            "end_gaps_past_cutoff" => self.spans.end_gaps_past_cutoff,
+            "end_gaps_longer_than_reading" => self.spans.end_gaps_longer_than_reading,
         })
     }
 }

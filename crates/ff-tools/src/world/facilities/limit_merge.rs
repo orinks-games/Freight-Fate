@@ -33,10 +33,12 @@ const USAGE: &str = "usage: cargo tools facility-limit-merge --base FILE --fresh
                      --output FILE [--write]";
 
 /// Street counts each chain carries that the meta sums over the file.
-const SUMMED_COUNTS: [&str; 3] = [
+const SUMMED_COUNTS: [&str; 5] = [
     "junction_readings_left_out",
     "end_gaps_to_reading",
     "end_gaps_to_statute",
+    "end_gaps_past_cutoff",
+    "end_gaps_longer_than_reading",
 ];
 
 /// Fields of a chain that the re-annotation rewrites.
