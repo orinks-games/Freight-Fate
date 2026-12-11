@@ -136,6 +136,7 @@
 - **Freeway traffic, passing vehicles and ramp cross traffic now use real recordings.** Vehicles driving alongside hold a steady exterior sound by lane.
 - **The GPS no longer calls out low bridges and weight limits.** Your route already clears every one of them.
 - **The player manual has been rewritten in a clearer, more conversational style and covers 2.0,** including Alaska and Canada, the border, units, carriers and the hours rules in each place.
+- **The manual has new pages on hours of service and on going home.** They cover restarts, destination requests, road trips and time off.
 - **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
 - **F1 in a text field now repeats how the field works.**
 - **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**

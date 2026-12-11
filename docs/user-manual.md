@@ -10,6 +10,7 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Quick start](#quick-start)
 - [Menu controls](#menu-controls)
 - [Terminal and garage](#terminal-and-garage)
+- [Home terminal and time off](#home-terminal-and-time-off)
 - [Business status](#business-status)
 - [Dispatch and jobs](#dispatch-and-jobs)
 - [Pickup, loading, and route planning](#pickup-loading-and-route-planning)
@@ -26,7 +27,8 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Road events, weather, and rest stops](#road-events-weather-and-rest-stops)
 - [Enforcement, your record, and your CDL](#enforcement-your-record-and-your-cdl)
 - [When you owe money](#when-you-owe-money)
-- [Hours of service and fatigue](#hours-of-service-and-fatigue)
+- [Hours of service](#hours-of-service)
+- [Fatigue](#fatigue)
 - [Team driving](#team-driving)
 - [Status screens](#status-screens)
 - [Driver apps](#driver-apps)
@@ -118,11 +120,11 @@ Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own reg
 
 ### Choosing your carrier and home terminal
 
-Sixty-seven carriers hire drivers, thirteen of them in Canada. The career start list names how many hire in your home city, then lists local carriers, then regional, then national, nearest terminal first in each group, with the owner-operator start last. Each row says the carrier's kind, what freight it leans toward, its longest loads, and the terminal where your truck starts. Press F1 on a row for more.
+Sixty-nine carriers hire drivers, thirteen of them in Canada. The career start list names how many hire in your home city, then lists local carriers, then regional, then national, nearest terminal first in each group, with the owner-operator start last. Each row says the carrier's kind, what freight it leans toward, its longest loads, and the terminal where your truck starts. Press F1 on a row for more.
 
 | Kind | Where it hires | What it hauls |
 | --- | --- | --- |
-| National | Anywhere in the lower 48. You start at its terminal nearest your home. | Loads of any length. Some nationals lean toward one kind of freight, such as refrigerated loads, doubles, or steel, machinery and lumber. |
+| National | Anywhere in its own country: the lower 48 for a US national, the ten provinces for a Canadian one. You start at its terminal nearest your home. | Loads of any length. Some nationals lean toward one kind of freight, such as refrigerated loads, doubles, or steel, machinery and lumber. |
 | Regional | Within about 250 miles of one of its terminals. | Shorter runs, mostly inside its area. |
 | Local | Within about 50 miles of its terminal. | Short runs around one city or port. |
 
@@ -150,7 +152,7 @@ Summit is a national with more long-haul and high-value lanes. It pays a better 
 
 Whichever start you choose, you're at level one. A company driver begins with 5,000 dollars, a full tank, and carrier equipment. A leased-on owner starts with 18,000 dollars and a new truck, but also has its operating costs to cover.
 
-Your home terminal is your carrier's own terminal, named for the carrier and the city, such as Northstar Freight Lines Chicago terminal. A new career starts there, even when it is in another city from your home. At the terminal, the game says where your truck is: at your carrier's terminal, at the facility where you last delivered, at a truck stop, or just the city.
+Your home terminal is your carrier's own terminal, named for the carrier and the city, such as Northstar Freight Lines Chicago terminal. A new career starts there, even when it is in another city from your home. At the terminal, the game says where your truck is: at your carrier's terminal, at the facility where you last delivered, at a truck stop, or just the city. [Home terminal and time off](#home-terminal-and-time-off) explains going home and steering your work toward a city.
 
 The first-day briefing gives you an initial objective and explains the costs you'll face. Once you've accepted dispatch, Career plan shows the next step in your career. You'll come back to the same work cycle: collect freight, deliver it, read the settlement, and find another load at the next terminal. Fuel and legal rest need room in that plan.
 
@@ -180,7 +182,7 @@ On a controller, D-pad up reads where you are, D-pad left the weather, and D-pad
 
 Check those readouts before you need a stop. T plans a stop for fuel, a break, sleep or food while you're rolling; X signals for its exit. Keep an eye on your legal driving time as well as the delivery clock. Alt+A tells you how much time you've used at the wheel and on duty. Alt+S tells you when your break is due, and Alt+D tells you what will end the shift and which rest stops you can reach.
 
-When a break is due, pull into a stop and take it before driving farther. Don't wait for the 11-hour driving limit: your break can come due earlier, and under Realistic hours of service your work day can end before you've driven 11 hours. A short break won't reset your hours. Check the [hours and fatigue guide](#hours-of-service-and-fatigue) when you're deciding whether you need a break or sleep.
+When a break is due, pull into a stop and take it before driving farther. Don't wait for the 11-hour driving limit: your break can come due earlier, and under Realistic hours of service your work day can end before you've driven 11 hours. A short break won't reset your hours. Check the [hours of service guide](#hours-of-service) when you're deciding whether you need a break or sleep.
 
 ### Reaching the receiver
 
@@ -273,14 +275,17 @@ The terminal is your stop between jobs. Before taking another load, you can revi
 | Apply to a carrier | Only when no carrier employs you. Lists the carriers that would take you on from your home; there is no dispatch board until one does. |
 | Wait out the CDL suspension | Only while your CDL is suspended or disqualified. The clock jumps to the day it ends; your money, truck and record stay as they are. |
 | Truck dealer | Owner-operators only. Browse tractors at the local dealer, buy one, or switch between the trucks you own. The intro names a local dealer when one is listed for that area. |
-| Drive to a nearby city without a trailer | Owner-operators only. Drive empty to a nearby city, or choose **Browse by region** to pick any reachable city. **Empty reposition (on duty)** costs fuel and hours of service, and the dispatch board there opens on arrival. **Personal road trip (off duty)** goes up to 600 miles, has no deadline and uses no hours of service; you sleep or take time off in town before driving again. |
-| Take time off here | Shown after you reach your destination request, or after a personal road trip. Take one to three days off; under Realistic hours of service, two or more days reset your weekly hours. You can also clear the destination request here, or, on your own authority, move your home base to this city. |
-| Destination request | Pick any reachable city. Dispatch then favors paid loads heading there. Change or clear the request here. |
+| Choose a carrier | Only for a career carried over from 1.9 with Prairie Link Regional, and only once. Stay with Prairie Link or pick another carrier; the dispatch board opens once you choose. |
+| Drive to a nearby city without a trailer | Owner-operators only. Drive empty to another city's dispatch board, on duty, or take an off-duty personal road trip. See [Personal road trips](#personal-road-trips). |
+| Ferry sailings | Owner-operators only, in a ferry port. Board a ferry with the truck. See [Ferries](#ferries). |
+| Take time off here | Shown after you reach your destination request, or after a personal road trip. Take one to three days off. See [Taking time off](#taking-time-off). |
+| Destination request | Pick any reachable city. Dispatch then favors paid loads heading there. See [Destination request](#destination-request). |
 | Career plan | Review your next career objective after the first dispatch. |
 | Business status | Review company-driver or owner-operator status. |
 | Garage | Refuel, repair, service the tires, brakes, and engine, buy snow chains, and wash the truck; owner-operators can also switch to winter tires, buy upgrades, buy tractors, switch owned tractors, add trailer programs, or buy trailers after own authority. |
 | Request pay advance | Draw cash against your next load when you are broke. |
 | Career stats | Review level, reputation, deliveries, career totals, the endorsements you hold, your dispatch trust, your safety record and CDL status, and any balance you owe. Choose Citations and violations to review the newest first: what each was, why, what it cost, when, and where. |
+| Achievements | Review the current career's achievements. |
 | Licenses and training | Book any credential course, from manual transmission training to the LCV certificate. F1 on an option says what the credential unlocks and how you get it: the level the carrier sponsors it at, or the level you can pay for it early. The table under Licenses and training below lists them all. |
 | Truck status | Review truck model, fuel, tank size, damage and its band, tire wear, and road grime. |
 | Walk around the truck | A pre-trip walk-around that finds what a roadside inspector would find on the tractor. It takes 15 minutes on duty. |
@@ -288,6 +293,8 @@ The terminal is your stop between jobs. Before taking another load, you can revi
 | Logbook | Review your Record of Duty Status: what you are doing now, your hours limits, today's totals, under Realistic hours of service the hours worked on each earlier day of the last 8, and the recent entries, shown in your home terminal's time zone. |
 | Sleep 10 hours | Rest at the terminal and reset hours of service. When the sleep finishes a restart, it also says "Weekly hours reset." |
 | Take a 34-hour restart | Shown under Realistic hours of service once a day or less of your weekly hours is left. Free at your home city or home terminal; away from home, offers a paid motel room or a free parking-lot restart with poor rest. Rests 34 hours off in a row, 36 under Canadian rules, and resets your weekly hours. |
+| Park at the terminal and go home | Company drivers, at their home terminal. Leave the truck in the yard and go home. See [Going home between loads](#going-home-between-loads). |
+| Park the truck at home | Company drivers, in their home city, when the carrier allows it. Keep the truck at home while you are off. |
 | Save game | Save the current career. |
 | Settings | Open settings categories. |
 | Quit to main menu | Save and return to the title menu. |
@@ -320,11 +327,57 @@ Owners can also choose tire compounds and buy upgrades for torque, drag, tank ca
 
 As an owner, Truck dealer lets you browse tractors, buy one, or switch to another truck you already own. Garage also gives you access to owned trucks and trailer programs. A specialty program opens equipment for suitable freight; after reaching own authority, you can buy your own trailers. The [business guide](#business-status) explains the progression and costs.
 
-Drive to a nearby city without a trailer lets an owner travel empty to another dispatch board, or open **Browse by region** to pick any reachable city. Then choose how to drive. An **Empty reposition (on duty)** uses fuel and legal hours, pays nothing, and opens the board there on arrival. A **Personal road trip (off duty)** goes up to 600 miles, about a day's drive. It has no deadline and uses no hours of service. In Canada only the first 75 kilometers are off duty, as Canadian rules allow for personal use; past that, the rest of the trip counts as driving time on your hours. Fuel, fatigue, weather, traffic and open scales still apply. When you arrive, sleep or take time off in town before the dispatch board opens, before any on-duty move, and before another road trip. Check whether the work you hope to find is worth the fuel before leaving.
+Drive to a nearby city without a trailer lets an owner move the truck to another dispatch board, on duty, or take an off-duty personal road trip. [Personal road trips](#personal-road-trips) explains both.
 
 ### Licenses and training
 
 If a load needs a qualification you don't have, visit Licenses and training. Carrier certificates become available as you gain levels, and paying for some courses lets you qualify earlier. Endorsements and cards open particular kinds of freight. Hazmat and TWIC also involve background checks that take game days, so they aren't immediate purchases. For bulk fuel, you'll need both tank and hazmat endorsements, which form the X combination. Training takes time too: check your hours and fatigue before heading out afterward.
+
+## Home terminal and time off
+
+Your career has two home places. Your home city is where you live. Your home terminal is your carrier's own terminal, named for the carrier and the city, such as Northstar Freight Lines Chicago terminal. A new career starts at the home terminal, even when it is in another city from your home. Restarts are free at either place.
+
+### Going home between loads
+
+A company driver can go home from the terminal between loads. The terminal menu offers two ways:
+
+- **Park at the terminal and go home.** Offered at your home terminal. The truck stays in the yard, and you go to your home city.
+- **Park the truck at home.** Offered in your home city when your carrier lets drivers keep the truck at home. The local carriers do.
+
+At home, the terminal menu is short: Return to work, Sleep 10 hours, Logbook, Settings and Quit to main menu. Under Realistic hours of service the restart rows are there too, and they are free. Wait out the CDL suspension is offered while your CDL is suspended. Time at home is off duty.
+
+Return to work puts you back at the terminal. If the truck is parked at home, you first drive it to the terminal, empty.
+
+### Heading home
+
+When home time comes near, dispatch favors loads heading back toward your home terminal, or toward your home city if no carrier employs you. Under Realistic hours of service, home time is near once a day or less of your weekly hours is left. Under Relaxed hours of service, it is near once you have worked 36 hours in the last 8 days. A board row says "This load works you toward home." when only some loads on the board do. The job details always say it.
+
+### Local carriers
+
+A local carrier hires within about 50 miles of its terminal and runs short loads around one city or port. It pays a set amount for each load, whatever the miles, plus an on-time bonus. Its dispatch board favors short runs, and it lets you park the truck at home.
+
+### Destination request
+
+Any driver can ask dispatch to work them toward a city. Choose Destination request at the terminal, then pick a region and a city. While the request is set, dispatch favors paid loads heading there. A board row says "This load works you toward Phoenix." or "This load takes you to Phoenix." The terminal row names the city, as in "Destination request: Phoenix". Choose it again to change or clear the request.
+
+When you arrive, the row reads "Destination request: arrived in Phoenix", and the terminal offers Take time off here.
+
+### Taking time off
+
+Take time off here appears after you reach your destination request, and after a personal road trip. Take one, two or three days off. You wake fully rested. Under Realistic hours of service, two or more days also reset your weekly hours. The same menu clears the destination request, and on your own authority it can move your home base to this city.
+
+### Personal road trips
+
+An owner-operator can drive the truck to another city off duty, as a personal road trip. At the terminal, choose Drive to a nearby city without a trailer. Pick a nearby city, or choose **Browse by region** to pick any reachable city. Then choose how to drive:
+
+- **Empty reposition (on duty).** It uses fuel and hours of service and pays nothing. The dispatch board there opens when you arrive.
+- **Personal road trip (off duty).** It goes up to 600 miles, about a day's drive. It has no deadline and uses no hours of service. In Canada only the first 75 kilometers are off duty, as Canadian rules allow for personal use. Past that, the rest of the trip counts as driving time.
+
+Fuel, fatigue, weather, traffic and open scales still apply on a road trip. When you arrive, sleep or take time off in town. Until you do, the dispatch board stays closed, and so do any on-duty move and another road trip. Check whether the work you hope to find is worth the fuel before you leave.
+
+### Moving your home base
+
+On your own authority, you can move your home city and home terminal to another city in your home country. Park in that city, then choose **Move home base** in Business status or in Take time off here. It costs 1,500 dollars. Press it twice to confirm.
 
 ## Business status
 
@@ -348,7 +401,7 @@ As a company driver, you're paid wages and bonuses from what the carrier earns. 
 | Bulk trailer program | Opens grain, farm inputs, and loose bulk cargo for owner-operators. |
 | Owned trailer | Own-authority drivers can buy dry van, reefer, flatbed, or bulk trailers. Matching direct freight uses an owned-trailer reserve at settlement. |
 
-There are 30 career levels. If you're driving for a company and want to buy in as an owner, the option opens at level 18. You'll also need 35 deliveries, reputation of 80, no outstanding advance, and enough money for the cheapest sleeper tractor, 31,000 dollars, while keeping 10,000 dollars in working capital. Business status tells you which requirements you still need to meet.
+There are 40 career levels. If you're driving for a company and want to buy in as an owner, the option opens at level 18. You'll also need 35 deliveries, reputation of 80, no outstanding advance, and enough money for the cheapest sleeper tractor, 31,000 dollars, while keeping 10,000 dollars in working capital. Business status tells you which requirements you still need to meet.
 
 The buy-in lists every sleeper tractor at its dealer price, cheapest first, and marks the one you drive now. Press Enter on a tractor to hear its price and what you would have left, then press Enter again to buy it.
 
@@ -362,9 +415,11 @@ Authority preparation can open at level 21. Own authority can open at level 25, 
 
 On your own authority, loads stay in your own country until you apply for Canadian authority in Business status (a driver based in Canada applies for US authority). The application costs 2,500 dollars, needs a CDL that isn't suspended and a record a carrier's review wouldn't hold back, and is approved about 10 days later while you keep driving. Then dispatch lists loads into Canada and through Canada to Alaska. Going back to company driving, or losing the truck, ends it.
 
-On your own authority, parked in another city in your home country, Business status and Take time off here also offer **Move home base**. It costs 1,500 dollars and moves your home city and home terminal to that city. Press it twice to confirm.
+On your own authority, Business status also offers **Move home base**. See [Moving your home base](#moving-your-home-base).
 
 Owners can open Truck dealer from the terminal. Upgrades apply across the fleet, but the condition of each truck belongs to that truck.
+
+The levels past 30 add rewards of their own. From level 31 the dispatch board shows nine offers. From level 33 a company driver's carrier adds experience pay to every settlement: 1 percent of the load, then 2 percent at level 36 and 3 percent at level 39. At the same levels, an owner-operator's settlement service fee and factoring fee each drop half a point.
 
 Company drivers never buy a truck: the carrier assigns one from a fleet that improves with your level. You start in the yard standard truck, then dispatch moves you up to the regional fleet at level 4, the long-haul fleet at level 9, the premium fleet at level 13, and first pick of the yard at level 17, at no cost to you. Before level 9, dispatch assigns a spare suited to each load, and each spare keeps its own fuel, wear, and damage. From level 9, you keep one truck for every load until the next fleet. Career stats names your current fleet and the next one.
 
@@ -378,7 +433,7 @@ When cash is short, you can request a capped advance against your next load. Roa
 
 Early in a company career, dispatch assigns your load. You can decline, but each refusal costs reputation and uses one of your limited refusals. Load choice opens at level 8 unless low trust restricts it. Even when you choose the freight, the company still assigns the route. Owners choose their own routes.
 
-Freight supply, lane pay, and board size also shift with regional freight geography and the seasons. Press Tab on the dispatch board for Market watch, including regional freight conditions and seasonal shifts where you are parked. Away from home near home time, dispatch favors loads heading back toward your home terminal, or your home city if you have no carrier. A board row says "This load works you toward home." when only some loads on the board do; Job details always say it. You can also set a **Destination request** at the terminal to steer toward any reachable city. While it is set, dispatch favors paid loads heading there, and a board row says "This load works you toward Phoenix." or "This load takes you to Phoenix." When you arrive, the terminal offers **Take time off here**. From level 3, dispatch also offers an occasional planned two-load tour: choose Accept two-load tour to haul leg 1 and reserve leg 2 on the destination dispatch board, or Take first leg only to leave the second leg unbooked. Some afternoon or evening offers also carry a next-morning pickup window ("Ready ..."), letting you rest first or drive to the shipper and choose Wait for pickup there.
+Freight supply, lane pay, and board size also shift with regional freight geography and the seasons. Press Tab on the dispatch board for Market watch, including regional freight conditions and seasonal shifts where you are parked. Away from home near home time, dispatch favors loads heading back toward your home terminal, and a **Destination request** steers your loads toward any city you pick; see [Home terminal and time off](#home-terminal-and-time-off). When the board in your city has no load you can take, dispatch sends a company driver's truck empty to the nearest city with one, and pays the empty miles. From level 3, dispatch also offers an occasional planned two-load tour: choose Accept two-load tour to haul leg 1 and reserve leg 2 on the destination dispatch board, or Take first leg only to leave the second leg unbooked. Some afternoon or evening offers also carry a next-morning pickup window ("Ready ..."), letting you rest first or drive to the shipper and choose Wait for pickup there.
 
 Before accepting a job, press F1, or Back on a controller, to hear what you're taking on. The details cover cargo, weight and gross-weight margin, facilities, distance, gross pay, estimated take-home, deadline, and required equipment. Remember that fuel adds weight too. The market note tells you whether pricing for that cargo is tight or loose, and owner-operators also hear the destination market's freight conditions when they stand out, and how far the lane rate sits above or below average. Deadlines allow for route speeds and legal rest; the details explain the break and sleep allowances, and under Realistic hours of service warn when a run requires a 34-hour or 36-hour restart along the way.
 
@@ -435,13 +490,14 @@ Laredo has two border transfer yards for freight to and from Mexico. A southboun
 The map reaches past the lower 48:
 
 - **Alaska**, from the Alaska Highway at Tok and Delta Junction to Fairbanks, North Pole and the Fort Knox mine, up the Dalton Highway through Coldfoot to Deadhorse, and south to Anchorage, Palmer, Wasilla, Port MacKenzie, the Kenai Peninsula (Kenai, Nikiski, Soldotna, Homer, Seward), Valdez and Glennallen. Whittier is reached only through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll. Skagway and Haines connect to the Yukon by road.
-- **British Columbia and the Yukon**, along the Alaska Highway from Dawson Creek, Fort St. John and Fort Nelson to Watson Lake, Whitehorse and Haines Junction, across southern BC from Vancouver and Surrey through Hope, Kamloops, Kelowna and Cranbrook, north through Williams Lake and Quesnel to Prince George, west on the Yellowhead Highway through Vanderhoof, Smithers and Terrace to Kitimat and Prince Rupert, and up the Stewart-Cassiar Highway to Watson Lake, with the branch to Stewart and Hyder, Alaska. In the Yukon, the Klondike Highway runs north from Whitehorse through Carmacks to Dawson City.
-- **Alberta, Saskatchewan and Manitoba**, on the Trans-Canada and Yellowhead highways through Calgary, Edmonton, Regina, Saskatoon and on to Winnipeg. From Winnipeg, Highway 6 runs north through Ashern and Grand Rapids to Thompson. North of Edmonton, Highway 63 reaches Fort McMurray, and Highway 2 runs through Slave Lake to Peace River.
+- **British Columbia and the Yukon**, along the Alaska Highway from Dawson Creek, Fort St. John and Fort Nelson to Watson Lake, Whitehorse and Haines Junction, across southern BC from Vancouver and Surrey through Hope, Kamloops, Kelowna and Cranbrook, north through Williams Lake and Quesnel to Prince George, west on the Yellowhead Highway through Vanderhoof, Smithers and Terrace to Kitimat and Prince Rupert, and up the Stewart-Cassiar Highway to Watson Lake, with the branch to Stewart and Hyder, Alaska. In the Yukon, the Klondike Highway runs north from Whitehorse through Carmacks to Dawson City. Delta, by the Tsawwassen ferry terminal, has the container port, and BC Ferries crosses to Nanaimo on Vancouver Island, with a road on to Port Alberni.
+- **Alberta, Saskatchewan and Manitoba**, on the Trans-Canada and Yellowhead highways through Calgary, Edmonton, Regina, Saskatoon and on to Winnipeg. From Winnipeg, Highway 6 runs north through Ashern and Grand Rapids to Thompson, and Highway 10 runs from Brandon through Dauphin and Swan River to The Pas and Flin Flon. North of Edmonton, Highway 63 reaches Fort McMurray, and Highway 2 runs through Slave Lake to Peace River.
 - **The Northwest Territories**, up the Mackenzie Highway from Peace River through High Level to Hay River, then across the Deh Cho Bridge over the Mackenzie River to Yellowknife. The Deh Cho Bridge charges trucks a toll going north only, 168 Canadian dollars.
-- **Ontario and Quebec**, from Windsor and Sarnia through London, Toronto, Ottawa and Montréal to Quebec City, and across the north on Highways 17 and 11 from Kenora and Thunder Bay to Sault Ste. Marie, Timmins and North Bay. In northern Quebec, Routes 172 and 138 run from Saguenay along the north shore to Baie-Comeau and Sept-Îles, with no ferry, and Chibougamau is reached from Saguenay on Routes 170 and 167 and from Val-d'Or on Route 113.
-- **New Brunswick, Nova Scotia and Prince Edward Island**, through the Houlton and Calais crossings, with the Cobequid Pass toll each way and the Confederation Bridge toll, which is charged only leaving Prince Edward Island.
+- **Ontario and Quebec**, from Windsor and Sarnia through London, Toronto, Ottawa and Montréal to Quebec City, and across the north on Highways 17 and 11 from Kenora and Thunder Bay to Sault Ste. Marie, Timmins and North Bay. Highway 101 joins Wawa and Timmins through Chapleau, and Highway 11 runs west from Thunder Bay to Fort Frances, where a toll bridge crosses to International Falls, Minnesota. In northern Quebec, Routes 172 and 138 run from Saguenay along the north shore to Baie-Comeau and Sept-Îles, with no ferry, and Chibougamau is reached from Saguenay on Routes 170 and 167 and from Val-d'Or on Route 113.
+- **New Brunswick, Nova Scotia and Prince Edward Island**, through the Houlton, Calais and Madawaska crossings, with the Cobequid Pass toll each way and the Confederation Bridge toll, which is charged only leaving Prince Edward Island.
+- **Newfoundland**, from Port aux Basques along the Trans-Canada Highway through Corner Brook, Deer Lake, Grand Falls-Windsor, Gander and Clarenville to St. John's, with Route 100 to Argentia. Marine Atlantic crosses from North Sydney, Nova Scotia.
 
-Some places have no road yet. Juneau and Ketchikan are on the map, reached only by ferry (see Ferries). Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, and Newfoundland only by a ferry the game does not run yet, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, The Pas and Flin Flon, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
+Juneau, Ketchikan, Vancouver Island and Newfoundland are reached only by ferry; see [Ferries](#ferries). Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
 
 ### Freight in Alaska and Canada
 
@@ -453,17 +509,23 @@ A Canadian carrier's board is the mirror. It offers loads inside Canada and load
 
 ### Ferries
 
-The Alaska Marine Highway sails from Bellingham, Washington, to Ketchikan, Juneau, Haines and Skagway, between Haines and Skagway, and between Whittier and Valdez. The Bellingham ship sails once a week, on Friday evening, calls at Ketchikan on Sunday and Juneau on Monday, and takes about three days to Haines or Skagway; it does not sail in the last week of November. No road reaches Juneau or Ketchikan: a truck comes and goes on the ship. Day boats also run between Juneau and Haines (about four and a half hours) and Juneau and Skagway (about six and a half). The day boat between Haines and Skagway takes about an hour. The Whittier and Valdez ferry takes five to six hours and does not sail from October to mid-January.
+Three ferry lines carry trucks:
 
-An owner-operator with no load can board at the terminal in any of these towns: choose Ferry sailings. Each row names the far port, when the next sailing you can still check in for leaves, when it arrives on the far port's clock, and the fare for your truck. Enter opens the sailing; choose Board to pay the fare and cross. F1 on Board says how long you will be off duty in all. The game saves, the clock moves to the docking time, and you are parked at the far port's ferry terminal with its dispatch board. You hear where you docked, the day and time, and how long you were off duty, then whether your weekly hours reset, the new time zone and the new hours rules if any of them changed. A company driver has no ferry row: the carrier decides where its truck goes. In Alaska, the help of "Drive to a nearby city without a trailer" names the ports the Bellingham ship sails from.
+- **The Alaska Marine Highway** sails from Bellingham, Washington, to Ketchikan, Juneau, Haines and Skagway, between Haines and Skagway, and between Whittier and Valdez. The Bellingham ship sails once a week, on Friday evening. It calls at Ketchikan on Sunday and Juneau on Monday, and takes about three days to Haines or Skagway. It does not sail in the last week of November. Day boats also run between Juneau and Haines (about four and a half hours) and Juneau and Skagway (about six and a half). The day boat between Haines and Skagway takes about an hour. The Whittier and Valdez ferry takes five to six hours and does not sail from October to mid-January. No road reaches Juneau or Ketchikan: a truck comes and goes on the ship.
+- **BC Ferries** sails between Tsawwassen, in Delta, and Duke Point, by Nanaimo on Vancouver Island, eight times a day. The crossing takes two hours.
+- **Marine Atlantic** sails from North Sydney, Nova Scotia, to Port aux Basques, Newfoundland, three times a day all year. The crossing takes seven hours. In summer, from late June to early October, it also sails to Argentia three times a week, a crossing of about sixteen and a half hours.
 
-Some loads ride the ferry. A load goes by road when your carrier may run the road and it is within your reach. Otherwise dispatch may book it across the water on the first sailing you can make, and the board line names the ferry and its port town. F1 on the load names the sailing and the check-in time. A load rides only on one trailer of 48 feet or less, under 70,000 pounds gross, and never placarded. Drive to the ferry terminal and you check in. If the sailing has left, you are rebooked on the next one. The deadline does not move, so the load will be late. Choose Board the ferry. You hear where you docked, then drive on to the receiver. The shipper pays the fare inside the load's pay. The carrier buys a company driver's ticket, and an owner-operator's fare comes out of the load's settlement on its own line. Pay counts only the miles you drive.
+An owner-operator with no load can board at the terminal in any of these ports: choose Ferry sailings. Each row names the far port, when the next sailing you can still check in for leaves, when it arrives on the far port's clock, and the fare for your truck. A Canadian fare is said in Canadian dollars, then in US dollars. Enter opens the sailing; choose Board to pay the fare and cross. F1 on Board says how long you will be off duty in all. The game saves, the clock moves to the docking time, and you are parked at the far port's ferry terminal with its dispatch board. You hear where you docked, the day and time, and how long you were off duty. Then you hear whether your weekly hours reset, the new time zone and the new hours rules, if any of them changed. A company driver has no ferry row: the carrier decides where its truck goes. In Alaska, the help of "Drive to a nearby city without a trailer" names the ports the Bellingham ship sails from.
+
+Some loads ride the ferry. A load goes by road when your carrier may run the road and it is within your reach. Otherwise dispatch may book it across the water on the first sailing you can make, and the board line names the ferry and its port town. F1 on the load names the sailing and the check-in time. No ferry carries a placarded load, and a load rides on one trailer only. On the Alaska ships that trailer is 48 feet or less, under 70,000 pounds gross. Drive to the ferry terminal and you check in. If the sailing has left, you are rebooked on the next one. The deadline does not move, so the load will be late. Choose Board the ferry. You hear where you docked, then drive on to the receiver. The shipper pays the fare inside the load's pay. The carrier buys a company driver's ticket, and an owner-operator's fare comes out of the load's settlement on its own line. Pay counts only the miles you drive.
+
+Nobody hires on Vancouver Island or Newfoundland, and neither can be a new career's home. Their boards send freight back across the water. The island stores ship general freight, so a new driver is never left with no load to take.
 
 If you are in a port town with no load and no road out, you can board without the fare, and it goes on what you owe.
 
 A company driver in a port town with no load to take and no road their carrier may run is sent across on the ship by dispatch: the row names the port, for example "Reposition to Bellingham by ferry". From Juneau or Ketchikan it is the shortest crossing to a town with a load. No carrier hires in Juneau or Ketchikan, and neither can be a new career's home. The carrier pays the fare, and the crossing pays nothing, since no miles are driven. Accepting it boards you at once.
 
-The wait at the terminal and the crossing are logged off duty, as US rules allow when the driver is relieved of all duty aboard. A crossing of 10 hours or more resets your daily hours, and under Realistic hours of service the Bellingham crossing is long enough to reset your weekly hours.
+The wait at the terminal and the crossing are logged off duty, as US rules allow when the driver is relieved of all duty aboard. Under Canadian rules, a crossing of more than 5 hours is logged as sleeper berth. The rules of the port where you board decide. A crossing of 10 hours or more resets your daily hours, and under Realistic hours of service the Bellingham crossing is long enough to reset your weekly hours.
 
 ### Speeds, distances and money
 
@@ -473,20 +535,11 @@ Diesel in each province and territory costs what it does there, and a Canadian p
 
 ### Hours rules where you drive
 
-Hours of service follow the place the truck is in, and you hear the new rules as you cross into each place:
-
-| Where | Rules |
-| --- | --- |
-| The lower 48 | 11 hours of driving after a 10-hour rest, a 30-minute break after 8 hours of driving, a 14-hour work day, and 70 weekly hours in 8 days. |
-| Alaska | 15 hours of driving, a 20-hour work day, no 30-minute break, and 80 weekly hours in 8 days. |
-| Canada south of 60 degrees north | 13 hours of driving after an 8-hour rest, a 16-hour work day with 14 hours of work in it, and 70 weekly hours in 7 days. |
-| North of 60 degrees north: the Yukon and the Northwest Territories | 15 hours of driving, a 20-hour work day with 18 hours of work in it, and 80 weekly hours in 7 days. |
-
-Under Relaxed hours of service only the driving limit, the break and the nightly rest apply in each place; the work day and weekly hours are Realistic rules. The C key, the ELD app and the logbook read the rules you are under, starting "Canadian hours rules" or "Alaska hours rules". Under Realistic hours of service, 34 hours off in a row reset your weekly hours in the United States; in Canada it takes 36. Under Canadian rules 8 hours off reset your hours, so on a load that stays in Canada the rest menu offers an 8-hour sleep, in the sleeper, the lot or a motel. The US rules want 10 hours off, so on a load headed into the United States the night is 10 hours, and you cross with fresh hours. After a night in Canada on a load that ended there, the US hours are still counting, and a load to the United States plans the rest you need first. On a road that enters the United States, the C key and the ELD app give one answer: the limit that comes first, under whichever country's rules it falls. A split sleeper rest is a US rule. Five-by-Two still takes 10 hours in the bunk. A night at a terminal is always 10 hours. A load that stays in Canada is planned on Canadian daily rules: 13 hours of driving a day, with 8-hour sleeps. A load that crosses the border is planned on the lower-48 daily rules for the whole route (11 hours of driving and the 30-minute break, and the 14-hour work day under Realistic). Under Realistic hours of service long runs also budget a 34-hour or 36-hour restart when needed.
+Hours of service follow the place the truck is in: the lower 48, Alaska, Canada south of 60 degrees north, and the Yukon and the Northwest Territories each have their own limits. You hear the new rules as you cross into each place. [Rules in each country](#rules-in-each-country) lists them.
 
 ### Time zones on the map
 
-The map uses Eastern, Central, Mountain, Pacific and Alaska Time, plus Atlantic Time in the Maritimes. Alberta is Mountain, Saskatchewan and Manitoba are Central, and Ontario and Quebec are Eastern, except northwestern Ontario around Kenora, which is Central. British Columbia keeps one hour all year, the same as Alberta and the Yukon. The East Kootenay, Golden, and the Peace country and Northern Rockies from Dawson Creek to Fort Nelson call it Mountain Time; the rest of the province calls it Pacific Time. So the clock moves ahead an hour when you cross from Washington or Idaho, and stays put at the Alberta and Yukon lines. The Yukon and the Northwest Territories keep Mountain Time. Daylight saving isn't modeled, so every zone keeps standard time all year.
+The map uses Eastern, Central, Mountain, Pacific and Alaska Time, plus Atlantic Time in the Maritimes and Newfoundland Time, half an hour ahead of Atlantic, on Newfoundland. Alberta is Mountain, Saskatchewan and Manitoba are Central, and Ontario and Quebec are Eastern, except northwestern Ontario around Kenora, which is Central. British Columbia keeps one hour all year, the same as Alberta and the Yukon. The East Kootenay, Golden, and the Peace country and Northern Rockies from Dawson Creek to Fort Nelson call it Mountain Time; the rest of the province calls it Pacific Time. So the clock moves ahead an hour when you cross from Washington or Idaho, and stays put at the Alberta and Yukon lines. The Yukon and the Northwest Territories keep Mountain Time. Daylight saving isn't modeled, so every zone keeps standard time all year.
 
 ### Weather in the north
 
@@ -498,7 +551,13 @@ Billboards follow each state's, province's and territory's sign law. Maine, Verm
 
 ## Crossing the border
 
-Trucks cross the border at the Pacific Highway at Blaine, Sumas, Osoyoos, Kingsgate, Coutts, North Portal, Emerson, Pigeon River, the Sault Ste. Marie International Bridge, the Gordie Howe and Blue Water bridges, Lewiston-Queenston, the Thousand Islands, Lacolle, Stanstead, the Klondike and Haines highways, and the Alcan port on the Alaska Highway, with Beaver Creek on the Canadian side, plus Houlton and Calais. Every truck stops for customs at each crossing, in both directions.
+Trucks cross the border at these ports:
+
+- **British Columbia and the Yukon:** the Pacific Highway at Blaine, Sumas, Osoyoos and Kingsgate; the Klondike and Haines highways; and the Alcan port on the Alaska Highway, with Beaver Creek on the Canadian side.
+- **The prairies:** Coutts, North Portal and Emerson.
+- **Ontario:** Fort Frances and International Falls, Pigeon River, the Sault Ste. Marie International Bridge, the Gordie Howe and Blue Water bridges, Lewiston-Queenston, the Peace Bridge, the Thousand Islands, Ogdensburg-Prescott, and the Seaway International Bridge at Cornwall.
+- **Quebec:** Lacolle, Saint-Armand and Stanstead.
+- **New Brunswick:** Edmundston-Madawaska, Houlton and Calais. Every truck stops for customs at each crossing, in both directions.
 
 Hyder, Alaska, is the one exception. The road into Hyder from Stewart, British Columbia, has no US port, so nothing stops you going in. Coming out, every truck stops at Canadian customs in Stewart. Hyder has no freight, so no load starts or ends there.
 
@@ -565,6 +624,7 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | Alt+5 | Driving commands | Report the county you are in, "In Lake County". Louisiana's parishes and Virginia's independent cities are named the same way. On city streets it names the county the city is in. |
 | V | D-pad left | Report weather and forecast. |
 | L | Driving commands | Report which lane you are in, whether you are centered, drifting, or at an edge, and whether there is room on your left and right. On a road with four or more lanes your side, lanes between the right and left lanes are counted from the right: the second lane, the third lane. |
+| Alt+Left / Alt+Right | Not on the controller | Check your left or right mirror. You hear whether that lane is clear, and for a moment the traffic on that side sounds louder. |
 | Left / Right arrow | Left stick; with lane keeping on full, push it left or right to change one lane | With lane keeping on partial or off, steer; steer across the line to change lanes. Hold to move across the lane: the truck angles over only as far as a lane change needs, so it crosses a lane in about two and a half seconds however long you hold, and a tap is a nudge. Let go and the truck squares itself with the road and stays where you put it in the lane, so there is no wheel to unwind. Once a bend, ramp curve or street corner has been called, hold the arrow toward the turn. The truck follows the road and keeps its lane until you let go: straight until the turn begins, round with it, and straight after. Steering the other way still widens the line. On a controller the left stick steers as far as you push it, and pushed toward a called turn it follows the road the same way. With lane keeping on full, tap to change one lane in that direction, and the signal clicks while the truck moves over. |
 | Slash, hold | Let go of the left stick | Straighten up. With lane keeping on partial or off, the truck squares itself with the road and stops drifting across the lane, wherever in the lane it is. Letting go of the arrows does the same; Slash does it while you keep another key held. |
 | A | Driving commands | Repeat the last route announcement, the last thing with consequences, even if other speech came after it. |
@@ -736,6 +796,8 @@ Snow, ice, and freezing rain leave you less grip, particularly on worn tires. St
 
 To fit or remove chains, stop and open the pause menu. The work counts on duty, and doing it in darkness takes longer and adds fatigue. Once they're fitted, keep near thirty miles per hour. Take them off when you reach a bare road, before they break.
 
+A loaded truck can stop on an icy upgrade that is too steep for its tires. Speed control picks the truck up again from a crawl while the wheels spin. If the grade is too steep to climb at all, you hear "Too icy to climb this grade." followed by what to do: put your chains on from the pause menu, or, with no chains in the side box, call dispatch for a set.
+
 ### Chain laws
 
 Chain laws apply only on steep grades while snow or ice is on the road in nine states: California, Colorado, Idaho, Montana, Nevada, Oregon, Utah, Washington, and Wyoming.
@@ -863,25 +925,100 @@ At the ceiling, a company driver loses that carrier job and goes to a carrier th
 
 If you're already at Great Lakes, or at the carrier that took you on after your last job ended, debt stops at the ceiling. Excess is written off while repayments continue. The game presents the outcome in a report you can review.
 
-## Hours of service and fatigue
+## Hours of service
 
-Hours of service has two modes: Relaxed (the default) and Realistic. Relaxed has three limits: 11 hours of driving after a 10-hour rest, a 30-minute break after 8 hours of driving, and the rest itself. A 10-hour sleep (8 in Canada) always gives you a full day of driving again. Relaxed also lowers fines and inspection frequency. Realistic adds two limits. Your work day ends 14 hours after your last rest, however much of it you drove. Weekly hours allow 70 hours of work in 8 days in the lower 48, and a 34-hour restart resets them. Alaska and Canada have their own numbers, listed under [Hours rules where you drive](#hours-rules-where-you-drive). If you switch a career from Relaxed to Realistic, its work day counts only the driving since your last rest, and its weekly hours start empty.
+Hours of service are the legal limits on how long you drive and work before you rest. The game keeps your logbook and warns you before each limit. Choose the rules under Settings, Gameplay, Difficulty and hours of service.
 
-Under Realistic hours of service, when a day of weekly hours is left, the ELD status line says so. Thirty-four hours off in a row reset your weekly hours, and the sleep that finishes them says "Weekly hours reset." Once a day or less of weekly hours is left, the terminal and any stop where you can sleep offer Take a 34-hour restart, which rests the whole stretch in one go. Rest you have already taken counts toward it. Under Canadian rules the row reads Take 36 hours off. At your home city or home terminal, terminal restarts are free; away from home, the terminal offers a paid motel room (at a night's room for each day it spans, so 34 or 36 hours is two nights) alongside a free parking-lot restart with poor rest. On the road, where a stop has no sleeper spot or its truck parking is full, the motel offers the restart as well. A sleep that leaves weekly hours used up says how much more rest finishes the restart.
+### Relaxed and Realistic
 
-Time in the truck on the road counts as work, stopped or moving, and that includes a wait with the parking brake set. Rest taken from a stop's menu or at the terminal counts toward your 10 hours, and under Realistic toward your restart. In Relaxed and Standard a wait with the parking brake set runs the clock faster. When an hours notice comes due the clock drops back to normal speed, and setting the brake again resumes the wait.
+Hours of service has two modes. Relaxed is the default.
 
-Any 30 minutes in a row away from the wheel meet the break, including loading or an inspection. Under Realistic they don't stop your work day. Moving the truck for work counts even when you're driving without a trailer. If receiver unloading puts an owner-operator out of hours, safe-parking grace covers an empty drive to the nearest sleep-capable rest stop ("Out of hours after unloading. Safe-parking grace active to the nearest rest stop."). Taking rest or starting a new load clears the grace; passing a sleep-capable stop with space to park ends it ("Passed safe parking without stopping. Safe-parking grace ended."). A company driver unloading out of hours rests at the terminal instead.
+- **Relaxed** has three limits: 11 hours of driving after a 10-hour rest, a 30-minute break after 8 hours of driving, and the rest itself. A 10-hour sleep always gives you a full day of driving again. Fines are lighter and inspections are rarer. Outside the logbook, nothing in Relaxed mentions a work day or weekly hours.
+- **Realistic** adds two limits. Your work day ends 14 hours after your last rest, however much of it you drove. Your weekly hours allow 70 hours of work in 8 days in the lower 48, and a 34-hour restart resets them.
 
-Check your hours before choosing how far to continue. Each limit has one sentence while time is left, such as "3 hours 20 minutes of driving left. Then a 10-hour rest.", and one when it is spent, such as "Out of driving hours. Take a 10-hour rest." Alt+A reads how long you have driven since your last rest, Alt+S tells you when the break is due, and Alt+D reads what ends this shift, what clears it, and the rest stops you can reach. C gives the clock, the deadline, and the limit that comes first. On a controller, D-pad right reads the clock with all of these limits in one report. Before each limit you'll hear one warning: with one hour left in the Relaxed driving mode, two hours in Standard, and two hours, one hour and thirty minutes in Real time. A limit the trip ends inside gets no warning. When you leave with a load, the departure line says your driving time left, your fuel, and whether the run needs a break or a sleep. It and the job details on the dispatch board also say how much of the drive falls at night, between 9 PM and 5 AM, if you leave now and drive straight through: "About 4 hours of night driving." A daytime run says nothing about night.
+If you switch a career from Relaxed to Realistic, its work day counts only the driving since your last rest, and its weekly hours start empty.
 
-A 30-minute break won't add driving hours. Check reachability again if traffic or weather slows you down.
+### Rules in each country
 
-Ten hours of sleep resets your hours. At supported parking, you can also use two, three, seven, or eight hours in the berth to make an 8+2 or 7+3 split. Under Realistic the long half pauses your work day. The short half counts until you complete the pair, then the game recalculates your work day from the rests. A nap that is not part of a split does not reset your hours, and under Realistic its description says when your work day ends.
+Hours of service follow the place the truck is in. You hear the new rules as you cross into each place.
 
-Open Logbook to review your current duty status, limits, daily totals, and earlier entries with their place and reason. Under Realistic hours it also reads your weekly hours, such as "Weekly hours: 54 of 70 hours used, 16 hours left.", and one line for each earlier day of the last 8, such as "Yesterday: on duty 9.5 hours." Logbook times and daily rollover follow your home terminal's time zone, and the opening logbook line names that zone ("Times in Central Time."). While driving, the ELD app gives your hours and reachable stops. If an inspection finds you over hours, it orders a ten-hour hold and explains what that does to the deadline.
+| Where | Rules |
+| --- | --- |
+| The lower 48 | 11 hours of driving after a 10-hour rest, a 30-minute break after 8 hours of driving, a 14-hour work day, and 70 weekly hours in 8 days. |
+| Alaska | 15 hours of driving, a 20-hour work day, no 30-minute break, and 80 weekly hours in 8 days. |
+| Canada south of 60 degrees north | 13 hours of driving after an 8-hour rest, a 16-hour work day with 14 hours of work in it, and 70 weekly hours in 7 days. |
+| North of 60 degrees north: the Yukon and the Northwest Territories | 15 hours of driving, a 20-hour work day with 18 hours of work in it, and 80 weekly hours in 7 days. |
 
-Fatigue comes in four bands: rested, worn from 40 percent, drowsy from 60 and severe from 80. A quiet yawn marks worn, and a yawn and "Getting drowsy." mark drowsy. From worn up the Tab status screens name the band with the number, as in "Fatigue: 64 percent, drowsy." A band is left only once fatigue falls 5 points below where it began.
+Under Relaxed hours of service only the driving limit, the break and the nightly rest apply in each place. The work day and weekly hours are Realistic rules. The C key, the ELD app and the logbook read the rules you are under, starting "Canadian hours rules" or "Alaska hours rules".
+
+Under Canadian rules, 8 hours off reset your hours. On a load that stays in Canada, the rest menu offers an 8-hour sleep, in the sleeper, the lot or a motel. US rules want 10 hours off. So on a load headed into the United States the night is 10 hours, and you cross with fresh hours. A night at a terminal is always 10 hours, and the Five-by-Two achievement still takes 10 hours in the bunk.
+
+After a night in Canada on a load that ended there, the US hours are still counting, and a load to the United States plans the rest you need first. On a road that enters the United States, the C key and the ELD app give one answer: the limit that comes first, under whichever country's rules it falls. Where the US rules decide, the answer starts "US hours rules."
+
+Trip plans follow the same split. A load that stays in Canada is planned on Canadian daily rules: 13 hours of driving a day, with 8-hour sleeps. A load that crosses the border is planned on the lower-48 daily rules for the whole route: 11 hours of driving, the 30-minute break, and the 14-hour work day under Realistic. A split sleeper rest is a US rule.
+
+### Checking your hours
+
+Each limit has one sentence while time is left, such as "3 hours 20 minutes of driving left. Then a 10-hour rest." It has another when the time is spent, such as "Out of driving hours. Take a 10-hour rest."
+
+| Key | Controller | What it reads |
+| --- | --- | --- |
+| C | D-pad right | The clock, the deadline and the limit that comes first. On a controller it reads all your limits in one report. |
+| Alt+A | Driving commands | How long you have driven since your last rest, and your time on duty. |
+| Alt+S | Driving commands | When your 30-minute break is due. |
+| Alt+D | Driving commands | What ends this shift, what clears it, and the rest stops you can reach before it. |
+
+Before each limit you hear one warning. The warning comes with one hour left in the Relaxed driving mode, two hours in Standard, and two hours, one hour and thirty minutes in Real time. A limit the trip ends inside gets no warning.
+
+When you leave with a load, the departure line says your driving time left, your fuel, and whether the run needs a break or a sleep. It and the job details also say how much of the drive falls at night, between 9 PM and 5 AM, if you leave now and drive straight through: "About 4 hours of night driving." A daytime run says nothing about night. Under Realistic hours of service the job details also warn when a run needs a 34-hour or 36-hour restart along the way.
+
+At the terminal, Logbook opens with your hours left. On the dispatch board, F1 on a load gives its trip hours and your driving time left.
+
+### Breaks and rest
+
+Any 30 minutes in a row away from the wheel meet the break, including loading or an inspection. A meal of half an hour meets it too. A break won't add driving hours. Under Realistic hours of service it doesn't stop your work day.
+
+Time in the truck on the road counts as work, stopped or moving. That includes a wait with the parking brake set. Moving the truck for work counts even when you drive without a trailer. Rest taken from a stop's menu or at the terminal counts toward your 10 hours, and under Realistic toward your restart. In the Relaxed and Standard driving modes, a wait with the parking brake set runs the clock faster. When an hours notice comes due, the clock drops back to normal speed. Set the brake again to resume the wait.
+
+Ten hours of sleep reset your hours. At supported parking you can also use two, three, seven or eight hours in the berth to make an 8 and 2 or a 7 and 3 split. Under Realistic hours of service the long half pauses your work day. The short half counts until you complete the pair, and then the game works out your work day again from the rests. A nap that isn't part of a split doesn't reset your hours. Under Realistic its description says when your work day ends.
+
+If you run out of hours away from a stop, see [emergency shoulder sleep](#fatigue). Check your hours again when traffic or weather slows you down.
+
+### Weekly hours and the 34-hour restart
+
+Weekly hours count under Realistic hours of service only. When a day or less of them is left, the ELD status line says so.
+
+Thirty-four hours off in a row reset your weekly hours, and the sleep that finishes them says "Weekly hours reset." Under Canadian rules it takes 36 hours. A sleep that leaves your weekly hours used up says how much more rest finishes the restart.
+
+Once a day or less of weekly hours is left, the terminal and any stop where you can sleep offer **Take a 34-hour restart**, which rests the whole stretch in one go. Under Canadian rules the row reads **Take 36 hours off**. Rest you have already taken counts toward it, and the row then says how much is left.
+
+- At your home city or home terminal, the restart is free.
+- Away from home, the terminal offers a paid motel room, or a free restart in the parking lot with poor rest. The room costs a night for each day the rest spans, so 34 or 36 hours is two nights.
+- On the road, where a stop has no sleeper spot or its truck parking is full, the motel offers the restart as well.
+
+Two or more days of time off also reset your weekly hours. See [Taking time off](#taking-time-off).
+
+### Grace after unloading
+
+If unloading at the receiver puts an owner-operator out of hours, a safe-parking grace lets you drive empty to the nearest rest stop where you can sleep. You hear "Out of hours after unloading. Safe-parking grace active to the nearest rest stop." Rest, or a new load, clears the grace. Passing a stop with sleeper parking and space to park ends it: "Passed safe parking without stopping. Safe-parking grace ended." A company driver who unloads out of hours rests at the terminal instead.
+
+### Ferries, road trips and team loads
+
+- **Ferries.** The wait at the terminal and the crossing are logged off duty. Under Canadian rules, a crossing of more than 5 hours is logged as sleeper berth. A crossing of 10 hours or more resets your daily hours. See [Ferries](#ferries).
+- **Personal road trips** are off duty and use no hours of service, except past the first 75 kilometers in Canada. See [Personal road trips](#personal-road-trips).
+- **Team loads.** While your co-driver drives, your time counts as sleeper berth, whether you ride along or sleep. Ten hours of it reset your hours, and under Realistic it counts toward the restart. See [Team driving](#team-driving).
+
+### The logbook
+
+Open Logbook at the terminal to review your Record of Duty Status: what you are doing now, your hours limits, today's totals, and the recent entries with their place and reason. Entries cover driving, on-duty work such as unloading, breaks and rest. Under Realistic hours of service it also reads your weekly hours, such as "Weekly hours: 54 of 70 hours used, 16 hours left.", and one line for each earlier day of the last 8, such as "Yesterday: on duty 9.5 hours."
+
+Logbook times and the daily rollover follow your home terminal's time zone. The opening logbook line names that zone, as in "Times in Central Time."
+
+While driving, the ELD app gives your hours, any active safe-parking grace and the legal rest stops along your route. If an inspection finds you over hours, it orders a ten-hour hold and explains what that does to the deadline.
+
+## Fatigue
+
+Fatigue comes in four bands: rested, worn from 40 percent, drowsy from 60 and severe from 80. A quiet yawn marks worn, and a yawn and "Getting drowsy." mark drowsy. From worn up, the Tab status screens name the band with the number, as in "Fatigue: 64 percent, drowsy." A band is left only once fatigue falls 5 points below where it began.
 
 Night driving builds fatigue faster and leaves you less reaction time. On-duty time that isn't driving builds it at a third of the driving rate: fueling, the walk-around, docks, scales, inspections, repairs you wait out, chain work, and sitting stopped at the wheel. Off-duty and sleeper time builds none. When a nod-off warning sounds, respond by steering or braking. The left stick and left trigger answer it too. Miss it and the truck heads onto the shoulder; three successive misses force a stop. The first asleep departure is a preventable incident, and later ones become serious fatigued-driving violations.
 
@@ -1063,6 +1200,8 @@ Settings save as you change them. Use Up or Down to choose a setting, then Right
 
 Choose how much driving you'd like to handle yourself. Realistic keeps safety support but leaves you to steer, while Balanced adds help following the road and stopping at facilities. All assists keeps the truck centered in its lane and takes route exits.
 
+Steering assist and Speed assist set the two halves of the help separately. Steering assist is Manual, Partial or Full. Speed assist is Manual, Light, Standard or Strong, and covers descent, curve, exit and emergency braking. Pair any steering level with any speed level.
+
 Adjusting an assistance setting changes the preset name to Custom. Your driving pace, legal hours, transmission, weather and traffic sources, and separate options stay as they are. On the first-launch screen, Escape keeps your selection.
 
 For downhill assistance, choose Off, Light, Standard, or Strong. Following gap lets you choose close, normal, or far spacing behind traffic. Emergency braking, lane-departure warnings, stop-and-go, exit speed, facility stopping, curves, and ramps each have their own settings too.
@@ -1127,7 +1266,7 @@ Here you choose where the game's weather, traffic reports, and fuel prices come 
 
 | Setting | Purpose |
 | --- | --- |
-| Weather source | Switches between simulated weather and live conditions for your current route position while driving. Route planning checks live city conditions along the route when available. Live conditions cover the United States only; in Canada the weather is simulated. |
+| Weather source | Switches between simulated weather and live conditions for your current route position while driving. Route planning checks live city conditions along the route when available. Live conditions come from the National Weather Service in the United States and from Environment and Climate Change Canada in Canada. |
 | Traffic source | Switches between simulated traffic incidents and live incident reports from state road information services when available. |
 | Fuel prices | This week's national average, the default, puts the federal weekly diesel price at every pump, with each region's usual difference on top. Simulated draws a price per region for the session. Canadian pumps use each province's own average price. |
 | Parking source | Switches between simulated truck parking and live availability when available. |
@@ -1309,7 +1448,7 @@ Open Achievements from the main menu and choose a saved career. While you play, 
 
 The first row, Sort, sets the order of the categories below it and of the entries inside them: earned first, newest first, locked first, A to Z, or the original order. Use Left and Right, or Enter, to change it; the game remembers your choice. Earned first is the default. Each category opens on its own Sort row, which changes that category alone until you leave the achievements. Account achievements under Online sort the same way.
 
-2.0 adds achievements for deliveries in Alaska, the whole Alaska Highway, clearing customs, a restart, a week of loads for one carrier, moving up from the training fleet, cattle, and the Laredo yards. Others come from Canada: a first Canadian delivery, deliveries in Alberta, Saskatoon, Sudbury on a Saturday night and Quebec in winter, a load out of Nova Scotia, deliveries on both coasts, and a delivery in every province on the map. One more is hidden.
+2.0 adds achievements for deliveries in Alaska, the whole Alaska Highway, clearing customs, a restart, a week of loads for one carrier, moving up from the training fleet, cattle, and the Laredo yards. Others come from Canada: a first Canadian delivery, deliveries in Alberta, Saskatoon, Sudbury on a Saturday night and Quebec in winter, a load out of Nova Scotia, deliveries on both coasts, and a delivery in every province on the map. Seven more mark levels 35 and 40, 300 and 500 deliveries, and a quarter, half and full million miles. One more is hidden.
 
 Earned entries include their descriptions. Locked entries don't give you the same detail, and hidden achievements keep their names secret until earned. You can browse them between trips without starting or changing a career.
 
@@ -1355,7 +1494,7 @@ You are in Canada with Units on Automatic, the default. Back in the United State
 
 ### Can I start a career in Canada?
 
-Not yet. Home cities are in the lower 48 and Alaska, because no Canadian carrier hires yet. You can haul into Canada with a US carrier that crosses the border.
+Yes. Choose a Canadian home region when you start a new career. Thirteen Canadian carriers hire there, and the Canadian owner-operator start leases you to Longspur Transport. See [Starting your career](#starting-your-career).
 
 ### Why didn't my load go to a Canadian town from here?
 
@@ -1367,7 +1506,7 @@ Every truck stops at the customs booth. Primary inspection takes 10 minutes, and
 
 ### How many levels are there?
 
-Thirty. Owner-operator and own authority open along the way; [Business status](#business-status) lists the levels.
+Forty. Owner-operator and own authority open along the way, and the levels past 30 bring a bigger dispatch board, experience pay and lower fees. [Business status](#business-status) lists the levels.
 
 ### Why can I not accept a load?
 
