@@ -5286,6 +5286,13 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       the throttle key. Every truck pulled away to 5.5 to 14 mph with the
       parking brake off. Ask for the session log if it is seen again.
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
+- [ ] (Found along the way) The destination exit approach is heard half
+      in English in every language, the same on the branch before the
+      2026-12-11 translation pass. A Spanish drive into Abbotsford heard
+      "Destino exit in 3 kilometers.", "700 La rampa mide metros, stop al
+      final." and "En the Abbotsford metro freight market. Detente." The
+      countdown and the ramp line are built from pieces with no whole
+      template, and the place name keeps its English "the".
 - [ ] (Found along the way) The deadline plan's sleep count stays English
       in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
       plural "s" in a hole of its own, so a translation would end in an

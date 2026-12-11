@@ -192,6 +192,7 @@
 - **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
 - **The manual now explains the wipers, windshield frost and fog, and the cab heat,** with Automatic wipers and Automatic climate.
 - **The new roads, loads and achievements are translated in all eleven languages.**
+- **The rest of 2.0 is translated in all eleven languages.** Ferries, home time, road trips, border authority and cruise in snow no longer switch to English.
 - **A new career starts at your carrier's terminal.** Pick a region, a home city, then a carrier hiring there.
 - **The career start list runs local, regional, then national carriers, nearest terminal first.** The owner-operator start stays last.
 - **Your home terminal is your carrier's own terminal,** such as Northstar Freight Lines Chicago terminal.
