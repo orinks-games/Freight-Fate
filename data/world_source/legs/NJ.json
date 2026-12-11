@@ -24910,6 +24910,29 @@
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-11-16. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_length_ft_backward": 4470.6,
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 41.5,
+            "exit_ref": "",
+            "name": "",
+            "destinations": [
+              "Trenton"
+            ],
+            "via": "NJ 129 North",
+            "highway": "I-195",
+            "source": "Added by hand (2026-12-11): the exit is on NJ 29, where the leg runs past I-295, so osm-exits read it as a crossing road and left it out. Read: junction node 103983476 (highway=motorway_junction, noref=yes) and its ramp way 30763622, destination Trenton, destination:ref NJ 129 North, OpenStreetMap planet file of 2026-12-07. at_mi derived: the junction projected onto the leg's archived route, rescaled to the leg's miles: https://www.openstreetmap.org/node/103983476",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: the ramp ways 30763622, 30764187 and 30764189 end at node 103983431 on NJ 129 (highway=trunk way 1325287999), off the motorway network, OpenStreetMap planet file of 2026-12-07: https://www.openstreetmap.org/",
+            "ramp_advisory_forward": "25 mph",
+            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory tags (read) on ramp ways 30763622, 30764187 and 30764189, OpenStreetMap planet file of 2026-12-07",
+            "ramp_length_ft_forward": 2259.8,
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along ramp ways 30763622, 30764187 and 30764189, from the junction node 103983476 to node 103983431 where the ramp meets NJ 129, OpenStreetMap planet file of 2026-12-07: https://www.openstreetmap.org/",
+            "ramp_terminal_forward": {
+              "node": 103983431,
+              "lat": 40.1953245,
+              "lon": -74.7522179
+            },
+            "ramp_terminal_source": "read from OpenStreetMap topology: node 103983431, where ramp way 30764189 meets NJ 129, OpenStreetMap planet file of 2026-12-07: https://www.openstreetmap.org/node/103983431"
           }
         ],
         "speed_limits": [

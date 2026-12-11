@@ -187,10 +187,7 @@ pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
 /// time alone counts.
 fn trip_hours(ctx: &GameContext, job: &Job) -> (f64, f64) {
     let world = ctx.world;
-    let route = world
-        .supported_route(&job.origin, &job.destination, None)
-        .ok()
-        .flatten();
+    let route = job.posted_route(world);
     let pickup_h = pickup_drive_hours(ctx, job);
     let work_min = if job.bobtail {
         0.0

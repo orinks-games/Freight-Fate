@@ -62,7 +62,7 @@ impl DispatchCallState {
                 answer.push(' ');
                 answer.push_str(&repair_trailer_on_the_road(driving, ctx));
             }
-            if chainless_in_chain_law(driving, ctx) {
+            if chainless_in_chain_law(driving, ctx) || chainless_on_icy_grade(driving, ctx) {
                 answer.push(' ');
                 answer.push_str(&bring_chains_on_the_road(driving, ctx));
             }
@@ -361,6 +361,8 @@ fn request_summary(driving: &DrivingState, ctx: &GameContext, kind: &str) -> Str
             }
             if chainless_in_chain_law(driving, ctx) {
                 summary.push_str(" No usable chains under an active chain law.");
+            } else if chainless_on_icy_grade(driving, ctx) {
+                summary.push_str(" No usable chains, stopped on a grade too icy to climb.");
             }
             summary
         }
@@ -500,6 +502,12 @@ fn chainless_in_chain_law(driving: &DrivingState, ctx: &GameContext) -> bool {
         && !driving.usable_chains_aboard(ctx)
 }
 
+/// Stopped on a grade too icy to climb with no set that can go on: the climb
+/// line sends the driver to dispatch for one, so dispatch brings it.
+fn chainless_on_icy_grade(driving: &DrivingState, ctx: &GameContext) -> bool {
+    driving.trip.truck.cannot_climb() && !driving.usable_chains_aboard(ctx)
+}
+
 /// Dispatch sends the roadside mechanic to the trailer: the fault is fixed
 /// where the truck is parked, so no later officer finds it.
 fn repair_trailer_on_the_road(driving: &mut DrivingState, ctx: &mut GameContext) -> String {
@@ -563,6 +571,7 @@ fn truck_response(driving: &DrivingState, ctx: &GameContext) -> (&'static str, S
     let damage = driving.trip.truck.damage_pct;
     let trailer = visible_trailer_defect(driving, ctx);
     let chainless = chainless_in_chain_law(driving, ctx);
+    let icy_grade = chainless_on_icy_grade(driving, ctx);
     if damage > FIELD_REPAIR_DAMAGE_PCT {
         return (
             "repair_authorized",
@@ -577,6 +586,15 @@ fn truck_response(driving: &DrivingState, ctx: &GameContext) -> (&'static str, S
                 "I have the {defect}. I'm sending a mechanic out to fix it where you're parked."
             ),
             JsonObject::from_iter([("trailer_repair_authorized".to_string(), json!(true))]),
+        );
+    }
+    if icy_grade && !chainless {
+        return (
+            "repair_authorized",
+            "You have no chains that can go on, and the grade is too icy to climb. I'm sending \
+             road service out with a new set."
+                .to_string(),
+            JsonObject::from_iter([("chain_delivery_authorized".to_string(), json!(true))]),
         );
     }
     if chainless {

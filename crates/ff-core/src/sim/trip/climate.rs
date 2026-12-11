@@ -39,7 +39,7 @@ impl Trip {
     }
 
     /// Put the weather where the truck is: its region, live service,
-    /// climate and city. The frame update calls it, and so does a slept
+    /// climate, time zone and city. The frame update calls it, and so does a slept
     /// shift's jump before it moves the weather clock.
     pub fn place_weather(&mut self) {
         let region = self.region_at(self.position_mi);
@@ -48,6 +48,7 @@ impl Trip {
         self.weather.set_live_service(service);
         let climate = self.climate_at(self.position_mi);
         self.weather.set_climate(&climate);
+        self.weather.set_zone(self.current_timezone());
         if let Some((weather_key, lat, lon)) = self.weather_location() {
             let previous_weather_key = self.weather.city.clone();
             let location_changed = previous_weather_key.as_deref() != Some(weather_key.as_str());

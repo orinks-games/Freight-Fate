@@ -210,6 +210,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "exit-sign-corrections",
+        "apply the checked exit sign corrections ledger to the map (--write, --check)",
+        world::layers::exit_signs::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-refresh",
         "re-read the monthly OpenStreetMap layers from one cut, keep the pins, and gate the result",
         world::refresh::main,

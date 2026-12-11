@@ -118,6 +118,13 @@ pub(crate) fn time_and_weather_lines(ctx: &mut GameContext) -> Vec<String> {
         Some(calendar_hours),
         has_provider && live_calendar_setting,
     );
+    // The daily curve reads the city's own wall clock. The live calendar's
+    // clock is already one; the career clock is Eastern and is moved.
+    let (temperature_hours, temperature_zone) = if has_provider && live_calendar_setting {
+        (season_hours, ff_core::sim::timezones::EASTERN)
+    } else {
+        (to_local(season_hours, zone), zone)
+    };
     let mut desc: Option<String> = None;
     if live {
         let reading = reading.as_ref().expect("live implies a reading");
@@ -127,7 +134,7 @@ pub(crate) fn time_and_weather_lines(ctx: &mut GameContext) -> Vec<String> {
         // never replaces a real station temperature with a modeled one.
         let guard_temp = match observed {
             Some(t) if live_calendar_setting => t,
-            _ => temperature_c(&climate, season_hours),
+            _ => temperature_c(&climate, temperature_hours),
         };
         let mut parts = vec![
             adjust_for_calendar(kind, Some(guard_temp), Some(season_hours))
@@ -154,9 +161,10 @@ pub(crate) fn time_and_weather_lines(ctx: &mut GameContext) -> Vec<String> {
             None => {
                 // deterministic per city and hour, so asking twice agrees
                 let seed = crc32(format!("{city_key}:{}", game_hours_int(game_hours)).as_bytes());
-                WeatherSystem::with_climate(
+                WeatherSystem::with_climate_in_zone(
                     &region,
                     &climate,
+                    temperature_zone,
                     Some(i64::from(seed)),
                     None,
                     Some(season_hours),

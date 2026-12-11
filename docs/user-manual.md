@@ -486,7 +486,7 @@ Under Relaxed hours of service only the driving limit, the break and the nightly
 
 ### Time zones on the map
 
-The map uses Eastern, Central, Mountain, Pacific and Alaska Time, plus Atlantic Time in the Maritimes. Alberta is Mountain, Saskatchewan and Manitoba are Central, and Ontario and Quebec are Eastern, except northwestern Ontario around Kenora, which is Central. In British Columbia, the East Kootenay and the Peace country around Dawson Creek are Mountain; the rest is Pacific. The Yukon and the Northwest Territories keep Mountain Time. Daylight saving isn't modeled, so every zone keeps standard time all year.
+The map uses Eastern, Central, Mountain, Pacific and Alaska Time, plus Atlantic Time in the Maritimes. Alberta is Mountain, Saskatchewan and Manitoba are Central, and Ontario and Quebec are Eastern, except northwestern Ontario around Kenora, which is Central. British Columbia keeps one hour all year, the same as Alberta and the Yukon. The East Kootenay, Golden, and the Peace country and Northern Rockies from Dawson Creek to Fort Nelson call it Mountain Time; the rest of the province calls it Pacific Time. So the clock moves ahead an hour when you cross from Washington or Idaho, and stays put at the Alberta and Yukon lines. The Yukon and the Northwest Territories keep Mountain Time. Daylight saving isn't modeled, so every zone keeps standard time all year.
 
 ### Weather in the north
 

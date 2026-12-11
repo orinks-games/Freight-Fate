@@ -417,6 +417,28 @@ impl World {
             .map(|chain| local_chain_route(&city, &chain.segments, chain.driveway.as_ref())))
     }
 
+    /// Whether a street chain from `terminal_node` to the facility is baked.
+    pub fn facility_has_exit_chain(
+        &self,
+        city: &str,
+        location_name: &str,
+        terminal_node: i64,
+    ) -> bool {
+        let city = self.resolve_city_key(city);
+        let Ok(location) = self.facility_location(&city, location_name) else {
+            return false;
+        };
+        self.facility_approaches()
+            .ok()
+            .and_then(|approaches| approaches.get(&location.id))
+            .is_some_and(|approach| {
+                approach
+                    .exit_chains
+                    .iter()
+                    .any(|chain| chain.terminal_node == terminal_node && !chain.segments.is_empty())
+            })
+    }
+
     /// Where a facility's street chain leaves the public street: the chain
     /// from `terminal_node`, or the default chain for None. None when that
     /// chain ends on a public street, or there is no such chain.

@@ -666,3 +666,34 @@ fn every_clearance_line_reads_as_written() {
         assert_eq!(clearance_line(papers, referred, "Canada"), line);
     }
 }
+
+#[test]
+fn a_limit_ahead_past_the_border_is_named_without_its_number() {
+    // Northbound at Blaine, "24 miles per hour for the 19 limit ahead" named
+    // Canada's 30 in miles. One unit per sentence, and a sign's number is
+    // never converted (director, 2026-12-11).
+    let mut harness = border_drive("tok_ak_us", "whitehorse_yt_ca");
+    // The line itself, not the booth: Beaver Creek's booth stands some
+    // twenty miles inside the Yukon.
+    let line = harness.read_drive(|drive| {
+        (0..)
+            .map(|tenth| f64::from(tenth) / 10.0)
+            .find(|mi| drive.trip.country_at(*mi) == "CA")
+            .expect("the route enters Canada")
+    });
+    let (near, past) = harness.with_drive(|drive, ctx| {
+        drive.trip.position_mi = 0.5;
+        drive.acc_limit_ahead_mi = Some(1.0);
+        let near = drive.limit_ahead_text(ctx, 25.0);
+        drive.acc_limit_ahead_mi = Some(line + 1.0);
+        let past = drive.limit_ahead_text(ctx, 25.0);
+        (near, past)
+    });
+    assert_eq!(near, "for the 25 limit ahead");
+    assert_eq!(past, "for the lower limit ahead");
+
+    // Units the player fixed never change at the line, so the number stays.
+    harness.app.ctx.settings.units = "imperial".to_string();
+    let fixed = harness.with_drive(|drive, ctx| drive.limit_ahead_text(ctx, 25.0));
+    assert_eq!(fixed, "for the 25 limit ahead");
+}

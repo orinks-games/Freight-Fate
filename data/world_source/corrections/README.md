@@ -249,3 +249,23 @@ One JSON record per line.
 | `kind` | `"bridge"` or `"tunnel"` for a structure OSM does not tag. `"not_ground"` for a stretch where the elevation model's ground is not the road, with no structure there. |
 | `source` | Starts with `Derived: ` or `Read: `. Names the evidence and the checks made, with the day each was read. |
 | `date` | The day the record was written, as `YYYY-MM-DD`. |
+
+## exit_signs.jsonl
+
+One JSON record per line. Each record pins what one exit's sign says, on one
+leg, in the direction the leg is stored. Keep the file sorted by `leg`, then
+`exit_ref`. `cargo tools exit-sign-corrections --write` applies it, and
+`--check` fails when the map no longer says what it pins.
+
+| Field | What it holds |
+|---|---|
+| `leg` | The leg, as `"from_id:to_id"`. |
+| `exit_ref` | The exit number as stored. A record that matches no exit on its leg is an error. |
+| `via` | The road the exit is for, as the sign names it, or `""` when the sign names only streets or towns. |
+| `destinations` | The places and streets the sign names, in the sign's order. |
+| `source` | What was read and where: the ramp way ids and the map extract's date. A value worked out from what was read is marked `derived:` with the reason. |
+
+These exits signed a number that no nearby road carries, often because the
+street the sign names sits in the ramp's `destination:street` tag, which the
+exit tools do not read. Where no source names the number's road, the number
+is dropped and the street or town the sign also names is kept.

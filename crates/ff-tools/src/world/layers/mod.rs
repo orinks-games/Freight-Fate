@@ -38,6 +38,7 @@ pub mod bridges;
 pub mod ca_traffic;
 pub mod exit_route_ways;
 pub mod exit_routes;
+pub mod exit_signs;
 pub mod features;
 pub mod hpms;
 pub mod landmarks;

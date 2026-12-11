@@ -3,8 +3,8 @@
 //! pacenote (the limit section of `trip.py`).
 
 use crate::pyfmt::round_py_n;
-use crate::sim::hos::clock_text;
 use crate::sim::road_event_pacing::SPOKEN_CHARS_PER_REAL_S;
+use crate::sim::timezones::clock_change_line;
 use crate::sim::trip_models::*;
 use crate::sim::trip_route_helpers::zone_key;
 use crate::speech_text::SpokenMessage;
@@ -436,12 +436,13 @@ impl Trip {
         }
         let previous = self.last_timezone;
         self.last_timezone = zone;
+        // A new name on the same clock (Prince George's Pacific Time to
+        // Dawson Creek's Mountain Time, both UTC-7) is not a clock change.
+        if zone.offset_h == previous.offset_h {
+            return;
+        }
         // The new local time is the whole message.
-        let message = format!(
-            "Crossing into {}. It is now {}.",
-            zone.name,
-            clock_text(self.local_hour())
-        );
+        let message = clock_change_line(previous, zone, self.local_hour());
         self.emit(
             TripEventKind::TimezoneCrossing,
             SpokenMessage::new(message),
@@ -642,6 +643,24 @@ impl Trip {
         (samples.iter().sum::<f64>() / samples.len() as f64) <= LIMIT_DOWNGRADE_PCT
     }
 
+    /// The country a posting that starts at `at` stands in: the country at
+    /// the middle of its run, as `posted_limit_value` reads it. Blaine's
+    /// Canadian 30 starts a little before the line on the map, so the
+    /// country at its first sign is still the US.
+    pub fn posting_country(&self, at: f64) -> String {
+        let limit = self.corridor_limit_at(at);
+        let end = self.total_miles().min(at + LIMIT_SCAN_MAX_MI);
+        let mut mi = at;
+        while mi < end {
+            let next = end.min(mi + LIMIT_SCAN_STRIDE_MI);
+            if self.corridor_limit_at(next) != limit {
+                break;
+            }
+            mi = next;
+        }
+        self.country_at((at + mi) / 2.0)
+    }
+
     /// How far the just-entered corridor limit holds from the current
     /// position, or `None` when it outlasts the scan cap.
     pub fn limit_zone_length(&self, limit: f64) -> Option<f64> {
@@ -775,6 +794,9 @@ impl Trip {
             SpokenMessage::new(message),
             TripEventData {
                 limit_change: Some(true),
+                // How far the sign is. It marks the advance warning, which
+                // the driving layer keeps waiting behind a long callout.
+                ahead_mi: Some(ahead),
                 ..Default::default()
             },
         );

@@ -58,10 +58,7 @@ pub(crate) fn held_load(p: &Profile, world: &World) -> Option<Job> {
     // errs generous), but the line about a forced rest is re-judged on the
     // hours the driver has now, the way the board judged it when posted.
     if job.deadline_covers_rest {
-        let route = world
-            .supported_route(&job.origin, &job.destination, None)
-            .ok()
-            .flatten();
+        let route = job.posted_route(world);
         let plan = plan_hos(job.distance_mi, route.as_ref(), Some(world), Some(&p.hos));
         job.deadline_covers_rest =
             plan.sleeps > plan_hos(job.distance_mi, route.as_ref(), Some(world), None).sleeps;

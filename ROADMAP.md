@@ -5068,14 +5068,17 @@ in the sections below stay open and do not block 2.0.
 - [ ] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)).
-- [ ] A loaded truck that stops on an icy uphill ramp can pull away again,
-      or the game says why it cannot. On exit 135's uphill ramp into
-      Tacoma in freezing rain (4.1 percent), the truck stopped and never
-      restarted, and nothing was said (facility streets playtest,
-      2026-12-09). Forced ice at a Seattle shipper's yard did the same:
-      0.07 mile in about six minutes, with only "Drive wheels spinning. Ease
-      off the throttle." (brief A, 2026-12-10). Physics, not street
-      driving; nothing changed yet.
+- [x] A loaded truck that stops on an icy uphill ramp can pull away again,
+      or the game says why it cannot (2026-12-11). In the Seattle yard a
+      tap on ice left the truck at about 1 mph, under the 2 mph where speed
+      control picks it up; it now picks up at 0.3 mph where a press spins
+      the wheels. Exit 135's deceleration lane climbs at I-5's 4.1 percent,
+      more than a loaded rig's tires hold on glaze (derived drive-axle
+      friction 0.116; published ice 0.10 peak). The assists now hold the
+      truck's speed up a slick lane, and a truck stopped where it cannot
+      climb hears "Too icy to climb this grade." with its chains, or
+      dispatch for a set (`ClimbState`). No assist throttle passes what the
+      tires hold.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
@@ -5261,6 +5264,19 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       ... Stop to dock." every ten seconds until it stops (agent drive into
       Virginia Beach Company Yard, 2026-12-10). Left as it is for 2.0: a
       handback a stopping distance before the gate would be its own change.
+- [ ] (Found along the way) Spinning drive tires on ice keep 88 percent of
+      their grip in Realistic and 96 percent in Chill, a sliding friction
+      of about 0.10 and 0.11 against the published 0.07 for ice (Wong,
+      Theory of Ground Vehicles). A spun launch on ice is easier than a real
+      one. Left as it is for 2.0 (icy ramp drives, 2026-12-11).
+- [ ] (Found along the way) A playtest on Linux (2026-12-11) saw a loaded
+      truck brake to a stop on level ice and then sit at 0 mph through a
+      15-second throttle hold, once, cause not isolated and no log kept.
+      It did not come back in twelve agent drives: the Seattle yard and a
+      level I-5 mile, Chill and Realistic, all assists, assists off, and
+      cruise set. Each braked to a stop with the brake key and then held
+      the throttle key. Every truck pulled away to 5.5 to 14 mph with the
+      parking brake off. Ask for the session log if it is seen again.
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
 - [x] Chill driving physics default (`ff_core::settings::DrivingPhysicsMode`, `ff_core::sim::vehicle::physics_tuning`, `sim::livestock`, `driving_updates::fatigue`, `lanes`): added a `Driving physics` setting (`Chill` default, `Realistic` optional) under Settings, Gameplay, Difficulty and hours of service, backed by `PhysicsTuning` (`CHILL_TUNING` vs `REALISTIC_TUNING`). `Chill` raises hard-braking and cornering cargo-shift margins, caps fragility multipliers, raises static rollover thresholds, softens tanker surge shove and lateral wave penalty, eases doubles wind/whip and single-trailer sway thresholds, reduces snow/ice wheelspin and ABS intrusion, cuts brake fade heating and abuse wear, replaces severe-fatigue microsleep forced stops with drowsy warnings, raises cattle footing/scramble thresholds while keeping the 28-hour law, and tightens reactive `curve_speed_assist` onto `curve_hold_mph` so assisted bends do not shift freight. Exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`.
@@ -5572,10 +5588,19 @@ in the audited Windows run.
       hears every line as before. The rules, waits and prices are the same
       in both countries. The agent server's status names both axes
       (`home_words`, `police_words`).
-- [ ] **Stop lines put the post's kind after "on this" (Found along the
+- [x] **Stop lines put the post's kind after "on this" (Found along the
       way).** A stop reads "A trooper on this highway enforcement saw ..."
       or "A police officer on this highway enforcement saw ...", because the
       post's reason follows "on this". It reads oddly in both countries.
+      Stop lines now say only who saw what: "A trooper saw you running
+      dark." The lights-and-siren line says what the officer saw you do
+      ("saw you following too close"), and the CB log check says "on this
+      highway" (2026-12-11).
+- [ ] **Two roadside offenses can never be seen (Found along the way).**
+      The rolling look checks for a truck running dark at night and for a
+      truck in a left lane closed to trucks, but nothing on the drive sets
+      either: the truck always reads as lit, and no left lane is ever
+      closed to trucks. Their lines and fines exist and are never heard.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would
@@ -5795,12 +5820,15 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       credentials) and the Fort Knox mine (receives only). A company
       driver gets dispatch's paid empty move to the nearest town with a
       load; an owner-operator meets an empty board and drives on empty.
-- [ ] (Found along the way) An owner-operator's boards at Skagway and
+- [x] (Found along the way) An owner-operator's boards at Skagway and
       Haines post fewer than 8 loads from level 4 (Skagway 3.9 to 7.1,
       Haines 3.5 to 7.0 loads a board): a board slot whose destination takes none of the
       shipper's freight is dropped, not stepped past. Chatanika's boards
       step past such a town (brief B); doing it for every carrier changes
-      boards map-wide and needs its own measurement.
+      boards map-wide and needs its own measurement. Fixed by the board
+      draw that steps past such a town for every carrier (2026-12-10):
+      200 boards at each town, levels 1 to 30, all post 8 loads
+      (measured 2026-12-11).
 - [ ] (Found along the way) Lower pay southbound out of Canada (FreightWaves,
       2019).
 - [x] A carrier without Canadian authority is not offered a lane between two
@@ -6010,10 +6038,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2026-27 winter graphs carry placeholder dates, so which Friday sails
       direct to Skagway after October is assumed. Re-read from the published
       timetable when it is out.
-- [ ] (Found along the way) **A menu's intro help is never spoken on
+- [x] (Found along the way) **A menu's intro help is never spoken on
       desktop when the menu has rows**: F1 reads the focused row's help, and
       the intro is heard only on an empty menu. Sweep which menus keep
-      information only there.
+      information only there. Swept (2026-12-11). Five facts moved to
+      where a player hears them: the pickup screen's Escape, the dispatch
+      board's Tab, a carrier choice being final, the practice road, and
+      buying trailers under own authority. Intros that only repeated their
+      rows were cut back to their controls.
 - [x] **Loads that ride a ferry (Brief C)**, company drivers included. A
       load goes by ferry only when the road is closed to the carrier or over
       its mileage cap: one trailer of 48 feet or less, under 70,000 pounds
@@ -6250,8 +6282,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       ramps only near each end, by position. The OSM curve-class reading the
       rest of the map has needs `curve_osm.jsonl`, whose builder is not in
       the repo.
-- [ ] **Board estimates on detoured loads.** The board's hours and route
-      readouts still use the open road; departure uses the legal one.
+- [x] **Board estimates on detoured loads.** The board's hours, sleeps,
+      deadline fit and co-driver offer now plan a placarded load on its
+      legal road and a twin-trailer load on its lane, the road dispatch
+      sends (2026-12-11): 161 of 19,800 board loads read new hours. The
+      first board still opens in under 0.25 seconds.
 - [ ] **Remaining corridor data work.** Refine the auto-profile
       Blaine–Surrey geometry for trucks; verify remaining Parks and Mat-Su
       fuel lots and any truck-parking capacity. Exact Deadhorse
@@ -6364,11 +6399,32 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       customs booth (`start_at` feature `border`) and a calendar date
       (`scenario` field `date`), so spring weight limits and the tunnel's
       seasons can be driven.
-- [ ] (Found along the way) Yukon keeps UTC-7 all year and Dawson Creek,
+- [x] (Found along the way) Yukon keeps UTC-7 all year and Dawson Creek,
       Fort St. John and Fort Nelson keep Mountain Standard Time all year,
       but the game speaks Pacific Time for the whole Alcan in Canada (Beaver
-      Creek read "6:18 AM Pacific Time"). Belongs with the Canada rules work
-      (time zones), since the game has no daylight saving to hang it on.
+      Creek read "6:18 AM Pacific Time"). Stale, checked 2026-12-11: the
+      Yukon and the Peace River towns were already on Mountain Time, and
+      so are Golden, Cranbrook and Creston. Fort St. John to Fort Nelson has
+      no clock change, and Whitehorse to Tok changes once, to Alaska Time,
+      at the border. A test now pins each town and both drives.
+- [x] (Found along the way) British Columbia moved to permanent UTC-7 on
+      March 8, 2026, and did not set clocks back on November 1, but the
+      game kept the province at UTC-8. The Alcan changed clocks twice in
+      British Columbia west of Fort Nelson and again past Watson Lake.
+      Done 2026-12-11 (director ruling): every British Columbia place is
+      on UTC-7. The Peace country, the Northern Rockies (Toad River, Muncho
+      Lake, Liard River), Golden, Cranbrook and Creston say Mountain Time,
+      and the rest of the province says Pacific Time. The clock moves
+      ahead one hour from Washington and Idaho and no longer changes at the
+      Yukon or Alberta line. Where only the name changes, nothing is said;
+      where only the hour changes, as at Blaine, the line says "The clock
+      moves ahead one hour."
+      BC Ferries sailings keep their published local times.
+- [x] (Found along the way) The clock and units lines after a crossing
+      waited at chatter's priority, so a voice still reading a long welcome
+      line dropped them after three seconds (Blaine and the Alcan, playtest
+      2026-12-11). Done 2026-12-11: every line at a crossing is Important,
+      so each waits out the welcome line in order and none cuts it.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.
@@ -6745,16 +6801,22 @@ with Facility streets off (transcripts in the project's
       with one 10-hour rest and a fuel stop, that load delivered on time at
       25 hours aboard. The limit, its warnings and the condition cost stay
       for a driver who parks for a day.
-- [ ] *(Found along the way)* The Scottsbluff feed yard never ships
+- [x] *(Found along the way)* The Scottsbluff feed yard never ships
       cattle: fed cattle go only to a beef plant inside its 150-air-mile
-      circle, and none is that close. It still receives calves. Either a
-      beef plant nearby or leaving the town's feed yard as a receiver only
-      would settle it (found 2026-12-09, before and after the cattle cap).
-- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      circle, and none is that close. It still receives calves. Decided
+      2026-12-11: the feed yard stays a receiver only; no beef plant is
+      added.
+- [x] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
       fell from 2,124 to 1,803 when every board pick began stepping past a
       town with no receiver (PR 1014). The drop is spread over the cattle
       towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
       its loads. The cause was not looked into (found 2026-12-10).
+      Working as built (2026-12-11): a cattle pick always finds its
+      destination, so when other picks were dropped and drawn again,
+      cattle won a larger share of the board than of the draws. Now that
+      those picks step past, the board takes 1.26 draws a load instead of
+      1.74, and cattle are 17.1 percent of posted loads against 14.3
+      percent of draws (20.2 and 12.4 before).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it
@@ -6791,9 +6853,16 @@ with Facility streets off (transcripts in the project's
       longer covers the open road, which plays the unposted 65
       (`test_a_far_town_posting_does_not_cap_the_open_road_before_it`).
       OpenStreetMap tags no limit on US-54 there.
-- [ ] *(Found along the way)* One parcel load (Globe to Silverthorne)
+- [x] *(Found along the way)* One parcel load (Globe to Silverthorne)
       posts 854 miles where dispatch's first option is 751; the board's
-      route and dispatch's first option disagree for it.
+      route and dispatch's first option disagree for it. Map work since
+      gave that pair one road, 722 miles both ways. A sweep of 19,800
+      board loads (2 seeds at every city, level 30) found 3 more over 2
+      percent apart, all by the warned US-550 passes: the route menu
+      ranked options by miles, so the pass came first and a company driver
+      was sent over it. The menu now ranks them as the route search does,
+      and the sweep finds none apart; no posted miles or pay changed
+      (2026-12-11).
 - [x] The agent server's `scenario` takes `board_load_to`, a city or a
       facility by name ("SCI Cross Dock"), and the next board adds a load
       delivered there: the southbound Laredo yard load can be driven.
@@ -7413,10 +7482,12 @@ a carrier slice (owner, 2026-10-26).
       now say a posting in the units of the country it mostly stands in,
       with the unit ("reduced to 30 kilometers per hour"), at every
       crossing (2026-11-28). Work-zone lines still use the units in force.
-- [ ] (Found along the way) Cruise lines still convert a sign across the
+- [x] (Found along the way) Cruise lines still convert a sign across the
       line: northbound at Blaine, "Cruise set at 24 miles per hour for the
       19 limit ahead" names the Canadian 30 in miles. Saying it in its own
       units would mix two units in one sentence; wording for the director.
+      A limit ahead past a change of units is now "the lower limit ahead",
+      with no number (2026-12-11).
 - [x] (Found along the way) Stop names start lowercase in the approach
       call: "truck fuel station: McLeod Lake Petro-Canada in 7 kilometers",
       "travel center: Speed Pro Truck Stop". The Gordie Howe toll line
@@ -7470,9 +7541,11 @@ a carrier slice (owner, 2026-10-26).
 - [x] (Found along the way) The reposition's accept line says "177.0
       kilometers", with a decimal the board line does not have. It now
       reads the distance as the board does (2026-11-28).
-- [ ] (Found along the way) The load card's hours plan does not say it
+- [x] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
-      one. Wording for the director.
+      one. Wording for the director. (director, 2026-12-11: the plan stays
+      one figure.) The plan's hours already include each booth's customs
+      time.
 - [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
       Newfoundland's half hour arrive with their corridors. Newfoundland
@@ -7551,16 +7624,24 @@ a carrier slice (owner, 2026-10-26).
       its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
       compass word as a destination ("toward East") joins the exit's one
       road or is dropped: 8 exits map-wide.
-- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
-      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
-      Finch Avenue run 7 km and more away), Muskoka's 118 West at
-      Bracebridge (the way of that number is King's Highway 118, 6.6 km
-      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
-      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
-      Five more keep their number because the road is the street the
-      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
-      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
-      Road. Each needs a look at the sign.
+- [x] (Found along the way) 21 Ontario exits still signed a bare number
+      ("exit 145 for 2"). Fixed 2026-12-11: each sign was read from its
+      ramp's own tags (2026-12-07 planet) and pinned in
+      `corrections/exit_signs.jsonl` (`cargo tools exit-sign-corrections`),
+      which a map refresh applies again after the exit tools. A number no
+      source names is dropped where the sign also names the street or town:
+      "exit 145 for Lake Shore Boulevard", "exit 78 for Fifty Road", "exit
+      342 for Hurontario Street", "exit 189 for Muskoka Road 118 West toward
+      Taylor Road and Bracebridge", "exit 661 for Highway 137 and I-81".
+- [ ] (Found along the way) The exit tool never reads a ramp's
+      `destination:street` tag, where Ontario and other provinces often put
+      the street a sign names. Counted 2026-12-11: 97 exit records map-wide
+      still say a bare number ("exit 6 for 273"), 83 of them in Alabama
+      and Tennessee. The ramp ways meeting the ramp's end carry
+      `destination:street` on 7 of them (4 exits: Bryson Road at I-65 exit
+      6, Law Road at I-40 exit 93, Beech Grove Road at I-24 exit 97, and
+      Carter and Main Streets at Chattanooga). Reading the tag in
+      `osm-exits` would name those.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -7791,18 +7872,68 @@ a carrier slice (owner, 2026-10-26).
       88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
       Checked 2026-12-11: PR 1015's re-read covered them. Neepawa's 50 km/h
       now ends at mile 88.2, and north of Brandon 100 km/h starts at 5.0.
-- [ ] (Found along the way) Southbound from Fort Frances to International
+- [x] (Found along the way) Southbound from Fort Frances to International
       Falls, the bridge's name is not spoken (found 2026-12-09). The water
       and the deck play, but the turn-off approach for International Falls
       starts before the bridge, and the name waits behind it. Northbound,
-      the name is spoken.
-- [ ] (Found along the way) Some route lines are spoken twice (found
+      the name is spoken. Fixed 2026-12-11: in the last mile before an exit,
+      every landmark was dropped with the roadside scenery, so a crossing
+      inside a town's approach lost its name. A bridge or water name now
+      queues behind the countdown and is said at the near shore. Driven both
+      ways at all six border bridges (Peace, Seaway International,
+      Ogdensburg-Prescott, Fort Frances-International Falls, Blue Water,
+      Sault Ste. Marie); each is named by its own line or by the toll line.
+      Regression: `sim_named_bridges` and
+      `test_a_crossing_name_is_said_inside_an_exit_approach`.
+- [ ] (Found along the way, 2026-12-11) Northbound from International
+      Falls, the toll line names the Fort Frances-International Falls bridge
+      and the bridge line names it again a few seconds later. The toll's
+      name leaves out the second "International", so the bridge does not
+      see itself named by the toll. Massena to Cornwall names the Seaway
+      International Bridge by its toll and by its own line too.
+- [x] (Found along the way) Some route lines are spoken twice (found
       2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
       0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
       on it." at the wheel, then again a few seconds later; the leg's data
       holds one route start. The ramp line on in-town ramps: "300 meters of
       ramp, stop at the end." is said twice at Fort Erie and Prescott, once
       cutting in and once again. Both come from the game, not the map.
+      Checked 2026-12-11: each second copy came inside the agent's status
+      read-out. The read-out presses the speed key while the line is still
+      being said, the key's answer cuts it, and the line is handed back in
+      full after the answer, as the event voice is meant to do. Driven
+      without the read-out in both countries, nine of ten leg starts and
+      eighteen of nineteen town ramps logged their line once. The ramp
+      left over was cut by the drive script's own cruise key. At Prince
+      George the merge was logged twice: the speed-limit line was still
+      playing, and a line that came next flushed the queue. The game log
+      shows the merge handed back before it had started, so it was heard
+      once. One cutter was a real fault: a weather alert found in the first
+      frames of a drive interrupted the road voice, and a merge it cut
+      mid-sentence was said again from the top. Alerts now wait for a quiet
+      road voice. Regression: `states_driving_route_lines_once` and
+      `test_a_warning_waits_for_the_line_it_arrives_on`.
+- [x] (Found along the way, 2026-12-11) A speed limit warning lost behind
+      a long stop callout. Westbound out of St. John's, "Speed limit drops
+      to 70 in 5 kilometers." waited behind the Whitbourne fuel station
+      callout on a voice that reports when it speaks, and was dropped after
+      eight seconds. The warning had already marked the 70 as announced, so
+      the sign said nothing either. Cruise still eased on time. The warning
+      now waits for the voice and is never dropped for age. A probe over
+      all 4,050 single-leg routes (10,919 warnings, relaxed pacing) lost 228
+      warnings past eight seconds at 2.1 words a second, 111 of them behind
+      a stop or place callout. At 2.7 words a second it lost 106, 43 behind
+      a callout. With the fix, none are lost for age, and the chatter
+      dropped behind the voice changes by one line in 34,469. Regression:
+      `states_driving_limit_warning_hold`.
+- [ ] (Found along the way, 2026-12-11) A limit warning that could not be
+      said before its sign should give way to the sign's own line ("Speed
+      limit reduced to 70"). It is raised a quarter mile out behind another
+      line and is still waiting at the sign: the probe counts 127 at 2.1
+      words a second and 91 at 2.7. It is now said late ("in a quarter
+      mile" just past the sign), and the sign stays silent because the
+      warning marked the limit as announced. Swapping them needs the held
+      line's drop to reach the trip.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
@@ -7978,14 +8109,28 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) An exit with no number cannot be the
       destination exit. Toms River to Trenton leaves NJ 29 at the unnumbered
       exit for NJ 129 into Trenton, but the call names I-295's exit 1A-B,
-      3.4 miles out, which the truck drives past.
+      3.4 miles out, which the truck drives past. Part landed 2026-12-11: a
+      signed unnumbered exit (not a rest area, weigh station or a ramp onto
+      another freeway) can be the destination exit once the facility has a
+      street chain from that exit's ramp end, and the street chain bake now
+      builds one from the nearest such exit when it is nearer the city than
+      the nearest numbered one. The NJ 129 exit was added to the leg. Open:
+      bake those chains. 53 trips call a numbered exit past a signed
+      unnumbered one and 160 end in town with one in the last 8 miles; the
+      95 cities and the bake commands are in
+      `/mnt/project-files/roadmap-2-0-finish/brief-6/chains-to-bake.md`.
 - [ ] (Found along the way) The speed limit screen folds a real posting
       on a leg that rides several roads under one label: Vineland to Cape May
       is labelled NJ-55 and loses NJ-47's 45 near Heislerville (1.3 miles).
-- [ ] (Found along the way) The merge and location lines take a road's
+- [x] (Found along the way) The merge and location lines take a road's
       direction from its number's parity; I-195 (east and west) and I-295
-      over the Delaware Memorial Bridge are corrected by table, and other
-      three-digit Interstates have not been checked.
+      over the Delaware Memorial Bridge are corrected by table. Checked
+      2026-12-11 against OpenStreetMap's route relations for every leg on a
+      three-digit Interstate: 16 legs said the wrong axis (I-190 and I-390
+      in New York, I-270 in Maryland, I-380 in Iowa, I-476 in Pennsylvania,
+      I-530 in Arkansas, I-680 and I-880 in California are signed north and
+      south; I-495 on Long Island east and west). The table in
+      `trip_route_helpers.rs` names each relation.
 - [x] (Found along the way) orinks.net's Career 2.0 catalog export
       (`data/freight-fate-profile-invariants-career-2.json`) lists 651
       cities against the branch's 805; refresh it before 2.0 cloud saves.
@@ -8540,13 +8685,20 @@ design, each with the director's pick.
 - [ ] (Found along the way) Cattle have heat stress and no cold stress, so
       a January load to Fairbanks at minus 30 costs them nothing. Wind
       chill on an open livestock trailer is the real risk.
-- [ ] (Found along the way) The route forecast at the shipper names the
+- [x] (Found along the way) The route forecast at the shipper names the
       freight region, so an Alaska or Yukon route is read as "pacific
-      northwest". Name the place instead.
-- [ ] (Found along the way) The simulated day's warmest hour is 3 PM on
+      northwest". Name the place instead. Done 2026-12-11: the simulated
+      forecast names each state, province or territory in route order.
+      Neighbours with the same weather share one part, and at most four
+      parts are spoken.
+- [x] (Found along the way) The simulated day's warmest hour is 3 PM on
       the career clock, which is Eastern time, so out west and in Alaska
       the afternoon peak lands near 11 AM and the coldest hour near
-      midnight local. Read the hour in the place's own time zone.
+      midnight local. Read the hour in the place's own time zone. Done
+      2026-12-11: the drive, the Weather app, the route forecast and the
+      cattle dock read the place's own clock. Fairbanks, Seattle,
+      Whitehorse and Chicago peak at 3 PM local. Live weather is
+      unchanged.
 - [ ] (Found along the way) A climate line is a step: driving from
       Whitehorse toward Watson Lake on a January morning, the temperature
       fell from -13 to -16 Celsius within a minute at the line between the
@@ -8606,10 +8758,14 @@ design, each with the director's pick.
       Weather app; the sky condition alone still sets the drive's
       visibility and wind strength, in both countries. Let the readings
       change the drive.
-- [ ] (Found along the way) Simulated weather's conditions line speaks
+- [x] (Found along the way) Simulated weather's conditions line speaks
       metric visibility unrounded ("visibility 2.41402 kilometers"), a
       figure pinned from the Python port; round it like the Weather app's
-      Visibility line.
+      Visibility line. Done 2026-12-11: it is rounded the same way as the
+      Weather app's line ("visibility 2.4 kilometers").
+- [ ] (Found along the way) The imperial conditions line says "visibility
+      1 miles" in a thunderstorm. It was left byte for byte, as pinned from
+      the Python port.
 - [ ] (Found along the way) Cloud layer codes 35 to 39 appear at Toronto
       Pearson and are not in the SWOB guide's table 6.5.15; they are
       ignored, so that station's cloud amount never decides the sky.

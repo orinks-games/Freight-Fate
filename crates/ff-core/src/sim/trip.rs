@@ -184,6 +184,8 @@ pub struct TripOptions {
     pub bobtail: bool,
     pub destination_label: String,
     pub destination_approach_mi: Option<f64>,
+    /// See [`Trip::arrival_facility`].
+    pub arrival_facility: Option<(String, String)>,
     pub local_state: String,
     pub outbound: bool,
     /// The streets from an exit to a road stop's lot, not to a facility.
@@ -212,6 +214,7 @@ impl Default for TripOptions {
             parking_provider: None,
             bobtail: false,
             destination_label: String::new(),
+            arrival_facility: None,
             destination_approach_mi: None,
             local_state: String::new(),
             outbound: false,
@@ -266,6 +269,12 @@ pub struct Trip {
     /// Local approach road between the highway and this run's gate, from the
     /// destination facility's own approach record.
     pub destination_approach_mi: Option<f64>,
+    /// The city key and facility name this run ends at, when it ends at a
+    /// facility. An exit with no number becomes the destination exit only
+    /// where a street chain from its ramp to this facility is baked
+    /// (`destination_exit::scan_destination_exit`); without one the run
+    /// keeps the numbered exit it always had.
+    pub arrival_facility: Option<(String, String)>,
     /// Which state's vehicle code governs this run's local streets.
     pub local_state: String,
     /// Which END of a facility street chain the gate is at: driven outbound
@@ -563,6 +572,7 @@ impl Trip {
             parking_provider: opts.parking_provider,
             bobtail: opts.bobtail,
             destination_label: opts.destination_label,
+            arrival_facility: opts.arrival_facility,
             destination_approach_mi: opts.destination_approach_mi,
             local_state: opts.local_state,
             outbound: opts.outbound,
@@ -689,6 +699,7 @@ impl Trip {
         trip.start_timezone = start_timezone;
         trip.timezone_crossings = crossings;
         trip.last_timezone = start_timezone;
+        trip.weather.set_zone(start_timezone);
         trip.stops = trip.place_stops();
         trip.traffic_manager.spawn_initial_traffic();
         trip.zones = trip.place_zones();

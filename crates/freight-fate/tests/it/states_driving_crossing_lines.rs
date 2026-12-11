@@ -97,3 +97,126 @@ fn the_same_line_outside_the_crossing_queue_is_handed_back() {
     assert_eq!(handed_back, 1, "{:?}", harness.app.event_calls());
     assert_eq!(heard, 2);
 }
+
+const WELCOME: &str = "Crossing into Washington near the Pacific Highway border crossing. \
+Welcome to Washington, the Evergreen State, home of the Cascade Range, the Olympic \
+Peninsula and the apple orchards of the Wenatchee valley.";
+const CLOCK_LINE: &str = "The clock moves back one hour. It is now 6:04 AM.";
+const UNITS_LINE: &str = "Miles and miles per hour from here.";
+
+/// The voice reports whether it is speaking, and the per-frame release runs.
+fn voice(harness: &mut PlaytestHarness, speaking: bool) {
+    harness.app.speech_mut().set_voice_speaking(Some(speaking));
+    harness.app.ctx.update_event_voice_report();
+}
+
+/// A voice that reads the welcome line `reading_s` seconds, longer than the
+/// game expects, while the crossing queue runs each frame. Returns every
+/// road line said, with whether it interrupted.
+fn a_long_welcome(reading_s: f64) -> (PlaytestHarness, Vec<(String, bool)>) {
+    let mut harness = a_drive();
+    harness.app.ctx.settings.sapi_events = true;
+    voice(&mut harness, false);
+    harness.with_drive(|drive, ctx| {
+        drive.queue_crossing_call(WELCOME, Some(SpeechCategory::Navigation), None);
+        drive.queue_after_crossing(
+            AfterCrossing::TimeZone,
+            CLOCK_LINE,
+            Some(SpeechCategory::Navigation),
+        );
+        drive.queue_after_crossing(
+            AfterCrossing::Units,
+            UNITS_LINE,
+            Some(SpeechCategory::Navigation),
+        );
+        drive.update_after_crossing(ctx, 0.0);
+    });
+    let dt = 1.0 / 60.0;
+    let mut t = 0.0;
+    while t < reading_s + 20.0 {
+        harness.advance_clock(dt);
+        t += dt;
+        voice(&mut harness, t < reading_s);
+        harness.with_drive(|drive, ctx| drive.update_after_crossing(ctx, dt));
+    }
+    let calls = harness.app.event_calls();
+    (harness, calls)
+}
+
+/// The welcome line at a state line can run longer than the game expects.
+/// The clock line waited behind it at chatter's priority and was dropped
+/// after three seconds (Blaine playtest, 2026-12-11). Every line at the
+/// crossing is Important now: the clock and units lines wait out the
+/// welcome, in order, and neither cuts it.
+#[test]
+fn the_clock_and_units_lines_wait_out_a_long_welcome_line() {
+    let (harness, calls) = a_long_welcome(14.0);
+    let order: Vec<&str> = calls
+        .iter()
+        .map(|(text, _)| text.as_str())
+        .filter(|text| [WELCOME, CLOCK_LINE, UNITS_LINE].contains(text))
+        .collect();
+    assert_eq!(order, vec![WELCOME, CLOCK_LINE, UNITS_LINE], "{calls:?}");
+    assert!(
+        calls.iter().all(|(_, interrupt)| !interrupt),
+        "a crossing line cut the voice: {calls:?}"
+    );
+    assert_eq!(harness.app.ctx.held_event_count(), 0);
+    for kind in [AfterCrossing::TimeZone, AfterCrossing::Units] {
+        assert_eq!(kind.priority(), Some(EventPriority::Important));
+    }
+}
+
+/// A hazard call raised while the clock line waits goes first and is not
+/// cut; the clock line follows it.
+#[test]
+fn a_hazard_call_goes_ahead_of_a_waiting_clock_line() {
+    const HAZARD: &str = "Brake! Debris in your lane.";
+    let mut harness = a_drive();
+    harness.app.ctx.settings.sapi_events = true;
+    voice(&mut harness, false);
+    harness.with_drive(|drive, ctx| {
+        drive.queue_crossing_call(WELCOME, Some(SpeechCategory::Navigation), None);
+        drive.queue_after_crossing(
+            AfterCrossing::TimeZone,
+            CLOCK_LINE,
+            Some(SpeechCategory::Navigation),
+        );
+        drive.update_after_crossing(ctx, 0.0);
+    });
+    let dt = 1.0 / 60.0;
+    let mut t = 0.0;
+    let mut hazard_said = false;
+    while t < 30.0 {
+        harness.advance_clock(dt);
+        t += dt;
+        voice(&mut harness, t < 12.0 || (hazard_said && t < 15.0));
+        if !hazard_said && t > 9.0 {
+            hazard_said = true;
+            harness.app.ctx.say_event_with(
+                HAZARD,
+                SayEvent::queued()
+                    .priority(EventPriority::Critical)
+                    .category(SpeechCategory::Safety),
+            );
+        }
+        harness.with_drive(|drive, ctx| drive.update_after_crossing(ctx, dt));
+    }
+    let calls = harness.app.event_calls();
+    let order: Vec<&str> = calls
+        .iter()
+        .map(|(text, _)| text.as_str())
+        .filter(|text| [WELCOME, CLOCK_LINE, HAZARD].contains(text))
+        .collect();
+    assert_eq!(order.first(), Some(&WELCOME), "{calls:?}");
+    let hazard_at = order.iter().position(|text| *text == HAZARD);
+    let clock_at = order.iter().position(|text| *text == CLOCK_LINE);
+    assert!(hazard_at.is_some() && clock_at.is_some(), "{calls:?}");
+    assert!(
+        calls
+            .iter()
+            .filter(|(text, _)| text == CLOCK_LINE)
+            .all(|(_, interrupt)| !interrupt),
+        "{calls:?}"
+    );
+}

@@ -623,7 +623,11 @@ impl DrivingState {
         if let Some(traction) = ctx.playtest_drive_traction {
             self.trip.truck.drive_traction_state = traction;
         }
-        let spinning = self.trip.truck.drive_wheels_spinning() && self.driver_throttle_down;
+        // On a grade the tires cannot climb, the climb line below says why, and
+        // easing off would not help.
+        let spinning = self.trip.truck.drive_wheels_spinning()
+            && self.driver_throttle_down
+            && !self.trip.truck.cannot_climb();
         if spinning && !self.wheelspin_active {
             ctx.say_event_with(
                 "Drive wheels spinning. Ease off the throttle.",
@@ -631,6 +635,23 @@ impl DrivingState {
             );
         }
         self.wheelspin_active = spinning;
+        if let Some(climb) = ctx.playtest_climb {
+            self.trip.truck.climb_state = climb;
+        }
+        // Stopped on a grade the drive wheels cannot pull: said once, as the
+        // truck comes to rest on it, with the way out the truck has. Every
+        // throttle meets the same wall here, so it speaks whoever holds the
+        // pedal. The co-driver's own chain work has its own notes.
+        let stuck = self.trip.truck.cannot_climb() && !self.co_driver_driving();
+        if stuck && !self.cannot_climb_said {
+            let line = if self.usable_chains_aboard(ctx) {
+                "Too icy to climb this grade. Put your chains on from the pause menu."
+            } else {
+                "Too icy to climb this grade. You have no chains. Call dispatch for a set."
+            };
+            ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
+        }
+        self.cannot_climb_said = stuck;
         // The co-driver's chain work speaks through their notes; the snap's
         // damage is theirs to note, not a reason to hand back.
         let warns = self.chain_worker(ctx).speaks();

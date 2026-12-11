@@ -1,6 +1,7 @@
 //! Highway exits and the route-shield helpers their spoken phrases use (the
 //! `Interchange` half of `world_models.py`).
 
+use super::roadside_stop_words::signs_a_roadside_stop;
 use once_cell::sync::Lazy;
 use regex::Regex;
 
@@ -168,8 +169,45 @@ impl Interchange {
             format!("exit {}", self.exit_ref)
         }
     }
+
+    /// Whether a delivery may leave the highway here (see
+    /// [`can_be_destination_exit`]).
+    pub fn can_be_destination_exit(&self) -> bool {
+        can_be_destination_exit(
+            &self.exit_ref,
+            &self.via,
+            &self.destinations,
+            &self.ramp_far_end,
+        )
+    }
 }
 
+/// Whether an exit can be where a delivery leaves the highway. A numbered
+/// exit always can. An exit with no number can when its sign names a road
+/// or a place to call it by, its ramp ends on a surface street, and the
+/// sign is not for a rest area, a weigh station or another stop a delivery
+/// never takes. Toms River to Trenton leaves NJ 29 at the unnumbered exit
+/// for NJ 129 North, signed Trenton; while only numbered exits counted, the
+/// call named I-295's exit 1A-B, 3.4 miles out, and the truck drove past
+/// its real exit (2026-12-11). The facility street bake keeps to the same
+/// rule, so the chain it bakes starts where the drive leaves the highway.
+pub fn can_be_destination_exit(
+    exit_ref: &str,
+    via: &str,
+    destinations: &[String],
+    ramp_far_end: &str,
+) -> bool {
+    if !exit_ref.trim().is_empty() {
+        return true;
+    }
+    if via.trim().is_empty() && destinations.iter().all(|d| d.trim().is_empty()) {
+        return false;
+    }
+    if ramp_far_end == "motorway" {
+        return false;
+    }
+    !destinations.iter().any(|d| signs_a_roadside_stop(d))
+}
 fn near_from(phrase: &str) -> String {
     let mut chars = phrase.chars();
     let head: String = chars
