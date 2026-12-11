@@ -832,6 +832,10 @@ pub struct DrivingState {
     pub traffic_slowing_quiet_s: f64,
     pub descent_control_active: bool,
     pub descent_limit_state: String,
+    /// Whether the road is slick for descent control, and whether the
+    /// traction line has been said on this slick stretch (one line a
+    /// stretch, not a grade).
+    pub slick_stretch: ff_core::sim::slick_stretch::SlickStretch,
     // How long the truck has been over what descent control works to AND
     // still gaining speed with everything applied. The descent twin of
     // climb_beaten_s: one frame of either is a grade boundary, not a runaway.

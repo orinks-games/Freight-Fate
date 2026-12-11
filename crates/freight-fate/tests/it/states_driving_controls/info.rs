@@ -381,6 +381,41 @@ fn test_upcoming_key_reads_the_gate_where_route_status_does() {
     );
 }
 
+/// Alpha 14 sweep (2026-12-11): U said "Coming up: facility gate in 0.0
+/// miles" in the last few hundred feet. Under a tenth of the player's unit a
+/// clause says feet or meters, as the gate warning and the stop bar do.
+#[test]
+fn test_upcoming_key_never_says_zero_point_zero_at_the_gate() {
+    for (mode, gate_mi, expected) in [
+        (ff_core::units::UnitsMode::Imperial, 0.03, "facility gate in 150 feet"),
+        (ff_core::units::UnitsMode::Imperial, 0.0, "facility gate in 50 feet"),
+        (ff_core::units::UnitsMode::Imperial, 0.3, "facility gate in 0.3 miles"),
+        (ff_core::units::UnitsMode::Metric, 0.03, "facility gate in 40 meters"),
+        (ff_core::units::UnitsMode::Metric, 0.2, "facility gate in 0.3 kilometers"),
+    ] {
+        let mut app = TestApp::new();
+        app.ctx.settings.set_units_mode(mode);
+        let mut d = a_drive(&mut app);
+        d.trip.stops.clear();
+        d.trip.curves.clear();
+        d.destination_exit_taken = true;
+        d.ramp_mi = Some(gate_mi);
+        let pos = d.trip.position_mi;
+        // The gate zone starts just ahead and runs to the gate.
+        d.trip.zones = vec![Zone::new(
+            pos + 0.001,
+            pos + gate_mi + 0.01,
+            15.0,
+            "facility gate",
+        )];
+        app.clear_speech();
+        d.handle_key_event(&mut app.ctx, &key(Key::U));
+        let report = last(&app);
+        assert!(report.contains(expected), "{mode:?} {gate_mi}: {report}");
+        assert!(!report.contains(" 0.0 "), "{mode:?} {gate_mi}: {report}");
+    }
+}
+
 /// Agent drive B (2026-09-24): stopped at the ramp's stop bar two miles from
 /// the gate, C said "arrival in 8.6 hours at a typical highway pace".
 #[test]
