@@ -140140,6 +140140,7 @@
     "belleville-on-ca:cross_dock:belleville-cross-dock": {
       "approach_road": "McAnnany Street",
       "city": "belleville_on_ca",
+      "corner_reading": "after_lookout",
       "departure": {
         "corner_reading": "after_lookout",
         "segments": [
@@ -248116,6 +248117,7 @@
     "casa-grande-az-us:food_processor:casa-grande-food-processing-plant": {
       "approach_road": "West Florence Boulevard (AZ 287)",
       "city": "casa_grande_az_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "driveway": {
           "at_mi": 0.05,
@@ -510908,6 +510910,7 @@
     "everett-wa-us:manufacturing_plant:boeing-everett-factory": {
       "approach_road": "Hewitt Avenue",
       "city": "everett_wa_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "driveway": {
           "at_mi": 0.08,
@@ -695973,6 +695976,7 @@
     "iowa-city-ia-us:company_yard:iowa-city-company-yard": {
       "approach_road": "South Gilbert Street",
       "city": "iowa_city_ia_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "corner_reading": "after_lookout",
         "driveway": {
@@ -721839,12 +721843,20 @@
                 {
                   "at_mi": 1.15,
                   "kind": "signal"
+                },
+                {
+                  "at_mi": 1.63,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 1.77,
+                  "kind": "signal"
                 }
               ],
               "cue": "Start on North Main Street (NY 60).",
               "limit_mph": 30.0,
               "limit_source": "read",
-              "miles": 1.36,
+              "miles": 1.83,
               "road": "North Main Street (NY 60)",
               "speed_mph": 30.0,
               "turn_deg": 0.0
@@ -721852,88 +721864,82 @@
             {
               "controls": [
                 {
-                  "at_mi": 0.13,
-                  "kind": "stop"
+                  "at_mi": 0.0,
+                  "kind": "signal"
                 },
                 {
-                  "at_mi": 0.24,
+                  "at_mi": 0.12,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.19,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.53,
                   "kind": "stop"
                 }
               ],
-              "cue": "Turn left onto Van Buren Street.",
+              "cue": "Turn left onto East 5th Street.",
               "limit_mph": 30.0,
               "limit_source": "read",
-              "miles": 0.36,
-              "road": "Van Buren Street",
+              "miles": 0.54,
+              "road": "East 5th Street",
               "speed_mph": 30.0,
-              "turn_deg": 90.9
+              "turn_deg": 91.3
             },
             {
-              "controls": [],
-              "cue": "Turn right onto Winsor Street.",
-              "limit_mph": 30.0,
+              "controls": [
+                {
+                  "at_mi": 0.06,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.3,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.71,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto East 2nd Street (NY 394).",
+              "limit_mph": 35.0,
               "limit_source": "read",
-              "miles": 0.13,
-              "road": "Winsor Street",
-              "speed_mph": 30.0,
-              "turn_deg": 60.6
+              "miles": 1.05,
+              "road": "East 2nd Street (NY 394)",
+              "speed_mph": 35.0,
+              "turn_deg": 38.3
             },
             {
               "controls": [
                 {
                   "at_mi": 0.0,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "all_way_stop"
-                },
-                {
-                  "at_mi": 0.61,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.84,
-                  "kind": "all_way_stop"
-                }
-              ],
-              "cue": "Turn left onto Falconer Street.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.95,
-              "road": "Falconer Street",
-              "speed_mph": 35.0,
-              "turn_deg": 75.3
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.07,
                   "kind": "signal"
                 }
               ],
               "cue": "Turn right onto Hopkins Avenue.",
               "limit_mph": 30.0,
               "limit_source": "read",
-              "miles": 0.27,
+              "miles": 0.2,
               "road": "Hopkins Avenue",
               "speed_mph": 30.0,
-              "turn_deg": 89.6
+              "turn_deg": 83.6
             }
           ],
           "street_counts": {
             "ambiguous": 0,
             "conflicts": 0,
-            "controlled": 11,
+            "controlled": 14,
             "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "intersections": 47,
-            "residential_mi": 0.63,
+            "designated_mi": 1.23,
+            "intersections": 66,
+            "residential_mi": 0.2,
             "service_between_streets": 0,
-            "street_edges": 250
+            "street_edges": 307
           },
           "terminal_node": 12379782699,
-          "total_miles": 3.07
+          "total_miles": 3.62
         }
       ],
       "exit_chains_failed": [
@@ -756555,6 +756561,7 @@
     "kingsport-tn-us:mine_quarry:kingsport-quarry": {
       "approach_road": "West Center Street (TN 36)",
       "city": "kingsport_tn_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "corner_reading": "after_lookout",
         "segments": [
@@ -784227,6 +784234,7 @@
           "total_miles": 1.59
         },
         {
+          "corner_reading": "after_lookout",
           "driveway": {
             "at_mi": 10.72,
             "kind": "service_road",
@@ -814764,6 +814772,7 @@
     "lewiston-id-us:company_yard:lewiston-company-yard": {
       "approach_road": "Nez Perce National Historic Trail (US 12)",
       "city": "lewiston_id_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "driveway": {
           "at_mi": 0.06,
@@ -1111272,6 +1111281,7 @@
     "oklahoma-city-ok-us:company_yard:oklahoma-city-company-yard": {
       "approach_road": "North Robinson Avenue",
       "city": "oklahoma_city_ok_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "corner_reading": "after_lookout",
         "driveway": {
@@ -1111709,6 +1111719,156 @@
         },
         {
           "driveway": {
+            "at_mi": 2.91,
+            "kind": "service_road",
+            "lat": 35.4514417,
+            "lon": -97.5062875,
+            "node": 316462283,
+            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+          },
+          "exit": {
+            "direction": "backward",
+            "exit_ref": "149",
+            "from": "oklahoma_city_ok_us",
+            "highway": "I-40",
+            "to": "amarillo_tx_us"
+          },
+          "segments": [
+            {
+              "controls": [],
+              "cue": "Start on South Western Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.15,
+              "road": "South Western Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.51,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto Southwest 5th Street.",
+              "limit_mph": 25.0,
+              "limit_source": "read",
+              "miles": 0.6,
+              "road": "Southwest 5th Street",
+              "speed_mph": 25.0,
+              "turn_deg": 85.3
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.07,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto South Hudson Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.15,
+              "road": "South Hudson Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 90.3
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.09,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.18,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.36,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.45,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto Oklahoma City Boulevard.",
+              "limit_mph": 35.0,
+              "limit_source": "read",
+              "miles": 1.14,
+              "road": "Oklahoma City Boulevard",
+              "speed_mph": 35.0,
+              "turn_deg": 90.8
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto South Lincoln Boulevard.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.65,
+              "road": "South Lincoln Boulevard",
+              "speed_mph": 25.0,
+              "turn_deg": 94.7
+            },
+            {
+              "controls": [],
+              "cue": "Continue onto South Central Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.22,
+              "road": "South Central Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [],
+              "cue": "Continue onto a service road.",
+              "limit_mph": 15.0,
+              "limit_source": "assumed",
+              "miles": 0.05,
+              "road": "a service road",
+              "speed_mph": 15.0,
+              "turn_deg": 0.0
+            }
+          ],
+          "street_counts": {
+            "ambiguous": 0,
+            "conflicts": 0,
+            "controlled": 10,
+            "crosses_town_line": 0,
+            "designated_mi": 0.0,
+            "intersections": 22,
+            "residential_mi": 0.0,
+            "service_between_streets": 0,
+            "street_edges": 170
+          },
+          "terminal_node": 1720699105,
+          "total_miles": 2.96
+        },
+        {
+          "driveway": {
             "at_mi": 2.46,
             "kind": "service_road",
             "lat": 35.4514417,
@@ -1111804,12 +1111964,7 @@
           "total_miles": 2.51
         }
       ],
-      "exit_chains_failed": [
-        {
-          "route_failure": "over_budget",
-          "terminal_node": 1720699105
-        }
-      ],
+      "exit_chains_failed": [],
       "facility_id": "oklahoma-city-ok-us:company_yard:oklahoma-city-company-yard",
       "facility_name": "Oklahoma City Company Yard",
       "facility_type": "company_yard",
@@ -1232343,7 +1232498,7 @@
           "controlled": 1,
           "crosses_town_line": 0,
           "designated_mi": 0.0,
-          "intersections": 14,
+          "intersections": 13,
           "residential_mi": 0.37,
           "service_between_streets": 0,
           "street_edges": 107
@@ -1232453,7 +1232608,7 @@
         "controlled": 0,
         "crosses_town_line": 0,
         "designated_mi": 0.0,
-        "intersections": 12,
+        "intersections": 11,
         "residential_mi": 0.37,
         "service_between_streets": 0,
         "street_edges": 99
@@ -1601835,6 +1601990,7 @@
     "tuscaloosa-al-us:parcel_hub:tuscaloosa-parcel-hub": {
       "approach_road": "University Boulevard",
       "city": "tuscaloosa_al_us",
+      "corner_reading": "after_lookout",
       "departure": {
         "segments": [
           {
@@ -1718690,7 +1718846,7 @@
     "streets": {
       "default_chains": {
         "chains": 2397,
-        "chains_corners_read_after_lookout": 0,
+        "chains_corners_read_after_lookout": 8,
         "chains_matched_to_osm": 3,
         "chains_unmeasured": 63,
         "chains_with_service_way_between_streets": 50,
@@ -1718710,7 +1718866,7 @@
         },
         "hgv_designated_miles": 1969.28,
         "hgv_designated_share": 0.2102,
-        "intersections": 103760,
+        "intersections": 103759,
         "intersections_with_control": 29215,
         "limit_miles": {
           "assumed": 889.94,
@@ -1718782,7 +1718938,7 @@
         },
         "hgv_designated_miles": 1982.23,
         "hgv_designated_share": 0.2132,
-        "intersections": 100786,
+        "intersections": 100785,
         "intersections_with_control": 28563,
         "limit_miles": {
           "assumed": 839.01,
@@ -1718828,45 +1718984,45 @@
         "unmeasured_why": {}
       },
       "exit_chains": {
-        "chains": 5296,
-        "chains_corners_read_after_lookout": 1042,
+        "chains": 5297,
+        "chains_corners_read_after_lookout": 1043,
         "chains_matched_to_osm": 0,
         "chains_unmeasured": 0,
         "chains_with_service_way_between_streets": 198,
         "controls_by_kind": {
-          "all_way_stop": 1362,
+          "all_way_stop": 1360,
           "give_way": 791,
-          "signal": 84611,
-          "stop": 1653
+          "signal": 84628,
+          "stop": 1651
         },
-        "driveways": 3345,
+        "driveways": 3346,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 587.14,
+          "assumed_past_driveway": 587.19,
           "assumed_rural": 82.58,
-          "assumed_town": 2111.78,
+          "assumed_town": 2112.95,
           "statutory_rural": 1449.23,
           "statutory_town": 8060.47
         },
-        "hgv_designated_miles": 7958.63,
+        "hgv_designated_miles": 7959.86,
         "hgv_designated_share": 0.262,
-        "intersections": 308059,
-        "intersections_with_control": 88417,
+        "intersections": 308100,
+        "intersections_with_control": 88430,
         "limit_miles": {
-          "assumed": 2781.5,
-          "read": 18083.49,
+          "assumed": 2782.72,
+          "read": 18085.78,
           "statutory": 9509.7
         },
         "limit_mph_miles": {
           "10.0": 1.72,
           "12.43": 0.81,
-          "15.0": 613.56,
+          "15.0": 613.61,
           "18.64": 24.45,
           "20.0": 435.0,
           "24.85": 74.62,
-          "25.0": 5918.84,
-          "30.0": 6506.15,
+          "25.0": 5920.61,
+          "30.0": 6506.6,
           "31.07": 1910.6,
-          "35.0": 4887.76,
+          "35.0": 4889.0,
           "37.28": 906.24,
           "40.0": 2087.48,
           "43.5": 371.68,
@@ -1718882,8 +1719038,8 @@
           "68.35": 0.23,
           "70.0": 214.9
         },
-        "limit_read_ratio": 0.5953,
-        "residential_miles": 1396.58,
+        "limit_read_ratio": 0.5954,
+        "residential_miles": 1396.15,
         "residential_share": 0.046,
         "screen_ambiguous_stop_on_intersection_node": 872,
         "screen_read_limit_not_multiple_of_5": 2942,
@@ -1718894,12 +1719050,12 @@
           "disconnected": 409,
           "gated": 2,
           "no_target_road": 8,
-          "over_budget": 131,
+          "over_budget": 130,
           "terminal_off_graph": 59,
           "yard_too_long": 31
         },
-        "turns": 21499,
-        "turns_with_control": 8903,
+        "turns": 21502,
+        "turns_with_control": 8908,
         "unmeasured_why": {}
       }
     },
