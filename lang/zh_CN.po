@@ -6574,7 +6574,7 @@ msgid "has a street limit without a known kind"
 msgstr "有街道限速，但类型未知"
 
 msgid "has a change of street limit off its street or of no known kind"
-msgstr ""
+msgstr "有街道限速变化，但不在本街道上或类型未知"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "有街道管控不在所属街道上，或类型未知"
@@ -15781,10 +15781,6 @@ msgstr "刹车"
 
 msgid "patrolling"
 msgstr "巡逻"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f}公里"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -26908,6 +26904,11 @@ msgstr "按计划进行"
 msgid "Running behind"
 msgstr "进度落后"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr "{now}{verdict}：{minutes}后到达，距截止时间还有{remaining}。{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -26922,15 +26923,27 @@ msgstr "按一般街道速度"
 msgid "at a typical highway pace"
 msgstr "按一般公路速度"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "到达时间 {eta} 小时 {basis}。"
+msgid "Arrival in {minutes} {basis}."
+msgstr "{basis}{minutes}后到达。"
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "截止日期{remaining}，到期{appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now}{verdict}。{basis}{minutes}后到达。截止日期{remaining}，到期{appointment}。{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "到达时间 {eta} 小时 {basis}。"
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -48661,6 +48674,9 @@ msgstr "巡航设为{speed}，因大风。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "巡航恢复，{speed}，因大风。"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f}公里"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}公里"

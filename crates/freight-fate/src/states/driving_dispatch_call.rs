@@ -344,7 +344,7 @@ fn request_summary(driving: &DrivingState, ctx: &GameContext, kind: &str) -> Str
             // decimal only while the decimal still matters.
             let miles = driving.trip.remaining_miles();
             let left = ctx.settings.distance_text(miles, miles < 10.0);
-            let verb = if !left.ends_with('s') {
+            let verb = if left.ends_with("mile") || left.ends_with("kilometer") {
                 "remains"
             } else {
                 "remain"

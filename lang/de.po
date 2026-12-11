@@ -7504,6 +7504,7 @@ msgstr "hat ein Tempolimit ohne bekannte Art"
 
 msgid "has a change of street limit off its street or of no known kind"
 msgstr ""
+"hat einen Tempolimitwechsel außerhalb seiner Straße oder ohne bekannte Art"
 
 msgid "has a street control off its street or of no known kind"
 msgstr ""
@@ -17725,10 +17726,6 @@ msgstr "bremst"
 
 msgid "patrolling"
 msgstr "auf Streife"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} Kilometer"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -30090,6 +30087,12 @@ msgstr "Im Zeitplan"
 msgid "Running behind"
 msgstr "Im Verzug"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: Ankunft in {minutes}, Liefertermin in {remaining}.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -30106,15 +30109,28 @@ msgstr "bei typischem Stadttempo"
 msgid "at a typical highway pace"
 msgstr "bei typischem Autobahntempo"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Ankunft in {eta} Stunden {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Ankunft in {minutes} {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Liefertermin {remaining}, fällig {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Ankunft in {minutes} {basis}. Liefertermin {remaining}, "
+"fällig {appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Ankunft in {eta} Stunden {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55208,6 +55224,9 @@ msgstr "Tempomat gesetzt auf {speed} bei starkem Wind."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Tempomat wieder aktiv, {speed} bei starkem Wind."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} Kilometer"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} Kilometer"

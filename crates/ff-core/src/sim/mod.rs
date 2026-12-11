@@ -48,6 +48,7 @@ pub mod route_forecast;
 pub mod route_roadwork;
 pub mod runaway;
 pub mod season;
+pub mod slick_stretch;
 pub mod stimulant;
 pub mod stop_lot;
 pub mod stray_posting;

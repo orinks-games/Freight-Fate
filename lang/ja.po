@@ -6636,7 +6636,7 @@ msgid "has a street limit without a known kind"
 msgstr "種類が不明な街路制限があります"
 
 msgid "has a change of street limit off its street or of no known kind"
-msgstr ""
+msgstr "街路の外にあるか種類が不明な街路制限の変更があります"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "街路から外れた、または種類が不明な街路の交通規制があります"
@@ -15964,10 +15964,6 @@ msgstr "減速中"
 
 msgid "patrolling"
 msgstr "巡回中"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f}キロメートル"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -27236,6 +27232,11 @@ msgstr "予定どおり"
 msgid "Running behind"
 msgstr "遅れています"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr "{now}{verdict}：到着まで{minutes}、期限まで{remaining}。{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -27250,15 +27251,27 @@ msgstr "一般的な市街地のペースで"
 msgid "at a typical highway pace"
 msgstr "一般的な幹線道路のペースで"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "{basis}到着まで{eta}時間。"
+msgid "Arrival in {minutes} {basis}."
+msgstr "{basis}到着まで{minutes}。"
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "期限まで{remaining}、期日は{appointment}。{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now}{verdict}。{basis}到着まで{minutes}。期限まで{remaining}、期日は{appointment}。{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "{basis}到着まで{eta}時間。"
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -49534,6 +49547,9 @@ msgstr "クルーズオン、強風のため{speed}。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "クルーズ再開、強風のため{speed}。"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f}キロメートル"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}キロメートル"

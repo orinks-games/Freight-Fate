@@ -169,6 +169,8 @@
 
 ### Fixed
 
+- **Readouts say feet, meters or minutes when something is close,** not "0.0 miles" or "0.0 hours".
+- **"Low traction limits descent control." is said once on an icy road,** not on every downgrade.
 - **A truck stopped on ice gets moving again.** On an upgrade too steep to climb, the game says so and points to your chains.
 - **A co-driver who gets stuck on a ramp wakes you.**
 - **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.

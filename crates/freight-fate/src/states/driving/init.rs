@@ -817,6 +817,7 @@ impl DrivingState {
             traffic_slowing_quiet_s: 0.0,
             descent_control_active: false,
             descent_limit_state: String::new(),
+            slick_stretch: Default::default(),
             descent_beaten_s: 0.0,
             descent_capture_active: false,
             assist_exit_slowing_said: false,

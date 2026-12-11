@@ -866,6 +866,7 @@ impl AgentPolicy {
                 }
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
+                text.push_str(&format!("\nSLICK ROAD: {}.", input.slick_road_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
                 if let Some(load) = input.ferry_load_state() {
                     text.push_str(&format!("\nFERRY LOAD: {load}."));

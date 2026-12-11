@@ -7502,6 +7502,7 @@ msgstr "tiene un límite de calle sin un tipo conocido"
 
 msgid "has a change of street limit off its street or of no known kind"
 msgstr ""
+"tiene un cambio de límite de calle fuera de su calle o sin un tipo conocido"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "tiene un control de calle fuera de su calle o sin un tipo conocido"
@@ -17682,10 +17683,6 @@ msgstr "frenando"
 
 msgid "patrolling"
 msgstr "patrullando"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} kilómetros"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -30061,6 +30058,13 @@ msgstr "A tiempo"
 msgid "Running behind"
 msgstr "Con retraso"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: llegada en {minutes}, plazo de entrega en "
+"{remaining}.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -30077,15 +30081,28 @@ msgstr "a un ritmo normal de ciudad"
 msgid "at a typical highway pace"
 msgstr "a un ritmo normal de autopista"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Llegada en {eta} horas {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Llegada en {minutes} {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Plazo {remaining}, entrega {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Llegada en {minutes} {basis}. Plazo {remaining}, entrega "
+"{appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Llegada en {eta} horas {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55192,6 +55209,9 @@ msgstr "Crucero puesto a {speed} con vientos fuertes."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Crucero reanudándose, {speed} con vientos fuertes."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} kilómetros"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilómetros"

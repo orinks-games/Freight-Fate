@@ -7237,6 +7237,8 @@ msgstr "türü bilinmeyen bir sokak sınırı içeriyor"
 
 msgid "has a change of street limit off its street or of no known kind"
 msgstr ""
+"sokağının dışında ya da türü bilinmeyen bir sokak sınırı değişikliği "
+"içeriyor"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "sokağının dışında ya da türü bilinmeyen bir sokak denetimi içeriyor"
@@ -17190,10 +17192,6 @@ msgstr "fren yapıyor"
 
 msgid "patrolling"
 msgstr "devriyede"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} kilometre"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -29279,6 +29277,12 @@ msgstr "Zamanında"
 msgid "Running behind"
 msgstr "Geride"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: varışa {minutes}, teslim süresine {remaining}.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29294,15 +29298,28 @@ msgstr "olağan şehir içi hızla"
 msgid "at a typical highway pace"
 msgstr "olağan otoyol hızıyla"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Varışa {eta} saat, {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Varışa {minutes}, {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Teslim süresi {remaining}, teslim saati {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Varışa {minutes}, {basis}. Teslim süresi {remaining}, "
+"teslim saati {appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Varışa {eta} saat, {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -53786,6 +53803,9 @@ msgstr "Hız sabitleyici açık, kuvvetli rüzgar nedeniyle {speed}."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Hız sabitleyici devam ediyor, kuvvetli rüzgar nedeniyle {speed}."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} kilometre"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilometre"
