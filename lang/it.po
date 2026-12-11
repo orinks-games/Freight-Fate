@@ -2312,21 +2312,22 @@ msgstr "Ordine: dalla A alla Z"
 msgid "Sort: Original order"
 msgstr "Ordine: originale"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 #. placeholders: {key}
 msgid "{key}, sound_taken"
 msgstr ""
 
 msgid "active"
-msgstr ""
+msgstr "attivo"
 
 msgid "inactive"
-msgstr ""
+msgstr "inattivo"
 
 msgid "background"
-msgstr ""
+msgstr "in background"
 
 msgid "ending"
-msgstr ""
+msgstr "in chiusura"
 
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
@@ -2360,10 +2361,12 @@ msgstr "opus"
 msgid "wav"
 msgstr "wav"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {index}
 msgid "{name} was sent to output {index}, which does not exist"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}
 msgid "nothing went into {path}"
 msgstr ""
@@ -5137,20 +5140,24 @@ msgstr "travel stop"
 msgid "truck"
 msgstr "truck"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}
 msgid "{from_city} to {to_city} bridges must be a list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {item}, {e}
 msgid "{from_city} to {to_city} bridge {item}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {name}, {w}
 msgid ""
 "{from_city} to {to_city} bridge {name} holds for {w}, not both, forward or "
 "reverse"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {from_mi}
 msgid "{from_city} to {to_city} bridge at {from_mi} has no name"
 msgstr ""
@@ -5262,212 +5269,261 @@ msgstr "us"
 
 #. placeholders: {context}
 msgid "{context} has no source URL"
-msgstr ""
+msgstr "{context} non ha un URL di origine"
 
 #. placeholders: {context}
 msgid "{context} has no valid access date"
-msgstr ""
+msgstr "{context} non ha una data di accesso valida"
 
 #. placeholders: {context}
 msgid "{context} is derived or assumed and does not say how"
-msgstr ""
+msgstr "{context} è derivato o presunto e non dice come"
 
 #. placeholders: {context}, {text}
 msgid "{context} has an invalid date {text}"
-msgstr ""
+msgstr "{context} ha una data non valida: {text}"
 
 #. placeholders: {code}, {city}
 msgid "port {code} names {city}, which is not a map city"
-msgstr ""
+msgstr "il porto {code} indica {city}, che non è una città della mappa"
 
+# leave empty: a data check or load error message, never spoken
 msgid "no operators"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "an operator needs a plain spoken name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} has no ports or no routes"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "trailer limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "gross limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what} must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {code}
 msgid "port {code}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position is not on the globe"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a city and a terminal name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} terminal is not plain text"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the tractor lengths"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "tractor lengths must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} names a port its operator does not list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} sails to itself"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} check-in"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid ""
 "{name} fare needs a driver fare, or says the vehicle fare includes the "
 "driver"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare surcharge"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a surcharge out of range"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare has both a length rate and length bands"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a length rate that is not positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a fare that is not positive and rising"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no sailings"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {valid_from}
 msgid "{name} sailings from {valid_from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is not a range inside 2026"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} vehicle limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has no crossing time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid weekday"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid week pattern"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} break from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} ends before it starts"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {format}, {shift}
 msgid ""
 "{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
 "and no note saying why"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} needs both day patterns and a calendar, or neither"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {name2}
 msgid "{name} day pattern {name2}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a name of its own"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid departure time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} calendar from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {pattern}
 msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
@@ -5497,16 +5553,19 @@ msgstr ""
 "derivata, non letta: sopra il limite del {f} per cento per {road_class} su "
 "terreno {terrain} (freight_fate.data.grades)."
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
 "profile, Hope to Merritt: steepest section 8.5 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
 "grade profile, Golden to the Alberta line: steepest section 8 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {signed}, {signed2}, {source}
 msgid ""
 " Slope clamped at load from {signed} to {signed2} percent -- derived, not "
@@ -5618,17 +5677,21 @@ msgstr "non ha un nome"
 msgid "pavement {key}={value} is not a number"
 msgstr "la pavimentazione {key}={value} non è un numero"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not a year"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {v}
 msgid "pavement deck={v} is not a deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not two miles"
 msgstr ""
@@ -5655,9 +5718,11 @@ msgstr "iri"
 msgid "faulting"
 msgstr "dislivello tra le lastre"
 
+# leave empty: a data check or load error message, never spoken
 msgid "built"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "improved"
 msgstr ""
 
@@ -5678,9 +5743,11 @@ msgstr ""
 msgid "hpms"
 msgstr "hpms"
 
+# leave empty: a data check or load error message, never spoken
 msgid "nbi"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "grate"
 msgstr ""
 
@@ -5708,6 +5775,7 @@ msgstr "asfalto"
 msgid "other"
 msgstr "altro"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Drakopoulos, Shaw and Ornek, \"Wet Pavements Crash Study of Longitudinal and "
 "Transverse Tined PCC\", Marquette University for WisDOT, June 2007, appendix "
@@ -5717,6 +5785,7 @@ msgstr ""
 msgid "California"
 msgstr "California"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "IGGA/ACPA, \"Longitudinal versus Transverse Grooving\", June 2020: California "
 "never used transverse tining on highways; Marquette 2007, appendix A, page "
@@ -5732,6 +5801,7 @@ msgstr "Wisconsin"
 msgid "Iowa"
 msgstr "Iowa"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Iowa DOT Standard Specifications (2008), section 2412.06: Interstate and "
 "Primary bridge decks are grooved longitudinally"
@@ -5817,7 +5887,7 @@ msgid "Alberta"
 msgstr "Alberta"
 
 msgid "Atlantic provinces"
-msgstr ""
+msgstr "Province atlantiche"
 
 msgid "British Columbia"
 msgstr "Columbia Britannica"
@@ -5830,10 +5900,10 @@ msgid "Quebec"
 msgstr "Quebec"
 
 msgid "Saskatchewan and Manitoba"
-msgstr ""
+msgstr "Saskatchewan e Manitoba"
 
 msgid "Yukon and Northwest Territories"
-msgstr ""
+msgstr "Yukon e Territori del Nord-Ovest"
 
 # same as English
 msgid "Richardson Highway"
@@ -5860,7 +5930,7 @@ msgid "Kenai Spur Highway"
 msgstr "Kenai Spur Highway"
 
 msgid "Knik-Goose Bay Road"
-msgstr ""
+msgstr "Knik-Goose Bay Road"
 
 msgid ""
 "Original welcome-sign copy pairing each state's well-known nickname with a "
@@ -7515,6 +7585,7 @@ msgstr "{p} l'avvicinamento alla struttura {rid} è un ripiego senza motivo"
 msgid "{p} facility approach {rid}"
 msgstr "{p} avvicinamento alla struttura {rid}"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {who}
 msgid "{who} departure"
 msgstr ""
@@ -8077,10 +8148,10 @@ msgid "held"
 msgstr "tenuto"
 
 msgid "US authority"
-msgstr ""
+msgstr "Licenza per gli Stati Uniti"
 
 msgid "Canadian authority"
-msgstr ""
+msgstr "Licenza per il Canada"
 
 msgid "the United States"
 msgstr "negli Stati Uniti"
@@ -8091,9 +8162,13 @@ msgstr "in Canada"
 msgid ""
 "US authority approved. Dispatch now lists loads into the United States."
 msgstr ""
+"Licenza per gli Stati Uniti approvata. Ora la centrale elenca carichi verso "
+"gli Stati Uniti."
 
 msgid "Canadian authority approved. Dispatch now lists loads into Canada."
 msgstr ""
+"Licenza per il Canada approvata. Ora la centrale elenca carichi verso il "
+"Canada."
 
 #. placeholders: {label}, {grouped}
 msgid "{label} {grouped} dollars"
@@ -9381,12 +9456,12 @@ msgstr ""
 
 #. placeholders: {level}, {title}
 msgid "Level up! You are now level {level}: {title}."
-msgstr ""
+msgstr "Nuovo livello! Ora sei al livello {level}: {title}."
 
 #. placeholders: {level}, {title}
 #. one sentence of a longer line
 msgid "You are now level {level}: {title}."
-msgstr ""
+msgstr "Ora sei al livello {level}: {title}."
 
 msgid "Run the business you built"
 msgstr "Gestisci l'attività che hai costruito"
@@ -10046,6 +10121,7 @@ msgstr ""
 "Camion: nessuno. Non hai una ditta, quindi non ti è assegnata nessuna "
 "motrice."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "working"
 msgstr ""
 
@@ -10058,7 +10134,7 @@ msgid "Hold a clear CDL."
 msgstr "Ti serve una CDL in regola."
 
 msgid "Finish your current load before changing carriers."
-msgstr ""
+msgstr "Finisci il carico attuale prima di cambiare ditta."
 
 msgid "Settle the pay advance on your current load."
 msgstr "Salda l'anticipo sul compenso del carico attuale."
@@ -10080,10 +10156,11 @@ msgstr ""
 
 msgid "Rebuild dispatch trust with clean on-time runs."
 msgstr ""
+"Ricostruisci la fiducia della centrale con viaggi puliti e puntuali."
 
 #. placeholders: {terminal}
 msgid " Your home is now {terminal}."
-msgstr ""
+msgstr " Ora la tua casa è a {terminal}."
 
 #. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
@@ -10091,15 +10168,17 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"Inizi nel loro terminal di {terminal}, dove ti aspetta il tuo camion "
+"assegnato.{moved}"
 
 #. one sentence of a longer line
 msgid "Your level and record come with you."
-msgstr ""
+msgstr "Il tuo livello e il tuo registro vengono con te."
 
 #. placeholders: {name}, {former}
 #. one sentence of a longer line
 msgid "{name} hires you away from {former}."
-msgstr ""
+msgstr "{name} ti assume e ti porta via da {former}."
 
 #. placeholders: {name}, {former}, {terminal}, {moved}
 msgid ""
@@ -10107,6 +10186,9 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"{name} ti assume e ti porta via da {former}. Il tuo livello e il tuo "
+"registro vengono con te. Inizi nel loro terminal di {terminal}, dove ti "
+"aspetta il tuo camion assegnato.{moved}"
 
 msgid "local"
 msgstr "locale"
@@ -10289,6 +10371,7 @@ msgstr "{co_driver_name}, il tuo vecchio istruttore, a bordo per un carico."
 msgid "on"
 msgstr "acceso"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "canada"
 msgstr ""
 
@@ -10618,7 +10701,7 @@ msgstr "I carichi corrispondenti sono sbloccati."
 #. placeholders: {left}
 #. one sentence of a longer line
 msgid "You have {left} dollars left."
-msgstr ""
+msgstr "Ti restano {left} dollari."
 
 #. placeholders: {cost}
 #. one sentence of a longer line
@@ -10998,7 +11081,7 @@ msgid "Prince Edward Island"
 msgstr "Isola del Principe Edoardo"
 
 msgid "Newfoundland and Labrador"
-msgstr ""
+msgstr "Terranova e Labrador"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr ""
@@ -12031,34 +12114,38 @@ msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} deve essere un timestamp ISO-8601 con fuso orario"
 
 msgid "produce"
-msgstr ""
+msgstr "prodotti freschi"
 
 msgid "harvest"
-msgstr ""
+msgstr "raccolto"
 
 #. placeholders: {region}
 msgid "Produce season is lifting outbound freight in {region}."
 msgstr ""
+"La stagione dei prodotti freschi fa crescere i carichi in partenza da "
+"{region}."
 
 #. placeholders: {region}
 msgid "Harvest season is lifting outbound freight in {region}."
 msgstr ""
+"La stagione del raccolto fa crescere i carichi in partenza da {region}."
 
 #. placeholders: {region}
 msgid "Holiday retail shipping is lifting outbound freight in {region}."
 msgstr ""
+"Le spedizioni per le feste fanno crescere i carichi in partenza da {region}."
 
 #. placeholders: {region}
 msgid "Holiday retail deliveries are heavy into {region}."
-msgstr ""
+msgstr "Molte consegne per le feste verso {region}."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is strong."
-msgstr ""
+msgstr "I carichi in partenza da {region} sono abbondanti."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is thin."
-msgstr ""
+msgstr "I carichi in partenza da {region} sono scarsi."
 
 msgid " at an impound lot"
 msgstr " in una depositeria"
@@ -12186,7 +12273,7 @@ msgstr "Paga {pay} dollari, {pay_preview}."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with an 8-hour rest."
-msgstr ""
+msgstr "{distance}, scadenza {hours} ore con un riposo di 8 ore."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
@@ -12243,7 +12330,7 @@ msgid "urgency"
 msgstr "urgenza"
 
 msgid "ferry"
-msgstr ""
+msgstr "traghetto"
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
@@ -12336,17 +12423,21 @@ msgstr "bestiame"
 msgid "home"
 msgstr "home"
 
+# leave empty: a word from a source note, never spoken
 msgid "cabotage"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "READ: Mercer Transportation, as for steel"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "ASSUMED: seafood and other food going south by truck; no page read gives a "
 "figure"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "ASSUMED: as for food"
 msgstr ""
 
@@ -12363,6 +12454,7 @@ msgstr ", {breaks} {breaks:pausa|pause} di 30 minuti"
 msgid "{breaks} 30-minute break"
 msgstr "{breaks} pausa di 30 minuti"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 8-hour sleep{plural}"
 msgstr ""
@@ -12370,8 +12462,9 @@ msgstr ""
 #. placeholders: {sleeps}
 #. one clause of a longer line
 msgid "{sleeps} 8-hour sleep"
-msgstr ""
+msgstr "{sleeps} {sleeps:riposo|riposi} di 8 ore"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 10-hour sleep{plural}"
 msgstr ""
@@ -12383,12 +12476,12 @@ msgstr "{sleeps} riposo di 10 ore"
 
 #. placeholders: {restarts}, {f}, {s_ending}
 msgid ", {restarts} {f}-hour restart{s_ending}"
-msgstr ""
+msgstr ", {restarts} {restarts:riavvio|riavvii} di {f} ore"
 
 #. placeholders: {restarts}, {f}
 #. one clause of a longer line
 msgid "{restarts} {f}-hour restart"
-msgstr ""
+msgstr "{restarts} {restarts:riavvio|riavvii} di {f} ore"
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -12778,7 +12871,7 @@ msgstr "il tuo terminal a {city}"
 
 #. placeholders: {grouped}
 msgid "Have {grouped} dollars for the application."
-msgstr ""
+msgstr "Tieni pronti {grouped} dollari per la domanda."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}
@@ -12786,7 +12879,7 @@ msgid "Your {licence} is disqualified for life."
 msgstr "La tua {licence} è squalificata a vita."
 
 msgid "Your CDL is disqualified for life."
-msgstr ""
+msgstr "La tua CDL è squalificata a vita."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}, {clears}
@@ -12800,47 +12893,51 @@ msgstr "La tua {licence} è sospesa fino a {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
-msgstr ""
+msgstr "La tua CDL è squalificata fino a {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is suspended until {clears}."
-msgstr ""
+msgstr "La tua CDL è sospesa fino a {clears}."
 
 #. placeholders: {record_review_clears_text}
 msgid ""
 "Your record holds the application back until {record_review_clears_text}."
 msgstr ""
+"Il tuo registro blocca la domanda fino a {record_review_clears_text}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "carryover"
 msgstr ""
 
 #. one sentence of a longer line
 msgid "Stay with them or choose another carrier."
-msgstr ""
+msgstr "Resta con loro o scegli un'altra ditta."
 
 #. one sentence of a longer line
 msgid "Your money, level, trucks and driving record stay."
-msgstr ""
+msgstr "Soldi, livello, camion e registro di guida restano tuoi."
 
 #. placeholders: {name}, {area}
 #. one sentence of a longer line
 msgid "{name} now runs freight only in {area}."
-msgstr ""
+msgstr "{name} ora trasporta solo in {area}."
 
 #. placeholders: {name}, {area}
 msgid ""
 "{name} now runs freight only in {area}. Stay with them or choose another "
 "carrier. Your money, level, trucks and driving record stay."
 msgstr ""
+"{name} ora trasporta solo in {area}. Resta con loro o scegli un'altra "
+"ditta. Soldi, livello, camion e registro di guida restano tuoi."
 
 #. one sentence of a longer line
 msgid "Choose a carrier to keep driving."
-msgstr ""
+msgstr "Scegli una ditta per continuare a guidare."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "It no longer dispatches from {city}."
-msgstr ""
+msgstr "Non manda più incarichi da {city}."
 
 #. placeholders: {name}, {area}, {city}
 msgid ""
@@ -12848,31 +12945,38 @@ msgid ""
 "{city}. Choose a carrier to keep driving. Your money, level, trucks and "
 "driving record stay."
 msgstr ""
+"{name} ora trasporta solo in {area}. Non manda più incarichi da {city}. "
+"Scegli una ditta per continuare a guidare. Soldi, livello, camion e "
+"registro di guida restano tuoi."
 
 #. one sentence of a longer line
 msgid "The dispatch board is open again."
-msgstr ""
+msgstr "La bacheca degli incarichi è di nuovo aperta."
 
 #. placeholders: {name}, {city}
 #. one sentence of a longer line
 msgid "You are now leased on to {name}, out of their {city} terminal."
-msgstr ""
+msgstr "Ora sei convenzionato con {name}, dal loro terminal di {city}."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You are now leased on to {name}, out of their {city} terminal. Your truck "
 "stays where it is parked. The dispatch board is open again."
 msgstr ""
+"Ora sei convenzionato con {name}, dal loro terminal di {city}. Il tuo "
+"camion resta dove è parcheggiato. La bacheca degli incarichi è di nuovo "
+"aperta."
 
 #. one sentence of a longer line
 msgid "Your truck stays where it is parked."
-msgstr ""
+msgstr "Il tuo camion resta dove è parcheggiato."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid ""
 "You start at their {city} terminal, where your assigned truck is waiting."
 msgstr ""
+"Inizi nel loro terminal di {city}, dove ti aspetta il tuo camion assegnato."
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -12884,31 +12988,38 @@ msgid ""
 "{name} has taken you on. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name} ti ha preso con sé. Inizi nel loro terminal di {city}, dove ti "
+"aspetta il tuo camion assegnato. La bacheca degli incarichi è di nuovo "
+"aperta."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay leased on to {name}."
-msgstr ""
+msgstr "Resti convenzionato con {name}."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay leased on to {name}. Your home is now {city}. Your truck stays "
 "where it is parked. The dispatch board is open again."
 msgstr ""
+"Resti convenzionato con {name}. Ora la tua casa è a {city}. Il tuo camion "
+"resta dove è parcheggiato. La bacheca degli incarichi è di nuovo aperta."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Your home is now {city}."
-msgstr ""
+msgstr "Ora la tua casa è a {city}."
 
 #. placeholders: {name}
 msgid "You stay leased on to {name}. The dispatch board is open again."
 msgstr ""
+"Resti convenzionato con {name}. La bacheca degli incarichi è di nuovo "
+"aperta."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay with {name}."
-msgstr ""
+msgstr "Resti con {name}."
 
 #. placeholders: {name}, {city}
 msgid ""
@@ -12916,16 +13027,21 @@ msgid ""
 "terminal, where your assigned truck is waiting. The dispatch board is open "
 "again."
 msgstr ""
+"Resti con {name}. Ora la tua casa è a {city}. Inizi nel loro terminal di "
+"{city}, dove ti aspetta il tuo camion assegnato. La bacheca degli incarichi "
+"è di nuovo aperta."
 
 #. placeholders: {name}
 msgid "You stay with {name}. The dispatch board is open again."
-msgstr ""
+msgstr "Resti con {name}. La bacheca degli incarichi è di nuovo aperta."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay with {name}. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"Resti con {name}. Inizi nel loro terminal di {city}, dove ti aspetta il tuo "
+"camion assegnato. La bacheca degli incarichi è di nuovo aperta."
 
 #. placeholders: {target}
 msgid ""
@@ -13045,10 +13161,10 @@ msgstr ""
 "aperta."
 
 msgid "ferry fare"
-msgstr ""
+msgstr "tariffa del traghetto"
 
 msgid "the crossing, settled with the load"
-msgstr ""
+msgstr "la traversata, saldata con il carico"
 
 msgid "carrier-authorized unloading service"
 msgstr "servizio di scarico autorizzato dalla ditta"
@@ -13487,12 +13603,14 @@ msgstr "northstar"
 msgid "your home in Buffalo"
 msgstr "casa tua a Buffalo"
 
+# leave empty: found only in a test, never spoken
 msgid "Hand Back"
 msgstr ""
 
 #. placeholders: {f}, {f2}
 msgid "{f} dollars per move, {f2} percent on-time bonus"
 msgstr ""
+"{f} dollari per trasferimento, {f2} per cento di bonus per la puntualità"
 
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
@@ -13506,7 +13624,7 @@ msgid "more short training loads"
 msgstr "più carichi brevi di addestramento"
 
 msgid "more local short-haul loads"
-msgstr ""
+msgstr "più carichi locali a corto raggio"
 
 msgid "more same-region lanes"
 msgstr "più rotte nella stessa regione"
@@ -13639,10 +13757,10 @@ msgid "Denver"
 msgstr "Denver"
 
 msgid "Longspur Transport"
-msgstr ""
+msgstr "Longspur Transport"
 
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 msgid ""
 "The carrier assigns and maintains the tractor and pays fuel and routine "
@@ -13696,11 +13814,15 @@ msgid ""
 "Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
 "your level rises."
 msgstr ""
+"Carichi fino a {max} miglia in {area}. I viaggi più lunghi escono da "
+"{state} su strada man mano che sali di livello."
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Longer runs leave {state} by road as your level rises."
 msgstr ""
+"I viaggi più lunghi escono da {state} su strada man mano che sali di "
+"livello."
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
@@ -13713,6 +13835,9 @@ msgid ""
 "{max} miles, and longer runs out of {state} and back as your level rises. "
 "{equipment}"
 msgstr ""
+"Un inizio da autista dipendente {tier} in {area}. La centrale offre carichi "
+"fino a {max} miglia, e viaggi più lunghi fuori da {state} e ritorno man "
+"mano che sali di livello. {equipment}"
 
 #. placeholders: {max}, {state}
 #. one sentence of a longer line
@@ -13720,6 +13845,8 @@ msgid ""
 "Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
 "and back as your level rises."
 msgstr ""
+"La centrale offre carichi fino a {max} miglia, e viaggi più lunghi fuori da "
+"{state} e ritorno man mano che sali di livello."
 
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
@@ -13728,22 +13855,24 @@ msgstr "Carichi fino a {max} miglia in {area}."
 #. placeholders: {area}
 #. one sentence of a longer line
 msgid "A local company-driver start in {area}."
-msgstr ""
+msgstr "Un inizio da autista dipendente locale in {area}."
 
 #. placeholders: {area}, {wages}, {equipment}
 msgid ""
 "A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
 "{wages}. {equipment}"
 msgstr ""
+"Un inizio da autista dipendente locale in {area}. La centrale preferisce i "
+"viaggi brevi. Paga: {wages}. {equipment}"
 
 #. one sentence of a longer line
 msgid "Dispatch favors shorter runs."
-msgstr ""
+msgstr "La centrale preferisce i viaggi brevi."
 
 #. placeholders: {wages}
 #. one sentence of a longer line
 msgid "Pay: {wages}."
-msgstr ""
+msgstr "Paga: {wages}."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -13760,7 +13889,7 @@ msgstr "La centrale offre carichi fino a {max} miglia."
 
 #. placeholders: {max}
 msgid "{max} miles"
-msgstr ""
+msgstr "{max} miglia"
 
 #. placeholders: {miles}
 msgid "{miles} miles"
@@ -14468,30 +14597,39 @@ msgstr ""
 msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "line"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "lines"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "issue"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sentence"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sections"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "masthead"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "dates"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {issue}
 msgid "holding issue {issue}"
 msgstr ""
@@ -14603,15 +14741,19 @@ msgstr "in portata"
 msgid "web"
 msgstr "web"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "tuned"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed terrestrial"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed past terrestrial"
 msgstr ""
 
@@ -14751,11 +14893,11 @@ msgstr "La stazione di sicurezza di riserva è sempre disponibile."
 
 #. placeholders: {name}
 msgid "{name} is already a favorite."
-msgstr ""
+msgstr "{name} è già tra le preferite."
 
 #. placeholders: {name}
 msgid "{name} is not a favorite."
-msgstr ""
+msgstr "{name} non è tra le preferite."
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -14765,141 +14907,164 @@ msgstr "{display_name} rimossa dalle preferite."
 msgid "Saved {display_name} to favorites."
 msgstr "{display_name} salvata nelle preferite."
 
+# leave empty: a radio pack id, never spoken
 msgid "roadhouse"
 msgstr ""
 
 msgid "Roadhouse and Night Line"
-msgstr ""
+msgstr "Roadhouse e Night Line"
 
 msgid "night"
 msgstr "notte"
 
 msgid "Country"
-msgstr ""
+msgstr "Country"
 
+# leave empty: a radio pack id, never spoken
 msgid "classic-rock"
 msgstr ""
 
 msgid "Classic rock"
-msgstr ""
+msgstr "Rock classico"
 
+# leave empty: a radio pack id, never spoken
 msgid "blues"
 msgstr ""
 
 msgid "Blues"
-msgstr ""
+msgstr "Blues"
 
+# leave empty: a radio pack id, never spoken
 msgid "jazz"
 msgstr ""
 
 msgid "Jazz"
-msgstr ""
+msgstr "Jazz"
 
+# leave empty: a radio pack id, never spoken
 msgid "oldies"
 msgstr ""
 
 msgid "Oldies"
-msgstr ""
+msgstr "Successi di una volta"
 
+# leave empty: a radio pack id, never spoken
 msgid "gospel"
 msgstr ""
 
 msgid "Gospel"
-msgstr ""
+msgstr "Gospel"
 
+# leave empty: a radio pack id, never spoken
 msgid "tejano"
 msgstr ""
 
 msgid "Tejano"
-msgstr ""
+msgstr "Tejano"
 
+# leave empty: a radio pack id, never spoken
 msgid "synthwave"
 msgstr ""
 
 msgid "Synthwave"
-msgstr ""
+msgstr "Synthwave"
 
+# leave empty: a radio pack id, never spoken
 msgid "rap"
 msgstr ""
 
 msgid "The Sticky 89.9"
-msgstr ""
+msgstr "The Sticky 89.9"
 
 msgid "Channel 3000"
-msgstr ""
+msgstr "Channel 3000"
 
 #. placeholders: {join}, {last}
 msgid "{join} and {last}."
-msgstr ""
+msgstr "{join} e {last}."
 
 msgid "yes"
-msgstr ""
+msgstr "sì"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "undecided"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "not installed"
 msgstr ""
 
 msgid "checking"
-msgstr ""
+msgstr "verifica in corso"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "waiting to update"
 msgstr ""
 
 msgid "waiting"
-msgstr ""
+msgstr "in attesa"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "downloading {done} of {total} bytes"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "updating {done} of {total} bytes"
 msgstr ""
 
 msgid "installed"
-msgstr ""
+msgstr "installata"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: network"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: digest"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: disk"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {choice}, {install}
 msgid "choice={choice} install={install}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "wstk-sticky"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sticky"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {err}
 msgid "the rap manifest is not valid JSON: {err}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {CLIP_KEY_PREFIX}
 msgid ""
 "the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the rap manifest lists no songs"
 msgstr ""
 
 msgid "Rap song"
-msgstr ""
+msgstr "Canzone rap"
 
 msgid "WSTK host segment"
-msgstr ""
+msgstr "Intervento del conduttore di WSTK"
 
 msgid "Station ID"
-msgstr ""
+msgstr "Identificativo della stazione"
 
 #. placeholders: {trip_seed}
 msgid "{trip_seed}|radio airtime"
@@ -14914,6 +15079,7 @@ msgstr "Percentuale"
 msgid "Description"
 msgstr "Descrizione"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "chill"
 msgstr ""
 
@@ -14962,6 +15128,7 @@ msgstr "in evidenza"
 msgid "subtle"
 msgstr "discreto"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "rare"
 msgstr ""
 
@@ -15098,9 +15265,11 @@ msgstr "fermo"
 msgid "holding"
 msgstr "holding"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "filed"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "closed"
 msgstr ""
 
@@ -15114,17 +15283,18 @@ msgid "Crossing the {name}."
 msgstr "Attraversi il {name}."
 
 msgid "low"
-msgstr ""
+msgstr "bassa"
 
 msgid "medium"
-msgstr ""
+msgstr "media"
 
 msgid "high"
-msgstr ""
+msgstr "alta"
 
 msgid "heat"
 msgstr "caldo"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "ac"
 msgstr ""
 
@@ -15220,18 +15390,22 @@ msgstr "riposte"
 msgid "broken"
 msgstr "rotte"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "install"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "remove"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "tighten"
 msgstr ""
 
 msgid "driver"
 msgstr "driver"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "assist"
 msgstr ""
 
@@ -15260,15 +15434,18 @@ msgstr "autobus"
 msgid "tractor"
 msgstr "trattore"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "still"
 msgstr ""
 
 msgid "drive"
 msgstr "guida"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "coast"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "float"
 msgstr ""
 
@@ -15379,7 +15556,7 @@ msgid "used"
 msgstr "usato"
 
 msgid "ferry crossing"
-msgstr ""
+msgstr "traversata in traghetto"
 
 msgid "booked"
 msgstr "prenotato"
@@ -15387,6 +15564,7 @@ msgstr "prenotato"
 msgid "aboard"
 msgstr "a bordo"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "missed"
 msgstr ""
 
@@ -15422,15 +15600,15 @@ msgstr "dicembre"
 
 #. placeholders: {days}
 msgid "{days} days"
-msgstr ""
+msgstr "{days} giorni"
 
 #. placeholders: {days_text}
 msgid "{days_text} 1 hour"
-msgstr ""
+msgstr "{days_text} 1 ora"
 
 #. placeholders: {days_text}, {h}
 msgid "{days_text} {h} hours"
-msgstr ""
+msgstr "{days_text} {h} ore"
 
 msgid "northwest territories"
 msgstr "northwest territories"
@@ -15637,6 +15815,7 @@ msgstr "posizione sconosciuta"
 msgid "segments"
 msgstr "segments"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "weekly"
 msgstr ""
 
@@ -15661,7 +15840,7 @@ msgid "Weekly hours used up. Take {noun}."
 msgstr "Ore settimanali esaurite. Fai {noun}."
 
 msgid "30-minute break overdue."
-msgstr ""
+msgstr "Pausa di 30 minuti in ritardo."
 
 msgid "Out of driving hours."
 msgstr "Ore di guida finite."
@@ -15711,13 +15890,16 @@ msgstr "{t} rimaste nella tua giornata lavorativa."
 msgid "Weekly hours: {t} left."
 msgstr "Ore settimanali: {t} rimaste."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "paused"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {left_min}, {key2}
 msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {key2}, {grace}
 msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
 msgstr ""
@@ -15780,7 +15962,7 @@ msgid "North of 60 hours rules."
 msgstr "Regole orarie a nord del 60° parallelo."
 
 msgid "US hours rules."
-msgstr ""
+msgstr "Regole sulle ore degli Stati Uniti."
 
 msgid "Personal road trip, hours of service paused."
 msgstr "Viaggio personale, ore di servizio in pausa."
@@ -15887,42 +16069,48 @@ msgstr "del tuo riposo di {hours} ore"
 msgid "your {hours}-hour restart"
 msgstr "del tuo azzeramento di {hours} ore"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "fresh"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "finish"
 msgstr ""
 
 msgid "Take 36 hours off"
-msgstr ""
+msgstr "Prendi 36 ore di riposo"
 
 msgid "Take 36 hours off in the lot"
-msgstr ""
+msgstr "Prendi 36 ore di riposo nel parcheggio"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart"
-msgstr ""
+msgstr "Fai un riavvio di {hours} ore"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart in the lot"
-msgstr ""
+msgstr "Fai un riavvio di {hours} ore nel parcheggio"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off"
-msgstr ""
+msgstr "Riposa ancora {duration_text} per completare 36 ore di riposo"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off in the lot"
 msgstr ""
+"Riposa ancora {duration_text} per completare 36 ore di riposo nel parcheggio"
 
 #. placeholders: {duration_text}, {hours}
 msgid "Rest {duration_text} more to finish a {hours}-hour restart"
 msgstr ""
+"Riposa ancora {duration_text} per completare un riavvio di {hours} ore"
 
 #. placeholders: {duration_text}, {hours}
 msgid ""
 "Rest {duration_text} more to finish a {hours}-hour restart in the lot"
 msgstr ""
+"Riposa ancora {duration_text} per completare un riavvio di {hours} ore nel "
+"parcheggio"
 
 #. placeholders: {cost}
 msgid "Take 36 hours off in a motel room for {cost} dollars"
@@ -15952,7 +16140,7 @@ msgstr ""
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
-msgstr ""
+msgstr "L'orologio avanza di {span}."
 
 #. one sentence of a longer line
 msgid "Resets your weekly hours and your driving hours."
@@ -15968,12 +16156,12 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "Dormire toglie 8 punti di stanchezza all'ora."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock and deadline advance {span}."
-msgstr ""
+msgstr "L'orologio e la scadenza avanzano di {span}."
 
 #. placeholders: {span}
 msgid ""
@@ -16002,7 +16190,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
-msgstr ""
+msgstr "Un letto vero, pagato di tasca tua."
 
 #. placeholders: {span}
 msgid ""
@@ -16016,21 +16204,21 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
-msgstr ""
+msgstr "Il riposo fatto finora conta."
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
+msgstr "Il riposo fatto finora conta. {body}"
 
 #. placeholders: {clock}, {time_of_day}
 #. one sentence of a longer line
 msgid "It is {clock}, {time_of_day}."
-msgstr ""
+msgstr "Sono le {clock}, {time_of_day}."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span} more."
-msgstr ""
+msgstr "Hai riposato ancora {span}."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid ""
@@ -16046,7 +16234,7 @@ msgstr "Ore settimanali azzerate."
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span}."
-msgstr ""
+msgstr "Hai riposato {span}."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
@@ -16057,19 +16245,23 @@ msgstr ""
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
 msgstr ""
+"Hai riposato ancora {span}, {hours} ore di riposo di fila, e ti svegli "
+"riposato."
 
 #. placeholders: {span}, {hours}
 msgid ""
 "You rested {span} more, {hours} hours off in a row, and woke still tired."
 msgstr ""
+"Hai riposato ancora {span}, {hours} ore di riposo di fila, e ti svegli "
+"ancora stanco."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke rested."
-msgstr ""
+msgstr "Hai riposato {span} e ti svegli riposato."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke still tired."
-msgstr ""
+msgstr "Hai riposato {span} e ti svegli ancora stanco."
 
 #. placeholders: {hours}
 msgid ""
@@ -16099,40 +16291,52 @@ msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
 "stop."
 msgstr ""
+"Ore finite dopo lo scarico. Tolleranza attiva fino all'area di riposo più "
+"vicina."
 
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
+"Hai superato un parcheggio sicuro senza fermarti. Tolleranza finita."
 
+# leave empty: found only in a test, never spoken
 msgid "restart"
 msgstr ""
 
 msgid "window"
 msgstr "finestra"
 
+# leave empty: found only in a test, never spoken
 msgid "work day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "break near"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "driving binds"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long week"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "out of driving"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "grace"
 msgstr ""
 
 msgid "break overdue"
 msgstr "pausa in ritardo"
 
+# leave empty: found only in a test, never spoken
 msgid "split"
 msgstr ""
 
@@ -16249,6 +16453,7 @@ msgstr "{lane_part}, al bordo della corsia, a {side}."
 msgid "{lane_part}, crossing the {side} lane line."
 msgstr "{lane_part}, stai passando la linea di corsia a {side}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "idle"
 msgstr ""
 
@@ -16261,6 +16466,7 @@ msgstr "senso opposto"
 msgid "shoulder"
 msgstr "corsia d'emergenza"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "centred"
 msgstr ""
 
@@ -16616,6 +16822,7 @@ msgstr "niente POST sull'API NWS"
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 msgstr "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*km/h"
 msgstr ""
 
@@ -16627,6 +16834,7 @@ msgstr "{event}, raffiche fino a {gust} miglia orarie"
 msgid "{event}, gusts to {gust} kilometers per hour"
 msgstr "{event}, raffiche fino a {gust} chilometri orari"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "flash freeze"
 msgstr ""
 
@@ -16684,6 +16892,7 @@ msgstr "vento estremo"
 msgid "typhoon"
 msgstr "tifone"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "freezing drizzle"
 msgstr ""
 
@@ -16714,6 +16923,7 @@ msgstr "allerta alluvione"
 msgid "flood advisory"
 msgstr "avviso di alluvione"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "rainfall warning"
 msgstr ""
 
@@ -16729,6 +16939,7 @@ msgstr "allerta vento"
 msgid "dense fog"
 msgstr "nebbia fitta"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "fog advisory"
 msgstr ""
 
@@ -16762,9 +16973,11 @@ msgstr "vento gelido"
 msgid "extreme cold"
 msgstr "freddo estremo"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "arctic outflow"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "weather advisory"
 msgstr ""
 
@@ -16777,6 +16990,7 @@ msgstr "headline"
 msgid "description"
 msgstr "description"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "Environment Canada"
 msgstr ""
 
@@ -16802,147 +17016,179 @@ msgid "Weather: {join}."
 msgstr "Meteo: {join}."
 
 msgid "Extreme"
-msgstr ""
+msgstr "Estrema"
 
 msgid "red"
 msgstr "rosso"
 
 msgid "Severe"
-msgstr ""
+msgstr "Grave"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "orange"
 msgstr ""
 
 msgid "Moderate"
-msgstr ""
+msgstr "Moderata"
 
 msgid "yellow"
 msgstr "giallo"
 
 msgid "Minor"
-msgstr ""
+msgstr "Minore"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ended"
 msgstr ""
 
+# leave empty: the alert's name and area arrive in English, so a translated frame makes a mixed line
 #. placeholders: {event}, {area}
 msgid "{event} for {area}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice fog"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice crystals"
 msgstr ""
 
 msgid "Fog"
-msgstr ""
+msgstr "Nebbia"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "heavy precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "light precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "funnel cloud"
 msgstr ""
 
 msgid "Cloudy"
-msgstr ""
+msgstr "Nuvoloso"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no properties"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no current conditions"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site reports no observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {e}
 msgid "site search: {e}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {lat}, {lon}
 msgid "no Environment Canada site near {lat},{lon}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site} has only a forecast"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {basis}, {site}
 msgid "city page {basis}, site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "derived"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "read, stale"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no site reported a condition"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {join}
 msgid "every site failed: {join}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "forecast only"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {id}
 msgid "station {id}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no observation"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "vis"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "code"
 msgstr ""
 
 msgid "text"
 msgstr "text"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "gauge"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "cloud amount"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "forecast"
 msgstr ""
 
 msgid "Freezing Rain"
-msgstr ""
+msgstr "Pioggia gelata"
 
 msgid "Snow"
-msgstr ""
+msgstr "Neve"
 
 msgid "Heavy Rain"
-msgstr ""
+msgstr "Pioggia forte"
 
 msgid "Rain"
-msgstr ""
+msgstr "Pioggia"
 
 msgid "jointed"
 msgstr "a giunti"
@@ -16957,18 +17203,23 @@ msgstr "letto {name}"
 msgid "invented"
 msgstr "inventato"
 
+# leave empty: a source note in the map data, never spoken
 msgid "derived from build year"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "assumed, concrete deck"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum (holding)"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}
 msgid "held {name}"
 msgstr ""
@@ -17018,11 +17269,11 @@ msgstr "{what}: un ispettore ti farebbe una segnalazione per questo."
 
 #. placeholders: {first}, {second}
 msgid "{first} and {second}"
-msgstr ""
+msgstr "{first} e {second}"
 
 #. placeholders: {first}, {last}
 msgid "{first} to {last}"
-msgstr ""
+msgstr "da {first} a {last}"
 
 #. one sentence of a longer line
 msgid "Forecast along the route."
@@ -17246,6 +17497,7 @@ msgstr "Nessuna lettura dell'inclinazione. Scorri per sterzare."
 msgid "Tilt steering back."
 msgstr "Sterzo a inclinazione di nuovo attivo."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "settling"
 msgstr ""
 
@@ -17255,11 +17507,12 @@ msgstr "in diretta"
 msgid "Atlantic Time"
 msgstr "ora dell'Atlantico"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newfoundland"
 msgstr ""
 
 msgid "Newfoundland Time"
-msgstr ""
+msgstr "ora di Terranova"
 
 msgid "eastern"
 msgstr "orientale"
@@ -17304,29 +17557,29 @@ msgid "It is now {clock_text}."
 msgstr "Adesso l'orologio segna {clock_text}."
 
 msgid "one hour"
-msgstr ""
+msgstr "un'ora"
 
 #. placeholders: {hours}
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours} ore"
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves ahead {amount}."
-msgstr ""
+msgstr "L'orologio va avanti di {amount}."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves ahead {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "L'orologio va avanti di {amount}. Ora sono le {clock_text}."
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves back {amount}."
-msgstr ""
+msgstr "L'orologio torna indietro di {amount}."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves back {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "L'orologio torna indietro di {amount}. Ora sono le {clock_text}."
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -17342,29 +17595,32 @@ msgstr "fuori"
 msgid "shifting"
 msgstr "in cambio marcia"
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}, {citation}
 msgid ""
 "assumed: no posting read on the town streets; {state}'s district limit, "
 "{citation}"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}
 msgid ""
 "assumed: no posting read on the town streets and no district limit on file "
 "for {state}; the street fallback"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "this state"
 msgstr ""
 
 msgid "posted"
-msgstr ""
+msgstr "limite segnalato"
 
 msgid "closing on traffic"
-msgstr ""
+msgstr "in avvicinamento al traffico"
 
 msgid "back up to pace after traffic"
-msgstr ""
+msgstr "di nuovo in velocità dopo il traffico"
 
 msgid "minivan"
 msgstr "monovolume"
@@ -17529,7 +17785,7 @@ msgid "border booth"
 msgstr "postazione di frontiera"
 
 msgid "customs booth stop"
-msgstr ""
+msgstr "sosta alla postazione doganale"
 
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
@@ -18121,10 +18377,14 @@ msgid ""
 "CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
 msgstr ""
+"Al CB segnalano una pattuglia su questa strada. Un agente di polizia ti "
+"ferma per controllare il registro delle ore."
 
 msgid ""
 "CB reports a patrol on this highway. A trooper stops you for a log check."
 msgstr ""
+"Al CB segnalano una pattuglia su questa strada. Un agente della polizia "
+"stradale ti ferma per controllare il registro delle ore."
 
 msgid "facility approach"
 msgstr "avvicinamento alla struttura"
@@ -18769,12 +19029,15 @@ msgstr "Non c'è un'altra strada. Resti qui finché il vento non cala."
 msgid "{reason} Dispatch reroutes you from {city}."
 msgstr "{reason} La centrale ti fa deviare da {city}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spooling"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "boosted"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "release"
 msgstr ""
 
@@ -18834,6 +19097,7 @@ msgstr ""
 msgid "Legal on every axle."
 msgstr "In regola su ogni asse."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "able"
 msgstr ""
 
@@ -18918,15 +19182,19 @@ msgstr "{temp_c} gradi Celsius"
 msgid "Reefer running at {cargo_temp_degrees}."
 msgstr "Il frigo funziona a {cargo_temp_degrees}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "modulating"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "grip"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spinning"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "swaying"
 msgstr ""
 
@@ -19052,7 +19320,7 @@ msgstr "{g} {g:miglio|miglia}"
 
 #. placeholders: {km}
 msgid "{km} kilometers"
-msgstr ""
+msgstr "{km} chilometri"
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -19117,7 +19385,7 @@ msgstr "Vento: calmo."
 
 #. placeholders: {counted}
 msgid "{counted} per hour"
-msgstr ""
+msgstr "{counted} all'ora"
 
 #. placeholders: {from}, {sustained}, {gust}
 msgid "Wind: {from} at {sustained}, gusting to {gust}."
@@ -19144,10 +19412,10 @@ msgstr "1 pollice"
 
 #. placeholders: {inches}
 msgid "{inches} inches"
-msgstr ""
+msgstr "{inches} pollici"
 
 msgid "centimeter"
-msgstr ""
+msgstr "centimetro"
 
 #. placeholders: {depth}
 msgid "Snow on the ground: {depth}."
@@ -19163,85 +19431,87 @@ msgstr "Previsioni più avanti: {join}."
 
 #. placeholders: {mi}
 msgid "{mi} mi"
-msgstr ""
+msgstr "{mi} mi"
 
 msgid "Airport"
-msgstr ""
+msgstr "Aeroporto"
 
 msgid "Municipal"
-msgstr ""
+msgstr "Municipale"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "nws"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "eccc"
 msgstr ""
 
 msgid "Wipers off."
-msgstr ""
+msgstr "Tergicristalli spenti."
 
 msgid "Wipers intermittent."
-msgstr ""
+msgstr "Tergicristalli a intermittenza."
 
 msgid "Wipers low."
-msgstr ""
+msgstr "Tergicristalli lenti."
 
 msgid "Wipers high."
-msgstr ""
+msgstr "Tergicristalli veloci."
 
 msgid "intermittent"
-msgstr ""
+msgstr "intermittenza"
 
 msgid "hazy"
-msgstr ""
+msgstr "velato"
 
 msgid "blocked"
-msgstr ""
+msgstr "coperto"
 
 msgid "Windshield: hazy"
-msgstr ""
+msgstr "Parabrezza: velato"
 
 msgid "Windshield: blocked"
-msgstr ""
+msgstr "Parabrezza: coperto"
 
 msgid "Windshield hazy."
-msgstr ""
+msgstr "Parabrezza velato."
 
 msgid "Windshield blocked by rain."
-msgstr ""
+msgstr "Parabrezza coperto dalla pioggia."
 
 msgid "Windshield blocked by snow."
-msgstr ""
+msgstr "Parabrezza coperto dalla neve."
 
 msgid "Windshield blocked."
-msgstr ""
+msgstr "Parabrezza coperto."
 
 msgid "Windshield frosting."
-msgstr ""
+msgstr "Il parabrezza si sta ghiacciando."
 
 msgid "Windshield fogging."
-msgstr ""
+msgstr "Il parabrezza si sta appannando."
 
 msgid "Windshield clear."
-msgstr ""
+msgstr "Parabrezza pulito."
 
 msgid "fogging"
-msgstr ""
+msgstr "si appanna"
 
 msgid "frosting"
-msgstr ""
+msgstr "si ghiaccia"
 
 msgid "Windshield: frosted"
-msgstr ""
+msgstr "Parabrezza: ghiacciato"
 
 msgid "Windshield: fogged"
-msgstr ""
+msgstr "Parabrezza: appannato"
 
 msgid "Windshield frosted."
-msgstr ""
+msgstr "Parabrezza ghiacciato."
 
 msgid "Windshield fogged."
-msgstr ""
+msgstr "Parabrezza appannato."
 
 msgid "Lane and steering"
 msgstr "Corsia e sterzo"
@@ -19505,7 +19775,7 @@ msgstr ""
 "freccia dell'uscita continua finché prendi la rampa o annulli."
 
 msgid "Blind spot chirp"
-msgstr ""
+msgstr "Bip dell'angolo cieco"
 
 msgid ""
 "A quick, high double chirp from one side. A vehicle is in the lane on that "
@@ -19513,9 +19783,13 @@ msgid ""
 "it has gone by. On full lane keeping, a lane change you asked for waits for "
 "a gap and then goes."
 msgstr ""
+"Un doppio bip rapido e acuto da un lato. C'è un veicolo nella corsia da "
+"quel lato, e stai sterzando o mettendo la freccia verso di lui. Resta nella "
+"tua corsia finché non è passato. Con il mantenimento di corsia completo, il "
+"cambio di corsia che hai chiesto aspetta uno spazio e poi parte."
 
 msgid "Lane keeping partial or full."
-msgstr ""
+msgstr "Mantenimento di corsia parziale o completo."
 
 msgid "Air and brakes"
 msgstr "Aria e freni"
@@ -19668,30 +19942,38 @@ msgid "Manual transmission only."
 msgstr "Solo con il cambio manuale."
 
 msgid "Cruise following"
-msgstr ""
+msgstr "Cruise in accodamento"
 
 msgid ""
 "A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
 "and now matches its speed, down to a stop if the queue stops. It lets go "
 "when that vehicle speeds up or leaves your lane."
 msgstr ""
+"Un tono grave di due note che sale. Il cruise si è agganciato a un veicolo "
+"più lento davanti e ora ne segue la velocità, fino a fermarsi se la coda si "
+"ferma. Lo lascia quando quel veicolo accelera o esce dalla tua corsia."
 
 msgid ""
 "Low-speed cruise on, with cruise holding the speed in a work zone, a town "
 "or on city streets."
 msgstr ""
+"Cruise a bassa velocità attivo, con il cruise che tiene la velocità in un "
+"cantiere, in un paese o nelle strade di città."
 
 msgid "Curve assistance slowing"
-msgstr ""
+msgstr "Assistenza in curva che rallenta"
 
 msgid ""
 "A soft, falling two-note tone. Curve assistance has started braking for the "
 "bend ahead and holds the truck at the bend's speed through it. Your own "
 "brake hands the bend back to you."
 msgstr ""
+"Un tono morbido di due note che scende. L'assistenza in curva ha iniziato a "
+"frenare per la curva davanti e tiene il camion alla velocità della curva "
+"per tutta la curva. Il tuo freno ti restituisce la curva."
 
 msgid "Curve assistance on."
-msgstr ""
+msgstr "Assistenza in curva attiva."
 
 msgid "Ramps and stop bars"
 msgstr "Rampe e linee di arresto"
@@ -20075,40 +20357,51 @@ msgstr ""
 "già svoltato o cambiato corsia."
 
 msgid "Windshield"
-msgstr ""
+msgstr "Parabrezza"
 
 msgid "Windshield frosting"
-msgstr ""
+msgstr "Parabrezza che si ghiaccia"
 
 msgid ""
 "A dry crackle with small icy pings. Frost is forming on the glass, and the "
 "road gets harder to see. Run the heat with the fan on and the window up to "
 "clear it."
 msgstr ""
+"Uno scricchiolio secco con piccoli tintinnii gelati. Si sta formando brina "
+"sul vetro, e la strada si vede peggio. Accendi il riscaldamento con la "
+"ventola e il finestrino alzato per toglierla."
 
 msgid ""
 "Below freezing, with the fan off, on air conditioning, or with the driver "
 "window open. Automatic climate keeps it away."
 msgstr ""
+"Sotto zero, con la ventola spenta, con l'aria condizionata o con il "
+"finestrino del conducente aperto. Il clima automatico la tiene lontana."
 
 msgid "Windshield fogging"
-msgstr ""
+msgstr "Parabrezza che si appanna"
 
 msgid ""
 "A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
 "on, with heat or air conditioning, to clear it."
 msgstr ""
+"Un rigonfiamento morbido e nebbioso. L'interno del vetro si sta appannando. "
+"Accendi la ventola, con riscaldamento o aria condizionata, per pulirlo."
 
 msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
 msgstr ""
+"Tempo freddo e umido con la ventola spenta. Il clima automatico lo tiene "
+"lontano."
 
 msgid "Windshield clear"
-msgstr ""
+msgstr "Parabrezza pulito"
 
 msgid ""
 "A rush of air and a gentle rising two-note tone. The frost or fog has "
 "cleared, and the road is easy to see again."
 msgstr ""
+"Un soffio d'aria e un morbido tono di due note che sale. La brina o la "
+"condensa è sparita, e la strada si vede di nuovo bene."
 
 msgid "An engine starting, immediately after you started it."
 msgstr "Un motore che si accende, subito dopo che l'hai acceso."
@@ -20190,26 +20483,30 @@ msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
 msgstr ""
+"Il finestrino del conducente, subito dopo il tasto che l'ha mosso, che dice "
+"cosa è cambiato."
 
 msgid "The wind through the open window, same reason."
-msgstr ""
+msgstr "Il vento dal finestrino aperto, per lo stesso motivo."
 
 msgid "The fan, right after the key that set it."
-msgstr ""
+msgstr "La ventola, subito dopo il tasto che l'ha regolata."
 
 msgid "As the fan."
-msgstr ""
+msgstr "Come la ventola."
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
 msgstr ""
+"I tergicristalli alla velocità impostata da te o dai tergicristalli "
+"automatici: atmosfera, non una decisione."
 
 msgid "As the wiper swipe."
-msgstr ""
+msgstr "Come la passata dei tergicristalli."
 
 msgid "Rain on the glass names itself."
-msgstr ""
+msgstr "La pioggia sul vetro si riconosce da sola."
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Una pompa di carburante, a una pompa di carburante."
@@ -20225,9 +20522,10 @@ msgstr "Vuol dire che hai frenato forte, e lo sai."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr ""
+"La valvola del freno quando premi il pedale, subito dopo averlo premuto."
 
 msgid "The rear axle under load: texture, not a decision."
-msgstr ""
+msgstr "L'asse posteriore sotto carico: atmosfera, non una decisione."
 
 msgid "The air letting off after you released the brake pedal."
 msgstr "L'aria che si scarica dopo che hai rilasciato il pedale del freno."
@@ -20243,6 +20541,9 @@ msgid ""
 "snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
 "it."
 msgstr ""
+"Niente in gioco provoca una caduta del mantenimento di corsia: il "
+"mantenimento di corsia resta attivo con neve e pioggia gelata (Orinks, "
+"2026-11-27). Si sente solo in uno scenario preparato."
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Un veicolo che passa suona come un veicolo che passa."
@@ -20275,6 +20576,8 @@ msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
 "down, and a hit against the gate."
 msgstr ""
+"Gli zoccoli del bestiame dietro la cabina: tranquillo, agitato, che "
+"scivola, un capo a terra, e un colpo contro la sponda."
 
 msgid "safety"
 msgstr "sicurezza"
@@ -20528,13 +20831,13 @@ msgid "lift"
 msgstr "effetto"
 
 msgid "deciding"
-msgstr ""
+msgstr "in decisione"
 
 msgid "gas"
 msgstr "accelerare"
 
 msgid "spent"
-msgstr ""
+msgstr "esaurito"
 
 msgid "menu"
 msgstr "menu"
@@ -20605,16 +20908,19 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr "Prendi il volante {start_mi} miglia più avanti."
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {max}
 msgid "pending, ready in {max} hours"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
 msgid ""
 "business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
 "base {base_country}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
 "{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
@@ -20623,61 +20929,76 @@ msgid ""
 "destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "unenforced"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {left}
 msgid "{left} min"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no timetable"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no port here"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 msgid ""
 "{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
 "{arrives_h} fare {fare}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}
 msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "no road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town; off the mainland"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {road}, {join}
 msgid "state none; {road}; {join}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
 msgid ""
 "{key}; carrier {carrier_key}; home_city {home_city}; home_terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "blank"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}, {police}
 msgid "; home_words {home}; police_words {police}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}
 msgid "; home_words {home}"
 msgstr ""
@@ -20686,18 +21007,21 @@ msgstr ""
 msgid "job {i}"
 msgstr "incarico {i}"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
 "board_gate {key}; board_away {away}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
 "phone {phone}; device {key}; last_used {key2}; keyboard {else}; controller "
 "{else2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "connected"
 msgstr ""
 
@@ -20794,6 +21118,7 @@ msgstr "I viaggi preparati da qui in poi si svolgono sotto {sky}."
 msgid "the co-driver has the wheel"
 msgstr "il secondo autista è al volante"
 
+# leave empty: an agent server status line or word, never spoken
 msgid ""
 "Chill driving physics has no nod-offs; stage with driving_physics realistic"
 msgstr ""
@@ -20807,20 +21132,25 @@ msgstr ""
 "risposte di fila finora; si apre al prossimo fotogramma in marcia, quindi "
 "ascolta l'avviso."
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Scenario staged:"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid " The message at start is open; listen for it."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {the_city}
 msgid "at {the_city} terminal"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {where_now}
 msgid "at home in {where_now}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
 msgid ""
 "Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
@@ -20865,11 +21195,13 @@ msgstr "servizi online"
 msgid "volumes and voice"
 msgstr "volumi e voce"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
 msgid ""
 "check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
 msgid ""
 "passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
@@ -21154,10 +21486,12 @@ msgstr ""
 msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Portrait"
 msgstr ""
 
@@ -21167,6 +21501,7 @@ msgstr "ff-rust-app"
 msgid "recording"
 msgstr "recording"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
@@ -21189,6 +21524,7 @@ msgstr "xm"
 msgid "Sound assets are missing or unreadable: ui/menu_select"
 msgstr "I file audio mancano o non si possono leggere: ui/menu_select"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "outside"
 msgstr ""
 
@@ -21278,11 +21614,12 @@ msgstr "climatizzazione"
 msgid "Heat or air conditioning"
 msgstr "Riscaldamento o aria condizionata"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "wipers"
 msgstr ""
 
 msgid "Wipers"
-msgstr ""
+msgstr "Tergicristalli"
 
 msgid "Cruise"
 msgstr "Cruise control"
@@ -21426,7 +21763,7 @@ msgid "Save the station as a favorite"
 msgstr "Salva la stazione tra le preferite"
 
 msgid "Remove the station from favorites"
-msgstr ""
+msgstr "Rimuovi la stazione dalle preferite"
 
 msgid "Tune to the next radio station"
 msgstr "Sintonizza la stazione radio successiva"
@@ -22478,16 +22815,20 @@ msgstr "non installato o non in esecuzione qui"
 msgid "downgrade"
 msgstr "downgrade"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newspaper"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "body"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {e}
 msgid "could not read {path}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {why}
 msgid "{path} is not a version 1 issue: {why}"
 msgstr ""
@@ -22608,107 +22949,115 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "absent"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "in music pack"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {file}
 msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 msgid "The rap station"
-msgstr ""
+msgstr "La stazione rap"
 
 msgid "Try again from Settings, Audio, Radio stations."
-msgstr ""
+msgstr "Riprova da Impostazioni, Audio, Stazioni radio."
 
 #. placeholders: {name}
 msgid "{name} downloaded."
-msgstr ""
+msgstr "{name} scaricata."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "{name} could not download."
-msgstr ""
+msgstr "Impossibile scaricare {name}."
 
 #. placeholders: {name}, {TRY_AGAIN}
 msgid "{name} could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "Impossibile scaricare {name}. {TRY_AGAIN}"
 
 msgid "Radio stations downloaded."
-msgstr ""
+msgstr "Stazioni radio scaricate."
 
 #. one sentence of a longer line
 msgid "1 station pack could not download."
-msgstr ""
+msgstr "Impossibile scaricare 1 pacchetto stazione."
 
 #. placeholders: {TRY_AGAIN}
 msgid "1 station pack could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "Impossibile scaricare 1 pacchetto stazione. {TRY_AGAIN}"
 
 #. placeholders: {failed}
 #. one sentence of a longer line
 msgid "{failed} station packs could not download."
-msgstr ""
+msgstr "Impossibile scaricare {failed} pacchetti stazione."
 
 #. placeholders: {failed}, {TRY_AGAIN}
 msgid "{failed} station packs could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "Impossibile scaricare {failed} pacchetti stazione. {TRY_AGAIN}"
 
 #. placeholders: {megabytes}
 msgid "not installed, {megabytes} megabytes"
-msgstr ""
+msgstr "non installata, {megabytes} megabyte"
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
-msgstr ""
+msgstr "download in corso, {percent} per cento"
 
 #. placeholders: {percent}
 msgid "updating, {percent} percent"
-msgstr ""
+msgstr "aggiornamento in corso, {percent} per cento"
 
 msgid "download failed"
-msgstr ""
+msgstr "download non riuscito"
 
 msgid "all installed"
-msgstr ""
+msgstr "tutte installate"
 
 msgid "downloading"
-msgstr ""
+msgstr "download in corso"
 
 #. placeholders: {total}
 msgid "1 pack, {total} megabytes"
-msgstr ""
+msgstr "1 pacchetto, {total} megabyte"
 
 #. placeholders: {n}, {total}
 msgid "{n} packs, {total} megabytes"
-msgstr ""
+msgstr "{n} pacchetti, {total} megabyte"
 
 #. one sentence of a longer line
 msgid "Enter adds or removes it."
-msgstr ""
+msgstr "Enter la aggiunge o la toglie."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format} radio, an optional {megabytes} megabyte download."
 msgstr ""
+"Radio {station_format}, un download facoltativo di {megabytes} megabyte."
 
 #. placeholders: {station_format}, {megabytes}
 msgid ""
 "{station_format} radio, an optional {megabytes} megabyte download. Enter "
 "adds or removes it."
 msgstr ""
+"Radio {station_format}, un download facoltativo di {megabytes} megabyte. "
+"Enter la aggiunge o la toglie."
 
 msgid "A television channel on 87.7, with shows, sketches and commercials."
-msgstr ""
+msgstr "Un canale televisivo sull'87.7, con programmi, sketch e pubblicità."
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
 "Online."
 msgstr ""
+"Enter apre una categoria. Dentro una categoria, Enter ripete l'obiettivo ed "
+"Escape torna alle categorie. Dalle categorie, Escape torna a Online."
 
 msgid "Account achievements"
 msgstr "Obiettivi dell'account"
@@ -23284,6 +23633,8 @@ msgid ""
 "You arrived on a personal road trip. Sleep or take time off here before "
 "opening the dispatch board."
 msgstr ""
+"Sei arrivato con un viaggio personale. Dormi o prenditi del tempo libero "
+"qui prima di aprire la bacheca degli incarichi."
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -23335,6 +23686,7 @@ msgstr ""
 
 msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
 msgstr ""
+"Carico assegnato. Enter accetta. F1 apre i dettagli. Escape torna indietro."
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -23346,6 +23698,8 @@ msgstr ""
 msgid ""
 "Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
+"Carico assegnato. Tocca due volte per accettare. Scorri in su con due dita "
+"per i dettagli."
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -23428,7 +23782,7 @@ msgstr ""
 
 #. placeholders: {describe}
 msgid "Tour second leg: Assigned load: {describe}"
-msgstr ""
+msgstr "Seconda tratta del giro: Carico assegnato: {describe}"
 
 #. placeholders: {describe}
 msgid "Assigned load: {describe}"
@@ -23472,7 +23826,7 @@ msgstr "Torna alla sede"
 
 #. placeholders: {destination}
 msgid "a reposition to {destination} by ferry, no cargo"
-msgstr ""
+msgstr "un trasferimento a {destination} in traghetto, senza carico"
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -23530,23 +23884,23 @@ msgstr "Incarico consigliato, il margine più ampio sulla scadenza: {label}"
 
 #. placeholders: {state}, {label}
 msgid "Recommended dispatch, a load out of {state}: {label}"
-msgstr ""
+msgstr "Incarico consigliato, un carico in partenza da {state}: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home terminal: {label}"
-msgstr ""
+msgstr "Incarico consigliato, verso la tua sede: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home city: {label}"
-msgstr ""
+msgstr "Incarico consigliato, verso la tua città di residenza: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, takes you to {goal_name}: {label}"
-msgstr ""
+msgstr "Incarico consigliato, ti porta a {goal_name}: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, works you toward {goal_name}: {label}"
-msgstr ""
+msgstr "Incarico consigliato, ti avvicina a {goal_name}: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -23558,7 +23912,7 @@ msgstr "Incarico consigliato, {recommendation}: {label}"
 
 #. placeholders: {with_rec}
 msgid "Tour second leg: {with_rec}"
-msgstr ""
+msgstr "Seconda tratta del giro: {with_rec}"
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "Con le tue ore attuali ogni carico richiede un riposo in più. "
@@ -23680,7 +24034,7 @@ msgid "{n} dispatch{plural} available."
 msgstr "{n} {n:incarico disponibile|incarichi disponibili}{plural:|}."
 
 msgid "Tab is the market."
-msgstr ""
+msgstr "Tab apre il mercato."
 
 msgid "Job "
 msgstr "Incarico "
@@ -23731,61 +24085,68 @@ msgstr ""
 "pedaggi e meteo."
 
 msgid "Planned two-load tour"
-msgstr ""
+msgstr "Giro programmato di due carichi"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr ""
+"Enter accetta la tua scelta. Escape torna alla bacheca degli incarichi."
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
-msgstr ""
+msgstr "Accetta il giro di due carichi ({dest1}, poi {dest2})"
 
 #. placeholders: {dest1}, {dest2}, {pay2}
 msgid ""
 "Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
 "dollars on the dispatch board there."
 msgstr ""
+"Assegna la tratta 1 verso {dest1}, poi prepara la tratta 2 verso {dest2} "
+"per {pay2} dollari sulla bacheca degli incarichi di lì."
 
 #. placeholders: {dest1}
 msgid "Take first leg only ({dest1})"
-msgstr ""
+msgstr "Prendi solo la prima tratta ({dest1})"
 
 #. placeholders: {dest1}
 msgid ""
 "Dispatches the load to {dest1} on its own without committing to the second "
 "leg."
 msgstr ""
+"Assegna il carico verso {dest1} da solo, senza impegnarti per la seconda "
+"tratta."
 
 #. one sentence of a longer line
 msgid "Planned two-load tour."
-msgstr ""
+msgstr "Giro programmato di due carichi."
 
 #. placeholders: {current}
 msgid "Planned two-load tour. {current}"
-msgstr ""
+msgstr "Giro programmato di due carichi. {current}"
 
 msgid "This load works you toward home."
-msgstr ""
+msgstr "Questo carico ti avvicina a casa."
 
 #. placeholders: {goal_name}
 msgid "This load takes you to {goal_name}."
-msgstr ""
+msgstr "Questo carico ti porta a {goal_name}."
 
 #. placeholders: {goal_name}
 msgid "This load works you toward {goal_name}."
-msgstr ""
+msgstr "Questo carico ti avvicina a {goal_name}."
 
 msgid "Requires a 36-hour restart along the way."
-msgstr ""
+msgstr "Richiede un riavvio di 36 ore lungo il percorso."
 
 msgid "Requires a 34-hour restart along the way."
-msgstr ""
+msgstr "Richiede un riavvio di 34 ore lungo il percorso."
 
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Ore del viaggio: circa {hours} ore di guida, con il secondo autista che si "
+"dà il cambio invece delle dormite da 8 ore."
 
 #. placeholders: {hours}
 msgid ""
@@ -23808,6 +24169,7 @@ msgstr ""
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
 msgstr ""
+"Ore del viaggio: circa {hours} ore di guida, con un riposo di 8 ore."
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
@@ -23819,6 +24181,7 @@ msgstr ""
 msgid ""
 "Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
+"Ore del viaggio: circa {hours} ore di guida, con {sleeps} riposi di 8 ore."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -23839,42 +24202,52 @@ msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con il secondo autista che "
+"si dà il cambio invece delle dormite da 8 ore."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Fino al traghetto: circa {hours} ore di guida."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con una pausa di 30 minuti."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con un riposo di 8 ore."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con {sleeps} riposi di 8 ore."
 
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con il secondo autista che "
+"si dà il cambio invece delle dormite da 10 ore."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con un riposo di 10 ore."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
 msgstr ""
+"Fino al traghetto: circa {hours} ore di guida, con {sleeps} riposi di 10 "
+"ore."
 
 #. placeholders: {hours}
 msgid "After the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Dopo il traghetto: circa {hours} ore di guida."
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -23890,14 +24263,14 @@ msgid "This run needs a 30-minute break."
 msgstr "Questo viaggio richiede una pausa di 30 minuti."
 
 msgid "This run needs an 8-hour sleep."
-msgstr ""
+msgstr "Questo viaggio richiede un riposo di 8 ore."
 
 msgid "This run needs a 10-hour sleep."
 msgstr "Questo viaggio richiede un riposo di 10 ore."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "Questo viaggio richiede {sleeps} riposi di 8 ore."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -23948,7 +24321,7 @@ msgstr "Incarico {i} di {total}: "
 
 #. placeholders: {prefix}, {destination}
 msgid "{prefix}Reposition to {destination} by ferry."
-msgstr ""
+msgstr "{prefix}Trasferimento a {destination} in traghetto."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
@@ -23970,19 +24343,21 @@ msgstr ""
 
 #. placeholders: {appointment_text}
 msgid "Ready {appointment_text}."
-msgstr ""
+msgstr "Pronto {appointment_text}."
 
 #. placeholders: {dest}, {grouped}
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
+"Giro programmato di due carichi: prossima tratta verso {dest}, {grouped} "
+"dollari."
 
 #. placeholders: {town}
 msgid "By the ferry from {town}"
-msgstr ""
+msgstr "Con il traghetto da {town}"
 
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
-msgstr ""
+msgstr "{distance} e il traghetto da {town}"
 
 msgid "a drive"
 msgstr "un viaggio"
@@ -24035,17 +24410,19 @@ msgstr "Dollari per {distance_unit_text}: {f}."
 #. placeholders: {appointment_text}, {f}
 #. one sentence of a longer line
 msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
-msgstr ""
+msgstr "Finestra di ritiro: pronto {appointment_text}, tra circa {f} ore."
 
 #. placeholders: {appointment_text}, {f}
 msgid ""
 "Pickup window: ready {appointment_text}, about {f} hours from now. You can "
 "rest first or head to the shipper and wait."
 msgstr ""
+"Finestra di ritiro: pronto {appointment_text}, tra circa {f} ore. Puoi "
+"riposare prima o andare dal mittente e aspettare."
 
 #. one sentence of a longer line
 msgid "You can rest first or head to the shipper and wait."
-msgstr ""
+msgstr "Puoi riposare prima o andare dal mittente e aspettare."
 
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
@@ -24057,28 +24434,32 @@ msgid ""
 "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
 "{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
 msgstr ""
+"Giro programmato di due carichi: prossima tratta da {leg1_dest} a "
+"{leg2_dest}, {tons_text} di {cargo_label}, {distance_text}, paga {grouped} "
+"dollari."
 
 msgid "your requested city"
-msgstr ""
+msgstr "la città richiesta"
 
 #. placeholders: {goal_name}, {distance}
 msgid ""
 "This load works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
+"Questo carico ti avvicina a {goal_name} e ti lascia a circa {distance}."
 
 msgid "Ends at your home terminal."
-msgstr ""
+msgstr "Finisce nella tua sede."
 
 msgid "Ends at your home city."
-msgstr ""
+msgstr "Finisce nella tua città di residenza."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home terminal."
-msgstr ""
+msgstr "Ti lascia a circa {distance} dalla tua sede."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home city."
-msgstr ""
+msgstr "Ti lascia a circa {distance} dalla tua città di residenza."
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -24105,15 +24486,19 @@ msgstr "Mercato: debole, quindi questo carico paga meno del solito."
 
 #. placeholders: {line}
 msgid "Destination market: {line}"
-msgstr ""
+msgstr "Mercato di destinazione: {line}"
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent above average for this corridor."
 msgstr ""
+"Tariffa della tratta: paga circa il {pct} per cento in più della media di "
+"questo corridoio."
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
 msgstr ""
+"Tariffa della tratta: paga circa il {pct} per cento in meno della media di "
+"questo corridoio."
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -24226,18 +24611,18 @@ msgstr ""
 "{weight_text} lordi."
 
 msgid "Choose a carrier"
-msgstr ""
+msgstr "Scegli una ditta"
 
 msgid "Escape returns to the terminal."
 msgstr "Escape torna alla sede."
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
-msgstr ""
+msgstr "Resta con {carrier}: terminal di {city}"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: moves your home to {city}"
-msgstr ""
+msgstr "Resta con {carrier}: la tua casa passa a {city}"
 
 #. placeholders: {t}
 msgid " Truck starts at {t}."
@@ -24245,25 +24630,28 @@ msgstr " Il camion parte da {t}."
 
 #. one sentence of a longer line
 msgid "Double tap again to choose."
-msgstr ""
+msgstr "Tocca di nuovo due volte per scegliere."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
+"{name}. {summary}{starts} È definitivo. Tocca di nuovo due volte per "
+"scegliere."
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
 msgid "{summary}{starts} This is final."
-msgstr ""
+msgstr "{summary}{starts} È definitivo."
 
 #. one sentence of a longer line
 msgid "Press Enter again to choose."
-msgstr ""
+msgstr "Premi di nuovo Enter per scegliere."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid ""
 "{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
+"{name}. {summary}{starts} È definitivo. Premi di nuovo Enter per scegliere."
 
 msgid "Close out this career"
 msgstr "Chiudi questa carriera"
@@ -24385,13 +24773,13 @@ msgstr "{city_name}, {state}, {distance_text} a vuoto"
 
 #. placeholders: {city}
 msgid "Drive empty to {city} without a trailer."
-msgstr ""
+msgstr "Guida a vuoto fino a {city} senza rimorchio."
 
 msgid "Browse by region"
-msgstr ""
+msgstr "Sfoglia per regione"
 
 msgid "Pick any reachable city on the map by region."
-msgstr ""
+msgstr "Scegli una qualsiasi città raggiungibile della mappa per regione."
 
 msgid "Pay down what you owe"
 msgstr "Ripaga quanto devi"
@@ -24516,6 +24904,8 @@ msgstr "Con base in {lane_area}."
 
 msgid "No carrier hires near your home or in your province right now"
 msgstr ""
+"Nessuna ditta assume vicino a casa tua o nella tua provincia in questo "
+"momento"
 
 msgid "No carrier hires near your home or in your state right now"
 msgstr ""
@@ -24526,49 +24916,52 @@ msgstr "Torna al terminal."
 
 #. placeholders: {town}
 msgid "Sailings from {town} and the fare for your truck."
-msgstr ""
+msgstr "Partenze da {town} e la tariffa per il tuo camion."
 
 #. placeholders: {town}
 msgid "Ferry sailings from {town}"
-msgstr ""
+msgstr "Partenze dei traghetti da {town}"
 
 #. placeholders: {city}
 msgid "Ferry to {city}"
-msgstr ""
+msgstr "Traghetto per {city}"
 
 #. placeholders: {grouped}, {money_text}
 #. one sentence of a longer line
 msgid "The fare is {grouped} Canadian dollars, or {money_text}."
-msgstr ""
+msgstr "La tariffa è di {grouped} dollari canadesi, cioè {money_text}."
 
 #. placeholders: {grouped}, {money_text}, {money_text2}
 msgid ""
 "The fare is {grouped} Canadian dollars, or {money_text}. You have "
 "{money_text2}."
 msgstr ""
+"La tariffa è di {grouped} dollari canadesi, cioè {money_text}. Hai "
+"{money_text2}."
 
 #. placeholders: {money_text}
 #. one sentence of a longer line
 msgid "The fare is {money_text}."
-msgstr ""
+msgstr "La tariffa è di {money_text}."
 
 #. placeholders: {money_text}, {money_text2}
 msgid "The fare is {money_text}. You have {money_text2}."
-msgstr ""
+msgstr "La tariffa è di {money_text}. Hai {money_text2}."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr ""
+msgstr "Alla banchina a {city}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
 msgstr ""
+"Alla banchina a {city}. {weekday}, {time}. {span_text} fuori servizio."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} off duty."
-msgstr ""
+msgstr "{span_text} fuori servizio."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
@@ -24582,12 +24975,12 @@ msgstr "{span_text} di riposo."
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
-msgstr ""
+msgstr "Alla banchina a {city}. {weekday}, {time}. {span_text} in cuccetta."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth."
-msgstr ""
+msgstr "{span_text} in cuccetta."
 
 msgid " Weekly hours reset."
 msgstr " Ore settimanali azzerate."
@@ -24596,39 +24989,40 @@ msgstr " Ore settimanali azzerate."
 msgid ""
 " You have {grouped} dollars. The rest of the fare goes on what you owe."
 msgstr ""
+" Hai {grouped} dollari. Il resto della tariffa si aggiunge a quanto devi."
 
 #. one sentence of a longer line
 msgid "The rest of the fare goes on what you owe."
-msgstr ""
+msgstr "Il resto della tariffa si aggiunge a quanto devi."
 
 msgid " The fare goes on what you owe."
-msgstr ""
+msgstr " La tariffa si aggiunge a quanto devi."
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} Canadian dollars"
-msgstr ""
+msgstr "Imbarcati per {grouped} dollari canadesi"
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
-msgstr ""
+msgstr "Imbarcati per {grouped} dollari"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} fuori servizio.{owed}"
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
-msgstr ""
+msgstr "Arrivi {arrives}."
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
-msgstr ""
+msgstr "{span_text} fuori servizio.{owed}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} di riposo.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
@@ -24638,63 +25032,68 @@ msgstr "{span_text} di riposo.{owed}"
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} in cuccetta.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "{span_text} in cuccetta.{owed}"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
-msgstr ""
+msgstr "{city}: parte {sails}, arriva {arrives}, {grouped} dollari canadesi"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
-msgstr ""
+msgstr "{city}: parte {sails}, arriva {arrives}, {grouped} dollari"
 
 #. placeholders: {operator}, {span_text}
 msgid "{operator}. {span_text} aboard."
-msgstr ""
+msgstr "{operator}. {span_text} a bordo."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
-msgstr ""
+msgstr "{span_text} a bordo."
 
 #. placeholders: {town}, {sails}, {check_in}
 msgid ""
 "Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
 msgstr ""
+"Prenotato sul traghetto da {town}: parte {sails}, check-in entro {check_in}."
 
 #. placeholders: {grouped}
 msgid " The fare, {grouped} dollars, comes out of this load's pay."
-msgstr ""
+msgstr " La tariffa, {grouped} dollari, esce dalla paga di questo carico."
 
 #. placeholders: {receiver}, {town}
 msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
-msgstr ""
+msgstr "La centrale ti ha mandato a {receiver} con il traghetto da {town}. "
 
 #. one sentence of a longer line
 msgid "Dispatch has no load for you here."
-msgstr ""
+msgstr "La centrale non ha carichi per te qui."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
 msgstr ""
+"La centrale non ha carichi per te qui. La ditta ti paga il traghetto per "
+"{destination}. Parte {sails}. Arrivi {arrives}. {span_text} fuori servizio."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
-msgstr ""
+msgstr "La ditta ti paga il traghetto per {destination}."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
+"La centrale non ha carichi per te qui. La ditta ti paga il traghetto per "
+"{destination}. Parte {sails}. Arrivi {arrives}. {span_text} di riposo."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
@@ -24702,10 +25101,12 @@ msgid ""
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
 "sleeper berth."
 msgstr ""
+"La centrale non ha carichi per te qui. La ditta ti paga il traghetto per "
+"{destination}. Parte {sails}. Arrivi {arrives}. {span_text} in cuccetta."
 
 #. placeholders: {sails}
 msgid "Sails {sails}."
-msgstr ""
+msgstr "Parte {sails}."
 
 msgid "job"
 msgstr "incarico"
@@ -24732,7 +25133,7 @@ msgstr "Sede"
 
 #. placeholders: {city}
 msgid "Home in {city}"
-msgstr ""
+msgstr "A casa a {city}"
 
 msgid "First-day briefing"
 msgstr "Istruzioni del primo giorno"
@@ -24742,31 +25143,34 @@ msgstr "Piano di carriera"
 
 #. one sentence of a longer line
 msgid "Stay, or pick who you drive for next."
-msgstr ""
+msgstr "Resta, o scegli per chi guidare adesso."
 
 #. placeholders: {carrier}
 #. one sentence of a longer line
 msgid "{carrier} changed where it runs."
-msgstr ""
+msgstr "{carrier} ha cambiato la zona in cui lavora."
 
 #. placeholders: {carrier}
 msgid ""
 "{carrier} changed where it runs. Stay, or pick who you drive for next."
 msgstr ""
+"{carrier} ha cambiato la zona in cui lavora. Resta, o scegli per chi "
+"guidare adesso."
 
 #. one sentence of a longer line
 msgid "Pick who you drive for next."
-msgstr ""
+msgstr "Scegli per chi guidare adesso."
 
 #. placeholders: {carrier}, {city}
 #. one sentence of a longer line
 msgid "{carrier} no longer dispatches from {city}."
-msgstr ""
+msgstr "{carrier} non manda più incarichi da {city}."
 
 #. placeholders: {carrier}, {city}
 msgid ""
 "{carrier} no longer dispatches from {city}. Pick who you drive for next."
 msgstr ""
+"{carrier} non manda più incarichi da {city}. Scegli per chi guidare adesso."
 
 msgid "No nearby cities are reachable from here."
 msgstr "Da qui non si raggiunge nessuna città vicina."
@@ -24847,7 +25251,7 @@ msgid "Already rested. Enter again to sleep anyway."
 msgstr "Sei già riposato. Premi di nuovo Enter per dormire comunque."
 
 msgid "sleep at home"
-msgstr ""
+msgstr "dormire a casa"
 
 msgid "terminal sleep"
 msgstr "dormita alla sede"
@@ -24855,7 +25259,7 @@ msgstr "dormita alla sede"
 #. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}.{cycle}{board_note}"
-msgstr ""
+msgstr "Sono le {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Slept 10 hours."
@@ -24865,6 +25269,7 @@ msgstr "Hai dormito 10 ore."
 msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
+"Hai dormito 10 ore. Sono le {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Nothing to wait out."
@@ -25070,6 +25475,9 @@ msgid ""
 "of service, no load, no pay. The ferry to Bellingham sails from Haines and "
 "Skagway."
 msgstr ""
+"Guida a vuoto fino a una città vicina per la sua bacheca degli incarichi. "
+"Costa carburante e ore di servizio, niente carico, niente paga. Il "
+"traghetto per Bellingham parte da Haines e Skagway."
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
@@ -25079,10 +25487,10 @@ msgstr ""
 "carburante e ore di servizio, niente carico, niente paga."
 
 msgid "Ferry sailings"
-msgstr ""
+msgstr "Partenze dei traghetti"
 
 msgid "Take time off here"
-msgstr ""
+msgstr "Prenditi del tempo libero qui"
 
 msgid ""
 "Take one to three days off. Two or more days reset your weekly hours."
@@ -25094,20 +25502,22 @@ msgid "Take one to three days off."
 msgstr "Prendi da uno a tre giorni di riposo."
 
 msgid "Destination request: none"
-msgstr ""
+msgstr "Destinazione richiesta: nessuna"
 
 #. placeholders: {city}
 msgid "Destination request: {city}"
-msgstr ""
+msgstr "Destinazione richiesta: {city}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
-msgstr ""
+msgstr "Destinazione richiesta: arrivato a {city}"
 
 msgid ""
 "Ask dispatch to favor paid loads heading toward any city on the map, or "
 "clear your current request."
 msgstr ""
+"Chiedi alla centrale di preferire carichi pagati verso una qualsiasi città "
+"della mappa, o cancella la richiesta attuale."
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -25266,54 +25676,60 @@ msgid "The backup will keep retrying in the background."
 msgstr "Il backup continuerà a riprovare in background."
 
 msgid "Park at the terminal and go home"
-msgstr ""
+msgstr "Parcheggia al terminal e vai a casa"
 
 msgid "Leave the truck at your carrier terminal and go to your home city."
 msgstr ""
+"Lascia il camion al terminal della tua ditta e vai nella tua città di "
+"residenza."
 
 msgid "Park the truck at home"
-msgstr ""
+msgstr "Parcheggia il camion a casa"
 
 msgid ""
 "Your carrier lets you park here for home time. Return the truck to the "
 "terminal when you go back to work."
 msgstr ""
+"La tua ditta ti lascia parcheggiare qui durante il tempo a casa. Riporta il "
+"camion al terminal quando torni al lavoro."
 
 #. placeholders: {home}
 #. one sentence of a longer line
 msgid "You're home in {home}."
-msgstr ""
+msgstr "Sei a casa a {home}."
 
 #. placeholders: {home}
 msgid "You're home in {home}. Your truck is parked at home."
-msgstr ""
+msgstr "Sei a casa a {home}. Il tuo camion è parcheggiato a casa."
 
 #. one sentence of a longer line
 msgid "Your truck is parked at home."
-msgstr ""
+msgstr "Il tuo camion è parcheggiato a casa."
 
 #. placeholders: {home}, {name}
 msgid "You're home in {home}. Your truck is parked at {name}."
-msgstr ""
+msgstr "Sei a casa a {home}. Il tuo camion è parcheggiato a {name}."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "Your truck is parked at {name}."
-msgstr ""
+msgstr "Il tuo camion è parcheggiato a {name}."
 
 msgid "Return to work"
-msgstr ""
+msgstr "Torna al lavoro"
 
 msgid ""
 "Return to your carrier terminal. If your truck is at home, take it back "
 "with you."
 msgstr ""
+"Torna al terminal della tua ditta. Se il tuo camion è a casa, riportalo con "
+"te."
 
 msgid "Sleep 10 hours"
 msgstr "Dormi 10 ore"
 
 msgid "Rest off duty at home."
-msgstr ""
+msgstr "Riposa fuori servizio a casa."
 
 msgid "Logbook"
 msgstr "Registro delle ore"
@@ -25325,48 +25741,52 @@ msgid "Quit to main menu"
 msgstr "Esci al menu principale"
 
 msgid "Not enough money for a motel room."
-msgstr ""
+msgstr "Non hai abbastanza soldi per una stanza di motel."
 
 msgid "cycle restart"
-msgstr ""
+msgstr "riavvio del ciclo"
 
 msgid " Dispatch board open."
-msgstr ""
+msgstr " Bacheca degli incarichi aperta."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Motel, {grouped} dollars."
-msgstr ""
+msgstr "Motel, {grouped} dollari."
 
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
-msgstr ""
+msgstr "Motel, {grouped} dollari. {rested_line}{board_note}"
 
 msgid "Home base relocation is not available here."
-msgstr ""
+msgstr "Qui non puoi spostare la base operativa."
 
 #. placeholders: {grouped}
 msgid "You need {grouped} dollars to move your home base here."
 msgstr ""
+"Ti servono {grouped} dollari per spostare qui la tua base operativa."
 
 #. placeholders: {grouped2}
 #. one sentence of a longer line
 msgid "Balance: {grouped2} dollars."
-msgstr ""
+msgstr "Saldo: {grouped2} dollari."
 
 #. placeholders: {spoken}, {grouped}
 #. one sentence of a longer line
 msgid "Home base moved to {spoken} for {grouped} dollars."
-msgstr ""
+msgstr "Base operativa spostata a {spoken} per {grouped} dollari."
 
 #. placeholders: {spoken}, {grouped}, {grouped2}
 msgid ""
 "Home base moved to {spoken} for {grouped} dollars. Balance: {grouped2} "
 "dollars."
 msgstr ""
+"Base operativa spostata a {spoken} per {grouped} dollari. Saldo: {grouped2} "
+"dollari."
 
 msgid "Sleep or take time off here before another road trip."
 msgstr ""
+"Dormi o prenditi del tempo libero qui prima di un altro viaggio personale."
 
 msgid "Sleep or take time off here before you drive for work."
 msgstr "Dormi o prenditi del tempo libero qui prima di guidare per lavoro."
@@ -25377,122 +25797,130 @@ msgstr "Nessun percorso per quella città."
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Personal road trips go up to {cap}, about a day's drive."
-msgstr ""
+msgstr "I viaggi personali arrivano fino a {cap}, circa un giorno di guida."
 
 #. placeholders: {cap}, {destination}, {dist}
 msgid ""
 "Personal road trips go up to {cap}, about a day's drive. {destination} is "
 "{dist} away."
 msgstr ""
+"I viaggi personali arrivano fino a {cap}, circa un giorno di guida. "
+"{destination} è a {dist}."
 
 #. placeholders: {destination}, {dist}
 #. one sentence of a longer line
 msgid "{destination} is {dist} away."
-msgstr ""
+msgstr "{destination} è a {dist}."
 
 #. one sentence of a longer line
 msgid "Off duty, no deadline."
-msgstr ""
+msgstr "Fuori servizio, senza scadenza."
 
 #. placeholders: {spoken_dest}, {dist}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist}."
-msgstr ""
+msgstr "Viaggio personale verso {spoken_dest}, {dist}."
 
 #. placeholders: {spoken_dest}, {dist}
 msgid "Personal road trip to {spoken_dest}, {dist}. Off duty, no deadline."
 msgstr ""
+"Viaggio personale verso {spoken_dest}, {dist}. Fuori servizio, senza "
+"scadenza."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Viaggio personale verso {spoken_dest}, {dist} su {hw}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid ""
 "Personal road trip to {spoken_dest}, {dist} on {hw}. Off duty, no deadline."
 msgstr ""
+"Viaggio personale verso {spoken_dest}, {dist} su {hw}. Fuori servizio, "
+"senza scadenza."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Guida senza rimorchio fino a {spoken_dest}, {dist} su {hw}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}. No pay."
 msgstr ""
+"Guida senza rimorchio fino a {spoken_dest}, {dist} su {hw}. Senza paga."
 
 #. one sentence of a longer line
 msgid "No pay."
 msgstr "Non pagato."
 
 msgid "Destination request"
-msgstr ""
+msgstr "Destinazione richiesta"
 
 msgid "Destination request cleared."
-msgstr ""
+msgstr "Richiesta di destinazione cancellata."
 
 #. placeholders: {city}
 msgid "Destination request: working toward {city}. "
-msgstr ""
+msgstr "Destinazione richiesta: in avvicinamento a {city}. "
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}. "
-msgstr ""
+msgstr "Destinazione richiesta: arrivato a {city}. "
 
 msgid "Destination request. "
-msgstr ""
+msgstr "Destinazione richiesta. "
 
 msgid "Change destination request"
-msgstr ""
+msgstr "Cambia la destinazione richiesta"
 
 msgid "Pick any reachable region and city on the map."
-msgstr ""
+msgstr "Scegli una qualsiasi regione e città raggiungibile della mappa."
 
 msgid "Clear destination request"
-msgstr ""
+msgstr "Cancella la destinazione richiesta"
 
 msgid "Stop steering dispatch offers toward a requested city."
 msgstr ""
+"Smetti di orientare le offerte della centrale verso una città richiesta."
 
 msgid "Destination request: pick a region"
-msgstr ""
+msgstr "Destinazione richiesta: scegli una regione"
 
 msgid "Pick a region, then a city. Escape backs out."
-msgstr ""
+msgstr "Scegli una regione, poi una città. Escape torna indietro."
 
 #. placeholders: {region_label}
 msgid "Cities in {region_label}."
-msgstr ""
+msgstr "Città in {region_label}."
 
 #. placeholders: {region_menu_name}
 msgid "Destination request: {region_menu_name}"
-msgstr ""
+msgstr "Destinazione richiesta: {region_menu_name}"
 
 msgid "Escape picks another region."
-msgstr ""
+msgstr "Escape sceglie un'altra regione."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}. You are already there."
-msgstr ""
+msgstr "Destinazione richiesta impostata su {spoken}. Ci sei già."
 
 #. one sentence of a longer line
 msgid "You are already there."
-msgstr ""
+msgstr "Ci sei già."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}."
-msgstr ""
+msgstr "Destinazione richiesta impostata su {spoken}."
 
 #. placeholders: {spoken}
 msgid "Work dispatch loads toward {spoken}."
-msgstr ""
+msgstr "Orienta i carichi della centrale verso {spoken}."
 
 msgid "Back to regions"
-msgstr ""
+msgstr "Torna alle regioni"
 
 msgid "time off"
-msgstr ""
+msgstr "tempo libero"
 
 msgid "days"
 msgstr "giorni"
@@ -25500,46 +25928,52 @@ msgstr "giorni"
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
 msgid "Fully rested.{cycle_note}{board_note}"
-msgstr ""
+msgstr "Del tutto riposato.{cycle_note}{board_note}"
 
 #. placeholders: {days}, {day_word}, {city_spoken}
 #. one sentence of a longer line
 msgid "Took {days} {day_word} off in {city_spoken}."
-msgstr ""
+msgstr "Hai preso {days} {day_word} liberi a {city_spoken}."
 
 #. placeholders: {days}, {day_word}, {city_spoken}, {clock_text}, {time_of_day}, {cycle_note}, {board_note}
 msgid ""
 "Took {days} {day_word} off in {city_spoken}. It is {clock_text}, "
 "{time_of_day}. Fully rested.{cycle_note}{board_note}"
 msgstr ""
+"Hai preso {days} {day_word} liberi a {city_spoken}. Sono le {clock_text}, "
+"{time_of_day}. Del tutto riposato.{cycle_note}{board_note}"
 
 #. one sentence of a longer line
 msgid "Double tap again to confirm."
-msgstr ""
+msgstr "Tocca di nuovo due volte per confermare."
 
 #. placeholders: {here}, {grouped}
 #. one sentence of a longer line
 msgid "Move your home base to {here} for {grouped} dollars?"
-msgstr ""
+msgstr "Spostare la tua base operativa a {here} per {grouped} dollari?"
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Double tap again to "
 "confirm."
 msgstr ""
+"Spostare la tua base operativa a {here} per {grouped} dollari? Tocca di "
+"nuovo due volte per confermare."
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Press Enter again to "
 "confirm."
 msgstr ""
+"Spostare la tua base operativa a {here} per {grouped} dollari? Premi di "
+"nuovo Enter per confermare."
 
 #. one sentence of a longer line
 msgid "Press Enter again to confirm."
-msgstr ""
+msgstr "Premi di nuovo Enter per confermare."
 
 msgid "Take 1 day off: 24 hours"
-msgstr ""
+msgstr "Prendi 1 giorno libero: 24 ore"
 
 msgid "Advance 24 hours with full rest."
 msgstr "Avanza di 24 ore con riposo completo."
@@ -25573,42 +26007,46 @@ msgstr "Avanza di 72 ore con riposo completo."
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
 msgstr ""
+"Sposta la base operativa a {city}: tocca di nuovo due volte per confermare"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: press Enter again to confirm"
 msgstr ""
+"Sposta la base operativa a {city}: premi di nuovo Enter per confermare"
 
 #. placeholders: {city}, {fee}
 msgid "Move home base to {city}: {fee} dollars"
-msgstr ""
+msgstr "Sposta la base operativa a {city}: {fee} dollari"
 
 msgid "Relocate your own-authority home base and terminal to this city."
 msgstr ""
+"Sposta in questa città la base operativa e il terminal della tua licenza "
+"propria."
 
 msgid "Clear your destination request without waiting."
-msgstr ""
+msgstr "Cancella la destinazione richiesta senza aspettare."
 
 msgid "Browse cities by region"
-msgstr ""
+msgstr "Sfoglia le città per regione"
 
 msgid "Escape goes back."
-msgstr ""
+msgstr "Escape torna indietro."
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
+msgstr "Guida a vuoto: {region_menu_name}"
 
 #. placeholders: {spoken}, {dist}
 msgid "{spoken}, {dist} empty"
-msgstr ""
+msgstr "{spoken}, {dist} a vuoto"
 
 #. placeholders: {spoken}
 msgid "Choose empty travel mode to {spoken}."
-msgstr ""
+msgstr "Scegli come viaggiare a vuoto fino a {spoken}."
 
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
-msgstr ""
+msgstr "Guida senza rimorchio fino a {spoken}"
 
 msgid "Empty reposition, uses driving hours"
 msgstr "Trasferimento a vuoto, usa ore di guida"
@@ -25617,6 +26055,8 @@ msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
 msgstr ""
+"Trasferimento commerciale a vuoto. Costa carburante e ore di servizio. "
+"All'arrivo apre la bacheca degli incarichi della destinazione."
 
 msgid "Personal road trip, uses no hours"
 msgstr "Viaggio personale, non usa ore"
@@ -25626,15 +26066,17 @@ msgid ""
 "Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
 "town before driving again."
 msgstr ""
+"Carburante, stanchezza, meteo e traffico restano attivi; dormi o prenditi "
+"del tempo libero in città prima di guidare di nuovo."
 
 #. one sentence of a longer line
 msgid "No deadline and no hours of service used."
-msgstr ""
+msgstr "Nessuna scadenza e nessuna ora di servizio usata."
 
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Off-duty personal travel, up to {cap}."
-msgstr ""
+msgstr "Viaggio personale fuori servizio, fino a {cap}."
 
 #. placeholders: {cap}
 msgid ""
@@ -25642,6 +26084,10 @@ msgid ""
 "used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
 "off in town before driving again."
 msgstr ""
+"Viaggio personale fuori servizio, fino a {cap}. Nessuna scadenza e nessuna "
+"ora di servizio usata. Carburante, stanchezza, meteo e traffico restano "
+"attivi; dormi o prenditi del tempo libero in città prima di guidare di "
+"nuovo."
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25826,10 +26272,14 @@ msgid ""
 "to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
 "company wages. Your US authority ends with it. Press Enter again to do it."
 msgstr ""
+"Tornare a fare l'autista dipendente restituisce a {carrier} tutti i "
+"trattori e i rimorchi che possiedi per {grouped} dollari, e ti mette su un "
+"trattore della ditta con la paga da dipendente. Con questo finisce anche la "
+"tua licenza per gli Stati Uniti. Premi di nuovo Enter per farlo."
 
 #. one sentence of a longer line
 msgid "Your US authority ends with it."
-msgstr ""
+msgstr "Con questo finisce anche la tua licenza per gli Stati Uniti."
 
 #. placeholders: {carrier}, {grouped}
 msgid ""
@@ -25838,10 +26288,14 @@ msgid ""
 "company wages. Your Canadian authority ends with it. Press Enter again to "
 "do it."
 msgstr ""
+"Tornare a fare l'autista dipendente restituisce a {carrier} tutti i "
+"trattori e i rimorchi che possiedi per {grouped} dollari, e ti mette su un "
+"trattore della ditta con la paga da dipendente. Con questo finisce anche la "
+"tua licenza per il Canada. Premi di nuovo Enter per farlo."
 
 #. one sentence of a longer line
 msgid "Your Canadian authority ends with it."
-msgstr ""
+msgstr "Con questo finisce anche la tua licenza per il Canada."
 
 msgid "Not available yet."
 msgstr "Non ancora disponibile."
@@ -25931,6 +26385,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. US authority is a separate "
 "application on this screen."
 msgstr ""
+"Licenza propria attiva. Costo di avvio: {cost} dollari. Ti restano {left} "
+"dollari. Ora la centrale elenca carichi diretti. Il compenso include "
+"assicurazione, conformità, rimorchio, camion e spese di fatturazione. La "
+"licenza per gli Stati Uniti è una domanda separata in questa schermata."
 
 #. one sentence of a longer line
 msgid ""
@@ -25942,15 +26400,17 @@ msgstr ""
 #. placeholders: {cost}
 #. one sentence of a longer line
 msgid "Startup cost {cost} dollars."
-msgstr ""
+msgstr "Costo di avvio: {cost} dollari."
 
 #. one sentence of a longer line
 msgid "US authority is a separate application on this screen."
 msgstr ""
+"La licenza per gli Stati Uniti è una domanda separata in questa schermata."
 
 #. one sentence of a longer line
 msgid "Canadian authority is a separate application on this screen."
 msgstr ""
+"La licenza per il Canada è una domanda separata in questa schermata."
 
 #. placeholders: {cost}, {left}
 msgid ""
@@ -25959,6 +26419,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. Canadian authority is a "
 "separate application on this screen."
 msgstr ""
+"Licenza propria attiva. Costo di avvio: {cost} dollari. Ti restano {left} "
+"dollari. Ora la centrale elenca carichi diretti. Il compenso include "
+"assicurazione, conformità, rimorchio, camion e spese di fatturazione. La "
+"licenza per il Canada è una domanda separata in questa schermata."
 
 #. one sentence of a longer line
 msgid "Business status."
@@ -26047,14 +26511,17 @@ msgstr ""
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: double tap again to confirm"
 msgstr ""
+"Sposta la base operativa a {here_name}: tocca di nuovo due volte per "
+"confermare"
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: press Enter again to confirm"
 msgstr ""
+"Sposta la base operativa a {here_name}: premi di nuovo Enter per confermare"
 
 #. placeholders: {here_name}, {fee}
 msgid "Move home base to {here_name}: {fee} dollars"
-msgstr ""
+msgstr "Sposta la base operativa a {here_name}: {fee} dollari"
 
 msgid "Authority prep reserve: set"
 msgstr "Riserva di preparazione alla licenza propria: messa da parte"
@@ -26119,7 +26586,7 @@ msgid "What the transponder still needs."
 msgstr "Cosa serve ancora per il transponder."
 
 msgid "Escape returns to the garage."
-msgstr ""
+msgstr "Escape torna all'officina."
 
 msgid "Trailers"
 msgstr "Rimorchi"
@@ -26250,10 +26717,10 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "La ditta fornisce il rimorchio per ogni carico."
 
 msgid "With your own authority you buy trailers outright."
-msgstr ""
+msgstr "Con la licenza propria i rimorchi li compri."
 
 msgid "Enter books a course. Escape returns to the terminal."
-msgstr ""
+msgstr "Enter prenota un corso. Escape torna alla sede."
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -26350,128 +26817,142 @@ msgid "Return to the terminal menu."
 msgstr "Torna al menu della sede."
 
 msgid "US authority: active"
-msgstr ""
+msgstr "Licenza per gli Stati Uniti: attiva"
 
 msgid "Canadian authority: active"
-msgstr ""
+msgstr "Licenza per il Canada: attiva"
 
 msgid ""
 "Dispatch lists loads into the United States, and through it to other "
 "provinces."
 msgstr ""
+"La centrale elenca carichi verso gli Stati Uniti e, da lì, verso altre "
+"province."
 
 msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
 msgstr ""
+"La centrale elenca carichi verso il Canada e, attraverso il Canada, verso "
+"l'Alaska."
 
 #. placeholders: {day}
 msgid "US authority: applied, approval expected {day}"
-msgstr ""
+msgstr "Licenza per gli Stati Uniti: richiesta, approvazione prevista {day}"
 
 #. placeholders: {day}
 msgid "Canadian authority: applied, approval expected {day}"
-msgstr ""
+msgstr "Licenza per il Canada: richiesta, approvazione prevista {day}"
 
 msgid "Loads into the United States open when the approval comes through."
 msgstr ""
+"I carichi verso gli Stati Uniti si aprono quando arriva l'approvazione."
 
 msgid "Loads into Canada open when the approval comes through."
-msgstr ""
+msgstr "I carichi verso il Canada si aprono quando arriva l'approvazione."
 
 #. placeholders: {fee}
 msgid "Apply for US authority: {fee} dollars"
-msgstr ""
+msgstr "Richiedi la licenza per gli Stati Uniti: {fee} dollari"
 
 #. placeholders: {fee}
 msgid "Apply for Canadian authority: {fee} dollars"
-msgstr ""
+msgstr "Richiedi la licenza per il Canada: {fee} dollari"
 
 msgid ""
 "Opens loads into the United States, and through it to other provinces. "
 "Approval takes about 10 days."
 msgstr ""
+"Apre i carichi verso gli Stati Uniti e, da lì, verso altre province. "
+"L'approvazione richiede circa 10 giorni."
 
 msgid ""
 "Opens loads into Canada, and through Canada to Alaska. Approval takes about "
 "10 days."
 msgstr ""
+"Apre i carichi verso il Canada e, attraverso il Canada, verso l'Alaska. "
+"L'approvazione richiede circa 10 giorni."
 
 msgid "US authority locked"
-msgstr ""
+msgstr "Licenza per gli Stati Uniti bloccata"
 
 msgid "Canadian authority locked"
-msgstr ""
+msgstr "Licenza per il Canada bloccata"
 
 msgid "What the application still needs."
-msgstr ""
+msgstr "Cosa manca ancora alla domanda."
 
 #. one sentence of a longer line
 msgid "US authority locked."
-msgstr ""
+msgstr "Licenza per gli Stati Uniti bloccata."
 
 #. placeholders: {reasons}
 msgid "US authority locked. {reasons}"
-msgstr ""
+msgstr "Licenza per gli Stati Uniti bloccata. {reasons}"
 
 #. one sentence of a longer line
 msgid "Canadian authority locked."
-msgstr ""
+msgstr "Licenza per il Canada bloccata."
 
 #. placeholders: {reasons}
 msgid "Canadian authority locked. {reasons}"
-msgstr ""
+msgstr "Licenza per il Canada bloccata. {reasons}"
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for US authority: {fee} dollars."
-msgstr ""
+msgstr "Hai richiesto la licenza per gli Stati Uniti: {fee} dollari."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for US authority: {fee} dollars. You have {left} dollars left. "
 "Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"Hai richiesto la licenza per gli Stati Uniti: {fee} dollari. Ti restano "
+"{left} dollari. L'approvazione richiede circa 10 giorni e arriva mentre "
+"guidi."
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "L'approvazione richiede circa 10 giorni e arriva mentre guidi."
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for Canadian authority: {fee} dollars."
-msgstr ""
+msgstr "Hai richiesto la licenza per il Canada: {fee} dollari."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for Canadian authority: {fee} dollars. You have {left} dollars "
 "left. Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"Hai richiesto la licenza per il Canada: {fee} dollari. Ti restano {left} "
+"dollari. L'approvazione richiede circa 10 giorni e arriva mentre guidi."
 
 #. placeholders: {day}
 #. one sentence of a longer line
 msgid "Approval expected {day}."
-msgstr ""
+msgstr "Approvazione prevista {day}."
 
 #. one sentence of a longer line
 msgid "US authority applied for."
-msgstr ""
+msgstr "Licenza per gli Stati Uniti richiesta."
 
 #. placeholders: {day}
 msgid "US authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "Licenza per gli Stati Uniti richiesta. Approvazione prevista {day}."
 
 #. one sentence of a longer line
 msgid "Canadian authority applied for."
-msgstr ""
+msgstr "Licenza per il Canada richiesta."
 
 #. placeholders: {day}
 msgid "Canadian authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "Licenza per il Canada richiesta. Approvazione prevista {day}."
 
 msgid "US authority active."
-msgstr ""
+msgstr "Licenza per gli Stati Uniti attiva."
 
 msgid "Canadian authority active."
-msgstr ""
+msgstr "Licenza per il Canada attiva."
 
 msgid "Owner-operator buy-in"
 msgstr "Riscatto da padroncino"
@@ -26592,71 +27073,76 @@ msgid "Move to another carrier. {join}"
 msgstr "Passa a un'altra ditta. {join}"
 
 msgid "What you need before another carrier can hire you."
-msgstr ""
+msgstr "Cosa ti serve prima che un'altra ditta possa assumerti."
 
 msgid "Move to another carrier"
-msgstr ""
+msgstr "Passa a un'altra ditta"
 
 msgid ""
 "Review another company's driving seat, with or without moving your home."
 msgstr ""
+"Valuta un posto da autista in un'altra ditta, trasferendo o no la tua casa."
 
 msgid "Choose a carrier to review its offer."
-msgstr ""
+msgstr "Scegli una ditta per valutare la sua offerta."
 
 msgid "Carrier openings with relocation"
-msgstr ""
+msgstr "Offerte delle ditte con trasferimento"
 
 msgid "Confirm carrier change"
-msgstr ""
+msgstr "Conferma il cambio di ditta"
 
 msgid "That carrier offer is no longer available."
-msgstr ""
+msgstr "Quell'offerta della ditta non è più disponibile."
 
 #. one sentence of a longer line
 msgid ""
 "You leave your current company truck and start in the new carrier's truck."
 msgstr ""
+"Lasci il tuo attuale camion aziendale e inizi sul camion della nuova ditta."
 
 #. one sentence of a longer line
 msgid "Your level and record carry over."
-msgstr ""
+msgstr "Il tuo livello e il tuo registro restano."
 
 #. placeholders: {offer}, {current}
 msgid ""
 "{offer}. You leave your current company truck and start in the new "
 "carrier's truck. Your level and record carry over. {current}"
 msgstr ""
+"{offer}. Lasci il tuo attuale camion aziendale e inizi sul camion della "
+"nuova ditta. Il tuo livello e il tuo registro restano. {current}"
 
 msgid "Keep my current carrier"
-msgstr ""
+msgstr "Resto con la mia ditta attuale"
 
 msgid "Accept offer and move"
-msgstr ""
+msgstr "Accetta l'offerta e trasferisciti"
 
 msgid "Look for work with relocation"
-msgstr ""
+msgstr "Cerca lavoro con trasferimento"
 
 msgid ""
 "Browse carriers hiring in other regions, including across the border."
 msgstr ""
+"Sfoglia le ditte che assumono in altre regioni, anche oltre il confine."
 
 msgid "United States"
-msgstr ""
+msgstr "negli Stati Uniti"
 
 #. placeholders: {offer}, {country}
 msgid "Move to {offer}, {country}"
-msgstr ""
+msgstr "Trasferisciti da {offer}, {country}"
 
 #. placeholders: {offer}
 msgid "Move to {offer}"
-msgstr ""
+msgstr "Trasferisciti da {offer}"
 
 msgid "Review the offer and where the company truck is waiting."
-msgstr ""
+msgstr "Valuta l'offerta e dove ti aspetta il camion della ditta."
 
 msgid "Back to previous menu"
-msgstr ""
+msgstr "Torna al menu precedente"
 
 msgid "Upgrades"
 msgstr "Potenziamenti"
@@ -26664,6 +27150,8 @@ msgstr "Potenziamenti"
 msgid ""
 "Enter buys the next tier, F1 is details. Escape returns to the garage."
 msgstr ""
+"Enter compra il livello successivo, F1 apre i dettagli. Escape torna "
+"all'officina."
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -26895,18 +27383,20 @@ msgstr "Rifornimento: {volume_text}"
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Diesel here is {f} Canadian dollars a liter."
-msgstr ""
+msgstr "Qui il gasolio costa {f} dollari canadesi al litro."
 
 #. placeholders: {liters_text}, {grouped}
 #. one sentence of a longer line
 msgid "Refuel {liters_text} for {grouped} dollars."
-msgstr ""
+msgstr "Fai rifornimento di {liters_text} per {grouped} dollari."
 
 #. placeholders: {liters_text}, {grouped}, {f}
 msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter."
 msgstr ""
+"Fai rifornimento di {liters_text} per {grouped} dollari. Qui il gasolio "
+"costa {f} dollari canadesi al litro."
 
 #. placeholders: {f}, {grouped}
 msgid "Refuel {f} gallons for {grouped} dollars"
@@ -27276,10 +27766,10 @@ msgid ""
 msgstr "Camion lavato per {grouped} dollari. Ti restano {grouped2} dollari."
 
 msgid "Garage."
-msgstr ""
+msgstr "Officina."
 
 msgid "Home terminal shop discount applied."
-msgstr ""
+msgstr "Sconto dell'officina della sede applicato."
 
 msgid "Shut down the engine"
 msgstr "Spegni il motore"
@@ -27447,7 +27937,7 @@ msgstr ""
 "in sovrappeso non vengono offerti."
 
 msgid "Escape repeats the pickup status."
-msgstr ""
+msgstr "Escape ripete lo stato del ritiro."
 
 msgid "loaded"
 msgstr "carico"
@@ -27589,41 +28079,45 @@ msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Il cambio è costato {f} minuti."
 
 msgid "waiting for pickup opening"
-msgstr ""
+msgstr "in attesa dell'apertura del ritiro"
 
 #. placeholders: {clock}
 #. one sentence of a longer line
 msgid "It is {clock}."
-msgstr ""
+msgstr "Sono le {clock}."
 
 #. one sentence of a longer line
 msgid "Ready to check in."
-msgstr ""
+msgstr "Pronto per il check-in."
 
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Waited {f} hours until pickup opening."
-msgstr ""
+msgstr "Hai aspettato {f} ore fino all'apertura del ritiro."
 
 #. placeholders: {f}, {clock}
 msgid ""
 "Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
 msgstr ""
+"Hai aspettato {f} ore fino all'apertura del ritiro. Sono le {clock}. Pronto "
+"per il check-in."
 
 #. one sentence of a longer line
 msgid "Choose Wait for pickup to rest until opening."
-msgstr ""
+msgstr "Scegli Aspetta il ritiro per riposare fino all'apertura."
 
 #. placeholders: {when}, {f}
 #. one sentence of a longer line
 msgid "The freight is not ready until {when}, about {f} hours from now."
-msgstr ""
+msgstr "Il carico non è pronto fino a {when}, tra circa {f} ore."
 
 #. placeholders: {when}, {f}
 msgid ""
 "The freight is not ready until {when}, about {f} hours from now. Choose "
 "Wait for pickup to rest until opening."
 msgstr ""
+"Il carico non è pronto fino a {when}, tra circa {f} ore. Scegli Aspetta il "
+"ritiro per riposare fino all'apertura."
 
 msgid "shipper check-in"
 msgstr "accettazione dallo spedizioniere"
@@ -27881,7 +28375,7 @@ msgstr "Arrivato a {facility}."
 
 #. placeholders: {when}, {f}
 msgid "Wait for pickup at {when} ({f} hours)"
-msgstr ""
+msgstr "Aspetta il ritiro: {when} ({f} ore)"
 
 msgid "Rests in the berth until the shipping office opens."
 msgstr "Riposa in cuccetta finché l'ufficio spedizioni non apre."
@@ -28030,7 +28524,7 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr "Cruise control: in pausa   Velocità del cruise control: {target}"
 
 msgid "Enter starts the drive."
-msgstr ""
+msgstr "Enter avvia la guida."
 
 msgid "Route planning"
 msgstr "Pianificazione del percorso"
@@ -29144,7 +29638,7 @@ msgid "pickup drive"
 msgstr "viaggio verso il ritiro"
 
 msgid "personal road trip"
-msgstr ""
+msgstr "viaggio personale"
 
 msgid "loaded delivery"
 msgstr "consegna con carico"
@@ -29159,11 +29653,13 @@ msgid ""
 "Resuming {drive_name}: {destination}. {progress} {hours_used} hours in. "
 "{now}. {mode}. {report_lead}. {status}"
 msgstr ""
+"Riprendi {drive_name}: {destination}. {progress} {hours_used} ore "
+"trascorse. {now}. {mode}. {report_lead}. {status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in."
-msgstr ""
+msgstr "{progress} {hours_used} ore trascorse."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {deadline_game_h}, {now}, {mode}, {report_lead}, {status}
 msgid ""
@@ -29181,18 +29677,20 @@ msgstr "{progress} {hours_used} ore usate su {deadline_game_h}."
 #. placeholders: {drive_name}, {destination}
 #. one sentence of a longer line
 msgid "Resuming {drive_name} to {destination}."
-msgstr ""
+msgstr "Riprendi {drive_name} verso {destination}."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
 msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in, "
 "no deadline. {now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Riprendi {drive_name} verso {destination}. {progress} {hours_used} ore "
+"trascorse, senza scadenza. {now}. {transmission} {report_lead}. {status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in, no deadline."
-msgstr ""
+msgstr "{progress} {hours_used} ore trascorse, senza scadenza."
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -29232,6 +29730,7 @@ msgstr "Sono le {now}."
 msgid "delivery"
 msgstr "delivery"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "bond"
 msgstr ""
 
@@ -29341,35 +29840,43 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Cleared in bond."
-msgstr ""
+msgstr "Via libera in transito doganale."
 
 #. placeholders: {country}
 msgid "Cleared in bond. Welcome to {country}."
-msgstr ""
+msgstr "Via libera in transito doganale. Benvenuto {country}."
 
 #. one sentence of a longer line
 msgid "Officers examine the trailer for 45 minutes, then clear you in bond."
 msgstr ""
+"Gli agenti ispezionano il rimorchio per 45 minuti, poi ti danno il via "
+"libera in transito doganale."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you in bond. Welcome to {country}."
 msgstr ""
+"Rinviato all'ispezione secondaria. Gli agenti ispezionano il rimorchio per "
+"45 minuti, poi ti danno il via libera in transito doganale. Benvenuto "
+"{country}."
 
 #. placeholders: {country}
 msgid "Cleared. The bond is closed. Welcome to {country}."
-msgstr ""
+msgstr "Via libera. Il transito doganale è chiuso. Benvenuto {country}."
 
 #. one sentence of a longer line
 msgid "The bond is closed."
-msgstr ""
+msgstr "Il transito doganale è chiuso."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you. The bond is closed. Welcome to {country}."
 msgstr ""
+"Rinviato all'ispezione secondaria. Gli agenti ispezionano il rimorchio per "
+"45 minuti, poi ti danno il via libera. Il transito doganale è chiuso. "
+"Benvenuto {country}."
 
 #. one sentence of a longer line
 msgid ""
@@ -29384,30 +29891,40 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "eManifest filed for this load."
 msgstr ""
+"{booth}, {agency}. L'agente ti chiede il passaporto e controlla l'eManifest "
+"presentato per questo carico."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest and "
 "bond for this load."
 msgstr ""
+"L'agente ti chiede il passaporto e controlla il manifesto di transito e la "
+"cauzione di questo carico."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest and bond for this load."
 msgstr ""
+"{booth}, {agency}. L'agente ti chiede il passaporto e controlla il "
+"manifesto di transito e la cauzione di questo carico."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest for "
 "this load."
 msgstr ""
+"L'agente ti chiede il passaporto e controlla il manifesto di transito di "
+"questo carico."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
+"{booth}, {agency}. L'agente ti chiede il passaporto e controlla il "
+"manifesto di transito di questo carico."
 
 msgid "Answer the officer's questions and hand over your documents"
 msgstr "Rispondi alle domande dell'agente e consegna i tuoi documenti"
@@ -29429,7 +29946,7 @@ msgstr "Ore di servizio in pausa, nessuna scadenza."
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
 msgid "{now} Personal road trip, arrival in {eta} hours."
-msgstr ""
+msgstr "{now} Viaggio personale, arrivo tra {eta} ore."
 
 #. placeholders: {now}, {eta}
 msgid ""
@@ -29443,12 +29960,15 @@ msgstr ""
 msgid ""
 "Driving on your hours past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"Guidi sulle tue ore oltre i 75 chilometri di uso personale, senza scadenza."
 
 #. placeholders: {now}, {eta}
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
 "past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"{now} Viaggio personale, arrivo tra {eta} ore. Guidi sulle tue ore oltre i "
+"75 chilometri di uso personale, senza scadenza."
 
 #. placeholders: {tail}
 #. one sentence of a longer line
@@ -29731,24 +30251,28 @@ msgstr ""
 #. placeholders: {favorite}
 #. one sentence of a longer line
 msgid "{favorite} saves the station as a favorite."
-msgstr ""
+msgstr "{favorite} salva la stazione tra le preferite."
 
 #. placeholders: {favorite}, {remove_favorite}
 msgid ""
 "{favorite} saves the station as a favorite. {remove_favorite} removes it "
 "from favorites."
 msgstr ""
+"{favorite} salva la stazione tra le preferite. {remove_favorite} la toglie "
+"dalle preferite."
 
 #. placeholders: {remove_favorite}
 #. one sentence of a longer line
 msgid "{remove_favorite} removes it from favorites."
-msgstr ""
+msgstr "{remove_favorite} la toglie dalle preferite."
 
 #. placeholders: {radio_status}
 msgid ""
 "{radio_status} speaks station, favorite status, volume, and streamer-safe "
 "status."
 msgstr ""
+"{radio_status} dice la stazione, se è tra le preferite, il volume e lo "
+"stato della modalità streaming."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -30021,7 +30545,7 @@ msgstr ""
 
 #. placeholders: {wipers}
 msgid "{wipers} wipers."
-msgstr ""
+msgstr "Tergicristalli: {wipers}."
 
 #. placeholders: {engine_brake}
 msgid "{engine_brake} engine brake."
@@ -30221,6 +30745,9 @@ msgid ""
 "{radio_status} reads radio status including whether the station is a "
 "favorite, and {now_playing} says what is playing."
 msgstr ""
+"{radio} accende o spegne la radio, {favorite} salva o toglie una preferita, "
+"{radio_status} legge lo stato della radio, compreso se la stazione è tra le "
+"preferite, e {now_playing} dice cosa sta suonando."
 
 msgid "Start pauses and unpauses."
 msgstr "Start mette in pausa e riprende."
@@ -30862,7 +31389,7 @@ msgid "Fatigue: {fatigue} percent, {band}"
 msgstr "Stanchezza: {fatigue} per cento, {band}"
 
 msgid "Hours of service: paused (personal road trip)."
-msgstr ""
+msgstr "Ore di servizio: in pausa (viaggio personale)."
 
 #. placeholders: {context}
 msgid "HOS route: {context}"
@@ -31272,7 +31799,7 @@ msgid " Engine off, air {psi} psi."
 msgstr " Motore spento, aria {psi} psi."
 
 msgid "Personal road trip, no deadline."
-msgstr ""
+msgstr "Viaggio personale, senza scadenza."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -32412,7 +32939,7 @@ msgstr ""
 "chiamata in una settimana costa fiducia della centrale."
 
 msgid "Hang up and go back."
-msgstr ""
+msgstr "Riaggancia e torna indietro."
 
 msgid "leg"
 msgstr "leg"
@@ -32450,6 +32977,8 @@ msgstr " Nessuna catena utilizzabile con l'obbligo di catene in vigore."
 
 msgid " No usable chains, stopped on a grade too icy to climb."
 msgstr ""
+" Nessuna catena utilizzabile, fermo su una pendenza troppo ghiacciata per "
+"salire."
 
 #. placeholders: {cargo_damage_pct}
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -32678,6 +33207,8 @@ msgid ""
 "You have no chains that can go on, and the grade is too icy to climb. I'm "
 "sending road service out with a new set."
 msgstr ""
+"Non hai catene che si possano montare, e la pendenza è troppo ghiacciata "
+"per salire. Ti mando il soccorso stradale con un set nuovo."
 
 msgid ""
 "You have no chains that can go on, and the chain law is up. I'm sending "
@@ -32928,12 +33459,16 @@ msgstr "select"
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}."
 msgstr ""
+"Un agente di polizia ha dato un'occhiata al camion passando e ha visto "
+"{detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}. "
 "They are pulling you in for a walk-around inspection."
 msgstr ""
+"Un agente di polizia ha dato un'occhiata al camion passando e ha visto "
+"{detail}. Ti fa accostare per un controllo esterno."
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
@@ -32943,17 +33478,22 @@ msgstr "Ti fa accostare per un controllo esterno."
 #. one sentence of a longer line
 msgid "A trooper looked the truck over as they passed and saw {detail}."
 msgstr ""
+"Un agente della polizia stradale ha dato un'occhiata al camion passando e "
+"ha visto {detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A trooper looked the truck over as they passed and saw {detail}. They are "
 "pulling you in for a walk-around inspection."
 msgstr ""
+"Un agente della polizia stradale ha dato un'occhiata al camion passando e "
+"ha visto {detail}. Ti fa accostare per un controllo esterno."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A police officer saw {detail} and wants a look at the truck."
 msgstr ""
+"Un agente di polizia ha visto {detail} e vuole dare un'occhiata al camion."
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -32970,35 +33510,52 @@ msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {detail} "
+"e vuole dare un'occhiata al camion. Tocca due volte per mettere la freccia, "
+"poi fermati sulla corsia d'emergenza."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper saw {detail} and wants a look at the truck."
 msgstr ""
+"Un agente della polizia stradale ha visto {detail} e vuole dare un'occhiata "
+"al camion."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {detail} e vuole dare un'occhiata al camion. Tocca due volte per "
+"mettere la freccia, poi fermati sulla corsia d'emergenza."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {detail} "
+"e vuole dare un'occhiata al camion. Metti la freccia con {control_hint} e "
+"fermati sulla corsia d'emergenza."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {detail} e vuole dare un'occhiata al camion. Metti la freccia con "
+"{control_hint} e fermati sulla corsia d'emergenza."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {detail} "
+"e vuole dare un'occhiata al camion. Metti la freccia e fermati sulla corsia "
+"d'emergenza."
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
@@ -33009,52 +33566,70 @@ msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {detail} e vuole dare un'occhiata al camion. Metti la freccia e "
+"fermati sulla corsia d'emergenza."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A police officer saw {seen}."
-msgstr ""
+msgstr "Un agente di polizia ha visto {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Double tap to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {seen}. "
+"Tocca due volte per mettere la freccia, poi fermati sulla corsia "
+"d'emergenza."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A trooper saw {seen}."
-msgstr ""
+msgstr "Un agente della polizia stradale ha visto {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
 "then stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {seen}. Tocca due volte per mettere la freccia, poi fermati sulla "
+"corsia d'emergenza."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {seen}. "
+"Metti la freccia con {control_hint} e fermati sulla corsia d'emergenza."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {seen}. Metti la freccia con {control_hint} e fermati sulla corsia "
+"d'emergenza."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal and stop "
 "on the shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente di polizia ha visto {seen}. "
+"Metti la freccia e fermati sulla corsia d'emergenza."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
 "shoulder."
 msgstr ""
+"Lampeggianti e sirena dietro di te. Un agente della polizia stradale ha "
+"visto {seen}. Metti la freccia e fermati sulla corsia d'emergenza."
 
 msgid "observed"
 msgstr "observed"
@@ -33067,12 +33642,16 @@ msgid ""
 "A police officer saw visible truck damage at {damage_pct} percent and "
 "ordered a roadside safety inspection."
 msgstr ""
+"Un agente di polizia ha visto danni evidenti al camion, al {damage_pct} per "
+"cento, e ha ordinato un controllo di sicurezza su strada."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A trooper saw visible truck damage at {damage_pct} percent and ordered a "
 "roadside safety inspection."
 msgstr ""
+"Un agente della polizia stradale ha visto danni evidenti al camion, al "
+"{damage_pct} per cento, e ha ordinato un controllo di sicurezza su strada."
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr ""
@@ -33082,10 +33661,14 @@ msgid ""
 "A police officer saw you running the chain control without chains on the "
 "drives."
 msgstr ""
+"Un agente di polizia ti ha visto passare il controllo catene senza catene "
+"sulle ruote motrici."
 
 msgid ""
 "A trooper saw you running the chain control without chains on the drives."
 msgstr ""
+"Un agente della polizia stradale ti ha visto passare il controllo catene "
+"senza catene sulle ruote motrici."
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr ""
@@ -33093,48 +33676,52 @@ msgstr ""
 
 msgid "A police officer watched you close right up on the vehicle ahead."
 msgstr ""
+"Un agente di polizia ti ha visto stare troppo attaccato al veicolo davanti."
 
 msgid "A trooper watched you close right up on the vehicle ahead."
 msgstr ""
+"Un agente della polizia stradale ti ha visto stare troppo attaccato al "
+"veicolo davanti."
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "Di nuovo in autostrada. Lasciati un po' di distanza."
 
 msgid "A police officer saw you running dark."
-msgstr ""
+msgstr "Un agente di polizia ti ha visto guidare a luci spente."
 
 msgid "A trooper saw you running dark."
-msgstr ""
+msgstr "Un agente della polizia stradale ti ha visto guidare a luci spente."
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "Di nuovo in autostrada. Tieni le luci accese dopo il tramonto."
 
 #. placeholders: {what}
 msgid "A police officer pulled you over for {what}."
-msgstr ""
+msgstr "Un agente di polizia ti ha fermato per {what}."
 
 #. placeholders: {what}
 msgid "A trooper pulled you over for {what}."
-msgstr ""
+msgstr "Un agente della polizia stradale ti ha fermato per {what}."
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "Di nuovo in autostrada. Tieni la destra tranne che per sorpassare."
 
 msgid "you running with no lights"
-msgstr ""
+msgstr "che guidavi a luci spente"
 
 msgid "you following too close"
-msgstr ""
+msgstr "che stavi troppo attaccato a chi ti precede"
 
 msgid "you in a left lane closed to trucks"
-msgstr ""
+msgstr "che eri in una corsia di sinistra vietata ai camion"
 
 msgid "you running without chains"
-msgstr ""
+msgstr "che guidavi senza catene"
 
 msgid "you driving with visible damage"
-msgstr ""
+msgstr "che guidavi con danni evidenti"
 
+# leave empty: an unreachable fallback, never spoken
 msgid "you"
 msgstr ""
 
@@ -33401,7 +33988,7 @@ msgid "Pulling into the destination facility."
 msgstr "Entri nella struttura di destinazione."
 
 msgid "Parked at the ferry terminal."
-msgstr ""
+msgstr "Parcheggiato al terminal dei traghetti."
 
 msgid "Parked at destination. Dock and deliver."
 msgstr "Parcheggiato a destinazione. Attracca e consegna."
@@ -33867,7 +34454,7 @@ msgid " for the {speed_value} limit"
 msgstr " per il limite di {speed_value}"
 
 msgid "for the lower limit ahead"
-msgstr ""
+msgstr "per il limite più basso più avanti"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit ahead"
@@ -34436,10 +35023,10 @@ msgstr ""
 "avvertimento."
 
 msgid "A police officer saw it"
-msgstr ""
+msgstr "L'ha visto un agente di polizia"
 
 msgid "A trooper saw it"
-msgstr ""
+msgstr "L'ha visto un agente della polizia stradale"
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "Una pattuglia ferma all'incrocio l'ha visto"
@@ -35783,6 +36370,8 @@ msgstr "ELD: Viaggio personale, ore di servizio in pausa."
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
+"Nota di percorso dell'ELD: riposa in città prima di aprire la bacheca degli "
+"incarichi."
 
 # same as English
 #. placeholders: {summary}
@@ -35905,22 +36494,22 @@ msgstr "Prosegui verso {name}"
 
 #. placeholders: {before}, {arrive}
 msgid "Route: {before}, then the ferry to {arrive}."
-msgstr ""
+msgstr "Percorso: {before}, poi il traghetto per {arrive}."
 
 #. placeholders: {depart}, {arrive}
 msgid "Route: the ferry from {depart} to {arrive}."
-msgstr ""
+msgstr "Percorso: il traghetto da {depart} a {arrive}."
 
 #. placeholders: {depart}, {arrive}, {after}
 msgid "Route: the ferry from {depart} to {arrive}, then {after}."
-msgstr ""
+msgstr "Percorso: il traghetto da {depart} a {arrive}, poi {after}."
 
 #. placeholders: {before}, {arrive}, {after}
 msgid "Route: {before}, the ferry to {arrive}, then {after}."
-msgstr ""
+msgstr "Percorso: {before}, il traghetto per {arrive}, poi {after}."
 
 msgid "Personal road trip complete"
-msgstr ""
+msgstr "Viaggio personale completato"
 
 msgid "Repositioned"
 msgstr "Trasferimento completato"
@@ -35951,7 +36540,7 @@ msgstr "Carburante al {f2} percento."
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 msgid "Reached {destination} in {f} hours."
-msgstr ""
+msgstr "Arrivato a {destination} in {f} ore."
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 msgid ""
@@ -35959,10 +36548,15 @@ msgid ""
 "{service_area_phrase}. Take a sleep or time off here before opening the "
 "dispatch board. Fuel {f2} percent."
 msgstr ""
+"Arrivato a {destination} in {f} ore. Sono le {clock_text}. Parcheggiato "
+"{service_area_phrase}. Dormi o prenditi del tempo libero qui prima di "
+"aprire la bacheca degli incarichi. Carburante al {f2} per cento."
 
 #. one sentence of a longer line
 msgid "Take a sleep or time off here before opening the dispatch board."
 msgstr ""
+"Dormi o prenditi del tempo libero qui prima di aprire la bacheca degli "
+"incarichi."
 
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
@@ -35991,7 +36585,7 @@ msgstr "{pay_clause}Parcheggiato {service_area_phrase}."
 
 #. placeholders: {goal_city_name}
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
+msgstr "Hai raggiunto la destinazione richiesta: {goal_city_name}."
 
 #. placeholders: {f}
 msgid "The empty run added {f} percent truck damage."
@@ -36219,6 +36813,8 @@ msgstr ""
 msgid ""
 "Second leg of your tour to {destination} is waiting on the dispatch board."
 msgstr ""
+"La seconda tratta del tuo giro verso {destination} ti aspetta sulla bacheca "
+"degli incarichi."
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -36596,7 +37192,7 @@ msgid "call"
 msgstr "call"
 
 msgid "Arrows navigate, Enter selects."
-msgstr ""
+msgstr "Le frecce per muoverti, Enter per scegliere."
 
 msgid "Destination facility"
 msgstr "Struttura di destinazione"
@@ -36794,38 +37390,39 @@ msgstr "Devi fermarti prima di chiudere il compenso della consegna."
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Checked in for the ferry to {city}."
-msgstr ""
+msgstr "Check-in fatto per il traghetto per {city}."
 
 #. placeholders: {city}, {sails}
 msgid "Checked in for the ferry to {city}. Sails {sails}."
-msgstr ""
+msgstr "Check-in fatto per il traghetto per {city}. Parte {sails}."
 
 #. placeholders: {sails}
 #. one sentence of a longer line
 msgid "Rebooked for {sails}."
-msgstr ""
+msgstr "Nuova prenotazione per {sails}."
 
 #. placeholders: {city}, {sailed}
 #. one sentence of a longer line
 msgid "The ferry to {city} sailed {sailed}."
-msgstr ""
+msgstr "Il traghetto per {city} è partito {sailed}."
 
 #. placeholders: {city}, {sailed}, {sails}
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
 msgstr ""
+"Il traghetto per {city} è partito {sailed}. Nuova prenotazione per {sails}."
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} fuori servizio.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
-msgstr ""
+msgstr "{span_text} fuori servizio.{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} di riposo.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
@@ -36835,15 +37432,15 @@ msgstr "{span_text} di riposo.{fare}"
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "Parte {sails}. Arrivi {arrives}. {span_text} in cuccetta.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "{span_text} in cuccetta.{fare}"
 
 msgid "Board the ferry"
-msgstr ""
+msgstr "Imbarcati sul traghetto"
 
 msgid "Saves the drive at this stop."
 msgstr "Salva la guida a questa sosta."
@@ -36894,14 +37491,14 @@ msgid "Status"
 msgstr "Stato"
 
 msgid "personal road trip, no deadline"
-msgstr ""
+msgstr "viaggio personale, senza scadenza"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "{f} ore prima della scadenza, consegna entro {deadline_appointment}"
 
 msgid "Load: personal road trip, no trailer"
-msgstr ""
+msgstr "Carico: viaggio personale, senza rimorchio"
 
 #. placeholders: {tons}, {cargo_label}, {gross}
 #. one sentence of a longer line
@@ -37383,6 +37980,7 @@ msgstr "Abbandonare l'incarico?"
 
 msgid "Personal road trip, no penalty, returns you to the origin city."
 msgstr ""
+"Viaggio personale, senza penalità, ti riporta alla città di partenza."
 
 msgid "Costs reputation, no money, and returns you to the origin city."
 msgstr ""
@@ -37398,15 +37996,17 @@ msgstr "Di nuovo a {where_}."
 
 #. one sentence of a longer line
 msgid "No freight, no penalty."
-msgstr ""
+msgstr "Niente carico, nessuna penalità."
 
 #. one sentence of a longer line
 msgid "Personal road trip ended."
-msgstr ""
+msgstr "Viaggio personale terminato."
 
 #. placeholders: {where_}
 msgid "Personal road trip ended. No freight, no penalty. Back in {where_}."
 msgstr ""
+"Viaggio personale terminato. Niente carico, nessuna penalità. Di nuovo a "
+"{where_}."
 
 #. one sentence of a longer line
 msgid "Dispatch assignment abandoned."
@@ -38567,6 +39167,8 @@ msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter. {margin}"
 msgstr ""
+"Fai rifornimento di {liters_text} per {grouped} dollari. Qui il gasolio "
+"costa {f} dollari canadesi al litro. {margin}"
 
 #. placeholders: {f}, {grouped}
 #. one sentence of a longer line
@@ -38727,7 +39329,7 @@ msgstr "Usa un credito doccia, {shower_credits} disponibili"
 
 #. placeholders: {volume_text}
 msgid "A shower credit from fueling {volume_text} or more."
-msgstr ""
+msgstr "Una doccia omaggio se fai rifornimento di {volume_text} o più."
 
 #. placeholders: {reward_cost_text}
 msgid "Redeem {reward_cost_text}"
@@ -38783,12 +39385,14 @@ msgstr "Torna in strada verso la prossima area di riposo."
 
 #. placeholders: {f}
 msgid "Motel room: sleep 8 hours for {f} dollars"
-msgstr ""
+msgstr "Stanza di motel: dormi 8 ore per {f} dollari"
 
 msgid ""
 "A motel near the exit, paid from your own pocket. Legal 8-hour reset, and "
 "sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Un motel vicino all'uscita, pagato di tasca tua. Azzeramento legale di 8 "
+"ore, e dormire toglie 8 punti di stanchezza all'ora."
 
 #. placeholders: {f}
 msgid "Motel room: sleep 10 hours for {f} dollars"
@@ -38818,7 +39422,7 @@ msgstr "Una stanza di motel costa {grouped} dollari e tu ne hai {grouped2}."
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
-msgstr ""
+msgstr "{engine_off}Motel, {grouped} dollari, 8 ore."
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
@@ -38873,10 +39477,10 @@ msgid " more"
 msgstr " in più"
 
 msgid "A full 8-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Una dormita completa di 8 ore azzera le tue ore di guida."
 
 msgid "A full 10-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Una dormita completa di 10 ore azzera le tue ore di guida."
 
 msgid "A full 8-hour sleep resets your driving hours and your work day."
 msgstr ""
@@ -38901,6 +39505,8 @@ msgstr ""
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
 msgstr ""
+"Questo riposo da solo non restituisce tempo di guida. Completare il riposo "
+"frazionato sì."
 
 msgid ""
 "This sleep alone does not restore driving time. Your work day keeps "
@@ -38912,6 +39518,8 @@ msgstr ""
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
 msgstr ""
+"Questa dormita da sola non restituisce tempo di guida finché il riposo "
+"frazionato non è completato."
 
 #. placeholders: {hours_text}
 msgid "Afterward, {hours_text} of driving left."
@@ -38959,7 +39567,7 @@ msgstr "L'orologio avanza di {span}."
 #. placeholders: {span}, {more}, {name}
 #. one sentence of a longer line
 msgid "Rest {span}{more} at {name}."
-msgstr ""
+msgstr "Riposa {span}{more} a {name}."
 
 #. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
 msgid ""
@@ -38973,7 +39581,7 @@ msgstr ""
 #. placeholders: {deadline}, {cattle}, {cost}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost} Seleziona di nuovo per riposare."
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -39000,10 +39608,10 @@ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost} Seleziona di nuovo per dormire."
 
 msgid "Select a choice."
-msgstr ""
+msgstr "Fai una scelta."
 
 msgid "Sleep 8 hours"
-msgstr ""
+msgstr "Dormi 8 ore"
 
 #. one sentence of a longer line
 msgid "You are already rested."
@@ -39043,7 +39651,7 @@ msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more to finish an 8-hour reset"
-msgstr ""
+msgstr "Dormi ancora {duration_text} per completare un azzeramento di 8 ore"
 
 msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
@@ -39056,14 +39664,18 @@ msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
 "an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Azzeramento completo e ore di servizio nuove. Dormire toglie 8 punti di "
+"stanchezza all'ora. L'orologio e la scadenza avanzano di 8 ore."
 
 msgid "Sleep 8 hours in the lot"
-msgstr ""
+msgstr "Dormi 8 ore nel parcheggio"
 
 msgid ""
 "A legal 8-hour reset with poor rest: 5 points of fatigue off an hour, never "
 "below 30. Clock and deadline advance 8 hours."
 msgstr ""
+"Un azzeramento legale di 8 ore con un riposo scarso: 5 punti di stanchezza "
+"in meno all'ora, mai sotto 30. L'orologio e la scadenza avanzano di 8 ore."
 
 msgid "Sleep 10 hours in the lot"
 msgstr "Dormi 10 ore nel parcheggio"
@@ -39079,6 +39691,8 @@ msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
 "points of fatigue an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Un letto vero, pagato di tasca tua. Azzeramento legale, e dormire toglie 8 "
+"punti di stanchezza all'ora. L'orologio e la scadenza avanzano di 8 ore."
 
 msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
@@ -39254,12 +39868,13 @@ msgstr ""
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish an 8-hour reset"
 msgstr ""
+"dormi ancora {duration_text} qui per completare un azzeramento di 8 ore"
 
 msgid "take a full 10-hour reset"
 msgstr "fare un azzeramento completo di 10 ore"
 
 msgid "take a full 8-hour reset"
-msgstr ""
+msgstr "fai un azzeramento completo di 8 ore"
 
 #. placeholders: {reset}
 #. one sentence of a longer line
@@ -39348,12 +39963,16 @@ msgstr ""
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
 msgstr ""
+"Hai dormito ancora {duration_text}, 8 ore di riposo di fila, e ti svegli "
+"riposato."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke still "
 "tired."
 msgstr ""
+"Hai dormito ancora {duration_text}, 8 ore di riposo di fila, e ti svegli "
+"ancora stanco."
 
 msgid "You slept 10 hours and woke rested."
 msgstr "Hai dormito 10 ore e ti sei svegliato riposato."
@@ -39362,10 +39981,10 @@ msgid "You slept 10 hours and woke still tired."
 msgstr "Hai dormito 10 ore e ti sei svegliato ancora stanco."
 
 msgid "You slept 8 hours and woke rested."
-msgstr ""
+msgstr "Hai dormito 8 ore e ti svegli riposato."
 
 msgid "You slept 8 hours and woke still tired."
-msgstr ""
+msgstr "Hai dormito 8 ore e ti svegli ancora stanco."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -39390,6 +40009,8 @@ msgid ""
 "{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. {clocks} "
 "{grouped2} dollars. {deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Motel, {grouped} dollari, 8 ore. {clock_text}. {clocks} "
+"{grouped2} dollari. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {clocks}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -39407,13 +40028,15 @@ msgstr "{clocks} Il riposo è stato scarso."
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid "{engine_off}Slept 8 hours in the lot."
-msgstr ""
+msgstr "{engine_off}Hai dormito 8 ore nel parcheggio."
 
 #. placeholders: {engine_off}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}Slept 8 hours in the lot. {clock_text}. {clocks} Rest was poor. "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Hai dormito 8 ore nel parcheggio. {clock_text}. {clocks} Hai "
+"riposato male. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -39595,12 +40218,12 @@ msgstr "{billing} Sono le {clock_text}."
 #. placeholders: {clocks_reset_text}, {grouped2}
 #. one sentence of a longer line
 msgid "{clocks_reset_text} {grouped2} dollars."
-msgstr ""
+msgstr "{clocks_reset_text} {grouped2} dollari."
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars."
-msgstr ""
+msgstr "{engine_off}Motel, {grouped} dollari."
 
 #. placeholders: {engine_off}, {grouped}, {woke_line}, {clock_text}, {clocks_reset_text}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -39615,18 +40238,20 @@ msgstr ""
 #. placeholders: {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{woke_line} Sono le {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{engine_off}{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{engine_off}{woke_line} Sono le {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} Sono le {clock_text}. {clocks_reset_text} "
+"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Il camion non ha bisogno di riparazioni."
@@ -40792,6 +41417,8 @@ msgid ""
 "Lessons run on a practice road. Nothing there counts toward money, wear or "
 "hours."
 msgstr ""
+"Le lezioni si fanno su una strada di prova. Lì niente conta per soldi, "
+"usura od ore."
 
 msgid "Leave the school."
 msgstr "Esci dalla scuola."
@@ -41261,7 +41888,7 @@ msgstr " e ha fatto rifornimento a {stop}"
 
 #. placeholders: {cost}
 msgid "Fuel on this shift cost {cost}."
-msgstr ""
+msgstr "Il carburante di questo turno è costato {cost}."
 
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
@@ -41507,39 +42134,44 @@ msgstr "{co_driver_name} ha montato le catene al controllo catene."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on when the chain law posted."
-msgstr ""
+msgstr "{co_driver_name} ha montato le catene quando è scattato l'obbligo."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on before the chain control."
-msgstr ""
+msgstr "{co_driver_name} ha montato le catene prima del controllo catene."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} took the chains off on bare road."
-msgstr ""
+msgstr "{co_driver_name} ha tolto le catene sulla strada pulita."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} tightened a slapping chain."
-msgstr ""
+msgstr "{co_driver_name} ha tirato una catena che sbatteva."
 
 #. placeholders: {co_driver_name}
 #. one sentence of a longer line
 msgid "{co_driver_name} fixed a broken chain with a spare link."
 msgstr ""
+"{co_driver_name} ha riparato una catena rotta con una maglia di ricambio."
 
 #. placeholders: {co_driver_name}, {damage_pct}
 msgid ""
 "{co_driver_name} fixed a broken chain with a spare link. Damage "
 "{damage_pct} percent."
 msgstr ""
+"{co_driver_name} ha riparato una catena rotta con una maglia di ricambio. "
+"Danni al {damage_pct} per cento."
 
 #. one sentence of a longer line
 msgid "A chain broke and there is no spare link."
-msgstr ""
+msgstr "Si è rotta una catena e non c'è una maglia di ricambio."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A chain broke and there is no spare link. Damage {damage_pct} percent."
 msgstr ""
+"Si è rotta una catena e non c'è una maglia di ricambio. Danni al "
+"{damage_pct} per cento."
 
 #. placeholders: {co_driver_name}, {animal}
 #. one sentence of a longer line
@@ -41733,10 +42365,12 @@ msgstr ""
 msgid ""
 "{co_driver_name} fueled {volume_text} and took a 30-minute break at {place}."
 msgstr ""
+"{co_driver_name} ha fatto rifornimento di {volume_text} e una pausa di 30 "
+"minuti a {place}."
 
 #. placeholders: {co_driver_name}, {volume_text}, {place}
 msgid "{co_driver_name} fueled {volume_text} at {place}."
-msgstr ""
+msgstr "{co_driver_name} ha fatto rifornimento di {volume_text} a {place}."
 
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} took a 30-minute break at {place}."
@@ -41748,7 +42382,7 @@ msgstr "{co_driver_name} si è fermato a {place}."
 
 #. placeholders: {money_text}
 msgid "The fuel cost {money_text}."
-msgstr ""
+msgstr "Il carburante è costato {money_text}."
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -41935,10 +42569,14 @@ msgstr "Le ruote motrici slittano. Alleggerisci l'acceleratore."
 
 msgid "Too icy to climb this grade. Put your chains on from the pause menu."
 msgstr ""
+"C'è troppo ghiaccio per salire questa pendenza. Monta le catene dal menu di "
+"pausa."
 
 msgid ""
 "Too icy to climb this grade. You have no chains. Call dispatch for a set."
 msgstr ""
+"C'è troppo ghiaccio per salire questa pendenza. Non hai catene. Chiama la "
+"centrale per fartene mandare un set."
 
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
@@ -42525,15 +43163,17 @@ msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
 "counts as driving time on your hours."
 msgstr ""
+"Superati i 75 chilometri di uso personale in Canada. Il resto di questo "
+"viaggio conta come tempo di guida sulle tue ore."
 
 msgid " The clock is back to normal speed."
-msgstr ""
+msgstr " L'orologio torna alla velocità normale."
 
 msgid "buff"
 msgstr "bonus"
 
 msgid "Severely drowsy. Pull over and rest soon."
-msgstr ""
+msgstr "Molto assonnato. Accosta e riposa presto."
 
 msgid "Getting drowsy."
 msgstr "Ti sta venendo sonno."
@@ -43322,6 +43962,8 @@ msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
 "Inside a group, Enter plays a sound."
 msgstr ""
+"Su e giù scelgono un gruppo di suoni, Enter lo apre, Escape torna indietro. "
+"Dentro un gruppo, Enter riproduce un suono."
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -43335,6 +43977,9 @@ msgid ""
 "another sound or going back stops a sound that keeps running. A short sound "
 "finishes on its own."
 msgstr ""
+"Su e giù scelgono un suono, Enter lo riproduce. Escape torna indietro. "
+"Passare a un altro suono o tornare indietro ferma un suono che continua. Un "
+"suono breve finisce da solo."
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -43374,7 +44019,7 @@ msgstr " a {location}"
 
 #. placeholders: {name}
 msgid "Times in {name}."
-msgstr ""
+msgstr "Orari a {name}."
 
 msgid "Off duty. No logbook entries yet."
 msgstr "Fuori servizio. Ancora nessuna voce nel registro."
@@ -43388,19 +44033,19 @@ msgstr ""
 "fuori servizio {duration_text3}, in cuccetta {duration_text4}."
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Ieri"
 
 #. placeholders: {back}
 msgid "{back} days ago"
-msgstr ""
+msgstr "{back} giorni fa"
 
 #. placeholders: {day}
 msgid "{day}: off duty."
-msgstr ""
+msgstr "{day}: fuori servizio."
 
 #. placeholders: {day}, {duration_text}
 msgid "{day}: on duty {duration_text}."
-msgstr ""
+msgstr "{day}: in servizio {duration_text}."
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -43488,7 +44133,7 @@ msgstr "a ritirare un carico per"
 
 #. placeholders: {facility}
 msgid "at {facility}"
-msgstr ""
+msgstr "a {facility}"
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"
@@ -44353,7 +44998,7 @@ msgid "controls"
 msgstr "controls"
 
 msgid "Up and Down pick one, Enter opens it, Escape goes back."
-msgstr ""
+msgstr "Su e giù ne scelgono uno, Enter lo apre, Escape torna indietro."
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -44483,13 +45128,13 @@ msgid "off (developer)"
 msgstr "spento (sviluppatore)"
 
 msgid "Rare"
-msgstr ""
+msgstr "Rari"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normali"
 
 msgid "Chill"
-msgstr ""
+msgstr "Rilassata"
 
 msgid "percentage only"
 msgstr "solo percentuale"
@@ -44690,6 +45335,10 @@ msgid ""
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
 "brakes sooner to hold that speed."
 msgstr ""
+"Con il cruise attivo, tiene una discesa ripida alla velocità che il tuo "
+"camion e il carico reggono. Usa il freno motore e brevi frenate. Su "
+"Standard e Forte, frenare imposta una nuova velocità più bassa da tenere. "
+"Forte frena anche prima per tenere quella velocità."
 
 msgid "Exit speed assistance"
 msgstr "Assistenza alla velocità di uscita"
@@ -44750,20 +45399,26 @@ msgstr ""
 "al semaforo, allo stop, al dare precedenza o alla rotatoria in fondo."
 
 msgid "Automatic wipers"
-msgstr ""
+msgstr "Tergicristalli automatici"
 
 msgid ""
 "Matches wiper speed to rain and snow and turns wipers off when dry. On in "
 "All assists, off in Balanced and Realistic."
 msgstr ""
+"Adatta la velocità dei tergicristalli a pioggia e neve e li spegne quando è "
+"asciutto. Attivi con Tutte le assistenze, spenti con Equilibrato e "
+"Realistico."
 
 msgid "Automatic climate"
-msgstr ""
+msgstr "Clima automatico"
 
 msgid ""
 "Engages heat and fan speed to clear and prevent windshield frost and fog. "
 "On in All assists, off in Balanced and Realistic."
 msgstr ""
+"Regola riscaldamento e velocità della ventola per togliere ed evitare brina "
+"e condensa sul parabrezza. Attivo con Tutte le assistenze, spento con "
+"Equilibrato e Realistico."
 
 msgid "Latching brake"
 msgstr "Freno bloccabile"
@@ -44929,6 +45584,8 @@ msgstr "Annuncia fiumi e ponti: {on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
+"Annunci quando attraversi un fiume, un lago o una baia con un nome, o un "
+"grande ponte."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -45126,12 +45783,15 @@ msgstr ""
 
 #. placeholders: {driving_physics_label}
 msgid "Driving physics: {driving_physics_label}"
-msgstr ""
+msgstr "Fisica di guida: {driving_physics_label}"
 
 msgid ""
 "Chill lets the truck and its freight take harder bends, stops and slick "
 "roads, and severe fatigue only warns you. Realistic is the full simulation."
 msgstr ""
+"Rilassata lascia che il camion e il carico reggano curve, frenate e strade "
+"scivolose più dure, e la stanchezza grave ti avvisa soltanto. Realistica è "
+"la simulazione completa."
 
 #. placeholders: {hos_label}
 msgid "Hours of service: {hos_label}"
@@ -45151,12 +45811,14 @@ msgstr ""
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
-msgstr ""
+msgstr "Pericoli sulla strada: {road_hazards_label}"
 
 msgid ""
 "Normal keeps standard random road hazards like debris, wildlife, and sudden "
 "obstructions ahead. Rare makes random road hazards much less frequent."
 msgstr ""
+"Normali mantiene i soliti pericoli casuali sulla strada, come detriti, "
+"animali e ostacoli improvvisi. Rari li rende molto meno frequenti."
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -46532,18 +47194,27 @@ msgid ""
 "lets the phone shake or drift more without steering. Flick up or down to "
 "change it."
 msgstr ""
+"Quanto si inclina il telefono dall'orizzontale prima di sterzare. Un numero "
+"più alto lascia il telefono tremare o spostarsi di più senza sterzare. "
+"Scorri in su o in giù per cambiarlo."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. D-pad Right or Left "
 "changes it."
 msgstr ""
+"Quanto si inclina il telefono dall'orizzontale prima di sterzare. Un numero "
+"più alto lascia il telefono tremare o spostarsi di più senza sterzare. "
+"D-pad destra o sinistra lo cambia."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
 msgstr ""
+"Quanto si inclina il telefono dall'orizzontale prima di sterzare. Un numero "
+"più alto lascia il telefono tremare o spostarsi di più senza sterzare. La "
+"freccia Destra o Sinistra lo cambia."
 
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
@@ -46587,7 +47258,7 @@ msgstr "Inclinazione per sterzare al massimo: {touch_tilt_full} gradi"
 
 #. placeholders: {touch_tilt_dead}
 msgid "Tilt dead zone: {touch_tilt_dead} degrees"
-msgstr ""
+msgstr "Zona morta dell'inclinazione: {touch_tilt_dead} gradi"
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -48766,11 +49437,13 @@ msgid ""
 "{control_radio_status} reads station, favorite status, reception, volume, "
 "and streamer-safe status."
 msgstr ""
+"{control_radio_status} legge la stazione, se è tra le preferite, la "
+"ricezione, il volume e lo stato della modalità streaming."
 
 #. placeholders: {key_radio_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_favorite} saves a favorite."
-msgstr ""
+msgstr "{key_radio_favorite} salva una preferita."
 
 #. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
 msgid ""
@@ -48779,11 +49452,15 @@ msgid ""
 "volume, and streamer-safe status. {control_radio_now_playing} reads "
 "available song information."
 msgstr ""
+"{key_radio_favorite} salva una preferita. {key_radio_remove_favorite} la "
+"toglie. {control_radio_status} legge la stazione, se è tra le preferite, la "
+"ricezione, il volume e lo stato della modalità streaming. "
+"{control_radio_now_playing} legge le informazioni disponibili sulla canzone."
 
 #. placeholders: {key_radio_remove_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_remove_favorite} removes it."
-msgstr ""
+msgstr "{key_radio_remove_favorite} la toglie."
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -49503,6 +50180,7 @@ msgstr ""
 msgid "pad"
 msgstr "pad"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "do"
 msgstr ""
 
@@ -49624,6 +50302,10 @@ msgid ""
 "favorite status, reception, volume, and streamer-safe status. What the "
 "radio is playing reads available song information."
 msgstr ""
+"Salva o togli una preferita in Radio e CB. Lo stato della radio legge la "
+"stazione, se è tra le preferite, la ricezione, il volume e lo stato della "
+"modalità streaming. Cosa suona la radio legge le informazioni disponibili "
+"sulla canzone."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -50098,6 +50780,9 @@ msgid ""
 "If small movements of the phone steer, raise Tilt dead zone or Tilt for "
 "full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
+"Se piccoli movimenti del telefono fanno sterzare, alza Zona morta "
+"dell'inclinazione o Inclinazione per sterzare al massimo in Gesti touch, "
+"così il telefono deve inclinarsi di più."
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -50419,6 +51104,8 @@ msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
 "moves it forward, Left backward. Escape goes back."
 msgstr ""
+"Enter apre una voce o porta un'impostazione al valore successivo. Anche "
+"Destra la fa avanzare, Sinistra indietreggiare. Escape torna indietro."
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -51867,47 +52554,54 @@ msgstr ""
 "lo riattiva."
 
 msgid "Radio stations"
-msgstr ""
+msgstr "Stazioni radio"
 
 msgid ""
 "Freight Fate's radio stations are separate downloads. Add them in Settings, "
 "Audio, Radio stations."
 msgstr ""
+"Le stazioni radio di Freight Fate sono download separati. Aggiungile in "
+"Impostazioni, Audio, Stazioni radio."
 
 msgid "Add or remove Freight Fate's radio station downloads."
-msgstr ""
+msgstr "Aggiungi o togli i download delle stazioni radio di Freight Fate."
 
 msgid "Downloads every station pack you do not have, one at a time."
-msgstr ""
+msgstr "Scarica ogni pacchetto stazione che non hai, uno alla volta."
 
 #. placeholders: {download_all_text}
 msgid "Download all: {download_all_text}"
-msgstr ""
+msgstr "Scarica tutto: {download_all_text}"
 
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
-msgstr ""
+msgstr "Aggiungere {station_name}?"
 
 #. placeholders: {station_name}, {station_format}, {megabytes}
 msgid ""
 "Add {station_name}? {station_format}, a {megabytes} megabyte download."
 msgstr ""
+"Aggiungere {station_name}? {station_format}, un download di {megabytes} "
+"megabyte."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format}, a {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_format}, un download di {megabytes} megabyte."
 
 msgid "Downloads the station after the update restarts the game."
-msgstr ""
+msgstr "Scarica la stazione dopo che l'aggiornamento ha riavviato il gioco."
 
+# same as English
 msgid "No"
-msgstr ""
+msgstr "No"
 
 msgid ""
 "Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
+"La lascia fuori. Puoi aggiungerla più tardi in Impostazioni, Audio, "
+"Stazioni radio."
 
 msgid "Save file changed outside the game"
 msgstr "File di salvataggio modificato fuori dal gioco"
@@ -52179,17 +52873,26 @@ msgid ""
 "to remove the character before the cursor, Return to confirm, or a "
 "two-finger scrub to cancel."
 msgstr ""
+"Scrivi con la tastiera sullo schermo. Nel campo di testo, scegli Caratteri "
+"nel rotore di VoiceOver, poi scorri in su o in giù per spostare il cursore. "
+"Usa Elimina per cancellare il carattere prima del cursore, Invio per "
+"confermare, o lo strofinamento con due dita per annullare."
 
 msgid ""
 "Type with your keyboard. Use the left and right arrow keys to review "
 "letters, Return to confirm, or Escape to cancel."
 msgstr ""
+"Scrivi con la tastiera. Usa le frecce sinistra e destra per rileggere le "
+"lettere, Invio per confermare, o Escape per annullare."
 
 msgid ""
 "In the text field, choose Characters in the VoiceOver rotor, then flick up "
 "or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
 "cancel."
 msgstr ""
+"Nel campo di testo, scegli Caratteri nel rotore di VoiceOver, poi scorri in "
+"su o in giù per spostare il cursore. Usa Invio per confermare, o lo "
+"strofinamento con due dita per annullare."
 
 msgid "Text"
 msgstr "Testo"
@@ -52704,16 +53407,16 @@ msgid "ENGINE OFF"
 msgstr "MOTORE SPENTO"
 
 msgid "FROST"
-msgstr ""
+msgstr "BRINA"
 
 msgid "FOGGED"
-msgstr ""
+msgstr "APPANNATO"
 
 msgid "GLASS HAZY"
-msgstr ""
+msgstr "VETRO VELATO"
 
 msgid "GLASS BLOCKED"
-msgstr ""
+msgstr "VETRO COPERTO"
 
 #. placeholders: {factor}
 msgid "CRUISE {factor}"
@@ -52728,13 +53431,13 @@ msgid "JAKE {jake_stage}"
 msgstr "FRENO MOTORE {jake_stage}"
 
 msgid "WIPERS INT"
-msgstr ""
+msgstr "TERGI INT"
 
 msgid "WIPERS LOW"
-msgstr ""
+msgstr "TERGI LENTI"
 
 msgid "WIPERS HIGH"
-msgstr ""
+msgstr "TERGI VELOCI"
 
 msgid "CHECK ENGINE"
 msgstr "CONTROLLA MOTORE"
@@ -53052,196 +53755,196 @@ msgstr ""
 "lentamente per il resto di questo viaggio."
 
 msgid "Androscoggin Freight"
-msgstr ""
+msgstr "Androscoggin Freight"
 
 msgid "Kittatinny Crossroads Freight"
-msgstr ""
+msgstr "Kittatinny Crossroads Freight"
 
 msgid "Meherrin Transport"
-msgstr ""
+msgstr "Meherrin Transport"
 
 msgid "Alapaha Regional"
-msgstr ""
+msgstr "Alapaha Regional"
 
 msgid "Sunpine Freight Lines"
-msgstr ""
+msgstr "Sunpine Freight Lines"
 
 msgid "Barataria Carriers"
-msgstr ""
+msgstr "Barataria Carriers"
 
 msgid "Lone Mesa Freight"
-msgstr ""
+msgstr "Lone Mesa Freight"
 
 msgid "Saint Francis River Lines"
-msgstr ""
+msgstr "Saint Francis River Lines"
 
 msgid "Olentangy Valley Freight"
-msgstr ""
+msgstr "Olentangy Valley Freight"
 
 msgid "Loonwater Regional"
-msgstr ""
+msgstr "Loonwater Regional"
 
 msgid "Verdigris Transport"
-msgstr ""
+msgstr "Verdigris Transport"
 
 msgid "Musselshell Freight Lines"
-msgstr ""
+msgstr "Musselshell Freight Lines"
 
 msgid "Pinyon Basin Transport"
-msgstr ""
+msgstr "Pinyon Basin Transport"
 
 msgid "San Simon Freight"
-msgstr ""
+msgstr "San Simon Freight"
 
 msgid "Tehachapi Motor Lines"
-msgstr ""
+msgstr "Tehachapi Motor Lines"
 
 msgid "Chehalis Freight Lines"
-msgstr ""
+msgstr "Chehalis Freight Lines"
 
 msgid "Chatanika Freight Lines"
-msgstr ""
+msgstr "Chatanika Freight Lines"
 
 msgid "Des Plaines River Cartage"
-msgstr ""
+msgstr "Des Plaines River Cartage"
 
 msgid "Basin Harbor Drayage"
-msgstr ""
+msgstr "Basin Harbor Drayage"
 
 msgid "Knik Arm Cartage"
-msgstr ""
+msgstr "Knik Arm Cartage"
 
 msgid "Winterset Refrigerated Lines"
-msgstr ""
+msgstr "Winterset Refrigerated Lines"
 
 msgid "Double Springs Linehaul"
-msgstr ""
+msgstr "Double Springs Linehaul"
 
 msgid "Open Hearth Flatbed Lines"
-msgstr ""
+msgstr "Open Hearth Flatbed Lines"
 
 msgid "Elochoman Freight Lines"
-msgstr ""
+msgstr "Elochoman Freight Lines"
 
 msgid "Cosumnes Freight"
-msgstr ""
+msgstr "Cosumnes Freight"
 
 msgid "Cuyama Transport"
-msgstr ""
+msgstr "Cuyama Transport"
 
 msgid "Hovenweep Freight"
-msgstr ""
+msgstr "Hovenweep Freight"
 
 msgid "Two Medicine Freight Lines"
-msgstr ""
+msgstr "Two Medicine Freight Lines"
 
 msgid "Lake Traverse Freight"
-msgstr ""
+msgstr "Lake Traverse Freight"
 
 msgid "Tahquamenon Freight"
-msgstr ""
+msgstr "Tahquamenon Freight"
 
 msgid "Kishwaukee Transport"
-msgstr ""
+msgstr "Kishwaukee Transport"
 
 msgid "Shiawassee Freight"
-msgstr ""
+msgstr "Shiawassee Freight"
 
 msgid "Laguna Madre Freight Lines"
-msgstr ""
+msgstr "Laguna Madre Freight Lines"
 
 msgid "Sulphur Draw Transport"
-msgstr ""
+msgstr "Sulphur Draw Transport"
 
 msgid "Anclote Freight"
-msgstr ""
+msgstr "Anclote Freight"
 
 msgid "Pasquotank Freight Lines"
-msgstr ""
+msgstr "Pasquotank Freight Lines"
 
 msgid "Sebasticook Freight"
-msgstr ""
+msgstr "Sebasticook Freight"
 
 msgid "Bergen Point Drayage"
-msgstr ""
+msgstr "Bergen Point Drayage"
 
 msgid "Pennsauken Creek Drayage"
-msgstr ""
+msgstr "Pennsauken Creek Drayage"
 
 msgid "Colgate Creek Drayage"
-msgstr ""
+msgstr "Colgate Creek Drayage"
 
 msgid "Wassaw Sound Drayage"
-msgstr ""
+msgstr "Wassaw Sound Drayage"
 
 msgid "Brays Bayou Cartage"
-msgstr ""
+msgstr "Brays Bayou Cartage"
 
 msgid "Village Creek Cartage"
-msgstr ""
+msgstr "Village Creek Cartage"
 
 msgid "Nancy Creek Cartage"
-msgstr ""
+msgstr "Nancy Creek Cartage"
 
 msgid "Duwamish Drayage"
-msgstr ""
+msgstr "Duwamish Drayage"
 
 msgid "Carquinez Drayage"
-msgstr ""
+msgstr "Carquinez Drayage"
 
 msgid "Zacate Creek Cartage"
-msgstr ""
+msgstr "Zacate Creek Cartage"
 
 msgid "Nonconnah Cartage"
-msgstr ""
+msgstr "Nonconnah Cartage"
 
 msgid "Quindaro Cartage"
-msgstr ""
+msgstr "Quindaro Cartage"
 
 msgid "Virginia Key Cartage"
-msgstr ""
+msgstr "Virginia Key Cartage"
 
 msgid "Tanners Creek Cartage"
-msgstr ""
+msgstr "Tanners Creek Cartage"
 
 msgid "Ecorse River Cartage"
-msgstr ""
+msgstr "Ecorse River Cartage"
 
 msgid "Great Shield Transport"
-msgstr ""
+msgstr "Great Shield Transport"
 
 msgid "Nicola Valley Freight"
-msgstr ""
+msgstr "Nicola Valley Freight"
 
 msgid "Sheep River Transport"
-msgstr ""
+msgstr "Sheep River Transport"
 
 msgid "Assiniboine Freight Lines"
-msgstr ""
+msgstr "Assiniboine Freight Lines"
 
 msgid "Speed River Freight"
-msgstr ""
+msgstr "Speed River Freight"
 
 msgid "Mattawa River Freight"
-msgstr ""
+msgstr "Mattawa River Freight"
 
 msgid "Transport Chaudière"
-msgstr ""
+msgstr "Transport Chaudière"
 
 msgid "Fundy Shore Freight"
-msgstr ""
+msgstr "Fundy Shore Freight"
 
 msgid "Liard River Freight"
-msgstr ""
+msgstr "Liard River Freight"
 
 msgid "Port Lands Cartage"
-msgstr ""
+msgstr "Port Lands Cartage"
 
 msgid "Lachine Cartage"
-msgstr ""
+msgstr "Lachine Cartage"
 
 msgid "Annacis Island Cartage"
-msgstr ""
+msgstr "Annacis Island Cartage"
 
 #. A number and its unit, as the readouts build them.
 msgid "{count} miles"
@@ -53459,7 +54162,7 @@ msgid "{clock} Atlantic Time"
 msgstr "{clock} ora dell'Atlantico"
 
 msgid "{clock} Newfoundland Time"
-msgstr ""
+msgstr "{clock} ora di Terranova"
 
 msgid "{clock} local game time"
 msgstr "{clock} ora locale del gioco"

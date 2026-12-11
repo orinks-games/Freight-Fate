@@ -2211,21 +2211,22 @@ msgstr "並び順：AからZ"
 msgid "Sort: Original order"
 msgstr "並び順：元の順番"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 #. placeholders: {key}
 msgid "{key}, sound_taken"
 msgstr ""
 
 msgid "active"
-msgstr ""
+msgstr "有効"
 
 msgid "inactive"
-msgstr ""
+msgstr "無効"
 
 msgid "background"
-msgstr ""
+msgstr "バックグラウンド"
 
 msgid "ending"
-msgstr ""
+msgstr "終了中"
 
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
@@ -2259,10 +2260,12 @@ msgstr "opus"
 msgid "wav"
 msgstr "wav"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {index}
 msgid "{name} was sent to output {index}, which does not exist"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}
 msgid "nothing went into {path}"
 msgstr ""
@@ -4488,20 +4491,24 @@ msgstr "トラベルストップ"
 msgid "truck"
 msgstr "トラック"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}
 msgid "{from_city} to {to_city} bridges must be a list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {item}, {e}
 msgid "{from_city} to {to_city} bridge {item}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {name}, {w}
 msgid ""
 "{from_city} to {to_city} bridge {name} holds for {w}, not both, forward or "
 "reverse"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {from_mi}
 msgid "{from_city} to {to_city} bridge at {from_mi} has no name"
 msgstr ""
@@ -4610,212 +4617,261 @@ msgstr "us"
 
 #. placeholders: {context}
 msgid "{context} has no source URL"
-msgstr ""
+msgstr "{context}に出典URLがありません"
 
 #. placeholders: {context}
 msgid "{context} has no valid access date"
-msgstr ""
+msgstr "{context}に有効な参照日がありません"
 
 #. placeholders: {context}
 msgid "{context} is derived or assumed and does not say how"
-msgstr ""
+msgstr "{context}は導出値か仮定値ですが、その方法が書かれていません"
 
 #. placeholders: {context}, {text}
 msgid "{context} has an invalid date {text}"
-msgstr ""
+msgstr "{context}の日付{text}が無効です"
 
 #. placeholders: {code}, {city}
 msgid "port {code} names {city}, which is not a map city"
-msgstr ""
+msgstr "港{code}が示す{city}は、地図上の都市ではありません"
 
+# leave empty: a data check or load error message, never spoken
 msgid "no operators"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "an operator needs a plain spoken name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} has no ports or no routes"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "trailer limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "gross limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what} must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {code}
 msgid "port {code}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position is not on the globe"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a city and a terminal name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} terminal is not plain text"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the tractor lengths"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "tractor lengths must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} names a port its operator does not list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} sails to itself"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} check-in"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid ""
 "{name} fare needs a driver fare, or says the vehicle fare includes the "
 "driver"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare surcharge"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a surcharge out of range"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare has both a length rate and length bands"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a length rate that is not positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a fare that is not positive and rising"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no sailings"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {valid_from}
 msgid "{name} sailings from {valid_from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is not a range inside 2026"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} vehicle limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has no crossing time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid weekday"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid week pattern"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} break from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} ends before it starts"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {format}, {shift}
 msgid ""
 "{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
 "and no note saying why"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} needs both day patterns and a calendar, or neither"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {name2}
 msgid "{name} day pattern {name2}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a name of its own"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid departure time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} calendar from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {pattern}
 msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
@@ -4844,16 +4900,19 @@ msgstr ""
 " 勾配を読み込み時に{signed}から{signed2}パーセントに制限しました。実測ではなく導出値です。{terrain}地形の{road_clas"
 "s}の上限{f}パーセントを超えていました（freight_fate.data.grades）。"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
 "profile, Hope to Merritt: steepest section 8.5 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
 "grade profile, Golden to the Alberta line: steepest section 8 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {signed}, {signed2}, {source}
 msgid ""
 " Slope clamped at load from {signed} to {signed2} percent -- derived, not "
@@ -4955,17 +5014,21 @@ msgstr "名前がありません"
 msgid "pavement {key}={value} is not a number"
 msgstr "舗装の{key}={value}が数値ではありません"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not a year"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {v}
 msgid "pavement deck={v} is not a deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not two miles"
 msgstr ""
@@ -4990,9 +5053,11 @@ msgstr "iri"
 msgid "faulting"
 msgstr "段差"
 
+# leave empty: a data check or load error message, never spoken
 msgid "built"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "improved"
 msgstr ""
 
@@ -5011,9 +5076,11 @@ msgstr "{from_city}から{to_city}：舗装の構造物{name}は橋、トンネ�
 msgid "hpms"
 msgstr "hpms"
 
+# leave empty: a data check or load error message, never spoken
 msgid "nbi"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "grate"
 msgstr ""
 
@@ -5037,6 +5104,7 @@ msgstr "アスファルト"
 msgid "other"
 msgstr "その他"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Drakopoulos, Shaw and Ornek, \"Wet Pavements Crash Study of Longitudinal and "
 "Transverse Tined PCC\", Marquette University for WisDOT, June 2007, appendix "
@@ -5046,6 +5114,7 @@ msgstr ""
 msgid "California"
 msgstr "California"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "IGGA/ACPA, \"Longitudinal versus Transverse Grooving\", June 2020: California "
 "never used transverse tining on highways; Marquette 2007, appendix A, page "
@@ -5061,6 +5130,7 @@ msgstr "Wisconsin"
 msgid "Iowa"
 msgstr "Iowa"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Iowa DOT Standard Specifications (2008), section 2412.06: Interstate and "
 "Primary bridge decks are grooved longitudinally"
@@ -5145,7 +5215,7 @@ msgid "Alberta"
 msgstr "アルバータ州"
 
 msgid "Atlantic provinces"
-msgstr ""
+msgstr "大西洋岸の州"
 
 msgid "British Columbia"
 msgstr "ブリティッシュコロンビア州"
@@ -5157,10 +5227,10 @@ msgid "Quebec"
 msgstr "ケベック"
 
 msgid "Saskatchewan and Manitoba"
-msgstr ""
+msgstr "サスカチュワン州とマニトバ州"
 
 msgid "Yukon and Northwest Territories"
-msgstr ""
+msgstr "ユーコン準州とノースウエスト準州"
 
 # same as English
 msgid "Richardson Highway"
@@ -5187,7 +5257,7 @@ msgid "Kenai Spur Highway"
 msgstr "Kenai Spur Highway"
 
 msgid "Knik-Goose Bay Road"
-msgstr ""
+msgstr "Knik-Goose Bay Road"
 
 msgid ""
 "Original welcome-sign copy pairing each state's well-known nickname with a "
@@ -6640,6 +6710,7 @@ msgstr "{p} 施設のアプローチ {rid} は理由のない代替データで�
 msgid "{p} facility approach {rid}"
 msgstr "{p} 施設のアプローチ {rid}"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {who}
 msgid "{who} departure"
 msgstr ""
@@ -7197,10 +7268,10 @@ msgid "held"
 msgstr "押下中"
 
 msgid "US authority"
-msgstr ""
+msgstr "米国の運送許可"
 
 msgid "Canadian authority"
-msgstr ""
+msgstr "カナダの運送許可"
 
 msgid "the United States"
 msgstr "アメリカ"
@@ -7210,10 +7281,10 @@ msgstr "カナダ"
 
 msgid ""
 "US authority approved. Dispatch now lists loads into the United States."
-msgstr ""
+msgstr "米国の運送許可が承認されました。配車ボードに米国行きの積荷が表示されるようになりました。"
 
 msgid "Canadian authority approved. Dispatch now lists loads into Canada."
-msgstr ""
+msgstr "カナダの運送許可が承認されました。配車ボードにカナダ行きの積荷が表示されるようになりました。"
 
 #. placeholders: {label}, {grouped}
 msgid "{label} {grouped} dollars"
@@ -8342,12 +8413,12 @@ msgstr "レベルアップ！レベル{gained_level}、{title}になりました
 
 #. placeholders: {level}, {title}
 msgid "Level up! You are now level {level}: {title}."
-msgstr ""
+msgstr "レベルアップ！レベル{level}、{title}になりました。"
 
 #. placeholders: {level}, {title}
 #. one sentence of a longer line
 msgid "You are now level {level}: {title}."
-msgstr ""
+msgstr "レベル{level}、{title}になりました。"
 
 msgid "Run the business you built"
 msgstr "築き上げた事業を動かす"
@@ -8927,6 +8998,7 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "トラック：なし。運送会社がないので、トラクターは割り当てられていません。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "working"
 msgstr ""
 
@@ -8939,7 +9011,7 @@ msgid "Hold a clear CDL."
 msgstr "問題のないCDLを持っていてください。"
 
 msgid "Finish your current load before changing carriers."
-msgstr ""
+msgstr "運送会社を移る前に、今の積荷を終えてください。"
 
 msgid "Settle the pay advance on your current load."
 msgstr "今の積荷の前払いを精算してください。"
@@ -8958,27 +9030,27 @@ msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "期限内の無事故運行で、配車係の信頼をフルに戻してください。"
 
 msgid "Rebuild dispatch trust with clean on-time runs."
-msgstr ""
+msgstr "期限どおりの無事故の運行で、配車係の信頼を取り戻してください。"
 
 #. placeholders: {terminal}
 msgid " Your home is now {terminal}."
-msgstr ""
+msgstr " 本拠地は{terminal}になりました。"
 
 #. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
 msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
-msgstr ""
+msgstr "新しい会社の{terminal}ターミナルから始まります。割り当てられたトラックがそこで待っています。{moved}"
 
 #. one sentence of a longer line
 msgid "Your level and record come with you."
-msgstr ""
+msgstr "レベルと記録は引き継がれます。"
 
 #. placeholders: {name}, {former}
 #. one sentence of a longer line
 msgid "{name} hires you away from {former}."
-msgstr ""
+msgstr "{name}に{former}から引き抜かれました。"
 
 #. placeholders: {name}, {former}, {terminal}, {moved}
 msgid ""
@@ -8986,6 +9058,8 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"{name}に{former}から引き抜かれました。レベルと記録は引き継がれます。新しい会社の{terminal}ターミナルから始まります。割り当てられ"
+"たトラックがそこで待っています。{moved}"
 
 msgid "local"
 msgstr "ローカル"
@@ -9151,6 +9225,7 @@ msgstr "昔の教官、{co_driver_name}。1回の積荷に同乗します。"
 msgid "on"
 msgstr "オン"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "canada"
 msgstr ""
 
@@ -9436,7 +9511,7 @@ msgstr "合う貨物が解放されました。"
 #. placeholders: {left}
 #. one sentence of a longer line
 msgid "You have {left} dollars left."
-msgstr ""
+msgstr "残りは{left}ドルです。"
 
 #. placeholders: {cost}
 #. one sentence of a longer line
@@ -9765,7 +9840,7 @@ msgid "Prince Edward Island"
 msgstr "プリンスエドワードアイランド州"
 
 msgid "Newfoundland and Labrador"
-msgstr ""
+msgstr "ニューファンドランド・ラブラドール州"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "この積荷の前払いはすでに受け取っています。先に届けてください。"
@@ -10687,34 +10762,34 @@ msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} はタイムゾーン付きの ISO-8601 タイムスタンプでなければなりません"
 
 msgid "produce"
-msgstr ""
+msgstr "青果"
 
 msgid "harvest"
-msgstr ""
+msgstr "収穫"
 
 #. placeholders: {region}
 msgid "Produce season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "青果の季節で、{region}発の貨物が増えています。"
 
 #. placeholders: {region}
 msgid "Harvest season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "収穫期で、{region}発の貨物が増えています。"
 
 #. placeholders: {region}
 msgid "Holiday retail shipping is lifting outbound freight in {region}."
-msgstr ""
+msgstr "年末商戦の出荷で、{region}発の貨物が増えています。"
 
 #. placeholders: {region}
 msgid "Holiday retail deliveries are heavy into {region}."
-msgstr ""
+msgstr "年末商戦で、{region}行きの配送が多くなっています。"
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is strong."
-msgstr ""
+msgstr "{region}発の貨物は好調です。"
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is thin."
-msgstr ""
+msgstr "{region}発の貨物は少なめです。"
 
 msgid " at an impound lot"
 msgstr " 車両保管所で"
@@ -10839,7 +10914,7 @@ msgstr "報酬{pay}ドル、{pay_preview}。"
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with an 8-hour rest."
-msgstr ""
+msgstr "{distance}、期限{hours}時間、8時間の休息込み。"
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
@@ -10895,7 +10970,7 @@ msgid "urgency"
 msgstr "緊急度"
 
 msgid "ferry"
-msgstr ""
+msgstr "フェリー"
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
@@ -10988,17 +11063,21 @@ msgstr "牛"
 msgid "home"
 msgstr "home"
 
+# leave empty: a word from a source note, never spoken
 msgid "cabotage"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "READ: Mercer Transportation, as for steel"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "ASSUMED: seafood and other food going south by truck; no page read gives a "
 "figure"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "ASSUMED: as for food"
 msgstr ""
 
@@ -11015,6 +11094,7 @@ msgstr "、30分休憩{breaks}回"
 msgid "{breaks} 30-minute break"
 msgstr "30分休憩{breaks}回"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 8-hour sleep{plural}"
 msgstr ""
@@ -11022,8 +11102,9 @@ msgstr ""
 #. placeholders: {sleeps}
 #. one clause of a longer line
 msgid "{sleeps} 8-hour sleep"
-msgstr ""
+msgstr "8時間睡眠{sleeps}回"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 10-hour sleep{plural}"
 msgstr ""
@@ -11035,12 +11116,12 @@ msgstr "10時間睡眠{sleeps}回"
 
 #. placeholders: {restarts}, {f}, {s_ending}
 msgid ", {restarts} {f}-hour restart{s_ending}"
-msgstr ""
+msgstr "、{f}時間リスタート{restarts}回"
 
 #. placeholders: {restarts}, {f}
 #. one clause of a longer line
 msgid "{restarts} {f}-hour restart"
-msgstr ""
+msgstr "{f}時間リスタート{restarts}回"
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -11405,7 +11486,7 @@ msgstr "{city}のターミナル"
 
 #. placeholders: {grouped}
 msgid "Have {grouped} dollars for the application."
-msgstr ""
+msgstr "申請には{grouped}ドルが必要です。"
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}
@@ -11413,7 +11494,7 @@ msgid "Your {licence} is disqualified for life."
 msgstr "{licence}は永久に失格です。"
 
 msgid "Your CDL is disqualified for life."
-msgstr ""
+msgstr "CDLは永久に失格です。"
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}, {clears}
@@ -11427,47 +11508,50 @@ msgstr "{licence}は{clears}まで停止中です。"
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
-msgstr ""
+msgstr "CDLは{clears}まで失格です。"
 
 #. placeholders: {clears}
 msgid "Your CDL is suspended until {clears}."
-msgstr ""
+msgstr "CDLは{clears}まで停止中です。"
 
 #. placeholders: {record_review_clears_text}
 msgid ""
 "Your record holds the application back until {record_review_clears_text}."
-msgstr ""
+msgstr "記録の審査のため、申請は{record_review_clears_text}まで保留になります。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "carryover"
 msgstr ""
 
 #. one sentence of a longer line
 msgid "Stay with them or choose another carrier."
-msgstr ""
+msgstr "その会社にとどまるか、別の運送会社を選んでください。"
 
 #. one sentence of a longer line
 msgid "Your money, level, trucks and driving record stay."
-msgstr ""
+msgstr "所持金、レベル、トラック、運転記録はそのままです。"
 
 #. placeholders: {name}, {area}
 #. one sentence of a longer line
 msgid "{name} now runs freight only in {area}."
-msgstr ""
+msgstr "{name}は今後、{area}でのみ貨物を扱います。"
 
 #. placeholders: {name}, {area}
 msgid ""
 "{name} now runs freight only in {area}. Stay with them or choose another "
 "carrier. Your money, level, trucks and driving record stay."
 msgstr ""
+"{name}は今後、{area}でのみ貨物を扱います。その会社にとどまるか、別の運送会社を選んでください。所持金、レベル、トラック、運転記録はそのままで"
+"す。"
 
 #. one sentence of a longer line
 msgid "Choose a carrier to keep driving."
-msgstr ""
+msgstr "運転を続けるには、運送会社を選んでください。"
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "It no longer dispatches from {city}."
-msgstr ""
+msgstr "{city}からの配車はもうありません。"
 
 #. placeholders: {name}, {area}, {city}
 msgid ""
@@ -11475,31 +11559,34 @@ msgid ""
 "{city}. Choose a carrier to keep driving. Your money, level, trucks and "
 "driving record stay."
 msgstr ""
+"{name}は今後、{area}でのみ貨物を扱います。{city}からの配車はもうありません。運転を続けるには、運送会社を選んでください。所持金、レベル"
+"、トラック、運転記録はそのままです。"
 
 #. one sentence of a longer line
 msgid "The dispatch board is open again."
-msgstr ""
+msgstr "配車ボードがまた開きました。"
 
 #. placeholders: {name}, {city}
 #. one sentence of a longer line
 msgid "You are now leased on to {name}, out of their {city} terminal."
-msgstr ""
+msgstr "{name}と業務委託になり、{city}ターミナルの所属になりました。"
 
 #. placeholders: {name}, {city}
 msgid ""
 "You are now leased on to {name}, out of their {city} terminal. Your truck "
 "stays where it is parked. The dispatch board is open again."
 msgstr ""
+"{name}と業務委託になり、{city}ターミナルの所属になりました。トラックは駐車した場所にそのままあります。配車ボードがまた開きました。"
 
 #. one sentence of a longer line
 msgid "Your truck stays where it is parked."
-msgstr ""
+msgstr "トラックは駐車した場所にそのままあります。"
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid ""
 "You start at their {city} terminal, where your assigned truck is waiting."
-msgstr ""
+msgstr "その会社の{city}ターミナルから始まります。割り当てられたトラックがそこで待っています。"
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -11511,31 +11598,33 @@ msgid ""
 "{name} has taken you on. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name}に採用されました。その会社の{city}ターミナルから始まります。割り当てられたトラックがそこで待っています。配車ボードがまた開きました。"
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay leased on to {name}."
-msgstr ""
+msgstr "{name}との業務委託を続けます。"
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay leased on to {name}. Your home is now {city}. Your truck stays "
 "where it is parked. The dispatch board is open again."
 msgstr ""
+"{name}との業務委託を続けます。本拠地は{city}になりました。トラックは駐車した場所にそのままあります。配車ボードがまた開きました。"
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Your home is now {city}."
-msgstr ""
+msgstr "本拠地は{city}になりました。"
 
 #. placeholders: {name}
 msgid "You stay leased on to {name}. The dispatch board is open again."
-msgstr ""
+msgstr "{name}との業務委託を続けます。配車ボードがまた開きました。"
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay with {name}."
-msgstr ""
+msgstr "{name}にとどまります。"
 
 #. placeholders: {name}, {city}
 msgid ""
@@ -11543,16 +11632,19 @@ msgid ""
 "terminal, where your assigned truck is waiting. The dispatch board is open "
 "again."
 msgstr ""
+"{name}にとどまります。本拠地は{city}になりました。その会社の{city}ターミナルから始まります。割り当てられたトラックがそこで待っています"
+"。配車ボードがまた開きました。"
 
 #. placeholders: {name}
 msgid "You stay with {name}. The dispatch board is open again."
-msgstr ""
+msgstr "{name}にとどまります。配車ボードがまた開きました。"
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay with {name}. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name}にとどまります。その会社の{city}ターミナルから始まります。割り当てられたトラックがそこで待っています。配車ボードがまた開きました。"
 
 #. placeholders: {target}
 msgid ""
@@ -11656,10 +11748,10 @@ msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr "安全評価：重点監視。開いている計量所では、毎回呼び止められると思ってください。"
 
 msgid "ferry fare"
-msgstr ""
+msgstr "フェリー運賃"
 
 msgid "the crossing, settled with the load"
-msgstr ""
+msgstr "渡航費、積荷と一緒に精算"
 
 msgid "carrier-authorized unloading service"
 msgstr "運送会社が認めた荷降ろしサービス"
@@ -12046,12 +12138,13 @@ msgstr "northstar"
 msgid "your home in Buffalo"
 msgstr "Buffaloの本拠地"
 
+# leave empty: found only in a test, never spoken
 msgid "Hand Back"
 msgstr ""
 
 #. placeholders: {f}, {f2}
 msgid "{f} dollars per move, {f2} percent on-time bonus"
-msgstr ""
+msgstr "移動ごとに{f}ドル、定時ボーナス{f2}パーセント"
 
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
@@ -12063,7 +12156,7 @@ msgid "more short training loads"
 msgstr "短い研修用の積荷が多め"
 
 msgid "more local short-haul loads"
-msgstr ""
+msgstr "地元の短距離の積荷が多め"
 
 msgid "more same-region lanes"
 msgstr "同じ地域のルートが多め"
@@ -12173,10 +12266,10 @@ msgid "Denver"
 msgstr "Denver"
 
 msgid "Longspur Transport"
-msgstr ""
+msgstr "Longspur Transport"
 
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 msgid ""
 "The carrier assigns and maintains the tractor and pays fuel and routine "
@@ -12225,12 +12318,12 @@ msgstr "{name}：{tier}の社員ドライバー"
 msgid ""
 "Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
 "your level rises."
-msgstr ""
+msgstr "{area}で最長{max}マイルの積荷。レベルが上がると、{state}から道路で出る長い運行も増えます。"
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Longer runs leave {state} by road as your level rises."
-msgstr ""
+msgstr "レベルが上がると、{state}から道路で出る長い運行も増えます。"
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
@@ -12243,13 +12336,15 @@ msgid ""
 "{max} miles, and longer runs out of {state} and back as your level rises. "
 "{equipment}"
 msgstr ""
+"{area}で、{tier}の社員ドライバーとして始めます。配車係は最長{max}マイルの積荷を出し、レベルが上がると{state}の外へ出て戻る長い運"
+"行も出します。{equipment}"
 
 #. placeholders: {max}, {state}
 #. one sentence of a longer line
 msgid ""
 "Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
 "and back as your level rises."
-msgstr ""
+msgstr "配車係は最長{max}マイルの積荷を出し、レベルが上がると{state}の外へ出て戻る長い運行も出します。"
 
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
@@ -12258,22 +12353,22 @@ msgstr "{area}で最大{max}マイルまでの積荷。"
 #. placeholders: {area}
 #. one sentence of a longer line
 msgid "A local company-driver start in {area}."
-msgstr ""
+msgstr "{area}で、地元の社員ドライバーとして始めます。"
 
 #. placeholders: {area}, {wages}, {equipment}
 msgid ""
 "A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
 "{wages}. {equipment}"
-msgstr ""
+msgstr "{area}で、地元の社員ドライバーとして始めます。配車は短い運行が中心です。給料：{wages}。{equipment}"
 
 #. one sentence of a longer line
 msgid "Dispatch favors shorter runs."
-msgstr ""
+msgstr "配車は短い運行が中心です。"
 
 #. placeholders: {wages}
 #. one sentence of a longer line
 msgid "Pay: {wages}."
-msgstr ""
+msgstr "給料：{wages}。"
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -12288,7 +12383,7 @@ msgstr "配車係は最大{max}マイルの積荷を出します。"
 
 #. placeholders: {max}
 msgid "{max} miles"
-msgstr ""
+msgstr "{max}マイル"
 
 #. placeholders: {miles}
 msgid "{miles} miles"
@@ -12906,30 +13001,39 @@ msgstr ""
 msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "line"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "lines"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "issue"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sentence"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sections"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "masthead"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "dates"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {issue}
 msgid "holding issue {issue}"
 msgstr ""
@@ -13040,15 +13144,19 @@ msgstr "受信範囲内"
 msgid "web"
 msgstr "ウェブ"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "tuned"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed terrestrial"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed past terrestrial"
 msgstr ""
 
@@ -13183,11 +13291,11 @@ msgstr "安全用の予備局はいつでも選べます。"
 
 #. placeholders: {name}
 msgid "{name} is already a favorite."
-msgstr ""
+msgstr "{name}はすでにお気に入りです。"
 
 #. placeholders: {name}
 msgid "{name} is not a favorite."
-msgstr ""
+msgstr "{name}はお気に入りではありません。"
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -13197,141 +13305,164 @@ msgstr "{display_name}をお気に入りから外しました。"
 msgid "Saved {display_name} to favorites."
 msgstr "{display_name}をお気に入りに保存しました。"
 
+# leave empty: a radio pack id, never spoken
 msgid "roadhouse"
 msgstr ""
 
 msgid "Roadhouse and Night Line"
-msgstr ""
+msgstr "RoadhouseとNight Line"
 
 msgid "night"
 msgstr "夜"
 
 msgid "Country"
-msgstr ""
+msgstr "カントリー"
 
+# leave empty: a radio pack id, never spoken
 msgid "classic-rock"
 msgstr ""
 
 msgid "Classic rock"
-msgstr ""
+msgstr "クラシックロック"
 
+# leave empty: a radio pack id, never spoken
 msgid "blues"
 msgstr ""
 
 msgid "Blues"
-msgstr ""
+msgstr "ブルース"
 
+# leave empty: a radio pack id, never spoken
 msgid "jazz"
 msgstr ""
 
 msgid "Jazz"
-msgstr ""
+msgstr "ジャズ"
 
+# leave empty: a radio pack id, never spoken
 msgid "oldies"
 msgstr ""
 
 msgid "Oldies"
-msgstr ""
+msgstr "オールディーズ"
 
+# leave empty: a radio pack id, never spoken
 msgid "gospel"
 msgstr ""
 
 msgid "Gospel"
-msgstr ""
+msgstr "ゴスペル"
 
+# leave empty: a radio pack id, never spoken
 msgid "tejano"
 msgstr ""
 
 msgid "Tejano"
-msgstr ""
+msgstr "テハーノ"
 
+# leave empty: a radio pack id, never spoken
 msgid "synthwave"
 msgstr ""
 
 msgid "Synthwave"
-msgstr ""
+msgstr "シンセウェイヴ"
 
+# leave empty: a radio pack id, never spoken
 msgid "rap"
 msgstr ""
 
 msgid "The Sticky 89.9"
-msgstr ""
+msgstr "The Sticky 89.9"
 
 msgid "Channel 3000"
-msgstr ""
+msgstr "Channel 3000"
 
 #. placeholders: {join}, {last}
 msgid "{join} and {last}."
-msgstr ""
+msgstr "{join}と{last}。"
 
 msgid "yes"
-msgstr ""
+msgstr "はい"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "undecided"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "not installed"
 msgstr ""
 
 msgid "checking"
-msgstr ""
+msgstr "確認中"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "waiting to update"
 msgstr ""
 
 msgid "waiting"
-msgstr ""
+msgstr "待機中"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "downloading {done} of {total} bytes"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "updating {done} of {total} bytes"
 msgstr ""
 
 msgid "installed"
-msgstr ""
+msgstr "インストール済み"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: network"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: digest"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: disk"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {choice}, {install}
 msgid "choice={choice} install={install}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "wstk-sticky"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sticky"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {err}
 msgid "the rap manifest is not valid JSON: {err}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {CLIP_KEY_PREFIX}
 msgid ""
 "the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the rap manifest lists no songs"
 msgstr ""
 
 msgid "Rap song"
-msgstr ""
+msgstr "ラップの曲"
 
 msgid "WSTK host segment"
-msgstr ""
+msgstr "WSTKの司会者コーナー"
 
 msgid "Station ID"
-msgstr ""
+msgstr "局ID"
 
 #. placeholders: {trip_seed}
 msgid "{trip_seed}|radio airtime"
@@ -13346,6 +13477,7 @@ msgstr "パーセント"
 msgid "Description"
 msgstr "説明"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "chill"
 msgstr ""
 
@@ -13394,6 +13526,7 @@ msgstr "目立つ"
 msgid "subtle"
 msgstr "控えめ"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "rare"
 msgstr ""
 
@@ -13529,9 +13662,11 @@ msgstr "停止中"
 msgid "holding"
 msgstr "holding"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "filed"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "closed"
 msgstr ""
 
@@ -13545,17 +13680,18 @@ msgid "Crossing the {name}."
 msgstr "{name}を渡ります。"
 
 msgid "low"
-msgstr ""
+msgstr "弱"
 
 msgid "medium"
-msgstr ""
+msgstr "中"
 
 msgid "high"
-msgstr ""
+msgstr "強"
 
 msgid "heat"
 msgstr "暑さ"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "ac"
 msgstr ""
 
@@ -13643,18 +13779,22 @@ msgstr "収納済み"
 msgid "broken"
 msgstr "切れた"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "install"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "remove"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "tighten"
 msgstr ""
 
 msgid "driver"
 msgstr "driver"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "assist"
 msgstr ""
 
@@ -13682,15 +13822,18 @@ msgstr "バス"
 msgid "tractor"
 msgstr "トラクター"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "still"
 msgstr ""
 
 msgid "drive"
 msgstr "運転"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "coast"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "float"
 msgstr ""
 
@@ -13799,7 +13942,7 @@ msgid "used"
 msgstr "使用済み"
 
 msgid "ferry crossing"
-msgstr ""
+msgstr "フェリーでの渡航"
 
 msgid "booked"
 msgstr "予約済み"
@@ -13807,6 +13950,7 @@ msgstr "予約済み"
 msgid "aboard"
 msgstr "積載中"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "missed"
 msgstr ""
 
@@ -13842,15 +13986,15 @@ msgstr "12月"
 
 #. placeholders: {days}
 msgid "{days} days"
-msgstr ""
+msgstr "{days}日"
 
 #. placeholders: {days_text}
 msgid "{days_text} 1 hour"
-msgstr ""
+msgstr "{days_text}1時間"
 
 #. placeholders: {days_text}, {h}
 msgid "{days_text} {h} hours"
-msgstr ""
+msgstr "{days_text}{h}時間"
 
 msgid "northwest territories"
 msgstr "ノースウエスト準州"
@@ -14046,6 +14190,7 @@ msgstr "不明な場所"
 msgid "segments"
 msgstr "segments"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "weekly"
 msgstr ""
 
@@ -14070,7 +14215,7 @@ msgid "Weekly hours used up. Take {noun}."
 msgstr "週間時間を使い切りました。{noun}を取ってください。"
 
 msgid "30-minute break overdue."
-msgstr ""
+msgstr "30分休憩の期限を過ぎています。"
 
 msgid "Out of driving hours."
 msgstr "運転時間が尽きました。"
@@ -14120,13 +14265,16 @@ msgstr "勤務日の残りは{t}。"
 msgid "Weekly hours: {t} left."
 msgstr "週間時間：残り{t}。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "paused"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {left_min}, {key2}
 msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {key2}, {grace}
 msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
 msgstr ""
@@ -14187,7 +14335,7 @@ msgid "North of 60 hours rules."
 msgstr "北緯60度以北の運転時間規制。"
 
 msgid "US hours rules."
-msgstr ""
+msgstr "米国の運転時間規制。"
 
 msgid "Personal road trip, hours of service paused."
 msgstr "個人のロードトリップ、運転時間規制は一時停止中。"
@@ -14287,42 +14435,44 @@ msgstr "{hours}時間の休息"
 msgid "your {hours}-hour restart"
 msgstr "{hours}時間リスタート"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "fresh"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "finish"
 msgstr ""
 
 msgid "Take 36 hours off"
-msgstr ""
+msgstr "36時間休む"
 
 msgid "Take 36 hours off in the lot"
-msgstr ""
+msgstr "駐車場で36時間休む"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart"
-msgstr ""
+msgstr "{hours}時間リスタートを取る"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart in the lot"
-msgstr ""
+msgstr "駐車場で{hours}時間リスタートを取る"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off"
-msgstr ""
+msgstr "あと{duration_text}休んで36時間の休みを終える"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off in the lot"
-msgstr ""
+msgstr "駐車場であと{duration_text}休んで36時間の休みを終える"
 
 #. placeholders: {duration_text}, {hours}
 msgid "Rest {duration_text} more to finish a {hours}-hour restart"
-msgstr ""
+msgstr "あと{duration_text}休んで{hours}時間リスタートを終える"
 
 #. placeholders: {duration_text}, {hours}
 msgid ""
 "Rest {duration_text} more to finish a {hours}-hour restart in the lot"
-msgstr ""
+msgstr "駐車場であと{duration_text}休んで{hours}時間リスタートを終える"
 
 #. placeholders: {cost}
 msgid "Take 36 hours off in a motel room for {cost} dollars"
@@ -14347,7 +14497,7 @@ msgstr "{cost}ドルでモーテルの部屋であと{duration_text}休んで{ho
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
-msgstr ""
+msgstr "時刻が{span}進みます。"
 
 #. one sentence of a longer line
 msgid "Resets your weekly hours and your driving hours."
@@ -14361,12 +14511,12 @@ msgstr "週間時間と運転時間をリセットします。睡眠で疲労が
 
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "睡眠で疲労が毎時8ポイント減ります。"
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock and deadline advance {span}."
-msgstr ""
+msgstr "時刻と期限が{span}進みます。"
 
 #. placeholders: {span}
 msgid ""
@@ -14389,7 +14539,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
-msgstr ""
+msgstr "本物のベッドです。費用は自腹です。"
 
 #. placeholders: {span}
 msgid ""
@@ -14401,21 +14551,21 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
-msgstr ""
+msgstr "ここまでの休息は数えられます。"
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
+msgstr "ここまでの休息は数えられます。{body}"
 
 #. placeholders: {clock}, {time_of_day}
 #. one sentence of a longer line
 msgid "It is {clock}, {time_of_day}."
-msgstr ""
+msgstr "{clock}、{time_of_day}です。"
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span} more."
-msgstr ""
+msgstr "さらに{span}休みました。"
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid ""
@@ -14429,7 +14579,7 @@ msgstr "週間時間がリセットされました。"
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span}."
-msgstr ""
+msgstr "{span}休みました。"
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
@@ -14437,20 +14587,20 @@ msgstr "{span}休みました。{clock}、{time_of_day}です。週間時間が�
 
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
-msgstr ""
+msgstr "さらに{span}休んで連続{hours}時間の休みになり、すっきり目覚めました。"
 
 #. placeholders: {span}, {hours}
 msgid ""
 "You rested {span} more, {hours} hours off in a row, and woke still tired."
-msgstr ""
+msgstr "さらに{span}休んで連続{hours}時間の休みになりましたが、目覚めてもまだ疲れています。"
 
 #. placeholders: {span}
 msgid "You rested {span} and woke rested."
-msgstr ""
+msgstr "{span}休んで、すっきり目覚めました。"
 
 #. placeholders: {span}
 msgid "You rested {span} and woke still tired."
-msgstr ""
+msgstr "{span}休みましたが、目覚めてもまだ疲れています。"
 
 #. placeholders: {hours}
 msgid ""
@@ -14475,41 +14625,50 @@ msgstr "週間時間はまだ使い切ったままです。リスタートを終
 msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
 "stop."
-msgstr ""
+msgstr "荷降ろしの後で運転時間が尽きました。最寄りの休憩所まで、安全な駐車のための猶予が有効です。"
 
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
-msgstr ""
+msgstr "止まらずに安全な駐車場所を通り過ぎました。安全な駐車のための猶予は終わりました。"
 
+# leave empty: found only in a test, never spoken
 msgid "restart"
 msgstr ""
 
 msgid "window"
 msgstr "ウィンドウ"
 
+# leave empty: found only in a test, never spoken
 msgid "work day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "break near"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "driving binds"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long week"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "out of driving"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "grace"
 msgstr ""
 
 msgid "break overdue"
 msgstr "休憩が遅れています"
 
+# leave empty: found only in a test, never spoken
 msgid "split"
 msgstr ""
 
@@ -14626,6 +14785,7 @@ msgstr "{lane_part}、車線の{side}端です。"
 msgid "{lane_part}, crossing the {side} lane line."
 msgstr "{lane_part}、{side}の車線境界線を越えています。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "idle"
 msgstr ""
 
@@ -14638,6 +14798,7 @@ msgstr "対向車線"
 msgid "shoulder"
 msgstr "路肩"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "centred"
 msgstr ""
 
@@ -14980,6 +15141,7 @@ msgstr "NWS APIにはPOSTがありません"
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 msgstr "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*km/h"
 msgstr ""
 
@@ -14991,6 +15153,7 @@ msgstr "{event}、最大瞬間風速は時速{gust}マイル"
 msgid "{event}, gusts to {gust} kilometers per hour"
 msgstr "{event}、最大瞬間風速は時速{gust}キロメートル"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "flash freeze"
 msgstr ""
 
@@ -15048,6 +15211,7 @@ msgstr "猛烈な風"
 msgid "typhoon"
 msgstr "台風"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "freezing drizzle"
 msgstr ""
 
@@ -15078,6 +15242,7 @@ msgstr "洪水警報"
 msgid "flood advisory"
 msgstr "洪水注意報"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "rainfall warning"
 msgstr ""
 
@@ -15093,6 +15258,7 @@ msgstr "強風警報"
 msgid "dense fog"
 msgstr "濃霧"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "fog advisory"
 msgstr ""
 
@@ -15126,9 +15292,11 @@ msgstr "風による体感温度の低下"
 msgid "extreme cold"
 msgstr "厳しい寒さ"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "arctic outflow"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "weather advisory"
 msgstr ""
 
@@ -15141,6 +15309,7 @@ msgstr "headline"
 msgid "description"
 msgstr "description"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "Environment Canada"
 msgstr ""
 
@@ -15166,147 +15335,179 @@ msgid "Weather: {join}."
 msgstr "天気：{join}。"
 
 msgid "Extreme"
-msgstr ""
+msgstr "極めて重大"
 
 msgid "red"
 msgstr "赤"
 
 msgid "Severe"
-msgstr ""
+msgstr "重大"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "orange"
 msgstr ""
 
 msgid "Moderate"
-msgstr ""
+msgstr "中程度"
 
 msgid "yellow"
 msgstr "黄色"
 
 msgid "Minor"
-msgstr ""
+msgstr "軽微"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ended"
 msgstr ""
 
+# leave empty: the alert's name and area arrive in English, so a translated frame makes a mixed line
 #. placeholders: {event}, {area}
 msgid "{event} for {area}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice fog"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice crystals"
 msgstr ""
 
 msgid "Fog"
-msgstr ""
+msgstr "霧"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "heavy precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "light precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "funnel cloud"
 msgstr ""
 
 msgid "Cloudy"
-msgstr ""
+msgstr "曇り"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no properties"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no current conditions"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site reports no observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {e}
 msgid "site search: {e}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {lat}, {lon}
 msgid "no Environment Canada site near {lat},{lon}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site} has only a forecast"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {basis}, {site}
 msgid "city page {basis}, site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "derived"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "read, stale"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no site reported a condition"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {join}
 msgid "every site failed: {join}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "forecast only"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {id}
 msgid "station {id}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no observation"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "vis"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "code"
 msgstr ""
 
 msgid "text"
 msgstr "text"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "gauge"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "cloud amount"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "forecast"
 msgstr ""
 
 msgid "Freezing Rain"
-msgstr ""
+msgstr "着氷性の雨"
 
 msgid "Snow"
-msgstr ""
+msgstr "雪"
 
 msgid "Heavy Rain"
-msgstr ""
+msgstr "大雨"
 
 msgid "Rain"
-msgstr ""
+msgstr "雨"
 
 msgid "jointed"
 msgstr "継ぎ目あり"
@@ -15321,18 +15522,23 @@ msgstr "読み取り {name}"
 msgid "invented"
 msgstr "推定"
 
+# leave empty: a source note in the map data, never spoken
 msgid "derived from build year"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "assumed, concrete deck"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum (holding)"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}
 msgid "held {name}"
 msgstr ""
@@ -15381,11 +15587,11 @@ msgstr "{what}：検査官なら、これを記録します。"
 
 #. placeholders: {first}, {second}
 msgid "{first} and {second}"
-msgstr ""
+msgstr "{first}と{second}"
 
 #. placeholders: {first}, {last}
 msgid "{first} to {last}"
-msgstr ""
+msgstr "{first}から{last}"
 
 #. one sentence of a longer line
 msgid "Forecast along the route."
@@ -15607,6 +15813,7 @@ msgstr "傾きを読み取れません。スワイプで操舵してください
 msgid "Tilt steering back."
 msgstr "傾き操舵が戻りました。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "settling"
 msgstr ""
 
@@ -15616,11 +15823,12 @@ msgstr "実際"
 msgid "Atlantic Time"
 msgstr "大西洋時間"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newfoundland"
 msgstr ""
 
 msgid "Newfoundland Time"
-msgstr ""
+msgstr "ニューファンドランド時間"
 
 msgid "eastern"
 msgstr "eastern"
@@ -15665,29 +15873,29 @@ msgid "It is now {clock_text}."
 msgstr "現在の時刻は{clock_text}です。"
 
 msgid "one hour"
-msgstr ""
+msgstr "一時間"
 
 #. placeholders: {hours}
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours}時間"
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves ahead {amount}."
-msgstr ""
+msgstr "時計が{amount}進みます。"
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves ahead {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "時計が{amount}進みます。現在{clock_text}です。"
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves back {amount}."
-msgstr ""
+msgstr "時計が{amount}戻ります。"
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves back {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "時計が{amount}戻ります。現在{clock_text}です。"
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -15703,29 +15911,32 @@ msgstr "切"
 msgid "shifting"
 msgstr "変速中"
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}, {citation}
 msgid ""
 "assumed: no posting read on the town streets; {state}'s district limit, "
 "{citation}"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}
 msgid ""
 "assumed: no posting read on the town streets and no district limit on file "
 "for {state}; the street fallback"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "this state"
 msgstr ""
 
 msgid "posted"
-msgstr ""
+msgstr "掲示"
 
 msgid "closing on traffic"
-msgstr ""
+msgstr "前の車に接近中"
 
 msgid "back up to pace after traffic"
-msgstr ""
+msgstr "周囲の車の後でペースに復帰"
 
 msgid "minivan"
 msgstr "ミニバン"
@@ -15890,7 +16101,7 @@ msgid "border booth"
 msgstr "国境の検問所"
 
 msgid "customs booth stop"
-msgstr ""
+msgstr "税関の検問所での停車"
 
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
@@ -16468,11 +16679,11 @@ msgstr "パトロールの多い区間"
 msgid ""
 "CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
-msgstr ""
+msgstr "CB情報では、この幹線道路でパトロール中です。警察官に止められ、運転日誌の確認を受けます。"
 
 msgid ""
 "CB reports a patrol on this highway. A trooper stops you for a log check."
-msgstr ""
+msgstr "CB情報では、この幹線道路でパトロール中です。州警察官に止められ、運転日誌の確認を受けます。"
 
 msgid "facility approach"
 msgstr "施設への接近路"
@@ -17097,12 +17308,15 @@ msgstr "ほかに道はありません。風がおさまるまで、ここで待
 msgid "{reason} Dispatch reroutes you from {city}."
 msgstr "{reason}配車係が{city}から迂回させます。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spooling"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "boosted"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "release"
 msgstr ""
 
@@ -17161,6 +17375,7 @@ msgstr "{name}は{grouped2}キログラムの制限を{grouped}キログラム�
 msgid "Legal on every axle."
 msgstr "すべての軸で制限内です。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "able"
 msgstr ""
 
@@ -17229,15 +17444,19 @@ msgstr "摂氏{temp_c}度"
 msgid "Reefer running at {cargo_temp_degrees}."
 msgstr "冷凍機は{cargo_temp_degrees}で稼働中です。"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "modulating"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "grip"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spinning"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "swaying"
 msgstr ""
 
@@ -17357,7 +17576,7 @@ msgstr "{g}マイル"
 
 #. placeholders: {km}
 msgid "{km} kilometers"
-msgstr ""
+msgstr "{km}キロメートル"
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -17422,7 +17641,7 @@ msgstr "風：静穏。"
 
 #. placeholders: {counted}
 msgid "{counted} per hour"
-msgstr ""
+msgstr "毎時{counted}"
 
 #. placeholders: {from}, {sustained}, {gust}
 msgid "Wind: {from} at {sustained}, gusting to {gust}."
@@ -17449,10 +17668,10 @@ msgstr "1インチ"
 
 #. placeholders: {inches}
 msgid "{inches} inches"
-msgstr ""
+msgstr "{inches}インチ"
 
 msgid "centimeter"
-msgstr ""
+msgstr "センチメートル"
 
 #. placeholders: {depth}
 msgid "Snow on the ground: {depth}."
@@ -17468,85 +17687,87 @@ msgstr "この先の予報：{join}。"
 
 #. placeholders: {mi}
 msgid "{mi} mi"
-msgstr ""
+msgstr "{mi}マイル"
 
 msgid "Airport"
-msgstr ""
+msgstr "空港"
 
 msgid "Municipal"
-msgstr ""
+msgstr "市営"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "nws"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "eccc"
 msgstr ""
 
 msgid "Wipers off."
-msgstr ""
+msgstr "ワイパー、オフ。"
 
 msgid "Wipers intermittent."
-msgstr ""
+msgstr "ワイパー、間欠。"
 
 msgid "Wipers low."
-msgstr ""
+msgstr "ワイパー、低速。"
 
 msgid "Wipers high."
-msgstr ""
+msgstr "ワイパー、高速。"
 
 msgid "intermittent"
-msgstr ""
+msgstr "間欠"
 
 msgid "hazy"
-msgstr ""
+msgstr "かすみ"
 
 msgid "blocked"
-msgstr ""
+msgstr "視界なし"
 
 msgid "Windshield: hazy"
-msgstr ""
+msgstr "フロントガラス：かすみ"
 
 msgid "Windshield: blocked"
-msgstr ""
+msgstr "フロントガラス：視界なし"
 
 msgid "Windshield hazy."
-msgstr ""
+msgstr "フロントガラスがかすんでいます。"
 
 msgid "Windshield blocked by rain."
-msgstr ""
+msgstr "雨でフロントガラスの視界がなくなりました。"
 
 msgid "Windshield blocked by snow."
-msgstr ""
+msgstr "雪でフロントガラスの視界がなくなりました。"
 
 msgid "Windshield blocked."
-msgstr ""
+msgstr "フロントガラスの視界がなくなりました。"
 
 msgid "Windshield frosting."
-msgstr ""
+msgstr "フロントガラスに霜が付き始めました。"
 
 msgid "Windshield fogging."
-msgstr ""
+msgstr "フロントガラスが曇り始めました。"
 
 msgid "Windshield clear."
-msgstr ""
+msgstr "フロントガラスがきれいになりました。"
 
 msgid "fogging"
-msgstr ""
+msgstr "曇り始め"
 
 msgid "frosting"
-msgstr ""
+msgstr "霜が付き始め"
 
 msgid "Windshield: frosted"
-msgstr ""
+msgstr "フロントガラス：霜"
 
 msgid "Windshield: fogged"
-msgstr ""
+msgstr "フロントガラス：曇り"
 
 msgid "Windshield frosted."
-msgstr ""
+msgstr "フロントガラスに霜が付きました。"
 
 msgid "Windshield fogged."
-msgstr ""
+msgstr "フロントガラスが曇りました。"
 
 msgid "Lane and steering"
 msgstr "車線と操舵"
@@ -17766,7 +17987,7 @@ msgstr ""
 "たという意味ではありません。出口のウインカーは、ランプに入るか取り消すまで鳴り続けます。"
 
 msgid "Blind spot chirp"
-msgstr ""
+msgstr "死角の警告音"
 
 msgid ""
 "A quick, high double chirp from one side. A vehicle is in the lane on that "
@@ -17774,9 +17995,11 @@ msgid ""
 "it has gone by. On full lane keeping, a lane change you asked for waits for "
 "a gap and then goes."
 msgstr ""
+"片側から聞こえる、短く高い二回の電子音。その側の車線に車がいて、そちらへハンドルを切っているか、ウインカーを出しています。その車が通り過ぎるまで車線を保"
+"ってください。レーンキープがフルなら、頼んだ車線変更はすき間を待ってから行われます。"
 
 msgid "Lane keeping partial or full."
-msgstr ""
+msgstr "レーンキープが一部かフルのとき。"
 
 msgid "Air and brakes"
 msgstr "エアとブレーキ"
@@ -17902,30 +18125,34 @@ msgid "Manual transmission only."
 msgstr "マニュアル変速のみ。"
 
 msgid "Cruise following"
-msgstr ""
+msgstr "クルーズの追従"
 
 msgid ""
 "A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
 "and now matches its speed, down to a stop if the queue stops. It lets go "
 "when that vehicle speeds up or leaves your lane."
 msgstr ""
+"低く上がっていく二音のトーン。クルーズが前の遅い車を捉え、その速度に合わせています。列が止まれば停止まで合わせます。その車が加速するか車線を離れると解除"
+"します。"
 
 msgid ""
 "Low-speed cruise on, with cruise holding the speed in a work zone, a town "
 "or on city streets."
-msgstr ""
+msgstr "工事区間、町、市街地で、クルーズが速度を保つ低速クルーズのとき。"
 
 msgid "Curve assistance slowing"
-msgstr ""
+msgstr "カーブアシストの減速"
 
 msgid ""
 "A soft, falling two-note tone. Curve assistance has started braking for the "
 "bend ahead and holds the truck at the bend's speed through it. Your own "
 "brake hands the bend back to you."
 msgstr ""
+"柔らかく下がっていく二音のトーン。カーブアシストが前方のカーブに向けてブレーキをかけ始め、カーブの間はその速度を保ちます。自分でブレーキを踏むと、カーブ"
+"の操作が手元に戻ります。"
 
 msgid "Curve assistance on."
-msgstr ""
+msgstr "カーブアシストがオンのとき。"
 
 msgid "Ramps and stop bars"
 msgstr "ランプと停止線"
@@ -18249,40 +18476,41 @@ msgstr ""
 "積み荷がタンクの側面に当たる音です。前後の衝撃とは違う音です。トラックを横転させるのはこちらだからです。曲がった後や車線を変えた後に来ます。"
 
 msgid "Windshield"
-msgstr ""
+msgstr "フロントガラス"
 
 msgid "Windshield frosting"
-msgstr ""
+msgstr "フロントガラスの霜"
 
 msgid ""
 "A dry crackle with small icy pings. Frost is forming on the glass, and the "
 "road gets harder to see. Run the heat with the fan on and the window up to "
 "clear it."
 msgstr ""
+"乾いたパチパチという音と、小さな氷の音。ガラスに霜が付き始め、道路が見えにくくなります。ファンを回して暖房を入れ、窓を閉めると取れます。"
 
 msgid ""
 "Below freezing, with the fan off, on air conditioning, or with the driver "
 "window open. Automatic climate keeps it away."
-msgstr ""
+msgstr "氷点下で、ファンがオフのとき、冷房のとき、または運転席の窓が開いているとき。自動空調なら防げます。"
 
 msgid "Windshield fogging"
-msgstr ""
+msgstr "フロントガラスの曇り"
 
 msgid ""
 "A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
 "on, with heat or air conditioning, to clear it."
-msgstr ""
+msgstr "柔らかく、もやのように広がる音。ガラスの内側が曇ってきています。暖房か冷房でファンを回すと取れます。"
 
 msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
-msgstr ""
+msgstr "寒く湿った天気で、ファンがオフのとき。自動空調なら防げます。"
 
 msgid "Windshield clear"
-msgstr ""
+msgstr "フロントガラスがきれいになる音"
 
 msgid ""
 "A rush of air and a gentle rising two-note tone. The frost or fog has "
 "cleared, and the road is easy to see again."
-msgstr ""
+msgstr "空気が流れる音と、穏やかに上がる二音のトーン。霜や曇りが取れ、道路がまた見やすくなりました。"
 
 msgid "An engine starting, immediately after you started it."
 msgstr "エンジンをかけた直後の、エンジンの始動音です。"
@@ -18350,27 +18578,27 @@ msgstr "ドアです。"
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
-msgstr ""
+msgstr "運転席の窓を動かすキーの直後に鳴る音で、何が変わったかはそのキーが伝えます。"
 
 msgid "The wind through the open window, same reason."
-msgstr ""
+msgstr "開いた窓から入る風の音で、理由は同じです。"
 
 msgid "The fan, right after the key that set it."
-msgstr ""
+msgstr "ファンを設定したキーの直後の、ファンの音です。"
 
 msgid "As the fan."
-msgstr ""
+msgstr "ファンと同じです。"
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
-msgstr ""
+msgstr "自分か自動ワイパーが設定した速さのワイパーの音で、質感であって判断ではありません。"
 
 msgid "As the wiper swipe."
-msgstr ""
+msgstr "ワイパーの拭き取り音と同じです。"
 
 msgid "Rain on the glass names itself."
-msgstr ""
+msgstr "ガラスに当たる雨は、聞けばそれと分かります。"
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "給油ポンプで、給油ポンプのところで鳴ります。"
@@ -18385,10 +18613,10 @@ msgid "It means you braked hard, which you know."
 msgstr "強くブレーキを踏んだという意味で、それは分かっています。"
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
-msgstr ""
+msgstr "ペダルを踏んだ直後の、ブレーキバルブの音です。"
 
 msgid "The rear axle under load: texture, not a decision."
-msgstr ""
+msgstr "荷重のかかった後軸の音で、質感であって判断ではありません。"
 
 msgid "The air letting off after you released the brake pedal."
 msgstr "ブレーキペダルを離した後のエアの抜ける音です。"
@@ -18404,6 +18632,8 @@ msgid ""
 "snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
 "it."
 msgstr ""
+"ゲーム中にレーンキープが外れることはありません。雪や着氷性の雨でもレーンキープはオンのままです（Orinks、2026-11-27）。鳴るのは用意された"
+"シナリオの中だけです。"
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "車が通り過ぎる音は、車が通り過ぎる音に聞こえます。"
@@ -18435,7 +18665,7 @@ msgstr "施設でのメニューの反応音で、道路の合図ではありま
 msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
 "down, and a hit against the gate."
-msgstr ""
+msgstr "運転席の後ろの牛の足元の音：落ち着いている、落ち着かない、もがいている、一頭倒れている、そしてゲートにぶつかる音。"
 
 msgid "safety"
 msgstr "安全"
@@ -18681,13 +18911,13 @@ msgid "lift"
 msgstr "効き目"
 
 msgid "deciding"
-msgstr ""
+msgstr "判定中"
 
 msgid "gas"
 msgstr "アクセル"
 
 msgid "spent"
-msgstr ""
+msgstr "使用済み"
 
 msgid "menu"
 msgstr "menu"
@@ -18755,16 +18985,19 @@ msgstr "準備完了：{description}。{start_mi}マイル先からハンドル�
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr "{start_mi}マイル先からハンドルを握ります。"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {max}
 msgid "pending, ready in {max} hours"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
 msgid ""
 "business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
 "base {base_country}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
 "{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
@@ -18773,61 +19006,76 @@ msgid ""
 "destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "unenforced"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {left}
 msgid "{left} min"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no timetable"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no port here"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 msgid ""
 "{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
 "{arrives_h} fare {fare}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}
 msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "no road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town; off the mainland"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {road}, {join}
 msgid "state none; {road}; {join}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
 msgid ""
 "{key}; carrier {carrier_key}; home_city {home_city}; home_terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "blank"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}, {police}
 msgid "; home_words {home}; police_words {police}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}
 msgid "; home_words {home}"
 msgstr ""
@@ -18836,18 +19084,21 @@ msgstr ""
 msgid "job {i}"
 msgstr "仕事 {i}"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
 "board_gate {key}; board_away {away}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
 "phone {phone}; device {key}; last_used {key2}; keyboard {else}; controller "
 "{else2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "connected"
 msgstr ""
 
@@ -18931,6 +19182,7 @@ msgstr "これから用意する運転は、{sky}で進みます。"
 msgid "the co-driver has the wheel"
 msgstr "相棒の運転手がハンドルを握っています"
 
+# leave empty: an agent server status line or word, never spoken
 msgid ""
 "Chill driving physics has no nod-offs; stage with driving_physics realistic"
 msgstr ""
@@ -18943,20 +19195,25 @@ msgstr ""
 "{position_mi}マイル地点にうたた寝を仕込みました。ここまで{misses}回連続で見逃しています。次の走行フレームで始まるので、警告を聞いて"
 "ください。"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Scenario staged:"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid " The message at start is open; listen for it."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {the_city}
 msgid "at {the_city} terminal"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {where_now}
 msgid "at home in {where_now}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
 msgid ""
 "Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
@@ -19000,11 +19257,13 @@ msgstr "オンラインサービス"
 msgid "volumes and voice"
 msgstr "音量と声"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
 msgid ""
 "check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
 msgid ""
 "passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
@@ -19272,10 +19531,12 @@ msgstr "矢印キーを一つずつ数秒間押し続けてください。自動
 msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Portrait"
 msgstr ""
 
@@ -19285,6 +19546,7 @@ msgstr "ff-rust-app"
 msgid "recording"
 msgstr "recording"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
@@ -19307,6 +19569,7 @@ msgstr "xm"
 msgid "Sound assets are missing or unreadable: ui/menu_select"
 msgstr "効果音のファイルが見つからないか読み込めません：ui/menu_select"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "outside"
 msgstr ""
 
@@ -19397,11 +19660,12 @@ msgstr "空調"
 msgid "Heat or air conditioning"
 msgstr "暖房か冷房"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "wipers"
 msgstr ""
 
 msgid "Wipers"
-msgstr ""
+msgstr "ワイパー"
 
 msgid "Cruise"
 msgstr "クルーズ"
@@ -19545,7 +19809,7 @@ msgid "Save the station as a favorite"
 msgstr "放送局をお気に入りに保存"
 
 msgid "Remove the station from favorites"
-msgstr ""
+msgstr "放送局をお気に入りから外す"
 
 msgid "Tune to the next radio station"
 msgstr "次のラジオ局に合わせる"
@@ -20511,16 +20775,20 @@ msgstr "インストールされていないか、ここでは動いていませ
 msgid "downgrade"
 msgstr "downgrade"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newspaper"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "body"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {e}
 msgid "could not read {path}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {why}
 msgid "{path} is not a version 1 issue: {why}"
 msgstr ""
@@ -20640,107 +20908,112 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "absent"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "in music pack"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {file}
 msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 msgid "The rap station"
-msgstr ""
+msgstr "ラップの局"
 
 msgid "Try again from Settings, Audio, Radio stations."
-msgstr ""
+msgstr "「設定」の「オーディオ」、「ラジオ局」からもう一度試してください。"
 
 #. placeholders: {name}
 msgid "{name} downloaded."
-msgstr ""
+msgstr "{name}をダウンロードしました。"
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "{name} could not download."
-msgstr ""
+msgstr "{name}をダウンロードできませんでした。"
 
 #. placeholders: {name}, {TRY_AGAIN}
 msgid "{name} could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "{name}をダウンロードできませんでした。{TRY_AGAIN}"
 
 msgid "Radio stations downloaded."
-msgstr ""
+msgstr "ラジオ局をダウンロードしました。"
 
 #. one sentence of a longer line
 msgid "1 station pack could not download."
-msgstr ""
+msgstr "局パック1個をダウンロードできませんでした。"
 
 #. placeholders: {TRY_AGAIN}
 msgid "1 station pack could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "局パック1個をダウンロードできませんでした。{TRY_AGAIN}"
 
 #. placeholders: {failed}
 #. one sentence of a longer line
 msgid "{failed} station packs could not download."
-msgstr ""
+msgstr "局パック{failed}個をダウンロードできませんでした。"
 
 #. placeholders: {failed}, {TRY_AGAIN}
 msgid "{failed} station packs could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "局パック{failed}個をダウンロードできませんでした。{TRY_AGAIN}"
 
 #. placeholders: {megabytes}
 msgid "not installed, {megabytes} megabytes"
-msgstr ""
+msgstr "未インストール、{megabytes}メガバイト"
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
-msgstr ""
+msgstr "ダウンロード中、{percent}パーセント"
 
 #. placeholders: {percent}
 msgid "updating, {percent} percent"
-msgstr ""
+msgstr "更新中、{percent}パーセント"
 
 msgid "download failed"
-msgstr ""
+msgstr "ダウンロード失敗"
 
 msgid "all installed"
-msgstr ""
+msgstr "すべてインストール済み"
 
 msgid "downloading"
-msgstr ""
+msgstr "ダウンロード中"
 
 #. placeholders: {total}
 msgid "1 pack, {total} megabytes"
-msgstr ""
+msgstr "1パック、{total}メガバイト"
 
 #. placeholders: {n}, {total}
 msgid "{n} packs, {total} megabytes"
-msgstr ""
+msgstr "{n}パック、{total}メガバイト"
 
 #. one sentence of a longer line
 msgid "Enter adds or removes it."
-msgstr ""
+msgstr "Enter で追加または削除します。"
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format} radio, an optional {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_format}のラジオ局、{megabytes}メガバイトの任意のダウンロード。"
 
 #. placeholders: {station_format}, {megabytes}
 msgid ""
 "{station_format} radio, an optional {megabytes} megabyte download. Enter "
 "adds or removes it."
-msgstr ""
+msgstr "{station_format}のラジオ局、{megabytes}メガバイトの任意のダウンロード。Enter で追加または削除します。"
 
 msgid "A television channel on 87.7, with shows, sketches and commercials."
-msgstr ""
+msgstr "87.7のテレビチャンネル。番組、コント、CMが流れます。"
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
 "Online."
 msgstr ""
+"Enter でカテゴリーを開きます。カテゴリーの中では、Enter で実績を繰り返し、Escape "
+"でカテゴリーに戻ります。カテゴリーからは、Escape でオンラインに戻ります。"
 
 msgid "Account achievements"
 msgstr "アカウントの実績"
@@ -21262,7 +21535,7 @@ msgstr "運送会社がないので、配車ボードはありません。ター
 msgid ""
 "You arrived on a personal road trip. Sleep or take time off here before "
 "opening the dispatch board."
-msgstr ""
+msgstr "個人のロードトリップで到着しました。配車ボードを開く前に、ここで眠るか休みを取ってください。"
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -21310,7 +21583,7 @@ msgid ""
 msgstr "Enterで受けます。F1で依頼の詳細。Tabで市場。Escapeで戻ります。"
 
 msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
-msgstr ""
+msgstr "割り当てられた積荷。Enterで受けます。F1で詳細。Escapeで戻ります。"
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -21319,7 +21592,7 @@ msgstr "ダブルタップで引き受けます。2本指で上にフリック�
 
 msgid ""
 "Assigned load. Double tap accepts. Flick up with two fingers for details."
-msgstr ""
+msgstr "割り当てられた積荷。ダブルタップで引き受けます。二本指で上にフリックすると詳細です。"
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -21390,7 +21663,7 @@ msgstr ""
 
 #. placeholders: {describe}
 msgid "Tour second leg: Assigned load: {describe}"
-msgstr ""
+msgstr "ツアーの第二区間：割り当てられた積荷：{describe}"
 
 #. placeholders: {describe}
 msgid "Assigned load: {describe}"
@@ -21428,7 +21701,7 @@ msgstr "ターミナルに戻る"
 
 #. placeholders: {destination}
 msgid "a reposition to {destination} by ferry, no cargo"
-msgstr ""
+msgstr "フェリーで{destination}への回送、積荷なし"
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -21483,23 +21756,23 @@ msgstr "おすすめの配車、期限に最も余裕がある：{label}"
 
 #. placeholders: {state}, {label}
 msgid "Recommended dispatch, a load out of {state}: {label}"
-msgstr ""
+msgstr "おすすめの配車、{state}発の積荷：{label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home terminal: {label}"
-msgstr ""
+msgstr "おすすめの配車、本拠地に向かう：{label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home city: {label}"
-msgstr ""
+msgstr "おすすめの配車、自宅のある都市に向かう：{label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, takes you to {goal_name}: {label}"
-msgstr ""
+msgstr "おすすめの配車、{goal_name}まで行く：{label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, works you toward {goal_name}: {label}"
-msgstr ""
+msgstr "おすすめの配車、{goal_name}に近づく：{label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -21511,7 +21784,7 @@ msgstr "おすすめの配車、{recommendation}：{label}"
 
 #. placeholders: {with_rec}
 msgid "Tour second leg: {with_rec}"
-msgstr ""
+msgstr "ツアーの第二区間：{with_rec}"
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "今の運転時間だと、どの積荷にも追加の休息が必要です。"
@@ -21613,7 +21886,7 @@ msgid "{n} dispatch{plural} available."
 msgstr "配車は{n}件あります。{plural:}"
 
 msgid "Tab is the market."
-msgstr ""
+msgstr "Tabで市場。"
 
 msgid "Job "
 msgstr "依頼 "
@@ -21656,61 +21929,61 @@ msgstr ""
 "、燃料、通行料、天気が確認できます。"
 
 msgid "Planned two-load tour"
-msgstr ""
+msgstr "二件の積荷のツアー計画"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
-msgstr ""
+msgstr "Enterで選んだものを受けます。Escapeで配車ボードに戻ります。"
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
-msgstr ""
+msgstr "二件のツアーを受ける（{dest1}、次に{dest2}）"
 
 #. placeholders: {dest1}, {dest2}, {pay2}
 msgid ""
 "Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
 "dollars on the dispatch board there."
-msgstr ""
+msgstr "第1区間を{dest1}へ配車し、第2区間の{dest2}行き{pay2}ドルを、そこの配車ボードに用意します。"
 
 #. placeholders: {dest1}
 msgid "Take first leg only ({dest1})"
-msgstr ""
+msgstr "第一区間だけ受ける（{dest1}）"
 
 #. placeholders: {dest1}
 msgid ""
 "Dispatches the load to {dest1} on its own without committing to the second "
 "leg."
-msgstr ""
+msgstr "第二区間は約束せず、{dest1}への積荷だけを配車します。"
 
 #. one sentence of a longer line
 msgid "Planned two-load tour."
-msgstr ""
+msgstr "二件の積荷のツアー計画。"
 
 #. placeholders: {current}
 msgid "Planned two-load tour. {current}"
-msgstr ""
+msgstr "二件の積荷のツアー計画。{current}"
 
 msgid "This load works you toward home."
-msgstr ""
+msgstr "この積荷で自宅に近づきます。"
 
 #. placeholders: {goal_name}
 msgid "This load takes you to {goal_name}."
-msgstr ""
+msgstr "この積荷で{goal_name}まで行きます。"
 
 #. placeholders: {goal_name}
 msgid "This load works you toward {goal_name}."
-msgstr ""
+msgstr "この積荷で{goal_name}に近づきます。"
 
 msgid "Requires a 36-hour restart along the way."
-msgstr ""
+msgstr "途中で36時間リスタートが必要です。"
 
 msgid "Requires a 34-hour restart along the way."
-msgstr ""
+msgstr "途中で34時間リスタートが必要です。"
 
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
-msgstr ""
+msgstr "運行時間：運転は約{hours}時間。8時間の睡眠の代わりに相棒の運転手と交代で運転します。"
 
 #. placeholders: {hours}
 msgid ""
@@ -21728,7 +22001,7 @@ msgstr "運行時間：運転約{hours}時間、30分の休憩1回。"
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
-msgstr ""
+msgstr "運行時間：運転約{hours}時間、8時間の睡眠あり。"
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
@@ -21737,7 +22010,7 @@ msgstr "運行時間：運転約{hours}時間、10時間の睡眠1回。"
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "運行時間：運転約{hours}時間、8時間の睡眠{sleeps}回。"
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -21753,43 +22026,43 @@ msgstr "相棒の運転手：荷主のドックか一時停止メニューで、
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
-msgstr ""
+msgstr "フェリーまで：運転は約{hours}時間。8時間の睡眠の代わりに相棒の運転手と交代で運転します。"
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間。"
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間、30分の休憩あり。"
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間、8時間の睡眠あり。"
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間、8時間の睡眠{sleeps}回。"
 
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
-msgstr ""
+msgstr "フェリーまで：運転は約{hours}時間。10時間の睡眠の代わりに相棒の運転手と交代で運転します。"
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間、10時間の睡眠あり。"
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
-msgstr ""
+msgstr "フェリーまで：運転約{hours}時間、10時間の睡眠{sleeps}回。"
 
 #. placeholders: {hours}
 msgid "After the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "フェリーの後：運転約{hours}時間。"
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -21803,14 +22076,14 @@ msgid "This run needs a 30-minute break."
 msgstr "この運行には30分の休憩が必要です。"
 
 msgid "This run needs an 8-hour sleep."
-msgstr ""
+msgstr "この運行には8時間の睡眠が必要です。"
 
 msgid "This run needs a 10-hour sleep."
 msgstr "この運行には10時間の睡眠が必要です。"
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "この運行には8時間の睡眠が{sleeps}回必要です。"
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -21859,7 +22132,7 @@ msgstr "{total}件中{i}件目の依頼： "
 
 #. placeholders: {prefix}, {destination}
 msgid "{prefix}Reposition to {destination} by ferry."
-msgstr ""
+msgstr "{prefix}フェリーで{destination}へ回送。"
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
@@ -21879,19 +22152,19 @@ msgstr "{prefix}{destination}への空荷回送、{distance_text}。報酬は{gr
 
 #. placeholders: {appointment_text}
 msgid "Ready {appointment_text}."
-msgstr ""
+msgstr "{appointment_text}に準備完了。"
 
 #. placeholders: {dest}, {grouped}
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
-msgstr ""
+msgstr "二件のツアー計画：次の区間は{dest}行き、{grouped}ドル。"
 
 #. placeholders: {town}
 msgid "By the ferry from {town}"
-msgstr ""
+msgstr "{town}からフェリーで"
 
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
-msgstr ""
+msgstr "{distance}と{town}からのフェリー"
 
 msgid "a drive"
 msgstr "運転"
@@ -21940,17 +22213,18 @@ msgstr "{distance_unit_text}あたりのドル：{f}。"
 #. placeholders: {appointment_text}, {f}
 #. one sentence of a longer line
 msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
-msgstr ""
+msgstr "積み込みの時間帯：{appointment_text}に準備完了、今から約{f}時間後。"
 
 #. placeholders: {appointment_text}, {f}
 msgid ""
 "Pickup window: ready {appointment_text}, about {f} hours from now. You can "
 "rest first or head to the shipper and wait."
 msgstr ""
+"積み込みの時間帯：{appointment_text}に準備完了、今から約{f}時間後。先に休むか、荷主のところへ行って待つこともできます。"
 
 #. one sentence of a longer line
 msgid "You can rest first or head to the shipper and wait."
-msgstr ""
+msgstr "先に休むか、荷主のところへ行って待つこともできます。"
 
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
@@ -21961,28 +22235,30 @@ msgid ""
 "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
 "{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
 msgstr ""
+"二件のツアー計画：次の区間は{leg1_dest}から{leg2_dest}、{cargo_label}{tons_text}、{distance_te"
+"xt}、報酬{grouped}ドル。"
 
 msgid "your requested city"
-msgstr ""
+msgstr "希望した都市"
 
 #. placeholders: {goal_name}, {distance}
 msgid ""
 "This load works you toward {goal_name}, leaving you about {distance} away."
-msgstr ""
+msgstr "この積荷で{goal_name}に近づき、残りは約{distance}になります。"
 
 msgid "Ends at your home terminal."
-msgstr ""
+msgstr "本拠地で終わります。"
 
 msgid "Ends at your home city."
-msgstr ""
+msgstr "自宅のある都市で終わります。"
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home terminal."
-msgstr ""
+msgstr "本拠地まで約{distance}の場所で終わります。"
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home city."
-msgstr ""
+msgstr "自宅のある都市まで約{distance}の場所で終わります。"
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -22009,15 +22285,15 @@ msgstr "市場：緩いので、この積荷は普段より安くなります。
 
 #. placeholders: {line}
 msgid "Destination market: {line}"
-msgstr ""
+msgstr "行き先の市場：{line}"
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent above average for this corridor."
-msgstr ""
+msgstr "路線運賃：この路線の平均より約{pct}パーセント高い報酬です。"
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
-msgstr ""
+msgstr "路線運賃：この路線の平均より約{pct}パーセント低い報酬です。"
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -22118,18 +22394,18 @@ msgid ""
 msgstr " {highway}の春の重量制限により、このトラックの総重量は{weight_text}までです。"
 
 msgid "Choose a carrier"
-msgstr ""
+msgstr "運送会社を選ぶ"
 
 msgid "Escape returns to the terminal."
 msgstr "Escape でターミナルに戻ります。"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
-msgstr ""
+msgstr "{carrier}にとどまる：{city}ターミナル"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: moves your home to {city}"
-msgstr ""
+msgstr "{carrier}にとどまる：本拠地を{city}に移す"
 
 #. placeholders: {t}
 msgid " Truck starts at {t}."
@@ -22137,25 +22413,25 @@ msgstr " トラックは{t}から始まります。"
 
 #. one sentence of a longer line
 msgid "Double tap again to choose."
-msgstr ""
+msgstr "もう一度ダブルタップで選びます。"
 
 #. placeholders: {name}, {summary}, {starts}
 msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
-msgstr ""
+msgstr "{name}。{summary}{starts}後から変えられません。もう一度ダブルタップで選びます。"
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
 msgid "{summary}{starts} This is final."
-msgstr ""
+msgstr "{summary}{starts}後から変えられません。"
 
 #. one sentence of a longer line
 msgid "Press Enter again to choose."
-msgstr ""
+msgstr "もう一度 Enter を押すと選びます。"
 
 #. placeholders: {name}, {summary}, {starts}
 msgid ""
 "{name}. {summary}{starts} This is final. Press Enter again to choose."
-msgstr ""
+msgstr "{name}。{summary}{starts}後から変えられません。もう一度 Enter を押すと選びます。"
 
 msgid "Close out this career"
 msgstr "このキャリアを閉じる"
@@ -22265,13 +22541,13 @@ msgstr "{city_name}、{state}、空荷で{distance_text}"
 
 #. placeholders: {city}
 msgid "Drive empty to {city} without a trailer."
-msgstr ""
+msgstr "トレーラーなしで{city}まで空車で走ります。"
 
 msgid "Browse by region"
-msgstr ""
+msgstr "地域で探す"
 
 msgid "Pick any reachable city on the map by region."
-msgstr ""
+msgstr "地図上の行ける都市を、地域から選びます。"
 
 msgid "Pay down what you owe"
 msgstr "借りている額を返済する"
@@ -22389,7 +22665,7 @@ msgid "Based in {lane_area}."
 msgstr "{lane_area}を拠点としています。"
 
 msgid "No carrier hires near your home or in your province right now"
-msgstr ""
+msgstr "今は、自宅の近くにも州内にも採用している運送会社がありません"
 
 msgid "No carrier hires near your home or in your state right now"
 msgstr "今は、本拠地の近くにも州内にも、採用している運送会社がありません"
@@ -22399,49 +22675,49 @@ msgstr "ターミナルに戻ります。"
 
 #. placeholders: {town}
 msgid "Sailings from {town} and the fare for your truck."
-msgstr ""
+msgstr "{town}発の便と、トラックの運賃。"
 
 #. placeholders: {town}
 msgid "Ferry sailings from {town}"
-msgstr ""
+msgstr "{town}発のフェリーの便"
 
 #. placeholders: {city}
 msgid "Ferry to {city}"
-msgstr ""
+msgstr "{city}行きのフェリー"
 
 #. placeholders: {grouped}, {money_text}
 #. one sentence of a longer line
 msgid "The fare is {grouped} Canadian dollars, or {money_text}."
-msgstr ""
+msgstr "運賃は{grouped}カナダドル、つまり{money_text}です。"
 
 #. placeholders: {grouped}, {money_text}, {money_text2}
 msgid ""
 "The fare is {grouped} Canadian dollars, or {money_text}. You have "
 "{money_text2}."
-msgstr ""
+msgstr "運賃は{grouped}カナダドル、つまり{money_text}です。所持金は{money_text2}です。"
 
 #. placeholders: {money_text}
 #. one sentence of a longer line
 msgid "The fare is {money_text}."
-msgstr ""
+msgstr "運賃は{money_text}です。"
 
 #. placeholders: {money_text}, {money_text2}
 msgid "The fare is {money_text}. You have {money_text2}."
-msgstr ""
+msgstr "運賃は{money_text}です。所持金は{money_text2}です。"
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr ""
+msgstr "{city}に着岸しました。"
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
-msgstr ""
+msgstr "{city}に着岸しました。{weekday}、{time}。勤務外{span_text}。"
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} off duty."
-msgstr ""
+msgstr "勤務外{span_text}。"
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
@@ -22455,12 +22731,12 @@ msgstr "休息{span_text}。"
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
-msgstr ""
+msgstr "{city}に着岸しました。{weekday}、{time}。スリーパーで{span_text}。"
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth."
-msgstr ""
+msgstr "スリーパーで{span_text}。"
 
 msgid " Weekly hours reset."
 msgstr " 週間時間がリセットされました。"
@@ -22468,40 +22744,40 @@ msgstr " 週間時間がリセットされました。"
 #. placeholders: {grouped}
 msgid ""
 " You have {grouped} dollars. The rest of the fare goes on what you owe."
-msgstr ""
+msgstr " 所持金は{grouped}ドルです。残りの運賃は借金に加わります。"
 
 #. one sentence of a longer line
 msgid "The rest of the fare goes on what you owe."
-msgstr ""
+msgstr "残りの運賃は借金に加わります。"
 
 msgid " The fare goes on what you owe."
-msgstr ""
+msgstr " 運賃は借金に加わります。"
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} Canadian dollars"
-msgstr ""
+msgstr "{grouped}カナダドルで乗船"
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
-msgstr ""
+msgstr "{grouped}ドルで乗船"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。勤務外{span_text}。{owed}"
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
-msgstr ""
+msgstr "到着は{arrives}。"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
-msgstr ""
+msgstr "勤務外{span_text}。{owed}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。休息{span_text}。{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
@@ -22511,63 +22787,67 @@ msgstr "休息{span_text}。{owed}"
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。スリーパーで{span_text}。{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "スリーパーで{span_text}。{owed}"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
-msgstr ""
+msgstr "{city}：{sails}出航、{arrives}到着、{grouped}カナダドル"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
-msgstr ""
+msgstr "{city}：{sails}出航、{arrives}到着、{grouped}ドル"
 
 #. placeholders: {operator}, {span_text}
 msgid "{operator}. {span_text} aboard."
-msgstr ""
+msgstr "{operator}。船上で{span_text}。"
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
-msgstr ""
+msgstr "船上で{span_text}。"
 
 #. placeholders: {town}, {sails}, {check_in}
 msgid ""
 "Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
-msgstr ""
+msgstr "{town}発のフェリーを予約しました：{sails}出航、{check_in}までにチェックイン。"
 
 #. placeholders: {grouped}
 msgid " The fare, {grouped} dollars, comes out of this load's pay."
-msgstr ""
+msgstr " 運賃{grouped}ドルは、この積荷の報酬から差し引かれます。"
 
 #. placeholders: {receiver}, {town}
 msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
-msgstr ""
+msgstr "配車係は、{town}からのフェリー経由で{receiver}へのルートを組みました。 "
 
 #. one sentence of a longer line
 msgid "Dispatch has no load for you here."
-msgstr ""
+msgstr "ここには配車できる積荷がありません。"
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
 msgstr ""
+"ここには配車できる積荷がありません。運送会社が{destination}行きのフェリー代を払います。{sails}出航。到着は{arrives}。勤務外"
+"{span_text}。"
 
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
-msgstr ""
+msgstr "運送会社が{destination}行きのフェリー代を払います。"
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
+"ここには配車できる積荷がありません。運送会社が{destination}行きのフェリー代を払います。{sails}出航。到着は{arrives}。休息{"
+"span_text}。"
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
@@ -22575,10 +22855,12 @@ msgid ""
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
 "sleeper berth."
 msgstr ""
+"ここには配車できる積荷がありません。運送会社が{destination}行きのフェリー代を払います。{sails}出航。到着は{arrives}。スリー"
+"パーで{span_text}。"
 
 #. placeholders: {sails}
 msgid "Sails {sails}."
-msgstr ""
+msgstr "{sails}出航。"
 
 msgid "job"
 msgstr "依頼"
@@ -22603,7 +22885,7 @@ msgstr "ターミナル"
 
 #. placeholders: {city}
 msgid "Home in {city}"
-msgstr ""
+msgstr "{city}の自宅"
 
 msgid "First-day briefing"
 msgstr "初日の説明"
@@ -22613,31 +22895,31 @@ msgstr "キャリアプラン"
 
 #. one sentence of a longer line
 msgid "Stay, or pick who you drive for next."
-msgstr ""
+msgstr "とどまるか、次に働く会社を選んでください。"
 
 #. placeholders: {carrier}
 #. one sentence of a longer line
 msgid "{carrier} changed where it runs."
-msgstr ""
+msgstr "{carrier}は営業地域を変えました。"
 
 #. placeholders: {carrier}
 msgid ""
 "{carrier} changed where it runs. Stay, or pick who you drive for next."
-msgstr ""
+msgstr "{carrier}は営業地域を変えました。とどまるか、次に働く会社を選んでください。"
 
 #. one sentence of a longer line
 msgid "Pick who you drive for next."
-msgstr ""
+msgstr "次に働く会社を選んでください。"
 
 #. placeholders: {carrier}, {city}
 #. one sentence of a longer line
 msgid "{carrier} no longer dispatches from {city}."
-msgstr ""
+msgstr "{carrier}は{city}からの配車をやめました。"
 
 #. placeholders: {carrier}, {city}
 msgid ""
 "{carrier} no longer dispatches from {city}. Pick who you drive for next."
-msgstr ""
+msgstr "{carrier}は{city}からの配車をやめました。次に働く会社を選んでください。"
 
 msgid "No nearby cities are reachable from here."
 msgstr "ここから行ける近くの都市はありません。"
@@ -22713,7 +22995,7 @@ msgid "Already rested. Enter again to sleep anyway."
 msgstr "もう十分休んでいます。それでも寝るなら、もう一度Enterを押してください。"
 
 msgid "sleep at home"
-msgstr ""
+msgstr "自宅で眠る"
 
 msgid "terminal sleep"
 msgstr "ターミナルでの睡眠"
@@ -22721,7 +23003,7 @@ msgstr "ターミナルでの睡眠"
 #. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}.{cycle}{board_note}"
-msgstr ""
+msgstr "{clock_text}、{time_of_day}です。{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Slept 10 hours."
@@ -22730,7 +23012,7 @@ msgstr "10時間眠りました。"
 #. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
-msgstr ""
+msgstr "10時間眠りました。{clock_text}、{time_of_day}です。{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Nothing to wait out."
@@ -22913,6 +23195,8 @@ msgid ""
 "of service, no load, no pay. The ferry to Bellingham sails from Haines and "
 "Skagway."
 msgstr ""
+"近くの都市の配車ボードまで空車で走ります。燃料と運転時間を使い、積荷も報酬もありません。Bellingham行きのフェリーはHainesとSkagway"
+"から出ます。"
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
@@ -22920,10 +23204,10 @@ msgid ""
 msgstr "配車ボードを見に、近くの都市まで空荷で走ります。燃料と運転時間を使い、積荷も報酬もありません。"
 
 msgid "Ferry sailings"
-msgstr ""
+msgstr "フェリーの便"
 
 msgid "Take time off here"
-msgstr ""
+msgstr "ここで休みを取る"
 
 msgid ""
 "Take one to three days off. Two or more days reset your weekly hours."
@@ -22933,20 +23217,20 @@ msgid "Take one to three days off."
 msgstr "1日から3日休みます。"
 
 msgid "Destination request: none"
-msgstr ""
+msgstr "行き先の希望：なし"
 
 #. placeholders: {city}
 msgid "Destination request: {city}"
-msgstr ""
+msgstr "行き先の希望：{city}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
-msgstr ""
+msgstr "行き先の希望：{city}に到着"
 
 msgid ""
 "Ask dispatch to favor paid loads heading toward any city on the map, or "
 "clear your current request."
-msgstr ""
+msgstr "地図上の好きな都市へ向かう有償の積荷を優先するよう配車係に頼むか、今の希望を取り消します。"
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -23074,54 +23358,54 @@ msgid "The backup will keep retrying in the background."
 msgstr "バックアップはバックグラウンドで再試行を続けます。"
 
 msgid "Park at the terminal and go home"
-msgstr ""
+msgstr "ターミナルに駐車して自宅に帰る"
 
 msgid "Leave the truck at your carrier terminal and go to your home city."
-msgstr ""
+msgstr "運送会社のターミナルにトラックを置いて、自宅のある都市に帰ります。"
 
 msgid "Park the truck at home"
-msgstr ""
+msgstr "トラックを自宅に駐車する"
 
 msgid ""
 "Your carrier lets you park here for home time. Return the truck to the "
 "terminal when you go back to work."
-msgstr ""
+msgstr "運送会社が、自宅での休みの間ここに駐車することを認めています。仕事に戻るときは、トラックをターミナルに戻してください。"
 
 #. placeholders: {home}
 #. one sentence of a longer line
 msgid "You're home in {home}."
-msgstr ""
+msgstr "{home}の自宅に帰りました。"
 
 #. placeholders: {home}
 msgid "You're home in {home}. Your truck is parked at home."
-msgstr ""
+msgstr "{home}の自宅に帰りました。トラックは自宅に駐車しています。"
 
 #. one sentence of a longer line
 msgid "Your truck is parked at home."
-msgstr ""
+msgstr "トラックは自宅に駐車しています。"
 
 #. placeholders: {home}, {name}
 msgid "You're home in {home}. Your truck is parked at {name}."
-msgstr ""
+msgstr "{home}の自宅に帰りました。トラックは{name}に駐車しています。"
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "Your truck is parked at {name}."
-msgstr ""
+msgstr "トラックは{name}に駐車しています。"
 
 msgid "Return to work"
-msgstr ""
+msgstr "仕事に戻る"
 
 msgid ""
 "Return to your carrier terminal. If your truck is at home, take it back "
 "with you."
-msgstr ""
+msgstr "運送会社のターミナルに戻ります。トラックが自宅にあれば、一緒に乗って行きます。"
 
 msgid "Sleep 10 hours"
 msgstr "10時間眠る"
 
 msgid "Rest off duty at home."
-msgstr ""
+msgstr "自宅で勤務外の休みを取ります。"
 
 msgid "Logbook"
 msgstr "運転日誌"
@@ -23133,48 +23417,48 @@ msgid "Quit to main menu"
 msgstr "メインメニューに戻る"
 
 msgid "Not enough money for a motel room."
-msgstr ""
+msgstr "モーテルの部屋に泊まるお金が足りません。"
 
 msgid "cycle restart"
-msgstr ""
+msgstr "サイクルリスタート"
 
 msgid " Dispatch board open."
-msgstr ""
+msgstr " 配車ボードが開きました。"
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Motel, {grouped} dollars."
-msgstr ""
+msgstr "モーテル、{grouped}ドル。"
 
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
-msgstr ""
+msgstr "モーテル、{grouped}ドル。{rested_line}{board_note}"
 
 msgid "Home base relocation is not available here."
-msgstr ""
+msgstr "ここでは本拠地を移せません。"
 
 #. placeholders: {grouped}
 msgid "You need {grouped} dollars to move your home base here."
-msgstr ""
+msgstr "ここに本拠地を移すには{grouped}ドルが必要です。"
 
 #. placeholders: {grouped2}
 #. one sentence of a longer line
 msgid "Balance: {grouped2} dollars."
-msgstr ""
+msgstr "残高：{grouped2}ドル。"
 
 #. placeholders: {spoken}, {grouped}
 #. one sentence of a longer line
 msgid "Home base moved to {spoken} for {grouped} dollars."
-msgstr ""
+msgstr "{grouped}ドルで本拠地を{spoken}に移しました。"
 
 #. placeholders: {spoken}, {grouped}, {grouped2}
 msgid ""
 "Home base moved to {spoken} for {grouped} dollars. Balance: {grouped2} "
 "dollars."
-msgstr ""
+msgstr "{grouped}ドルで本拠地を{spoken}に移しました。残高：{grouped2}ドル。"
 
 msgid "Sleep or take time off here before another road trip."
-msgstr ""
+msgstr "次のロードトリップの前に、ここで眠るか休みを取ってください。"
 
 msgid "Sleep or take time off here before you drive for work."
 msgstr "仕事で運転する前に、ここで眠るか休みを取ってください。"
@@ -23185,122 +23469,122 @@ msgstr "その都市へのルートがありません。"
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Personal road trips go up to {cap}, about a day's drive."
-msgstr ""
+msgstr "個人のロードトリップは最長{cap}、およそ一日で走れる距離までです。"
 
 #. placeholders: {cap}, {destination}, {dist}
 msgid ""
 "Personal road trips go up to {cap}, about a day's drive. {destination} is "
 "{dist} away."
-msgstr ""
+msgstr "個人のロードトリップは最長{cap}、およそ一日で走れる距離までです。{destination}までは{dist}です。"
 
 #. placeholders: {destination}, {dist}
 #. one sentence of a longer line
 msgid "{destination} is {dist} away."
-msgstr ""
+msgstr "{destination}までは{dist}です。"
 
 #. one sentence of a longer line
 msgid "Off duty, no deadline."
-msgstr ""
+msgstr "勤務外、期限なし。"
 
 #. placeholders: {spoken_dest}, {dist}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist}."
-msgstr ""
+msgstr "{spoken_dest}への個人のロードトリップ、{dist}。"
 
 #. placeholders: {spoken_dest}, {dist}
 msgid "Personal road trip to {spoken_dest}, {dist}. Off duty, no deadline."
-msgstr ""
+msgstr "{spoken_dest}への個人のロードトリップ、{dist}。勤務外、期限なし。"
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "{spoken_dest}への個人のロードトリップ、{hw}経由で{dist}。"
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid ""
 "Personal road trip to {spoken_dest}, {dist} on {hw}. Off duty, no deadline."
-msgstr ""
+msgstr "{spoken_dest}への個人のロードトリップ、{hw}経由で{dist}。勤務外、期限なし。"
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "トレーラーなしで{spoken_dest}へ、{hw}経由で{dist}。"
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}. No pay."
-msgstr ""
+msgstr "トレーラーなしで{spoken_dest}へ、{hw}経由で{dist}。報酬なし。"
 
 #. one sentence of a longer line
 msgid "No pay."
 msgstr "報酬はありません。"
 
 msgid "Destination request"
-msgstr ""
+msgstr "行き先の希望"
 
 msgid "Destination request cleared."
-msgstr ""
+msgstr "行き先の希望を取り消しました。"
 
 #. placeholders: {city}
 msgid "Destination request: working toward {city}. "
-msgstr ""
+msgstr "行き先の希望：{city}に向かっています。 "
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}. "
-msgstr ""
+msgstr "行き先の希望：{city}に到着しました。 "
 
 msgid "Destination request. "
-msgstr ""
+msgstr "行き先の希望。 "
 
 msgid "Change destination request"
-msgstr ""
+msgstr "行き先の希望を変える"
 
 msgid "Pick any reachable region and city on the map."
-msgstr ""
+msgstr "地図上の行ける地域と都市を選びます。"
 
 msgid "Clear destination request"
-msgstr ""
+msgstr "行き先の希望を取り消す"
 
 msgid "Stop steering dispatch offers toward a requested city."
-msgstr ""
+msgstr "希望した都市に向けて配車を寄せるのをやめます。"
 
 msgid "Destination request: pick a region"
-msgstr ""
+msgstr "行き先の希望：地域を選ぶ"
 
 msgid "Pick a region, then a city. Escape backs out."
-msgstr ""
+msgstr "地域を選んでから、都市を選んでください。Escape で戻ります。"
 
 #. placeholders: {region_label}
 msgid "Cities in {region_label}."
-msgstr ""
+msgstr "{region_label}の都市。"
 
 #. placeholders: {region_menu_name}
 msgid "Destination request: {region_menu_name}"
-msgstr ""
+msgstr "行き先の希望：{region_menu_name}"
 
 msgid "Escape picks another region."
-msgstr ""
+msgstr "Escape で別の地域を選びます。"
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}. You are already there."
-msgstr ""
+msgstr "行き先の希望を{spoken}にしました。すでにそこにいます。"
 
 #. one sentence of a longer line
 msgid "You are already there."
-msgstr ""
+msgstr "すでにそこにいます。"
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}."
-msgstr ""
+msgstr "行き先の希望を{spoken}にしました。"
 
 #. placeholders: {spoken}
 msgid "Work dispatch loads toward {spoken}."
-msgstr ""
+msgstr "{spoken}に向かう積荷を配車してもらいます。"
 
 msgid "Back to regions"
-msgstr ""
+msgstr "地域に戻る"
 
 msgid "time off"
-msgstr ""
+msgstr "休み"
 
 msgid "days"
 msgstr "日"
@@ -23308,46 +23592,48 @@ msgstr "日"
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
 msgid "Fully rested.{cycle_note}{board_note}"
-msgstr ""
+msgstr "しっかり休めました。{cycle_note}{board_note}"
 
 #. placeholders: {days}, {day_word}, {city_spoken}
 #. one sentence of a longer line
 msgid "Took {days} {day_word} off in {city_spoken}."
-msgstr ""
+msgstr "{city_spoken}で{days}{day_word}休みました。"
 
 #. placeholders: {days}, {day_word}, {city_spoken}, {clock_text}, {time_of_day}, {cycle_note}, {board_note}
 msgid ""
 "Took {days} {day_word} off in {city_spoken}. It is {clock_text}, "
 "{time_of_day}. Fully rested.{cycle_note}{board_note}"
 msgstr ""
+"{city_spoken}で{days}{day_word}休みました。{clock_text}、{time_of_day}です。しっかり休めました。{"
+"cycle_note}{board_note}"
 
 #. one sentence of a longer line
 msgid "Double tap again to confirm."
-msgstr ""
+msgstr "もう一度ダブルタップで確定します。"
 
 #. placeholders: {here}, {grouped}
 #. one sentence of a longer line
 msgid "Move your home base to {here} for {grouped} dollars?"
-msgstr ""
+msgstr "{grouped}ドルで本拠地を{here}に移しますか？"
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Double tap again to "
 "confirm."
-msgstr ""
+msgstr "{grouped}ドルで本拠地を{here}に移しますか？もう一度ダブルタップで確定します。"
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Press Enter again to "
 "confirm."
-msgstr ""
+msgstr "{grouped}ドルで本拠地を{here}に移しますか？もう一度 Enter を押すと確定します。"
 
 #. one sentence of a longer line
 msgid "Press Enter again to confirm."
-msgstr ""
+msgstr "もう一度 Enter を押すと確定します。"
 
 msgid "Take 1 day off: 24 hours"
-msgstr ""
+msgstr "1日休む：24時間"
 
 msgid "Advance 24 hours with full rest."
 msgstr "十分に休んで24時間進めます。"
@@ -23378,43 +23664,43 @@ msgstr "十分に休んで72時間進めます。"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
-msgstr ""
+msgstr "本拠地を{city}に移す：もう一度ダブルタップで確定"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: press Enter again to confirm"
-msgstr ""
+msgstr "本拠地を{city}に移す：もう一度 Enter を押して確定"
 
 #. placeholders: {city}, {fee}
 msgid "Move home base to {city}: {fee} dollars"
-msgstr ""
+msgstr "本拠地を{city}に移す：{fee}ドル"
 
 msgid "Relocate your own-authority home base and terminal to this city."
-msgstr ""
+msgstr "独自の運送許可の本拠地とターミナルを、この都市に移します。"
 
 msgid "Clear your destination request without waiting."
-msgstr ""
+msgstr "待たずに行き先の希望を取り消します。"
 
 msgid "Browse cities by region"
-msgstr ""
+msgstr "地域から都市を探す"
 
 msgid "Escape goes back."
-msgstr ""
+msgstr "Escape で戻ります。"
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
+msgstr "空車で走る：{region_menu_name}"
 
 #. placeholders: {spoken}, {dist}
 msgid "{spoken}, {dist} empty"
-msgstr ""
+msgstr "{spoken}、空車で{dist}"
 
 #. placeholders: {spoken}
 msgid "Choose empty travel mode to {spoken}."
-msgstr ""
+msgstr "{spoken}への空車移動の方法を選びます。"
 
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
-msgstr ""
+msgstr "トレーラーなしで{spoken}へ走る"
 
 msgid "Empty reposition, uses driving hours"
 msgstr "空車回送、運転時間を使う"
@@ -23422,7 +23708,7 @@ msgstr "空車回送、運転時間を使う"
 msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
-msgstr ""
+msgstr "業務としての空車移動。燃料と運転時間を使います。到着すると、行き先の配車ボードが開きます。"
 
 msgid "Personal road trip, uses no hours"
 msgstr "個人のロードトリップ、時間を使わない"
@@ -23431,16 +23717,16 @@ msgstr "個人のロードトリップ、時間を使わない"
 msgid ""
 "Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
 "town before driving again."
-msgstr ""
+msgstr "燃料、疲労、天気、周囲の車はそのまま有効です。また運転する前に、町で眠るか休みを取ってください。"
 
 #. one sentence of a longer line
 msgid "No deadline and no hours of service used."
-msgstr ""
+msgstr "期限はなく、運転時間も使いません。"
 
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Off-duty personal travel, up to {cap}."
-msgstr ""
+msgstr "勤務外の個人の移動、最長{cap}。"
 
 #. placeholders: {cap}
 msgid ""
@@ -23448,6 +23734,8 @@ msgid ""
 "used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
 "off in town before driving again."
 msgstr ""
+"勤務外の個人の移動、最長{cap}。期限はなく、運転時間も使いません。燃料、疲労、天気、周囲の車はそのまま有効です。また運転する前に、町で眠るか休みを取"
+"ってください。"
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -23621,10 +23909,12 @@ msgid ""
 "to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
 "company wages. Your US authority ends with it. Press Enter again to do it."
 msgstr ""
+"社員ドライバーに戻ると、所有するトラクターとトレーラーをすべて{grouped}ドルで{carrier}に引き渡し、会社の給料で運送会社のトラクターに乗"
+"ることになります。米国の運送許可もそこで終わります。実行するにはもう一度 Enter を押してください。"
 
 #. one sentence of a longer line
 msgid "Your US authority ends with it."
-msgstr ""
+msgstr "米国の運送許可もそこで終わります。"
 
 #. placeholders: {carrier}, {grouped}
 msgid ""
@@ -23633,10 +23923,12 @@ msgid ""
 "company wages. Your Canadian authority ends with it. Press Enter again to "
 "do it."
 msgstr ""
+"社員ドライバーに戻ると、所有するトラクターとトレーラーをすべて{grouped}ドルで{carrier}に引き渡し、会社の給料で運送会社のトラクターに乗"
+"ることになります。カナダの運送許可もそこで終わります。実行するにはもう一度 Enter を押してください。"
 
 #. one sentence of a longer line
 msgid "Your Canadian authority ends with it."
-msgstr ""
+msgstr "カナダの運送許可もそこで終わります。"
 
 msgid "Not available yet."
 msgstr "まだ利用できません。"
@@ -23719,6 +24011,8 @@ msgid ""
 "compliance, trailer, truck and billing fees. US authority is a separate "
 "application on this screen."
 msgstr ""
+"独自の運送許可が有効になりました。開業費用は{cost}ドル。残りは{left}ドルです。配車ボードに直接取引の貨物が表示されるようになりました。精算に"
+"は保険、法令対応、トレーラー、トラック、請求の手数料が含まれます。米国の運送許可は、この画面で別に申請します。"
 
 #. one sentence of a longer line
 msgid ""
@@ -23728,15 +24022,15 @@ msgstr "精算には保険、法令順守、トレーラー、トラック、請
 #. placeholders: {cost}
 #. one sentence of a longer line
 msgid "Startup cost {cost} dollars."
-msgstr ""
+msgstr "開業費用は{cost}ドル。"
 
 #. one sentence of a longer line
 msgid "US authority is a separate application on this screen."
-msgstr ""
+msgstr "米国の運送許可は、この画面で別に申請します。"
 
 #. one sentence of a longer line
 msgid "Canadian authority is a separate application on this screen."
-msgstr ""
+msgstr "カナダの運送許可は、この画面で別に申請します。"
 
 #. placeholders: {cost}, {left}
 msgid ""
@@ -23745,6 +24039,8 @@ msgid ""
 "compliance, trailer, truck and billing fees. Canadian authority is a "
 "separate application on this screen."
 msgstr ""
+"独自の運送許可が有効になりました。開業費用は{cost}ドル。残りは{left}ドルです。配車ボードに直接取引の貨物が表示されるようになりました。精算に"
+"は保険、法令対応、トレーラー、トラック、請求の手数料が含まれます。カナダの運送許可は、この画面で別に申請します。"
 
 #. one sentence of a longer line
 msgid "Business status."
@@ -23821,15 +24117,15 @@ msgstr "直接取引の貨物があります。精算には保険、法令順守
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: double tap again to confirm"
-msgstr ""
+msgstr "本拠地を{here_name}に移す：もう一度ダブルタップで確定"
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: press Enter again to confirm"
-msgstr ""
+msgstr "本拠地を{here_name}に移す：もう一度 Enter を押して確定"
 
 #. placeholders: {here_name}, {fee}
 msgid "Move home base to {here_name}: {fee} dollars"
-msgstr ""
+msgstr "本拠地を{here_name}に移す：{fee}ドル"
 
 msgid "Authority prep reserve: set"
 msgstr "運送許可の準備金：積立済み"
@@ -23888,7 +24184,7 @@ msgid "What the transponder still needs."
 msgstr "トランスポンダーにまだ必要なもの。"
 
 msgid "Escape returns to the garage."
-msgstr ""
+msgstr "Escape でガレージに戻ります。"
 
 msgid "Trailers"
 msgstr "トレーラー"
@@ -24003,10 +24299,10 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "すべての積荷のトレーラーは運送会社が用意します。"
 
 msgid "With your own authority you buy trailers outright."
-msgstr ""
+msgstr "独自の運送許可があれば、トレーラーは買い取りになります。"
 
 msgid "Enter books a course. Escape returns to the terminal."
-msgstr ""
+msgstr "Enter で講習を予約します。Escape でターミナルに戻ります。"
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -24095,128 +24391,128 @@ msgid "Return to the terminal menu."
 msgstr "ターミナルのメニューに戻ります。"
 
 msgid "US authority: active"
-msgstr ""
+msgstr "米国の運送許可：有効"
 
 msgid "Canadian authority: active"
-msgstr ""
+msgstr "カナダの運送許可：有効"
 
 msgid ""
 "Dispatch lists loads into the United States, and through it to other "
 "provinces."
-msgstr ""
+msgstr "配車ボードに、米国行きの積荷と、米国経由でほかの州へ行く積荷が表示されます。"
 
 msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
-msgstr ""
+msgstr "配車ボードに、カナダ行きの積荷と、カナダ経由でAlaskaへ行く積荷が表示されます。"
 
 #. placeholders: {day}
 msgid "US authority: applied, approval expected {day}"
-msgstr ""
+msgstr "米国の運送許可：申請済み、承認予定は{day}"
 
 #. placeholders: {day}
 msgid "Canadian authority: applied, approval expected {day}"
-msgstr ""
+msgstr "カナダの運送許可：申請済み、承認予定は{day}"
 
 msgid "Loads into the United States open when the approval comes through."
-msgstr ""
+msgstr "承認が下りると、米国行きの積荷が開放されます。"
 
 msgid "Loads into Canada open when the approval comes through."
-msgstr ""
+msgstr "承認が下りると、カナダ行きの積荷が開放されます。"
 
 #. placeholders: {fee}
 msgid "Apply for US authority: {fee} dollars"
-msgstr ""
+msgstr "米国の運送許可を申請：{fee}ドル"
 
 #. placeholders: {fee}
 msgid "Apply for Canadian authority: {fee} dollars"
-msgstr ""
+msgstr "カナダの運送許可を申請：{fee}ドル"
 
 msgid ""
 "Opens loads into the United States, and through it to other provinces. "
 "Approval takes about 10 days."
-msgstr ""
+msgstr "米国行きの積荷と、米国経由でほかの州へ行く積荷が開放されます。承認には約10日かかります。"
 
 msgid ""
 "Opens loads into Canada, and through Canada to Alaska. Approval takes about "
 "10 days."
-msgstr ""
+msgstr "カナダ行きの積荷と、カナダ経由でAlaskaへ行く積荷が開放されます。承認には約10日かかります。"
 
 msgid "US authority locked"
-msgstr ""
+msgstr "米国の運送許可：ロック中"
 
 msgid "Canadian authority locked"
-msgstr ""
+msgstr "カナダの運送許可：ロック中"
 
 msgid "What the application still needs."
-msgstr ""
+msgstr "申請にまだ必要なもの。"
 
 #. one sentence of a longer line
 msgid "US authority locked."
-msgstr ""
+msgstr "米国の運送許可はロック中です。"
 
 #. placeholders: {reasons}
 msgid "US authority locked. {reasons}"
-msgstr ""
+msgstr "米国の運送許可はロック中です。{reasons}"
 
 #. one sentence of a longer line
 msgid "Canadian authority locked."
-msgstr ""
+msgstr "カナダの運送許可はロック中です。"
 
 #. placeholders: {reasons}
 msgid "Canadian authority locked. {reasons}"
-msgstr ""
+msgstr "カナダの運送許可はロック中です。{reasons}"
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for US authority: {fee} dollars."
-msgstr ""
+msgstr "米国の運送許可を申請しました：{fee}ドル。"
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for US authority: {fee} dollars. You have {left} dollars left. "
 "Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "米国の運送許可を申請しました：{fee}ドル。残りは{left}ドルです。承認には約10日かかり、運転している間に下ります。"
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "承認には約10日かかり、運転している間に下ります。"
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for Canadian authority: {fee} dollars."
-msgstr ""
+msgstr "カナダの運送許可を申請しました：{fee}ドル。"
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for Canadian authority: {fee} dollars. You have {left} dollars "
 "left. Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "カナダの運送許可を申請しました：{fee}ドル。残りは{left}ドルです。承認には約10日かかり、運転している間に下ります。"
 
 #. placeholders: {day}
 #. one sentence of a longer line
 msgid "Approval expected {day}."
-msgstr ""
+msgstr "承認予定は{day}です。"
 
 #. one sentence of a longer line
 msgid "US authority applied for."
-msgstr ""
+msgstr "米国の運送許可を申請済みです。"
 
 #. placeholders: {day}
 msgid "US authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "米国の運送許可を申請済みです。承認予定は{day}です。"
 
 #. one sentence of a longer line
 msgid "Canadian authority applied for."
-msgstr ""
+msgstr "カナダの運送許可を申請済みです。"
 
 #. placeholders: {day}
 msgid "Canadian authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "カナダの運送許可を申請済みです。承認予定は{day}です。"
 
 msgid "US authority active."
-msgstr ""
+msgstr "米国の運送許可が有効です。"
 
 msgid "Canadian authority active."
-msgstr ""
+msgstr "カナダの運送許可が有効です。"
 
 msgid "Owner-operator buy-in"
 msgstr "オーナードライバーの買い取り"
@@ -24327,78 +24623,78 @@ msgid "Move to another carrier. {join}"
 msgstr "別の運送会社に移る。{join}"
 
 msgid "What you need before another carrier can hire you."
-msgstr ""
+msgstr "ほかの運送会社に採用される前に必要なこと。"
 
 msgid "Move to another carrier"
-msgstr ""
+msgstr "別の運送会社に移る"
 
 msgid ""
 "Review another company's driving seat, with or without moving your home."
-msgstr ""
+msgstr "本拠地を移す場合も移さない場合も、別の会社の運転手の席を検討します。"
 
 msgid "Choose a carrier to review its offer."
-msgstr ""
+msgstr "運送会社を選んで、条件を確認します。"
 
 msgid "Carrier openings with relocation"
-msgstr ""
+msgstr "転居を伴う運送会社の求人"
 
 msgid "Confirm carrier change"
-msgstr ""
+msgstr "運送会社の変更を確定"
 
 msgid "That carrier offer is no longer available."
-msgstr ""
+msgstr "その運送会社の条件は、もう選べません。"
 
 #. one sentence of a longer line
 msgid ""
 "You leave your current company truck and start in the new carrier's truck."
-msgstr ""
+msgstr "今の会社のトラックを降りて、新しい運送会社のトラックで始めます。"
 
 #. one sentence of a longer line
 msgid "Your level and record carry over."
-msgstr ""
+msgstr "レベルと記録は引き継がれます。"
 
 #. placeholders: {offer}, {current}
 msgid ""
 "{offer}. You leave your current company truck and start in the new "
 "carrier's truck. Your level and record carry over. {current}"
-msgstr ""
+msgstr "{offer}。今の会社のトラックを降りて、新しい運送会社のトラックで始めます。レベルと記録は引き継がれます。{current}"
 
 msgid "Keep my current carrier"
-msgstr ""
+msgstr "今の運送会社のままにする"
 
 msgid "Accept offer and move"
-msgstr ""
+msgstr "条件を受けて移る"
 
 msgid "Look for work with relocation"
-msgstr ""
+msgstr "転居を伴う仕事を探す"
 
 msgid ""
 "Browse carriers hiring in other regions, including across the border."
-msgstr ""
+msgstr "国境の向こうも含め、ほかの地域で採用している運送会社を見ます。"
 
 msgid "United States"
-msgstr ""
+msgstr "アメリカ"
 
 #. placeholders: {offer}, {country}
 msgid "Move to {offer}, {country}"
-msgstr ""
+msgstr "{offer}に移る、{country}"
 
 #. placeholders: {offer}
 msgid "Move to {offer}"
-msgstr ""
+msgstr "{offer}に移る"
 
 msgid "Review the offer and where the company truck is waiting."
-msgstr ""
+msgstr "条件と、会社のトラックが待っている場所を確認します。"
 
 msgid "Back to previous menu"
-msgstr ""
+msgstr "前のメニューに戻る"
 
 msgid "Upgrades"
 msgstr "アップグレード"
 
 msgid ""
 "Enter buys the next tier, F1 is details. Escape returns to the garage."
-msgstr ""
+msgstr "Enter で次の段階を買います。F1 で詳細。Escape でガレージに戻ります。"
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -24607,18 +24903,18 @@ msgstr "給油：{volume_text}"
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Diesel here is {f} Canadian dollars a liter."
-msgstr ""
+msgstr "ここのディーゼルはリットルあたり{f}カナダドルです。"
 
 #. placeholders: {liters_text}, {grouped}
 #. one sentence of a longer line
 msgid "Refuel {liters_text} for {grouped} dollars."
-msgstr ""
+msgstr "{liters_text}を{grouped}ドルで給油。"
 
 #. placeholders: {liters_text}, {grouped}, {f}
 msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter."
-msgstr ""
+msgstr "{liters_text}を{grouped}ドルで給油。ここのディーゼルはリットルあたり{f}カナダドルです。"
 
 #. placeholders: {f}, {grouped}
 msgid "Refuel {f} gallons for {grouped} dollars"
@@ -24943,10 +25239,10 @@ msgid ""
 msgstr "{grouped}ドルでトラックを洗車しました。残りは{grouped2}ドルです。"
 
 msgid "Garage."
-msgstr ""
+msgstr "ガレージ。"
 
 msgid "Home terminal shop discount applied."
-msgstr ""
+msgstr "本拠地の整備工場の割引が適用されました。"
 
 msgid "Shut down the engine"
 msgstr "エンジンを止める"
@@ -25086,7 +25382,7 @@ msgid ""
 msgstr "春の重量制限でこの積荷が重量超過になるルートは、提示されません。"
 
 msgid "Escape repeats the pickup status."
-msgstr ""
+msgstr "Escape で積み込みの状況を繰り返します。"
 
 msgid "loaded"
 msgstr "積載"
@@ -25214,41 +25510,41 @@ msgid "{described} The swap cost {f} minutes."
 msgstr "{described}交換に{f}分かかりました。"
 
 msgid "waiting for pickup opening"
-msgstr ""
+msgstr "積み込み開始を待っています"
 
 #. placeholders: {clock}
 #. one sentence of a longer line
 msgid "It is {clock}."
-msgstr ""
+msgstr "{clock}です。"
 
 #. one sentence of a longer line
 msgid "Ready to check in."
-msgstr ""
+msgstr "受付できます。"
 
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Waited {f} hours until pickup opening."
-msgstr ""
+msgstr "積み込み開始まで{f}時間待ちました。"
 
 #. placeholders: {f}, {clock}
 msgid ""
 "Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
-msgstr ""
+msgstr "積み込み開始まで{f}時間待ちました。{clock}です。受付できます。"
 
 #. one sentence of a longer line
 msgid "Choose Wait for pickup to rest until opening."
-msgstr ""
+msgstr "「積み込みを待つ」を選ぶと、開始まで休めます。"
 
 #. placeholders: {when}, {f}
 #. one sentence of a longer line
 msgid "The freight is not ready until {when}, about {f} hours from now."
-msgstr ""
+msgstr "貨物の準備ができるのは{when}、今から約{f}時間後です。"
 
 #. placeholders: {when}, {f}
 msgid ""
 "The freight is not ready until {when}, about {f} hours from now. Choose "
 "Wait for pickup to rest until opening."
-msgstr ""
+msgstr "貨物の準備ができるのは{when}、今から約{f}時間後です。「積み込みを待つ」を選ぶと、開始まで休めます。"
 
 msgid "shipper check-in"
 msgstr "荷主での受付"
@@ -25492,7 +25788,7 @@ msgstr "{facility}に到着しました。"
 
 #. placeholders: {when}, {f}
 msgid "Wait for pickup at {when} ({f} hours)"
-msgstr ""
+msgstr "{when}の積み込みを待つ（{f}時間）"
 
 msgid "Rests in the berth until the shipping office opens."
 msgstr "発送事務所が開くまで寝台で休みます。"
@@ -25629,7 +25925,7 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr "クルーズ：一時停止   クルーズ速度：{target}"
 
 msgid "Enter starts the drive."
-msgstr ""
+msgstr "Enter で運転を始めます。"
 
 msgid "Route planning"
 msgstr "ルート計画"
@@ -26623,7 +26919,7 @@ msgid "pickup drive"
 msgstr "積み込みへの運転"
 
 msgid "personal road trip"
-msgstr ""
+msgstr "個人のロードトリップ"
 
 msgid "loaded delivery"
 msgstr "積荷を載せた配達"
@@ -26638,11 +26934,13 @@ msgid ""
 "Resuming {drive_name}: {destination}. {progress} {hours_used} hours in. "
 "{now}. {mode}. {report_lead}. {status}"
 msgstr ""
+"{drive_name}を再開：{destination}。{progress}{hours_used}時間経過。{now}。{mode}。{repor"
+"t_lead}。{status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in."
-msgstr ""
+msgstr "{progress}{hours_used}時間経過。"
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {deadline_game_h}, {now}, {mode}, {report_lead}, {status}
 msgid ""
@@ -26660,18 +26958,20 @@ msgstr "{progress}{deadline_game_h}時間中{hours_used}時間を使用。"
 #. placeholders: {drive_name}, {destination}
 #. one sentence of a longer line
 msgid "Resuming {drive_name} to {destination}."
-msgstr ""
+msgstr "{destination}への{drive_name}を再開します。"
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
 msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in, "
 "no deadline. {now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"{destination}への{drive_name}を再開します。{progress}{hours_used}時間経過、期限なし。{now}。{tra"
+"nsmission}{report_lead}。{status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in, no deadline."
-msgstr ""
+msgstr "{progress}{hours_used}時間経過、期限なし。"
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -26709,6 +27009,7 @@ msgstr "{now}です。"
 msgid "delivery"
 msgstr "配達"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "bond"
 msgstr ""
 
@@ -26805,35 +27106,35 @@ msgstr "二次検査に回されました。係官が45分かけてトレーラ�
 
 #. one sentence of a longer line
 msgid "Cleared in bond."
-msgstr ""
+msgstr "保税のまま通過を許可されました。"
 
 #. placeholders: {country}
 msgid "Cleared in bond. Welcome to {country}."
-msgstr ""
+msgstr "保税のまま通過を許可されました。{country}へようこそ。"
 
 #. one sentence of a longer line
 msgid "Officers examine the trailer for 45 minutes, then clear you in bond."
-msgstr ""
+msgstr "係官がトレーラーを45分間検査し、保税のまま通過を許可します。"
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you in bond. Welcome to {country}."
-msgstr ""
+msgstr "二次検査に回されました。係官がトレーラーを45分間検査し、保税のまま通過を許可します。{country}へようこそ。"
 
 #. placeholders: {country}
 msgid "Cleared. The bond is closed. Welcome to {country}."
-msgstr ""
+msgstr "通過を許可されました。保税運送は終了です。{country}へようこそ。"
 
 #. one sentence of a longer line
 msgid "The bond is closed."
-msgstr ""
+msgstr "保税運送は終了です。"
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you. The bond is closed. Welcome to {country}."
-msgstr ""
+msgstr "二次検査に回されました。係官がトレーラーを45分間検査し、通過を許可します。保税運送は終了です。{country}へようこそ。"
 
 #. one sentence of a longer line
 msgid ""
@@ -26845,31 +27146,31 @@ msgstr "係官がパスポートを求め、この積荷に提出されたeManif
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "eManifest filed for this load."
-msgstr ""
+msgstr "{booth}、{agency}。係官がパスポートを求め、この積荷のために提出されたeManifestを確認します。"
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest and "
 "bond for this load."
-msgstr ""
+msgstr "係官がパスポートを求め、この積荷の通過貨物の積荷目録と保税を確認します。"
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest and bond for this load."
-msgstr ""
+msgstr "{booth}、{agency}。係官がパスポートを求め、この積荷の通過貨物の積荷目録と保税を確認します。"
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest for "
 "this load."
-msgstr ""
+msgstr "係官がパスポートを求め、この積荷の通過貨物の積荷目録を確認します。"
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
-msgstr ""
+msgstr "{booth}、{agency}。係官がパスポートを求め、この積荷の通過貨物の積荷目録を確認します。"
 
 msgid "Answer the officer's questions and hand over your documents"
 msgstr "係官の質問に答え、書類を渡す"
@@ -26891,7 +27192,7 @@ msgstr "運転時間規制は一時停止、期限なし。"
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
 msgid "{now} Personal road trip, arrival in {eta} hours."
-msgstr ""
+msgstr "{now}個人のロードトリップ、{eta}時間後に到着。"
 
 #. placeholders: {now}, {eta}
 msgid ""
@@ -26902,13 +27203,14 @@ msgstr "{now}個人のロードトリップ、{eta}時間後に到着。運転�
 #. one sentence of a longer line
 msgid ""
 "Driving on your hours past the 75 kilometers of personal use, no deadline."
-msgstr ""
+msgstr "個人使用の75キロメートルを超えたので、運転時間に数えて走っています。期限なし。"
 
 #. placeholders: {now}, {eta}
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
 "past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"{now}個人のロードトリップ、{eta}時間後に到着。個人使用の75キロメートルを超えたので、運転時間に数えて走っています。期限なし。"
 
 #. placeholders: {tail}
 #. one sentence of a longer line
@@ -27141,24 +27443,24 @@ msgstr "Shift と選局キーでラジオ音量を 10 パーセントずつ変�
 #. placeholders: {favorite}
 #. one sentence of a longer line
 msgid "{favorite} saves the station as a favorite."
-msgstr ""
+msgstr "{favorite}で放送局をお気に入りに保存します。"
 
 #. placeholders: {favorite}, {remove_favorite}
 msgid ""
 "{favorite} saves the station as a favorite. {remove_favorite} removes it "
 "from favorites."
-msgstr ""
+msgstr "{favorite}で放送局をお気に入りに保存します。{remove_favorite}でお気に入りから外します。"
 
 #. placeholders: {remove_favorite}
 #. one sentence of a longer line
 msgid "{remove_favorite} removes it from favorites."
-msgstr ""
+msgstr "{remove_favorite}でお気に入りから外します。"
 
 #. placeholders: {radio_status}
 msgid ""
 "{radio_status} speaks station, favorite status, volume, and streamer-safe "
 "status."
-msgstr ""
+msgstr "{radio_status}で、放送局、お気に入りかどうか、音量、配信向けモードの状態を読み上げます。"
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -27396,7 +27698,7 @@ msgstr "{window}で運転席の窓を開け閉め、{fan}でファンの強さ�
 
 #. placeholders: {wipers}
 msgid "{wipers} wipers."
-msgstr ""
+msgstr "{wipers}でワイパー。"
 
 #. placeholders: {engine_brake}
 msgid "{engine_brake} engine brake."
@@ -27568,6 +27870,8 @@ msgid ""
 "{radio_status} reads radio status including whether the station is a "
 "favorite, and {now_playing} says what is playing."
 msgstr ""
+"{radio}でラジオのオンとオフ、{favorite}でお気に入りの保存と削除、{radio_status}でお気に入りかどうかを含むラジオの状態、{"
+"now_playing}で流れているものを読み上げます。"
 
 msgid "Start pauses and unpauses."
 msgstr "Start でポーズと再開。"
@@ -28175,7 +28479,7 @@ msgid "Fatigue: {fatigue} percent, {band}"
 msgstr "疲労：{fatigue}パーセント、{band}"
 
 msgid "Hours of service: paused (personal road trip)."
-msgstr ""
+msgstr "運転時間規制：一時停止中（個人のロードトリップ）。"
 
 #. placeholders: {context}
 msgid "HOS route: {context}"
@@ -28560,7 +28864,7 @@ msgid " Engine off, air {psi} psi."
 msgstr "エンジンオフ、エア圧{psi} psi。"
 
 msgid "Personal road trip, no deadline."
-msgstr ""
+msgstr "個人のロードトリップ、期限なし。"
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -29586,7 +29890,7 @@ msgstr ""
 "の信頼が下がります。"
 
 msgid "Hang up and go back."
-msgstr ""
+msgstr "電話を切って戻る"
 
 msgid "leg"
 msgstr "leg"
@@ -29620,7 +29924,7 @@ msgid " No usable chains under an active chain law."
 msgstr "チェーン規制が実施中なのに、使えるチェーンがありません。"
 
 msgid " No usable chains, stopped on a grade too icy to climb."
-msgstr ""
+msgstr " 使えるチェーンがなく、凍結で上れない勾配で止まっています。"
 
 #. placeholders: {cargo_damage_pct}
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -29827,7 +30131,7 @@ msgstr "停まっている場所へ整備士を送って直させます。"
 msgid ""
 "You have no chains that can go on, and the grade is too icy to climb. I'm "
 "sending road service out with a new set."
-msgstr ""
+msgstr "付けられるチェーンがなくて、勾配も凍って上れないんですね。新しいチェーンを持たせて出張修理を向かわせます。"
 
 msgid ""
 "You have no chains that can go on, and the chain law is up. I'm sending "
@@ -30049,13 +30353,13 @@ msgstr "select"
 #. one sentence of a longer line
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "警察官が通りすがりにトラックを見て、{detail}に気づきました。"
 
 #. placeholders: {detail}
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}. "
 "They are pulling you in for a walk-around inspection."
-msgstr ""
+msgstr "警察官が通りすがりにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
@@ -30064,18 +30368,18 @@ msgstr "車両の点検のため、停車を指示しています。"
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "州警察官が通りすがりにトラックを見て、{detail}に気づきました。"
 
 #. placeholders: {detail}
 msgid ""
 "A trooper looked the truck over as they passed and saw {detail}. They are "
 "pulling you in for a walk-around inspection."
-msgstr ""
+msgstr "州警察官が通りすがりにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A police officer saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "警察官が{detail}に気づき、トラックを確認しようとしています。"
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -30090,35 +30394,44 @@ msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。警察官が{detail}に気づき、トラックを確認しようとしています。ダブルタップでウインカーを出して、路肩に停まっ"
+"てください。"
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "州警察官が{detail}に気づき、トラックを確認しようとしています。"
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。州警察官が{detail}に気づき、トラックを確認しようとしています。ダブルタップでウインカーを出して、路肩に停ま"
+"ってください。"
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。警察官が{detail}に気づき、トラックを確認しようとしています。{control_hint}でウインカーを出し"
+"て、路肩に停まってください。"
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。州警察官が{detail}に気づき、トラックを確認しようとしています。{control_hint}でウインカーを出"
+"して、路肩に停まってください。"
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。警察官が{detail}に気づき、トラックを確認しようとしています。ウインカーを出して、路肩に停まってください。"
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
@@ -30129,52 +30442,59 @@ msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。州警察官が{detail}に気づき、トラックを確認しようとしています。ウインカーを出して、路肩に停まってください。"
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A police officer saw {seen}."
-msgstr ""
+msgstr "警察官に、{seen}ところを見られました。"
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Double tap to "
 "signal, then stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。警察官に、{seen}ところを見られました。ダブルタップでウインカーを出して、路肩に停まってください。"
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A trooper saw {seen}."
-msgstr ""
+msgstr "州警察官に、{seen}ところを見られました。"
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
 "then stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。州警察官に、{seen}ところを見られました。ダブルタップでウインカーを出して、路肩に停まってください。"
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。警察官に、{seen}ところを見られました。{control_hint}でウインカーを出して、路肩に停まってくださ"
+"い。"
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"後ろでパトカーのライトとサイレンです。州警察官に、{seen}ところを見られました。{control_hint}でウインカーを出して、路肩に停まってくだ"
+"さい。"
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal and stop "
 "on the shoulder."
-msgstr ""
+msgstr "後ろでパトカーのライトとサイレンです。警察官に、{seen}ところを見られました。ウインカーを出して、路肩に停まってください。"
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
 "shoulder."
-msgstr ""
+msgstr "後ろでパトカーのライトとサイレンです。州警察官に、{seen}ところを見られました。ウインカーを出して、路肩に停まってください。"
 
 msgid "observed"
 msgstr "observed"
@@ -30186,13 +30506,13 @@ msgstr "路肩での停車指示"
 msgid ""
 "A police officer saw visible truck damage at {damage_pct} percent and "
 "ordered a roadside safety inspection."
-msgstr ""
+msgstr "警察官が損傷{damage_pct}パーセントの目に見える車両の傷みに気づき、路上安全検査を命じました。"
 
 #. placeholders: {damage_pct}
 msgid ""
 "A trooper saw visible truck damage at {damage_pct} percent and ordered a "
 "roadside safety inspection."
-msgstr ""
+msgstr "州警察官が損傷{damage_pct}パーセントの目に見える車両の傷みに気づき、路上安全検査を命じました。"
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "高速道路に戻りました。次の安全な停車地でトラックを修理してください。"
@@ -30200,59 +30520,60 @@ msgstr "高速道路に戻りました。次の安全な停車地でトラック
 msgid ""
 "A police officer saw you running the chain control without chains on the "
 "drives."
-msgstr ""
+msgstr "警察官に、駆動輪にチェーンを付けずにチェーン規制区間を走っているところを見られました。"
 
 msgid ""
 "A trooper saw you running the chain control without chains on the drives."
-msgstr ""
+msgstr "州警察官に、駆動輪にチェーンを付けずにチェーン規制区間を走っているところを見られました。"
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr "高速道路に戻りました。次の規制区間の前にチェーンを付けてください。"
 
 msgid "A police officer watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "警察官に、前の車にぴったり詰めて走っているところを見られました。"
 
 msgid "A trooper watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "州警察官に、前の車にぴったり詰めて走っているところを見られました。"
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "高速道路に戻りました。車間を空けてください。"
 
 msgid "A police officer saw you running dark."
-msgstr ""
+msgstr "警察官に、無灯火で走っているところを見られました。"
 
 msgid "A trooper saw you running dark."
-msgstr ""
+msgstr "州警察官に、無灯火で走っているところを見られました。"
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "高速道路に戻りました。暗くなったらライトを点けてください。"
 
 #. placeholders: {what}
 msgid "A police officer pulled you over for {what}."
-msgstr ""
+msgstr "{what}ため、警察官に止められました。"
 
 #. placeholders: {what}
 msgid "A trooper pulled you over for {what}."
-msgstr ""
+msgstr "{what}ため、州警察官に止められました。"
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "高速道路に戻りました。追い越し以外は右車線を走ってください。"
 
 msgid "you running with no lights"
-msgstr ""
+msgstr "無灯火で走っていた"
 
 msgid "you following too close"
-msgstr ""
+msgstr "車間を詰めすぎていた"
 
 msgid "you in a left lane closed to trucks"
-msgstr ""
+msgstr "トラック通行禁止の左車線を走っていた"
 
 msgid "you running without chains"
-msgstr ""
+msgstr "チェーンなしで走っていた"
 
 msgid "you driving with visible damage"
-msgstr ""
+msgstr "目に見える損傷のまま走っていた"
 
+# leave empty: an unreachable fallback, never spoken
 msgid "you"
 msgstr ""
 
@@ -30494,7 +30815,7 @@ msgid "Pulling into the destination facility."
 msgstr "目的地の施設に入ります。"
 
 msgid "Parked at the ferry terminal."
-msgstr ""
+msgstr "フェリーターミナルに駐車しました。"
 
 msgid "Parked at destination. Dock and deliver."
 msgstr "目的地に駐車しました。荷降ろし場に着けて配達してください。"
@@ -30934,7 +31255,7 @@ msgid " for the {speed_value} limit"
 msgstr " 制限速度{speed_value}に合わせて"
 
 msgid "for the lower limit ahead"
-msgstr ""
+msgstr "この先の低い制限速度に合わせて"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit ahead"
@@ -31481,10 +31802,10 @@ msgid ""
 msgstr "交差点のパトカーに{offense}の無視を見られましたが、警告で済みました。"
 
 msgid "A police officer saw it"
-msgstr ""
+msgstr "警察官が見ていました"
 
 msgid "A trooper saw it"
-msgstr ""
+msgstr "州警察官が見ていました"
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "交差道路に停まっていたパトカーが見ていました"
@@ -32744,7 +33065,7 @@ msgid "ELD: personal road trip, hours of service paused."
 msgstr "ELD: 個人のロードトリップ、運転時間規制は一時停止中。"
 
 msgid "ELD route note: rest in town before opening the dispatch board."
-msgstr ""
+msgstr "ELDのルートメモ：配車ボードを開く前に、町で休んでください。"
 
 #. placeholders: {summary}
 msgid "ELD: {summary}"
@@ -32857,22 +33178,22 @@ msgstr "{name}へ進む"
 
 #. placeholders: {before}, {arrive}
 msgid "Route: {before}, then the ferry to {arrive}."
-msgstr ""
+msgstr "ルート：{before}、その後フェリーで{arrive}へ。"
 
 #. placeholders: {depart}, {arrive}
 msgid "Route: the ferry from {depart} to {arrive}."
-msgstr ""
+msgstr "ルート：{depart}から{arrive}へフェリー。"
 
 #. placeholders: {depart}, {arrive}, {after}
 msgid "Route: the ferry from {depart} to {arrive}, then {after}."
-msgstr ""
+msgstr "ルート：{depart}から{arrive}へフェリー、その後{after}。"
 
 #. placeholders: {before}, {arrive}, {after}
 msgid "Route: {before}, the ferry to {arrive}, then {after}."
-msgstr ""
+msgstr "ルート：{before}、フェリーで{arrive}へ、その後{after}。"
 
 msgid "Personal road trip complete"
-msgstr ""
+msgstr "個人のロードトリップ完了"
 
 msgid "Repositioned"
 msgstr "回送完了"
@@ -32902,7 +33223,7 @@ msgstr "燃料{f2}パーセント。"
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 msgid "Reached {destination} in {f} hours."
-msgstr ""
+msgstr "{f}時間で{destination}に着きました。"
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 msgid ""
@@ -32910,10 +33231,12 @@ msgid ""
 "{service_area_phrase}. Take a sleep or time off here before opening the "
 "dispatch board. Fuel {f2} percent."
 msgstr ""
+"{f}時間で{destination}に着きました。{clock_text}です。駐車中。{service_area_phrase}。配車ボードを開く前"
+"に、ここで睡眠か休みを取ってください。燃料{f2}パーセント。"
 
 #. one sentence of a longer line
 msgid "Take a sleep or time off here before opening the dispatch board."
-msgstr ""
+msgstr "配車ボードを開く前に、ここで睡眠か休みを取ってください。"
 
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
@@ -32941,7 +33264,7 @@ msgstr "{pay_clause}駐車中。{service_area_phrase}。"
 
 #. placeholders: {goal_city_name}
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
+msgstr "行き先の希望の{goal_city_name}に着きました。"
 
 #. placeholders: {f}
 msgid "The empty run added {f} percent truck damage."
@@ -33143,7 +33466,7 @@ msgstr "配車係の信頼ボーナス：{grouped}ドル。評判：{reputation_
 #. placeholders: {destination}
 msgid ""
 "Second leg of your tour to {destination} is waiting on the dispatch board."
-msgstr ""
+msgstr "{destination}行きのツアーの第二区間が、配車ボードで待っています。"
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -33507,7 +33830,7 @@ msgid "call"
 msgstr "call"
 
 msgid "Arrows navigate, Enter selects."
-msgstr ""
+msgstr "矢印で移動し、Enter で選びます。"
 
 msgid "Destination facility"
 msgstr "目的地の施設"
@@ -33694,38 +34017,38 @@ msgstr "配達の精算の前に停車が必要です。"
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Checked in for the ferry to {city}."
-msgstr ""
+msgstr "{city}行きのフェリーのチェックインを済ませました。"
 
 #. placeholders: {city}, {sails}
 msgid "Checked in for the ferry to {city}. Sails {sails}."
-msgstr ""
+msgstr "{city}行きのフェリーのチェックインを済ませました。{sails}出航。"
 
 #. placeholders: {sails}
 #. one sentence of a longer line
 msgid "Rebooked for {sails}."
-msgstr ""
+msgstr "{sails}の便に予約し直しました。"
 
 #. placeholders: {city}, {sailed}
 #. one sentence of a longer line
 msgid "The ferry to {city} sailed {sailed}."
-msgstr ""
+msgstr "{city}行きのフェリーは{sailed}に出航しました。"
 
 #. placeholders: {city}, {sailed}, {sails}
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
-msgstr ""
+msgstr "{city}行きのフェリーは{sailed}に出航しました。{sails}の便に予約し直しました。"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。勤務外{span_text}。{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
-msgstr ""
+msgstr "勤務外{span_text}。{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。休息{span_text}。{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
@@ -33735,15 +34058,15 @@ msgstr "休息{span_text}。{fare}"
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "{sails}出航。到着は{arrives}。スリーパーで{span_text}。{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "スリーパーで{span_text}。{fare}"
 
 msgid "Board the ferry"
-msgstr ""
+msgstr "フェリーに乗る"
 
 msgid "Saves the drive at this stop."
 msgstr "この停車地で運転を保存します。"
@@ -33790,14 +34113,14 @@ msgid "Status"
 msgstr "ステータス"
 
 msgid "personal road trip, no deadline"
-msgstr ""
+msgstr "個人のロードトリップ、期限なし"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "期限まで{f}時間、期限は{deadline_appointment}"
 
 msgid "Load: personal road trip, no trailer"
-msgstr ""
+msgstr "積荷：個人のロードトリップ、トレーラーなし"
 
 #. placeholders: {tons}, {cargo_label}, {gross}
 #. one sentence of a longer line
@@ -34230,7 +34553,7 @@ msgid "Abandon job?"
 msgstr "依頼を放棄しますか？"
 
 msgid "Personal road trip, no penalty, returns you to the origin city."
-msgstr ""
+msgstr "個人のロードトリップ、ペナルティなし。出発した都市に戻ります。"
 
 msgid "Costs reputation, no money, and returns you to the origin city."
 msgstr "評判を失いますが、お金はかからず、出発地の都市に戻ります。"
@@ -34245,15 +34568,15 @@ msgstr "{where_}に戻りました。"
 
 #. one sentence of a longer line
 msgid "No freight, no penalty."
-msgstr ""
+msgstr "貨物なし、ペナルティなし。"
 
 #. one sentence of a longer line
 msgid "Personal road trip ended."
-msgstr ""
+msgstr "個人のロードトリップを終えました。"
 
 #. placeholders: {where_}
 msgid "Personal road trip ended. No freight, no penalty. Back in {where_}."
-msgstr ""
+msgstr "個人のロードトリップを終えました。貨物なし、ペナルティなし。{where_}に戻りました。"
 
 #. one sentence of a longer line
 msgid "Dispatch assignment abandoned."
@@ -35270,7 +35593,7 @@ msgstr "運送会社の給油カードで{volume_text}を給油。{margin}"
 msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter. {margin}"
-msgstr ""
+msgstr "{liters_text}を{grouped}ドルで給油。ここのディーゼルはリットルあたり{f}カナダドルです。{margin}"
 
 #. placeholders: {f}, {grouped}
 #. one sentence of a longer line
@@ -35421,7 +35744,7 @@ msgstr "シャワー券を使う、残り{shower_credits}枚"
 
 #. placeholders: {volume_text}
 msgid "A shower credit from fueling {volume_text} or more."
-msgstr ""
+msgstr "{volume_text}以上の給油でもらえるシャワー券。"
 
 #. placeholders: {reward_cost_text}
 msgid "Redeem {reward_cost_text}"
@@ -35473,12 +35796,12 @@ msgstr "道路に戻って、次の休憩の停車地を目指します。"
 
 #. placeholders: {f}
 msgid "Motel room: sleep 8 hours for {f} dollars"
-msgstr ""
+msgstr "モーテルの部屋：{f}ドルで8時間眠る"
 
 msgid ""
 "A motel near the exit, paid from your own pocket. Legal 8-hour reset, and "
 "sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "出口近くのモーテルで、費用は自腹です。法定の8時間リセットで、睡眠で疲労が毎時8ポイント減ります。"
 
 #. placeholders: {f}
 msgid "Motel room: sleep 10 hours for {f} dollars"
@@ -35504,7 +35827,7 @@ msgstr "モーテルの部屋は{grouped}ドルで、所持金は{grouped2}ド�
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
-msgstr ""
+msgstr "{engine_off}モーテル、{grouped}ドル、8時間。"
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
@@ -35557,10 +35880,10 @@ msgid " more"
 msgstr " あと"
 
 msgid "A full 8-hour sleep resets your driving hours."
-msgstr ""
+msgstr "8時間しっかり眠ると、運転時間がリセットされます。"
 
 msgid "A full 10-hour sleep resets your driving hours."
-msgstr ""
+msgstr "10時間しっかり眠ると、運転時間がリセットされます。"
 
 msgid "A full 8-hour sleep resets your driving hours and your work day."
 msgstr "8時間しっかり眠ると、運転時間と勤務日がリセットされます。"
@@ -35578,7 +35901,7 @@ msgstr "眠っている間、勤務日は止まります。この休息だけで
 
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
-msgstr ""
+msgstr "この休息だけでは運転時間は戻りません。分割を組み合わせれば戻ります。"
 
 msgid ""
 "This sleep alone does not restore driving time. Your work day keeps "
@@ -35587,7 +35910,7 @@ msgstr "この睡眠だけでは運転時間は戻りません。分割を組み
 
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
-msgstr ""
+msgstr "分割が組になるまで、この睡眠だけでは運転時間は戻りません。"
 
 #. placeholders: {hours_text}
 msgid "Afterward, {hours_text} of driving left."
@@ -35631,7 +35954,7 @@ msgstr "時計が{span}進みます。"
 #. placeholders: {span}, {more}, {name}
 #. one sentence of a longer line
 msgid "Rest {span}{more} at {name}."
-msgstr ""
+msgstr "{name}で{more}{span}休みます。"
 
 #. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
 msgid ""
@@ -35644,7 +35967,7 @@ msgstr ""
 #. placeholders: {deadline}, {cattle}, {cost}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost}もう一度選ぶと休みます。"
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -35670,10 +35993,10 @@ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost}眠るにはもう一度選んでください。"
 
 msgid "Select a choice."
-msgstr ""
+msgstr "選んでください。"
 
 msgid "Sleep 8 hours"
-msgstr ""
+msgstr "8時間眠る"
 
 #. one sentence of a longer line
 msgid "You are already rested."
@@ -35711,7 +36034,7 @@ msgstr "駐車してからの休息も数えられます。完全にリセット
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more to finish an 8-hour reset"
-msgstr ""
+msgstr "あと{duration_text}眠って8時間のリセットを終える"
 
 msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
@@ -35721,15 +36044,15 @@ msgstr "完全にリセットされ、運転時間規制も新しくなります
 msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
 "an hour. Clock and deadline advance 8 hours."
-msgstr ""
+msgstr "完全なリセットで、運転時間がまた使えるようになります。睡眠で疲労が毎時8ポイント減ります。時刻と期限が8時間進みます。"
 
 msgid "Sleep 8 hours in the lot"
-msgstr ""
+msgstr "駐車場で8時間眠る"
 
 msgid ""
 "A legal 8-hour reset with poor rest: 5 points of fatigue off an hour, never "
 "below 30. Clock and deadline advance 8 hours."
-msgstr ""
+msgstr "法定の8時間リセットですが、眠りは浅くなります：疲労は毎時5ポイント減り、30より下にはなりません。時刻と期限が8時間進みます。"
 
 msgid "Sleep 10 hours in the lot"
 msgstr "駐車場で10時間眠る"
@@ -35742,7 +36065,7 @@ msgstr "法定の10時間リセットですが、よく休めません：疲労�
 msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
 "points of fatigue an hour. Clock and deadline advance 8 hours."
-msgstr ""
+msgstr "本物のベッドで、費用は自腹です。法定のリセットで、睡眠で疲労が毎時8ポイント減ります。時刻と期限が8時間進みます。"
 
 msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
@@ -35898,13 +36221,13 @@ msgstr "ここであと{duration_text}眠って10時間のリセットを完了�
 
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr ""
+msgstr "ここであと{duration_text}眠って8時間のリセットを終える"
 
 msgid "take a full 10-hour reset"
 msgstr "10時間の完全リセットをとる"
 
 msgid "take a full 8-hour reset"
-msgstr ""
+msgstr "8時間の完全なリセットを取る"
 
 #. placeholders: {reset}
 #. one sentence of a longer line
@@ -35979,13 +36302,13 @@ msgstr "さらに{duration_text}眠り、続けて10時間休みましたが、�
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr ""
+msgstr "さらに{duration_text}眠り、連続8時間の休息になって、すっきり目覚めました。"
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke still "
 "tired."
-msgstr ""
+msgstr "さらに{duration_text}眠り、連続8時間の休息になりましたが、目覚めてもまだ疲れています。"
 
 msgid "You slept 10 hours and woke rested."
 msgstr "10時間眠って、すっきり目覚めました。"
@@ -35994,10 +36317,10 @@ msgid "You slept 10 hours and woke still tired."
 msgstr "10時間眠りましたが、目覚めてもまだ疲れています。"
 
 msgid "You slept 8 hours and woke rested."
-msgstr ""
+msgstr "8時間眠って、すっきり目覚めました。"
 
 msgid "You slept 8 hours and woke still tired."
-msgstr ""
+msgstr "8時間眠りましたが、目覚めてもまだ疲れています。"
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -36022,6 +36345,8 @@ msgid ""
 "{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. {clocks} "
 "{grouped2} dollars. {deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}モーテル、{grouped}ドル、8時間。{clock_text}。{clocks}所持金は{grouped2}ドルです。{de"
+"adline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {clocks}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -36039,13 +36364,15 @@ msgstr "{clocks}休息は十分ではありませんでした。"
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid "{engine_off}Slept 8 hours in the lot."
-msgstr ""
+msgstr "{engine_off}駐車場で8時間眠りました。"
 
 #. placeholders: {engine_off}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}Slept 8 hours in the lot. {clock_text}. {clocks} Rest was poor. "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}駐車場で8時間眠りました。{clock_text}。{clocks}眠りは浅めでした。{deadline_text}{wake_"
+"air_instruction}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -36215,12 +36542,12 @@ msgstr "{billing}{clock_text}です。"
 #. placeholders: {clocks_reset_text}, {grouped2}
 #. one sentence of a longer line
 msgid "{clocks_reset_text} {grouped2} dollars."
-msgstr ""
+msgstr "{clocks_reset_text}所持金は{grouped2}ドルです。"
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars."
-msgstr ""
+msgstr "{engine_off}モーテル、{grouped}ドル。"
 
 #. placeholders: {engine_off}, {grouped}, {woke_line}, {clock_text}, {clocks_reset_text}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -36235,18 +36562,20 @@ msgstr ""
 #. placeholders: {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{woke_line} {clock_text}です。"
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{engine_off}{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{engine_off}{woke_line} {clock_text}です。"
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} "
+"{clock_text}です。{clocks_reset_text}{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "トラックに修理は必要ありません。"
@@ -37278,7 +37607,7 @@ msgstr "エンジンをかけ、エア圧を上げ、駐車ブレーキを解除
 msgid ""
 "Lessons run on a practice road. Nothing there counts toward money, wear or "
 "hours."
-msgstr ""
+msgstr "講習は練習用の道路で行います。そこでのことは、お金、損耗、運転時間に一切数えられません。"
 
 msgid "Leave the school."
 msgstr "教習所を出ます。"
@@ -37706,7 +38035,7 @@ msgstr "、{stop}で給油しました"
 
 #. placeholders: {cost}
 msgid "Fuel on this shift cost {cost}."
-msgstr ""
+msgstr "このシフトの燃料代は{cost}でした。"
 
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
@@ -37921,39 +38250,39 @@ msgstr "{co_driver_name}がチェーン規制の検問でチェーンを装着�
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on when the chain law posted."
-msgstr ""
+msgstr "チェーン規制が出たので、{co_driver_name}がチェーンを付けました。"
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on before the chain control."
-msgstr ""
+msgstr "チェーン規制区間の手前で、{co_driver_name}がチェーンを付けました。"
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} took the chains off on bare road."
-msgstr ""
+msgstr "乾いた路面で、{co_driver_name}がチェーンを外しました。"
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} tightened a slapping chain."
-msgstr ""
+msgstr "{co_driver_name}がバタつくチェーンを締め直しました。"
 
 #. placeholders: {co_driver_name}
 #. one sentence of a longer line
 msgid "{co_driver_name} fixed a broken chain with a spare link."
-msgstr ""
+msgstr "{co_driver_name}が予備のリンクで切れたチェーンを直しました。"
 
 #. placeholders: {co_driver_name}, {damage_pct}
 msgid ""
 "{co_driver_name} fixed a broken chain with a spare link. Damage "
 "{damage_pct} percent."
-msgstr ""
+msgstr "{co_driver_name}が予備のリンクで切れたチェーンを直しました。損傷{damage_pct}パーセント。"
 
 #. one sentence of a longer line
 msgid "A chain broke and there is no spare link."
-msgstr ""
+msgstr "チェーンが切れましたが、予備のリンクがありません。"
 
 #. placeholders: {damage_pct}
 msgid ""
 "A chain broke and there is no spare link. Damage {damage_pct} percent."
-msgstr ""
+msgstr "チェーンが切れましたが、予備のリンクがありません。損傷{damage_pct}パーセント。"
 
 #. placeholders: {co_driver_name}, {animal}
 #. one sentence of a longer line
@@ -38129,11 +38458,11 @@ msgstr "{co_driver_name}は{place}で{gallons}ガロン給油しました。"
 #. placeholders: {co_driver_name}, {volume_text}, {place}
 msgid ""
 "{co_driver_name} fueled {volume_text} and took a 30-minute break at {place}."
-msgstr ""
+msgstr "{co_driver_name}は{place}で{volume_text}給油し、30分の休憩を取りました。"
 
 #. placeholders: {co_driver_name}, {volume_text}, {place}
 msgid "{co_driver_name} fueled {volume_text} at {place}."
-msgstr ""
+msgstr "{co_driver_name}は{place}で{volume_text}給油しました。"
 
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} took a 30-minute break at {place}."
@@ -38145,7 +38474,7 @@ msgstr "{co_driver_name}は{place}に停まりました。"
 
 #. placeholders: {money_text}
 msgid "The fuel cost {money_text}."
-msgstr ""
+msgstr "燃料代は{money_text}でした。"
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -38323,11 +38652,11 @@ msgid "Drive wheels spinning. Ease off the throttle."
 msgstr "駆動輪が空転しています。アクセルを緩めてください。"
 
 msgid "Too icy to climb this grade. Put your chains on from the pause menu."
-msgstr ""
+msgstr "凍結がひどくて、この勾配は上れません。一時停止メニューからチェーンを付けてください。"
 
 msgid ""
 "Too icy to climb this grade. You have no chains. Call dispatch for a set."
-msgstr ""
+msgstr "凍結がひどくて、この勾配は上れません。チェーンがありません。配車係に連絡して届けてもらってください。"
 
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
@@ -38828,16 +39157,16 @@ msgstr "北緯60度以北の運転時間規則：運転15時間の後に8時間�
 msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
 "counts as driving time on your hours."
-msgstr ""
+msgstr "カナダで個人使用の75キロメートルを超えました。このロードトリップの残りは、運転時間に数えられます。"
 
 msgid " The clock is back to normal speed."
-msgstr ""
+msgstr " 時計の進みが通常に戻りました。"
 
 msgid "buff"
 msgstr "ボーナス"
 
 msgid "Severely drowsy. Pull over and rest soon."
-msgstr ""
+msgstr "ひどい眠気です。早めに停めて休んでください。"
 
 msgid "Getting drowsy."
 msgstr "眠くなってきました。"
@@ -39553,7 +39882,7 @@ msgstr "まだバックのままで、目的地から離れています。"
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
 "Inside a group, Enter plays a sound."
-msgstr ""
+msgstr "上下で音のグループを選び、Enter で開き、Escape で戻ります。グループの中では、Enter で音を鳴らします。"
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -39567,6 +39896,7 @@ msgid ""
 "another sound or going back stops a sound that keeps running. A short sound "
 "finishes on its own."
 msgstr ""
+"上下で音を選び、Enter で鳴らします。Escape で戻ります。別の音に移るか戻ると、鳴り続ける音は止まります。短い音は自然に終わります。"
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -39604,7 +39934,7 @@ msgstr " {location}で"
 
 #. placeholders: {name}
 msgid "Times in {name}."
-msgstr ""
+msgstr "{name}の時刻。"
 
 msgid "Off duty. No logbook entries yet."
 msgstr "非勤務。運転日誌の記録はまだありません。"
@@ -39618,19 +39948,19 @@ msgstr ""
 "ion_text4}。"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "昨日"
 
 #. placeholders: {back}
 msgid "{back} days ago"
-msgstr ""
+msgstr "{back}日前"
 
 #. placeholders: {day}
 msgid "{day}: off duty."
-msgstr ""
+msgstr "{day}：勤務外。"
 
 #. placeholders: {day}, {duration_text}
 msgid "{day}: on duty {duration_text}."
-msgstr ""
+msgstr "{day}：勤務{duration_text}。"
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -39706,7 +40036,7 @@ msgstr "積み込みに向かう先"
 
 #. placeholders: {facility}
 msgid "at {facility}"
-msgstr ""
+msgstr "{facility}で"
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"
@@ -40488,7 +40818,7 @@ msgid "controls"
 msgstr "操作"
 
 msgid "Up and Down pick one, Enter opens it, Escape goes back."
-msgstr ""
+msgstr "上下で選び、Enter で開き、Escape で戻ります。"
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -40604,13 +40934,13 @@ msgid "off (developer)"
 msgstr "オフ（開発者用）"
 
 msgid "Rare"
-msgstr ""
+msgstr "少なめ"
 
 msgid "Normal"
-msgstr ""
+msgstr "標準"
 
 msgid "Chill"
-msgstr ""
+msgstr "ゆるめ"
 
 msgid "percentage only"
 msgstr "パーセントのみ"
@@ -40790,6 +41120,8 @@ msgid ""
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
 "brakes sooner to hold that speed."
 msgstr ""
+"クルーズがオンのとき、急な下り勾配で、トラックと積荷が耐えられる速度を保ちます。エンジンブレーキと短いブレーキ操作を使います。「標準」と「強」では、ブレ"
+"ーキを踏むと、新しい低い速度を保つようになります。「強」は、その速度を保つためのブレーキも早めにかけます。"
 
 msgid "Exit speed assistance"
 msgstr "出口速度アシスト"
@@ -40839,20 +41171,20 @@ msgid ""
 msgstr "出口ランプで、トラックをランプの速度に保ち、ランプの先の信号、一時停止、譲れ、ラウンドアバウトの前で止めます。"
 
 msgid "Automatic wipers"
-msgstr ""
+msgstr "自動ワイパー"
 
 msgid ""
 "Matches wiper speed to rain and snow and turns wipers off when dry. On in "
 "All assists, off in Balanced and Realistic."
-msgstr ""
+msgstr "雨や雪に合わせてワイパーの速さを変え、乾いていればオフにします。「すべてのアシスト」ではオン、「バランス」と「リアル」ではオフです。"
 
 msgid "Automatic climate"
-msgstr ""
+msgstr "自動空調"
 
 msgid ""
 "Engages heat and fan speed to clear and prevent windshield frost and fog. "
 "On in All assists, off in Balanced and Realistic."
-msgstr ""
+msgstr "暖房とファンを入れて、フロントガラスの霜と曇りを取り、防ぎます。「すべてのアシスト」ではオン、「バランス」と「リアル」ではオフです。"
 
 msgid "Latching brake"
 msgstr "ブレーキ保持"
@@ -40992,7 +41324,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr "川と橋を読み上げる：{on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
-msgstr ""
+msgstr "名前のある川、湖、湾や、大きな橋を渡るときの案内。"
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -41163,12 +41495,14 @@ msgstr ""
 
 #. placeholders: {driving_physics_label}
 msgid "Driving physics: {driving_physics_label}"
-msgstr ""
+msgstr "運転の物理：{driving_physics_label}"
 
 msgid ""
 "Chill lets the truck and its freight take harder bends, stops and slick "
 "roads, and severe fatigue only warns you. Realistic is the full simulation."
 msgstr ""
+"「ゆるめ」では、トラックと貨物がきついカーブ、急停止、滑りやすい路面に耐えやすくなり、ひどい疲労も警告だけになります。「リアル」は完全なシミュレーション"
+"です。"
 
 #. placeholders: {hos_label}
 msgid "Hours of service: {hos_label}"
@@ -41185,12 +41519,13 @@ msgstr ""
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
-msgstr ""
+msgstr "路上の危険：{road_hazards_label}"
 
 msgid ""
 "Normal keeps standard random road hazards like debris, wildlife, and sudden "
 "obstructions ahead. Rare makes random road hazards much less frequent."
 msgstr ""
+"「標準」では、落下物、野生動物、突然の障害物などのランダムな路上の危険が通常どおり起きます。「少なめ」では、ランダムな路上の危険がかなり減ります。"
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -42343,18 +42678,21 @@ msgid ""
 "lets the phone shake or drift more without steering. Flick up or down to "
 "change it."
 msgstr ""
+"スマートフォンを水平からどれだけ傾けると操舵が始まるかです。数字が大きいほど、揺れやずれで操舵しにくくなります。上か下にフリックで変更します。"
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. D-pad Right or Left "
 "changes it."
 msgstr ""
+"スマートフォンを水平からどれだけ傾けると操舵が始まるかです。数字が大きいほど、揺れやずれで操舵しにくくなります。十字キーの右か左で変更します。"
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
 msgstr ""
+"スマートフォンを水平からどれだけ傾けると操舵が始まるかです。数字が大きいほど、揺れやずれで操舵しにくくなります。右か左の矢印キーで変更します。"
 
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
@@ -42392,7 +42730,7 @@ msgstr "いっぱいまで操舵する傾き：{touch_tilt_full}度"
 
 #. placeholders: {touch_tilt_dead}
 msgid "Tilt dead zone: {touch_tilt_dead} degrees"
-msgstr ""
+msgstr "傾きの遊び：{touch_tilt_dead}度"
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -44227,12 +44565,12 @@ msgstr "{control_radio_now_playing}で、分かる範囲の曲の情報を読み
 msgid ""
 "{control_radio_status} reads station, favorite status, reception, volume, "
 "and streamer-safe status."
-msgstr ""
+msgstr "{control_radio_status}で、放送局、お気に入りかどうか、受信状態、音量、配信向けモードの状態を読み上げます。"
 
 #. placeholders: {key_radio_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_favorite} saves a favorite."
-msgstr ""
+msgstr "{key_radio_favorite}でお気に入りに保存します。"
 
 #. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
 msgid ""
@@ -44241,11 +44579,14 @@ msgid ""
 "volume, and streamer-safe status. {control_radio_now_playing} reads "
 "available song information."
 msgstr ""
+"{key_radio_favorite}でお気に入りに保存します。{key_radio_remove_favorite}で外します。{control_r"
+"adio_status}で、放送局、お気に入りかどうか、受信状態、音量、配信向けモードの状態を読み上げます。{control_radio_now_pla"
+"ying}で、分かる範囲の曲の情報を読み上げます。"
 
 #. placeholders: {key_radio_remove_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_remove_favorite} removes it."
-msgstr ""
+msgstr "{key_radio_remove_favorite}で外します。"
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -44850,6 +45191,7 @@ msgstr ""
 msgid "pad"
 msgstr "pad"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "do"
 msgstr ""
 
@@ -44952,6 +45294,8 @@ msgid ""
 "favorite status, reception, volume, and streamer-safe status. What the "
 "radio is playing reads available song information."
 msgstr ""
+"「ラジオと無線」でお気に入りを保存または削除します。「ラジオの状態」では、放送局、お気に入りかどうか、受信状態、音量、配信向けモードの状態を読み上げます"
+"。「ラジオで流れているもの」では、分かる範囲の曲の情報を読み上げます。"
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -45325,6 +45669,8 @@ msgid ""
 "If small movements of the phone steer, raise Tilt dead zone or Tilt for "
 "full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
+"スマートフォンの小さな動きで操舵してしまうなら、「タッチジェスチャー」の「傾きの遊び」か「いっぱいまで操舵する傾き」を上げて、もっと傾けないと操舵しない"
+"ようにしてください。"
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -45582,7 +45928,7 @@ msgstr "セクションに戻ります。"
 msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
 "moves it forward, Left backward. Escape goes back."
-msgstr ""
+msgstr "Enter で項目を開くか、設定を次の値に変えます。Right でも次へ、Left で前へ変わります。Escape で戻ります。"
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -46862,47 +47208,47 @@ msgid ""
 msgstr "クラッシュの後に二度と尋ねません。「設定」の「問題の報告」でオンに戻せます。"
 
 msgid "Radio stations"
-msgstr ""
+msgstr "ラジオ局"
 
 msgid ""
 "Freight Fate's radio stations are separate downloads. Add them in Settings, "
 "Audio, Radio stations."
-msgstr ""
+msgstr "Freight Fateのラジオ局は別のダウンロードです。「設定」の「オーディオ」、「ラジオ局」で追加してください。"
 
 msgid "Add or remove Freight Fate's radio station downloads."
-msgstr ""
+msgstr "Freight Fateのラジオ局のダウンロードを追加または削除します。"
 
 msgid "Downloads every station pack you do not have, one at a time."
-msgstr ""
+msgstr "持っていない局パックを、一つずつすべてダウンロードします。"
 
 #. placeholders: {download_all_text}
 msgid "Download all: {download_all_text}"
-msgstr ""
+msgstr "すべてダウンロード：{download_all_text}"
 
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
-msgstr ""
+msgstr "{station_name}を追加しますか？"
 
 #. placeholders: {station_name}, {station_format}, {megabytes}
 msgid ""
 "Add {station_name}? {station_format}, a {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_name}を追加しますか？{station_format}、{megabytes}メガバイトのダウンロードです。"
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format}, a {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_format}、{megabytes}メガバイトのダウンロードです。"
 
 msgid "Downloads the station after the update restarts the game."
-msgstr ""
+msgstr "アップデートでゲームが再起動した後に、局をダウンロードします。"
 
 msgid "No"
-msgstr ""
+msgstr "いいえ"
 
 msgid ""
 "Leaves it out. You can add it later in Settings, Audio, Radio stations."
-msgstr ""
+msgstr "追加しません。後で「設定」の「オーディオ」、「ラジオ局」から追加できます。"
 
 msgid "Save file changed outside the game"
 msgstr "セーブファイルがゲームの外で変更されました"
@@ -47134,17 +47480,21 @@ msgid ""
 "to remove the character before the cursor, Return to confirm, or a "
 "two-finger scrub to cancel."
 msgstr ""
+"画面のキーボードで入力します。テキストフィールドでVoiceOverローターの「文字」を選び、上か下にフリックしてカーソルを動かします。カーソルの前の文"
+"字を消すには Delete、確定は Return、取り消しは二本指のスクラブです。"
 
 msgid ""
 "Type with your keyboard. Use the left and right arrow keys to review "
 "letters, Return to confirm, or Escape to cancel."
-msgstr ""
+msgstr "キーボードで入力します。左右の矢印キーで文字を確認し、Return で確定、Escape で取り消します。"
 
 msgid ""
 "In the text field, choose Characters in the VoiceOver rotor, then flick up "
 "or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
 "cancel."
 msgstr ""
+"テキストフィールドでVoiceOverローターの「文字」を選び、上か下にフリックしてカーソルを動かします。Return "
+"で確定、二本指のスクラブで取り消します。"
 
 msgid "Text"
 msgstr "テキスト"
@@ -47623,16 +47973,16 @@ msgid "ENGINE OFF"
 msgstr "エンジン停止"
 
 msgid "FROST"
-msgstr ""
+msgstr "霜"
 
 msgid "FOGGED"
-msgstr ""
+msgstr "曇り"
 
 msgid "GLASS HAZY"
-msgstr ""
+msgstr "ガラスかすみ"
 
 msgid "GLASS BLOCKED"
-msgstr ""
+msgstr "視界なし"
 
 #. placeholders: {factor}
 msgid "CRUISE {factor}"
@@ -47647,13 +47997,13 @@ msgid "JAKE {jake_stage}"
 msgstr "エンジンブレーキ {jake_stage}"
 
 msgid "WIPERS INT"
-msgstr ""
+msgstr "ワイパー間欠"
 
 msgid "WIPERS LOW"
-msgstr ""
+msgstr "ワイパー低速"
 
 msgid "WIPERS HIGH"
-msgstr ""
+msgstr "ワイパー高速"
 
 msgid "CHECK ENGINE"
 msgstr "エンジン点検"
@@ -47931,196 +48281,196 @@ msgid ""
 msgstr "添加剤を燃料と一緒に入れました。この運行の残りの間、エンジンの摩耗が少し遅くなります。"
 
 msgid "Androscoggin Freight"
-msgstr ""
+msgstr "Androscoggin Freight"
 
 msgid "Kittatinny Crossroads Freight"
-msgstr ""
+msgstr "Kittatinny Crossroads Freight"
 
 msgid "Meherrin Transport"
-msgstr ""
+msgstr "Meherrin Transport"
 
 msgid "Alapaha Regional"
-msgstr ""
+msgstr "Alapaha Regional"
 
 msgid "Sunpine Freight Lines"
-msgstr ""
+msgstr "Sunpine Freight Lines"
 
 msgid "Barataria Carriers"
-msgstr ""
+msgstr "Barataria Carriers"
 
 msgid "Lone Mesa Freight"
-msgstr ""
+msgstr "Lone Mesa Freight"
 
 msgid "Saint Francis River Lines"
-msgstr ""
+msgstr "Saint Francis River Lines"
 
 msgid "Olentangy Valley Freight"
-msgstr ""
+msgstr "Olentangy Valley Freight"
 
 msgid "Loonwater Regional"
-msgstr ""
+msgstr "Loonwater Regional"
 
 msgid "Verdigris Transport"
-msgstr ""
+msgstr "Verdigris Transport"
 
 msgid "Musselshell Freight Lines"
-msgstr ""
+msgstr "Musselshell Freight Lines"
 
 msgid "Pinyon Basin Transport"
-msgstr ""
+msgstr "Pinyon Basin Transport"
 
 msgid "San Simon Freight"
-msgstr ""
+msgstr "San Simon Freight"
 
 msgid "Tehachapi Motor Lines"
-msgstr ""
+msgstr "Tehachapi Motor Lines"
 
 msgid "Chehalis Freight Lines"
-msgstr ""
+msgstr "Chehalis Freight Lines"
 
 msgid "Chatanika Freight Lines"
-msgstr ""
+msgstr "Chatanika Freight Lines"
 
 msgid "Des Plaines River Cartage"
-msgstr ""
+msgstr "Des Plaines River Cartage"
 
 msgid "Basin Harbor Drayage"
-msgstr ""
+msgstr "Basin Harbor Drayage"
 
 msgid "Knik Arm Cartage"
-msgstr ""
+msgstr "Knik Arm Cartage"
 
 msgid "Winterset Refrigerated Lines"
-msgstr ""
+msgstr "Winterset Refrigerated Lines"
 
 msgid "Double Springs Linehaul"
-msgstr ""
+msgstr "Double Springs Linehaul"
 
 msgid "Open Hearth Flatbed Lines"
-msgstr ""
+msgstr "Open Hearth Flatbed Lines"
 
 msgid "Elochoman Freight Lines"
-msgstr ""
+msgstr "Elochoman Freight Lines"
 
 msgid "Cosumnes Freight"
-msgstr ""
+msgstr "Cosumnes Freight"
 
 msgid "Cuyama Transport"
-msgstr ""
+msgstr "Cuyama Transport"
 
 msgid "Hovenweep Freight"
-msgstr ""
+msgstr "Hovenweep Freight"
 
 msgid "Two Medicine Freight Lines"
-msgstr ""
+msgstr "Two Medicine Freight Lines"
 
 msgid "Lake Traverse Freight"
-msgstr ""
+msgstr "Lake Traverse Freight"
 
 msgid "Tahquamenon Freight"
-msgstr ""
+msgstr "Tahquamenon Freight"
 
 msgid "Kishwaukee Transport"
-msgstr ""
+msgstr "Kishwaukee Transport"
 
 msgid "Shiawassee Freight"
-msgstr ""
+msgstr "Shiawassee Freight"
 
 msgid "Laguna Madre Freight Lines"
-msgstr ""
+msgstr "Laguna Madre Freight Lines"
 
 msgid "Sulphur Draw Transport"
-msgstr ""
+msgstr "Sulphur Draw Transport"
 
 msgid "Anclote Freight"
-msgstr ""
+msgstr "Anclote Freight"
 
 msgid "Pasquotank Freight Lines"
-msgstr ""
+msgstr "Pasquotank Freight Lines"
 
 msgid "Sebasticook Freight"
-msgstr ""
+msgstr "Sebasticook Freight"
 
 msgid "Bergen Point Drayage"
-msgstr ""
+msgstr "Bergen Point Drayage"
 
 msgid "Pennsauken Creek Drayage"
-msgstr ""
+msgstr "Pennsauken Creek Drayage"
 
 msgid "Colgate Creek Drayage"
-msgstr ""
+msgstr "Colgate Creek Drayage"
 
 msgid "Wassaw Sound Drayage"
-msgstr ""
+msgstr "Wassaw Sound Drayage"
 
 msgid "Brays Bayou Cartage"
-msgstr ""
+msgstr "Brays Bayou Cartage"
 
 msgid "Village Creek Cartage"
-msgstr ""
+msgstr "Village Creek Cartage"
 
 msgid "Nancy Creek Cartage"
-msgstr ""
+msgstr "Nancy Creek Cartage"
 
 msgid "Duwamish Drayage"
-msgstr ""
+msgstr "Duwamish Drayage"
 
 msgid "Carquinez Drayage"
-msgstr ""
+msgstr "Carquinez Drayage"
 
 msgid "Zacate Creek Cartage"
-msgstr ""
+msgstr "Zacate Creek Cartage"
 
 msgid "Nonconnah Cartage"
-msgstr ""
+msgstr "Nonconnah Cartage"
 
 msgid "Quindaro Cartage"
-msgstr ""
+msgstr "Quindaro Cartage"
 
 msgid "Virginia Key Cartage"
-msgstr ""
+msgstr "Virginia Key Cartage"
 
 msgid "Tanners Creek Cartage"
-msgstr ""
+msgstr "Tanners Creek Cartage"
 
 msgid "Ecorse River Cartage"
-msgstr ""
+msgstr "Ecorse River Cartage"
 
 msgid "Great Shield Transport"
-msgstr ""
+msgstr "Great Shield Transport"
 
 msgid "Nicola Valley Freight"
-msgstr ""
+msgstr "Nicola Valley Freight"
 
 msgid "Sheep River Transport"
-msgstr ""
+msgstr "Sheep River Transport"
 
 msgid "Assiniboine Freight Lines"
-msgstr ""
+msgstr "Assiniboine Freight Lines"
 
 msgid "Speed River Freight"
-msgstr ""
+msgstr "Speed River Freight"
 
 msgid "Mattawa River Freight"
-msgstr ""
+msgstr "Mattawa River Freight"
 
 msgid "Transport Chaudière"
-msgstr ""
+msgstr "Transport Chaudière"
 
 msgid "Fundy Shore Freight"
-msgstr ""
+msgstr "Fundy Shore Freight"
 
 msgid "Liard River Freight"
-msgstr ""
+msgstr "Liard River Freight"
 
 msgid "Port Lands Cartage"
-msgstr ""
+msgstr "Port Lands Cartage"
 
 msgid "Lachine Cartage"
-msgstr ""
+msgstr "Lachine Cartage"
 
 msgid "Annacis Island Cartage"
-msgstr ""
+msgstr "Annacis Island Cartage"
 
 #. A number and its unit, as the readouts build them.
 msgid "{count} miles"
@@ -48331,7 +48681,7 @@ msgid "{clock} Atlantic Time"
 msgstr "大西洋時間{clock}"
 
 msgid "{clock} Newfoundland Time"
-msgstr ""
+msgstr "ニューファンドランド時間{clock}"
 
 msgid "{clock} local game time"
 msgstr "現地のゲーム内時刻{clock}"
