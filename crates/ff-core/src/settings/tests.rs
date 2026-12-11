@@ -1095,6 +1095,11 @@ fn speed_value_short_distance_and_gap_follow_the_unit() {
     assert_eq!(m.short_distance_text(0.6), "1 kilometer");
     assert_eq!(s.gap_text(2.0), "2.0 miles");
     assert_eq!(m.gap_text(2.0), "3.2 kilometers");
+    // A car close in front is feet or meters, never "0.0 miles ahead".
+    assert_eq!(s.gap_text(0.1), "0.1 miles");
+    assert_eq!(s.gap_text(0.03), "150 feet");
+    assert_eq!(s.gap_text(0.0), "50 feet");
+    assert_eq!(m.gap_text(0.05), "80 meters");
     assert_eq!(s.hud_speed_text(55.0), "55 mph");
     assert_eq!(m.hud_speed_text(55.0), "89 km/h");
 }

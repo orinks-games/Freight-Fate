@@ -17647,10 +17647,6 @@ msgid "patrolling"
 msgstr "di pattuglia"
 
 #. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} {f:chilometro|chilometri}"
-
-#. placeholders: {f}
 msgid "{f} miles per hour"
 msgstr "{f} miglia orarie"
 
@@ -29991,6 +29987,11 @@ msgstr "In orario"
 msgid "Running behind"
 msgstr "In ritardo"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -30006,15 +30007,26 @@ msgstr "a un ritmo tipico in città"
 msgid "at a typical highway pace"
 msgstr "a un ritmo tipico in autostrada"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Arrivo tra {eta} ore {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Scadenza {remaining}, consegna prevista {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Arrivo tra {eta} ore {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55039,6 +55051,9 @@ msgstr "Cruise control inserito a {speed} con il vento forte."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Cruise control in ripresa, {speed} con il vento forte."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} {f:chilometro|chilometri}"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} {g:chilometro|chilometri}"

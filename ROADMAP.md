@@ -5321,13 +5321,15 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       (`ff_core::sim::slick_stretch`): again only after the road has had
       grip for half a mile, the bare road the chain cue already takes.
       Fixed 2026-12-11.
-- [ ] (Found along the way) Two more readouts can say zero point zero.
-      Close traffic is read to the tenth with no floor: the traffic readout
-      and the phone's traffic line can say "car, 0.0 miles ahead" for a
-      vehicle under 250 feet away (`gap_text`, seen in code on 2026-12-11,
-      not heard in a drive). At the gate the clock
-      key says "Arrival 0.0 hours at a typical street pace" (heard on the
-      same sweep drive). Both left for their own change.
+- [x] (Found along the way) Two more readouts could say zero point zero.
+      Close traffic was read to the tenth with no floor: the traffic readout,
+      the traffic calls and the phone's traffic line could say "car, 0.0
+      miles ahead" for a vehicle under 250 feet away (`gap_text`, seen in
+      code on 2026-12-11). At the gate the clock key said "Arrival 0.0 hours
+      at a typical street pace" (heard on the same sweep drive). A gap under
+      a tenth is now round feet or meters, like the precise distance text,
+      and an arrival under an hour is minutes in the hours readouts' wording
+      ("Arrival in 1 minute"); an hour or more keeps the tenths.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
 - [x] Chill driving physics default (`ff_core::settings::DrivingPhysicsMode`, `ff_core::sim::vehicle::physics_tuning`, `sim::livestock`, `driving_updates::fatigue`, `lanes`): added a `Driving physics` setting (`Chill` default, `Realistic` optional) under Settings, Gameplay, Difficulty and hours of service, backed by `PhysicsTuning` (`CHILL_TUNING` vs `REALISTIC_TUNING`). `Chill` raises hard-braking and cornering cargo-shift margins, caps fragility multipliers, raises static rollover thresholds, softens tanker surge shove and lateral wave penalty, eases doubles wind/whip and single-trailer sway thresholds, reduces snow/ice wheelspin and ABS intrusion, cuts brake fade heating and abuse wear, replaces severe-fatigue microsleep forced stops with drowsy warnings, raises cattle footing/scramble thresholds while keeping the 28-hour law, and tightens reactive `curve_speed_assist` onto `curve_hold_mph` so assisted bends do not shift freight. Exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`.
 - [x] Traffic behavior improvements (`ff_core::sim::traffic_manager`, `cross_traffic`, `driving_traffic_sounds`): continuous `visual_lane` slewing (~2.5s per lane) so lane-changing vehicles glide laterally in stereo; deterministic oncoming traffic on undivided two-lane highways (`oncoming.rs`) moving opposite the player with combined closing-speed Doppler; signal-aware courtesy yielding and merge-lane opening when the player signals (`player_signal_lane`); and staggered startup wave + class-based acceleration for queued cross traffic releasing from red lights.

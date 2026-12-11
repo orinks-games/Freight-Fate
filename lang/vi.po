@@ -17645,10 +17645,6 @@ msgid "patrolling"
 msgstr "đang tuần tra"
 
 #. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} kilômét"
-
-#. placeholders: {f}
 msgid "{f} miles per hour"
 msgstr "{f} dặm/giờ"
 
@@ -29806,6 +29802,11 @@ msgstr "Đúng lịch"
 msgid "Running behind"
 msgstr "Đang trễ lịch"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29822,15 +29823,26 @@ msgstr "theo tốc độ đường phố thông thường"
 msgid "at a typical highway pace"
 msgstr "theo tốc độ cao tốc thông thường"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Dự kiến tới sau {eta} giờ {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Hạn giao hàng còn {remaining} giờ, giao lúc {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Dự kiến tới sau {eta} giờ {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -54473,6 +54485,9 @@ msgstr "Ga tự động đặt ở mức {speed} vì gió mạnh."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Ga tự động tiếp tục, {speed} vì gió mạnh."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} kilômét"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilômét"

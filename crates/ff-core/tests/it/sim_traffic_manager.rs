@@ -1862,3 +1862,14 @@ fn the_lead_vehicle_is_one_whose_body_reaches_past_the_trucks_front() {
         }
     }
 }
+
+/// Alpha 14 sweep (2026-12-11): one decimal read a car close in front as
+/// "0.0 miles ahead". Under a tenth the gap is feet or meters.
+#[test]
+fn test_close_gap_is_feet_never_zero_miles() {
+    let mut manager = manager(1);
+    assert_eq!(manager.gap_text(0.5), "0.5 miles");
+    assert_eq!(manager.gap_text(0.02), "100 feet");
+    manager.imperial = false;
+    assert_eq!(manager.gap_text(0.02), "40 meters");
+}

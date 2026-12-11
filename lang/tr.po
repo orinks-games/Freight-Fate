@@ -17189,10 +17189,6 @@ msgid "patrolling"
 msgstr "devriyede"
 
 #. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} kilometre"
-
-#. placeholders: {f}
 msgid "{f} miles per hour"
 msgstr "saatte {f} mil"
 
@@ -29276,6 +29272,11 @@ msgstr "Zamanında"
 msgid "Running behind"
 msgstr "Geride"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29291,15 +29292,26 @@ msgstr "olağan şehir içi hızla"
 msgid "at a typical highway pace"
 msgstr "olağan otoyol hızıyla"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Varışa {eta} saat, {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Teslim süresi {remaining}, teslim saati {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Varışa {eta} saat, {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -53783,6 +53795,9 @@ msgstr "Hız sabitleyici açık, kuvvetli rüzgar nedeniyle {speed}."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Hız sabitleyici devam ediyor, kuvvetli rüzgar nedeniyle {speed}."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} kilometre"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilometre"

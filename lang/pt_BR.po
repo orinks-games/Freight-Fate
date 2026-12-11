@@ -17574,10 +17574,6 @@ msgid "patrolling"
 msgstr "patrulhando"
 
 #. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} quilômetros"
-
-#. placeholders: {f}
 msgid "{f} miles per hour"
 msgstr "{f} milhas por hora"
 
@@ -29876,6 +29872,11 @@ msgstr "No horário"
 msgid "Running behind"
 msgstr "Atrasado"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29891,15 +29892,26 @@ msgstr "num ritmo típico de rua"
 msgid "at a typical highway pace"
 msgstr "num ritmo típico de rodovia"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Chegada em {eta} horas {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Prazo {remaining}, entrega {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Chegada em {eta} horas {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -54814,6 +54826,9 @@ msgstr "Piloto automático ligado a {speed} com ventos fortes."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Piloto automático retomando, {speed} com ventos fortes."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} quilômetros"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} quilômetros"

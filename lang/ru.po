@@ -17474,10 +17474,6 @@ msgid "patrolling"
 msgstr "патрулирует"
 
 #. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} {f:километр|километра|километров}"
-
-#. placeholders: {f}
 msgid "{f} miles per hour"
 msgstr "{f} {f:миля|мили|миль} в час"
 
@@ -29943,6 +29939,11 @@ msgstr "По графику"
 msgid "Running behind"
 msgstr "С опозданием"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29959,15 +29960,26 @@ msgstr "при обычном темпе по улицам"
 msgid "at a typical highway pace"
 msgstr "при обычном темпе по трассе"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Прибытие через {eta} {eta:час|часа|часов} {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Срок доставки {remaining}, к {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Прибытие через {eta} {eta:час|часа|часов} {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55116,6 +55128,9 @@ msgstr "Круиз-контроль задан на {speed} из-за сильн
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Круиз-контроль возобновлён, {speed} из-за сильного ветра."
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} {f:километр|километра|километров}"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} {g:километр|километра|километров}"

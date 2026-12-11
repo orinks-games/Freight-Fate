@@ -186,10 +186,19 @@ impl DrivingState {
         } else {
             "Running behind"
         };
+        // Under an hour the tenths read "Arrival 0.0 hours" at the gate (alpha
+        // 14 sweep, 2026-12-11), so the arrival is minutes there, worded the
+        // way the hours readouts say them: never "0 minutes".
+        let soon = (eta < 1.0).then(|| ff_core::sim::hos::hours_text(eta * 60.0));
         if terse {
-            ctx.say(&format!(
-                "{now} {verdict}: arrival in {eta:.1} hours, deadline in {remaining:.1}.{tail}"
-            ));
+            match &soon {
+                Some(minutes) => ctx.say(&format!(
+                    "{now} {verdict}: arrival in {minutes}, deadline in {remaining:.1}.{tail}"
+                )),
+                None => ctx.say(&format!(
+                    "{now} {verdict}: arrival in {eta:.1} hours, deadline in {remaining:.1}.{tail}"
+                )),
+            }
             return;
         }
         // With the highway still ahead the estimate is mostly the route's
@@ -202,10 +211,16 @@ impl DrivingState {
             "at a typical highway pace"
         };
         let appointment = deadline_appointment(self, ctx);
-        ctx.say(&format!(
-            "{now} {verdict}. Arrival {eta:.1} hours {basis}. Deadline {remaining:.1}, due \
-             {appointment}.{tail}"
-        ));
+        match &soon {
+            Some(minutes) => ctx.say(&format!(
+                "{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining:.1}, due \
+                 {appointment}.{tail}"
+            )),
+            None => ctx.say(&format!(
+                "{now} {verdict}. Arrival {eta:.1} hours {basis}. Deadline {remaining:.1}, due \
+                 {appointment}.{tail}"
+            )),
+        }
     }
 
     // Alt A, Alt S, and Alt D split the three hours numbers a driver plans

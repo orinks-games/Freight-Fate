@@ -429,9 +429,35 @@ fn test_clock_key_estimates_the_approach_from_the_road_left_to_the_gate() {
     d.handle_key_event(&mut app.ctx, &key(Key::C));
     let report = last(&app);
     assert!(
-        report.contains("Arrival 0.1 hours at a typical street pace"),
+        report.contains("Arrival in 4 minutes at a typical street pace"),
         "{report}"
     );
+}
+
+/// Alpha 14 sweep (2026-12-11): at the gate the clock key said "Arrival 0.0
+/// hours". Under an hour the arrival is minutes, never zero of them; an hour
+/// or more keeps the tenths.
+#[test]
+fn test_clock_key_says_minutes_under_an_hour_never_zero() {
+    for (gate_mi, terse, expected) in [
+        (0.01, false, "Arrival in 1 minute at a typical street pace"),
+        (0.01, true, "arrival in 1 minute, deadline in"),
+        (60.0, false, "Arrival 2.4 hours at a typical street pace"),
+    ] {
+        let mut app = TestApp::new();
+        if terse {
+            app.ctx.settings.driving_speech = "quiet".to_string();
+        }
+        let mut d = a_drive(&mut app);
+        d.destination_exit_taken = true;
+        d.ramp_mi = Some(gate_mi);
+        d.trip.truck.velocity_mps = 0.0;
+        app.clear_speech();
+        d.handle_key_event(&mut app.ctx, &key(Key::C));
+        let report = last(&app);
+        assert!(report.contains(expected), "{gate_mi} {terse}: {report}");
+        assert!(!report.contains("0.0 hours"), "{report}");
+    }
 }
 
 #[test]
