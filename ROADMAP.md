@@ -7735,20 +7735,21 @@ a carrier slice (owner, 2026-10-26).
       callout on a voice that reports when it speaks, and was dropped after
       eight seconds. The warning had already marked the 70 as announced, so
       the sign said nothing either. Cruise still eased on time. The warning
-      now waits for the voice until the truck reaches the sign. A probe over
+      now waits for the voice and is never dropped for age. A probe over
       all 4,050 single-leg routes (10,919 warnings, relaxed pacing) lost 228
       warnings past eight seconds at 2.1 words a second, 111 of them behind
       a stop or place callout. At 2.7 words a second it lost 106, 43 behind
       a callout. With the fix, none are lost for age, and the chatter
       dropped behind the voice changes by one line in 34,469. Regression:
       `states_driving_limit_warning_hold`.
-- [ ] (Found along the way, 2026-12-11) A limit warning raised a quarter
-      mile from its sign, behind another line, can still be waiting when the
-      truck reaches the sign. It is then dropped, and the sign stays silent
-      because the warning marked the limit as announced. The probe counts
-      127 such warnings at 2.1 words a second and 91 at 2.7. Before, they
-      were said after the sign ("in a quarter mile"). Speaking the sign's
-      line instead needs the held line's drop to reach the trip.
+- [ ] (Found along the way, 2026-12-11) A limit warning that could not be
+      said before its sign should give way to the sign's own line ("Speed
+      limit reduced to 70"). It is raised a quarter mile out behind another
+      line and is still waiting at the sign: the probe counts 127 at 2.1
+      words a second and 91 at 2.7. It is now said late ("in a quarter
+      mile" just past the sign), and the sign stays silent because the
+      warning marked the limit as announced. Swapping them needs the held
+      line's drop to reach the trip.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.

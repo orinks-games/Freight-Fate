@@ -1068,18 +1068,16 @@ impl DrivingState {
             self.refresh_live_facts();
             let named = event.data.limit_mph;
             opts = opts.valid(move || live::limit_line_holds(named));
-            if let Some(ahead) = event.data.ahead_mi.filter(|_| named.is_none()) {
+            if named.is_none() && event.data.ahead_mi.is_some() {
                 // The advance "drops to 70" is never dropped for age. Behind
                 // Whitbourne's 23-word fuel station callout it waited past
                 // the eight seconds a held route line gets and was dropped,
                 // and since it marks the 70 as announced, the sign said
                 // nothing either (real-speech playtest, St. John's to
-                // Clarenville, 2026-12-11). It is said until the truck
-                // reaches the sign.
-                let sign_mi = self.trip.position_mi + ahead;
-                opts = opts
-                    .keep()
-                    .valid(move || live::limit_line_holds(None) && live::position_mi() < sign_mi);
+                // Clarenville, 2026-12-11). Still waiting at the sign, it is
+                // said late: "in a quarter mile" a moment past the sign
+                // still tells a driver without cruise to slow.
+                opts = opts.keep();
             }
         }
         if kind == TripEventKind::StopAhead {

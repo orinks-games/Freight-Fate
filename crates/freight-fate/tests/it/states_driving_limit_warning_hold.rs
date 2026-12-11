@@ -6,7 +6,7 @@
 //! waited behind the Whitbourne fuel station callout and was lost, and the
 //! sign said nothing either, because the warning had marked the 70 as
 //! announced (real-speech playtest, 2026-12-11). The warning is kept now
-//! until the truck reaches the sign.
+//! and said once the voice is free, late past the sign if need be.
 
 use ff_core::sim::trip_models::{TripEvent, TripEventData, TripEventKind};
 use ff_core::speech_text::SpokenMessage;
@@ -97,15 +97,22 @@ fn the_warning_waits_out_a_long_callout_and_is_said_once() {
 }
 
 #[test]
-fn a_warning_still_waiting_at_the_sign_is_not_said() {
-    let mut harness = a_callout_then_the_warning("Limit Warning Passed", 0.3);
+fn a_warning_still_waiting_at_the_sign_is_said_late_once() {
+    // A moment past the sign, "in a quarter mile" still tells a driver
+    // without cruise to slow; silence tells them nothing.
+    let mut harness = a_callout_then_the_warning("Limit Warning Late", 0.3);
     talk_for(&mut harness, 2.0);
     harness.with_drive(|drive, _| {
         drive.trip.position_mi += 0.4;
         drive.refresh_live_facts();
     });
     talk_for(&mut harness, 1.0);
+    harness.advance_clock(0.5);
     voice(&mut harness, false);
-    assert_eq!(calls(&harness), vec![CALLOUT.to_string()]);
+    assert_eq!(
+        calls(&harness),
+        vec![CALLOUT.to_string(), WARNING.to_string()]
+    );
+    assert_eq!(harness.app.ctx.handed_back_count(""), 0);
     assert_eq!(harness.app.ctx.held_event_count(), 0);
 }
