@@ -429,8 +429,11 @@ pub fn new_street(current: &str, next: &str) -> bool {
 }
 
 /// The width of a band of driven miles that tells two states apart in a
-/// search under a mileage bound ([`fastest`]).
-const MILE_BAND: f64 = 0.25;
+/// search under a mileage bound ([`fastest`]). Inside one band a quicker
+/// state still shuts out a shorter one, so a path that fits by less than a
+/// band can be lost: at 0.25 mile the Jamestown cross-dock's exit 1 chain
+/// lost a path 43 seconds quicker that fit by 0.16 mile.
+const MILE_BAND: f64 = 0.05;
 
 /// One search state: the edge `edges[from][idx]` just driven, where the
 /// chain stands in [`Stretch`] order, and the corner still waiting on its
@@ -1032,6 +1035,30 @@ mod tests {
         };
         assert_eq!(nodes(5.0), Some(vec![7, 5, 6, 9]));
         assert_eq!(nodes(1.6), Some(vec![8, 5, 6, 9]));
+    }
+
+    #[test]
+    fn a_shorter_path_that_fits_by_less_than_a_quarter_mile_is_found() {
+        // Main Street from 0 to 9 within 1.40 miles: fast by 7 (1.45 miles)
+        // or slow by 8 (1.35 miles). Both drive 5-6 a tenth of a mile apart,
+        // inside one quarter-mile band, and only the slow one fits.
+        let mut g = RouteGraph::default();
+        let main: Arc<str> = Arc::from("Main Street");
+        for (a, b, miles, mph) in [
+            (0, 7, 0.95, 55.0),
+            (7, 5, 0.2, 55.0),
+            (0, 8, 0.85, 15.0),
+            (8, 5, 0.2, 15.0),
+            (5, 6, 0.2, 25.0),
+            (6, 9, 0.1, 25.0),
+        ] {
+            g.add_directed(a, b, &main, miles, Some(mph), (90.0, 90.0));
+        }
+        let nodes = |limit: f64| -> Option<Vec<i64>> {
+            fastest(&g, 0, 9, limit).map(|steps| steps.iter().map(|(_, e)| e.to).collect())
+        };
+        assert_eq!(nodes(5.0), Some(vec![7, 5, 6, 9]));
+        assert_eq!(nodes(1.40), Some(vec![8, 5, 6, 9]));
     }
 
     #[test]
