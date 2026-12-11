@@ -1223,7 +1223,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "amherst_ns_ca",
@@ -2685,7 +2685,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "bridgewater_ns_ca",
@@ -2693,7 +2693,7 @@
       "miles": 62,
       "highway": "Hwy 103",
       "terrain": "mountain",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4650,7 +4650,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "halifax_ns_ca",
@@ -6606,7 +6606,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "halifax_ns_ca",
@@ -8613,7 +8613,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "halifax_ns_ca",
@@ -10521,7 +10521,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "kentville_ns_ca",
@@ -12403,7 +12403,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "new_glasgow_ns_ca",
@@ -14525,7 +14525,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "new_glasgow_ns_ca",
@@ -15640,7 +15640,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "north_sydney_ns_ca",
@@ -16275,7 +16275,7 @@
         }
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "port_hawkesbury_ns_ca",
@@ -18391,7 +18391,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "port_hawkesbury_ns_ca",
@@ -20173,7 +20173,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "sydney_ns_ca",
@@ -20181,7 +20181,7 @@
       "miles": 13,
       "highway": "Hwy 125",
       "terrain": "hills",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -20837,7 +20837,7 @@
         }
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "sydney_ns_ca",
@@ -22559,7 +22559,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "truro_ns_ca",
@@ -24028,7 +24028,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "truro_ns_ca",
@@ -25723,7 +25723,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     },
     {
       "from": "truro_ns_ca",
@@ -26793,7 +26793,7 @@
         ]
       },
       "rerouted": true,
-      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
     }
   ]
 }

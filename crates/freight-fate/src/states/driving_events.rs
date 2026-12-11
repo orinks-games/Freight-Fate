@@ -49,6 +49,7 @@ pub mod descent_control;
 pub mod destination_exit;
 pub mod exits;
 pub mod gate_stop;
+pub mod keeper_lead_stop;
 pub mod pending;
 pub mod ramp_crossing;
 pub mod ramp_terminal;
