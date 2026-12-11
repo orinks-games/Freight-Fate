@@ -1113,7 +1113,8 @@ impl World {
         Some(Route::new(cities, legs))
     }
 
-    /// Up to `count` distinct routes, fastest first.
+    /// Up to `count` distinct routes, cheapest first as the search weighs
+    /// them (see [`route_search_cost`]): the first is `supported_route`'s.
     pub fn route_options(
         &self,
         start: &str,
@@ -1159,9 +1160,35 @@ impl World {
                 *penalties.entry(leg.id).or_insert(1.0) *= 2.5;
             }
         }
-        routes.sort_by(|a, b| a.miles().partial_cmp(&b.miles()).unwrap_or(Ordering::Equal));
+        // Ranked as the search weighs them, so the first option is the road
+        // `supported_route` finds and the board posts. Ranked by miles alone,
+        // a road over a warned pass came first on the strength of its miles:
+        // Durango to Montrose by the Million Dollar Highway headed the route
+        // menu and a company driver was sent over it, while the board posted
+        // the longer way round.
+        routes.sort_by(|a, b| route_search_cost(a).total_cmp(&route_search_cost(b)));
         Ok(routes)
     }
+}
+
+/// A route's cost as the search weighs it: its miles, with a warned leg at
+/// `TRUCK_ADVISORY_COST_MULT` times its length and a detour leg losing a
+/// tie to the road it bypasses.
+pub fn route_search_cost(route: &Route) -> f64 {
+    route
+        .legs
+        .iter()
+        .map(|leg| {
+            let mut cost = leg.miles;
+            if !leg.detour_for.is_empty() {
+                cost += DETOUR_TIE_BREAK_MILES;
+            }
+            if !leg.truck_advisory.is_empty() {
+                cost *= TRUCK_ADVISORY_COST_MULT;
+            }
+            cost
+        })
+        .sum()
 }
 
 /// A total order on finite distances so they can sit in a `BinaryHeap`

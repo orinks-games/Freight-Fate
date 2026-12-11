@@ -188,6 +188,7 @@ pub struct GameContext {
     /// and mirror-glance state machines when starting a playtest drive.
     pub playtest_abs: Option<ff_core::sim::vehicle::AbsState>,
     pub playtest_drive_traction: Option<ff_core::sim::vehicle::DriveTractionState>,
+    pub playtest_climb: Option<ff_core::sim::vehicle::ClimbState>,
     pub playtest_trailer_sway: Option<ff_core::sim::vehicle::TrailerSwayState>,
     pub playtest_mirror_glance: Option<ff_core::sim::mirror_glance::MirrorGlance>,
     pub playtest_predictive_cruise: Option<ff_core::sim::predictive_cruise::PredictiveCruiseState>,
@@ -368,6 +369,7 @@ impl GameContext {
             playtest_weather: None,
             playtest_abs: None,
             playtest_drive_traction: None,
+            playtest_climb: None,
             playtest_trailer_sway: None,
             playtest_mirror_glance: None,
             playtest_predictive_cruise: None,

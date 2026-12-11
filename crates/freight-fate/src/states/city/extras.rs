@@ -24,11 +24,8 @@ pub struct BobtailDestState {
 impl BobtailDestState {
     pub fn new(cities: Vec<String>) -> Self {
         BobtailDestState {
-            menu: MenuCore::new("Drive to a nearby city without a trailer").with_intro_help(
-                "Pick a nearby city, or browse any region on the map. Empty commercial moves \
-                 cost fuel and hours of service; personal road trips are off duty. Escape \
-                 returns to the terminal.",
-            ),
+            menu: MenuCore::new("Drive to a nearby city without a trailer")
+                .with_intro_help("Escape returns to the terminal."),
             cities,
         }
     }

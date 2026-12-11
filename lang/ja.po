@@ -16465,29 +16465,14 @@ msgstr "検問の多い区間"
 msgid "patrol corridor"
 msgstr "パトロールの多い区間"
 
-#. one sentence of a longer line
-msgid "A police officer stops you for a log check."
-msgstr "警察官が運転日誌の確認のためにあなたを止めます。"
-
-#. placeholders: {context}
-#. one sentence of a longer line
-msgid "CB reports a patrol on this {context}."
-msgstr "無線によると、この{context}でパトロールが出ています。"
-
-#. placeholders: {context}
 msgid ""
-"CB reports a patrol on this {context}. A police officer stops you for a log "
+"CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
-msgstr "無線によると、この{context}でパトロールが出ています。警察官が運転日誌の確認のためにあなたを止めます。"
+msgstr ""
 
-#. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "州警察官が運転日誌の確認のためにあなたを止めます。"
-
-#. placeholders: {context}
 msgid ""
-"CB reports a patrol on this {context}. A trooper stops you for a log check."
-msgstr "無線によると、この{context}でパトロールが出ています。州警察官が運転日誌の確認のためにあなたを止めます。"
+"CB reports a patrol on this highway. A trooper stops you for a log check."
+msgstr ""
 
 msgid "facility approach"
 msgstr "施設への接近路"
@@ -17175,6 +17160,9 @@ msgstr "{name}は{grouped2}キログラムの制限を{grouped}キログラム�
 
 msgid "Legal on every axle."
 msgstr "すべての軸で制限内です。"
+
+msgid "able"
+msgstr ""
 
 msgid "Reverse will not go in at this speed. Stop the truck first."
 msgstr "この速度ではリバースに入りません。まずトラックを止めてください。"
@@ -20751,10 +20739,8 @@ msgstr ""
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
-"Online. Achievements earned in any career on this installation."
+"Online."
 msgstr ""
-"Enter でカテゴリーを開きます。カテゴリーの中では、 Enter で実績を繰り返し、 Escape でカテゴリーに戻ります。カテゴリーの一覧から "
-"Escape でオンラインに戻ります。このインストールのどのキャリアで獲得した実績も含みます。"
 
 msgid "Account achievements"
 msgstr "アカウントの実績"
@@ -21323,13 +21309,8 @@ msgid ""
 "Enter accepts. F1 is job details. Tab is the market. Escape goes back."
 msgstr "Enterで受けます。F1で依頼の詳細。Tabで市場。Escapeで戻ります。"
 
-msgid ""
-"Assigned load. Enter accepts. Declining costs reputation and uses one of "
-"your declines, which refill at your next promotion. F1 is details. Escape "
-"goes back."
+msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
 msgstr ""
-"割り当ての貨物です。Enterで受けます。断ると評判が下がり、断れる回数を1回使います。断れる回数は次の昇進で戻ります。F1で詳細。Escapeで戻りま"
-"す。"
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -21337,12 +21318,8 @@ msgid ""
 msgstr "ダブルタップで引き受けます。2本指で上にフリックすると依頼の詳細、3本指でタップすると市場です。"
 
 msgid ""
-"Assigned load. Double tap accepts. Declining costs reputation and uses one "
-"of your declines, which refill at your next promotion. Flick up with two "
-"fingers for details."
+"Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
-"割り当てられた積荷です。ダブルタップで引き受けます。断ると評判が下がり、断れる回数を1回使います。断れる回数は次の昇進で戻ります。2本指で上にフリックす"
-"ると詳細です。"
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -21634,6 +21611,9 @@ msgstr "配車ボード。配車は{n}件あります。{plural:}{hos_note}{mark
 #. one sentence of a longer line
 msgid "{n} dispatch{plural} available."
 msgstr "配車は{n}件あります。{plural:}"
+
+msgid "Tab is the market."
+msgstr ""
 
 msgid "Job "
 msgstr "依頼 "
@@ -22140,10 +22120,8 @@ msgstr " {highway}の春の重量制限により、このトラックの総重�
 msgid "Choose a carrier"
 msgstr ""
 
-msgid ""
-"Carriers that hire where you live. Choosing one puts you on their payroll "
-"at the terminal named, and it is final. Escape returns to the terminal."
-msgstr ""
+msgid "Escape returns to the terminal."
+msgstr "Escape でターミナルに戻ります。"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
@@ -22157,22 +22135,26 @@ msgstr ""
 msgid " Truck starts at {t}."
 msgstr " トラックは{t}から始まります。"
 
+#. one sentence of a longer line
+msgid "Double tap again to choose."
+msgstr ""
+
 #. placeholders: {name}, {summary}, {starts}
-msgid "{name}. {summary}{starts} Double tap again to choose."
+msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
-msgid "{summary}{starts} Double tap again to choose."
+msgid "{summary}{starts} This is final."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Press Enter again to choose."
 msgstr ""
 
 #. placeholders: {name}, {summary}, {starts}
-msgid "{name}. {summary}{starts} Press Enter again to choose."
-msgstr ""
-
-#. placeholders: {summary}, {starts}
-#. one sentence of a longer line
-msgid "{summary}{starts} Press Enter again to choose."
+msgid ""
+"{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
 
 msgid "Close out this career"
@@ -22276,12 +22258,6 @@ msgstr "サイトに接続できなかったので、クラウドのバックア
 
 msgid "Drive to a nearby city without a trailer"
 msgstr "トレーラーなしで近くの都市へ走る"
-
-msgid ""
-"Pick a nearby city, or browse any region on the map. Empty commercial moves "
-"cost fuel and hours of service; personal road trips are off duty. Escape "
-"returns to the terminal."
-msgstr ""
 
 #. placeholders: {city_name}, {state}, {distance_text}
 msgid "{city_name}, {state}, {distance_text} empty"
@@ -23261,11 +23237,6 @@ msgstr "報酬はありません。"
 msgid "Destination request"
 msgstr ""
 
-msgid ""
-"Ask dispatch to favor paid loads heading toward any city, or clear your "
-"current request. Escape returns to the terminal."
-msgstr ""
-
 msgid "Destination request cleared."
 msgstr ""
 
@@ -23295,9 +23266,7 @@ msgstr ""
 msgid "Destination request: pick a region"
 msgstr ""
 
-msgid ""
-"Pick a region, then a city. Dispatch will favor paid freight heading toward "
-"that city. Escape backs out."
+msgid "Pick a region, then a city. Escape backs out."
 msgstr ""
 
 #. placeholders: {region_label}
@@ -23308,8 +23277,7 @@ msgstr ""
 msgid "Destination request: {region_menu_name}"
 msgstr ""
 
-msgid ""
-"Choose a city as your destination request. Escape picks another region."
+msgid "Escape picks another region."
 msgstr ""
 
 #. placeholders: {spoken}
@@ -23330,9 +23298,6 @@ msgstr ""
 
 msgid "Back to regions"
 msgstr ""
-
-msgid "Take one to three days off. Escape returns to the terminal."
-msgstr "1日から3日休みます。Escape でターミナルに戻ります。"
 
 msgid "time off"
 msgstr ""
@@ -23432,18 +23397,11 @@ msgstr ""
 msgid "Browse cities by region"
 msgstr ""
 
-msgid ""
-"Pick any reachable region on the map to drive there empty or on a personal "
-"road trip. Escape goes back."
+msgid "Escape goes back."
 msgstr ""
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
-
-msgid ""
-"Pick a city to choose between an empty commercial move or an off-duty "
-"personal road trip. Escape goes back."
 msgstr ""
 
 #. placeholders: {spoken}, {dist}
@@ -23457,11 +23415,6 @@ msgstr ""
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
 msgstr ""
-
-msgid ""
-"Choose an empty commercial move, which uses driving hours, or a personal "
-"road trip, which uses none. Escape goes back."
-msgstr "運転時間を使う空車の業務回送か、時間を使わない個人のロードトリップを選んでください。Escape で戻ります。"
 
 msgid "Empty reposition, uses driving hours"
 msgstr "空車回送、運転時間を使う"
@@ -23934,15 +23887,11 @@ msgstr "計量所トランスポンダーはロックされています"
 msgid "What the transponder still needs."
 msgstr "トランスポンダーにまだ必要なもの。"
 
+msgid "Escape returns to the garage."
+msgstr ""
+
 msgid "Trailers"
 msgstr "トレーラー"
-
-msgid ""
-"Owner-operators start with the dry van program and add specialty programs. "
-"Own authority buys trailers outright. Escape returns to the garage."
-msgstr ""
-"オーナードライバーはドライバンのプログラムから始めて、特殊プログラムを追加します。独自の運送許可があればトレーラーを買い取れます。 Escape "
-"でガレージに戻ります。"
 
 msgid ""
 "Trailer programs unlock with the owner-operator buy-in, from level 18 under "
@@ -24053,16 +24002,11 @@ msgstr "トレーラープログラムはロック中：運送会社が提供す
 msgid "The carrier supplies the trailer for every load."
 msgstr "すべての積荷のトレーラーは運送会社が用意します。"
 
-msgid ""
-"Enter books a course. Courses take game time, and some finish while you "
-"drive. Escape returns to the terminal."
+msgid "With your own authority you buy trailers outright."
 msgstr ""
-"Enterで講習を予約します。講習にはゲーム内の時間がかかり、運転している間に終わるものもあります。Escapeでターミナルに戻ります。"
 
-msgid ""
-"Enter books a course. Courses take game time, and a background check runs "
-"while you drive. Escape returns to the terminal."
-msgstr "Enterで講習を予約します。講習にはゲーム内の時間がかかり、運転中に経歴の確認が進みます。Escapeでターミナルに戻ります。"
+msgid "Enter books a course. Escape returns to the terminal."
+msgstr ""
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -24392,8 +24336,7 @@ msgid ""
 "Review another company's driving seat, with or without moving your home."
 msgstr ""
 
-msgid ""
-"Choose a carrier to review its offer. No change is made until you accept."
+msgid "Choose a carrier to review its offer."
 msgstr ""
 
 msgid "Carrier openings with relocation"
@@ -24454,9 +24397,8 @@ msgid "Upgrades"
 msgstr "アップグレード"
 
 msgid ""
-"Upgrades apply to every tractor you own. Enter buys the next tier, F1 is "
-"details. Escape returns to the garage."
-msgstr "改造は所有するすべてのトラクターに適用されます。Enterで次の段階を購入、F1で詳細。Escapeでガレージに戻ります。"
+"Enter buys the next tier, F1 is details. Escape returns to the garage."
+msgstr ""
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -24552,11 +24494,6 @@ msgstr ""
 
 msgid "Trucks"
 msgstr "トラック"
-
-msgid ""
-"Owner-operators buy tractors or switch among those they own. Upgrades "
-"follow whichever tractor you drive."
-msgstr "オーナードライバーはトラクターを買うか、所有するトラクターを切り替えます。アップグレードは運転するトラクターに付いてきます。"
 
 msgid ""
 "Company drivers use the carrier's trucks. Buying trucks unlocks with the "
@@ -25148,6 +25085,9 @@ msgid ""
 "offered."
 msgstr "春の重量制限でこの積荷が重量超過になるルートは、提示されません。"
 
+msgid "Escape repeats the pickup status."
+msgstr ""
+
 msgid "loaded"
 msgstr "積載"
 
@@ -25688,11 +25628,11 @@ msgstr "一般道路に出たときの制限速度"
 msgid "Cruise: paused   Cruise speed: {target}"
 msgstr "クルーズ：一時停止   クルーズ速度：{target}"
 
+msgid "Enter starts the drive."
+msgstr ""
+
 msgid "Route planning"
 msgstr "ルート計画"
-
-msgid "W reads the weather along a route. Enter starts the drive."
-msgstr "W でルート沿いの天気を読みます。 Enter で運転を始めます。"
 
 msgid "passing no major cities"
 msgstr "大きな都市を通らない"
@@ -29679,6 +29619,9 @@ msgstr "トレーラー：{defect}。"
 msgid " No usable chains under an active chain law."
 msgstr "チェーン規制が実施中なのに、使えるチェーンがありません。"
 
+msgid " No usable chains, stopped on a grade too icy to climb."
+msgstr ""
+
 #. placeholders: {cargo_damage_pct}
 msgid "Cargo damage is {cargo_damage_pct} percent."
 msgstr "積荷の損傷は{cargo_damage_pct}パーセントです。"
@@ -29880,6 +29823,11 @@ msgstr "{defect}の件、了解しました。停まっている場所へ整備�
 #. one sentence of a longer line
 msgid "I'm sending a mechanic out to fix it where you're parked."
 msgstr "停まっている場所へ整備士を送って直させます。"
+
+msgid ""
+"You have no chains that can go on, and the grade is too icy to climb. I'm "
+"sending road service out with a new set."
+msgstr ""
 
 msgid ""
 "You have no chains that can go on, and the chain law is up. I'm sending "
@@ -30097,43 +30045,37 @@ msgstr "まず計量所です。{name}、{distance}先。すべてのトラッ�
 msgid "select"
 msgstr "select"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}."
-msgstr "この{reason}の警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。"
+"A police officer looked the truck over as they passed and saw {detail}."
+msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}. They are pulling you in for a walk-around inspection."
-msgstr "この{reason}の警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
+"A police officer looked the truck over as they passed and saw {detail}. "
+"They are pulling you in for a walk-around inspection."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
 msgstr "車両の点検のため、停車を指示しています。"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
-msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}."
-msgstr "この{reason}の州警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。"
-
-#. placeholders: {reason}, {detail}
-msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}. They are pulling you in for a walk-around inspection."
+msgid "A trooper looked the truck over as they passed and saw {detail}."
 msgstr ""
-"この{reason}の州警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
 
-#. placeholders: {reason}, {detail}
-#. one sentence of a longer line
+#. placeholders: {detail}
 msgid ""
-"A police officer on this {reason} saw {detail} and wants a look at the "
-"truck."
-msgstr "この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。"
+"A trooper looked the truck over as they passed and saw {detail}. They are "
+"pulling you in for a walk-around inspection."
+msgstr ""
+
+#. placeholders: {detail}
+#. one sentence of a longer line
+msgid "A police officer saw {detail} and wants a look at the truck."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -30143,122 +30085,96 @@ msgstr "ダブルタップでウインカーを出して、路肩に停まって
 msgid "Lights and siren behind you."
 msgstr "後ろでパトカーのライトとサイレンです。"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Double tap to signal, then stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。ダブルタップでウインカーを"
-"出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
-msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
-msgstr "この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。"
-
-#. placeholders: {reason}, {detail}
-msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Double tap to signal, then stop on the shoulder."
+msgid "A trooper saw {detail} and wants a look at the truck."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。ダブルタップでウインカー"
-"を出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。{control_hint"
-"}でウインカーを出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}, {control_hint}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。{control_hin"
-"t}でウインカーを出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}, {control_hint}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。ウインカーを出して、路肩に"
-"停まってください。"
+
+#. placeholders: {detail}
+msgid ""
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal and stop on the shoulder."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
 msgstr "ウインカーを出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal and stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。ウインカーを出して、路肩"
-"に停まってください。"
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #. one sentence of a longer line
-msgid "A police officer on this {reason} saw {what}."
-msgstr "この{reason}の警察官が{what}を見ました。"
-
-#. placeholders: {reason}, {what}
-msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Double tap to signal, then stop on the shoulder."
+msgid "A police officer saw {seen}."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}に気づきました。ダブルタップでウインカーを出して、路肩に停まってください"
-"。"
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
+msgid ""
+"Lights and siren behind you. A police officer saw {seen}. Double tap to "
+"signal, then stop on the shoulder."
+msgstr ""
+
+#. placeholders: {seen}
 #. one sentence of a longer line
-msgid "A trooper on this {reason} saw {what}."
-msgstr "この{reason}の州警察官が{what}を見ました。"
-
-#. placeholders: {reason}, {what}
-msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
-"tap to signal, then stop on the shoulder."
+msgid "A trooper saw {seen}."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}に気づきました。ダブルタップでウインカーを出して、路肩に停まってくださ"
-"い。"
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
+"then stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}を見ました。{control_hint}でウインカーを出して、路肩に停ま"
-"ってください。"
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}, {control_hint}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}を見ました。{control_hint}でウインカーを出して、路肩に停"
-"まってください。"
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}, {control_hint}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}に気づきました。ウインカーを出して、路肩に停まってください。"
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal and stop "
+"on the shoulder."
 msgstr ""
-"後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}に気づきました。ウインカーを出して、路肩に停まってください。"
+
+#. placeholders: {seen}
+msgid ""
+"Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
+"shoulder."
+msgstr ""
 
 msgid "observed"
 msgstr "observed"
@@ -30266,71 +30182,79 @@ msgstr "observed"
 msgid "Roadside pull-over"
 msgstr "路肩での停車指示"
 
-#. placeholders: {reason}, {damage_pct}
+#. placeholders: {damage_pct}
 msgid ""
-"A police officer on this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
-msgstr "この{reason}の警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+"A police officer saw visible truck damage at {damage_pct} percent and "
+"ordered a roadside safety inspection."
+msgstr ""
 
-#. placeholders: {reason}, {damage_pct}
+#. placeholders: {damage_pct}
 msgid ""
-"A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
-msgstr "この{reason}の州警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+"A trooper saw visible truck damage at {damage_pct} percent and ordered a "
+"roadside safety inspection."
+msgstr ""
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "高速道路に戻りました。次の安全な停車地でトラックを修理してください。"
 
-#. placeholders: {reason}
 msgid ""
-"A police officer on this {reason} saw you running the chain control without "
-"chains on the drives."
-msgstr "この{reason}の警察官が、駆動輪にチェーンなしでチェーン規制区間を走るのを見ました。"
+"A police officer saw you running the chain control without chains on the "
+"drives."
+msgstr ""
 
-#. placeholders: {reason}
 msgid ""
-"A trooper on this {reason} saw you running the chain control without chains "
-"on the drives."
-msgstr "この{reason}の州警察官が、駆動輪にチェーンなしでチェーン規制区間を走るのを見ました。"
+"A trooper saw you running the chain control without chains on the drives."
+msgstr ""
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr "高速道路に戻りました。次の規制区間の前にチェーンを付けてください。"
 
-#. placeholders: {reason}
-msgid ""
-"A police officer on this {reason} watched you close right up on the vehicle "
-"ahead."
-msgstr "この{reason}の警察官が、前の車にぴったり詰めるのを見ていました。"
+msgid "A police officer watched you close right up on the vehicle ahead."
+msgstr ""
 
-#. placeholders: {reason}
-msgid ""
-"A trooper on this {reason} watched you close right up on the vehicle ahead."
-msgstr "この{reason}の州警察官が、前の車にぴったり詰めるのを見ていました。"
+msgid "A trooper watched you close right up on the vehicle ahead."
+msgstr ""
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "高速道路に戻りました。車間を空けてください。"
 
-#. placeholders: {reason}
-msgid "A police officer on this {reason} saw you running dark."
-msgstr "この{reason}の警察官が、無灯火で走るのを見ました。"
+msgid "A police officer saw you running dark."
+msgstr ""
 
-#. placeholders: {reason}
-msgid "A trooper on this {reason} saw you running dark."
-msgstr "この{reason}の州警察官が、無灯火で走るのを見ました。"
+msgid "A trooper saw you running dark."
+msgstr ""
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "高速道路に戻りました。暗くなったらライトを点けてください。"
 
-#. placeholders: {reason}, {what}
-msgid "A police officer on this {reason} pulled you over for {what}."
-msgstr "この{reason}の警察官に、{what}で停められました。"
+#. placeholders: {what}
+msgid "A police officer pulled you over for {what}."
+msgstr ""
 
-#. placeholders: {reason}, {what}
-msgid "A trooper on this {reason} pulled you over for {what}."
-msgstr "この{reason}の州警察官に、{what}で停められました。"
+#. placeholders: {what}
+msgid "A trooper pulled you over for {what}."
+msgstr ""
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "高速道路に戻りました。追い越し以外は右車線を走ってください。"
+
+msgid "you running with no lights"
+msgstr ""
+
+msgid "you following too close"
+msgstr ""
+
+msgid "you in a left lane closed to trucks"
+msgstr ""
+
+msgid "you running without chains"
+msgstr ""
+
+msgid "you driving with visible damage"
+msgstr ""
+
+msgid "you"
+msgstr ""
 
 #. placeholders: {spoken}
 msgid "No engine brake zone, {spoken}."
@@ -31006,12 +30930,15 @@ msgid " through the heavy traffic"
 msgstr " 渋滞に合わせて"
 
 #. placeholders: {speed_value}
-msgid " for the {speed_value} limit ahead"
-msgstr " この先の制限速度{speed_value}に合わせて"
-
-#. placeholders: {speed_value}
 msgid " for the {speed_value} limit"
 msgstr " 制限速度{speed_value}に合わせて"
+
+msgid "for the lower limit ahead"
+msgstr ""
+
+#. placeholders: {speed_value}
+msgid "for the {speed_value} limit ahead"
+msgstr "この先の制限速度{speed_value}に合わせて"
 
 msgid " for the exit"
 msgstr " 出口に合わせて"
@@ -31157,10 +31084,6 @@ msgstr "工事区間を通るため"
 #. placeholders: {reason}
 msgid "for the {reason}"
 msgstr "{reason}のため"
-
-#. placeholders: {speed_value}
-msgid "for the {speed_value} limit ahead"
-msgstr "この先の制限速度{speed_value}に合わせて"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit"
@@ -31557,13 +31480,11 @@ msgid ""
 "A patrol car at the crossroad saw you run {offense} and gives you a warning."
 msgstr "交差点のパトカーに{offense}の無視を見られましたが、警告で済みました。"
 
-#. placeholders: {reason}
-msgid "A police officer working this {reason} saw it"
-msgstr "この{reason}の警察官が見ていました"
+msgid "A police officer saw it"
+msgstr ""
 
-#. placeholders: {reason}
-msgid "A trooper working this {reason} saw it"
-msgstr "この{reason}の州警察官が見ていました"
+msgid "A trooper saw it"
+msgstr ""
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "交差道路に停まっていたパトカーが見ていました"
@@ -33585,8 +33506,8 @@ msgstr "with"
 msgid "call"
 msgstr "call"
 
-msgid "Arrows navigate, Enter selects. Dock and deliver completes the job."
-msgstr "矢印キーで移動し、Enter で選びます。「荷降ろし場に着けて配達」で依頼が完了します。"
+msgid "Arrows navigate, Enter selects."
+msgstr ""
 
 msgid "Destination facility"
 msgstr "目的地の施設"
@@ -33860,11 +33781,6 @@ msgstr "運転の操作を名前ですべて並べます。選ぶと実行して
 
 msgid "Close status and resume driving."
 msgstr "ステータスを閉じて運転に戻ります。"
-
-msgid ""
-"Up and down review the lines. Enter repeats a line, or opens details on a "
-"stop line. Escape goes back."
-msgstr "上下の矢印キーで行を確認します。Enter で行を繰り返し、停車地の行では詳細を開きます。Escape で戻ります。"
 
 msgid ""
 "Up and down review the lines. Enter repeats a line. Escape goes back."
@@ -35753,10 +35669,8 @@ msgstr ""
 msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost}眠るにはもう一度選んでください。"
 
-msgid ""
-"Select a choice. Sleep reads a preview. Select again to sleep. Breaks and "
-"sleep move the clock and the deadline."
-msgstr "項目を選んでください。睡眠は先に予測を読み上げます。もう一度選ぶと眠ります。休憩と睡眠で時刻と期限が進みます。"
+msgid "Select a choice."
+msgstr ""
 
 msgid "Sleep 8 hours"
 msgstr ""
@@ -37362,9 +37276,9 @@ msgid ""
 msgstr "エンジンをかけ、エア圧を上げ、駐車ブレーキを解除し、トラックを30まで加速して、なめらかに完全に停まります。"
 
 msgid ""
-"Lessons run on a practice road where nothing counts: no money, no wear, no "
-"hours. Escape returns to the terminal."
-msgstr "レッスンは何も影響しない練習コースで行います。お金も、摩耗も、運転時間もありません。Escape でターミナルに戻ります。"
+"Lessons run on a practice road. Nothing there counts toward money, wear or "
+"hours."
+msgstr ""
 
 msgid "Leave the school."
 msgstr "教習所を出ます。"
@@ -38408,6 +38322,13 @@ msgstr "ABSが作動しています。ブレーキはそのまま一定に踏ん
 msgid "Drive wheels spinning. Ease off the throttle."
 msgstr "駆動輪が空転しています。アクセルを緩めてください。"
 
+msgid "Too icy to climb this grade. Put your chains on from the pause menu."
+msgstr ""
+
+msgid ""
+"Too icy to climb this grade. You have no chains. Call dispatch for a set."
+msgstr ""
+
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
 msgstr "タイヤチェーンが切れて暴れています。減速して路肩に寄せ、点検してください。"
@@ -38837,18 +38758,6 @@ msgstr "計量所の係官が、検査レーンに入らずに{name}を素通り
 
 msgid "Back on the highway. Watch for the next open scale."
 msgstr "高速道路に戻りました。次の開いている計量所に注意してください。"
-
-#. placeholders: {reason}, {damage_pct}
-msgid ""
-"A police officer in this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
-msgstr "この{reason}の警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
-
-#. placeholders: {reason}, {damage_pct}
-msgid ""
-"A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
-msgstr "この{reason}の州警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
 
 msgid ""
 "Unsafe equipment stop. Lights and siren behind you. Double tap to signal, "
@@ -39643,10 +39552,8 @@ msgstr "まだバックのままで、目的地から離れています。"
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
-"Inside a group, Enter plays a sound and F1 explains it."
+"Inside a group, Enter plays a sound."
 msgstr ""
-"上下の矢印キーで音のグループを選び、Enter で開きます。Escape で戻ります。グループの中では Enter で音を鳴らし、F1 "
-"で説明を聞けます。"
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -39656,12 +39563,10 @@ msgid "Leave Learn game sounds."
 msgstr "「ゲームの音を覚える」を出ます。"
 
 msgid ""
-"Up and Down choose a sound, Enter plays it, and F1 explains it and when you "
-"hear it. Escape goes back. Moving to another sound or going back stops a "
-"sound that keeps running. A short sound finishes on its own."
+"Up and Down choose a sound, Enter plays it. Escape goes back. Moving to "
+"another sound or going back stops a sound that keeps running. A short sound "
+"finishes on its own."
 msgstr ""
-"上下の矢印キーで音を選び、Enter で鳴らします。F1 で説明と、いつ聞こえるかを聞けます。Escape "
-"で戻ります。別の音に移るか戻ると、鳴り続ける音は止まります。短い音は、そのまま最後まで鳴ります。"
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -40023,9 +39928,6 @@ msgstr "削除"
 
 msgid "Career actions"
 msgstr "キャリアの操作"
-
-msgid "Reset and delete both ask for confirmation. Escape goes back."
-msgstr "リセットも削除も確認があります。Escape で戻ります。"
 
 #. placeholders: {career_summary}
 #. one sentence of a longer line
@@ -40585,9 +40487,8 @@ msgstr "操作"
 msgid "controls"
 msgstr "操作"
 
-msgid ""
-"Four screens. Up and Down pick one, Enter opens it, Escape goes back."
-msgstr "4つの画面があります。上下で選び、Enter で開き、Escape で戻ります。"
+msgid "Up and Down pick one, Enter opens it, Escape goes back."
+msgstr ""
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -42716,18 +42617,6 @@ msgstr "操作なし"
 
 msgid "Career start"
 msgstr "キャリアの始め方"
-
-msgid ""
-"Only carriers that hire in your home city are listed. Each one says where "
-"your truck starts: that carrier's nearest terminal. Company starts use "
-"assigned carrier equipment. The carrier pays fuel, repairs, insurance, and "
-"trailer support. The owner-operator start is higher risk: you own a "
-"brand-new truck and pay business costs from day one. Enter selects, Escape "
-"goes back."
-msgstr ""
-"本拠地の都市で採用している運送会社だけが並びます。それぞれ、トラックが始まる場所、つまりその運送会社の最寄りのターミナルを読み上げます。社員ドライバーの"
-"スタートでは、運送会社が割り当てる車両を使います。燃料、修理、保険、トレーラーの手配は運送会社が負担します。オーナードライバーのスタートはリスクが高めで"
-"す。新品のトラックを自分で所有し、初日から事業の費用を自分で払います。Enter で選び、Escape で戻ります。"
 
 #. one sentence of a longer line
 msgid "Escape goes back to change it."
@@ -45692,15 +45581,8 @@ msgstr "セクションに戻ります。"
 
 msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
-"moves it forward, Left backward. Escape goes back. Drivers on duty, the "
-"Driver directory, the duty notices, and Account achievements work without "
-"connecting. Drive online as a guest puts you on the board with no account. "
-"The rest needs an orinks.net account. Everything you share can be turned "
-"off again."
+"moves it forward, Left backward. Escape goes back."
 msgstr ""
-"Enter で項目を開くか、設定を次の値に変えます。右矢印でも次に、左矢印で前に変わります。Escape "
-"で戻ります。運行中のドライバー、ドライバー名簿、勤務のお知らせ、アカウントの実績は、接続しなくても使えます。「ゲストとしてオンラインで運転」では、アカウ"
-"ントなしでボードに載ります。それ以外はorinks.netのアカウントが必要です。共有したものはすべて、あとでオフにできます。"
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -46938,14 +46820,6 @@ msgstr "報告フォームを開けませんでした。{reason}"
 
 msgid "Report the last crash?"
 msgstr "前回のクラッシュを報告しますか？"
-
-msgid ""
-"Report it opens the report form in your web browser with the previous run's "
-"log attached. Not now closes this. Stop asking turns the question off; "
-"Settings, Problem reports turns it back on."
-msgstr ""
-"「報告する」で、前回のログを添付した報告フォームをウェブブラウザーで開きます。「今はしない」でこれを閉じます。「尋ねるのをやめる」でこの質問をオフにしま"
-"す。「設定」の「問題の報告」でオンに戻せます。"
 
 msgid ""
 "Freight Fate will not ask again after a crash. Report a problem on the main "
@@ -49235,6 +49109,340 @@ msgstr "{count}センチメートル"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}キロメートル"
+
+#~ msgid "A police officer stops you for a log check."
+#~ msgstr "警察官が運転日誌の確認のためにあなたを止めます。"
+
+#~ msgid "CB reports a patrol on this {context}."
+#~ msgstr "無線によると、この{context}でパトロールが出ています。"
+
+#~ msgid ""
+#~ "CB reports a patrol on this {context}. A police officer stops you for a log "
+#~ "check."
+#~ msgstr "無線によると、この{context}でパトロールが出ています。警察官が運転日誌の確認のためにあなたを止めます。"
+
+#~ msgid "A trooper stops you for a log check."
+#~ msgstr "州警察官が運転日誌の確認のためにあなたを止めます。"
+
+#~ msgid ""
+#~ "CB reports a patrol on this {context}. A trooper stops you for a log check."
+#~ msgstr "無線によると、この{context}でパトロールが出ています。州警察官が運転日誌の確認のためにあなたを止めます。"
+
+#~ msgid ""
+#~ "Enter opens a category. Inside one, Enter repeats the achievement and "
+#~ "Escape returns to the categories. From the categories, Escape returns to "
+#~ "Online. Achievements earned in any career on this installation."
+#~ msgstr ""
+#~ "Enter でカテゴリーを開きます。カテゴリーの中では、 Enter で実績を繰り返し、 Escape でカテゴリーに戻ります。カテゴリーの一覧から "
+#~ "Escape でオンラインに戻ります。このインストールのどのキャリアで獲得した実績も含みます。"
+
+#~ msgid ""
+#~ "Assigned load. Enter accepts. Declining costs reputation and uses one of "
+#~ "your declines, which refill at your next promotion. F1 is details. Escape "
+#~ "goes back."
+#~ msgstr ""
+#~ "割り当ての貨物です。Enterで受けます。断ると評判が下がり、断れる回数を1回使います。断れる回数は次の昇進で戻ります。F1で詳細。Escapeで戻りま"
+#~ "す。"
+
+#~ msgid ""
+#~ "Assigned load. Double tap accepts. Declining costs reputation and uses one "
+#~ "of your declines, which refill at your next promotion. Flick up with two "
+#~ "fingers for details."
+#~ msgstr ""
+#~ "割り当てられた積荷です。ダブルタップで引き受けます。断ると評判が下がり、断れる回数を1回使います。断れる回数は次の昇進で戻ります。2本指で上にフリックす"
+#~ "ると詳細です。"
+
+#~ msgid "Take one to three days off. Escape returns to the terminal."
+#~ msgstr "1日から3日休みます。Escape でターミナルに戻ります。"
+
+#~ msgid ""
+#~ "Choose an empty commercial move, which uses driving hours, or a personal "
+#~ "road trip, which uses none. Escape goes back."
+#~ msgstr "運転時間を使う空車の業務回送か、時間を使わない個人のロードトリップを選んでください。Escape で戻ります。"
+
+#~ msgid ""
+#~ "Owner-operators start with the dry van program and add specialty programs. "
+#~ "Own authority buys trailers outright. Escape returns to the garage."
+#~ msgstr ""
+#~ "オーナードライバーはドライバンのプログラムから始めて、特殊プログラムを追加します。独自の運送許可があればトレーラーを買い取れます。 Escape "
+#~ "でガレージに戻ります。"
+
+#~ msgid ""
+#~ "Enter books a course. Courses take game time, and some finish while you "
+#~ "drive. Escape returns to the terminal."
+#~ msgstr ""
+#~ "Enterで講習を予約します。講習にはゲーム内の時間がかかり、運転している間に終わるものもあります。Escapeでターミナルに戻ります。"
+
+#~ msgid ""
+#~ "Enter books a course. Courses take game time, and a background check runs "
+#~ "while you drive. Escape returns to the terminal."
+#~ msgstr "Enterで講習を予約します。講習にはゲーム内の時間がかかり、運転中に経歴の確認が進みます。Escapeでターミナルに戻ります。"
+
+#~ msgid ""
+#~ "Upgrades apply to every tractor you own. Enter buys the next tier, F1 is "
+#~ "details. Escape returns to the garage."
+#~ msgstr "改造は所有するすべてのトラクターに適用されます。Enterで次の段階を購入、F1で詳細。Escapeでガレージに戻ります。"
+
+#~ msgid ""
+#~ "Owner-operators buy tractors or switch among those they own. Upgrades "
+#~ "follow whichever tractor you drive."
+#~ msgstr "オーナードライバーはトラクターを買うか、所有するトラクターを切り替えます。アップグレードは運転するトラクターに付いてきます。"
+
+#~ msgid "W reads the weather along a route. Enter starts the drive."
+#~ msgstr "W でルート沿いの天気を読みます。 Enter で運転を始めます。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} looked the truck over as they passed and "
+#~ "saw {detail}."
+#~ msgstr "この{reason}の警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} looked the truck over as they passed and "
+#~ "saw {detail}. They are pulling you in for a walk-around inspection."
+#~ msgstr "この{reason}の警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} looked the truck over as they passed and saw "
+#~ "{detail}."
+#~ msgstr "この{reason}の州警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} looked the truck over as they passed and saw "
+#~ "{detail}. They are pulling you in for a walk-around inspection."
+#~ msgstr ""
+#~ "この{reason}の州警察官が、すれ違いざまにトラックを見て、{detail}に気づきました。車両の点検のため、停車を指示しています。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw {detail} and wants a look at the "
+#~ "truck."
+#~ msgstr "この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Double tap to signal, then stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。ダブルタップでウインカーを"
+#~ "出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw {detail} and wants a look at the truck."
+#~ msgstr "この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Double tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。ダブルタップでウインカー"
+#~ "を出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Signal with {control_hint} and stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。{control_hint"
+#~ "}でウインカーを出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Signal with {control_hint} and stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。{control_hin"
+#~ "t}でウインカーを出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{detail}に気づき、トラックを確認したがっています。ウインカーを出して、路肩に"
+#~ "停まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{detail}に気づき、トラックを確認したがっています。ウインカーを出して、路肩"
+#~ "に停まってください。"
+
+#~ msgid "A police officer on this {reason} saw {what}."
+#~ msgstr "この{reason}の警察官が{what}を見ました。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Double tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}に気づきました。ダブルタップでウインカーを出して、路肩に停まってください"
+#~ "。"
+
+#~ msgid "A trooper on this {reason} saw {what}."
+#~ msgstr "この{reason}の州警察官が{what}を見ました。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
+#~ "tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}に気づきました。ダブルタップでウインカーを出して、路肩に停まってくださ"
+#~ "い。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Signal with {control_hint} and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}を見ました。{control_hint}でウインカーを出して、路肩に停ま"
+#~ "ってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
+#~ "with {control_hint} and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}を見ました。{control_hint}でウインカーを出して、路肩に停"
+#~ "まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の警察官が{what}に気づきました。ウインカーを出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
+#~ "and stop on the shoulder."
+#~ msgstr ""
+#~ "後ろでパトカーのライトとサイレンです。この{reason}の州警察官が{what}に気づきました。ウインカーを出して、路肩に停まってください。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw visible truck damage at {damage_pct} "
+#~ "percent and ordered a roadside safety inspection."
+#~ msgstr "この{reason}の警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
+#~ "and ordered a roadside safety inspection."
+#~ msgstr "この{reason}の州警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw you running the chain control without "
+#~ "chains on the drives."
+#~ msgstr "この{reason}の警察官が、駆動輪にチェーンなしでチェーン規制区間を走るのを見ました。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw you running the chain control without chains "
+#~ "on the drives."
+#~ msgstr "この{reason}の州警察官が、駆動輪にチェーンなしでチェーン規制区間を走るのを見ました。"
+
+#~ msgid ""
+#~ "A police officer on this {reason} watched you close right up on the vehicle "
+#~ "ahead."
+#~ msgstr "この{reason}の警察官が、前の車にぴったり詰めるのを見ていました。"
+
+#~ msgid ""
+#~ "A trooper on this {reason} watched you close right up on the vehicle ahead."
+#~ msgstr "この{reason}の州警察官が、前の車にぴったり詰めるのを見ていました。"
+
+#~ msgid "A police officer on this {reason} saw you running dark."
+#~ msgstr "この{reason}の警察官が、無灯火で走るのを見ました。"
+
+#~ msgid "A trooper on this {reason} saw you running dark."
+#~ msgstr "この{reason}の州警察官が、無灯火で走るのを見ました。"
+
+#~ msgid "A police officer on this {reason} pulled you over for {what}."
+#~ msgstr "この{reason}の警察官に、{what}で停められました。"
+
+#~ msgid "A trooper on this {reason} pulled you over for {what}."
+#~ msgstr "この{reason}の州警察官に、{what}で停められました。"
+
+#~ msgid " for the {speed_value} limit ahead"
+#~ msgstr " この先の制限速度{speed_value}に合わせて"
+
+#~ msgid "A police officer working this {reason} saw it"
+#~ msgstr "この{reason}の警察官が見ていました"
+
+#~ msgid "A trooper working this {reason} saw it"
+#~ msgstr "この{reason}の州警察官が見ていました"
+
+#~ msgid "Arrows navigate, Enter selects. Dock and deliver completes the job."
+#~ msgstr "矢印キーで移動し、Enter で選びます。「荷降ろし場に着けて配達」で依頼が完了します。"
+
+#~ msgid ""
+#~ "Up and down review the lines. Enter repeats a line, or opens details on a "
+#~ "stop line. Escape goes back."
+#~ msgstr "上下の矢印キーで行を確認します。Enter で行を繰り返し、停車地の行では詳細を開きます。Escape で戻ります。"
+
+#~ msgid ""
+#~ "Select a choice. Sleep reads a preview. Select again to sleep. Breaks and "
+#~ "sleep move the clock and the deadline."
+#~ msgstr "項目を選んでください。睡眠は先に予測を読み上げます。もう一度選ぶと眠ります。休憩と睡眠で時刻と期限が進みます。"
+
+#~ msgid ""
+#~ "Lessons run on a practice road where nothing counts: no money, no wear, no "
+#~ "hours. Escape returns to the terminal."
+#~ msgstr "レッスンは何も影響しない練習コースで行います。お金も、摩耗も、運転時間もありません。Escape でターミナルに戻ります。"
+
+#~ msgid ""
+#~ "A police officer in this {reason} saw visible truck damage at {damage_pct} "
+#~ "percent and ordered a roadside safety inspection."
+#~ msgstr "この{reason}の警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+
+#~ msgid ""
+#~ "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
+#~ "and ordered a roadside safety inspection."
+#~ msgstr "この{reason}の州警察官が、損傷{damage_pct}パーセントの目に見える車両損傷に気づき、路肩での安全点検を命じました。"
+
+#~ msgid ""
+#~ "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
+#~ "Inside a group, Enter plays a sound and F1 explains it."
+#~ msgstr ""
+#~ "上下の矢印キーで音のグループを選び、Enter で開きます。Escape で戻ります。グループの中では Enter で音を鳴らし、F1 "
+#~ "で説明を聞けます。"
+
+#~ msgid ""
+#~ "Up and Down choose a sound, Enter plays it, and F1 explains it and when you "
+#~ "hear it. Escape goes back. Moving to another sound or going back stops a "
+#~ "sound that keeps running. A short sound finishes on its own."
+#~ msgstr ""
+#~ "上下の矢印キーで音を選び、Enter で鳴らします。F1 で説明と、いつ聞こえるかを聞けます。Escape "
+#~ "で戻ります。別の音に移るか戻ると、鳴り続ける音は止まります。短い音は、そのまま最後まで鳴ります。"
+
+#~ msgid "Reset and delete both ask for confirmation. Escape goes back."
+#~ msgstr "リセットも削除も確認があります。Escape で戻ります。"
+
+#~ msgid ""
+#~ "Four screens. Up and Down pick one, Enter opens it, Escape goes back."
+#~ msgstr "4つの画面があります。上下で選び、Enter で開き、Escape で戻ります。"
+
+#~ msgid ""
+#~ "Only carriers that hire in your home city are listed. Each one says where "
+#~ "your truck starts: that carrier's nearest terminal. Company starts use "
+#~ "assigned carrier equipment. The carrier pays fuel, repairs, insurance, and "
+#~ "trailer support. The owner-operator start is higher risk: you own a "
+#~ "brand-new truck and pay business costs from day one. Enter selects, Escape "
+#~ "goes back."
+#~ msgstr ""
+#~ "本拠地の都市で採用している運送会社だけが並びます。それぞれ、トラックが始まる場所、つまりその運送会社の最寄りのターミナルを読み上げます。社員ドライバーの"
+#~ "スタートでは、運送会社が割り当てる車両を使います。燃料、修理、保険、トレーラーの手配は運送会社が負担します。オーナードライバーのスタートはリスクが高めで"
+#~ "す。新品のトラックを自分で所有し、初日から事業の費用を自分で払います。Enter で選び、Escape で戻ります。"
+
+#~ msgid ""
+#~ "Enter opens an item or changes a setting to its next value. Right also "
+#~ "moves it forward, Left backward. Escape goes back. Drivers on duty, the "
+#~ "Driver directory, the duty notices, and Account achievements work without "
+#~ "connecting. Drive online as a guest puts you on the board with no account. "
+#~ "The rest needs an orinks.net account. Everything you share can be turned "
+#~ "off again."
+#~ msgstr ""
+#~ "Enter で項目を開くか、設定を次の値に変えます。右矢印でも次に、左矢印で前に変わります。Escape "
+#~ "で戻ります。運行中のドライバー、ドライバー名簿、勤務のお知らせ、アカウントの実績は、接続しなくても使えます。「ゲストとしてオンラインで運転」では、アカウ"
+#~ "ントなしでボードに載ります。それ以外はorinks.netのアカウントが必要です。共有したものはすべて、あとでオフにできます。"
+
+#~ msgid ""
+#~ "Report it opens the report form in your web browser with the previous run's "
+#~ "log attached. Not now closes this. Stop asking turns the question off; "
+#~ "Settings, Problem reports turns it back on."
+#~ msgstr ""
+#~ "「報告する」で、前回のログを添付した報告フォームをウェブブラウザーで開きます。「今はしない」でこれを閉じます。「尋ねるのをやめる」でこの質問をオフにしま"
+#~ "す。「設定」の「問題の報告」でオンに戻せます。"
 
 #~ msgid "Left lane open."
 #~ msgstr "左車線が空いています。"
@@ -60844,9 +61052,6 @@ msgstr "{count}センチメートル"
 
 #~ msgid "No cargo, pay {grouped} dollars at the empty-mile rate."
 #~ msgstr "積荷はなく、空車走行の料金で{grouped}ドル支払われます。"
-
-#~ msgid "Escape returns to the terminal."
-#~ msgstr "Escape でターミナルに戻ります。"
 
 #~ msgid "{line} You can still read the {n} listed dispatch{plural}."
 #~ msgstr "{line}表示されている{n}件の配車は読むことができます。{plural:}"

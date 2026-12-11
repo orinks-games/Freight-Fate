@@ -584,6 +584,16 @@ impl DrivingState {
         let was_air_ready = self.trip.truck.air_ready();
         let was_low_air = self.trip.truck.air_low_warning();
         let was_spring_brake = self.trip.truck.spring_brakes_active();
+        // No assist puts down more than the drive wheels hold. Cruise and the
+        // keeper already capped themselves; the arrival creep, the exit hold
+        // and the terminal close-up wrote fixed pedals, and on ice the arrival
+        // creep's 0.8 spun the wheels the length of Tacoma's exit 135 lane
+        // (icy ramp drives, 2026-12-11). The driver's own foot is theirs.
+        if !self.driver_throttle_down {
+            let cap = self.trip.truck.assist_throttle_cap();
+            let t = &mut self.trip.truck;
+            t.throttle = t.throttle.min(cap);
+        }
         self.trip.truck.update(dt);
         self.answer_touch_neutral(ctx);
         self.update_air_brake_announcements(

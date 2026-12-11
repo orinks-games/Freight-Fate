@@ -14,8 +14,7 @@ use crate::states::achievement_sort::{
 use crate::states::base::{Key, Label, Menu, MenuCore, MenuItem};
 
 const CONTROLS: &str = "Enter opens a category. Inside one, Enter repeats the achievement \
-and Escape returns to the categories. From the categories, Escape returns to Online. Achievements \
-earned in any career on this installation.";
+and Escape returns to the categories. From the categories, Escape returns to Online.";
 
 /// The account's earned badges, ranked by when they were first earned. A
 /// badge the ledger has no trustworthy time for counts as the oldest.

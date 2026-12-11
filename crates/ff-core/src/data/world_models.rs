@@ -734,6 +734,33 @@ pub struct HpmsTerrain {
     pub name: String,
     pub sections: i64,
     pub source: String,
+    /// The class of each stretch of the leg, in order, where the class was
+    /// derived from ground relief (Canadian legs). Empty where the leg has
+    /// only its one class, which then stands for every mile of it.
+    pub stretches: Vec<TerrainStretch>,
+}
+
+impl HpmsTerrain {
+    /// The class at `at_mi`: its stretch's, or the leg's where no stretch
+    /// covers the mile.
+    pub fn type_at(&self, at_mi: f64) -> i64 {
+        self.stretches
+            .iter()
+            .find(|s| s.start_mi <= at_mi && at_mi < s.end_mi)
+            .or_else(|| self.stretches.last().filter(|s| at_mi >= s.end_mi))
+            .or_else(|| self.stretches.first().filter(|s| at_mi < s.start_mi))
+            .map_or(self.terrain_type, |s| s.terrain_type)
+    }
+}
+
+/// One run of a leg's road whose ground reads one terrain class, from
+/// `start_mi` to `end_mi` (bake direction). Same classes as
+/// [`HpmsTerrain::terrain_type`].
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct TerrainStretch {
+    pub start_mi: f64,
+    pub end_mi: f64,
+    pub terrain_type: i64,
 }
 
 /// Traffic volume in effect from `at_mi` until the next sample.

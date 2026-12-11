@@ -143,6 +143,7 @@
 ### Changed
 
 - **British Columbia is on its new year-round time.** The clock moves ahead one hour when you cross from Washington or Idaho, and no longer changes at the Yukon or Alberta line.
+- **On an icy upgrade too steep to climb, the game says so and points to your chains.**
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
@@ -208,6 +209,9 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
+- **Cruise no longer converts a speed limit from across the border.** Past a change of units it says "for the lower limit ahead."
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
 ### Improved
 
@@ -222,10 +226,11 @@
 
 ### Fixed
 
-- **The route forecast at the shipper names states and provinces, not weather regions.** An Alaska and Yukon route no longer reads as Pacific Northwest.
-- **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
-- **Simulated weather speaks metric visibility as a short number,** such as 2.4 kilometers.
-- **The clock line at a border crossing is always said.** It used to be dropped when the welcome line ran long.
+- **A truck on ice gets moving again from a stop.** Speed control now takes over from a crawl where the wheels spin.
+- **A co-driver who gets stuck on a ramp wakes you.**
+- **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
@@ -245,6 +250,10 @@
 - **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
 - **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
 - **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
+- **The route forecast at the shipper names states and provinces, not weather regions.** An Alaska and Yukon route no longer reads as Pacific Northwest.
+- **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
+- **Simulated weather speaks metric visibility as a short number,** such as 2.4 kilometers.
+- **The clock line at a border crossing is always said.** It used to be dropped when the welcome line ran long.
 - **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
 - **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
 - **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
@@ -253,6 +262,8 @@
 - **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
 - **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
 - **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
+- **The board plans a placarded or twin-trailer load's hours on the road it will drive,** not the shortest road.
+- **The first route option is now the road the board posted.** Company drivers are no longer sent over the Million Dollar Highway instead.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
 - **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
@@ -275,7 +286,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
+- **Speed limits now change at the right mile on long straight roads, Newfoundland included.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

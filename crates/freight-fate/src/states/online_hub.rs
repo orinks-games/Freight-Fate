@@ -48,10 +48,7 @@ impl OnlineHubState {
     const NEWSPAPER_ROW: usize = 3;
     pub const INTRO_HELP: &'static str =
         "Enter opens an item or changes a setting to its next value. Right also moves it \
-         forward, Left backward. Escape goes back. Drivers on duty, the Driver directory, the duty \
-         notices, and Account achievements work without connecting. Drive online as a guest \
-         puts you on the board with no account. The rest needs an orinks.net account. \
-         Everything you share can be turned off again.";
+         forward, Left backward. Escape goes back.";
 
     /// `OnlineHubState(ctx)`.
     pub fn new(_ctx: &mut GameContext) -> Self {

@@ -299,7 +299,7 @@ impl DrivingState {
         }
         // Rolling FORWARD: backing away from a bar is not driving on from it,
         // and speed_mph reads the same either way.
-        if self.trip.truck.velocity_mps <= 0.0 || speed < KEEPER_MIN_MPH {
+        if self.trip.truck.velocity_mps <= 0.0 || speed < keeper_pickup_mph(&self.trip.truck) {
             return false;
         }
         self.clear_stop_pause();
@@ -416,7 +416,7 @@ impl DrivingState {
                 // rolling.
                 || t.transmission.in_reverse()
                 || t.velocity_mps <= 0.0
-                || t.speed_mph() < KEEPER_MIN_MPH
+                || t.speed_mph() < keeper_pickup_mph(t)
             {
                 return;
             }
@@ -983,5 +983,16 @@ impl DrivingState {
             let held = ctx.settings.speed_text(CHAIN_SAFE_MPH);
             self.say_route_confirmation(ctx, format!("Cruise held to {held} for chains."));
         }
+    }
+}
+
+/// The road speed at which armed speed control picks a rolling truck up:
+/// lower where a press spins the drive wheels, since a tap there never
+/// reaches the ordinary pick-up.
+fn keeper_pickup_mph(truck: &ff_core::sim::vehicle::TruckState) -> f64 {
+    if truck.effective_grip() < truck.physics_tuning().wheelspin_grip_ceiling {
+        KEEPER_SLICK_MIN_MPH
+    } else {
+        KEEPER_MIN_MPH
     }
 }

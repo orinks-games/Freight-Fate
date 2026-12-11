@@ -86,6 +86,10 @@ pub fn job_origin_exists(job: &Job, world: &World) -> bool {
         .is_ok()
 }
 
+/// What Escape does on the pickup screen, on the help of the row focus
+/// opens on.
+const PICKUP_ESCAPE_HELP: &str = "Escape repeats the pickup status.";
+
 /// The keyword arguments of `pickup_snapshot`, each with its Python default.
 #[derive(Debug, Clone, Default)]
 pub struct PickupSnapshotOptions {
@@ -1456,6 +1460,18 @@ impl Menu for PickupFacilityState {
             items.push(wait);
         }
         items.push(primary);
+        // Escape here reads the status instead of leaving, and the row
+        // focus opens on is where F1 finds that out; the menu's intro is
+        // heard only when it has no rows (director, 2026-12-11). A touch
+        // screen keeps the plain help: it has no Escape.
+        if let Some(first) = items.first_mut() {
+            if let crate::states::base::Label::Text(plain) = &first.help {
+                let plain = plain.clone();
+                first.help =
+                    crate::states::base::Label::Text(format!("{plain} {PICKUP_ESCAPE_HELP}"));
+                first.touch_help = Some(crate::states::base::Label::Text(plain));
+            }
+        }
         items.extend(self.evening_load_row(ctx));
         items.extend(self.team_departure_rows(ctx));
         if self.loaded && plan.trailer.is_some() {
@@ -1639,8 +1655,7 @@ impl RouteSelectState {
             }
         }
         RouteSelectState {
-            menu: MenuCore::new("Route planning")
-                .with_intro_help("W reads the weather along a route. Enter starts the drive."),
+            menu: MenuCore::new("Route planning").with_intro_help("Enter starts the drive."),
             job,
             routes,
             opts,

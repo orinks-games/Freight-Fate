@@ -312,6 +312,7 @@ pub struct DrivingState {
     pub jake_slip_active: bool,       // spoken jake-slip warning edge tracking
     pub abs_active: bool,             // spoken ABS pulsing edge tracking (driver's own brake)
     pub wheelspin_active: bool, // spoken drive-wheel spin edge tracking (driver's own throttle)
+    pub cannot_climb_said: bool, // spoken "too icy to climb" edge tracking (`ClimbState`)
     // The driver's own pedals this frame, from the input pass: the ABS and
     // wheelspin lines tell the driver what to do with a pedal, so they speak
     // only while the driver's own foot is on it, never an assist's.
@@ -799,6 +800,9 @@ pub struct DrivingState {
     /// ease would start within a few real seconds: the easing line names
     /// its number instead, so a stair of two postings is one line.
     pub acc_limit_stair_mph: Option<f64>,
+    /// Where the posting cruise is easing for starts, so a line naming it
+    /// can tell whether its sign is past a change of units.
+    pub acc_limit_ahead_mi: Option<f64>,
     pub acc_weather_cap_said: Option<f64>,
     // (end mile, limit, reason) of a restricted zone cruise has begun
     // slowing for -- a work zone or heavy traffic.
