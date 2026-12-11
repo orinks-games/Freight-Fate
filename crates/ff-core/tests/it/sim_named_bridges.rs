@@ -120,3 +120,47 @@ fn the_river_line_gives_way_to_the_bridge_over_it() {
         .iter()
         .any(|&at| bridge.from_mi - 0.5 <= at && at <= bridge.to_mi + 0.5));
 }
+
+#[test]
+fn every_border_bridge_is_named_in_both_directions() {
+    // Brief 2 of the 2.0 finish (2026-12-11): each border bridge says its
+    // name, by its own line or by the toll line that names it, both ways.
+    let crossings = [
+        ("fort_erie_on_ca", "buffalo_ny_us", "Peace Bridge"),
+        ("cornwall_on_ca", "massena_ny_us", "Seaway International Bridge"),
+        ("prescott_on_ca", "ogdensburg_ny_us", "Ogdensburg-Prescott International Bridge"),
+        (
+            "fort_frances_on_ca",
+            "international_falls_mn_us",
+            "Fort Frances-International Falls International Bridge",
+        ),
+        ("sarnia_on_ca", "port_huron_mi_us", "Blue Water Bridge"),
+        (
+            "sault_ste_marie_on_ca",
+            "sault_ste_marie_mi_us",
+            "Sault Ste. Marie International Bridge",
+        ),
+    ];
+    let mut silent = Vec::new();
+    for (a, b, name) in crossings {
+        for (origin, destination) in [(a, b), (b, a)] {
+            let mut t = trip(origin, destination);
+            let Some(bridge) = t.bridges.iter().find(|x| x.name == name).cloned() else {
+                silent.push(format!("{origin} to {destination}: no {name} on the route"));
+                continue;
+            };
+            let said = lines_between(&mut t, bridge.from_mi - 0.5, bridge.to_mi + 0.5);
+            let toll_names_it = t.route.legs.iter().enumerate().any(|(i, leg)| {
+                let forward = t.route.cities[i] == leg.a;
+                leg.toll_events().iter().any(|toll| {
+                    toll.applies_to_direction(forward)
+                        && toll.name.to_lowercase().contains(&name.to_lowercase())
+                })
+            });
+            if said.is_empty() && !toll_names_it {
+                silent.push(format!("{origin} to {destination}: {name} {bridge:?}"));
+            }
+        }
+    }
+    assert!(silent.is_empty(), "{silent:#?}");
+}

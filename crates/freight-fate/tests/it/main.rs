@@ -216,6 +216,7 @@ mod states_driving_rest_choice_scenarios;
 mod states_driving_restart;
 mod states_driving_retarder;
 mod states_driving_road;
+mod states_driving_route_lines_once;
 mod states_driving_road_chains;
 mod states_driving_road_texture;
 mod states_driving_rolling_green;
