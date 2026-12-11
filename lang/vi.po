@@ -17306,17 +17306,14 @@ msgstr "Alaska"
 msgid "Hawaii"
 msgstr "Hawaii"
 
-#. placeholders: {name}, {now}
-msgid "Crossing into {name}. It is now {now}."
-msgstr ""
+#. placeholders: {name}, {clock_text}
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr "Sang múi giờ {name}. Bây giờ là {clock_text}."
 
-#. placeholders: {now}
+#. placeholders: {clock_text}
 #. one sentence of a longer line
-msgid "It is now {now}."
-msgstr ""
-
-msgid "back"
-msgstr "back"
+msgid "It is now {clock_text}."
+msgstr "Bây giờ là {clock_text}."
 
 msgid "one hour"
 msgstr ""
@@ -17325,13 +17322,22 @@ msgstr ""
 msgid "{hours} hours"
 msgstr ""
 
-#. placeholders: {direction}, {amount}
+#. placeholders: {amount}
 #. one sentence of a longer line
-msgid "The clock moves {direction} {amount}."
+msgid "The clock moves ahead {amount}."
 msgstr ""
 
-#. placeholders: {direction}, {amount}, {now}
-msgid "The clock moves {direction} {amount}. It is now {now}."
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves back {amount}. It is now {clock_text}."
 msgstr ""
 
 #. placeholders: {base}
@@ -42424,11 +42430,6 @@ msgstr ""
 "Giờ lái và khung giờ làm việc đã được đặt lại, nhưng hạn giao hàng vẫn tiếp "
 "tục đếm."
 
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "Bây giờ là {clock_text}."
-
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 msgid ""
@@ -53761,6 +53762,9 @@ msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
 
+msgid "back"
+msgstr "back"
+
 msgid "guide"
 msgstr "guide"
 
@@ -53974,9 +53978,6 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
-
-#~ msgid "Crossing into {name}. It is now {clock_text}."
-#~ msgstr "Sang múi giờ {name}. Bây giờ là {clock_text}."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilômét"

@@ -15655,17 +15655,14 @@ msgstr "Alaska"
 msgid "Hawaii"
 msgstr "Hawaii"
 
-#. placeholders: {name}, {now}
-msgid "Crossing into {name}. It is now {now}."
-msgstr ""
+#. placeholders: {name}, {clock_text}
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
 
-#. placeholders: {now}
+#. placeholders: {clock_text}
 #. one sentence of a longer line
-msgid "It is now {now}."
-msgstr ""
-
-msgid "back"
-msgstr "back"
+msgid "It is now {clock_text}."
+msgstr "現在の時刻は{clock_text}です。"
 
 msgid "one hour"
 msgstr ""
@@ -15674,13 +15671,22 @@ msgstr ""
 msgid "{hours} hours"
 msgstr ""
 
-#. placeholders: {direction}, {amount}
+#. placeholders: {amount}
 #. one sentence of a longer line
-msgid "The clock moves {direction} {amount}."
+msgid "The clock moves ahead {amount}."
 msgstr ""
 
-#. placeholders: {direction}, {amount}, {now}
-msgid "The clock moves {direction} {amount}. It is now {now}."
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves back {amount}. It is now {clock_text}."
 msgstr ""
 
 #. placeholders: {base}
@@ -38977,11 +38983,6 @@ msgid ""
 "Driving and duty clocks reset, and the delivery deadline kept counting."
 msgstr "運転と勤務の時計はリセットされましたが、配達期限は進み続けました。"
 
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "現在の時刻は{clock_text}です。"
-
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 msgid ""
@@ -49019,6 +49020,9 @@ msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
 
+msgid "back"
+msgstr "back"
+
 msgid "guide"
 msgstr "guide"
 
@@ -49228,9 +49232,6 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
-
-#~ msgid "Crossing into {name}. It is now {clock_text}."
-#~ msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}キロメートル"

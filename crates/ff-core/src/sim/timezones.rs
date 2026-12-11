@@ -399,12 +399,12 @@ pub fn to_local(game_hours: f64, zone: TimeZone) -> f64 {
 /// at Blaine between Washington's and British Columbia's Pacific Time: there
 /// it names the change (director ruling, 2026-12-11).
 pub fn clock_change_line(from: TimeZone, to: TimeZone, local_hour: f64) -> String {
-    let now = clock_text(local_hour);
+    let clock_text = clock_text(local_hour);
     if from.name != to.name {
-        return format!("Crossing into {}. It is now {now}.", to.name);
+        let name = to.name;
+        return format!("Crossing into {name}. It is now {clock_text}.");
     }
     let shift = to.offset_h - from.offset_h;
-    let direction = if shift > 0.0 { "ahead" } else { "back" };
     let hours = shift.abs();
     let amount = if hours == 1.0 {
         "one hour".to_string()
@@ -413,7 +413,11 @@ pub fn clock_change_line(from: TimeZone, to: TimeZone, local_hour: f64) -> Strin
     } else {
         format!("{hours} hours")
     };
-    format!("The clock moves {direction} {amount}. It is now {now}.")
+    if shift > 0.0 {
+        format!("The clock moves ahead {amount}. It is now {clock_text}.")
+    } else {
+        format!("The clock moves back {amount}. It is now {clock_text}.")
+    }
 }
 
 /// Spoken local wall clock, optionally naming the zone: '2:15 PM Central Time'.

@@ -8673,7 +8673,7 @@ msgstr ""
 msgid "a side street"
 msgstr ""
 
-#: crates/ff-core/src/data/world_services.rs crates/ff-core/src/sim/timezones.rs crates/ff-core/src/sim/trip/placement.rs
+#: crates/ff-core/src/data/world_services.rs crates/ff-core/src/sim/trip/placement.rs
 msgid "ahead"
 msgstr ""
 
@@ -19497,19 +19497,15 @@ msgstr ""
 msgid "Hawaii"
 msgstr ""
 
-#. placeholders: {name}, {now}
+#. placeholders: {name}, {clock_text}
 #: crates/ff-core/src/sim/timezones.rs
-msgid "Crossing into {name}. It is now {now}."
+msgid "Crossing into {name}. It is now {clock_text}."
 msgstr ""
 
-#. placeholders: {now}
+#. placeholders: {clock_text}
 #. one sentence of a longer line
 #: crates/ff-core/src/sim/timezones.rs
-msgid "It is now {now}."
-msgstr ""
-
-#: crates/ff-core/src/sim/timezones.rs
-msgid "back"
+msgid "It is now {clock_text}."
 msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
@@ -19521,15 +19517,26 @@ msgstr ""
 msgid "{hours} hours"
 msgstr ""
 
-#. placeholders: {direction}, {amount}
+#. placeholders: {amount}
 #. one sentence of a longer line
 #: crates/ff-core/src/sim/timezones.rs
-msgid "The clock moves {direction} {amount}."
+msgid "The clock moves ahead {amount}."
 msgstr ""
 
-#. placeholders: {direction}, {amount}, {now}
+#. placeholders: {amount}, {clock_text}
 #: crates/ff-core/src/sim/timezones.rs
-msgid "The clock moves {direction} {amount}. It is now {now}."
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}. It is now {clock_text}."
 msgstr ""
 
 #. placeholders: {base}
@@ -47858,12 +47865,6 @@ msgid ""
 "Driving and duty clocks reset, and the delivery deadline kept counting."
 msgstr ""
 
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_updates/fatigue.rs
-msgid "It is now {clock_text}."
-msgstr ""
-
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_updates/fatigue.rs
@@ -59337,6 +59338,10 @@ msgstr ""
 #: lang/extra.pot
 msgctxt "controller button"
 msgid "Back"
+msgstr ""
+
+#: lang/extra.pot
+msgid "back"
 msgstr ""
 
 #: lang/extra.pot
