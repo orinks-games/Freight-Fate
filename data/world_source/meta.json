@@ -213,7 +213,7 @@
       "mountainous": 90,
       "rolling": 223
     },
-    "source": "Canadian legs' hpms_terrain and terrain word, from ground relief read from Natural Resources Canada MRDEM-30; boundaries fitted to FHWA HPMS Terrain_Type on US legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS."
+    "source": "hpms_terrain and terrain word of the legs that start in Canada or cross into it from the lower 48, from ground relief read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada); boundaries fitted to FHWA HPMS Terrain_Type on US legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS."
   },
   "ca_traffic_bake": {
     "kind": "read where a province publishes a placeable count table, assumed elsewhere",

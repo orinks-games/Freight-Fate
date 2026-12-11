@@ -7150,6 +7150,15 @@ a carrier slice (owner, 2026-10-26).
       where the road turns, and stay. Five stay 1 to 4 mph under the limit,
       and Sudbury to Sault Ste. Marie mile 185.1 is a real 70 degree turn in
       town.
+- [ ] (Found along the way) Burlington to Saint-Jean-sur-Richelieu reads
+      7.15 percent uphill on I-89 at miles 15.2 to 15.5, steeper than the
+      Interstate standard. One reading there (mile 15.16) found no I-89 way
+      within the snap limit, so it was read on the archived line, 64 ft below
+      the readings either side. The next two snapped 80 m and 52 m off, where
+      wrong snaps are common. The reverse leg reads 3.0 percent on the same
+      ground, and the game calls "a 7.2 percent uphill grade" there. The
+      reading is left as read; it needs the archived line moved onto I-89
+      or a structures record.
 - [x] (Found along the way) The 22 legs filed in US shards that cross into
       Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian
