@@ -221,6 +221,7 @@
 
 ### Fixed
 
+- **A weather alert waits for the line being spoken.** It no longer cuts off the first route instruction of a drive, which was then said again.
 - **Bridge and water names are no longer skipped near a town's exit.** Southbound from Fort Frances, you now hear the International Bridge named.
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.

@@ -195,3 +195,39 @@ fn test_the_cab_reads_a_warning_once_as_the_truck_drives_into_it() {
     assert!(harness.read_drive(|d| d.trip.live_alerts.is_empty()));
     assert_eq!(harness.read_drive(|d| d.trip.chain_law_level()), 0);
 }
+
+#[test]
+fn test_a_warning_waits_for_the_line_it_arrives_on() {
+    // Prince George to Vanderhoof, 2026-12-11: a fog advisory found in the
+    // first frames of the drive cut the merge line, and the merge was then
+    // said again. A warning now waits for the line in progress.
+    let mut harness = bench_drive("Alert Queue", 65.0, 0.0);
+    let alerts = Arc::new(WeatherAlertsProvider::offline());
+    harness.app.ctx.settings.real_weather = true;
+    harness
+        .app
+        .ctx
+        .set_weather_alerts_provider(Arc::clone(&alerts));
+    frame(&mut harness, 0.1);
+    let (_, lat, lon, _) = harness
+        .read_drive(|d| d.alerts_pending)
+        .expect("a point asked about and not yet answered");
+    alerts.seed(
+        lat,
+        lon,
+        vec![warning(
+            "fog",
+            "Dense Fog Advisory",
+            "Visibility one quarter mile.",
+        )],
+    );
+    frame(&mut harness, 0.1);
+    frames(&mut harness, 100, 0.1);
+    let calls = harness.app.event_calls();
+    let warnings = calls
+        .iter()
+        .filter(|(text, _)| text.starts_with("Weather alert"))
+        .count();
+    assert_eq!(warnings, 1, "{calls:?}");
+    assert_eq!(harness.app.ctx.handed_back_count(""), 0, "{calls:?}");
+}

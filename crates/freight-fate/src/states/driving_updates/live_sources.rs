@@ -18,6 +18,7 @@ use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
 use crate::net::UreqTransport;
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
@@ -109,7 +110,17 @@ impl DrivingState {
             } else {
                 format!("Weather alerts: {}.", fresh.join("; "))
             };
-            ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
+            // Queued, not cutting: an advisory is not a hazard on the road
+            // in front, and arriving with the first frames of a drive it
+            // cut the leg's merge line, which was then said again
+            // (Prince George to Vanderhoof, fog advisory, 2026-12-11).
+            ctx.say_event_with(
+                line,
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Safety)
+                    .keep(),
+            );
         }
         self.trip.live_alerts = alerts;
         self.trip.refresh_chain_control();
