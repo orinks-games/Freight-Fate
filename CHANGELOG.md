@@ -109,7 +109,7 @@
 ### Changed
 
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
-- **Hills and bends in Canada and Alaska, and on the roads that cross the border, follow government elevation surveys read on the road itself.**
+- **Hills and bends in Canada and Alaska follow government elevation surveys read on the road itself.**
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
 - **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
 - **A Canadian career holds a Class 1 or AZ licence and a dangerous goods certificate.** On Canadian roads, police stop you, not troopers.
