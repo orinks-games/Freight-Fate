@@ -11776,21 +11776,17 @@ msgstr "{name} konumunda"
 msgid "at {name} in {city}"
 msgstr "{name}, {city}"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "{area} bölgesinde"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "{city} hizmet bölgesinde"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "{city_text} şehrindeki araç çekme otoparkında"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "{area} bölgesinde, {name} yanında"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "{the_city} hizmet bölgesi"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "{city} hizmet bölgesinde, {name} yanında"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -22376,6 +22372,10 @@ msgstr "Etkinleştirme"
 msgid "interval"
 msgstr "aralık"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "süresi doldu"
 
@@ -24814,9 +24814,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "İlerleme kaydedildi."
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "{city} hizmet bölgesi"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "Terminalde"
@@ -53783,6 +53784,15 @@ msgstr "Hız sabitleyici açık, kuvvetli rüzgar nedeniyle {speed}."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Hız sabitleyici devam ediyor, kuvvetli rüzgar nedeniyle {speed}."
+
+#~ msgid "in {area}"
+#~ msgstr "{area} bölgesinde"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "{area} bölgesinde, {name} yanında"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "{the_city} hizmet bölgesi"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilometre"

@@ -536,6 +536,40 @@ fn test_hub_setup_page_reads_the_address_out_when_nothing_else_works() {
     std::env::remove_var("FREIGHT_FATE_ONLINE_URL");
 }
 
+/// A player in Polish gets the Polish setup page, and the address read out
+/// when nothing else works is that page's, prefix and all.
+#[test]
+fn test_hub_setup_page_follows_the_game_language() {
+    let _env = freight_fate::app::testing::env_lock();
+    let mut app = TestApp::new();
+    app.ctx.set_language("pl");
+    std::env::set_var("FREIGHT_FATE_ONLINE_URL", "https://dev.orinks.net");
+    let browser = install_browser(true);
+    let opened = hub(&mut app);
+    move_to::<OnlineHubState>(&mut app, &opened, "Open my driver setup page");
+    press(&mut app, Key::Return);
+    assert_eq!(
+        browser.opened(),
+        vec!["https://dev.orinks.net/pl/freight-fate/online/setup".to_string()]
+    );
+    drop(opened);
+    drop(app);
+
+    let mut app = TestApp::new();
+    app.ctx.set_language("pl");
+    let _browser = install_browser(false);
+    app.ctx.clipboard = Box::new(RefusingClipboard);
+    let spoken = hub(&mut app);
+    move_to::<OnlineHubState>(&mut app, &spoken, "Open my driver setup page");
+    press(&mut app, Key::Return);
+    let said = said(&app);
+    assert!(
+        said.contains(" https://dev.orinks.net/pl/freight-fate/online/setup "),
+        "{said}"
+    );
+    std::env::remove_var("FREIGHT_FATE_ONLINE_URL");
+}
+
 /// `build_items()` rather than the pushed rows: the rows are only populated
 /// on enter(), and these cases are about the label, not the screen.
 fn hub_row(app: &mut TestApp, needle: &str) -> (String, String) {

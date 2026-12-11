@@ -12097,21 +12097,17 @@ msgstr "em {name}"
 msgid "at {name} in {city}"
 msgstr "em {name}, em {city}"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "em {area}"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "na região de {city}"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "em um pátio de apreensão em {city_text}"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "em {name}, em {area}"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "área de serviço de {the_city}"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "em {name}, na região de {city}"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -22837,6 +22833,10 @@ msgstr "Ativação"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "expired"
 
@@ -25321,9 +25321,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "Progresso salvo."
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "área de serviço de {city}"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "No terminal"
@@ -54814,6 +54815,15 @@ msgstr "Piloto automático ligado a {speed} com ventos fortes."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Piloto automático retomando, {speed} com ventos fortes."
+
+#~ msgid "in {area}"
+#~ msgstr "em {area}"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "em {name}, em {area}"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "região de {the_city}"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} quilômetros"

@@ -163,7 +163,13 @@ fn start_reply() -> Value {
 fn a_guest_connecting_an_account_proves_itself() {
     let dir = temp_dir();
     let (transport, seen) = routed(vec![("/activate/start", Ok(start_reply()))]);
-    assert!(start_activation_as(transport.as_ref(), dir.path(), Some(&guest_identity())).is_some());
+    assert!(start_activation_as(
+        transport.as_ref(),
+        dir.path(),
+        Some(&guest_identity()),
+        None
+    )
+    .is_some());
     assert!(start_activation(transport.as_ref(), dir.path()).is_some());
     let calls = seen.lock().unwrap();
     let (_, guest_body, guest_headers) = &calls[0];

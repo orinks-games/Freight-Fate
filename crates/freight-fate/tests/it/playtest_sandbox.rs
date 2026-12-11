@@ -185,7 +185,8 @@ fn test_the_plain_sandbox_cannot_reach_any_orinks_site() {
         online_presence::base_url(),
         online_presence::presence_api_url("presence"),
         online_presence::presence_api_url("directory"),
-        online_presence::setup_page_url(),
+        online_presence::setup_page_url("en"),
+        online_presence::setup_page_url("pl"),
     ];
     for address in &addresses {
         assert!(
@@ -196,6 +197,39 @@ fn test_the_plain_sandbox_cannot_reach_any_orinks_site() {
         assert!(!address.contains("convex"), "{address}");
     }
     assert!(sandbox::OFFLINE_URL.ends_with(".invalid"));
+}
+
+/// A stand-in site on this machine is the one exception: a drive can read
+/// what the game sends and opens. Anything else named in the shell is
+/// still replaced, a look-alike host included.
+#[test]
+fn test_the_plain_sandbox_keeps_only_a_site_on_this_machine() {
+    let _guard = sandbox_env();
+    let root = TempDir::new("ff-sandbox");
+    let source = fake_real_saves(root.path());
+    let sandbox = root.path().join("sandbox");
+
+    std::env::set_var(online_presence::ONLINE_URL_ENV, "http://127.0.0.1:8787");
+    sandbox::prepare(&sandbox, false, true, &source).unwrap();
+    assert_eq!(online_presence::base_url(), "http://127.0.0.1:8787");
+    assert_eq!(
+        online_presence::setup_page_url("pl"),
+        "http://127.0.0.1:8787/pl/freight-fate/online/setup"
+    );
+
+    for elsewhere in [
+        "https://orinks.net",
+        "http://127.0.0.1.example.com",
+        "https://localhost.orinks.net",
+    ] {
+        std::env::set_var(online_presence::ONLINE_URL_ENV, elsewhere);
+        sandbox::prepare(&sandbox, false, true, &source).unwrap();
+        assert_eq!(
+            online_presence::base_url(),
+            sandbox::OFFLINE_URL,
+            "{elsewhere}"
+        );
+    }
 }
 
 /// Report a problem from a plain sandbox sends nothing. The relay's address

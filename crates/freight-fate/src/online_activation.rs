@@ -347,21 +347,29 @@ fn required_str(reply: &Value, key: &str) -> Option<String> {
 /// expected to show one generic "couldn't reach Orinks, try again" message
 /// for all of them -- there is nothing actionable to say differently.
 pub fn start_activation(transport: &dyn Transport, data_dir: &Path) -> Option<Activation> {
-    start_activation_as(transport, data_dir, None)
+    start_activation_as(transport, data_dir, None, None)
 }
 
-/// [`start_activation`] for a guest driver connecting an account: its id and
-/// token go with the request, so orinks.net can move its journal and
-/// achievements to the account that claims the code. A server that does not
-/// know guests ignores both.
+/// [`start_activation`] for a guest driver connecting an account, in the
+/// game's language.
+///
+/// A guest's id and token go with the request, so orinks.net can move its
+/// journal and achievements to the account that claims the code. A server
+/// that does not know guests ignores both. `language` is the catalog code
+/// the site should answer in (see `online_presence::site_language`): the
+/// activation page it names is then that language's (`/pl/activate`).
 pub fn start_activation_as(
     transport: &dyn Transport,
     data_dir: &Path,
     guest: Option<&OnlineIdentity>,
+    language: Option<&str>,
 ) -> Option<Activation> {
     // An older server ignores an unknown field, so this is safe to send
     // before the site half is everywhere.
     let mut body = json!({"machine_key": machine_key(data_dir)});
+    if let Some(language) = language {
+        body["language"] = Value::from(language);
+    }
     let headers = match guest {
         Some(guest) => {
             body["guest_driver_id"] = Value::from(guest.driver_id.as_str());

@@ -149,13 +149,27 @@ pub fn presence_api_url(endpoint: &str) -> String {
 }
 
 /// The player's driver setup page on whichever Orinks site this build
-/// talks to.
+/// talks to, in the game's `language` (a catalog code: `pl`, `pt_BR`).
 ///
 /// Defined once, because the path is not something a player can be expected
 /// to remember or type: everything that sends them there has to name the
-/// same address, and on a staged build it has to be the staged host.
-pub fn setup_page_url() -> String {
-    format!("{}/freight-fate/online/setup", base_url())
+/// same address, and on a staged build it has to be the staged host. A
+/// language the site has pages in gets its prefix
+/// (`/pl/freight-fate/online/setup`); English and any other get the plain
+/// address.
+pub fn setup_page_url(language: &str) -> String {
+    match ff_core::l10n::site_prefix(language) {
+        Some(prefix) => format!("{}/{prefix}/freight-fate/online/setup", base_url()),
+        None => format!("{}/freight-fate/online/setup", base_url()),
+    }
+}
+
+/// The `language` field a request that answers with a page sends
+/// orinks.net: the catalog code when the site has pages in it, `None` in
+/// English (or a language the site lacks), so the request says nothing and
+/// the page is English, as it always was.
+pub fn site_language(language: &str) -> Option<&str> {
+    ff_core::l10n::site_prefix(language).map(|_| language)
 }
 
 /// The build identity this game reports with every Orinks request.
