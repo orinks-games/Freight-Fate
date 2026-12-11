@@ -636,15 +636,28 @@ pub const TRUCK_LENGTH_FT: f64 = 70.0;
 
 /// The 25 chain-capable facilities this file departs from, one per state.
 fn origins() -> Vec<Destination> {
+    origins_from(PER_KIND)
+}
+
+/// The first `want` chain-capable facilities, one per state.
+fn origins_from(want: usize) -> Vec<Destination> {
     let world = ff_core::data::world::get_world();
-    let (chain, _plain) = destinations(world, PER_KIND);
+    let (chain, _plain) = destinations(world, want);
     assert_eq!(
         chain.len(),
-        PER_KIND,
-        "the shipped world no longer offers {PER_KIND} chain-capable facilities"
+        want,
+        "the shipped world no longer offers {want} chain-capable facilities"
     );
     chain
 }
+
+/// Departures the corner-clock verdict drives. Wider than [`PER_KIND`]: the
+/// street re-bakes of 2026-12-10 cut the turns on these chains, and the
+/// verdict is only worth its 100 judged corners.
+const CORNER_SAMPLE: usize = 35;
+
+/// Judged corners the corner-clock verdict needs before it says anything.
+const CORNER_FLOOR: usize = 100;
 
 /// The speed the merge line quotes, in miles per hour, or None when it was
 /// never spoken. A departure in Canada hears it in kilometers per hour (the
@@ -818,7 +831,7 @@ fn test_a_departure_corner_is_never_approached_at_compressed_pace() {
     // goes from feet to hundreds of feet and this fails.
     let mut failures: Vec<String> = Vec::new();
     let mut corners = 0;
-    for origin in origins() {
+    for origin in origins_from(CORNER_SAMPLE) {
         let run = depart(&origin);
         corners += run.corners.len();
         if run.compressed_band_ft > TRUCK_LENGTH_FT {
@@ -829,16 +842,18 @@ fn test_a_departure_corner_is_never_approached_at_compressed_pace() {
             ));
         }
     }
-    // 100 judged corners until the 2026-12-10 re-bake by travel time, which
-    // cut turns per mile from 2.11 to 1.20: these 25 departures now hold 85.
+    eprintln!("{corners} judged corners across {CORNER_SAMPLE} chain departures");
+    // The first 25 departures held 100 judged corners until the 2026-12-10
+    // re-bakes cut their turns (85, then 77), so the sample grew instead of
+    // the floor coming down.
     assert!(
-        corners >= 80,
-        "only {corners} judged corners across {PER_KIND} chain departures: the sweep has lost \
-         the coverage it was built for"
+        corners >= CORNER_FLOOR,
+        "only {corners} judged corners across {CORNER_SAMPLE} chain departures: the sweep has \
+         lost the coverage it was built for"
     );
     assert!(
         failures.is_empty(),
-        "{} of {PER_KIND} departures drove up to a corner on the compressed clock:\n{}",
+        "{} of {CORNER_SAMPLE} departures drove up to a corner on the compressed clock:\n{}",
         failures.len(),
         failures.join("\n")
     );

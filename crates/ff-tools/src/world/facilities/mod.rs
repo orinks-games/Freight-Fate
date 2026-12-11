@@ -16,6 +16,7 @@ mod chain_match_tests;
 #[allow(dead_code)]
 pub mod clip;
 pub mod common;
+pub mod corner_geometry;
 pub mod endpoints;
 pub mod endpoints_curated;
 pub mod endpoints_record;
@@ -52,6 +53,9 @@ pub mod street_chain;
 #[cfg(test)]
 mod street_chain_tests;
 pub mod street_cost;
+pub mod street_fill;
+#[cfg(test)]
+mod street_fill_tests;
 #[allow(dead_code)]
 pub mod town;
 pub mod town_census;

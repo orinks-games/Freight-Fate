@@ -341,6 +341,50 @@ impl LimitTable {
     }
 }
 
+/// What decides the limit on a stretch of street: the reading where the map
+/// tags `maxspeed` on at least half its miles, whether it lies past the
+/// driveway, its miles in town and outside, and the figure to fall back on.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct StretchPlace {
+    pub read_mph: Option<f64>,
+    pub past_driveway: bool,
+    pub town_mi: f64,
+    pub rural_mi: f64,
+    /// Of `rural_mi`, the miles on a numbered highway.
+    pub major_mi: f64,
+    /// The old 25 for a named street and 15 for an unnamed one, or a
+    /// minority reading (`segments::resolve_speed`).
+    pub fallback_mph: f64,
+}
+
+/// The limit the game drives on a stretch of street, with what kind of
+/// value it is. One rule for the stored segment ([`annotate`]) and the
+/// router's price of an edge (`street_fill`), so the two cannot part.
+pub fn street_limit(
+    at: &StretchPlace,
+    limits: &LimitTable,
+    state: &str,
+) -> (f64, LimitSource, Option<LimitBasis>) {
+    if let Some(mph) = at.read_mph {
+        return (mph, LimitSource::Read, None);
+    }
+    if at.past_driveway {
+        return (at.fallback_mph, LimitSource::Assumed, None);
+    }
+    if at.town_mi >= at.rural_mi {
+        return match limits.statutory_mph(state) {
+            Some(mph) => (mph, LimitSource::Statutory, Some(LimitBasis::Town)),
+            None => (
+                at.fallback_mph,
+                LimitSource::Assumed,
+                Some(LimitBasis::Town),
+            ),
+        };
+    }
+    let (mph, source) = limits.rural_mph(state, at.major_mi * 2.0 >= at.rural_mi);
+    (mph, source, Some(LimitBasis::Rural))
+}
+
 fn clip_mi(miles: f64, segment_miles: f64) -> f64 {
     round_py_n(miles.max(0.0).min(segment_miles), 2)
 }
@@ -473,48 +517,41 @@ pub fn annotate_way(
     }
     counts.controlled = chosen.len();
 
-    let town_fill = limits.statutory_mph(state);
     let mut offset = 0.0;
     let mut driveway: Option<Driveway> = None;
     for (i, seg) in segments.iter_mut().enumerate() {
         let (first, end) = (seg.first_edge, seg.end_edge);
         let past_driveway =
             driveway_at.is_some_and(|d| if outbound { end <= d } else { first >= d });
-        let (limit_mph, limit_source, limit_basis) =
-            if seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles {
-                (seg.speed_mph, LimitSource::Read, None)
-            } else if past_driveway {
-                (seg.speed_mph, LimitSource::Assumed, None)
-            } else {
-                // Miles in town, outside, and outside on a numbered highway,
-                // each edge judged at its midpoint.
-                let (mut town, mut rural, mut major) = (0.0, 0.0, 0.0);
-                for e in first..end.min(n) {
-                    let lat = round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4);
-                    let lon = round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4);
-                    let miles = path.edges[e].miles;
-                    if judge.in_town_in(state, lat, lon) {
-                        town += miles;
-                    } else {
-                        rural += miles;
-                        if g.major.contains(&(nodes[e], nodes[e + 1])) {
-                            major += miles;
-                        }
-                    }
-                }
-                if town != 0.0 && rural != 0.0 {
-                    counts.crosses_town_line += 1;
-                }
-                if town >= rural {
-                    match town_fill {
-                        Some(mph) => (mph, LimitSource::Statutory, Some(LimitBasis::Town)),
-                        None => (seg.speed_mph, LimitSource::Assumed, Some(LimitBasis::Town)),
-                    }
+        let read = (seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles)
+            .then_some(seg.speed_mph);
+        let mut place = StretchPlace {
+            read_mph: read,
+            past_driveway,
+            fallback_mph: seg.speed_mph,
+            ..StretchPlace::default()
+        };
+        if read.is_none() && !past_driveway {
+            // Miles in town, outside, and outside on a numbered highway,
+            // each edge judged at its midpoint.
+            for e in first..end.min(n) {
+                let lat = round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4);
+                let lon = round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4);
+                let miles = path.edges[e].miles;
+                if judge.in_town_in(state, lat, lon) {
+                    place.town_mi += miles;
                 } else {
-                    let (mph, source) = limits.rural_mph(state, major * 2.0 >= rural);
-                    (mph, source, Some(LimitBasis::Rural))
+                    place.rural_mi += miles;
+                    if g.major.contains(&(nodes[e], nodes[e + 1])) {
+                        place.major_mi += miles;
+                    }
                 }
-            };
+            }
+            if place.town_mi != 0.0 && place.rural_mi != 0.0 {
+                counts.crosses_town_line += 1;
+            }
+        }
+        let (limit_mph, limit_source, limit_basis) = street_limit(&place, limits, state);
         let controls = junctions
             .iter()
             .filter(|&&k| (first < k && k < end) || (i > 0 && k == first))

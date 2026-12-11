@@ -153,6 +153,10 @@ pub trait Router {
     fn match_chain(&self, _t: &ApproachTarget, _recorded: &[Value]) -> Option<Value> {
         None
     }
+    /// Lines for the run's report, once every target is routed.
+    fn report(&self) -> Option<String> {
+        None
+    }
 }
 
 /// The router with no road graph behind it: every target is left unattempted
@@ -395,6 +399,7 @@ pub fn approach_record(t: &ApproachTarget, outcome: &RouteOutcome) -> Value {
             "driveway",
             "departure",
             "end_resnapped",
+            "corner_reading",
         ] {
             if let Some(v) = c.fields.get(key).filter(|v| !matches!(v, Value::Null)) {
                 if key == "yard_road" && yard_miles == 0.0 {
