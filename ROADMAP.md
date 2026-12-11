@@ -6338,12 +6338,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Lake, Liard River), Golden, Cranbrook and Creston say Mountain Time,
       and the rest of the province says Pacific Time. The clock moves
       ahead one hour from Washington and Idaho and no longer changes at the
-      Yukon or Alberta line. Where only the name changes, nothing is said.
+      Yukon or Alberta line. Where only the name changes, nothing is said;
+      where only the hour changes, as at Blaine, the line says "The clock
+      moves ahead one hour."
       BC Ferries sailings keep their published local times.
-- [ ] (Found along the way) Northbound at Blaine the clock change says
-      "Crossing into Pacific Time. It is now 7:05 AM." while the truck is
-      already on Pacific Time, because Washington and British Columbia
-      share the name and not the hour.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.

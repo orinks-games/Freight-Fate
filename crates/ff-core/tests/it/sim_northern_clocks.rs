@@ -7,7 +7,9 @@
 //! A clock change is spoken only where the hour moves.
 
 use crate::data_support::world;
-use ff_core::sim::timezones::{city_zone, TimeZone, ALASKA, BC_PACIFIC, MOUNTAIN, PACIFIC};
+use ff_core::sim::timezones::{
+    city_zone, clock_change_line, TimeZone, ALASKA, BC_PACIFIC, MOUNTAIN, PACIFIC,
+};
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::vehicle::TruckState;
 
@@ -118,6 +120,19 @@ fn the_hour_moves_ahead_entering_british_columbia_from_washington() {
     assert_eq!(hour_changes(&north), vec![("pacific", "pacific_bc")]);
     let south = trip("vancouver_bc_ca", "seattle_wa_us");
     assert_eq!(hour_changes(&south), vec![("pacific_bc", "pacific")]);
+    // Both sides say Pacific Time, so the line names the change.
+    let line = |trip: &Trip, hour: f64| {
+        let c = &trip.timezone_crossings[0];
+        clock_change_line(c.from_zone, c.to_zone, hour)
+    };
+    assert_eq!(
+        line(&north, 7.0 + 5.0 / 60.0),
+        "The clock moves ahead one hour. It is now 7:05 AM."
+    );
+    assert_eq!(
+        line(&south, 6.0 + 4.0 / 60.0),
+        "The clock moves back one hour. It is now 6:04 AM."
+    );
 }
 
 #[test]

@@ -16844,6 +16844,34 @@ msgstr "Alaska"
 msgid "Hawaii"
 msgstr "Hawaii"
 
+#. placeholders: {name}, {now}
+msgid "Crossing into {name}. It is now {now}."
+msgstr ""
+
+#. placeholders: {now}
+#. one sentence of a longer line
+msgid "It is now {now}."
+msgstr ""
+
+msgid "back"
+msgstr "back"
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {direction}, {amount}
+#. one sentence of a longer line
+msgid "The clock moves {direction} {amount}."
+msgstr ""
+
+#. placeholders: {direction}, {amount}, {now}
+msgid "The clock moves {direction} {amount}. It is now {now}."
+msgstr ""
+
 #. placeholders: {base}
 msgid "{base} tomorrow"
 msgstr "yarın {base}"
@@ -17197,15 +17225,6 @@ msgstr "{reason} bölgesi bitti."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason} bölgesi bitti. Hız sınırı {speed_value}."
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "{name} sınırını geçiyorsunuz. Saat şimdi {clock_text}."
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "Saat şimdi {clock_text}."
 
 msgid "approaching"
 msgstr "yaklaşırken"
@@ -41768,6 +41787,11 @@ msgid ""
 msgstr ""
 "Sürüş ve görev saatleri sıfırlandı, teslim süresi işlemeye devam etti."
 
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "Saat şimdi {clock_text}."
+
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 msgid ""
@@ -53026,9 +53050,6 @@ msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
 
-msgid "back"
-msgstr "back"
-
 msgid "guide"
 msgstr "kılavuz"
 
@@ -53244,6 +53265,9 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "Crossing into {name}. It is now {clock_text}."
+#~ msgstr "{name} sınırını geçiyorsunuz. Saat şimdi {clock_text}."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilometre"

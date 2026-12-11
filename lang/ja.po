@@ -15655,6 +15655,34 @@ msgstr "Alaska"
 msgid "Hawaii"
 msgstr "Hawaii"
 
+#. placeholders: {name}, {now}
+msgid "Crossing into {name}. It is now {now}."
+msgstr ""
+
+#. placeholders: {now}
+#. one sentence of a longer line
+msgid "It is now {now}."
+msgstr ""
+
+msgid "back"
+msgstr "back"
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {direction}, {amount}
+#. one sentence of a longer line
+msgid "The clock moves {direction} {amount}."
+msgstr ""
+
+#. placeholders: {direction}, {amount}, {now}
+msgid "The clock moves {direction} {amount}. It is now {now}."
+msgstr ""
+
 #. placeholders: {base}
 msgid "{base} tomorrow"
 msgstr "明日の{base}"
@@ -16005,15 +16033,6 @@ msgstr "{reason}区間の終わりです。"
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason}区間の終わりです。制限速度{speed_value}。"
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "現在の時刻は{clock_text}です。"
 
 msgid "approaching"
 msgstr "接近中"
@@ -38958,6 +38977,11 @@ msgid ""
 "Driving and duty clocks reset, and the delivery deadline kept counting."
 msgstr "運転と勤務の時計はリセットされましたが、配達期限は進み続けました。"
 
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "現在の時刻は{clock_text}です。"
+
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 msgid ""
@@ -48995,9 +49019,6 @@ msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
 
-msgid "back"
-msgstr "back"
-
 msgid "guide"
 msgstr "guide"
 
@@ -49207,6 +49228,9 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid "Crossing into {name}. It is now {clock_text}."
+#~ msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}キロメートル"

@@ -17125,6 +17125,34 @@ msgstr "Alaska"
 msgid "Hawaii"
 msgstr "Hawaii"
 
+#. placeholders: {name}, {now}
+msgid "Crossing into {name}. It is now {now}."
+msgstr ""
+
+#. placeholders: {now}
+#. one sentence of a longer line
+msgid "It is now {now}."
+msgstr ""
+
+msgid "back"
+msgstr "back"
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {direction}, {amount}
+#. one sentence of a longer line
+msgid "The clock moves {direction} {amount}."
+msgstr ""
+
+#. placeholders: {direction}, {amount}, {now}
+msgid "The clock moves {direction} {amount}. It is now {now}."
+msgstr ""
+
 #. placeholders: {base}
 msgid "{base} tomorrow"
 msgstr "{base} завтра"
@@ -17476,15 +17504,6 @@ msgstr "Конец зоны: {reason}."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "Конец зоны: {reason}. Ограничение скорости {speed_value}."
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "Въезжаем в {name}. Сейчас {clock_text}."
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "Сейчас {clock_text}."
 
 msgid "approaching"
 msgstr "приближаемся"
@@ -42814,6 +42833,11 @@ msgid ""
 "Driving and duty clocks reset, and the delivery deadline kept counting."
 msgstr "Часы вождения и смены сброшены, а срок доставки продолжал идти."
 
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "Сейчас {clock_text}."
+
 #. placeholders: {FATIGUE_OUT_OF_SERVICE_HOURS}
 #. one sentence of a longer line
 msgid ""
@@ -54273,9 +54297,6 @@ msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
 
-msgid "back"
-msgstr "back"
-
 msgid "guide"
 msgstr "guide"
 
@@ -54489,6 +54510,9 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "Crossing into {name}. It is now {clock_text}."
+#~ msgstr "Въезжаем в {name}. Сейчас {clock_text}."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} {g:километр|километра|километров}"

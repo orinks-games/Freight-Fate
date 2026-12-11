@@ -393,6 +393,29 @@ pub fn to_local(game_hours: f64, zone: TimeZone) -> f64 {
     game_hours + zone.offset_h
 }
 
+/// The line spoken where the truck's clock changes, given the new local
+/// hour. It names the new zone ("Crossing into Alaska Time. It is now 5:04
+/// AM."), except where both sides share a name and only the hour moves, as
+/// at Blaine between Washington's and British Columbia's Pacific Time: there
+/// it names the change (director ruling, 2026-12-11).
+pub fn clock_change_line(from: TimeZone, to: TimeZone, local_hour: f64) -> String {
+    let now = clock_text(local_hour);
+    if from.name != to.name {
+        return format!("Crossing into {}. It is now {now}.", to.name);
+    }
+    let shift = to.offset_h - from.offset_h;
+    let direction = if shift > 0.0 { "ahead" } else { "back" };
+    let hours = shift.abs();
+    let amount = if hours == 1.0 {
+        "one hour".to_string()
+    } else if hours.fract() == 0.0 {
+        format!("{hours:.0} hours")
+    } else {
+        format!("{hours} hours")
+    };
+    format!("The clock moves {direction} {amount}. It is now {now}.")
+}
+
 /// Spoken local wall clock, optionally naming the zone: '2:15 PM Central Time'.
 pub fn local_clock_text(game_hours: f64, zone: TimeZone, with_zone: bool) -> String {
     let text = clock_text(to_local(game_hours, zone));
@@ -489,6 +512,31 @@ mod tests {
         for (place, lat, lon, state, expected) in cases {
             assert_eq!(zone_for(lat, lon, state), expected, "{place}");
         }
+    }
+
+    #[test]
+    fn the_clock_line_names_the_change_where_the_name_stays() {
+        assert_eq!(
+            clock_change_line(PACIFIC, BC_PACIFIC, 7.0 + 5.0 / 60.0),
+            "The clock moves ahead one hour. It is now 7:05 AM."
+        );
+        assert_eq!(
+            clock_change_line(BC_PACIFIC, PACIFIC, 6.0 + 4.0 / 60.0),
+            "The clock moves back one hour. It is now 6:04 AM."
+        );
+        assert_eq!(
+            clock_change_line(MOUNTAIN, ALASKA, 5.0 + 4.0 / 60.0),
+            "Crossing into Alaska Time. It is now 5:04 AM."
+        );
+        let far = TimeZone {
+            key: "test",
+            name: "Pacific Time",
+            offset_h: -1.0,
+        };
+        assert_eq!(
+            clock_change_line(PACIFIC, far, 9.0),
+            "The clock moves ahead 2 hours. It is now 9 AM."
+        );
     }
 
     #[test]
