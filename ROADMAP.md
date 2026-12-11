@@ -5065,9 +5065,11 @@ in the sections below stay open and do not block 2.0.
       ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
-- [ ] The branch's unreleased changelog lines curated, and the manual's
+- [x] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
-      ([first nightly](#the-first-20-nightly)).
+      ([first nightly](#the-first-20-nightly)). Done 2026-12-11: 374
+      Unreleased bullets folded to 281; later PRs fold their own before the
+      alpha.
 - [x] A loaded truck that stops on an icy uphill ramp can pull away again,
       or the game says why it cannot (2026-12-11). In the Seattle yard a
       tap on ice left the truck at about 1 mph, under the 2 mph where speed
@@ -6903,9 +6905,11 @@ one-channel rule is in [October 26](#october-26-the-road-to-the-20-nightlies-fou
 - [x] The orinks.net profile export accepts the new fields and labels: live
       on production, and live 2.0 backups read on public profiles
       (checked 2026-12-11; see the blocker above).
-- [ ] Curate the branch's ~110 unreleased changelog lines; the manual's
+- [x] Curate the branch's ~110 unreleased changelog lines; the manual's
       hours-of-service and home-terminal pages. (`l10n-extract` ran with
-      the sync.)
+      the sync.) Done 2026-12-11: new manual sections "Hours of service",
+      "Fatigue" and "Home terminal and time off", and the stale 1.9 and early
+      2.0 text brought up to the branch.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, the whole-map sweep once, agent-server drives of a
       carrier-terminal career start, one Alcan leg and one street arrival
