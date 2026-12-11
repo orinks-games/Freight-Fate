@@ -5572,10 +5572,19 @@ in the audited Windows run.
       hears every line as before. The rules, waits and prices are the same
       in both countries. The agent server's status names both axes
       (`home_words`, `police_words`).
-- [ ] **Stop lines put the post's kind after "on this" (Found along the
+- [x] **Stop lines put the post's kind after "on this" (Found along the
       way).** A stop reads "A trooper on this highway enforcement saw ..."
       or "A police officer on this highway enforcement saw ...", because the
       post's reason follows "on this". It reads oddly in both countries.
+      Stop lines now say only who saw what: "A trooper saw you running
+      dark." The lights-and-siren line says what the officer saw you do
+      ("saw you following too close"), and the CB log check says "on this
+      highway" (2026-12-11).
+- [ ] **Two roadside offenses can never be seen (Found along the way).**
+      The rolling look checks for a truck running dark at night and for a
+      truck in a left lane closed to trucks, but nothing on the drive sets
+      either: the truck always reads as lit, and no left lane is ever
+      closed to trucks. Their lines and fines exist and are never heard.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would
@@ -6010,10 +6019,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2026-27 winter graphs carry placeholder dates, so which Friday sails
       direct to Skagway after October is assumed. Re-read from the published
       timetable when it is out.
-- [ ] (Found along the way) **A menu's intro help is never spoken on
+- [x] (Found along the way) **A menu's intro help is never spoken on
       desktop when the menu has rows**: F1 reads the focused row's help, and
       the intro is heard only on an empty menu. Sweep which menus keep
-      information only there.
+      information only there. Swept (2026-12-11). Five facts moved to
+      where a player hears them: the pickup screen's Escape, the dispatch
+      board's Tab, a carrier choice being final, the practice road, and
+      buying trailers under own authority. Intros that only repeated their
+      rows were cut back to their controls.
 - [x] **Loads that ride a ferry (Brief C)**, company drivers included. A
       load goes by ferry only when the road is closed to the carrier or over
       its mileage cap: one trailer of 48 feet or less, under 70,000 pounds
@@ -7383,10 +7396,12 @@ a carrier slice (owner, 2026-10-26).
       now say a posting in the units of the country it mostly stands in,
       with the unit ("reduced to 30 kilometers per hour"), at every
       crossing (2026-11-28). Work-zone lines still use the units in force.
-- [ ] (Found along the way) Cruise lines still convert a sign across the
+- [x] (Found along the way) Cruise lines still convert a sign across the
       line: northbound at Blaine, "Cruise set at 24 miles per hour for the
       19 limit ahead" names the Canadian 30 in miles. Saying it in its own
       units would mix two units in one sentence; wording for the director.
+      A limit ahead past a change of units is now "the lower limit ahead",
+      with no number (2026-12-11).
 - [x] (Found along the way) Stop names start lowercase in the approach
       call: "truck fuel station: McLeod Lake Petro-Canada in 7 kilometers",
       "travel center: Speed Pro Truck Stop". The Gordie Howe toll line
@@ -7440,9 +7455,11 @@ a carrier slice (owner, 2026-10-26).
 - [x] (Found along the way) The reposition's accept line says "177.0
       kilometers", with a decimal the board line does not have. It now
       reads the distance as the board does (2026-11-28).
-- [ ] (Found along the way) The load card's hours plan does not say it
+- [x] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
-      one. Wording for the director.
+      one. Wording for the director. (director, 2026-12-11: the plan stays
+      one figure.) The plan's hours already include each booth's customs
+      time.
 - [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
       Newfoundland's half hour arrive with their corridors. Newfoundland

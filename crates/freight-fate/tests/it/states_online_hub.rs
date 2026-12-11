@@ -78,7 +78,7 @@ fn test_hub_drivers_board_item_opens_the_board() {
 
 #[test]
 fn test_account_achievement_browser_speaks_scope_controls_and_badge_states_without_writing() {
-    assert!(OnlineHubState::INTRO_HELP.contains("work without connecting"));
+    assert!(!OnlineHubState::INTRO_HELP.contains("work without connecting"));
     let mut app = TestApp::new();
     app.ctx.settings.announce_menu_position = true;
     app.ctx.account_achievements =

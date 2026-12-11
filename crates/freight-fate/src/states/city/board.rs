@@ -52,16 +52,13 @@ pub use details::{describe_job, JobDetailState};
 pub const JOB_BOARD_INTRO_HELP: &str =
     "Enter accepts. F1 is job details. Tab is the market. Escape goes back.";
 
-const ASSIGNED_INTRO_HELP: &str =
-    "Assigned load. Enter accepts. Declining costs reputation and uses one of your declines, \
-     which refill at your next promotion. F1 is details. Escape goes back.";
+const ASSIGNED_INTRO_HELP: &str = "Assigned load. Enter accepts. F1 is details. Escape goes back.";
 
 const JOB_BOARD_TOUCH_HELP: &str = "Double tap accepts. Flick up with two fingers for job \
      details, and tap with three fingers for the market.";
 
 const ASSIGNED_TOUCH_HELP: &str =
-    "Assigned load. Double tap accepts. Declining costs reputation and uses one of your \
-     declines, which refill at your next promotion. Flick up with two fingers for details.";
+    "Assigned load. Double tap accepts. Flick up with two fingers for details.";
 
 /// How long dispatch keeps assigning loads: a new hire waits for level 8, but
 /// a driver at level 8 or above is only here because standing slipped.
@@ -1122,10 +1119,18 @@ impl Menu for JobBoardState {
             // the objective in Career plan: the entry line is today's board.
             let hos_note = self.hos_board_note(ctx);
             let market = p.market.headline_for_region(region, cal_hours);
-            ctx.say(
-                format!("Dispatch board. {n} dispatch{plural} available. {hos_note}{market}")
-                    .trim_end(),
-            );
+            // The board's only key a row cannot explain: F1 on a row opens
+            // the job details, so the menu's intro, which had it, is never
+            // heard (director, 2026-12-11). No setting gates key hints in
+            // menu entry lines; a touch screen has its own market gesture.
+            let line =
+                format!("Dispatch board. {n} dispatch{plural} available. {hos_note}{market}");
+            let line = line.trim_end();
+            if ctx.touch_hints() {
+                ctx.say(line);
+            } else {
+                ctx.say(&format!("{line} {}", "Tab is the market."));
+            }
             let current = self.current_text(ctx);
             ctx.say_with(current, Say::queued().review(false));
         }
