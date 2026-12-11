@@ -8182,6 +8182,10 @@ msgstr ""
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr ""
 
+#: crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs
+msgid "derived"
+msgstr ""
+
 #: crates/ff-core/src/data/world_local_data.rs
 msgid "statutory"
 msgstr ""
@@ -8208,6 +8212,10 @@ msgstr ""
 
 #: crates/ff-core/src/data/world_local_data.rs
 msgid "has a street limit without a known kind"
+msgstr ""
+
+#: crates/ff-core/src/data/world_local_data.rs
+msgid "has a change of street limit off its street or of no known kind"
 msgstr ""
 
 #: crates/ff-core/src/data/world_local_data.rs
@@ -18964,10 +18972,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/real_weather_canada.rs
 msgid "and no measurement"
-msgstr ""
-
-#: crates/ff-core/src/sim/real_weather_canada.rs
-msgid "derived"
 msgstr ""
 
 #: crates/ff-core/src/sim/real_weather_canada.rs

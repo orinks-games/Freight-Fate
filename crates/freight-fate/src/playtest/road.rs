@@ -197,6 +197,10 @@ pub struct RoadOptions {
     /// The hazardous material that load is, by `HAZMAT_COMMODITIES` key,
     /// instead of the default (gasoline for bulk fuel, none otherwise).
     pub departure_hazmat: Option<String>,
+    /// The receiving facility a staged departure delivers to, by name,
+    /// instead of the first in the destination city that takes the load, so
+    /// a drive can reach one facility's street chain.
+    pub departure_receiver: Option<String>,
     /// A cattle load's machines staged on the new drive, when the cargo is
     /// live cattle.
     pub cattle: Option<CattleStage>,
@@ -252,6 +256,7 @@ impl Default for RoadOptions {
             cargo_type: "general".to_string(),
             departure_cargo: None,
             departure_hazmat: None,
+            departure_receiver: None,
             cattle: None,
             level: None,
             descent: None,
@@ -740,6 +745,7 @@ fn departure_hits(
                     &location.name,
                     destination_key,
                     opts.level.unwrap_or(1),
+                    opts.departure_receiver.as_deref(),
                 )
                 .is_none()
                 {
@@ -772,19 +778,22 @@ fn departure_hits(
 
 /// The catalog-backed cargo and receiving facility for a selected departure.
 /// Keeping this lookup shared by scanning and launch prevents a listed row
-/// from staging a cargo that the destination cannot receive.
+/// from staging a cargo that the destination cannot receive. With `receiver`
+/// only that facility (by name) is taken.
 fn departure_job_setup(
     world: &World,
     origin: &str,
     origin_location: &str,
     destination: &str,
     level: i64,
+    receiver: Option<&str>,
 ) -> Option<(&'static str, String)> {
     let origin_location = world.facility_location(origin, origin_location).ok()?;
     let destination_city = world.city(destination).ok()?;
     for cargo in JobBoard::cargo_for_location(origin_location, "ships", Some(level)) {
         if let Some(destination_location) = destination_city.locations.iter().find(|location| {
-            JobBoard::cargo_for_location(location, "receives", Some(level)).contains(&cargo)
+            receiver.is_none_or(|name| location.name.eq_ignore_ascii_case(name))
+                && JobBoard::cargo_for_location(location, "receives", Some(level)).contains(&cargo)
         }) {
             return Some((cargo, destination_location.name.clone()));
         }
@@ -1416,6 +1425,7 @@ pub fn build_driving(ctx: &mut GameContext, hit: &Hit, opts: &RoadOptions) -> (D
                 facility,
                 &destination_key,
                 opts.level.unwrap_or(1),
+                opts.departure_receiver.as_deref(),
             )
             .expect("departure hit remains a catalog-backed job"),
         )

@@ -546,6 +546,7 @@ fn tools_list() -> Value {
                 "unit": {"type": "string", "description": "plant a staffed enforcement unit ahead of the start: one of median_crossover, roving_patrol, work_zone_post, scale_apron_post, fixed_scale, urban_unit, cmv_unit, chain_control"},
                 "unit_ahead_mi": {"type": "number", "description": "how far up the road the planted unit sits, default 3"},
                 "cargo_type": {"type": "string", "description": "catalog cargo key the truck carries, e.g. hazardous or fuel_bulk; default: what the departure facility ships"},
+                "receiver": {"type": "string", "description": "with departure: the receiving facility by name (Sioux Falls Cross-Dock); only departures whose load it takes are listed. Default: the first facility in the destination that takes the load"},
                 "cargo_tons": {"type": "number", "description": "tons aboard, default 20"},
                 "hazmat": {"type": "string", "description": "hazardous material key, e.g. paint, chlorine_cylinders, consumer_fireworks, blasting_explosives, gasoline; sets cargo_type to match when it is not given"},
                 "hour": {"type": "number", "description": "career clock at the start, Eastern hours from day 0 (a Wednesday), default 9"},
@@ -1151,8 +1152,12 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
                 Some(mi) if mi < 0.0 => return Err("lead_mi must not be negative".to_string()),
                 lead => lead,
             };
+            let receiver = args
+                .get("receiver")
+                .and_then(Value::as_str)
+                .map(str::to_string);
             let (hit, mut opts, found, picked) =
-                discover(&feature, origin, destination, seed, pick, unit)?;
+                discover(&feature, origin, destination, seed, pick, unit, receiver)?;
             if let Some(key) = cargo {
                 opts.cargo_type = key.clone();
                 opts.departure_cargo = Some(key);
@@ -1250,6 +1255,7 @@ pub(super) fn discover(
     seed: i64,
     pick: usize,
     unit: Option<(String, f64)>,
+    receiver: Option<String>,
 ) -> Result<
     (
         crate::playtest::road::Hit,
@@ -1276,6 +1282,7 @@ pub(super) fn discover(
         trip_seed: Some(seed),
         pick,
         unit,
+        departure_receiver: receiver,
         sandbox: false, // the whole server already runs sandboxed
         ..Default::default()
     };
@@ -1548,7 +1555,7 @@ mod tests {
     #[test]
     fn scale_discovery_only_stages_scales_open_in_the_built_drive() {
         let (hit, _opts, found, picked) =
-            discover("scale", None, None, 83, usize::MAX, None).unwrap();
+            discover("scale", None, None, 83, usize::MAX, None, None).unwrap();
 
         assert!(found > 0);
         assert_eq!(picked, found);

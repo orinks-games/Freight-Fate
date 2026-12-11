@@ -1,5 +1,5 @@
-//! The router times a street at the limit its stored segment gives the game
-//! (`street_fill.rs`), on a street tagged along part of its length.
+//! The router times each edge at the limit its stored segment gives the game
+//! there (`street_fill.rs`), on a street tagged along part of its length.
 
 use std::collections::HashMap;
 
@@ -80,9 +80,9 @@ fn town(south: Option<&str>, north: Option<&str>) -> Clip {
     }
 }
 
-/// Each street's stored limit, and the limit the router timed every edge of
-/// the path at, street by street.
-fn stored_and_priced(clip: &Clip) -> Vec<(String, f64, Vec<f64>)> {
+/// Each street's stored limit at every edge of the path (the span in force
+/// there), beside the limit the router timed that edge at, street by street.
+fn stored_and_priced(clip: &Clip) -> Vec<(String, Vec<(f64, f64)>)> {
     let opts = GraphOpts {
         truck_legal: true,
         yard_roads: true,
@@ -112,52 +112,65 @@ fn stored_and_priced(clip: &Clip) -> Vec<(String, f64, Vec<f64>)> {
         .segments
         .iter()
         .map(|seg| {
-            let priced = (seg.first_edge..seg.end_edge)
+            let detail = seg.detail.as_ref().unwrap();
+            let mut at = 0.0;
+            let pairs = (seg.first_edge..seg.end_edge)
                 .map(|e| {
                     let edge = g.edges[&nodes[e]]
                         .iter()
                         .find(|edge| edge.to == nodes[e + 1])
                         .unwrap();
-                    edge_mph(&g, nodes[e], edge)
+                    let stored = detail
+                        .limit_changes
+                        .iter()
+                        .rev()
+                        .find(|span| span.at_mi <= at + 1e-6)
+                        .map_or(detail.limit_mph, |span| span.mph);
+                    at += edge.miles;
+                    (stored, edge_mph(&g, nodes[e], edge))
                 })
                 .collect();
-            (
-                seg.road.clone(),
-                seg.detail.as_ref().unwrap().limit_mph,
-                priced,
-            )
+            (seg.road.clone(), pairs)
         })
         .collect()
 }
 
-#[test]
-fn an_untagged_stretch_is_timed_at_the_streets_reading() {
-    // Tagged on 0.33 of 0.55 mile: the whole street is read at 35, and the
-    // untagged 0.22 mile is driven at 35 too.
-    let streets = stored_and_priced(&town(Some("35 mph"), None));
-    for (road, stored, priced) in &streets {
+fn every_edge_priced_as_stored(streets: &[(String, Vec<(f64, f64)>)]) {
+    for (road, pairs) in streets {
         assert!(
-            priced.iter().all(|mph| mph == stored),
-            "{road}: stored {stored}, priced {priced:?}"
+            pairs.iter().all(|(stored, priced)| stored == priced),
+            "{road}: (stored, priced) {pairs:?}"
         );
     }
-    assert_eq!(streets[0].1, 35.0);
-    assert_eq!(
-        streets[1],
-        ("Warehouse Drive".to_string(), 25.0, vec![25.0])
-    );
+}
+
+/// The street's limits by edge, in order, with repeats dropped.
+fn limits_along(pairs: &[(f64, f64)]) -> Vec<f64> {
+    let mut out: Vec<f64> = Vec::new();
+    for &(stored, _) in pairs {
+        if out.last() != Some(&stored) {
+            out.push(stored);
+        }
+    }
+    out
 }
 
 #[test]
-fn a_minority_reading_gives_way_to_the_statute() {
-    // Tagged 40 on 0.22 of 0.55 mile: the street takes Illinois's 30 in
-    // town, and so does its tagged stretch.
+fn a_tagged_stretch_keeps_its_reading_and_an_untagged_end_takes_the_statute() {
+    // Tagged 35 on the first 0.33 of 0.55 mile: the untagged 0.22 mile at
+    // the end of the street takes Illinois's 30 in town, stored and priced.
+    let streets = stored_and_priced(&town(Some("35 mph"), None));
+    every_edge_priced_as_stored(&streets);
+    assert_eq!(limits_along(&streets[0].1), vec![35.0, 30.0]);
+    assert_eq!(streets[1].0, "Warehouse Drive");
+    assert_eq!(limits_along(&streets[1].1), vec![25.0]);
+}
+
+#[test]
+fn a_reading_on_part_of_a_street_holds_only_there() {
+    // Tagged 40 on the last 0.22 of 0.55 mile: the first 0.33 takes the
+    // statute, 30, and the tagged stretch keeps its 40.
     let streets = stored_and_priced(&town(None, Some("40 mph")));
-    assert_eq!(streets[0].1, 30.0);
-    for (road, stored, priced) in &streets {
-        assert!(
-            priced.iter().all(|mph| mph == stored),
-            "{road}: stored {stored}, priced {priced:?}"
-        );
-    }
+    every_edge_priced_as_stored(&streets);
+    assert_eq!(limits_along(&streets[0].1), vec![30.0, 40.0]);
 }

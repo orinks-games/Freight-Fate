@@ -323,7 +323,14 @@ pub fn clean_segment(segment: &Value) -> Value {
         cue
     };
     let mut out = Object::new();
-    for key in ["limit_mph", "limit_source", "limit_basis", "controls"] {
+    for key in [
+        "limit_mph",
+        "limit_source",
+        "limit_basis",
+        "limit_input",
+        "limit_changes",
+        "controls",
+    ] {
         if let Some(v) = segment.get(key) {
             out.insert(key, v.clone());
         }

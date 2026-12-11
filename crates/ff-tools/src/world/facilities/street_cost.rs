@@ -435,6 +435,18 @@ pub fn new_street(current: &str, next: &str) -> bool {
 /// lost a path 43 seconds quicker that fit by 0.16 mile.
 const MILE_BAND: f64 = 0.05;
 
+/// Wider bands for a bounded search that outgrows [`BOUNDED_STATE_CAP`].
+/// 0.25 mile is the band every chain was baked with before 2026-12-11.
+const WIDER_BANDS: [f64; 2] = [0.25, 1.0];
+
+/// The most states a search under a mileage bound may hold before it
+/// gives up and is run again with a wider band. A band of 0.05 mile over a
+/// long budget multiplies every state by the bands it can be reached in:
+/// Raleigh's company yard reached 3.7 GB in one table and the bake ran out
+/// of memory (2026-12-11). Each state also holds the corner still waiting
+/// on its lookout, so a state costs a few hundred bytes.
+const BOUNDED_STATE_CAP: usize = 3_000_000;
+
 /// One search state: the edge `edges[from][idx]` just driven, where the
 /// chain stands in [`Stretch`] order, and the corner still waiting on its
 /// lookout ([`Pending::key`], 0 for none). The waiting corner is part of
@@ -534,6 +546,13 @@ fn carried_tail(street_tail: f64, link_mi: f64, link_tail: f64) -> f64 {
 /// (Augusta parcel hub, 2026-12-10). Only when the quickest path is too long
 /// does the bounded search look for a shorter one.
 pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Vec<(i64, Edge)>> {
+    if let Some(replayed) = REPLAY.with(|r| {
+        r.borrow()
+            .as_ref()
+            .map(|paths| replay(g, paths, start, end))
+    }) {
+        return replayed;
+    }
     for (service_at_ends, no_turnaround) in
         [(true, true), (false, true), (true, false), (false, false)]
     {
@@ -547,8 +566,20 @@ pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Ve
         if miles <= limit_mi {
             return Some(steps);
         }
-        if let Some(steps) = fastest_with(g, start, end, limit_mi, service_at_ends, no_turnaround) {
-            return Some(steps);
+        for band_mi in std::iter::once(MILE_BAND).chain(WIDER_BANDS) {
+            match fastest_with_band(
+                g,
+                start,
+                end,
+                limit_mi,
+                band_mi,
+                service_at_ends,
+                no_turnaround,
+            ) {
+                Searched::Found(steps) => return Some(steps),
+                Searched::Unreached => break,
+                Searched::TooManyStates => continue,
+            }
         }
     }
     None
@@ -571,6 +602,63 @@ pub enum CornerReading {
 
 thread_local! {
     static READING: Cell<CornerReading> = const { Cell::new(CornerReading::AfterLookout) };
+    static REPLAY: std::cell::RefCell<Option<Vec<(String, Vec<i64>)>>> = const { std::cell::RefCell::new(None) };
+    static REPLAY_CHAIN: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
+}
+
+/// Runs `f` with every search answered from `paths`, recorded node paths,
+/// in place of a search: a stored chain re-annotated on the path it was
+/// routed on, never re-routed (`FF_REPLAY_PATHS`). Each path is labelled
+/// with the chain it was recorded for (`default`, `departure`,
+/// `exit:<terminal node>`). A search whose start and end no recorded path
+/// runs through, in that order, finds nothing.
+pub fn with_replay<T>(paths: Vec<(String, Vec<i64>)>, f: impl FnOnce() -> T) -> T {
+    let before = REPLAY.with(|r| r.replace(Some(paths)));
+    let out = f();
+    REPLAY.with(|r| r.replace(before));
+    out
+}
+
+/// Runs `f` with replayed searches preferring paths recorded for `chain`.
+/// One site's chains share streets, so a start and an end can lie on the
+/// path of another chain too, in the same order: the arrival runs through
+/// an exit chain's ramp end, and a departure and the reversed arrival join
+/// the same two nodes.
+pub fn with_replay_chain<T>(chain: &str, f: impl FnOnce() -> T) -> T {
+    let before = REPLAY_CHAIN.with(|c| c.replace(chain.to_string()));
+    let out = f();
+    REPLAY_CHAIN.with(|c| c.replace(before));
+    out
+}
+
+/// The steps of the first recorded path that runs from `start` to `end`,
+/// each edge the shortest one between its two nodes: a path recorded for
+/// the chain being routed first ([`with_replay_chain`]), then any.
+fn replay(
+    g: &RouteGraph,
+    paths: &[(String, Vec<i64>)],
+    start: i64,
+    end: i64,
+) -> Option<Vec<(i64, Edge)>> {
+    let chain = REPLAY_CHAIN.with(|c| c.borrow().clone());
+    let mine = paths.iter().filter(|(c, _)| *c == chain);
+    let others = paths.iter().filter(|(c, _)| *c != chain);
+    mine.chain(others).find_map(|(_, path)| {
+        let i = path.iter().position(|&n| n == start)?;
+        let j = i + path[i..].iter().position(|&n| n == end)?;
+        path[i..=j]
+            .windows(2)
+            .map(|pair| {
+                let edge = g
+                    .edges
+                    .get(&pair[0])?
+                    .iter()
+                    .filter(|e| e.to == pair[1])
+                    .min_by(|a, b| a.miles.total_cmp(&b.miles))?;
+                Some((pair[0], edge.clone()))
+            })
+            .collect()
+    })
 }
 
 /// Runs `f` with the search pricing corners by `reading`.
@@ -598,6 +686,15 @@ fn turns_around(
         && heading_change(*left_heading, next_head).abs() >= TURNAROUND_DEG
 }
 
+/// What one search found.
+enum Searched {
+    Found(Vec<(i64, Edge)>),
+    Unreached,
+    /// A bounded search passed [`BOUNDED_STATE_CAP`].
+    TooManyStates,
+}
+
+/// The search with no mileage bound, which needs no band.
 fn fastest_with(
     g: &RouteGraph,
     start: i64,
@@ -606,6 +703,29 @@ fn fastest_with(
     service_at_ends: bool,
     no_turnaround: bool,
 ) -> Option<Vec<(i64, Edge)>> {
+    match fastest_with_band(
+        g,
+        start,
+        end,
+        limit_mi,
+        MILE_BAND,
+        service_at_ends,
+        no_turnaround,
+    ) {
+        Searched::Found(steps) => Some(steps),
+        Searched::Unreached | Searched::TooManyStates => None,
+    }
+}
+
+fn fastest_with_band(
+    g: &RouteGraph,
+    start: i64,
+    end: i64,
+    limit_mi: f64,
+    band_mi: f64,
+    service_at_ends: bool,
+    no_turnaround: bool,
+) -> Searched {
     let stretch_after = |stretch: Stretch, from: i64, to: i64| {
         let way = if g.not_through.contains(&(from, to)) {
             Way::NotThrough
@@ -620,7 +740,7 @@ fn fastest_with(
     // from a shorter one that still fits: states differ by band of miles.
     let band = |miles: f64| {
         if limit_mi.is_finite() {
-            (miles / MILE_BAND).floor() as u32
+            (miles / band_mi).floor() as u32
         } else {
             0
         }
@@ -673,6 +793,9 @@ fn fastest_with(
     }
     let mut done: Option<State> = None;
     while let Some(Reverse((Miles(secs), state))) = heap.pop() {
+        if limit_mi.is_finite() && best.len() > BOUNDED_STATE_CAP {
+            return Searched::TooManyStates;
+        }
         let Some(at) = best.get(&state) else { continue };
         if secs > at.secs {
             continue;
@@ -782,7 +905,9 @@ fn fastest_with(
             );
         }
     }
-    let mut state = done?;
+    let Some(mut state) = done else {
+        return Searched::Unreached;
+    };
     let mut steps = Vec::new();
     loop {
         let (from, idx, ..) = state;
@@ -793,7 +918,7 @@ fn fastest_with(
         }
     }
     steps.reverse();
-    Some(steps)
+    Searched::Found(steps)
 }
 
 #[cfg(test)]

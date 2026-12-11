@@ -24,6 +24,8 @@ use ff_core::pyfmt::round_py_n;
 
 use super::router::{EdgeKind, RouteGraph, RoutePath};
 use super::segments::{RawEdge, JUNCTION_LINK, UNNAMED_SERVICE, UNNAMED_STREET};
+use super::street_names::expand_street_name;
+use super::street_spans::adopt_spans;
 use crate::pyjson::{Object, Value};
 
 /// Every stand-in for a missing name is one identity.
@@ -50,7 +52,14 @@ const MATCH_KEYS: [&str; 4] = [
     "street_match_failure",
 ];
 /// Keys of a segment's street detail.
-const DETAIL_KEYS: [&str; 4] = ["limit_mph", "limit_source", "limit_basis", "controls"];
+const DETAIL_KEYS: [&str; 6] = [
+    "limit_mph",
+    "limit_source",
+    "limit_basis",
+    "limit_input",
+    "limit_changes",
+    "controls",
+];
 
 fn is_generic(road: &str) -> bool {
     GENERIC_LABELS.contains(&road)
@@ -68,7 +77,7 @@ pub fn norm(road: &str) -> String {
             text = &text[..at];
         }
     }
-    text.trim().to_lowercase()
+    expand_street_name(text.trim()).to_lowercase()
 }
 
 fn road_of(seg: &Value) -> String {
@@ -175,13 +184,8 @@ pub fn adopt(recorded: &[Value], fresh: &[Value]) -> Vec<Value> {
                 })
                 .collect();
             let mut row = old.as_object().cloned().unwrap_or_default();
-            for key in ["limit_mph", "limit_source"] {
-                row.insert(key, new.get(key).cloned().unwrap_or(Value::Null));
-            }
+            adopt_spans(new, start, miles, &mut row);
             row.insert("controls", Value::Array(mine));
-            if let Some(basis) = new.get("limit_basis").filter(|v| !v.py_str().is_empty()) {
-                row.insert("limit_basis", basis.clone());
-            }
             out.push(Value::Object(row));
             start += miles;
         }

@@ -234,6 +234,7 @@
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They take fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
+- **Facility streets now change speed limit where the signs do, not once per street.** Street names such as "E 4th St" are said in full.
 - **Seventy-three legs move back onto the road they are named for, out of express and carpool lanes, and away from bridges too low for the truck.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
 - **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.

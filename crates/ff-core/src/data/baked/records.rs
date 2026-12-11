@@ -22,10 +22,10 @@ use crate::data::pavement::{Deck, Pavement, Structure, StructureKind, Surface, S
 use crate::data::world_local_data::CityServiceEntry;
 use crate::data::world_models::{
     BillboardBan, City, CorridorDetail, Driveway, ElevationSample, ExitChain, FacilityApproach,
-    FacilityEndpoint, GradeSegment, HpmsTerrain, Interchange, Landmark, LaneSegment, LocalApproach,
-    LocalGeometry, LocalGeometrySegment, Location, RoadCrossing, RouteCheckpoint, RoutePoint,
-    RouteRestriction, SpeedLimitSample, StateCrossing, StateMileage, Stop, StreetControl,
-    StreetLimit, TollEvent, TrafficVolumeSample, TunnelData,
+    FacilityEndpoint, GradeSegment, HpmsTerrain, Interchange, Landmark, LaneSegment, LimitChange,
+    LocalApproach, LocalGeometry, LocalGeometrySegment, Location, RoadCrossing, RouteCheckpoint,
+    RoutePoint, RouteRestriction, SpeedLimitSample, StateCrossing, StateMileage, Stop,
+    StreetControl, StreetLimit, TollEvent, TrafficVolumeSample, TunnelData,
 };
 
 /// A mirror struct with the same field names and types as its model, and the
@@ -602,11 +602,14 @@ mirror!(BakedStreetLimit => StreetLimit { mph: f64, source: String, basis: Strin
 
 mirror!(BakedStreetControl => StreetControl { at_mi: f64, kind: String });
 
+mirror!(BakedLimitChange => LimitChange { at_mi: f64, mph: f64, source: String, basis: String });
+
 mirror!(BakedDriveway => Driveway {
     at_mi: f64, lat: f64, lon: f64, kind: String, source: String,
 });
 
-/// Holds a `BakedStreetLimit` and `BakedStreetControl`s, so it is spelled out.
+/// Holds a `BakedStreetLimit`, `BakedLimitChange`s and `BakedStreetControl`s,
+/// so it is spelled out.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BakedLocalGeometrySegment {
     pub road: String,
@@ -615,6 +618,7 @@ pub struct BakedLocalGeometrySegment {
     pub speed_mph: f64,
     pub turn_deg: f64,
     pub limit: Option<BakedStreetLimit>,
+    pub limit_changes: Vec<BakedLimitChange>,
     pub controls: Vec<BakedStreetControl>,
 }
 
@@ -627,6 +631,7 @@ impl From<&LocalGeometrySegment> for BakedLocalGeometrySegment {
             speed_mph: value.speed_mph,
             turn_deg: value.turn_deg,
             limit: value.limit.as_ref().map(BakedStreetLimit::from),
+            limit_changes: to_mirror(&value.limit_changes),
             controls: to_mirror(&value.controls),
         }
     }
@@ -641,6 +646,7 @@ impl From<BakedLocalGeometrySegment> for LocalGeometrySegment {
             speed_mph: value.speed_mph,
             turn_deg: value.turn_deg,
             limit: value.limit.map(StreetLimit::from),
+            limit_changes: from_mirror(value.limit_changes),
             controls: from_mirror(value.controls),
         }
     }
