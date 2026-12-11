@@ -7674,18 +7674,38 @@ a carrier slice (owner, 2026-10-26).
       Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
       through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
       88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
-- [ ] (Found along the way) Southbound from Fort Frances to International
+- [x] (Found along the way) Southbound from Fort Frances to International
       Falls, the bridge's name is not spoken (found 2026-12-09). The water
       and the deck play, but the turn-off approach for International Falls
       starts before the bridge, and the name waits behind it. Northbound,
-      the name is spoken.
-- [ ] (Found along the way) Some route lines are spoken twice (found
+      the name is spoken. Fixed 2026-12-11: in the last mile before an exit,
+      every landmark was dropped with the roadside scenery, so a crossing
+      inside a town's approach lost its name. A bridge or water name now
+      queues behind the countdown and is said at the near shore. Driven both
+      ways at all six border bridges (Peace, Seaway International,
+      Ogdensburg-Prescott, Fort Frances-International Falls, Blue Water,
+      Sault Ste. Marie); each is named by its own line or by the toll line.
+      Regression: `sim_named_bridges` and
+      `test_a_crossing_name_is_said_inside_an_exit_approach`.
+- [ ] (Found along the way, 2026-12-11) Northbound from International
+      Falls, the toll line names the Fort Frances-International Falls bridge
+      and the bridge line names it again a few seconds later. The toll's
+      name leaves out the second "International", so the bridge does not
+      see itself named by the toll.
+- [x] (Found along the way) Some route lines are spoken twice (found
       2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
       0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
       on it." at the wheel, then again a few seconds later; the leg's data
       holds one route start. The ramp line on in-town ramps: "300 meters of
       ramp, stop at the end." is said twice at Fort Erie and Prescott, once
       cutting in and once again. Both come from the game, not the map.
+      Checked 2026-12-11: each second copy came inside the agent's status
+      read-out. The read-out presses the speed key while the line is still
+      being said, the key's answer cuts it, and the line is handed back in
+      full after the answer, as the event voice is meant to do. Driven
+      without the read-out, ten leg starts and twelve town ramps in both
+      countries said each line once. Regression:
+      `states_driving_route_lines_once`.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
