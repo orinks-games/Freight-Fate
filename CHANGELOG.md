@@ -139,7 +139,7 @@
 - **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
 - **F1 in a text field now repeats how the field works.**
 - **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
-- **The new roads, loads and achievements are translated in all eleven languages.**
+- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.**
 - **A new career starts at your carrier's terminal, such as Northstar Freight Lines Chicago terminal.** Pick a region, a home city, then a carrier.
 - **The terminal says where your truck really is:** at your carrier's terminal, a facility, a truck stop, or just the city.
 - **If a carrier lets you go, a carrier hiring near your home takes you on.** If none can, choose Apply to a carrier.

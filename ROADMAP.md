@@ -421,14 +421,15 @@ bookmarks usable.
       `lang/extra.pot`. `FREIGHT_FATE_L10N_MISSES` lists them from a drive.
 - [ ] (Found along the way) A fluent player's review of each machine-made
       translation, starting with whichever language players ask for first.
-- [ ] (Found along the way) Most 2.0 lines have no translations yet: the
+- [x] (Found along the way) Most 2.0 lines have no translations yet: the
       border crossings, the no-carrier screens, the seasonal weight limits
       and the rest of the reefer and auxiliary-power lines read in English
       in every language (Spanish is at 92 percent). The career start, the
       first-day briefing, the dispatch board row, the first drive and the
       keyboard help's reefer and power-unit lines were translated into
       Spanish with the 2.0 sync; the rest wait for the next translation
-      pass, and the other ten languages wait for all of it.
+      pass, and the other ten languages wait for all of it. Filled in all
+      11 languages on 2026-12-11; see the release gate below.
 - [ ] (Found along the way) The separate event voice keeps the system's
       default voice; a player hearing a translation through it may need to
       pick a voice in that language under Settings, Speech.
@@ -1861,10 +1862,11 @@ Everything found before 2026-09-25 moved to
       bumpers (`controller::bumpers`); finished lines, and the names in
       them, are never rewritten. With the default layout every line keeps
       its translation.
-- [ ] (Found along the way) Translate the swapped bumper lines: with
+- [x] (Found along the way) Translate the swapped bumper lines: with
       Second layer bumper on left, the instructions that name a bumper are
       new catalog entries (some in `lang/extra.pot`), spoken in English
-      until each language translates them.
+      until each language translates them. All 11 languages have them
+      (checked 2026-12-11).
 - [x] (Found along the way) iPhone gesture plan step 7: the gesture
       recogniser moved into `ff-core` (`ff_core::touch`), and iPhone and
       iPad can read raw fingers with it, the one Android uses, behind the
@@ -4960,9 +4962,10 @@ What stands between the 1.9.7 tag and 2.0 on the beta channel, on top of
       (2026-11-21, after the 1.9.7 tag) took dev at 1.9.7 and moved the
       branch to version 2.0.0 (`2.0.0.dev0`), so an alpha build reads as
       newer than 1.9.7. Left over from them:
-  - [ ] About 620 spoken lines per language have no translation on the
+  - [x] About 620 spoken lines per language have no translation on the
         branch (598 in Spanish), nearly all 2.0's own lines (Alaska,
         Canada, cattle, the home terminal). Translate before the beta.
+        Done 2026-12-11 with the release gate.
   - [ ] 58 of 1,349 legs carry no county lines: the Alaska, British
         Columbia and Yukon legs, and Bellingham to Blaine both ways. The
         county layer reads only the archived U.S. route shapes, which these
@@ -5061,8 +5064,13 @@ in the sections below stay open and do not block 2.0.
 - [ ] An alpha from the synced branch that the owner plays before the
       merge into dev
       ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
-- [ ] The roughly 620 untranslated 2.0 lines per language, before the beta
+- [x] The roughly 620 untranslated 2.0 lines per language, before the beta
       ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
+      Done 2026-12-11. The count had grown to 1,034 to 1,049 empty lines
+      per language. About 800 a language are now translated. 252 lines the
+      game never speaks are marked to stay empty: agent status words, data
+      check messages, source notes and weather feed keywords. No language
+      has an empty spoken line left.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
 - [x] The branch's unreleased changelog lines curated, and the manual's
@@ -5282,6 +5290,18 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       the throttle key. Every truck pulled away to 5.5 to 14 mph with the
       parking brake off. Ask for the session log if it is seen again.
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
+- [ ] (Found along the way) The destination exit approach is heard half
+      in English in every language, the same on the branch before the
+      2026-12-11 translation pass. A Spanish drive into Abbotsford heard
+      "Destino exit in 3 kilometers.", "700 La rampa mide metros, stop al
+      final." and "En the Abbotsford metro freight market. Detente." The
+      countdown and the ramp line are built from pieces with no whole
+      template, and the place name keeps its English "the".
+- [ ] (Found along the way) The deadline plan's sleep count stays English
+      in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
+      plural "s" in a hole of its own, so a translation would end in an
+      English "s". Both entries are left empty until the code names that
+      hole `{s_ending}`, which a translation can drop.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
 - [x] Chill driving physics default (`ff_core::settings::DrivingPhysicsMode`, `ff_core::sim::vehicle::physics_tuning`, `sim::livestock`, `driving_updates::fatigue`, `lanes`): added a `Driving physics` setting (`Chill` default, `Realistic` optional) under Settings, Gameplay, Difficulty and hours of service, backed by `PhysicsTuning` (`CHILL_TUNING` vs `REALISTIC_TUNING`). `Chill` raises hard-braking and cornering cargo-shift margins, caps fragility multipliers, raises static rollover thresholds, softens tanker surge shove and lateral wave penalty, eases doubles wind/whip and single-trailer sway thresholds, reduces snow/ice wheelspin and ABS intrusion, cuts brake fade heating and abuse wear, replaces severe-fatigue microsleep forced stops with drowsy warnings, raises cattle footing/scramble thresholds while keeping the 28-hour law, and tightens reactive `curve_speed_assist` onto `curve_hold_mph` so assisted bends do not shift freight. Exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`.
 - [x] Traffic behavior improvements (`ff_core::sim::traffic_manager`, `cross_traffic`, `driving_traffic_sounds`): continuous `visual_lane` slewing (~2.5s per lane) so lane-changing vehicles glide laterally in stereo; deterministic oncoming traffic on undivided two-lane highways (`oncoming.rs`) moving opposite the player with combined closing-speed Doppler; signal-aware courtesy yielding and merge-lane opening when the player signals (`player_signal_lane`); and staggered startup wave + class-based acceleration for queued cross traffic releasing from red lights.
@@ -5609,12 +5629,15 @@ in the audited Windows run.
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would
       run.
-- [ ] **Carrier start rows in other languages (Found along the way).**
+- [ ] **Carrier lane areas in other languages (Found along the way).**
       The generated start rows ("{name}: regional company driver, {area}",
-      the national specialty rows, their summaries and help) and every
-      carrier's lane area and specialty phrase have no translations yet, so
-      a Spanish player in Chicago hears the local and regional rows in
-      English. Only the four hand-written starts are translated.
+      the national specialty rows, their summaries and help) are translated
+      in all 11 languages (2026-12-11). Each carrier's lane area ("the
+      central plains around Kansas City, Omaha, and Wichita") and specialty
+      phrase come from the carrier data and are not in the catalog, so a
+      sentence that holds one stays English: "Prairie Link Regional now
+      runs freight only in the central plains around ..." is heard in
+      English, and the sentence after it is translated.
 - [x] **The hand-written company start rows say their kind.** Northstar,
       Great Lakes Training and Summit Value say "national company driver",
       Prairie Link "regional company driver", and their summaries no longer

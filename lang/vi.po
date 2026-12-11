@@ -2324,21 +2324,22 @@ msgstr "Sắp xếp: Từ A đến Z"
 msgid "Sort: Original order"
 msgstr "Sắp xếp: Thứ tự gốc"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 #. placeholders: {key}
 msgid "{key}, sound_taken"
 msgstr ""
 
 msgid "active"
-msgstr ""
+msgstr "đang hoạt động"
 
 msgid "inactive"
-msgstr ""
+msgstr "không hoạt động"
 
 msgid "background"
-msgstr ""
+msgstr "chạy nền"
 
 msgid "ending"
-msgstr ""
+msgstr "đang kết thúc"
 
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
@@ -2372,10 +2373,12 @@ msgstr "opus"
 msgid "wav"
 msgstr "wav"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {index}
 msgid "{name} was sent to output {index}, which does not exist"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}
 msgid "nothing went into {path}"
 msgstr ""
@@ -5238,20 +5241,24 @@ msgstr "trạm dừng xe"
 msgid "truck"
 msgstr "xe tải"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}
 msgid "{from_city} to {to_city} bridges must be a list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {item}, {e}
 msgid "{from_city} to {to_city} bridge {item}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {name}, {w}
 msgid ""
 "{from_city} to {to_city} bridge {name} holds for {w}, not both, forward or "
 "reverse"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {from_mi}
 msgid "{from_city} to {to_city} bridge at {from_mi} has no name"
 msgstr ""
@@ -5363,212 +5370,261 @@ msgstr "us"
 
 #. placeholders: {context}
 msgid "{context} has no source URL"
-msgstr ""
+msgstr "{context} không có URL nguồn"
 
 #. placeholders: {context}
 msgid "{context} has no valid access date"
-msgstr ""
+msgstr "{context} không có ngày truy cập hợp lệ"
 
 #. placeholders: {context}
 msgid "{context} is derived or assumed and does not say how"
-msgstr ""
+msgstr "{context} là giá trị suy ra hoặc giả định nhưng không nói cách làm"
 
 #. placeholders: {context}, {text}
 msgid "{context} has an invalid date {text}"
-msgstr ""
+msgstr "{context} có ngày không hợp lệ {text}"
 
 #. placeholders: {code}, {city}
 msgid "port {code} names {city}, which is not a map city"
-msgstr ""
+msgstr "cảng {code} ghi {city}, không phải thành phố trên bản đồ"
 
+# leave empty: a data check or load error message, never spoken
 msgid "no operators"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "an operator needs a plain spoken name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} has no ports or no routes"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "trailer limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "gross limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what} must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {code}
 msgid "port {code}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position is not on the globe"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a city and a terminal name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} terminal is not plain text"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the tractor lengths"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "tractor lengths must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} names a port its operator does not list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} sails to itself"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} check-in"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid ""
 "{name} fare needs a driver fare, or says the vehicle fare includes the "
 "driver"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare surcharge"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a surcharge out of range"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare has both a length rate and length bands"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a length rate that is not positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a fare that is not positive and rising"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no sailings"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {valid_from}
 msgid "{name} sailings from {valid_from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is not a range inside 2026"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} vehicle limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has no crossing time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid weekday"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid week pattern"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} break from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} ends before it starts"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {format}, {shift}
 msgid ""
 "{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
 "and no note saying why"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} needs both day patterns and a calendar, or neither"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {name2}
 msgid "{name} day pattern {name2}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a name of its own"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid departure time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} calendar from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {pattern}
 msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
@@ -5598,16 +5654,19 @@ msgstr ""
 "trị suy ra, không phải đọc được: vượt trần {f} phần trăm cho {road_class} ở "
 "địa hình {terrain} (freight_fate.data.grades)."
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
 "profile, Hope to Merritt: steepest section 8.5 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
 "grade profile, Golden to the Alberta line: steepest section 8 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {signed}, {signed2}, {source}
 msgid ""
 " Slope clamped at load from {signed} to {signed2} percent -- derived, not "
@@ -5716,17 +5775,21 @@ msgstr "không có tên"
 msgid "pavement {key}={value} is not a number"
 msgstr "mặt đường {key}={value} không phải là số"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not a year"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {v}
 msgid "pavement deck={v} is not a deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not two miles"
 msgstr ""
@@ -5752,9 +5815,11 @@ msgstr "iri"
 msgid "faulting"
 msgstr "độ chênh tấm bê tông"
 
+# leave empty: a data check or load error message, never spoken
 msgid "built"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "improved"
 msgstr ""
 
@@ -5775,9 +5840,11 @@ msgstr ""
 msgid "hpms"
 msgstr "hpms"
 
+# leave empty: a data check or load error message, never spoken
 msgid "nbi"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "grate"
 msgstr ""
 
@@ -5805,6 +5872,7 @@ msgstr "nhựa đường"
 msgid "other"
 msgstr "khác"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Drakopoulos, Shaw and Ornek, \"Wet Pavements Crash Study of Longitudinal and "
 "Transverse Tined PCC\", Marquette University for WisDOT, June 2007, appendix "
@@ -5814,6 +5882,7 @@ msgstr ""
 msgid "California"
 msgstr "California"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "IGGA/ACPA, \"Longitudinal versus Transverse Grooving\", June 2020: California "
 "never used transverse tining on highways; Marquette 2007, appendix A, page "
@@ -5829,6 +5898,7 @@ msgstr "Wisconsin"
 msgid "Iowa"
 msgstr "Iowa"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Iowa DOT Standard Specifications (2008), section 2412.06: Interstate and "
 "Primary bridge decks are grooved longitudinally"
@@ -5915,7 +5985,7 @@ msgid "Alberta"
 msgstr "Alberta"
 
 msgid "Atlantic provinces"
-msgstr ""
+msgstr "Các tỉnh vùng Đại Tây Dương"
 
 # same as English
 msgid "British Columbia"
@@ -5929,10 +5999,10 @@ msgid "Quebec"
 msgstr "Quebec"
 
 msgid "Saskatchewan and Manitoba"
-msgstr ""
+msgstr "Saskatchewan và Manitoba"
 
 msgid "Yukon and Northwest Territories"
-msgstr ""
+msgstr "Yukon và Northwest Territories"
 
 # same as English
 msgid "Richardson Highway"
@@ -5959,7 +6029,7 @@ msgid "Kenai Spur Highway"
 msgstr "Kenai Spur Highway"
 
 msgid "Knik-Goose Bay Road"
-msgstr ""
+msgstr "Knik-Goose Bay Road"
 
 msgid ""
 "Original welcome-sign copy pairing each state's well-known nickname with a "
@@ -7585,6 +7655,7 @@ msgstr "{p} đường tiếp cận cơ sở {rid} là dự phòng mà không có
 msgid "{p} facility approach {rid}"
 msgstr "{p} đường tiếp cận cơ sở {rid}"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {who}
 msgid "{who} departure"
 msgstr ""
@@ -8149,10 +8220,10 @@ msgid "held"
 msgstr "đang giữ"
 
 msgid "US authority"
-msgstr ""
+msgstr "giấy phép vận tải Hoa Kỳ"
 
 msgid "Canadian authority"
-msgstr ""
+msgstr "giấy phép vận tải Canada"
 
 msgid "the United States"
 msgstr "Hoa Kỳ"
@@ -8164,9 +8235,13 @@ msgstr "Canada"
 msgid ""
 "US authority approved. Dispatch now lists loads into the United States."
 msgstr ""
+"Giấy phép vận tải Hoa Kỳ đã được duyệt. Điều phối giờ có đơn hàng vào Hoa "
+"Kỳ."
 
 msgid "Canadian authority approved. Dispatch now lists loads into Canada."
 msgstr ""
+"Giấy phép vận tải Canada đã được duyệt. Điều phối giờ có đơn hàng vào "
+"Canada."
 
 #. placeholders: {label}, {grouped}
 msgid "{label} {grouped} dollars"
@@ -9446,12 +9521,12 @@ msgstr "Lên cấp! Bạn đã lên cấp {gained_level}: {title}. Mở khóa: {
 
 #. placeholders: {level}, {title}
 msgid "Level up! You are now level {level}: {title}."
-msgstr ""
+msgstr "Lên cấp! Bạn đã đạt cấp {level}: {title}."
 
 #. placeholders: {level}, {title}
 #. one sentence of a longer line
 msgid "You are now level {level}: {title}."
-msgstr ""
+msgstr "Bạn đã đạt cấp {level}: {title}."
 
 msgid "Run the business you built"
 msgstr "Điều hành cơ ngơi bạn đã gây dựng"
@@ -10109,6 +10184,7 @@ msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 "Xe: chưa có. Bạn chưa có hãng vận tải nên chưa được giao xe đầu kéo."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "working"
 msgstr ""
 
@@ -10121,7 +10197,7 @@ msgid "Hold a clear CDL."
 msgstr "Giữ bằng CDL hợp lệ."
 
 msgid "Finish your current load before changing carriers."
-msgstr ""
+msgstr "Hãy hoàn tất lô hàng hiện tại trước khi đổi hãng vận tải."
 
 msgid "Settle the pay advance on your current load."
 msgstr "Thanh toán hết khoản tạm ứng lương trên lô hàng hiện tại."
@@ -10142,11 +10218,11 @@ msgstr ""
 "không sự cố."
 
 msgid "Rebuild dispatch trust with clean on-time runs."
-msgstr ""
+msgstr "Lấy lại tín nhiệm điều phối bằng các chuyến chạy sạch, đúng giờ."
 
 #. placeholders: {terminal}
 msgid " Your home is now {terminal}."
-msgstr ""
+msgstr " Trạm chính của bạn giờ là {terminal}."
 
 #. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
@@ -10154,15 +10230,17 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"Bạn bắt đầu tại trạm {terminal} của họ, nơi xe được hãng giao đang "
+"chờ.{moved}"
 
 #. one sentence of a longer line
 msgid "Your level and record come with you."
-msgstr ""
+msgstr "Cấp độ và hồ sơ của bạn được giữ nguyên."
 
 #. placeholders: {name}, {former}
 #. one sentence of a longer line
 msgid "{name} hires you away from {former}."
-msgstr ""
+msgstr "{name} mời bạn về từ {former}."
 
 #. placeholders: {name}, {former}, {terminal}, {moved}
 msgid ""
@@ -10170,6 +10248,8 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"{name} mời bạn về từ {former}. Cấp độ và hồ sơ của bạn được giữ nguyên. Bạn "
+"bắt đầu tại trạm {terminal} của họ, nơi xe được hãng giao đang chờ.{moved}"
 
 msgid "local"
 msgstr "địa phương"
@@ -10353,6 +10433,7 @@ msgstr "{co_driver_name}, thầy dạy lái cũ của bạn, đi cùng một lô
 msgid "on"
 msgstr "bật"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "canada"
 msgstr ""
 
@@ -10677,7 +10758,7 @@ msgstr "Các đơn hàng tương ứng đã được mở khóa."
 #. placeholders: {left}
 #. one sentence of a longer line
 msgid "You have {left} dollars left."
-msgstr ""
+msgstr "Bạn còn lại {left} đô la."
 
 #. placeholders: {cost}
 #. one sentence of a longer line
@@ -11047,7 +11128,7 @@ msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
 msgid "Newfoundland and Labrador"
-msgstr ""
+msgstr "Newfoundland và Labrador"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bạn đã ứng lương cho lô hàng này rồi. Hãy giao hàng xong trước."
@@ -12077,34 +12158,34 @@ msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} phải là dấu thời gian ISO-8601 có múi giờ"
 
 msgid "produce"
-msgstr ""
+msgstr "rau quả"
 
 msgid "harvest"
-msgstr ""
+msgstr "thu hoạch"
 
 #. placeholders: {region}
 msgid "Produce season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "Mùa rau quả đang đẩy lượng hàng đi từ {region} tăng lên."
 
 #. placeholders: {region}
 msgid "Harvest season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "Mùa thu hoạch đang đẩy lượng hàng đi từ {region} tăng lên."
 
 #. placeholders: {region}
 msgid "Holiday retail shipping is lifting outbound freight in {region}."
-msgstr ""
+msgstr "Mùa mua sắm dịp lễ đang đẩy lượng hàng đi từ {region} tăng lên."
 
 #. placeholders: {region}
 msgid "Holiday retail deliveries are heavy into {region}."
-msgstr ""
+msgstr "Hàng bán lẻ dịp lễ đổ về {region} rất nhiều."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is strong."
-msgstr ""
+msgstr "Hàng đi từ {region} đang dồi dào."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is thin."
-msgstr ""
+msgstr "Hàng đi từ {region} đang ít."
 
 msgid " at an impound lot"
 msgstr " tại bãi giữ xe"
@@ -12231,7 +12312,7 @@ msgstr "Trả {pay} đô la, {pay_preview}."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with an 8-hour rest."
-msgstr ""
+msgstr "{distance}, hạn giao hàng {hours} giờ, kèm một lần nghỉ 8 giờ."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
@@ -12287,7 +12368,7 @@ msgid "urgency"
 msgstr "độ gấp"
 
 msgid "ferry"
-msgstr ""
+msgstr "phà"
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
@@ -12380,17 +12461,21 @@ msgstr "bò"
 msgid "home"
 msgstr "home"
 
+# leave empty: a word from a source note, never spoken
 msgid "cabotage"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "READ: Mercer Transportation, as for steel"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "ASSUMED: seafood and other food going south by truck; no page read gives a "
 "figure"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "ASSUMED: as for food"
 msgstr ""
 
@@ -12407,6 +12492,7 @@ msgstr ", {breaks} giờ nghỉ 30 phút"
 msgid "{breaks} 30-minute break"
 msgstr "{breaks} giờ nghỉ 30 phút"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 8-hour sleep{plural}"
 msgstr ""
@@ -12414,8 +12500,9 @@ msgstr ""
 #. placeholders: {sleeps}
 #. one clause of a longer line
 msgid "{sleeps} 8-hour sleep"
-msgstr ""
+msgstr "{sleeps} giấc ngủ 8 giờ"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 10-hour sleep{plural}"
 msgstr ""
@@ -12427,12 +12514,12 @@ msgstr "{sleeps} giấc ngủ 10 giờ"
 
 #. placeholders: {restarts}, {f}, {s_ending}
 msgid ", {restarts} {f}-hour restart{s_ending}"
-msgstr ""
+msgstr ", {restarts} lần nghỉ làm mới {f} giờ"
 
 #. placeholders: {restarts}, {f}
 #. one clause of a longer line
 msgid "{restarts} {f}-hour restart"
-msgstr ""
+msgstr "{restarts} lần nghỉ làm mới {f} giờ"
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -12825,7 +12912,7 @@ msgstr "trạm của bạn ở {city}"
 
 #. placeholders: {grouped}
 msgid "Have {grouped} dollars for the application."
-msgstr ""
+msgstr "Cần có {grouped} đô la để nộp đơn."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}
@@ -12833,7 +12920,7 @@ msgid "Your {licence} is disqualified for life."
 msgstr "Bạn đã bị tước {licence} vĩnh viễn."
 
 msgid "Your CDL is disqualified for life."
-msgstr ""
+msgstr "Bạn đã bị tước CDL vĩnh viễn."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}, {clears}
@@ -12847,47 +12934,51 @@ msgstr "Hiện {licence} của bạn bị đình chỉ cho tới {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
-msgstr ""
+msgstr "Bạn bị tước CDL cho tới {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is suspended until {clears}."
-msgstr ""
+msgstr "Hiện CDL của bạn bị đình chỉ cho tới {clears}."
 
 #. placeholders: {record_review_clears_text}
 msgid ""
 "Your record holds the application back until {record_review_clears_text}."
 msgstr ""
+"Hồ sơ vi phạm khiến đơn bị giữ lại cho tới {record_review_clears_text}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "carryover"
 msgstr ""
 
 #. one sentence of a longer line
 msgid "Stay with them or choose another carrier."
-msgstr ""
+msgstr "Ở lại với họ hoặc chọn hãng vận tải khác."
 
 #. one sentence of a longer line
 msgid "Your money, level, trucks and driving record stay."
-msgstr ""
+msgstr "Tiền, cấp độ, xe và hồ sơ vi phạm của bạn vẫn được giữ."
 
 #. placeholders: {name}, {area}
 #. one sentence of a longer line
 msgid "{name} now runs freight only in {area}."
-msgstr ""
+msgstr "{name} giờ chỉ chạy hàng trong {area}."
 
 #. placeholders: {name}, {area}
 msgid ""
 "{name} now runs freight only in {area}. Stay with them or choose another "
 "carrier. Your money, level, trucks and driving record stay."
 msgstr ""
+"{name} giờ chỉ chạy hàng trong {area}. Ở lại với họ hoặc chọn hãng vận tải "
+"khác. Tiền, cấp độ, xe và hồ sơ vi phạm của bạn vẫn được giữ."
 
 #. one sentence of a longer line
 msgid "Choose a carrier to keep driving."
-msgstr ""
+msgstr "Chọn một hãng vận tải để tiếp tục lái."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "It no longer dispatches from {city}."
-msgstr ""
+msgstr "Hãng không còn điều phối từ {city}."
 
 #. placeholders: {name}, {area}, {city}
 msgid ""
@@ -12895,31 +12986,37 @@ msgid ""
 "{city}. Choose a carrier to keep driving. Your money, level, trucks and "
 "driving record stay."
 msgstr ""
+"{name} giờ chỉ chạy hàng trong {area}. Hãng không còn điều phối từ {city}. "
+"Chọn một hãng vận tải để tiếp tục lái. Tiền, cấp độ, xe và hồ sơ vi phạm "
+"của bạn vẫn được giữ."
 
 #. one sentence of a longer line
 msgid "The dispatch board is open again."
-msgstr ""
+msgstr "Bảng đơn hàng đã mở lại."
 
 #. placeholders: {name}, {city}
 #. one sentence of a longer line
 msgid "You are now leased on to {name}, out of their {city} terminal."
 msgstr ""
+"Giờ bạn là chủ xe hợp đồng cho hãng {name}, chạy từ trạm {city} của họ."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You are now leased on to {name}, out of their {city} terminal. Your truck "
 "stays where it is parked. The dispatch board is open again."
 msgstr ""
+"Giờ bạn là chủ xe hợp đồng cho hãng {name}, chạy từ trạm {city} của họ. Xe "
+"của bạn vẫn ở chỗ đang đỗ. Bảng đơn hàng đã mở lại."
 
 #. one sentence of a longer line
 msgid "Your truck stays where it is parked."
-msgstr ""
+msgstr "Xe của bạn vẫn ở chỗ đang đỗ."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid ""
 "You start at their {city} terminal, where your assigned truck is waiting."
-msgstr ""
+msgstr "Bạn bắt đầu tại trạm {city} của họ, nơi xe được hãng giao đang chờ."
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -12931,31 +13028,36 @@ msgid ""
 "{name} has taken you on. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name} đã nhận bạn vào làm. Bạn bắt đầu tại trạm {city} của họ, nơi xe được "
+"hãng giao đang chờ. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay leased on to {name}."
-msgstr ""
+msgstr "Bạn tiếp tục là chủ xe hợp đồng cho hãng {name}."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay leased on to {name}. Your home is now {city}. Your truck stays "
 "where it is parked. The dispatch board is open again."
 msgstr ""
+"Bạn tiếp tục là chủ xe hợp đồng cho hãng {name}. Thành phố gốc của bạn giờ "
+"là {city}. Xe của bạn vẫn ở chỗ đang đỗ. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Your home is now {city}."
-msgstr ""
+msgstr "Thành phố gốc của bạn giờ là {city}."
 
 #. placeholders: {name}
 msgid "You stay leased on to {name}. The dispatch board is open again."
 msgstr ""
+"Bạn tiếp tục là chủ xe hợp đồng cho hãng {name}. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay with {name}."
-msgstr ""
+msgstr "Bạn ở lại với {name}."
 
 #. placeholders: {name}, {city}
 msgid ""
@@ -12963,16 +13065,20 @@ msgid ""
 "terminal, where your assigned truck is waiting. The dispatch board is open "
 "again."
 msgstr ""
+"Bạn ở lại với {name}. Thành phố gốc của bạn giờ là {city}. Bạn bắt đầu tại "
+"trạm {city} của họ, nơi xe được hãng giao đang chờ. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {name}
 msgid "You stay with {name}. The dispatch board is open again."
-msgstr ""
+msgstr "Bạn ở lại với {name}. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay with {name}. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"Bạn ở lại với {name}. Bạn bắt đầu tại trạm {city} của họ, nơi xe được hãng "
+"giao đang chờ. Bảng đơn hàng đã mở lại."
 
 #. placeholders: {target}
 msgid ""
@@ -13091,10 +13197,10 @@ msgstr ""
 "khả năng bị gọi vào."
 
 msgid "ferry fare"
-msgstr ""
+msgstr "vé phà"
 
 msgid "the crossing, settled with the load"
-msgstr ""
+msgstr "chuyến qua phà, quyết toán cùng lô hàng"
 
 msgid "carrier-authorized unloading service"
 msgstr "dịch vụ bốc dỡ do hãng ủy quyền"
@@ -13535,12 +13641,13 @@ msgstr "northstar"
 msgid "your home in Buffalo"
 msgstr "nhà bạn ở Buffalo"
 
+# leave empty: found only in a test, never spoken
 msgid "Hand Back"
 msgstr ""
 
 #. placeholders: {f}, {f2}
 msgid "{f} dollars per move, {f2} percent on-time bonus"
-msgstr ""
+msgstr "{f} đô la mỗi chuyến, thưởng đúng giờ {f2} phần trăm"
 
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
@@ -13554,7 +13661,7 @@ msgid "more short training loads"
 msgstr "nhiều chuyến ngắn tập lái hơn"
 
 msgid "more local short-haul loads"
-msgstr ""
+msgstr "nhiều lô hàng chặng ngắn địa phương hơn"
 
 msgid "more same-region lanes"
 msgstr "nhiều tuyến trong vùng hơn"
@@ -13686,10 +13793,10 @@ msgid "Denver"
 msgstr "Denver"
 
 msgid "Longspur Transport"
-msgstr ""
+msgstr "Longspur Transport"
 
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 msgid ""
 "The carrier assigns and maintains the tractor and pays fuel and routine "
@@ -13743,11 +13850,13 @@ msgid ""
 "Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
 "your level rises."
 msgstr ""
+"Lô hàng tối đa {max} dặm trong {area}. Khi lên cấp, các chuyến dài hơn sẽ "
+"chạy đường bộ ra khỏi {state}."
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Longer runs leave {state} by road as your level rises."
-msgstr ""
+msgstr "Khi lên cấp, các chuyến dài hơn sẽ chạy đường bộ ra khỏi {state}."
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
@@ -13760,6 +13869,9 @@ msgid ""
 "{max} miles, and longer runs out of {state} and back as your level rises. "
 "{equipment}"
 msgstr ""
+"Khởi đầu tài xế hãng {tier} tại {area}. Điều phối giao lô hàng tối đa {max} "
+"dặm, và khi lên cấp sẽ có các chuyến dài hơn ra khỏi {state} rồi quay về. "
+"{equipment}"
 
 #. placeholders: {max}, {state}
 #. one sentence of a longer line
@@ -13767,6 +13879,8 @@ msgid ""
 "Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
 "and back as your level rises."
 msgstr ""
+"Điều phối giao lô hàng tối đa {max} dặm, và khi lên cấp sẽ có các chuyến "
+"dài hơn ra khỏi {state} rồi quay về."
 
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
@@ -13775,22 +13889,24 @@ msgstr "Đơn hàng dài tới {max} dặm trong {area}."
 #. placeholders: {area}
 #. one sentence of a longer line
 msgid "A local company-driver start in {area}."
-msgstr ""
+msgstr "Khởi đầu tài xế hãng địa phương tại {area}."
 
 #. placeholders: {area}, {wages}, {equipment}
 msgid ""
 "A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
 "{wages}. {equipment}"
 msgstr ""
+"Khởi đầu tài xế hãng địa phương tại {area}. Điều phối ưu tiên chuyến ngắn. "
+"Lương: {wages}. {equipment}"
 
 #. one sentence of a longer line
 msgid "Dispatch favors shorter runs."
-msgstr ""
+msgstr "Điều phối ưu tiên chuyến ngắn."
 
 #. placeholders: {wages}
 #. one sentence of a longer line
 msgid "Pay: {wages}."
-msgstr ""
+msgstr "Lương: {wages}."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -13807,7 +13923,7 @@ msgstr "Điều phối giao đơn hàng dài tới {max} dặm."
 
 #. placeholders: {max}
 msgid "{max} miles"
-msgstr ""
+msgstr "{max} dặm"
 
 #. placeholders: {miles}
 msgid "{miles} miles"
@@ -14506,30 +14622,39 @@ msgstr ""
 msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "line"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "lines"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "issue"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sentence"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sections"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "masthead"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "dates"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {issue}
 msgid "holding issue {issue}"
 msgstr ""
@@ -14640,15 +14765,19 @@ msgstr "trong vùng phủ sóng"
 msgid "web"
 msgstr "trực tuyến"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "tuned"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed terrestrial"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed past terrestrial"
 msgstr ""
 
@@ -14787,11 +14916,11 @@ msgstr "Kênh dự phòng an toàn luôn có sẵn trên băng tần."
 
 #. placeholders: {name}
 msgid "{name} is already a favorite."
-msgstr ""
+msgstr "{name} đã có trong mục yêu thích."
 
 #. placeholders: {name}
 msgid "{name} is not a favorite."
-msgstr ""
+msgstr "{name} không có trong mục yêu thích."
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -14801,141 +14930,164 @@ msgstr "Đã bỏ {display_name} khỏi mục yêu thích."
 msgid "Saved {display_name} to favorites."
 msgstr "Đã lưu {display_name} vào mục yêu thích."
 
+# leave empty: a radio pack id, never spoken
 msgid "roadhouse"
 msgstr ""
 
 msgid "Roadhouse and Night Line"
-msgstr ""
+msgstr "Roadhouse và Night Line"
 
 msgid "night"
 msgstr "ban đêm"
 
 msgid "Country"
-msgstr ""
+msgstr "Country"
 
+# leave empty: a radio pack id, never spoken
 msgid "classic-rock"
 msgstr ""
 
 msgid "Classic rock"
-msgstr ""
+msgstr "Rock cổ điển"
 
+# leave empty: a radio pack id, never spoken
 msgid "blues"
 msgstr ""
 
 msgid "Blues"
-msgstr ""
+msgstr "Blues"
 
+# leave empty: a radio pack id, never spoken
 msgid "jazz"
 msgstr ""
 
 msgid "Jazz"
-msgstr ""
+msgstr "Jazz"
 
+# leave empty: a radio pack id, never spoken
 msgid "oldies"
 msgstr ""
 
 msgid "Oldies"
-msgstr ""
+msgstr "Nhạc xưa"
 
+# leave empty: a radio pack id, never spoken
 msgid "gospel"
 msgstr ""
 
 msgid "Gospel"
-msgstr ""
+msgstr "Gospel"
 
+# leave empty: a radio pack id, never spoken
 msgid "tejano"
 msgstr ""
 
 msgid "Tejano"
-msgstr ""
+msgstr "Tejano"
 
+# leave empty: a radio pack id, never spoken
 msgid "synthwave"
 msgstr ""
 
 msgid "Synthwave"
-msgstr ""
+msgstr "Synthwave"
 
+# leave empty: a radio pack id, never spoken
 msgid "rap"
 msgstr ""
 
 msgid "The Sticky 89.9"
-msgstr ""
+msgstr "The Sticky 89.9"
 
 msgid "Channel 3000"
-msgstr ""
+msgstr "Channel 3000"
 
 #. placeholders: {join}, {last}
 msgid "{join} and {last}."
-msgstr ""
+msgstr "{join} và {last}."
 
 msgid "yes"
-msgstr ""
+msgstr "có"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "undecided"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "not installed"
 msgstr ""
 
 msgid "checking"
-msgstr ""
+msgstr "đang kiểm tra"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "waiting to update"
 msgstr ""
 
 msgid "waiting"
-msgstr ""
+msgstr "đang chờ"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "downloading {done} of {total} bytes"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "updating {done} of {total} bytes"
 msgstr ""
 
 msgid "installed"
-msgstr ""
+msgstr "đã cài"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: network"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: digest"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: disk"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {choice}, {install}
 msgid "choice={choice} install={install}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "wstk-sticky"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sticky"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {err}
 msgid "the rap manifest is not valid JSON: {err}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {CLIP_KEY_PREFIX}
 msgid ""
 "the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the rap manifest lists no songs"
 msgstr ""
 
 msgid "Rap song"
-msgstr ""
+msgstr "Bài rap"
 
 msgid "WSTK host segment"
-msgstr ""
+msgstr "Đoạn người dẫn WSTK"
 
 msgid "Station ID"
-msgstr ""
+msgstr "Nhạc hiệu đài"
 
 #. placeholders: {trip_seed}
 msgid "{trip_seed}|radio airtime"
@@ -14950,6 +15102,7 @@ msgstr "Phần trăm"
 msgid "Description"
 msgstr "Mô tả"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "chill"
 msgstr ""
 
@@ -14998,6 +15151,7 @@ msgstr "nổi bật"
 msgid "subtle"
 msgstr "tinh tế"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "rare"
 msgstr ""
 
@@ -15134,9 +15288,11 @@ msgstr "đã dừng"
 msgid "holding"
 msgstr "holding"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "filed"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "closed"
 msgstr ""
 
@@ -15150,17 +15306,18 @@ msgid "Crossing the {name}."
 msgstr "Đang qua {name}."
 
 msgid "low"
-msgstr ""
+msgstr "thấp"
 
 msgid "medium"
-msgstr ""
+msgstr "vừa"
 
 msgid "high"
-msgstr ""
+msgstr "cao"
 
 msgid "heat"
 msgstr "nắng nóng gay gắt"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "ac"
 msgstr ""
 
@@ -15248,18 +15405,22 @@ msgstr "đã cất"
 msgid "broken"
 msgstr "đã đứt"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "install"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "remove"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "tighten"
 msgstr ""
 
 msgid "driver"
 msgstr "tài xế"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "assist"
 msgstr ""
 
@@ -15287,15 +15448,18 @@ msgstr "xe buýt"
 msgid "tractor"
 msgstr "xe đầu kéo"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "still"
 msgstr ""
 
 msgid "drive"
 msgstr "lái xe"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "coast"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "float"
 msgstr ""
 
@@ -15406,7 +15570,7 @@ msgid "used"
 msgstr "đã dùng"
 
 msgid "ferry crossing"
-msgstr ""
+msgstr "chuyến qua phà"
 
 msgid "booked"
 msgstr "đã đặt"
@@ -15414,6 +15578,7 @@ msgstr "đã đặt"
 msgid "aboard"
 msgstr "đã lên xe"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "missed"
 msgstr ""
 
@@ -15449,15 +15614,15 @@ msgstr "Tháng Mười Hai"
 
 #. placeholders: {days}
 msgid "{days} days"
-msgstr ""
+msgstr "{days} ngày"
 
 #. placeholders: {days_text}
 msgid "{days_text} 1 hour"
-msgstr ""
+msgstr "{days_text} 1 giờ"
 
 #. placeholders: {days_text}, {h}
 msgid "{days_text} {h} hours"
-msgstr ""
+msgstr "{days_text} {h} giờ"
 
 # same as English
 msgid "northwest territories"
@@ -15663,6 +15828,7 @@ msgstr "vị trí không xác định"
 msgid "segments"
 msgstr "segments"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "weekly"
 msgstr ""
 
@@ -15687,7 +15853,7 @@ msgid "Weekly hours used up. Take {noun}."
 msgstr "Đã hết giờ làm trong tuần. Hãy {noun}."
 
 msgid "30-minute break overdue."
-msgstr ""
+msgstr "Đã quá giờ nghỉ 30 phút."
 
 msgid "Out of driving hours."
 msgstr "Hết giờ lái."
@@ -15737,13 +15903,16 @@ msgstr "Ngày làm việc còn {t}."
 msgid "Weekly hours: {t} left."
 msgstr "Giờ làm trong tuần: còn {t}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "paused"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {left_min}, {key2}
 msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {key2}, {grace}
 msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
 msgstr ""
@@ -15805,7 +15974,7 @@ msgid "North of 60 hours rules."
 msgstr "Quy định giờ lái phía bắc vĩ tuyến 60."
 
 msgid "US hours rules."
-msgstr ""
+msgstr "Quy định giờ lái của Mỹ."
 
 msgid "Personal road trip, hours of service paused."
 msgstr "Chuyến đi riêng, tạm dừng tính giờ lái quy định."
@@ -15909,42 +16078,47 @@ msgstr "kỳ nghỉ {hours} giờ của bạn"
 msgid "your {hours}-hour restart"
 msgstr "đợt nghỉ làm mới {hours} giờ của bạn"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "fresh"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "finish"
 msgstr ""
 
 msgid "Take 36 hours off"
-msgstr ""
+msgstr "Nghỉ 36 giờ"
 
 msgid "Take 36 hours off in the lot"
-msgstr ""
+msgstr "Nghỉ 36 giờ ngoài bãi xe"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart"
-msgstr ""
+msgstr "Khởi động lại chu kỳ {hours} giờ"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart in the lot"
-msgstr ""
+msgstr "Khởi động lại chu kỳ {hours} giờ ngoài bãi xe"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off"
-msgstr ""
+msgstr "Nghỉ thêm {duration_text} để hoàn tất 36 giờ nghỉ"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off in the lot"
-msgstr ""
+msgstr "Nghỉ thêm {duration_text} để hoàn tất 36 giờ nghỉ ngoài bãi xe"
 
 #. placeholders: {duration_text}, {hours}
 msgid "Rest {duration_text} more to finish a {hours}-hour restart"
 msgstr ""
+"Nghỉ thêm {duration_text} để hoàn tất khởi động lại chu kỳ {hours} giờ"
 
 #. placeholders: {duration_text}, {hours}
 msgid ""
 "Rest {duration_text} more to finish a {hours}-hour restart in the lot"
 msgstr ""
+"Nghỉ thêm {duration_text} để hoàn tất khởi động lại chu kỳ {hours} giờ "
+"ngoài bãi xe"
 
 #. placeholders: {cost}
 msgid "Take 36 hours off in a motel room for {cost} dollars"
@@ -15974,7 +16148,7 @@ msgstr ""
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
-msgstr ""
+msgstr "Đồng hồ tiến thêm {span}."
 
 #. one sentence of a longer line
 msgid "Resets your weekly hours and your driving hours."
@@ -15990,12 +16164,12 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "Ngủ giảm 8 điểm mệt mỏi mỗi giờ."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock and deadline advance {span}."
-msgstr ""
+msgstr "Đồng hồ và hạn giao hàng tiến thêm {span}."
 
 #. placeholders: {span}
 msgid ""
@@ -16024,7 +16198,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
-msgstr ""
+msgstr "Giường thật, tự bỏ tiền túi."
 
 #. placeholders: {span}
 msgid ""
@@ -16037,21 +16211,21 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
-msgstr ""
+msgstr "Thời gian bạn đã nghỉ vẫn được tính."
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
+msgstr "Thời gian bạn đã nghỉ vẫn được tính. {body}"
 
 #. placeholders: {clock}, {time_of_day}
 #. one sentence of a longer line
 msgid "It is {clock}, {time_of_day}."
-msgstr ""
+msgstr "Bây giờ là {clock}, {time_of_day}."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span} more."
-msgstr ""
+msgstr "Đã nghỉ thêm {span}."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid ""
@@ -16067,7 +16241,7 @@ msgstr "Đã đặt lại giờ làm trong tuần."
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span}."
-msgstr ""
+msgstr "Đã nghỉ {span}."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
@@ -16078,19 +16252,22 @@ msgstr ""
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
 msgstr ""
+"Bạn đã nghỉ thêm {span}, đủ {hours} giờ nghỉ liên tục, và thức dậy tỉnh táo."
 
 #. placeholders: {span}, {hours}
 msgid ""
 "You rested {span} more, {hours} hours off in a row, and woke still tired."
 msgstr ""
+"Bạn đã nghỉ thêm {span}, đủ {hours} giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
+"mệt."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke rested."
-msgstr ""
+msgstr "Bạn đã nghỉ {span} và thức dậy tỉnh táo."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke still tired."
-msgstr ""
+msgstr "Bạn đã nghỉ {span} nhưng thức dậy vẫn thấy mệt."
 
 #. placeholders: {hours}
 msgid ""
@@ -16120,40 +16297,53 @@ msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
 "stop."
 msgstr ""
+"Hết giờ lái sau khi dỡ hàng. Được phép chạy tiếp tới trạm nghỉ gần nhất để "
+"đỗ an toàn."
 
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
+"Đã đi qua chỗ đỗ an toàn mà không dừng. Hết thời gian cho phép tìm chỗ đỗ "
+"an toàn."
 
+# leave empty: found only in a test, never spoken
 msgid "restart"
 msgstr ""
 
 msgid "window"
 msgstr "cửa sổ"
 
+# leave empty: found only in a test, never spoken
 msgid "work day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "break near"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "driving binds"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long week"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "out of driving"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "grace"
 msgstr ""
 
 msgid "break overdue"
 msgstr "đã quá hạn nghỉ 30 phút"
 
+# leave empty: found only in a test, never spoken
 msgid "split"
 msgstr ""
 
@@ -16270,6 +16460,7 @@ msgstr "{lane_part}, sát mép {side} của làn."
 msgid "{lane_part}, crossing the {side} lane line."
 msgstr "{lane_part}, đang đè vạch làn bên {side}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "idle"
 msgstr ""
 
@@ -16282,6 +16473,7 @@ msgstr "xe ngược chiều"
 msgid "shoulder"
 msgstr "lề đường"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "centred"
 msgstr ""
 
@@ -16628,6 +16820,7 @@ msgstr "API của NWS không hỗ trợ POST"
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 msgstr "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*km/h"
 msgstr ""
 
@@ -16639,6 +16832,7 @@ msgstr "{event}, gió giật tới {gust} dặm/giờ"
 msgid "{event}, gusts to {gust} kilometers per hour"
 msgstr "{event}, gió giật tới {gust} km/h"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "flash freeze"
 msgstr ""
 
@@ -16696,6 +16890,7 @@ msgstr "gió cực mạnh"
 msgid "typhoon"
 msgstr "bão nhiệt đới"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "freezing drizzle"
 msgstr ""
 
@@ -16726,6 +16921,7 @@ msgstr "cảnh báo ngập lụt"
 msgid "flood advisory"
 msgstr "thông báo lũ lụt"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "rainfall warning"
 msgstr ""
 
@@ -16741,6 +16937,7 @@ msgstr "cảnh báo gió bão"
 msgid "dense fog"
 msgstr "sương mù dày đặc"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "fog advisory"
 msgstr ""
 
@@ -16774,9 +16971,11 @@ msgstr "gió buốt giá"
 msgid "extreme cold"
 msgstr "rét đậm cực đoan"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "arctic outflow"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "weather advisory"
 msgstr ""
 
@@ -16789,6 +16988,7 @@ msgstr "headline"
 msgid "description"
 msgstr "description"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "Environment Canada"
 msgstr ""
 
@@ -16814,147 +17014,179 @@ msgid "Weather: {join}."
 msgstr "Thời tiết: {join}."
 
 msgid "Extreme"
-msgstr ""
+msgstr "Cực kỳ nghiêm trọng"
 
 msgid "red"
 msgstr "đỏ"
 
 msgid "Severe"
-msgstr ""
+msgstr "Nghiêm trọng"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "orange"
 msgstr ""
 
 msgid "Moderate"
-msgstr ""
+msgstr "Trung bình"
 
 msgid "yellow"
 msgstr "vàng"
 
 msgid "Minor"
-msgstr ""
+msgstr "Nhẹ"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ended"
 msgstr ""
 
+# leave empty: the alert's name and area arrive in English, so a translated frame makes a mixed line
 #. placeholders: {event}, {area}
 msgid "{event} for {area}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice fog"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice crystals"
 msgstr ""
 
 msgid "Fog"
-msgstr ""
+msgstr "Sương mù"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "heavy precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "light precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "funnel cloud"
 msgstr ""
 
 msgid "Cloudy"
-msgstr ""
+msgstr "Nhiều mây"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no properties"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no current conditions"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site reports no observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {e}
 msgid "site search: {e}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {lat}, {lon}
 msgid "no Environment Canada site near {lat},{lon}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site} has only a forecast"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {basis}, {site}
 msgid "city page {basis}, site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "derived"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "read, stale"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no site reported a condition"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {join}
 msgid "every site failed: {join}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "forecast only"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {id}
 msgid "station {id}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no observation"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "vis"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "code"
 msgstr ""
 
 msgid "text"
 msgstr "văn bản"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "gauge"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "cloud amount"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "forecast"
 msgstr ""
 
 msgid "Freezing Rain"
-msgstr ""
+msgstr "Mưa đóng băng"
 
 msgid "Snow"
-msgstr ""
+msgstr "Tuyết"
 
 msgid "Heavy Rain"
-msgstr ""
+msgstr "Mưa to"
 
 msgid "Rain"
-msgstr ""
+msgstr "Mưa"
 
 msgid "jointed"
 msgstr "có khe nối"
@@ -16969,18 +17201,23 @@ msgstr "đọc được {name}"
 msgid "invented"
 msgstr "suy đoán"
 
+# leave empty: a source note in the map data, never spoken
 msgid "derived from build year"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "assumed, concrete deck"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum (holding)"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}
 msgid "held {name}"
 msgstr ""
@@ -17029,11 +17266,11 @@ msgstr "{what}: thanh tra sẽ lập biên bản lỗi này."
 
 #. placeholders: {first}, {second}
 msgid "{first} and {second}"
-msgstr ""
+msgstr "{first} và {second}"
 
 #. placeholders: {first}, {last}
 msgid "{first} to {last}"
-msgstr ""
+msgstr "{first} đến {last}"
 
 #. one sentence of a longer line
 msgid "Forecast along the route."
@@ -17258,6 +17495,7 @@ msgstr "Không đọc được độ nghiêng. Hãy vuốt để đánh lái."
 msgid "Tilt steering back."
 msgstr "Đã bật lại lái bằng nghiêng máy."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "settling"
 msgstr ""
 
@@ -17267,11 +17505,12 @@ msgstr "trực tiếp"
 msgid "Atlantic Time"
 msgstr "giờ Đại Tây Dương"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newfoundland"
 msgstr ""
 
 msgid "Newfoundland Time"
-msgstr ""
+msgstr "giờ Newfoundland"
 
 msgid "eastern"
 msgstr "miền Đông"
@@ -17316,29 +17555,29 @@ msgid "It is now {clock_text}."
 msgstr "Bây giờ là {clock_text}."
 
 msgid "one hour"
-msgstr ""
+msgstr "một giờ"
 
 #. placeholders: {hours}
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours} giờ"
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves ahead {amount}."
-msgstr ""
+msgstr "Đồng hồ tiến lên {amount}."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves ahead {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "Đồng hồ tiến lên {amount}. Bây giờ là {clock_text}."
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves back {amount}."
-msgstr ""
+msgstr "Đồng hồ lùi lại {amount}."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves back {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "Đồng hồ lùi lại {amount}. Bây giờ là {clock_text}."
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -17354,29 +17593,32 @@ msgstr "nhả"
 msgid "shifting"
 msgstr "đang sang số"
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}, {citation}
 msgid ""
 "assumed: no posting read on the town streets; {state}'s district limit, "
 "{citation}"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}
 msgid ""
 "assumed: no posting read on the town streets and no district limit on file "
 "for {state}; the street fallback"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "this state"
 msgstr ""
 
 msgid "posted"
-msgstr ""
+msgstr "theo biển báo"
 
 msgid "closing on traffic"
-msgstr ""
+msgstr "đang đuổi kịp dòng xe"
 
 msgid "back up to pace after traffic"
-msgstr ""
+msgstr "tăng lại tốc độ sau đoạn kẹt xe"
 
 msgid "minivan"
 msgstr "xe minivan"
@@ -17541,7 +17783,7 @@ msgid "border booth"
 msgstr "trạm gác biên giới"
 
 msgid "customs booth stop"
-msgstr ""
+msgstr "dừng tại trạm hải quan"
 
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
@@ -18132,10 +18374,14 @@ msgid ""
 "CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
 msgstr ""
+"CB báo có tuần tra trên tuyến này. Một cảnh sát dừng xe bạn để kiểm tra "
+"nhật ký hành trình."
 
 msgid ""
 "CB reports a patrol on this highway. A trooper stops you for a log check."
 msgstr ""
+"CB báo có tuần tra trên tuyến này. Một cảnh sát tuần tra dừng xe bạn để "
+"kiểm tra nhật ký hành trình."
 
 msgid "facility approach"
 msgstr "đường vào cơ sở"
@@ -18777,12 +19023,15 @@ msgstr "Không còn đường nào khác. Bạn chờ ở đây cho tới khi gi
 msgid "{reason} Dispatch reroutes you from {city}."
 msgstr "{reason} Điều phối đổi lộ trình cho bạn từ {city}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spooling"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "boosted"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "release"
 msgstr ""
 
@@ -18842,6 +19091,7 @@ msgstr ""
 msgid "Legal on every axle."
 msgstr "Đạt chuẩn tải trọng trên mọi trục."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "able"
 msgstr ""
 
@@ -18925,15 +19175,19 @@ msgstr "{temp_c} độ C"
 msgid "Reefer running at {cargo_temp_degrees}."
 msgstr "Rơ-moóc lạnh đang chạy ở {cargo_temp_degrees}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "modulating"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "grip"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spinning"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "swaying"
 msgstr ""
 
@@ -19054,7 +19308,7 @@ msgstr "{g} dặm"
 
 #. placeholders: {km}
 msgid "{km} kilometers"
-msgstr ""
+msgstr "{km} kilômét"
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -19119,7 +19373,7 @@ msgstr "Gió: lặng."
 
 #. placeholders: {counted}
 msgid "{counted} per hour"
-msgstr ""
+msgstr "{counted} mỗi giờ"
 
 #. placeholders: {from}, {sustained}, {gust}
 msgid "Wind: {from} at {sustained}, gusting to {gust}."
@@ -19146,10 +19400,10 @@ msgstr "1 in-sơ"
 
 #. placeholders: {inches}
 msgid "{inches} inches"
-msgstr ""
+msgstr "{inches} in-sơ"
 
 msgid "centimeter"
-msgstr ""
+msgstr "xăng-ti-mét"
 
 #. placeholders: {depth}
 msgid "Snow on the ground: {depth}."
@@ -19165,85 +19419,87 @@ msgstr "Dự báo phía trước: {join}."
 
 #. placeholders: {mi}
 msgid "{mi} mi"
-msgstr ""
+msgstr "{mi} dặm"
 
 msgid "Airport"
-msgstr ""
+msgstr "Sân bay"
 
 msgid "Municipal"
-msgstr ""
+msgstr "Thành phố"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "nws"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "eccc"
 msgstr ""
 
 msgid "Wipers off."
-msgstr ""
+msgstr "Tắt gạt nước."
 
 msgid "Wipers intermittent."
-msgstr ""
+msgstr "Gạt nước chế độ ngắt quãng."
 
 msgid "Wipers low."
-msgstr ""
+msgstr "Gạt nước tốc độ thấp."
 
 msgid "Wipers high."
-msgstr ""
+msgstr "Gạt nước tốc độ cao."
 
 msgid "intermittent"
-msgstr ""
+msgstr "ngắt quãng"
 
 msgid "hazy"
-msgstr ""
+msgstr "mờ"
 
 msgid "blocked"
-msgstr ""
+msgstr "bị che kín"
 
 msgid "Windshield: hazy"
-msgstr ""
+msgstr "Kính chắn gió: mờ"
 
 msgid "Windshield: blocked"
-msgstr ""
+msgstr "Kính chắn gió: bị che kín"
 
 msgid "Windshield hazy."
-msgstr ""
+msgstr "Kính chắn gió mờ."
 
 msgid "Windshield blocked by rain."
-msgstr ""
+msgstr "Mưa che kín kính chắn gió."
 
 msgid "Windshield blocked by snow."
-msgstr ""
+msgstr "Tuyết che kín kính chắn gió."
 
 msgid "Windshield blocked."
-msgstr ""
+msgstr "Kính chắn gió bị che kín."
 
 msgid "Windshield frosting."
-msgstr ""
+msgstr "Kính chắn gió đang đóng băng."
 
 msgid "Windshield fogging."
-msgstr ""
+msgstr "Kính chắn gió đang mờ hơi nước."
 
 msgid "Windshield clear."
-msgstr ""
+msgstr "Kính chắn gió đã trong."
 
 msgid "fogging"
-msgstr ""
+msgstr "đang mờ hơi nước"
 
 msgid "frosting"
-msgstr ""
+msgstr "đang đóng băng"
 
 msgid "Windshield: frosted"
-msgstr ""
+msgstr "Kính chắn gió: đóng băng"
 
 msgid "Windshield: fogged"
-msgstr ""
+msgstr "Kính chắn gió: mờ hơi nước"
 
 msgid "Windshield frosted."
-msgstr ""
+msgstr "Kính chắn gió đã đóng băng."
 
 msgid "Windshield fogged."
-msgstr ""
+msgstr "Kính chắn gió đã mờ hơi nước."
 
 msgid "Lane and steering"
 msgstr "Làn đường và đánh lái"
@@ -19503,7 +19759,7 @@ msgstr ""
 "tiếp tục kêu cho tới khi bạn rẽ vào nhánh hoặc hủy."
 
 msgid "Blind spot chirp"
-msgstr ""
+msgstr "Tiếng chíp điểm mù"
 
 msgid ""
 "A quick, high double chirp from one side. A vehicle is in the lane on that "
@@ -19511,9 +19767,13 @@ msgid ""
 "it has gone by. On full lane keeping, a lane change you asked for waits for "
 "a gap and then goes."
 msgstr ""
+"Hai tiếng chíp cao, nhanh từ một bên. Có xe trong làn bên đó, và bạn đang "
+"đánh lái hoặc bật xi-nhan về phía nó. Giữ làn cho tới khi xe đó đi qua. Khi "
+"giữ làn toàn phần, lệnh chuyển làn bạn yêu cầu sẽ chờ có khoảng trống rồi "
+"mới thực hiện."
 
 msgid "Lane keeping partial or full."
-msgstr ""
+msgstr "Giữ làn một phần hoặc toàn phần."
 
 msgid "Air and brakes"
 msgstr "Hệ thống hơi và phanh"
@@ -19660,30 +19920,38 @@ msgid "Manual transmission only."
 msgstr "Chỉ có ở hộp số sàn."
 
 msgid "Cruise following"
-msgstr ""
+msgstr "Ga tự động bám xe"
 
 msgid ""
 "A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
 "and now matches its speed, down to a stop if the queue stops. It lets go "
 "when that vehicle speeds up or leaves your lane."
 msgstr ""
+"Một âm hai nốt trầm, đi lên. Ga tự động đã bám vào xe chậm hơn phía trước "
+"và giờ chạy theo tốc độ của xe đó, dừng hẳn nếu dòng xe dừng. Nó nhả ra khi "
+"xe đó tăng tốc hoặc rời làn của bạn."
 
 msgid ""
 "Low-speed cruise on, with cruise holding the speed in a work zone, a town "
 "or on city streets."
 msgstr ""
+"Ga tự động tốc độ thấp đang bật, giữ tốc độ trong công trường, thị trấn "
+"hoặc đường phố."
 
 msgid "Curve assistance slowing"
-msgstr ""
+msgstr "Hỗ trợ vào cua đang giảm tốc"
 
 msgid ""
 "A soft, falling two-note tone. Curve assistance has started braking for the "
 "bend ahead and holds the truck at the bend's speed through it. Your own "
 "brake hands the bend back to you."
 msgstr ""
+"Một âm hai nốt nhẹ, đi xuống. Hỗ trợ vào cua đã bắt đầu phanh cho khúc cua "
+"phía trước và giữ xe ở tốc độ của khúc cua suốt đoạn cua. Bạn tự đạp phanh "
+"thì khúc cua được trả lại cho bạn."
 
 msgid "Curve assistance on."
-msgstr ""
+msgstr "Hỗ trợ vào cua đang bật."
 
 msgid "Ramps and stop bars"
 msgstr "Đường dẫn và vạch dừng"
@@ -20068,40 +20336,49 @@ msgstr ""
 "lái vào cua hoặc chuyển làn xong."
 
 msgid "Windshield"
-msgstr ""
+msgstr "Kính chắn gió"
 
 msgid "Windshield frosting"
-msgstr ""
+msgstr "Kính chắn gió đang đóng băng"
 
 msgid ""
 "A dry crackle with small icy pings. Frost is forming on the glass, and the "
 "road gets harder to see. Run the heat with the fan on and the window up to "
 "clear it."
 msgstr ""
+"Tiếng lách tách khô kèm những tiếng keng băng nhỏ. Băng đang đóng trên "
+"kính, đường càng khó nhìn. Bật sưởi, bật quạt và đóng cửa kính để làm tan."
 
 msgid ""
 "Below freezing, with the fan off, on air conditioning, or with the driver "
 "window open. Automatic climate keeps it away."
 msgstr ""
+"Dưới điểm đóng băng, khi tắt quạt, đang bật điều hòa, hoặc mở cửa kính bên "
+"lái. Điều hòa tự động sẽ ngăn chuyện này."
 
 msgid "Windshield fogging"
-msgstr ""
+msgstr "Kính chắn gió đang mờ hơi nước"
 
 msgid ""
 "A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
 "on, with heat or air conditioning, to clear it."
 msgstr ""
+"Một âm mềm, ẩm, dâng lên. Mặt trong kính đang mờ hơi nước. Bật quạt, kèm "
+"sưởi hoặc điều hòa, để làm trong kính."
 
 msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
 msgstr ""
+"Trời lạnh, ẩm mà quạt đang tắt. Điều hòa tự động sẽ ngăn chuyện này."
 
 msgid "Windshield clear"
-msgstr ""
+msgstr "Kính chắn gió đã trong"
 
 msgid ""
 "A rush of air and a gentle rising two-note tone. The frost or fog has "
 "cleared, and the road is easy to see again."
 msgstr ""
+"Một luồng gió và một âm hai nốt nhẹ đi lên. Băng hoặc hơi nước đã tan, "
+"đường lại dễ nhìn."
 
 msgid "An engine starting, immediately after you started it."
 msgstr "Tiếng đề nổ máy, vang lên ngay sau khi bạn khởi động động cơ."
@@ -20185,26 +20462,30 @@ msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
 msgstr ""
+"Cửa kính bên lái, ngay sau phím làm nó chuyển động; phím đó đã nói điều gì "
+"thay đổi."
 
 msgid "The wind through the open window, same reason."
-msgstr ""
+msgstr "Tiếng gió qua cửa kính mở, cùng lý do."
 
 msgid "The fan, right after the key that set it."
-msgstr ""
+msgstr "Quạt, ngay sau phím chỉnh nó."
 
 msgid "As the fan."
-msgstr ""
+msgstr "Như quạt."
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
 msgstr ""
+"Gạt nước ở tốc độ do bạn hoặc Gạt nước tự động đặt: âm nền, không phải "
+"quyết định."
 
 msgid "As the wiper swipe."
-msgstr ""
+msgstr "Như tiếng gạt nước."
 
 msgid "Rain on the glass names itself."
-msgstr ""
+msgstr "Tiếng mưa trên kính tự nghe là nhận ra."
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Tiếng trụ bơm dầu, khi đang ở trụ bơm dầu."
@@ -20219,10 +20500,10 @@ msgid "It means you braked hard, which you know."
 msgstr "Nghĩa là bạn vừa phanh gấp, điều mà chính bạn đã biết rõ."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
-msgstr ""
+msgstr "Van phanh khi bạn đạp bàn đạp, ngay sau khi bạn đạp."
 
 msgid "The rear axle under load: texture, not a decision."
-msgstr ""
+msgstr "Trục sau khi chịu tải: âm nền, không phải quyết định."
 
 msgid "The air letting off after you released the brake pedal."
 msgstr "Tiếng xì hơi sau khi bạn nhả bàn đạp phanh."
@@ -20238,6 +20519,9 @@ msgid ""
 "snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
 "it."
 msgstr ""
+"Không có gì trong lúc chơi làm giữ làn bị ngắt: giữ làn vẫn bật khi có "
+"tuyết và mưa đóng băng (Orinks, 2026-11-27). Chỉ kịch bản dàn dựng mới phát "
+"âm này."
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Xe chạy lướt qua nghe đúng như tiếng xe chạy lướt qua."
@@ -20270,6 +20554,8 @@ msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
 "down, and a hit against the gate."
 msgstr ""
+"Tiếng chân đàn bò sau cabin: yên ổn, bồn chồn, giẫm loạn, một con ngã, và "
+"một cú húc vào cửa."
 
 msgid "safety"
 msgstr "an toàn"
@@ -20522,13 +20808,13 @@ msgid "lift"
 msgstr "nhấc ngón tay"
 
 msgid "deciding"
-msgstr ""
+msgstr "đang quyết định"
 
 msgid "gas"
 msgstr "ga"
 
 msgid "spent"
-msgstr ""
+msgstr "đã dùng hết"
 
 msgid "menu"
 msgstr "trình đơn"
@@ -20599,16 +20885,19 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr "Bạn cầm lái từ {start_mi} dặm phía trước."
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {max}
 msgid "pending, ready in {max} hours"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
 msgid ""
 "business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
 "base {base_country}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
 "{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
@@ -20617,61 +20906,76 @@ msgid ""
 "destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "unenforced"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {left}
 msgid "{left} min"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no timetable"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no port here"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 msgid ""
 "{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
 "{arrives_h} fare {fare}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}
 msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "no road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town; off the mainland"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {road}, {join}
 msgid "state none; {road}; {join}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
 msgid ""
 "{key}; carrier {carrier_key}; home_city {home_city}; home_terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "blank"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}, {police}
 msgid "; home_words {home}; police_words {police}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}
 msgid "; home_words {home}"
 msgstr ""
@@ -20680,18 +20984,21 @@ msgstr ""
 msgid "job {i}"
 msgstr "đơn hàng {i}"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
 "board_gate {key}; board_away {away}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
 "phone {phone}; device {key}; last_used {key2}; keyboard {else}; controller "
 "{else2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "connected"
 msgstr ""
 
@@ -20787,6 +21094,7 @@ msgstr "Các chuyến dựng từ giờ trở đi đều chạy dưới {sky}."
 msgid "the co-driver has the wheel"
 msgstr "tài phụ đang cầm lái"
 
+# leave empty: an agent server status line or word, never spoken
 msgid ""
 "Chill driving physics has no nod-offs; stage with driving_physics realistic"
 msgstr ""
@@ -20800,20 +21108,25 @@ msgstr ""
 "lần liên tiếp; nó bắt đầu ở khung hình lăn bánh kế tiếp, nên hãy nghe lời "
 "cảnh báo."
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Scenario staged:"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid " The message at start is open; listen for it."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {the_city}
 msgid "at {the_city} terminal"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {where_now}
 msgid "at home in {where_now}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
 msgid ""
 "Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
@@ -20857,11 +21170,13 @@ msgstr "dịch vụ trực tuyến"
 msgid "volumes and voice"
 msgstr "âm lượng và giọng đọc"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
 msgid ""
 "check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
 msgid ""
 "passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
@@ -21142,12 +21457,14 @@ msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "Hãy giữ từng phím mũi tên trong vài giây; quá trình sẽ tự kết thúc."
 
 msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr ""
+msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Portrait"
 msgstr ""
 
@@ -21157,6 +21474,7 @@ msgstr "ff-rust-app"
 msgid "recording"
 msgstr "bản ghi âm"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
@@ -21179,6 +21497,7 @@ msgstr "xm"
 msgid "Sound assets are missing or unreadable: ui/menu_select"
 msgstr "Thiếu hoặc không đọc được tệp âm thanh: ui/menu_select"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "outside"
 msgstr ""
 
@@ -21269,11 +21588,12 @@ msgstr "điều hòa"
 msgid "Heat or air conditioning"
 msgstr "Sưởi hoặc điều hòa"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "wipers"
 msgstr ""
 
 msgid "Wipers"
-msgstr ""
+msgstr "Gạt nước"
 
 msgid "Cruise"
 msgstr "Ga tự động"
@@ -21417,7 +21737,7 @@ msgid "Save the station as a favorite"
 msgstr "Lưu đài vào mục yêu thích"
 
 msgid "Remove the station from favorites"
-msgstr ""
+msgstr "Xóa đài khỏi mục yêu thích"
 
 msgid "Tune to the next radio station"
 msgstr "Chuyển sang đài radio tiếp theo"
@@ -22453,16 +22773,20 @@ msgstr "chưa cài đặt hoặc không chạy ở đây"
 msgid "downgrade"
 msgstr "downgrade"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newspaper"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "body"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {e}
 msgid "could not read {path}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {why}
 msgid "{path} is not a version 1 issue: {why}"
 msgstr ""
@@ -22582,107 +22906,115 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "absent"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "in music pack"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {file}
 msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 msgid "The rap station"
-msgstr ""
+msgstr "Đài rap"
 
 msgid "Try again from Settings, Audio, Radio stations."
-msgstr ""
+msgstr "Thử lại trong Cài đặt, Âm thanh, Đài phát thanh."
 
 #. placeholders: {name}
 msgid "{name} downloaded."
-msgstr ""
+msgstr "Đã tải {name}."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "{name} could not download."
-msgstr ""
+msgstr "Không tải được {name}."
 
 #. placeholders: {name}, {TRY_AGAIN}
 msgid "{name} could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "Không tải được {name}. {TRY_AGAIN}"
 
 msgid "Radio stations downloaded."
-msgstr ""
+msgstr "Đã tải các đài phát thanh."
 
 #. one sentence of a longer line
 msgid "1 station pack could not download."
-msgstr ""
+msgstr "1 gói đài không tải được."
 
 #. placeholders: {TRY_AGAIN}
 msgid "1 station pack could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "1 gói đài không tải được. {TRY_AGAIN}"
 
 #. placeholders: {failed}
 #. one sentence of a longer line
 msgid "{failed} station packs could not download."
-msgstr ""
+msgstr "{failed} gói đài không tải được."
 
 #. placeholders: {failed}, {TRY_AGAIN}
 msgid "{failed} station packs could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "{failed} gói đài không tải được. {TRY_AGAIN}"
 
 #. placeholders: {megabytes}
 msgid "not installed, {megabytes} megabytes"
-msgstr ""
+msgstr "chưa cài, {megabytes} megabyte"
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
-msgstr ""
+msgstr "đang tải, {percent} phần trăm"
 
 #. placeholders: {percent}
 msgid "updating, {percent} percent"
-msgstr ""
+msgstr "đang cập nhật, {percent} phần trăm"
 
 msgid "download failed"
-msgstr ""
+msgstr "tải thất bại"
 
 msgid "all installed"
-msgstr ""
+msgstr "đã cài hết"
 
 msgid "downloading"
-msgstr ""
+msgstr "đang tải"
 
 #. placeholders: {total}
 msgid "1 pack, {total} megabytes"
-msgstr ""
+msgstr "1 gói, {total} megabyte"
 
 #. placeholders: {n}, {total}
 msgid "{n} packs, {total} megabytes"
-msgstr ""
+msgstr "{n} gói, {total} megabyte"
 
 #. one sentence of a longer line
 msgid "Enter adds or removes it."
-msgstr ""
+msgstr "Enter để thêm hoặc gỡ."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format} radio, an optional {megabytes} megabyte download."
-msgstr ""
+msgstr "Đài {station_format}, gói tải tùy chọn {megabytes} megabyte."
 
 #. placeholders: {station_format}, {megabytes}
 msgid ""
 "{station_format} radio, an optional {megabytes} megabyte download. Enter "
 "adds or removes it."
 msgstr ""
+"Đài {station_format}, gói tải tùy chọn {megabytes} megabyte. Enter để thêm "
+"hoặc gỡ."
 
 msgid "A television channel on 87.7, with shows, sketches and commercials."
 msgstr ""
+"Một kênh truyền hình trên 87.7, có chương trình, tiểu phẩm và quảng cáo."
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
 "Online."
 msgstr ""
+"Enter mở một nhóm. Trong nhóm, Enter đọc lại thành tích và Escape quay về "
+"danh sách nhóm. Ở danh sách nhóm, Escape quay về Trực tuyến."
 
 msgid "Account achievements"
 msgstr "Thành tích tài khoản"
@@ -23247,6 +23579,8 @@ msgid ""
 "You arrived on a personal road trip. Sleep or take time off here before "
 "opening the dispatch board."
 msgstr ""
+"Bạn đến đây bằng một chuyến đi riêng. Hãy ngủ hoặc nghỉ tại đây trước khi "
+"mở bảng đơn hàng."
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -23300,6 +23634,7 @@ msgstr ""
 
 msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
 msgstr ""
+"Lô hàng được giao. Enter để nhận. F1 xem chi tiết. Escape để quay lại."
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -23311,6 +23646,7 @@ msgstr ""
 msgid ""
 "Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
+"Lô hàng được giao. Chạm đúp để nhận. Vuốt hai ngón lên để xem chi tiết."
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -23393,7 +23729,7 @@ msgstr ""
 
 #. placeholders: {describe}
 msgid "Tour second leg: Assigned load: {describe}"
-msgstr ""
+msgstr "Chặng hai của tuyến ghép: Lô hàng được giao: {describe}"
 
 #. placeholders: {describe}
 msgid "Assigned load: {describe}"
@@ -23435,7 +23771,7 @@ msgstr "Quay lại trạm chính"
 
 #. placeholders: {destination}
 msgid "a reposition to {destination} by ferry, no cargo"
-msgstr ""
+msgstr "điều chuyển xe tới {destination} bằng phà, không chở hàng"
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -23494,23 +23830,23 @@ msgstr "Đơn hàng gợi ý, dư dả thời hạn nhất: {label}"
 
 #. placeholders: {state}, {label}
 msgid "Recommended dispatch, a load out of {state}: {label}"
-msgstr ""
+msgstr "Đơn điều phối đề xuất, lô hàng đi từ {state}: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home terminal: {label}"
-msgstr ""
+msgstr "Đơn điều phối đề xuất, hướng về trạm chính của bạn: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home city: {label}"
-msgstr ""
+msgstr "Đơn điều phối đề xuất, hướng về thành phố gốc của bạn: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, takes you to {goal_name}: {label}"
-msgstr ""
+msgstr "Đơn điều phối đề xuất, đưa bạn tới {goal_name}: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, works you toward {goal_name}: {label}"
-msgstr ""
+msgstr "Đơn điều phối đề xuất, đưa bạn tiến gần {goal_name}: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -23522,7 +23858,7 @@ msgstr "Đơn hàng gợi ý, {recommendation}: {label}"
 
 #. placeholders: {with_rec}
 msgid "Tour second leg: {with_rec}"
-msgstr ""
+msgstr "Chặng hai của tuyến ghép: {with_rec}"
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "Mọi lô hàng đều cần nghỉ thêm theo giờ lái hiện tại. "
@@ -23641,7 +23977,7 @@ msgid "{n} dispatch{plural} available."
 msgstr "Có {n} đơn hàng khả dụng.{plural:}"
 
 msgid "Tab is the market."
-msgstr ""
+msgstr "Tab là thị trường."
 
 msgid "Job "
 msgstr "Đơn hàng "
@@ -23694,61 +24030,65 @@ msgstr ""
 "liệt kê điểm nghỉ, dầu, phí cầu đường và thời tiết."
 
 msgid "Planned two-load tour"
-msgstr ""
+msgstr "Tuyến ghép hai lô hàng đã lên kế hoạch"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
-msgstr ""
+msgstr "Enter để nhận lựa chọn. Escape quay lại bảng đơn hàng."
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
-msgstr ""
+msgstr "Nhận tuyến ghép hai lô hàng ({dest1}, rồi {dest2})"
 
 #. placeholders: {dest1}, {dest2}, {pay2}
 msgid ""
 "Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
 "dollars on the dispatch board there."
 msgstr ""
+"Điều phối chặng 1 tới {dest1}, rồi chuẩn bị sẵn chặng 2 tới {dest2} với giá "
+"{pay2} đô la trên bảng đơn hàng ở đó."
 
 #. placeholders: {dest1}
 msgid "Take first leg only ({dest1})"
-msgstr ""
+msgstr "Chỉ nhận chặng đầu ({dest1})"
 
 #. placeholders: {dest1}
 msgid ""
 "Dispatches the load to {dest1} on its own without committing to the second "
 "leg."
-msgstr ""
+msgstr "Điều phối riêng lô hàng tới {dest1}, không cam kết chặng thứ hai."
 
 #. one sentence of a longer line
 msgid "Planned two-load tour."
-msgstr ""
+msgstr "Tuyến ghép hai lô hàng đã lên kế hoạch."
 
 #. placeholders: {current}
 msgid "Planned two-load tour. {current}"
-msgstr ""
+msgstr "Tuyến ghép hai lô hàng đã lên kế hoạch. {current}"
 
 msgid "This load works you toward home."
-msgstr ""
+msgstr "Lô hàng này đưa bạn tiến gần nhà."
 
 #. placeholders: {goal_name}
 msgid "This load takes you to {goal_name}."
-msgstr ""
+msgstr "Lô hàng này đưa bạn tới {goal_name}."
 
 #. placeholders: {goal_name}
 msgid "This load works you toward {goal_name}."
-msgstr ""
+msgstr "Lô hàng này đưa bạn tiến gần {goal_name}."
 
 msgid "Requires a 36-hour restart along the way."
-msgstr ""
+msgstr "Cần nghỉ làm mới 36 giờ dọc đường."
 
 msgid "Requires a 34-hour restart along the way."
-msgstr ""
+msgstr "Cần nghỉ làm mới 34 giờ dọc đường."
 
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Thời gian chuyến chạy: khoảng {hours} giờ lái, đổi ca với tài xế phụ thay "
+"vì dừng ngủ 8 giờ."
 
 #. placeholders: {hours}
 msgid ""
@@ -23770,6 +24110,7 @@ msgstr ""
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
 msgstr ""
+"Thời gian chuyến chạy: khoảng {hours} giờ lái, kèm một giấc ngủ 8 giờ."
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
@@ -23780,6 +24121,7 @@ msgstr ""
 msgid ""
 "Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
+"Thời gian chuyến chạy: khoảng {hours} giờ lái, kèm {sleeps} giấc ngủ 8 giờ."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -23799,42 +24141,46 @@ msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Tới phà: khoảng {hours} giờ lái, đổi ca với tài xế phụ thay vì dừng ngủ 8 "
+"giờ."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái, kèm một giờ nghỉ 30 phút."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái, kèm một giấc ngủ 8 giờ."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái, kèm {sleeps} giấc ngủ 8 giờ."
 
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
+"Tới phà: khoảng {hours} giờ lái, đổi ca với tài xế phụ thay vì dừng ngủ 10 "
+"giờ."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái, kèm một giấc ngủ 10 giờ."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
-msgstr ""
+msgstr "Tới phà: khoảng {hours} giờ lái, kèm {sleeps} giấc ngủ 10 giờ."
 
 #. placeholders: {hours}
 msgid "After the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Sau phà: khoảng {hours} giờ lái."
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -23850,14 +24196,14 @@ msgid "This run needs a 30-minute break."
 msgstr "Chuyến chạy này cần một giờ nghỉ 30 phút."
 
 msgid "This run needs an 8-hour sleep."
-msgstr ""
+msgstr "Chuyến chạy này cần một giấc ngủ 8 giờ."
 
 msgid "This run needs a 10-hour sleep."
 msgstr "Chuyến chạy này cần một giấc ngủ 10 giờ."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "Chuyến chạy này cần {sleeps} giấc ngủ 8 giờ."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -23908,7 +24254,7 @@ msgstr "Đơn hàng {i} trên {total}: "
 
 #. placeholders: {prefix}, {destination}
 msgid "{prefix}Reposition to {destination} by ferry."
-msgstr ""
+msgstr "{prefix}Điều chuyển xe tới {destination} bằng phà."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
@@ -23930,19 +24276,20 @@ msgstr ""
 
 #. placeholders: {appointment_text}
 msgid "Ready {appointment_text}."
-msgstr ""
+msgstr "Sẵn sàng {appointment_text}."
 
 #. placeholders: {dest}, {grouped}
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
+"Tuyến ghép hai lô hàng: chặng tiếp theo tới {dest}, {grouped} đô la."
 
 #. placeholders: {town}
 msgid "By the ferry from {town}"
-msgstr ""
+msgstr "Bằng phà từ {town}"
 
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
-msgstr ""
+msgstr "{distance} và phà từ {town}"
 
 msgid "a drive"
 msgstr "một chặng lái"
@@ -23996,16 +24343,19 @@ msgstr "Đơn giá mỗi {distance_unit_text}: {f} đô la."
 #. one sentence of a longer line
 msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
 msgstr ""
+"Khung giờ nhận hàng: sẵn sàng {appointment_text}, khoảng {f} giờ nữa."
 
 #. placeholders: {appointment_text}, {f}
 msgid ""
 "Pickup window: ready {appointment_text}, about {f} hours from now. You can "
 "rest first or head to the shipper and wait."
 msgstr ""
+"Khung giờ nhận hàng: sẵn sàng {appointment_text}, khoảng {f} giờ nữa. Bạn "
+"có thể nghỉ trước hoặc tới chỗ bên gửi hàng rồi chờ."
 
 #. one sentence of a longer line
 msgid "You can rest first or head to the shipper and wait."
-msgstr ""
+msgstr "Bạn có thể nghỉ trước hoặc tới chỗ bên gửi hàng rồi chờ."
 
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
@@ -24016,28 +24366,31 @@ msgid ""
 "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
 "{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
 msgstr ""
+"Tuyến ghép hai lô hàng: chặng tiếp theo từ {leg1_dest} tới {leg2_dest}, "
+"{tons_text} {cargo_label}, {distance_text}, trả {grouped} đô la."
 
 msgid "your requested city"
-msgstr ""
+msgstr "thành phố bạn yêu cầu"
 
 #. placeholders: {goal_name}, {distance}
 msgid ""
 "This load works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
+"Lô hàng này đưa bạn tiến gần {goal_name}, còn cách khoảng {distance}."
 
 msgid "Ends at your home terminal."
-msgstr ""
+msgstr "Kết thúc tại trạm chính của bạn."
 
 msgid "Ends at your home city."
-msgstr ""
+msgstr "Kết thúc tại thành phố gốc của bạn."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home terminal."
-msgstr ""
+msgstr "Để bạn cách trạm chính khoảng {distance}."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home city."
-msgstr ""
+msgstr "Để bạn cách thành phố gốc khoảng {distance}."
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -24064,15 +24417,19 @@ msgstr "Thị trường: dư xe, nên lô hàng này trả cước thấp hơn b
 
 #. placeholders: {line}
 msgid "Destination market: {line}"
-msgstr ""
+msgstr "Thị trường điểm đến: {line}"
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent above average for this corridor."
 msgstr ""
+"Giá cước tuyến: cao hơn trung bình khoảng {pct} phần trăm trên hành lang "
+"này."
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
 msgstr ""
+"Giá cước tuyến: thấp hơn trung bình khoảng {pct} phần trăm trên hành lang "
+"này."
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -24184,18 +24541,18 @@ msgstr ""
 "{weight_text}."
 
 msgid "Choose a carrier"
-msgstr ""
+msgstr "Chọn hãng vận tải"
 
 msgid "Escape returns to the terminal."
-msgstr ""
+msgstr "Escape để quay về trạm."
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
-msgstr ""
+msgstr "Ở lại với {carrier}: trạm {city}"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: moves your home to {city}"
-msgstr ""
+msgstr "Ở lại với {carrier}: chuyển thành phố gốc về {city}"
 
 #. placeholders: {t}
 msgid " Truck starts at {t}."
@@ -24203,25 +24560,29 @@ msgstr " Xe xuất phát tại {t}."
 
 #. one sentence of a longer line
 msgid "Double tap again to choose."
-msgstr ""
+msgstr "Chạm đúp lần nữa để chọn."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
+"{name}. {summary}{starts} Lựa chọn này là cuối cùng. Chạm đúp lần nữa để "
+"chọn."
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
 msgid "{summary}{starts} This is final."
-msgstr ""
+msgstr "{summary}{starts} Lựa chọn này là cuối cùng."
 
 #. one sentence of a longer line
 msgid "Press Enter again to choose."
-msgstr ""
+msgstr "Nhấn Enter lần nữa để chọn."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid ""
 "{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
+"{name}. {summary}{starts} Lựa chọn này là cuối cùng. Nhấn Enter lần nữa để "
+"chọn."
 
 msgid "Close out this career"
 msgstr "Khép lại sự nghiệp này"
@@ -24344,13 +24705,13 @@ msgstr "{city_name}, {state}, chạy xe rỗng {distance_text}"
 
 #. placeholders: {city}
 msgid "Drive empty to {city} without a trailer."
-msgstr ""
+msgstr "Chạy xe rỗng không rơ-moóc tới {city}."
 
 msgid "Browse by region"
-msgstr ""
+msgstr "Duyệt theo vùng"
 
 msgid "Pick any reachable city on the map by region."
-msgstr ""
+msgstr "Chọn bất kỳ thành phố nào tới được trên bản đồ theo vùng."
 
 msgid "Pay down what you owe"
 msgstr "Trả bớt tổng tiền đang nợ"
@@ -24476,6 +24837,7 @@ msgstr "Đặt tại {lane_area}."
 
 msgid "No carrier hires near your home or in your province right now"
 msgstr ""
+"Hiện không có hãng vận tải nào tuyển gần nhà bạn hoặc trong tỉnh của bạn"
 
 msgid "No carrier hires near your home or in your state right now"
 msgstr ""
@@ -24486,53 +24848,54 @@ msgstr "Quay lại trạm."
 
 #. placeholders: {town}
 msgid "Sailings from {town} and the fare for your truck."
-msgstr ""
+msgstr "Các chuyến phà từ {town} và giá vé cho xe của bạn."
 
 #. placeholders: {town}
 msgid "Ferry sailings from {town}"
-msgstr ""
+msgstr "Chuyến phà từ {town}"
 
 #. placeholders: {city}
 msgid "Ferry to {city}"
-msgstr ""
+msgstr "Phà tới {city}"
 
 #. placeholders: {grouped}, {money_text}
 #. one sentence of a longer line
 msgid "The fare is {grouped} Canadian dollars, or {money_text}."
-msgstr ""
+msgstr "Giá vé là {grouped} đô la Canada, tức {money_text}."
 
 #. placeholders: {grouped}, {money_text}, {money_text2}
 msgid ""
 "The fare is {grouped} Canadian dollars, or {money_text}. You have "
 "{money_text2}."
 msgstr ""
+"Giá vé là {grouped} đô la Canada, tức {money_text}. Bạn có {money_text2}."
 
 #. placeholders: {money_text}
 #. one sentence of a longer line
 msgid "The fare is {money_text}."
-msgstr ""
+msgstr "Giá vé là {money_text}."
 
 #. placeholders: {money_text}, {money_text2}
 msgid "The fare is {money_text}. You have {money_text2}."
-msgstr ""
+msgstr "Giá vé là {money_text}. Bạn có {money_text2}."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr ""
+msgstr "Đã cập bến {city}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
-msgstr ""
+msgstr "Đã cập bến {city}. {weekday}, {time}. Nghỉ ca {span_text}."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} off duty."
-msgstr ""
+msgstr "Nghỉ ca {span_text}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr "Đã vào cửa dỡ hàng ở {city}. {weekday}, {time}. Nghỉ {span_text}."
+msgstr "Đã cập bến {city}. {weekday}, {time}. Nghỉ {span_text}."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -24543,11 +24906,12 @@ msgstr "Nghỉ {span_text}."
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
 msgstr ""
+"Đã cập bến {city}. {weekday}, {time}. Nghỉ {span_text} trong khoang ngủ."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth."
-msgstr ""
+msgstr "Nghỉ {span_text} trong khoang ngủ."
 
 msgid " Weekly hours reset."
 msgstr " Đã đặt lại giờ làm trong tuần."
@@ -24556,39 +24920,40 @@ msgstr " Đã đặt lại giờ làm trong tuần."
 msgid ""
 " You have {grouped} dollars. The rest of the fare goes on what you owe."
 msgstr ""
+" Bạn có {grouped} đô la. Phần vé còn lại được cộng vào tiền đang nợ."
 
 #. one sentence of a longer line
 msgid "The rest of the fare goes on what you owe."
-msgstr ""
+msgstr "Phần vé còn lại được cộng vào tiền đang nợ."
 
 msgid " The fare goes on what you owe."
-msgstr ""
+msgstr " Tiền vé được cộng vào tiền đang nợ."
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} Canadian dollars"
-msgstr ""
+msgstr "Lên phà với giá {grouped} đô la Canada"
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
-msgstr ""
+msgstr "Lên phà với giá {grouped} đô la"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
-msgstr ""
+msgstr "Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ ca {span_text}.{owed}"
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
-msgstr ""
+msgstr "Bạn tới nơi {arrives}."
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
-msgstr ""
+msgstr "Nghỉ ca {span_text}.{owed}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
-msgstr ""
+msgstr "Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ {span_text}.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
@@ -24599,62 +24964,71 @@ msgstr "Nghỉ {span_text}.{owed}"
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
 msgstr ""
+"Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ {span_text} trong khoang "
+"ngủ.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "Nghỉ {span_text} trong khoang ngủ.{owed}"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
-msgstr ""
+msgstr "{city}: chạy {sails}, tới {arrives}, {grouped} đô la Canada"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
-msgstr ""
+msgstr "{city}: chạy {sails}, tới {arrives}, {grouped} đô la"
 
 #. placeholders: {operator}, {span_text}
 msgid "{operator}. {span_text} aboard."
-msgstr ""
+msgstr "{operator}. {span_text} trên phà."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
-msgstr ""
+msgstr "{span_text} trên phà."
 
 #. placeholders: {town}, {sails}, {check_in}
 msgid ""
 "Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
 msgstr ""
+"Đã đặt chỗ trên phà từ {town}: chạy {sails}, làm thủ tục trước {check_in}."
 
 #. placeholders: {grouped}
 msgid " The fare, {grouped} dollars, comes out of this load's pay."
-msgstr ""
+msgstr " Tiền vé, {grouped} đô la, được trừ vào tiền công lô hàng này."
 
 #. placeholders: {receiver}, {town}
 msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
-msgstr ""
+msgstr "Điều phối đưa bạn tới {receiver} bằng phà từ {town}. "
 
 #. one sentence of a longer line
 msgid "Dispatch has no load for you here."
-msgstr ""
+msgstr "Điều phối không có lô hàng nào cho bạn ở đây."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
 msgstr ""
+"Điều phối không có lô hàng nào cho bạn ở đây. Hãng vận tải trả tiền phà cho "
+"bạn tới {destination}. Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ ca "
+"{span_text}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
-msgstr ""
+msgstr "Hãng vận tải trả tiền phà cho bạn tới {destination}."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
+"Điều phối không có lô hàng nào cho bạn ở đây. Hãng vận tải trả tiền phà cho "
+"bạn tới {destination}. Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ "
+"{span_text}."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
@@ -24662,10 +25036,13 @@ msgid ""
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
 "sleeper berth."
 msgstr ""
+"Điều phối không có lô hàng nào cho bạn ở đây. Hãng vận tải trả tiền phà cho "
+"bạn tới {destination}. Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ "
+"{span_text} trong khoang ngủ."
 
 #. placeholders: {sails}
 msgid "Sails {sails}."
-msgstr ""
+msgstr "Phà chạy {sails}."
 
 msgid "job"
 msgstr "đơn hàng"
@@ -24691,7 +25068,7 @@ msgstr "Trạm chính"
 
 #. placeholders: {city}
 msgid "Home in {city}"
-msgstr ""
+msgstr "Ở nhà tại {city}"
 
 msgid "First-day briefing"
 msgstr "Hướng dẫn ngày đầu"
@@ -24701,31 +25078,34 @@ msgstr "Kế hoạch sự nghiệp"
 
 #. one sentence of a longer line
 msgid "Stay, or pick who you drive for next."
-msgstr ""
+msgstr "Ở lại, hoặc chọn hãng bạn sẽ lái cho tiếp theo."
 
 #. placeholders: {carrier}
 #. one sentence of a longer line
 msgid "{carrier} changed where it runs."
-msgstr ""
+msgstr "{carrier} đã thay đổi khu vực hoạt động."
 
 #. placeholders: {carrier}
 msgid ""
 "{carrier} changed where it runs. Stay, or pick who you drive for next."
 msgstr ""
+"{carrier} đã thay đổi khu vực hoạt động. Ở lại, hoặc chọn hãng bạn sẽ lái "
+"cho tiếp theo."
 
 #. one sentence of a longer line
 msgid "Pick who you drive for next."
-msgstr ""
+msgstr "Chọn hãng bạn sẽ lái cho tiếp theo."
 
 #. placeholders: {carrier}, {city}
 #. one sentence of a longer line
 msgid "{carrier} no longer dispatches from {city}."
-msgstr ""
+msgstr "{carrier} không còn điều phối từ {city}."
 
 #. placeholders: {carrier}, {city}
 msgid ""
 "{carrier} no longer dispatches from {city}. Pick who you drive for next."
 msgstr ""
+"{carrier} không còn điều phối từ {city}. Chọn hãng bạn sẽ lái cho tiếp theo."
 
 msgid "No nearby cities are reachable from here."
 msgstr "Không có thành phố lân cận nào đi tới được từ đây."
@@ -24805,7 +25185,7 @@ msgid "Already rested. Enter again to sleep anyway."
 msgstr "Bạn đã nghỉ đủ giấc rồi. Nhấn Enter lần nữa nếu vẫn muốn ngủ."
 
 msgid "sleep at home"
-msgstr ""
+msgstr "ngủ ở nhà"
 
 msgid "terminal sleep"
 msgstr "ngủ nghỉ tại trạm"
@@ -24813,7 +25193,7 @@ msgstr "ngủ nghỉ tại trạm"
 #. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}.{cycle}{board_note}"
-msgstr ""
+msgstr "Bây giờ là {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Slept 10 hours."
@@ -24823,6 +25203,7 @@ msgstr "Đã ngủ 10 giờ."
 msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
+"Đã ngủ 10 giờ. Bây giờ là {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Nothing to wait out."
@@ -25025,6 +25406,9 @@ msgid ""
 "of service, no load, no pay. The ferry to Bellingham sails from Haines and "
 "Skagway."
 msgstr ""
+"Chạy xe rỗng tới thành phố lân cận để xem bảng đơn hàng ở đó. Tốn dầu và "
+"giờ lái quy định, không có hàng, không có tiền. Phà đi Bellingham xuất phát "
+"từ Haines và Skagway."
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
@@ -25034,10 +25418,10 @@ msgstr ""
 "giờ lái quy định, không hàng hóa, không tiền công."
 
 msgid "Ferry sailings"
-msgstr ""
+msgstr "Chuyến phà"
 
 msgid "Take time off here"
-msgstr ""
+msgstr "Nghỉ tại đây"
 
 msgid ""
 "Take one to three days off. Two or more days reset your weekly hours."
@@ -25049,20 +25433,22 @@ msgid "Take one to three days off."
 msgstr "Nghỉ từ một đến ba ngày."
 
 msgid "Destination request: none"
-msgstr ""
+msgstr "Yêu cầu điểm đến: không có"
 
 #. placeholders: {city}
 msgid "Destination request: {city}"
-msgstr ""
+msgstr "Yêu cầu điểm đến: {city}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
-msgstr ""
+msgstr "Yêu cầu điểm đến: đã tới {city}"
 
 msgid ""
 "Ask dispatch to favor paid loads heading toward any city on the map, or "
 "clear your current request."
 msgstr ""
+"Nhờ điều phối ưu tiên các lô hàng có trả tiền hướng về bất kỳ thành phố nào "
+"trên bản đồ, hoặc xóa yêu cầu hiện tại."
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -25220,54 +25606,56 @@ msgid "The backup will keep retrying in the background."
 msgstr "Quá trình sao lưu sẽ tiếp tục thử lại ở chế độ nền."
 
 msgid "Park at the terminal and go home"
-msgstr ""
+msgstr "Đỗ xe ở trạm và về nhà"
 
 msgid "Leave the truck at your carrier terminal and go to your home city."
-msgstr ""
+msgstr "Để xe ở trạm của hãng và về thành phố gốc."
 
 msgid "Park the truck at home"
-msgstr ""
+msgstr "Đỗ xe ở nhà"
 
 msgid ""
 "Your carrier lets you park here for home time. Return the truck to the "
 "terminal when you go back to work."
 msgstr ""
+"Hãng cho phép bạn đỗ xe ở đây trong thời gian về nhà. Đưa xe về trạm khi đi "
+"làm lại."
 
 #. placeholders: {home}
 #. one sentence of a longer line
 msgid "You're home in {home}."
-msgstr ""
+msgstr "Bạn đang ở nhà tại {home}."
 
 #. placeholders: {home}
 msgid "You're home in {home}. Your truck is parked at home."
-msgstr ""
+msgstr "Bạn đang ở nhà tại {home}. Xe của bạn đang đỗ ở nhà."
 
 #. one sentence of a longer line
 msgid "Your truck is parked at home."
-msgstr ""
+msgstr "Xe của bạn đang đỗ ở nhà."
 
 #. placeholders: {home}, {name}
 msgid "You're home in {home}. Your truck is parked at {name}."
-msgstr ""
+msgstr "Bạn đang ở nhà tại {home}. Xe của bạn đang đỗ tại {name}."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "Your truck is parked at {name}."
-msgstr ""
+msgstr "Xe của bạn đang đỗ tại {name}."
 
 msgid "Return to work"
-msgstr ""
+msgstr "Đi làm lại"
 
 msgid ""
 "Return to your carrier terminal. If your truck is at home, take it back "
 "with you."
-msgstr ""
+msgstr "Quay về trạm của hãng. Nếu xe đang ở nhà, mang xe theo."
 
 msgid "Sleep 10 hours"
 msgstr "Ngủ 10 giờ"
 
 msgid "Rest off duty at home."
-msgstr ""
+msgstr "Nghỉ ca ở nhà."
 
 msgid "Logbook"
 msgstr "Nhật ký hành trình"
@@ -25279,48 +25667,50 @@ msgid "Quit to main menu"
 msgstr "Thoát về menu chính"
 
 msgid "Not enough money for a motel room."
-msgstr ""
+msgstr "Không đủ tiền thuê phòng nhà nghỉ."
 
 msgid "cycle restart"
-msgstr ""
+msgstr "nghỉ làm mới chu kỳ"
 
 msgid " Dispatch board open."
-msgstr ""
+msgstr " Bảng đơn hàng đã mở."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Motel, {grouped} dollars."
-msgstr ""
+msgstr "Nhà nghỉ, {grouped} đô la."
 
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
-msgstr ""
+msgstr "Nhà nghỉ, {grouped} đô la. {rested_line}{board_note}"
 
 msgid "Home base relocation is not available here."
-msgstr ""
+msgstr "Không thể chuyển trạm chính ở đây."
 
 #. placeholders: {grouped}
 msgid "You need {grouped} dollars to move your home base here."
-msgstr ""
+msgstr "Bạn cần {grouped} đô la để chuyển trạm chính về đây."
 
 #. placeholders: {grouped2}
 #. one sentence of a longer line
 msgid "Balance: {grouped2} dollars."
-msgstr ""
+msgstr "Số dư: {grouped2} đô la."
 
 #. placeholders: {spoken}, {grouped}
 #. one sentence of a longer line
 msgid "Home base moved to {spoken} for {grouped} dollars."
-msgstr ""
+msgstr "Đã chuyển trạm chính về {spoken} với giá {grouped} đô la."
 
 #. placeholders: {spoken}, {grouped}, {grouped2}
 msgid ""
 "Home base moved to {spoken} for {grouped} dollars. Balance: {grouped2} "
 "dollars."
 msgstr ""
+"Đã chuyển trạm chính về {spoken} với giá {grouped} đô la. Số dư: {grouped2} "
+"đô la."
 
 msgid "Sleep or take time off here before another road trip."
-msgstr ""
+msgstr "Ngủ hoặc nghỉ tại đây trước chuyến đi riêng tiếp theo."
 
 msgid "Sleep or take time off here before you drive for work."
 msgstr "Ngủ hoặc nghỉ tại đây trước khi lái xe đi làm."
@@ -25331,14 +25721,17 @@ msgstr "Không có tuyến đường tới thành phố đó."
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Personal road trips go up to {cap}, about a day's drive."
-msgstr ""
+msgstr "Chuyến đi riêng tối đa {cap}, khoảng một ngày đường."
 
 #. placeholders: {cap}, {destination}, {dist}
 msgid ""
 "Personal road trips go up to {cap}, about a day's drive. {destination} is "
 "{dist} away."
 msgstr ""
+"Chuyến đi riêng tối đa {cap}, khoảng một ngày đường. {destination} cách "
+"{dist}."
 
+# leave empty: a loose frame; it took "Nothing is taken away" apart, and the whole road-trip line has its own entry
 #. placeholders: {destination}, {dist}
 #. one sentence of a longer line
 msgid "{destination} is {dist} away."
@@ -25346,107 +25739,111 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Off duty, no deadline."
-msgstr ""
+msgstr "Nghỉ ca, không có hạn giao hàng."
 
 #. placeholders: {spoken_dest}, {dist}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist}."
-msgstr ""
+msgstr "Chuyến đi riêng tới {spoken_dest}, {dist}."
 
 #. placeholders: {spoken_dest}, {dist}
 msgid "Personal road trip to {spoken_dest}, {dist}. Off duty, no deadline."
 msgstr ""
+"Chuyến đi riêng tới {spoken_dest}, {dist}. Nghỉ ca, không có hạn giao hàng."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Chuyến đi riêng tới {spoken_dest}, {dist} trên {hw}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid ""
 "Personal road trip to {spoken_dest}, {dist} on {hw}. Off duty, no deadline."
 msgstr ""
+"Chuyến đi riêng tới {spoken_dest}, {dist} trên {hw}. Nghỉ ca, không có hạn "
+"giao hàng."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Chạy không rơ-moóc tới {spoken_dest}, {dist} trên {hw}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}. No pay."
 msgstr ""
+"Chạy không rơ-moóc tới {spoken_dest}, {dist} trên {hw}. Không có tiền công."
 
 #. one sentence of a longer line
 msgid "No pay."
 msgstr "Không tiền công."
 
 msgid "Destination request"
-msgstr ""
+msgstr "Yêu cầu điểm đến"
 
 msgid "Destination request cleared."
-msgstr ""
+msgstr "Đã xóa yêu cầu điểm đến."
 
 #. placeholders: {city}
 msgid "Destination request: working toward {city}. "
-msgstr ""
+msgstr "Yêu cầu điểm đến: đang tiến về {city}. "
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}. "
-msgstr ""
+msgstr "Yêu cầu điểm đến: đã tới {city}. "
 
 msgid "Destination request. "
-msgstr ""
+msgstr "Yêu cầu điểm đến. "
 
 msgid "Change destination request"
-msgstr ""
+msgstr "Đổi yêu cầu điểm đến"
 
 msgid "Pick any reachable region and city on the map."
-msgstr ""
+msgstr "Chọn bất kỳ vùng và thành phố nào tới được trên bản đồ."
 
 msgid "Clear destination request"
-msgstr ""
+msgstr "Xóa yêu cầu điểm đến"
 
 msgid "Stop steering dispatch offers toward a requested city."
-msgstr ""
+msgstr "Ngừng hướng các đơn điều phối về thành phố đã yêu cầu."
 
 msgid "Destination request: pick a region"
-msgstr ""
+msgstr "Yêu cầu điểm đến: chọn vùng"
 
 msgid "Pick a region, then a city. Escape backs out."
-msgstr ""
+msgstr "Chọn vùng, rồi chọn thành phố. Escape để lùi ra."
 
 #. placeholders: {region_label}
 msgid "Cities in {region_label}."
-msgstr ""
+msgstr "Các thành phố ở {region_label}."
 
 #. placeholders: {region_menu_name}
 msgid "Destination request: {region_menu_name}"
-msgstr ""
+msgstr "Yêu cầu điểm đến: {region_menu_name}"
 
 msgid "Escape picks another region."
-msgstr ""
+msgstr "Escape để chọn vùng khác."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}. You are already there."
-msgstr ""
+msgstr "Đã đặt yêu cầu điểm đến là {spoken}. Bạn đang ở đó rồi."
 
 #. one sentence of a longer line
 msgid "You are already there."
-msgstr ""
+msgstr "Bạn đang ở đó rồi."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}."
-msgstr ""
+msgstr "Đã đặt yêu cầu điểm đến là {spoken}."
 
 #. placeholders: {spoken}
 msgid "Work dispatch loads toward {spoken}."
-msgstr ""
+msgstr "Nhận đơn điều phối hướng về {spoken}."
 
 msgid "Back to regions"
-msgstr ""
+msgstr "Quay lại danh sách vùng"
 
 msgid "time off"
-msgstr ""
+msgstr "nghỉ phép"
 
 msgid "days"
 msgstr "ngày"
@@ -25454,46 +25851,52 @@ msgstr "ngày"
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
 msgid "Fully rested.{cycle_note}{board_note}"
-msgstr ""
+msgstr "Đã nghỉ ngơi đầy đủ.{cycle_note}{board_note}"
 
 #. placeholders: {days}, {day_word}, {city_spoken}
 #. one sentence of a longer line
 msgid "Took {days} {day_word} off in {city_spoken}."
-msgstr ""
+msgstr "Đã nghỉ {days} {day_word} tại {city_spoken}."
 
 #. placeholders: {days}, {day_word}, {city_spoken}, {clock_text}, {time_of_day}, {cycle_note}, {board_note}
 msgid ""
 "Took {days} {day_word} off in {city_spoken}. It is {clock_text}, "
 "{time_of_day}. Fully rested.{cycle_note}{board_note}"
 msgstr ""
+"Đã nghỉ {days} {day_word} tại {city_spoken}. Bây giờ là {clock_text}, "
+"{time_of_day}. Đã nghỉ ngơi đầy đủ.{cycle_note}{board_note}"
 
 #. one sentence of a longer line
 msgid "Double tap again to confirm."
-msgstr ""
+msgstr "Chạm đúp lần nữa để xác nhận."
 
 #. placeholders: {here}, {grouped}
 #. one sentence of a longer line
 msgid "Move your home base to {here} for {grouped} dollars?"
-msgstr ""
+msgstr "Chuyển trạm chính về {here} với giá {grouped} đô la?"
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Double tap again to "
 "confirm."
 msgstr ""
+"Chuyển trạm chính về {here} với giá {grouped} đô la? Chạm đúp lần nữa để "
+"xác nhận."
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Press Enter again to "
 "confirm."
 msgstr ""
+"Chuyển trạm chính về {here} với giá {grouped} đô la? Nhấn Enter lần nữa để "
+"xác nhận."
 
 #. one sentence of a longer line
 msgid "Press Enter again to confirm."
-msgstr ""
+msgstr "Nhấn Enter lần nữa để xác nhận."
 
 msgid "Take 1 day off: 24 hours"
-msgstr ""
+msgstr "Nghỉ 1 ngày: 24 giờ"
 
 msgid "Advance 24 hours with full rest."
 msgstr "Tiến 24 giờ, nghỉ trọn vẹn."
@@ -25524,43 +25927,44 @@ msgstr "Tiến 72 giờ, nghỉ trọn vẹn."
 
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
-msgstr ""
+msgstr "Chuyển trạm chính về {city}: chạm đúp lần nữa để xác nhận"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: press Enter again to confirm"
-msgstr ""
+msgstr "Chuyển trạm chính về {city}: nhấn Enter lần nữa để xác nhận"
 
 #. placeholders: {city}, {fee}
 msgid "Move home base to {city}: {fee} dollars"
-msgstr ""
+msgstr "Chuyển trạm chính về {city}: {fee} đô la"
 
 msgid "Relocate your own-authority home base and terminal to this city."
 msgstr ""
+"Chuyển trạm chính theo giấy phép vận tải riêng của bạn về thành phố này."
 
 msgid "Clear your destination request without waiting."
-msgstr ""
+msgstr "Xóa yêu cầu điểm đến ngay, không cần chờ."
 
 msgid "Browse cities by region"
-msgstr ""
+msgstr "Duyệt thành phố theo vùng"
 
 msgid "Escape goes back."
-msgstr ""
+msgstr "Escape để quay lại."
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
+msgstr "Chạy xe rỗng: {region_menu_name}"
 
 #. placeholders: {spoken}, {dist}
 msgid "{spoken}, {dist} empty"
-msgstr ""
+msgstr "{spoken}, {dist} chạy rỗng"
 
 #. placeholders: {spoken}
 msgid "Choose empty travel mode to {spoken}."
-msgstr ""
+msgstr "Chọn kiểu chạy rỗng tới {spoken}."
 
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
-msgstr ""
+msgstr "Chạy không rơ-moóc tới {spoken}"
 
 msgid "Empty reposition, uses driving hours"
 msgstr "Điều chuyển xe rỗng, tính giờ lái"
@@ -25569,6 +25973,8 @@ msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
 msgstr ""
+"Điều chuyển xe rỗng có tính công. Tốn dầu và giờ lái quy định. Mở bảng đơn "
+"hàng ở điểm đến khi tới nơi."
 
 msgid "Personal road trip, uses no hours"
 msgstr "Chuyến đi riêng, không tính giờ"
@@ -25578,15 +25984,17 @@ msgid ""
 "Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
 "town before driving again."
 msgstr ""
+"Dầu, mệt mỏi, thời tiết và xe cộ xung quanh vẫn hoạt động; hãy ngủ hoặc "
+"nghỉ trong thị trấn trước khi lái tiếp."
 
 #. one sentence of a longer line
 msgid "No deadline and no hours of service used."
-msgstr ""
+msgstr "Không có hạn giao hàng và không dùng giờ lái quy định."
 
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Off-duty personal travel, up to {cap}."
-msgstr ""
+msgstr "Chuyến đi riêng khi nghỉ ca, tối đa {cap}."
 
 #. placeholders: {cap}
 msgid ""
@@ -25594,6 +26002,9 @@ msgid ""
 "used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
 "off in town before driving again."
 msgstr ""
+"Chuyến đi riêng khi nghỉ ca, tối đa {cap}. Không có hạn giao hàng và không "
+"dùng giờ lái quy định. Dầu, mệt mỏi, thời tiết và xe cộ xung quanh vẫn hoạt "
+"động; hãy ngủ hoặc nghỉ trong thị trấn trước khi lái tiếp."
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25775,10 +26186,14 @@ msgid ""
 "to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
 "company wages. Your US authority ends with it. Press Enter again to do it."
 msgstr ""
+"Quay lại làm tài xế hãng sẽ trả mọi xe đầu kéo và rơ-moóc bạn sở hữu cho "
+"{carrier} với giá {grouped} đô la, và đưa bạn sang xe đầu kéo của hãng, "
+"hưởng lương hãng. Giấy phép vận tải Hoa Kỳ của bạn cũng chấm dứt. Nhấn "
+"Enter lần nữa để thực hiện."
 
 #. one sentence of a longer line
 msgid "Your US authority ends with it."
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ của bạn cũng chấm dứt."
 
 #. placeholders: {carrier}, {grouped}
 msgid ""
@@ -25787,10 +26202,14 @@ msgid ""
 "company wages. Your Canadian authority ends with it. Press Enter again to "
 "do it."
 msgstr ""
+"Quay lại làm tài xế hãng sẽ trả mọi xe đầu kéo và rơ-moóc bạn sở hữu cho "
+"{carrier} với giá {grouped} đô la, và đưa bạn sang xe đầu kéo của hãng, "
+"hưởng lương hãng. Giấy phép vận tải Canada của bạn cũng chấm dứt. Nhấn "
+"Enter lần nữa để thực hiện."
 
 #. one sentence of a longer line
 msgid "Your Canadian authority ends with it."
-msgstr ""
+msgstr "Giấy phép vận tải Canada của bạn cũng chấm dứt."
 
 msgid "Not available yet."
 msgstr "Chưa khả dụng."
@@ -25878,6 +26297,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. US authority is a separate "
 "application on this screen."
 msgstr ""
+"Giấy phép vận tải riêng đang hoạt động. Chi phí khởi đầu {cost} đô la. Bạn "
+"còn lại {left} đô la. Điều phối giờ có hàng trực tiếp. Quyết toán chuyến "
+"gồm phí bảo hiểm, tuân thủ pháp lý, rơ-moóc, xe và phí thanh toán. Giấy "
+"phép vận tải Hoa Kỳ là một đơn riêng trên màn hình này."
 
 #. one sentence of a longer line
 msgid ""
@@ -25889,15 +26312,15 @@ msgstr ""
 #. placeholders: {cost}
 #. one sentence of a longer line
 msgid "Startup cost {cost} dollars."
-msgstr ""
+msgstr "Chi phí khởi đầu {cost} đô la."
 
 #. one sentence of a longer line
 msgid "US authority is a separate application on this screen."
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ là một đơn riêng trên màn hình này."
 
 #. one sentence of a longer line
 msgid "Canadian authority is a separate application on this screen."
-msgstr ""
+msgstr "Giấy phép vận tải Canada là một đơn riêng trên màn hình này."
 
 #. placeholders: {cost}, {left}
 msgid ""
@@ -25906,6 +26329,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. Canadian authority is a "
 "separate application on this screen."
 msgstr ""
+"Giấy phép vận tải riêng đang hoạt động. Chi phí khởi đầu {cost} đô la. Bạn "
+"còn lại {left} đô la. Điều phối giờ có hàng trực tiếp. Quyết toán chuyến "
+"gồm phí bảo hiểm, tuân thủ pháp lý, rơ-moóc, xe và phí thanh toán. Giấy "
+"phép vận tải Canada là một đơn riêng trên màn hình này."
 
 #. one sentence of a longer line
 msgid "Business status."
@@ -25990,15 +26417,15 @@ msgstr ""
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: double tap again to confirm"
-msgstr ""
+msgstr "Chuyển trạm chính về {here_name}: chạm đúp lần nữa để xác nhận"
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: press Enter again to confirm"
-msgstr ""
+msgstr "Chuyển trạm chính về {here_name}: nhấn Enter lần nữa để xác nhận"
 
 #. placeholders: {here_name}, {fee}
 msgid "Move home base to {here_name}: {fee} dollars"
-msgstr ""
+msgstr "Chuyển trạm chính về {here_name}: {fee} đô la"
 
 msgid "Authority prep reserve: set"
 msgstr "Quỹ chuẩn bị giấy phép vận tải riêng: đã trích lập"
@@ -26065,7 +26492,7 @@ msgid "What the transponder still needs."
 msgstr "Những điều kiện còn thiếu để dùng thiết bị qua trạm tự động."
 
 msgid "Escape returns to the garage."
-msgstr ""
+msgstr "Escape để quay về xưởng."
 
 msgid "Trailers"
 msgstr "Rơ-moóc"
@@ -26192,10 +26619,10 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "Hãng vận tải cấp rơ-moóc cho mọi lô hàng."
 
 msgid "With your own authority you buy trailers outright."
-msgstr ""
+msgstr "Với giấy phép vận tải riêng, bạn mua đứt rơ-moóc."
 
 msgid "Enter books a course. Escape returns to the terminal."
-msgstr ""
+msgstr "Enter để đăng ký khóa học. Escape để quay về trạm."
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -26294,128 +26721,135 @@ msgid "Return to the terminal menu."
 msgstr "Quay lại bảng điều khiển trạm chính."
 
 msgid "US authority: active"
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ: đang hoạt động"
 
 msgid "Canadian authority: active"
-msgstr ""
+msgstr "Giấy phép vận tải Canada: đang hoạt động"
 
 msgid ""
 "Dispatch lists loads into the United States, and through it to other "
 "provinces."
-msgstr ""
+msgstr "Điều phối có đơn hàng vào Hoa Kỳ, và qua Hoa Kỳ tới các tỉnh khác."
 
 msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
-msgstr ""
+msgstr "Điều phối có đơn hàng vào Canada, và qua Canada tới Alaska."
 
 #. placeholders: {day}
 msgid "US authority: applied, approval expected {day}"
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ: đã nộp đơn, dự kiến duyệt {day}"
 
 #. placeholders: {day}
 msgid "Canadian authority: applied, approval expected {day}"
-msgstr ""
+msgstr "Giấy phép vận tải Canada: đã nộp đơn, dự kiến duyệt {day}"
 
 msgid "Loads into the United States open when the approval comes through."
-msgstr ""
+msgstr "Đơn hàng vào Hoa Kỳ sẽ mở khi đơn được duyệt."
 
 msgid "Loads into Canada open when the approval comes through."
-msgstr ""
+msgstr "Đơn hàng vào Canada sẽ mở khi đơn được duyệt."
 
 #. placeholders: {fee}
 msgid "Apply for US authority: {fee} dollars"
-msgstr ""
+msgstr "Nộp đơn giấy phép vận tải Hoa Kỳ: {fee} đô la"
 
 #. placeholders: {fee}
 msgid "Apply for Canadian authority: {fee} dollars"
-msgstr ""
+msgstr "Nộp đơn giấy phép vận tải Canada: {fee} đô la"
 
 msgid ""
 "Opens loads into the United States, and through it to other provinces. "
 "Approval takes about 10 days."
 msgstr ""
+"Mở đơn hàng vào Hoa Kỳ, và qua Hoa Kỳ tới các tỉnh khác. Duyệt mất khoảng "
+"10 ngày."
 
 msgid ""
 "Opens loads into Canada, and through Canada to Alaska. Approval takes about "
 "10 days."
 msgstr ""
+"Mở đơn hàng vào Canada, và qua Canada tới Alaska. Duyệt mất khoảng 10 ngày."
 
 msgid "US authority locked"
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ: đang khóa"
 
 msgid "Canadian authority locked"
-msgstr ""
+msgstr "Giấy phép vận tải Canada: đang khóa"
 
 msgid "What the application still needs."
-msgstr ""
+msgstr "Những gì đơn còn thiếu."
 
 #. one sentence of a longer line
 msgid "US authority locked."
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ đang khóa."
 
 #. placeholders: {reasons}
 msgid "US authority locked. {reasons}"
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ đang khóa. {reasons}"
 
 #. one sentence of a longer line
 msgid "Canadian authority locked."
-msgstr ""
+msgstr "Giấy phép vận tải Canada đang khóa."
 
 #. placeholders: {reasons}
 msgid "Canadian authority locked. {reasons}"
-msgstr ""
+msgstr "Giấy phép vận tải Canada đang khóa. {reasons}"
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for US authority: {fee} dollars."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Hoa Kỳ: {fee} đô la."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for US authority: {fee} dollars. You have {left} dollars left. "
 "Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"Đã nộp đơn giấy phép vận tải Hoa Kỳ: {fee} đô la. Bạn còn lại {left} đô la. "
+"Duyệt mất khoảng 10 ngày và có kết quả trong lúc bạn lái."
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "Duyệt mất khoảng 10 ngày và có kết quả trong lúc bạn lái."
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for Canadian authority: {fee} dollars."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Canada: {fee} đô la."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for Canadian authority: {fee} dollars. You have {left} dollars "
 "left. Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"Đã nộp đơn giấy phép vận tải Canada: {fee} đô la. Bạn còn lại {left} đô la. "
+"Duyệt mất khoảng 10 ngày và có kết quả trong lúc bạn lái."
 
 #. placeholders: {day}
 #. one sentence of a longer line
 msgid "Approval expected {day}."
-msgstr ""
+msgstr "Dự kiến duyệt {day}."
 
 #. one sentence of a longer line
 msgid "US authority applied for."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Hoa Kỳ."
 
 #. placeholders: {day}
 msgid "US authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Hoa Kỳ. Dự kiến duyệt {day}."
 
 #. one sentence of a longer line
 msgid "Canadian authority applied for."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Canada."
 
 #. placeholders: {day}
 msgid "Canadian authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "Đã nộp đơn giấy phép vận tải Canada. Dự kiến duyệt {day}."
 
 msgid "US authority active."
-msgstr ""
+msgstr "Giấy phép vận tải Hoa Kỳ đang hoạt động."
 
 msgid "Canadian authority active."
-msgstr ""
+msgstr "Giấy phép vận tải Canada đang hoạt động."
 
 msgid "Owner-operator buy-in"
 msgstr "Mua xe chuyển sang tài xế chủ xe"
@@ -26535,71 +26969,73 @@ msgid "Move to another carrier. {join}"
 msgstr "Chuyển sang hãng vận tải khác. {join}"
 
 msgid "What you need before another carrier can hire you."
-msgstr ""
+msgstr "Những gì bạn cần trước khi hãng khác có thể tuyển bạn."
 
 msgid "Move to another carrier"
-msgstr ""
+msgstr "Chuyển sang hãng vận tải khác"
 
 msgid ""
 "Review another company's driving seat, with or without moving your home."
-msgstr ""
+msgstr "Xem vị trí tài xế ở hãng khác, có hoặc không chuyển nhà."
 
 msgid "Choose a carrier to review its offer."
-msgstr ""
+msgstr "Chọn một hãng vận tải để xem lời mời."
 
 msgid "Carrier openings with relocation"
-msgstr ""
+msgstr "Các hãng đang tuyển có chuyển nơi ở"
 
 msgid "Confirm carrier change"
-msgstr ""
+msgstr "Xác nhận đổi hãng vận tải"
 
 msgid "That carrier offer is no longer available."
-msgstr ""
+msgstr "Lời mời của hãng đó không còn nữa."
 
 #. one sentence of a longer line
 msgid ""
 "You leave your current company truck and start in the new carrier's truck."
-msgstr ""
+msgstr "Bạn để lại xe hãng hiện tại và bắt đầu với xe của hãng mới."
 
 #. one sentence of a longer line
 msgid "Your level and record carry over."
-msgstr ""
+msgstr "Cấp độ và hồ sơ của bạn được chuyển theo."
 
 #. placeholders: {offer}, {current}
 msgid ""
 "{offer}. You leave your current company truck and start in the new "
 "carrier's truck. Your level and record carry over. {current}"
 msgstr ""
+"{offer}. Bạn để lại xe hãng hiện tại và bắt đầu với xe của hãng mới. Cấp độ "
+"và hồ sơ của bạn được chuyển theo. {current}"
 
 msgid "Keep my current carrier"
-msgstr ""
+msgstr "Giữ hãng hiện tại"
 
 msgid "Accept offer and move"
-msgstr ""
+msgstr "Nhận lời mời và chuyển đi"
 
 msgid "Look for work with relocation"
-msgstr ""
+msgstr "Tìm việc có chuyển nơi ở"
 
 msgid ""
 "Browse carriers hiring in other regions, including across the border."
-msgstr ""
+msgstr "Duyệt các hãng đang tuyển ở vùng khác, kể cả bên kia biên giới."
 
 msgid "United States"
-msgstr ""
+msgstr "Hoa Kỳ"
 
 #. placeholders: {offer}, {country}
 msgid "Move to {offer}, {country}"
-msgstr ""
+msgstr "Chuyển tới {offer}, {country}"
 
 #. placeholders: {offer}
 msgid "Move to {offer}"
-msgstr ""
+msgstr "Chuyển tới {offer}"
 
 msgid "Review the offer and where the company truck is waiting."
-msgstr ""
+msgstr "Xem lời mời và nơi xe của hãng đang chờ."
 
 msgid "Back to previous menu"
-msgstr ""
+msgstr "Quay về menu trước"
 
 msgid "Upgrades"
 msgstr "Nâng cấp xe"
@@ -26607,6 +27043,7 @@ msgstr "Nâng cấp xe"
 msgid ""
 "Enter buys the next tier, F1 is details. Escape returns to the garage."
 msgstr ""
+"Enter để mua cấp tiếp theo, F1 xem chi tiết. Escape để quay về xưởng."
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -26834,18 +27271,20 @@ msgstr "Tiếp dầu: {volume_text}"
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Diesel here is {f} Canadian dollars a liter."
-msgstr ""
+msgstr "Dầu diesel ở đây giá {f} đô la Canada một lít."
 
 #. placeholders: {liters_text}, {grouped}
 #. one sentence of a longer line
 msgid "Refuel {liters_text} for {grouped} dollars."
-msgstr ""
+msgstr "Đổ {liters_text} với giá {grouped} đô la."
 
 #. placeholders: {liters_text}, {grouped}, {f}
 msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter."
 msgstr ""
+"Đổ {liters_text} với giá {grouped} đô la. Dầu diesel ở đây giá {f} đô la "
+"Canada một lít."
 
 #. placeholders: {f}, {grouped}
 msgid "Refuel {f} gallons for {grouped} dollars"
@@ -27200,10 +27639,10 @@ msgid ""
 msgstr "Đã rửa xe hết {grouped} đô la. Bạn còn lại {grouped2} đô la."
 
 msgid "Garage."
-msgstr ""
+msgstr "Xưởng sửa xe."
 
 msgid "Home terminal shop discount applied."
-msgstr ""
+msgstr "Đã áp dụng giảm giá xưởng tại trạm chính."
 
 msgid "Shut down the engine"
 msgstr "Tắt máy"
@@ -27366,7 +27805,7 @@ msgstr ""
 "không được đưa ra."
 
 msgid "Escape repeats the pickup status."
-msgstr ""
+msgstr "Escape để nghe lại trạng thái nhận hàng."
 
 msgid "loaded"
 msgstr "có hàng"
@@ -27507,41 +27946,45 @@ msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Việc đổi moóc mất {f} phút."
 
 msgid "waiting for pickup opening"
-msgstr ""
+msgstr "đang chờ giờ mở nhận hàng"
 
 #. placeholders: {clock}
 #. one sentence of a longer line
 msgid "It is {clock}."
-msgstr ""
+msgstr "Bây giờ là {clock}."
 
 #. one sentence of a longer line
 msgid "Ready to check in."
-msgstr ""
+msgstr "Sẵn sàng làm thủ tục."
 
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Waited {f} hours until pickup opening."
-msgstr ""
+msgstr "Đã chờ {f} giờ tới giờ mở nhận hàng."
 
 #. placeholders: {f}, {clock}
 msgid ""
 "Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
 msgstr ""
+"Đã chờ {f} giờ tới giờ mở nhận hàng. Bây giờ là {clock}. Sẵn sàng làm thủ "
+"tục."
 
 #. one sentence of a longer line
 msgid "Choose Wait for pickup to rest until opening."
-msgstr ""
+msgstr "Chọn Chờ nhận hàng để nghỉ tới giờ mở."
 
 #. placeholders: {when}, {f}
 #. one sentence of a longer line
 msgid "The freight is not ready until {when}, about {f} hours from now."
-msgstr ""
+msgstr "Hàng chưa sẵn sàng cho tới {when}, khoảng {f} giờ nữa."
 
 #. placeholders: {when}, {f}
 msgid ""
 "The freight is not ready until {when}, about {f} hours from now. Choose "
 "Wait for pickup to rest until opening."
 msgstr ""
+"Hàng chưa sẵn sàng cho tới {when}, khoảng {f} giờ nữa. Chọn Chờ nhận hàng "
+"để nghỉ tới giờ mở."
 
 msgid "shipper check-in"
 msgstr "làm thủ tục tại nơi nhận hàng"
@@ -27792,7 +28235,7 @@ msgstr "Đã tới {facility}."
 
 #. placeholders: {when}, {f}
 msgid "Wait for pickup at {when} ({f} hours)"
-msgstr ""
+msgstr "Chờ nhận hàng lúc {when} ({f} giờ)"
 
 msgid "Rests in the berth until the shipping office opens."
 msgstr "Nghỉ trên giường ngủ đến khi văn phòng giao hàng mở cửa."
@@ -27941,7 +28384,7 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr "Ga tự động: tạm dừng   Tốc độ đặt: {target}"
 
 msgid "Enter starts the drive."
-msgstr ""
+msgstr "Enter để bắt đầu chạy."
 
 msgid "Route planning"
 msgstr "Chọn tuyến đường"
@@ -29024,7 +29467,7 @@ msgid "pickup drive"
 msgstr "chuyến chạy đi nhận hàng"
 
 msgid "personal road trip"
-msgstr ""
+msgstr "chuyến đi riêng"
 
 msgid "loaded delivery"
 msgstr "chuyến giao hàng"
@@ -29039,11 +29482,13 @@ msgid ""
 "Resuming {drive_name}: {destination}. {progress} {hours_used} hours in. "
 "{now}. {mode}. {report_lead}. {status}"
 msgstr ""
+"Tiếp tục {drive_name}: {destination}. {progress} Đã chạy {hours_used} giờ. "
+"{now}. {mode}. {report_lead}. {status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in."
-msgstr ""
+msgstr "{progress} Đã chạy {hours_used} giờ."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {deadline_game_h}, {now}, {mode}, {report_lead}, {status}
 msgid ""
@@ -29061,18 +29506,20 @@ msgstr "{progress} Đã dùng {hours_used} trên {deadline_game_h} giờ."
 #. placeholders: {drive_name}, {destination}
 #. one sentence of a longer line
 msgid "Resuming {drive_name} to {destination}."
-msgstr ""
+msgstr "Tiếp tục {drive_name} tới {destination}."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
 msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in, "
 "no deadline. {now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Tiếp tục {drive_name} tới {destination}. {progress} Đã chạy {hours_used} "
+"giờ, không có hạn giao hàng. {now}. {transmission} {report_lead}. {status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in, no deadline."
-msgstr ""
+msgstr "{progress} Đã chạy {hours_used} giờ, không có hạn giao hàng."
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -29111,6 +29558,7 @@ msgstr "Bây giờ là {now}."
 msgid "delivery"
 msgstr "giao hàng"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "bond"
 msgstr ""
 
@@ -29213,35 +29661,39 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Cleared in bond."
-msgstr ""
+msgstr "Đã thông quan diện quá cảnh."
 
 #. placeholders: {country}
 msgid "Cleared in bond. Welcome to {country}."
-msgstr ""
+msgstr "Đã thông quan diện quá cảnh. Chào mừng đến {country}."
 
 #. one sentence of a longer line
 msgid "Officers examine the trailer for 45 minutes, then clear you in bond."
-msgstr ""
+msgstr "Nhân viên kiểm tra rơ-moóc 45 phút, rồi cho bạn qua diện quá cảnh."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you in bond. Welcome to {country}."
 msgstr ""
+"Bị chuyển sang kiểm tra thứ cấp. Nhân viên kiểm tra rơ-moóc 45 phút, rồi "
+"cho bạn qua diện quá cảnh. Chào mừng đến {country}."
 
 #. placeholders: {country}
 msgid "Cleared. The bond is closed. Welcome to {country}."
-msgstr ""
+msgstr "Đã thông quan. Đã đóng hồ sơ quá cảnh. Chào mừng đến {country}."
 
 #. one sentence of a longer line
 msgid "The bond is closed."
-msgstr ""
+msgstr "Đã đóng hồ sơ quá cảnh."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you. The bond is closed. Welcome to {country}."
 msgstr ""
+"Bị chuyển sang kiểm tra thứ cấp. Nhân viên kiểm tra rơ-moóc 45 phút rồi cho "
+"bạn qua. Đã đóng hồ sơ quá cảnh. Chào mừng đến {country}."
 
 #. one sentence of a longer line
 msgid ""
@@ -29255,30 +29707,39 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "eManifest filed for this load."
 msgstr ""
+"{booth}, {agency}. Nhân viên yêu cầu hộ chiếu và kiểm tra eManifest đã nộp "
+"cho lô hàng này."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest and "
 "bond for this load."
 msgstr ""
+"Nhân viên yêu cầu hộ chiếu và kiểm tra tờ khai quá cảnh cùng bảo lãnh của "
+"lô hàng này."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest and bond for this load."
 msgstr ""
+"{booth}, {agency}. Nhân viên yêu cầu hộ chiếu và kiểm tra tờ khai quá cảnh "
+"cùng bảo lãnh của lô hàng này."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest for "
 "this load."
 msgstr ""
+"Nhân viên yêu cầu hộ chiếu và kiểm tra tờ khai quá cảnh của lô hàng này."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
+"{booth}, {agency}. Nhân viên yêu cầu hộ chiếu và kiểm tra tờ khai quá cảnh "
+"của lô hàng này."
 
 msgid "Answer the officer's questions and hand over your documents"
 msgstr "Trả lời các câu hỏi của nhân viên và nộp giấy tờ"
@@ -29300,7 +29761,7 @@ msgstr "Tạm dừng tính giờ lái quy định, không có hạn giao hàng."
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
 msgid "{now} Personal road trip, arrival in {eta} hours."
-msgstr ""
+msgstr "{now} Chuyến đi riêng, tới nơi sau {eta} giờ."
 
 #. placeholders: {now}, {eta}
 msgid ""
@@ -29314,12 +29775,16 @@ msgstr ""
 msgid ""
 "Driving on your hours past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"Đã quá 75 kilômét dùng riêng, đang tính vào giờ lái của bạn, không có hạn "
+"giao hàng."
 
 #. placeholders: {now}, {eta}
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
 "past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"{now} Chuyến đi riêng, tới nơi sau {eta} giờ. Đã quá 75 kilômét dùng riêng, "
+"đang tính vào giờ lái của bạn, không có hạn giao hàng."
 
 #. placeholders: {tail}
 #. one sentence of a longer line
@@ -29594,24 +30059,28 @@ msgstr ""
 #. placeholders: {favorite}
 #. one sentence of a longer line
 msgid "{favorite} saves the station as a favorite."
-msgstr ""
+msgstr "{favorite} lưu đài vào mục yêu thích."
 
 #. placeholders: {favorite}, {remove_favorite}
 msgid ""
 "{favorite} saves the station as a favorite. {remove_favorite} removes it "
 "from favorites."
 msgstr ""
+"{favorite} lưu đài vào mục yêu thích. {remove_favorite} xóa đài khỏi mục "
+"yêu thích."
 
 #. placeholders: {remove_favorite}
 #. one sentence of a longer line
 msgid "{remove_favorite} removes it from favorites."
-msgstr ""
+msgstr "{remove_favorite} xóa đài khỏi mục yêu thích."
 
 #. placeholders: {radio_status}
 msgid ""
 "{radio_status} speaks station, favorite status, volume, and streamer-safe "
 "status."
 msgstr ""
+"{radio_status} đọc tên đài, trạng thái yêu thích, âm lượng và chế độ an "
+"toàn phát trực tiếp."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -29886,7 +30355,7 @@ msgstr ""
 
 #. placeholders: {wipers}
 msgid "{wipers} wipers."
-msgstr ""
+msgstr "{wipers}: gạt nước."
 
 #. placeholders: {engine_brake}
 msgid "{engine_brake} engine brake."
@@ -30087,6 +30556,9 @@ msgid ""
 "{radio_status} reads radio status including whether the station is a "
 "favorite, and {now_playing} says what is playing."
 msgstr ""
+"{radio} bật hoặc tắt radio, {favorite} lưu hoặc xóa đài yêu thích, "
+"{radio_status} đọc trạng thái radio, kể cả đài có trong mục yêu thích hay "
+"không, và {now_playing} cho biết đang phát gì."
 
 msgid "Start pauses and unpauses."
 msgstr "Start để tạm dừng hoặc tiếp tục."
@@ -30722,7 +31194,7 @@ msgid "Fatigue: {fatigue} percent, {band}"
 msgstr "Mệt mỏi: {fatigue} phần trăm, {band}"
 
 msgid "Hours of service: paused (personal road trip)."
-msgstr ""
+msgstr "Giờ lái quy định: tạm dừng (chuyến đi riêng)."
 
 #. placeholders: {context}
 msgid "HOS route: {context}"
@@ -31118,7 +31590,7 @@ msgid " Engine off, air {psi} psi."
 msgstr " Đã tắt máy, khí nén {psi} PSI."
 
 msgid "Personal road trip, no deadline."
-msgstr ""
+msgstr "Chuyến đi riêng, không có hạn giao hàng."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -32242,7 +32714,7 @@ msgstr ""
 "làm giảm tín nhiệm điều phối."
 
 msgid "Hang up and go back."
-msgstr ""
+msgstr "Gác máy và quay lại."
 
 msgid "leg"
 msgstr "chặng"
@@ -32281,6 +32753,7 @@ msgstr ""
 
 msgid " No usable chains, stopped on a grade too icy to climb."
 msgstr ""
+" Không có xích lốp dùng được, đang dừng trên dốc quá trơn băng để leo."
 
 #. placeholders: {cargo_damage_pct}
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -32511,6 +32984,8 @@ msgid ""
 "You have no chains that can go on, and the grade is too icy to climb. I'm "
 "sending road service out with a new set."
 msgstr ""
+"Bạn không có xích lốp nào lắp được, mà dốc thì quá trơn băng để leo. Tôi sẽ "
+"cho cứu hộ mang một bộ mới tới."
 
 msgid ""
 "You have no chains that can go on, and the chain law is up. I'm sending "
@@ -32758,13 +33233,15 @@ msgstr "chọn"
 #. one sentence of a longer line
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "Một cảnh sát nhìn qua xe khi chạy ngang và thấy {detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}. "
 "They are pulling you in for a walk-around inspection."
 msgstr ""
+"Một cảnh sát nhìn qua xe khi chạy ngang và thấy {detail}. Họ đang yêu cầu "
+"bạn tấp vào để kiểm tra quanh xe."
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
@@ -32773,18 +33250,20 @@ msgstr "Họ đang yêu cầu bạn tấp vào để kiểm tra quanh xe."
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "Một cảnh sát tuần tra nhìn qua xe khi chạy ngang và thấy {detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A trooper looked the truck over as they passed and saw {detail}. They are "
 "pulling you in for a walk-around inspection."
 msgstr ""
+"Một cảnh sát tuần tra nhìn qua xe khi chạy ngang và thấy {detail}. Họ đang "
+"yêu cầu bạn tấp vào để kiểm tra quanh xe."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A police officer saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Một cảnh sát thấy {detail} và muốn kiểm tra xe."
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -32799,35 +33278,45 @@ msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {detail} và muốn kiểm "
+"tra xe. Chạm đúp để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Một cảnh sát tuần tra thấy {detail} và muốn kiểm tra xe."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {detail} và "
+"muốn kiểm tra xe. Chạm đúp để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {detail} và muốn kiểm "
+"tra xe. Bật xi-nhan bằng {control_hint} và dừng trên lề đường."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {detail} và "
+"muốn kiểm tra xe. Bật xi-nhan bằng {control_hint} và dừng trên lề đường."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {detail} và muốn kiểm "
+"tra xe. Bật xi-nhan và dừng trên lề đường."
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
@@ -32838,52 +33327,66 @@ msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {detail} và "
+"muốn kiểm tra xe. Bật xi-nhan và dừng trên lề đường."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A police officer saw {seen}."
-msgstr ""
+msgstr "Một cảnh sát thấy {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Double tap to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {seen}. Chạm đúp để bật "
+"xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A trooper saw {seen}."
-msgstr ""
+msgstr "Một cảnh sát tuần tra thấy {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
 "then stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {seen}. Chạm "
+"đúp để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {seen}. Bật xi-nhan bằng "
+"{control_hint} và dừng trên lề đường."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {seen}. Bật "
+"xi-nhan bằng {control_hint} và dừng trên lề đường."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal and stop "
 "on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát thấy {seen}. Bật xi-nhan và "
+"dừng trên lề đường."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
 "shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một cảnh sát tuần tra thấy {seen}. Bật "
+"xi-nhan và dừng trên lề đường."
 
 msgid "observed"
 msgstr "đã ghi nhận"
@@ -32896,12 +33399,16 @@ msgid ""
 "A police officer saw visible truck damage at {damage_pct} percent and "
 "ordered a roadside safety inspection."
 msgstr ""
+"Một cảnh sát thấy xe hư hỏng rõ ràng ở mức {damage_pct} phần trăm và yêu "
+"cầu kiểm tra an toàn lưu động."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A trooper saw visible truck damage at {damage_pct} percent and ordered a "
 "roadside safety inspection."
 msgstr ""
+"Một cảnh sát tuần tra thấy xe hư hỏng rõ ràng ở mức {damage_pct} phần trăm "
+"và yêu cầu kiểm tra an toàn lưu động."
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "Trở lại đường cao tốc. Hãy sửa xe tại điểm dừng an toàn tiếp theo."
@@ -32910,59 +33417,64 @@ msgid ""
 "A police officer saw you running the chain control without chains on the "
 "drives."
 msgstr ""
+"Một cảnh sát thấy bạn chạy qua điểm kiểm tra xích mà bánh chủ động không "
+"lắp xích."
 
 msgid ""
 "A trooper saw you running the chain control without chains on the drives."
 msgstr ""
+"Một cảnh sát tuần tra thấy bạn chạy qua điểm kiểm tra xích mà bánh chủ động "
+"không lắp xích."
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr ""
 "Trở lại đường cao tốc. Hãy lắp xích lốp trước chốt kiểm tra tiếp theo."
 
 msgid "A police officer watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "Một cảnh sát thấy bạn bám sát đuôi xe phía trước."
 
 msgid "A trooper watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "Một cảnh sát tuần tra thấy bạn bám sát đuôi xe phía trước."
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "Trở lại đường cao tốc. Hãy giữ khoảng cách an toàn."
 
 msgid "A police officer saw you running dark."
-msgstr ""
+msgstr "Một cảnh sát thấy bạn chạy không bật đèn."
 
 msgid "A trooper saw you running dark."
-msgstr ""
+msgstr "Một cảnh sát tuần tra thấy bạn chạy không bật đèn."
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "Trở lại đường cao tốc. Nhớ bật đèn xe khi trời tối."
 
 #. placeholders: {what}
 msgid "A police officer pulled you over for {what}."
-msgstr ""
+msgstr "Một cảnh sát dừng xe bạn vì {what}."
 
 #. placeholders: {what}
 msgid "A trooper pulled you over for {what}."
-msgstr ""
+msgstr "Một cảnh sát tuần tra dừng xe bạn vì {what}."
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "Trở lại đường cao tốc. Hãy đi làn bên phải trừ khi vượt xe."
 
 msgid "you running with no lights"
-msgstr ""
+msgstr "bạn chạy không bật đèn"
 
 msgid "you following too close"
-msgstr ""
+msgstr "bạn bám đuôi quá gần"
 
 msgid "you in a left lane closed to trucks"
-msgstr ""
+msgstr "bạn chạy làn trái cấm xe tải"
 
 msgid "you running without chains"
-msgstr ""
+msgstr "bạn chạy không lắp xích"
 
 msgid "you driving with visible damage"
-msgstr ""
+msgstr "bạn lái xe hư hỏng thấy rõ"
 
+# leave empty: an unreachable fallback, never spoken
 msgid "you"
 msgstr ""
 
@@ -33221,7 +33733,7 @@ msgid "Pulling into the destination facility."
 msgstr "Đang tiến vào cơ sở giao hàng."
 
 msgid "Parked at the ferry terminal."
-msgstr ""
+msgstr "Đã đỗ tại bến phà."
 
 msgid "Parked at destination. Dock and deliver."
 msgstr "Đã đỗ tại điểm giao. Vào bến và giao hàng."
@@ -33688,7 +34200,7 @@ msgid " for the {speed_value} limit"
 msgstr " theo giới hạn {speed_value}"
 
 msgid "for the lower limit ahead"
-msgstr ""
+msgstr "cho giới hạn thấp hơn phía trước"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit ahead"
@@ -34246,10 +34758,10 @@ msgstr ""
 "này."
 
 msgid "A police officer saw it"
-msgstr ""
+msgstr "Một cảnh sát đã thấy"
 
 msgid "A trooper saw it"
-msgstr ""
+msgstr "Một cảnh sát tuần tra đã thấy"
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "Xe tuần tra đậu ở giao lộ đã thấy"
@@ -35573,6 +36085,7 @@ msgstr "ELD: Chuyến đi riêng, tạm dừng tính giờ lái quy định."
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
+"Ghi chú lộ trình ELD: nghỉ trong thị trấn trước khi mở bảng đơn hàng."
 
 # same as English
 #. placeholders: {summary}
@@ -35692,22 +36205,22 @@ msgstr "Tiếp tục tới {name}"
 
 #. placeholders: {before}, {arrive}
 msgid "Route: {before}, then the ferry to {arrive}."
-msgstr ""
+msgstr "Lộ trình: {before}, rồi đi phà tới {arrive}."
 
 #. placeholders: {depart}, {arrive}
 msgid "Route: the ferry from {depart} to {arrive}."
-msgstr ""
+msgstr "Lộ trình: phà từ {depart} tới {arrive}."
 
 #. placeholders: {depart}, {arrive}, {after}
 msgid "Route: the ferry from {depart} to {arrive}, then {after}."
-msgstr ""
+msgstr "Lộ trình: phà từ {depart} tới {arrive}, rồi {after}."
 
 #. placeholders: {before}, {arrive}, {after}
 msgid "Route: {before}, the ferry to {arrive}, then {after}."
-msgstr ""
+msgstr "Lộ trình: {before}, phà tới {arrive}, rồi {after}."
 
 msgid "Personal road trip complete"
-msgstr ""
+msgstr "Hoàn tất chuyến đi riêng"
 
 msgid "Repositioned"
 msgstr "Đã chuyển vị trí xe"
@@ -35739,7 +36252,7 @@ msgstr "Dầu còn {f2} phần trăm."
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 msgid "Reached {destination} in {f} hours."
-msgstr ""
+msgstr "Đã tới {destination} sau {f} giờ."
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 msgid ""
@@ -35747,10 +36260,13 @@ msgid ""
 "{service_area_phrase}. Take a sleep or time off here before opening the "
 "dispatch board. Fuel {f2} percent."
 msgstr ""
+"Đã tới {destination} sau {f} giờ. Bây giờ là {clock_text}. Đã đỗ "
+"{service_area_phrase}. Ngủ hoặc nghỉ tại đây trước khi mở bảng đơn hàng. "
+"Dầu còn {f2} phần trăm."
 
 #. one sentence of a longer line
 msgid "Take a sleep or time off here before opening the dispatch board."
-msgstr ""
+msgstr "Ngủ hoặc nghỉ tại đây trước khi mở bảng đơn hàng."
 
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
@@ -35779,7 +36295,7 @@ msgstr "{pay_clause}Đã đỗ xe, {service_area_phrase}."
 
 #. placeholders: {goal_city_name}
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
+msgstr "Đã tới điểm đến bạn yêu cầu: {goal_city_name}."
 
 #. placeholders: {f}
 msgid "The empty run added {f} percent truck damage."
@@ -36008,6 +36524,7 @@ msgstr ""
 msgid ""
 "Second leg of your tour to {destination} is waiting on the dispatch board."
 msgstr ""
+"Chặng hai của tuyến ghép tới {destination} đang chờ trên bảng đơn hàng."
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -36382,7 +36899,7 @@ msgid "call"
 msgstr "gọi"
 
 msgid "Arrows navigate, Enter selects."
-msgstr ""
+msgstr "Phím mũi tên để di chuyển, Enter để chọn."
 
 msgid "Destination facility"
 msgstr "Cơ sở giao hàng"
@@ -36578,38 +37095,38 @@ msgstr "Cần dừng hẳn xe trước khi quyết toán giao hàng."
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Checked in for the ferry to {city}."
-msgstr ""
+msgstr "Đã làm thủ tục lên phà tới {city}."
 
 #. placeholders: {city}, {sails}
 msgid "Checked in for the ferry to {city}. Sails {sails}."
-msgstr ""
+msgstr "Đã làm thủ tục lên phà tới {city}. Phà chạy {sails}."
 
 #. placeholders: {sails}
 #. one sentence of a longer line
 msgid "Rebooked for {sails}."
-msgstr ""
+msgstr "Đã đổi sang chuyến {sails}."
 
 #. placeholders: {city}, {sailed}
 #. one sentence of a longer line
 msgid "The ferry to {city} sailed {sailed}."
-msgstr ""
+msgstr "Phà tới {city} đã chạy {sailed}."
 
 #. placeholders: {city}, {sailed}, {sails}
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
-msgstr ""
+msgstr "Phà tới {city} đã chạy {sailed}. Đã đổi sang chuyến {sails}."
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
-msgstr ""
+msgstr "Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ ca {span_text}.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
-msgstr ""
+msgstr "Nghỉ ca {span_text}.{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
-msgstr ""
+msgstr "Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ {span_text}.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
@@ -36620,14 +37137,16 @@ msgstr "Nghỉ {span_text}.{fare}"
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
 msgstr ""
+"Phà chạy {sails}. Bạn tới nơi {arrives}. Nghỉ {span_text} trong khoang "
+"ngủ.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "Nghỉ {span_text} trong khoang ngủ.{fare}"
 
 msgid "Board the ferry"
-msgstr ""
+msgstr "Lên phà"
 
 msgid "Saves the drive at this stop."
 msgstr "Lưu chuyến chạy tại điểm dừng này."
@@ -36679,14 +37198,14 @@ msgid "Status"
 msgstr "Trạng thái"
 
 msgid "personal road trip, no deadline"
-msgstr ""
+msgstr "chuyến đi riêng, không có hạn giao hàng"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "còn {f} giờ trước hạn giao hàng, lịch hẹn {deadline_appointment}"
 
 msgid "Load: personal road trip, no trailer"
-msgstr ""
+msgstr "Hàng: chuyến đi riêng, không rơ-moóc"
 
 #. placeholders: {tons}, {cargo_label}, {gross}
 #. one sentence of a longer line
@@ -37163,7 +37682,7 @@ msgid "Abandon job?"
 msgstr "Bỏ đơn hàng?"
 
 msgid "Personal road trip, no penalty, returns you to the origin city."
-msgstr ""
+msgstr "Chuyến đi riêng, không bị phạt, đưa bạn về thành phố xuất phát."
 
 msgid "Costs reputation, no money, and returns you to the origin city."
 msgstr "Mất uy tín, không mất tiền, và đưa bạn quay về thành phố xuất phát."
@@ -37178,15 +37697,17 @@ msgstr "Đã quay lại {where_}."
 
 #. one sentence of a longer line
 msgid "No freight, no penalty."
-msgstr ""
+msgstr "Không có hàng, không bị phạt."
 
 #. one sentence of a longer line
 msgid "Personal road trip ended."
-msgstr ""
+msgstr "Đã kết thúc chuyến đi riêng."
 
 #. placeholders: {where_}
 msgid "Personal road trip ended. No freight, no penalty. Back in {where_}."
 msgstr ""
+"Đã kết thúc chuyến đi riêng. Không có hàng, không bị phạt. Đã về lại "
+"{where_}."
 
 #. one sentence of a longer line
 msgid "Dispatch assignment abandoned."
@@ -38322,6 +38843,8 @@ msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter. {margin}"
 msgstr ""
+"Đổ {liters_text} với giá {grouped} đô la. Dầu diesel ở đây giá {f} đô la "
+"Canada một lít. {margin}"
 
 #. placeholders: {f}, {grouped}
 #. one sentence of a longer line
@@ -38480,7 +39003,7 @@ msgstr "Dùng lượt tắm miễn phí, còn {shower_credits} lượt"
 
 #. placeholders: {volume_text}
 msgid "A shower credit from fueling {volume_text} or more."
-msgstr ""
+msgstr "Một lượt tắm miễn phí khi đổ từ {volume_text} trở lên."
 
 #. placeholders: {reward_cost_text}
 msgid "Redeem {reward_cost_text}"
@@ -38535,12 +39058,14 @@ msgstr "Trở lại đường chạy để tìm điểm dừng nghỉ tiếp the
 
 #. placeholders: {f}
 msgid "Motel room: sleep 8 hours for {f} dollars"
-msgstr ""
+msgstr "Phòng nhà nghỉ: ngủ 8 giờ với giá {f} đô la"
 
 msgid ""
 "A motel near the exit, paid from your own pocket. Legal 8-hour reset, and "
 "sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Nhà nghỉ gần lối ra, tự bỏ tiền túi. Đặt lại ca 8 giờ hợp lệ, và mỗi giờ "
+"ngủ giảm 8 điểm mệt mỏi."
 
 #. placeholders: {f}
 msgid "Motel room: sleep 10 hours for {f} dollars"
@@ -38570,7 +39095,7 @@ msgstr "Phòng nhà nghỉ giá {grouped} đô la mà bạn chỉ có {grouped2}
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
-msgstr ""
+msgstr "{engine_off}Nhà nghỉ, {grouped} đô la, 8 giờ."
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
@@ -38624,10 +39149,10 @@ msgid " more"
 msgstr " nữa"
 
 msgid "A full 8-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Một giấc ngủ đủ 8 giờ sẽ đặt lại giờ lái."
 
 msgid "A full 10-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Một giấc ngủ đủ 10 giờ sẽ đặt lại giờ lái."
 
 msgid "A full 8-hour sleep resets your driving hours and your work day."
 msgstr "Ngủ đủ 8 giờ sẽ đặt lại giờ lái và ngày làm việc."
@@ -38648,6 +39173,8 @@ msgstr ""
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
 msgstr ""
+"Lần nghỉ này một mình không khôi phục giờ lái. Ghép đủ lần nghỉ chia đôi "
+"thì có thể."
 
 msgid ""
 "This sleep alone does not restore driving time. Your work day keeps "
@@ -38659,6 +39186,8 @@ msgstr ""
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
 msgstr ""
+"Giấc ngủ này một mình không khôi phục giờ lái cho tới khi ghép đủ lần nghỉ "
+"chia đôi."
 
 #. placeholders: {hours_text}
 msgid "Afterward, {hours_text} of driving left."
@@ -38705,7 +39234,7 @@ msgstr "Đồng hồ chạy thêm {span}."
 #. placeholders: {span}, {more}, {name}
 #. one sentence of a longer line
 msgid "Rest {span}{more} at {name}."
-msgstr ""
+msgstr "Nghỉ {span}{more} tại {name}."
 
 #. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
 msgid ""
@@ -38718,7 +39247,7 @@ msgstr ""
 #. placeholders: {deadline}, {cattle}, {cost}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost} Chọn lần nữa để nghỉ."
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -38745,10 +39274,10 @@ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost} Chọn lại lần nữa để ngủ."
 
 msgid "Select a choice."
-msgstr ""
+msgstr "Hãy chọn một mục."
 
 msgid "Sleep 8 hours"
-msgstr ""
+msgstr "Ngủ 8 giờ"
 
 #. one sentence of a longer line
 msgid "You are already rested."
@@ -38788,7 +39317,7 @@ msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more to finish an 8-hour reset"
-msgstr ""
+msgstr "Ngủ thêm {duration_text} để hoàn tất đặt lại ca 8 giờ"
 
 msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
@@ -38801,14 +39330,18 @@ msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
 "an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Đặt lại ca đầy đủ và giờ lái quy định được làm mới. Mỗi giờ ngủ giảm 8 điểm "
+"mệt mỏi. Đồng hồ và hạn giao hàng tiến thêm 8 giờ."
 
 msgid "Sleep 8 hours in the lot"
-msgstr ""
+msgstr "Ngủ 8 giờ ngoài bãi xe"
 
 msgid ""
 "A legal 8-hour reset with poor rest: 5 points of fatigue off an hour, never "
 "below 30. Clock and deadline advance 8 hours."
 msgstr ""
+"Đặt lại ca 8 giờ hợp lệ nhưng nghỉ không ngon: mỗi giờ giảm 5 điểm mệt mỏi, "
+"không bao giờ xuống dưới 30. Đồng hồ và hạn giao hàng tiến thêm 8 giờ."
 
 msgid "Sleep 10 hours in the lot"
 msgstr "Ngủ 10 giờ ngoài bãi xe"
@@ -38824,6 +39357,8 @@ msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
 "points of fatigue an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Một chiếc giường thật, tự bỏ tiền túi. Đặt lại ca hợp lệ, và mỗi giờ ngủ "
+"giảm 8 điểm mệt mỏi. Đồng hồ và hạn giao hàng tiến thêm 8 giờ."
 
 msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
@@ -38991,13 +39526,13 @@ msgstr "ngủ thêm {duration_text} tại đây để hoàn tất kỳ nghỉ 10
 
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr ""
+msgstr "ngủ thêm {duration_text} tại đây để hoàn tất đặt lại ca 8 giờ"
 
 msgid "take a full 10-hour reset"
 msgstr "nghỉ đủ 10 giờ trọn vẹn"
 
 msgid "take a full 8-hour reset"
-msgstr ""
+msgstr "đặt lại ca đủ 8 giờ"
 
 #. placeholders: {reset}
 #. one sentence of a longer line
@@ -39085,12 +39620,16 @@ msgstr ""
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
 msgstr ""
+"Bạn đã ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, và thức dậy tỉnh "
+"táo."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke still "
 "tired."
 msgstr ""
+"Bạn ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
+"mệt."
 
 msgid "You slept 10 hours and woke rested."
 msgstr "Bạn đã ngủ đủ 10 tiếng và thức dậy tỉnh táo."
@@ -39099,10 +39638,10 @@ msgid "You slept 10 hours and woke still tired."
 msgstr "Bạn đã ngủ đủ 10 tiếng nhưng thức dậy vẫn thấy mệt."
 
 msgid "You slept 8 hours and woke rested."
-msgstr ""
+msgstr "Bạn đã ngủ đủ 8 tiếng và thức dậy tỉnh táo."
 
 msgid "You slept 8 hours and woke still tired."
-msgstr ""
+msgstr "Bạn đã ngủ đủ 8 tiếng nhưng thức dậy vẫn thấy mệt."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -39127,6 +39666,8 @@ msgid ""
 "{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. {clocks} "
 "{grouped2} dollars. {deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Nhà nghỉ, {grouped} đô la, 8 giờ. {clock_text}. {clocks} "
+"{grouped2} đô la. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {clocks}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -39144,13 +39685,15 @@ msgstr "{clocks} Giấc ngủ không đủ."
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid "{engine_off}Slept 8 hours in the lot."
-msgstr ""
+msgstr "{engine_off}Đã ngủ 8 giờ ngoài bãi xe."
 
 #. placeholders: {engine_off}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}Slept 8 hours in the lot. {clock_text}. {clocks} Rest was poor. "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Đã ngủ 8 giờ ngoài bãi xe. {clock_text}. {clocks} Giấc ngủ "
+"không đủ. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -39329,12 +39872,12 @@ msgstr "{billing} Bây giờ là {clock_text}."
 #. placeholders: {clocks_reset_text}, {grouped2}
 #. one sentence of a longer line
 msgid "{clocks_reset_text} {grouped2} dollars."
-msgstr ""
+msgstr "{clocks_reset_text} {grouped2} đô la."
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars."
-msgstr ""
+msgstr "{engine_off}Nhà nghỉ, {grouped} đô la."
 
 #. placeholders: {engine_off}, {grouped}, {woke_line}, {clock_text}, {clocks_reset_text}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -39348,18 +39891,20 @@ msgstr ""
 #. placeholders: {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{woke_line} Bây giờ là {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{engine_off}{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{engine_off}{woke_line} Bây giờ là {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} Bây giờ là {clock_text}. {clocks_reset_text} "
+"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Xe đầu kéo không cần sửa chữa."
@@ -40503,6 +41048,8 @@ msgid ""
 "Lessons run on a practice road. Nothing there counts toward money, wear or "
 "hours."
 msgstr ""
+"Bài học diễn ra trên đường tập. Mọi thứ ở đó không tính vào tiền, hao mòn "
+"hay giờ lái."
 
 msgid "Leave the school."
 msgstr "Rời trường tập lái."
@@ -40964,7 +41511,7 @@ msgstr " và đổ dầu tại {stop}"
 
 #. placeholders: {cost}
 msgid "Fuel on this shift cost {cost}."
-msgstr ""
+msgstr "Tiền dầu ca này hết {cost}."
 
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
@@ -41207,39 +41754,43 @@ msgstr "{co_driver_name} đã lắp xích lốp tại trạm kiểm soát xích.
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on when the chain law posted."
-msgstr ""
+msgstr "{co_driver_name} đã lắp xích khi quy định xích lốp có hiệu lực."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on before the chain control."
-msgstr ""
+msgstr "{co_driver_name} đã lắp xích trước điểm kiểm tra xích."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} took the chains off on bare road."
-msgstr ""
+msgstr "{co_driver_name} đã tháo xích khi mặt đường khô ráo."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} tightened a slapping chain."
-msgstr ""
+msgstr "{co_driver_name} đã siết lại một dây xích bị đập."
 
 #. placeholders: {co_driver_name}
 #. one sentence of a longer line
 msgid "{co_driver_name} fixed a broken chain with a spare link."
-msgstr ""
+msgstr "{co_driver_name} đã nối một dây xích đứt bằng mắt nối dự phòng."
 
 #. placeholders: {co_driver_name}, {damage_pct}
 msgid ""
 "{co_driver_name} fixed a broken chain with a spare link. Damage "
 "{damage_pct} percent."
 msgstr ""
+"{co_driver_name} đã nối một dây xích đứt bằng mắt nối dự phòng. Hư hỏng "
+"{damage_pct} phần trăm."
 
 #. one sentence of a longer line
 msgid "A chain broke and there is no spare link."
-msgstr ""
+msgstr "Một dây xích bị đứt và không còn mắt nối dự phòng."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A chain broke and there is no spare link. Damage {damage_pct} percent."
 msgstr ""
+"Một dây xích bị đứt và không còn mắt nối dự phòng. Hư hỏng {damage_pct} "
+"phần trăm."
 
 #. placeholders: {co_driver_name}, {animal}
 #. one sentence of a longer line
@@ -41428,10 +41979,12 @@ msgstr "{co_driver_name} đã đổ {gallons} gallon dầu tại {place}."
 msgid ""
 "{co_driver_name} fueled {volume_text} and took a 30-minute break at {place}."
 msgstr ""
+"{co_driver_name} đã đổ {volume_text} dầu và nghỉ 30 phút giữa ca tại "
+"{place}."
 
 #. placeholders: {co_driver_name}, {volume_text}, {place}
 msgid "{co_driver_name} fueled {volume_text} at {place}."
-msgstr ""
+msgstr "{co_driver_name} đã đổ {volume_text} dầu tại {place}."
 
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} took a 30-minute break at {place}."
@@ -41443,7 +41996,7 @@ msgstr "{co_driver_name} đã dừng tại {place}."
 
 #. placeholders: {money_text}
 msgid "The fuel cost {money_text}."
-msgstr ""
+msgstr "Tiền dầu hết {money_text}."
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -41628,11 +42181,13 @@ msgid "Drive wheels spinning. Ease off the throttle."
 msgstr "Bánh dẫn động đang quay trơn. Nhả bớt ga."
 
 msgid "Too icy to climb this grade. Put your chains on from the pause menu."
-msgstr ""
+msgstr "Dốc quá trơn băng, không leo nổi. Mở menu tạm dừng để lắp xích."
 
 msgid ""
 "Too icy to climb this grade. You have no chains. Call dispatch for a set."
 msgstr ""
+"Dốc quá trơn băng, không leo nổi. Bạn chưa có xích lốp. Gọi điều phối để "
+"xin một bộ."
 
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
@@ -42217,15 +42772,17 @@ msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
 "counts as driving time on your hours."
 msgstr ""
+"Đã quá 75 kilômét dùng riêng ở Canada. Phần còn lại của chuyến đi này được "
+"tính là giờ lái."
 
 msgid " The clock is back to normal speed."
-msgstr ""
+msgstr " Đồng hồ đã chạy lại tốc độ bình thường."
 
 msgid "buff"
 msgstr "tăng lực"
 
 msgid "Severely drowsy. Pull over and rest soon."
-msgstr ""
+msgstr "Rất buồn ngủ. Hãy tấp vào nghỉ sớm."
 
 msgid "Getting drowsy."
 msgstr "Bắt đầu buồn ngủ."
@@ -43005,6 +43562,8 @@ msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
 "Inside a group, Enter plays a sound."
 msgstr ""
+"Lên và Xuống để chọn nhóm âm thanh, Enter để mở, Escape để quay lại. Trong "
+"nhóm, Enter để phát âm thanh."
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -43018,6 +43577,9 @@ msgid ""
 "another sound or going back stops a sound that keeps running. A short sound "
 "finishes on its own."
 msgstr ""
+"Lên và Xuống để chọn âm thanh, Enter để phát. Escape để quay lại. Chuyển "
+"sang âm khác hoặc quay lại sẽ dừng âm đang phát liên tục. Âm ngắn tự kết "
+"thúc."
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -43058,7 +43620,7 @@ msgstr " tại {location}"
 
 #. placeholders: {name}
 msgid "Times in {name}."
-msgstr ""
+msgstr "Giờ ở {name}."
 
 msgid "Off duty. No logbook entries yet."
 msgstr "Đang nghỉ ca. Chưa có dòng nhật ký nào."
@@ -43072,19 +43634,19 @@ msgstr ""
 "ca {duration_text3}, nghỉ trên giường nằm {duration_text4}."
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Hôm qua"
 
 #. placeholders: {back}
 msgid "{back} days ago"
-msgstr ""
+msgstr "{back} ngày trước"
 
 #. placeholders: {day}
 msgid "{day}: off duty."
-msgstr ""
+msgstr "{day}: nghỉ ca."
 
 #. placeholders: {day}, {duration_text}
 msgid "{day}: on duty {duration_text}."
-msgstr ""
+msgstr "{day}: làm việc {duration_text}."
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -43174,7 +43736,7 @@ msgstr "đang nhận hàng đi"
 
 #. placeholders: {facility}
 msgid "at {facility}"
-msgstr ""
+msgstr "tại {facility}"
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"
@@ -44031,7 +44593,7 @@ msgid "controls"
 msgstr "điều khiển"
 
 msgid "Up and Down pick one, Enter opens it, Escape goes back."
-msgstr ""
+msgstr "Lên và Xuống để chọn, Enter để mở, Escape để quay lại."
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -44160,13 +44722,13 @@ msgid "off (developer)"
 msgstr "tắt (nhà phát triển)"
 
 msgid "Rare"
-msgstr ""
+msgstr "Hiếm"
 
 msgid "Normal"
-msgstr ""
+msgstr "Bình thường"
 
 msgid "Chill"
-msgstr ""
+msgstr "Nhẹ nhàng"
 
 msgid "percentage only"
 msgstr "chỉ phần trăm"
@@ -44364,6 +44926,10 @@ msgid ""
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
 "brakes sooner to hold that speed."
 msgstr ""
+"Khi bật ga tự động, giữ xe trên dốc xuống gắt ở tốc độ mà xe và hàng chịu "
+"được. Dùng phanh động cơ và những lần đạp phanh ngắn. Ở mức Tiêu chuẩn và "
+"Mạnh, đạp phanh sẽ đặt tốc độ mới thấp hơn để giữ. Mạnh còn phanh sớm hơn "
+"để giữ tốc độ đó."
 
 msgid "Exit speed assistance"
 msgstr "Hỗ trợ tốc độ lối ra"
@@ -44423,20 +44989,24 @@ msgstr ""
 "trước đèn đỏ, biển dừng, biển nhường đường hoặc vòng xuyến ở cuối nhánh."
 
 msgid "Automatic wipers"
-msgstr ""
+msgstr "Gạt nước tự động"
 
 msgid ""
 "Matches wiper speed to rain and snow and turns wipers off when dry. On in "
 "All assists, off in Balanced and Realistic."
 msgstr ""
+"Chỉnh tốc độ gạt nước theo mưa và tuyết, tắt gạt nước khi khô ráo. Bật ở Hỗ "
+"trợ toàn bộ, tắt ở Cân bằng và Thực tế."
 
 msgid "Automatic climate"
-msgstr ""
+msgstr "Điều hòa tự động"
 
 msgid ""
 "Engages heat and fan speed to clear and prevent windshield frost and fog. "
 "On in All assists, off in Balanced and Realistic."
 msgstr ""
+"Bật sưởi và quạt để làm tan và ngăn băng, hơi nước trên kính chắn gió. Bật "
+"ở Hỗ trợ toàn bộ, tắt ở Cân bằng và Thực tế."
 
 msgid "Latching brake"
 msgstr "Phanh giữ tự động"
@@ -44597,7 +45167,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr "Đọc tên sông và cầu: {on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
-msgstr ""
+msgstr "Báo khi đi qua sông, hồ hoặc vịnh có tên, hoặc cây cầu lớn."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -44797,12 +45367,14 @@ msgstr ""
 
 #. placeholders: {driving_physics_label}
 msgid "Driving physics: {driving_physics_label}"
-msgstr ""
+msgstr "Vật lý lái xe: {driving_physics_label}"
 
 msgid ""
 "Chill lets the truck and its freight take harder bends, stops and slick "
 "roads, and severe fatigue only warns you. Realistic is the full simulation."
 msgstr ""
+"Nhẹ nhàng cho xe và hàng chịu được khúc cua, cú dừng và mặt đường trơn gắt "
+"hơn, và mệt mỏi nặng chỉ cảnh báo bạn. Thực tế là mô phỏng đầy đủ."
 
 #. placeholders: {hos_label}
 msgid "Hours of service: {hos_label}"
@@ -44821,12 +45393,15 @@ msgstr ""
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
-msgstr ""
+msgstr "Chướng ngại vật trên đường: {road_hazards_label}"
 
 msgid ""
 "Normal keeps standard random road hazards like debris, wildlife, and sudden "
 "obstructions ahead. Rare makes random road hazards much less frequent."
 msgstr ""
+"Bình thường giữ các chướng ngại vật ngẫu nhiên thông thường như mảnh vỡ, "
+"thú hoang và vật cản bất ngờ phía trước. Hiếm làm chướng ngại vật ngẫu "
+"nhiên ít xuất hiện hơn nhiều."
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -46180,18 +46755,27 @@ msgid ""
 "lets the phone shake or drift more without steering. Flick up or down to "
 "change it."
 msgstr ""
+"Điện thoại nghiêng khỏi mặt phẳng bao nhiêu thì mới bắt đầu đánh lái. Số "
+"càng lớn, điện thoại càng rung hoặc lệch được nhiều mà không đánh lái. Vuốt "
+"lên hoặc xuống để thay đổi."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. D-pad Right or Left "
 "changes it."
 msgstr ""
+"Điện thoại nghiêng khỏi mặt phẳng bao nhiêu thì mới bắt đầu đánh lái. Số "
+"càng lớn, điện thoại càng rung hoặc lệch được nhiều mà không đánh lái. "
+"D-pad Phải hoặc Trái để thay đổi."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
 msgstr ""
+"Điện thoại nghiêng khỏi mặt phẳng bao nhiêu thì mới bắt đầu đánh lái. Số "
+"càng lớn, điện thoại càng rung hoặc lệch được nhiều mà không đánh lái. Mũi "
+"tên Phải hoặc Trái để thay đổi."
 
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
@@ -46235,7 +46819,7 @@ msgstr "Độ nghiêng để đánh lái hết cỡ: {touch_tilt_full} độ"
 
 #. placeholders: {touch_tilt_dead}
 msgid "Tilt dead zone: {touch_tilt_dead} degrees"
-msgstr ""
+msgstr "Vùng chết khi nghiêng: {touch_tilt_dead} độ"
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -48396,11 +48980,13 @@ msgid ""
 "{control_radio_status} reads station, favorite status, reception, volume, "
 "and streamer-safe status."
 msgstr ""
+"{control_radio_status} đọc tên đài, trạng thái yêu thích, độ thu sóng, âm "
+"lượng và chế độ an toàn phát trực tiếp."
 
 #. placeholders: {key_radio_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_favorite} saves a favorite."
-msgstr ""
+msgstr "{key_radio_favorite} lưu đài yêu thích."
 
 #. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
 msgid ""
@@ -48409,11 +48995,15 @@ msgid ""
 "volume, and streamer-safe status. {control_radio_now_playing} reads "
 "available song information."
 msgstr ""
+"{key_radio_favorite} lưu đài yêu thích. {key_radio_remove_favorite} xóa đài "
+"đó. {control_radio_status} đọc tên đài, trạng thái yêu thích, độ thu sóng, "
+"âm lượng và chế độ an toàn phát trực tiếp. {control_radio_now_playing} đọc "
+"thông tin bài hát có sẵn."
 
 #. placeholders: {key_radio_remove_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_remove_favorite} removes it."
-msgstr ""
+msgstr "{key_radio_remove_favorite} xóa đài đó."
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -49122,6 +49712,7 @@ msgstr ""
 msgid "pad"
 msgstr "tay cầm"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "do"
 msgstr ""
 
@@ -49239,6 +49830,9 @@ msgid ""
 "favorite status, reception, volume, and streamer-safe status. What the "
 "radio is playing reads available song information."
 msgstr ""
+"Lưu hoặc xóa đài yêu thích trong mục Radio và CB. Trạng thái radio đọc tên "
+"đài, trạng thái yêu thích, độ thu sóng, âm lượng và chế độ an toàn phát "
+"trực tiếp. Radio đang phát gì đọc thông tin bài hát có sẵn."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -49703,6 +50297,9 @@ msgid ""
 "If small movements of the phone steer, raise Tilt dead zone or Tilt for "
 "full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
+"Nếu cử động nhỏ của điện thoại cũng làm đánh lái, hãy tăng Vùng chết khi "
+"nghiêng hoặc Độ nghiêng để đánh lái hết cỡ trong Cử chỉ cảm ứng, để điện "
+"thoại phải nghiêng nhiều hơn."
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -50020,6 +50617,8 @@ msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
 "moves it forward, Left backward. Escape goes back."
 msgstr ""
+"Enter mở một mục hoặc chuyển cài đặt sang giá trị tiếp theo. Phải cũng "
+"chỉnh tiến, Trái chỉnh lùi. Escape để quay lại."
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -51433,47 +52032,51 @@ msgstr ""
 "Không bao giờ hỏi lại sau khi văng game. Cài đặt, Báo lỗi sẽ bật lại."
 
 msgid "Radio stations"
-msgstr ""
+msgstr "Đài phát thanh"
 
 msgid ""
 "Freight Fate's radio stations are separate downloads. Add them in Settings, "
 "Audio, Radio stations."
 msgstr ""
+"Các đài phát thanh của Freight Fate là gói tải riêng. Thêm chúng trong Cài "
+"đặt, Âm thanh, Đài phát thanh."
 
 msgid "Add or remove Freight Fate's radio station downloads."
-msgstr ""
+msgstr "Thêm hoặc gỡ các gói đài phát thanh của Freight Fate."
 
 msgid "Downloads every station pack you do not have, one at a time."
-msgstr ""
+msgstr "Tải lần lượt từng gói đài bạn chưa có."
 
 #. placeholders: {download_all_text}
 msgid "Download all: {download_all_text}"
-msgstr ""
+msgstr "Tải tất cả: {download_all_text}"
 
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
-msgstr ""
+msgstr "Thêm {station_name}?"
 
 #. placeholders: {station_name}, {station_format}, {megabytes}
 msgid ""
 "Add {station_name}? {station_format}, a {megabytes} megabyte download."
 msgstr ""
+"Thêm {station_name}? {station_format}, gói tải {megabytes} megabyte."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format}, a {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_format}, gói tải {megabytes} megabyte."
 
 msgid "Downloads the station after the update restarts the game."
-msgstr ""
+msgstr "Tải đài sau khi bản cập nhật khởi động lại trò chơi."
 
 msgid "No"
-msgstr ""
+msgstr "Không"
 
 msgid ""
 "Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
+"Bỏ qua. Bạn có thể thêm sau trong Cài đặt, Âm thanh, Đài phát thanh."
 
 msgid "Save file changed outside the game"
 msgstr "Tệp lưu đã bị thay đổi bên ngoài trò chơi"
@@ -51740,17 +52343,25 @@ msgid ""
 "to remove the character before the cursor, Return to confirm, or a "
 "two-finger scrub to cancel."
 msgstr ""
+"Gõ bằng bàn phím ảo. Trong ô văn bản, chọn Ký tự trên rô-to VoiceOver, rồi "
+"vuốt lên hoặc xuống để di chuyển con trỏ. Dùng Delete để xóa ký tự trước "
+"con trỏ, Return để xác nhận, hoặc vẽ chữ Z bằng hai ngón tay để hủy."
 
 msgid ""
 "Type with your keyboard. Use the left and right arrow keys to review "
 "letters, Return to confirm, or Escape to cancel."
 msgstr ""
+"Gõ bằng bàn phím. Dùng phím mũi tên trái và phải để xem lại các chữ, Return "
+"để xác nhận, hoặc Escape để hủy."
 
 msgid ""
 "In the text field, choose Characters in the VoiceOver rotor, then flick up "
 "or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
 "cancel."
 msgstr ""
+"Trong ô văn bản, chọn Ký tự trên rô-to VoiceOver, rồi vuốt lên hoặc xuống "
+"để di chuyển con trỏ. Dùng Return để xác nhận, hoặc vẽ chữ Z bằng hai ngón "
+"tay để hủy."
 
 msgid "Text"
 msgstr "Văn bản"
@@ -52258,16 +52869,16 @@ msgid "ENGINE OFF"
 msgstr "TẮT MÁY"
 
 msgid "FROST"
-msgstr ""
+msgstr "BĂNG"
 
 msgid "FOGGED"
-msgstr ""
+msgstr "MỜ HƠI NƯỚC"
 
 msgid "GLASS HAZY"
-msgstr ""
+msgstr "KÍNH MỜ"
 
 msgid "GLASS BLOCKED"
-msgstr ""
+msgstr "KÍNH BỊ CHE"
 
 #. placeholders: {factor}
 msgid "CRUISE {factor}"
@@ -52282,13 +52893,13 @@ msgid "JAKE {jake_stage}"
 msgstr "PHANH ĐỘNG CƠ {jake_stage}"
 
 msgid "WIPERS INT"
-msgstr ""
+msgstr "GẠT NƯỚC NGẮT QUÃNG"
 
 msgid "WIPERS LOW"
-msgstr ""
+msgstr "GẠT NƯỚC CHẬM"
 
 msgid "WIPERS HIGH"
-msgstr ""
+msgstr "GẠT NƯỚC NHANH"
 
 msgid "CHECK ENGINE"
 msgstr "LỖI ĐỘNG CƠ"
@@ -52599,196 +53210,196 @@ msgstr ""
 "chút trong phần còn lại của chuyến chạy này."
 
 msgid "Androscoggin Freight"
-msgstr ""
+msgstr "Androscoggin Freight"
 
 msgid "Kittatinny Crossroads Freight"
-msgstr ""
+msgstr "Kittatinny Crossroads Freight"
 
 msgid "Meherrin Transport"
-msgstr ""
+msgstr "Meherrin Transport"
 
 msgid "Alapaha Regional"
-msgstr ""
+msgstr "Alapaha Regional"
 
 msgid "Sunpine Freight Lines"
-msgstr ""
+msgstr "Sunpine Freight Lines"
 
 msgid "Barataria Carriers"
-msgstr ""
+msgstr "Barataria Carriers"
 
 msgid "Lone Mesa Freight"
-msgstr ""
+msgstr "Lone Mesa Freight"
 
 msgid "Saint Francis River Lines"
-msgstr ""
+msgstr "Saint Francis River Lines"
 
 msgid "Olentangy Valley Freight"
-msgstr ""
+msgstr "Olentangy Valley Freight"
 
 msgid "Loonwater Regional"
-msgstr ""
+msgstr "Loonwater Regional"
 
 msgid "Verdigris Transport"
-msgstr ""
+msgstr "Verdigris Transport"
 
 msgid "Musselshell Freight Lines"
-msgstr ""
+msgstr "Musselshell Freight Lines"
 
 msgid "Pinyon Basin Transport"
-msgstr ""
+msgstr "Pinyon Basin Transport"
 
 msgid "San Simon Freight"
-msgstr ""
+msgstr "San Simon Freight"
 
 msgid "Tehachapi Motor Lines"
-msgstr ""
+msgstr "Tehachapi Motor Lines"
 
 msgid "Chehalis Freight Lines"
-msgstr ""
+msgstr "Chehalis Freight Lines"
 
 msgid "Chatanika Freight Lines"
-msgstr ""
+msgstr "Chatanika Freight Lines"
 
 msgid "Des Plaines River Cartage"
-msgstr ""
+msgstr "Des Plaines River Cartage"
 
 msgid "Basin Harbor Drayage"
-msgstr ""
+msgstr "Basin Harbor Drayage"
 
 msgid "Knik Arm Cartage"
-msgstr ""
+msgstr "Knik Arm Cartage"
 
 msgid "Winterset Refrigerated Lines"
-msgstr ""
+msgstr "Winterset Refrigerated Lines"
 
 msgid "Double Springs Linehaul"
-msgstr ""
+msgstr "Double Springs Linehaul"
 
 msgid "Open Hearth Flatbed Lines"
-msgstr ""
+msgstr "Open Hearth Flatbed Lines"
 
 msgid "Elochoman Freight Lines"
-msgstr ""
+msgstr "Elochoman Freight Lines"
 
 msgid "Cosumnes Freight"
-msgstr ""
+msgstr "Cosumnes Freight"
 
 msgid "Cuyama Transport"
-msgstr ""
+msgstr "Cuyama Transport"
 
 msgid "Hovenweep Freight"
-msgstr ""
+msgstr "Hovenweep Freight"
 
 msgid "Two Medicine Freight Lines"
-msgstr ""
+msgstr "Two Medicine Freight Lines"
 
 msgid "Lake Traverse Freight"
-msgstr ""
+msgstr "Lake Traverse Freight"
 
 msgid "Tahquamenon Freight"
-msgstr ""
+msgstr "Tahquamenon Freight"
 
 msgid "Kishwaukee Transport"
-msgstr ""
+msgstr "Kishwaukee Transport"
 
 msgid "Shiawassee Freight"
-msgstr ""
+msgstr "Shiawassee Freight"
 
 msgid "Laguna Madre Freight Lines"
-msgstr ""
+msgstr "Laguna Madre Freight Lines"
 
 msgid "Sulphur Draw Transport"
-msgstr ""
+msgstr "Sulphur Draw Transport"
 
 msgid "Anclote Freight"
-msgstr ""
+msgstr "Anclote Freight"
 
 msgid "Pasquotank Freight Lines"
-msgstr ""
+msgstr "Pasquotank Freight Lines"
 
 msgid "Sebasticook Freight"
-msgstr ""
+msgstr "Sebasticook Freight"
 
 msgid "Bergen Point Drayage"
-msgstr ""
+msgstr "Bergen Point Drayage"
 
 msgid "Pennsauken Creek Drayage"
-msgstr ""
+msgstr "Pennsauken Creek Drayage"
 
 msgid "Colgate Creek Drayage"
-msgstr ""
+msgstr "Colgate Creek Drayage"
 
 msgid "Wassaw Sound Drayage"
-msgstr ""
+msgstr "Wassaw Sound Drayage"
 
 msgid "Brays Bayou Cartage"
-msgstr ""
+msgstr "Brays Bayou Cartage"
 
 msgid "Village Creek Cartage"
-msgstr ""
+msgstr "Village Creek Cartage"
 
 msgid "Nancy Creek Cartage"
-msgstr ""
+msgstr "Nancy Creek Cartage"
 
 msgid "Duwamish Drayage"
-msgstr ""
+msgstr "Duwamish Drayage"
 
 msgid "Carquinez Drayage"
-msgstr ""
+msgstr "Carquinez Drayage"
 
 msgid "Zacate Creek Cartage"
-msgstr ""
+msgstr "Zacate Creek Cartage"
 
 msgid "Nonconnah Cartage"
-msgstr ""
+msgstr "Nonconnah Cartage"
 
 msgid "Quindaro Cartage"
-msgstr ""
+msgstr "Quindaro Cartage"
 
 msgid "Virginia Key Cartage"
-msgstr ""
+msgstr "Virginia Key Cartage"
 
 msgid "Tanners Creek Cartage"
-msgstr ""
+msgstr "Tanners Creek Cartage"
 
 msgid "Ecorse River Cartage"
-msgstr ""
+msgstr "Ecorse River Cartage"
 
 msgid "Great Shield Transport"
-msgstr ""
+msgstr "Great Shield Transport"
 
 msgid "Nicola Valley Freight"
-msgstr ""
+msgstr "Nicola Valley Freight"
 
 msgid "Sheep River Transport"
-msgstr ""
+msgstr "Sheep River Transport"
 
 msgid "Assiniboine Freight Lines"
-msgstr ""
+msgstr "Assiniboine Freight Lines"
 
 msgid "Speed River Freight"
-msgstr ""
+msgstr "Speed River Freight"
 
 msgid "Mattawa River Freight"
-msgstr ""
+msgstr "Mattawa River Freight"
 
 msgid "Transport Chaudière"
-msgstr ""
+msgstr "Transport Chaudière"
 
 msgid "Fundy Shore Freight"
-msgstr ""
+msgstr "Fundy Shore Freight"
 
 msgid "Liard River Freight"
-msgstr ""
+msgstr "Liard River Freight"
 
 msgid "Port Lands Cartage"
-msgstr ""
+msgstr "Port Lands Cartage"
 
 msgid "Lachine Cartage"
-msgstr ""
+msgstr "Lachine Cartage"
 
 msgid "Annacis Island Cartage"
-msgstr ""
+msgstr "Annacis Island Cartage"
 
 #. A number and its unit, as the readouts build them.
 msgid "{count} miles"
@@ -53002,7 +53613,7 @@ msgid "{clock} Atlantic Time"
 msgstr "{clock} giờ Đại Tây Dương"
 
 msgid "{clock} Newfoundland Time"
-msgstr ""
+msgstr "{clock} giờ Newfoundland"
 
 msgid "{clock} local game time"
 msgstr "{clock} giờ địa phương trong game"
@@ -53788,6 +54399,80 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn thấp hơn phía trước."
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn thấp hơn phía trước."
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn {limit} phía trước."
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn {limit} phía trước."
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn {limit}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn {limit}."
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "Ga tự động đặt ở mức {speed} qua khu vực thi công."
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "Ga tự động tiếp tục, {speed} qua khu vực thi công."
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "Ga tự động đặt ở mức {speed} qua đoạn đường đông xe."
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "Ga tự động tiếp tục, {speed} qua đoạn đường đông xe."
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "Ga tự động đặt ở mức {speed} vì trời mưa."
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "Ga tự động tiếp tục, {speed} vì trời mưa."
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "Ga tự động đặt ở mức {speed} vì mưa to."
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "Ga tự động tiếp tục, {speed} vì mưa to."
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "Ga tự động đặt ở mức {speed} vì giông bão."
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "Ga tự động tiếp tục, {speed} vì giông bão."
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "Ga tự động đặt ở mức {speed} vì tuyết rơi."
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "Ga tự động tiếp tục, {speed} vì tuyết rơi."
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "Ga tự động đặt ở mức {speed} vì mưa đóng băng."
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "Ga tự động tiếp tục, {speed} vì mưa đóng băng."
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "Ga tự động đặt ở mức {speed} vì sương mù."
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "Ga tự động tiếp tục, {speed} vì sương mù."
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "Ga tự động đặt ở mức {speed} vì gió mạnh."
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "Ga tự động tiếp tục, {speed} vì gió mạnh."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilômét"

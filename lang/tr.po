@@ -2269,21 +2269,22 @@ msgstr "Sıralama: A'dan Z'ye"
 msgid "Sort: Original order"
 msgstr "Sıralama: Özgün sıra"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 #. placeholders: {key}
 msgid "{key}, sound_taken"
 msgstr ""
 
 msgid "active"
-msgstr ""
+msgstr "etkin"
 
 msgid "inactive"
-msgstr ""
+msgstr "etkin değil"
 
 msgid "background"
-msgstr ""
+msgstr "arka planda"
 
 msgid "ending"
-msgstr ""
+msgstr "kapanıyor"
 
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
@@ -2317,10 +2318,12 @@ msgstr "opus"
 msgid "wav"
 msgstr "wav"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {index}
 msgid "{name} was sent to output {index}, which does not exist"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}
 msgid "nothing went into {path}"
 msgstr ""
@@ -4932,20 +4935,24 @@ msgstr "travel stop"
 msgid "truck"
 msgstr "truck"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}
 msgid "{from_city} to {to_city} bridges must be a list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {item}, {e}
 msgid "{from_city} to {to_city} bridge {item}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {name}, {w}
 msgid ""
 "{from_city} to {to_city} bridge {name} holds for {w}, not both, forward or "
 "reverse"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from_city}, {to_city}, {from_mi}
 msgid "{from_city} to {to_city} bridge at {from_mi} has no name"
 msgstr ""
@@ -5056,212 +5063,261 @@ msgstr "us"
 
 #. placeholders: {context}
 msgid "{context} has no source URL"
-msgstr ""
+msgstr "{context}: kaynak URL'si yok"
 
 #. placeholders: {context}
 msgid "{context} has no valid access date"
-msgstr ""
+msgstr "{context}: geçerli erişim tarihi yok"
 
 #. placeholders: {context}
 msgid "{context} is derived or assumed and does not say how"
-msgstr ""
+msgstr "{context}: türetilmiş ya da varsayılmış, nasıl olduğu yazmıyor"
 
 #. placeholders: {context}, {text}
 msgid "{context} has an invalid date {text}"
-msgstr ""
+msgstr "{context}: geçersiz tarih {text}"
 
 #. placeholders: {code}, {city}
 msgid "port {code} names {city}, which is not a map city"
-msgstr ""
+msgstr "{code} limanı {city} şehrini gösteriyor, ama bu şehir haritada yok"
 
+# leave empty: a data check or load error message, never spoken
 msgid "no operators"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "an operator needs a plain spoken name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "operator {name} has no ports or no routes"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "trailer limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "gross limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {what}
 msgid "operator {name} {what} must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {code}
 msgid "port {code}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is listed twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} position is not on the globe"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a city and a terminal name"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} terminal is not plain text"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the tractor lengths"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "tractor lengths must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the loaded length must be positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} names a port its operator does not list"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} sails to itself"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} check-in"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid ""
 "{name} fare needs a driver fare, or says the vehicle fare includes the "
 "driver"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare surcharge"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a surcharge out of range"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} fare has both a length rate and length bands"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a length rate that is not positive"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has a fare that is not positive and rising"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no sailings"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {valid_from}
 msgid "{name} sailings from {valid_from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} is not a range inside 2026"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} vehicle limit"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has no crossing time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid weekday"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid week pattern"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} break from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} ends before it starts"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {format}, {shift}
 msgid ""
 "{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
 "and no note saying why"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}
 msgid "{name} needs both day patterns and a calendar, or neither"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {name2}
 msgid "{name} day pattern {name2}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} needs a name of its own"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}
 msgid "{context} has an invalid departure time"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {name}, {from}
 msgid "{name} calendar from {from}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {context}, {pattern}
 msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
@@ -5291,16 +5347,19 @@ msgstr ""
 "türetildi: {terrain} arazide {road_class} için yüzde {f} tavanının üstünde "
 "(freight_fate.data.grades)."
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
 "profile, Hope to Merritt: steepest section 8.5 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
 "grade profile, Golden to the Alberta line: steepest section 8 percent"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {signed}, {signed2}, {source}
 msgid ""
 " Slope clamped at load from {signed} to {signed2} percent -- derived, not "
@@ -5407,17 +5466,21 @@ msgstr "adı yok"
 msgid "pavement {key}={value} is not a number"
 msgstr "kaplama {key}={value} bir sayı değil"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not a year"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {v}
 msgid "pavement deck={v} is not a deck"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {v}
 msgid "pavement {key}={v} is not two miles"
 msgstr ""
@@ -5443,9 +5506,11 @@ msgstr "iri"
 msgid "faulting"
 msgstr "plak kotu farkı"
 
+# leave empty: a data check or load error message, never spoken
 msgid "built"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "improved"
 msgstr ""
 
@@ -5465,9 +5530,11 @@ msgstr ""
 msgid "hpms"
 msgstr "hpms"
 
+# leave empty: a data check or load error message, never spoken
 msgid "nbi"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "grate"
 msgstr ""
 
@@ -5495,6 +5562,7 @@ msgstr "asfalt"
 msgid "other"
 msgstr "diğer"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Drakopoulos, Shaw and Ornek, \"Wet Pavements Crash Study of Longitudinal and "
 "Transverse Tined PCC\", Marquette University for WisDOT, June 2007, appendix "
@@ -5504,6 +5572,7 @@ msgstr ""
 msgid "California"
 msgstr "California"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "IGGA/ACPA, \"Longitudinal versus Transverse Grooving\", June 2020: California "
 "never used transverse tining on highways; Marquette 2007, appendix A, page "
@@ -5519,6 +5588,7 @@ msgstr "Wisconsin"
 msgid "Iowa"
 msgstr "Iowa"
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "Iowa DOT Standard Specifications (2008), section 2412.06: Interstate and "
 "Primary bridge decks are grooved longitudinally"
@@ -5605,7 +5675,7 @@ msgid "Alberta"
 msgstr "Alberta"
 
 msgid "Atlantic provinces"
-msgstr ""
+msgstr "Atlantik eyaletleri"
 
 # same as English
 msgid "British Columbia"
@@ -5619,10 +5689,10 @@ msgid "Quebec"
 msgstr "Quebec"
 
 msgid "Saskatchewan and Manitoba"
-msgstr ""
+msgstr "Saskatchewan ve Manitoba"
 
 msgid "Yukon and Northwest Territories"
-msgstr ""
+msgstr "Yukon ve Northwest Territories"
 
 # same as English
 msgid "Richardson Highway"
@@ -5649,7 +5719,7 @@ msgid "Kenai Spur Highway"
 msgstr "Kenai Spur Highway"
 
 msgid "Knik-Goose Bay Road"
-msgstr ""
+msgstr "Knik-Goose Bay Road"
 
 msgid ""
 "Original welcome-sign copy pairing each state's well-known nickname with a "
@@ -7240,6 +7310,7 @@ msgstr "{p} tesis yaklaşması {rid}: gerekçesiz yedek"
 msgid "{p} facility approach {rid}"
 msgstr "{p} tesis yaklaşması {rid}"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {who}
 msgid "{who} departure"
 msgstr ""
@@ -7800,10 +7871,10 @@ msgid "held"
 msgstr "basılı"
 
 msgid "US authority"
-msgstr ""
+msgstr "ABD yetki belgesi"
 
 msgid "Canadian authority"
-msgstr ""
+msgstr "Kanada yetki belgesi"
 
 msgid "the United States"
 msgstr "Amerika Birleşik Devletleri"
@@ -7814,9 +7885,13 @@ msgstr "Kanada"
 msgid ""
 "US authority approved. Dispatch now lists loads into the United States."
 msgstr ""
+"ABD yetki belgesi onaylandı. Sevkiyat artık Amerika Birleşik Devletleri'ne "
+"giden yükleri listeliyor."
 
 msgid "Canadian authority approved. Dispatch now lists loads into Canada."
 msgstr ""
+"Kanada yetki belgesi onaylandı. Sevkiyat artık Kanada'ya giden yükleri "
+"listeliyor."
 
 #. placeholders: {label}, {grouped}
 msgid "{label} {grouped} dollars"
@@ -9077,12 +9152,12 @@ msgstr ""
 
 #. placeholders: {level}, {title}
 msgid "Level up! You are now level {level}: {title}."
-msgstr ""
+msgstr "Seviye atladınız! Artık seviyeniz {level}: {title}."
 
 #. placeholders: {level}, {title}
 #. one sentence of a longer line
 msgid "You are now level {level}: {title}."
-msgstr ""
+msgstr "Artık seviyeniz {level}: {title}."
 
 msgid "Run the business you built"
 msgstr "Kurduğunuz işi yönetin"
@@ -9725,6 +9800,7 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "Tır: yok. Taşıyıcı firmanız olmadığı için size çekici verilmedi."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "working"
 msgstr ""
 
@@ -9737,7 +9813,7 @@ msgid "Hold a clear CDL."
 msgstr "Temiz bir CDL'niz olsun."
 
 msgid "Finish your current load before changing carriers."
-msgstr ""
+msgstr "Taşıyıcı firma değiştirmeden önce mevcut yükünüzü bitirin."
 
 msgid "Settle the pay advance on your current load."
 msgstr "Mevcut yükünüzdeki ücret avansını kapatın."
@@ -9758,11 +9834,11 @@ msgstr ""
 "Temiz ve zamanında seferlerle sevkiyat güvenini yeniden tama çıkarın."
 
 msgid "Rebuild dispatch trust with clean on-time runs."
-msgstr ""
+msgstr "Temiz ve zamanında seferlerle sevkiyat güvenini yeniden kazanın."
 
 #. placeholders: {terminal}
 msgid " Your home is now {terminal}."
-msgstr ""
+msgstr " Ana terminaliniz artık {terminal}."
 
 #. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
@@ -9770,15 +9846,17 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"Onların {terminal} terminalinde başlıyorsunuz; size verilen tır orada "
+"bekliyor.{moved}"
 
 #. one sentence of a longer line
 msgid "Your level and record come with you."
-msgstr ""
+msgstr "Seviyeniz ve siciliniz sizinle gelir."
 
 #. placeholders: {name}, {former}
 #. one sentence of a longer line
 msgid "{name} hires you away from {former}."
-msgstr ""
+msgstr "{name} firması sizi {former} firmasından transfer ediyor."
 
 #. placeholders: {name}, {former}, {terminal}, {moved}
 msgid ""
@@ -9786,6 +9864,9 @@ msgid ""
 "You start at their {terminal} terminal, where your assigned truck is "
 "waiting.{moved}"
 msgstr ""
+"{name} firması sizi {former} firmasından transfer ediyor. Seviyeniz ve "
+"siciliniz sizinle gelir. Onların {terminal} terminalinde başlıyorsunuz; "
+"size verilen tır orada bekliyor.{moved}"
 
 msgid "local"
 msgstr "yerel"
@@ -9967,6 +10048,7 @@ msgstr "{co_driver_name}, eski eğitmeniniz, bir yük için yanınızda."
 msgid "on"
 msgstr "açık"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "canada"
 msgstr ""
 
@@ -10281,7 +10363,7 @@ msgstr "Uygun yükler açıldı."
 #. placeholders: {left}
 #. one sentence of a longer line
 msgid "You have {left} dollars left."
-msgstr ""
+msgstr "{left} dolarınız kaldı."
 
 #. placeholders: {cost}
 #. one sentence of a longer line
@@ -10645,7 +10727,7 @@ msgid "Prince Edward Island"
 msgstr "Prince Edward Island"
 
 msgid "Newfoundland and Labrador"
-msgstr ""
+msgstr "Newfoundland ve Labrador"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bu yük için ücret avansı zaten alındı. Önce yükü teslim edin."
@@ -11640,34 +11722,36 @@ msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} saat dilimli bir ISO-8601 zaman damgası olmalı"
 
 msgid "produce"
-msgstr ""
+msgstr "sebze meyve"
 
 msgid "harvest"
-msgstr ""
+msgstr "hasat"
 
 #. placeholders: {region}
 msgid "Produce season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "Sebze meyve sezonu {region} bölgesinden çıkan yükleri artırıyor."
 
 #. placeholders: {region}
 msgid "Harvest season is lifting outbound freight in {region}."
-msgstr ""
+msgstr "Hasat sezonu {region} bölgesinden çıkan yükleri artırıyor."
 
 #. placeholders: {region}
 msgid "Holiday retail shipping is lifting outbound freight in {region}."
 msgstr ""
+"Tatil sezonu perakende sevkiyatları {region} bölgesinden çıkan yükleri "
+"artırıyor."
 
 #. placeholders: {region}
 msgid "Holiday retail deliveries are heavy into {region}."
-msgstr ""
+msgstr "Tatil sezonu perakende teslimatları {region} bölgesine yoğun."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is strong."
-msgstr ""
+msgstr "{region} bölgesinden çıkan yük bol."
 
 #. placeholders: {region}
 msgid "Outbound freight in {region} is thin."
-msgstr ""
+msgstr "{region} bölgesinden çıkan yük az."
 
 msgid " at an impound lot"
 msgstr " bir araç çekme otoparkında"
@@ -11794,7 +11878,7 @@ msgstr "{pay} dolar ödüyor, {pay_preview}."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with an 8-hour rest."
-msgstr ""
+msgstr "{distance}, teslim süresi {hours} saat, bir 8 saatlik dinlenmeyle."
 
 #. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
@@ -11851,7 +11935,7 @@ msgid "urgency"
 msgstr "aciliyet"
 
 msgid "ferry"
-msgstr ""
+msgstr "feribot"
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
@@ -11944,17 +12028,21 @@ msgstr "sığır"
 msgid "home"
 msgstr "home"
 
+# leave empty: a word from a source note, never spoken
 msgid "cabotage"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "READ: Mercer Transportation, as for steel"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid ""
 "ASSUMED: seafood and other food going south by truck; no page read gives a "
 "figure"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "ASSUMED: as for food"
 msgstr ""
 
@@ -11971,6 +12059,7 @@ msgstr ", {breaks} kez 30 dakikalık mola"
 msgid "{breaks} 30-minute break"
 msgstr "{breaks} kez 30 dakikalık mola"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 8-hour sleep{plural}"
 msgstr ""
@@ -11978,8 +12067,9 @@ msgstr ""
 #. placeholders: {sleeps}
 #. one clause of a longer line
 msgid "{sleeps} 8-hour sleep"
-msgstr ""
+msgstr "{sleeps} kez 8 saatlik uyku"
 
+# leave empty: the English plural s arrives in a hole of its own, so every translation would end in an English s; needs the s_ending hole in code
 #. placeholders: {sleeps}, {plural}
 msgid ", {sleeps} 10-hour sleep{plural}"
 msgstr ""
@@ -11991,12 +12081,12 @@ msgstr "{sleeps} kez 10 saatlik uyku"
 
 #. placeholders: {restarts}, {f}, {s_ending}
 msgid ", {restarts} {f}-hour restart{s_ending}"
-msgstr ""
+msgstr ", {restarts} kez {f} saatlik yeniden başlatma"
 
 #. placeholders: {restarts}, {f}
 #. one clause of a longer line
 msgid "{restarts} {f}-hour restart"
-msgstr ""
+msgstr "{restarts} kez {f} saatlik yeniden başlatma"
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -12384,7 +12474,7 @@ msgstr "{city} şehrindeki ana terminaliniz"
 
 #. placeholders: {grouped}
 msgid "Have {grouped} dollars for the application."
-msgstr ""
+msgstr "Başvuru için {grouped} dolarınız olsun."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}
@@ -12392,7 +12482,7 @@ msgid "Your {licence} is disqualified for life."
 msgstr "{licence} ömür boyu iptal edildi."
 
 msgid "Your CDL is disqualified for life."
-msgstr ""
+msgstr "CDL'niz ömür boyu iptal edildi."
 
 # {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
 #. placeholders: {licence}, {clears}
@@ -12406,47 +12496,51 @@ msgstr "{licence} askıya alındı. Bitiş: {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
-msgstr ""
+msgstr "CDL'niz iptal edildi. Bitiş: {clears}."
 
 #. placeholders: {clears}
 msgid "Your CDL is suspended until {clears}."
-msgstr ""
+msgstr "CDL'niz askıya alındı. Bitiş: {clears}."
 
 #. placeholders: {record_review_clears_text}
 msgid ""
 "Your record holds the application back until {record_review_clears_text}."
-msgstr ""
+msgstr "Siciliniz başvuruyu bekletiyor. Bitiş: {record_review_clears_text}."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "carryover"
 msgstr ""
 
 #. one sentence of a longer line
 msgid "Stay with them or choose another carrier."
-msgstr ""
+msgstr "Onlarla kalın ya da başka bir taşıyıcı firma seçin."
 
 #. one sentence of a longer line
 msgid "Your money, level, trucks and driving record stay."
-msgstr ""
+msgstr "Paranız, seviyeniz, tırlarınız ve sürüş siciliniz sizde kalır."
 
 #. placeholders: {name}, {area}
 #. one sentence of a longer line
 msgid "{name} now runs freight only in {area}."
-msgstr ""
+msgstr "{name} artık yalnızca şu bölgede yük taşıyor: {area}."
 
 #. placeholders: {name}, {area}
 msgid ""
 "{name} now runs freight only in {area}. Stay with them or choose another "
 "carrier. Your money, level, trucks and driving record stay."
 msgstr ""
+"{name} artık yalnızca şu bölgede yük taşıyor: {area}. Onlarla kalın ya da "
+"başka bir taşıyıcı firma seçin. Paranız, seviyeniz, tırlarınız ve sürüş "
+"siciliniz sizde kalır."
 
 #. one sentence of a longer line
 msgid "Choose a carrier to keep driving."
-msgstr ""
+msgstr "Sürmeye devam etmek için bir taşıyıcı firma seçin."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "It no longer dispatches from {city}."
-msgstr ""
+msgstr "Artık {city} şehrinden sevkiyat yapmıyor."
 
 #. placeholders: {name}, {area}, {city}
 msgid ""
@@ -12454,31 +12548,38 @@ msgid ""
 "{city}. Choose a carrier to keep driving. Your money, level, trucks and "
 "driving record stay."
 msgstr ""
+"{name} artık yalnızca şu bölgede yük taşıyor: {area}. Artık {city} "
+"şehrinden sevkiyat yapmıyor. Sürmeye devam etmek için bir taşıyıcı firma "
+"seçin. Paranız, seviyeniz, tırlarınız ve sürüş siciliniz sizde kalır."
 
 #. one sentence of a longer line
 msgid "The dispatch board is open again."
-msgstr ""
+msgstr "İş panosu yeniden açık."
 
 #. placeholders: {name}, {city}
 #. one sentence of a longer line
 msgid "You are now leased on to {name}, out of their {city} terminal."
 msgstr ""
+"Artık {name} firmasına bağlısınız, {city} terminalinden çalışıyorsunuz."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You are now leased on to {name}, out of their {city} terminal. Your truck "
 "stays where it is parked. The dispatch board is open again."
 msgstr ""
+"Artık {name} firmasına bağlısınız, {city} terminalinden çalışıyorsunuz. "
+"Tırınız park edildiği yerde kalır. İş panosu yeniden açık."
 
 #. one sentence of a longer line
 msgid "Your truck stays where it is parked."
-msgstr ""
+msgstr "Tırınız park edildiği yerde kalır."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid ""
 "You start at their {city} terminal, where your assigned truck is waiting."
 msgstr ""
+"Onların {city} terminalinde başlıyorsunuz; size verilen tır orada bekliyor."
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -12490,31 +12591,35 @@ msgid ""
 "{name} has taken you on. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name} sizi işe aldı. Onların {city} terminalinde başlıyorsunuz; size "
+"verilen tır orada bekliyor. İş panosu yeniden açık."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay leased on to {name}."
-msgstr ""
+msgstr "{name} firmasına bağlı kalıyorsunuz."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay leased on to {name}. Your home is now {city}. Your truck stays "
 "where it is parked. The dispatch board is open again."
 msgstr ""
+"{name} firmasına bağlı kalıyorsunuz. Ev şehriniz artık {city}. Tırınız park "
+"edildiği yerde kalır. İş panosu yeniden açık."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Your home is now {city}."
-msgstr ""
+msgstr "Ev şehriniz artık {city}."
 
 #. placeholders: {name}
 msgid "You stay leased on to {name}. The dispatch board is open again."
-msgstr ""
+msgstr "{name} firmasına bağlı kalıyorsunuz. İş panosu yeniden açık."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "You stay with {name}."
-msgstr ""
+msgstr "{name} firmasında kalıyorsunuz."
 
 #. placeholders: {name}, {city}
 msgid ""
@@ -12522,16 +12627,21 @@ msgid ""
 "terminal, where your assigned truck is waiting. The dispatch board is open "
 "again."
 msgstr ""
+"{name} firmasında kalıyorsunuz. Ev şehriniz artık {city}. Onların {city} "
+"terminalinde başlıyorsunuz; size verilen tır orada bekliyor. İş panosu "
+"yeniden açık."
 
 #. placeholders: {name}
 msgid "You stay with {name}. The dispatch board is open again."
-msgstr ""
+msgstr "{name} firmasında kalıyorsunuz. İş panosu yeniden açık."
 
 #. placeholders: {name}, {city}
 msgid ""
 "You stay with {name}. You start at their {city} terminal, where your "
 "assigned truck is waiting. The dispatch board is open again."
 msgstr ""
+"{name} firmasında kalıyorsunuz. Onların {city} terminalinde başlıyorsunuz; "
+"size verilen tır orada bekliyor. İş panosu yeniden açık."
 
 #. placeholders: {target}
 msgid ""
@@ -12649,10 +12759,10 @@ msgstr ""
 "Güvenlik sicili: hedefte. Her açık kantarda içeri çağrılmayı bekleyin."
 
 msgid "ferry fare"
-msgstr ""
+msgstr "feribot ücreti"
 
 msgid "the crossing, settled with the load"
-msgstr ""
+msgstr "geçiş, yükle birlikte hesaplandı"
 
 msgid "carrier-authorized unloading service"
 msgstr "taşıyıcı firma onaylı boşaltma hizmeti"
@@ -13085,12 +13195,13 @@ msgstr "northstar"
 msgid "your home in Buffalo"
 msgstr "Buffalo'daki eviniz"
 
+# leave empty: found only in a test, never spoken
 msgid "Hand Back"
 msgstr ""
 
 #. placeholders: {f}, {f2}
 msgid "{f} dollars per move, {f2} percent on-time bonus"
-msgstr ""
+msgstr "sefer başına {f} dolar, yüzde {f2} zamanında teslim primi"
 
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
@@ -13104,7 +13215,7 @@ msgid "more short training loads"
 msgstr "daha çok kısa eğitim yükü"
 
 msgid "more local short-haul loads"
-msgstr ""
+msgstr "daha çok yerel kısa mesafe yükü"
 
 msgid "more same-region lanes"
 msgstr "daha çok bölge içi hat"
@@ -13235,10 +13346,10 @@ msgid "Denver"
 msgstr "Denver"
 
 msgid "Longspur Transport"
-msgstr ""
+msgstr "Longspur Transport"
 
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 msgid ""
 "The carrier assigns and maintains the tractor and pays fuel and routine "
@@ -13292,11 +13403,14 @@ msgid ""
 "Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
 "your level rises."
 msgstr ""
+"{area} bölgesinde en fazla {max} millik yükler. Seviyeniz yükseldikçe daha "
+"uzun seferler karayoluyla {state} dışına çıkar."
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Longer runs leave {state} by road as your level rises."
 msgstr ""
+"Seviyeniz yükseldikçe daha uzun seferler karayoluyla {state} dışına çıkar."
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
@@ -13309,6 +13423,9 @@ msgid ""
 "{max} miles, and longer runs out of {state} and back as your level rises. "
 "{equipment}"
 msgstr ""
+"{area} bölgesinde {tier} firma şoförü başlangıcı. Sevkiyat en fazla {max} "
+"millik yükler sunar; seviyeniz yükseldikçe {state} dışına gidip dönen daha "
+"uzun seferler de gelir. {equipment}"
 
 #. placeholders: {max}, {state}
 #. one sentence of a longer line
@@ -13316,6 +13433,8 @@ msgid ""
 "Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
 "and back as your level rises."
 msgstr ""
+"Sevkiyat en fazla {max} millik yükler sunar; seviyeniz yükseldikçe {state} "
+"dışına gidip dönen daha uzun seferler de gelir."
 
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
@@ -13324,22 +13443,24 @@ msgstr "{area} içinde {max} mile kadar yükler."
 #. placeholders: {area}
 #. one sentence of a longer line
 msgid "A local company-driver start in {area}."
-msgstr ""
+msgstr "{area} bölgesinde yerel firma şoförü başlangıcı."
 
 #. placeholders: {area}, {wages}, {equipment}
 msgid ""
 "A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
 "{wages}. {equipment}"
 msgstr ""
+"{area} bölgesinde yerel firma şoförü başlangıcı. Sevkiyat daha kısa "
+"seferleri tercih eder. Ücret: {wages}. {equipment}"
 
 #. one sentence of a longer line
 msgid "Dispatch favors shorter runs."
-msgstr ""
+msgstr "Sevkiyat daha kısa seferleri tercih eder."
 
 #. placeholders: {wages}
 #. one sentence of a longer line
 msgid "Pay: {wages}."
-msgstr ""
+msgstr "Ücret: {wages}."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -13356,7 +13477,7 @@ msgstr "Sevkiyat {max} mile kadar yük sunuyor."
 
 #. placeholders: {max}
 msgid "{max} miles"
-msgstr ""
+msgstr "{max} mil"
 
 #. placeholders: {miles}
 msgid "{miles} miles"
@@ -14039,30 +14160,39 @@ msgstr ""
 msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "line"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "lines"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "issue"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sentence"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sections"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "masthead"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "dates"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {issue}
 msgid "holding issue {issue}"
 msgstr ""
@@ -14173,15 +14303,19 @@ msgstr "menzilde"
 msgid "web"
 msgstr "internet"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "tuned"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed terrestrial"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "landed past terrestrial"
 msgstr ""
 
@@ -14319,11 +14453,11 @@ msgstr "Güvenlik yedeği her zaman listede."
 
 #. placeholders: {name}
 msgid "{name} is already a favorite."
-msgstr ""
+msgstr "{name} zaten favorilerde."
 
 #. placeholders: {name}
 msgid "{name} is not a favorite."
-msgstr ""
+msgstr "{name} favorilerde değil."
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -14333,141 +14467,164 @@ msgstr "{display_name} favorilerden çıkarıldı."
 msgid "Saved {display_name} to favorites."
 msgstr "{display_name} favorilere kaydedildi."
 
+# leave empty: a radio pack id, never spoken
 msgid "roadhouse"
 msgstr ""
 
 msgid "Roadhouse and Night Line"
-msgstr ""
+msgstr "Roadhouse ve Night Line"
 
 msgid "night"
 msgstr "gece"
 
 msgid "Country"
-msgstr ""
+msgstr "Country"
 
+# leave empty: a radio pack id, never spoken
 msgid "classic-rock"
 msgstr ""
 
 msgid "Classic rock"
-msgstr ""
+msgstr "Klasik rock"
 
+# leave empty: a radio pack id, never spoken
 msgid "blues"
 msgstr ""
 
 msgid "Blues"
-msgstr ""
+msgstr "Blues"
 
+# leave empty: a radio pack id, never spoken
 msgid "jazz"
 msgstr ""
 
 msgid "Jazz"
-msgstr ""
+msgstr "Caz"
 
+# leave empty: a radio pack id, never spoken
 msgid "oldies"
 msgstr ""
 
 msgid "Oldies"
-msgstr ""
+msgstr "Eski şarkılar"
 
+# leave empty: a radio pack id, never spoken
 msgid "gospel"
 msgstr ""
 
 msgid "Gospel"
-msgstr ""
+msgstr "Gospel"
 
+# leave empty: a radio pack id, never spoken
 msgid "tejano"
 msgstr ""
 
 msgid "Tejano"
-msgstr ""
+msgstr "Tejano"
 
+# leave empty: a radio pack id, never spoken
 msgid "synthwave"
 msgstr ""
 
 msgid "Synthwave"
-msgstr ""
+msgstr "Synthwave"
 
+# leave empty: a radio pack id, never spoken
 msgid "rap"
 msgstr ""
 
 msgid "The Sticky 89.9"
-msgstr ""
+msgstr "The Sticky 89.9"
 
 msgid "Channel 3000"
-msgstr ""
+msgstr "Channel 3000"
 
 #. placeholders: {join}, {last}
 msgid "{join} and {last}."
-msgstr ""
+msgstr "{join} ve {last}."
 
 msgid "yes"
-msgstr ""
+msgstr "evet"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "undecided"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "not installed"
 msgstr ""
 
 msgid "checking"
-msgstr ""
+msgstr "kontrol ediliyor"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "waiting to update"
 msgstr ""
 
 msgid "waiting"
-msgstr ""
+msgstr "bekliyor"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "downloading {done} of {total} bytes"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {done}, {total}
 msgid "updating {done} of {total} bytes"
 msgstr ""
 
 msgid "installed"
-msgstr ""
+msgstr "kurulu"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: network"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: digest"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "failed: disk"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {choice}, {install}
 msgid "choice={choice} install={install}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "wstk-sticky"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "sticky"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {err}
 msgid "the rap manifest is not valid JSON: {err}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {key}, {CLIP_KEY_PREFIX}
 msgid ""
 "the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 msgid "the rap manifest lists no songs"
 msgstr ""
 
 msgid "Rap song"
-msgstr ""
+msgstr "Rap şarkısı"
 
 msgid "WSTK host segment"
-msgstr ""
+msgstr "WSTK sunucu bölümü"
 
 msgid "Station ID"
-msgstr ""
+msgstr "İstasyon anonsu"
 
 #. placeholders: {trip_seed}
 msgid "{trip_seed}|radio airtime"
@@ -14482,6 +14639,7 @@ msgstr "Yüzde"
 msgid "Description"
 msgstr "Açıklama"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "chill"
 msgstr ""
 
@@ -14531,6 +14689,7 @@ msgstr "belirgin"
 msgid "subtle"
 msgstr "hafif"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "rare"
 msgstr ""
 
@@ -14666,9 +14825,11 @@ msgstr "durdu"
 msgid "holding"
 msgstr "bekliyor"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "filed"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "closed"
 msgstr ""
 
@@ -14682,17 +14843,18 @@ msgid "Crossing the {name}."
 msgstr "Geçiliyor: {name}."
 
 msgid "low"
-msgstr ""
+msgstr "düşük"
 
 msgid "medium"
-msgstr ""
+msgstr "orta"
 
 msgid "high"
-msgstr ""
+msgstr "yüksek"
 
 msgid "heat"
 msgstr "sıcak"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "ac"
 msgstr ""
 
@@ -14780,18 +14942,22 @@ msgstr "kaldırıldı"
 msgid "broken"
 msgstr "koptu"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "install"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "remove"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "tighten"
 msgstr ""
 
 msgid "driver"
 msgstr "şoför"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "assist"
 msgstr ""
 
@@ -14819,15 +14985,18 @@ msgstr "otobüs"
 msgid "tractor"
 msgstr "çekici"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "still"
 msgstr ""
 
 msgid "drive"
 msgstr "sürüş"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "coast"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "float"
 msgstr ""
 
@@ -14938,7 +15107,7 @@ msgid "used"
 msgstr "kullanıldı"
 
 msgid "ferry crossing"
-msgstr ""
+msgstr "feribot geçişi"
 
 msgid "booked"
 msgstr "ayrıldı"
@@ -14946,6 +15115,7 @@ msgstr "ayrıldı"
 msgid "aboard"
 msgstr "yüklendi"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "missed"
 msgstr ""
 
@@ -14981,15 +15151,15 @@ msgstr "Aralık"
 
 #. placeholders: {days}
 msgid "{days} days"
-msgstr ""
+msgstr "{days} gün"
 
 #. placeholders: {days_text}
 msgid "{days_text} 1 hour"
-msgstr ""
+msgstr "{days_text} 1 saat"
 
 #. placeholders: {days_text}, {h}
 msgid "{days_text} {h} hours"
-msgstr ""
+msgstr "{days_text} {h} saat"
 
 # same as English
 msgid "northwest territories"
@@ -15196,6 +15366,7 @@ msgstr "bilinmeyen konum"
 msgid "segments"
 msgstr "kesimler"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "weekly"
 msgstr ""
 
@@ -15220,7 +15391,7 @@ msgid "Weekly hours used up. Take {noun}."
 msgstr "Haftalık çalışma süreniz doldu. {noun} zamanı."
 
 msgid "30-minute break overdue."
-msgstr ""
+msgstr "30 dakikalık mola gecikti."
 
 msgid "Out of driving hours."
 msgstr "Sürüş süreniz bitti."
@@ -15270,13 +15441,16 @@ msgstr "İş gününüzün bitmesine {t} kaldı."
 msgid "Weekly hours: {t} left."
 msgstr "Haftalık çalışma süresi: {t} kaldı."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "paused"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {left_min}, {key2}
 msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {key2}, {grace}
 msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
 msgstr ""
@@ -15339,7 +15513,7 @@ msgid "North of 60 hours rules."
 msgstr "60. paralelin kuzeyi çalışma süresi kuralları."
 
 msgid "US hours rules."
-msgstr ""
+msgstr "ABD çalışma süresi kuralları."
 
 msgid "Personal road trip, hours of service paused."
 msgstr "Kişisel yolculuk, çalışma ve dinlenme süreleri durduruldu."
@@ -15445,42 +15619,47 @@ msgstr "{hours} saatlik dinlenmeniz"
 msgid "your {hours}-hour restart"
 msgstr "{hours} saatlik yeniden başlatmanız"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "fresh"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "finish"
 msgstr ""
 
 msgid "Take 36 hours off"
-msgstr ""
+msgstr "36 saat izin"
 
 msgid "Take 36 hours off in the lot"
-msgstr ""
+msgstr "Otoparkta 36 saat izin"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart"
-msgstr ""
+msgstr "{hours} saatlik yeniden başlatma"
 
 #. placeholders: {hours}
 msgid "Take a {hours}-hour restart in the lot"
-msgstr ""
+msgstr "Otoparkta {hours} saatlik yeniden başlatma"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off"
-msgstr ""
+msgstr "{duration_text} daha dinlenip 36 saatlik izni tamamla"
 
 #. placeholders: {duration_text}
 msgid "Rest {duration_text} more to finish 36 hours off in the lot"
-msgstr ""
+msgstr "Otoparkta {duration_text} daha dinlenip 36 saatlik izni tamamla"
 
 #. placeholders: {duration_text}, {hours}
 msgid "Rest {duration_text} more to finish a {hours}-hour restart"
 msgstr ""
+"{duration_text} daha dinlenip {hours} saatlik yeniden başlatmayı tamamla"
 
 #. placeholders: {duration_text}, {hours}
 msgid ""
 "Rest {duration_text} more to finish a {hours}-hour restart in the lot"
 msgstr ""
+"Otoparkta {duration_text} daha dinlenip {hours} saatlik yeniden başlatmayı "
+"tamamla"
 
 #. placeholders: {cost}
 msgid "Take 36 hours off in a motel room for {cost} dollars"
@@ -15509,7 +15688,7 @@ msgstr ""
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
-msgstr ""
+msgstr "Saat {span} ileri gider."
 
 #. one sentence of a longer line
 msgid "Resets your weekly hours and your driving hours."
@@ -15525,12 +15704,12 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "Uyku, saatte 8 puan yorgunluk giderir."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock and deadline advance {span}."
-msgstr ""
+msgstr "Saat ve teslim süresi {span} ileri gider."
 
 #. placeholders: {span}
 msgid ""
@@ -15559,7 +15738,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
-msgstr ""
+msgstr "Gerçek bir yatak, parası kendi cebinizden."
 
 #. placeholders: {span}
 msgid ""
@@ -15573,21 +15752,21 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
-msgstr ""
+msgstr "Şimdiye kadarki dinlenmeniz sayılır."
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
+msgstr "Şimdiye kadarki dinlenmeniz sayılır. {body}"
 
 #. placeholders: {clock}, {time_of_day}
 #. one sentence of a longer line
 msgid "It is {clock}, {time_of_day}."
-msgstr ""
+msgstr "Saat {clock}, {time_of_day}."
 
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span} more."
-msgstr ""
+msgstr "{span} daha dinlendiniz."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid ""
@@ -15603,7 +15782,7 @@ msgstr "Haftalık çalışma süresi sıfırlandı."
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Rested {span}."
-msgstr ""
+msgstr "{span} dinlendiniz."
 
 #. placeholders: {span}, {clock}, {time_of_day}
 msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
@@ -15614,19 +15793,22 @@ msgstr ""
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
 msgstr ""
+"{span} daha dinlendiniz, art arda {hours} saat izin yapıp dinç uyandınız."
 
 #. placeholders: {span}, {hours}
 msgid ""
 "You rested {span} more, {hours} hours off in a row, and woke still tired."
 msgstr ""
+"{span} daha dinlendiniz, art arda {hours} saat izin yaptınız ama yorgun "
+"uyandınız."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke rested."
-msgstr ""
+msgstr "{span} dinlenip dinç uyandınız."
 
 #. placeholders: {span}
 msgid "You rested {span} and woke still tired."
-msgstr ""
+msgstr "{span} dinlendiniz ama yorgun uyandınız."
 
 #. placeholders: {hours}
 msgid ""
@@ -15656,40 +15838,52 @@ msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
 "stop."
 msgstr ""
+"Boşaltmadan sonra süreniz bitti. En yakın mola yerine kadar güvenli park "
+"toleransı etkin."
 
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
+"Güvenli park yerini durmadan geçtiniz. Güvenli park toleransı sona erdi."
 
+# leave empty: found only in a test, never spoken
 msgid "restart"
 msgstr ""
 
 msgid "window"
 msgstr "pencere"
 
+# leave empty: found only in a test, never spoken
 msgid "work day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "break near"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "driving binds"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long day"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "long week"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "out of driving"
 msgstr ""
 
+# leave empty: found only in a test, never spoken
 msgid "grace"
 msgstr ""
 
 msgid "break overdue"
 msgstr "mola gecikti"
 
+# leave empty: found only in a test, never spoken
 msgid "split"
 msgstr ""
 
@@ -15807,6 +16001,7 @@ msgstr "{lane_part}, şeridin {side} kenarında."
 msgid "{lane_part}, crossing the {side} lane line."
 msgstr "{lane_part}, {side} şerit çizgisini geçiyor."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "idle"
 msgstr ""
 
@@ -15819,6 +16014,7 @@ msgstr "karşı yön"
 msgid "shoulder"
 msgstr "emniyet şeridi"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "centred"
 msgstr ""
 
@@ -16167,6 +16363,7 @@ msgstr "NWS API'sinde POST kullanılamaz"
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 msgstr "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*mph"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "(?i)gusts?\\s+(?:up\\s+to|to|of|as high as)\\s+(\\d{2,3})\\s*km/h"
 msgstr ""
 
@@ -16178,6 +16375,7 @@ msgstr "{event}, saatte {gust} mile varan rüzgar"
 msgid "{event}, gusts to {gust} kilometers per hour"
 msgstr "{event}, saatte {gust} kilometreye varan rüzgar"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "flash freeze"
 msgstr ""
 
@@ -16235,6 +16433,7 @@ msgstr "aşırı rüzgâr"
 msgid "typhoon"
 msgstr "tayfun"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "freezing drizzle"
 msgstr ""
 
@@ -16265,6 +16464,7 @@ msgstr "sel uyarısı"
 msgid "flood advisory"
 msgstr "sel bildirimi"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "rainfall warning"
 msgstr ""
 
@@ -16280,6 +16480,7 @@ msgstr "rüzgâr uyarısı"
 msgid "dense fog"
 msgstr "yoğun sis"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "fog advisory"
 msgstr ""
 
@@ -16313,9 +16514,11 @@ msgstr "rüzgârla hissedilen soğuk"
 msgid "extreme cold"
 msgstr "aşırı soğuk"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "arctic outflow"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "weather advisory"
 msgstr ""
 
@@ -16328,6 +16531,7 @@ msgstr "başlık"
 msgid "description"
 msgstr "açıklama"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "Environment Canada"
 msgstr ""
 
@@ -16353,147 +16557,179 @@ msgid "Weather: {join}."
 msgstr "Hava: {join}."
 
 msgid "Extreme"
-msgstr ""
+msgstr "Aşırı"
 
 msgid "red"
 msgstr "kırmızı"
 
 msgid "Severe"
-msgstr ""
+msgstr "Şiddetli"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "orange"
 msgstr ""
 
 msgid "Moderate"
-msgstr ""
+msgstr "Orta"
 
 msgid "yellow"
 msgstr "sarı"
 
 msgid "Minor"
-msgstr ""
+msgstr "Hafif"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ended"
 msgstr ""
 
+# leave empty: the alert's name and area arrive in English, so a translated frame makes a mixed line
 #. placeholders: {event}, {area}
 msgid "{event} for {area}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice fog"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "ice crystals"
 msgstr ""
 
 msgid "Fog"
-msgstr ""
+msgstr "Sis"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "heavy precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "light precipitation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "funnel cloud"
 msgstr ""
 
 msgid "Cloudy"
-msgstr ""
+msgstr "Bulutlu"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no properties"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site has no current conditions"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "site reports no observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {e}
 msgid "site search: {e}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {lat}, {lon}
 msgid "no Environment Canada site near {lat},{lon}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site} has only a forecast"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {basis}, {site}
 msgid "city page {basis}, site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "derived"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "read, stale"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no site reported a condition"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {join}
 msgid "every site failed: {join}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "forecast only"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {id}
 msgid "station {id}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 #. placeholders: {site}
 msgid "site {site}"
 msgstr ""
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no observation"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "vis"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "code"
 msgstr ""
 
 msgid "text"
 msgstr "metin"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "gauge"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "cloud amount"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "forecast"
 msgstr ""
 
 msgid "Freezing Rain"
-msgstr ""
+msgstr "Dondurucu yağmur"
 
 msgid "Snow"
-msgstr ""
+msgstr "Kar"
 
 msgid "Heavy Rain"
-msgstr ""
+msgstr "Şiddetli yağmur"
 
 msgid "Rain"
-msgstr ""
+msgstr "Yağmur"
 
 msgid "jointed"
 msgstr "derzli"
@@ -16508,18 +16744,23 @@ msgstr "okundu {name}"
 msgid "invented"
 msgstr "tahmini"
 
+# leave empty: a source note in the map data, never spoken
 msgid "derived from build year"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "assumed, concrete deck"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "hum (holding)"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}
 msgid "held {name}"
 msgstr ""
@@ -16568,11 +16809,11 @@ msgstr "{what}: bir denetçi bunu tutanağa geçirir."
 
 #. placeholders: {first}, {second}
 msgid "{first} and {second}"
-msgstr ""
+msgstr "{first} ve {second}"
 
 #. placeholders: {first}, {last}
 msgid "{first} to {last}"
-msgstr ""
+msgstr "{first} ile {last} arası"
 
 #. one sentence of a longer line
 msgid "Forecast along the route."
@@ -16796,6 +17037,7 @@ msgstr "Eğim okunamıyor. Direksiyon için kaydırın."
 msgid "Tilt steering back."
 msgstr "Eğimle direksiyon yeniden çalışıyor."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "settling"
 msgstr ""
 
@@ -16805,11 +17047,12 @@ msgstr "canlı"
 msgid "Atlantic Time"
 msgstr "Atlantik saati"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newfoundland"
 msgstr ""
 
 msgid "Newfoundland Time"
-msgstr ""
+msgstr "Newfoundland saati"
 
 msgid "eastern"
 msgstr "doğu"
@@ -16854,29 +17097,29 @@ msgid "It is now {clock_text}."
 msgstr "Saat şimdi {clock_text}."
 
 msgid "one hour"
-msgstr ""
+msgstr "bir saat"
 
 #. placeholders: {hours}
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours} saat"
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves ahead {amount}."
-msgstr ""
+msgstr "Saat {amount} ileri alınıyor."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves ahead {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "Saat {amount} ileri alınıyor. Şimdi saat {clock_text}."
 
 #. placeholders: {amount}
 #. one sentence of a longer line
 msgid "The clock moves back {amount}."
-msgstr ""
+msgstr "Saat {amount} geri alınıyor."
 
 #. placeholders: {amount}, {clock_text}
 msgid "The clock moves back {amount}. It is now {clock_text}."
-msgstr ""
+msgstr "Saat {amount} geri alınıyor. Şimdi saat {clock_text}."
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -16892,29 +17135,32 @@ msgstr "dışarıda"
 msgid "shifting"
 msgstr "şerit değiştiriyor"
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}, {citation}
 msgid ""
 "assumed: no posting read on the town streets; {state}'s district limit, "
 "{citation}"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 #. placeholders: {state}
 msgid ""
 "assumed: no posting read on the town streets and no district limit on file "
 "for {state}; the street fallback"
 msgstr ""
 
+# leave empty: a source note in the map data, never spoken
 msgid "this state"
 msgstr ""
 
 msgid "posted"
-msgstr ""
+msgstr "levhadaki"
 
 msgid "closing on traffic"
-msgstr ""
+msgstr "trafiğe yaklaşılıyor"
 
 msgid "back up to pace after traffic"
-msgstr ""
+msgstr "trafikten sonra yeniden hızlanılıyor"
 
 # same as English
 msgid "minivan"
@@ -17081,7 +17327,7 @@ msgid "border booth"
 msgstr "sınır kulübesi"
 
 msgid "customs booth stop"
-msgstr ""
+msgstr "gümrük kulübesi durağı"
 
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
@@ -17670,10 +17916,14 @@ msgid ""
 "CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
 msgstr ""
+"CB'de bu otoyolda devriye olduğu söyleniyor. Bir polis sizi sürüş defteri "
+"kontrolü için durduruyor."
 
 msgid ""
 "CB reports a patrol on this highway. A trooper stops you for a log check."
 msgstr ""
+"CB'de bu otoyolda devriye olduğu söyleniyor. Bir eyalet polisi sizi sürüş "
+"defteri kontrolü için durduruyor."
 
 msgid "facility approach"
 msgstr "tesis yaklaşımı"
@@ -18315,12 +18565,15 @@ msgstr "Başka yol yok. Rüzgâr dinene kadar burada beklersiniz."
 msgid "{reason} Dispatch reroutes you from {city}."
 msgstr "{reason} Sevkiyat sizi {city} şehrinden başka yöne yönlendiriyor."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spooling"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "boosted"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "release"
 msgstr ""
 
@@ -18379,6 +18632,7 @@ msgstr "{name}, {grouped2} kilogramlık sınırı {grouped} kilogram aşıyor."
 msgid "Legal on every axle."
 msgstr "Her aks yasal sınırda."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "able"
 msgstr ""
 
@@ -18455,15 +18709,19 @@ msgstr "{temp_c} derece Celsius"
 msgid "Reefer running at {cargo_temp_degrees}."
 msgstr "Frigo {cargo_temp_degrees} değerinde çalışıyor."
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "modulating"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "grip"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "spinning"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "swaying"
 msgstr ""
 
@@ -18583,7 +18841,7 @@ msgstr "{g} mil"
 
 #. placeholders: {km}
 msgid "{km} kilometers"
-msgstr ""
+msgstr "{km} kilometre"
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -18648,7 +18906,7 @@ msgstr "Rüzgar: sakin."
 
 #. placeholders: {counted}
 msgid "{counted} per hour"
-msgstr ""
+msgstr "saatte {counted}"
 
 #. placeholders: {from}, {sustained}, {gust}
 msgid "Wind: {from} at {sustained}, gusting to {gust}."
@@ -18676,10 +18934,10 @@ msgstr "1 inç"
 
 #. placeholders: {inches}
 msgid "{inches} inches"
-msgstr ""
+msgstr "{inches} inç"
 
 msgid "centimeter"
-msgstr ""
+msgstr "santimetre"
 
 #. placeholders: {depth}
 msgid "Snow on the ground: {depth}."
@@ -18695,85 +18953,87 @@ msgstr "İleride tahmin: {join}."
 
 #. placeholders: {mi}
 msgid "{mi} mi"
-msgstr ""
+msgstr "{mi} mil"
 
 msgid "Airport"
-msgstr ""
+msgstr "Havalimanı"
 
 msgid "Municipal"
-msgstr ""
+msgstr "Belediye"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "nws"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "eccc"
 msgstr ""
 
 msgid "Wipers off."
-msgstr ""
+msgstr "Silecekler kapalı."
 
 msgid "Wipers intermittent."
-msgstr ""
+msgstr "Silecekler aralıklı."
 
 msgid "Wipers low."
-msgstr ""
+msgstr "Silecekler yavaş."
 
 msgid "Wipers high."
-msgstr ""
+msgstr "Silecekler hızlı."
 
 msgid "intermittent"
-msgstr ""
+msgstr "aralıklı"
 
 msgid "hazy"
-msgstr ""
+msgstr "puslu"
 
 msgid "blocked"
-msgstr ""
+msgstr "kapalı"
 
 msgid "Windshield: hazy"
-msgstr ""
+msgstr "Ön cam: puslu"
 
 msgid "Windshield: blocked"
-msgstr ""
+msgstr "Ön cam: kapalı"
 
 msgid "Windshield hazy."
-msgstr ""
+msgstr "Ön cam puslu."
 
 msgid "Windshield blocked by rain."
-msgstr ""
+msgstr "Yağmur ön camı kapattı."
 
 msgid "Windshield blocked by snow."
-msgstr ""
+msgstr "Kar ön camı kapattı."
 
 msgid "Windshield blocked."
-msgstr ""
+msgstr "Ön cam kapandı."
 
 msgid "Windshield frosting."
-msgstr ""
+msgstr "Ön cam buzlanıyor."
 
 msgid "Windshield fogging."
-msgstr ""
+msgstr "Ön cam buğulanıyor."
 
 msgid "Windshield clear."
-msgstr ""
+msgstr "Ön cam temiz."
 
 msgid "fogging"
-msgstr ""
+msgstr "buğulanıyor"
 
 msgid "frosting"
-msgstr ""
+msgstr "buzlanıyor"
 
 msgid "Windshield: frosted"
-msgstr ""
+msgstr "Ön cam: buzlu"
 
 msgid "Windshield: fogged"
-msgstr ""
+msgstr "Ön cam: buğulu"
 
 msgid "Windshield frosted."
-msgstr ""
+msgstr "Ön cam buzlandı."
 
 msgid "Windshield fogged."
-msgstr ""
+msgstr "Ön cam buğulandı."
 
 msgid "Lane and steering"
 msgstr "Şerit ve direksiyon"
@@ -19030,7 +19290,7 @@ msgstr ""
 "girene ya da iptal edene kadar sürer."
 
 msgid "Blind spot chirp"
-msgstr ""
+msgstr "Kör nokta uyarı sesi"
 
 msgid ""
 "A quick, high double chirp from one side. A vehicle is in the lane on that "
@@ -19038,9 +19298,13 @@ msgid ""
 "it has gone by. On full lane keeping, a lane change you asked for waits for "
 "a gap and then goes."
 msgstr ""
+"Bir yandan kısa, tiz, çift bir cıvıltı. O taraftaki şeritte bir araç var ve "
+"siz o yöne direksiyon kırıyor ya da sinyal veriyorsunuz. Araç geçene kadar "
+"şeridinizde kalın. Tam şerit takibinde, istediğiniz şerit değişikliği bir "
+"boşluk bekler, sonra yapılır."
 
 msgid "Lane keeping partial or full."
-msgstr ""
+msgstr "Şerit takibi kısmi veya tam."
 
 msgid "Air and brakes"
 msgstr "Hava ve frenler"
@@ -19188,30 +19452,38 @@ msgid "Manual transmission only."
 msgstr "Yalnızca manuel şanzıman."
 
 msgid "Cruise following"
-msgstr ""
+msgstr "Hız sabitleyici takipte"
 
 msgid ""
 "A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
 "and now matches its speed, down to a stop if the queue stops. It lets go "
 "when that vehicle speeds up or leaves your lane."
 msgstr ""
+"Alçak, yükselen iki notalı bir ton. Hız sabitleyici öndeki daha yavaş bir "
+"araca kilitlendi ve artık onun hızına uyuyor; kuyruk durursa o da durur. O "
+"araç hızlanınca ya da şeridinizden çıkınca bırakır."
 
 msgid ""
 "Low-speed cruise on, with cruise holding the speed in a work zone, a town "
 "or on city streets."
 msgstr ""
+"Düşük hızlı hız sabitleyici açık; yol çalışmasında, kasabada ya da şehir "
+"sokaklarında hızı tutuyor."
 
 msgid "Curve assistance slowing"
-msgstr ""
+msgstr "Viraj yardımı yavaşlatıyor"
 
 msgid ""
 "A soft, falling two-note tone. Curve assistance has started braking for the "
 "bend ahead and holds the truck at the bend's speed through it. Your own "
 "brake hands the bend back to you."
 msgstr ""
+"Yumuşak, alçalan iki notalı bir ton. Viraj yardımı öndeki viraj için "
+"frenlemeye başladı ve tırı viraj boyunca virajın hızında tutar. Kendiniz "
+"frene basarsanız viraj size geçer."
 
 msgid "Curve assistance on."
-msgstr ""
+msgstr "Viraj yardımı açık."
 
 msgid "Ramps and stop bars"
 msgstr "Rampalar ve durma çizgileri"
@@ -19586,40 +19858,50 @@ msgstr ""
 "yaptıktan sonra gelir."
 
 msgid "Windshield"
-msgstr ""
+msgstr "Ön cam"
 
 msgid "Windshield frosting"
-msgstr ""
+msgstr "Ön cam buzlanıyor"
 
 msgid ""
 "A dry crackle with small icy pings. Frost is forming on the glass, and the "
 "road gets harder to see. Run the heat with the fan on and the window up to "
 "clear it."
 msgstr ""
+"Küçük buz tıkırtılarıyla kuru bir çıtırtı. Camda buz oluşuyor ve yolu "
+"görmek zorlaşıyor. Temizlemek için fan açık, cam kapalıyken kaloriferi "
+"çalıştırın."
 
 msgid ""
 "Below freezing, with the fan off, on air conditioning, or with the driver "
 "window open. Automatic climate keeps it away."
 msgstr ""
+"Donma noktasının altında, fan kapalıyken, klima açıkken ya da şoför camı "
+"açıkken. Otomatik iklimlendirme bunu önler."
 
 msgid "Windshield fogging"
-msgstr ""
+msgstr "Ön cam buğulanıyor"
 
 msgid ""
 "A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
 "on, with heat or air conditioning, to clear it."
 msgstr ""
+"Yumuşak, nemli, yükselen bir ses. Camın içi buğulanıyor. Temizlemek için "
+"fanı kaloriferle ya da klimayla açın."
 
 msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
 msgstr ""
+"Fan kapalıyken soğuk, nemli hava. Otomatik iklimlendirme bunu önler."
 
 msgid "Windshield clear"
-msgstr ""
+msgstr "Ön cam temiz"
 
 msgid ""
 "A rush of air and a gentle rising two-note tone. The frost or fog has "
 "cleared, and the road is easy to see again."
 msgstr ""
+"Bir hava hışırtısı ve yumuşak, yükselen iki notalı bir ton. Buz ya da buğu "
+"kalktı, yol yine rahatça görünüyor."
 
 msgid "An engine starting, immediately after you started it."
 msgstr "Siz çalıştırdıktan hemen sonra çalışan bir motor."
@@ -19692,26 +19974,30 @@ msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
 msgstr ""
+"Şoför camı, onu hareket ettiren tuştan hemen sonra; o tuş neyin değiştiğini "
+"söyler."
 
 msgid "The wind through the open window, same reason."
-msgstr ""
+msgstr "Açık camdan gelen rüzgar, aynı nedenle."
 
 msgid "The fan, right after the key that set it."
-msgstr ""
+msgstr "Fan, onu ayarlayan tuştan hemen sonra."
 
 msgid "As the fan."
-msgstr ""
+msgstr "Fan gibi."
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
 msgstr ""
+"Sizin ya da Otomatik sileceklerin ayarladığı hızdaki silecekler: doku, "
+"karar değil."
 
 msgid "As the wiper swipe."
-msgstr ""
+msgstr "Silecek geçişi gibi."
 
 msgid "Rain on the glass names itself."
-msgstr ""
+msgstr "Camdaki yağmur kendini belli eder."
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Yakıt pompasında bir yakıt pompası."
@@ -19726,10 +20012,10 @@ msgid "It means you braked hard, which you know."
 msgstr "Sert fren yaptığınız anlamına gelir, bunu zaten biliyorsunuz."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
-msgstr ""
+msgstr "Pedala bastığınızda fren valfi, bastıktan hemen sonra."
 
 msgid "The rear axle under load: texture, not a decision."
-msgstr ""
+msgstr "Yük altındaki arka aks: doku, karar değil."
 
 msgid "The air letting off after you released the brake pedal."
 msgstr "Fren pedalını bıraktıktan sonra boşalan hava."
@@ -19745,6 +20031,9 @@ msgid ""
 "snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
 "it."
 msgstr ""
+"Oyunda hiçbir şey şerit takibini düşürmez: şerit takibi karda ve dondurucu "
+"yağmurda açık kalır (Orinks, 2026-11-27). Bu sesi yalnızca kurgulanmış bir "
+"senaryo çalar."
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Geçen bir araç, geçen bir araç gibi ses çıkarır."
@@ -19777,6 +20066,8 @@ msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
 "down, and a hit against the gate."
 msgstr ""
+"Kabinin arkasındaki sığırların ayak sesleri: sakin, huzursuz, debelenen, "
+"biri yere düşmüş ve kapıya bir çarpma."
 
 msgid "safety"
 msgstr "güvenlik"
@@ -20031,13 +20322,13 @@ msgid "lift"
 msgstr "canlanma"
 
 msgid "deciding"
-msgstr ""
+msgstr "karar veriyor"
 
 msgid "gas"
 msgstr "gaz"
 
 msgid "spent"
-msgstr ""
+msgstr "tükendi"
 
 msgid "menu"
 msgstr "menü"
@@ -20108,16 +20399,19 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr "Direksiyona yolun {start_mi} mil ilerisinde geçiyorsunuz."
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {max}
 msgid "pending, ready in {max} hours"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
 msgid ""
 "business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
 "base {base_country}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
 "{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
@@ -20126,61 +20420,76 @@ msgid ""
 "destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "unenforced"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {left}
 msgid "{left} min"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no timetable"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "state none; no port here"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 msgid ""
 "{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
 "{arrives_h} fare {fare}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {from}, {to}, {operator}
 msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "no road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town; off the mainland"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "a road reaches this town"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {road}, {join}
 msgid "state none; {road}; {join}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
 msgid ""
 "{key}; carrier {carrier_key}; home_city {home_city}; home_terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "blank"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}, {police}
 msgid "; home_words {home}; police_words {police}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {home}
 msgid "; home_words {home}"
 msgstr ""
@@ -20189,18 +20498,21 @@ msgstr ""
 msgid "job {i}"
 msgstr "iş {i}"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
 "board_gate {key}; board_away {away}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
 "phone {phone}; device {key}; last_used {key2}; keyboard {else}; controller "
 "{else2}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "connected"
 msgstr ""
 
@@ -20293,6 +20605,7 @@ msgstr "Bundan sonra hazırlanan sürüşler {sky} altında geçer."
 msgid "the co-driver has the wheel"
 msgstr "direksiyonda yardımcı şoför var"
 
+# leave empty: an agent server status line or word, never spoken
 msgid ""
 "Chill driving physics has no nod-offs; stage with driving_physics realistic"
 msgstr ""
@@ -20305,20 +20618,25 @@ msgstr ""
 "{position_mi}. milde uyuklama hazır. Arka arkaya {misses} uyarı kaçırıldı. "
 "Tır ilerler ilerlemez başlayacak. Uyarıyı dinleyin."
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Scenario staged:"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid " The message at start is open; listen for it."
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {the_city}
 msgid "at {the_city} terminal"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {where_now}
 msgid "at home in {where_now}"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
 msgid ""
 "Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
@@ -20363,11 +20681,13 @@ msgstr "çevrim içi hizmetler"
 msgid "volumes and voice"
 msgstr "ses düzeyleri ve seslendirme"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
 msgid ""
 "check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
 msgid ""
 "passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
@@ -20643,12 +20963,14 @@ msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "Her ok tuşunu birkaç saniye basılı tutun; kendiliğinden biter."
 
 msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr ""
+msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "Portrait"
 msgstr ""
 
@@ -20658,6 +20980,7 @@ msgstr "ff-rust-app"
 msgid "recording"
 msgstr "kayıt"
 
+# leave empty: an agent server status line or word, never spoken
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
@@ -20680,6 +21003,7 @@ msgstr "xm"
 msgid "Sound assets are missing or unreadable: ui/menu_select"
 msgstr "Ses dosyaları eksik ya da okunamıyor: ui/menu_select"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "outside"
 msgstr ""
 
@@ -20770,11 +21094,12 @@ msgstr "iklimlendirme"
 msgid "Heat or air conditioning"
 msgstr "Isıtma veya klima"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "wipers"
 msgstr ""
 
 msgid "Wipers"
-msgstr ""
+msgstr "Silecekler"
 
 msgid "Cruise"
 msgstr "Hız sabitleyici"
@@ -20918,7 +21243,7 @@ msgid "Save the station as a favorite"
 msgstr "İstasyonu favorilere kaydet"
 
 msgid "Remove the station from favorites"
-msgstr ""
+msgstr "İstasyonu favorilerden çıkar"
 
 msgid "Tune to the next radio station"
 msgstr "Sonraki radyo istasyonu"
@@ -21949,16 +22274,20 @@ msgstr "kurulu değil ya da burada çalışmıyor"
 msgid "downgrade"
 msgstr "iniş"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "newspaper"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "body"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {e}
 msgid "could not read {path}: {e}"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {path}, {why}
 msgid "{path} is not a version 1 issue: {why}"
 msgstr ""
@@ -22078,107 +22407,116 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
+# leave empty: an agent server status line or word, never spoken
 msgid "absent"
 msgstr ""
 
+# leave empty: an agent server status line or word, never spoken
 msgid "in music pack"
 msgstr ""
 
+# leave empty: a data check or load error message, never spoken
 #. placeholders: {file}
 msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 msgid "The rap station"
-msgstr ""
+msgstr "Rap istasyonu"
 
 msgid "Try again from Settings, Audio, Radio stations."
-msgstr ""
+msgstr "Ayarlar, Ses, Radyo istasyonları bölümünden yeniden deneyin."
 
 #. placeholders: {name}
 msgid "{name} downloaded."
-msgstr ""
+msgstr "{name} indirildi."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "{name} could not download."
-msgstr ""
+msgstr "{name} indirilemedi."
 
 #. placeholders: {name}, {TRY_AGAIN}
 msgid "{name} could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "{name} indirilemedi. {TRY_AGAIN}"
 
 msgid "Radio stations downloaded."
-msgstr ""
+msgstr "Radyo istasyonları indirildi."
 
 #. one sentence of a longer line
 msgid "1 station pack could not download."
-msgstr ""
+msgstr "1 istasyon paketi indirilemedi."
 
 #. placeholders: {TRY_AGAIN}
 msgid "1 station pack could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "1 istasyon paketi indirilemedi. {TRY_AGAIN}"
 
 #. placeholders: {failed}
 #. one sentence of a longer line
 msgid "{failed} station packs could not download."
-msgstr ""
+msgstr "{failed} istasyon paketi indirilemedi."
 
 #. placeholders: {failed}, {TRY_AGAIN}
 msgid "{failed} station packs could not download. {TRY_AGAIN}"
-msgstr ""
+msgstr "{failed} istasyon paketi indirilemedi. {TRY_AGAIN}"
 
 #. placeholders: {megabytes}
 msgid "not installed, {megabytes} megabytes"
-msgstr ""
+msgstr "kurulu değil, {megabytes} megabayt"
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
-msgstr ""
+msgstr "indiriliyor, yüzde {percent}"
 
 #. placeholders: {percent}
 msgid "updating, {percent} percent"
-msgstr ""
+msgstr "güncelleniyor, yüzde {percent}"
 
 msgid "download failed"
-msgstr ""
+msgstr "indirme başarısız"
 
 msgid "all installed"
-msgstr ""
+msgstr "hepsi kurulu"
 
 msgid "downloading"
-msgstr ""
+msgstr "indiriliyor"
 
 #. placeholders: {total}
 msgid "1 pack, {total} megabytes"
-msgstr ""
+msgstr "1 paket, {total} megabayt"
 
 #. placeholders: {n}, {total}
 msgid "{n} packs, {total} megabytes"
-msgstr ""
+msgstr "{n} paket, {total} megabayt"
 
 #. one sentence of a longer line
 msgid "Enter adds or removes it."
-msgstr ""
+msgstr "Enter ekler ya da kaldırır."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format} radio, an optional {megabytes} megabyte download."
 msgstr ""
+"{station_format} radyosu, isteğe bağlı {megabytes} megabaytlık indirme."
 
 #. placeholders: {station_format}, {megabytes}
 msgid ""
 "{station_format} radio, an optional {megabytes} megabyte download. Enter "
 "adds or removes it."
 msgstr ""
+"{station_format} radyosu, isteğe bağlı {megabytes} megabaytlık indirme. "
+"Enter ekler ya da kaldırır."
 
 msgid "A television channel on 87.7, with shows, sketches and commercials."
-msgstr ""
+msgstr "87.7'de dizi, skeç ve reklam yayınlayan bir televizyon kanalı."
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
 "Online."
 msgstr ""
+"Enter bir kategori açar. Kategorinin içinde Enter başarımı tekrarlar, "
+"Escape kategorilere döner. Kategorilerdeyken Escape Çevrim içi menüsüne "
+"döner."
 
 msgid "Account achievements"
 msgstr "Hesap başarımları"
@@ -22744,6 +23082,8 @@ msgid ""
 "You arrived on a personal road trip. Sleep or take time off here before "
 "opening the dispatch board."
 msgstr ""
+"Kişisel bir yolculukla geldiniz. İş panosunu açmadan önce burada uyuyun ya "
+"da izin yapın."
 
 msgid "dispatch-warm"
 msgstr "sevkiyat: sıcak"
@@ -22791,7 +23131,7 @@ msgid ""
 msgstr "Enter kabul eder. F1 iş ayrıntıları. Tab piyasa. Escape geri döner."
 
 msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
-msgstr ""
+msgstr "Atanmış yük. Enter kabul eder. F1 ayrıntılar. Escape geri döner."
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -22803,6 +23143,8 @@ msgstr ""
 msgid ""
 "Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
+"Atanmış yük. Kabul etmek için iki kez dokunun. Ayrıntılar için iki parmakla "
+"yukarı kısa kaydırın."
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -22884,7 +23226,7 @@ msgstr ""
 
 #. placeholders: {describe}
 msgid "Tour second leg: Assigned load: {describe}"
-msgstr ""
+msgstr "Turun ikinci etabı: Atanmış yük: {describe}"
 
 #. placeholders: {describe}
 msgid "Assigned load: {describe}"
@@ -22926,7 +23268,7 @@ msgstr "Terminale dön"
 
 #. placeholders: {destination}
 msgid "a reposition to {destination} by ferry, no cargo"
-msgstr ""
+msgstr "feribotla boş yer değiştirme, varış {destination}, yük yok"
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -22982,23 +23324,23 @@ msgstr "Önerilen iş, teslim süresinde en fazla pay: {label}"
 
 #. placeholders: {state}, {label}
 msgid "Recommended dispatch, a load out of {state}: {label}"
-msgstr ""
+msgstr "Önerilen iş, {state} çıkışlı bir yük: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home terminal: {label}"
-msgstr ""
+msgstr "Önerilen iş, ana terminalinize doğru: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch, heads toward your home city: {label}"
-msgstr ""
+msgstr "Önerilen iş, ev şehrinize doğru: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, takes you to {goal_name}: {label}"
-msgstr ""
+msgstr "Önerilen iş, sizi {goal_name} hedefine götürür: {label}"
 
 #. placeholders: {goal_name}, {label}
 msgid "Recommended dispatch, works you toward {goal_name}: {label}"
-msgstr ""
+msgstr "Önerilen iş, sizi {goal_name} hedefine yaklaştırır: {label}"
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -23010,7 +23352,7 @@ msgstr "Önerilen iş, {recommendation}: {label}"
 
 #. placeholders: {with_rec}
 msgid "Tour second leg: {with_rec}"
-msgstr ""
+msgstr "Turun ikinci etabı: {with_rec}"
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "Şu anki sürelerinizle her yük fazladan bir dinlenme gerektiriyor. "
@@ -23126,7 +23468,7 @@ msgid "{n} dispatch{plural} available."
 msgstr "{n} iş{plural:|} var."
 
 msgid "Tab is the market."
-msgstr ""
+msgstr "Tab piyasa."
 
 msgid "Job "
 msgstr "İş "
@@ -23178,61 +23520,65 @@ msgstr ""
 "ücretlerini ve havayı listeler."
 
 msgid "Planned two-load tour"
-msgstr ""
+msgstr "Planlı iki yüklü tur"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
-msgstr ""
+msgstr "Enter seçiminizi kabul eder. Escape iş panosuna döner."
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
-msgstr ""
+msgstr "İki yüklü turu kabul et ({dest1}, sonra {dest2})"
 
 #. placeholders: {dest1}, {dest2}, {pay2}
 msgid ""
 "Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
 "dollars on the dispatch board there."
 msgstr ""
+"1. etabı {dest1} yönüne gönderir, sonra {dest2} yönündeki 2. etabı {pay2} "
+"dolara oradaki iş panosuna hazırlar."
 
 #. placeholders: {dest1}
 msgid "Take first leg only ({dest1})"
-msgstr ""
+msgstr "Yalnızca ilk etabı al ({dest1})"
 
 #. placeholders: {dest1}
 msgid ""
 "Dispatches the load to {dest1} on its own without committing to the second "
 "leg."
-msgstr ""
+msgstr "Yükü ikinci etaba bağlanmadan tek başına {dest1} yönüne gönderir."
 
 #. one sentence of a longer line
 msgid "Planned two-load tour."
-msgstr ""
+msgstr "Planlı iki yüklü tur."
 
 #. placeholders: {current}
 msgid "Planned two-load tour. {current}"
-msgstr ""
+msgstr "Planlı iki yüklü tur. {current}"
 
 msgid "This load works you toward home."
-msgstr ""
+msgstr "Bu yük sizi eve yaklaştırır."
 
 #. placeholders: {goal_name}
 msgid "This load takes you to {goal_name}."
-msgstr ""
+msgstr "Bu yük sizi {goal_name} hedefine götürür."
 
 #. placeholders: {goal_name}
 msgid "This load works you toward {goal_name}."
-msgstr ""
+msgstr "Bu yük sizi {goal_name} hedefine yaklaştırır."
 
 msgid "Requires a 36-hour restart along the way."
-msgstr ""
+msgstr "Yolda 36 saatlik yeniden başlatma gerektirir."
 
 msgid "Requires a 34-hour restart along the way."
-msgstr ""
+msgstr "Yolda 34 saatlik yeniden başlatma gerektirir."
 
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Sefer süresi: yaklaşık {hours} saat sürüş; 8 saatlik uyku yerine yardımcı "
+"şoförle nöbetleşe."
 
 #. placeholders: {hours}
 msgid ""
@@ -23253,7 +23599,7 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
-msgstr ""
+msgstr "Sefer süresi: yaklaşık {hours} saat sürüş, bir 8 saatlik uykuyla."
 
 #. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
@@ -23263,6 +23609,7 @@ msgstr "Sefer süresi: yaklaşık {hours} saat sürüş, bir 10 saatlik uykuyla.
 msgid ""
 "Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
+"Sefer süresi: yaklaşık {hours} saat sürüş, {sleeps} kez 8 saatlik uykuyla."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -23282,42 +23629,51 @@ msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 8-hour sleeps."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş; 8 saatlik uyku yerine yardımcı "
+"şoförle nöbetleşe."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Feribota kadar: yaklaşık {hours} saat sürüş."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş, bir 30 dakikalık molayla."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
-msgstr ""
+msgstr "Feribota kadar: yaklaşık {hours} saat sürüş, bir 8 saatlik uykuyla."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş, {sleeps} kez 8 saatlik uykuyla."
 
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş; 10 saatlik uyku yerine "
+"yardımcı şoförle nöbetleşe."
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş, bir 10 saatlik uykuyla."
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
 "To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
 msgstr ""
+"Feribota kadar: yaklaşık {hours} saat sürüş, {sleeps} kez 10 saatlik "
+"uykuyla."
 
 #. placeholders: {hours}
 msgid "After the ferry: about {hours} driving hours."
-msgstr ""
+msgstr "Feribottan sonra: yaklaşık {hours} saat sürüş."
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -23331,14 +23687,14 @@ msgid "This run needs a 30-minute break."
 msgstr "Bu sefer 30 dakikalık bir mola gerektiriyor."
 
 msgid "This run needs an 8-hour sleep."
-msgstr ""
+msgstr "Bu sefer bir 8 saatlik uyku gerektirir."
 
 msgid "This run needs a 10-hour sleep."
 msgstr "Bu sefer 10 saatlik bir uyku gerektiriyor."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 8-hour sleeps."
-msgstr ""
+msgstr "Bu sefer {sleeps} kez 8 saatlik uyku gerektirir."
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -23388,7 +23744,7 @@ msgstr "İş {i} / {total}: "
 
 #. placeholders: {prefix}, {destination}
 msgid "{prefix}Reposition to {destination} by ferry."
-msgstr ""
+msgstr "{prefix}Feribotla yer değiştirme, varış {destination}."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
@@ -23410,19 +23766,19 @@ msgstr ""
 
 #. placeholders: {appointment_text}
 msgid "Ready {appointment_text}."
-msgstr ""
+msgstr "Hazır: {appointment_text}."
 
 #. placeholders: {dest}, {grouped}
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
-msgstr ""
+msgstr "Planlı iki yüklü tur: sonraki etap, varış {dest}, {grouped} dolar."
 
 #. placeholders: {town}
 msgid "By the ferry from {town}"
-msgstr ""
+msgstr "{town} çıkışlı feribotla"
 
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
-msgstr ""
+msgstr "{distance} ve {town} çıkışlı feribot"
 
 msgid "a drive"
 msgstr "bir sürüş"
@@ -23475,17 +23831,19 @@ msgstr "{distance_unit_text} başına dolar: {f}."
 #. placeholders: {appointment_text}, {f}
 #. one sentence of a longer line
 msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
-msgstr ""
+msgstr "Yükleme aralığı: hazır {appointment_text}, yaklaşık {f} saat sonra."
 
 #. placeholders: {appointment_text}, {f}
 msgid ""
 "Pickup window: ready {appointment_text}, about {f} hours from now. You can "
 "rest first or head to the shipper and wait."
 msgstr ""
+"Yükleme aralığı: hazır {appointment_text}, yaklaşık {f} saat sonra. Önce "
+"dinlenebilir ya da göndericiye gidip bekleyebilirsiniz."
 
 #. one sentence of a longer line
 msgid "You can rest first or head to the shipper and wait."
-msgstr ""
+msgstr "Önce dinlenebilir ya da göndericiye gidip bekleyebilirsiniz."
 
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
@@ -23497,28 +23855,31 @@ msgid ""
 "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
 "{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
 msgstr ""
+"Planlı iki yüklü tur: sonraki etap {leg1_dest} - {leg2_dest}, {tons_text} "
+"{cargo_label}, {distance_text}, ücret {grouped} dolar."
 
 msgid "your requested city"
-msgstr ""
+msgstr "istediğiniz şehir"
 
 #. placeholders: {goal_name}, {distance}
 msgid ""
 "This load works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
+"Bu yük sizi {goal_name} hedefine yaklaştırır; yaklaşık {distance} kalır."
 
 msgid "Ends at your home terminal."
-msgstr ""
+msgstr "Ana terminalinizde biter."
 
 msgid "Ends at your home city."
-msgstr ""
+msgstr "Ev şehrinizde biter."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home terminal."
-msgstr ""
+msgstr "Sizi ana terminalinize yaklaşık {distance} uzakta bırakır."
 
 #. placeholders: {distance}
 msgid "Leaves you about {distance} from your home city."
-msgstr ""
+msgstr "Sizi ev şehrinize yaklaşık {distance} uzakta bırakır."
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -23545,15 +23906,17 @@ msgstr "Piyasa: gevşek, bu yüzden bu yük her zamankinden az ödüyor."
 
 #. placeholders: {line}
 msgid "Destination market: {line}"
-msgstr ""
+msgstr "Varış piyasası: {line}"
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent above average for this corridor."
 msgstr ""
+"Hat ücreti: bu koridorda ortalamanın yaklaşık yüzde {pct} üstünde ödüyor."
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
 msgstr ""
+"Hat ücreti: bu koridorda ortalamanın yaklaşık yüzde {pct} altında ödüyor."
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -23664,18 +24027,18 @@ msgstr ""
 "{weight_text} ile sınırlıyor."
 
 msgid "Choose a carrier"
-msgstr ""
+msgstr "Taşıyıcı firma seç"
 
 msgid "Escape returns to the terminal."
-msgstr ""
+msgstr "Escape terminale döner."
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
-msgstr ""
+msgstr "{carrier} ile kal: {city} terminali"
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: moves your home to {city}"
-msgstr ""
+msgstr "{carrier} ile kal: ev şehriniz {city} olur"
 
 #. placeholders: {t}
 msgid " Truck starts at {t}."
@@ -23683,25 +24046,28 @@ msgstr " Tır şuradan başlıyor: {t}."
 
 #. one sentence of a longer line
 msgid "Double tap again to choose."
-msgstr ""
+msgstr "Seçmek için yeniden iki kez dokunun."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
+"{name}. {summary}{starts} Bu karar kesin. Seçmek için yeniden iki kez "
+"dokunun."
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
 msgid "{summary}{starts} This is final."
-msgstr ""
+msgstr "{summary}{starts} Bu karar kesin."
 
 #. one sentence of a longer line
 msgid "Press Enter again to choose."
-msgstr ""
+msgstr "Seçmek için yeniden Enter'a basın."
 
 #. placeholders: {name}, {summary}, {starts}
 msgid ""
 "{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
+"{name}. {summary}{starts} Bu karar kesin. Seçmek için yeniden Enter'a basın."
 
 msgid "Close out this career"
 msgstr "Bu kariyeri kapat"
@@ -23820,13 +24186,13 @@ msgstr "{city_name}, {state}, {distance_text} boş"
 
 #. placeholders: {city}
 msgid "Drive empty to {city} without a trailer."
-msgstr ""
+msgstr "Dorsesiz, boş olarak {city} şehrine sür."
 
 msgid "Browse by region"
-msgstr ""
+msgstr "Bölgeye göre göz at"
 
 msgid "Pick any reachable city on the map by region."
-msgstr ""
+msgstr "Haritada ulaşılabilir herhangi bir şehri bölgeye göre seçin."
 
 msgid "Pay down what you owe"
 msgstr "Borcunuzu ödeyin"
@@ -23950,6 +24316,8 @@ msgstr "Merkezi: {lane_area}."
 
 msgid "No carrier hires near your home or in your province right now"
 msgstr ""
+"Şu anda evinizin yakınında ya da eyaletinizde işe alım yapan taşıyıcı firma "
+"yok"
 
 msgid "No carrier hires near your home or in your state right now"
 msgstr ""
@@ -23961,49 +24329,50 @@ msgstr "Terminale döner."
 
 #. placeholders: {town}
 msgid "Sailings from {town} and the fare for your truck."
-msgstr ""
+msgstr "{town} çıkışlı feribot kalkışları ve tırınızın ücreti."
 
 #. placeholders: {town}
 msgid "Ferry sailings from {town}"
-msgstr ""
+msgstr "{town} çıkışlı feribot kalkışları"
 
 #. placeholders: {city}
 msgid "Ferry to {city}"
-msgstr ""
+msgstr "Feribot, varış {city}"
 
 #. placeholders: {grouped}, {money_text}
 #. one sentence of a longer line
 msgid "The fare is {grouped} Canadian dollars, or {money_text}."
-msgstr ""
+msgstr "Ücret {grouped} Kanada doları, yani {money_text}."
 
 #. placeholders: {grouped}, {money_text}, {money_text2}
 msgid ""
 "The fare is {grouped} Canadian dollars, or {money_text}. You have "
 "{money_text2}."
 msgstr ""
+"Ücret {grouped} Kanada doları, yani {money_text}. Sizde {money_text2} var."
 
 #. placeholders: {money_text}
 #. one sentence of a longer line
 msgid "The fare is {money_text}."
-msgstr ""
+msgstr "Ücret {money_text}."
 
 #. placeholders: {money_text}, {money_text2}
 msgid "The fare is {money_text}. You have {money_text2}."
-msgstr ""
+msgstr "Ücret {money_text}. Sizde {money_text2} var."
 
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr ""
+msgstr "{city} rampasında."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
-msgstr ""
+msgstr "{city} rampasında. {weekday}, {time}. {span_text} görev dışı."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} off duty."
-msgstr ""
+msgstr "{span_text} görev dışı."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
@@ -24017,12 +24386,12 @@ msgstr "{span_text} dinlenme."
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
-msgstr ""
+msgstr "{city} rampasında. {weekday}, {time}. {span_text} kabin yatağında."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth."
-msgstr ""
+msgstr "{span_text} kabin yatağında."
 
 msgid " Weekly hours reset."
 msgstr " Haftalık çalışma süresi sıfırlandı."
@@ -24030,40 +24399,40 @@ msgstr " Haftalık çalışma süresi sıfırlandı."
 #. placeholders: {grouped}
 msgid ""
 " You have {grouped} dollars. The rest of the fare goes on what you owe."
-msgstr ""
+msgstr " {grouped} dolarınız var. Ücretin kalanı borcunuza eklenir."
 
 #. one sentence of a longer line
 msgid "The rest of the fare goes on what you owe."
-msgstr ""
+msgstr "Ücretin kalanı borcunuza eklenir."
 
 msgid " The fare goes on what you owe."
-msgstr ""
+msgstr " Ücret borcunuza eklenir."
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} Canadian dollars"
-msgstr ""
+msgstr "Feribota bin: {grouped} Kanada doları"
 
 #. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
-msgstr ""
+msgstr "Feribota bin: {grouped} dolar"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} görev dışı.{owed}"
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
-msgstr ""
+msgstr "Varış {arrives}."
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
-msgstr ""
+msgstr "{span_text} görev dışı.{owed}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} dinlenme.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
@@ -24073,63 +24442,72 @@ msgstr "{span_text} dinlenme.{owed}"
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} kabin yatağında.{owed}"
 
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{owed}"
-msgstr ""
+msgstr "{span_text} kabin yatağında.{owed}"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
-msgstr ""
+msgstr "{city}: kalkış {sails}, varış {arrives}, {grouped} Kanada doları"
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
 msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
-msgstr ""
+msgstr "{city}: kalkış {sails}, varış {arrives}, {grouped} dolar"
 
 #. placeholders: {operator}, {span_text}
 msgid "{operator}. {span_text} aboard."
-msgstr ""
+msgstr "{operator}. Gemide {span_text}."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
-msgstr ""
+msgstr "Gemide {span_text}."
 
 #. placeholders: {town}, {sails}, {check_in}
 msgid ""
 "Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
 msgstr ""
+"{town} çıkışlı feribotta yeriniz ayrıldı: kalkış {sails}, kayıt en geç "
+"{check_in}."
 
 #. placeholders: {grouped}
 msgid " The fare, {grouped} dollars, comes out of this load's pay."
-msgstr ""
+msgstr " Ücret, {grouped} dolar, bu yükün ödemesinden düşülür."
 
 #. placeholders: {receiver}, {town}
 msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
 msgstr ""
+"Sevkiyat sizi {town} çıkışlı feribotla {receiver} alıcısına yönlendirdi. "
 
 #. one sentence of a longer line
 msgid "Dispatch has no load for you here."
-msgstr ""
+msgstr "Sevkiyatın burada size verecek yükü yok."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
 msgstr ""
+"Sevkiyatın burada size verecek yükü yok. {destination} yönüne feribot "
+"ücretinizi taşıyıcı firma öder. Kalkış {sails}. Varış {arrives}. "
+"{span_text} görev dışı."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
-msgstr ""
+msgstr "{destination} yönüne feribot ücretinizi taşıyıcı firma öder."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
 "Dispatch has no load for you here. The carrier pays your ferry to "
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
+"Sevkiyatın burada size verecek yükü yok. {destination} yönüne feribot "
+"ücretinizi taşıyıcı firma öder. Kalkış {sails}. Varış {arrives}. "
+"{span_text} dinlenme."
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
 msgid ""
@@ -24137,10 +24515,13 @@ msgid ""
 "{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
 "sleeper berth."
 msgstr ""
+"Sevkiyatın burada size verecek yükü yok. {destination} yönüne feribot "
+"ücretinizi taşıyıcı firma öder. Kalkış {sails}. Varış {arrives}. "
+"{span_text} kabin yatağında."
 
 #. placeholders: {sails}
 msgid "Sails {sails}."
-msgstr ""
+msgstr "Kalkış {sails}."
 
 msgid "job"
 msgstr "iş"
@@ -24166,7 +24547,7 @@ msgstr "Ana terminal"
 
 #. placeholders: {city}
 msgid "Home in {city}"
-msgstr ""
+msgstr "Evde: {city}"
 
 msgid "First-day briefing"
 msgstr "İlk gün bilgilendirmesi"
@@ -24176,31 +24557,35 @@ msgstr "Kariyer planı"
 
 #. one sentence of a longer line
 msgid "Stay, or pick who you drive for next."
-msgstr ""
+msgstr "Kalın ya da sıradaki taşıyıcınızı seçin."
 
 #. placeholders: {carrier}
 #. one sentence of a longer line
 msgid "{carrier} changed where it runs."
-msgstr ""
+msgstr "{carrier} çalıştığı bölgeyi değiştirdi."
 
 #. placeholders: {carrier}
 msgid ""
 "{carrier} changed where it runs. Stay, or pick who you drive for next."
 msgstr ""
+"{carrier} çalıştığı bölgeyi değiştirdi. Kalın ya da sıradaki taşıyıcınızı "
+"seçin."
 
 #. one sentence of a longer line
 msgid "Pick who you drive for next."
-msgstr ""
+msgstr "Sıradaki taşıyıcınızı seçin."
 
 #. placeholders: {carrier}, {city}
 #. one sentence of a longer line
 msgid "{carrier} no longer dispatches from {city}."
-msgstr ""
+msgstr "{carrier} artık {city} şehrinden sevkiyat yapmıyor."
 
 #. placeholders: {carrier}, {city}
 msgid ""
 "{carrier} no longer dispatches from {city}. Pick who you drive for next."
 msgstr ""
+"{carrier} artık {city} şehrinden sevkiyat yapmıyor. Sıradaki taşıyıcınızı "
+"seçin."
 
 msgid "No nearby cities are reachable from here."
 msgstr "Buradan ulaşılabilecek yakın şehir yok."
@@ -24278,7 +24663,7 @@ msgid "Already rested. Enter again to sleep anyway."
 msgstr "Zaten dinlenmişsiniz. Yine de uyumak için yeniden Enter'a basın."
 
 msgid "sleep at home"
-msgstr ""
+msgstr "evde uyu"
 
 msgid "terminal sleep"
 msgstr "terminalde uyku"
@@ -24286,7 +24671,7 @@ msgstr "terminalde uyku"
 #. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}.{cycle}{board_note}"
-msgstr ""
+msgstr "Saat {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Slept 10 hours."
@@ -24296,6 +24681,7 @@ msgstr "10 saat uyudunuz."
 msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
+"10 saat uyudunuz. Saat {clock_text}, {time_of_day}.{cycle}{board_note}"
 
 #. one sentence of a longer line
 msgid "Nothing to wait out."
@@ -24500,6 +24886,9 @@ msgid ""
 "of service, no load, no pay. The ferry to Bellingham sails from Haines and "
 "Skagway."
 msgstr ""
+"İş panosu için yakındaki bir şehre boş sürün. Yakıt ve çalışma süresi "
+"harcar; yük yok, ücret yok. Bellingham feribotu Haines ve Skagway'den "
+"kalkar."
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
@@ -24509,10 +24898,10 @@ msgstr ""
 "harcar; yük yok, ücret yok."
 
 msgid "Ferry sailings"
-msgstr ""
+msgstr "Feribot kalkışları"
 
 msgid "Take time off here"
-msgstr ""
+msgstr "Burada izin yap"
 
 msgid ""
 "Take one to three days off. Two or more days reset your weekly hours."
@@ -24524,20 +24913,22 @@ msgid "Take one to three days off."
 msgstr "Bir ile üç gün arası izin yapın."
 
 msgid "Destination request: none"
-msgstr ""
+msgstr "Varış isteği: yok"
 
 #. placeholders: {city}
 msgid "Destination request: {city}"
-msgstr ""
+msgstr "Varış isteği: {city}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
-msgstr ""
+msgstr "Varış isteği: {city} şehrine ulaşıldı"
 
 msgid ""
 "Ask dispatch to favor paid loads heading toward any city on the map, or "
 "clear your current request."
 msgstr ""
+"Sevkiyattan haritadaki herhangi bir şehre giden ücretli yüklere öncelik "
+"vermesini isteyin ya da mevcut isteğinizi silin."
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -24690,54 +25081,56 @@ msgid "The backup will keep retrying in the background."
 msgstr "Yedekleme arka planda yeniden denemeye devam edecek."
 
 msgid "Park at the terminal and go home"
-msgstr ""
+msgstr "Tırı terminale park et ve eve git"
 
 msgid "Leave the truck at your carrier terminal and go to your home city."
-msgstr ""
+msgstr "Tırı taşıyıcı terminalinize bırakın ve ev şehrinize gidin."
 
 msgid "Park the truck at home"
-msgstr ""
+msgstr "Tırı evde park et"
 
 msgid ""
 "Your carrier lets you park here for home time. Return the truck to the "
 "terminal when you go back to work."
 msgstr ""
+"Taşıyıcınız ev izni için burada park etmenize izin veriyor. İşe dönerken "
+"tırı terminale geri götürün."
 
 #. placeholders: {home}
 #. one sentence of a longer line
 msgid "You're home in {home}."
-msgstr ""
+msgstr "Evdesiniz: {home}."
 
 #. placeholders: {home}
 msgid "You're home in {home}. Your truck is parked at home."
-msgstr ""
+msgstr "Evdesiniz: {home}. Tırınız evde park halinde."
 
 #. one sentence of a longer line
 msgid "Your truck is parked at home."
-msgstr ""
+msgstr "Tırınız evde park halinde."
 
 #. placeholders: {home}, {name}
 msgid "You're home in {home}. Your truck is parked at {name}."
-msgstr ""
+msgstr "Evdesiniz: {home}. Tırınız şurada park halinde: {name}."
 
 #. placeholders: {name}
 #. one sentence of a longer line
 msgid "Your truck is parked at {name}."
-msgstr ""
+msgstr "Tırınız şurada park halinde: {name}."
 
 msgid "Return to work"
-msgstr ""
+msgstr "İşe dön"
 
 msgid ""
 "Return to your carrier terminal. If your truck is at home, take it back "
 "with you."
-msgstr ""
+msgstr "Taşıyıcı terminalinize dönün. Tırınız evdeyse yanınızda götürün."
 
 msgid "Sleep 10 hours"
 msgstr "10 saat uyu"
 
 msgid "Rest off duty at home."
-msgstr ""
+msgstr "Evde görev dışı dinlen."
 
 msgid "Logbook"
 msgstr "Seyir defteri"
@@ -24749,48 +25142,49 @@ msgid "Quit to main menu"
 msgstr "Ana menüye çık"
 
 msgid "Not enough money for a motel room."
-msgstr ""
+msgstr "Motel odası için yeterli para yok."
 
 msgid "cycle restart"
-msgstr ""
+msgstr "döngü yeniden başlatması"
 
 msgid " Dispatch board open."
-msgstr ""
+msgstr " İş panosu açık."
 
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Motel, {grouped} dollars."
-msgstr ""
+msgstr "Motel, {grouped} dolar."
 
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
-msgstr ""
+msgstr "Motel, {grouped} dolar. {rested_line}{board_note}"
 
 msgid "Home base relocation is not available here."
-msgstr ""
+msgstr "Ana üs burada taşınamaz."
 
 #. placeholders: {grouped}
 msgid "You need {grouped} dollars to move your home base here."
-msgstr ""
+msgstr "Ana üssünüzü buraya taşımak için {grouped} dolar gerekiyor."
 
 #. placeholders: {grouped2}
 #. one sentence of a longer line
 msgid "Balance: {grouped2} dollars."
-msgstr ""
+msgstr "Bakiye: {grouped2} dolar."
 
 #. placeholders: {spoken}, {grouped}
 #. one sentence of a longer line
 msgid "Home base moved to {spoken} for {grouped} dollars."
-msgstr ""
+msgstr "Ana üs {grouped} dolara taşındı: {spoken}."
 
 #. placeholders: {spoken}, {grouped}, {grouped2}
 msgid ""
 "Home base moved to {spoken} for {grouped} dollars. Balance: {grouped2} "
 "dollars."
 msgstr ""
+"Ana üs {grouped} dolara taşındı: {spoken}. Bakiye: {grouped2} dolar."
 
 msgid "Sleep or take time off here before another road trip."
-msgstr ""
+msgstr "Başka bir kişisel yolculuktan önce burada uyuyun ya da izin yapın."
 
 msgid "Sleep or take time off here before you drive for work."
 msgstr "İş için yola çıkmadan önce burada uyuyun ya da izin yapın."
@@ -24801,14 +25195,17 @@ msgstr "O şehre rota yok."
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Personal road trips go up to {cap}, about a day's drive."
-msgstr ""
+msgstr "Kişisel yolculuklar en fazla {cap}, yaklaşık bir günlük yol."
 
 #. placeholders: {cap}, {destination}, {dist}
 msgid ""
 "Personal road trips go up to {cap}, about a day's drive. {destination} is "
 "{dist} away."
 msgstr ""
+"Kişisel yolculuklar en fazla {cap}, yaklaşık bir günlük yol. {destination} "
+"şehri {dist} uzakta."
 
+# leave empty: a loose frame; it took "Nothing is taken away" apart, and the whole road-trip line has its own entry
 #. placeholders: {destination}, {dist}
 #. one sentence of a longer line
 msgid "{destination} is {dist} away."
@@ -24816,107 +25213,112 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Off duty, no deadline."
-msgstr ""
+msgstr "Görev dışı, teslim süresi yok."
 
 #. placeholders: {spoken_dest}, {dist}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist}."
-msgstr ""
+msgstr "Kişisel yolculuk, varış {spoken_dest}, {dist}."
 
 #. placeholders: {spoken_dest}, {dist}
 msgid "Personal road trip to {spoken_dest}, {dist}. Off duty, no deadline."
 msgstr ""
+"Kişisel yolculuk, varış {spoken_dest}, {dist}. Görev dışı, teslim süresi "
+"yok."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Personal road trip to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Kişisel yolculuk, varış {spoken_dest}, {hw} üzerinden {dist}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid ""
 "Personal road trip to {spoken_dest}, {dist} on {hw}. Off duty, no deadline."
 msgstr ""
+"Kişisel yolculuk, varış {spoken_dest}, {hw} üzerinden {dist}. Görev dışı, "
+"teslim süresi yok."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 #. one sentence of a longer line
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}."
-msgstr ""
+msgstr "Dorsesiz sür, varış {spoken_dest}, {hw} üzerinden {dist}."
 
 #. placeholders: {spoken_dest}, {dist}, {hw}
 msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}. No pay."
 msgstr ""
+"Dorsesiz sür, varış {spoken_dest}, {hw} üzerinden {dist}. Ücret yok."
 
 #. one sentence of a longer line
 msgid "No pay."
 msgstr "Ücret yok."
 
 msgid "Destination request"
-msgstr ""
+msgstr "Varış isteği"
 
 msgid "Destination request cleared."
-msgstr ""
+msgstr "Varış isteği silindi."
 
 #. placeholders: {city}
 msgid "Destination request: working toward {city}. "
-msgstr ""
+msgstr "Varış isteği: {city} yönünde ilerliyorsunuz. "
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}. "
-msgstr ""
+msgstr "Varış isteği: {city} şehrine ulaşıldı. "
 
 msgid "Destination request. "
-msgstr ""
+msgstr "Varış isteği. "
 
 msgid "Change destination request"
-msgstr ""
+msgstr "Varış isteğini değiştir"
 
 msgid "Pick any reachable region and city on the map."
-msgstr ""
+msgstr "Haritada ulaşılabilir herhangi bir bölge ve şehir seçin."
 
 msgid "Clear destination request"
-msgstr ""
+msgstr "Varış isteğini sil"
 
 msgid "Stop steering dispatch offers toward a requested city."
-msgstr ""
+msgstr "Sevkiyat tekliflerini istenen bir şehre yönlendirmeyi bırakın."
 
 msgid "Destination request: pick a region"
-msgstr ""
+msgstr "Varış isteği: bölge seçin"
 
 msgid "Pick a region, then a city. Escape backs out."
-msgstr ""
+msgstr "Önce bölge, sonra şehir seçin. Escape geri çıkar."
 
 #. placeholders: {region_label}
 msgid "Cities in {region_label}."
-msgstr ""
+msgstr "Şehirler: {region_label}."
 
 #. placeholders: {region_menu_name}
 msgid "Destination request: {region_menu_name}"
-msgstr ""
+msgstr "Varış isteği: {region_menu_name}"
 
 msgid "Escape picks another region."
-msgstr ""
+msgstr "Escape başka bir bölge seçer."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}. You are already there."
-msgstr ""
+msgstr "Varış isteği ayarlandı: {spoken}. Zaten oradasınız."
 
 #. one sentence of a longer line
 msgid "You are already there."
-msgstr ""
+msgstr "Zaten oradasınız."
 
 #. placeholders: {spoken}
 msgid "Destination request set to {spoken}."
-msgstr ""
+msgstr "Varış isteği ayarlandı: {spoken}."
 
 #. placeholders: {spoken}
 msgid "Work dispatch loads toward {spoken}."
-msgstr ""
+msgstr "Sevkiyat yüklerini {spoken} yönünde alın."
 
 msgid "Back to regions"
-msgstr ""
+msgstr "Bölgelere dön"
 
 msgid "time off"
-msgstr ""
+msgstr "izin"
 
 msgid "days"
 msgstr "gün"
@@ -24924,46 +25326,52 @@ msgstr "gün"
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
 msgid "Fully rested.{cycle_note}{board_note}"
-msgstr ""
+msgstr "Tamamen dinlendiniz.{cycle_note}{board_note}"
 
 #. placeholders: {days}, {day_word}, {city_spoken}
 #. one sentence of a longer line
 msgid "Took {days} {day_word} off in {city_spoken}."
-msgstr ""
+msgstr "{city_spoken} şehrinde {days} {day_word} izin yaptınız."
 
 #. placeholders: {days}, {day_word}, {city_spoken}, {clock_text}, {time_of_day}, {cycle_note}, {board_note}
 msgid ""
 "Took {days} {day_word} off in {city_spoken}. It is {clock_text}, "
 "{time_of_day}. Fully rested.{cycle_note}{board_note}"
 msgstr ""
+"{city_spoken} şehrinde {days} {day_word} izin yaptınız. Saat {clock_text}, "
+"{time_of_day}. Tamamen dinlendiniz.{cycle_note}{board_note}"
 
 #. one sentence of a longer line
 msgid "Double tap again to confirm."
-msgstr ""
+msgstr "Onaylamak için yeniden iki kez dokunun."
 
 #. placeholders: {here}, {grouped}
 #. one sentence of a longer line
 msgid "Move your home base to {here} for {grouped} dollars?"
-msgstr ""
+msgstr "Ana üssünüz {grouped} dolara {here} şehrine taşınsın mı?"
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Double tap again to "
 "confirm."
 msgstr ""
+"Ana üssünüz {grouped} dolara {here} şehrine taşınsın mı? Onaylamak için "
+"yeniden iki kez dokunun."
 
 #. placeholders: {here}, {grouped}
 msgid ""
 "Move your home base to {here} for {grouped} dollars? Press Enter again to "
 "confirm."
 msgstr ""
+"Ana üssünüz {grouped} dolara {here} şehrine taşınsın mı? Onaylamak için "
+"yeniden Enter'a basın."
 
 #. one sentence of a longer line
 msgid "Press Enter again to confirm."
-msgstr ""
+msgstr "Onaylamak için yeniden Enter'a basın."
 
 msgid "Take 1 day off: 24 hours"
-msgstr ""
+msgstr "1 gün izin yap: 24 saat"
 
 msgid "Advance 24 hours with full rest."
 msgstr "Tam dinlenmeyle 24 saat ileri git."
@@ -24997,42 +25405,43 @@ msgstr "Tam dinlenmeyle 72 saat ileri git."
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
 msgstr ""
+"Ana üssü {city} şehrine taşı: onaylamak için yeniden iki kez dokunun"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: press Enter again to confirm"
-msgstr ""
+msgstr "Ana üssü {city} şehrine taşı: onaylamak için yeniden Enter'a basın"
 
 #. placeholders: {city}, {fee}
 msgid "Move home base to {city}: {fee} dollars"
-msgstr ""
+msgstr "Ana üssü {city} şehrine taşı: {fee} dolar"
 
 msgid "Relocate your own-authority home base and terminal to this city."
-msgstr ""
+msgstr "Kendi yetki belgeli ana üssünüzü ve terminalinizi bu şehre taşıyın."
 
 msgid "Clear your destination request without waiting."
-msgstr ""
+msgstr "Varış isteğinizi beklemeden silin."
 
 msgid "Browse cities by region"
-msgstr ""
+msgstr "Şehirlere bölgeye göre göz at"
 
 msgid "Escape goes back."
-msgstr ""
+msgstr "Escape geri döner."
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
+msgstr "Boş sür: {region_menu_name}"
 
 #. placeholders: {spoken}, {dist}
 msgid "{spoken}, {dist} empty"
-msgstr ""
+msgstr "{spoken}, {dist} boş"
 
 #. placeholders: {spoken}
 msgid "Choose empty travel mode to {spoken}."
-msgstr ""
+msgstr "Varış {spoken} için boş yolculuk türünü seçin."
 
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
-msgstr ""
+msgstr "Dorsesiz sür, varış {spoken}"
 
 msgid "Empty reposition, uses driving hours"
 msgstr "Boş yer değiştirme, sürüş süresi harcar"
@@ -25041,6 +25450,8 @@ msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
 msgstr ""
+"Ticari boş yer değiştirme. Yakıt ve çalışma süresi harcar. Varışta oranın "
+"iş panosunu açar."
 
 msgid "Personal road trip, uses no hours"
 msgstr "Kişisel yolculuk, süre harcamaz"
@@ -25050,15 +25461,17 @@ msgid ""
 "Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
 "town before driving again."
 msgstr ""
+"Yakıt, yorgunluk, hava ve trafik etkin kalır; yeniden sürmeden önce şehirde "
+"uyuyun ya da izin yapın."
 
 #. one sentence of a longer line
 msgid "No deadline and no hours of service used."
-msgstr ""
+msgstr "Teslim süresi yok, çalışma süresi harcanmaz."
 
 #. placeholders: {cap}
 #. one sentence of a longer line
 msgid "Off-duty personal travel, up to {cap}."
-msgstr ""
+msgstr "Görev dışı kişisel yolculuk, en fazla {cap}."
 
 #. placeholders: {cap}
 msgid ""
@@ -25066,6 +25479,9 @@ msgid ""
 "used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
 "off in town before driving again."
 msgstr ""
+"Görev dışı kişisel yolculuk, en fazla {cap}. Teslim süresi yok, çalışma "
+"süresi harcanmaz. Yakıt, yorgunluk, hava ve trafik etkin kalır; yeniden "
+"sürmeden önce şehirde uyuyun ya da izin yapın."
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25247,10 +25663,14 @@ msgid ""
 "to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
 "company wages. Your US authority ends with it. Press Enter again to do it."
 msgstr ""
+"Firma şoförlüğüne dönmek, sahip olduğunuz bütün çekici ve dorseleri "
+"{grouped} dolara {carrier} firmasına geri verir ve sizi firma maaşıyla "
+"taşıyıcının bir çekicisine geçirir. ABD yetki belgeniz de sona erer. Yapmak "
+"için yeniden Enter'a basın."
 
 #. one sentence of a longer line
 msgid "Your US authority ends with it."
-msgstr ""
+msgstr "ABD yetki belgeniz de sona erer."
 
 #. placeholders: {carrier}, {grouped}
 msgid ""
@@ -25259,10 +25679,14 @@ msgid ""
 "company wages. Your Canadian authority ends with it. Press Enter again to "
 "do it."
 msgstr ""
+"Firma şoförlüğüne dönmek, sahip olduğunuz bütün çekici ve dorseleri "
+"{grouped} dolara {carrier} firmasına geri verir ve sizi firma maaşıyla "
+"taşıyıcının bir çekicisine geçirir. Kanada yetki belgeniz de sona erer. "
+"Yapmak için yeniden Enter'a basın."
 
 #. one sentence of a longer line
 msgid "Your Canadian authority ends with it."
-msgstr ""
+msgstr "Kanada yetki belgeniz de sona erer."
 
 msgid "Not available yet."
 msgstr "Henüz kullanılamıyor."
@@ -25349,6 +25773,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. US authority is a separate "
 "application on this screen."
 msgstr ""
+"Kendi yetki belgeniz etkin. Başlangıç maliyeti {cost} dolar. {left} "
+"dolarınız kaldı. Sevkiyat artık doğrudan yükleri listeliyor. Hesap kesimine "
+"sigorta, uyum, dorse, tır ve faturalama ücretleri dahil. ABD yetki belgesi "
+"bu ekranda ayrı bir başvurudur."
 
 #. one sentence of a longer line
 msgid ""
@@ -25359,15 +25787,15 @@ msgstr ""
 #. placeholders: {cost}
 #. one sentence of a longer line
 msgid "Startup cost {cost} dollars."
-msgstr ""
+msgstr "Başlangıç maliyeti {cost} dolar."
 
 #. one sentence of a longer line
 msgid "US authority is a separate application on this screen."
-msgstr ""
+msgstr "ABD yetki belgesi bu ekranda ayrı bir başvurudur."
 
 #. one sentence of a longer line
 msgid "Canadian authority is a separate application on this screen."
-msgstr ""
+msgstr "Kanada yetki belgesi bu ekranda ayrı bir başvurudur."
 
 #. placeholders: {cost}, {left}
 msgid ""
@@ -25376,6 +25804,10 @@ msgid ""
 "compliance, trailer, truck and billing fees. Canadian authority is a "
 "separate application on this screen."
 msgstr ""
+"Kendi yetki belgeniz etkin. Başlangıç maliyeti {cost} dolar. {left} "
+"dolarınız kaldı. Sevkiyat artık doğrudan yükleri listeliyor. Hesap kesimine "
+"sigorta, uyum, dorse, tır ve faturalama ücretleri dahil. Kanada yetki "
+"belgesi bu ekranda ayrı bir başvurudur."
 
 #. one sentence of a longer line
 msgid "Business status."
@@ -25461,14 +25893,16 @@ msgstr ""
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: double tap again to confirm"
 msgstr ""
+"Ana üssü {here_name} şehrine taşı: onaylamak için yeniden iki kez dokunun"
 
 #. placeholders: {here_name}
 msgid "Move home base to {here_name}: press Enter again to confirm"
 msgstr ""
+"Ana üssü {here_name} şehrine taşı: onaylamak için yeniden Enter'a basın"
 
 #. placeholders: {here_name}, {fee}
 msgid "Move home base to {here_name}: {fee} dollars"
-msgstr ""
+msgstr "Ana üssü {here_name} şehrine taşı: {fee} dolar"
 
 msgid "Authority prep reserve: set"
 msgstr "Yetki hazırlık rezervi: ayrıldı"
@@ -25532,7 +25966,7 @@ msgid "What the transponder still needs."
 msgstr "Transponder için hâlâ gerekenler."
 
 msgid "Escape returns to the garage."
-msgstr ""
+msgstr "Escape garaja döner."
 
 msgid "Trailers"
 msgstr "Dorseler"
@@ -25659,10 +26093,10 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "Her yük için dorseyi taşıyıcı firma verir."
 
 msgid "With your own authority you buy trailers outright."
-msgstr ""
+msgstr "Kendi yetki belgenizle dorseleri peşin satın alırsınız."
 
 msgid "Enter books a course. Escape returns to the terminal."
-msgstr ""
+msgstr "Enter bir kurs ayırır. Escape terminale döner."
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -25756,128 +26190,139 @@ msgid "Return to the terminal menu."
 msgstr "Terminal menüsüne dön."
 
 msgid "US authority: active"
-msgstr ""
+msgstr "ABD yetki belgesi: etkin"
 
 msgid "Canadian authority: active"
-msgstr ""
+msgstr "Kanada yetki belgesi: etkin"
 
 msgid ""
 "Dispatch lists loads into the United States, and through it to other "
 "provinces."
 msgstr ""
+"Sevkiyat Amerika Birleşik Devletleri'ne ve oradan geçerek diğer eyaletlere "
+"giden yükleri listeler."
 
 msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
 msgstr ""
+"Sevkiyat Kanada'ya ve Kanada üzerinden Alaska'ya giden yükleri listeler."
 
 #. placeholders: {day}
 msgid "US authority: applied, approval expected {day}"
-msgstr ""
+msgstr "ABD yetki belgesi: başvuruldu, beklenen onay {day}"
 
 #. placeholders: {day}
 msgid "Canadian authority: applied, approval expected {day}"
-msgstr ""
+msgstr "Kanada yetki belgesi: başvuruldu, beklenen onay {day}"
 
 msgid "Loads into the United States open when the approval comes through."
-msgstr ""
+msgstr "Amerika Birleşik Devletleri'ne giden yükler onay gelince açılır."
 
 msgid "Loads into Canada open when the approval comes through."
-msgstr ""
+msgstr "Kanada'ya giden yükler onay gelince açılır."
 
 #. placeholders: {fee}
 msgid "Apply for US authority: {fee} dollars"
-msgstr ""
+msgstr "ABD yetki belgesine başvur: {fee} dolar"
 
 #. placeholders: {fee}
 msgid "Apply for Canadian authority: {fee} dollars"
-msgstr ""
+msgstr "Kanada yetki belgesine başvur: {fee} dolar"
 
 msgid ""
 "Opens loads into the United States, and through it to other provinces. "
 "Approval takes about 10 days."
 msgstr ""
+"Amerika Birleşik Devletleri'ne ve oradan geçerek diğer eyaletlere giden "
+"yükleri açar. Onay yaklaşık 10 gün sürer."
 
 msgid ""
 "Opens loads into Canada, and through Canada to Alaska. Approval takes about "
 "10 days."
 msgstr ""
+"Kanada'ya ve Kanada üzerinden Alaska'ya giden yükleri açar. Onay yaklaşık "
+"10 gün sürer."
 
 msgid "US authority locked"
-msgstr ""
+msgstr "ABD yetki belgesi kilitli"
 
 msgid "Canadian authority locked"
-msgstr ""
+msgstr "Kanada yetki belgesi kilitli"
 
 msgid "What the application still needs."
-msgstr ""
+msgstr "Başvuru için hâlâ gerekenler."
 
 #. one sentence of a longer line
 msgid "US authority locked."
-msgstr ""
+msgstr "ABD yetki belgesi kilitli."
 
 #. placeholders: {reasons}
 msgid "US authority locked. {reasons}"
-msgstr ""
+msgstr "ABD yetki belgesi kilitli. {reasons}"
 
 #. one sentence of a longer line
 msgid "Canadian authority locked."
-msgstr ""
+msgstr "Kanada yetki belgesi kilitli."
 
 #. placeholders: {reasons}
 msgid "Canadian authority locked. {reasons}"
-msgstr ""
+msgstr "Kanada yetki belgesi kilitli. {reasons}"
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for US authority: {fee} dollars."
-msgstr ""
+msgstr "ABD yetki belgesine başvurdunuz: {fee} dolar."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for US authority: {fee} dollars. You have {left} dollars left. "
 "Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"ABD yetki belgesine başvurdunuz: {fee} dolar. {left} dolarınız kaldı. Onay "
+"yaklaşık 10 gün sürer ve siz sürerken gelir."
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
+msgstr "Onay yaklaşık 10 gün sürer ve siz sürerken gelir."
 
 #. placeholders: {fee}
 #. one sentence of a longer line
 msgid "Applied for Canadian authority: {fee} dollars."
-msgstr ""
+msgstr "Kanada yetki belgesine başvurdunuz: {fee} dolar."
 
 #. placeholders: {fee}, {left}
 msgid ""
 "Applied for Canadian authority: {fee} dollars. You have {left} dollars "
 "left. Approval takes about 10 days and comes through while you drive."
 msgstr ""
+"Kanada yetki belgesine başvurdunuz: {fee} dolar. {left} dolarınız kaldı. "
+"Onay yaklaşık 10 gün sürer ve siz sürerken gelir."
 
 #. placeholders: {day}
 #. one sentence of a longer line
 msgid "Approval expected {day}."
-msgstr ""
+msgstr "Beklenen onay: {day}."
 
 #. one sentence of a longer line
 msgid "US authority applied for."
-msgstr ""
+msgstr "ABD yetki belgesine başvuruldu."
 
 #. placeholders: {day}
 msgid "US authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "ABD yetki belgesine başvuruldu. Beklenen onay: {day}."
 
 #. one sentence of a longer line
 msgid "Canadian authority applied for."
-msgstr ""
+msgstr "Kanada yetki belgesine başvuruldu."
 
 #. placeholders: {day}
 msgid "Canadian authority applied for. Approval expected {day}."
-msgstr ""
+msgstr "Kanada yetki belgesine başvuruldu. Beklenen onay: {day}."
 
 msgid "US authority active."
-msgstr ""
+msgstr "ABD yetki belgesi etkin."
 
 msgid "Canadian authority active."
-msgstr ""
+msgstr "Kanada yetki belgesi etkin."
 
 msgid "Owner-operator buy-in"
 msgstr "Kendi tırının sahibi şoför geçişi"
@@ -25995,71 +26440,76 @@ msgid "Move to another carrier. {join}"
 msgstr "Başka taşıyıcı firmaya geç. {join}"
 
 msgid "What you need before another carrier can hire you."
-msgstr ""
+msgstr "Başka bir taşıyıcı firmanın sizi işe alabilmesi için gerekenler."
 
 msgid "Move to another carrier"
-msgstr ""
+msgstr "Başka taşıyıcı firmaya geç"
 
 msgid ""
 "Review another company's driving seat, with or without moving your home."
 msgstr ""
+"Başka bir firmanın şoför koltuğunu inceleyin; evinizi taşıyarak ya da "
+"taşımadan."
 
 msgid "Choose a carrier to review its offer."
-msgstr ""
+msgstr "Teklifini incelemek için bir taşıyıcı firma seçin."
 
 msgid "Carrier openings with relocation"
-msgstr ""
+msgstr "Taşınma gerektiren taşıyıcı firma ilanları"
 
 msgid "Confirm carrier change"
-msgstr ""
+msgstr "Taşıyıcı firma değişikliğini onayla"
 
 msgid "That carrier offer is no longer available."
-msgstr ""
+msgstr "O taşıyıcı firma teklifi artık geçerli değil."
 
 #. one sentence of a longer line
 msgid ""
 "You leave your current company truck and start in the new carrier's truck."
-msgstr ""
+msgstr "Mevcut firma tırınızı bırakıp yeni taşıyıcının tırıyla başlarsınız."
 
 #. one sentence of a longer line
 msgid "Your level and record carry over."
-msgstr ""
+msgstr "Seviyeniz ve siciliniz aktarılır."
 
 #. placeholders: {offer}, {current}
 msgid ""
 "{offer}. You leave your current company truck and start in the new "
 "carrier's truck. Your level and record carry over. {current}"
 msgstr ""
+"{offer}. Mevcut firma tırınızı bırakıp yeni taşıyıcının tırıyla "
+"başlarsınız. Seviyeniz ve siciliniz aktarılır. {current}"
 
 msgid "Keep my current carrier"
-msgstr ""
+msgstr "Mevcut taşıyıcımla kal"
 
 msgid "Accept offer and move"
-msgstr ""
+msgstr "Teklifi kabul et ve taşın"
 
 msgid "Look for work with relocation"
-msgstr ""
+msgstr "Taşınma gerektiren iş ara"
 
 msgid ""
 "Browse carriers hiring in other regions, including across the border."
 msgstr ""
+"Sınırın ötesi dahil, başka bölgelerde işe alım yapan taşıyıcılara göz atın."
 
 msgid "United States"
-msgstr ""
+msgstr "Amerika Birleşik Devletleri"
 
 #. placeholders: {offer}, {country}
 msgid "Move to {offer}, {country}"
-msgstr ""
+msgstr "Geç: {offer}, {country}"
 
 #. placeholders: {offer}
 msgid "Move to {offer}"
-msgstr ""
+msgstr "Geç: {offer}"
 
 msgid "Review the offer and where the company truck is waiting."
-msgstr ""
+msgstr "Teklifi ve firma tırının nerede beklediğini inceleyin."
 
 msgid "Back to previous menu"
-msgstr ""
+msgstr "Önceki menüye dön"
 
 msgid "Upgrades"
 msgstr "Yükseltmeler"
@@ -26067,6 +26517,7 @@ msgstr "Yükseltmeler"
 msgid ""
 "Enter buys the next tier, F1 is details. Escape returns to the garage."
 msgstr ""
+"Enter sonraki kademeyi satın alır, F1 ayrıntılar. Escape garaja döner."
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -26293,18 +26744,20 @@ msgstr "Yakıt al: {volume_text}"
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Diesel here is {f} Canadian dollars a liter."
-msgstr ""
+msgstr "Burada dizelin litresi {f} Kanada doları."
 
 #. placeholders: {liters_text}, {grouped}
 #. one sentence of a longer line
 msgid "Refuel {liters_text} for {grouped} dollars."
-msgstr ""
+msgstr "{liters_text} yakıt almak {grouped} dolar tutar."
 
 #. placeholders: {liters_text}, {grouped}, {f}
 msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter."
 msgstr ""
+"{liters_text} yakıt almak {grouped} dolar tutar. Burada dizelin litresi {f} "
+"Kanada doları."
 
 #. placeholders: {f}, {grouped}
 msgid "Refuel {f} gallons for {grouped} dollars"
@@ -26651,10 +27104,10 @@ msgid ""
 msgstr "Tır {grouped} dolara yıkandı. {grouped2} dolarınız kaldı."
 
 msgid "Garage."
-msgstr ""
+msgstr "Garaj."
 
 msgid "Home terminal shop discount applied."
-msgstr ""
+msgstr "Ana terminal atölye indirimi uygulandı."
 
 msgid "Shut down the engine"
 msgstr "Motoru kapat"
@@ -26818,7 +27271,7 @@ msgstr ""
 "sunulmaz."
 
 msgid "Escape repeats the pickup status."
-msgstr ""
+msgstr "Escape yükleme durumunu tekrarlar."
 
 msgid "loaded"
 msgstr "yüklü"
@@ -26958,41 +27411,45 @@ msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Değişim {f} dakika sürdü."
 
 msgid "waiting for pickup opening"
-msgstr ""
+msgstr "yükleme açılışı bekleniyor"
 
 #. placeholders: {clock}
 #. one sentence of a longer line
 msgid "It is {clock}."
-msgstr ""
+msgstr "Saat {clock}."
 
 #. one sentence of a longer line
 msgid "Ready to check in."
-msgstr ""
+msgstr "Kayıt yaptırmaya hazır."
 
 #. placeholders: {f}
 #. one sentence of a longer line
 msgid "Waited {f} hours until pickup opening."
-msgstr ""
+msgstr "Yükleme açılışına kadar {f} saat beklediniz."
 
 #. placeholders: {f}, {clock}
 msgid ""
 "Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
 msgstr ""
+"Yükleme açılışına kadar {f} saat beklediniz. Saat {clock}. Kayıt yaptırmaya "
+"hazır."
 
 #. one sentence of a longer line
 msgid "Choose Wait for pickup to rest until opening."
-msgstr ""
+msgstr "Açılışa kadar dinlenmek için Yüklemeyi bekle seçeneğini seçin."
 
 #. placeholders: {when}, {f}
 #. one sentence of a longer line
 msgid "The freight is not ready until {when}, about {f} hours from now."
-msgstr ""
+msgstr "Yük şu saate kadar hazır değil: {when}, yaklaşık {f} saat sonra."
 
 #. placeholders: {when}, {f}
 msgid ""
 "The freight is not ready until {when}, about {f} hours from now. Choose "
 "Wait for pickup to rest until opening."
 msgstr ""
+"Yük şu saate kadar hazır değil: {when}, yaklaşık {f} saat sonra. Açılışa "
+"kadar dinlenmek için Yüklemeyi bekle seçeneğini seçin."
 
 msgid "shipper check-in"
 msgstr "yükleyicide kayıt"
@@ -27243,7 +27700,7 @@ msgstr "Varıldı: {facility}."
 
 #. placeholders: {when}, {f}
 msgid "Wait for pickup at {when} ({f} hours)"
-msgstr ""
+msgstr "Yüklemeyi bekle: {when} ({f} saat)"
 
 msgid "Rests in the berth until the shipping office opens."
 msgstr "Sevkiyat ofisi açılana kadar yatakta dinlenir."
@@ -27391,7 +27848,7 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr "Hız sabitleyici: duraklatıldı   Hız sabitleyici hızı: {target}"
 
 msgid "Enter starts the drive."
-msgstr ""
+msgstr "Enter sürüşü başlatır."
 
 msgid "Route planning"
 msgstr "Güzergâh planlama"
@@ -28466,7 +28923,7 @@ msgid "pickup drive"
 msgstr "yükleme yolculuğu"
 
 msgid "personal road trip"
-msgstr ""
+msgstr "kişisel yolculuk"
 
 msgid "loaded delivery"
 msgstr "yüklü teslimat"
@@ -28481,11 +28938,13 @@ msgid ""
 "Resuming {drive_name}: {destination}. {progress} {hours_used} hours in. "
 "{now}. {mode}. {report_lead}. {status}"
 msgstr ""
+"Devam ediliyor, {drive_name}: {destination}. {progress} {hours_used} "
+"saattir yoldasınız. {now}. {mode}. {report_lead}. {status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in."
-msgstr ""
+msgstr "{progress} {hours_used} saattir yoldasınız."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {deadline_game_h}, {now}, {mode}, {report_lead}, {status}
 msgid ""
@@ -28503,18 +28962,21 @@ msgstr "{progress} {deadline_game_h} saatin {hours_used} saati kullanıldı."
 #. placeholders: {drive_name}, {destination}
 #. one sentence of a longer line
 msgid "Resuming {drive_name} to {destination}."
-msgstr ""
+msgstr "Devam ediliyor: {drive_name}, varış {destination}."
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
 msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in, "
 "no deadline. {now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Devam ediliyor: {drive_name}, varış {destination}. {progress} {hours_used} "
+"saattir yoldasınız, teslim süresi yok. {now}. {transmission} {report_lead}. "
+"{status}"
 
 #. placeholders: {progress}, {hours_used}
 #. one sentence of a longer line
 msgid "{progress} {hours_used} hours in, no deadline."
-msgstr ""
+msgstr "{progress} {hours_used} saattir yoldasınız, teslim süresi yok."
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -28554,6 +29016,7 @@ msgstr "Saat {now}."
 msgid "delivery"
 msgstr "teslimat"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "bond"
 msgstr ""
 
@@ -28659,35 +29122,46 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Cleared in bond."
-msgstr ""
+msgstr "Transit rejimiyle geçiş onaylandı."
 
 #. placeholders: {country}
 msgid "Cleared in bond. Welcome to {country}."
 msgstr ""
+"Transit rejimiyle geçiş onaylandı. {country} topraklarına hoş geldiniz."
 
 #. one sentence of a longer line
 msgid "Officers examine the trailer for 45 minutes, then clear you in bond."
 msgstr ""
+"Memurlar dorseyi 45 dakika inceler, sonra transit rejimiyle geçmenize izin "
+"verir."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you in bond. Welcome to {country}."
 msgstr ""
+"İkincil denetime yönlendirildiniz. Memurlar dorseyi 45 dakika inceler, "
+"sonra transit rejimiyle geçmenize izin verir. {country} topraklarına hoş "
+"geldiniz."
 
 #. placeholders: {country}
 msgid "Cleared. The bond is closed. Welcome to {country}."
 msgstr ""
+"Geçiş onaylandı. Transit rejimi kapatıldı. {country} topraklarına hoş "
+"geldiniz."
 
 #. one sentence of a longer line
 msgid "The bond is closed."
-msgstr ""
+msgstr "Transit rejimi kapatıldı."
 
 #. placeholders: {country}
 msgid ""
 "Referred to secondary inspection. Officers examine the trailer for 45 "
 "minutes, then clear you. The bond is closed. Welcome to {country}."
 msgstr ""
+"İkincil denetime yönlendirildiniz. Memurlar dorseyi 45 dakika inceler, "
+"sonra geçmenize izin verir. Transit rejimi kapatıldı. {country} "
+"topraklarına hoş geldiniz."
 
 #. one sentence of a longer line
 msgid ""
@@ -28702,30 +29176,40 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "eManifest filed for this load."
 msgstr ""
+"{booth}, {agency}. Memur pasaportunuzu istiyor ve bu yük için gönderilen "
+"eManifest'i kontrol ediyor."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest and "
 "bond for this load."
 msgstr ""
+"Memur pasaportunuzu istiyor ve bu yükün transit manifestosunu ve teminatını "
+"kontrol ediyor."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest and bond for this load."
 msgstr ""
+"{booth}, {agency}. Memur pasaportunuzu istiyor ve bu yükün transit "
+"manifestosunu ve teminatını kontrol ediyor."
 
 #. one sentence of a longer line
 msgid ""
 "The officer asks for your passport and checks the in-transit manifest for "
 "this load."
 msgstr ""
+"Memur pasaportunuzu istiyor ve bu yükün transit manifestosunu kontrol "
+"ediyor."
 
 #. placeholders: {booth}, {agency}
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
+"{booth}, {agency}. Memur pasaportunuzu istiyor ve bu yükün transit "
+"manifestosunu kontrol ediyor."
 
 msgid "Answer the officer's questions and hand over your documents"
 msgstr "Memurun sorularını yanıtlayın ve belgelerinizi verin"
@@ -28747,7 +29231,7 @@ msgstr "Çalışma ve dinlenme süreleri durduruldu, teslim süresi yok."
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
 msgid "{now} Personal road trip, arrival in {eta} hours."
-msgstr ""
+msgstr "{now} Kişisel yolculuk, varış {eta} saat sonra."
 
 #. placeholders: {now}, {eta}
 msgid ""
@@ -28761,12 +29245,16 @@ msgstr ""
 msgid ""
 "Driving on your hours past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"75 kilometrelik kişisel kullanım aşıldı; çalışma sürenizden sürüyorsunuz, "
+"teslim süresi yok."
 
 #. placeholders: {now}, {eta}
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
 "past the 75 kilometers of personal use, no deadline."
 msgstr ""
+"{now} Kişisel yolculuk, varış {eta} saat sonra. 75 kilometrelik kişisel "
+"kullanım aşıldı; çalışma sürenizden sürüyorsunuz, teslim süresi yok."
 
 #. placeholders: {tail}
 #. one sentence of a longer line
@@ -29043,24 +29531,28 @@ msgstr ""
 #. placeholders: {favorite}
 #. one sentence of a longer line
 msgid "{favorite} saves the station as a favorite."
-msgstr ""
+msgstr "{favorite} istasyonu favorilere kaydeder."
 
 #. placeholders: {favorite}, {remove_favorite}
 msgid ""
 "{favorite} saves the station as a favorite. {remove_favorite} removes it "
 "from favorites."
 msgstr ""
+"{favorite} istasyonu favorilere kaydeder. {remove_favorite} favorilerden "
+"çıkarır."
 
 #. placeholders: {remove_favorite}
 #. one sentence of a longer line
 msgid "{remove_favorite} removes it from favorites."
-msgstr ""
+msgstr "{remove_favorite} favorilerden çıkarır."
 
 #. placeholders: {radio_status}
 msgid ""
 "{radio_status} speaks station, favorite status, volume, and streamer-safe "
 "status."
 msgstr ""
+"{radio_status} istasyonu, favori durumunu, ses düzeyini ve yayıncı için "
+"güvenli mod durumunu söyler."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -29330,7 +29822,7 @@ msgstr ""
 
 #. placeholders: {wipers}
 msgid "{wipers} wipers."
-msgstr ""
+msgstr "{wipers}: silecekler."
 
 #. placeholders: {engine_brake}
 msgid "{engine_brake} engine brake."
@@ -29529,6 +30021,9 @@ msgid ""
 "{radio_status} reads radio status including whether the station is a "
 "favorite, and {now_playing} says what is playing."
 msgstr ""
+"{radio} radyoyu açar ya da kapatır, {favorite} favori kaydeder ya da "
+"çıkarır, {radio_status} istasyonun favori olup olmadığı dahil radyo "
+"durumunu okur, {now_playing} ne çaldığını söyler."
 
 msgid "Start pauses and unpauses."
 msgstr "Start duraklatır ve devam ettirir."
@@ -30164,7 +30659,7 @@ msgid "Fatigue: {fatigue} percent, {band}"
 msgstr "Yorgunluk: yüzde {fatigue}, {band}"
 
 msgid "Hours of service: paused (personal road trip)."
-msgstr ""
+msgstr "Çalışma ve dinlenme süreleri: durduruldu (kişisel yolculuk)."
 
 #. placeholders: {context}
 msgid "HOS route: {context}"
@@ -30572,7 +31067,7 @@ msgid " Engine off, air {psi} psi."
 msgstr " Motor kapalı, hava {psi} psi."
 
 msgid "Personal road trip, no deadline."
-msgstr ""
+msgstr "Kişisel yolculuk, teslim süresi yok."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -31681,7 +32176,7 @@ msgstr ""
 "içinde üçüncü kez ararsanız sevkiyat güveni düşer."
 
 msgid "Hang up and go back."
-msgstr ""
+msgstr "Kapat ve geri dön."
 
 msgid "leg"
 msgstr "etap"
@@ -31716,6 +32211,8 @@ msgstr " Zincir kuralı yürürlükte ve kullanılabilir zincir yok."
 
 msgid " No usable chains, stopped on a grade too icy to climb."
 msgstr ""
+" Kullanılabilir zincir yok, tırmanılamayacak kadar buzlu bir yokuşta "
+"duruyorsunuz."
 
 #. placeholders: {cargo_damage_pct}
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -31939,6 +32436,8 @@ msgid ""
 "You have no chains that can go on, and the grade is too icy to climb. I'm "
 "sending road service out with a new set."
 msgstr ""
+"Takılabilecek zinciriniz yok ve yokuş tırmanılamayacak kadar buzlu. Yeni "
+"bir takımla yol yardımı gönderiyorum."
 
 msgid ""
 "You have no chains that can go on, and the chain law is up. I'm sending "
@@ -32179,13 +32678,15 @@ msgstr "seç"
 #. one sentence of a longer line
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "Bir polis geçerken tıra baktı ve şunu gördü: {detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A police officer looked the truck over as they passed and saw {detail}. "
 "They are pulling you in for a walk-around inspection."
 msgstr ""
+"Bir polis geçerken tıra baktı ve şunu gördü: {detail}. Sizi tırın "
+"çevresinde denetim için kenara çekiyor."
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
@@ -32194,18 +32695,20 @@ msgstr "Sizi tırın çevresinde denetim için kenara çekiyor."
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper looked the truck over as they passed and saw {detail}."
-msgstr ""
+msgstr "Bir eyalet polisi geçerken tıra baktı ve şunu gördü: {detail}."
 
 #. placeholders: {detail}
 msgid ""
 "A trooper looked the truck over as they passed and saw {detail}. They are "
 "pulling you in for a walk-around inspection."
 msgstr ""
+"Bir eyalet polisi geçerken tıra baktı ve şunu gördü: {detail}. Sizi tırın "
+"çevresinde denetim için kenara çekiyor."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A police officer saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Bir polis şunu gördü: {detail}. Tıra bakmak istiyor."
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -32220,35 +32723,46 @@ msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {detail}. Tıra bakmak "
+"istiyor. Sinyal vermek için iki kez dokunun, sonra emniyet şeridinde durun."
 
 #. placeholders: {detail}
 #. one sentence of a longer line
 msgid "A trooper saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Bir eyalet polisi şunu gördü: {detail}. Tıra bakmak istiyor."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {detail}. Tıra "
+"bakmak istiyor. Sinyal vermek için iki kez dokunun, sonra emniyet şeridinde "
+"durun."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {detail}. Tıra bakmak "
+"istiyor. {control_hint} ile sinyal verin ve emniyet şeridinde durun."
 
 #. placeholders: {detail}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {detail}. Tıra "
+"bakmak istiyor. {control_hint} ile sinyal verin ve emniyet şeridinde durun."
 
 #. placeholders: {detail}
 msgid ""
 "Lights and siren behind you. A police officer saw {detail} and wants a look "
 "at the truck. Signal and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {detail}. Tıra bakmak "
+"istiyor. Sinyal verin ve emniyet şeridinde durun."
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
@@ -32259,52 +32773,66 @@ msgid ""
 "Lights and siren behind you. A trooper saw {detail} and wants a look at the "
 "truck. Signal and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {detail}. Tıra "
+"bakmak istiyor. Sinyal verin ve emniyet şeridinde durun."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A police officer saw {seen}."
-msgstr ""
+msgstr "Bir polis şunu gördü: {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Double tap to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {seen}. Sinyal vermek "
+"için iki kez dokunun, sonra emniyet şeridinde durun."
 
 #. placeholders: {seen}
 #. one sentence of a longer line
 msgid "A trooper saw {seen}."
-msgstr ""
+msgstr "Bir eyalet polisi şunu gördü: {seen}."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
 "then stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {seen}. Sinyal "
+"vermek için iki kez dokunun, sonra emniyet şeridinde durun."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {seen}. {control_hint} "
+"ile sinyal verin ve emniyet şeridinde durun."
 
 #. placeholders: {seen}, {control_hint}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal with "
 "{control_hint} and stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {seen}. "
+"{control_hint} ile sinyal verin ve emniyet şeridinde durun."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A police officer saw {seen}. Signal and stop "
 "on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir polis şunu gördü: {seen}. Sinyal verin ve "
+"emniyet şeridinde durun."
 
 #. placeholders: {seen}
 msgid ""
 "Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
 "shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir eyalet polisi şunu gördü: {seen}. Sinyal "
+"verin ve emniyet şeridinde durun."
 
 msgid "observed"
 msgstr "gözlendi"
@@ -32317,12 +32845,16 @@ msgid ""
 "A police officer saw visible truck damage at {damage_pct} percent and "
 "ordered a roadside safety inspection."
 msgstr ""
+"Bir polis tırda yüzde {damage_pct} görünür hasar gördü ve yol kenarı "
+"güvenlik denetimi istedi."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A trooper saw visible truck damage at {damage_pct} percent and ordered a "
 "roadside safety inspection."
 msgstr ""
+"Bir eyalet polisi tırda yüzde {damage_pct} görünür hasar gördü ve yol "
+"kenarı güvenlik denetimi istedi."
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "Yeniden otoyoldasınız. Tırı bir sonraki güvenli molada onarın."
@@ -32331,28 +32863,32 @@ msgid ""
 "A police officer saw you running the chain control without chains on the "
 "drives."
 msgstr ""
+"Bir polis, çekici tekerleklerde zincir olmadan zincir kontrolünden "
+"geçtiğinizi gördü."
 
 msgid ""
 "A trooper saw you running the chain control without chains on the drives."
 msgstr ""
+"Bir eyalet polisi, çekici tekerleklerde zincir olmadan zincir kontrolünden "
+"geçtiğinizi gördü."
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr "Yeniden otoyoldasınız. Bir sonraki kontrolden önce zincir takın."
 
 msgid "A police officer watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "Bir polis öndeki araca iyice yanaştığınızı gördü."
 
 msgid "A trooper watched you close right up on the vehicle ahead."
-msgstr ""
+msgstr "Bir eyalet polisi öndeki araca iyice yanaştığınızı gördü."
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "Yeniden otoyoldasınız. Arada mesafe bırakın."
 
 msgid "A police officer saw you running dark."
-msgstr ""
+msgstr "Bir polis farlarınız kapalı gittiğinizi gördü."
 
 msgid "A trooper saw you running dark."
-msgstr ""
+msgstr "Bir eyalet polisi farlarınız kapalı gittiğinizi gördü."
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr ""
@@ -32360,30 +32896,31 @@ msgstr ""
 
 #. placeholders: {what}
 msgid "A police officer pulled you over for {what}."
-msgstr ""
+msgstr "Bir polis sizi şu nedenle durdurdu: {what}."
 
 #. placeholders: {what}
 msgid "A trooper pulled you over for {what}."
-msgstr ""
+msgstr "Bir eyalet polisi sizi şu nedenle durdurdu: {what}."
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "Yeniden otoyoldasınız. Sollama dışında sağda kalın."
 
 msgid "you running with no lights"
-msgstr ""
+msgstr "ışıksız sürüş"
 
 msgid "you following too close"
-msgstr ""
+msgstr "çok yakın takip"
 
 msgid "you in a left lane closed to trucks"
-msgstr ""
+msgstr "tırlara kapalı sol şeritte sürüş"
 
 msgid "you running without chains"
-msgstr ""
+msgstr "zincirsiz sürüş"
 
 msgid "you driving with visible damage"
-msgstr ""
+msgstr "görünür hasarla sürüş"
 
+# leave empty: an unreachable fallback, never spoken
 msgid "you"
 msgstr ""
 
@@ -32640,7 +33177,7 @@ msgid "Pulling into the destination facility."
 msgstr "Varış tesisine giriliyor."
 
 msgid "Parked at the ferry terminal."
-msgstr ""
+msgstr "Feribot terminaline park edildi."
 
 msgid "Parked at destination. Dock and deliver."
 msgstr "Varış yerinde park edildi. Rampaya yanaşıp teslim edin."
@@ -33103,7 +33640,7 @@ msgid " for the {speed_value} limit"
 msgstr " {speed_value} hız sınırı için"
 
 msgid "for the lower limit ahead"
-msgstr ""
+msgstr "ileride düşük sınır için"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit ahead"
@@ -33664,10 +34201,10 @@ msgstr ""
 "Kavşaktaki bir devriye aracı {offense} ihlalinizi gördü ve sizi uyarıyor."
 
 msgid "A police officer saw it"
-msgstr ""
+msgstr "Bir polis gördü"
 
 msgid "A trooper saw it"
-msgstr ""
+msgstr "Bir eyalet polisi gördü"
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "Kavşakta bekleyen bir devriye aracı bunu gördü"
@@ -34984,7 +35521,7 @@ msgid "ELD: personal road trip, hours of service paused."
 msgstr "ELD: Kişisel yolculuk, çalışma ve dinlenme süreleri durduruldu."
 
 msgid "ELD route note: rest in town before opening the dispatch board."
-msgstr ""
+msgstr "ELD rota notu: iş panosunu açmadan önce şehirde dinlenin."
 
 # same as English
 #. placeholders: {summary}
@@ -35105,22 +35642,22 @@ msgstr "Devam et: {name}"
 
 #. placeholders: {before}, {arrive}
 msgid "Route: {before}, then the ferry to {arrive}."
-msgstr ""
+msgstr "Rota: {before}, sonra feribotla varış {arrive}."
 
 #. placeholders: {depart}, {arrive}
 msgid "Route: the ferry from {depart} to {arrive}."
-msgstr ""
+msgstr "Rota: feribotla {depart} - {arrive}."
 
 #. placeholders: {depart}, {arrive}, {after}
 msgid "Route: the ferry from {depart} to {arrive}, then {after}."
-msgstr ""
+msgstr "Rota: feribotla {depart} - {arrive}, sonra {after}."
 
 #. placeholders: {before}, {arrive}, {after}
 msgid "Route: {before}, the ferry to {arrive}, then {after}."
-msgstr ""
+msgstr "Rota: {before}, feribotla varış {arrive}, sonra {after}."
 
 msgid "Personal road trip complete"
-msgstr ""
+msgstr "Kişisel yolculuk tamamlandı"
 
 msgid "Repositioned"
 msgstr "Yer değiştirildi"
@@ -35150,7 +35687,7 @@ msgstr "Yakıt yüzde {f2}."
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 msgid "Reached {destination} in {f} hours."
-msgstr ""
+msgstr "{f} saatte varıldı: {destination}."
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 msgid ""
@@ -35158,10 +35695,13 @@ msgid ""
 "{service_area_phrase}. Take a sleep or time off here before opening the "
 "dispatch board. Fuel {f2} percent."
 msgstr ""
+"{f} saatte varıldı: {destination}. Saat {clock_text}. Park edildi: "
+"{service_area_phrase}. İş panosunu açmadan önce burada uyuyun ya da izin "
+"yapın. Yakıt yüzde {f2}."
 
 #. one sentence of a longer line
 msgid "Take a sleep or time off here before opening the dispatch board."
-msgstr ""
+msgstr "İş panosunu açmadan önce burada uyuyun ya da izin yapın."
 
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
@@ -35190,7 +35730,7 @@ msgstr "{pay_clause}Park edildi: {service_area_phrase}."
 
 #. placeholders: {goal_city_name}
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
+msgstr "Varış isteğinize ulaştınız: {goal_city_name}."
 
 #. placeholders: {f}
 msgid "The empty run added {f} percent truck damage."
@@ -35409,7 +35949,7 @@ msgstr ""
 #. placeholders: {destination}
 msgid ""
 "Second leg of your tour to {destination} is waiting on the dispatch board."
-msgstr ""
+msgstr "Turunuzun ikinci etabı iş panosunda bekliyor, varış {destination}."
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -35783,7 +36323,7 @@ msgid "call"
 msgstr "ara"
 
 msgid "Arrows navigate, Enter selects."
-msgstr ""
+msgstr "Oklar gezinir, Enter seçer."
 
 msgid "Destination facility"
 msgstr "Varış tesisi"
@@ -35979,38 +36519,38 @@ msgstr "Teslimat hesap kesiminden önce durmanız gerekir."
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Checked in for the ferry to {city}."
-msgstr ""
+msgstr "Feribot için kayıt yaptırıldı, varış {city}."
 
 #. placeholders: {city}, {sails}
 msgid "Checked in for the ferry to {city}. Sails {sails}."
-msgstr ""
+msgstr "Feribot için kayıt yaptırıldı, varış {city}. Kalkış {sails}."
 
 #. placeholders: {sails}
 #. one sentence of a longer line
 msgid "Rebooked for {sails}."
-msgstr ""
+msgstr "Yeni kalkış: {sails}."
 
 #. placeholders: {city}, {sailed}
 #. one sentence of a longer line
 msgid "The ferry to {city} sailed {sailed}."
-msgstr ""
+msgstr "{city} feribotu kalktı: {sailed}."
 
 #. placeholders: {city}, {sailed}, {sails}
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
-msgstr ""
+msgstr "{city} feribotu kalktı: {sailed}. Yeni kalkış: {sails}."
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} görev dışı.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
-msgstr ""
+msgstr "{span_text} görev dışı.{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} dinlenme.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
@@ -36020,15 +36560,15 @@ msgstr "{span_text} dinlenme.{fare}"
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "Kalkış {sails}. Varış {arrives}. {span_text} kabin yatağında.{fare}"
 
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} in the sleeper berth.{fare}"
-msgstr ""
+msgstr "{span_text} kabin yatağında.{fare}"
 
 msgid "Board the ferry"
-msgstr ""
+msgstr "Feribota bin"
 
 msgid "Saves the drive at this stop."
 msgstr "Sürüşü bu mola yerinde kaydeder."
@@ -36078,14 +36618,14 @@ msgid "Status"
 msgstr "Durum"
 
 msgid "personal road trip, no deadline"
-msgstr ""
+msgstr "kişisel yolculuk, teslim süresi yok"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "Teslim süresine {f} saat, teslim saati {deadline_appointment}"
 
 msgid "Load: personal road trip, no trailer"
-msgstr ""
+msgstr "Yük: kişisel yolculuk, dorse yok"
 
 #. placeholders: {tons}, {cargo_label}, {gross}
 #. one sentence of a longer line
@@ -36554,7 +37094,7 @@ msgid "Abandon job?"
 msgstr "İşten vazgeçilsin mi?"
 
 msgid "Personal road trip, no penalty, returns you to the origin city."
-msgstr ""
+msgstr "Kişisel yolculuk, ceza yok, sizi çıkış şehrine geri götürür."
 
 msgid "Costs reputation, no money, and returns you to the origin city."
 msgstr "İtibara mal olur, para cezası yok, sizi çıkış şehrine geri götürür."
@@ -36569,15 +37109,17 @@ msgstr "Dönüş: {where_}."
 
 #. one sentence of a longer line
 msgid "No freight, no penalty."
-msgstr ""
+msgstr "Yük yok, ceza yok."
 
 #. one sentence of a longer line
 msgid "Personal road trip ended."
-msgstr ""
+msgstr "Kişisel yolculuk sona erdi."
 
 #. placeholders: {where_}
 msgid "Personal road trip ended. No freight, no penalty. Back in {where_}."
 msgstr ""
+"Kişisel yolculuk sona erdi. Yük yok, ceza yok. Yeniden buradasınız: "
+"{where_}."
 
 #. one sentence of a longer line
 msgid "Dispatch assignment abandoned."
@@ -37699,6 +38241,8 @@ msgid ""
 "Refuel {liters_text} for {grouped} dollars. Diesel here is {f} Canadian "
 "dollars a liter. {margin}"
 msgstr ""
+"{liters_text} yakıt almak {grouped} dolar tutar. Burada dizelin litresi {f} "
+"Kanada doları. {margin}"
 
 #. placeholders: {f}, {grouped}
 #. one sentence of a longer line
@@ -37856,7 +38400,7 @@ msgstr "Duş hakkını kullan, {shower_credits} hak var"
 
 #. placeholders: {volume_text}
 msgid "A shower credit from fueling {volume_text} or more."
-msgstr ""
+msgstr "{volume_text} ya da daha fazla yakıt alınca bir duş kredisi."
 
 #. placeholders: {reward_cost_text}
 msgid "Redeem {reward_cost_text}"
@@ -37908,12 +38452,14 @@ msgstr "Sonraki dinlenme yeri için yola dönün."
 
 #. placeholders: {f}
 msgid "Motel room: sleep 8 hours for {f} dollars"
-msgstr ""
+msgstr "Motel odası: {f} dolara 8 saat uyu"
 
 msgid ""
 "A motel near the exit, paid from your own pocket. Legal 8-hour reset, and "
 "sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Çıkışa yakın bir motel, parası kendi cebinizden. Yasal 8 saatlik dinlenme; "
+"uyku saatte 8 puan yorgunluk giderir."
 
 #. placeholders: {f}
 msgid "Motel room: sleep 10 hours for {f} dollars"
@@ -37943,7 +38489,7 @@ msgstr "Motel odası {grouped} dolar, sizde {grouped2} var."
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
-msgstr ""
+msgstr "{engine_off}Motel, {grouped} dolar, 8 saat."
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
@@ -37997,10 +38543,10 @@ msgid " more"
 msgstr " daha"
 
 msgid "A full 8-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Tam bir 8 saatlik uyku sürüş sürenizi sıfırlar."
 
 msgid "A full 10-hour sleep resets your driving hours."
-msgstr ""
+msgstr "Tam bir 10 saatlik uyku sürüş sürenizi sıfırlar."
 
 msgid "A full 8-hour sleep resets your driving hours and your work day."
 msgstr "Tam 8 saatlik uyku sürüş sürenizi ve iş gününüzü sıfırlar."
@@ -38021,6 +38567,8 @@ msgstr ""
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
 msgstr ""
+"Bu dinlenme tek başına sürüş süresini geri getirmez. Bölünmüş dinlenmeyi "
+"tamamlamak getirebilir."
 
 msgid ""
 "This sleep alone does not restore driving time. Your work day keeps "
@@ -38032,6 +38580,8 @@ msgstr ""
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
 msgstr ""
+"Bu uyku, bölünmüş dinlenme tamamlanana kadar tek başına sürüş süresini geri "
+"getirmez."
 
 #. placeholders: {hours_text}
 msgid "Afterward, {hours_text} of driving left."
@@ -38077,7 +38627,7 @@ msgstr "Saat {span} ileri gider."
 #. placeholders: {span}, {more}, {name}
 #. one sentence of a longer line
 msgid "Rest {span}{more} at {name}."
-msgstr ""
+msgstr "{name} konumunda {span}{more} dinlen."
 
 #. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
 msgid ""
@@ -38091,7 +38641,7 @@ msgstr ""
 #. placeholders: {deadline}, {cattle}, {cost}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost} Dinlenmek için yeniden seçin."
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -38118,10 +38668,10 @@ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost} Uyumak için yeniden seçin."
 
 msgid "Select a choice."
-msgstr ""
+msgstr "Bir seçenek seçin."
 
 msgid "Sleep 8 hours"
-msgstr ""
+msgstr "8 saat uyu"
 
 #. one sentence of a longer line
 msgid "You are already rested."
@@ -38161,7 +38711,7 @@ msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more to finish an 8-hour reset"
-msgstr ""
+msgstr "{duration_text} daha uyuyup 8 saatlik dinlenmeyi tamamla"
 
 msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
@@ -38174,14 +38724,19 @@ msgid ""
 "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue "
 "an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Çalışma ve dinlenme süreleriniz tamamen yenilenir. Uyku, yorgunluğu saatte "
+"8 puan azaltır. Saat ve teslim süresi 8 saat ilerler."
 
 msgid "Sleep 8 hours in the lot"
-msgstr ""
+msgstr "Otoparkta 8 saat uyu"
 
 msgid ""
 "A legal 8-hour reset with poor rest: 5 points of fatigue off an hour, never "
 "below 30. Clock and deadline advance 8 hours."
 msgstr ""
+"8 saatlik zayıf dinlenme sonunda yasal süreler yenilenir. Yorgunluk saatte "
+"5 puan azalır ama 30 puanın altına inmez. Saat ve teslim süresi 8 saat "
+"ilerler."
 
 msgid "Sleep 10 hours in the lot"
 msgstr "Otoparkta 10 saat uyu"
@@ -38198,6 +38753,8 @@ msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
 "points of fatigue an hour. Clock and deadline advance 8 hours."
 msgstr ""
+"Gerçek bir yatak, parası kendi cebinizden. Yasal dinlenme; uyku saatte 8 "
+"puan yorgunluk giderir. Saat ve teslim süresi 8 saat ilerler."
 
 msgid ""
 "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 "
@@ -38367,13 +38924,13 @@ msgstr ""
 
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr ""
+msgstr "burada {duration_text} daha uyuyup 8 saatlik dinlenmeyi tamamla"
 
 msgid "take a full 10-hour reset"
 msgstr "tam 10 saatlik dinlenme yapın"
 
 msgid "take a full 8-hour reset"
-msgstr ""
+msgstr "tam 8 saatlik dinlenme yap"
 
 #. placeholders: {reset}
 #. one sentence of a longer line
@@ -38456,12 +39013,15 @@ msgstr ""
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
 msgstr ""
+"{duration_text} daha uyudunuz, art arda 8 saat dinlenip dinç uyandınız."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more, 8 hours of rest in a row, and woke still "
 "tired."
 msgstr ""
+"{duration_text} daha uyudunuz. Aralıksız 8 saat dinlendiniz ama yine de "
+"yorgun uyandınız."
 
 msgid "You slept 10 hours and woke rested."
 msgstr "10 saat uyuyup dinç uyandınız."
@@ -38470,10 +39030,10 @@ msgid "You slept 10 hours and woke still tired."
 msgstr "10 saat uyudunuz ama yorgun uyandınız."
 
 msgid "You slept 8 hours and woke rested."
-msgstr ""
+msgstr "8 saat uyuyup dinç uyandınız."
 
 msgid "You slept 8 hours and woke still tired."
-msgstr ""
+msgstr "8 saat uyudunuz ama yorgun uyandınız."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -38498,6 +39058,8 @@ msgid ""
 "{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. {clocks} "
 "{grouped2} dollars. {deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Motel, {grouped} dolar, 8 saat. {clock_text}. {clocks} "
+"{grouped2} dolar. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}, {grouped}, {clock_text}, {clocks}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -38515,13 +39077,15 @@ msgstr "{clocks} Dinlenme yetersizdi."
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid "{engine_off}Slept 8 hours in the lot."
-msgstr ""
+msgstr "{engine_off}Otoparkta 8 saat uyudunuz."
 
 #. placeholders: {engine_off}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}Slept 8 hours in the lot. {clock_text}. {clocks} Rest was poor. "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Otoparkta 8 saat uyudunuz. {clock_text}. {clocks} Dinlenme "
+"yetersizdi. {deadline_text}{wake_air_instruction}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -38697,12 +39261,12 @@ msgstr "{billing} Saat {clock_text}."
 #. placeholders: {clocks_reset_text}, {grouped2}
 #. one sentence of a longer line
 msgid "{clocks_reset_text} {grouped2} dollars."
-msgstr ""
+msgstr "{clocks_reset_text} {grouped2} dolar."
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars."
-msgstr ""
+msgstr "{engine_off}Motel, {grouped} dolar."
 
 #. placeholders: {engine_off}, {grouped}, {woke_line}, {clock_text}, {clocks_reset_text}, {grouped2}, {deadline_text}, {wake_air_instruction}
 msgid ""
@@ -38716,18 +39280,20 @@ msgstr ""
 #. placeholders: {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{woke_line} Saat {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}
 #. one sentence of a longer line
 msgid "{engine_off}{woke_line} It is {clock_text}."
-msgstr ""
+msgstr "{engine_off}{woke_line} Saat {clock_text}."
 
 #. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} Saat {clock_text}. {clocks_reset_text} "
+"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Tırın onarıma ihtiyacı yok."
@@ -39852,6 +40418,8 @@ msgid ""
 "Lessons run on a practice road. Nothing there counts toward money, wear or "
 "hours."
 msgstr ""
+"Dersler bir alıştırma yolunda yapılır. Orada hiçbir şey paraya, aşınmaya ya "
+"da sürelere sayılmaz."
 
 msgid "Leave the school."
 msgstr "Kurstan ayrıl."
@@ -40313,7 +40881,7 @@ msgstr " ve yakıt aldı: {stop}"
 
 #. placeholders: {cost}
 msgid "Fuel on this shift cost {cost}."
-msgstr ""
+msgstr "Bu vardiyada yakıt {cost} tuttu."
 
 #. one sentence of a longer line
 msgid "Police have the truck stopped."
@@ -40563,39 +41131,41 @@ msgstr "{co_driver_name} kontrol noktasında zincirleri taktı."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on when the chain law posted."
-msgstr ""
+msgstr "{co_driver_name}, zincir kuralı başlayınca zincirleri taktı."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} put the chains on before the chain control."
-msgstr ""
+msgstr "{co_driver_name}, zincir kontrolünden önce zincirleri taktı."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} took the chains off on bare road."
-msgstr ""
+msgstr "{co_driver_name}, kuru yolda zincirleri çıkardı."
 
 #. placeholders: {co_driver_name}
 msgid "{co_driver_name} tightened a slapping chain."
-msgstr ""
+msgstr "{co_driver_name}, çarpan bir zinciri sıktı."
 
 #. placeholders: {co_driver_name}
 #. one sentence of a longer line
 msgid "{co_driver_name} fixed a broken chain with a spare link."
-msgstr ""
+msgstr "{co_driver_name}, kopan bir zinciri yedek baklayla onardı."
 
 #. placeholders: {co_driver_name}, {damage_pct}
 msgid ""
 "{co_driver_name} fixed a broken chain with a spare link. Damage "
 "{damage_pct} percent."
 msgstr ""
+"{co_driver_name}, kopan bir zinciri yedek baklayla onardı. Hasar yüzde "
+"{damage_pct}."
 
 #. one sentence of a longer line
 msgid "A chain broke and there is no spare link."
-msgstr ""
+msgstr "Bir zincir koptu ve yedek bakla yok."
 
 #. placeholders: {damage_pct}
 msgid ""
 "A chain broke and there is no spare link. Damage {damage_pct} percent."
-msgstr ""
+msgstr "Bir zincir koptu ve yedek bakla yok. Hasar yüzde {damage_pct}."
 
 #. placeholders: {co_driver_name}, {animal}
 #. one sentence of a longer line
@@ -40786,10 +41356,12 @@ msgstr "{co_driver_name}, {place} konumunda {gallons} galon yakıt aldı."
 msgid ""
 "{co_driver_name} fueled {volume_text} and took a 30-minute break at {place}."
 msgstr ""
+"{co_driver_name}, {place} konumunda {volume_text} yakıt aldı ve 30 "
+"dakikalık mola verdi."
 
 #. placeholders: {co_driver_name}, {volume_text}, {place}
 msgid "{co_driver_name} fueled {volume_text} at {place}."
-msgstr ""
+msgstr "{co_driver_name}, {place} konumunda {volume_text} yakıt aldı."
 
 #. placeholders: {co_driver_name}, {place}
 msgid "{co_driver_name} took a 30-minute break at {place}."
@@ -40801,7 +41373,7 @@ msgstr "{co_driver_name}, {place} konumunda durdu."
 
 #. placeholders: {money_text}
 msgid "The fuel cost {money_text}."
-msgstr ""
+msgstr "Yakıt {money_text} tuttu."
 
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
@@ -40985,10 +41557,13 @@ msgstr "Çeker tekerlekler patinaj yapıyor. Gazı biraz bırakın."
 
 msgid "Too icy to climb this grade. Put your chains on from the pause menu."
 msgstr ""
+"Bu yokuş tırmanmak için fazla buzlu. Zincirleri duraklatma menüsünden takın."
 
 msgid ""
 "Too icy to climb this grade. You have no chains. Call dispatch for a set."
 msgstr ""
+"Bu yokuş tırmanmak için fazla buzlu. Zinciriniz yok. Bir takım için "
+"sevkiyatı arayın."
 
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
@@ -41565,15 +42140,17 @@ msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
 "counts as driving time on your hours."
 msgstr ""
+"Kanada'da 75 kilometrelik kişisel kullanım aşıldı. Bu yolculuğun kalanı "
+"çalışma sürenizde sürüş süresi sayılır."
 
 msgid " The clock is back to normal speed."
-msgstr ""
+msgstr " Saat yeniden normal hızında."
 
 msgid "buff"
 msgstr "destek"
 
 msgid "Severely drowsy. Pull over and rest soon."
-msgstr ""
+msgstr "Çok uykulusunuz. Kenara çekin ve bir an önce dinlenin."
 
 msgid "Getting drowsy."
 msgstr "Uykunuz geliyor."
@@ -42356,6 +42933,8 @@ msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
 "Inside a group, Enter plays a sound."
 msgstr ""
+"Yukarı ve Aşağı bir ses grubu seçer, Enter açar, Escape geri döner. Grubun "
+"içinde Enter bir ses çalar."
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -42369,6 +42948,9 @@ msgid ""
 "another sound or going back stops a sound that keeps running. A short sound "
 "finishes on its own."
 msgstr ""
+"Yukarı ve Aşağı bir ses seçer, Enter çalar. Escape geri döner. Başka bir "
+"sese geçmek ya da geri dönmek, süren bir sesi durdurur. Kısa bir ses "
+"kendiliğinden biter."
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -42409,7 +42991,7 @@ msgstr " konum: {location}"
 
 #. placeholders: {name}
 msgid "Times in {name}."
-msgstr ""
+msgstr "Saatler: {name}."
 
 msgid "Off duty. No logbook entries yet."
 msgstr "Görev dışı. Henüz sürüş defteri kaydı yok."
@@ -42423,19 +43005,19 @@ msgstr ""
 "{duration_text3}, kabin yatağı {duration_text4}."
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Dün"
 
 #. placeholders: {back}
 msgid "{back} days ago"
-msgstr ""
+msgstr "{back} gün önce"
 
 #. placeholders: {day}
 msgid "{day}: off duty."
-msgstr ""
+msgstr "{day}: görev dışı."
 
 #. placeholders: {day}, {duration_text}
 msgid "{day}: on duty {duration_text}."
-msgstr ""
+msgstr "{day}: görevde {duration_text}."
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -42523,7 +43105,7 @@ msgstr "yükleme yapılıyor, varış:"
 
 #. placeholders: {facility}
 msgid "at {facility}"
-msgstr ""
+msgstr "{facility} tesisinde"
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"
@@ -43376,7 +43958,7 @@ msgid "controls"
 msgstr "kontroller"
 
 msgid "Up and Down pick one, Enter opens it, Escape goes back."
-msgstr ""
+msgstr "Yukarı ve Aşağı birini seçer, Enter açar, Escape geri döner."
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -43503,13 +44085,14 @@ msgid "off (developer)"
 msgstr "kapalı, geliştirici"
 
 msgid "Rare"
-msgstr ""
+msgstr "Seyrek"
 
+# same as English
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 msgid "Chill"
-msgstr ""
+msgstr "Yumuşak"
 
 msgid "percentage only"
 msgstr "yalnızca yüzde"
@@ -43707,6 +44290,10 @@ msgid ""
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
 "brakes sooner to hold that speed."
 msgstr ""
+"Hız sabitleyici açıkken dik bir inişi tırınızın ve yükünüzün "
+"kaldırabileceği hızda tutar. Motor frenini ve kısa fren basışlarını "
+"kullanır. Standart ve Güçlü ayarlarında fren yapmak, tutulacak yeni ve daha "
+"düşük bir hız belirler. Güçlü ayrıca bu hızı tutmak için daha erken frenler."
 
 msgid "Exit speed assistance"
 msgstr "Çıkış hızı yardımı"
@@ -43766,20 +44353,26 @@ msgstr ""
 "levhasında, yol ver levhasında veya dönel kavşakta durdurur."
 
 msgid "Automatic wipers"
-msgstr ""
+msgstr "Otomatik silecekler"
 
 msgid ""
 "Matches wiper speed to rain and snow and turns wipers off when dry. On in "
 "All assists, off in Balanced and Realistic."
 msgstr ""
+"Silecek hızını yağmura ve kara göre ayarlar, yol kuruyken silecekleri "
+"kapatır. Tüm yardımlar ayarında açık, Dengeli ve Gerçekçi ayarlarında "
+"kapalı."
 
 msgid "Automatic climate"
-msgstr ""
+msgstr "Otomatik iklimlendirme"
 
 msgid ""
 "Engages heat and fan speed to clear and prevent windshield frost and fog. "
 "On in All assists, off in Balanced and Realistic."
 msgstr ""
+"Ön camdaki buzu ve buğuyu temizlemek ve önlemek için kaloriferi ve fan "
+"hızını devreye sokar. Tüm yardımlar ayarında açık, Dengeli ve Gerçekçi "
+"ayarlarında kapalı."
 
 msgid "Latching brake"
 msgstr "Kilitlenen fren"
@@ -43944,6 +44537,8 @@ msgstr "Nehirleri ve köprüleri söyle: {on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
+"Adı olan bir nehri, gölü ya da körfezi veya büyük bir köprüyü geçerken "
+"anonslar."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -44141,12 +44736,15 @@ msgstr ""
 
 #. placeholders: {driving_physics_label}
 msgid "Driving physics: {driving_physics_label}"
-msgstr ""
+msgstr "Sürüş fiziği: {driving_physics_label}"
 
 msgid ""
 "Chill lets the truck and its freight take harder bends, stops and slick "
 "roads, and severe fatigue only warns you. Realistic is the full simulation."
 msgstr ""
+"Yumuşak, tırın ve yükünün daha sert virajları, duruşları ve kaygan yolları "
+"kaldırmasını sağlar; ağır yorgunluk yalnızca uyarır. Gerçekçi tam "
+"simülasyondur."
 
 #. placeholders: {hos_label}
 msgid "Hours of service: {hos_label}"
@@ -44165,12 +44763,15 @@ msgstr ""
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
-msgstr ""
+msgstr "Yol tehlikeleri: {road_hazards_label}"
 
 msgid ""
 "Normal keeps standard random road hazards like debris, wildlife, and sudden "
 "obstructions ahead. Rare makes random road hazards much less frequent."
 msgstr ""
+"Normal; enkaz, yaban hayvanı ve önünüze aniden çıkan engeller gibi olağan "
+"rastgele yol tehlikelerini korur. Seyrek, rastgele yol tehlikelerini çok "
+"daha seyrek yapar."
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -45508,18 +46109,29 @@ msgid ""
 "lets the phone shake or drift more without steering. Flick up or down to "
 "change it."
 msgstr ""
+"Telefonun direksiyonu çevirmeye başlamadan önce düz konumdan ne kadar "
+"eğileceği. Daha büyük bir sayı, telefonun direksiyonu çevirmeden daha çok "
+"sallanmasına ya da kaymasına izin verir. Değiştirmek için yukarı ya da "
+"aşağı kısa kaydırın."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. D-pad Right or Left "
 "changes it."
 msgstr ""
+"Telefonun direksiyonu çevirmeye başlamadan önce düz konumdan ne kadar "
+"eğileceği. Daha büyük bir sayı, telefonun direksiyonu çevirmeden daha çok "
+"sallanmasına ya da kaymasına izin verir. D-pad sağ ya da sol bunu "
+"değiştirir."
 
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
 msgstr ""
+"Telefonun direksiyonu çevirmeye başlamadan önce düz konumdan ne kadar "
+"eğileceği. Daha büyük bir sayı, telefonun direksiyonu çevirmeden daha çok "
+"sallanmasına ya da kaymasına izin verir. Sağ ya da Sol ok bunu değiştirir."
 
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
@@ -45563,7 +46175,7 @@ msgstr "Tam direksiyon için eğim: {touch_tilt_full} derece"
 
 #. placeholders: {touch_tilt_dead}
 msgid "Tilt dead zone: {touch_tilt_dead} degrees"
-msgstr ""
+msgstr "Eğim ölü bölgesi: {touch_tilt_dead} derece"
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -47679,11 +48291,13 @@ msgid ""
 "{control_radio_status} reads station, favorite status, reception, volume, "
 "and streamer-safe status."
 msgstr ""
+"{control_radio_status} istasyonu, favori durumunu, çekimi, ses düzeyini ve "
+"yayıncı için güvenli mod durumunu okur."
 
 #. placeholders: {key_radio_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_favorite} saves a favorite."
-msgstr ""
+msgstr "{key_radio_favorite} bir favori kaydeder."
 
 #. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
 msgid ""
@@ -47692,11 +48306,15 @@ msgid ""
 "volume, and streamer-safe status. {control_radio_now_playing} reads "
 "available song information."
 msgstr ""
+"{key_radio_favorite} bir favori kaydeder. {key_radio_remove_favorite} onu "
+"çıkarır. {control_radio_status} istasyonu, favori durumunu, çekimi, ses "
+"düzeyini ve yayıncı için güvenli mod durumunu okur. "
+"{control_radio_now_playing} mevcut şarkı bilgisini okur."
 
 #. placeholders: {key_radio_remove_favorite}
 #. one sentence of a longer line
 msgid "{key_radio_remove_favorite} removes it."
-msgstr ""
+msgstr "{key_radio_remove_favorite} onu çıkarır."
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -48393,6 +49011,7 @@ msgstr ""
 msgid "pad"
 msgstr "oyun kumandası"
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "do"
 msgstr ""
 
@@ -48513,6 +49132,9 @@ msgid ""
 "favorite status, reception, volume, and streamer-safe status. What the "
 "radio is playing reads available song information."
 msgstr ""
+"Radyo ve CB altında bir favori kaydedin ya da çıkarın. Radyo durumu "
+"istasyonu, favori durumunu, çekimi, ses düzeyini ve yayıncı için güvenli "
+"mod durumunu okur. Radyoda ne çalıyor, mevcut şarkı bilgisini okur."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -48975,6 +49597,9 @@ msgid ""
 "If small movements of the phone steer, raise Tilt dead zone or Tilt for "
 "full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
+"Telefonun küçük hareketleri direksiyonu çeviriyorsa, Dokunma hareketleri "
+"altında Eğim ölü bölgesi ya da Tam direksiyon için eğim ayarını artırın; "
+"böylece telefonun daha çok eğilmesi gerekir."
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -49287,6 +49912,8 @@ msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
 "moves it forward, Left backward. Escape goes back."
 msgstr ""
+"Enter bir öğeyi açar ya da bir ayarı sonraki değerine geçirir. Sağ da "
+"ileri, Sol geri götürür. Escape geri döner."
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -50702,47 +51329,54 @@ msgstr ""
 "seçeneğinden tekrar açabilirsiniz."
 
 msgid "Radio stations"
-msgstr ""
+msgstr "Radyo istasyonları"
 
 msgid ""
 "Freight Fate's radio stations are separate downloads. Add them in Settings, "
 "Audio, Radio stations."
 msgstr ""
+"Freight Fate'in radyo istasyonları ayrı indirmelerdir. Ayarlar, Ses, Radyo "
+"istasyonları bölümünden ekleyin."
 
 msgid "Add or remove Freight Fate's radio station downloads."
 msgstr ""
+"Freight Fate'in radyo istasyonu indirmelerini ekleyin ya da kaldırın."
 
 msgid "Downloads every station pack you do not have, one at a time."
-msgstr ""
+msgstr "Sizde olmayan bütün istasyon paketlerini tek tek indirir."
 
 #. placeholders: {download_all_text}
 msgid "Download all: {download_all_text}"
-msgstr ""
+msgstr "Hepsini indir: {download_all_text}"
 
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
-msgstr ""
+msgstr "{station_name} eklensin mi?"
 
 #. placeholders: {station_name}, {station_format}, {megabytes}
 msgid ""
 "Add {station_name}? {station_format}, a {megabytes} megabyte download."
 msgstr ""
+"{station_name} eklensin mi? {station_format}, {megabytes} megabaytlık "
+"indirme."
 
 #. placeholders: {station_format}, {megabytes}
 #. one sentence of a longer line
 msgid "{station_format}, a {megabytes} megabyte download."
-msgstr ""
+msgstr "{station_format}, {megabytes} megabaytlık indirme."
 
 msgid "Downloads the station after the update restarts the game."
-msgstr ""
+msgstr "Güncelleme oyunu yeniden başlattıktan sonra istasyonu indirir."
 
 msgid "No"
-msgstr ""
+msgstr "Hayır"
 
 msgid ""
 "Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
+"Eklemez. Daha sonra Ayarlar, Ses, Radyo istasyonları bölümünden "
+"ekleyebilirsiniz."
 
 msgid "Save file changed outside the game"
 msgstr "Kayıt dosyası oyun dışında değiştirildi"
@@ -51007,17 +51641,26 @@ msgid ""
 "to remove the character before the cursor, Return to confirm, or a "
 "two-finger scrub to cancel."
 msgstr ""
+"Ekran klavyesiyle yazın. Metin alanında VoiceOver rotorundan Karakterler'i "
+"seçin, sonra imleci taşımak için yukarı ya da aşağı kısa kaydırın. İmleçten "
+"önceki karakteri silmek için Delete'i, onaylamak için Return'ü, iptal etmek "
+"için iki parmakla Z çizmeyi kullanın."
 
 msgid ""
 "Type with your keyboard. Use the left and right arrow keys to review "
 "letters, Return to confirm, or Escape to cancel."
 msgstr ""
+"Klavyenizle yazın. Harfleri gözden geçirmek için sol ve sağ ok tuşlarını, "
+"onaylamak için Return'ü, iptal etmek için Escape'i kullanın."
 
 msgid ""
 "In the text field, choose Characters in the VoiceOver rotor, then flick up "
 "or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
 "cancel."
 msgstr ""
+"Metin alanında VoiceOver rotorundan Karakterler'i seçin, sonra imleci "
+"taşımak için yukarı ya da aşağı kısa kaydırın. Onaylamak için Return'ü, "
+"iptal etmek için iki parmakla Z çizmeyi kullanın."
 
 msgid "Text"
 msgstr "Metin"
@@ -51522,16 +52165,16 @@ msgid "ENGINE OFF"
 msgstr "MOTOR KAPALI"
 
 msgid "FROST"
-msgstr ""
+msgstr "BUZ"
 
 msgid "FOGGED"
-msgstr ""
+msgstr "BUĞU"
 
 msgid "GLASS HAZY"
-msgstr ""
+msgstr "CAM PUSLU"
 
 msgid "GLASS BLOCKED"
-msgstr ""
+msgstr "CAM KAPALI"
 
 #. placeholders: {factor}
 msgid "CRUISE {factor}"
@@ -51546,13 +52189,13 @@ msgid "JAKE {jake_stage}"
 msgstr "MOTOR FRENİ {jake_stage}"
 
 msgid "WIPERS INT"
-msgstr ""
+msgstr "SİLECEK ARALIKLI"
 
 msgid "WIPERS LOW"
-msgstr ""
+msgstr "SİLECEK YAVAŞ"
 
 msgid "WIPERS HIGH"
-msgstr ""
+msgstr "SİLECEK HIZLI"
 
 msgid "CHECK ENGINE"
 msgstr "MOTOR ARIZA"
@@ -51865,196 +52508,196 @@ msgstr ""
 "biraz daha yavaş aşınacak."
 
 msgid "Androscoggin Freight"
-msgstr ""
+msgstr "Androscoggin Freight"
 
 msgid "Kittatinny Crossroads Freight"
-msgstr ""
+msgstr "Kittatinny Crossroads Freight"
 
 msgid "Meherrin Transport"
-msgstr ""
+msgstr "Meherrin Transport"
 
 msgid "Alapaha Regional"
-msgstr ""
+msgstr "Alapaha Regional"
 
 msgid "Sunpine Freight Lines"
-msgstr ""
+msgstr "Sunpine Freight Lines"
 
 msgid "Barataria Carriers"
-msgstr ""
+msgstr "Barataria Carriers"
 
 msgid "Lone Mesa Freight"
-msgstr ""
+msgstr "Lone Mesa Freight"
 
 msgid "Saint Francis River Lines"
-msgstr ""
+msgstr "Saint Francis River Lines"
 
 msgid "Olentangy Valley Freight"
-msgstr ""
+msgstr "Olentangy Valley Freight"
 
 msgid "Loonwater Regional"
-msgstr ""
+msgstr "Loonwater Regional"
 
 msgid "Verdigris Transport"
-msgstr ""
+msgstr "Verdigris Transport"
 
 msgid "Musselshell Freight Lines"
-msgstr ""
+msgstr "Musselshell Freight Lines"
 
 msgid "Pinyon Basin Transport"
-msgstr ""
+msgstr "Pinyon Basin Transport"
 
 msgid "San Simon Freight"
-msgstr ""
+msgstr "San Simon Freight"
 
 msgid "Tehachapi Motor Lines"
-msgstr ""
+msgstr "Tehachapi Motor Lines"
 
 msgid "Chehalis Freight Lines"
-msgstr ""
+msgstr "Chehalis Freight Lines"
 
 msgid "Chatanika Freight Lines"
-msgstr ""
+msgstr "Chatanika Freight Lines"
 
 msgid "Des Plaines River Cartage"
-msgstr ""
+msgstr "Des Plaines River Cartage"
 
 msgid "Basin Harbor Drayage"
-msgstr ""
+msgstr "Basin Harbor Drayage"
 
 msgid "Knik Arm Cartage"
-msgstr ""
+msgstr "Knik Arm Cartage"
 
 msgid "Winterset Refrigerated Lines"
-msgstr ""
+msgstr "Winterset Refrigerated Lines"
 
 msgid "Double Springs Linehaul"
-msgstr ""
+msgstr "Double Springs Linehaul"
 
 msgid "Open Hearth Flatbed Lines"
-msgstr ""
+msgstr "Open Hearth Flatbed Lines"
 
 msgid "Elochoman Freight Lines"
-msgstr ""
+msgstr "Elochoman Freight Lines"
 
 msgid "Cosumnes Freight"
-msgstr ""
+msgstr "Cosumnes Freight"
 
 msgid "Cuyama Transport"
-msgstr ""
+msgstr "Cuyama Transport"
 
 msgid "Hovenweep Freight"
-msgstr ""
+msgstr "Hovenweep Freight"
 
 msgid "Two Medicine Freight Lines"
-msgstr ""
+msgstr "Two Medicine Freight Lines"
 
 msgid "Lake Traverse Freight"
-msgstr ""
+msgstr "Lake Traverse Freight"
 
 msgid "Tahquamenon Freight"
-msgstr ""
+msgstr "Tahquamenon Freight"
 
 msgid "Kishwaukee Transport"
-msgstr ""
+msgstr "Kishwaukee Transport"
 
 msgid "Shiawassee Freight"
-msgstr ""
+msgstr "Shiawassee Freight"
 
 msgid "Laguna Madre Freight Lines"
-msgstr ""
+msgstr "Laguna Madre Freight Lines"
 
 msgid "Sulphur Draw Transport"
-msgstr ""
+msgstr "Sulphur Draw Transport"
 
 msgid "Anclote Freight"
-msgstr ""
+msgstr "Anclote Freight"
 
 msgid "Pasquotank Freight Lines"
-msgstr ""
+msgstr "Pasquotank Freight Lines"
 
 msgid "Sebasticook Freight"
-msgstr ""
+msgstr "Sebasticook Freight"
 
 msgid "Bergen Point Drayage"
-msgstr ""
+msgstr "Bergen Point Drayage"
 
 msgid "Pennsauken Creek Drayage"
-msgstr ""
+msgstr "Pennsauken Creek Drayage"
 
 msgid "Colgate Creek Drayage"
-msgstr ""
+msgstr "Colgate Creek Drayage"
 
 msgid "Wassaw Sound Drayage"
-msgstr ""
+msgstr "Wassaw Sound Drayage"
 
 msgid "Brays Bayou Cartage"
-msgstr ""
+msgstr "Brays Bayou Cartage"
 
 msgid "Village Creek Cartage"
-msgstr ""
+msgstr "Village Creek Cartage"
 
 msgid "Nancy Creek Cartage"
-msgstr ""
+msgstr "Nancy Creek Cartage"
 
 msgid "Duwamish Drayage"
-msgstr ""
+msgstr "Duwamish Drayage"
 
 msgid "Carquinez Drayage"
-msgstr ""
+msgstr "Carquinez Drayage"
 
 msgid "Zacate Creek Cartage"
-msgstr ""
+msgstr "Zacate Creek Cartage"
 
 msgid "Nonconnah Cartage"
-msgstr ""
+msgstr "Nonconnah Cartage"
 
 msgid "Quindaro Cartage"
-msgstr ""
+msgstr "Quindaro Cartage"
 
 msgid "Virginia Key Cartage"
-msgstr ""
+msgstr "Virginia Key Cartage"
 
 msgid "Tanners Creek Cartage"
-msgstr ""
+msgstr "Tanners Creek Cartage"
 
 msgid "Ecorse River Cartage"
-msgstr ""
+msgstr "Ecorse River Cartage"
 
 msgid "Great Shield Transport"
-msgstr ""
+msgstr "Great Shield Transport"
 
 msgid "Nicola Valley Freight"
-msgstr ""
+msgstr "Nicola Valley Freight"
 
 msgid "Sheep River Transport"
-msgstr ""
+msgstr "Sheep River Transport"
 
 msgid "Assiniboine Freight Lines"
-msgstr ""
+msgstr "Assiniboine Freight Lines"
 
 msgid "Speed River Freight"
-msgstr ""
+msgstr "Speed River Freight"
 
 msgid "Mattawa River Freight"
-msgstr ""
+msgstr "Mattawa River Freight"
 
 msgid "Transport Chaudière"
-msgstr ""
+msgstr "Transport Chaudière"
 
 msgid "Fundy Shore Freight"
-msgstr ""
+msgstr "Fundy Shore Freight"
 
 msgid "Liard River Freight"
-msgstr ""
+msgstr "Liard River Freight"
 
 msgid "Port Lands Cartage"
-msgstr ""
+msgstr "Port Lands Cartage"
 
 msgid "Lachine Cartage"
-msgstr ""
+msgstr "Lachine Cartage"
 
 msgid "Annacis Island Cartage"
-msgstr ""
+msgstr "Annacis Island Cartage"
 
 #. A number and its unit, as the readouts build them.
 msgid "{count} miles"
@@ -52273,7 +52916,7 @@ msgid "{clock} Atlantic Time"
 msgstr "{clock} Atlantik Saati"
 
 msgid "{clock} Newfoundland Time"
-msgstr ""
+msgstr "{clock} Newfoundland saati"
 
 msgid "{clock} local game time"
 msgstr "{clock} yerel oyun saati"
@@ -53064,6 +53707,82 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "Hız sabitleyici açık, ileride düşük sınır için {speed}."
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr "Hız sabitleyici devam ediyor, ileride düşük sınır için {speed}."
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "Hız sabitleyici açık, ileride {limit} hız sınırı için {speed}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr ""
+"Hız sabitleyici devam ediyor, ileride {limit} hız sınırı için {speed}."
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "Hız sabitleyici açık, {limit} hız sınırı için {speed}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "Hız sabitleyici devam ediyor, {limit} hız sınırı için {speed}."
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "Hız sabitleyici açık, yol çalışması nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "Hız sabitleyici devam ediyor, yol çalışması nedeniyle {speed}."
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "Hız sabitleyici açık, yoğun trafik nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "Hız sabitleyici devam ediyor, yoğun trafik nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "Hız sabitleyici açık, yağmur nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "Hız sabitleyici devam ediyor, yağmur nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "Hız sabitleyici açık, şiddetli yağmur nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "Hız sabitleyici devam ediyor, şiddetli yağmur nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "Hız sabitleyici açık, gök gürültülü fırtına nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr ""
+"Hız sabitleyici devam ediyor, gök gürültülü fırtına nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "Hız sabitleyici açık, kar nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "Hız sabitleyici devam ediyor, kar nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "Hız sabitleyici açık, dondurucu yağmur nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "Hız sabitleyici devam ediyor, dondurucu yağmur nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "Hız sabitleyici açık, sis nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "Hız sabitleyici devam ediyor, sis nedeniyle {speed}."
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "Hız sabitleyici açık, kuvvetli rüzgar nedeniyle {speed}."
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "Hız sabitleyici devam ediyor, kuvvetli rüzgar nedeniyle {speed}."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilometre"
