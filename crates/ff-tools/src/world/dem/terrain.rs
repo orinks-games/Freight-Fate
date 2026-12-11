@@ -298,7 +298,8 @@ pub fn terrain_word(kind: i64) -> &'static str {
 pub fn source(rolling: f64, mountain: f64, dataset: &str) -> String {
     format!(
         "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: \
-         ground heights read from {dataset} every 0.1 mi along the leg's archived road. Rule: \
+         ground heights read from {dataset} every 0.1 mi on the leg's own road in OpenStreetMap \
+         (on the archived road where none was found; see the grade records for the share). Rule: \
          the median, over the leg, of the height range within {WINDOW_MI} mi either side of \
          each point; {rolling:.0} ft or more is rolling, {mountain:.0} ft or more mountainous, \
          else level. The two boundaries were fitted to the HPMS Terrain_Type of {CALIBRATION_LEGS} \

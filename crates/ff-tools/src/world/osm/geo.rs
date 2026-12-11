@@ -15,7 +15,7 @@ use crate::util::{self, Result};
 /// at the Canadian border, so a cell and its eight neighbours always cover
 /// the widest search below (90 m).
 pub const CELL_DEG: f64 = 0.005;
-const EARTH_R_M: f64 = 6_371_000.0;
+pub const EARTH_R_M: f64 = 6_371_000.0;
 pub const M_PER_MI: f64 = 1609.344;
 
 pub type Cell = (i64, i64);

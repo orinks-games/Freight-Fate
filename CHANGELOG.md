@@ -183,6 +183,7 @@
 - **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
 - **A loaded truck no longer stops where a steep downgrade eases.** Descent control lets it run up to the easier grade's speed.
+- **Canadian and Alaska grades are read on the road itself.** False dips and humps beside bends are gone, so cruise and the engine brake stop reacting to them.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They take fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.

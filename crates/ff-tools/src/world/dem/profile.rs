@@ -7,6 +7,7 @@ use super::super::osm::geo::{LegLine, M_PER_MI};
 use super::super::reroute::grades;
 use super::mask::{self, Structures};
 use super::model::{Models, Source};
+use super::snap::Roads;
 use crate::util::Result;
 
 /// A leg's profile read from the models.
@@ -25,6 +26,20 @@ pub struct Profile {
     /// How many points each model answered; `None` counts holes filled from
     /// their neighbours.
     pub sources: BTreeMap<Option<Source>, usize>,
+    /// `(lat, lon)` where each height was read: on the leg's own road, or
+    /// the archived point where the road was not found ([`Self::snap_m`]).
+    pub read_at: Vec<(f64, f64)>,
+    /// How far each point moved onto the road; `None` where it kept its
+    /// archived place.
+    pub snap_m: Vec<Option<f64>>,
+}
+
+/// The leg's own road, for reading heights on it.
+pub struct OnRoad<'a> {
+    pub roads: &'a Roads,
+    pub keys: &'a [String],
+    /// A point farther than this from the road keeps its archived place.
+    pub limit_m: f64,
 }
 
 impl Profile {
@@ -33,6 +48,7 @@ impl Profile {
         miles: f64,
         models: &Models,
         structures: &Structures,
+        on_road: Option<&OnRoad>,
     ) -> Result<Self> {
         let coords: Vec<(f64, f64)> = line.points.iter().map(|&(lat, lon)| (lon, lat)).collect();
         let dense = grades::densify(&coords, grades::ELEVATION_STEP_MI);
@@ -44,16 +60,31 @@ impl Profile {
             1.0
         };
         let at_mi: Vec<f64> = cum.iter().map(|m| m / M_PER_MI * scale).collect();
+        let latlon: Vec<(f64, f64)> = dense.iter().map(|&(lon, lat)| (lat, lon)).collect();
+        let snaps: Vec<Option<super::snap::Snap>> = match on_road {
+            Some(r) => r
+                .roads
+                .nearest(&latlon, r.keys)
+                .into_iter()
+                .map(|s| s.filter(|s| s.dist_m <= r.limit_m))
+                .collect(),
+            None => vec![None; latlon.len()],
+        };
+        let snap_m: Vec<Option<f64>> = snaps.iter().map(|s| s.map(|s| s.dist_m)).collect();
+        let read_at: Vec<(f64, f64)> = snaps
+            .iter()
+            .zip(&latlon)
+            .map(|(s, &p)| s.map_or(p, |s| s.at))
+            .collect();
         let mut sources = BTreeMap::new();
         let mut read: Vec<Option<f64>> = Vec::with_capacity(dense.len());
-        for &(lon, lat) in &dense {
+        for &(lat, lon) in &read_at {
             let h = models.height_ft(lat, lon)?;
             *sources.entry(h.map(|x| x.1)).or_insert(0) += 1;
             read.push(h.map(|x| x.0));
         }
         let raw = fill_holes(&read, &cum);
-        let latlon: Vec<(f64, f64)> = dense.iter().map(|&(lon, lat)| (lat, lon)).collect();
-        let mut mask = structures.mask(&latlon);
+        let mut mask = structures.mask(&read_at);
         mark_spikes(&raw, &mut mask, &cum);
         let heights = mask::bridge_over(&raw, &mask, &cum);
         Ok(Self {
@@ -63,6 +94,8 @@ impl Profile {
             raw,
             mask,
             sources,
+            read_at,
+            snap_m,
         })
     }
 
@@ -78,6 +111,12 @@ impl Profile {
             }
         }
         out
+    }
+
+    /// The share of points that kept their archived place.
+    pub fn fallback_share(&self) -> f64 {
+        let n = self.snap_m.len().max(1) as f64;
+        self.snap_m.iter().filter(|s| s.is_none()).count() as f64 / n
     }
 }
 
