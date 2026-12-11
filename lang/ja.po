@@ -27232,7 +27232,7 @@ msgstr "遅れています"
 #. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
-msgstr ""
+msgstr "{now}{verdict}：到着まで{minutes}、期限まで{remaining}。{tail}"
 
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
@@ -27251,7 +27251,7 @@ msgstr "一般的な幹線道路のペースで"
 #. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
 msgid "Arrival in {minutes} {basis}."
-msgstr ""
+msgstr "{basis}到着まで{minutes}。"
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
@@ -27263,6 +27263,7 @@ msgid ""
 "{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
 "{appointment}.{tail}"
 msgstr ""
+"{now}{verdict}。{basis}到着まで{minutes}。期限まで{remaining}、期日は{appointment}。{tail}"
 
 #. placeholders: {eta}, {basis}
 #. one sentence of a longer line

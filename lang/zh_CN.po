@@ -26904,7 +26904,7 @@ msgstr "进度落后"
 #. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
-msgstr ""
+msgstr "{now}{verdict}：{minutes}后到达，距截止时间还有{remaining}。{tail}"
 
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
@@ -26923,7 +26923,7 @@ msgstr "按一般公路速度"
 #. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
 msgid "Arrival in {minutes} {basis}."
-msgstr ""
+msgstr "{basis}{minutes}后到达。"
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
@@ -26935,6 +26935,7 @@ msgid ""
 "{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
 "{appointment}.{tail}"
 msgstr ""
+"{now}{verdict}。{basis}{minutes}后到达。截止日期{remaining}，到期{appointment}。{tail}"
 
 #. placeholders: {eta}, {basis}
 #. one sentence of a longer line
