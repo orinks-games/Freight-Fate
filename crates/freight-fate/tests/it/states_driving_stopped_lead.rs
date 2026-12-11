@@ -67,12 +67,7 @@ fn stage(road: Road, aeb: bool) -> PlaytestHarness {
         d.trip.posts.clear();
         d.trip.zones.clear();
         if road == Road::Street {
-            d.trip.zones = vec![Zone::new(
-                0.0,
-                5.0,
-                45.0,
-                ff_core::sim::trip::STREET_ZONE,
-            )];
+            d.trip.zones = vec![Zone::new(0.0, 5.0, 45.0, ff_core::sim::trip::STREET_ZONE)];
         }
         d.weather_mut().current = WeatherKind::Clear;
         d.departure_checked = true;

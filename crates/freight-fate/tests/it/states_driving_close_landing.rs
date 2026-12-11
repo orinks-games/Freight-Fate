@@ -237,7 +237,6 @@ fn a_faster_car_behind_in_the_trucks_lane_follows_without_slowing_it() {
     );
 }
 
-
 /// The highest gear that keeps the engine at a working speed: what the
 /// automatic is in once it has settled at the truck's speed.
 pub fn cruising_gear(truck: &ff_core::sim::vehicle::TruckState) -> i32 {
@@ -273,6 +272,9 @@ fn upshifting_out_of_an_over_revved_gear_warns_once() {
     let said = spoken(&harness);
     let warnings = said.iter().filter(|l| l.contains("redline")).count();
     println!("{shifts} shifts\n{said:#?}");
-    assert!(shifts >= 3, "the box never worked through the gears: {shifts}");
+    assert!(
+        shifts >= 3,
+        "the box never worked through the gears: {shifts}"
+    );
     assert_eq!(warnings, 1, "{said:#?}");
 }
