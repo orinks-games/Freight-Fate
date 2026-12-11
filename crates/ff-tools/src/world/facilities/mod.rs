@@ -25,6 +25,7 @@ pub mod endpoints_resweep;
 mod endpoints_resweep_tests;
 #[cfg(test)]
 mod endpoints_tests;
+pub mod limit_merge;
 pub mod local_approaches;
 #[cfg(test)]
 mod local_approaches_tests;
@@ -48,6 +49,7 @@ pub mod screen;
 #[allow(dead_code)]
 pub mod segments;
 // The street-detail stage is its first caller.
+pub mod replay;
 #[allow(dead_code)]
 pub mod street_chain;
 #[cfg(test)]
@@ -56,6 +58,8 @@ pub mod street_cost;
 pub mod street_fill;
 #[cfg(test)]
 mod street_fill_tests;
+pub mod street_names;
+pub mod street_spans;
 #[allow(dead_code)]
 pub mod town;
 pub mod town_census;

@@ -91,13 +91,19 @@ fn each_street_carries_its_limit_and_its_kind() {
         .expect("a limit on the first street");
     assert_eq!((pike.mph, pike.source.as_str()), (40.0, "read"));
     // Re-baked 2026-12-10 by travel time: the chain stays on SR 46 and
-    // takes Jonesville Road (SR 11), read at 45, to the yard's own road at
-    // its assumed 15 (it went by Goeller Boulevard, statutory, before).
-    let second = route.legs[0].miles + 0.01;
-    let jonesville = trip
-        .street_limit_at(second)
-        .expect("a limit on Jonesville Road");
-    assert_eq!((jonesville.mph, jonesville.source.as_str()), (45.0, "read"));
+    // takes Jonesville Road (SR 11) to the yard's own road at its assumed
+    // 15 (it went by Goeller Boulevard, statutory, before). Since brief C
+    // (2026-12-11) Jonesville Road keeps each signed stretch: 40, then 45
+    // from a mile in.
+    let second = route.legs[0].miles;
+    let read_at = |mile: f64| {
+        let limit = trip
+            .street_limit_at(second + mile)
+            .expect("a limit on Jonesville Road");
+        (limit.mph, limit.source)
+    };
+    assert_eq!(read_at(0.2), (40.0, "read".to_string()));
+    assert_eq!(read_at(1.2), (45.0, "read".to_string()));
     let yard_road = trip
         .street_limit_at(trip.total_miles() - 0.01)
         .expect("a limit on the yard's road");
@@ -138,13 +144,24 @@ fn every_statutory_limit_is_the_games_own_statutory_answer() {
     for approach in approaches.values() {
         let chains = std::iter::once(&approach.segments)
             .chain(approach.exit_chains.iter().map(|chain| &chain.segments));
-        for segment in chains.flatten() {
-            let Some(limit) = segment.limit.as_ref().filter(|l| l.source == "statutory") else {
+        // Each stretch of a street, the first and every change after it.
+        let stretches = chains.flatten().flat_map(|segment| {
+            segment
+                .limit
+                .iter()
+                .cloned()
+                .chain(segment.limit_changes.iter().map(|c| c.limit()))
+                .map(move |limit| (segment.road.clone(), limit))
+        });
+        for (road, limit) in stretches {
+            if limit.source != "statutory" {
                 continue;
-            };
-            let what = format!("{} {} {}", approach.facility_id, segment.road, limit.basis);
+            }
+            let what = format!("{} {} {}", approach.facility_id, road, limit.basis);
             match limit.basis.as_str() {
-                "town" => {
+                // Iowa, Oregon and Alaska: the business district's figure,
+                // the district assumed (brief C ruling, 2026-12-11).
+                "town" | "town_business_assumed" => {
                     assert_eq!(
                         Some(limit.mph),
                         limits.statutory_mph(&approach.state),
@@ -315,10 +332,7 @@ fn ia_175_beside_the_love_s_is_a_rural_road_at_55() {
         .expect("the Love's is on the route");
     let route = trip.stop_approach_route(&stop).expect("its chain");
     assert_eq!(route.legs[0].local_cue, "Start on 330th Street (IA 175).");
-    let limit = trip_on(route)
-        .street_limit_at(0.01)
-        .cloned()
-        .expect("a limit");
+    let limit = trip_on(route).street_limit_at(0.01).expect("a limit");
     assert_eq!(
         (limit.mph, limit.source.as_str(), limit.basis.as_str()),
         (55.0, "statutory", "rural")

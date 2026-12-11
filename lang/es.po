@@ -7475,6 +7475,10 @@ msgstr ""
 "{p}, un segmento de la aproximación local {rid} muestra texto en bruto de "
 "la fuente"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -7495,6 +7499,9 @@ msgstr "tiene un límite legal de calle sin su base urbana o rural"
 
 msgid "has a street limit without a known kind"
 msgstr "tiene un límite de calle sin un tipo conocido"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
 
 msgid "has a street control off its street or of no known kind"
 msgstr "tiene un control de calle fuera de su calle o sin un tipo conocido"
@@ -17141,10 +17148,6 @@ msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken

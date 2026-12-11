@@ -186,6 +186,7 @@
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They take fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
+- **Facility streets now change speed limit where the signs do, not once per street.** Street names such as "E 4th St" are said in full.
 - **Seventy-three legs are back on the road they are named for,** clear of express lanes, carpool lanes and low bridges. Harrisburg to Pittsburgh stays on the Pennsylvania Turnpike past Breezewood.
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is now I-80 / I-90 and pays the Chicago Skyway toll.
 - **The route forecast at the shipper names states and provinces, not weather regions.**

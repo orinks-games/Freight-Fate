@@ -6610,6 +6610,10 @@ msgstr "{p} 地域アプローチ {rid} は理由のない代替データです"
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p} 地域アプローチ {rid} の区分に元データの生テキストが出ています"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -6630,6 +6634,9 @@ msgstr "町か郊外かの根拠のない法定の街路制限があります"
 
 msgid "has a street limit without a known kind"
 msgstr "種類が不明な街路制限があります"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
 
 msgid "has a street control off its street or of no known kind"
 msgstr "街路から外れた、または種類が不明な街路の交通規制があります"
@@ -15425,10 +15432,6 @@ msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken

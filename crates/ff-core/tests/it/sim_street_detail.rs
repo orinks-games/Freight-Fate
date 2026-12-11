@@ -95,8 +95,8 @@ fn test_each_street_posts_its_own_limit_joined_where_neighbours_agree() {
     assert!(!trip.zones.iter().any(|z| z.reason == "facility gate"));
     // The provenance stays in the data, never in a line.
     assert_eq!(
-        trip.street_limit_at(0.2).map(|l| l.source.as_str()),
-        Some("statutory")
+        trip.street_limit_at(0.2).map(|l| l.source),
+        Some("statutory".to_string())
     );
     assert_eq!(
         trip.street_controls_between(0.0, 3.0),
@@ -304,4 +304,144 @@ fn test_a_street_that_only_changes_name_is_called_once_at_the_join() {
             .any(|t| t.starts_with("In ") && t.contains("turn left onto Industrial Parkway")),
         "{spoken:?}"
     );
+}
+
+fn change(at_mi: f64, mph: f64, source: &str) -> ff_core::data::world_models::LimitChange {
+    ff_core::data::world_models::LimitChange {
+        at_mi,
+        mph,
+        source: source.to_string(),
+        basis: String::new(),
+    }
+}
+
+/// Phillips Avenue in Sioux Falls in small: one street signed 25, then 15
+/// for its downtown blocks, then 25 again, before a turn onto a 45 road.
+fn one_street_two_signs(city: &str) -> Vec<Leg> {
+    vec![
+        Leg::local(
+            city,
+            1.0,
+            "Phillips Avenue",
+            "Start on Phillips Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new())
+        .with_limit_changes(vec![change(0.3, 15.0, "read"), change(0.7, 25.0, "read")]),
+        Leg::local(
+            city,
+            1.0,
+            "Industrial Parkway",
+            "Turn left onto Industrial Parkway.",
+            45.0,
+        )
+        .with_turn_deg(90.0)
+        .with_street(limit(45.0, "read"), Vec::new()),
+    ]
+}
+
+/// The same limits where each sign starts a street of its own.
+fn three_streets(city: &str) -> Vec<Leg> {
+    vec![
+        Leg::local(
+            city,
+            0.3,
+            "Phillips Avenue",
+            "Start on Phillips Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new()),
+        Leg::local(city, 0.4, "Main Street", "Continue onto Main Street.", 15.0)
+            .with_street(limit(15.0, "read"), Vec::new()),
+        Leg::local(
+            city,
+            0.3,
+            "Dakota Avenue",
+            "Continue onto Dakota Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new()),
+        Leg::local(
+            city,
+            1.0,
+            "Industrial Parkway",
+            "Turn left onto Industrial Parkway.",
+            45.0,
+        )
+        .with_turn_deg(90.0)
+        .with_street(limit(45.0, "read"), Vec::new()),
+    ]
+}
+
+fn limit_lines(trip: &mut Trip, to_mi: f64) -> Vec<(i64, String)> {
+    trip.traffic_manager.rolling_bubble = false;
+    trip.traffic_manager.vehicles = Vec::new();
+    let mut out = Vec::new();
+    let mut mi = 0.0;
+    while mi < to_mi {
+        trip.position_mi = mi;
+        for event in trip.update(0.0) {
+            let text = event.text().to_string();
+            if text.to_lowercase().contains("limit") {
+                out.push(((mi * 100.0).round() as i64, text));
+            }
+        }
+        mi += 0.01;
+    }
+    out
+}
+
+#[test]
+fn test_a_limit_change_inside_a_street_is_a_change_between_streets() {
+    // Brief C ruling, 2026-12-11: a street signed in stretches posts each
+    // stretch, with the same zones, the same lines at the same places and
+    // so the same keeper eases as if each stretch were its own street.
+    let city = "abilene_tx_us";
+    let spans = trip_on(one_street_two_signs(city), false);
+    let streets = trip_on(three_streets(city), false);
+    let limits = |t: &Trip| -> Vec<(f64, f64, f64)> {
+        zones(t).into_iter().map(|z| (z.1, z.2, z.3)).collect()
+    };
+    let got = limits(&spans);
+    assert_eq!(got, limits(&streets));
+    assert_eq!(
+        got.iter().map(|z| z.2).collect::<Vec<_>>(),
+        vec![25.0, 15.0, 25.0, 45.0]
+    );
+    let messages =
+        |t: &Trip| -> Vec<String> { t.zones.iter().map(|z| t.zone_entry_message(z)).collect() };
+    assert_eq!(messages(&spans), messages(&streets));
+    let mut spans = spans;
+    let mut streets = streets;
+    let heard = limit_lines(&mut spans, 2.0);
+    assert!(!heard.is_empty());
+    assert_eq!(heard, limit_lines(&mut streets, 2.0));
+    // The provenance of each stretch stays in the data.
+    assert_eq!(spans.street_limit_at(0.5).map(|l| l.mph), Some(15.0));
+    assert_eq!(spans.street_limit_at(0.8).map(|l| l.mph), Some(25.0));
+}
+
+#[test]
+fn test_a_street_driven_the_other_way_meets_its_signs_in_reverse() {
+    // Signed 25, then 15 from 0.3 mi to its end: the other way it starts at
+    // 15 and turns 25 with 0.3 mi to go.
+    let leg = Leg::local(
+        "abilene_tx_us",
+        1.0,
+        "Phillips Avenue",
+        "Start on Phillips Avenue.",
+        25.0,
+    )
+    .with_street(limit(25.0, "read"), Vec::new())
+    .with_limit_changes(vec![change(0.3, 15.0, "derived")]);
+    assert_eq!(leg.street_limit_mph_at(0.1), Some(25.0));
+    assert_eq!(leg.street_limit_mph_at(0.5), Some(15.0));
+    let (first, changes) = leg.reversed_street_limits();
+    let first = first.expect("a limit");
+    assert_eq!((first.mph, first.source.as_str()), (15.0, "derived"));
+    let got: Vec<(f64, f64, &str)> = changes
+        .iter()
+        .map(|c| (c.at_mi, c.mph, c.source.as_str()))
+        .collect();
+    assert_eq!(got, vec![(0.7, 25.0, "read")]);
 }

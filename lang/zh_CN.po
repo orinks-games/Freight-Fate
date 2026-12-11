@@ -6548,6 +6548,10 @@ msgstr "{p}本地引道{rid}是后备数据，但没有注明原因"
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p}本地引道{rid}的分段暴露了原始来源文本"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -6568,6 +6572,9 @@ msgstr "有法定街道限速，但缺少城镇或乡村依据"
 
 msgid "has a street limit without a known kind"
 msgstr "有街道限速，但类型未知"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
 
 msgid "has a street control off its street or of no known kind"
 msgstr "有街道管控不在所属街道上，或类型未知"
@@ -15242,10 +15249,6 @@ msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
