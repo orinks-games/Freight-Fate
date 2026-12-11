@@ -517,7 +517,7 @@ pub fn leg_is_level(leg: &Leg) -> bool {
 /// What the flat-ground screen knows about one leg: the floor its bends are
 /// held to, and where along it the ground is level.
 ///
-/// A leg whose stretches were read from an elevation model (Canada, Alaska)
+/// A leg whose stretches were read from an elevation model (Canada)
 /// carries the class of each one, so a bend on a rolling or mountainous leg
 /// is judged by the ground it sits on. Lethbridge to Cranbrook is rolling as
 /// a leg, but crosses prairie before the Crowsnest: a bend under the floor

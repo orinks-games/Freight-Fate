@@ -81,18 +81,32 @@ pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
     median(&mut relief_ranges(at_mi, heights))
 }
 
+/// Half the window Hammond judged plains over, in miles: his local relief
+/// is read in a square about 6 miles (9.65 km) on a side.
+pub const PLAINS_WINDOW_MI: f64 = 3.0;
+/// Hammond's plains have local relief classes 1 and 2, 0 to 300 ft
+/// (Hammond 1964; grouped as plains in Dikau, Brabb and Mark, USGS
+/// Open-File Report 91-634, Table 4). A stretch with this much relief or
+/// more within [`PLAINS_WINDOW_MI`] either side is not plains.
+pub const PLAINS_RELIEF_FT: f64 = 300.0;
+
 /// The height range within [`WINDOW_MI`] of each point, point by point.
 pub fn relief_ranges(at_mi: &[f64], heights: &[f64]) -> Vec<f64> {
+    relief_ranges_within(at_mi, heights, WINDOW_MI)
+}
+
+/// The height range within `window_mi` of each point, point by point.
+pub fn relief_ranges_within(at_mi: &[f64], heights: &[f64], window_mi: f64) -> Vec<f64> {
     let n = at_mi.len();
     let mut ranges = Vec::with_capacity(n);
     let (mut lo, mut hi) = (0usize, 0usize);
     for i in 0..n {
         // The tolerance keeps a point exactly a window away in the window
         // both ways, whatever rounding the leg's miles carry.
-        while at_mi[lo] < at_mi[i] - WINDOW_MI - WINDOW_EPS_MI {
+        while at_mi[lo] < at_mi[i] - window_mi - WINDOW_EPS_MI {
             lo += 1;
         }
-        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + WINDOW_MI + WINDOW_EPS_MI {
+        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + window_mi + WINDOW_EPS_MI {
             hi += 1;
         }
         let w = &heights[lo..=hi];
@@ -116,9 +130,15 @@ pub fn stretches(
     mountain: f64,
 ) -> Vec<(f64, f64, i64)> {
     let ranges = relief_ranges(at_mi, heights);
+    let wide = relief_ranges_within(at_mi, heights, PLAINS_WINDOW_MI);
     let mut out: Vec<(f64, f64, i64)> = Vec::new();
     for (i, relief) in ranges.iter().enumerate() {
-        let kind = class_for(*relief, rolling, mountain).0;
+        let mut kind = class_for(*relief, rolling, mountain).0;
+        // Level along the road but not plains around it: a valley floor
+        // between mountains, where the road still winds.
+        if kind == 1 && wide[i] >= PLAINS_RELIEF_FT {
+            kind = 2;
+        }
         match out.last_mut() {
             Some(last) if last.2 == kind => {}
             Some(last) => {
@@ -153,9 +173,14 @@ fn stretch_text(at_mi: &[f64], heights: &[f64], miles: f64, rolling: f64, mounta
 /// What the stretch list adds to the record's source.
 pub fn stretch_source(rolling: f64, mountain: f64) -> String {
     format!(
-        " Stretches: DERIVED by the same rule point by point. Each tenth of a mile takes the \
-         class of its own height range within {WINDOW_MI} mi either side ({rolling:.0} ft \
-         rolling, {mountain:.0} ft mountainous); a run of one class is a stretch, \
+        " Stretches: DERIVED by the same rule point by point, for the curve screen. Each tenth \
+         of a mile takes the class of its own height range within {WINDOW_MI} mi either side \
+         ({rolling:.0} ft rolling, {mountain:.0} ft mountainous), except that a level point \
+         whose height range within {PLAINS_WINDOW_MI} mi either side is {PLAINS_RELIEF_FT:.0} ft \
+         or more is written rolling: Hammond's plains have under {PLAINS_RELIEF_FT:.0} ft of \
+         local relief in a 6-mile window (E. H. Hammond, 1964, Annals of the Association of \
+         American Geographers 54; plains as grouped in USGS Open-File Report 91-634, Table 4), \
+         and a valley floor between mountains is not plains. A run of one class is a stretch, \
          written start_mi-end_mi:type and cut halfway between its last point and the next \
          run's first."
     )
@@ -358,31 +383,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         if !canadian {
             // Alaska keeps HPMS, an official reading, for both its class and
-            // its terrain word; a disagreement is listed, not written. Its
-            // stretches are written beside the HPMS class, so the curve
-            // screen can judge a bend by the ground it sits on.
+            // its terrain word; a disagreement is listed, not written. No
+            // stretches either: a derived stretch does not override a read
+            // class.
             if let Some(h) = hpms_of(leg).filter(|h| *h != kind) {
                 disagree.push(format!(
                     "{id}: HPMS {}, relief {relief:.0} ft reads {name}",
                     super::super::layers::hpms::terrain::terrain_name(h).unwrap_or("?")
                 ));
-            }
-            let before = leg.clone();
-            let corridor = corridor_mut(leg)?;
-            if let Some(Value::Object(row)) = corridor.get_mut("hpms_terrain") {
-                let read = row
-                    .get("source")
-                    .map(Value::py_str)
-                    .unwrap_or_default();
-                let read = read.split(STRETCH_MARK).next().unwrap_or_default().to_string();
-                row.insert(
-                    "source",
-                    Value::from(format!("{read}{}", stretch_source(rolling, mountain))),
-                );
-                row.insert("stretches", Value::from(runs.as_str()));
-            }
-            if *leg != before {
-                changed += 1;
             }
             continue;
         }
@@ -534,6 +542,21 @@ mod tests {
         assert!(runs.windows(2).all(|w| w[0].1 == w[1].0 && w[0].2 != w[1].2));
         // Level until the window first reaches the hills a mile ahead.
         assert!((runs[0].1 - 9.05).abs() < 0.11, "{runs:?}");
+    }
+
+    #[test]
+    fn a_flat_valley_floor_between_mountains_is_not_level() {
+        // Twenty flat miles, with 2,000 ft walls rising beyond mile 12.
+        let at: Vec<f64> = (0..=200).map(|i| i as f64 * 0.1).collect();
+        let h: Vec<f64> = at
+            .iter()
+            .map(|m| if *m < 12.0 { 3000.0 } else { 3000.0 + (m - 12.0) * 250.0 })
+            .collect();
+        let runs = stretches(&at, &h, 20.0, ROLLING_FT, MOUNTAIN_FT);
+        // Plains up to the 300 ft reach of the three-mile window, then not.
+        assert_eq!(runs[0].2, 1);
+        assert!(runs[0].1 > 9.5 && runs[0].1 < 10.5, "{runs:?}");
+        assert!(runs[1..].iter().all(|r| r.2 != 1), "{runs:?}");
     }
 
     #[test]
