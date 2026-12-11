@@ -6932,7 +6932,12 @@ loudly when mostly assumed.
       and Kamloops to Valemount at mile 135 (196 ft). Some are real hills;
       others are the 30 m model catching a cut, a gully or a valley wall
       beside the road. Their quarter miles over 12 percent are held to 12 by
-      the load screen; nothing yet tells a real short hill from an artifact.
+      the load screen. A pilot (2026-12-11, brief 4) checked 27 of them
+      against NRCan 2 m lidar on the real road: 10 real, 14 artifacts, 3
+      unclear. Every artifact came from the archived road line cutting
+      across a bend 44 to 84 m off the road. Reading the model on the real
+      road told them apart. Next: `dem-profile` reads heights on the leg's
+      own OSM road (a second PR).
 - [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
       grades. After each such leg merges, run
       `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
@@ -7098,17 +7103,20 @@ a carrier slice (owner, 2026-10-26).
       class each way. 439 legs (the 435 that start in Canada and four
       Alaska legs that cross into it): 137 level, 209 rolling, 93
       mountainous; the leg's terrain word follows.
-- [ ] (Found along the way) The curve screen drops a bend tighter than the
-      design floor only on legs classed level, one class per leg. With the
-      relief class, 557 bends kept on rolling or mountainous Canadian legs
-      sit on ground under 40 ft of relief within a mile, the level
-      threshold. 65 of them advise below the posted limit (30 by 1 to
-      10 mph, 17 by 11 to 20, 18 by more than 20). They cluster where a leg
-      is mountainous at one end: Lethbridge to Cranbrook (26, and 24 the
-      other way), Slave Lake to Edmonton (19 and 17), Golden to Cranbrook
-      (15). Judging a stretch by the leg's relief rule needs heights every
-      0.1 mile at load, which the leg does not store; list in
-      `/mnt/project-files/map-roadmap/brief-7/new-bends.json`.
+- [x] (Found along the way) The curve screen dropped a bend tighter than the
+      design floor only on legs classed level, one class per leg, so 557
+      bends on rolling or mountainous Canadian legs sat on ground under
+      40 ft of relief within a mile; 65 advised below the limit. Fixed
+      2026-12-11 (brief 4): `dem-terrain` writes each Canadian leg's
+      stretches, and the screen also judges the level stretches of rolling
+      and mountainous legs. A stretch is level only where its ground is
+      Hammond plains too (under 300 ft of relief in a 6-mile square). 241
+      bends drop, 28 of them below the limit, and none are newly kept;
+      lower-48 and Alaska legs are unchanged. Of the 65, 30 drop. The other
+      35 were not flat ground: 29 sit on valley floors in BC and Quebec,
+      where the road turns, and stay. Five stay 1 to 4 mph under the limit,
+      and Sudbury to Sault Ste. Marie mile 185.1 is a real 70 degree turn in
+      town.
 - [ ] (Found along the way) The 22 legs filed in US shards that cross into
       Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian

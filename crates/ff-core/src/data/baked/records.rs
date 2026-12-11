@@ -25,7 +25,7 @@ use crate::data::world_models::{
     FacilityEndpoint, GradeSegment, HpmsTerrain, Interchange, Landmark, LaneSegment, LocalApproach,
     LocalGeometry, LocalGeometrySegment, Location, RoadCrossing, RouteCheckpoint, RoutePoint,
     RouteRestriction, SpeedLimitSample, StateCrossing, StateMileage, Stop, StreetControl,
-    StreetLimit, TollEvent, TrafficVolumeSample, TunnelData,
+    StreetLimit, TerrainStretch, TollEvent, TrafficVolumeSample, TunnelData,
 };
 
 /// A mirror struct with the same field names and types as its model, and the
@@ -110,9 +110,43 @@ mirror!(BakedTrafficVolumeSample => TrafficVolumeSample {
     at_mi: f64, aadt: f64, lanes: i64, source: String,
 });
 
-mirror!(BakedHpmsTerrain => HpmsTerrain {
-    terrain_type: i64, name: String, sections: i64, source: String,
+mirror!(BakedTerrainStretch => TerrainStretch {
+    start_mi: f64, end_mi: f64, terrain_type: i64,
 });
+
+/// Written out by hand: it holds its stretches.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BakedHpmsTerrain {
+    pub terrain_type: i64,
+    pub name: String,
+    pub sections: i64,
+    pub source: String,
+    pub stretches: Vec<BakedTerrainStretch>,
+}
+
+impl From<&HpmsTerrain> for BakedHpmsTerrain {
+    fn from(value: &HpmsTerrain) -> Self {
+        BakedHpmsTerrain {
+            terrain_type: value.terrain_type,
+            name: value.name.clone(),
+            sections: value.sections,
+            source: value.source.clone(),
+            stretches: to_mirror(&value.stretches),
+        }
+    }
+}
+
+impl From<BakedHpmsTerrain> for HpmsTerrain {
+    fn from(value: BakedHpmsTerrain) -> Self {
+        HpmsTerrain {
+            terrain_type: value.terrain_type,
+            name: value.name,
+            sections: value.sections,
+            source: value.source,
+            stretches: from_mirror(value.stretches),
+        }
+    }
+}
 
 mirror!(BakedLandmark => Landmark {
     name: String, at_mi: f64, category: String, kind: String, spoken: String,
