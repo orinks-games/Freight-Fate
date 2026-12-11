@@ -7705,7 +7705,8 @@ a carrier slice (owner, 2026-10-26).
       Falls, the toll line names the Fort Frances-International Falls bridge
       and the bridge line names it again a few seconds later. The toll's
       name leaves out the second "International", so the bridge does not
-      see itself named by the toll.
+      see itself named by the toll. Massena to Cornwall names the Seaway
+      International Bridge by its toll and by its own line too.
 - [x] (Found along the way) Some route lines are spoken twice (found
       2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
       0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
