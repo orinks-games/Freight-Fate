@@ -410,7 +410,7 @@ fn fatigue_state_line(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
          rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
-         tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
+         tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
          air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
         o.alertness.key(),
@@ -453,6 +453,7 @@ fn fatigue_state_line(
         o.chains.key(),
         o.abs.label(),
         o.drive_traction.label(),
+        o.climb.label(),
         o.trailer_sway.label(),
         o.mirror_glance.label(),
         o.predictive_cruise.key(),
@@ -1172,7 +1173,8 @@ impl AgentPolicy {
                              {}. Keeper: {}. Cruise: {}. Clock: x{:.1}, {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
-                             {:.2}. {rear}{}{cattle}{street}",
+                             {:.2}. Wheels: {:.1} mph, grade {:+.2}%, grip {:.3}, drive {:.0} N \
+                             of {:.0} N, resisting {:.0} N. {rear}{}{cattle}{street}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
@@ -1202,6 +1204,12 @@ impl AgentPolicy {
                                 o.engine.gear,
                                 o.engine.throttle,
                                 o.engine.sound_load,
+                                o.engine.speed_mph,
+                                o.engine.grade * 100.0,
+                                o.engine.grip,
+                                o.engine.drive_force_n,
+                                o.engine.traction_limit_n,
+                                o.engine.resistance_n,
                                 fatigue_state_line(
                                     &o,
                                     input.touch_mode(),

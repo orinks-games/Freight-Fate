@@ -75,6 +75,7 @@ impl TruckState {
             new_v = 0.0;
         }
         self.velocity_mps = new_v;
+        self.climb_state = self.climb_state.next(self.climb_event());
         self.odometer_mi += self.velocity_mps.abs() * dt / 1609.344;
 
         // The freight rides on the same acceleration the tractor just felt --

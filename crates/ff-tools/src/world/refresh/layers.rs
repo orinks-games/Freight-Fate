@@ -118,6 +118,9 @@ pub enum Apply {
     Command(&'static [&'static str]),
     /// The layer tool reads the ledger itself on every run.
     ByLayer,
+    /// Read on every run by a tool `osm-refresh` never runs (its layer is
+    /// not in [`LAYERS`]), so no refresh can lose the pin.
+    OutsideRefresh,
 }
 
 /// One corrections ledger under `data/world_source/corrections/`.
@@ -138,6 +141,14 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "speed-limits",
         apply: Apply::Command(&["speed-limit-corrections", "--write"]),
         check: Some(&["speed-limit-corrections", "--check"]),
+    },
+    // Exit signs the exit tools read wrong: `osm-exits` and
+    // `osm-exit-routes` rewrite them, so the ledger goes back on after both.
+    Ledger {
+        file: "exit_signs.jsonl",
+        layer: "exit-routes",
+        apply: Apply::Command(&["exit-sign-corrections", "--write"]),
+        check: Some(&["exit-sign-corrections", "--check"]),
     },
     Ledger {
         file: "restrictions.jsonl",
@@ -160,6 +171,14 @@ pub const LEDGERS: &[Ledger] = &[
         file: "landmark_names.jsonl",
         layer: "water",
         apply: Apply::ByLayer,
+        check: None,
+    },
+    // Spans the elevation mask must treat as a structure although
+    // OpenStreetMap tags none: `dem-profile` reads it on every run.
+    Ledger {
+        file: "structures.jsonl",
+        layer: "dem-profile",
+        apply: Apply::OutsideRefresh,
         check: None,
     },
 ];
@@ -223,7 +242,7 @@ pub fn ledgers_in(corrections: &Path) -> Result<Vec<&'static Ledger>> {
                  to LEDGERS in crates/ff-tools/src/world/refresh/layers.rs"
             ));
         };
-        if !LAYERS.iter().any(|l| l.name == ledger.layer) {
+        if ledger.apply != Apply::OutsideRefresh && !LAYERS.iter().any(|l| l.name == ledger.layer) {
             return Err(format!(
                 "corrections/{name} is applied by the {} layer, which osm-refresh does not \
                  run yet; add the layer to LAYERS first",

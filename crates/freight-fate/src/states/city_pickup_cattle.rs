@@ -4,6 +4,7 @@
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::livestock::{danger_temp_f, head_text, pounds, CattleKind, LIVESTOCK_CARGO_KEY};
 use ff_core::sim::season::temperature_c;
+use ff_core::sim::timezones::{city_zone, to_local};
 use ff_core::sim::vehicle::KG_PER_LB;
 
 use crate::app::GameContext;
@@ -70,12 +71,14 @@ impl PickupFacilityState {
         if !self.is_cattle() || self.loaded || !self.checked_in {
             return None;
         }
-        let hours = self.dock_hour(ctx)?;
+        // The dock's own wall clock: its afternoon heat and its evening.
+        let origin = ctx.world.city(&self.job.origin).ok()?;
+        let hours = to_local(self.dock_hour(ctx)?, city_zone(origin));
         let hour = hours.rem_euclid(24.0);
         if !(HOT_DAY_FROM_HOUR..EVENING_LOAD_HOUR).contains(&hour) {
             return None;
         }
-        let climate = ctx.world.city(&self.job.origin).ok()?.climate();
+        let climate = origin.climate();
         let temp_f = temperature_c(climate, hours) * 9.0 / 5.0 + 32.0;
         (temp_f >= danger_temp_f()).then_some(EVENING_LOAD_HOUR - hour)
     }

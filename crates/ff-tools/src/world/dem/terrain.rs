@@ -23,6 +23,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use super::is_north;
+use super::model::{Models, Usgs};
 use super::profile::{mile_means, tenths};
 use crate::cli::{Args, Spec};
 use crate::pyjson::Value;
@@ -49,6 +50,7 @@ pub const CALIBRATION_LEGS: usize = 238;
 pub struct Read {
     pub leg: String,
     pub at_mi: Vec<f64>,
+    pub lat_lon: Vec<(f64, f64)>,
     pub heights: Vec<f64>,
     pub segments: Vec<(f64, f64, f64)>,
     pub miles: f64,
@@ -64,6 +66,10 @@ pub fn load(path: &Path) -> Result<Read> {
         leg: v["leg"].as_str().unwrap_or_default().to_string(),
         miles: v["miles"].as_f64().unwrap_or(0.0),
         at_mi: pts.iter().map(|p| p[0].as_f64().unwrap_or(0.0)).collect(),
+        lat_lon: pts
+            .iter()
+            .map(|p| (p[1].as_f64().unwrap_or(0.0), p[2].as_f64().unwrap_or(0.0)))
+            .collect(),
         heights: pts.iter().map(|p| p[3].as_f64().unwrap_or(0.0)).collect(),
         segments: v["grade_segments"]
             .as_array()
@@ -78,16 +84,87 @@ const WINDOW_EPS_MI: f64 = 1e-6;
 
 /// The median height range within [`WINDOW_MI`] of each point.
 pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
+    median(&mut relief_ranges(at_mi, heights))
+}
+
+/// Half the side of the square Hammond read local relief in, in miles: about
+/// 6 miles (9.65 km) on a side.
+pub const PLAINS_WINDOW_MI: f64 = 3.0;
+/// Ground is read across that square on a grid this many points a side,
+/// about 1 km apart, as close as a 30 m model needs to find a valley wall.
+pub const AREA_GRID: usize = 11;
+/// The square is read once a mile along the road; each point takes the
+/// nearest reading.
+pub const AREA_STEP_MI: f64 = 1.0;
+
+/// The ground's height range in the square Hammond read local relief in,
+/// centred on a point and aligned north-south, in feet. `None` where the
+/// model answered nowhere in it.
+pub fn area_relief_ft(models: &Models, lat: f64, lon: f64) -> Result<Option<f64>> {
+    let half_km = PLAINS_WINDOW_MI * 1.609_344;
+    let km_per_deg_lat = 111.32;
+    let km_per_deg_lon = km_per_deg_lat * lat.to_radians().cos();
+    let (mut lo, mut hi) = (f64::MAX, f64::MIN);
+    for i in 0..AREA_GRID {
+        for j in 0..AREA_GRID {
+            let step = |k: usize| -half_km + 2.0 * half_km * k as f64 / (AREA_GRID - 1) as f64;
+            let (dy, dx) = (step(i), step(j));
+            if let Some((h, _)) =
+                models.height_ft(lat + dy / km_per_deg_lat, lon + dx / km_per_deg_lon)?
+            {
+                lo = lo.min(h);
+                hi = hi.max(h);
+            }
+        }
+    }
+    Ok((hi >= lo).then_some(hi - lo))
+}
+
+/// [`area_relief_ft`] for each point of a profile, read once a mile.
+pub fn area_reliefs(models: &Models, r: &Read) -> Result<Vec<f64>> {
+    let mut read: Vec<(f64, f64)> = Vec::new();
+    let mut next = 0.0;
+    for (i, at) in r.at_mi.iter().enumerate() {
+        if *at + 1e-9 >= next || i + 1 == r.at_mi.len() {
+            let (lat, lon) = r.lat_lon[i];
+            if let Some(v) = area_relief_ft(models, lat, lon)? {
+                read.push((*at, v));
+            }
+            next = at + AREA_STEP_MI;
+        }
+    }
+    Ok(r.at_mi
+        .iter()
+        .map(|at| {
+            read.iter()
+                .min_by(|a, b| (a.0 - at).abs().total_cmp(&(b.0 - at).abs()))
+                .map_or(0.0, |v| v.1)
+        })
+        .collect())
+}
+/// Hammond's plains have local relief classes 1 and 2, 0 to 300 ft
+/// (Hammond 1964; grouped as plains in Dikau, Brabb and Mark, USGS
+/// Open-File Report 91-634, Table 4). Ground with this much relief or more
+/// in the square [`area_relief_ft`] reads is not plains.
+pub const PLAINS_RELIEF_FT: f64 = 300.0;
+
+/// The height range within [`WINDOW_MI`] of each point, point by point.
+pub fn relief_ranges(at_mi: &[f64], heights: &[f64]) -> Vec<f64> {
+    relief_ranges_within(at_mi, heights, WINDOW_MI)
+}
+
+/// The height range within `window_mi` of each point, point by point.
+pub fn relief_ranges_within(at_mi: &[f64], heights: &[f64], window_mi: f64) -> Vec<f64> {
     let n = at_mi.len();
     let mut ranges = Vec::with_capacity(n);
     let (mut lo, mut hi) = (0usize, 0usize);
     for i in 0..n {
         // The tolerance keeps a point exactly a window away in the window
         // both ways, whatever rounding the leg's miles carry.
-        while at_mi[lo] < at_mi[i] - WINDOW_MI - WINDOW_EPS_MI {
+        while at_mi[lo] < at_mi[i] - window_mi - WINDOW_EPS_MI {
             lo += 1;
         }
-        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + WINDOW_MI + WINDOW_EPS_MI {
+        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + window_mi + WINDOW_EPS_MI {
             hi += 1;
         }
         let w = &heights[lo..=hi];
@@ -96,7 +173,85 @@ pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
             .fold((f64::MAX, f64::MIN), |(a, b), h| (a.min(*h), b.max(*h)));
         ranges.push(max - min);
     }
-    median(&mut ranges)
+    ranges
+}
+
+/// Each point's class by the leg rule's own measure and boundaries, run
+/// together into `(start_mi, end_mi, type)` stretches that cover the leg
+/// from 0 to `miles`. A run ends halfway between its last point and the
+/// next run's first.
+///
+/// `area` is the ground's height range in the square Hammond reads around
+/// each point ([`area_relief_ft`]); a level point with [`PLAINS_RELIEF_FT`]
+/// or more there is written rolling.
+pub fn stretches(
+    at_mi: &[f64],
+    heights: &[f64],
+    area: &[f64],
+    miles: f64,
+    rolling: f64,
+    mountain: f64,
+) -> Vec<(f64, f64, i64)> {
+    let ranges = relief_ranges(at_mi, heights);
+    let wide = area;
+    let mut out: Vec<(f64, f64, i64)> = Vec::new();
+    for (i, relief) in ranges.iter().enumerate() {
+        let mut kind = class_for(*relief, rolling, mountain).0;
+        // Level along the road but not plains around it: a valley floor
+        // between mountains, where the road still winds with the valley.
+        if kind == 1 && wide[i] >= PLAINS_RELIEF_FT {
+            kind = 2;
+        }
+        match out.last_mut() {
+            Some(last) if last.2 == kind => {}
+            Some(last) => {
+                let cut = ff_core::pyfmt::round_py_n((at_mi[i - 1] + at_mi[i]) / 2.0, 2);
+                last.1 = cut;
+                out.push((cut, cut, kind));
+            }
+            None => out.push((0.0, 0.0, kind)),
+        }
+    }
+    if let Some(last) = out.last_mut() {
+        last.1 = miles;
+    }
+    out.retain(|s| s.1 > s.0);
+    out
+}
+
+/// [`stretches`] as the leg stores them: one line of `start-end:type`
+/// entries, comma separated. A leg has dozens, and the map's JSON layout
+/// would spend five lines on each as arrays.
+fn stretch_text(r: &Read, area: &[f64], rolling: f64, mountain: f64) -> String {
+    stretches(&r.at_mi, &r.heights, area, r.miles, rolling, mountain)
+        .into_iter()
+        .map(|(a, b, k)| {
+            format!(
+                "{}-{}:{k}",
+                Value::from(a).py_str(),
+                Value::from(b).py_str()
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// What the stretch list adds to the record's source.
+pub fn stretch_source(rolling: f64, mountain: f64) -> String {
+    format!(
+        " Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its \
+         own height range within {WINDOW_MI} mi either side along the road ({rolling:.0} ft \
+         rolling, {mountain:.0} ft mountainous), except that a level point is written rolling \
+         unless it is plains: under {PLAINS_RELIEF_FT:.0} ft of local relief, the range of \
+         the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read \
+         from the same model on a {AREA_GRID} by {AREA_GRID} grid once a mile. The figure and \
+         window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-\
+         eight states, U.S.A., Annals of the Association of American Geographers 54, map \
+         supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report \
+         91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the \
+         window slopes gently, is not applied. A run of one class is a stretch, written \
+         start_mi-end_mi:type and cut halfway between its last point and the next run's first."
+    )
 }
 
 fn median(v: &mut [f64]) -> f64 {
@@ -143,7 +298,8 @@ pub fn terrain_word(kind: i64) -> &'static str {
 pub fn source(rolling: f64, mountain: f64, dataset: &str) -> String {
     format!(
         "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: \
-         ground heights read from {dataset} every 0.1 mi along the leg's archived road. Rule: \
+         ground heights read from {dataset} every 0.1 mi on the leg's own road in OpenStreetMap \
+         (on the archived road where none was found; see the grade records for the share). Rule: \
          the median, over the leg, of the height range within {WINDOW_MI} mi either side of \
          each point; {rolling:.0} ft or more is rolling, {mountain:.0} ft or more mountainous, \
          else level. The two boundaries were fitted to the HPMS Terrain_Type of {CALIBRATION_LEGS} \
@@ -171,8 +327,9 @@ pub fn meta(rolling: f64, mountain: f64, tally: &BTreeMap<&str, usize>) -> Value
         "mean_recall" => RECALL.0,
         "mean_recall_held_out" => RECALL.1,
         "classes" => Value::Object(classes),
-        "source" => "Canadian legs' hpms_terrain and terrain word, from ground relief read from \
-            Natural Resources Canada MRDEM-30; boundaries fitted to FHWA HPMS Terrain_Type on US \
+        "source" => "hpms_terrain and terrain word of the legs that start in Canada or cross \
+            into it from the lower 48, from ground relief read from Natural Resources Canada \
+            MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada); boundaries fitted to FHWA HPMS Terrain_Type on US \
             legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS.",
     })
 }
@@ -272,6 +429,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
     let only = Only::parse(&args);
     let world = run.world.clone();
+    let areas = read_areas(&world, &legs, &reads, &only)?;
     let (mut changed, mut missing) = (0, 0);
     let mut disagree: Vec<String> = Vec::new();
     let mut tally: BTreeMap<&str, usize> = BTreeMap::new();
@@ -292,7 +450,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         if !canadian {
             // Alaska keeps HPMS, an official reading, for both its class and
-            // its terrain word; a disagreement is listed, not written.
+            // its terrain word; a disagreement is listed, not written. No
+            // stretches either: a derived stretch does not override a read
+            // class.
             if let Some(h) = hpms_of(leg).filter(|h| *h != kind) {
                 disagree.push(format!(
                     "{id}: HPMS {}, relief {relief:.0} ft reads {name}",
@@ -302,14 +462,29 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         }
         *tally.entry(name).or_default() += 1;
+        let Some(area) = areas.get(&id) else {
+            missing += 1;
+            continue;
+        };
+        let runs = stretch_text(r, area, rolling, mountain);
         let before = leg.clone();
         {
+            let text = format!(
+                "{}{}",
+                source(
+                    rolling,
+                    mountain,
+                    "Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where \
+                     a leg leaves Canada)"
+                ),
+                stretch_source(rolling, mountain)
+            );
             let row = Value::Object(crate::pyobj! {
                 "type" => kind,
                 "name" => name,
                 "sections" => 0i64,
-                "source" => source(rolling, mountain, "Natural Resources Canada MRDEM-30 \
-                    (and USGS 3DEP 1/3 arc-second where a leg leaves Canada)").as_str(),
+                "source" => text.as_str(),
+                "stretches" => runs.as_str(),
             });
             corridor_mut(leg)?.insert("hpms_terrain", row);
         }
@@ -337,6 +512,42 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .insert("dem_terrain_bake", meta(rolling, mountain, &tally));
     }
     run.finish(args.flag("write"))
+}
+
+/// Hammond's area relief along every Canadian leg the run writes, read in
+/// parallel: each square is 121 readings, and the tiles come by HTTP.
+fn read_areas(
+    world: &crate::pyjson::Object,
+    legs: &[Value],
+    reads: &BTreeMap<String, Read>,
+    only: &Only,
+) -> Result<BTreeMap<String, Vec<f64>>> {
+    use rayon::prelude::*;
+    let cache = crate::util::repo_root().join(".route-cache/dem/tiles");
+    let models = Models::open(&cache, true, Usgs::Third)?;
+    let wanted: Vec<&Read> = legs
+        .iter()
+        .filter(|leg| {
+            is_north(world, leg)
+                && only.wants(&leg_id(leg))
+                && crate::world::country::leg_touches(world, leg, "CA")
+        })
+        .filter_map(|leg| reads.get(&leg_id(leg)))
+        .collect();
+    println!("Reading area relief along {} legs.", wanted.len());
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let out: Vec<Result<(String, Vec<f64>)>> = wanted
+        .par_iter()
+        .map(|r| {
+            let v = area_reliefs(&models, r).map_err(|e| format!("{}: {e}", r.leg))?;
+            let n = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+            if n.is_multiple_of(50) {
+                println!("  {n} of {} read", wanted.len());
+            }
+            Ok((r.leg.clone(), v))
+        })
+        .collect();
+    out.into_iter().collect()
 }
 
 fn calibrate(legs: &[Value], reads: &BTreeMap<String, Read>, report: Option<&str>) -> Result<i32> {
@@ -423,6 +634,45 @@ mod tests {
         let a = median_relief_ft(&at, &h);
         let b = median_relief_ft(&rev_at, &rev_h);
         assert!((a - b).abs() < 1e-9, "{a} {b}");
+    }
+
+    #[test]
+    fn stretches_cover_the_leg_and_follow_the_ground() {
+        // Ten flat miles, then ten that swing 300 ft a mile.
+        let at: Vec<f64> = (0..=200).map(|i| i as f64 * 0.1).collect();
+        let h: Vec<f64> = at
+            .iter()
+            .map(|m| {
+                if *m < 10.0 {
+                    1000.0
+                } else {
+                    1000.0 + 150.0 * (m * 3.0).sin()
+                }
+            })
+            .collect();
+        let flat_area = vec![0.0; at.len()];
+        let runs = stretches(&at, &h, &flat_area, 20.0, ROLLING_FT, MOUNTAIN_FT);
+        assert_eq!(runs.first().map(|r| (r.0, r.2)), Some((0.0, 1)));
+        assert_eq!(runs.last().map(|r| (r.1, r.2)), Some((20.0, 3)));
+        assert!(runs
+            .windows(2)
+            .all(|w| w[0].1 == w[1].0 && w[0].2 != w[1].2));
+        // Level until the window first reaches the hills a mile ahead.
+        assert!((runs[0].1 - 9.05).abs() < 0.11, "{runs:?}");
+    }
+
+    #[test]
+    fn a_flat_valley_floor_between_mountains_is_not_level() {
+        // Twenty miles flat along the road; walls rise beside its second
+        // half, which the road never climbs.
+        let at: Vec<f64> = (0..=200).map(|i| i as f64 * 0.1).collect();
+        let h = vec![3000.0; at.len()];
+        let area: Vec<f64> = at
+            .iter()
+            .map(|m| if *m < 10.0 { 120.0 } else { 2400.0 })
+            .collect();
+        let runs = stretches(&at, &h, &area, 20.0, ROLLING_FT, MOUNTAIN_FT);
+        assert_eq!(runs, vec![(0.0, 9.95, 1), (9.95, 20.0, 2)]);
     }
 
     #[test]

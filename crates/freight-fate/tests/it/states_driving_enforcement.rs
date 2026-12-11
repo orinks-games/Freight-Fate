@@ -1622,18 +1622,34 @@ fn test_every_observed_offence_names_itself_and_prices_itself() {
 }
 
 #[test]
-fn test_the_spoken_reason_is_the_posts_own_context_label() {
-    // "a trooper on this {reason}" is interpolated from the post kind, so a
-    // work-zone unit never introduces itself as a weigh station.
+fn test_a_stop_line_never_names_the_posts_kind() {
+    // "A trooper on this highway enforcement saw you running dark" read the
+    // post's internal label as a place (director, 2026-12-11). The line
+    // says who saw what, and nothing about the post.
     let mut app = TestApp::new();
     let drive = a_drive(&mut app, "Presence");
-    let work_zone = always_observing_post(6.0, "work_zone_post", 1.0, 1.0);
-    let (summary, _, _) = drive.observed_stop_terms(&an_observation(&work_zone, WHAT_LIGHTS));
-    assert!(summary.contains("work zone enforcement"), "{summary}");
+    for post in [
+        always_observing_post(6.0, "work_zone_post", 1.0, 1.0),
+        a_watching_post(6.0),
+    ] {
+        let (summary, _, _) = drive.observed_stop_terms(&an_observation(&post, WHAT_LIGHTS));
+        assert_eq!(summary, "A trooper saw you running dark.");
+    }
+}
 
-    let crossover = a_watching_post(6.0);
-    let (summary, _, _) = drive.observed_stop_terms(&an_observation(&crossover, WHAT_LIGHTS));
-    assert!(summary.contains("highway enforcement"), "{summary}");
+#[test]
+fn test_the_lights_line_says_what_the_officer_saw_you_doing() {
+    use freight_fate::states::driving_enforcement::saw_you;
+    let cases = [
+        (WHAT_LIGHTS, "you running with no lights"),
+        (WHAT_FOLLOWING, "you following too close"),
+        (WHAT_LANE, "you in a left lane closed to trucks"),
+        (WHAT_CHAINS, "you running without chains"),
+        (WHAT_DAMAGE, "you driving with visible damage"),
+    ];
+    for (what, clause) in cases {
+        assert_eq!(saw_you(what), clause, "{what}");
+    }
 }
 
 #[test]

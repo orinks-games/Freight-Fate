@@ -2,7 +2,7 @@
 //! and compare it with the grades the map stores.
 //!
 //! ```text
-//! cargo tools dem-profile [--only a:b;c:d] [--pbf roads.osm.pbf]
+//! cargo tools dem-profile [--only a:b;c:d] [--pbf roads.osm.pbf[,more.osm.pbf]]
 //!                         [--usgs third|one] [--margin 2.0]
 //!                         [--out DIR] [--compare FILE.md]
 //! ```
@@ -22,7 +22,7 @@
 //! segments and elevation samples ([`samples`]) on the legs it read,
 //! labelled with the model and the date, then runs `index-world`.
 //!
-//! Without `--only` it reads every leg that starts in Canada or Alaska.
+//! Without `--only` it reads every leg that starts in Canada or Alaska or crosses into Canada.
 
 pub mod cog;
 pub mod lcc;
@@ -30,6 +30,7 @@ pub mod mask;
 pub mod model;
 pub mod profile;
 pub mod samples;
+pub mod snap;
 pub mod terrain;
 
 use std::collections::BTreeMap;
@@ -47,7 +48,22 @@ use model::{Models, Source, Usgs};
 use profile::{disagreement, measures, tenths, Measures, Profile};
 
 const USAGE: &str = "usage: dem-profile [--only from:to;from:to] [--pbf FILE] [--usgs third|one] \
-                     [--margin POINTS] [--out DIR] [--compare FILE.md] [--threads N] [--write]";
+                     [--margin POINTS] [--out DIR] [--compare FILE.md] [--threads N] \
+                     [--snap-limit M] [--snap-stats FILE.tsv] [--write]";
+
+/// How far an archived point may be from the leg's own road and still be
+/// moved onto it. Calibrated on every Canadian and Alaska leg
+/// (2026-12-11, 577,885 points with the road within 500 m): a snap that
+/// jumps to another road shows as a step to its neighbours' snaps more
+/// than 50 percent off the archived step. That share is under 3 percent
+/// to 70 m, 10 to 11 percent from 80 to 86 m, then 19 percent at 86 to
+/// 88 m, 25 at 88 to 90 and about 50 past 90, where the nearest numbered
+/// road is a chance one. The widest bend chords seen on the lidar check
+/// were 84 m off the road.
+pub const SNAP_LIMIT_M: f64 = 86.0;
+
+/// A leg whose points mostly kept their archived place is printed loudly.
+pub const LOUD_FALLBACK: f64 = 0.5;
 
 /// Default disagreement margin: two percentage points of grade, held over
 /// a mile. A loaded truck feels a two-point change on a mile-long pull (it
@@ -55,12 +71,15 @@ const USAGE: &str = "usage: dem-profile [--only from:to;from:to] [--pbf FILE] [-
 /// can carry over a mile of 30 m cells.
 const MARGIN_PTS: f64 = 2.0;
 
-/// Does this leg belong to the task: it starts in Canada or Alaska.
+/// Does this leg belong to the task: it starts in Canada or Alaska, or it
+/// crosses into Canada from the lower 48 (Blaine to Surrey, Detroit to
+/// Windsor). A border leg filed in a US shard runs partly on Canadian
+/// ground, which the lower 48's Valhalla heights do not cover as well.
 pub fn is_north(world: &crate::pyjson::Object, leg: &Value) -> bool {
-    let from = leg.get("from").and_then(Value::as_str).unwrap_or_default();
-    if super::country::city_country(world, from) == "CA" {
+    if super::country::leg_touches(world, leg, "CA") {
         return true;
     }
+    let from = leg.get("from").and_then(Value::as_str).unwrap_or_default();
     world
         .get("cities")
         .and_then(|c| c.get(from))
@@ -98,6 +117,8 @@ pub struct Row {
     pub bridge_mi: f64,
     pub tunnel_mi: f64,
     pub holes: usize,
+    /// Points read on the archived road, not the OpenStreetMap road.
+    pub fell_back: usize,
     pub points: usize,
     pub sources: String,
     pub stored_terrain: String,
@@ -118,8 +139,9 @@ fn profile_json(id: &str, miles: f64, p: &Profile, segs: &[grades::Segment]) -> 
         "miles": miles,
         "step_mi": grades::ELEVATION_STEP_MI,
         "sources": p.sources.iter().map(|(k, v)| (source_word(k), *v)).collect::<BTreeMap<_, _>>(),
-        "points": p.dense.iter().enumerate().map(|(i, &(lon, lat))| serde_json::json!([
-            r(p.at_mi[i], 3), r(lat, 5), r(lon, 5), r(p.heights[i], 1), r(p.raw[i], 1), p.mask[i]
+        "points": p.read_at.iter().enumerate().map(|(i, &(lat, lon))| serde_json::json!([
+            r(p.at_mi[i], 3), r(lat, 5), r(lon, 5), r(p.heights[i], 1), r(p.raw[i], 1), p.mask[i],
+            p.snap_m[i].map(|m| r(m, 1))
         ])).collect::<Vec<_>>(),
         "grade_segments": segs.iter().map(|s| serde_json::json!([
             s.start_mi, s.end_mi, s.avg_grade_pct, s.terrain
@@ -138,7 +160,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["only", "pbf", "usgs", "margin", "out", "compare", "threads"],
+            values: &[
+                "only",
+                "pbf",
+                "usgs",
+                "margin",
+                "out",
+                "compare",
+                "threads",
+                "snap-limit",
+                "snap-stats",
+            ],
             flags: &["write"],
         },
     )
@@ -185,17 +217,46 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .any(|l| super::country::leg_touches(&run.world, l, "CA"));
     println!("{} legs to read.", legs.len());
 
-    let structures = match args.value("pbf") {
+    let snap_limit = match args.value("snap-limit") {
+        Some(m) => m.parse::<f64>().map_err(|e| format!("--snap-limit: {e}"))?,
+        None => SNAP_LIMIT_M,
+    };
+    let highway_of = |leg: &Value| {
+        leg.get("highway")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string()
+    };
+    let pinned = mask::read_ledger(&root.join("data/world_source"))?;
+    println!("{} spans pinned in {}.", pinned.len(), mask::LEDGER);
+    let (structures, roads) = match args.value("pbf") {
         Some(p) => {
-            let s = mask::Structures::read(&[PathBuf::from(p)])?;
+            // One extract or several, comma-separated (the main cut stops
+            // at 58.5 W, so Newfoundland comes from its own cut).
+            let pbfs: Vec<PathBuf> = p.split(',').map(PathBuf::from).collect();
+            let s = mask::Structures::read(&pbfs, &pinned)?;
             println!("{} bridge and tunnel ways read from {p}.", s.len());
-            s
+            let wanted: std::collections::HashSet<String> = legs
+                .iter()
+                .flat_map(|l| snap::leg_keys(&highway_of(l)))
+                .collect();
+            let r = snap::Roads::read(&pbfs, &wanted)?;
+            println!(
+                "{} road ways carrying the legs' route numbers or names read from {p}; \
+                 heights are read on them within {snap_limit} m.",
+                r.len()
+            );
+            (s, Some(r))
         }
         None => {
-            println!("No --pbf: bridges and tunnels are NOT masked.");
-            mask::Structures::from_lines(Vec::new())
+            println!(
+                "No --pbf: bridges and tunnels are NOT masked, and heights are read on the \
+                 archived road, NOT the OpenStreetMap road."
+            );
+            (mask::Structures::read(&[], &pinned)?, None)
         }
     };
+    let snap_rows = std::sync::Mutex::new(Vec::<String>::new());
     let models = Models::open(&cache, canada, usgs)?;
     let done = AtomicUsize::new(0);
     let today = super::layers::hpms::today();
@@ -212,8 +273,27 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     return Ok(None);
                 };
                 let miles = leg_miles(leg);
-                let p = Profile::read(line, miles, &models, &structures)
+                let keys = snap::leg_keys(&highway_of(leg));
+                let on_road = roads.as_ref().map(|roads| profile::OnRoad {
+                    roads,
+                    keys: &keys,
+                    limit_m: snap_limit,
+                });
+                let p = Profile::read(line, miles, &models, &structures, on_road.as_ref())
                     .map_err(|e| format!("{id}: {e}"))?;
+                if let (Some(roads), true) = (&roads, args.value("snap-stats").is_some()) {
+                    let rows = snap_stat_rows(&id, &p, roads, &keys);
+                    snap_rows.lock().map_err(|e| e.to_string())?.extend(rows);
+                }
+                let fallback = p.fallback_share();
+                if roads.is_some() && fallback > LOUD_FALLBACK {
+                    println!(
+                        "  {id}: {:.0} percent of points NOT on the OpenStreetMap road \
+                         ({}); read on the archived road",
+                        fallback * 100.0,
+                        highway_of(leg)
+                    );
+                }
                 let segs = model_segments(&p, miles);
                 let file = out.join(format!("{}.json", id.replace(':', "__")));
                 std::fs::write(&file, profile_json(&id, miles, &p, &segs).to_string())
@@ -232,7 +312,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 if n.is_multiple_of(25) {
                     println!("  {n} of {} read", legs.len());
                 }
-                let update = update_for(leg, &p, &segs, today.as_str());
+                let update = update_for(leg, &p, &segs, today.as_str(), roads.is_some());
                 Ok(Some((
                     Row {
                         id,
@@ -245,6 +325,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                         bridge_mi,
                         tunnel_mi,
                         holes: p.sources.get(&None).copied().unwrap_or(0),
+                        fell_back: p.snap_m.iter().filter(|s| s.is_none()).count(),
                         points: p.sources.values().sum(),
                         sources: p
                             .sources
@@ -286,6 +367,25 @@ pub fn main(argv: &[String]) -> Result<i32> {
             r.stored.climb_ft, r.model.climb_ft
         );
     }
+    if let Some(path) = args.value("snap-stats") {
+        let mut rows = snap_rows.into_inner().map_err(|e| e.to_string())?;
+        rows.sort();
+        let mut text = String::from("leg\tat_mi\tdist_m\tspacing_ratio\n");
+        for r in rows {
+            text.push_str(&r);
+            text.push('\n');
+        }
+        std::fs::write(path, text).map_err(|e| format!("{path}: {e}"))?;
+        println!("Snap distances written to {path}.");
+    }
+    let fell_back: usize = table.iter().map(|r| r.fell_back).sum();
+    let all_points: usize = table.iter().map(|r| r.points).sum();
+    if roads.is_some() {
+        println!(
+            "{fell_back} of {all_points} points ({:.1} percent) kept their archived place.",
+            fell_back as f64 / all_points.max(1) as f64 * 100.0
+        );
+    }
     if let Some(path) = args.value("compare") {
         std::fs::write(path, compare_md(&table, margin, usgs))
             .map_err(|e| format!("{path}: {e}"))?;
@@ -317,13 +417,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "miles" => ff_core::pyfmt::round_py_n(sum(&|r| r.miles), 0),
                 "points" => points as i64,
                 "read_share" => ff_core::pyfmt::round_py_n(1.0 - holes / points.max(1.0), 4),
+                "on_road_share" => ff_core::pyfmt::round_py_n(
+                    1.0 - fell_back as f64 / points.max(1.0), 4),
                 "bridge_mi" => ff_core::pyfmt::round_py_n(sum(&|r| r.bridge_mi), 1),
                 "tunnel_mi" => ff_core::pyfmt::round_py_n(sum(&|r| r.tunnel_mi), 1),
                 "elevation_samples" => added as i64,
                 "source" => "Grade segments and elevation samples of the legs that start in Canada \
-                    or Alaska, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
-                    arc-second (elsewhere), read every 0.1 mi along each archived road. A point \
-                    no model answered is filled from its neighbours (1 - read_share of points); \
+                    or Alaska or cross into Canada, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
+                    arc-second (elsewhere), read every 0.1 mi along each leg, at the nearest point \
+                    of the leg's own road in OpenStreetMap (planet of 2026-11-30); a point with \
+                    no such road within the snap limit is read on the archived road \
+                    (1 - on_road_share of points). A point no model answered is filled from its neighbours (1 - read_share of points); \
                     bridge and tunnel spans from OpenStreetMap, and lone readings more than \
                     20 percent off both neighbours, are a straight line between the ground \
                     either side.",
@@ -354,14 +458,32 @@ fn dataset_label(p: &Profile) -> String {
     parts.join(" and ")
 }
 
-fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -> Update {
+fn update_for(
+    leg: &Value,
+    p: &Profile,
+    segs: &[grades::Segment],
+    today: &str,
+    on_road: bool,
+) -> Update {
     let dataset = dataset_label(p);
+    let place = if on_road {
+        format!(
+            "at the nearest point of the leg's own road in OpenStreetMap (planet of \
+             2026-11-30), every {} mi; {} percent of points found no such road and were read \
+             on the archived road",
+            grades::ELEVATION_STEP_MI,
+            ff_core::pyfmt::round_py_n(p.fallback_share() * 100.0, 1)
+        )
+    } else {
+        format!(
+            "every {} mi along the leg's archived road",
+            grades::ELEVATION_STEP_MI
+        )
+    };
     let heights = format!(
-        "Heights read from {dataset} on {today}, every {} mi along the leg's archived road; \
-         stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone \
-         readings more than {} percent off both neighbours, are bridged by a straight line \
-         between the ground either side.",
-        grades::ELEVATION_STEP_MI,
+        "Heights read from {dataset} on {today}, {place}; stretches OpenStreetMap (planet of \
+         2026-11-30) tags as a bridge or tunnel, and lone readings more than {} percent off \
+         both neighbours, are bridged by a straight line between the ground either side.",
         profile::SPIKE_PCT
     );
     let grade_source =
@@ -398,6 +520,12 @@ fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -
                      straight line between them. {heights} This one is {reason}.",
                     profile::SPIKE_PCT
                 ),
+                mask::NOT_GROUND => format!(
+                    "Derived: on a span where the elevation model's ground is not the road \
+                     (pinned in {}), so the straight line between the readings either side. \
+                     {heights} This one is {reason}.",
+                    mask::LEDGER
+                ),
                 _ => format!(
                     "Derived: on a bridge or in a tunnel, so the straight line between the \
                      ground either side. {heights} This one is {reason}."
@@ -411,6 +539,35 @@ fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -
         })
         .collect();
     Update { grades, samples }
+}
+
+/// One calibration row per point the road search found: leg, mile, how
+/// far the archived point was from the road, and how the step to the
+/// neighbouring snaps compares with the archived step (1 is the same; far
+/// from 1 means the snap jumped to another road or another part of it).
+fn snap_stat_rows(id: &str, p: &Profile, roads: &snap::Roads, keys: &[String]) -> Vec<String> {
+    let latlon: Vec<(f64, f64)> = p.dense.iter().map(|&(lon, lat)| (lat, lon)).collect();
+    let snaps = roads.nearest(&latlon, keys);
+    let d = |a: (f64, f64), b: (f64, f64)| super::osm::geo::haversine_m(a.0, a.1, b.0, b.1);
+    let mut out = Vec::new();
+    for i in 0..snaps.len() {
+        let Some(s) = snaps[i] else {
+            out.push(format!("{id}\t{:.2}\t\t", p.at_mi[i]));
+            continue;
+        };
+        let mut ratio = String::new();
+        if i > 0 && i + 1 < snaps.len() {
+            if let (Some(a), Some(b)) = (snaps[i - 1], snaps[i + 1]) {
+                let arch = d(latlon[i - 1], latlon[i]) + d(latlon[i], latlon[i + 1]);
+                let road = d(a.at, s.at) + d(s.at, b.at);
+                if arch > 1.0 {
+                    ratio = format!("{:.3}", road / arch);
+                }
+            }
+        }
+        out.push(format!("{id}\t{:.2}\t{:.1}\t{ratio}", p.at_mi[i], s.dist_m));
+    }
+    out
 }
 
 fn compare_md(rows: &[Row], margin: f64, usgs: Usgs) -> String {

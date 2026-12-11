@@ -157,6 +157,7 @@ fn scenario_properties() -> Value {
     properties["chain_repair_links"] = json!({"type": "integer"});
     properties["abs"] = json!({"type": "string", "enum": ["inactive", "modulating"]});
     properties["drive_traction"] = json!({"type": "string", "enum": ["grip", "spinning"]});
+    properties["climb"] = json!({"type": "string", "enum": ["able", "cannot_climb"]});
     properties["trailer_sway"] =
         json!({"type": "string", "enum": ["steady", "swaying", "off_tracking"]});
     properties["mirror_glance"] = json!({"type": "string", "enum": ["forward", "left", "right"]});
@@ -611,7 +612,7 @@ fn tools_list() -> Value {
              drive from here on keeps that surface the whole way, over what the \
              pavement layer reads), tire_song (quiet or hum: every drive \
              from here on holds that song the whole way), abs (inactive or modulating), \
-             drive_traction (grip or spinning), trailer_sway (steady, swaying or off_tracking), \
+             drive_traction (grip or spinning), climb (able or cannot_climb), trailer_sway (steady, swaying or off_tracking), \
              mirror_glance (forward, left or right), and name (the career created when none is \
              loaded; default Playtest). Nothing is refused for being unreasonable: this is the \
              audited sandbox. Listen afterwards for the terminal.",

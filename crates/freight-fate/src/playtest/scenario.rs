@@ -230,6 +230,8 @@ pub struct Scenario {
     /// states staged onto each new drive.
     pub abs: Option<ff_core::sim::vehicle::AbsState>,
     pub drive_traction: Option<ff_core::sim::vehicle::DriveTractionState>,
+    /// Whether the stopped truck can climb its grade (`ClimbState`).
+    pub climb: Option<ff_core::sim::vehicle::ClimbState>,
     pub trailer_sway: Option<ff_core::sim::vehicle::TrailerSwayState>,
     pub mirror_glance: Option<ff_core::sim::mirror_glance::MirrorGlance>,
     pub predictive_cruise: Option<ff_core::sim::predictive_cruise::PredictiveCruiseState>,
@@ -472,6 +474,13 @@ impl Scenario {
                     "drive_traction must be grip or spinning, not {other}"
                 ))
             }
+        };
+        let climb = match text(args, "climb")?.as_deref() {
+            None => None,
+            Some(label) => Some(
+                ff_core::sim::vehicle::ClimbState::from_label(label)
+                    .ok_or_else(|| format!("climb must be able or cannot_climb, not {label}"))?,
+            ),
         };
         let trailer_sway = match text(args, "trailer_sway")?.as_deref() {
             None => None,
@@ -907,6 +916,7 @@ impl Scenario {
             weather,
             abs,
             drive_traction,
+            climb,
             trailer_sway,
             mirror_glance,
             predictive_cruise,
@@ -1486,6 +1496,10 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             "Drives start with drive traction {}.",
             traction.label()
         ));
+    }
+    if let Some(climb) = scenario.climb {
+        ctx.playtest_climb = Some(climb);
+        notes.push(format!("Drives start with climb {}.", climb.label()));
     }
     if let Some(sway) = scenario.trailer_sway {
         ctx.playtest_trailer_sway = Some(sway);

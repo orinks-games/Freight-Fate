@@ -510,13 +510,18 @@ pub const KEEP_RIGHT_MIN_MPH: f64 = 45.0; // lane discipline only matters at hig
 pub const PASSING_LOOKAHEAD_MI: f64 = 0.6; // slower right-lane traffic inside this justifies the left lane
 
 pub const KEEPER_MIN_MPH: f64 = 2.0; // the speed keeper just needs the truck rolling
-                                     // How far the keeper's own trim may pull away from the feed-forward. On the
-                                     // flat at a zone speed the road itself asks for a tenth to a third of the
-                                     // pedal, so half a pedal of trim on top is a generous authority and the
-                                     // assist still reads unhurried -- which is what the number was chosen for.
-                                     // It is NOT a ceiling on the whole pedal: read that way (as it was until
-                                     // 2026-08-24) the keeper simply settled wherever half throttle balanced the
-                                     // hill and never said so.
+/// The same pick-up where the drive wheels spin on a press: a loaded truck's
+/// tap on ice spins them and leaves it at about 1 mph, under
+/// `KEEPER_MIN_MPH`, so nothing ever took over and it stood in the Seattle
+/// yard for six minutes (icy ramp drives, 2026-12-11).
+pub const KEEPER_SLICK_MIN_MPH: f64 = 0.3;
+// How far the keeper's own trim may pull away from the feed-forward. On the
+// flat at a zone speed the road itself asks for a tenth to a third of the
+// pedal, so half a pedal of trim on top is a generous authority and the
+// assist still reads unhurried -- which is what the number was chosen for.
+// It is NOT a ceiling on the whole pedal: read that way (as it was until
+// 2026-08-24) the keeper simply settled wherever half throttle balanced the
+// hill and never said so.
 pub const KEEPER_MAX_THROTTLE: f64 = 0.5;
 // How far under its number the keeper has to be falling before it owns up.
 // The same fraction of a zone speed that CRUISE_DROOP_MPH is of a highway

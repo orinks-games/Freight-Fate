@@ -176,14 +176,25 @@ impl DrivingState {
         let start_brake_wear = profile_of(ctx).brake_wear_pct();
         let start_engine_wear = profile_of(ctx).engine_wear_pct();
 
-        let (region, climate) = ctx
+        let (region, climate, zone) = ctx
             .world
             .city(&job.origin)
-            .map(|city| (city.region.clone(), city.climate().to_string()))
-            .unwrap_or_default();
-        let mut weather = WeatherSystem::with_climate(
+            .map(|city| {
+                (
+                    city.region.clone(),
+                    city.climate().to_string(),
+                    ff_core::sim::timezones::city_zone(city),
+                )
+            })
+            .unwrap_or((
+                String::new(),
+                String::new(),
+                ff_core::sim::timezones::EASTERN,
+            ));
+        let mut weather = WeatherSystem::with_climate_in_zone(
             &region,
             &climate,
+            zone,
             Some(trip_seed),
             live_weather_provider(ctx),
             Some(profile_of(ctx).calendar_game_hours()),
@@ -263,6 +274,7 @@ impl DrivingState {
                 bobtail: job.bobtail,
                 destination_label,
                 destination_approach_mi,
+                arrival_facility: Some((approach_city.to_string(), approach_location.to_string())),
                 local_state,
                 hold_passed_towns: true,
                 ..Default::default()
@@ -473,6 +485,7 @@ impl DrivingState {
             alerts_next_poll_mi: 0.0,
             alerts_pending: None,
             alerts_said: std::collections::HashSet::new(),
+            alerts_waiting: Vec::new(),
             live_weather_controls_calendar: ctx.settings.live_weather_controls_calendar,
             traffic_source_real: ctx.settings.real_traffic,
             parking_source_real: ctx.settings.real_parking,
@@ -564,6 +577,7 @@ impl DrivingState {
             jake_slip_active: false,
             abs_active: false,
             wheelspin_active: false,
+            cannot_climb_said: false,
             driver_brake_down: false,
             driver_throttle_down: false,
             trailer_sway_state: ff_core::sim::vehicle::TrailerSwayState::Steady,
@@ -794,6 +808,7 @@ impl DrivingState {
             acc_limit_capped: false,
             acc_limit_cap_said: None,
             acc_limit_stair_mph: None,
+            acc_limit_ahead_mi: None,
             acc_weather_cap_said: None,
             construction_slowdown: None,
             construction_taper_stage: None,

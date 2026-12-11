@@ -152,9 +152,12 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// 23: a lane segment says whether its directional counts run with the leg
 /// (`sides_follow_leg`).
 ///
-/// 24: a facility street carries each change of limit along it
+/// 24: a corridor's terrain class carries the class of each stretch
+/// (`stretches`).
+///
+/// 25: a facility street carries each change of limit along it
 /// (`limit_changes`).
-pub const FORMAT_VERSION: u32 = 24;
+pub const FORMAT_VERSION: u32 = 25;
 
 const HEADER_LEN: usize = 32;
 

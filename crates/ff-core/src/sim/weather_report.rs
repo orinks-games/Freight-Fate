@@ -123,7 +123,8 @@ pub fn wind_line(details: &ObservationDetails, wind_kmh: f64, imperial: bool) ->
 }
 
 /// One decimal below ten, whole numbers from ten up, no trailing ".0".
-fn short_number(value: f64) -> String {
+/// The simulated conditions line rounds metric visibility the same way.
+pub(crate) fn short_number(value: f64) -> String {
     let text = if value < 10.0 {
         fmt_f(value, 1)
     } else {
