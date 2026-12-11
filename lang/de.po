@@ -25032,11 +25032,11 @@ msgstr "Der Fährpreis beträgt {money_text}. Du hast {money_text2}."
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr "Angedockt in {city}."
+msgstr "Angelegt in {city}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
-msgstr "Angedockt in {city}. {weekday}, {time}. {span_text} außer Dienst."
+msgstr "Angelegt in {city}. {weekday}, {time}. {span_text} außer Dienst."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -25045,7 +25045,7 @@ msgstr "{span_text} außer Dienst."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr "Angedockt in {city}. {weekday}, {time}. {span_text} Ruhe."
+msgstr "Angelegt in {city}. {weekday}, {time}. {span_text} Ruhe."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -25056,7 +25056,7 @@ msgstr "{span_text} Ruhe."
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
 msgstr ""
-"Angedockt in {city}. {weekday}, {time}. {span_text} in der Schlafkoje."
+"Angelegt in {city}. {weekday}, {time}. {span_text} in der Schlafkoje."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -55130,6 +55130,81 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "Tempomat gesetzt auf {speed} für das niedrigere Tempolimit voraus."
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr ""
+"Tempomat wieder aktiv, {speed} für das niedrigere Tempolimit voraus."
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "Tempomat gesetzt auf {speed} für das Tempolimit {limit} voraus."
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr "Tempomat wieder aktiv, {speed} für das Tempolimit {limit} voraus."
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "Tempomat gesetzt auf {speed} für das Tempolimit {limit}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "Tempomat wieder aktiv, {speed} für das Tempolimit {limit}."
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "Tempomat gesetzt auf {speed} durch die Baustelle."
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "Tempomat wieder aktiv, {speed} durch die Baustelle."
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "Tempomat gesetzt auf {speed} durch den dichten Verkehr."
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "Tempomat wieder aktiv, {speed} durch den dichten Verkehr."
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "Tempomat gesetzt auf {speed} bei Regen."
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "Tempomat wieder aktiv, {speed} bei Regen."
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "Tempomat gesetzt auf {speed} bei starkem Regen."
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "Tempomat wieder aktiv, {speed} bei starkem Regen."
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "Tempomat gesetzt auf {speed} bei Gewitter."
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "Tempomat wieder aktiv, {speed} bei Gewitter."
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "Tempomat gesetzt auf {speed} bei Schnee."
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "Tempomat wieder aktiv, {speed} bei Schnee."
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "Tempomat gesetzt auf {speed} bei gefrierendem Regen."
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "Tempomat wieder aktiv, {speed} bei gefrierendem Regen."
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "Tempomat gesetzt auf {speed} bei Nebel."
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "Tempomat wieder aktiv, {speed} bei Nebel."
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "Tempomat gesetzt auf {speed} bei starkem Wind."
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "Tempomat wieder aktiv, {speed} bei starkem Wind."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} Kilometer"

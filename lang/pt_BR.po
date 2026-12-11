@@ -24865,12 +24865,11 @@ msgstr "A passagem é {money_text}. Você tem {money_text2}."
 #. placeholders: {city}
 #. one sentence of a longer line
 msgid "Docked in {city}."
-msgstr "Encostado na doca em {city}."
+msgstr "Atracado em {city}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
-msgstr ""
-"Encostado na doca em {city}. {weekday}, {time}. {span_text} fora de serviço."
+msgstr "Atracado em {city}. {weekday}, {time}. {span_text} fora de serviço."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -24879,8 +24878,7 @@ msgstr "{span_text} fora de serviço."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr ""
-"Encostado na doca em {city}. {weekday}, {time}. {span_text} de descanso."
+msgstr "Atracado em {city}. {weekday}, {time}. {span_text} de descanso."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -24890,8 +24888,7 @@ msgstr "{span_text} de descanso."
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
-msgstr ""
-"Encostado na doca em {city}. {weekday}, {time}. {span_text} na cabine-leito."
+msgstr "Atracado em {city}. {weekday}, {time}. {span_text} na cabine-leito."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -54741,6 +54738,82 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "Piloto automático ligado a {speed} pelo limite mais baixo à frente."
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr ""
+"Piloto automático retomando, {speed} pelo limite mais baixo à frente."
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "Piloto automático ligado a {speed} pelo limite de {limit} à frente."
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr ""
+"Piloto automático retomando, {speed} pelo limite de {limit} à frente."
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "Piloto automático ligado a {speed} pelo limite de {limit}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "Piloto automático retomando, {speed} pelo limite de {limit}."
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "Piloto automático ligado a {speed} pela zona de obras."
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "Piloto automático retomando, {speed} pela zona de obras."
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "Piloto automático ligado a {speed} pelo trânsito pesado."
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "Piloto automático retomando, {speed} pelo trânsito pesado."
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "Piloto automático ligado a {speed} na chuva."
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "Piloto automático retomando, {speed} na chuva."
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "Piloto automático ligado a {speed} na chuva forte."
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "Piloto automático retomando, {speed} na chuva forte."
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "Piloto automático ligado a {speed} na tempestade com raios."
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "Piloto automático retomando, {speed} na tempestade com raios."
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "Piloto automático ligado a {speed} na neve."
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "Piloto automático retomando, {speed} na neve."
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "Piloto automático ligado a {speed} na chuva congelante."
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "Piloto automático retomando, {speed} na chuva congelante."
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "Piloto automático ligado a {speed} na neblina."
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "Piloto automático retomando, {speed} na neblina."
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "Piloto automático ligado a {speed} com ventos fortes."
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "Piloto automático retomando, {speed} com ventos fortes."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} quilômetros"

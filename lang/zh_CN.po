@@ -22445,7 +22445,7 @@ msgstr "下班{span_text}。"
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr "已在{city}靠台。{weekday}，{time}。休息{span_text}。"
+msgstr "已在{city}靠岸。{weekday}，{time}。休息{span_text}。"
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -48584,6 +48584,80 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "巡航设为{speed}，按前方较低的限速。"
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr "巡航恢复，{speed}，按前方较低的限速。"
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "巡航设为{speed}，按前方限速{limit}。"
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr "巡航恢复，{speed}，按前方限速{limit}。"
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "巡航设为{speed}，按限速{limit}。"
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "巡航恢复，{speed}，按限速{limit}。"
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "巡航设为{speed}，通过施工区。"
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "巡航恢复，{speed}，通过施工区。"
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "巡航设为{speed}，穿过拥堵车流。"
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "巡航恢复，{speed}，穿过拥堵车流。"
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "巡航设为{speed}，因下雨。"
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "巡航恢复，{speed}，因下雨。"
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "巡航设为{speed}，因大雨。"
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "巡航恢复，{speed}，因大雨。"
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "巡航设为{speed}，因雷暴。"
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "巡航恢复，{speed}，因雷暴。"
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "巡航设为{speed}，因下雪。"
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "巡航恢复，{speed}，因下雪。"
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "巡航设为{speed}，因冻雨。"
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "巡航恢复，{speed}，因冻雨。"
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "巡航设为{speed}，因有雾。"
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "巡航恢复，{speed}，因有雾。"
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "巡航设为{speed}，因大风。"
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "巡航恢复，{speed}，因大风。"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}公里"

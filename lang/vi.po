@@ -24895,7 +24895,7 @@ msgstr "Nghỉ ca {span_text}."
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr "Đã vào cửa dỡ hàng ở {city}. {weekday}, {time}. Nghỉ {span_text}."
+msgstr "Đã cập bến {city}. {weekday}, {time}. Nghỉ {span_text}."
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -54399,6 +54399,80 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn thấp hơn phía trước."
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn thấp hơn phía trước."
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn {limit} phía trước."
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn {limit} phía trước."
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "Ga tự động đặt ở mức {speed} cho giới hạn {limit}."
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "Ga tự động tiếp tục, {speed} cho giới hạn {limit}."
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "Ga tự động đặt ở mức {speed} qua khu vực thi công."
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "Ga tự động tiếp tục, {speed} qua khu vực thi công."
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "Ga tự động đặt ở mức {speed} qua đoạn đường đông xe."
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "Ga tự động tiếp tục, {speed} qua đoạn đường đông xe."
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "Ga tự động đặt ở mức {speed} vì trời mưa."
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "Ga tự động tiếp tục, {speed} vì trời mưa."
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "Ga tự động đặt ở mức {speed} vì mưa to."
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "Ga tự động tiếp tục, {speed} vì mưa to."
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "Ga tự động đặt ở mức {speed} vì giông bão."
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "Ga tự động tiếp tục, {speed} vì giông bão."
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "Ga tự động đặt ở mức {speed} vì tuyết rơi."
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "Ga tự động tiếp tục, {speed} vì tuyết rơi."
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "Ga tự động đặt ở mức {speed} vì mưa đóng băng."
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "Ga tự động tiếp tục, {speed} vì mưa đóng băng."
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "Ga tự động đặt ở mức {speed} vì sương mù."
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "Ga tự động tiếp tục, {speed} vì sương mù."
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "Ga tự động đặt ở mức {speed} vì gió mạnh."
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "Ga tự động tiếp tục, {speed} vì gió mạnh."
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilômét"

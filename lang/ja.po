@@ -22721,7 +22721,7 @@ msgstr "勤務外{span_text}。"
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
-msgstr "{city}で接車しました。{weekday}、{time}。休息{span_text}。"
+msgstr "{city}に着岸しました。{weekday}、{time}。休息{span_text}。"
 
 #. placeholders: {span_text}
 #. one sentence of a longer line
@@ -49457,6 +49457,80 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr "クルーズオン、この先の低い制限速度に合わせて{speed}。"
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr "クルーズ再開、この先の低い制限速度に合わせて{speed}。"
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr "クルーズオン、この先の制限速度{limit}に合わせて{speed}。"
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr "クルーズ再開、この先の制限速度{limit}に合わせて{speed}。"
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr "クルーズオン、制限速度{limit}に合わせて{speed}。"
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr "クルーズ再開、制限速度{limit}に合わせて{speed}。"
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr "クルーズオン、工事区間のため{speed}。"
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr "クルーズ再開、工事区間のため{speed}。"
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr "クルーズオン、渋滞のため{speed}。"
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr "クルーズ再開、渋滞のため{speed}。"
+
+msgid "Cruise set at {speed} in the rain."
+msgstr "クルーズオン、雨のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr "クルーズ再開、雨のため{speed}。"
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr "クルーズオン、大雨のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr "クルーズ再開、大雨のため{speed}。"
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr "クルーズオン、雷雨のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr "クルーズ再開、雷雨のため{speed}。"
+
+msgid "Cruise set at {speed} in the snow."
+msgstr "クルーズオン、雪のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr "クルーズ再開、雪のため{speed}。"
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr "クルーズオン、着氷性の雨のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr "クルーズ再開、着氷性の雨のため{speed}。"
+
+msgid "Cruise set at {speed} in the fog."
+msgstr "クルーズオン、霧のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr "クルーズ再開、霧のため{speed}。"
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr "クルーズオン、強風のため{speed}。"
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr "クルーズ再開、強風のため{speed}。"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}キロメートル"
