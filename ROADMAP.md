@@ -5804,12 +5804,15 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       credentials) and the Fort Knox mine (receives only). A company
       driver gets dispatch's paid empty move to the nearest town with a
       load; an owner-operator meets an empty board and drives on empty.
-- [ ] (Found along the way) An owner-operator's boards at Skagway and
+- [x] (Found along the way) An owner-operator's boards at Skagway and
       Haines post fewer than 8 loads from level 4 (Skagway 3.9 to 7.1,
       Haines 3.5 to 7.0 loads a board): a board slot whose destination takes none of the
       shipper's freight is dropped, not stepped past. Chatanika's boards
       step past such a town (brief B); doing it for every carrier changes
-      boards map-wide and needs its own measurement.
+      boards map-wide and needs its own measurement. Fixed by the board
+      draw that steps past such a town for every carrier (2026-12-10):
+      200 boards at each town, levels 1 to 30, all post 8 loads
+      (measured 2026-12-11).
 - [ ] (Found along the way) Lower pay southbound out of Canada (FreightWaves,
       2019).
 - [x] A carrier without Canadian authority is not offered a lane between two
@@ -6263,8 +6266,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       ramps only near each end, by position. The OSM curve-class reading the
       rest of the map has needs `curve_osm.jsonl`, whose builder is not in
       the repo.
-- [ ] **Board estimates on detoured loads.** The board's hours and route
-      readouts still use the open road; departure uses the legal one.
+- [x] **Board estimates on detoured loads.** The board's hours, sleeps,
+      deadline fit and co-driver offer now plan a placarded load on its
+      legal road and a twin-trailer load on its lane, the road dispatch
+      sends (2026-12-11): 161 of 19,800 board loads read new hours. The
+      first board still opens in under 0.25 seconds.
 - [ ] **Remaining corridor data work.** Refine the auto-profile
       Blaine–Surrey geometry for trucks; verify remaining Parks and Mat-Su
       fuel lots and any truck-parking capacity. Exact Deadhorse
@@ -6759,16 +6765,22 @@ with Facility streets off (transcripts in the project's
       with one 10-hour rest and a fuel stop, that load delivered on time at
       25 hours aboard. The limit, its warnings and the condition cost stay
       for a driver who parks for a day.
-- [ ] *(Found along the way)* The Scottsbluff feed yard never ships
+- [x] *(Found along the way)* The Scottsbluff feed yard never ships
       cattle: fed cattle go only to a beef plant inside its 150-air-mile
-      circle, and none is that close. It still receives calves. Either a
-      beef plant nearby or leaving the town's feed yard as a receiver only
-      would settle it (found 2026-12-09, before and after the cattle cap).
-- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      circle, and none is that close. It still receives calves. Decided
+      2026-12-11: the feed yard stays a receiver only; no beef plant is
+      added.
+- [x] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
       fell from 2,124 to 1,803 when every board pick began stepping past a
       town with no receiver (PR 1014). The drop is spread over the cattle
       towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
       its loads. The cause was not looked into (found 2026-12-10).
+      Working as built (2026-12-11): a cattle pick always finds its
+      destination, so when other picks were dropped and drawn again,
+      cattle won a larger share of the board than of the draws. Now that
+      those picks step past, the board takes 1.26 draws a load instead of
+      1.74, and cattle are 17.1 percent of posted loads against 14.3
+      percent of draws (20.2 and 12.4 before).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it
@@ -6805,9 +6817,16 @@ with Facility streets off (transcripts in the project's
       longer covers the open road, which plays the unposted 65
       (`test_a_far_town_posting_does_not_cap_the_open_road_before_it`).
       OpenStreetMap tags no limit on US-54 there.
-- [ ] *(Found along the way)* One parcel load (Globe to Silverthorne)
+- [x] *(Found along the way)* One parcel load (Globe to Silverthorne)
       posts 854 miles where dispatch's first option is 751; the board's
-      route and dispatch's first option disagree for it.
+      route and dispatch's first option disagree for it. Map work since
+      gave that pair one road, 722 miles both ways. A sweep of 19,800
+      board loads (2 seeds at every city, level 30) found 3 more over 2
+      percent apart, all by the warned US-550 passes: the route menu
+      ranked options by miles, so the pass came first and a company driver
+      was sent over it. The menu now ranks them as the route search does,
+      and the sweep finds none apart; no posted miles or pay changed
+      (2026-12-11).
 - [x] The agent server's `scenario` takes `board_load_to`, a city or a
       facility by name ("SCI Cross Dock"), and the next board adds a load
       delivered there: the southbound Laredo yard load can be driven.

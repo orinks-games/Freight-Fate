@@ -210,8 +210,9 @@ pub fn trailer_note(p: &Profile, job: &Job) -> String {
 /// the drive to the shipper, check-in and loading first, then the road to
 /// the port at the estimate's pace. The deadline follows the booking.
 /// The road the first drive of this load runs: to the departure port for a
-/// load booked on a ferry, else to the receiver. `None` when the drive is
-/// the town's own streets, or there is no road.
+/// load booked on a ferry, else to the receiver, on the road the load is
+/// posted on (a placarded load's legal road around a refusing crossing).
+/// `None` when the drive is the town's own streets, or there is no road.
 pub(crate) fn first_drive_route(
     world: &ff_core::data::world::World,
     job: &Job,
@@ -224,7 +225,7 @@ pub(crate) fn first_drive_route(
     if world.resolve_city_key(&job.origin) == world.resolve_city_key(to) {
         return None;
     }
-    world.supported_route(&job.origin, to, None).ok().flatten()
+    job.posted_route_to(world, to)
 }
 
 /// The miles of that first drive.
