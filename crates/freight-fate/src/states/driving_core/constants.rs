@@ -224,6 +224,16 @@ pub const AEB_ESCALATE_CONFIRM_S: f64 = 0.5;
 // window at all. A dodgeable hazard adds LANE_TAP_CHANGE_S on top, because
 // "or change lanes" names a maneuver that takes that long to finish.
 pub const HAZARD_MIN_REACTION_S: f64 = 3.0;
+// The longest step one game frame may move the drive. A machine under load
+// can hand the game a frame several seconds long (sweep for the twelfth 2.0
+// alpha: three games and a full test run on four cores), and a hazard's
+// whole countdown fit inside it, so the automatic brake that acts a few
+// seconds before the lumber never got a frame to act in and the truck took
+// it at 59. A longer stall slows the road instead: the time past this step
+// is not simulated, the way a pause is not. A quarter second is half of
+// AEB_LEAD_S, so the brake acts at most that late; at 4 frames a second
+// and up nothing changes.
+pub const MAX_DRIVE_FRAME_S: f64 = 0.25;
 // How far a truck stopped short of the bar has to close before stopping again
 // earns another "Stopped N feet short" line. Assumed, not measured: about a
 // car length, so a crawl bobbing across the stopped line is one stop, and a

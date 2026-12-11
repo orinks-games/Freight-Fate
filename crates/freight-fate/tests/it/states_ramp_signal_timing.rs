@@ -359,7 +359,9 @@ fn opening_the_pause_menu_freezes_the_signal_clock() {
 
     harness.key(InputEvent::key(Key::Escape));
     assert!(!harness.state_is::<PauseMenuState>());
-    harness.app.tick(0.5);
+    // Two frames: one frame moves the drive at most a quarter second.
+    harness.app.tick(0.25);
+    harness.app.tick(0.25);
     assert_eq!(harness.read_drive(|drive| drive.ramp_light_timer), 5.5);
 }
 
