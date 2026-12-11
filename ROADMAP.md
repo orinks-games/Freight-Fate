@@ -6342,6 +6342,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       where only the hour changes, as at Blaine, the line says "The clock
       moves ahead one hour."
       BC Ferries sailings keep their published local times.
+- [x] (Found along the way) The clock and units lines after a crossing
+      waited at chatter's priority, so a voice still reading a long welcome
+      line dropped them after three seconds (Blaine and the Alcan, playtest
+      2026-12-11). Done 2026-12-11: every line at a crossing is Important,
+      so each waits out the welcome line in order and none cuts it.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.

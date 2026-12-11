@@ -225,6 +225,7 @@
 - **The route forecast at the shipper names states and provinces, not weather regions.** An Alaska and Yukon route no longer reads as Pacific Northwest.
 - **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
 - **Simulated weather speaks metric visibility as a short number,** such as 2.4 kilometers.
+- **The clock line at a border crossing is always said.** It used to be dropped when the welcome line ran long.
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.

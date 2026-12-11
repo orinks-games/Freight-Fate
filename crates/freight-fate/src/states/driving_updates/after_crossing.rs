@@ -33,15 +33,16 @@ pub enum AfterCrossing {
 }
 
 impl AfterCrossing {
-    /// The priority the line is released at. The crossing call and the hours
-    /// rules are Important, as they were; the time zone and units lines keep
-    /// the default (ambient) priority they had, so neither can cut an exit
-    /// or merge call.
+    /// The priority the line is released at: Important for every one. Each
+    /// is said once per crossing, and the clock and units lines change what
+    /// the numbers the driver hears mean. At ambient priority a voice still
+    /// reading a long welcome line held the clock line past chatter's
+    /// three-second budget and dropped it (Blaine playtest, 2026-12-11).
+    /// The queue still releases them in order, only into a quiet road voice
+    /// with no hazard up, so none of them cuts the welcome line or a hazard
+    /// call.
     pub fn priority(self) -> Option<EventPriority> {
-        match self {
-            AfterCrossing::Crossing | AfterCrossing::HoursRules => Some(EventPriority::Important),
-            AfterCrossing::TimeZone | AfterCrossing::Units => None,
-        }
+        Some(EventPriority::Important)
     }
 }
 
