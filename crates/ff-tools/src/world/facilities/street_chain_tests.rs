@@ -489,6 +489,24 @@ fn exit_terminals_follow_the_games_destination_exit_rule() {
     assert_eq!(nodes("a"), vec![12]);
     assert_eq!(found["a"][0].exit.direction, "backward");
     assert_eq!(found["a"][0].exit.exit_ref, "1");
+    // A signed exit with no number nearer the city gets a chain too, and
+    // the numbered exit keeps its own; a rest area's ramp never does.
+    let legs = pyjson::loads(
+        r#"[{"from": "a", "to": "b", "miles": 50.0, "highway": "I-1", "corridor": {"interchanges": [
+            {"at_mi": 45.0, "exit_ref": "45",
+             "ramp_terminal_forward": {"node": 451, "lat": 1.0, "lon": 2.0}},
+            {"at_mi": 47.0, "exit_ref": "", "via": "NJ 129 North", "destinations": ["Trenton"],
+             "ramp_far_end": "surface",
+             "ramp_terminal_forward": {"node": 471, "lat": 1.0, "lon": 2.0}},
+            {"at_mi": 48.0, "exit_ref": "", "destinations": ["Rest Area"],
+             "ramp_far_end": "surface",
+             "ramp_terminal_forward": {"node": 481, "lat": 1.0, "lon": 2.0}}
+        ]}}]"#,
+    )
+    .unwrap();
+    let unnumbered = exit_terminals(legs.as_array().unwrap());
+    let nodes_b: Vec<i64> = unnumbered["b"].iter().map(|t| t.node).collect();
+    assert_eq!(nodes_b, vec![451, 471]);
     // The budget from a terminal is the straight line times 1.25.
     let budget = exit_budget_mi(&found["a"][0], (1.0, 2.1));
     assert!((8.5..=8.8).contains(&budget), "{budget}");

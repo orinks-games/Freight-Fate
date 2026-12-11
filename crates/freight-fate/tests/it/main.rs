@@ -255,6 +255,7 @@ mod states_driving_trip_resume_rerouted;
 mod states_driving_trip_resume_split;
 mod states_driving_troopers;
 mod states_driving_turns;
+mod states_driving_unnumbered_exit;
 mod states_driving_updates;
 mod states_driving_updates_radio;
 mod states_driving_valid_gates;

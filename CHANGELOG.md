@@ -268,6 +268,8 @@
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
 - **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **21 Ontario exits now say the street on their sign, not a bare number.** You hear "exit 78 for Fifty Road" on the QEW.
+- **Merge and location lines now say the signed direction on nine three-digit Interstates.** I-680 and I-880 in California say north and south, as signed.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
 - **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.

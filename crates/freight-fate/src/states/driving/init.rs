@@ -263,6 +263,7 @@ impl DrivingState {
                 bobtail: job.bobtail,
                 destination_label,
                 destination_approach_mi,
+                arrival_facility: Some((approach_city.to_string(), approach_location.to_string())),
                 local_state,
                 hold_passed_towns: true,
                 ..Default::default()

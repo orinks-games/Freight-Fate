@@ -21,6 +21,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
 
+use ff_core::data::world_models::can_be_destination_exit;
 use ff_core::pyfmt::round_py_n;
 
 use super::common::haversine_mi;
@@ -625,11 +626,13 @@ fn leg_text(leg: &Value, key: &str) -> String {
 /// City key to the ramp terminals a delivery into that city can arrive at,
 /// sorted by node.
 ///
-/// For every leg with an end at the city, the labelled exit or exits nearest
-/// that end, in the direction of arrival. That is the game's own choice of
-/// destination exit (the final leg, the exit nearest its destination end),
-/// so a chain is baked for each exit a route can hand over from. An exit
-/// whose ramp has no surface terminal offers none.
+/// For every leg with an end at the city, in the direction of arrival, the
+/// numbered exit or exits nearest that end, and a signed exit with no number
+/// when one is nearer still (`can_be_destination_exit`). That is the game's
+/// own choice of destination exit (the final leg, the exit nearest its
+/// destination end; an unnumbered one once its chain is baked), so a chain
+/// is baked for each exit a route can hand over from. An exit whose ramp
+/// has no surface terminal offers none.
 pub fn exit_terminals<'a>(
     legs: impl IntoIterator<Item = &'a Value>,
 ) -> BTreeMap<String, Vec<ExitTerminal>> {
@@ -642,9 +645,21 @@ pub fn exit_terminals<'a>(
             .map_or(&[][..], Vec::as_slice);
         let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
         let exit_ref = |ix: &Value| ix.get("exit_ref").map_or(String::new(), Value::py_str);
+        let text = |ix: &Value, key: &str| ix.get(key).map_or(String::new(), Value::py_str);
         let labelled: Vec<&Value> = interchanges
             .iter()
-            .filter(|ix| !exit_ref(ix).trim().is_empty())
+            .filter(|ix| {
+                let destinations: Vec<String> = ix
+                    .get("destinations")
+                    .and_then(Value::as_array)
+                    .map_or(Vec::new(), |d| d.iter().map(Value::py_str).collect());
+                can_be_destination_exit(
+                    &exit_ref(ix),
+                    &text(ix, "via"),
+                    &destinations,
+                    &text(ix, "ramp_far_end").to_lowercase(),
+                )
+            })
             .collect();
         for (city_key, direction) in [("to", "forward"), ("from", "backward")] {
             // Miles from the city end, the game's first ranking key.
@@ -659,10 +674,31 @@ pub fn exit_terminals<'a>(
                     }
                 })
                 .collect();
-            let Some(nearest) = gaps.iter().copied().min_by(f64::total_cmp) else {
-                continue;
+            // The nearest numbered exit keeps its chain, and a signed exit
+            // with no number nearer the city gets one too: the game takes
+            // the unnumbered exit only once its chain is baked, so the
+            // numbered one must still have a chain when that one fails.
+            let numbered = |ix: &Value| !exit_ref(ix).trim().is_empty();
+            let nearest_of = |want: bool| {
+                labelled
+                    .iter()
+                    .zip(&gaps)
+                    .filter(|(ix, _)| numbered(ix) == want)
+                    .map(|(_, gap)| *gap)
+                    .min_by(f64::total_cmp)
             };
+            let nearest_numbered = nearest_of(true);
+            let nearest_unnumbered =
+                nearest_of(false).filter(|gap| nearest_numbered.is_none_or(|n| *gap < n));
             for (ix, gap) in labelled.iter().zip(&gaps) {
+                let nearest = if numbered(ix) {
+                    nearest_numbered
+                } else {
+                    nearest_unnumbered
+                };
+                let Some(nearest) = nearest else {
+                    continue;
+                };
                 let terminal = ix.get(&format!("ramp_terminal_{direction}"));
                 let Some(terminal) = terminal.filter(|t| t.as_object().is_some()) else {
                     continue;

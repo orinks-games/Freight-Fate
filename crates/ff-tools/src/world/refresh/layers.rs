@@ -139,6 +139,14 @@ pub const LEDGERS: &[Ledger] = &[
         apply: Apply::Command(&["speed-limit-corrections", "--write"]),
         check: Some(&["speed-limit-corrections", "--check"]),
     },
+    // Exit signs the exit tools read wrong: `osm-exits` and
+    // `osm-exit-routes` rewrite them, so the ledger goes back on after both.
+    Ledger {
+        file: "exit_signs.jsonl",
+        layer: "exit-routes",
+        apply: Apply::Command(&["exit-sign-corrections", "--write"]),
+        check: Some(&["exit-sign-corrections", "--check"]),
+    },
     Ledger {
         file: "restrictions.jsonl",
         layer: "restrictions",

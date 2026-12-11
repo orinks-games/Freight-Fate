@@ -7573,16 +7573,24 @@ a carrier slice (owner, 2026-10-26).
       its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
       compass word as a destination ("toward East") joins the exit's one
       road or is dropped: 8 exits map-wide.
-- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
-      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
-      Finch Avenue run 7 km and more away), Muskoka's 118 West at
-      Bracebridge (the way of that number is King's Highway 118, 6.6 km
-      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
-      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
-      Five more keep their number because the road is the street the
-      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
-      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
-      Road. Each needs a look at the sign.
+- [x] (Found along the way) 21 Ontario exits still signed a bare number
+      ("exit 145 for 2"). Fixed 2026-12-11: each sign was read from its
+      ramp's own tags (2026-12-07 planet) and pinned in
+      `corrections/exit_signs.jsonl` (`cargo tools exit-sign-corrections`),
+      which a map refresh applies again after the exit tools. A number no
+      source names is dropped where the sign also names the street or town:
+      "exit 145 for Lake Shore Boulevard", "exit 78 for Fifty Road", "exit
+      342 for Hurontario Street", "exit 189 for Muskoka Road 118 West toward
+      Taylor Road and Bracebridge", "exit 661 for Highway 137 and I-81".
+- [ ] (Found along the way) The exit tool never reads a ramp's
+      `destination:street` tag, where Ontario and other provinces often put
+      the street a sign names. Counted 2026-12-11: 97 exit records map-wide
+      still say a bare number ("exit 6 for 273"), 83 of them in Alabama
+      and Tennessee. The ramp ways meeting the ramp's end carry
+      `destination:street` on 7 of them (4 exits: Bryson Road at I-65 exit
+      6, Law Road at I-40 exit 93, Beech Grove Road at I-24 exit 97, and
+      Carter and Main Streets at Chattanooga). Reading the tag in
+      `osm-exits` would name those.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -8000,14 +8008,28 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) An exit with no number cannot be the
       destination exit. Toms River to Trenton leaves NJ 29 at the unnumbered
       exit for NJ 129 into Trenton, but the call names I-295's exit 1A-B,
-      3.4 miles out, which the truck drives past.
+      3.4 miles out, which the truck drives past. Part landed 2026-12-11: a
+      signed unnumbered exit (not a rest area, weigh station or a ramp onto
+      another freeway) can be the destination exit once the facility has a
+      street chain from that exit's ramp end, and the street chain bake now
+      builds one from the nearest such exit when it is nearer the city than
+      the nearest numbered one. The NJ 129 exit was added to the leg. Open:
+      bake those chains. 53 trips call a numbered exit past a signed
+      unnumbered one and 160 end in town with one in the last 8 miles; the
+      95 cities and the bake commands are in
+      `/mnt/project-files/roadmap-2-0-finish/brief-6/chains-to-bake.md`.
 - [ ] (Found along the way) The speed limit screen folds a real posting
       on a leg that rides several roads under one label: Vineland to Cape May
       is labelled NJ-55 and loses NJ-47's 45 near Heislerville (1.3 miles).
-- [ ] (Found along the way) The merge and location lines take a road's
+- [x] (Found along the way) The merge and location lines take a road's
       direction from its number's parity; I-195 (east and west) and I-295
-      over the Delaware Memorial Bridge are corrected by table, and other
-      three-digit Interstates have not been checked.
+      over the Delaware Memorial Bridge are corrected by table. Checked
+      2026-12-11 against OpenStreetMap's route relations for every leg on a
+      three-digit Interstate: 16 legs said the wrong axis (I-190 and I-390
+      in New York, I-270 in Maryland, I-380 in Iowa, I-476 in Pennsylvania,
+      I-530 in Arkansas, I-680 and I-880 in California are signed north and
+      south; I-495 on Long Island east and west). The table in
+      `trip_route_helpers.rs` names each relation.
 - [x] (Found along the way) orinks.net's Career 2.0 catalog export
       (`data/freight-fate-profile-invariants-career-2.json`) lists 651
       cities against the branch's 805; refresh it before 2.0 cloud saves.
