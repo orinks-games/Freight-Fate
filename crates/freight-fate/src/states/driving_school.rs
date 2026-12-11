@@ -386,9 +386,12 @@ pub struct DrivingSchoolState {
     menu: MenuCore<Self>,
 }
 
-const SCHOOL_INTRO_HELP: &str =
-    "Lessons run on a practice road where nothing counts: no money, no wear, no hours. Escape \
-     returns to the terminal.";
+const SCHOOL_INTRO_HELP: &str = "Escape returns to the terminal.";
+
+/// On each lesson row, where F1 finds it: the menu's intro is heard only
+/// when it has no rows (director, 2026-12-11).
+const PRACTICE_ROAD_HELP: &str =
+    "Lessons run on a practice road. Nothing there counts toward money, wear or hours.";
 
 impl DrivingSchoolState {
     pub fn new() -> Self {
@@ -440,7 +443,7 @@ impl Menu for DrivingSchoolState {
                 MenuItem::new(*name, move |s: &mut Self, ctx: &mut GameContext| {
                     s.start(ctx, lesson)
                 })
-                .help(*blurb)
+                .help(format!("{blurb} {PRACTICE_ROAD_HELP}"))
             })
             .collect();
         items.push(

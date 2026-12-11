@@ -18012,33 +18012,14 @@ msgstr "corredor de postos de controle"
 msgid "patrol corridor"
 msgstr "corredor de patrulha"
 
-#. one sentence of a longer line
-msgid "A police officer stops you for a log check."
-msgstr "Um policial para você para conferir o diário de bordo."
-
-#. placeholders: {context}
-#. one sentence of a longer line
-msgid "CB reports a patrol on this {context}."
-msgstr "O rádio PX avisa de uma patrulha neste {context}."
-
-#. placeholders: {context}
 msgid ""
-"CB reports a patrol on this {context}. A police officer stops you for a log "
+"CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
 msgstr ""
-"O rádio PX avisa de uma patrulha neste {context}. Um policial para você "
-"para conferir o diário de bordo."
 
-#. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "Um policial rodoviário para você para conferir o diário de bordo."
-
-#. placeholders: {context}
 msgid ""
-"CB reports a patrol on this {context}. A trooper stops you for a log check."
+"CB reports a patrol on this highway. A trooper stops you for a log check."
 msgstr ""
-"O rádio PX avisa de uma patrulha neste {context}. Um policial rodoviário "
-"para você para conferir o diário de bordo."
 
 msgid "facility approach"
 msgstr "acesso à instalação"
@@ -22605,11 +22586,8 @@ msgstr ""
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
-"Online. Achievements earned in any career on this installation."
+"Online."
 msgstr ""
-"Enter abre uma categoria. Dentro dela, Enter repete a conquista e Escape "
-"volta às categorias. Nas categorias, Escape volta ao Online. Conquistas "
-"ganhas em qualquer carreira desta instalação."
 
 msgid "Account achievements"
 msgstr "Conquistas da conta"
@@ -23232,14 +23210,8 @@ msgstr ""
 "Enter aceita. F1 mostra os detalhes do frete. Tab mostra o mercado. Escape "
 "volta."
 
-msgid ""
-"Assigned load. Enter accepts. Declining costs reputation and uses one of "
-"your declines, which refill at your next promotion. F1 is details. Escape "
-"goes back."
+msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
 msgstr ""
-"Carga atribuída. Enter aceita. Recusar custa reputação e gasta uma das suas "
-"recusas, que se renovam na sua próxima promoção. F1 mostra os detalhes. "
-"Escape volta."
 
 msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
@@ -23249,13 +23221,8 @@ msgstr ""
 "os detalhes do frete e toque com três dedos para o mercado."
 
 msgid ""
-"Assigned load. Double tap accepts. Declining costs reputation and uses one "
-"of your declines, which refill at your next promotion. Flick up with two "
-"fingers for details."
+"Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
-"Carga designada. Toque duas vezes para aceitar. Recusar custa reputação e "
-"usa uma das suas recusas, que são renovadas na próxima promoção. Deslize "
-"rápido para cima com dois dedos para os detalhes."
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -23583,6 +23550,9 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{n} dispatch{plural} available."
 msgstr "{n} {n:frete disponível|fretes disponíveis}{plural:|}."
+
+msgid "Tab is the market."
+msgstr ""
 
 msgid "Job "
 msgstr "Frete "
@@ -24128,10 +24098,8 @@ msgstr ""
 msgid "Choose a carrier"
 msgstr ""
 
-msgid ""
-"Carriers that hire where you live. Choosing one puts you on their payroll "
-"at the terminal named, and it is final. Escape returns to the terminal."
-msgstr ""
+msgid "Escape returns to the terminal."
+msgstr "Escape volta ao terminal."
 
 #. placeholders: {carrier}, {city}
 msgid "Stay with {carrier}: {city} terminal"
@@ -24145,22 +24113,26 @@ msgstr ""
 msgid " Truck starts at {t}."
 msgstr " O caminhão começa em {t}."
 
+#. one sentence of a longer line
+msgid "Double tap again to choose."
+msgstr ""
+
 #. placeholders: {name}, {summary}, {starts}
-msgid "{name}. {summary}{starts} Double tap again to choose."
+msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
-msgid "{summary}{starts} Double tap again to choose."
+msgid "{summary}{starts} This is final."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Press Enter again to choose."
 msgstr ""
 
 #. placeholders: {name}, {summary}, {starts}
-msgid "{name}. {summary}{starts} Press Enter again to choose."
-msgstr ""
-
-#. placeholders: {summary}, {starts}
-#. one sentence of a longer line
-msgid "{summary}{starts} Press Enter again to choose."
+msgid ""
+"{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
 
 msgid "Close out this career"
@@ -24275,12 +24247,6 @@ msgstr ""
 
 msgid "Drive to a nearby city without a trailer"
 msgstr "Dirigir sem reboque até uma cidade próxima"
-
-msgid ""
-"Pick a nearby city, or browse any region on the map. Empty commercial moves "
-"cost fuel and hours of service; personal road trips are off duty. Escape "
-"returns to the terminal."
-msgstr ""
 
 #. placeholders: {city_name}, {state}, {distance_text}
 msgid "{city_name}, {state}, {distance_text} empty"
@@ -25339,11 +25305,6 @@ msgstr "Sem pagamento."
 msgid "Destination request"
 msgstr ""
 
-msgid ""
-"Ask dispatch to favor paid loads heading toward any city, or clear your "
-"current request. Escape returns to the terminal."
-msgstr ""
-
 msgid "Destination request cleared."
 msgstr ""
 
@@ -25373,9 +25334,7 @@ msgstr ""
 msgid "Destination request: pick a region"
 msgstr ""
 
-msgid ""
-"Pick a region, then a city. Dispatch will favor paid freight heading toward "
-"that city. Escape backs out."
+msgid "Pick a region, then a city. Escape backs out."
 msgstr ""
 
 #. placeholders: {region_label}
@@ -25386,8 +25345,7 @@ msgstr ""
 msgid "Destination request: {region_menu_name}"
 msgstr ""
 
-msgid ""
-"Choose a city as your destination request. Escape picks another region."
+msgid "Escape picks another region."
 msgstr ""
 
 #. placeholders: {spoken}
@@ -25408,9 +25366,6 @@ msgstr ""
 
 msgid "Back to regions"
 msgstr ""
-
-msgid "Take one to three days off. Escape returns to the terminal."
-msgstr "Tire de um a três dias de folga. Escape volta ao terminal."
 
 msgid "time off"
 msgstr ""
@@ -25510,18 +25465,11 @@ msgstr ""
 msgid "Browse cities by region"
 msgstr ""
 
-msgid ""
-"Pick any reachable region on the map to drive there empty or on a personal "
-"road trip. Escape goes back."
+msgid "Escape goes back."
 msgstr ""
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
-
-msgid ""
-"Pick a city to choose between an empty commercial move or an off-duty "
-"personal road trip. Escape goes back."
 msgstr ""
 
 #. placeholders: {spoken}, {dist}
@@ -25535,13 +25483,6 @@ msgstr ""
 #. placeholders: {spoken}
 msgid "Drive without a trailer to {spoken}"
 msgstr ""
-
-msgid ""
-"Choose an empty commercial move, which uses driving hours, or a personal "
-"road trip, which uses none. Escape goes back."
-msgstr ""
-"Escolha um deslocamento comercial vazio, que usa horas de direção, ou uma "
-"viagem pessoal, que não usa nenhuma. Escape volta."
 
 msgid "Empty reposition, uses driving hours"
 msgstr "Reposicionamento vazio, usa horas de direção"
@@ -26053,16 +25994,11 @@ msgstr "Tag eletrônica de posto de pesagem bloqueada"
 msgid "What the transponder still needs."
 msgstr "O que ainda falta para a tag eletrônica."
 
+msgid "Escape returns to the garage."
+msgstr ""
+
 msgid "Trailers"
 msgstr "Reboques"
-
-msgid ""
-"Owner-operators start with the dry van program and add specialty programs. "
-"Own authority buys trailers outright. Escape returns to the garage."
-msgstr ""
-"Motoristas autônomos começam com o programa de baú e adicionam programas "
-"especiais. Com registro próprio, você compra reboques. Escape volta à "
-"oficina."
 
 msgid ""
 "Trailer programs unlock with the owner-operator buy-in, from level 18 under "
@@ -26188,19 +26124,11 @@ msgstr ""
 msgid "The carrier supplies the trailer for every load."
 msgstr "A transportadora fornece o reboque para cada carga."
 
-msgid ""
-"Enter books a course. Courses take game time, and some finish while you "
-"drive. Escape returns to the terminal."
+msgid "With your own authority you buy trailers outright."
 msgstr ""
-"Enter reserva um curso. Os cursos levam tempo de jogo, e alguns terminam "
-"enquanto você dirige. Escape volta ao terminal."
 
-msgid ""
-"Enter books a course. Courses take game time, and a background check runs "
-"while you drive. Escape returns to the terminal."
+msgid "Enter books a course. Escape returns to the terminal."
 msgstr ""
-"Enter reserva um curso. Os cursos levam tempo de jogo, e uma verificação de "
-"antecedentes corre enquanto você dirige. Escape volta ao terminal."
 
 #. placeholders: {label}, {grouped}, {grouped2}
 msgid "The {label} course costs {grouped} dollars and you have {grouped2}."
@@ -26548,8 +26476,7 @@ msgid ""
 "Review another company's driving seat, with or without moving your home."
 msgstr ""
 
-msgid ""
-"Choose a carrier to review its offer. No change is made until you accept."
+msgid "Choose a carrier to review its offer."
 msgstr ""
 
 msgid "Carrier openings with relocation"
@@ -26610,11 +26537,8 @@ msgid "Upgrades"
 msgstr "Melhorias"
 
 msgid ""
-"Upgrades apply to every tractor you own. Enter buys the next tier, F1 is "
-"details. Escape returns to the garage."
+"Enter buys the next tier, F1 is details. Escape returns to the garage."
 msgstr ""
-"As melhorias valem para todos os seus cavalos mecânicos. Enter compra o "
-"próximo nível, F1 mostra os detalhes. Escape volta à oficina."
 
 msgid ""
 "Upgrades unlock with the owner-operator buy-in, from level 18 under "
@@ -26721,13 +26645,6 @@ msgstr ""
 
 msgid "Trucks"
 msgstr "Caminhões"
-
-msgid ""
-"Owner-operators buy tractors or switch among those they own. Upgrades "
-"follow whichever tractor you drive."
-msgstr ""
-"Motoristas autônomos compram cavalos mecânicos ou trocam entre os que têm. "
-"As melhorias acompanham o cavalo mecânico que você dirige."
 
 msgid ""
 "Company drivers use the carrier's trucks. Buying trucks unlocks with the "
@@ -27406,6 +27323,9 @@ msgstr ""
 "Rotas em que os limites de peso da primavera deixariam esta carga com "
 "excesso não são oferecidas."
 
+msgid "Escape repeats the pickup status."
+msgstr ""
+
 msgid "loaded"
 msgstr "carregado"
 
@@ -27979,11 +27899,11 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr ""
 "Piloto automático: em pausa   Velocidade do piloto automático: {target}"
 
+msgid "Enter starts the drive."
+msgstr ""
+
 msgid "Route planning"
 msgstr "Planejamento de rota"
-
-msgid "W reads the weather along a route. Enter starts the drive."
-msgstr "W lê o clima ao longo de uma rota. Enter começa a viagem."
 
 msgid "passing no major cities"
 msgstr "sem passar por grandes cidades"
@@ -32844,50 +32764,37 @@ msgstr ""
 msgid "select"
 msgstr "select"
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}."
+"A police officer looked the truck over as they passed and saw {detail}."
 msgstr ""
-"Um policial em {reason} examinou o caminhão ao passar e viu {detail}."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}. They are pulling you in for a walk-around inspection."
+"A police officer looked the truck over as they passed and saw {detail}. "
+"They are pulling you in for a walk-around inspection."
 msgstr ""
-"Um policial em {reason} examinou o caminhão ao passar e viu {detail}. Ele "
-"está chamando você para uma inspeção em volta do caminhão."
 
 #. one sentence of a longer line
 msgid "They are pulling you in for a walk-around inspection."
 msgstr "Ele está chamando você para uma inspeção em volta do caminhão."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
-msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}."
+msgid "A trooper looked the truck over as they passed and saw {detail}."
 msgstr ""
-"Um policial rodoviário em {reason} examinou o caminhão ao passar e viu "
-"{detail}."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}. They are pulling you in for a walk-around inspection."
+"A trooper looked the truck over as they passed and saw {detail}. They are "
+"pulling you in for a walk-around inspection."
 msgstr ""
-"Um policial rodoviário em {reason} examinou o caminhão ao passar e viu "
-"{detail}. Ele está chamando você para uma inspeção em volta do caminhão."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
-msgid ""
-"A police officer on this {reason} saw {detail} and wants a look at the "
-"truck."
+msgid "A police officer saw {detail} and wants a look at the truck."
 msgstr ""
-"Um policial em {reason} viu {detail} e quer dar uma olhada no caminhão."
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -32897,130 +32804,96 @@ msgstr "Toque duas vezes para dar seta, depois pare no acostamento."
 msgid "Lights and siren behind you."
 msgstr "Luzes e sirene atrás de você."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Double tap to signal, then stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
-"quer examinar o caminhão. Toque duas vezes para dar seta, depois pare no "
-"acostamento."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
-msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgid "A trooper saw {detail} and wants a look at the truck."
 msgstr ""
-"Um policial rodoviário em {reason} viu {detail} e quer dar uma olhada no "
-"caminhão."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Double tap to signal, then stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
-"quer examinar o caminhão. Toque duas vezes para dar seta, depois pare no "
-"acostamento."
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}, {control_hint}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial em {reason} viu {detail} e quer "
-"dar uma olhada no caminhão. Dê seta com {control_hint} e pare no "
-"acostamento."
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}, {control_hint}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial rodoviário em {reason} viu "
-"{detail} e quer dar uma olhada no caminhão. Dê seta com {control_hint} e "
-"pare no acostamento."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
-"quer examinar o caminhão. Dê seta e pare no acostamento."
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
 msgstr "Dê seta e pare no acostamento."
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
-"quer examinar o caminhão. Dê seta e pare no acostamento."
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #. one sentence of a longer line
-msgid "A police officer on this {reason} saw {what}."
-msgstr "Um policial em {reason} viu {what}."
-
-#. placeholders: {reason}, {what}
-msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Double tap to signal, then stop on the shoulder."
+msgid "A police officer saw {seen}."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Toque "
-"duas vezes para dar seta, depois pare no acostamento."
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
+msgid ""
+"Lights and siren behind you. A police officer saw {seen}. Double tap to "
+"signal, then stop on the shoulder."
+msgstr ""
+
+#. placeholders: {seen}
 #. one sentence of a longer line
-msgid "A trooper on this {reason} saw {what}."
-msgstr "Um policial rodoviário em {reason} viu {what}."
-
-#. placeholders: {reason}, {what}
-msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
-"tap to signal, then stop on the shoulder."
+msgid "A trooper saw {seen}."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Toque "
-"duas vezes para dar seta, depois pare no acostamento."
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
+"then stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial em {reason} viu {what}. Dê seta "
-"com {control_hint} e pare no acostamento."
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}, {control_hint}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial rodoviário em {reason} viu "
-"{what}. Dê seta com {control_hint} e pare no acostamento."
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}, {control_hint}
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Dê "
-"seta e pare no acostamento."
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal and stop "
+"on the shoulder."
 msgstr ""
-"Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Dê "
-"seta e pare no acostamento."
+
+#. placeholders: {seen}
+msgid ""
+"Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
+"shoulder."
+msgstr ""
 
 msgid "observed"
 msgstr "observed"
@@ -33028,81 +32901,79 @@ msgstr "observed"
 msgid "Roadside pull-over"
 msgstr "Parada no acostamento"
 
-#. placeholders: {reason}, {damage_pct}
+#. placeholders: {damage_pct}
 msgid ""
-"A police officer on this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
+"A police officer saw visible truck damage at {damage_pct} percent and "
+"ordered a roadside safety inspection."
 msgstr ""
-"Um policial em {reason} viu dano visível no caminhão, de {damage_pct} por "
-"cento, e mandou fazer uma inspeção de segurança na estrada."
 
-#. placeholders: {reason}, {damage_pct}
+#. placeholders: {damage_pct}
 msgid ""
-"A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
+"A trooper saw visible truck damage at {damage_pct} percent and ordered a "
+"roadside safety inspection."
 msgstr ""
-"Um policial rodoviário em {reason} viu dano visível no caminhão, de "
-"{damage_pct} por cento, e mandou fazer uma inspeção de segurança na estrada."
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "De volta à rodovia. Conserte o caminhão na próxima parada segura."
 
-#. placeholders: {reason}
 msgid ""
-"A police officer on this {reason} saw you running the chain control without "
-"chains on the drives."
+"A police officer saw you running the chain control without chains on the "
+"drives."
 msgstr ""
-"Um policial em {reason} viu você passar pelo controle de correntes sem "
-"correntes nas rodas de tração."
 
-#. placeholders: {reason}
 msgid ""
-"A trooper on this {reason} saw you running the chain control without chains "
-"on the drives."
+"A trooper saw you running the chain control without chains on the drives."
 msgstr ""
-"Um policial rodoviário em {reason} viu você passar pelo controle de "
-"correntes sem correntes nas rodas de tração."
 
 msgid "Back on the highway. Chain up before the next control."
 msgstr "De volta à rodovia. Coloque as correntes antes do próximo controle."
 
-#. placeholders: {reason}
-msgid ""
-"A police officer on this {reason} watched you close right up on the vehicle "
-"ahead."
-msgstr "Um policial em {reason} viu você colar no veículo da frente."
-
-#. placeholders: {reason}
-msgid ""
-"A trooper on this {reason} watched you close right up on the vehicle ahead."
+msgid "A police officer watched you close right up on the vehicle ahead."
 msgstr ""
-"Um policial rodoviário em {reason} viu você colar no veículo da frente."
+
+msgid "A trooper watched you close right up on the vehicle ahead."
+msgstr ""
 
 msgid "Back on the highway. Leave yourself a gap."
 msgstr "De volta à rodovia. Deixe uma distância."
 
-#. placeholders: {reason}
-msgid "A police officer on this {reason} saw you running dark."
-msgstr "Um policial em {reason} viu você rodando com as luzes apagadas."
-
-#. placeholders: {reason}
-msgid "A trooper on this {reason} saw you running dark."
+msgid "A police officer saw you running dark."
 msgstr ""
-"Um policial rodoviário em {reason} viu você rodando com as luzes apagadas."
+
+msgid "A trooper saw you running dark."
+msgstr ""
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "De volta à rodovia. Mantenha os faróis acesos depois que escurecer."
 
-#. placeholders: {reason}, {what}
-msgid "A police officer on this {reason} pulled you over for {what}."
-msgstr "Um policial em {reason} parou você por {what}."
+#. placeholders: {what}
+msgid "A police officer pulled you over for {what}."
+msgstr ""
 
-#. placeholders: {reason}, {what}
-msgid "A trooper on this {reason} pulled you over for {what}."
-msgstr "Um policial rodoviário em {reason} parou você por {what}."
+#. placeholders: {what}
+msgid "A trooper pulled you over for {what}."
+msgstr ""
 
 msgid "Back on the highway. Keep right except to pass."
 msgstr "De volta à rodovia. Fique na direita, a não ser para ultrapassar."
+
+msgid "you running with no lights"
+msgstr ""
+
+msgid "you following too close"
+msgstr ""
+
+msgid "you in a left lane closed to trucks"
+msgstr ""
+
+msgid "you running without chains"
+msgstr ""
+
+msgid "you driving with visible damage"
+msgstr ""
+
+msgid "you"
+msgstr ""
 
 #. placeholders: {spoken}
 msgid "No engine brake zone, {spoken}."
@@ -33828,12 +33699,15 @@ msgid " through the heavy traffic"
 msgstr " pelo trânsito pesado"
 
 #. placeholders: {speed_value}
-msgid " for the {speed_value} limit ahead"
-msgstr " para o limite de {speed_value} à frente"
-
-#. placeholders: {speed_value}
 msgid " for the {speed_value} limit"
 msgstr " para o limite de {speed_value}"
+
+msgid "for the lower limit ahead"
+msgstr ""
+
+#. placeholders: {speed_value}
+msgid "for the {speed_value} limit ahead"
+msgstr "para o limite de {speed_value} à frente"
 
 msgid " for the exit"
 msgstr " para a saída"
@@ -33981,10 +33855,6 @@ msgstr "pela zona de obras"
 #. placeholders: {reason}
 msgid "for the {reason}"
 msgstr "por causa de {reason}"
-
-#. placeholders: {speed_value}
-msgid "for the {speed_value} limit ahead"
-msgstr "para o limite de {speed_value} à frente"
 
 #. placeholders: {speed_value}
 msgid "for the {speed_value} limit"
@@ -34402,13 +34272,11 @@ msgid ""
 msgstr ""
 "Uma viatura no cruzamento viu você avançar {offense} e dá uma advertência."
 
-#. placeholders: {reason}
-msgid "A police officer working this {reason} saw it"
-msgstr "Um policial em {reason} viu"
+msgid "A police officer saw it"
+msgstr ""
 
-#. placeholders: {reason}
-msgid "A trooper working this {reason} saw it"
-msgstr "Um policial rodoviário em {reason} viu"
+msgid "A trooper saw it"
+msgstr ""
 
 msgid "A patrol car sitting at the crossroad saw it"
 msgstr "Uma viatura parada no cruzamento viu"
@@ -36555,10 +36423,8 @@ msgstr "with"
 msgid "call"
 msgstr "call"
 
-msgid "Arrows navigate, Enter selects. Dock and deliver completes the job."
+msgid "Arrows navigate, Enter selects."
 msgstr ""
-"As setas navegam, Enter escolhe. Encostar na doca e entregar conclui o "
-"frete."
 
 msgid "Destination facility"
 msgstr "Instalação de destino"
@@ -36844,13 +36710,6 @@ msgstr ""
 
 msgid "Close status and resume driving."
 msgstr "Fechar o status e voltar a dirigir."
-
-msgid ""
-"Up and down review the lines. Enter repeats a line, or opens details on a "
-"stop line. Escape goes back."
-msgstr ""
-"Cima e baixo percorrem as linhas. Enter repete uma linha, ou abre os "
-"detalhes numa linha de parada. Escape volta."
 
 msgid ""
 "Up and down review the lines. Enter repeats a line. Escape goes back."
@@ -38947,12 +38806,8 @@ msgstr ""
 msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr "{deadline}{cattle}{pending}{cost} Escolha de novo para dormir."
 
-msgid ""
-"Select a choice. Sleep reads a preview. Select again to sleep. Breaks and "
-"sleep move the clock and the deadline."
+msgid "Select a choice."
 msgstr ""
-"Escolha uma opção. Dormir lê uma prévia. Escolha de novo para dormir. "
-"Pausas e sono avançam o relógio e o prazo."
 
 msgid "Sleep 8 hours"
 msgstr ""
@@ -40733,11 +40588,9 @@ msgstr ""
 "a trinta e freie até uma parada completa e suave."
 
 msgid ""
-"Lessons run on a practice road where nothing counts: no money, no wear, no "
-"hours. Escape returns to the terminal."
+"Lessons run on a practice road. Nothing there counts toward money, wear or "
+"hours."
 msgstr ""
-"As aulas acontecem numa estrada de treino onde nada conta: sem dinheiro, "
-"sem desgaste, sem horas. Escape volta ao terminal."
 
 msgid "Leave the school."
 msgstr "Sair da escola."
@@ -42390,22 +42243,6 @@ msgstr ""
 msgid "Back on the highway. Watch for the next open scale."
 msgstr "De volta à rodovia. Fique atento à próxima balança aberta."
 
-#. placeholders: {reason}, {damage_pct}
-msgid ""
-"A police officer in this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
-msgstr ""
-"Um policial em {reason} viu dano visível no caminhão, de {damage_pct} por "
-"cento, e mandou fazer uma inspeção de segurança na estrada."
-
-#. placeholders: {reason}, {damage_pct}
-msgid ""
-"A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
-msgstr ""
-"Um policial rodoviário em {reason} viu dano visível no caminhão, de "
-"{damage_pct} por cento, e mandou fazer uma inspeção de segurança na estrada."
-
 msgid ""
 "Unsafe equipment stop. Lights and siren behind you. Double tap to signal, "
 "then stop on the shoulder."
@@ -43285,10 +43122,8 @@ msgstr "Você ainda está de ré, se afastando do seu destino."
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
-"Inside a group, Enter plays a sound and F1 explains it."
+"Inside a group, Enter plays a sound."
 msgstr ""
-"Cima e baixo escolhem um grupo de sons, Enter abre, Escape volta. Dentro de "
-"um grupo, Enter toca um som e F1 explica o som."
 
 #. placeholders: {join}
 msgid "Starting with {join}."
@@ -43298,13 +43133,10 @@ msgid "Leave Learn game sounds."
 msgstr "Sair de Conhecer os sons do jogo."
 
 msgid ""
-"Up and Down choose a sound, Enter plays it, and F1 explains it and when you "
-"hear it. Escape goes back. Moving to another sound or going back stops a "
-"sound that keeps running. A short sound finishes on its own."
+"Up and Down choose a sound, Enter plays it. Escape goes back. Moving to "
+"another sound or going back stops a sound that keeps running. A short sound "
+"finishes on its own."
 msgstr ""
-"Cima e baixo escolhem um som, Enter toca, e F1 explica o som e quando você "
-"ouve. Escape volta. Ir para outro som ou voltar interrompe um som que "
-"continua tocando. Um som curto termina sozinho."
 
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
@@ -43699,9 +43531,6 @@ msgstr "exclusão"
 
 msgid "Career actions"
 msgstr "Ações da carreira"
-
-msgid "Reset and delete both ask for confirmation. Escape goes back."
-msgstr "Reiniciar e apagar pedem confirmação. Escape volta."
 
 #. placeholders: {career_summary}
 #. one sentence of a longer line
@@ -44320,11 +44149,8 @@ msgstr "Controles"
 msgid "controls"
 msgstr "controls"
 
-msgid ""
-"Four screens. Up and Down pick one, Enter opens it, Escape goes back."
+msgid "Up and Down pick one, Enter opens it, Escape goes back."
 msgstr ""
-"Quatro telas. Setas para cima e para baixo escolhem uma, Enter abre, Escape "
-"volta."
 
 #. placeholders: {label}
 msgid "Open {label} settings."
@@ -46787,22 +46613,6 @@ msgstr "Nenhum comando"
 
 msgid "Career start"
 msgstr "Início da carreira"
-
-msgid ""
-"Only carriers that hire in your home city are listed. Each one says where "
-"your truck starts: that carrier's nearest terminal. Company starts use "
-"assigned carrier equipment. The carrier pays fuel, repairs, insurance, and "
-"trailer support. The owner-operator start is higher risk: you own a "
-"brand-new truck and pay business costs from day one. Enter selects, Escape "
-"goes back."
-msgstr ""
-"Só aparecem as transportadoras que contratam na sua cidade de origem. Cada "
-"uma diz onde seu caminhão começa: o terminal mais próximo da "
-"transportadora. Os inícios na empresa usam equipamento designado da "
-"transportadora. A transportadora paga combustível, reparos, seguro e "
-"suporte do reboque. O início como autônomo tem mais risco: você é dono de "
-"um caminhão novo em folha e paga os custos do negócio desde o primeiro dia. "
-"Enter seleciona, Escape volta."
 
 #. one sentence of a longer line
 msgid "Escape goes back to change it."
@@ -50383,18 +50193,8 @@ msgstr "Voltar às seções."
 
 msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
-"moves it forward, Left backward. Escape goes back. Drivers on duty, the "
-"Driver directory, the duty notices, and Account achievements work without "
-"connecting. Drive online as a guest puts you on the board with no account. "
-"The rest needs an orinks.net account. Everything you share can be turned "
-"off again."
+"moves it forward, Left backward. Escape goes back."
 msgstr ""
-"Enter abre um item ou muda uma configuração para o próximo valor. Right "
-"também avança, Left volta. Escape retorna. Motoristas em serviço, o "
-"diretório de motoristas, os avisos de serviço e as conquistas da conta "
-"funcionam sem conectar. Dirigir online como convidado coloca você no quadro "
-"sem conta. O resto precisa de uma conta orinks.net. Tudo que você "
-"compartilha pode ser desligado depois."
 
 msgid ""
 "Your profile needs an orinks.net account. Choose Connect an orinks.net "
@@ -51785,15 +51585,6 @@ msgstr "Não foi possível abrir o formulário de relato. {reason}"
 
 msgid "Report the last crash?"
 msgstr "Relatar a última falha?"
-
-msgid ""
-"Report it opens the report form in your web browser with the previous run's "
-"log attached. Not now closes this. Stop asking turns the question off; "
-"Settings, Problem reports turns it back on."
-msgstr ""
-"Relatar abre o formulário no navegador com o registro da sessão anterior "
-"anexado. Agora não fecha esta tela. Parar de perguntar desliga a pergunta; "
-"Configurações, Relatórios de problemas liga de novo."
 
 msgid ""
 "Freight Fate will not ask again after a crash. Report a problem on the main "
@@ -54232,6 +54023,405 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#~ msgid "A police officer stops you for a log check."
+#~ msgstr "Um policial para você para conferir o diário de bordo."
+
+#~ msgid "CB reports a patrol on this {context}."
+#~ msgstr "O rádio PX avisa de uma patrulha neste {context}."
+
+#~ msgid ""
+#~ "CB reports a patrol on this {context}. A police officer stops you for a log "
+#~ "check."
+#~ msgstr ""
+#~ "O rádio PX avisa de uma patrulha neste {context}. Um policial para você "
+#~ "para conferir o diário de bordo."
+
+#~ msgid "A trooper stops you for a log check."
+#~ msgstr "Um policial rodoviário para você para conferir o diário de bordo."
+
+#~ msgid ""
+#~ "CB reports a patrol on this {context}. A trooper stops you for a log check."
+#~ msgstr ""
+#~ "O rádio PX avisa de uma patrulha neste {context}. Um policial rodoviário "
+#~ "para você para conferir o diário de bordo."
+
+#~ msgid ""
+#~ "Enter opens a category. Inside one, Enter repeats the achievement and "
+#~ "Escape returns to the categories. From the categories, Escape returns to "
+#~ "Online. Achievements earned in any career on this installation."
+#~ msgstr ""
+#~ "Enter abre uma categoria. Dentro dela, Enter repete a conquista e Escape "
+#~ "volta às categorias. Nas categorias, Escape volta ao Online. Conquistas "
+#~ "ganhas em qualquer carreira desta instalação."
+
+#~ msgid ""
+#~ "Assigned load. Enter accepts. Declining costs reputation and uses one of "
+#~ "your declines, which refill at your next promotion. F1 is details. Escape "
+#~ "goes back."
+#~ msgstr ""
+#~ "Carga atribuída. Enter aceita. Recusar custa reputação e gasta uma das suas "
+#~ "recusas, que se renovam na sua próxima promoção. F1 mostra os detalhes. "
+#~ "Escape volta."
+
+#~ msgid ""
+#~ "Assigned load. Double tap accepts. Declining costs reputation and uses one "
+#~ "of your declines, which refill at your next promotion. Flick up with two "
+#~ "fingers for details."
+#~ msgstr ""
+#~ "Carga designada. Toque duas vezes para aceitar. Recusar custa reputação e "
+#~ "usa uma das suas recusas, que são renovadas na próxima promoção. Deslize "
+#~ "rápido para cima com dois dedos para os detalhes."
+
+#~ msgid "Take one to three days off. Escape returns to the terminal."
+#~ msgstr "Tire de um a três dias de folga. Escape volta ao terminal."
+
+#~ msgid ""
+#~ "Choose an empty commercial move, which uses driving hours, or a personal "
+#~ "road trip, which uses none. Escape goes back."
+#~ msgstr ""
+#~ "Escolha um deslocamento comercial vazio, que usa horas de direção, ou uma "
+#~ "viagem pessoal, que não usa nenhuma. Escape volta."
+
+#~ msgid ""
+#~ "Owner-operators start with the dry van program and add specialty programs. "
+#~ "Own authority buys trailers outright. Escape returns to the garage."
+#~ msgstr ""
+#~ "Motoristas autônomos começam com o programa de baú e adicionam programas "
+#~ "especiais. Com registro próprio, você compra reboques. Escape volta à "
+#~ "oficina."
+
+#~ msgid ""
+#~ "Enter books a course. Courses take game time, and some finish while you "
+#~ "drive. Escape returns to the terminal."
+#~ msgstr ""
+#~ "Enter reserva um curso. Os cursos levam tempo de jogo, e alguns terminam "
+#~ "enquanto você dirige. Escape volta ao terminal."
+
+#~ msgid ""
+#~ "Enter books a course. Courses take game time, and a background check runs "
+#~ "while you drive. Escape returns to the terminal."
+#~ msgstr ""
+#~ "Enter reserva um curso. Os cursos levam tempo de jogo, e uma verificação de "
+#~ "antecedentes corre enquanto você dirige. Escape volta ao terminal."
+
+#~ msgid ""
+#~ "Upgrades apply to every tractor you own. Enter buys the next tier, F1 is "
+#~ "details. Escape returns to the garage."
+#~ msgstr ""
+#~ "As melhorias valem para todos os seus cavalos mecânicos. Enter compra o "
+#~ "próximo nível, F1 mostra os detalhes. Escape volta à oficina."
+
+#~ msgid ""
+#~ "Owner-operators buy tractors or switch among those they own. Upgrades "
+#~ "follow whichever tractor you drive."
+#~ msgstr ""
+#~ "Motoristas autônomos compram cavalos mecânicos ou trocam entre os que têm. "
+#~ "As melhorias acompanham o cavalo mecânico que você dirige."
+
+#~ msgid "W reads the weather along a route. Enter starts the drive."
+#~ msgstr "W lê o clima ao longo de uma rota. Enter começa a viagem."
+
+#~ msgid ""
+#~ "A police officer on this {reason} looked the truck over as they passed and "
+#~ "saw {detail}."
+#~ msgstr ""
+#~ "Um policial em {reason} examinou o caminhão ao passar e viu {detail}."
+
+#~ msgid ""
+#~ "A police officer on this {reason} looked the truck over as they passed and "
+#~ "saw {detail}. They are pulling you in for a walk-around inspection."
+#~ msgstr ""
+#~ "Um policial em {reason} examinou o caminhão ao passar e viu {detail}. Ele "
+#~ "está chamando você para uma inspeção em volta do caminhão."
+
+#~ msgid ""
+#~ "A trooper on this {reason} looked the truck over as they passed and saw "
+#~ "{detail}."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} examinou o caminhão ao passar e viu "
+#~ "{detail}."
+
+#~ msgid ""
+#~ "A trooper on this {reason} looked the truck over as they passed and saw "
+#~ "{detail}. They are pulling you in for a walk-around inspection."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} examinou o caminhão ao passar e viu "
+#~ "{detail}. Ele está chamando você para uma inspeção em volta do caminhão."
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw {detail} and wants a look at the "
+#~ "truck."
+#~ msgstr ""
+#~ "Um policial em {reason} viu {detail} e quer dar uma olhada no caminhão."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Double tap to signal, then stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
+#~ "quer examinar o caminhão. Toque duas vezes para dar seta, depois pare no "
+#~ "acostamento."
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw {detail} and wants a look at the truck."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu {detail} e quer dar uma olhada no "
+#~ "caminhão."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Double tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
+#~ "quer examinar o caminhão. Toque duas vezes para dar seta, depois pare no "
+#~ "acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Signal with {control_hint} and stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial em {reason} viu {detail} e quer "
+#~ "dar uma olhada no caminhão. Dê seta com {control_hint} e pare no "
+#~ "acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Signal with {control_hint} and stop on the "
+#~ "shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial rodoviário em {reason} viu "
+#~ "{detail} e quer dar uma olhada no caminhão. Dê seta com {control_hint} e "
+#~ "pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {detail} "
+#~ "and wants a look at the truck. Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
+#~ "quer examinar o caminhão. Dê seta e pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+#~ "wants a look at the truck. Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {detail} e "
+#~ "quer examinar o caminhão. Dê seta e pare no acostamento."
+
+#~ msgid "A police officer on this {reason} saw {what}."
+#~ msgstr "Um policial em {reason} viu {what}."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Double tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Toque "
+#~ "duas vezes para dar seta, depois pare no acostamento."
+
+#~ msgid "A trooper on this {reason} saw {what}."
+#~ msgstr "Um policial rodoviário em {reason} viu {what}."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
+#~ "tap to signal, then stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Toque "
+#~ "duas vezes para dar seta, depois pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Signal with {control_hint} and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial em {reason} viu {what}. Dê seta "
+#~ "com {control_hint} e pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
+#~ "with {control_hint} and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial rodoviário em {reason} viu "
+#~ "{what}. Dê seta com {control_hint} e pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A police officer on this {reason} saw {what}. "
+#~ "Signal and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Dê "
+#~ "seta e pare no acostamento."
+
+#~ msgid ""
+#~ "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
+#~ "and stop on the shoulder."
+#~ msgstr ""
+#~ "Luzes e sirene atrás de você. Um policial nesta {reason} viu {what}. Dê "
+#~ "seta e pare no acostamento."
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw visible truck damage at {damage_pct} "
+#~ "percent and ordered a roadside safety inspection."
+#~ msgstr ""
+#~ "Um policial em {reason} viu dano visível no caminhão, de {damage_pct} por "
+#~ "cento, e mandou fazer uma inspeção de segurança na estrada."
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
+#~ "and ordered a roadside safety inspection."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu dano visível no caminhão, de "
+#~ "{damage_pct} por cento, e mandou fazer uma inspeção de segurança na estrada."
+
+#~ msgid ""
+#~ "A police officer on this {reason} saw you running the chain control without "
+#~ "chains on the drives."
+#~ msgstr ""
+#~ "Um policial em {reason} viu você passar pelo controle de correntes sem "
+#~ "correntes nas rodas de tração."
+
+#~ msgid ""
+#~ "A trooper on this {reason} saw you running the chain control without chains "
+#~ "on the drives."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu você passar pelo controle de "
+#~ "correntes sem correntes nas rodas de tração."
+
+#~ msgid ""
+#~ "A police officer on this {reason} watched you close right up on the vehicle "
+#~ "ahead."
+#~ msgstr "Um policial em {reason} viu você colar no veículo da frente."
+
+#~ msgid ""
+#~ "A trooper on this {reason} watched you close right up on the vehicle ahead."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu você colar no veículo da frente."
+
+#~ msgid "A police officer on this {reason} saw you running dark."
+#~ msgstr "Um policial em {reason} viu você rodando com as luzes apagadas."
+
+#~ msgid "A trooper on this {reason} saw you running dark."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu você rodando com as luzes apagadas."
+
+#~ msgid "A police officer on this {reason} pulled you over for {what}."
+#~ msgstr "Um policial em {reason} parou você por {what}."
+
+#~ msgid "A trooper on this {reason} pulled you over for {what}."
+#~ msgstr "Um policial rodoviário em {reason} parou você por {what}."
+
+#~ msgid " for the {speed_value} limit ahead"
+#~ msgstr " para o limite de {speed_value} à frente"
+
+#~ msgid "A police officer working this {reason} saw it"
+#~ msgstr "Um policial em {reason} viu"
+
+#~ msgid "A trooper working this {reason} saw it"
+#~ msgstr "Um policial rodoviário em {reason} viu"
+
+#~ msgid "Arrows navigate, Enter selects. Dock and deliver completes the job."
+#~ msgstr ""
+#~ "As setas navegam, Enter escolhe. Encostar na doca e entregar conclui o "
+#~ "frete."
+
+#~ msgid ""
+#~ "Up and down review the lines. Enter repeats a line, or opens details on a "
+#~ "stop line. Escape goes back."
+#~ msgstr ""
+#~ "Cima e baixo percorrem as linhas. Enter repete uma linha, ou abre os "
+#~ "detalhes numa linha de parada. Escape volta."
+
+#~ msgid ""
+#~ "Select a choice. Sleep reads a preview. Select again to sleep. Breaks and "
+#~ "sleep move the clock and the deadline."
+#~ msgstr ""
+#~ "Escolha uma opção. Dormir lê uma prévia. Escolha de novo para dormir. "
+#~ "Pausas e sono avançam o relógio e o prazo."
+
+#~ msgid ""
+#~ "Lessons run on a practice road where nothing counts: no money, no wear, no "
+#~ "hours. Escape returns to the terminal."
+#~ msgstr ""
+#~ "As aulas acontecem numa estrada de treino onde nada conta: sem dinheiro, "
+#~ "sem desgaste, sem horas. Escape volta ao terminal."
+
+#~ msgid ""
+#~ "A police officer in this {reason} saw visible truck damage at {damage_pct} "
+#~ "percent and ordered a roadside safety inspection."
+#~ msgstr ""
+#~ "Um policial em {reason} viu dano visível no caminhão, de {damage_pct} por "
+#~ "cento, e mandou fazer uma inspeção de segurança na estrada."
+
+#~ msgid ""
+#~ "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
+#~ "and ordered a roadside safety inspection."
+#~ msgstr ""
+#~ "Um policial rodoviário em {reason} viu dano visível no caminhão, de "
+#~ "{damage_pct} por cento, e mandou fazer uma inspeção de segurança na estrada."
+
+#~ msgid ""
+#~ "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
+#~ "Inside a group, Enter plays a sound and F1 explains it."
+#~ msgstr ""
+#~ "Cima e baixo escolhem um grupo de sons, Enter abre, Escape volta. Dentro de "
+#~ "um grupo, Enter toca um som e F1 explica o som."
+
+#~ msgid ""
+#~ "Up and Down choose a sound, Enter plays it, and F1 explains it and when you "
+#~ "hear it. Escape goes back. Moving to another sound or going back stops a "
+#~ "sound that keeps running. A short sound finishes on its own."
+#~ msgstr ""
+#~ "Cima e baixo escolhem um som, Enter toca, e F1 explica o som e quando você "
+#~ "ouve. Escape volta. Ir para outro som ou voltar interrompe um som que "
+#~ "continua tocando. Um som curto termina sozinho."
+
+#~ msgid "Reset and delete both ask for confirmation. Escape goes back."
+#~ msgstr "Reiniciar e apagar pedem confirmação. Escape volta."
+
+#~ msgid ""
+#~ "Four screens. Up and Down pick one, Enter opens it, Escape goes back."
+#~ msgstr ""
+#~ "Quatro telas. Setas para cima e para baixo escolhem uma, Enter abre, Escape "
+#~ "volta."
+
+#~ msgid ""
+#~ "Only carriers that hire in your home city are listed. Each one says where "
+#~ "your truck starts: that carrier's nearest terminal. Company starts use "
+#~ "assigned carrier equipment. The carrier pays fuel, repairs, insurance, and "
+#~ "trailer support. The owner-operator start is higher risk: you own a "
+#~ "brand-new truck and pay business costs from day one. Enter selects, Escape "
+#~ "goes back."
+#~ msgstr ""
+#~ "Só aparecem as transportadoras que contratam na sua cidade de origem. Cada "
+#~ "uma diz onde seu caminhão começa: o terminal mais próximo da "
+#~ "transportadora. Os inícios na empresa usam equipamento designado da "
+#~ "transportadora. A transportadora paga combustível, reparos, seguro e "
+#~ "suporte do reboque. O início como autônomo tem mais risco: você é dono de "
+#~ "um caminhão novo em folha e paga os custos do negócio desde o primeiro dia. "
+#~ "Enter seleciona, Escape volta."
+
+#~ msgid ""
+#~ "Enter opens an item or changes a setting to its next value. Right also "
+#~ "moves it forward, Left backward. Escape goes back. Drivers on duty, the "
+#~ "Driver directory, the duty notices, and Account achievements work without "
+#~ "connecting. Drive online as a guest puts you on the board with no account. "
+#~ "The rest needs an orinks.net account. Everything you share can be turned "
+#~ "off again."
+#~ msgstr ""
+#~ "Enter abre um item ou muda uma configuração para o próximo valor. Right "
+#~ "também avança, Left volta. Escape retorna. Motoristas em serviço, o "
+#~ "diretório de motoristas, os avisos de serviço e as conquistas da conta "
+#~ "funcionam sem conectar. Dirigir online como convidado coloca você no quadro "
+#~ "sem conta. O resto precisa de uma conta orinks.net. Tudo que você "
+#~ "compartilha pode ser desligado depois."
+
+#~ msgid ""
+#~ "Report it opens the report form in your web browser with the previous run's "
+#~ "log attached. Not now closes this. Stop asking turns the question off; "
+#~ "Settings, Problem reports turns it back on."
+#~ msgstr ""
+#~ "Relatar abre o formulário no navegador com o registro da sessão anterior "
+#~ "anexado. Agora não fecha esta tela. Parar de perguntar desliga a pergunta; "
+#~ "Configurações, Relatórios de problemas liga de novo."
 
 #~ msgid "Left lane open."
 #~ msgstr "Faixa da esquerda livre."
@@ -68301,9 +68491,6 @@ msgstr "{count} centímetro"
 
 #~ msgid "No cargo, pay {grouped} dollars at the empty-mile rate."
 #~ msgstr "Sem carga, paga {grouped} dólares pela tarifa de milha vazia."
-
-#~ msgid "Escape returns to the terminal."
-#~ msgstr "Escape volta ao terminal."
 
 #~ msgid "{line} You can still read the {n} listed dispatch{plural}."
 #~ msgstr ""

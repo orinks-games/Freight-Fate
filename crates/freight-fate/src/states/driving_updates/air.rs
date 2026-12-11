@@ -309,6 +309,15 @@ impl DrivingState {
 
     pub fn update_overrev(&mut self, ctx: &mut GameContext, dt: f64) {
         if !self.trip.truck.over_revving() {
+            // A shift's torque break is not a way off the limiter: the
+            // driveline is open for a quarter second and the next gear
+            // couples the engine straight back. Ending the event there made
+            // each upshift out of an over-revved gear a fresh one, and the
+            // line was said once a gear, six times in fifteen seconds
+            // (harness bench, 2026-12-09).
+            if self.trip.truck.engine_on && self.trip.truck.transmission.shift_timer > 0.0 {
+                return;
+            }
             self.overrev_s = 0.0;
             self.overrev_warn_due = OVERREV_GRACE_S;
             // Off the limiter. The next time the engine goes there is a fresh

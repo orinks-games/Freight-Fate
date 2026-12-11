@@ -177,9 +177,8 @@ impl GameplaySettingsState {
 
     pub fn new() -> Self {
         Self {
-            menu: MenuCore::new("Gameplay").with_intro_help(
-                "Four screens. Up and Down pick one, Enter opens it, Escape goes back.",
-            ),
+            menu: MenuCore::new("Gameplay")
+                .with_intro_help("Up and Down pick one, Enter opens it, Escape goes back."),
         }
     }
 }

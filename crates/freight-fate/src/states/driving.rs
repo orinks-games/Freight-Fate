@@ -800,6 +800,9 @@ pub struct DrivingState {
     /// ease would start within a few real seconds: the easing line names
     /// its number instead, so a stair of two postings is one line.
     pub acc_limit_stair_mph: Option<f64>,
+    /// Where the posting cruise is easing for starts, so a line naming it
+    /// can tell whether its sign is past a change of units.
+    pub acc_limit_ahead_mi: Option<f64>,
     pub acc_weather_cap_said: Option<f64>,
     // (end mile, limit, reason) of a restricted zone cruise has begun
     // slowing for -- a work zone or heavy traffic.
