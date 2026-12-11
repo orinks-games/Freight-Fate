@@ -600,9 +600,12 @@ pub enum CornerReading {
     AfterLookout,
 }
 
+/// Recorded node paths, each labelled with its chain.
+type ReplayPaths = Vec<(String, Vec<i64>)>;
+
 thread_local! {
     static READING: Cell<CornerReading> = const { Cell::new(CornerReading::AfterLookout) };
-    static REPLAY: std::cell::RefCell<Option<Vec<(String, Vec<i64>)>>> = const { std::cell::RefCell::new(None) };
+    static REPLAY: std::cell::RefCell<Option<ReplayPaths>> = const { std::cell::RefCell::new(None) };
     static REPLAY_CHAIN: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
 }
 

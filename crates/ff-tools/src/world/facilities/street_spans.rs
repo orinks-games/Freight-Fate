@@ -116,7 +116,7 @@ pub struct LimitSpan {
 
 impl LimitSpan {
     /// A change as a row stores it in `limit_changes`.
-    pub fn to_value(&self) -> Value {
+    pub fn to_value(self) -> Value {
         let mut out = pyobj! {
             "at_mi" => self.at_mi,
             "limit_mph" => self.mph,

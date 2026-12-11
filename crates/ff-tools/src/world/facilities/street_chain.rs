@@ -184,7 +184,12 @@ impl StreetDetail {
             out.insert("limit_input", input.as_str().into());
         }
         if !self.limit_changes.is_empty() {
-            let changes: Vec<Value> = self.limit_changes.iter().map(LimitSpan::to_value).collect();
+            let changes: Vec<Value> = self
+                .limit_changes
+                .iter()
+                .copied()
+                .map(LimitSpan::to_value)
+                .collect();
             out.insert("limit_changes", changes.into());
         }
         let controls: Vec<Value> = self
