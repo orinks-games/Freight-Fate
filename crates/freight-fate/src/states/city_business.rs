@@ -853,13 +853,10 @@ impl EndorsementCourseState {
         Self::new_in(ff_core::models::country_words::CountryWords::Us)
     }
 
-    /// The courses menu, its help in the career's words.
-    pub fn new_in(words: ff_core::models::country_words::CountryWords) -> Self {
-        let help = if words.is_canadian() {
-            "Enter books a course. Escape returns to the terminal."
-        } else {
-            "Enter books a course. Escape returns to the terminal."
-        };
+    /// The courses menu. Its intro no longer differs by country: what a
+    /// course takes is on each course's own help.
+    pub fn new_in(_words: ff_core::models::country_words::CountryWords) -> Self {
+        let help = "Enter books a course. Escape returns to the terminal.";
         EndorsementCourseState {
             menu: MenuCore::new("Licenses and training").with_intro_help(help),
         }

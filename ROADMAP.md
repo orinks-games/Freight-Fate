@@ -5552,6 +5552,11 @@ in the audited Windows run.
       dark." The lights-and-siren line says what the officer saw you do
       ("saw you following too close"), and the CB log check says "on this
       highway" (2026-12-11).
+- [ ] **Two roadside offenses can never be seen (Found along the way).**
+      The rolling look checks for a truck running dark at night and for a
+      truck in a left lane closed to trucks, but nothing on the drive sets
+      either: the truck always reads as lit, and no left lane is ever
+      closed to trucks. Their lines and fines exist and are never heard.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would

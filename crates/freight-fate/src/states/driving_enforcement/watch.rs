@@ -696,15 +696,13 @@ impl DrivingState {
         if what == WHAT_CHAINS {
             return (
                 if canadian {
-                    format!(
-                        "A police officer saw you running the chain control without chains \
+                    "A police officer saw you running the chain control without chains \
                      on the drives."
-                    )
+                        .to_string()
                 } else {
-                    format!(
-                        "A trooper saw you running the chain control without chains \
+                    "A trooper saw you running the chain control without chains \
                      on the drives."
-                    )
+                        .to_string()
                 },
                 chain_law_fine(self.trip.state_code_at(self.trip.position_mi).as_deref()),
                 "Back on the highway. Chain up before the next control.".to_string(),
@@ -713,9 +711,9 @@ impl DrivingState {
         if what == WHAT_FOLLOWING {
             return (
                 if canadian {
-                    format!("A police officer watched you close right up on the vehicle ahead.")
+                    "A police officer watched you close right up on the vehicle ahead.".to_string()
                 } else {
-                    format!("A trooper watched you close right up on the vehicle ahead.")
+                    "A trooper watched you close right up on the vehicle ahead.".to_string()
                 },
                 FOLLOWING_TOO_CLOSE_FINE,
                 "Back on the highway. Leave yourself a gap.".to_string(),
@@ -724,9 +722,9 @@ impl DrivingState {
         if what == WHAT_LIGHTS {
             return (
                 if canadian {
-                    format!("A police officer saw you running dark.")
+                    "A police officer saw you running dark.".to_string()
                 } else {
-                    format!("A trooper saw you running dark.")
+                    "A trooper saw you running dark.".to_string()
                 },
                 LIGHTS_FINE,
                 "Back on the highway. Keep your lights on after dark.".to_string(),
