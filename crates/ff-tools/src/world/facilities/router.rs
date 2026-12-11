@@ -24,6 +24,7 @@ use super::segments::{
 };
 use super::street_chain::{control_of, ControlKind, Facing};
 use super::street_cost::fastest;
+use super::street_names::expand_street_name;
 use super::yard_roads::{
     bans_trucks, is_blocking_barrier, is_bridge_traffic_gate, is_movable_bridge, is_yard_road,
     yard_road_path,
@@ -139,7 +140,7 @@ pub fn road_label(tags: &TagList) -> Option<String> {
     if get("motorroad") == "yes" {
         return None;
     }
-    let name = clean_text(get("name"));
+    let name = expand_street_name(&clean_text(get("name")));
     if LINK_CLASSES.contains(&highway) {
         return Some(if name.is_empty() {
             JUNCTION_LINK.to_string()

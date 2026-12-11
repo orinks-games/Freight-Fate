@@ -610,10 +610,13 @@ fn coverage_reproduces_the_committed_file() {
     let rows = file.get("approaches").and_then(Value::as_object).unwrap();
     // Compared as the writer dumps them: the file is sorted, the block is built in order.
     let show = |v: &Value| pyjson::dumps(v, &pyjson::Options::indent(2).sorted());
-    assert_eq!(
-        show(&approach_coverage(rows)),
-        show(file.get("coverage").unwrap())
-    );
+    // `street_limits` is written by `facility-limit-merge` from the run it
+    // merged, not from the rows, so it is left out of the comparison.
+    let mut stored = file.get("coverage").unwrap().clone();
+    if let Value::Object(block) = &mut stored {
+        block.remove("street_limits");
+    }
+    assert_eq!(show(&approach_coverage(rows)), show(&stored));
 }
 
 #[test]

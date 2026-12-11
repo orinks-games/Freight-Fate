@@ -306,6 +306,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "facility-limit-merge",
+        "put re-annotated street limits on the stored facility chains, moving none (dry run unless --write)",
+        world::facilities::limit_merge::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "facility-wheel-seconds",
         "price each stored facility street chain in seconds at the wheel (read only)",
         world::facilities::wheel_seconds::main,

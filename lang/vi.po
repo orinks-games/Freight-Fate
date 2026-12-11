@@ -7551,6 +7551,10 @@ msgstr "{p} đường tiếp cận nội bộ {rid} là dự phòng mà không c
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p} đường tiếp cận nội bộ {rid}: đoạn đường để lộ văn bản nguồn thô"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "theo luật định"
 
@@ -7573,6 +7577,9 @@ msgstr ""
 
 msgid "has a street limit without a known kind"
 msgstr "có giới hạn tốc độ đường phố không rõ loại"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
 
 msgid "has a street control off its street or of no known kind"
 msgstr ""
@@ -17104,10 +17111,6 @@ msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken

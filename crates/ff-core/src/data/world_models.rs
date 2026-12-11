@@ -33,7 +33,9 @@ pub use interchange::{
 };
 pub use lane_gaps::{LanePiece, SHORT_LANE_GAP_MI};
 pub use leg::{BillboardBan, CorridorBuilder, CorridorDetail, DetailSource, Leg, Route, NO_LEG_ID};
-pub use street::{Driveway, ExitChain, LocalGeometrySegment, StreetControl, StreetLimit};
+pub use street::{
+    Driveway, ExitChain, LimitChange, LocalGeometrySegment, StreetControl, StreetLimit,
+};
 
 /// The errors the Python data layer raised: `ValueError` for data that
 /// fails validation, `KeyError` for an unknown city/facility/service, and

@@ -7210,6 +7210,10 @@ msgstr "{p} yerel yaklaşma {rid}: gerekçesiz yedek"
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p} yerel yaklaşma {rid}: bir bölüm ham kaynak metni gösteriyor"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "yasal"
 
@@ -7230,6 +7234,9 @@ msgstr "kasaba ya da kırsal dayanağı olmadan yasal sokak sınırı içeriyor"
 
 msgid "has a street limit without a known kind"
 msgstr "türü bilinmeyen bir sokak sınırı içeriyor"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
 
 msgid "has a street control off its street or of no known kind"
 msgstr "sokağının dışında ya da türü bilinmeyen bir sokak denetimi içeriyor"
@@ -16647,10 +16654,6 @@ msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "and no measurement"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken

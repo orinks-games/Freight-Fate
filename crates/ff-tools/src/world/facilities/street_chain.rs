@@ -27,7 +27,9 @@ use ff_core::pyfmt::round_py_n;
 use super::common::haversine_mi;
 use super::router::{EdgeKind, RouteGraph, RoutePath};
 use super::screen::{tag, TagList};
-use super::segments::Segment;
+use super::segments::{resolve_speed, Segment};
+use super::street_spans::{junction_piece, street_spans, SpanCounts, SpanEdge};
+pub use super::street_spans::{LimitSpan, SpanInput};
 use super::town::TownJudge;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
@@ -109,6 +111,10 @@ pub fn control_of(tags: &TagList) -> Option<(ControlKind, Facing)> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LimitSource {
     Read,
+    /// Filled from the readings beside an untagged stretch of the same
+    /// street, or a short stretch folded into its neighbour; `LimitSpan::input`
+    /// names the rule (`street_spans.rs`).
+    Derived,
     Statutory,
     Assumed,
 }
@@ -117,6 +123,7 @@ impl LimitSource {
     pub fn as_str(self) -> &'static str {
         match self {
             LimitSource::Read => "read",
+            LimitSource::Derived => "derived",
             LimitSource::Statutory => "statutory",
             LimitSource::Assumed => "assumed",
         }
@@ -127,6 +134,11 @@ impl LimitSource {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LimitBasis {
     Town,
+    /// The in-town figure of a state whose code sets it for a business
+    /// district, where the map cannot tell a business district from a
+    /// residence one: the business figure is assumed (`street_limits.json`,
+    /// `business_district_assumed`; director ruling 2026-12-11).
+    TownBusinessAssumed,
     Rural,
 }
 
@@ -134,6 +146,7 @@ impl LimitBasis {
     pub fn as_str(self) -> &'static str {
         match self {
             LimitBasis::Town => "town",
+            LimitBasis::TownBusinessAssumed => "town_business_assumed",
             LimitBasis::Rural => "rural",
         }
     }
@@ -153,6 +166,10 @@ pub struct StreetDetail {
     pub limit_source: LimitSource,
     /// Absent for a read limit and past the driveway, where no statute reaches.
     pub limit_basis: Option<LimitBasis>,
+    /// The rule a derived limit came from.
+    pub limit_input: Option<SpanInput>,
+    /// Each change of limit further along the same street, in order.
+    pub limit_changes: Vec<LimitSpan>,
     pub controls: Vec<ControlAt>,
 }
 
@@ -163,6 +180,18 @@ impl StreetDetail {
         out.insert("limit_source", self.limit_source.as_str().into());
         if let Some(basis) = self.limit_basis {
             out.insert("limit_basis", basis.as_str().into());
+        }
+        if let Some(input) = self.limit_input {
+            out.insert("limit_input", input.as_str().into());
+        }
+        if !self.limit_changes.is_empty() {
+            let changes: Vec<Value> = self
+                .limit_changes
+                .iter()
+                .copied()
+                .map(LimitSpan::to_value)
+                .collect();
+            out.insert("limit_changes", changes.into());
         }
         let controls: Vec<Value> = self
             .controls
@@ -220,6 +249,8 @@ pub struct StreetCounts {
     /// 1 where an untyped service way lies between two streets: the search
     /// found no path that keeps it at the chain's end.
     pub service_between_streets: usize,
+    /// What the limit-span rules did on this chain (`street_spans.rs`).
+    pub spans: SpanCounts,
 }
 
 impl StreetCounts {
@@ -234,6 +265,12 @@ impl StreetCounts {
             "residential_mi" => round_py_n(self.residential_mi, 2),
             "designated_mi" => round_py_n(self.designated_mi, 2),
             "service_between_streets" => self.service_between_streets,
+            "junction_readings_left_out" => self.spans.junction_readings,
+            "short_stretches_folded" => self.spans.short_folded,
+            "end_gaps_to_reading" => self.spans.end_gaps_to_reading,
+            "end_gaps_to_statute" => self.spans.end_gaps_to_statute,
+            "end_gaps_past_cutoff" => self.spans.end_gaps_past_cutoff,
+            "end_gaps_longer_than_reading" => self.spans.end_gaps_longer_than_reading,
         })
     }
 }
@@ -253,6 +290,10 @@ struct LimitRow {
     /// The in-town default: verified rows only, none where the figures bind
     /// only once signs are posted, then business, urban, residence in order.
     town_mph: Option<f64>,
+    /// `town_mph` is the business-district figure and the row says the map
+    /// cannot tell that district apart: the basis is
+    /// [`LimitBasis::TownBusinessAssumed`].
+    business_assumed: bool,
     rural: RuralRow,
 }
 
@@ -281,13 +322,16 @@ impl LimitTable {
                     .unwrap_or(false)
             };
             let num = |v: &serde_json::Value, key: &str| v.get(key).and_then(|n| n.as_f64());
-            let town_mph = if flag(row, "verified") && !flag(row, "signs_required") {
+            let town = if flag(row, "verified") && !flag(row, "signs_required") {
                 ["business_mph", "urban_mph", "residence_mph"]
                     .iter()
-                    .find_map(|key| num(row, key))
+                    .find_map(|key| num(row, key).map(|mph| (*key, mph)))
             } else {
                 None
             };
+            let town_mph = town.map(|(_, mph)| mph);
+            let business_assumed =
+                matches!(town, Some(("business_mph", _))) && flag(row, "business_district_assumed");
             let rural =
                 row.get("rural")
                     .filter(|r| r.is_object())
@@ -297,7 +341,14 @@ impl LimitTable {
                         highway_mph: num(r, "highway_mph"),
                         local_mph: num(r, "local_mph"),
                     });
-            rows.insert(state.clone(), LimitRow { town_mph, rural });
+            rows.insert(
+                state.clone(),
+                LimitRow {
+                    town_mph,
+                    business_assumed,
+                    rural,
+                },
+            );
         }
         Some(LimitTable { rows })
     }
@@ -305,6 +356,16 @@ impl LimitTable {
     /// The default for an unposted district street, or `None`.
     pub fn statutory_mph(&self, state: &str) -> Option<f64> {
         self.rows.get(state.trim())?.town_mph
+    }
+
+    /// The basis of the in-town default: [`LimitBasis::Town`], or
+    /// [`LimitBasis::TownBusinessAssumed`] where the row's figure is the
+    /// business district's and the map cannot see the district.
+    pub fn town_basis(&self, state: &str) -> LimitBasis {
+        match self.rows.get(state.trim()) {
+            Some(row) if row.business_assumed => LimitBasis::TownBusinessAssumed,
+            _ => LimitBasis::Town,
+        }
     }
 
     /// The limit on an unposted road outside town: the code's rural default
@@ -374,7 +435,7 @@ pub fn street_limit(
     }
     if at.town_mi >= at.rural_mi {
         return match limits.statutory_mph(state) {
-            Some(mph) => (mph, LimitSource::Statutory, Some(LimitBasis::Town)),
+            Some(mph) => (mph, LimitSource::Statutory, Some(limits.town_basis(state))),
             None => (
                 at.fallback_mph,
                 LimitSource::Assumed,
@@ -520,39 +581,94 @@ pub fn annotate_way(
 
     let mut offset = 0.0;
     let mut driveway: Option<Driveway> = None;
+    let calibrating = std::env::var_os(CALIBRATION_ENV).is_some();
     for (i, seg) in segments.iter_mut().enumerate() {
         let (first, end) = (seg.first_edge, seg.end_edge);
         let past_driveway =
             driveway_at.is_some_and(|d| if outbound { end <= d } else { first >= d });
-        let read = (seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles)
-            .then_some(seg.speed_mph);
-        let mut place = StretchPlace {
-            read_mph: read,
-            past_driveway,
-            fallback_mph: seg.speed_mph,
-            ..StretchPlace::default()
+        let midpoint = |e: usize| {
+            (
+                round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4),
+                round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4),
+            )
         };
-        if read.is_none() && !past_driveway {
-            // Miles in town, outside, and outside on a numbered highway,
-            // each edge judged at its midpoint.
-            for e in first..end.min(n) {
-                let lat = round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4);
-                let lon = round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4);
-                let miles = path.edges[e].miles;
-                if judge.in_town_in(state, lat, lon) {
-                    place.town_mi += miles;
-                } else {
-                    place.rural_mi += miles;
-                    if g.major.contains(&(nodes[e], nodes[e + 1])) {
-                        place.major_mi += miles;
+        let spans = if past_driveway {
+            let place = StretchPlace {
+                past_driveway,
+                fallback_mph: seg.speed_mph,
+                ..StretchPlace::default()
+            };
+            let (mph, source, basis) = street_limit(&place, limits, state);
+            vec![LimitSpan {
+                at_mi: 0.0,
+                mph,
+                source,
+                basis,
+                input: None,
+            }]
+        } else {
+            let edges: Vec<SpanEdge> = (first..end.min(n))
+                .map(|e| {
+                    let edge = &path.edges[e];
+                    let piece = junction_piece(edge, path.kinds[e], &seg.road);
+                    if piece && edge.mph.is_some() {
+                        counts.spans.junction_readings += 1;
+                        counts.spans.junction_reading_mi += edge.miles;
                     }
-                }
+                    let reading = edge.mph.filter(|_| !piece);
+                    let (in_town, major) = if reading.is_some() && !calibrating {
+                        (false, false)
+                    } else {
+                        let (lat, lon) = midpoint(e);
+                        (
+                            judge.in_town_in(state, lat, lon),
+                            g.major.contains(&(nodes[e], nodes[e + 1])),
+                        )
+                    };
+                    SpanEdge {
+                        miles: edge.miles,
+                        reading,
+                        in_town,
+                        major,
+                    }
+                })
+                .collect();
+            if calibrating {
+                write_calibration(&edges, limits, state, &seg.road);
             }
-            if place.town_mi != 0.0 && place.rural_mi != 0.0 {
+            let untagged = edges.iter().filter(|e| e.reading.is_none());
+            let (town, rural) = untagged.fold((false, false), |(t, r), e| {
+                (t || e.in_town, r || !e.in_town)
+            });
+            if town && rural && edges.iter().all(|e| e.reading.is_none()) {
                 counts.crosses_town_line += 1;
             }
-        }
-        let (limit_mph, limit_source, limit_basis) = street_limit(&place, limits, state);
+            street_spans(
+                &edges,
+                limits,
+                state,
+                resolve_speed(&[], &seg.road),
+                &mut counts.spans,
+            )
+        };
+        let first_span = spans.first().copied().unwrap_or(LimitSpan {
+            at_mi: 0.0,
+            mph: seg.speed_mph,
+            source: LimitSource::Assumed,
+            basis: None,
+            input: None,
+        });
+        let (limit_mph, limit_source, limit_basis) =
+            (first_span.mph, first_span.source, first_span.basis);
+        let limit_changes: Vec<LimitSpan> = spans
+            .iter()
+            .skip(1)
+            .map(|span| LimitSpan {
+                at_mi: clip_mi(span.at_mi, seg.miles),
+                ..*span
+            })
+            .filter(|span| span.at_mi > 0.0 && span.at_mi < seg.miles)
+            .collect();
         let controls = junctions
             .iter()
             .filter(|&&k| (first < k && k < end) || (i > 0 && k == first))
@@ -567,6 +683,8 @@ pub fn annotate_way(
             limit_mph,
             limit_source,
             limit_basis,
+            limit_input: first_span.input,
+            limit_changes,
             controls,
         });
         if let Some(d) = driveway_at.filter(|&d| driveway.is_none() && first <= d && d < end) {
@@ -741,4 +859,41 @@ pub fn exit_terminals<'a>(
 pub fn exit_budget_mi(terminal: &ExitTerminal, end: (f64, f64)) -> f64 {
     let straight = haversine_mi(terminal.lat, terminal.lon, end.0, end.1);
     round_py_n((straight * 1.25).min(35.0), 1)
+}
+
+/// `FF_SPAN_CALIBRATION=FILE`: every street a bake annotates, one JSON line
+/// each, as `[miles, reading or null, statutory fill]` per edge in driving
+/// order (a junction piece's reading left out, as the spans read it). The
+/// end-gap cutoffs in `street_spans` were calibrated on this
+/// (`END_GAP_CUTOFF_MI`).
+pub const CALIBRATION_ENV: &str = "FF_SPAN_CALIBRATION";
+
+fn write_calibration(edges: &[SpanEdge], limits: &LimitTable, state: &str, road: &str) {
+    use std::io::Write;
+    let Some(path) = std::env::var_os(CALIBRATION_ENV) else {
+        return;
+    };
+    let fallback = resolve_speed(&[], road);
+    let row: Vec<serde_json::Value> = edges
+        .iter()
+        .map(|e| {
+            let place = StretchPlace {
+                town_mi: if e.in_town { e.miles } else { 0.0 },
+                rural_mi: if e.in_town { 0.0 } else { e.miles },
+                major_mi: if !e.in_town && e.major { e.miles } else { 0.0 },
+                fallback_mph: fallback,
+                ..StretchPlace::default()
+            };
+            let (fill, _, _) = street_limit(&place, limits, state);
+            serde_json::json!([e.miles, e.reading, fill])
+        })
+        .collect();
+    let line = serde_json::json!({"state": state, "road": road, "edges": row});
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(file, "{line}");
+    }
 }

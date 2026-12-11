@@ -9,8 +9,9 @@ use parking_lot::Mutex;
 
 use super::{
     lane_word, DataError, ElevationSample, GradeSegment, HpmsTerrain, Interchange, Landmark,
-    LaneSegment, RouteCheckpoint, RoutePoint, RouteRestriction, SpeedLimitSample, StateCrossing,
-    StateMileage, Stop, StreetControl, StreetLimit, TollEvent, TrafficVolumeSample, TunnelData,
+    LaneSegment, LimitChange, RouteCheckpoint, RoutePoint, RouteRestriction, SpeedLimitSample,
+    StateCrossing, StateMileage, Stop, StreetControl, StreetLimit, TollEvent, TrafficVolumeSample,
+    TunnelData,
 };
 use crate::data::bridges::Bridges;
 use crate::data::counties::CountyRun;
@@ -160,6 +161,9 @@ pub struct Leg {
     /// its READ traffic controls (`tools/street_chain.py`). None and empty on
     /// highways, on chains baked before the street detail, and outbound.
     pub local_limit: Option<StreetLimit>,
+    /// Each change of limit further along the street, from the leg's start
+    /// (`LimitChange`); empty where the street has one limit.
+    pub local_limit_changes: Vec<LimitChange>,
     pub local_controls: Vec<StreetControl>,
     /// The leg lies past the facility's driveway, on its own service or
     /// private way: the yard, not a public street. Derived from the chain's
@@ -220,6 +224,7 @@ impl Leg {
             local_speed_mph: 0.0,
             local_turn_deg: 0.0,
             local_limit: None,
+            local_limit_changes: Vec::new(),
             local_controls: Vec::new(),
             local_yard: false,
             divided: None,
@@ -262,6 +267,51 @@ impl Leg {
         self
     }
 
+    /// The changes of limit along this street (`local_limit_changes`).
+    pub fn with_limit_changes(mut self, changes: Vec<LimitChange>) -> Self {
+        self.local_limit_changes = changes;
+        self
+    }
+
+    /// The street's limits by mile, as (miles from the leg's start, limit):
+    /// its own limit from 0.0, then each change. Empty without one.
+    pub fn street_limit_spans(&self) -> Vec<(f64, StreetLimit)> {
+        let Some(first) = &self.local_limit else {
+            return Vec::new();
+        };
+        std::iter::once((0.0, first.clone()))
+            .chain(
+                self.local_limit_changes
+                    .iter()
+                    .map(|change| (change.at_mi, change.limit())),
+            )
+            .collect()
+    }
+
+    /// The same street driven the other way: its last limit first, and each
+    /// change at its distance from the other end.
+    pub fn reversed_street_limits(&self) -> (Option<StreetLimit>, Vec<LimitChange>) {
+        let spans = self.street_limit_spans();
+        let Some((_, last)) = spans.last() else {
+            return (self.local_limit.clone(), Vec::new());
+        };
+        let changes = spans
+            .windows(2)
+            .rev()
+            .map(|pair| {
+                let (_, before) = &pair[0];
+                let (at, _) = pair[1];
+                LimitChange {
+                    at_mi: crate::pyfmt::round_py_n(self.miles - at, 2),
+                    mph: before.mph,
+                    source: before.source.clone(),
+                    basis: before.basis.clone(),
+                }
+            })
+            .collect();
+        (Some(last.clone()), changes)
+    }
+
     /// Mark this local leg as past the driveway (see `local_yard`).
     pub fn with_yard(mut self, yard: bool) -> Self {
         self.local_yard = yard;
@@ -277,6 +327,22 @@ impl Leg {
             return Some(crate::sim::trip_models::YARD_LIMIT_MPH);
         }
         self.local_limit.as_ref().map(|limit| limit.mph)
+    }
+
+    /// [`Leg::street_limit_mph`] `offset_mi` miles into the leg: the limit
+    /// of the stretch the truck is on, once the street changes limit.
+    pub fn street_limit_mph_at(&self, offset_mi: f64) -> Option<f64> {
+        if self.local_yard {
+            return Some(crate::sim::trip_models::YARD_LIMIT_MPH);
+        }
+        let first = self.local_limit.as_ref()?.mph;
+        Some(
+            self.local_limit_changes
+                .iter()
+                .rev()
+                .find(|change| change.at_mi <= offset_mi)
+                .map_or(first, |change| change.mph),
+        )
     }
 
     /// A leg whose corridor detail is parsed from `source` on first read.
@@ -509,6 +575,7 @@ impl Clone for Leg {
             local_speed_mph: self.local_speed_mph,
             local_turn_deg: self.local_turn_deg,
             local_limit: self.local_limit.clone(),
+            local_limit_changes: self.local_limit_changes.clone(),
             local_controls: self.local_controls.clone(),
             local_yard: self.local_yard,
             divided: self.divided,
