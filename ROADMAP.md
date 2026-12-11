@@ -7729,6 +7729,26 @@ a carrier slice (owner, 2026-10-26).
       mid-sentence was said again from the top. Alerts now wait for a quiet
       road voice. Regression: `states_driving_route_lines_once` and
       `test_a_warning_waits_for_the_line_it_arrives_on`.
+- [x] (Found along the way, 2026-12-11) A speed limit warning lost behind
+      a long stop callout. Westbound out of St. John's, "Speed limit drops
+      to 70 in 5 kilometers." waited behind the Whitbourne fuel station
+      callout on a voice that reports when it speaks, and was dropped after
+      eight seconds. The warning had already marked the 70 as announced, so
+      the sign said nothing either. Cruise still eased on time. The warning
+      now waits for the voice until the truck reaches the sign. A probe over
+      all 4,050 single-leg routes (10,919 warnings, relaxed pacing) lost 228
+      warnings past eight seconds at 2.1 words a second, 111 of them behind
+      a stop or place callout. At 2.7 words a second it lost 106, 43 behind
+      a callout. With the fix, none are lost for age, and the chatter
+      dropped behind the voice changes by one line in 34,469. Regression:
+      `states_driving_limit_warning_hold`.
+- [ ] (Found along the way, 2026-12-11) A limit warning raised a quarter
+      mile from its sign, behind another line, can still be waiting when the
+      truck reaches the sign. It is then dropped, and the sign stays silent
+      because the warning marked the limit as announced. The probe counts
+      127 such warnings at 2.1 words a second and 91 at 2.7. Before, they
+      were said after the sign ("in a quarter mile"). Speaking the sign's
+      line instead needs the held line's drop to reach the trip.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.

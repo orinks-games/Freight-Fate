@@ -221,6 +221,7 @@
 
 ### Fixed
 
+- **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
 - **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
 - **Bridge and water names are no longer skipped near a town's exit.** Southbound from Fort Frances, you now hear the International Bridge named.
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.

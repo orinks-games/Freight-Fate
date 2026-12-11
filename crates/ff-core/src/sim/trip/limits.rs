@@ -775,6 +775,9 @@ impl Trip {
             SpokenMessage::new(message),
             TripEventData {
                 limit_change: Some(true),
+                // How far the sign is: the driving layer keeps the warning
+                // waiting behind a long callout only until the truck is there.
+                ahead_mi: Some(ahead),
                 ..Default::default()
             },
         );
