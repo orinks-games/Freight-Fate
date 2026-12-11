@@ -142,6 +142,7 @@
 
 ### Changed
 
+- **British Columbia is on its new year-round time.** The clock moves ahead one hour when you cross from Washington or Idaho, and no longer changes at the Yukon or Alberta line.
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
@@ -221,6 +222,9 @@
 
 ### Fixed
 
+- **The route forecast at the shipper names states and provinces, not weather regions.** An Alaska and Yukon route no longer reads as Pacific Northwest.
+- **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
+- **Simulated weather speaks metric visibility as a short number,** such as 2.4 kilometers.
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.

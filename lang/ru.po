@@ -16847,6 +16847,22 @@ msgstr "{what}: за это инспектор поставит вам запр�
 msgid "{what}: an inspector would write this up."
 msgstr "{what}: за это инспектор выпишет нарушение."
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "Прогноз по маршруту."
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "Прогноз по маршруту. {join}."
+
 msgid "full closure"
 msgstr "полное перекрытие"
 
@@ -18856,9 +18872,9 @@ msgstr "наблюдение: {observation}; для вождения приня�
 msgid "{g} miles"
 msgstr "{g} {g:миля|мили|миль}"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g} {g:километр|километра|километров}"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -28015,14 +28031,6 @@ msgstr "Погода по маршруту."
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "Погода по маршруту. {join}."
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "Прогноз по маршруту."
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "Прогноз по маршруту. {join}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -54481,6 +54489,9 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g} {g:километр|километра|километров}"
 
 #~ msgid "Left lane open."
 #~ msgstr "Левая полоса свободна."

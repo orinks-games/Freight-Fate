@@ -436,6 +436,11 @@ impl Trip {
         }
         let previous = self.last_timezone;
         self.last_timezone = zone;
+        // A new name on the same clock (Prince George's Pacific Time to
+        // Dawson Creek's Mountain Time, both UTC-7) is not a clock change.
+        if zone.offset_h == previous.offset_h {
+            return;
+        }
         // The new local time is the whole message.
         let message = format!(
             "Crossing into {}. It is now {}.",

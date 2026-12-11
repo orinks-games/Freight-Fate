@@ -17016,6 +17016,22 @@ msgstr "{what}: un ispettore ti metterebbe fuori servizio per questo."
 msgid "{what}: an inspector would write this up."
 msgstr "{what}: un ispettore ti farebbe una segnalazione per questo."
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "Previsioni lungo il percorso."
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "Previsioni lungo il percorso. {join}."
+
 msgid "full closure"
 msgstr "chiusura totale"
 
@@ -19025,9 +19041,9 @@ msgstr "osservazione {observation}; trattata come {value} per la guida"
 msgid "{g} miles"
 msgstr "{g} {g:miglio|miglia}"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g} {g:chilometro|chilometri}"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -28095,14 +28111,6 @@ msgstr "Meteo lungo il percorso."
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "Meteo lungo il percorso. {join}."
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "Previsioni lungo il percorso."
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "Previsioni lungo il percorso. {join}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -54425,6 +54433,9 @@ msgstr "{count} centimetri"
 
 msgid "{count} centimeter"
 msgstr "{count} centimetro"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g} {g:chilometro|chilometri}"
 
 #~ msgid "Left lane open."
 #~ msgstr "Corsia sinistra libera."

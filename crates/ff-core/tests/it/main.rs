@@ -16,6 +16,7 @@
 mod alaska_highway_runs;
 mod data_support;
 mod sim_named_bridges;
+mod sim_northern_clocks;
 mod sim_stray_posting;
 mod sim_support;
 mod sim_town_pass;

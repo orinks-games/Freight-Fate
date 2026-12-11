@@ -18,6 +18,7 @@ use super::season::{
 };
 use crate::pyfmt::fmt_f;
 use crate::pyrandom::PyRandom;
+use crate::sim::timezones::{TimeZone, EASTERN};
 use crate::sim::weather_service::WeatherService;
 
 mod live_report;
@@ -230,6 +231,11 @@ pub struct WeatherSystem {
     /// warm); when None, the simulated draw is used as-is so seed-based
     /// tests stay deterministic. It advances with the trip in update().
     pub game_hours: Option<f64>,
+    /// Hours the weather's place is ahead of Eastern, the career clock's
+    /// zone. The simulated day peaks in the place's own afternoon, so the
+    /// career clock is shifted by this before the daily curve reads it.
+    /// The real-calendar clock is already a wall clock and is not shifted.
+    pub zone_offset_h: f64,
     pub city: Option<String>,
     pub city_coords: (f64, f64),
     /// True while real-world data is driving conditions.
@@ -299,6 +305,29 @@ impl WeatherSystem {
         game_hours: Option<f64>,
         live_weather_controls_calendar: bool,
     ) -> Self {
+        Self::with_climate_in_zone(
+            region,
+            climate,
+            EASTERN,
+            seed,
+            provider,
+            game_hours,
+            live_weather_controls_calendar,
+        )
+    }
+
+    /// [`with_climate`](Self::with_climate) at a place in `zone`, so the
+    /// first condition is reconciled with that place's hour of the day.
+    pub fn with_climate_in_zone(
+        region: &str,
+        climate: &str,
+        zone: TimeZone,
+        seed: Option<i64>,
+        provider: Option<Box<dyn WeatherProvider>>,
+        game_hours: Option<f64>,
+        live_weather_controls_calendar: bool,
+    ) -> Self {
+        let zone_offset_h = zone.offset_h;
         let rng = match seed {
             Some(seed) => PyRandom::new_from_i64(seed),
             None => PyRandom::new_unseeded(),
@@ -315,6 +344,7 @@ impl WeatherSystem {
             provider,
             live_weather_controls_calendar,
             game_hours,
+            zone_offset_h,
             city: None,
             city_coords: (0.0, 0.0),
             live: false,
@@ -377,6 +407,15 @@ impl WeatherSystem {
         self.game_hours
     }
 
+    /// The clock the daily temperature curve reads: the season clock, with
+    /// the career clock moved onto the place's own wall clock.
+    fn temperature_clock(&self) -> Option<f64> {
+        if self.provider.is_some() && self.live_weather_controls_calendar {
+            return self.season_clock();
+        }
+        self.game_hours.map(|hours| hours + self.zone_offset_h)
+    }
+
     /// The real station temperature in Celsius while live weather is driving
     /// conditions, or None (still loading, offline, or provider has no reading).
     fn observed_temperature(&mut self) -> Option<f64> {
@@ -395,7 +434,7 @@ impl WeatherSystem {
         if let Some(observed) = self.observed_temperature() {
             return Some(observed);
         }
-        let clock = self.season_clock()?;
+        let clock = self.temperature_clock()?;
         Some(temperature_c(&self.climate, clock))
     }
 
@@ -406,7 +445,7 @@ impl WeatherSystem {
         // reporting a wintry condition. This prevents summer snow and cold-
         // season thunderstorms in the career's independent calendar.
         let temp = if self.provider.is_some() && !self.live_weather_controls_calendar {
-            self.season_clock()
+            self.temperature_clock()
                 .map(|clock| temperature_c(&self.climate, clock))
         } else {
             self.temperature()
@@ -484,6 +523,12 @@ impl WeatherSystem {
     /// still wins over it whenever there is one.
     pub fn set_climate(&mut self, climate: &str) {
         self.climate = climate.to_string();
+    }
+
+    /// The zone of the place the weather is for; see
+    /// [`zone_offset_h`](Self::zone_offset_h).
+    pub fn set_zone(&mut self, zone: TimeZone) {
+        self.zone_offset_h = zone.offset_h;
     }
 
     /// Advance by game minutes. Returns the new condition if it changed.
@@ -1016,7 +1061,13 @@ impl WeatherSystem {
             let visibility = if imperial {
                 format!("{} miles", fmt_g(eff.visibility_mi))
             } else {
-                format!("{} kilometers", fmt_g(eff.visibility_mi * 1.609344))
+                // Rounded like the Weather app's Visibility line.
+                let km = super::weather_report::short_number(eff.visibility_mi * 1.609344);
+                if km == "1" {
+                    "1 kilometer".to_string()
+                } else {
+                    format!("{km} kilometers")
+                }
             };
             parts.push(format!("visibility {visibility}"));
         }

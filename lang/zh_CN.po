@@ -15207,6 +15207,22 @@ msgstr "{what}：检查员会因此让你停驶。"
 msgid "{what}: an inspector would write this up."
 msgstr "{what}：检查员会把这个记下来。"
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "路线沿途天气预报。"
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "路线沿途天气预报。{join}。"
+
 msgid "full closure"
 msgstr "完全封闭"
 
@@ -17151,9 +17167,9 @@ msgstr "观测值{observation}；驾驶时按{value}处理"
 msgid "{g} miles"
 msgstr "{g}英里"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g}公里"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -25391,14 +25407,6 @@ msgstr "路线沿途天气。"
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "路线沿途天气。{join}。"
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "路线沿途天气预报。"
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "路线沿途天气预报。{join}。"
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -48348,6 +48356,9 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g}公里"
 
 #~ msgid "Left lane open."
 #~ msgstr "左侧车道畅通。"

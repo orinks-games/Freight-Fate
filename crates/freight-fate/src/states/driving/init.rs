@@ -176,14 +176,25 @@ impl DrivingState {
         let start_brake_wear = profile_of(ctx).brake_wear_pct();
         let start_engine_wear = profile_of(ctx).engine_wear_pct();
 
-        let (region, climate) = ctx
+        let (region, climate, zone) = ctx
             .world
             .city(&job.origin)
-            .map(|city| (city.region.clone(), city.climate().to_string()))
-            .unwrap_or_default();
-        let mut weather = WeatherSystem::with_climate(
+            .map(|city| {
+                (
+                    city.region.clone(),
+                    city.climate().to_string(),
+                    ff_core::sim::timezones::city_zone(city),
+                )
+            })
+            .unwrap_or((
+                String::new(),
+                String::new(),
+                ff_core::sim::timezones::EASTERN,
+            ));
+        let mut weather = WeatherSystem::with_climate_in_zone(
             &region,
             &climate,
+            zone,
             Some(trip_seed),
             live_weather_provider(ctx),
             Some(profile_of(ctx).calendar_game_hours()),

@@ -16566,6 +16566,22 @@ msgstr "{what}: bir denetçi bunun için sizi hizmet dışı bırakır."
 msgid "{what}: an inspector would write this up."
 msgstr "{what}: bir denetçi bunu tutanağa geçirir."
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "Güzergâh boyunca tahmin."
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "Güzergâh boyunca tahmin. {join}."
+
 msgid "full closure"
 msgstr "tam kapanış"
 
@@ -18556,9 +18572,9 @@ msgstr "gözlem {observation}; sürüş için {value} kabul edildi"
 msgid "{g} miles"
 msgstr "{g} mil"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g} kilometre"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -27456,14 +27472,6 @@ msgstr "Güzergâh boyunca hava."
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "Güzergâh boyunca hava. {join}."
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "Güzergâh boyunca tahmin."
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "Güzergâh boyunca tahmin. {join}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -53236,6 +53244,9 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g} kilometre"
 
 #~ msgid "Left lane open."
 #~ msgstr "Sol şerit boş."

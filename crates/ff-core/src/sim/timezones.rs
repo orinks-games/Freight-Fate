@@ -64,6 +64,14 @@ pub const PACIFIC: TimeZone = TimeZone {
     name: "Pacific Time",
     offset_h: -3.0,
 };
+/// British Columbia's Pacific Time: UTC-7 all year since March 8, 2026,
+/// which is the game's Mountain offset under the province's own name. US
+/// Pacific stays [`PACIFIC`].
+pub const BC_PACIFIC: TimeZone = TimeZone {
+    key: "pacific_bc",
+    name: "Pacific Time",
+    offset_h: -2.0,
+};
 pub const ALASKA: TimeZone = TimeZone {
     key: "alaska",
     name: "Alaska Time",
@@ -77,7 +85,7 @@ pub const HAWAII: TimeZone = TimeZone {
 
 /// Every zone, in the order the Python `ZONES` dict listed them, then the
 /// Canadian zones the Python game never reached.
-pub const ZONES: [TimeZone; 8] = [
+pub const ZONES: [TimeZone; 9] = [
     EASTERN,
     CENTRAL,
     MOUNTAIN,
@@ -86,6 +94,7 @@ pub const ZONES: [TimeZone; 8] = [
     HAWAII,
     ATLANTIC,
     NEWFOUNDLAND,
+    BC_PACIFIC,
 ];
 
 /// `ZONES[key]`.
@@ -257,11 +266,23 @@ fn nevada(_lat: f64, lon: f64) -> TimeZone {
     }
 }
 
-/// British Columbia is Pacific except two corners on Mountain Standard Time:
-/// the East Kootenay (Golden, Cranbrook, Creston; the line crosses Highway 1
-/// at the east side of Glacier National Park and Highway 3 at Kootenay Pass)
-/// and the Peace and Northern Rockies country (Chetwynd, Dawson Creek, Fort
-/// St. John, Fort Nelson), which keep Mountain Standard Time all year.
+/// British Columbia keeps UTC-7 all year. The province moved to permanent
+/// daylight time: clocks sprang forward on March 8, 2026, and were not set
+/// back on November 1 (gov.bc.ca, "B.C.'s new time zone (Pacific time)",
+/// and news release 2026AG0013-000209, read 2026-12-11). The game keeps
+/// fixed standard time, the winter clock, and in winter every part of the
+/// province is now UTC-7, the game's Mountain offset. Only the name
+/// differs (director ruling, 2026-12-11):
+///
+/// - Mountain Time in the two corners that call it that. The East Kootenay
+///   (Golden, Cranbrook, Creston; the line crosses Highway 1 at the east
+///   side of Glacier National Park and Highway 3 at Kootenay Pass) keeps
+///   Alberta's clock. The Peace country and the Northern Rockies (Chetwynd,
+///   Dawson Creek, Fort St. John, Fort Nelson, and the Northern Rockies
+///   Regional Municipality) keep Mountain Standard Time all year. The
+///   municipality's western edge on the Alaska Highway is assumed at
+///   127.5 west, past Liard River and short of Lower Post.
+/// - Pacific Time everywhere else, at the same offset ([`BC_PACIFIC`]).
 fn british_columbia(lat: f64, lon: f64) -> TimeZone {
     if lat < 52.5 && lon >= -117.2 {
         return MOUNTAIN;
@@ -269,7 +290,10 @@ fn british_columbia(lat: f64, lon: f64) -> TimeZone {
     if lat >= 55.5 && lon >= -123.5 {
         return MOUNTAIN;
     }
-    PACIFIC
+    if lat >= 57.5 && lon >= -127.5 {
+        return MOUNTAIN;
+    }
+    BC_PACIFIC
 }
 
 /// Ontario is Eastern except the northwest, where Kenora, Dryden and Ignace
@@ -470,8 +494,14 @@ mod tests {
     #[test]
     fn canadian_towns_keep_their_own_clocks() {
         let cases = [
-            ("Surrey", 49.18, -122.73, "British Columbia", PACIFIC),
-            ("Prince George", 53.87, -122.74, "British Columbia", PACIFIC),
+            ("Surrey", 49.18, -122.73, "British Columbia", BC_PACIFIC),
+            (
+                "Prince George",
+                53.87,
+                -122.74,
+                "British Columbia",
+                BC_PACIFIC,
+            ),
             ("Dawson Creek", 55.76, -120.23, "British Columbia", MOUNTAIN),
             (
                 "Fort St. John",
@@ -481,7 +511,7 @@ mod tests {
                 MOUNTAIN,
             ),
             ("Fort Nelson", 58.80, -122.70, "British Columbia", MOUNTAIN),
-            ("Lower Post", 59.93, -128.50, "British Columbia", PACIFIC),
+            ("Lower Post", 59.93, -128.50, "British Columbia", BC_PACIFIC),
             ("Watson Lake", 60.06, -128.71, "Yukon", MOUNTAIN),
             ("Whitehorse", 60.72, -135.05, "Yukon", MOUNTAIN),
             ("Calgary", 51.05, -114.07, "Alberta", MOUNTAIN),
@@ -496,12 +526,18 @@ mod tests {
     #[test]
     fn test_western_canada_zones() {
         for (place, lat, lon, state, expected) in [
-            ("Vancouver", 49.28, -123.12, "British Columbia", PACIFIC),
-            ("Revelstoke", 51.0, -118.2, "British Columbia", PACIFIC),
+            ("Vancouver", 49.28, -123.12, "British Columbia", BC_PACIFIC),
+            ("Revelstoke", 51.0, -118.2, "British Columbia", BC_PACIFIC),
             ("Golden", 51.3, -116.96, "British Columbia", MOUNTAIN),
             ("Cranbrook", 49.51, -115.77, "British Columbia", MOUNTAIN),
-            ("Castlegar", 49.32, -117.66, "British Columbia", PACIFIC),
-            ("Prince George", 53.92, -122.75, "British Columbia", PACIFIC),
+            ("Castlegar", 49.32, -117.66, "British Columbia", BC_PACIFIC),
+            (
+                "Prince George",
+                53.92,
+                -122.75,
+                "British Columbia",
+                BC_PACIFIC,
+            ),
             ("Dawson Creek", 55.76, -120.24, "British Columbia", MOUNTAIN),
             ("Windsor", 42.31, -83.04, "Ontario", EASTERN),
             ("Thunder Bay", 48.38, -89.25, "Ontario", EASTERN),
@@ -532,8 +568,14 @@ mod tests {
                 MOUNTAIN,
             ),
             ("Yellowknife", 62.45, -114.37, "NT", MOUNTAIN),
-            ("Prince Rupert", 54.32, -130.32, "British Columbia", PACIFIC),
-            ("Dease Lake", 58.44, -129.99, "British Columbia", PACIFIC),
+            (
+                "Prince Rupert",
+                54.32,
+                -130.32,
+                "British Columbia",
+                BC_PACIFIC,
+            ),
+            ("Dease Lake", 58.44, -129.99, "British Columbia", BC_PACIFIC),
             ("Havre-Saint-Pierre", 50.24, -63.60, "Quebec", EASTERN),
             ("Fermont", 52.79, -67.09, "Quebec", EASTERN),
             (

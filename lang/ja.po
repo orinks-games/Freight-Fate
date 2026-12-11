@@ -15379,6 +15379,22 @@ msgstr "{what}：検査官なら、これで走行禁止にします。"
 msgid "{what}: an inspector would write this up."
 msgstr "{what}：検査官なら、これを記録します。"
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "ルート沿いの予報。"
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "ルート沿いの予報。{join}。"
+
 msgid "full closure"
 msgstr "全面通行止め"
 
@@ -17326,9 +17342,9 @@ msgstr "観測値は{observation}。運転上は{value}として扱います"
 msgid "{g} miles"
 msgstr "{g}マイル"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g}キロメートル"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -25677,14 +25693,6 @@ msgstr "ルート沿いの天気。"
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "ルート沿いの天気。{join}。"
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "ルート沿いの予報。"
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "ルート沿いの予報。{join}。"
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -49199,6 +49207,9 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g}キロメートル"
 
 #~ msgid "Left lane open."
 #~ msgstr "左車線が空いています。"
