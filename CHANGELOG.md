@@ -221,6 +221,7 @@
 
 ### Fixed
 
+- **Canadian and Alaska grades are read on the road itself.** False dips and humps beside bends are gone, so cruise and the engine brake stop reacting to them.
 - **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
 - **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
 - **The redline warning is said once while the automatic gearbox shifts up out of it.**

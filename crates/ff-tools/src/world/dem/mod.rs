@@ -224,12 +224,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .unwrap_or_default()
             .to_string()
     };
+    let pinned = mask::read_ledger(&root.join("data/world_source"))?;
+    println!("{} spans pinned in {}.", pinned.len(), mask::LEDGER);
     let (structures, roads) = match args.value("pbf") {
         Some(p) => {
             // One extract or several, comma-separated (the main cut stops
             // at 58.5 W, so Newfoundland comes from its own cut).
             let pbfs: Vec<PathBuf> = p.split(',').map(PathBuf::from).collect();
-            let s = mask::Structures::read(&pbfs)?;
+            let s = mask::Structures::read(&pbfs, &pinned)?;
             println!("{} bridge and tunnel ways read from {p}.", s.len());
             let wanted: std::collections::HashSet<String> = legs
                 .iter()
@@ -248,7 +250,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "No --pbf: bridges and tunnels are NOT masked, and heights are read on the \
                  archived road, NOT the OpenStreetMap road."
             );
-            (mask::Structures::from_lines(Vec::new()), None)
+            (mask::Structures::read(&[], &pinned)?, None)
         }
     };
     let snap_rows = std::sync::Mutex::new(Vec::<String>::new());
@@ -514,6 +516,12 @@ fn update_for(
                     "Derived: a lone reading more than {} percent off both neighbours, so the \
                      straight line between them. {heights} This one is {reason}.",
                     profile::SPIKE_PCT
+                ),
+                mask::NOT_GROUND => format!(
+                    "Derived: on a span where the elevation model's ground is not the road \
+                     (pinned in {}), so the straight line between the readings either side. \
+                     {heights} This one is {reason}.",
+                    mask::LEDGER
                 ),
                 _ => format!(
                     "Derived: on a bridge or in a tunnel, so the straight line between the \

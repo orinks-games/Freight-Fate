@@ -230,3 +230,22 @@ how many road bridges and tunnels it read; on this cut it is 62,375. The
 tool refuses `--water` without `--bridges`, and a `--bridges` file with no
 road on a bridge or in a tunnel. Then run `cargo tools index-world` and
 `cargo tools index-world --check`.
+
+## structures.jsonl
+
+Spans that the elevation mask in `cargo tools dem-profile` treats like a
+bridge or tunnel, although OpenStreetMap tags nothing there. The mask
+otherwise takes its spans from OSM `bridge` and `tunnel` tags alone. The
+tool reads this file on every run, and `osm-refresh` never runs that tool,
+so no refresh can drop a record. Each reading inside a span is replaced by
+the straight line between the readings either side.
+
+One JSON record per line.
+
+| Field | What it holds |
+|---|---|
+| `road` | The road and the legs and miles it covers, in words. |
+| `line` | `[lat, lon]` points along the road, from one end of the span to the other. A reading counts as inside when it is within 25 m of this line and runs within 30 degrees of its direction. |
+| `kind` | `"bridge"` or `"tunnel"` for a structure OSM does not tag. `"not_ground"` for a stretch where the elevation model's ground is not the road, with no structure there. |
+| `source` | Starts with `Derived: ` or `Read: `. Names the evidence and the checks made, with the day each was read. |
+| `date` | The day the record was written, as `YYYY-MM-DD`. |
