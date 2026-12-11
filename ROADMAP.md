@@ -5073,9 +5073,11 @@ in the sections below stay open and do not block 2.0.
       has an empty spoken line left.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
-- [ ] The branch's unreleased changelog lines curated, and the manual's
+- [x] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
-      ([first nightly](#the-first-20-nightly)).
+      ([first nightly](#the-first-20-nightly)). Done 2026-12-11: 374
+      Unreleased bullets folded to 281; later PRs fold their own before the
+      alpha.
 - [x] A loaded truck that stops on an icy uphill ramp can pull away again,
       or the game says why it cannot (2026-12-11). In the Seattle yard a
       tap on ice left the truck at about 1 mph, under the 2 mph where speed
@@ -5091,6 +5093,8 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [ ] At the 2.0 release, re-pin the orinks.net manual page from beac4c22
+      to the 2.0 manual, and point its GitHub button at the same commit.
 - [x] (Release gate) Vancouver Island boards are never empty for a driver
       the mainland can send there. Costco Nanaimo and Walmart Port Alberni
       ship general freight back to the mainland (assumed: store returns and
@@ -6358,11 +6362,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       from the 3DEP 1/3 arc-second layer, which agrees with the IfSAR to a
       tenth of a point at both; the load screen's 12 percent ceiling for a
       state road in mountain terrain still holds the mile 150 pitch to 12.
-- [ ] (Found along the way) The load screen's 12 percent ceiling clamps the
+- [x] (Found along the way) The load screen's 12 percent ceiling clamped the
       Dalton's measured 12.5 percent quarter mile at mile 150 north of
-      Coldfoot. The stored grade stays 12.5. Decide whether a measured grade
-      from a 5 m model should pass the ceiling, or the ceiling should rise
-      for a state road in mountain terrain.
+      Coldfoot. Read on the road itself (2026-12-11, brief 4), the pitch is
+      11.4 percent, under the ceiling, so nothing is clamped there now.
 - [x] (Found along the way) Kenai's seafood plant carries its operating name,
       Inlet Fish Producers. North Pacific Seafoods has been owned by the
       Canadian Fishing Company since June 2021 (SeafoodNews, 2021-06-09). The
@@ -6927,9 +6930,11 @@ one-channel rule is in [October 26](#october-26-the-road-to-the-20-nightlies-fou
 - [x] The orinks.net profile export accepts the new fields and labels: live
       on production, and live 2.0 backups read on public profiles
       (checked 2026-12-11; see the blocker above).
-- [ ] Curate the branch's ~110 unreleased changelog lines; the manual's
+- [x] Curate the branch's ~110 unreleased changelog lines; the manual's
       hours-of-service and home-terminal pages. (`l10n-extract` ran with
-      the sync.)
+      the sync.) Done 2026-12-11: new manual sections "Hours of service",
+      "Fatigue" and "Home terminal and time off", and the stale 1.9 and early
+      2.0 text brought up to the branch.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, the whole-map sweep once, agent-server drives of a
       carrier-terminal career start, one Alcan leg and one street arrival
@@ -7010,26 +7015,57 @@ loudly when mostly assumed.
 - [x] Grades: Canada and Alaska read from a real elevation model, labelled
       (2026-12-09, `cargo tools dem-profile`): Natural Resources Canada's
       MRDEM-30 terrain model in Canada, USGS 3DEP 1/3 arc-second in Alaska,
-      every 0.1 mile along the archived road, with OpenStreetMap bridges and
+      every 0.1 mile on the leg's own road in OpenStreetMap (since
+      2026-12-11; see the humps bullet below), with OpenStreetMap bridges and
       tunnels bridged by a straight line, and so is a lone reading more
       than 20 percent off both neighbours (three on the map). The lower 48
       keep their screened profile (the 3DEP screen of September 19). The
       load screen also holds a stretch to its agency's published steepest
       grade: BC Highway 5, Hope to Merritt, at 8.5 percent and Highway 1,
       Golden to the Alberta line, at 8.
-- [ ] (Found along the way) The elevation model reads 127 short humps and
+- [x] (Found along the way) The elevation model read 127 short humps and
       pits on Canadian and Alaska legs: 100 ft or more up and back within
-      0.6 mile. The worst are Hope to Merritt at mile 34 (226 ft, held by
-      the published maximum), Cranbrook to Lethbridge at mile 93 (215 ft)
-      and Kamloops to Valemount at mile 135 (196 ft). Some are real hills;
-      others are the 30 m model catching a cut, a gully or a valley wall
-      beside the road. Their quarter miles over 12 percent are held to 12 by
-      the load screen. A pilot (2026-12-11, brief 4) checked 27 of them
-      against NRCan 2 m lidar on the real road: 10 real, 14 artifacts, 3
-      unclear. Every artifact came from the archived road line cutting
-      across a bend 44 to 84 m off the road. Reading the model on the real
-      road told them apart. Next: `dem-profile` reads heights on the leg's
-      own OSM road (a second PR).
+      0.6 mile. A pilot (2026-12-11, brief 4) checked 27 of them against
+      NRCan 2 m lidar: 9 real, 14 artifacts, 3 unclear, and one tunnel the
+      mask had missed. Every artifact came from the archived road line
+      cutting across a bend 44 to 84 m off the road. Fixed 2026-12-11:
+      `dem-profile` moves each point to the nearest point of the leg's own
+      road in OpenStreetMap (a way with the leg's route number or highway
+      name, in the leg's direction) and reads the height there. The snap
+      limit is 86 m. Every point on the map was searched out to 500 m, and a
+      snap that jumps to another road shows as a step to its neighbours'
+      snaps more than 50 percent off the archived step. That share stays
+      at 10 to 11 percent from 80 to 86 m, then doubles, and reaches chance
+      past 90 m; the widest bend chord on the lidar check was 84 m.
+      15.5 percent of points keep their archived place, and each grade
+      record states its share. All 14 artifacts are gone (0 to 32 ft
+      left), and the 9 real ones stay (98 to 116 ft). The tunnel, Hope to
+      Cache Creek mile 38.2, is now bridged. Humps of 100 ft or more go from
+      88 to 46 on the stored heights. Prince Rupert to Terrace mile 41.8 is
+      left as read: the road runs at river level in a cut, and the 30 m
+      cells blend the bluff top into it (no lidar there). Coquihalla's
+      steepest mile reads 6.8 percent against a published 8.5: the 30 m
+      model smooths the climb, and the published-maximum screen only caps.
+      Pennask's moves from 8.1 to 6.7, against a published 6.5.
+      3.9 percent of quarter miles change grade by more than a point.
+      Newfoundland now has its bridges masked; the main OSM cut stopped at
+      58.5 W. Bends dropped by the flat-ground screen go from 241 to 281
+      (30 below the limit), none newly kept. 13 legs within 6 ft of a relief
+      boundary change their terrain word. Proofs:
+      `/mnt/project-files/roadmap-2-0-finish/brief-4/pr2/proofs.md`.
+- [ ] (Found along the way) 50 Canadian and Alaska legs read over half their
+      heights on the archived road, because no way with the leg's route
+      number or name runs within 86 m. Two causes: the city streets at a
+      leg's ends, and a highway label that leaves out a road the leg uses
+      (Oshawa to Toronto says "Hwy 401" and runs the Don Valley Parkway).
+      Fixing the labels lets the heights move onto the road. List:
+      `/mnt/project-files/roadmap-2-0-finish/brief-4/pr2/legs-mostly-off-road.txt`.
+- [ ] (Found along the way) The elevation mask knows a bridge or tunnel only
+      from OpenStreetMap's tags. A span OSM does not tag, or a stretch where
+      the model's ground is not the road, is pinned in
+      `data/world_source/corrections/structures.jsonl`. Its first record is
+      Highway 4, Nanaimo to Port Alberni mile 30.2: a 150 ft slot in the
+      lidar along the road, with no structure in the BC inventory.
 - [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
       grades. After each such leg merges, run
       `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
