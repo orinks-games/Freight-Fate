@@ -127,8 +127,16 @@ fn every_border_bridge_is_named_in_both_directions() {
     // name, by its own line or by the toll line that names it, both ways.
     let crossings = [
         ("fort_erie_on_ca", "buffalo_ny_us", "Peace Bridge"),
-        ("cornwall_on_ca", "massena_ny_us", "Seaway International Bridge"),
-        ("prescott_on_ca", "ogdensburg_ny_us", "Ogdensburg-Prescott International Bridge"),
+        (
+            "cornwall_on_ca",
+            "massena_ny_us",
+            "Seaway International Bridge",
+        ),
+        (
+            "prescott_on_ca",
+            "ogdensburg_ny_us",
+            "Ogdensburg-Prescott International Bridge",
+        ),
         (
             "fort_frances_on_ca",
             "international_falls_mn_us",
