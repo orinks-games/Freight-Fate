@@ -225,7 +225,13 @@ pub fn stretches(
 fn stretch_text(r: &Read, area: &[f64], rolling: f64, mountain: f64) -> String {
     stretches(&r.at_mi, &r.heights, area, r.miles, rolling, mountain)
         .into_iter()
-        .map(|(a, b, k)| format!("{}-{}:{k}", Value::from(a).py_str(), Value::from(b).py_str()))
+        .map(|(a, b, k)| {
+            format!(
+                "{}-{}:{k}",
+                Value::from(a).py_str(),
+                Value::from(b).py_str()
+            )
+        })
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -634,13 +640,21 @@ mod tests {
         let at: Vec<f64> = (0..=200).map(|i| i as f64 * 0.1).collect();
         let h: Vec<f64> = at
             .iter()
-            .map(|m| if *m < 10.0 { 1000.0 } else { 1000.0 + 150.0 * (m * 3.0).sin() })
+            .map(|m| {
+                if *m < 10.0 {
+                    1000.0
+                } else {
+                    1000.0 + 150.0 * (m * 3.0).sin()
+                }
+            })
             .collect();
         let flat_area = vec![0.0; at.len()];
         let runs = stretches(&at, &h, &flat_area, 20.0, ROLLING_FT, MOUNTAIN_FT);
         assert_eq!(runs.first().map(|r| (r.0, r.2)), Some((0.0, 1)));
         assert_eq!(runs.last().map(|r| (r.1, r.2)), Some((20.0, 3)));
-        assert!(runs.windows(2).all(|w| w[0].1 == w[1].0 && w[0].2 != w[1].2));
+        assert!(runs
+            .windows(2)
+            .all(|w| w[0].1 == w[1].0 && w[0].2 != w[1].2));
         // Level until the window first reaches the hills a mile ahead.
         assert!((runs[0].1 - 9.05).abs() < 0.11, "{runs:?}");
     }
