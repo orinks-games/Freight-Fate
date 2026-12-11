@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 use ff_core::pyfmt::round_py_n;
 
+use super::osm_router::AFTER_LOOKOUT;
 use super::screen::SCREEN_REFUSAL_PREFIX;
 use crate::pyjson::{Object, Value};
 
@@ -79,6 +80,9 @@ struct Block {
     residential_mi: f64,
     designated_mi: f64,
     service_between_streets: i64,
+    /// Chains whose streets come from the search that prices a corner
+    /// after the lookout (`osm_router::AFTER_LOOKOUT`).
+    corners_after_lookout: i64,
 }
 
 impl Block {
@@ -107,12 +111,16 @@ impl Block {
             residential_mi: 0.0,
             designated_mi: 0.0,
             service_between_streets: 0,
+            corners_after_lookout: 0,
         }
     }
 
     fn add(&mut self, chain: &Value) {
         let segments = segments_of(chain);
         self.chains += 1;
+        if chain.get("corner_reading").and_then(Value::as_str) == Some(AFTER_LOOKOUT) {
+            self.corners_after_lookout += 1;
+        }
         if !segments.iter().any(|s| s.get("limit_source").is_some()) {
             self.unmeasured += 1;
             let why = match chain.get("street_match_failure").and_then(Value::as_str) {
@@ -209,6 +217,10 @@ impl Block {
         let mut o = Object::new();
         o.insert("chains", self.chains.into());
         o.insert("chains_unmeasured", self.unmeasured.into());
+        o.insert(
+            "chains_corners_read_after_lookout",
+            self.corners_after_lookout.into(),
+        );
         o.insert("unmeasured_why", int_map(&self.unmeasured_why));
         o.insert("chains_matched_to_osm", self.matched.into());
         o.insert("limit_miles", float_map(&self.limit_miles));

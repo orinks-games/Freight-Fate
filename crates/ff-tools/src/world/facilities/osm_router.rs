@@ -17,10 +17,15 @@ use super::approaches_record::{
 use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
 use super::outbound::{departure_path, reversed};
-use super::router::{nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
+use super::router::{
+    nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, RoutePath, Routed, Start,
+};
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
+use super::street_cost::{path_secs, priced_time_scale, with_corner_reading, CornerReading};
+use super::street_fill::{fill_limits, TownCache};
 use super::town::TownJudge;
+use super::wheel_seconds::segments_wheel_secs;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
 use crate::util::Result;
@@ -42,7 +47,80 @@ pub struct OsmRouter {
     inputs: RouterInputs,
     /// The exit chains of the target last routed, until its row takes them.
     exits: RefCell<HashMap<String, Object>>,
+    checks: RefCell<PriceCheck>,
+    town: RefCell<TownCache>,
 }
+
+/// The bake's check of the router against what it stores: for each chain,
+/// the router's price of the path it chose beside the wheel-seconds
+/// estimate of the stored streets (`wheel_seconds`). Where they part by
+/// [`PRICE_CHECK_S`] or more, the router chose by a price the game does not
+/// drive. A chain cut to its last (or first) streets is counted apart: the
+/// router priced streets the stored chain no longer has. A report, not a
+/// gate.
+#[derive(Default)]
+struct PriceCheck {
+    chains: usize,
+    apart: usize,
+    capped: usize,
+    capped_apart: usize,
+    /// Of `apart`: chains whose router price moves to within the margin once
+    /// each edge is timed at its stored segment's limit. The rest part on
+    /// corners or street lengths.
+    apart_on_limits: usize,
+    /// Chains whose two searches ([`CornerReading`]) found one path.
+    same_path: usize,
+    /// Chains kept from the search that prices a corner at the turn, where
+    /// the other search found another path.
+    at_turn: usize,
+    /// Chains kept from the search that prices a corner after the lookout.
+    after_lookout: usize,
+}
+
+/// The value of a chain's `corner_reading` field when its streets come from
+/// the search that prices each corner after the lookout. A chain without
+/// the field comes from the search that prices it at the turn.
+pub const AFTER_LOOKOUT: &str = "after_lookout";
+
+/// Of two routings of one chain, one per [`CornerReading`], the one whose
+/// stored streets the wheel-seconds estimate prices lower; the at-the-turn
+/// one on a tie. Each is `(nodes, segments, item)`. Neither search is
+/// exact (see `CornerReading`), so the estimate of what the game will drive
+/// decides. True when the chain comes from the after-the-lookout search.
+fn cheaper<T>(
+    checks: &RefCell<PriceCheck>,
+    at_turn: Option<(&[i64], &[Segment], T)>,
+    after: Option<(&[i64], &[Segment], T)>,
+) -> Option<(T, bool)> {
+    let full = priced_time_scale();
+    let mut c = checks.borrow_mut();
+    match (at_turn, after) {
+        (Some(a), Some(b)) if a.0 == b.0 => {
+            c.same_path += 1;
+            Some((a.2, false))
+        }
+        (Some(a), Some(b)) => {
+            if segments_wheel_secs(b.1, full) < segments_wheel_secs(a.1, full) {
+                c.after_lookout += 1;
+                Some((b.2, true))
+            } else {
+                c.at_turn += 1;
+                Some((a.2, false))
+            }
+        }
+        (Some(a), None) => {
+            c.at_turn += 1;
+            Some((a.2, false))
+        }
+        (None, Some(b)) => {
+            c.after_lookout += 1;
+            Some((b.2, true))
+        }
+        (None, None) => None,
+    }
+}
+
+const PRICE_CHECK_S: f64 = 10.0;
 
 /// A terminal's search budget when it is within the route limit.
 fn exit_start(terminal: &ExitTerminal, t: &ApproachTarget, max_route_mi: f64) -> Option<f64> {
@@ -100,7 +178,82 @@ impl OsmRouter {
             net: RoadNet::new(&clip, opts),
             inputs,
             exits: RefCell::new(HashMap::new()),
+            checks: RefCell::new(PriceCheck::default()),
+            town: RefCell::new(TownCache::default()),
         })
+    }
+
+    /// Count one stored chain in the price check, and with
+    /// `FF_PRICE_CHECK=FILE` set write its line there.
+    fn check_price(
+        &self,
+        g: &RouteGraph,
+        t: &ApproachTarget,
+        kind: &str,
+        path: &RoutePath,
+        segments: &[Segment],
+    ) {
+        let full = priced_time_scale();
+        let router_s = path_secs(g, &path.nodes, &path.edges, full, None);
+        let stored_s = segments_wheel_secs(segments, full);
+        let mut stored_limits = vec![f64::NAN; path.edges.len()];
+        for seg in segments {
+            let mph = seg.detail.as_ref().map_or(seg.speed_mph, |d| d.limit_mph);
+            for slot in stored_limits
+                .iter_mut()
+                .take(seg.end_edge)
+                .skip(seg.first_edge)
+            {
+                *slot = mph;
+            }
+        }
+        let limits: Vec<f64> = stored_limits
+            .iter()
+            .zip(&path.edges)
+            .map(|(mph, e)| {
+                if mph.is_nan() {
+                    e.mph.unwrap_or(25.0)
+                } else {
+                    *mph
+                }
+            })
+            .collect();
+        let at_stored_s = path_secs(g, &path.nodes, &path.edges, full, Some(&limits));
+        let path_mi: f64 = path.edges.iter().map(|e| e.miles).sum();
+        let kept_mi: f64 = segments.iter().map(|s| s.raw_miles).sum();
+        let capped = path_mi - kept_mi > 0.01;
+        let apart = (router_s - stored_s).abs() >= PRICE_CHECK_S;
+        let mut checks = self.checks.borrow_mut();
+        checks.chains += 1;
+        match (capped, apart) {
+            (false, true) => {
+                checks.apart += 1;
+                if (at_stored_s - stored_s).abs() < PRICE_CHECK_S {
+                    checks.apart_on_limits += 1;
+                }
+            }
+            (true, true) => {
+                checks.capped += 1;
+                checks.capped_apart += 1;
+            }
+            (true, false) => checks.capped += 1,
+            (false, false) => {}
+        }
+        let Some(file) = std::env::var_os("FF_PRICE_CHECK") else {
+            return;
+        };
+        let line = format!(
+            "{{\"facility\": \"{}\", \"chain\": \"{kind}\", \"router_s\": {:.1}, \"at_stored_limits_s\": {:.1}, \"stored_s\": {:.1}, \"capped\": {capped}}}\n",
+            t.facility_id, router_s, at_stored_s, stored_s
+        );
+        use std::io::Write;
+        if let Ok(mut out) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(file)
+        {
+            let _ = out.write_all(line.as_bytes());
+        }
     }
 
     /// Route and annotate one chain.
@@ -112,19 +265,51 @@ impl OsmRouter {
         approach_miles: f64,
         max_segments: Option<usize>,
     ) -> std::result::Result<(Routed, Object), RouteFailure> {
-        let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+        let routing = |reading| {
+            with_corner_reading(reading, || {
+                let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+                let notes = annotate(
+                    &mut routed.segments,
+                    &routed.path,
+                    g,
+                    self.inputs.judge.as_ref(),
+                    &self.inputs.limits,
+                    &t.state,
+                );
+                Ok((routed, notes))
+            })
+        };
+        let at_turn = routing(CornerReading::AtTurn);
+        let after = routing(CornerReading::AfterLookout);
+        let late = cheaper(
+            &self.checks,
+            at_turn
+                .as_ref()
+                .ok()
+                .map(|(r, _)| (r.path.nodes.as_slice(), r.segments.as_slice(), ())),
+            after
+                .as_ref()
+                .ok()
+                .map(|(r, _)| (r.path.nodes.as_slice(), r.segments.as_slice(), ())),
+        )
+        .map(|(_, late)| late);
+        let (routed, (driveway, counts)) = match late {
+            Some(true) => after?,
+            Some(false) => at_turn?,
+            None => return Err(after.err().unwrap_or(RouteFailure::Disconnected)),
+        };
         trace_path(t, start, &routed);
-        let (driveway, counts) = annotate(
-            &mut routed.segments,
-            &routed.path,
-            g,
-            self.inputs.judge.as_ref(),
-            &self.inputs.limits,
-            &t.state,
-        );
+        let kind = match start {
+            Start::Terminal(_) => "exit",
+            Start::Near(..) => "default",
+        };
+        self.check_price(g, t, kind, &routed.path, &routed.segments);
         let mut fields = pyobj! { "street_counts" => counts.to_value() };
         if let Some(driveway) = driveway {
             fields.insert("driveway", driveway.to_value());
+        }
+        if late == Some(true) {
+            fields.insert("corner_reading", AFTER_LOOKOUT.into());
         }
         if let Some(moved) = resnapped(g, t, &routed) {
             fields.insert("end_resnapped", moved);
@@ -143,19 +328,37 @@ impl OsmRouter {
     ) -> Option<Value> {
         let start = *arrival.path.nodes.first()?;
         let turned = reversed(g);
-        let (path, mut segments) = departure_path(
-            g,
-            &turned,
-            &arrival.path,
-            approach_miles,
-            Some(MAX_SPOKEN_SEGMENTS),
-        )?;
         let limits = (
             self.inputs.judge.as_ref(),
             &self.inputs.limits,
             t.state.as_str(),
         );
-        let (driveway, counts) = annotate_way(&mut segments, &path, g, limits, true);
+        let routing = |reading| {
+            with_corner_reading(reading, || {
+                let (path, mut segments) = departure_path(
+                    g,
+                    &turned,
+                    &arrival.path,
+                    approach_miles,
+                    Some(MAX_SPOKEN_SEGMENTS),
+                )?;
+                let notes = annotate_way(&mut segments, &path, g, limits, true);
+                Some((path, segments, notes))
+            })
+        };
+        let at_turn = routing(CornerReading::AtTurn);
+        let after = routing(CornerReading::AfterLookout);
+        let (_, late) = cheaper(
+            &self.checks,
+            at_turn
+                .as_ref()
+                .map(|(p, s, _)| (p.nodes.as_slice(), s.as_slice(), ())),
+            after
+                .as_ref()
+                .map(|(p, s, _)| (p.nodes.as_slice(), s.as_slice(), ())),
+        )?;
+        let (path, segments, (driveway, counts)) = if late { after? } else { at_turn? };
+        self.check_price(g, t, "departure", &path, &segments);
         let mut chain = pyobj! {
             "terminal_node" => start,
             "total_miles" => round_py_n(segments.iter().map(|s| s.miles).sum(), 2),
@@ -164,6 +367,9 @@ impl OsmRouter {
         };
         if let Some(driveway) = driveway {
             chain.insert("driveway", driveway.to_value());
+        }
+        if late {
+            chain.insert("corner_reading", AFTER_LOOKOUT.into());
         }
         Some(Value::Object(chain))
     }
@@ -326,9 +532,16 @@ impl Router for OsmRouter {
     fn route(&self, t: &ApproachTarget) -> RouteOutcome {
         let none = Vec::new();
         let terminals = self.inputs.terminals.get(&t.city).unwrap_or(&none);
-        let g = self
+        let mut g = self
             .net
             .graph(&bounds_of(t, terminals, self.inputs.max_route_mi));
+        fill_limits(
+            &mut g,
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            &t.state,
+            &mut self.town.borrow_mut(),
+        );
         let exits = self.exit_chains(&g, t);
         self.exits.borrow_mut().insert(t.facility_id.clone(), exits);
         let start = Start::Near(t.start_lat, t.start_lon);
@@ -396,6 +609,28 @@ impl Router for OsmRouter {
             found.insert("driveway", driveway.to_value());
         }
         Some(Value::Object(found))
+    }
+
+    fn report(&self) -> Option<String> {
+        let c = self.checks.borrow();
+        Some(format!(
+            "Price check, the router's price of each chain against the estimate of its \
+             stored streets (relaxed pacing): {} chains; {} of the {} whole chains differ \
+             by {PRICE_CHECK_S} s or more ({} of them only on the limit the router \
+             guessed for a street); {} of the {} chains cut to {} streets do. Corner \
+             readings: {} chains found one path both ways; of the rest, {} kept the \
+             path priced at the turn and {} the path priced after the lookout.",
+            c.chains,
+            c.apart,
+            c.chains - c.capped,
+            c.apart_on_limits,
+            c.capped_apart,
+            c.capped,
+            MAX_SPOKEN_SEGMENTS,
+            c.same_path,
+            c.at_turn,
+            c.after_lookout
+        ))
     }
 
     fn exit_fields(&self, t: &ApproachTarget) -> Object {

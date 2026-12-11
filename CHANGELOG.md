@@ -229,7 +229,7 @@
 - **A loaded truck no longer stops where a steep downgrade eases.** Descent control lets it run up to the easier grade's speed.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Highway seams and bridge joints thump again, as loudly as in 1.9.** The seams keep the softer recorded sound from earlier alphas.
-- **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
+- **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They take fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
 - **Seventy-three legs move back onto the road they are named for, out of express and carpool lanes, and away from bridges too low for the truck.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
