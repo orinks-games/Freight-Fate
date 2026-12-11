@@ -44,9 +44,8 @@ pub struct CarrierMoveState {
 impl CarrierMoveState {
     fn new() -> Self {
         Self {
-            menu: MenuCore::new("Move to another carrier").with_intro_help(
-                "Choose a carrier to review its offer. No change is made until you accept.",
-            ),
+            menu: MenuCore::new("Move to another carrier")
+                .with_intro_help("Choose a carrier to review its offer."),
             page: CarrierMovePage::Browse(OpeningScope::KeepHome),
         }
     }

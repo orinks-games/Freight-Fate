@@ -19146,6 +19146,26 @@ msgstr ""
 msgid "{what}: an inspector would write this up."
 msgstr ""
 
+#. placeholders: {first}, {second}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "Forecast along the route."
+msgstr ""
+
+#. placeholders: {join}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "Forecast along the route. {join}."
+msgstr ""
+
 #: crates/ff-core/src/sim/route_roadwork.rs crates/ff-core/src/sim/trip_traffic.rs
 msgid "full closure"
 msgstr ""
@@ -19475,6 +19495,48 @@ msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
 msgid "Hawaii"
+msgstr ""
+
+#. placeholders: {name}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "It is now {clock_text}."
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves ahead {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}. It is now {clock_text}."
 msgstr ""
 
 #. placeholders: {base}
@@ -19925,17 +19987,6 @@ msgstr ""
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr ""
 
-#. placeholders: {name}, {clock_text}
-#: crates/ff-core/src/sim/trip/limits.rs
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr ""
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-#: crates/ff-core/src/sim/trip/limits.rs
-msgid "It is now {clock_text}."
-msgstr ""
-
 #: crates/ff-core/src/sim/trip/limits.rs
 msgid "approaching"
 msgstr ""
@@ -20129,7 +20180,7 @@ msgstr ""
 msgid "500 meters"
 msgstr ""
 
-#: crates/ff-core/src/sim/trip/placement.rs
+#: crates/ff-core/src/sim/trip/placement.rs crates/ff-core/src/sim/weather.rs
 msgid "1 kilometer"
 msgstr ""
 
@@ -20473,33 +20524,15 @@ msgstr ""
 msgid "patrol corridor"
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/ff-core/src/sim/trip/update.rs
-msgid "A police officer stops you for a log check."
-msgstr ""
-
-#. placeholders: {context}
-#. one sentence of a longer line
-#: crates/ff-core/src/sim/trip/update.rs
-msgid "CB reports a patrol on this {context}."
-msgstr ""
-
-#. placeholders: {context}
 #: crates/ff-core/src/sim/trip/update.rs
 msgid ""
-"CB reports a patrol on this {context}. A police officer stops you for a log "
+"CB reports a patrol on this highway. A police officer stops you for a log "
 "check."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/ff-core/src/sim/trip/update.rs
-msgid "A trooper stops you for a log check."
-msgstr ""
-
-#. placeholders: {context}
 #: crates/ff-core/src/sim/trip/update.rs
 msgid ""
-"CB reports a patrol on this {context}. A trooper stops you for a log check."
+"CB reports a patrol on this highway. A trooper stops you for a log check."
 msgstr ""
 
 #: crates/ff-core/src/sim/trip/zones.rs
@@ -21388,6 +21421,10 @@ msgstr ""
 msgid "Legal on every axle."
 msgstr ""
 
+#: crates/ff-core/src/sim/vehicle/climb.rs
+msgid "able"
+msgstr ""
+
 #: crates/ff-core/src/sim/vehicle/condition.rs
 msgid "Reverse will not go in at this speed. Stop the truck first."
 msgstr ""
@@ -21629,9 +21666,9 @@ msgstr ""
 msgid "{g} miles"
 msgstr ""
 
-#. placeholders: {g}
+#. placeholders: {km}
 #: crates/ff-core/src/sim/weather.rs
-msgid "{g} kilometers"
+msgid "{km} kilometers"
 msgstr ""
 
 #. placeholders: {visibility}
@@ -25698,7 +25735,7 @@ msgstr ""
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
 "Escape returns to the categories. From the categories, Escape returns to "
-"Online. Achievements earned in any career on this installation."
+"Online."
 msgstr ""
 
 #: crates/freight-fate/src/states/account_achievements.rs crates/freight-fate/src/states/online_hub.rs
@@ -26410,10 +26447,7 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board.rs
-msgid ""
-"Assigned load. Enter accepts. Declining costs reputation and uses one of "
-"your declines, which refill at your next promotion. F1 is details. Escape "
-"goes back."
+msgid "Assigned load. Enter accepts. F1 is details. Escape goes back."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board.rs
@@ -26424,9 +26458,7 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/board.rs
 msgid ""
-"Assigned load. Double tap accepts. Declining costs reputation and uses one "
-"of your declines, which refill at your next promotion. Flick up with two "
-"fingers for details."
+"Assigned load. Double tap accepts. Flick up with two fingers for details."
 msgstr ""
 
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
@@ -26787,6 +26819,10 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/board.rs
 msgid "{n} dispatch{plural} available."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/board.rs
+msgid "Tab is the market."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board.rs
@@ -27405,10 +27441,8 @@ msgstr ""
 msgid "Choose a carrier"
 msgstr ""
 
-#: crates/freight-fate/src/states/city/choose_carrier.rs
-msgid ""
-"Carriers that hire where you live. Choosing one puts you on their payroll "
-"at the terminal named, and it is final. Escape returns to the terminal."
+#: crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/city/travel.rs crates/freight-fate/src/states/driving_school.rs
+msgid "Escape returns to the terminal."
 msgstr ""
 
 #. placeholders: {carrier}, {city}
@@ -27426,26 +27460,31 @@ msgstr ""
 msgid " Truck starts at {t}."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/choose_carrier.rs
+msgid "Double tap again to choose."
+msgstr ""
+
 #. placeholders: {name}, {summary}, {starts}
 #: crates/freight-fate/src/states/city/choose_carrier.rs
-msgid "{name}. {summary}{starts} Double tap again to choose."
+msgid "{name}. {summary}{starts} This is final. Double tap again to choose."
 msgstr ""
 
 #. placeholders: {summary}, {starts}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/choose_carrier.rs
-msgid "{summary}{starts} Double tap again to choose."
+msgid "{summary}{starts} This is final."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/choose_carrier.rs
+msgid "Press Enter again to choose."
 msgstr ""
 
 #. placeholders: {name}, {summary}, {starts}
 #: crates/freight-fate/src/states/city/choose_carrier.rs
-msgid "{name}. {summary}{starts} Press Enter again to choose."
-msgstr ""
-
-#. placeholders: {summary}, {starts}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/choose_carrier.rs
-msgid "{summary}{starts} Press Enter again to choose."
+msgid ""
+"{name}. {summary}{starts} This is final. Press Enter again to choose."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/close_out.rs crates/freight-fate/src/states/city/terminal.rs
@@ -27568,13 +27607,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/city/terminal.rs
 msgid "Drive to a nearby city without a trailer"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/extras.rs
-msgid ""
-"Pick a nearby city, or browse any region on the map. Empty commercial moves "
-"cost fuel and hours of service; personal road trips are off duty. Escape "
-"returns to the terminal."
 msgstr ""
 
 #. placeholders: {city_name}, {state}, {distance_text}
@@ -28772,12 +28804,6 @@ msgid "Destination request"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Ask dispatch to favor paid loads heading toward any city, or clear your "
-"current request. Escape returns to the terminal."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/travel.rs
 msgid "Destination request cleared."
 msgstr ""
 
@@ -28816,9 +28842,7 @@ msgid "Destination request: pick a region"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Pick a region, then a city. Dispatch will favor paid freight heading toward "
-"that city. Escape backs out."
+msgid "Pick a region, then a city. Escape backs out."
 msgstr ""
 
 #. placeholders: {region_label}
@@ -28832,8 +28856,7 @@ msgid "Destination request: {region_menu_name}"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Choose a city as your destination request. Escape picks another region."
+msgid "Escape picks another region."
 msgstr ""
 
 #. placeholders: {spoken}
@@ -28858,10 +28881,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "Back to regions"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/travel.rs
-msgid "Take one to three days off. Escape returns to the terminal."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
@@ -28988,21 +29007,13 @@ msgstr ""
 msgid "Browse cities by region"
 msgstr ""
 
-#: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Pick any reachable region on the map to drive there empty or on a personal "
-"road trip. Escape goes back."
+#: crates/freight-fate/src/states/city/travel.rs crates/freight-fate/src/states/main_menu/careers.rs
+msgid "Escape goes back."
 msgstr ""
 
 #. placeholders: {region_menu_name}
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "Drive empty: {region_menu_name}"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Pick a city to choose between an empty commercial move or an off-duty "
-"personal road trip. Escape goes back."
 msgstr ""
 
 #. placeholders: {spoken}, {dist}
@@ -29018,12 +29029,6 @@ msgstr ""
 #. placeholders: {spoken}
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "Drive without a trailer to {spoken}"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Choose an empty commercial move, which uses driving hours, or a personal "
-"road trip, which uses none. Escape goes back."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
@@ -29603,13 +29608,11 @@ msgid "What the transponder still needs."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
-msgid "Trailers"
+msgid "Escape returns to the garage."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Owner-operators start with the dry van program and add specialty programs. "
-"Own authority buys trailers outright. Escape returns to the garage."
+msgid "Trailers"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
@@ -29743,15 +29746,11 @@ msgid "The carrier supplies the trailer for every load."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Enter books a course. Courses take game time, and some finish while you "
-"drive. Escape returns to the terminal."
+msgid "With your own authority you buy trailers outright."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business.rs
-msgid ""
-"Enter books a course. Courses take game time, and a background check runs "
-"while you drive. Escape returns to the terminal."
+msgid "Enter books a course. Escape returns to the terminal."
 msgstr ""
 
 #. placeholders: {label}, {grouped}, {grouped2}
@@ -30158,8 +30157,7 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid ""
-"Choose a carrier to review its offer. No change is made until you accept."
+msgid "Choose a carrier to review its offer."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
@@ -30237,8 +30235,7 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs
 msgid ""
-"Upgrades apply to every tractor you own. Enter buys the next tier, F1 is "
-"details. Escape returns to the garage."
+"Enter buys the next tier, F1 is details. Escape returns to the garage."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs
@@ -30354,12 +30351,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs crates/freight-fate/src/states/city_garage.rs
 msgid "Trucks"
-msgstr ""
-
-#: crates/freight-fate/src/states/city_business/equipment.rs
-msgid ""
-"Owner-operators buy tractors or switch among those they own. Upgrades "
-"follow whichever tractor you drive."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs
@@ -31088,6 +31079,10 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
+msgid "Escape repeats the pickup status."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_pickup.rs
 msgid "loaded"
 msgstr ""
 
@@ -31752,11 +31747,11 @@ msgid "Cruise: paused   Cruise speed: {target}"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
-msgid "Route planning"
+msgid "Enter starts the drive."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
-msgid "W reads the weather along a route. Enter starts the drive."
+msgid "Route planning"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
@@ -31789,16 +31784,6 @@ msgstr ""
 #. placeholders: {join}
 #: crates/freight-fate/src/states/city_pickup.rs
 msgid "Weather along the route. {join}."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_pickup.rs
-msgid "Forecast along the route."
-msgstr ""
-
-#. placeholders: {join}
-#: crates/freight-fate/src/states/city_pickup.rs
-msgid "Forecast along the route. {join}."
 msgstr ""
 
 #. placeholders: {destination}
@@ -36565,6 +36550,10 @@ msgstr ""
 msgid " No usable chains under an active chain law."
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_dispatch_call.rs
+msgid " No usable chains, stopped on a grade too icy to climb."
+msgstr ""
+
 #. placeholders: {cargo_damage_pct}
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -36805,6 +36794,12 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
 msgid "I'm sending a mechanic out to fix it where you're parked."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_dispatch_call.rs
+msgid ""
+"You have no chains that can go on, and the grade is too icy to climb. I'm "
+"sending road service out with a new set."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
@@ -37073,19 +37068,18 @@ msgstr ""
 msgid "select"
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}."
+"A police officer looked the truck over as they passed and saw {detail}."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A police officer on this {reason} looked the truck over as they passed and "
-"saw {detail}. They are pulling you in for a walk-around inspection."
+"A police officer looked the truck over as they passed and saw {detail}. "
+"They are pulling you in for a walk-around inspection."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37093,27 +37087,23 @@ msgstr ""
 msgid "They are pulling you in for a walk-around inspection."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}."
+msgid "A trooper looked the truck over as they passed and saw {detail}."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A trooper on this {reason} looked the truck over as they passed and saw "
-"{detail}. They are pulling you in for a walk-around inspection."
+"A trooper looked the truck over as they passed and saw {detail}. They are "
+"pulling you in for a walk-around inspection."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid ""
-"A police officer on this {reason} saw {detail} and wants a look at the "
-"truck."
+msgid "A police officer saw {detail} and wants a look at the truck."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37126,49 +37116,45 @@ msgstr ""
 msgid "Lights and siren behind you."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Double tap to signal, then stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgid "A trooper saw {detail} and wants a look at the truck."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Double tap to signal, then stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {detail}, {control_hint}
+#. placeholders: {detail}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal with {control_hint} and stop on the "
-"shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal with {control_hint} and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {detail} "
-"and wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {detail} and wants a look "
+"at the truck. Signal and stop on the shoulder."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37176,65 +37162,65 @@ msgstr ""
 msgid "Signal and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {detail}
+#. placeholders: {detail}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {detail} and wants a look at the "
+"truck. Signal and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A police officer on this {reason} saw {what}."
+msgid "A police officer saw {seen}."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Double tap to signal, then stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Double tap to "
+"signal, then stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A trooper on this {reason} saw {what}."
+msgid "A trooper saw {seen}."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
-"tap to signal, then stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Double tap to signal, "
+"then stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}, {control_hint}
+#. placeholders: {seen}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"with {control_hint} and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Signal with "
+"{control_hint} and stop on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A police officer on this {reason} saw {what}. "
-"Signal and stop on the shoulder."
+"Lights and siren behind you. A police officer saw {seen}. Signal and stop "
+"on the shoulder."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {seen}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
-"and stop on the shoulder."
+"Lights and siren behind you. A trooper saw {seen}. Signal and stop on the "
+"shoulder."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
@@ -37245,85 +37231,99 @@ msgstr ""
 msgid "Roadside pull-over"
 msgstr ""
 
-#. placeholders: {reason}, {damage_pct}
-#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+#. placeholders: {damage_pct}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
-"A police officer on this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
+"A police officer saw visible truck damage at {damage_pct} percent and "
+"ordered a roadside safety inspection."
 msgstr ""
 
-#. placeholders: {reason}, {damage_pct}
-#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+#. placeholders: {damage_pct}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
-"A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
+"A trooper saw visible truck damage at {damage_pct} percent and ordered a "
+"roadside safety inspection."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A police officer on this {reason} saw you running the chain control without "
-"chains on the drives."
+"A police officer saw you running the chain control without chains on the "
+"drives."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
-"A trooper on this {reason} saw you running the chain control without chains "
-"on the drives."
+"A trooper saw you running the chain control without chains on the drives."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Back on the highway. Chain up before the next control."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid ""
-"A police officer on this {reason} watched you close right up on the vehicle "
-"ahead."
+msgid "A police officer watched you close right up on the vehicle ahead."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid ""
-"A trooper on this {reason} watched you close right up on the vehicle ahead."
+msgid "A trooper watched you close right up on the vehicle ahead."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Back on the highway. Leave yourself a gap."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A police officer on this {reason} saw you running dark."
+msgid "A police officer saw you running dark."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A trooper on this {reason} saw you running dark."
+msgid "A trooper saw you running dark."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {what}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A police officer on this {reason} pulled you over for {what}."
+msgid "A police officer pulled you over for {what}."
 msgstr ""
 
-#. placeholders: {reason}, {what}
+#. placeholders: {what}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
-msgid "A trooper on this {reason} pulled you over for {what}."
+msgid "A trooper pulled you over for {what}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid "Back on the highway. Keep right except to pass."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you running with no lights"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you following too close"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you in a left lane closed to trucks"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you running without chains"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you driving with visible damage"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid "you"
 msgstr ""
 
 #. placeholders: {spoken}
@@ -38165,12 +38165,16 @@ msgstr ""
 
 #. placeholders: {speed_value}
 #: crates/freight-fate/src/states/driving_events/cruise.rs
-msgid " for the {speed_value} limit ahead"
+msgid " for the {speed_value} limit"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_events/cruise.rs
+msgid "for the lower limit ahead"
 msgstr ""
 
 #. placeholders: {speed_value}
 #: crates/freight-fate/src/states/driving_events/cruise.rs
-msgid " for the {speed_value} limit"
+msgid "for the {speed_value} limit ahead"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/cruise.rs
@@ -38355,11 +38359,6 @@ msgstr ""
 #. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_events/cruise_loop.rs
 msgid "for the {reason}"
-msgstr ""
-
-#. placeholders: {speed_value}
-#: crates/freight-fate/src/states/driving_events/cruise_loop.rs
-msgid "for the {speed_value} limit ahead"
 msgstr ""
 
 #. placeholders: {speed_value}
@@ -38866,14 +38865,12 @@ msgid ""
 "A patrol car at the crossroad saw you run {offense} and gives you a warning."
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_events/ramp_crossing.rs crates/freight-fate/src/states/driving_updates/lanes.rs
-msgid "A police officer working this {reason} saw it"
+msgid "A police officer saw it"
 msgstr ""
 
-#. placeholders: {reason}
 #: crates/freight-fate/src/states/driving_events/ramp_crossing.rs crates/freight-fate/src/states/driving_updates/lanes.rs
-msgid "A trooper working this {reason} saw it"
+msgid "A trooper saw it"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/ramp_crossing.rs
@@ -41382,7 +41379,7 @@ msgid "call"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
-msgid "Arrows navigate, Enter selects. Dock and deliver completes the job."
+msgid "Arrows navigate, Enter selects."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
@@ -41720,12 +41717,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/status.rs
 msgid "Close status and resume driving."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/status.rs
-msgid ""
-"Up and down review the lines. Enter repeats a line, or opens details on a "
-"stop line. Escape goes back."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/status.rs
@@ -43646,7 +43637,7 @@ msgstr ""
 msgid "Shut the engine off before you fuel."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_rest_states/loyalty.rs
+#: crates/freight-fate/src/states/driving_rest_states/loyalty.rs crates/freight-fate/src/states/main_menu_career.rs
 msgid "Enter selects, Escape goes back."
 msgstr ""
 
@@ -43996,9 +43987,7 @@ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Select a choice. Sleep reads a preview. Select again to sleep. Breaks and "
-"sleep move the clock and the deadline."
+msgid "Select a choice."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
@@ -45874,8 +45863,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_school.rs
 msgid ""
-"Lessons run on a practice road where nothing counts: no money, no wear, no "
-"hours. Escape returns to the terminal."
+"Lessons run on a practice road. Nothing there counts toward money, wear or "
+"hours."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_school.rs
@@ -47142,6 +47131,15 @@ msgid "Drive wheels spinning. Ease off the throttle."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/conditions.rs
+msgid "Too icy to climb this grade. Put your chains on from the pause menu."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/conditions.rs
+msgid ""
+"Too icy to climb this grade. You have no chains. Call dispatch for a set."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/conditions.rs
 msgid ""
 "A tire chain broke and is flailing. Slow down and pull over to check it."
 msgstr ""
@@ -47644,20 +47642,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid "Back on the highway. Watch for the next open scale."
-msgstr ""
-
-#. placeholders: {reason}, {damage_pct}
-#: crates/freight-fate/src/states/driving_updates/enforcement.rs
-msgid ""
-"A police officer in this {reason} saw visible truck damage at {damage_pct} "
-"percent and ordered a roadside safety inspection."
-msgstr ""
-
-#. placeholders: {reason}, {damage_pct}
-#: crates/freight-fate/src/states/driving_updates/enforcement.rs
-msgid ""
-"A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
-"and ordered a roadside safety inspection."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
@@ -48616,7 +48600,7 @@ msgstr ""
 #: crates/freight-fate/src/states/learn_sounds.rs
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
-"Inside a group, Enter plays a sound and F1 explains it."
+"Inside a group, Enter plays a sound."
 msgstr ""
 
 #. placeholders: {join}
@@ -48630,9 +48614,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/learn_sounds.rs
 msgid ""
-"Up and Down choose a sound, Enter plays it, and F1 explains it and when you "
-"hear it. Escape goes back. Moving to another sound or going back stops a "
-"sound that keeps running. A short sound finishes on its own."
+"Up and Down choose a sound, Enter plays it. Escape goes back. Moving to "
+"another sound or going back stops a sound that keeps running. A short sound "
+"finishes on its own."
 msgstr ""
 
 #. one sentence of a longer line
@@ -49079,10 +49063,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/careers.rs
 msgid "Career actions"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/careers.rs
-msgid "Reset and delete both ask for confirmation. Escape goes back."
 msgstr ""
 
 #. placeholders: {career_summary}
@@ -49761,8 +49741,7 @@ msgid "controls"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings.rs
-msgid ""
-"Four screens. Up and Down pick one, Enter opens it, Escape goes back."
+msgid "Up and Down pick one, Enter opens it, Escape goes back."
 msgstr ""
 
 #. placeholders: {label}
@@ -52164,16 +52143,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Career start"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_career.rs
-msgid ""
-"Only carriers that hire in your home city are listed. Each one says where "
-"your truck starts: that carrier's nearest terminal. Company starts use "
-"assigned carrier equipment. The carrier pays fuel, repairs, insurance, and "
-"trailer support. The owner-operator start is higher risk: you own a "
-"brand-new truck and pay business costs from day one. Enter selects, Escape "
-"goes back."
 msgstr ""
 
 #. one sentence of a longer line
@@ -55264,11 +55233,7 @@ msgstr ""
 #: crates/freight-fate/src/states/online_hub.rs
 msgid ""
 "Enter opens an item or changes a setting to its next value. Right also "
-"moves it forward, Left backward. Escape goes back. Drivers on duty, the "
-"Driver directory, the duty notices, and Account achievements work without "
-"connecting. Drive online as a guest puts you on the board with no account. "
-"The rest needs an orinks.net account. Everything you share can be turned "
-"off again."
+"moves it forward, Left backward. Escape goes back."
 msgstr ""
 
 #: crates/freight-fate/src/states/online_hub.rs
@@ -56711,13 +56676,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/problem_report.rs
 msgid "Report the last crash?"
-msgstr ""
-
-#: crates/freight-fate/src/states/problem_report.rs
-msgid ""
-"Report it opens the report form in your web browser with the previous run's "
-"log attached. Not now closes this. Stop asking turns the question off; "
-"Settings, Problem reports turns it back on."
 msgstr ""
 
 #: crates/freight-fate/src/states/problem_report.rs

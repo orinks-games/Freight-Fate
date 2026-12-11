@@ -119,13 +119,9 @@ pub struct DrivingStatusScreenState {
     pub screen: String,
 }
 
-/// The static `intro_help` the Python class carried became a property so the
-/// Map screen can mention opening a stop's details.
-fn screen_intro_help(screen: &str) -> &'static str {
-    if screen == "map" {
-        return "Up and down review the lines. Enter repeats a line, or opens details on a \
-                stop line. Escape goes back.";
-    }
+/// Every status screen's intro. The Map screen's stop lines say on their
+/// own help that Enter opens details.
+fn screen_intro_help(_screen: &str) -> &'static str {
     "Up and down review the lines. Enter repeats a line. Escape goes back."
 }
 

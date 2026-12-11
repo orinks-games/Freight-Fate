@@ -1068,6 +1068,39 @@ fn test_bridge_and_river_calls_do_not_wait_in_the_scenery_queue() {
 }
 
 #[test]
+fn test_a_crossing_name_is_said_inside_an_exit_approach() {
+    // Fort Frances to International Falls, 2026-12-09: the town's approach
+    // starts before the bridge, and the name was dropped with the scenery.
+    let mut app = TestApp::new();
+    let mut d = a_real_drive(&mut app);
+    app.ctx.settings.chatter_rivers = true;
+    d.ramp_mi = Some(0.3);
+    app.clear_speech();
+
+    for (category, text) in [
+        ("bridge", "Crossing the Test Bridge."),
+        ("river", "Crossing the Test River."),
+        ("billboard", "Big Buck's."),
+    ] {
+        d.handle_trip_event(
+            &mut app.ctx,
+            &an_event(
+                TripEventKind::Landmark,
+                text,
+                TripEventData {
+                    category: Some(category.to_string()),
+                    ..Default::default()
+                },
+            ),
+        );
+    }
+    let spoken = app.event_lines().join(" ");
+    assert!(spoken.contains("Test Bridge."), "{spoken}");
+    assert!(spoken.contains("Test River."), "{spoken}");
+    assert!(!spoken.contains("Big Buck's"), "{spoken}");
+}
+
+#[test]
 fn test_a_planned_stop_never_rides_the_ambient_channel() {
     // Tester Darren, 2026-08-11: the stop the player PLANNED is the drive,
     // not a notice.

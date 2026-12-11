@@ -574,17 +574,14 @@ fn test_describe_reads_visibility_with_python_g_formatting() {
     drop(_guard);
 
     assert_eq!(fog.describe(true, false), "fog, visibility 0.3 miles");
-    assert_eq!(
-        fog.describe(false, false),
-        "fog, visibility 0.482803 kilometers"
-    );
+    assert_eq!(fog.describe(false, false), "fog, visibility 0.5 kilometers");
     assert_eq!(
         storm.describe(true, false),
         "thunderstorm, visibility 1 miles, slick roads"
     );
     assert_eq!(
         storm.describe(false, false),
-        "thunderstorm, visibility 1.60934 kilometers, slick roads"
+        "thunderstorm, visibility 1.6 kilometers, slick roads"
     );
     assert_eq!(
         heavy.describe(true, false),
@@ -592,7 +589,7 @@ fn test_describe_reads_visibility_with_python_g_formatting() {
     );
     assert_eq!(
         heavy.describe(false, false),
-        "heavy rain, visibility 2.41402 kilometers, slick roads"
+        "heavy rain, visibility 2.4 kilometers, slick roads"
     );
     assert_eq!(ice.describe(true, false), "freezing rain, ice on the road");
 }

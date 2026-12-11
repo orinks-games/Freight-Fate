@@ -31,6 +31,7 @@ pub mod hazmat;
 pub mod hos_stops;
 #[cfg(test)]
 mod own_authority_board_tests;
+mod posted_route;
 pub mod relay;
 #[cfg(test)]
 mod team_tests;
@@ -57,6 +58,7 @@ pub use deadline::{
     LONG_HAUL_MINIMUM_RATE_BY_LEVEL, SHORT_HAUL_FULL_PREMIUM_MI, SHORT_HAUL_RATE_BY_LEVEL,
     SHORT_HAUL_TAPER_END_RATE_BY_LEVEL,
 };
+pub use posted_route::posted_route;
 
 pub use urgency::{
     LoadUrgency, FLEXIBLE_LOAD_PAY_MULT, FLEXIBLE_LOAD_SHARE, FLEXIBLE_LOAD_SLACK_RANGE,

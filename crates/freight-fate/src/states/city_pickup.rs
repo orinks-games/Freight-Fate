@@ -35,6 +35,7 @@ use ff_core::settings::Settings;
 use ff_core::sim::hos::{limits, HosClock};
 use ff_core::sim::livestock::LIVESTOCK_CARGO_KEY;
 use ff_core::sim::real_weather_alerts::{route_option_weather_note, warm_route_alerts};
+use ff_core::sim::route_forecast::{forecast_line, StateStretch};
 use ff_core::sim::route_roadwork::{
     choose_dispatch_route, dispatch_route_line, route_option_note, route_planning_note,
     route_state_keys, DispatchRouting,
@@ -84,6 +85,10 @@ pub fn job_origin_exists(job: &Job, world: &World) -> bool {
         .facility_location(&job.origin, &job.origin_location)
         .is_ok()
 }
+
+/// What Escape does on the pickup screen, on the help of the row focus
+/// opens on.
+const PICKUP_ESCAPE_HELP: &str = "Escape repeats the pickup status.";
 
 /// The keyword arguments of `pickup_snapshot`, each with its Python default.
 #[derive(Debug, Clone, Default)]
@@ -1455,6 +1460,18 @@ impl Menu for PickupFacilityState {
             items.push(wait);
         }
         items.push(primary);
+        // Escape here reads the status instead of leaving, and the row
+        // focus opens on is where F1 finds that out; the menu's intro is
+        // heard only when it has no rows (director, 2026-12-11). A touch
+        // screen keeps the plain help: it has no Escape.
+        if let Some(first) = items.first_mut() {
+            if let crate::states::base::Label::Text(plain) = &first.help {
+                let plain = plain.clone();
+                first.help =
+                    crate::states::base::Label::Text(format!("{plain} {PICKUP_ESCAPE_HELP}"));
+                first.touch_help = Some(crate::states::base::Label::Text(plain));
+            }
+        }
         items.extend(self.evening_load_row(ctx));
         items.extend(self.team_departure_rows(ctx));
         if self.loaded && plan.trailer.is_some() {
@@ -1638,8 +1655,7 @@ impl RouteSelectState {
             }
         }
         RouteSelectState {
-            menu: MenuCore::new("Route planning")
-                .with_intro_help("W reads the weather along a route. Enter starts the drive."),
+            menu: MenuCore::new("Route planning").with_intro_help("Enter starts the drive."),
             job,
             routes,
             opts,
@@ -1713,9 +1729,21 @@ impl RouteSelectState {
                 } else {
                     None
                 };
+                // The career clock is Eastern; the curve reads the city's own.
+                let temperature_hours = if live_calendar {
+                    hours
+                } else {
+                    ff_core::sim::timezones::to_local(
+                        hours,
+                        ff_core::sim::timezones::city_zone(city),
+                    )
+                };
                 let kind = adjust_for_calendar(
                     kind,
-                    Some(observed.unwrap_or_else(|| temperature_c(city.climate(), hours))),
+                    Some(
+                        observed
+                            .unwrap_or_else(|| temperature_c(city.climate(), temperature_hours)),
+                    ),
                     Some(hours),
                 );
                 parts.push(format!("{spoken_city}: {}", kind.value()));
@@ -1726,24 +1754,29 @@ impl RouteSelectState {
             ctx.say(&format!("Weather along the route. {}.", parts.join(". ")));
             return;
         }
-        let mut regions: Vec<String> = Vec::new();
-        for city_name in &self.routes[route_index].cities {
+        // One stretch per state, province or territory in route order, its
+        // weather drawn from the first route city in it; leg miles count
+        // toward the state the leg starts in.
+        let route = &self.routes[route_index];
+        let mut stretches: Vec<StateStretch> = Vec::new();
+        for (i, city_name) in route.cities.iter().enumerate() {
             let Some(city) = world.cities.get(city_name) else {
                 continue;
             };
-            if regions.last() != Some(&city.region) {
-                regions.push(city.region.clone());
+            let miles = route.legs.get(i).map_or(0.0, |leg| leg.miles);
+            match stretches.last_mut() {
+                Some(last) if last.name == city.state => last.miles += miles,
+                _ => {
+                    let ws = WeatherSystem::new(&city.region, None, None, None, true);
+                    stretches.push(StateStretch {
+                        name: city.state.clone(),
+                        miles,
+                        weather: ws.current.value().to_string(),
+                    });
+                }
             }
         }
-        let parts: Vec<String> = regions
-            .iter()
-            .take(4)
-            .map(|region| {
-                let ws = WeatherSystem::new(region, None, None, None, true);
-                format!("{}: {}", region.replace('_', " "), ws.current.value())
-            })
-            .collect();
-        ctx.say(&format!("Forecast along the route. {}.", parts.join(". ")));
+        ctx.say(&forecast_line(&stretches));
     }
 
     fn start(&mut self, ctx: &mut GameContext, route_index: usize) {

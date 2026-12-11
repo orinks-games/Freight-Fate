@@ -484,7 +484,7 @@ fn cross(
         fare_usd,
         cycle_restarted,
         rules_changed,
-        zone_changed: (from_zone.key != to_zone.key).then_some(to_zone),
+        zone_changed: (from_zone.offset_h != to_zone.offset_h).then_some(to_zone),
         from_city: from.city.clone(),
         to_city: to.city.clone(),
     })

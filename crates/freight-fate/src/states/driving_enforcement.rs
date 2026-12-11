@@ -43,6 +43,7 @@ mod scales;
 mod watch;
 
 pub use inspections::roadside_inspection_scale_for;
+pub use watch::saw_you;
 
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;

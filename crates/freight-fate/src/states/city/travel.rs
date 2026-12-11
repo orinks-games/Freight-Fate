@@ -197,9 +197,8 @@ impl Default for DestinationGoalMenuState {
 impl DestinationGoalMenuState {
     pub fn new() -> Self {
         DestinationGoalMenuState {
-            menu: MenuCore::new("Destination request").with_intro_help(
-                "Ask dispatch to favor paid loads heading toward any city, or clear your current request. Escape returns to the terminal.",
-            ),
+            menu: MenuCore::new("Destination request")
+                .with_intro_help("Escape returns to the terminal."),
         }
     }
 
@@ -268,9 +267,8 @@ pub struct DestinationRegionPickerState {
 impl DestinationRegionPickerState {
     pub fn new(levels_above_terminal: usize) -> Self {
         DestinationRegionPickerState {
-            menu: MenuCore::new("Destination request: pick a region").with_intro_help(
-                "Pick a region, then a city. Dispatch will favor paid freight heading toward that city. Escape backs out.",
-            ),
+            menu: MenuCore::new("Destination request: pick a region")
+                .with_intro_help("Pick a region, then a city. Escape backs out."),
             levels_above_terminal: levels_above_terminal.max(1),
         }
     }
@@ -327,9 +325,7 @@ impl DestinationCityPickerState {
     pub fn new(region: String, cities: Vec<(String, f64)>, levels_above_terminal: usize) -> Self {
         let title = format!("Destination request: {}", region_menu_name(&region));
         DestinationCityPickerState {
-            menu: MenuCore::new(&title).with_intro_help(
-                "Choose a city as your destination request. Escape picks another region.",
-            ),
+            menu: MenuCore::new(&title).with_intro_help("Escape picks another region."),
             cities,
             levels_above_terminal: levels_above_terminal.max(2),
         }
@@ -421,7 +417,7 @@ impl TimeOffState {
     pub fn new() -> Self {
         TimeOffState {
             menu: MenuCore::new("Take time off here")
-                .with_intro_help("Take one to three days off. Escape returns to the terminal."),
+                .with_intro_help("Escape returns to the terminal."),
             relocate_armed: false,
         }
     }
@@ -662,9 +658,7 @@ impl Default for BobtailRegionPickerState {
 impl BobtailRegionPickerState {
     pub fn new() -> Self {
         BobtailRegionPickerState {
-            menu: MenuCore::new("Browse cities by region").with_intro_help(
-                "Pick any reachable region on the map to drive there empty or on a personal road trip. Escape goes back.",
-            ),
+            menu: MenuCore::new("Browse cities by region").with_intro_help("Escape goes back."),
         }
     }
 }
@@ -713,9 +707,7 @@ impl BobtailCityPickerState {
     pub fn new(region: String, cities: Vec<(String, f64)>) -> Self {
         let title = format!("Drive empty: {}", region_menu_name(&region));
         BobtailCityPickerState {
-            menu: MenuCore::new(&title).with_intro_help(
-                "Pick a city to choose between an empty commercial move or an off-duty personal road trip. Escape goes back.",
-            ),
+            menu: MenuCore::new(&title).with_intro_help("Escape goes back."),
             cities,
         }
     }
@@ -777,9 +769,7 @@ impl BobtailModeState {
         let spoken = ctx.world.spoken_city(&dest_key, None);
         let title = format!("Drive without a trailer to {spoken}");
         BobtailModeState {
-            menu: MenuCore::new(&title).with_intro_help(
-                "Choose an empty commercial move, which uses driving hours, or a personal road trip, which uses none. Escape goes back.",
-            ),
+            menu: MenuCore::new(&title).with_intro_help("Escape goes back."),
             dest: dest_key,
         }
     }

@@ -255,6 +255,12 @@ pub fn career_year(game_hours: f64) -> i64 {
 }
 
 /// Outdoor temperature in Celsius: seasonal swing plus a daily swing.
+///
+/// The daily swing peaks at [`WARMEST_HOUR`] of `game_hours`'s own clock.
+/// The career clock is Eastern time, so a caller for a place elsewhere
+/// passes it moved onto that place's wall clock
+/// ([`to_local`](crate::sim::timezones::to_local)); otherwise the warmest
+/// hour lands near 11 AM in Fairbanks.
 pub fn temperature_c(region: &str, game_hours: f64) -> f64 {
     let (mean, seasonal_amp, daily_amp) = region_climate(region);
     let doy = day_of_year(game_hours);

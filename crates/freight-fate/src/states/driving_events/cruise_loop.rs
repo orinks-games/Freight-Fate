@@ -459,7 +459,7 @@ impl DrivingState {
             }
             Some(reason) if restricted => format!("for the {reason}"),
             _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
-                format!("for the {} limit ahead", ctx.settings.speed_value(posted))
+                self.limit_ahead_text(ctx, posted)
             }
             _ => format!("for the {} limit", ctx.settings.speed_value(posted)),
         };
