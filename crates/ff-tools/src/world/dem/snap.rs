@@ -112,6 +112,9 @@ pub fn way_keys(tags: &[(&str, &str)]) -> Vec<String> {
     out
 }
 
+/// A way as read: `(lat, lon)` line, its keys, and its one-way sense.
+pub type WayRow = (Vec<(f64, f64)>, Vec<String>, i8);
+
 struct RoadWay {
     coords: Vec<(f64, f64)>,
     keys: Vec<String>,
@@ -173,7 +176,7 @@ impl Roads {
         ))
     }
 
-    pub fn from_ways(ways: Vec<(Vec<(f64, f64)>, Vec<String>, i8)>) -> Self {
+    pub fn from_ways(ways: Vec<WayRow>) -> Self {
         let mut grid = Grid::new(0.01);
         let ways: Vec<RoadWay> = ways
             .into_iter()
