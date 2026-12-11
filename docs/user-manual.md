@@ -557,7 +557,9 @@ Trucks cross the border at these ports:
 - **The prairies:** Coutts, North Portal and Emerson.
 - **Ontario:** Fort Frances and International Falls, Pigeon River, the Sault Ste. Marie International Bridge, the Gordie Howe and Blue Water bridges, Lewiston-Queenston, the Peace Bridge, the Thousand Islands, Ogdensburg-Prescott, and the Seaway International Bridge at Cornwall.
 - **Quebec:** Lacolle, Saint-Armand and Stanstead.
-- **New Brunswick:** Edmundston-Madawaska, Houlton and Calais. Every truck stops for customs at each crossing, in both directions.
+- **New Brunswick:** Edmundston-Madawaska, Houlton and Calais.
+
+Every truck stops for customs at each crossing, in both directions.
 
 Hyder, Alaska, is the one exception. The road into Hyder from Stewart, British Columbia, has no US port, so nothing stops you going in. Coming out, every truck stops at Canadian customs in Stewart. Hyder has no freight, so no load starts or ends there.
 
