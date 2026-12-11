@@ -5085,6 +5085,8 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [ ] At the 2.0 release, re-pin the orinks.net manual page from beac4c22
+      to the 2.0 manual, and point its GitHub button at the same commit.
 - [x] (Release gate) Vancouver Island boards are never empty for a driver
       the mainland can send there. Costco Nanaimo and Walmart Port Alberni
       ship general freight back to the mainland (assumed: store returns and
