@@ -21370,6 +21370,10 @@ msgstr ""
 msgid "Legal on every axle."
 msgstr ""
 
+#: crates/ff-core/src/sim/vehicle/climb.rs
+msgid "able"
+msgstr ""
+
 #: crates/ff-core/src/sim/vehicle/condition.rs
 msgid "Reverse will not go in at this speed. Stop the truck first."
 msgstr ""
@@ -36505,6 +36509,10 @@ msgstr ""
 msgid " No usable chains under an active chain law."
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_dispatch_call.rs
+msgid " No usable chains, stopped on a grade too icy to climb."
+msgstr ""
+
 #. placeholders: {cargo_damage_pct}
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
 msgid "Cargo damage is {cargo_damage_pct} percent."
@@ -36745,6 +36753,12 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
 msgid "I'm sending a mechanic out to fix it where you're parked."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_dispatch_call.rs
+msgid ""
+"You have no chains that can go on, and the grade is too icy to climb. I'm "
+"sending road service out with a new set."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
@@ -47073,6 +47087,15 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/conditions.rs
 msgid "Drive wheels spinning. Ease off the throttle."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/conditions.rs
+msgid "Too icy to climb this grade. Put your chains on from the pause menu."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/conditions.rs
+msgid ""
+"Too icy to climb this grade. You have no chains. Call dispatch for a set."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/conditions.rs

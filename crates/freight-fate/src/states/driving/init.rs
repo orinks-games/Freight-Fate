@@ -564,6 +564,7 @@ impl DrivingState {
             jake_slip_active: false,
             abs_active: false,
             wheelspin_active: false,
+            cannot_climb_said: false,
             driver_brake_down: false,
             driver_throttle_down: false,
             trailer_sway_state: ff_core::sim::vehicle::TrailerSwayState::Steady,

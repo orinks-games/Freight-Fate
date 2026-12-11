@@ -239,6 +239,14 @@ impl DrivingState {
             return Ok(pedals);
         }
 
+        // Stopped on a grade too icy to climb: the player is woken at once,
+        // ramp or not (the stall rule below waits out the ramp, and a ramp is
+        // where this happens). Taking the wheel, they hear the climb line
+        // and its way out.
+        if self.trip.truck.cannot_climb() {
+            return Err("stalled".to_string());
+        }
+
         if !self.trip.truck.engine_on {
             if pilot.beat_s == 0.0 {
                 self.pilot_press(ctx, pilot, Action::Engine);

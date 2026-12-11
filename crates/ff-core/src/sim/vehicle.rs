@@ -19,6 +19,7 @@ use crate::sim::transmission::Transmission;
 
 mod air;
 mod axles;
+pub mod climb;
 mod condition;
 mod descent;
 mod doubles;
@@ -41,6 +42,7 @@ pub use traction::{
 };
 
 pub use axles::{AxleLoads, TANDEM_LIMIT_LB};
+pub use climb::{ClimbEvent, ClimbState};
 pub use descent::{DESCENT_SPEED_STEP_MPH, GSRS_BRAKE_LIMIT_C};
 pub use doubles::{combination_tare_for_trailer_kg, TrailerSet, REAR_WHIP_MIN_MPH};
 pub use hotel::{
@@ -55,6 +57,8 @@ pub use roll::ROLL_WARN_SHARE;
 mod chain_wear_tests;
 #[cfg(test)]
 mod damage_band_tests;
+#[cfg(test)]
+mod icy_grade_tests;
 #[cfg(test)]
 mod launch_tests;
 #[cfg(test)]
@@ -741,6 +745,8 @@ pub struct TruckState {
     pub abs_state: AbsState,
     /// Explicit drive-axle traction state (static grip vs. low-grip wheelspin).
     pub drive_traction_state: DriveTractionState,
+    /// Whether the drive wheels can pull the stopped truck up its grade.
+    pub climb_state: ClimbState,
     /// Single-trailer crosswind sway angle in degrees (doubles use `trailer_set`).
     pub trailer_sway_deg: f64,
     /// Explicit single-trailer stability state (`Steady`, `Swaying`, `OffTracking`).
@@ -835,6 +841,7 @@ impl TruckState {
             descent_gear_hold: false,
             abs_state: AbsState::Inactive,
             drive_traction_state: DriveTractionState::Grip,
+            climb_state: ClimbState::Able,
             trailer_sway_deg: 0.0,
             trailer_sway_state: TrailerSwayState::Steady,
             physics_mode: DrivingPhysicsMode::Realistic,
