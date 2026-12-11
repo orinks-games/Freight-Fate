@@ -40,6 +40,13 @@ fn hazard_lead_speed(event: &TripEvent) -> Option<f64> {
     Some(0.0f64.max(speed))
 }
 
+/// A named bridge or a water crossing's name: said once, where the truck
+/// reaches it, so it has no later moment to wait for.
+fn is_crossing_name(event: &TripEvent) -> bool {
+    event.kind == TripEventKind::Landmark
+        && matches!(event.data.category.as_deref(), Some("bridge" | "river"))
+}
+
 impl DrivingState {
     /// `_handle_trip_event(event)`: everything the road just said, delivered.
     pub fn handle_trip_event(&mut self, ctx: &mut GameContext, event: &TripEvent) {
@@ -87,10 +94,17 @@ impl DrivingState {
             event.kind,
             TripEventKind::Billboard | TripEventKind::Landmark
         ) && self.in_exit_approach()
+            && !is_crossing_name(event)
         {
             // Roadside colour waits out the last mile to an exit being taken:
             // a billboard read 0.3 miles before the gore talked over the
             // countdown and the take line (agent drive B, 2026-09-24).
+            //
+            // Not a bridge or water name: it is said once, where the truck
+            // reaches it, and queues behind the countdown rather than cutting
+            // it. Dropped here, a border bridge whose town's approach starts
+            // before the span was never named (Fort Frances to International
+            // Falls, 2026-12-09).
             return;
         }
         let kind = event.kind;
@@ -1054,6 +1068,17 @@ impl DrivingState {
             self.refresh_live_facts();
             let named = event.data.limit_mph;
             opts = opts.valid(move || live::limit_line_holds(named));
+            if named.is_none() && event.data.ahead_mi.is_some() {
+                // The advance "drops to 70" is never dropped for age. Behind
+                // Whitbourne's 23-word fuel station callout it waited past
+                // the eight seconds a held route line gets and was dropped,
+                // and since it marks the 70 as announced, the sign said
+                // nothing either (real-speech playtest, St. John's to
+                // Clarenville, 2026-12-11). Still waiting at the sign, it is
+                // said late: "in a quarter mile" a moment past the sign
+                // still tells a driver without cruise to slow.
+                opts = opts.keep();
+            }
         }
         if kind == TripEventKind::StopAhead {
             // A planned stop's call cut mid-sentence comes back only while

@@ -18,6 +18,7 @@ use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
 use crate::net::UreqTransport;
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
@@ -39,6 +40,7 @@ impl DrivingState {
                 self.trip.live_alerts.clear();
             }
             self.alerts_pending = None;
+            self.alerts_waiting.clear();
             return;
         }
         let Some(provider) = ctx.weather_alerts_provider_arc() else {
@@ -102,17 +104,39 @@ impl DrivingState {
             .filter(|alert| self.alerts_said.insert(alert.id.clone()))
             .map(|alert| alert.spoken())
             .collect();
-        if !fresh.is_empty() {
-            ctx.audio.play("ui/warning");
-            let line = if fresh.len() == 1 {
-                format!("Weather alert: {}.", fresh[0])
-            } else {
-                format!("Weather alerts: {}.", fresh.join("; "))
-            };
-            ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
-        }
+        self.alerts_waiting.extend(fresh);
         self.trip.live_alerts = alerts;
         self.trip.refresh_chain_control();
+    }
+
+    /// Read out the warnings found since the last line, once the road voice
+    /// is quiet: one line for all of them, so neither cuts the other off.
+    ///
+    /// Spoken the moment it was found, a warning cut whatever the voice was
+    /// saying. Found in the first frames of a drive it cut the leg's merge
+    /// line, or flushed it waiting, and the merge was said again (Prince
+    /// George to Vanderhoof, a fog advisory, 2026-12-11).
+    pub fn release_weather_alerts(&mut self, ctx: &mut GameContext) {
+        if self.alerts_waiting.is_empty()
+            || self.hazard_deadline.is_some()
+            || ctx.event_voice_busy()
+        {
+            return;
+        }
+        let fresh = std::mem::take(&mut self.alerts_waiting);
+        ctx.audio.play("ui/warning");
+        let line = if fresh.len() == 1 {
+            format!("Weather alert: {}.", fresh[0])
+        } else {
+            format!("Weather alerts: {}.", fresh.join("; "))
+        };
+        ctx.say_event_with(
+            line,
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Safety)
+                .keep(),
+        );
     }
 
     /// Re-read the weather warnings where the truck stands, for a

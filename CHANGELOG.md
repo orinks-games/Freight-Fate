@@ -234,6 +234,9 @@
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
+- **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
+- **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
+- **Bridge and water names are no longer skipped near a town's exit.** Southbound from Fort Frances, you now hear the International Bridge named.
 - **The road no longer loses lanes for a short stretch where the map's lane data had a hole.**
 - **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.

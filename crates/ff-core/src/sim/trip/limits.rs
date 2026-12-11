@@ -793,6 +793,9 @@ impl Trip {
             SpokenMessage::new(message),
             TripEventData {
                 limit_change: Some(true),
+                // How far the sign is. It marks the advance warning, which
+                // the driving layer keeps waiting behind a long callout.
+                ahead_mi: Some(ahead),
                 ..Default::default()
             },
         );

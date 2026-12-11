@@ -15,6 +15,8 @@ use ff_core::models::jobs::{cargo_type, Job};
 use ff_core::sim::real_weather_alerts::{WeatherAlert, WeatherAlertsProvider};
 
 use freight_fate::app::testing::TestApp;
+use freight_fate::app::SayEvent;
+use freight_fate::speech::EventPriority;
 use freight_fate::states::base::{Key, Menu};
 use freight_fate::states::city_pickup::{PickupFacilityState, PickupOptions};
 use freight_fate::states::driving::DrivingState;
@@ -149,6 +151,8 @@ fn test_the_cab_reads_a_warning_once_as_the_truck_drives_into_it() {
     );
     frame(&mut harness, 0.1);
     assert!(harness.read_drive(|d| d.alerts_pending).is_none());
+    // Read out once the road voice is quiet.
+    frames(&mut harness, 50, 0.1);
     // Both warnings found at once come as one line, so neither cuts the
     // other off.
     assert!(
@@ -194,4 +198,63 @@ fn test_the_cab_reads_a_warning_once_as_the_truck_drives_into_it() {
     frame(&mut harness, 0.1);
     assert!(harness.read_drive(|d| d.trip.live_alerts.is_empty()));
     assert_eq!(harness.read_drive(|d| d.trip.chain_law_level()), 0);
+}
+
+#[test]
+fn test_a_warning_waits_for_the_line_it_arrives_on() {
+    // Prince George to Vanderhoof, 2026-12-11: a fog advisory found in the
+    // first frames of the drive cut the merge line, and the merge was then
+    // said again. A warning now waits for the line in progress.
+    let mut harness = bench_drive("Alert Queue", 65.0, 0.0);
+    // A separate event voice that cannot say when it is speaking: the
+    // pacer's own estimate decides, and a backed-up queue is flushed.
+    harness.app.ctx.settings.sapi_events = true;
+    let alerts = Arc::new(WeatherAlertsProvider::offline());
+    harness.app.ctx.settings.real_weather = true;
+    harness
+        .app
+        .ctx
+        .set_weather_alerts_provider(Arc::clone(&alerts));
+    frame(&mut harness, 0.1);
+    let (_, lat, lon, _) = harness
+        .read_drive(|d| d.alerts_pending)
+        .expect("a point asked about and not yet answered");
+    // A second route line waiting behind the first, as the speed limit
+    // and the merge were at Prince George.
+    harness.with_drive(|_, ctx| {
+        ctx.say_event_with(
+            "Speed limit drops to 70 in 500 meters.",
+            SayEvent::queued().priority(EventPriority::Important),
+        );
+    });
+    alerts.seed(
+        lat,
+        lon,
+        vec![warning(
+            "fog",
+            "Dense Fog Advisory",
+            "Visibility one quarter mile.",
+        )],
+    );
+    frame(&mut harness, 0.1);
+    frames(&mut harness, 150, 0.1);
+    let calls = harness.app.event_calls();
+    let warnings = calls
+        .iter()
+        .filter(|(text, _)| text.starts_with("Weather alert"))
+        .count();
+    assert_eq!(warnings, 1, "{calls:?}");
+    assert_eq!(harness.app.ctx.handed_back_count(""), 0, "{calls:?}");
+    // Every line went to the voice once, and the warning after the route
+    // lines rather than between them.
+    for (text, _) in &calls {
+        let times = calls.iter().filter(|(other, _)| other == text).count();
+        assert_eq!(times, 1, "{text}: {calls:?}");
+    }
+    assert!(
+        calls
+            .last()
+            .is_some_and(|(text, _)| text.starts_with("Weather alert")),
+        "{calls:?}"
+    );
 }

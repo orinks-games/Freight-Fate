@@ -143,6 +143,10 @@ pub struct DrivingState {
     pub alerts_pending: Option<(ff_core::sim::weather_service::WeatherService, f64, f64, f64)>,
     /// Warning ids already read out this drive, so each is said once.
     pub alerts_said: std::collections::HashSet<String>,
+    /// Warnings found and not yet read out: said in one line once the road
+    /// voice is quiet, so a warning never cuts a route line or flushes one
+    /// waiting to be said.
+    pub alerts_waiting: Vec<String>,
     pub live_weather_controls_calendar: bool,
     pub traffic_source_real: bool,
     pub parking_source_real: bool,
