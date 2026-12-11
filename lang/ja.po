@@ -15379,6 +15379,22 @@ msgstr "{what}：検査官なら、これで走行禁止にします。"
 msgid "{what}: an inspector would write this up."
 msgstr "{what}：検査官なら、これを記録します。"
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "ルート沿いの予報。"
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "ルート沿いの予報。{join}。"
+
 msgid "full closure"
 msgstr "全面通行止め"
 
@@ -15638,6 +15654,40 @@ msgstr "Alaska"
 
 msgid "Hawaii"
 msgstr "Hawaii"
+
+#. placeholders: {name}, {clock_text}
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
+
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "現在の時刻は{clock_text}です。"
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves ahead {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves back {amount}. It is now {clock_text}."
+msgstr ""
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -15989,15 +16039,6 @@ msgstr "{reason}区間の終わりです。"
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason}区間の終わりです。制限速度{speed_value}。"
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "{name}に入ります。現在の時刻は{clock_text}です。"
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "現在の時刻は{clock_text}です。"
 
 msgid "approaching"
 msgstr "接近中"
@@ -17314,9 +17355,9 @@ msgstr "観測値は{observation}。運転上は{value}として扱います"
 msgid "{g} miles"
 msgstr "{g}マイル"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g}キロメートル"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -25617,14 +25658,6 @@ msgstr "ルート沿いの天気。"
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "ルート沿いの天気。{join}。"
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "ルート沿いの予報。"
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "ルート沿いの予報。{join}。"
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -49073,6 +49106,9 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g}キロメートル"
 
 #~ msgid "A police officer stops you for a log check."
 #~ msgstr "警察官が運転日誌の確認のためにあなたを止めます。"

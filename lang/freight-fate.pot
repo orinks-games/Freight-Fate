@@ -19146,6 +19146,26 @@ msgstr ""
 msgid "{what}: an inspector would write this up."
 msgstr ""
 
+#. placeholders: {first}, {second}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "Forecast along the route."
+msgstr ""
+
+#. placeholders: {join}
+#: crates/ff-core/src/sim/route_forecast.rs
+msgid "Forecast along the route. {join}."
+msgstr ""
+
 #: crates/ff-core/src/sim/route_roadwork.rs crates/ff-core/src/sim/trip_traffic.rs
 msgid "full closure"
 msgstr ""
@@ -19475,6 +19495,48 @@ msgstr ""
 
 #: crates/ff-core/src/sim/timezones.rs
 msgid "Hawaii"
+msgstr ""
+
+#. placeholders: {name}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "It is now {clock_text}."
+msgstr ""
+
+#: crates/ff-core/src/sim/timezones.rs
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves ahead {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+#: crates/ff-core/src/sim/timezones.rs
+msgid "The clock moves back {amount}. It is now {clock_text}."
 msgstr ""
 
 #. placeholders: {base}
@@ -19925,17 +19987,6 @@ msgstr ""
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr ""
 
-#. placeholders: {name}, {clock_text}
-#: crates/ff-core/src/sim/trip/limits.rs
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr ""
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-#: crates/ff-core/src/sim/trip/limits.rs
-msgid "It is now {clock_text}."
-msgstr ""
-
 #: crates/ff-core/src/sim/trip/limits.rs
 msgid "approaching"
 msgstr ""
@@ -20129,7 +20180,7 @@ msgstr ""
 msgid "500 meters"
 msgstr ""
 
-#: crates/ff-core/src/sim/trip/placement.rs
+#: crates/ff-core/src/sim/trip/placement.rs crates/ff-core/src/sim/weather.rs
 msgid "1 kilometer"
 msgstr ""
 
@@ -21615,9 +21666,9 @@ msgstr ""
 msgid "{g} miles"
 msgstr ""
 
-#. placeholders: {g}
+#. placeholders: {km}
 #: crates/ff-core/src/sim/weather.rs
-msgid "{g} kilometers"
+msgid "{km} kilometers"
 msgstr ""
 
 #. placeholders: {visibility}
@@ -31733,16 +31784,6 @@ msgstr ""
 #. placeholders: {join}
 #: crates/freight-fate/src/states/city_pickup.rs
 msgid "Weather along the route. {join}."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_pickup.rs
-msgid "Forecast along the route."
-msgstr ""
-
-#. placeholders: {join}
-#: crates/freight-fate/src/states/city_pickup.rs
-msgid "Forecast along the route. {join}."
 msgstr ""
 
 #. placeholders: {destination}

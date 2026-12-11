@@ -6400,11 +6400,32 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       customs booth (`start_at` feature `border`) and a calendar date
       (`scenario` field `date`), so spring weight limits and the tunnel's
       seasons can be driven.
-- [ ] (Found along the way) Yukon keeps UTC-7 all year and Dawson Creek,
+- [x] (Found along the way) Yukon keeps UTC-7 all year and Dawson Creek,
       Fort St. John and Fort Nelson keep Mountain Standard Time all year,
       but the game speaks Pacific Time for the whole Alcan in Canada (Beaver
-      Creek read "6:18 AM Pacific Time"). Belongs with the Canada rules work
-      (time zones), since the game has no daylight saving to hang it on.
+      Creek read "6:18 AM Pacific Time"). Stale, checked 2026-12-11: the
+      Yukon and the Peace River towns were already on Mountain Time, and
+      so are Golden, Cranbrook and Creston. Fort St. John to Fort Nelson has
+      no clock change, and Whitehorse to Tok changes once, to Alaska Time,
+      at the border. A test now pins each town and both drives.
+- [x] (Found along the way) British Columbia moved to permanent UTC-7 on
+      March 8, 2026, and did not set clocks back on November 1, but the
+      game kept the province at UTC-8. The Alcan changed clocks twice in
+      British Columbia west of Fort Nelson and again past Watson Lake.
+      Done 2026-12-11 (director ruling): every British Columbia place is
+      on UTC-7. The Peace country, the Northern Rockies (Toad River, Muncho
+      Lake, Liard River), Golden, Cranbrook and Creston say Mountain Time,
+      and the rest of the province says Pacific Time. The clock moves
+      ahead one hour from Washington and Idaho and no longer changes at the
+      Yukon or Alberta line. Where only the name changes, nothing is said;
+      where only the hour changes, as at Blaine, the line says "The clock
+      moves ahead one hour."
+      BC Ferries sailings keep their published local times.
+- [x] (Found along the way) The clock and units lines after a crossing
+      waited at chatter's priority, so a voice still reading a long welcome
+      line dropped them after three seconds (Blaine and the Alcan, playtest
+      2026-12-11). Done 2026-12-11: every line at a crossing is Important,
+      so each waits out the welcome line in order and none cuts it.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.
@@ -8634,13 +8655,20 @@ design, each with the director's pick.
 - [ ] (Found along the way) Cattle have heat stress and no cold stress, so
       a January load to Fairbanks at minus 30 costs them nothing. Wind
       chill on an open livestock trailer is the real risk.
-- [ ] (Found along the way) The route forecast at the shipper names the
+- [x] (Found along the way) The route forecast at the shipper names the
       freight region, so an Alaska or Yukon route is read as "pacific
-      northwest". Name the place instead.
-- [ ] (Found along the way) The simulated day's warmest hour is 3 PM on
+      northwest". Name the place instead. Done 2026-12-11: the simulated
+      forecast names each state, province or territory in route order.
+      Neighbours with the same weather share one part, and at most four
+      parts are spoken.
+- [x] (Found along the way) The simulated day's warmest hour is 3 PM on
       the career clock, which is Eastern time, so out west and in Alaska
       the afternoon peak lands near 11 AM and the coldest hour near
-      midnight local. Read the hour in the place's own time zone.
+      midnight local. Read the hour in the place's own time zone. Done
+      2026-12-11: the drive, the Weather app, the route forecast and the
+      cattle dock read the place's own clock. Fairbanks, Seattle,
+      Whitehorse and Chicago peak at 3 PM local. Live weather is
+      unchanged.
 - [ ] (Found along the way) A climate line is a step: driving from
       Whitehorse toward Watson Lake on a January morning, the temperature
       fell from -13 to -16 Celsius within a minute at the line between the
@@ -8700,10 +8728,14 @@ design, each with the director's pick.
       Weather app; the sky condition alone still sets the drive's
       visibility and wind strength, in both countries. Let the readings
       change the drive.
-- [ ] (Found along the way) Simulated weather's conditions line speaks
+- [x] (Found along the way) Simulated weather's conditions line speaks
       metric visibility unrounded ("visibility 2.41402 kilometers"), a
       figure pinned from the Python port; round it like the Weather app's
-      Visibility line.
+      Visibility line. Done 2026-12-11: it is rounded the same way as the
+      Weather app's line ("visibility 2.4 kilometers").
+- [ ] (Found along the way) The imperial conditions line says "visibility
+      1 miles" in a thunderstorm. It was left byte for byte, as pinned from
+      the Python port.
 - [ ] (Found along the way) Cloud layer codes 35 to 39 appear at Toronto
       Pearson and are not in the SWOB guide's table 6.5.15; they are
       ignored, so that station's cloud amount never decides the sky.

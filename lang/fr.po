@@ -17214,6 +17214,22 @@ msgstr "{what} : un contrôleur vous immobiliserait pour ça."
 msgid "{what}: an inspector would write this up."
 msgstr "{what} : un contrôleur vous dresserait procès-verbal pour ça."
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "Prévisions le long de l'itinéraire."
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "Prévisions le long de l'itinéraire. {join}."
+
 msgid "full closure"
 msgstr "fermeture complète"
 
@@ -17475,6 +17491,40 @@ msgstr "Alaska"
 
 msgid "Hawaii"
 msgstr "Hawaï"
+
+#. placeholders: {name}, {clock_text}
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr "Vous entrez dans {name}. Il est maintenant {clock_text}."
+
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "Il est maintenant {clock_text}."
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves ahead {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves back {amount}. It is now {clock_text}."
+msgstr ""
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -17829,15 +17879,6 @@ msgstr "Fin de zone {reason}."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "Fin de zone {reason}. Limite de vitesse {speed_value}."
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "Vous entrez dans {name}. Il est maintenant {clock_text}."
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "Il est maintenant {clock_text}."
 
 msgid "approaching"
 msgstr "à l'approche"
@@ -19217,9 +19258,9 @@ msgstr "observation {observation} ; traitée comme {value} pour la conduite"
 msgid "{g} miles"
 msgstr "{g} miles"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g} kilomètres"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -28339,14 +28380,6 @@ msgstr "Météo le long de l'itinéraire."
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "Météo le long de l'itinéraire. {join}."
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "Prévisions le long de l'itinéraire."
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "Prévisions le long de l'itinéraire. {join}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -54810,6 +54843,9 @@ msgstr "{count} centimètres"
 
 msgid "{count} centimeter"
 msgstr "{count} centimètre"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g} kilomètres"
 
 #~ msgid "A police officer stops you for a log check."
 #~ msgstr "Un policier vous arrête pour vérifier votre carnet de route."

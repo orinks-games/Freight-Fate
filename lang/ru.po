@@ -16847,6 +16847,22 @@ msgstr "{what}: за это инспектор поставит вам запр�
 msgid "{what}: an inspector would write this up."
 msgstr "{what}: за это инспектор выпишет нарушение."
 
+#. placeholders: {first}, {second}
+msgid "{first} and {second}"
+msgstr ""
+
+#. placeholders: {first}, {last}
+msgid "{first} to {last}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Forecast along the route."
+msgstr "Прогноз по маршруту."
+
+#. placeholders: {join}
+msgid "Forecast along the route. {join}."
+msgstr "Прогноз по маршруту. {join}."
+
 msgid "full closure"
 msgstr "полное перекрытие"
 
@@ -17108,6 +17124,40 @@ msgstr "Alaska"
 
 msgid "Hawaii"
 msgstr "Hawaii"
+
+#. placeholders: {name}, {clock_text}
+msgid "Crossing into {name}. It is now {clock_text}."
+msgstr "Въезжаем в {name}. Сейчас {clock_text}."
+
+#. placeholders: {clock_text}
+#. one sentence of a longer line
+msgid "It is now {clock_text}."
+msgstr "Сейчас {clock_text}."
+
+msgid "one hour"
+msgstr ""
+
+#. placeholders: {hours}
+msgid "{hours} hours"
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves ahead {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves ahead {amount}. It is now {clock_text}."
+msgstr ""
+
+#. placeholders: {amount}
+#. one sentence of a longer line
+msgid "The clock moves back {amount}."
+msgstr ""
+
+#. placeholders: {amount}, {clock_text}
+msgid "The clock moves back {amount}. It is now {clock_text}."
+msgstr ""
 
 #. placeholders: {base}
 msgid "{base} tomorrow"
@@ -17460,15 +17510,6 @@ msgstr "Конец зоны: {reason}."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "Конец зоны: {reason}. Ограничение скорости {speed_value}."
-
-#. placeholders: {name}, {clock_text}
-msgid "Crossing into {name}. It is now {clock_text}."
-msgstr "Въезжаем в {name}. Сейчас {clock_text}."
-
-#. placeholders: {clock_text}
-#. one sentence of a longer line
-msgid "It is now {clock_text}."
-msgstr "Сейчас {clock_text}."
 
 msgid "approaching"
 msgstr "приближаемся"
@@ -18840,9 +18881,9 @@ msgstr "наблюдение: {observation}; для вождения приня�
 msgid "{g} miles"
 msgstr "{g} {g:миля|мили|миль}"
 
-#. placeholders: {g}
-msgid "{g} kilometers"
-msgstr "{g} {g:километр|километра|километров}"
+#. placeholders: {km}
+msgid "{km} kilometers"
+msgstr ""
 
 #. placeholders: {visibility}
 msgid "visibility {visibility}"
@@ -27938,14 +27979,6 @@ msgstr "Погода по маршруту."
 #. placeholders: {join}
 msgid "Weather along the route. {join}."
 msgstr "Погода по маршруту. {join}."
-
-#. one sentence of a longer line
-msgid "Forecast along the route."
-msgstr "Прогноз по маршруту."
-
-#. placeholders: {join}
-msgid "Forecast along the route. {join}."
-msgstr "Прогноз по маршруту. {join}."
 
 #. placeholders: {destination}
 #. one sentence of a longer line
@@ -54277,6 +54310,9 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "{g} kilometers"
+#~ msgstr "{g} {g:километр|километра|километров}"
 
 #~ msgid "A police officer stops you for a log check."
 #~ msgstr "Полицейский останавливает вас для проверки журнала."

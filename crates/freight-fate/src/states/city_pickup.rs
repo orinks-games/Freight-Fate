@@ -35,6 +35,7 @@ use ff_core::settings::Settings;
 use ff_core::sim::hos::{limits, HosClock};
 use ff_core::sim::livestock::LIVESTOCK_CARGO_KEY;
 use ff_core::sim::real_weather_alerts::{route_option_weather_note, warm_route_alerts};
+use ff_core::sim::route_forecast::{forecast_line, StateStretch};
 use ff_core::sim::route_roadwork::{
     choose_dispatch_route, dispatch_route_line, route_option_note, route_planning_note,
     route_state_keys, DispatchRouting,
@@ -1728,9 +1729,21 @@ impl RouteSelectState {
                 } else {
                     None
                 };
+                // The career clock is Eastern; the curve reads the city's own.
+                let temperature_hours = if live_calendar {
+                    hours
+                } else {
+                    ff_core::sim::timezones::to_local(
+                        hours,
+                        ff_core::sim::timezones::city_zone(city),
+                    )
+                };
                 let kind = adjust_for_calendar(
                     kind,
-                    Some(observed.unwrap_or_else(|| temperature_c(city.climate(), hours))),
+                    Some(
+                        observed
+                            .unwrap_or_else(|| temperature_c(city.climate(), temperature_hours)),
+                    ),
                     Some(hours),
                 );
                 parts.push(format!("{spoken_city}: {}", kind.value()));
@@ -1741,24 +1754,29 @@ impl RouteSelectState {
             ctx.say(&format!("Weather along the route. {}.", parts.join(". ")));
             return;
         }
-        let mut regions: Vec<String> = Vec::new();
-        for city_name in &self.routes[route_index].cities {
+        // One stretch per state, province or territory in route order, its
+        // weather drawn from the first route city in it; leg miles count
+        // toward the state the leg starts in.
+        let route = &self.routes[route_index];
+        let mut stretches: Vec<StateStretch> = Vec::new();
+        for (i, city_name) in route.cities.iter().enumerate() {
             let Some(city) = world.cities.get(city_name) else {
                 continue;
             };
-            if regions.last() != Some(&city.region) {
-                regions.push(city.region.clone());
+            let miles = route.legs.get(i).map_or(0.0, |leg| leg.miles);
+            match stretches.last_mut() {
+                Some(last) if last.name == city.state => last.miles += miles,
+                _ => {
+                    let ws = WeatherSystem::new(&city.region, None, None, None, true);
+                    stretches.push(StateStretch {
+                        name: city.state.clone(),
+                        miles,
+                        weather: ws.current.value().to_string(),
+                    });
+                }
             }
         }
-        let parts: Vec<String> = regions
-            .iter()
-            .take(4)
-            .map(|region| {
-                let ws = WeatherSystem::new(region, None, None, None, true);
-                format!("{}: {}", region.replace('_', " "), ws.current.value())
-            })
-            .collect();
-        ctx.say(&format!("Forecast along the route. {}.", parts.join(". ")));
+        ctx.say(&forecast_line(&stretches));
     }
 
     fn start(&mut self, ctx: &mut GameContext, route_index: usize) {

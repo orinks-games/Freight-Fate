@@ -3,8 +3,8 @@
 //! pacenote (the limit section of `trip.py`).
 
 use crate::pyfmt::round_py_n;
-use crate::sim::hos::clock_text;
 use crate::sim::road_event_pacing::SPOKEN_CHARS_PER_REAL_S;
+use crate::sim::timezones::clock_change_line;
 use crate::sim::trip_models::*;
 use crate::sim::trip_route_helpers::zone_key;
 use crate::speech_text::SpokenMessage;
@@ -436,12 +436,13 @@ impl Trip {
         }
         let previous = self.last_timezone;
         self.last_timezone = zone;
+        // A new name on the same clock (Prince George's Pacific Time to
+        // Dawson Creek's Mountain Time, both UTC-7) is not a clock change.
+        if zone.offset_h == previous.offset_h {
+            return;
+        }
         // The new local time is the whole message.
-        let message = format!(
-            "Crossing into {}. It is now {}.",
-            zone.name,
-            clock_text(self.local_hour())
-        );
+        let message = clock_change_line(previous, zone, self.local_hour());
         self.emit(
             TripEventKind::TimezoneCrossing,
             SpokenMessage::new(message),

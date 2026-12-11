@@ -142,6 +142,7 @@
 
 ### Changed
 
+- **British Columbia is on its new year-round time.** The clock moves ahead one hour when you cross from Washington or Idaho, and no longer changes at the Yukon or Alberta line.
 - **On an icy upgrade too steep to climb, the game says so and points to your chains.**
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
@@ -252,6 +253,10 @@
 - **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
 - **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
 - **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
+- **The route forecast at the shipper names states and provinces, not weather regions.** An Alaska and Yukon route no longer reads as Pacific Northwest.
+- **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
+- **Simulated weather speaks metric visibility as a short number,** such as 2.4 kilometers.
+- **The clock line at a border crossing is always said.** It used to be dropped when the welcome line ran long.
 - **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
 - **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
 - **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.

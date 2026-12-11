@@ -699,6 +699,7 @@ impl Trip {
         trip.start_timezone = start_timezone;
         trip.timezone_crossings = crossings;
         trip.last_timezone = start_timezone;
+        trip.weather.set_zone(start_timezone);
         trip.stops = trip.place_stops();
         trip.traffic_manager.spawn_initial_traffic();
         trip.zones = trip.place_zones();

@@ -44,6 +44,7 @@ pub mod road_event_pacing;
 pub mod road_tally;
 pub mod road_texture;
 pub mod roadside_inspection;
+pub mod route_forecast;
 pub mod route_roadwork;
 pub mod runaway;
 pub mod season;

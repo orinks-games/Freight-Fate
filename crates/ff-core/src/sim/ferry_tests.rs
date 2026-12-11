@@ -487,3 +487,35 @@ fn a_passage_is_logged_by_the_rules_where_it_boards() {
     assert_eq!(boarding_rules(world, data(), &bel), HosRules::Us);
     assert_eq!(sailing_duty(world, data(), &bel), PassageDuty::OffDuty);
 }
+
+/// Tsawwassen to Duke Point keeps its published local times on British
+/// Columbia's year-round clock. `before` is the old UTC-8 clock, read the
+/// same way; the timetable is local, so only the Eastern hour moves.
+#[test]
+fn tsawwassen_sailings_keep_their_local_times_on_the_new_clock() {
+    use crate::sim::timezones::BC_PACIFIC;
+    let zone = port_zone(get_world(), data(), "TSA");
+    assert_eq!(zone, BC_PACIFIC);
+    let now = at("2026-01-15", 6.0, zone);
+    let after = next_sailing(route("TSA", "DUK"), zone, now, FerryClock::CAREER, 26.0).unwrap();
+    let before_now = at("2026-01-15", 6.0, PACIFIC);
+    let before = next_sailing(
+        route("TSA", "DUK"),
+        PACIFIC,
+        before_now,
+        FerryClock::CAREER,
+        26.0,
+    )
+    .unwrap();
+    let text =
+        |s: &Sailing, z: TimeZone, n: f64| day_and_time_text(FerryClock::CAREER, s.departs_h, n, z);
+    println!(
+        "Tsawwassen to Duke Point, 6 AM January 15: before {} (Eastern hour {:.2}), after {} (Eastern hour {:.2})",
+        text(&before, PACIFIC, before_now),
+        before.departs_h.rem_euclid(24.0),
+        text(&after, zone, now),
+        after.departs_h.rem_euclid(24.0),
+    );
+    assert_eq!(text(&before, PACIFIC, before_now), text(&after, zone, now));
+    assert_eq!(after.departs_h - now, before.departs_h - before_now);
+}
