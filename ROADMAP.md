@@ -5052,10 +5052,12 @@ in the sections below stay open and do not block 2.0.
 
 **Release gates**
 
-- [ ] orinks.net takes the 2.0 profile fields in production and one live
+- [x] orinks.net takes the 2.0 profile fields in production and one live
       2.0 backup goes through
       ([blocker](#working-week-and-home-terminal),
-      [first nightly](#the-first-20-nightly)).
+      [first nightly](#the-first-20-nightly)). Checked 2026-12-11: a public
+      profile backed up on 2026-12-10 names a 2.0 carrier and a 2.0-only
+      Quebec city.
 - [ ] An alpha from the synced branch that the owner plays before the
       merge into dev
       ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
@@ -5377,7 +5379,7 @@ remain planned or explicitly deferred.
       support tomorrow-morning pickup windows; and owner-operators hear
       destination market conditions and plain-English lane-rate notes on the
       dispatch board and job details.
-- [ ] **BLOCKER (2.0 tester release): orinks.net profile integrity export.**
+- [x] **BLOCKER (2.0 tester release): orinks.net profile integrity export.**
       Checked 2026-11-21: the site already accepted 2.0 backups (it stopped
       demanding an exact field list in August), but a 2.0 public profile
       lost its carrier and Alaska, BC and Yukon city names. Fixed on
@@ -5396,6 +5398,16 @@ remain planned or explicitly deferred.
       from a 2.0 build (the agent `--staging` site address still points at
       the retired Vercel preview, and the current preview reads production
       data). The public profile does not show the home terminal yet.
+      Met 2026-12-11: the site's 2.0 export on `dev` and `main` matches
+      this branch's file byte for byte, and live production profiles read
+      2.0 backups. One profile backed up on 2026-12-10 names a 2.0 carrier
+      and a 2.0-only Quebec city; others name the livestock handling
+      certificate and 2.0-only Ontario cities.
+- [ ] (Found along the way) The agent `--staging` address still points at
+      the retired Vercel preview, which answers 404. No staging site exists
+      to point it at: the only live preview reads production data, and an
+      agent session must never reach production. `--staging` stays dead
+      until a staging backend comes back.
 
 <a id="career-carriers-slices-24"></a>
 
@@ -6581,11 +6593,13 @@ with one `next(event)` and a transition table test.
       city-level feed yard picks, the footing thresholds (0.15 g firm,
       0.28 g scramble, assumed), the $135 washout, the trailer prices, and
       the 5-minute check. Each is labelled assumed where it is set.
-- [ ] (Found along the way) **orinks.net's profile invariants** need a
+- [x] (Found along the way) **orinks.net's profile invariants** need a
       regen when 2.0 reaches the site, so a public profile names the
       livestock handling certificate and prices the livestock trailer. The
       site does not refuse a save that holds either; it only leaves them
-      unnamed.
+      unnamed. Done: the site's 2.0 export has the certificate and the
+      livestock trailer, and live profiles name the certificate
+      (checked 2026-12-11).
 
 <a id="reefer-apu-and-fuel-island-hotel-power-20-candidates"></a>
 
@@ -6770,9 +6784,9 @@ one-channel rule is in [October 26](#october-26-the-road-to-the-20-nightlies-fou
       suffix, such as `Road Star (Career 2)`, which 1.9 names cannot produce.
       Same-name 1.9 backups keep their own revisions and conflicts;
       both slots remain available for explicit restore into the local career.
-- [ ] The orinks.net profile export accepts the new fields and labels: done
-      on orinks-net `dev`, waiting on the merge to production and one live
-      2.0 backup (see the blocker above).
+- [x] The orinks.net profile export accepts the new fields and labels: live
+      on production, and live 2.0 backups read on public profiles
+      (checked 2026-12-11; see the blocker above).
 - [ ] Curate the branch's ~110 unreleased changelog lines; the manual's
       hours-of-service and home-terminal pages. (`l10n-extract` ran with
       the sync.)
@@ -7888,9 +7902,12 @@ a carrier slice (owner, 2026-10-26).
       direction from its number's parity; I-195 (east and west) and I-295
       over the Delaware Memorial Bridge are corrected by table, and other
       three-digit Interstates have not been checked.
-- [ ] (Found along the way) orinks.net's Career 2.0 catalog export
+- [x] (Found along the way) orinks.net's Career 2.0 catalog export
       (`data/freight-fate-profile-invariants-career-2.json`) lists 651
       cities against the branch's 805; refresh it before 2.0 cloud saves.
+      Done: alpha publishes regenerated it. On 2026-12-11 the site's copy on
+      `dev` and `main` matched this branch byte for byte (863 cities, 69
+      carriers).
 
 ### Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)
 
@@ -8348,8 +8365,11 @@ a carrier slice (owner, 2026-10-26).
 - [x] With no pack, or a clip that will not read, the station is off the
       dial and a favorite or last station falls back; a clip that goes
       missing mid-drive is skipped.
-- [ ] (Found along the way) Publish the pack at its pinned address before
+- [x] (Found along the way) Publish the pack at its pinned address before
       the branch merges, or release builds fail at the verify step.
+      Published 2026-11-30. On 2026-12-11 every pack the branch pins (the
+      two music packs, nine station packs, The Sticky and Channel 3000)
+      downloaded at its pinned address with its pinned size and SHA-256.
 - [ ] (Found along the way) The manifest marks 17 of the 34 songs
       explicit, and nothing in the game reads the mark; no station handles
       explicit songs today.
