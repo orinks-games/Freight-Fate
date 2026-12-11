@@ -21,14 +21,15 @@ mod crossing;
 mod interchange;
 mod lane_gaps;
 mod leg;
+mod roadside_stop_words;
 mod street;
 pub use crossing::{
     CrossingLoad, EscortRule, HazardClass, HazmatHours, HazmatRule, RoadCrossing, WindDecision,
     WindRule,
 };
 pub use interchange::{
-    destinations_without_via, format_route_ref, join_destinations, name_provincial_routes,
-    provincial_route, route_token, Interchange,
+    can_be_destination_exit, destinations_without_via, format_route_ref, join_destinations,
+    name_provincial_routes, provincial_route, route_token, Interchange,
 };
 pub use lane_gaps::{LanePiece, SHORT_LANE_GAP_MI};
 pub use leg::{BillboardBan, CorridorBuilder, CorridorDetail, DetailSource, Leg, Route, NO_LEG_ID};

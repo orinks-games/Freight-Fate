@@ -37,11 +37,56 @@ const SIGNED_AGAINST_ITS_ENDS: &[(&str, &str, &str, &str, &str)] = &[(
     "North",
 )];
 
-/// Odd-numbered routes signed east and west, against the parity rule: a
-/// three-digit Interstate's first digit says spur or loop, not the axis.
-/// I-195 is signed east and west in New Jersey (Trenton to Wall) and in
-/// Rhode Island and Massachusetts (FHWA Route Log, Table 2).
-const ODD_BUT_EAST_WEST: &[&str] = &["I-195"];
+/// Three-digit Interstates signed on the other axis from their number's
+/// parity: `(route, state, signed north and south)`. A three-digit route's
+/// first digit says spur or loop, not the axis, so each was read from
+/// OpenStreetMap's route relation (named above its row) for that route in that state (the member
+/// ways' north/south or east/west roles, or the relation's `direction`),
+/// planet file of 2026-12-07, for every leg that rides one. I-195 is also
+/// signed east and west in Rhode Island and Massachusetts (FHWA Route Log,
+/// Table 2). The route matches anywhere in a leg's label ("QEW / I-190"),
+/// and the state is either end's.
+const SIGNED_AXIS: &[(&str, &str, bool)] = &[
+    // OSM route relation 128214
+    ("I-190", "NY", true),
+    // OSM route relation 1694950; FHWA Route Log, Table 2
+    ("I-195", "MA", false),
+    // OSM route relation 414743
+    ("I-195", "NJ", false),
+    // OSM route relations 22449558 and 22449559; FHWA Route Log, Table 2
+    ("I-195", "RI", false),
+    // OSM route relation 1603596
+    ("I-270", "MD", true),
+    // OSM route relation 1260412
+    ("I-380", "IA", true),
+    // OSM route relations 318795 and 318796
+    ("I-390", "NY", true),
+    // OSM route relation 932202
+    ("I-476", "PA", true),
+    // OSM route relation 1676445
+    ("I-495", "NY", false),
+    // OSM route relation 1695586
+    ("I-530", "AR", true),
+    // OSM route relations 156070 and 156071
+    ("I-680", "CA", true),
+    // OSM route relations 156348 and 74660
+    ("I-880", "CA", true),
+];
+
+/// Whether `highway` between two cities is signed north and south (`Some(true)`)
+/// or east and west (`Some(false)`) against its number's parity, from
+/// [`SIGNED_AXIS`]; `None` follows the parity rule.
+fn signed_axis(highway: &str, a_state: &str, b_state: &str) -> Option<bool> {
+    SIGNED_AXIS
+        .iter()
+        .find(|(route, state, _)| {
+            (a_state == *state || b_state == *state)
+                && highway
+                    .split(|c: char| c == '/' || c.is_whitespace())
+                    .any(|token| token == *route)
+        })
+        .map(|(_, _, north_south)| *north_south)
+}
 
 /// Signed heading for onramp/merge framing ("Merge onto I-95 South...").
 ///
@@ -93,7 +138,8 @@ pub fn leg_heading(world: &World, highway: &str, from_city: &str, to_city: &str)
     // Python `int(match.group()) % 2`: a very long digit run still parses
     // there; here a parse failure reads as even, which no real shield hits.
     let number: u128 = m.as_str().parse().unwrap_or(0);
-    if number % 2 == 1 && !ODD_BUT_EAST_WEST.contains(&highway) {
+    let north_south = signed_axis(highway, &a.state_code, &b.state_code).unwrap_or(number % 2 == 1);
+    if north_south {
         // odd -> north/south route
         return if b.lat >= a.lat { "North" } else { "South" };
     }

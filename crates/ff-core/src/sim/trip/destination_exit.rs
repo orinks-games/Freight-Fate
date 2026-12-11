@@ -185,10 +185,33 @@ pub fn scan_destination_exit(
             0.0
         };
         for ix in leg.interchanges() {
-            let exit_label = ix.exit_label();
-            if exit_label.is_empty() {
+            if !ix.can_be_destination_exit() {
                 continue;
             }
+            // An exit with no number only where the street chain from its
+            // ramp to the facility is baked: the chains were baked from
+            // numbered exits, and a delivery that left the highway where no
+            // chain starts would lose its streets. Each such trip switches
+            // over as its chain is baked.
+            if ix.exit_ref.trim().is_empty() {
+                let terminal = if forward {
+                    ix.ramp_terminal_node_forward
+                } else {
+                    ix.ramp_terminal_node_backward
+                };
+                let chained = match (&trip.arrival_facility, terminal) {
+                    (Some((city, location)), Some(node)) => {
+                        world.facility_has_exit_chain(city, location, node)
+                    }
+                    _ => false,
+                };
+                if !chained {
+                    continue;
+                }
+            }
+            // Empty for an exit with no number: the drive then calls it by
+            // its phrase ("exit for NJ-129 North toward Trenton").
+            let exit_label = ix.exit_label();
             let offset = along(ix.at_mi);
             if offset < border_floor {
                 continue;
