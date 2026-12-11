@@ -17,7 +17,7 @@ use crate::transcript_cruise_support::*;
 
 /// Right lane of two at 65 on cruise, full lane keeping, automatic braking
 /// on, nothing else on the road, at `time_scale`.
-fn on_the_bench(name: &str, time_scale: f64) -> PlaytestHarness {
+pub(crate) fn on_the_bench(name: &str, time_scale: f64) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
     harness.app.ctx.settings.speed_keeper = false;
     harness.app.ctx.settings.automatic_emergency_braking = true;

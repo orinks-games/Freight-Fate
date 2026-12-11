@@ -306,9 +306,17 @@ impl DrivingState {
         // this sends, including that first one, carries the pay consequence
         // (an exception, a claim, a refused load), and the category governs
         // the whole line, not just the tail. MONEY, not COACHING.
+        //
+        // Queued, never interrupting. A collision is what usually moves the
+        // load this far, and its "Collision!" line is the one being spoken
+        // when this arrives. Cutting it made the speech layer hand the cut
+        // line back afterwards, so the driver heard the collision twice
+        // (alpha drive sweep, I-55, 2026-12-11). Important, so it waits its
+        // turn rather than being dropped as stale chatter.
         ctx.say_event_with(
             message,
-            SayEvent::new()
+            SayEvent::queued()
+                .priority(EventPriority::Important)
                 .key("cargo_condition")
                 .category(SpeechCategory::Money),
         );

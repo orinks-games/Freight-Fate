@@ -221,6 +221,7 @@
 
 ### Fixed
 
+- **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
