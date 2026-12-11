@@ -54,7 +54,7 @@ use serde::Deserialize;
 use super::curve_road;
 use super::data_resources::{baked, country_gameplay_text_at, data_path, data_root};
 use super::world::{get_world, World};
-use super::world_models::{Leg, Route};
+use super::world_models::{HpmsTerrain, Leg, Route};
 
 /// The advisory at or below which a curve is an EXTREME CLAIM about the road,
 /// used by the artifact screens to ask "could a road here really do this?".
@@ -514,6 +514,45 @@ pub fn leg_is_level(leg: &Leg) -> bool {
         .is_some_and(|terrain| terrain.terrain_type == HPMS_TERRAIN_LEVEL)
 }
 
+/// What the flat-ground screen knows about one leg: the floor its bends are
+/// held to, and where along it the ground is level.
+///
+/// A leg whose stretches were read from an elevation model (Canada, Alaska)
+/// carries the class of each one, so a bend on a rolling or mountainous leg
+/// is judged by the ground it sits on. Lethbridge to Cranbrook is rolling as
+/// a leg, but crosses prairie before the Crowsnest: a bend under the floor
+/// there is the map's, not the road's. A leg with no stretches keeps its one
+/// class.
+#[derive(Debug, Clone)]
+pub struct LevelGround {
+    pub floor: f64,
+    terrain: HpmsTerrain,
+    /// Leg miles, set when this entry serves the leg's reverse key and so
+    /// counts its miles from the other end.
+    mirrored_miles: Option<f64>,
+}
+
+impl LevelGround {
+    /// Is the ground level at `at_mi`, counted along the key's direction?
+    /// Every mile of a level leg is.
+    pub fn is_level_at(&self, at_mi: f64) -> bool {
+        if self.terrain.terrain_type == HPMS_TERRAIN_LEVEL {
+            return true;
+        }
+        let at = self.mirrored_miles.map_or(at_mi, |miles| miles - at_mi);
+        self.terrain.type_at(at) == HPMS_TERRAIN_LEVEL
+    }
+}
+
+/// True where any mile of the leg is level ground.
+fn has_level_ground(terrain: &HpmsTerrain) -> bool {
+    terrain.terrain_type == HPMS_TERRAIN_LEVEL
+        || terrain
+            .stretches
+            .iter()
+            .any(|s| s.terrain_type == HPMS_TERRAIN_LEVEL)
+}
+
 /// The speed this leg is built for, from its own baked limits.
 ///
 /// The posted limit is the honest stand-in for design speed and it is real
@@ -557,23 +596,54 @@ pub fn leg_design_speed(leg: &Leg) -> f64 {
     }
 }
 
-/// `"a:b"` -> radius floor, for legs flat enough to judge. Absent key
-/// means "do not screen this leg's curves".
-pub fn screenable_legs() -> HashMap<String, f64> {
+/// `"a:b"` -> radius floor and level ground, for legs with any ground flat
+/// enough to judge. Absent key means "do not screen this leg's curves".
+pub fn screenable_legs() -> HashMap<String, LevelGround> {
     screenable_legs_of(get_world())
 }
 
 /// [`screenable_legs`] against a world handed in, so the baker can screen
 /// against the world it just loaded instead of the process singleton.
-pub fn screenable_legs_of(world: &World) -> HashMap<String, f64> {
+///
+/// A level leg screens its own key and its reverse key, every mile of both,
+/// as it always has. Stretches only add to that: a leg classed rolling or
+/// mountainous whose stretches find level ground screens those stretches on
+/// its own key, and on its reverse key where no leg is stored that way.
+/// They never take a mile off a level leg's screen: on a leg the class calls
+/// level, relief over 40 ft within a mile is mostly interchange fill and
+/// river banks beside a road that does not bend for them.
+pub fn screenable_legs_of(world: &World) -> HashMap<String, LevelGround> {
     let mut out = HashMap::new();
+    let entry = |leg: &Leg, terrain: &HpmsTerrain, mirrored: bool| LevelGround {
+        floor: min_radius_ft(leg_design_speed(leg)),
+        terrain: terrain.clone(),
+        mirrored_miles: mirrored.then_some(leg.miles),
+    };
     for leg in &world.legs {
-        if !leg_is_level(leg) {
+        let Some(terrain) = leg.hpms_terrain() else {
             continue;
+        };
+        if terrain.terrain_type == HPMS_TERRAIN_LEVEL {
+            out.insert(format!("{}:{}", leg.a, leg.b), entry(leg, terrain, false));
+            out.insert(format!("{}:{}", leg.b, leg.a), entry(leg, terrain, true));
         }
-        let floor = min_radius_ft(leg_design_speed(leg));
-        out.insert(format!("{}:{}", leg.a, leg.b), floor);
-        out.insert(format!("{}:{}", leg.b, leg.a), floor);
+    }
+    let stored: HashSet<String> = world
+        .legs
+        .iter()
+        .map(|leg| format!("{}:{}", leg.a, leg.b))
+        .collect();
+    for leg in &world.legs {
+        let Some(terrain) = leg.hpms_terrain().filter(|t| has_level_ground(t)) else {
+            continue;
+        };
+        out.entry(format!("{}:{}", leg.a, leg.b))
+            .or_insert_with(|| entry(leg, terrain, false));
+        let reverse = format!("{}:{}", leg.b, leg.a);
+        if !stored.contains(&reverse) {
+            out.entry(reverse)
+                .or_insert_with(|| entry(leg, terrain, true));
+        }
     }
     out
 }
@@ -893,8 +963,12 @@ pub fn build_from_sources(
                 // Fourth screen: any class, any route -- a bend tighter than
                 // the road's own design speed allows, on ground with no
                 // relief to justify it. See is_flat_ground_artifact.
-                let floor = screenable.get(&row.leg).copied();
-                if !connector && floor.is_some_and(|floor| is_flat_ground_artifact(&row, floor)) {
+                let ground = screenable.get(&row.leg);
+                if !connector
+                    && ground.is_some_and(|g| {
+                        g.is_level_at(row.apex_mi) && is_flat_ground_artifact(&row, g.floor)
+                    })
+                {
                     continue;
                 }
                 // Connector arcs (interchange ramps) stay in the data with
@@ -1372,5 +1446,54 @@ mod tests {
         assert!(!leg_is_level(&with(Some(2))));
         assert!(!leg_is_level(&with(Some(3))));
         assert!(leg_is_level(&with(Some(1))));
+    }
+
+    #[test]
+    fn test_a_bend_is_judged_by_the_ground_under_it() {
+        // Lethbridge to Cranbrook is rolling as a leg, but it starts on the
+        // prairie. A stretch class says where the ground is level, and the
+        // screen reads it at the bend; past the last stretch, and on a leg
+        // with none, the leg's one class stands.
+        use crate::data::world_models::TerrainStretch;
+        let stretch = |start_mi, end_mi, terrain_type| TerrainStretch {
+            start_mi,
+            end_mi,
+            terrain_type,
+        };
+        let terrain = HpmsTerrain {
+            terrain_type: 2,
+            stretches: vec![stretch(0.0, 90.0, 1), stretch(90.0, 191.0, 3)],
+            ..Default::default()
+        };
+        let own = LevelGround {
+            floor: 1815.0,
+            terrain: terrain.clone(),
+            mirrored_miles: None,
+        };
+        assert!(has_level_ground(&terrain));
+        assert!(own.is_level_at(18.6));
+        assert!(!own.is_level_at(143.6));
+        assert!(!own.is_level_at(191.0)); // the leg's end is in the last stretch
+        let reverse = LevelGround {
+            mirrored_miles: Some(191.0),
+            ..own.clone()
+        };
+        assert!(!reverse.is_level_at(18.6));
+        assert!(reverse.is_level_at(143.6));
+        // A level leg stays level end to end, whatever its stretches say.
+        let level = LevelGround {
+            terrain: HpmsTerrain {
+                terrain_type: 1,
+                ..terrain.clone()
+            },
+            ..own.clone()
+        };
+        assert!(level.is_level_at(143.6));
+        let one_class = HpmsTerrain {
+            terrain_type: 2,
+            ..Default::default()
+        };
+        assert!(!has_level_ground(&one_class));
+        assert_eq!(one_class.type_at(5.0), 2);
     }
 }

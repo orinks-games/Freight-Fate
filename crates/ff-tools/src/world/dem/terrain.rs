@@ -78,6 +78,11 @@ const WINDOW_EPS_MI: f64 = 1e-6;
 
 /// The median height range within [`WINDOW_MI`] of each point.
 pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
+    median(&mut relief_ranges(at_mi, heights))
+}
+
+/// The height range within [`WINDOW_MI`] of each point, point by point.
+pub fn relief_ranges(at_mi: &[f64], heights: &[f64]) -> Vec<f64> {
     let n = at_mi.len();
     let mut ranges = Vec::with_capacity(n);
     let (mut lo, mut hi) = (0usize, 0usize);
@@ -96,7 +101,64 @@ pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
             .fold((f64::MAX, f64::MIN), |(a, b), h| (a.min(*h), b.max(*h)));
         ranges.push(max - min);
     }
-    median(&mut ranges)
+    ranges
+}
+
+/// Each point's class by the leg rule's own measure and boundaries, run
+/// together into `(start_mi, end_mi, type)` stretches that cover the leg
+/// from 0 to `miles`. A run ends halfway between its last point and the
+/// next run's first.
+pub fn stretches(
+    at_mi: &[f64],
+    heights: &[f64],
+    miles: f64,
+    rolling: f64,
+    mountain: f64,
+) -> Vec<(f64, f64, i64)> {
+    let ranges = relief_ranges(at_mi, heights);
+    let mut out: Vec<(f64, f64, i64)> = Vec::new();
+    for (i, relief) in ranges.iter().enumerate() {
+        let kind = class_for(*relief, rolling, mountain).0;
+        match out.last_mut() {
+            Some(last) if last.2 == kind => {}
+            Some(last) => {
+                let cut = ff_core::pyfmt::round_py_n((at_mi[i - 1] + at_mi[i]) / 2.0, 2);
+                last.1 = cut;
+                out.push((cut, cut, kind));
+            }
+            None => out.push((0.0, 0.0, kind)),
+        }
+    }
+    if let Some(last) = out.last_mut() {
+        last.1 = miles;
+    }
+    out.retain(|s| s.1 > s.0);
+    out
+}
+
+/// Where the stretch sentence starts in a record's source.
+const STRETCH_MARK: &str = " Stretches: DERIVED";
+
+/// [`stretches`] as the leg stores them: one line of `start-end:type`
+/// entries, comma separated. A leg has dozens, and the map's JSON layout
+/// would spend five lines on each as arrays.
+fn stretch_text(at_mi: &[f64], heights: &[f64], miles: f64, rolling: f64, mountain: f64) -> String {
+    stretches(at_mi, heights, miles, rolling, mountain)
+        .into_iter()
+        .map(|(a, b, k)| format!("{}-{}:{k}", Value::from(a).py_str(), Value::from(b).py_str()))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// What the stretch list adds to the record's source.
+pub fn stretch_source(rolling: f64, mountain: f64) -> String {
+    format!(
+        " Stretches: DERIVED by the same rule point by point. Each tenth of a mile takes the \
+         class of its own height range within {WINDOW_MI} mi either side ({rolling:.0} ft \
+         rolling, {mountain:.0} ft mountainous); a run of one class is a stretch, \
+         written start_mi-end_mi:type and cut halfway between its last point and the next \
+         run's first."
+    )
 }
 
 fn median(v: &mut [f64]) -> f64 {
@@ -287,29 +349,62 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let relief = median_relief_ft(&r.at_mi, &r.heights);
         let (kind, name) = class_for(relief, rolling, mountain);
         let canadian = crate::world::country::leg_touches(&world, leg, "CA");
+        let runs = stretch_text(&r.at_mi, &r.heights, r.miles, rolling, mountain);
         if only.is_some() {
-            println!("  {id}: relief {relief:.0} ft, {name}");
+            println!(
+                "  {id}: relief {relief:.0} ft, {name}, {} stretches",
+                runs.split(", ").count()
+            );
         }
         if !canadian {
             // Alaska keeps HPMS, an official reading, for both its class and
-            // its terrain word; a disagreement is listed, not written.
+            // its terrain word; a disagreement is listed, not written. Its
+            // stretches are written beside the HPMS class, so the curve
+            // screen can judge a bend by the ground it sits on.
             if let Some(h) = hpms_of(leg).filter(|h| *h != kind) {
                 disagree.push(format!(
                     "{id}: HPMS {}, relief {relief:.0} ft reads {name}",
                     super::super::layers::hpms::terrain::terrain_name(h).unwrap_or("?")
                 ));
             }
+            let before = leg.clone();
+            let corridor = corridor_mut(leg)?;
+            if let Some(Value::Object(row)) = corridor.get_mut("hpms_terrain") {
+                let read = row
+                    .get("source")
+                    .map(Value::py_str)
+                    .unwrap_or_default();
+                let read = read.split(STRETCH_MARK).next().unwrap_or_default().to_string();
+                row.insert(
+                    "source",
+                    Value::from(format!("{read}{}", stretch_source(rolling, mountain))),
+                );
+                row.insert("stretches", Value::from(runs.as_str()));
+            }
+            if *leg != before {
+                changed += 1;
+            }
             continue;
         }
         *tally.entry(name).or_default() += 1;
         let before = leg.clone();
         {
+            let text = format!(
+                "{}{}",
+                source(
+                    rolling,
+                    mountain,
+                    "Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where \
+                     a leg leaves Canada)"
+                ),
+                stretch_source(rolling, mountain)
+            );
             let row = Value::Object(crate::pyobj! {
                 "type" => kind,
                 "name" => name,
                 "sections" => 0i64,
-                "source" => source(rolling, mountain, "Natural Resources Canada MRDEM-30 \
-                    (and USGS 3DEP 1/3 arc-second where a leg leaves Canada)").as_str(),
+                "source" => text.as_str(),
+                "stretches" => runs.as_str(),
             });
             corridor_mut(leg)?.insert("hpms_terrain", row);
         }
@@ -423,6 +518,22 @@ mod tests {
         let a = median_relief_ft(&at, &h);
         let b = median_relief_ft(&rev_at, &rev_h);
         assert!((a - b).abs() < 1e-9, "{a} {b}");
+    }
+
+    #[test]
+    fn stretches_cover_the_leg_and_follow_the_ground() {
+        // Ten flat miles, then ten that swing 300 ft a mile.
+        let at: Vec<f64> = (0..=200).map(|i| i as f64 * 0.1).collect();
+        let h: Vec<f64> = at
+            .iter()
+            .map(|m| if *m < 10.0 { 1000.0 } else { 1000.0 + 150.0 * (m * 3.0).sin() })
+            .collect();
+        let runs = stretches(&at, &h, 20.0, ROLLING_FT, MOUNTAIN_FT);
+        assert_eq!(runs.first().map(|r| (r.0, r.2)), Some((0.0, 1)));
+        assert_eq!(runs.last().map(|r| (r.1, r.2)), Some((20.0, 3)));
+        assert!(runs.windows(2).all(|w| w[0].1 == w[1].0 && w[0].2 != w[1].2));
+        // Level until the window first reaches the hills a mile ahead.
+        assert!((runs[0].1 - 9.05).abs() < 0.11, "{runs:?}");
     }
 
     #[test]
