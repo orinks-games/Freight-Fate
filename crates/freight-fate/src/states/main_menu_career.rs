@@ -59,13 +59,7 @@ impl CareerStartState {
         let home_city = ctx.world.resolve_city_key(home_city);
         let options = start_options_for_home_city(ctx.world, &home_city);
         Self {
-            menu: MenuCore::new("Career start").with_intro_help(
-                "Only carriers that hire in your home city are listed. Each one says where your \
-                 truck starts: that carrier's nearest terminal. Company starts use assigned \
-                 carrier equipment. The carrier pays fuel, repairs, insurance, and trailer \
-                 support. The owner-operator start is higher risk: you own a brand-new truck and \
-                 pay business costs from day one. Enter selects, Escape goes back.",
-            ),
+            menu: MenuCore::new("Career start").with_intro_help("Enter selects, Escape goes back."),
             driver_name: driver_name.to_string(),
             home_city,
             options,

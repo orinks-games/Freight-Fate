@@ -394,9 +394,10 @@ fn test_new_career_start_menu_lists_company_and_owner_operator() {
     assert!(rows
         .iter()
         .any(|label| label.contains("Owner-operator start")));
+    // What each start costs lives on its row's help, where F1 finds it; the
+    // menu's intro is heard only when it has no rows (director, 2026-12-11).
     let intro = with_state::<CareerStartState, _>(&app, |s, _| s.intro_help().to_string());
-    assert!(intro.contains("assigned carrier equipment"));
-    assert!(intro.contains("higher risk"));
+    assert_eq!(intro, "Enter selects, Escape goes back.");
 }
 
 #[test]

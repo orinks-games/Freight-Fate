@@ -22,6 +22,13 @@
 //! - A leg whose read miles are under half its length keeps what it had: a
 //!   leg-level value has to describe most of the leg it stands for. The run
 //!   lists those legs.
+//! - A road stored both ways is one road: the two legs are judged together.
+//!   Their read miles are pooled for the read share and for `divided`, so
+//!   both directions say the same; each keeps its own `lanes` (a carriageway
+//!   can carry more lanes one way than the other) unless its own reading is
+//!   too thin, when it takes the pooled count. Each leg's archived route
+//!   follows its own carriageway, so on a road that is twinned for about
+//!   half its length one direction could read divided and the other not.
 //!
 //! The run prints every leg whose values change, and each leg's gap share.
 //! It never writes `corridor.lane_segments`.
@@ -45,7 +52,10 @@ const SOURCE: &str = "Derived from corridor.lane_segments (OpenStreetMap lanes t
                       the lanes on the driver's side over the read miles only (oneway: the \
                       tagged count; two-way: the smaller tagged side, else half the total, at \
                       least 1); divided is true when more than half the read miles are oneway \
-                      carriageways. Gaps with no lanes tag are left out.";
+                      carriageways. Gaps with no lanes tag are left out. A road stored both \
+                      ways is judged on both legs' read miles together: one divided value for \
+                      both, and the pooled lanes where a leg's own reading covers under half \
+                      of it.";
 
 /// One read stretch: its miles, lanes on the driver's side, and whether it
 /// is a oneway carriageway.
@@ -111,6 +121,32 @@ pub fn derive(stretches: &[Stretch], leg_miles: f64) -> Option<Derived> {
     })
 }
 
+/// The leg-level values for one leg of a road that may also be stored the
+/// other way (`partner`: that leg's read stretches and miles). Both legs of
+/// a pair get the same `divided` and the same verdict on read share.
+pub fn derive_pair(
+    own: &[Stretch],
+    own_miles: f64,
+    partner: Option<(&[Stretch], f64)>,
+) -> Option<Derived> {
+    let Some((other, other_miles)) = partner else {
+        return derive(own, own_miles);
+    };
+    let pooled: Vec<Stretch> = own.iter().chain(other).copied().collect();
+    let both = derive(&pooled, own_miles + other_miles)?;
+    let lanes = derive(own, own_miles).map_or(both.lanes, |d| d.lanes);
+    Some(Derived {
+        lanes,
+        divided: both.divided,
+        read_share: both.read_share,
+    })
+}
+
+fn reverse_id(id: &str) -> String {
+    let (a, b) = id.split_once(':').unwrap_or_default();
+    format!("{b}:{a}")
+}
+
 fn stretches(leg: &Value) -> Vec<Stretch> {
     let int = |s: &Value, k: &str| s.get(k).and_then(Value::as_i64).unwrap_or(0);
     leg.get("corridor")
@@ -160,12 +196,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let only = Only::parse(&args);
     let mut run = Run::load()?;
     let world = run.world.clone();
+    let in_scope =
+        |leg: &Value| crate::world::country::leg_touches(&world, leg, "CA") || in_alaska(leg);
+    // Every in-scope leg's reading, so a leg can be judged with its reverse
+    // whatever `--only` names (`Only::wants` takes both directions anyway).
+    let readings: std::collections::HashMap<String, (Vec<Stretch>, f64)> = world
+        .get("legs")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|leg| in_scope(leg))
+        .map(|leg| (leg_id(leg), (stretches(leg), leg_miles(leg))))
+        .collect();
     let (mut changed, mut same, mut thin) = (0, 0, Vec::new());
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
-        if !only.wants(&id)
-            || !(crate::world::country::leg_touches(&world, leg, "CA") || in_alaska(leg))
-        {
+        if !only.wants(&id) || !in_scope(leg) {
             continue;
         }
         let miles = leg_miles(leg);
@@ -176,7 +222,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         } else {
             1.0
         };
-        let Some(d) = derive(&read, miles) else {
+        let partner = readings
+            .get(&reverse_id(&id))
+            .map(|(s, m)| (s.as_slice(), *m));
+        let Some(d) = derive_pair(&read, miles, partner) else {
             thin.push(format!("{id} ({:.0}% gaps)", gap * 100.0));
             continue;
         };
@@ -260,5 +309,41 @@ mod tests {
         assert_eq!(d.lanes, 2);
         let d = derive(&[s(70.0, 3, true), s(30.0, 1, false)], 100.0).unwrap();
         assert_eq!((d.lanes, d.divided), (3, true));
+    }
+
+    #[test]
+    fn both_directions_of_one_road_agree_on_divided() {
+        // St. John's to Clarenville: each way reads the twinned miles on
+        // its own carriageway, so one way lands just over half and the
+        // other just under. Together they are one answer.
+        let west = [s(45.9, 2, true), s(44.2, 1, false)];
+        let east = [s(41.6, 2, true), s(44.1, 1, false)];
+        assert!(derive(&west, 118.0).unwrap().divided);
+        assert!(!derive(&east, 118.0).unwrap().divided);
+        let w = derive_pair(&west, 118.0, Some((&east, 118.0))).unwrap();
+        let e = derive_pair(&east, 118.0, Some((&west, 118.0))).unwrap();
+        assert_eq!(w.divided, e.divided);
+        assert!(!w.divided);
+    }
+
+    #[test]
+    fn a_pair_keeps_each_way_s_own_lanes_unless_one_reads_too_little() {
+        // Three lanes one way, four the other: each keeps its own.
+        let a = derive_pair(&[s(10.0, 3, true)], 10.0, Some((&[s(10.0, 4, true)], 10.0)));
+        assert_eq!(a.map(|d| (d.lanes, d.divided)), Some((3, true)));
+        // One way read on 2 of 10 miles: too thin alone, so it takes the
+        // pair's count and the pair's divided.
+        let thin = derive_pair(&[s(2.0, 2, true)], 10.0, Some((&[s(9.0, 2, true)], 10.0)));
+        assert_eq!(thin.map(|d| (d.lanes, d.divided)), Some((2, true)));
+        // A pair that reads under half its miles together derives nothing.
+        assert_eq!(
+            derive_pair(&[s(2.0, 2, true)], 10.0, Some((&[s(3.0, 2, true)], 10.0))),
+            None
+        );
+        // A leg stored one way only is judged alone.
+        assert_eq!(
+            derive_pair(&[s(6.0, 2, true)], 10.0, None),
+            derive(&[s(6.0, 2, true)], 10.0)
+        );
     }
 }

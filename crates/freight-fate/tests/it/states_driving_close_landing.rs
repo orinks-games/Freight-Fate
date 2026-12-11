@@ -44,6 +44,12 @@ fn bench_lanes(name: &str, cruise: bool, car: TrafficVehicle, lanes: i64) -> Pla
         d.truck_mut().set_air_ready(false);
         d.trip.position_mi = 20.0;
         d.truck_mut().velocity_mps = 65.0 / MPH_PER_MPS;
+        // The gear a truck holding 65 is in. Left at first, the automatic
+        // spent the case's first fifteen seconds upshifting out of an engine
+        // far past redline, and that was the "Engine at redline" heard six
+        // times behind the car (2026-12-09).
+        let gear = cruising_gear(&d.trip.truck);
+        d.truck_mut().transmission.gear = gear;
         d.trip.traffic_manager.rolling_bubble = false;
         d.lane.set_lane_count(lanes);
         d.lane.lane = 0;
@@ -165,6 +171,8 @@ fn landing_close_behind_a_slower_car_hands_it_to_cruise() {
     let said = spoken(&harness);
     println!("{said:#?}");
     assert!(!said_any(&harness, "sideswiped"), "{said:#?}");
+    // Cruise slowing for the car never takes the engine to redline.
+    assert!(!said_any(&harness, "redline"), "{said:#?}");
     assert!(
         harness.read_drive(|d| d.trip.truck.speed_mph()) < 55.0,
         "{said:#?}"
@@ -227,4 +235,46 @@ fn a_faster_car_behind_in_the_trucks_lane_follows_without_slowing_it() {
         harness.read_drive(|d| d.trip.truck.speed_mph()) > 63.0,
         "{said:#?}"
     );
+}
+
+/// The highest gear that keeps the engine at a working speed: what the
+/// automatic is in once it has settled at the truck's speed.
+pub fn cruising_gear(truck: &ff_core::sim::vehicle::TruckState) -> i32 {
+    let top = truck.transmission.num_gears();
+    (1..=top)
+        .rev()
+        .find(|&g| truck.coupled_rpm(Some(g)) >= 1200.0)
+        .unwrap_or(top)
+}
+
+/// An automatic left several gears too low at road speed upshifts once a
+/// gear. Each shift's torque break is not the engine coming off the
+/// limiter, so the redline warning is one event, said once, not once a
+/// gear.
+#[test]
+fn upshifting_out_of_an_over_revved_gear_warns_once() {
+    let mut harness = bench("Redline Upshifts", true, car(5000.0, 65.0));
+    harness.with_drive(|d, _| {
+        let gear = cruising_gear(&d.trip.truck) - 4;
+        d.truck_mut().transmission.gear = gear;
+        assert!(d.trip.truck.over_revving(), "the case needs an over-rev");
+    });
+    let mut shifts = 0;
+    let mut gear = harness.read_drive(|d| d.trip.truck.transmission.gear);
+    for _ in 0..(60 * 20) {
+        frame(&mut harness, DT);
+        let now = harness.read_drive(|d| d.trip.truck.transmission.gear);
+        if now != gear {
+            shifts += 1;
+            gear = now;
+        }
+    }
+    let said = spoken(&harness);
+    let warnings = said.iter().filter(|l| l.contains("redline")).count();
+    println!("{shifts} shifts\n{said:#?}");
+    assert!(
+        shifts >= 3,
+        "the box never worked through the gears: {shifts}"
+    );
+    assert_eq!(warnings, 1, "{said:#?}");
 }

@@ -662,17 +662,22 @@ fn test_no_mainline_curve_bends_tighter_than_its_class_on_flat_ground() {
     let screenable = screenable_legs();
     let mut offenders = Vec::new();
     for leg in &world.legs {
-        let Some(floor) = screenable.get(&format!("{}:{}", leg.a, leg.b)) else {
+        let Some(ground) = screenable.get(&format!("{}:{}", leg.a, leg.b)) else {
             continue; // not flat enough to judge; see the canyon test below
         };
+        let floor = ground.floor;
         for curve in leg_curves(&format!("{}:{}", leg.a, leg.b), true) {
-            if (curve.min_radius_ft as f64) < *floor {
+            // A rolling leg's level stretches are judged; its hills are not.
+            if !ground.is_level_at(curve.apex_mi) {
+                continue;
+            }
+            if (curve.min_radius_ft as f64) < floor {
                 offenders.push((
                     leg.a.clone(),
                     leg.b.clone(),
                     leg.highway.clone(),
                     curve.min_radius_ft,
-                    *floor,
+                    floor,
                 ));
             }
         }

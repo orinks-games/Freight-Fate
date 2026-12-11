@@ -1057,15 +1057,13 @@ impl Trip {
             let key = format!("patrol:{leg_index}:{}", round_py_int(self.position_mi));
             self.emit(
                 TripEventKind::Inspection,
+                // The post's kind ("checkpoint corridor") read as no place
+                // at all after "on this" (director, 2026-12-11).
                 SpokenMessage::new(if self.police_words().is_canadian() {
-                    format!(
-                        "CB reports a patrol on this {context}. A police officer stops you for a \
-                         log check."
-                    )
+                    "CB reports a patrol on this highway. A police officer stops you for a log \
+                     check."
                 } else {
-                    format!(
-                        "CB reports a patrol on this {context}. A trooper stops you for a log check."
-                    )
+                    "CB reports a patrol on this highway. A trooper stops you for a log check."
                 }),
                 TripEventData {
                     key: Some(key),

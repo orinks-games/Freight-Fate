@@ -126,8 +126,9 @@ pub fn agency_by_kind(kind: &str) -> &'static str {
     }
 }
 
-/// The internal context label the spoken lines interpolate as "a trooper on
-/// this {reason}".
+/// The post's internal context label, for logs and the agent server. No
+/// spoken line reads it: "a trooper on this highway enforcement" told the
+/// driver nothing (director, 2026-12-11).
 pub fn reason_by_kind(kind: &str) -> &'static str {
     match kind {
         KIND_MEDIAN | KIND_ROVING => "highway enforcement",
@@ -355,7 +356,7 @@ impl EnforcementPost {
         out.push_str(&self.kind);
     }
 
-    /// Short internal context label, interpolated into spoken lines.
+    /// Short internal context label (`reason_by_kind`).
     pub fn reason(&self) -> &'static str {
         reason_by_kind(&self.kind)
     }

@@ -207,6 +207,9 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
+- **Cruise no longer converts a speed limit from across the border.** Past a change of units it says "for the lower limit ahead."
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
 ### Improved
 
@@ -221,8 +224,9 @@
 
 ### Fixed
 
-- **The board plans a placarded or twin-trailer load's hours on the road it will drive,** not the shortest road.
-- **The first route option is now the road the board posted.** Company drivers are no longer sent over the Million Dollar Highway instead.
+- **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
@@ -250,6 +254,8 @@
 - **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
 - **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
 - **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
+- **The board plans a placarded or twin-trailer load's hours on the road it will drive,** not the shortest road.
+- **The first route option is now the road the board posted.** Company drivers are no longer sent over the Million Dollar Highway instead.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
 - **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
@@ -272,7 +278,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
+- **Speed limits now change at the right mile on long straight roads, Newfoundland included.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

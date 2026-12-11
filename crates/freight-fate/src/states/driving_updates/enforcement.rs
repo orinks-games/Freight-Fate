@@ -746,13 +746,9 @@ impl DrivingState {
         {
             return;
         }
-        let Some(reason) = self
-            .trip
-            .active_post_at(self.trip.position_mi)
-            .map(|post| post.reason().to_string())
-        else {
+        if self.trip.active_post_at(self.trip.position_mi).is_none() {
             return;
-        };
+        }
         let key = format!("unsafe_damage:{:.1}", self.trip.position_mi);
         if key == self.unsafe_damage_stop_key || self.enforcement_events.contains(&key) {
             return;
@@ -761,13 +757,13 @@ impl DrivingState {
         self.enforcement_events.insert(key);
         let summary = if self.trip.police_words().is_canadian() {
             format!(
-                "A police officer in this {reason} saw visible truck damage at {:.0} percent and \
+                "A police officer saw visible truck damage at {:.0} percent and \
                  ordered a roadside safety inspection.",
                 self.trip.truck.damage_pct
             )
         } else {
             format!(
-                "A trooper in this {reason} saw visible truck damage at {:.0} percent and ordered a \
+                "A trooper saw visible truck damage at {:.0} percent and ordered a \
                  roadside safety inspection.",
                 self.trip.truck.damage_pct
             )

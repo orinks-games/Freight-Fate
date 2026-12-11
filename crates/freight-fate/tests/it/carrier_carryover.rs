@@ -78,7 +78,7 @@ fn escape_leaves_the_choice_for_the_next_visit_and_choosing_opens_the_board() {
     assert!(app
         .main_lines()
         .join(" ")
-        .contains("Press Enter again to choose."));
+        .contains("This is final. Press Enter again to choose."));
     assert_eq!(profile(&app).carryover, Carryover::CarrierChoiceDue);
     key(&mut app, Key::Return);
     assert_eq!(profile(&app).carryover, Carryover::Settled);
