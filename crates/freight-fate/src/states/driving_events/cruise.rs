@@ -125,13 +125,14 @@ impl DrivingState {
     }
 
     /// "for the 30 limit ahead", or "for the lower limit ahead" when the
-    /// sign stands past a line where Automatic changes the spoken units.
+    /// posting stands in a country whose units Automatic does not speak
+    /// here (`Trip::posting_country`).
     /// One unit per sentence, and a sign's number is never converted:
     /// northbound at Blaine, "24 miles per hour for the 19 limit ahead"
     /// named Canada's 30 in miles (director, 2026-12-11).
     pub fn limit_ahead_text(&self, ctx: &GameContext, posted: f64) -> String {
         let crosses = self.acc_limit_ahead_mi.is_some_and(|at| {
-            let country = self.trip.country_at(at);
+            let country = self.trip.posting_country(at);
             !country.is_empty()
                 && ff_core::units::effective(ctx.settings.units_mode(), &country)
                     != ctx.settings.units()

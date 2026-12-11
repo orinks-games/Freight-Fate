@@ -682,8 +682,8 @@ fn a_limit_ahead_past_the_border_is_named_without_its_number() {
             .expect("the route enters Canada")
     });
     let (near, past) = harness.with_drive(|drive, ctx| {
-        drive.trip.position_mi = line - 3.0;
-        drive.acc_limit_ahead_mi = Some(line - 1.0);
+        drive.trip.position_mi = 0.5;
+        drive.acc_limit_ahead_mi = Some(1.0);
         let near = drive.limit_ahead_text(ctx, 25.0);
         drive.acc_limit_ahead_mi = Some(line + 1.0);
         let past = drive.limit_ahead_text(ctx, 25.0);
