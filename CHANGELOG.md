@@ -221,7 +221,7 @@
 
 ### Fixed
 
-- **Flat Canadian roads no longer slow you for bends that are not there.** On prairie stretches of hilly routes, such as Lethbridge to the Crowsnest, cruise holds the limit.
+- **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
