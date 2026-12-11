@@ -51,6 +51,7 @@ pub mod exits;
 pub mod gate_stop;
 pub mod pending;
 pub mod ramp_crossing;
+pub mod keeper_lead_stop;
 pub mod ramp_terminal;
 pub mod stop_plan;
 pub mod stops;

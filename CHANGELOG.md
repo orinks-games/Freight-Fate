@@ -221,6 +221,8 @@
 
 ### Fixed
 
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.

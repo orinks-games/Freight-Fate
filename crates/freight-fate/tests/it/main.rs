@@ -148,6 +148,7 @@ mod states_driving_chain_law_road;
 mod states_driving_chain_speed;
 mod states_driving_channel3000;
 mod states_driving_close_landing;
+mod states_driving_stopped_lead;
 mod states_driving_closure_merge;
 mod states_driving_commands;
 mod states_driving_controls;
