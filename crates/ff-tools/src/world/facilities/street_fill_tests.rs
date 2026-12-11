@@ -38,8 +38,14 @@ const WAREHOUSE: (f64, f64) = (41.0080, -86.9950);
 /// 21-3-4 (0.22 mile). `south` and `north` are the two ways' maxspeed tags.
 /// A service drive runs east from 4 to the warehouse at 5.
 fn town(south: Option<&str>, north: Option<&str>) -> Clip {
+    town_from(41.0000, south, north)
+}
+
+/// [`town`] with Terminal Road starting at latitude `start_lat`, to make
+/// the south way longer.
+fn town_from(start_lat: f64, south: Option<&str>, north: Option<&str>) -> Clip {
     let nodes = [
-        (1, 41.0000, -87.0000),
+        (1, start_lat, -87.0000),
         (2, 41.0030, -87.0000),
         (21, 41.0048, -87.0000),
         (3, 41.0050, -87.0000),
@@ -156,21 +162,26 @@ fn limits_along(pairs: &[(f64, f64)]) -> Vec<f64> {
 }
 
 #[test]
-fn a_tagged_stretch_keeps_its_reading_and_an_untagged_end_takes_the_statute() {
+fn a_short_untagged_end_takes_the_reading_and_is_priced_at_the_statute() {
     // Tagged 35 on the first 0.33 of 0.55 mile: the untagged 0.22 mile at
-    // the end of the street takes Illinois's 30 in town, stored and priced.
+    // the end of the street is inside the 2-mile cutoff for 35, so the
+    // segment keeps 35 there. The router cannot see a street's ends while
+    // it searches, so it times that stretch at Illinois's 30 in town.
     let streets = stored_and_priced(&town(Some("35 mph"), None));
-    every_edge_priced_as_stored(&streets);
-    assert_eq!(limits_along(&streets[0].1), vec![35.0, 30.0]);
+    assert_eq!(limits_along(&streets[0].1), vec![35.0]);
+    let priced: Vec<f64> = streets[0].1.iter().map(|&(_, priced)| priced).collect();
+    assert_eq!(priced.first(), Some(&35.0));
+    assert_eq!(priced.last(), Some(&30.0));
     assert_eq!(streets[1].0, "Warehouse Drive");
     assert_eq!(limits_along(&streets[1].1), vec![25.0]);
 }
 
 #[test]
 fn a_reading_on_part_of_a_street_holds_only_there() {
-    // Tagged 40 on the last 0.22 of 0.55 mile: the first 0.33 takes the
-    // statute, 30, and the tagged stretch keeps its 40.
-    let streets = stored_and_priced(&town(None, Some("40 mph")));
+    // Tagged 25 on the last 0.22 mile: the untagged 0.6 mile before it is
+    // past the half-mile cutoff for 25, so it takes the statute, 30, stored
+    // and priced, and the tagged stretch keeps its 25.
+    let streets = stored_and_priced(&town_from(40.9961, None, Some("25 mph")));
     every_edge_priced_as_stored(&streets);
-    assert_eq!(limits_along(&streets[0].1), vec![30.0, 40.0]);
+    assert_eq!(limits_along(&streets[0].1), vec![30.0, 25.0]);
 }

@@ -24,12 +24,20 @@ use ff_core::pyfmt::round_py_n;
 use super::approaches_coverage::approach_coverage;
 use super::chain_match::{norm, MILES_TOLERANCE};
 use super::common::write_payload;
+use super::street_spans::END_GAP_CUTOFF_MI;
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Value};
 use crate::util::Result;
 
 const USAGE: &str = "usage: cargo tools facility-limit-merge --base FILE --fresh FILE[,FILE...] \
                      --output FILE [--write]";
+
+/// Street counts each chain carries that the meta sums over the file.
+const SUMMED_COUNTS: [&str; 3] = [
+    "junction_readings_left_out",
+    "end_gaps_to_reading",
+    "end_gaps_to_statute",
+];
 
 /// Fields of a chain that the re-annotation rewrites.
 const DETAIL_FIELDS: [&str; 2] = ["segments", "street_counts"];
@@ -254,6 +262,7 @@ pub fn limit_meta(rows: &Object, counts: &MergeCounts, business_assumed: &[Strin
     let mut inside = 0i64;
     let mut folded = 0i64;
     let mut per_chain: Vec<(usize, String)> = Vec::new();
+    let mut summed: BTreeMap<&str, i64> = BTreeMap::new();
     for (id, row) in rows.iter() {
         for (label, chain) in chains_of(row) {
             let spans = limit_spans(chain);
@@ -279,6 +288,13 @@ pub fn limit_meta(rows: &Object, counts: &MergeCounts, business_assumed: &[Strin
                 })
                 .sum::<i64>();
             per_chain.push((spoken_changes(chain), format!("{id} {label}")));
+            for key in SUMMED_COUNTS {
+                *summed.entry(key).or_insert(0) += chain
+                    .get("street_counts")
+                    .and_then(|c| c.get(key))
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0);
+            }
         }
     }
     per_chain.sort();
@@ -335,6 +351,26 @@ pub fn limit_meta(rows: &Object, counts: &MergeCounts, business_assumed: &[Strin
     o.insert(
         "street_names_spelled_out",
         (counts.names_spelled_out as i64).into(),
+    );
+    for (key, n) in summed {
+        o.insert(key, n.into());
+    }
+    o.insert(
+        "end_gap_cutoffs_mi",
+        Value::Object({
+            let mut c = Object::new();
+            let mut lower = 0.0;
+            for (upper, cutoff) in END_GAP_CUTOFF_MI {
+                let label = if upper.is_finite() {
+                    format!("{lower:.0}_to_{upper:.0}_mph")
+                } else {
+                    format!("over_{lower:.0}_mph")
+                };
+                c.insert(label, cutoff.into());
+                lower = upper;
+            }
+            c
+        }),
     );
     o.insert(
         "town_limit_business_district_assumed",

@@ -261,6 +261,8 @@ impl StreetCounts {
             "service_between_streets" => self.service_between_streets,
             "junction_readings_left_out" => self.spans.junction_readings,
             "short_stretches_folded" => self.spans.short_folded,
+            "end_gaps_to_reading" => self.spans.end_gaps_to_reading,
+            "end_gaps_to_statute" => self.spans.end_gaps_to_statute,
         })
     }
 }
@@ -571,6 +573,7 @@ pub fn annotate_way(
 
     let mut offset = 0.0;
     let mut driveway: Option<Driveway> = None;
+    let calibrating = std::env::var_os(CALIBRATION_ENV).is_some();
     for (i, seg) in segments.iter_mut().enumerate() {
         let (first, end) = (seg.first_edge, seg.end_edge);
         let past_driveway =
@@ -605,7 +608,7 @@ pub fn annotate_way(
                         counts.spans.junction_reading_mi += edge.miles;
                     }
                     let reading = edge.mph.filter(|_| !piece);
-                    let (in_town, major) = if reading.is_some() {
+                    let (in_town, major) = if reading.is_some() && !calibrating {
                         (false, false)
                     } else {
                         let (lat, lon) = midpoint(e);
@@ -622,6 +625,9 @@ pub fn annotate_way(
                     }
                 })
                 .collect();
+            if calibrating {
+                write_calibration(&edges, limits, state, &seg.road);
+            }
             let untagged = edges.iter().filter(|e| e.reading.is_none());
             let (town, rural) = untagged.fold((false, false), |(t, r), e| {
                 (t || e.in_town, r || !e.in_town)
@@ -810,4 +816,41 @@ pub fn exit_terminals<'a>(
 pub fn exit_budget_mi(terminal: &ExitTerminal, end: (f64, f64)) -> f64 {
     let straight = haversine_mi(terminal.lat, terminal.lon, end.0, end.1);
     round_py_n((straight * 1.25).min(35.0), 1)
+}
+
+/// `FF_SPAN_CALIBRATION=FILE`: every street a bake annotates, one JSON line
+/// each, as `[miles, reading or null, statutory fill]` per edge in driving
+/// order (a junction piece's reading left out, as the spans read it). The
+/// end-gap cutoffs in `street_spans` were calibrated on this
+/// (`END_GAP_CUTOFF_MI`).
+pub const CALIBRATION_ENV: &str = "FF_SPAN_CALIBRATION";
+
+fn write_calibration(edges: &[SpanEdge], limits: &LimitTable, state: &str, road: &str) {
+    use std::io::Write;
+    let Some(path) = std::env::var_os(CALIBRATION_ENV) else {
+        return;
+    };
+    let fallback = resolve_speed(&[], road);
+    let row: Vec<serde_json::Value> = edges
+        .iter()
+        .map(|e| {
+            let place = StretchPlace {
+                town_mi: if e.in_town { e.miles } else { 0.0 },
+                rural_mi: if e.in_town { 0.0 } else { e.miles },
+                major_mi: if !e.in_town && e.major { e.miles } else { 0.0 },
+                fallback_mph: fallback,
+                ..StretchPlace::default()
+            };
+            let (fill, _, _) = street_limit(&place, limits, state);
+            serde_json::json!([e.miles, e.reading, fill])
+        })
+        .collect();
+    let line = serde_json::json!({"state": state, "road": road, "edges": row});
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = writeln!(file, "{line}");
+    }
 }

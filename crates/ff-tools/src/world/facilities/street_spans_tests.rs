@@ -80,13 +80,46 @@ fn a_gap_between_different_readings_takes_the_lower() {
 }
 
 #[test]
-fn a_gap_at_the_end_of_a_street_takes_the_statute() {
-    let (spans, _) = spans_of(&[town(0.5, None), town(0.3, Some(30.0))]);
+fn a_long_gap_at_the_end_of_a_street_takes_the_statute() {
+    // 0.8 mile beside a 30 is past the 0.5-mile cutoff for 22 to 32 mph.
+    let (spans, counts) = spans_of(&[town(0.8, None), town(0.3, Some(30.0))]);
     assert_eq!(
         (spans[0].mph, spans[0].source, spans[0].basis),
         (25.0, LimitSource::Statutory, Some(LimitBasis::Town))
     );
-    assert_eq!((spans[1].at_mi, spans[1].mph), (0.5, 30.0));
+    assert_eq!((spans[1].at_mi, spans[1].mph), (0.8, 30.0));
+    assert_eq!(
+        (counts.end_gaps_to_reading, counts.end_gaps_to_statute),
+        (0, 1)
+    );
+}
+
+#[test]
+fn a_short_gap_at_the_end_of_a_street_takes_the_reading_beside_it() {
+    // Columbus, Indiana: SR 46 posted 40 ends in a 0.22-mile untagged
+    // sliver at the Jonesville junction, outside town (55 by statute).
+    let rural = |miles: f64, reading: Option<f64>| SpanEdge {
+        in_town: false,
+        ..town(miles, reading)
+    };
+    let (spans, counts) = spans_of(&[rural(1.57, Some(40.0)), rural(0.22, None)]);
+    assert_eq!(
+        shape(&spans),
+        vec![
+            (0.0, 40.0, LimitSource::Read),
+            (1.57, 40.0, LimitSource::Derived)
+        ]
+    );
+    assert_eq!(spans[1].input, Some(SpanInput::EndGapAdjacentReading));
+    assert_eq!(
+        (counts.end_gaps_to_reading, counts.end_gaps_to_statute),
+        (1, 0)
+    );
+    // A 15 carries a mile; past it the statute holds.
+    assert_eq!(end_gap_cutoff_mi(15.0), 1.0);
+    assert_eq!(end_gap_cutoff_mi(31.07), 0.5);
+    assert_eq!(end_gap_cutoff_mi(45.0), 2.0);
+    assert_eq!(end_gap_cutoff_mi(55.0), 2.0);
 }
 
 #[test]

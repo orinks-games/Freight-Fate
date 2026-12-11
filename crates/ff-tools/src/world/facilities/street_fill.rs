@@ -8,7 +8,9 @@
 //! DERIVED, and an estimate of the segment's limit, not a copy: a path is
 //! not known while it is searched, so an untagged stretch between two
 //! readings, which the segment fills from the readings beside it, is timed
-//! here at the statute, and a stretch under 420 feet is not folded. The
+//! here at the statute, as is a short untagged end that the segment gives
+//! the reading beside it (rule 4), and a stretch under 420 feet is not
+//! folded. The
 //! bake's report counts the chains where the router's price and the stored
 //! chain's disagree.
 
