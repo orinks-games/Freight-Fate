@@ -32,8 +32,7 @@ pub struct FacilityArrivalState {
     driving: DriveRef,
 }
 
-const FACILITY_INTRO_HELP: &str =
-    "Arrows navigate, Enter selects. Dock and deliver completes the job.";
+const FACILITY_INTRO_HELP: &str = "Arrows navigate, Enter selects.";
 
 impl FacilityArrivalState {
     pub fn new(ctx: &GameContext) -> Self {

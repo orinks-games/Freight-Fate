@@ -118,9 +118,29 @@ impl DrivingState {
             // limit is not in force yet, the exception the no-ahead rule
             // allows (director, R1 follow-up, 2026-11-22).
             _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
-                format!(" for the {} limit ahead", ctx.settings.speed_value(posted))
+                format!(" {}", self.limit_ahead_text(ctx, posted))
             }
             _ => format!(" for the {} limit", ctx.settings.speed_value(posted)),
+        }
+    }
+
+    /// "for the 30 limit ahead", or "for the lower limit ahead" when the
+    /// posting stands in a country whose units Automatic does not speak
+    /// here (`Trip::posting_country`).
+    /// One unit per sentence, and a sign's number is never converted:
+    /// northbound at Blaine, "24 miles per hour for the 19 limit ahead"
+    /// named Canada's 30 in miles (director, 2026-12-11).
+    pub fn limit_ahead_text(&self, ctx: &GameContext, posted: f64) -> String {
+        let crosses = self.acc_limit_ahead_mi.is_some_and(|at| {
+            let country = self.trip.posting_country(at);
+            !country.is_empty()
+                && ff_core::units::effective(ctx.settings.units_mode(), &country)
+                    != ctx.settings.units()
+        });
+        if crosses {
+            "for the lower limit ahead".to_string()
+        } else {
+            format!("for the {} limit ahead", ctx.settings.speed_value(posted))
         }
     }
 
@@ -995,9 +1015,21 @@ impl DrivingState {
         // seventh of the stop, so it is carried to the grip under the wheels.
         // The sizing below already divides by this road's full stop.
         let max_brake = self.trip.truck.assist_brake_pedal(KEEPER_SNUB_MAX_BRAKE);
-        let wanted = max_brake.min(KEEPER_SNUB_MIN_BRAKE.max(
+        let mut wanted = max_brake.min(KEEPER_SNUB_MIN_BRAKE.max(
             (KEEPER_SNUB_DECEL_MPS2 + gravity_mps2) / assist_full_decel_mps2(&self.trip.truck),
         ));
+        // Held to a slower vehicle with too little road for the comfort snub:
+        // the stopping assists' firm brake, past the zone ceiling, so a
+        // stopped car is stopped for rather than run through
+        // (`keeper_lead_stop`).
+        let lead_stop = if self.keeper_held_reason == "for the traffic" {
+            self.trip
+                .truck
+                .assist_brake_pedal(self.keeper_lead_stop_pedal())
+        } else {
+            0.0
+        };
+        wanted = wanted.max(lead_stop);
         if self.keeper_corner_braking {
             // The corner brake owns the pedal and prices it every tick
             // (`keeper_corner_brakes`); firming it to a snub's floor here is
@@ -1028,7 +1060,9 @@ impl DrivingState {
         // Pressing everything it has and still riding well over the number:
         // say so. An assist that quietly holds the wrong speed is the one
         // thing a driver who cannot see the speedometer cannot catch.
-        let maxed = self.keeper_snub >= max_brake - 1e-6;
+        // Not while stopping for a vehicle: "can't hold" a standstill behind
+        // it would be untrue, and the brake there is past the zone ceiling.
+        let maxed = self.keeper_snub >= max_brake - 1e-6 && lead_stop <= 0.0;
         if maxed && over > KEEPER_OVERRUN_MPH {
             self.keeper_overrun_s += dt;
         } else {

@@ -5211,20 +5211,48 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       truck was its lead, and cruise slowed for a car it was pulling away
       from. On a one-lane bench a faster car coming up behind is snapped
       back to about 1,400 feet, the quarter mile plus its following gap.
-- [ ] (Found along the way) The speed keeper sheds about 2 mph a second
+- [x] (Found along the way) The speed keeper sheds about 2 mph a second
       for a stopped vehicle in its lane, so from 45 it needs a fifth of a
       mile. One staged a hundred feet ahead is run through at about 26 mph
       (harness bench, 2026-12-09); the queue rule's test had passed only
       because a quarter-mile vehicle still counted as ahead of a truck
-      already past it.
+      already past it. Measured 2026-12-11 at 45 on a street, with default
+      assists: a car stopped 100, 200, 300 and 500 feet ahead was run
+      through at 42, 39, 36 and 29 mph, with automatic braking on or off
+      alike, because a street raises no hazard call for automatic braking to
+      act on. Fixed the same day: behind a slower vehicle with too little
+      road for its comfort brake, the keeper brakes as the other stopping
+      assists do, the deceleration that stops it a queue gap short, on one
+      held application. It now stops 72 feet short from 300 feet, 111 from
+      500 and 239 from 1,000, air never under 119 psi; from 200 feet it
+      reaches the car at 9 mph and from 100 at 32, inside any service brake's
+      stopping distance from 45.
 - [x] (Found along the way) The mirror glance says "Suv ahead left": its
       capitalize lowers every letter after the first, so a screen reader
       reads the class as a word (agent drive, 2026-12-09). Fixed 2026-12-09:
       the helper keeps the letters after the first as written.
-- [ ] (Found along the way) After a held-wheel lane change that lands 100
+- [x] (Found along the way) After a held-wheel lane change that lands 100
       feet behind a 50 mph car, cruise slowing for it says "Engine at
       redline." six times in 30 seconds; the same car met without a lane
-      change says none (harness bench, 2026-12-09). Not looked into.
+      change says none (harness bench, 2026-12-09). Looked into 2026-12-11:
+      the bench left the truck in first gear at 65 mph, so the automatic
+      spent fifteen seconds upshifting out of an engine far past redline;
+      cruise and the engine brake had no part in it. Staged in the gear a
+      truck at 65 is in, the bench says no redline line. Each upshift's
+      torque break had also ended the redline event, so the line came once
+      a gear; a shift no longer counts as leaving redline, and the warning
+      is said once.
+- [ ] (Found along the way) Adaptive cruise at 45 on a one-lane highway
+      does not stop for a car stopped in its lane: from 1,000 feet and from
+      half a mile it slows to about 6 mph and creeps through it with no
+      call. Closer, from 100 to 500 feet, "Brake! Slow car. No lane open."
+      and automatic braking come, but the truck reaches the car at 36, 30,
+      21 and 10 mph and hears "Clear of the slow car."; with automatic
+      braking off the same cases are collisions. The traffic call fires
+      when the gap is 2.2 seconds at the lead's own speed, which for a
+      stopped car is a few feet (harness bench, 2026-12-11). The bench
+      places the stopped car by hand; traffic the game draws itself is not
+      known to stop in the truck's lane.
 - [ ] (Found along the way) On Light speed assists (speed keeper on,
       destination approach assistance off), the keeper holds a yard's 15
       mph right up to the delivery gate and hands the pedals back only
@@ -5544,10 +5572,19 @@ in the audited Windows run.
       hears every line as before. The rules, waits and prices are the same
       in both countries. The agent server's status names both axes
       (`home_words`, `police_words`).
-- [ ] **Stop lines put the post's kind after "on this" (Found along the
+- [x] **Stop lines put the post's kind after "on this" (Found along the
       way).** A stop reads "A trooper on this highway enforcement saw ..."
       or "A police officer on this highway enforcement saw ...", because the
       post's reason follows "on this". It reads oddly in both countries.
+      Stop lines now say only who saw what: "A trooper saw you running
+      dark." The lights-and-siren line says what the officer saw you do
+      ("saw you following too close"), and the CB log check says "on this
+      highway" (2026-12-11).
+- [ ] **Two roadside offenses can never be seen (Found along the way).**
+      The rolling look checks for a truck running dark at night and for a
+      truck in a left lane closed to trucks, but nothing on the drive sets
+      either: the truck always reads as lit, and no left lane is ever
+      closed to trucks. Their lines and fines exist and are never heard.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would
@@ -5982,10 +6019,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2026-27 winter graphs carry placeholder dates, so which Friday sails
       direct to Skagway after October is assumed. Re-read from the published
       timetable when it is out.
-- [ ] (Found along the way) **A menu's intro help is never spoken on
+- [x] (Found along the way) **A menu's intro help is never spoken on
       desktop when the menu has rows**: F1 reads the focused row's help, and
       the intro is heard only on an empty menu. Sweep which menus keep
-      information only there.
+      information only there. Swept (2026-12-11). Five facts moved to
+      where a player hears them: the pickup screen's Escape, the dispatch
+      board's Tab, a carrier choice being final, the practice road, and
+      buying trailers under own authority. Intros that only repeated their
+      rows were cut back to their controls.
 - [x] **Loads that ride a ferry (Brief C)**, company drivers included. A
       load goes by ferry only when the road is closed to the carrier or over
       its mileage cap: one trailer of 48 feet or less, under 70,000 pounds
@@ -6076,9 +6117,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) **Newfoundland side roads.** The Burin and
       Bonavista peninsulas and the Northern Peninsula (Route 430 to St.
       Barbe and the Blanc-Sablon ferry) are not on the map.
-- [ ] (Found along the way) **Re-read the Newfoundland speed limits** with
+- [x] (Found along the way) **Re-read the Newfoundland speed limits** with
       `osm-speed-limits` once its sampler reads between the road line's
-      points. The island's legs were read with the old sampler.
+      points. The island's legs were read with the old sampler. Re-read
+      2026-12-11 from a cut of the 2026-11-30 planet: 13 of the 16 legs
+      moved a posting by up to 1.2 miles, and two 50 km/h zones of 0.2 and
+      0.3 mile are new.
 - [ ] (Found along the way) **Marine Atlantic's restricted sailings.** Some
       06:30 and 17:45 sailings take commercial or dangerous-goods traffic
       only, and December 24 to 26 run fewer sailings; the game treats every
@@ -6089,10 +6133,17 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       sites (a company yard, a cross-dock, a warehouse, a plant). The rail
       ramp template is switched off on the island, which has had no railway
       since 1988.
-- [ ] (Found along the way) **`leg-lanes` can split one road's two
+- [x] (Found along the way) **`leg-lanes` can split one road's two
       directions.** It judges `divided` on each direction's own read share,
       so St. John's to Clarenville reads undivided while Clarenville to St.
-      John's reads divided.
+      John's reads divided. Fixed 2026-12-11: a road stored both ways is
+      judged on both legs' read miles together, so both say the same
+      `divided`; each keeps its own lane count unless its own reading is
+      too thin. Seven legs changed, and `ca-traffic` was re-run on them.
+      Four pairs still differ on the lane count, which can be real (one
+      carriageway wider than the other): Brampton and Mississauga, Gatineau
+      and Ottawa, Niagara Falls and St. Catharines, Nanaimo and Port
+      Alberni.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a
@@ -6227,12 +6278,18 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       still has placeholder
       speed profiles; Yukon River Camp truck-parking capacity is unverified,
       and the Dalton gravel surface is not modeled.
-- [ ] (Found along the way) Older maxspeed bakes predate 0.25-mi way
+- [x] (Found along the way) Older maxspeed bakes predate 0.25-mi way
       densification and can carry a neighboring limit across long,
       sparsely-noded ways; a re-sweep is needed. Legs without a geometry
       archive currently bake speeds against straight chords between stored
       route points; the Alcan legs now use bake-time Valhalla truck geometry
       through those points, and other archive-less legs need the same re-sweep.
+      Done 2026-12-11: every leg now has an archived road, and a whole-map
+      re-read with the fixed sampler (PR 1015, then Newfoundland and two US
+      legs) leaves no leg with an old read. Thirteen legs keep hand-set
+      limits on purpose (the Dalton Highway, Bellingham and Blaine,
+      Duluth and Thunder Bay, Whittier's tunnel and four estimates in
+      Kentucky and Mississippi).
 - [x] (Found along the way) Blaine northbound CBSA Pacific Highway booth data
       is missing. Landed: the Pacific Highway Port of Entry in Surrey stops
       northbound trucks, with CBSA's 24-hour commercial hours read from the
@@ -6741,9 +6798,13 @@ with Facility streets off (transcripts in the project's
       miles credited follow the road and the deadline gains the extra
       driving time; a shorter road keeps the posted pay. (Found along
       the way)
-- [ ] *(Found along the way)* US-54 from Dodge City to Liberal plans at
+- [x] *(Found along the way)* US-54 from Dodge City to Liberal plans at
       3.2 hours for 83 miles, about 26 mph, slower than the 120-mile
-      US-50 and US-83 way; check the leg's speed data.
+      US-50 and US-83 way; check the leg's speed data. Fixed by the
+      first-posting rule (2026-12-10): Dodge City's 30 at mile 82.7 no
+      longer covers the open road, which plays the unposted 65
+      (`test_a_far_town_posting_does_not_cap_the_open_road_before_it`).
+      OpenStreetMap tags no limit on US-54 there.
 - [ ] *(Found along the way)* One parcel load (Globe to Silverthorne)
       posts 854 miles where dispatch's first option is 751; the board's
       route and dispatch's first option disagree for it.
@@ -6821,9 +6882,12 @@ loudly when mostly assumed.
       bare number is km/h in Canada, an Alaska stretch with no posted way
       takes the 55 mph default labelled assumed, and a limit that changes
       at a country border starts there, measured on the road.
-- [ ] Speed limits, second pass over the new geometry, Canada included;
+- [x] Speed limits, second pass over the new geometry, Canada included;
       California's statutory 55 for trucks where OSM has no `maxspeed:hgv`;
-      the seven states read from an old way cache.
+      the seven states read from an old way cache. Done: the whole map was
+      re-read from the 2026-11-30 planet (PR 1015, Newfoundland 2026-12-11),
+      and the game caps a California truck at 55 on every road
+      (`statutory_truck_caps`).
 - [ ] (Found along the way) Two Python tools 2.0 had and dev never did
       went with the sync, unported: the map-pack builder
       (`build_map_pack.py`, the producer half of in-game map updates) and
@@ -6881,7 +6945,12 @@ loudly when mostly assumed.
       and Kamloops to Valemount at mile 135 (196 ft). Some are real hills;
       others are the 30 m model catching a cut, a gully or a valley wall
       beside the road. Their quarter miles over 12 percent are held to 12 by
-      the load screen; nothing yet tells a real short hill from an artifact.
+      the load screen. A pilot (2026-12-11, brief 4) checked 27 of them
+      against NRCan 2 m lidar on the real road: 10 real, 14 artifacts, 3
+      unclear. Every artifact came from the archived road line cutting
+      across a bend 44 to 84 m off the road. Reading the model on the real
+      road told them apart. Next: `dem-profile` reads heights on the leg's
+      own OSM road (a second PR).
 - [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
       grades. After each such leg merges, run
       `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
@@ -7047,17 +7116,20 @@ a carrier slice (owner, 2026-10-26).
       class each way. 439 legs (the 435 that start in Canada and four
       Alaska legs that cross into it): 137 level, 209 rolling, 93
       mountainous; the leg's terrain word follows.
-- [ ] (Found along the way) The curve screen drops a bend tighter than the
-      design floor only on legs classed level, one class per leg. With the
-      relief class, 557 bends kept on rolling or mountainous Canadian legs
-      sit on ground under 40 ft of relief within a mile, the level
-      threshold. 65 of them advise below the posted limit (30 by 1 to
-      10 mph, 17 by 11 to 20, 18 by more than 20). They cluster where a leg
-      is mountainous at one end: Lethbridge to Cranbrook (26, and 24 the
-      other way), Slave Lake to Edmonton (19 and 17), Golden to Cranbrook
-      (15). Judging a stretch by the leg's relief rule needs heights every
-      0.1 mile at load, which the leg does not store; list in
-      `/mnt/project-files/map-roadmap/brief-7/new-bends.json`.
+- [x] (Found along the way) The curve screen dropped a bend tighter than the
+      design floor only on legs classed level, one class per leg, so 557
+      bends on rolling or mountainous Canadian legs sat on ground under
+      40 ft of relief within a mile; 65 advised below the limit. Fixed
+      2026-12-11 (brief 4): `dem-terrain` writes each Canadian leg's
+      stretches, and the screen also judges the level stretches of rolling
+      and mountainous legs. A stretch is level only where its ground is
+      Hammond plains too (under 300 ft of relief in a 6-mile square). 241
+      bends drop, 28 of them below the limit, and none are newly kept;
+      lower-48 and Alaska legs are unchanged. Of the 65, 30 drop. The other
+      35 were not flat ground: 29 sit on valley floors in BC and Quebec,
+      where the road turns, and stay. Five stay 1 to 4 mph under the limit,
+      and Sudbury to Sault Ste. Marie mile 185.1 is a real 70 degree turn in
+      town.
 - [ ] (Found along the way) The 22 legs filed in US shards that cross into
       Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian
@@ -7324,10 +7396,12 @@ a carrier slice (owner, 2026-10-26).
       now say a posting in the units of the country it mostly stands in,
       with the unit ("reduced to 30 kilometers per hour"), at every
       crossing (2026-11-28). Work-zone lines still use the units in force.
-- [ ] (Found along the way) Cruise lines still convert a sign across the
+- [x] (Found along the way) Cruise lines still convert a sign across the
       line: northbound at Blaine, "Cruise set at 24 miles per hour for the
       19 limit ahead" names the Canadian 30 in miles. Saying it in its own
       units would mix two units in one sentence; wording for the director.
+      A limit ahead past a change of units is now "the lower limit ahead",
+      with no number (2026-12-11).
 - [x] (Found along the way) Stop names start lowercase in the approach
       call: "truck fuel station: McLeod Lake Petro-Canada in 7 kilometers",
       "travel center: Speed Pro Truck Stop". The Gordie Howe toll line
@@ -7381,9 +7455,11 @@ a carrier slice (owner, 2026-10-26).
 - [x] (Found along the way) The reposition's accept line says "177.0
       kilometers", with a decimal the board line does not have. It now
       reads the distance as the board does (2026-11-28).
-- [ ] (Found along the way) The load card's hours plan does not say it
+- [x] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
-      one. Wording for the director.
+      one. Wording for the director. (director, 2026-12-11: the plan stays
+      one figure.) The plan's hours already include each booth's customs
+      time.
 - [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
       Newfoundland's half hour arrive with their corridors. Newfoundland
@@ -7520,11 +7596,18 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) The Ambassador Bridge is not on the map: a
       leg is known by its two cities, so Detroit to Windsor holds one
       crossing (Gordie Howe). A second needs a leg id past the city pair.
-- [ ] (Found along the way) Two long low postings on the border legs, as
+- [x] (Found along the way) Two long low postings on the border legs, as
       read from OpenStreetMap: 30 mph for 9 miles on Madawaska to Bangor
       (US 1 south of Presque Isle, mile 81 to 90) and 30 mph for 6 miles
       on Plattsburgh to Massena (mile 39 to 45). Neither shows in the
-      other direction; the speed limit work checks them.
+      other direction; the speed limit work checks them. Checked
+      2026-12-11: both were the old sampler running a village limit on.
+      Madawaska to Bangor now has 30 through Bridgewater for 1.0 mile and
+      through Monticello for 1.3 miles, as MaineDOT's posted speed zones
+      say (0.99 and 1.34 miles). Plattsburgh to Massena has 30 through
+      Chateaugay for 1.3 miles; this is OpenStreetMap's reading only,
+      because NYSDOT's service refused the call from the cloud. Both
+      directions now agree.
 - [ ] (Found along the way) Massena, Ogdensburg and Watertown legs have no
       placed stops (59 to 94 miles each).
 - [ ] (Found along the way) In-bond transit through the other country:
@@ -7645,7 +7728,10 @@ a carrier slice (owner, 2026-10-26).
       Highway just north of the Deh Cho Bridge (way 144053104), which the
       game reads as 1.7 miles at 30 on Hay River to Fort Providence (miles
       100.3 to 102.0) while the bridge itself is 70. Kept as read; check it
-      against the territory's signs.
+      against the territory's signs. Since the sampler fix (PR 1015) the
+      30 covers only the tagged way, 0.3 mile (miles 100.2 to 100.5), and
+      100 km/h follows. The 0.3 mile waits for a sign check: the
+      territory ended the bridge's 30 km/h repair limit on 2025-02-11.
 - [ ] (Found along the way) Northern roads left for later: the Dempster
       to Inuvik and the Top of the World Highway (both seasonal, both want
       a seasonal road rule and the Yukon ferry at Dawson), the
@@ -7683,19 +7769,23 @@ a carrier slice (owner, 2026-10-26).
       Pas to Flin Flon has no posted limit in OpenStreetMap; the Canadian
       Kraft Paper mill at The Pas is not mapped in OpenStreetMap, so The
       Pas has no mill site.
-- [ ] (Found along the way) `osm-speed-limits` samples only at the
+- [x] (Found along the way) `osm-speed-limits` samples only at the
       archived road's vertices, which are miles apart on straight rural
       road, so a change of limit lands at the next vertex and a short
       posting between two vertices is lost (found 2026-12-09: 60 km/h at
       St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
       the same at Neepawa and north of Brandon). Sampling every 402 m
-      along each segment, then a map-wide re-read, fixes it.
-- [ ] (Found along the way) After the `osm-speed-limits` sampler fix,
+      along each segment, then a map-wide re-read, fixes it. Fixed by PR
+      1015 (2026-12-10); St. Laurent's 60 now ends where OpenStreetMap
+      ends it.
+- [x] (Found along the way) After the `osm-speed-limits` sampler fix,
       re-run it on the 16 brief 1 legs (Fort Frances to International
       Falls and on to Duluth and Bemidji, Highway 101 Wawa to Timmins,
       Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
       through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
       88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
+      Checked 2026-12-11: PR 1015's re-read covered them. Neepawa's 50 km/h
+      now ends at mile 88.2, and north of Brandon 100 km/h starts at 5.0.
 - [ ] (Found along the way) Southbound from Fort Frances to International
       Falls, the bridge's name is not spoken (found 2026-12-09). The water
       and the deck play, but the turn-off approach for International Falls
@@ -7876,9 +7966,10 @@ a carrier slice (owner, 2026-10-26).
       Great Egg and Cape May barriers; the Delaware Memorial Bridge
       southbound only. A route's toll quote now counts a one-way booth only
       in the direction it collects, as the drive charges it.
-- [ ] (Found along the way) About 24 Canadian border-crossing legs have
+- [x] (Found along the way) About 24 Canadian border-crossing legs have
       no counties on their US side. `census-counties` now takes `--only`;
-      run it for those legs on their own.
+      run it for those legs on their own. Checked 2026-12-11: all 54 border
+      legs have counties, and a whole-map run changes no leg.
 - [ ] (Found along the way) An exit with no number cannot be the
       destination exit. Toms River to Trenton leaves NJ 29 at the unnumbered
       exit for NJ 129 into Trenton, but the call names I-295's exit 1A-B,
@@ -8123,7 +8214,7 @@ a carrier slice (owner, 2026-10-26).
       31 a mile before the exit, and the roll past the ramp's sign stops at
       15. The exit tests now start from the city's longest leg. Check where
       a destination exit belongs on a two-lane road into a town.
-- [ ] (Found along the way) The miles before a leg's first posted limit
+- [x] (Found along the way) The miles before a leg's first posted limit
       read that first posting, even inside the town the leg leaves
       (`posted_sample_at` takes the first sample for any mile before it,
       and the urban 55 applies only where a leg has no posting at all).
@@ -8135,7 +8226,8 @@ a carrier slice (owner, 2026-10-26).
       a quarter mile. Advise 20 miles per hour. Cruise paused for the
       bend." comes at mile 0.42 for a bend at 0.77, and cruise only coasts.
       A firm brake on the call makes it; a one-second brake rolls the
-      truck.
+      truck. Fixed by the town-limit screen (2026-11-23) and the
+      first-posting rule (`limit_gaps::first_posting_caps`, 2026-12-10).
 
 ### Alabama, Mississippi and South Carolina roads (missing roads brief 3, November 23)
 
@@ -8172,7 +8264,10 @@ a carrier slice (owner, 2026-10-26).
       at its ends: osm-speed-limits treats the whole leg as an interstate.
       HPMS traffic reads the label the same way (its own starts-with-"I-"
       test). Both are left for the fix thread on false open-road limits
-      leaving town.
+      leaving town. Speed limits fixed (checked 2026-12-11): the Interstate
+      floor holds only where the Interstate is in the corridor, so Newberg
+      to Woodburn keeps its 25, 35 and 45 at both ends and Tacoma to Yakima
+      its 30 and 40. HPMS traffic still reads the whole label.
 
 ### Texas and Louisiana roads (missing roads brief 3, November 23)
 

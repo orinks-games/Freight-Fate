@@ -207,6 +207,9 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
+- **Cruise no longer converts a speed limit from across the border.** Past a change of units it says "for the lower limit ahead."
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
 ### Improved
 
@@ -221,8 +224,9 @@
 
 ### Fixed
 
-- **21 Ontario exits now say the street on their sign, not a bare number.** You hear "exit 78 for Fifty Road" on the QEW.
-- **Merge and location lines now say the signed direction on nine three-digit Interstates.** I-680 and I-880 in California say north and south, as signed.
+- **Flat Canadian roads no longer slow you for bends that are not there.** Cruise holds the limit on the prairie west of Lethbridge.
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
@@ -259,6 +263,8 @@
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
 - **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **21 Ontario exits now say the street on their sign, not a bare number.** You hear "exit 78 for Fifty Road" on the QEW.
+- **Merge and location lines now say the signed direction on nine three-digit Interstates.** I-680 and I-880 in California say north and south, as signed.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
 - **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
@@ -272,7 +278,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
+- **Speed limits now change at the right mile on long straight roads, Newfoundland included.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

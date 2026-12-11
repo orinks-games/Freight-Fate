@@ -642,6 +642,24 @@ impl Trip {
         (samples.iter().sum::<f64>() / samples.len() as f64) <= LIMIT_DOWNGRADE_PCT
     }
 
+    /// The country a posting that starts at `at` stands in: the country at
+    /// the middle of its run, as `posted_limit_value` reads it. Blaine's
+    /// Canadian 30 starts a little before the line on the map, so the
+    /// country at its first sign is still the US.
+    pub fn posting_country(&self, at: f64) -> String {
+        let limit = self.corridor_limit_at(at);
+        let end = self.total_miles().min(at + LIMIT_SCAN_MAX_MI);
+        let mut mi = at;
+        while mi < end {
+            let next = end.min(mi + LIMIT_SCAN_STRIDE_MI);
+            if self.corridor_limit_at(next) != limit {
+                break;
+            }
+            mi = next;
+        }
+        self.country_at((at + mi) / 2.0)
+    }
+
     /// How far the just-entered corridor limit holds from the current
     /// position, or `None` when it outlasts the scan cap.
     pub fn limit_zone_length(&self, limit: f64) -> Option<f64> {

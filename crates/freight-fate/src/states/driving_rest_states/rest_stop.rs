@@ -41,8 +41,7 @@ mod chains;
 pub(super) mod restart;
 mod services;
 
-const REST_STOP_INTRO_HELP: &str =
-    "Select a choice. Sleep reads a preview. Select again to sleep. Breaks and sleep move the clock and the deadline.";
+const REST_STOP_INTRO_HELP: &str = "Select a choice.";
 
 /// One-time menu focus when the driver arrives at a selected rest stop.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

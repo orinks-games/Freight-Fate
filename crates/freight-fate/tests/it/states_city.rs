@@ -776,7 +776,9 @@ fn test_assigned_board_help_describes_accept_and_decline() {
 
     let help = with_state::<JobBoardState, _>(&app, |b, _| b.intro_help().to_string());
     assert!(help.contains("Assigned load"));
-    assert!(help.contains("Declining costs reputation"));
+    // What declining costs is on the decline row's own help, where F1
+    // finds it (director, 2026-12-11).
+    assert!(!help.contains("Declining costs reputation"));
     // the browsable class-level help is untouched for senior boards
     assert!(JOB_BOARD_INTRO_HELP.contains("Tab is the market"));
 }
@@ -827,6 +829,21 @@ fn senior_job_board(app: &mut TestApp) {
         OfferOptions::level(5),
     );
     push_board(app, jobs);
+}
+
+#[test]
+fn the_browsable_board_entry_line_ends_on_the_market_key() {
+    // F1 on a board row opens the job details, so the board's intro, the
+    // only place Tab was named, was never heard (director, 2026-12-11).
+    let mut app = TestApp::new();
+    senior_job_board(&mut app);
+    let said = app
+        .main_lines()
+        .iter()
+        .find(|line| line.starts_with("Dispatch board. "))
+        .cloned()
+        .expect("the board's entry line");
+    assert!(said.ends_with(" Tab is the market."), "{said}");
 }
 
 #[test]
