@@ -392,6 +392,7 @@ pub struct DrivingObservation {
     /// stability, and mirror-glance state machines.
     pub abs: ff_core::sim::vehicle::AbsState,
     pub drive_traction: ff_core::sim::vehicle::DriveTractionState,
+    pub climb: ff_core::sim::vehicle::ClimbState,
     pub trailer_sway: ff_core::sim::vehicle::TrailerSwayState,
     pub mirror_glance: ff_core::sim::mirror_glance::MirrorGlance,
     pub predictive_cruise: ff_core::sim::predictive_cruise::PredictiveCruiseState,
@@ -411,6 +412,15 @@ pub struct EngineReadout {
     pub gear: i32,
     pub throttle: f64,
     pub sound_load: f64,
+    /// Road speed to a tenth, and the grade under the truck (rise over run).
+    pub speed_mph: f64,
+    pub grade: f64,
+    /// The road's grip as the tires meet it, and in newtons: the force the
+    /// drive wheels put down, the most they can, and what the truck fights.
+    pub grip: f64,
+    pub drive_force_n: f64,
+    pub traction_limit_n: f64,
+    pub resistance_n: f64,
 }
 
 /// The state of a cattle load, for the agent server's inspector.
@@ -1504,6 +1514,12 @@ impl App {
                 gear: drive.trip.truck.transmission.gear,
                 throttle: drive.trip.truck.throttle,
                 sound_load: drive.engine_audio_throttle,
+                speed_mph: drive.trip.truck.speed_mph(),
+                grade: drive.trip.truck.grade,
+                grip: drive.trip.truck.effective_grip(),
+                drive_force_n: drive.trip.truck.drive_force(),
+                traction_limit_n: drive.trip.truck.drive_traction_limit(),
+                resistance_n: drive.trip.truck.resistance_force(),
             },
             alertness: drive.alertness,
             nod: drive.nod,
@@ -1617,6 +1633,7 @@ impl App {
             }),
             abs: drive.trip.truck.abs_state,
             drive_traction: drive.trip.truck.drive_traction_state,
+            climb: drive.trip.truck.climb_state,
             trailer_sway: drive.trip.truck.trailer_sway_state,
             mirror_glance: drive.mirror_glance,
             predictive_cruise: drive.predictive_cruise,

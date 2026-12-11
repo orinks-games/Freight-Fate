@@ -142,6 +142,7 @@
 
 ### Changed
 
+- **On an icy upgrade too steep to climb, the game says so and points to your chains.**
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills in Canada and Alaska now follow government elevation surveys.** Bridges no longer read as dips, and more bends are called on hilly northern roads.
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
@@ -221,6 +222,8 @@
 
 ### Fixed
 
+- **A truck on ice gets moving again from a stop.** Speed control now takes over from a crawl where the wheels spin.
+- **A co-driver who gets stuck on a ramp wakes you.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.

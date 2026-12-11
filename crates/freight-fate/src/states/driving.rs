@@ -312,6 +312,7 @@ pub struct DrivingState {
     pub jake_slip_active: bool,       // spoken jake-slip warning edge tracking
     pub abs_active: bool,             // spoken ABS pulsing edge tracking (driver's own brake)
     pub wheelspin_active: bool, // spoken drive-wheel spin edge tracking (driver's own throttle)
+    pub cannot_climb_said: bool, // spoken "too icy to climb" edge tracking (`ClimbState`)
     // The driver's own pedals this frame, from the input pass: the ABS and
     // wheelspin lines tell the driver what to do with a pedal, so they speak
     // only while the driver's own foot is on it, never an assist's.

@@ -147,6 +147,32 @@ impl DrivingState {
     /// servos on one lane would fight and speak three times. Runs ahead of
     /// the physics step, and its press is a pedal floor in the frame
     /// (`decel_lane_brake`), like the terminal's.
+    /// Keep a truck rolling up a slick deceleration lane it came into under
+    /// the exit speed.
+    ///
+    /// The lane is built for shedding, so nothing held a throttle in it.
+    /// Cruise held 20 in freezing rain, under exit 135's 42, and Tacoma's
+    /// lane climbs at I-5's 4.1 percent: the truck coasted to a stand in it
+    /// and could not start again (icy ramp drives, 2026-12-11). Only on a
+    /// road where a press spins the wheels, where stopping on a grade can
+    /// strand the truck; the frame caps the pedal at what the tires hold.
+    fn hold_slick_lane_speed(&mut self, target_mps: f64) {
+        let t = &mut self.trip.truck;
+        if t.effective_grip() >= t.physics_tuning().wheelspin_grip_ceiling
+            || t.brake > 0.01
+            || t.emergency_brake
+            || t.transmission.in_reverse()
+        {
+            return;
+        }
+        let short_by_mph = (target_mps - t.velocity_mps) * MPH_PER_MPS;
+        if short_by_mph <= 0.0 {
+            return;
+        }
+        let pedal = (t.hold_throttle() + short_by_mph / 30.0).min(1.0);
+        t.throttle = t.throttle.max(pedal);
+    }
+
     pub fn update_deceleration_lane(&mut self, ctx: &mut GameContext) {
         // The lane runs beside the mainline and shares its grade; the ramp
         // proper has its own, ASSUMED level (see `ExitRampLayout::grade`).
@@ -187,6 +213,7 @@ impl DrivingState {
             || (idle && needed < RAMP_ASSIST_DECEL_START_MPS2)
         {
             self.decel_lane_brake = 0.0;
+            self.hold_slick_lane_speed(target_mps);
             return;
         }
         self.decel_lane_brake = assist_servo_brake(self.decel_lane_brake, needed, &self.trip.truck);
