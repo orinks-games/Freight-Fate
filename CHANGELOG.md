@@ -207,6 +207,9 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **Traffic stop lines now say who saw what, without the post's name.** You hear "A trooper saw you following too close" instead of "a trooper on this highway enforcement".
+- **Cruise no longer converts a sign across the border.** A lower limit just past a change of units is "the lower limit ahead".
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
 ### Improved
 

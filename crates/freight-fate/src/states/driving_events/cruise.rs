@@ -118,9 +118,28 @@ impl DrivingState {
             // limit is not in force yet, the exception the no-ahead rule
             // allows (director, R1 follow-up, 2026-11-22).
             _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
-                format!(" for the {} limit ahead", ctx.settings.speed_value(posted))
+                format!(" {}", self.limit_ahead_text(ctx, posted))
             }
             _ => format!(" for the {} limit", ctx.settings.speed_value(posted)),
+        }
+    }
+
+    /// "for the 30 limit ahead", or "for the lower limit ahead" when the
+    /// sign stands past a line where Automatic changes the spoken units.
+    /// One unit per sentence, and a sign's number is never converted:
+    /// northbound at Blaine, "24 miles per hour for the 19 limit ahead"
+    /// named Canada's 30 in miles (director, 2026-12-11).
+    pub fn limit_ahead_text(&self, ctx: &GameContext, posted: f64) -> String {
+        let crosses = self.acc_limit_ahead_mi.is_some_and(|at| {
+            let country = self.trip.country_at(at);
+            !country.is_empty()
+                && ff_core::units::effective(ctx.settings.units_mode(), &country)
+                    != ctx.settings.units()
+        });
+        if crosses {
+            "for the lower limit ahead".to_string()
+        } else {
+            format!("for the {} limit ahead", ctx.settings.speed_value(posted))
         }
     }
 

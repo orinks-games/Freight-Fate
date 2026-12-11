@@ -120,6 +120,24 @@ fn test_pickup_facility_walks_check_in_then_loading() {
 }
 
 #[test]
+fn test_f1_on_the_opening_row_says_what_escape_does_here() {
+    // Escape on the pickup screen reads the status instead of leaving. The
+    // menu's intro said so, but an intro is heard only when the menu has no
+    // rows, so the row focus opens on carries it (director, 2026-12-11).
+    let mut app = TestApp::new();
+    career(&mut app, "Help Reader", "Chicago");
+    let mut job = drop_yard_job("chicago-help-load", 92.0);
+    job.origin_type = "mine_quarry".to_string();
+    push_pickup(&mut app, job, PickupOptions::default());
+    app.clear_speech();
+    key(&mut app, Key::F1);
+    assert_eq!(
+        app.main_lines().last().map(String::as_str),
+        Some("Gets the dock assignment. Escape repeats the pickup status.")
+    );
+}
+
+#[test]
 fn test_loading_at_pickup_uses_dock_sound() {
     let mut app = TestApp::new();
     career(&mut app, "Dock Sound", "Chicago");

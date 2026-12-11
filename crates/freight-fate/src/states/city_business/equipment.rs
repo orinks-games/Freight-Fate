@@ -26,8 +26,7 @@ impl UpgradeShopState {
     pub fn new() -> Self {
         UpgradeShopState {
             menu: MenuCore::new("Upgrades").with_intro_help(
-                "Upgrades apply to every tractor you own. Enter buys the next tier, F1 is \
-                 details. Escape returns to the garage.",
+                "Enter buys the next tier, F1 is details. Escape returns to the garage.",
             ),
         }
     }
@@ -199,10 +198,7 @@ pub struct TruckShopState {
 impl TruckShopState {
     pub fn new(at_dealer: bool) -> Self {
         TruckShopState {
-            menu: MenuCore::new("Trucks").with_intro_help(
-                "Owner-operators buy tractors or switch among those they own. Upgrades follow \
-                 whichever tractor you drive.",
-            ),
+            menu: MenuCore::new("Trucks"),
             at_dealer,
         }
     }

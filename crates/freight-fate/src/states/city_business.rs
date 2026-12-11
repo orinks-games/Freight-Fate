@@ -632,10 +632,7 @@ impl Default for TrailerProgramState {
 impl TrailerProgramState {
     pub fn new() -> Self {
         TrailerProgramState {
-            menu: MenuCore::new("Trailers").with_intro_help(
-                "Owner-operators start with the dry van program and add specialty programs. \
-                 Own authority buys trailers outright. Escape returns to the garage.",
-            ),
+            menu: MenuCore::new("Trailers").with_intro_help("Escape returns to the garage."),
         }
     }
 
@@ -810,20 +807,32 @@ impl Menu for TrailerProgramState {
                 MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
             ];
         }
+        // A leased owner-operator hears how own authority differs; under
+        // own authority each row's label already says "buy trailer"
+        // (director, 2026-12-11: the menu's intro is heard only when empty).
+        let leased = profile(ctx).business_status != INDEPENDENT_AUTHORITY;
         let mut items: Vec<MenuItem<Self>> = TRAILER_CATALOG
             .iter()
             .map(|t| {
+                let help = if leased {
+                    format!("{} {OWN_AUTHORITY_TRAILERS_HELP}", t.description)
+                } else {
+                    t.description.to_string()
+                };
                 MenuItem::new(
                     Label::dynamic(move |_s: &Self, ctx| Self::label(ctx, t)),
                     move |s: &mut Self, ctx| s.select(ctx, t),
                 )
-                .help(t.description)
+                .help(help)
             })
             .collect();
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
         items
     }
 }
+
+/// After each trailer program's description, for a leased owner-operator.
+const OWN_AUTHORITY_TRAILERS_HELP: &str = "With your own authority you buy trailers outright.";
 
 impl_state_for_menu!(TrailerProgramState);
 
@@ -847,12 +856,9 @@ impl EndorsementCourseState {
     /// The courses menu, its help in the career's words.
     pub fn new_in(words: ff_core::models::country_words::CountryWords) -> Self {
         let help = if words.is_canadian() {
-            "Enter books a course. Courses take game time, and some finish while you drive. \
-             Escape returns to the terminal."
+            "Enter books a course. Escape returns to the terminal."
         } else {
-            "Enter books a course. Courses take game \
-             time, and a background check runs while you drive. Escape returns to the \
-             terminal."
+            "Enter books a course. Escape returns to the terminal."
         };
         EndorsementCourseState {
             menu: MenuCore::new("Licenses and training").with_intro_help(help),

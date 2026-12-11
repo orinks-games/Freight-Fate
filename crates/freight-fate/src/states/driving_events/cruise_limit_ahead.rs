@@ -238,6 +238,7 @@ impl DrivingState {
             probe += ACC_LIMIT_LOOKAHEAD_STEP_MI;
         }
         self.acc_limit_stair_mph = stair.filter(|limit| *limit < lowest_limit);
+        self.acc_limit_ahead_mi = (lowest_limit < under_wheels).then_some(lowest_at);
         if lowest_limit < under_wheels {
             self.acc_limit_hold = Some((
                 lowest_at,
@@ -249,6 +250,7 @@ impl DrivingState {
         if let Some(restricted) = self.restricted_zone_limit_ahead(ctx) {
             if restricted.0 <= lowest_limit {
                 self.acc_limit_stair_mph = None;
+                self.acc_limit_ahead_mi = None;
                 return (restricted.0, Some(restricted.1));
             }
         }

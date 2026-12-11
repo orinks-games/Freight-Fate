@@ -26,10 +26,8 @@ pub struct ChooseCarrierState {
 impl ChooseCarrierState {
     pub fn new(ctx: &GameContext) -> Self {
         ChooseCarrierState {
-            menu: MenuCore::new("Choose a carrier").with_intro_help(
-                "Carriers that hire where you live. Choosing one puts you on their payroll at \
-                 the terminal named, and it is final. Escape returns to the terminal.",
-            ),
+            menu: MenuCore::new("Choose a carrier")
+                .with_intro_help("Escape returns to the terminal."),
             rows: profile(ctx).carrier_choice_rows(ctx.world),
             armed: None,
         }
@@ -87,11 +85,11 @@ impl ChooseCarrierState {
             let name = &row.carrier.name;
             if ctx.touch_hints() {
                 ctx.say(&format!(
-                    "{name}. {summary}{starts} Double tap again to choose."
+                    "{name}. {summary}{starts} This is final. Double tap again to choose."
                 ));
             } else {
                 ctx.say(&format!(
-                    "{name}. {summary}{starts} Press Enter again to choose."
+                    "{name}. {summary}{starts} This is final. Press Enter again to choose."
                 ));
             }
             return;
