@@ -9,6 +9,7 @@ use ff_core::sim::weather::WeatherSystem;
 use crate::app::GameContext;
 use crate::discord_presence::PresenceState;
 use crate::states::base::{InputEvent, State};
+use crate::states::driving_core::MAX_DRIVE_FRAME_S;
 use crate::touch::Gesture;
 
 use super::DrivingState;
@@ -115,7 +116,9 @@ impl State for DrivingState {
     }
 
     fn update(&mut self, ctx: &mut GameContext, dt: f64) {
-        self.update_frame(ctx, dt);
+        // A stalled frame steps the drive a bounded amount, so nothing timed
+        // in seconds -- a hazard, a lane change, a brake -- is jumped over.
+        self.update_frame(ctx, dt.min(MAX_DRIVE_FRAME_S));
     }
 
     fn lines(&self, ctx: &GameContext) -> Vec<String> {

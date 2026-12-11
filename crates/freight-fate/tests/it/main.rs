@@ -156,6 +156,7 @@ mod states_driving_corner_profile;
 mod states_driving_crossing_lines;
 mod states_driving_damage;
 mod states_driving_debris;
+mod states_driving_debris_pass_called_off;
 mod states_driving_decel_lane;
 mod states_driving_departure_merge;
 mod states_driving_departure_sweep;
