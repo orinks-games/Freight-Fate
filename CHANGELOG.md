@@ -105,6 +105,7 @@
 - **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 - **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
+- **Take time off here is now offered at home.** Owner-operators find it at the terminal when the truck is parked at home.
 
 ### Changed
 

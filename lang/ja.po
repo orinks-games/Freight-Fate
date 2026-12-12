@@ -23059,6 +23059,16 @@ msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr "{py_capitalize}が明けました。CDLは問題ありません。現在{clock_text}、{time_of_day}です。"
 
+msgid "Take time off here"
+msgstr "ここで休みを取る"
+
+msgid ""
+"Take one to three days off. Two or more days reset your weekly hours."
+msgstr "1日から3日休みます。2日以上休むと週間時間がリセットされます。"
+
+msgid "Take one to three days off."
+msgstr "1日から3日休みます。"
+
 #. one sentence of a longer line
 msgid "The clock jumps to the day it ends."
 msgstr "時計は、それが明ける日まで進みます。"
@@ -23205,16 +23215,6 @@ msgstr "配車ボードを見に、近くの都市まで空荷で走ります。
 
 msgid "Ferry sailings"
 msgstr "フェリーの便"
-
-msgid "Take time off here"
-msgstr "ここで休みを取る"
-
-msgid ""
-"Take one to three days off. Two or more days reset your weekly hours."
-msgstr "1日から3日休みます。2日以上休むと週間時間がリセットされます。"
-
-msgid "Take one to three days off."
-msgstr "1日から3日休みます。"
 
 msgid "Destination request: none"
 msgstr "行き先の希望：なし"
@@ -23584,6 +23584,9 @@ msgstr "{spoken}に向かう積荷を配車してもらいます。"
 msgid "Back to regions"
 msgstr "地域に戻る"
 
+msgid "Escape goes back."
+msgstr "Escape で戻ります。"
+
 msgid "time off"
 msgstr "休み"
 
@@ -23683,9 +23686,6 @@ msgstr "待たずに行き先の希望を取り消します。"
 
 msgid "Browse cities by region"
 msgstr "地域から都市を探す"
-
-msgid "Escape goes back."
-msgstr "Escape で戻ります。"
 
 #. placeholders: {region_menu_name}
 msgid "Drive empty: {region_menu_name}"
