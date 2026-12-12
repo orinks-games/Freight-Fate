@@ -464,7 +464,11 @@ pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
         }
         let gap = (natives[i + 1] / natives[i]).ln();
         let x = (rpm / natives[i]).ln();
-        let (from, to) = if gap < 2.0 * window {
+        let (from, to) = if gap <= window {
+            // A blend extending past a native RPM leaves a neighbour
+            // audible right until the next pair replaces it.
+            (0.0, gap)
+        } else if gap < 2.0 * window {
             (gap - window, window)
         } else {
             (gap * 0.25, gap * 0.75)

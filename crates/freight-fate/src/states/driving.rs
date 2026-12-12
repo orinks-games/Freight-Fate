@@ -1172,7 +1172,8 @@ pub struct DrivingState {
     pub auto_jake_reverse_s: f64, // ...and the longer one before a step back
     pub auto_jake_last_step: i32, // +1 raised, -1 lowered, 0 released
     pub shift_recover_t: f64, // 0->1 recovery progress after an automatic shift ends
-    pub shift_hold_rpm: Option<f64>, // engine voice held here through a shift
+    pub shift_hold_rpm: Option<f64>, // automatic engagement pending
+    pub(crate) braking_downshift: bool,
     pub manual_engage_clunk_pending: bool, // a manual shift's second clunk, owed at engagement
     // Smooth only the audible engine load. Physics keeps the raw throttle,
     // while small controller and cruise changes blend into the engine bed.

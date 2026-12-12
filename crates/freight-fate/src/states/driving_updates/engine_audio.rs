@@ -232,6 +232,7 @@ impl DrivingState {
             // plainly audible with the constant-volume BASS engine loop.
             ctx.audio.engine_stop_with(false);
             self.shift_hold_rpm = None;
+            self.braking_downshift = false;
             self.manual_engage_clunk_pending = false;
         }
         // A shift briefly unloads the engine, but the old 0.08 clamp cut loop
@@ -285,7 +286,8 @@ impl DrivingState {
                 if self.trip.truck.engine_on {
                     // Engagement: the gear takes. Keep unloaded braking
                     // downshifts subtle so stopping from speed does not clatter.
-                    let braking = self.trip.truck.brake > 0.05
+                    let braking = self.braking_downshift
+                        || self.trip.truck.brake > 0.01
                         || (self.trip.truck.air_brakes_holding()
                             && self.trip.truck.velocity_mps.abs() > 0.1);
                     let vol = if braking {
@@ -303,7 +305,12 @@ impl DrivingState {
             duck = 1.0;
             self.shift_hold_rpm = None;
         }
-        ctx.audio.set_engine_duck(duck);
+        if !automatic || (!shifting && self.shift_recover_t >= 1.0) {
+            self.braking_downshift = false;
+        }
+        // The coast recording is already unloaded through a braking shift.
+        ctx.audio
+            .set_engine_duck(if self.braking_downshift { 1.0 } else { duck });
         // A manual shift is kachunk -- sigh -- kachunk too. The lever played
         // at the request; this is the gear taking, the moment the clutch is
         // back in and the lever time is up. Owed only while a gear is still

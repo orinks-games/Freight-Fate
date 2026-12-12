@@ -296,6 +296,21 @@ fn test_empty_automatic_shifts_low_range_faster_than_loaded() {
 }
 
 #[test]
+fn braking_below_first_gear_idle_waits_for_the_restart_gear() {
+    let mut truck = make_auto_truck();
+    truck.set_air_ready(false);
+    truck.cargo_kg = 0.0;
+    truck.transmission.gear = 5;
+    truck.transmission.gear_hold_timer = 5.0;
+    truck.brake = 0.3;
+    truck.velocity_mps = 0.6;
+    assert!(truck.coupled_rpm(Some(1)) < truck.specs.idle_rpm);
+    assert_eq!(truck.auto_shift(), None);
+    truck.velocity_mps = 0.0;
+    assert_eq!(truck.auto_shift(), Some(3));
+}
+
+#[test]
 fn test_automatic_spaces_downshifts_while_stopping() {
     let mut truck = make_auto_truck();
     truck.set_air_ready(false);

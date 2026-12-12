@@ -469,6 +469,8 @@ pub struct AudioCalls {
     /// holds: a stop that settles the truck to idle without telling the audio
     /// leaves the loop roaring at highway revs.
     pub engine_rpm: Vec<(f64, f64)>,
+    /// Shift gain before speech and user volume are applied.
+    pub engine_duck: Vec<f64>,
     /// The loops sounding now, by channel: what a listener would hear.
     pub loops: std::collections::HashMap<u32, RecordedLoop>,
     /// The last `set_outside_lift`: what the open driver window adds.
@@ -557,7 +559,9 @@ impl Audio for RecordingAudio {
     fn play_bank_with(&mut self, base: &str, _fallback: &str, volume: f64, pan: f64) {
         self.play_with(base, volume, pan);
     }
-    fn set_engine_duck(&mut self, _duck: f64) {}
+    fn set_engine_duck(&mut self, duck: f64) {
+        self.log.borrow_mut().engine_duck.push(duck);
+    }
     fn set_speech_duck(&mut self, duck: f64) {
         self.log.borrow_mut().ducks.push(duck);
     }

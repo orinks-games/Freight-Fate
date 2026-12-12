@@ -358,6 +358,17 @@ mod tests {
     }
 
     #[test]
+    fn irregular_cab_steps_meet_at_the_same_recording_in_both_directions() {
+        for steps in [[1560.0, 1654.0, 1710.0], [1050.0, 1100.0, 1166.0]] {
+            for offset in [-0.001, 0.0, 0.001] {
+                let weights = ladder_weights(steps[1] + offset, &steps);
+                assert!(weights[0] < 0.0001 && weights[2] < 0.0001, "{weights:?}");
+                assert!(weights[1] > 0.9999);
+            }
+        }
+    }
+
+    #[test]
     fn close_steps_keep_every_heard_loop_inside_the_pitch_window() {
         let natives = steps(650.0, 1.06, 2100.0);
         let mut rpm = natives[0];

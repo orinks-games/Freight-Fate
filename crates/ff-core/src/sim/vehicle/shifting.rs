@@ -220,7 +220,15 @@ impl TruckState {
         let launching = tr.gear <= start_gear
             && self.throttle > 0.05
             && self.drive_force() > self.resistance_force();
-        if launching {
+        // At a crawl, don't walk the box through ratios that cannot
+        // even turn the engine at idle. The stopped selector still
+        // chooses the launch gear, and releasing the brake restores kickdown.
+        let below_idle = braking
+            && !jaking
+            && self.throttle <= 0.05
+            && tr.gear > 1
+            && self.coupled_rpm(Some(1)) <= self.specs.idle_rpm;
+        if launching || below_idle {
             downshift_rpm = 0.0;
         }
         // The pull downshift. A real automated box does not sit at full

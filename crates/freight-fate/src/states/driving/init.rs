@@ -973,6 +973,7 @@ impl DrivingState {
             auto_jake_last_step: 0,
             shift_recover_t: 1.0,
             shift_hold_rpm: None,
+            braking_downshift: false,
             manual_engage_clunk_pending: false,
             engine_audio_throttle: 0.0,
             turbo: ff_core::sim::turbo::TurboState::default(),

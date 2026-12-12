@@ -1106,6 +1106,41 @@ fn test_braking_downshift_skips_opening_clunk_and_engages_softly() {
 }
 
 #[test]
+fn stopped_launch_gear_selection_keeps_idle_steady() {
+    let mut harness = bench_drive("Stop in gear", 200.0, 0.0);
+    let log = harness.app.record_audio();
+    harness.with_drive(|d, _| {
+        let truck = d.truck_mut();
+        truck.start_engine();
+        truck.transmission.gear = 6;
+        // Press while rolling. A fresh brake press at rest requests reverse.
+        truck.velocity_mps = 1.2;
+        truck.transmission.gear_hold_timer = 0.0;
+        truck.brake = 0.6;
+    });
+    hold(&mut harness, &[Key::Down]);
+    for _ in 0..90 {
+        frame(&mut harness, DT);
+    }
+    assert!(harness.read_drive(|d| {
+        d.truck().speed_mph() < 0.1 && (1..=3).contains(&d.truck().transmission.gear)
+    }));
+    let calls = log.borrow();
+    assert!(!calls.engine_duck.is_empty());
+    assert!(calls.engine_duck.iter().all(|&gain| gain == 1.0));
+    let cues: Vec<_> = calls
+        .played
+        .iter()
+        .filter(|(key, _, _)| key == "vehicle/gear_shift" || key.starts_with("vehicle/shift_auto"))
+        .map(|(_, volume, _)| *volume)
+        .collect();
+    assert_eq!(
+        cues,
+        [freight_fate::states::driving_updates::AUTO_BRAKE_DOWNSHIFT_VOLUME]
+    );
+}
+
+#[test]
 fn test_engine_shutdown_clears_pending_shift_engagement_clunk() {
     let mut harness = bench_drive("Shutdown During Shift", 200.0, 0.0);
     let log = harness.app.record_audio();

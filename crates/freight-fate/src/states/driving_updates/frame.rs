@@ -576,7 +576,11 @@ impl DrivingState {
                 && !truck.air_brakes_holding();
             let braking_downshift = old_gear > 0
                 && new_gear < old_gear
-                && (truck.brake > 0.05 || truck.air_brakes_holding());
+                && (truck.brake > 0.01
+                    || truck.emergency_brake
+                    || truck.air_brakes_holding()
+                    || truck.velocity_mps <= 0.5);
+            self.braking_downshift = braking_downshift;
             if !powered_upshift && !braking_downshift {
                 ctx.audio.play_bank_with(
                     "vehicle/shift_auto",
