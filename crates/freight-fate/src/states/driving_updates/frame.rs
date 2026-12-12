@@ -1,6 +1,7 @@
 //! The frame loop itself (`DrivingUpdateMixin.update`), the safety-call
 //! re-speak, and the retarder transcript trace.
 
+use ff_core::sim::slick_stretch::SlickEvent;
 use ff_core::sim::touch_clutch::TouchClutchEvent;
 use ff_core::speech_pacing::SpeechCategory;
 
@@ -526,6 +527,12 @@ impl DrivingState {
         self.update_exit_preparation(ctx, dt);
         self.resume_speed_control_if_ready(ctx, braking);
         self.apply_chain_speed_cap(ctx);
+        // Every frame, cruise or not: a stretch's grip miles count whoever
+        // is driving them.
+        self.slick_stretch = self.slick_stretch.next(SlickEvent::Road {
+            grip: self.trip.truck.grip,
+            moved_mi: self.trip.last_moved_mi,
+        });
         self.update_cruise(ctx, dt, braking, hand_accelerating, clutch_disengaged);
         self.update_keeper(ctx, dt, braking, hand_accelerating, clutch_disengaged);
         // The keeper's held snub, for the same reason and by the same rule:

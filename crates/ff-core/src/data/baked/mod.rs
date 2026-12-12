@@ -154,7 +154,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 24: a corridor's terrain class carries the class of each stretch
 /// (`stretches`).
-pub const FORMAT_VERSION: u32 = 24;
+///
+/// 25: a facility street carries each change of limit along it
+/// (`limit_changes`).
+pub const FORMAT_VERSION: u32 = 25;
 
 const HEADER_LEN: usize = 32;
 

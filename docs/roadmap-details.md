@@ -10760,6 +10760,16 @@ section it came from.
       tri-drive heavy hauler (from step 4, resting in the cold).
       (From "Winter cab, wipers and ice roads (designed November 22)".)
 
+### Town limits from land use (not for 2.0)
+
+- [ ] Judge a business district from the map's land use. Iowa, Oregon and
+      Alaska set 20 mph in a business district and 25 elsewhere in town.
+      The street chains take the 20 everywhere in town, with the basis
+      `town_business_assumed` and a note in `data/street_limits.json`
+      (director ruling 2026-12-11, facility streets brief C). DC and
+      Nebraska set 20 by statute and need nothing.
+      (From "Facility streets, brief C".)
+
 ### City streets slices 2 to 4 (not for 2.0)
 
 - [ ] **Slice 2, other road users.** A street traffic stream (platoons

@@ -7551,6 +7551,10 @@ msgstr "{p} đường tiếp cận nội bộ {rid} là dự phòng mà không c
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p} đường tiếp cận nội bộ {rid}: đoạn đường để lộ văn bản nguồn thô"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "theo luật định"
 
@@ -7573,6 +7577,11 @@ msgstr ""
 
 msgid "has a street limit without a known kind"
 msgstr "có giới hạn tốc độ đường phố không rõ loại"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
+"có thay đổi giới hạn tốc độ đường phố nằm ngoài đường của nó hoặc không rõ "
+"loại"
 
 msgid "has a street control off its street or of no known kind"
 msgstr ""
@@ -17103,10 +17112,6 @@ msgid "and no measurement"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
@@ -17639,10 +17644,6 @@ msgstr "đang phanh"
 
 msgid "patrolling"
 msgstr "đang tuần tra"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} kilômét"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -29807,6 +29808,13 @@ msgstr "Đúng lịch"
 msgid "Running behind"
 msgstr "Đang trễ lịch"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: dự kiến tới sau {minutes}, hạn giao hàng còn {remaining} "
+"giờ.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29823,15 +29831,28 @@ msgstr "theo tốc độ đường phố thông thường"
 msgid "at a typical highway pace"
 msgstr "theo tốc độ cao tốc thông thường"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Dự kiến tới sau {eta} giờ {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Dự kiến tới sau {minutes} {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Hạn giao hàng còn {remaining} giờ, giao lúc {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Dự kiến tới sau {minutes} {basis}. Hạn giao hàng còn "
+"{remaining} giờ, giao lúc {appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Dự kiến tới sau {eta} giờ {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -54483,6 +54504,9 @@ msgstr "Ga tự động tiếp tục, {speed} vì gió mạnh."
 
 #~ msgid "{the_city} service area"
 #~ msgstr "khu vực phục vụ {the_city}"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} kilômét"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} kilômét"

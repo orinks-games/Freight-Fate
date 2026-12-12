@@ -68,7 +68,8 @@ impl Settings {
 
     /// Spoken distance in the player's unit. `precise` keeps one decimal for
     /// short spans ("1.2 miles ahead") where whole numbers would read as
-    /// zero or lie by half a mile.
+    /// zero or lie by half a mile, and under a tenth says round feet or
+    /// meters ("150 feet"), never "0.0 miles".
     pub fn distance_text(&self, miles: f64, precise: bool) -> String {
         distance_text_for(miles, self.imperial(), precise)
     }

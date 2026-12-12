@@ -1095,6 +1095,11 @@ fn speed_value_short_distance_and_gap_follow_the_unit() {
     assert_eq!(m.short_distance_text(0.6), "1 kilometer");
     assert_eq!(s.gap_text(2.0), "2.0 miles");
     assert_eq!(m.gap_text(2.0), "3.2 kilometers");
+    // A car close in front is feet or meters, never "0.0 miles ahead".
+    assert_eq!(s.gap_text(0.1), "0.1 miles");
+    assert_eq!(s.gap_text(0.03), "150 feet");
+    assert_eq!(s.gap_text(0.0), "50 feet");
+    assert_eq!(m.gap_text(0.05), "80 meters");
     assert_eq!(s.hud_speed_text(55.0), "55 mph");
     assert_eq!(m.hud_speed_text(55.0), "89 km/h");
 }
@@ -1824,4 +1829,26 @@ fn auto_climate_follows_presets_and_migrates_older_saves_without_flipping_to_cus
     }));
     assert!(!explicit.auto_climate);
     assert_eq!(explicit.driving_assistance_preset, "custom");
+}
+
+#[test]
+fn precise_distance_never_says_zero() {
+    // Alpha 14 sweep, 2026-12-11: "Coming up: facility gate in 0.0 miles".
+    let s = imperial();
+    assert_eq!(s.distance_text(0.3, true), "0.3 miles");
+    assert_eq!(s.distance_text(0.1, true), "0.1 miles");
+    assert_eq!(s.distance_text(0.03, true), "150 feet");
+    assert_eq!(s.distance_text(0.0, true), "50 feet");
+    assert_eq!(s.distance_text(-0.02, true), "50 feet");
+    assert_eq!(s.distance_text(1.0, true), "1.0 mile");
+    // Whole miles are untouched: they were never "0.0".
+    assert_eq!(s.distance_text(0.03, false), "0 miles");
+    let m = metric();
+    assert_eq!(m.distance_text(0.2, true), "0.3 kilometers");
+    assert_eq!(m.distance_text(0.05, true), "80 meters");
+    assert_eq!(m.distance_text(0.0, true), "20 meters");
+    for miles in [0.0, 0.01, 0.03, 0.049, 0.05, 0.062, 0.09, 0.1] {
+        assert!(!s.distance_text(miles, true).starts_with("0.0"), "{miles}");
+        assert!(!m.distance_text(miles, true).starts_with("0.0"), "{miles}");
+    }
 }

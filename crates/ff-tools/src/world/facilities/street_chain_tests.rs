@@ -335,7 +335,7 @@ fn outside_town_the_rural_statute_governs_not_the_district_one() {
     let in_town = one_street("Iowa", true, false);
     assert_eq!(
         (in_town.limit_mph, in_town.limit_basis),
-        (20.0, Some(LimitBasis::Town))
+        (20.0, Some(LimitBasis::TownBusinessAssumed))
     );
 }
 

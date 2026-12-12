@@ -490,6 +490,23 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    /// The slick stretch as `status` reports it (`SlickStretch::label`), or
+    /// "not_driving".
+    pub fn slick_road_state(&self) -> String {
+        self.app
+            .ctx
+            .states()
+            .iter()
+            .rev()
+            .find_map(|s| {
+                s.borrow()
+                    .as_any()
+                    .downcast_ref::<crate::states::driving::DrivingState>()
+                    .map(|d| d.slick_stretch.label().to_string())
+            })
+            .unwrap_or_else(|| "not_driving".to_string())
+    }
+
     /// The hours clock as `status` reports it: cycle minutes left (or
     /// "unenforced"), the restart on offer, the off-duty minutes the restart
     /// still needs, active jurisdiction rules, safe-parking grace state, or

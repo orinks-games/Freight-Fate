@@ -752,11 +752,7 @@ impl TrafficManager {
     }
 
     pub fn gap_text(&self, miles: f64) -> String {
-        if self.imperial {
-            format!("{} miles", fmt_f(miles, 1))
-        } else {
-            format!("{} kilometers", fmt_f(miles * 1.609344, 1))
-        }
+        crate::units::spoken_gap(miles, self.imperial)
     }
 
     pub fn speed_value(&self, mph: f64) -> String {

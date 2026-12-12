@@ -19,7 +19,7 @@ use super::world_constants::{
     set_contains, CITY_SERVICE_ORDER, CITY_SERVICE_SOURCE_TYPES, RAW_POI_TEXT_MARKERS,
 };
 use super::world_models::{
-    DataError, Driveway, ExitChain, FacilityApproach, FacilityEndpoint, LocalApproach,
+    DataError, Driveway, ExitChain, FacilityApproach, FacilityEndpoint, LimitChange, LocalApproach,
     LocalGeometry, LocalGeometrySegment, StreetControl, StreetLimit,
 };
 use super::world_parsing::py_repr_str;
@@ -325,8 +325,24 @@ struct RawSegment {
     limit_source: String,
     #[serde(default)]
     limit_basis: String,
+    /// The rule a `derived` limit came from (`street_spans.rs` in ff-tools).
+    #[serde(default)]
+    limit_input: String,
+    #[serde(default)]
+    limit_changes: Vec<RawLimitChange>,
     #[serde(default)]
     controls: Vec<RawControl>,
+}
+
+#[derive(Deserialize)]
+struct RawLimitChange {
+    at_mi: f64,
+    limit_mph: f64,
+    limit_source: String,
+    #[serde(default)]
+    limit_basis: String,
+    #[serde(default)]
+    limit_input: String,
 }
 
 #[derive(Deserialize)]
@@ -360,8 +376,19 @@ fn default_speed() -> f64 {
     25.0
 }
 
-const LIMIT_SOURCES: [&str; 3] = ["read", "statutory", "assumed"];
-const LIMIT_BASES: [&str; 3] = ["", "town", "rural"];
+const LIMIT_SOURCES: [&str; 4] = ["read", "derived", "statutory", "assumed"];
+const LIMIT_BASES: [&str; 4] = ["", "town", "town_business_assumed", "rural"];
+
+/// A limit's kind, basis and the rule a derived one came from, checked: a
+/// statutory figure needs the statute's basis, and a derived one the rule.
+fn limit_kind_ok(mph: f64, source: &str, basis: &str, input: &str) -> bool {
+    LIMIT_SOURCES.contains(&source)
+        && LIMIT_BASES.contains(&basis)
+        && mph > 0.0
+        && mph <= 90.0
+        && !(source == "statutory" && basis.is_empty())
+        && (source == "derived") == !input.is_empty()
+}
 const CONTROL_KINDS: [&str; 4] = ["signal", "all_way_stop", "stop", "give_way"];
 const DRIVEWAY_KINDS: [&str; 2] = ["service_road", "private_road"];
 
@@ -394,14 +421,38 @@ fn facility_segments(
                 "has a statutory street limit without its town or rural basis",
             ));
         }
+        let input = s(&raw_segment.limit_input);
         let limit = match raw_segment.limit_mph {
             None if source.is_empty() => None,
-            Some(mph) if LIMIT_SOURCES.contains(&source.as_str()) && mph > 0.0 && mph <= 90.0 => {
+            Some(mph) if limit_kind_ok(mph, &source, &basis, &input) => {
                 Some(StreetLimit { mph, source, basis })
             }
             _ => return Err(bad("has a street limit without a known kind")),
         };
         let miles = round_py_n(raw_segment.miles, 2);
+        // Each change lies inside the street, after the one before, and is
+        // a limit of a known kind on a street that has one.
+        let mut limit_changes = Vec::with_capacity(raw_segment.limit_changes.len());
+        let mut after = 0.0;
+        for change in &raw_segment.limit_changes {
+            let (source, basis) = (s(&change.limit_source), s(&change.limit_basis));
+            if limit.is_none()
+                || change.at_mi <= after
+                || change.at_mi >= miles
+                || !limit_kind_ok(change.limit_mph, &source, &basis, &s(&change.limit_input))
+            {
+                return Err(bad(
+                    "has a change of street limit off its street or of no known kind",
+                ));
+            }
+            after = change.at_mi;
+            limit_changes.push(LimitChange {
+                at_mi: change.at_mi,
+                mph: change.limit_mph,
+                source,
+                basis,
+            });
+        }
         let mut controls = Vec::with_capacity(raw_segment.controls.len());
         for control in &raw_segment.controls {
             if !CONTROL_KINDS.contains(&control.kind.as_str())
@@ -423,6 +474,7 @@ fn facility_segments(
             speed_mph: raw_segment.speed_mph,
             turn_deg: raw_segment.turn_deg,
             limit,
+            limit_changes,
             controls,
         });
     }
@@ -567,6 +619,7 @@ pub fn load_local_geometries(path: &Path) -> Result<IndexMap<String, LocalGeomet
                 speed_mph: raw_segment.speed_mph,
                 turn_deg: raw_segment.turn_deg,
                 limit: None,
+                limit_changes: Vec::new(),
                 controls: Vec::new(),
             });
         }

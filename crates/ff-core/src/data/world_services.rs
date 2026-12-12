@@ -130,6 +130,7 @@ pub(crate) fn local_chain_route(
             )
             .with_turn_deg(segment.turn_deg)
             .with_street(segment.limit.clone(), segment.controls.clone())
+            .with_limit_changes(segment.limit_changes.clone())
             .with_yard(yard_from.is_some_and(|from| i >= from))
         })
         .collect();
@@ -173,6 +174,7 @@ pub(crate) fn departure_chain_route(city: &str, departure: &ExitChain) -> Route 
             )
             .with_turn_deg(segment.turn_deg)
             .with_street(segment.limit.clone(), segment.controls.clone())
+            .with_limit_changes(segment.limit_changes.clone())
             .with_yard(yard_to.is_some_and(|to| i < to))
         })
         .collect();
@@ -201,6 +203,9 @@ fn reversed_local_legs(city: &str, legs: &[std::sync::Arc<Leg>]) -> Vec<Leg> {
                 _ => format!("Turn onto {}.", src.spoken_highway()),
             },
         };
+        // A street's limits are the same whichever way it is driven, met
+        // from its other end.
+        let (limit, limit_changes) = src.reversed_street_limits();
         out.push(
             Leg::local(city, src.miles, &src.highway, &cue, src.local_speed_mph)
                 // The same corner driven the other way, so its angle is
@@ -215,7 +220,8 @@ fn reversed_local_legs(city: &str, legs: &[std::sync::Arc<Leg>]) -> Vec<Leg> {
                 // they are driven; its READ controls face one direction of
                 // travel and are not carried (a stop sign facing the inbound
                 // truck says nothing about the outbound one).
-                .with_street(src.local_limit.clone(), Vec::new())
+                .with_street(limit, Vec::new())
+                .with_limit_changes(limit_changes)
                 .with_yard(src.local_yard),
         );
     }

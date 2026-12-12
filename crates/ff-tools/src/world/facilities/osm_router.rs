@@ -17,12 +17,16 @@ use super::approaches_record::{
 use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
 use super::outbound::{departure_path, reversed};
+use super::replay::{self, ReplayPaths};
 use super::router::{
     nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, RoutePath, Routed, Start,
 };
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
-use super::street_cost::{path_secs, priced_time_scale, with_corner_reading, CornerReading};
+use super::street_cost::{
+    path_secs, priced_time_scale, with_corner_reading, with_replay, with_replay_chain,
+    CornerReading,
+};
 use super::street_fill::{fill_limits, TownCache};
 use super::town::TownJudge;
 use super::wheel_seconds::segments_wheel_secs;
@@ -49,6 +53,9 @@ pub struct OsmRouter {
     exits: RefCell<HashMap<String, Object>>,
     checks: RefCell<PriceCheck>,
     town: RefCell<TownCache>,
+    /// Recorded paths to re-annotate on, in place of the search
+    /// (`replay.rs`).
+    replay: Option<ReplayPaths>,
 }
 
 /// The bake's check of the router against what it stores: for each chain,
@@ -180,6 +187,7 @@ impl OsmRouter {
             exits: RefCell::new(HashMap::new()),
             checks: RefCell::new(PriceCheck::default()),
             town: RefCell::new(TownCache::default()),
+            replay: replay::from_env()?,
         })
     }
 
@@ -335,13 +343,15 @@ impl OsmRouter {
         );
         let routing = |reading| {
             with_corner_reading(reading, || {
-                let (path, mut segments) = departure_path(
-                    g,
-                    &turned,
-                    &arrival.path,
-                    approach_miles,
-                    Some(MAX_SPOKEN_SEGMENTS),
-                )?;
+                let (path, mut segments) = with_replay_chain("departure", || {
+                    departure_path(
+                        g,
+                        &turned,
+                        &arrival.path,
+                        approach_miles,
+                        Some(MAX_SPOKEN_SEGMENTS),
+                    )
+                })?;
                 let notes = annotate_way(&mut segments, &path, g, limits, true);
                 Some((path, segments, notes))
             })
@@ -388,7 +398,11 @@ impl OsmRouter {
                 fail(terminal.node, RouteFailure::BeyondRouteLimit.code());
                 continue;
             };
-            match self.chain(g, t, Start::Terminal(terminal.node), budget, None) {
+            let label = format!("exit:{}", terminal.node);
+            let routed = with_replay_chain(&label, || {
+                self.chain(g, t, Start::Terminal(terminal.node), budget, None)
+            });
+            match routed {
                 Err(failure) => fail(terminal.node, failure.code()),
                 // The yard-stretch rule holds here as on the default chain;
                 // no other floor does, because a short chain from a terminal
@@ -528,8 +542,10 @@ fn yard_road_block(t: &ApproachTarget, routed: &Routed, accessed: &str) -> Value
     })
 }
 
-impl Router for OsmRouter {
-    fn route(&self, t: &ApproachTarget) -> RouteOutcome {
+impl OsmRouter {
+    /// One site's chains, by search, or on its recorded paths under
+    /// [`with_replay`].
+    fn route_searched(&self, t: &ApproachTarget) -> RouteOutcome {
         let none = Vec::new();
         let terminals = self.inputs.terminals.get(&t.city).unwrap_or(&none);
         let mut g = self
@@ -546,7 +562,10 @@ impl Router for OsmRouter {
         self.exits.borrow_mut().insert(t.facility_id.clone(), exits);
         let start = Start::Near(t.start_lat, t.start_lon);
         let miles = routed_approach_miles(t);
-        match self.chain(&g, t, start, miles, Some(MAX_SPOKEN_SEGMENTS)) {
+        let routed = with_replay_chain("default", || {
+            self.chain(&g, t, start, miles, Some(MAX_SPOKEN_SEGMENTS))
+        });
+        match routed {
             Err(failure) => {
                 if failure == RouteFailure::Disconnected {
                     trace_disconnect(t, &g, start);
@@ -568,6 +587,15 @@ impl Router for OsmRouter {
                     fields,
                 })
             }
+        }
+    }
+}
+
+impl Router for OsmRouter {
+    fn route(&self, t: &ApproachTarget) -> RouteOutcome {
+        match self.replay.as_ref().and_then(|r| r.get(&t.facility_id)) {
+            Some(paths) => with_replay(paths.clone(), || self.route_searched(t)),
+            None => self.route_searched(t),
         }
     }
 

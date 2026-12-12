@@ -381,6 +381,41 @@ fn test_upcoming_key_reads_the_gate_where_route_status_does() {
     );
 }
 
+/// Alpha 14 sweep (2026-12-11): U said "Coming up: facility gate in 0.0
+/// miles" in the last few hundred feet. Under a tenth of the player's unit a
+/// clause says feet or meters, as the gate warning and the stop bar do.
+#[test]
+fn test_upcoming_key_never_says_zero_point_zero_at_the_gate() {
+    for (mode, gate_mi, expected) in [
+        (ff_core::units::UnitsMode::Imperial, 0.03, "facility gate in 150 feet"),
+        (ff_core::units::UnitsMode::Imperial, 0.0, "facility gate in 50 feet"),
+        (ff_core::units::UnitsMode::Imperial, 0.3, "facility gate in 0.3 miles"),
+        (ff_core::units::UnitsMode::Metric, 0.03, "facility gate in 40 meters"),
+        (ff_core::units::UnitsMode::Metric, 0.2, "facility gate in 0.3 kilometers"),
+    ] {
+        let mut app = TestApp::new();
+        app.ctx.settings.set_units_mode(mode);
+        let mut d = a_drive(&mut app);
+        d.trip.stops.clear();
+        d.trip.curves.clear();
+        d.destination_exit_taken = true;
+        d.ramp_mi = Some(gate_mi);
+        let pos = d.trip.position_mi;
+        // The gate zone starts just ahead and runs to the gate.
+        d.trip.zones = vec![Zone::new(
+            pos + 0.001,
+            pos + gate_mi + 0.01,
+            15.0,
+            "facility gate",
+        )];
+        app.clear_speech();
+        d.handle_key_event(&mut app.ctx, &key(Key::U));
+        let report = last(&app);
+        assert!(report.contains(expected), "{mode:?} {gate_mi}: {report}");
+        assert!(!report.contains(" 0.0 "), "{mode:?} {gate_mi}: {report}");
+    }
+}
+
 /// Agent drive B (2026-09-24): stopped at the ramp's stop bar two miles from
 /// the gate, C said "arrival in 8.6 hours at a typical highway pace".
 #[test]
@@ -394,9 +429,35 @@ fn test_clock_key_estimates_the_approach_from_the_road_left_to_the_gate() {
     d.handle_key_event(&mut app.ctx, &key(Key::C));
     let report = last(&app);
     assert!(
-        report.contains("Arrival 0.1 hours at a typical street pace"),
+        report.contains("Arrival in 4 minutes at a typical street pace"),
         "{report}"
     );
+}
+
+/// Alpha 14 sweep (2026-12-11): at the gate the clock key said "Arrival 0.0
+/// hours". Under an hour the arrival is minutes, never zero of them; an hour
+/// or more keeps the tenths.
+#[test]
+fn test_clock_key_says_minutes_under_an_hour_never_zero() {
+    for (gate_mi, terse, expected) in [
+        (0.01, false, "Arrival in 1 minute at a typical street pace"),
+        (0.01, true, "arrival in 1 minute, deadline in"),
+        (60.0, false, "Arrival 2.4 hours at a typical street pace"),
+    ] {
+        let mut app = TestApp::new();
+        if terse {
+            app.ctx.settings.driving_speech = "quiet".to_string();
+        }
+        let mut d = a_drive(&mut app);
+        d.destination_exit_taken = true;
+        d.ramp_mi = Some(gate_mi);
+        d.trip.truck.velocity_mps = 0.0;
+        app.clear_speech();
+        d.handle_key_event(&mut app.ctx, &key(Key::C));
+        let report = last(&app);
+        assert!(report.contains(expected), "{gate_mi} {terse}: {report}");
+        assert!(!report.contains("0.0 hours"), "{report}");
+    }
 }
 
 #[test]

@@ -62,13 +62,15 @@ pub fn spoken_feet_or_meters(miles: f64, imperial: bool) -> String {
 }
 
 /// A one-decimal distance, for cues close enough that rounding to whole
-/// units would hide the gap being announced.
+/// units would hide the gap being announced. Under a tenth it says round
+/// feet or meters, the way the precise distance text does: one decimal read
+/// a car close in front as "0.0 miles ahead".
 pub fn spoken_gap(miles: f64, imperial: bool) -> String {
-    format!(
-        "{} {}",
-        fmt_f(to_distance(miles, imperial), 1),
-        distance_unit(imperial, true)
-    )
+    let value = to_distance(miles, imperial);
+    if value < 0.1 {
+        return spoken_feet_or_meters(miles.max(0.0), imperial);
+    }
+    format!("{} {}", fmt_f(value, 1), distance_unit(imperial, true))
 }
 
 /// Speed for the visual HUD, in the short written form.

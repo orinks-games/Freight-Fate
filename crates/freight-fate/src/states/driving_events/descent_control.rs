@@ -7,6 +7,7 @@
 //! Severity Rating System's rule run on the truck's own brake heat model
 //! (see `ff_core::sim::vehicle::descent` for the method and its sources).
 
+use ff_core::sim::slick_stretch::{is_slick, SlickEvent};
 use ff_core::sim::transmission::JAKE_MAX_RPM;
 use ff_core::sim::trip::is_highway_zone_reason;
 use ff_core::speech_pacing::SpeechCategory;
@@ -332,7 +333,7 @@ impl DrivingState {
                 limit_state = "gear".to_string();
                 limit_message = "Descent control needs a lower gear.".to_string();
                 self.descent_beaten_s = 0.0; // a different limit; not this count
-            } else if self.trip.truck.grip < 0.55 {
+            } else if is_slick(self.trip.truck.grip) {
                 limit_state = "traction".to_string();
                 limit_message = "Low traction limits descent control.".to_string();
                 self.descent_beaten_s = 0.0;
@@ -364,9 +365,19 @@ impl DrivingState {
                 }
             }
             if limit_state != self.descent_limit_state {
+                // Traction is the road's fact, not the grade's: said once a
+                // slick stretch, though descent control lets go between
+                // grades and clears its state (alpha 14 sweep, 2026-12-11:
+                // the line every 40 seconds down one icy road). The other
+                // two speak on every change, as before.
+                let traction = limit_state == "traction";
+                let told = traction && self.slick_stretch.told();
                 self.descent_limit_state = limit_state;
-                if !limit_message.is_empty() {
+                if !limit_message.is_empty() && !told {
                     self.say_safety_interrupt(ctx, &limit_message);
+                    if traction {
+                        self.slick_stretch = self.slick_stretch.next(SlickEvent::Told);
+                    }
                 }
             }
         } else if self.descent_control_active {

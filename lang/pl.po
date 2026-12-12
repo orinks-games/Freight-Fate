@@ -7367,6 +7367,10 @@ msgstr ""
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p}: odcinek lokalnego dojazdu {rid} pokazuje surowy tekst źródłowy"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -7387,6 +7391,9 @@ msgstr "ma ustawowy limit na ulicy bez podstawy miejskiej lub pozamiejskiej"
 
 msgid "has a street limit without a known kind"
 msgstr "ma limit na ulicy bez znanego rodzaju"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr "ma zmianę limitu na ulicy poza swoją ulicą lub bez znanego rodzaju"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "ma sterowanie ruchem poza swoją ulicą albo bez znanego rodzaju"
@@ -17002,10 +17009,6 @@ msgid "and no measurement"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
@@ -17538,10 +17541,6 @@ msgstr "hamowanie"
 
 msgid "patrolling"
 msgstr "patrol"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} {f:kilometr|kilometry|kilometrów}"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -29969,6 +29968,12 @@ msgstr "Zgodnie z planem"
 msgid "Running behind"
 msgstr "Opóźnienie"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: do przyjazdu {minutes}, termin za {remaining}.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -29985,15 +29990,28 @@ msgstr "w typowym tempie ulicznym"
 msgid "at a typical highway pace"
 msgstr "w typowym tempie autostradowym"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Przyjazd za {eta} {eta:godzinę|godziny|godzin} {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Do przyjazdu {minutes} {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Termin {remaining}, dostawa {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Do przyjazdu {minutes} {basis}. Termin {remaining}, "
+"dostawa {appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Przyjazd za {eta} {eta:godzinę|godziny|godzin} {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55006,6 +55024,9 @@ msgstr "Tempomat wznowiony, {speed} z powodu silnego wiatru."
 
 #~ msgid "{the_city} service area"
 #~ msgstr "obszar usługowy {the_city}"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} {f:kilometr|kilometry|kilometrów}"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} {g:kilometr|kilometry|kilometrów}"

@@ -8182,6 +8182,10 @@ msgstr ""
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr ""
 
+#: crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs
+msgid "derived"
+msgstr ""
+
 #: crates/ff-core/src/data/world_local_data.rs
 msgid "statutory"
 msgstr ""
@@ -8208,6 +8212,10 @@ msgstr ""
 
 #: crates/ff-core/src/data/world_local_data.rs
 msgid "has a street limit without a known kind"
+msgstr ""
+
+#: crates/ff-core/src/data/world_local_data.rs
+msgid "has a change of street limit off its street or of no known kind"
 msgstr ""
 
 #: crates/ff-core/src/data/world_local_data.rs
@@ -8654,7 +8662,7 @@ msgid "{lane_word} lane{s_ending} your side"
 msgstr ""
 
 #. placeholders: {f}
-#: crates/ff-core/src/data/world_models/leg.rs crates/ff-core/src/models/jobs.rs crates/ff-core/src/sim/traffic_manager.rs
+#: crates/ff-core/src/data/world_models/leg.rs crates/ff-core/src/models/jobs.rs
 msgid "{f} miles"
 msgstr ""
 
@@ -18962,10 +18970,6 @@ msgid "and no measurement"
 msgstr ""
 
 #: crates/ff-core/src/sim/real_weather_canada.rs
-msgid "derived"
-msgstr ""
-
-#: crates/ff-core/src/sim/real_weather_canada.rs
 msgid "with its measured temperature and wind"
 msgstr ""
 
@@ -19612,11 +19616,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs
 msgid "patrolling"
-msgstr ""
-
-#. placeholders: {f}
-#: crates/ff-core/src/sim/traffic_manager.rs
-msgid "{f} kilometers"
 msgstr ""
 
 #. placeholders: {f}
@@ -33325,6 +33324,12 @@ msgstr ""
 msgid "Running behind"
 msgstr ""
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+#: crates/freight-fate/src/states/driving_controls/clock.rs
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 #: crates/freight-fate/src/states/driving_controls/clock.rs
 msgid ""
@@ -33343,16 +33348,29 @@ msgstr ""
 msgid "at a typical highway pace"
 msgstr ""
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_controls/clock.rs
-msgid "Arrival {eta} hours {basis}."
+msgid "Arrival in {minutes} {basis}."
 msgstr ""
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_controls/clock.rs
 msgid "Deadline {remaining}, due {appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+#: crates/freight-fate/src/states/driving_controls/clock.rs
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/clock.rs
+msgid "Arrival {eta} hours {basis}."
 msgstr ""
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}

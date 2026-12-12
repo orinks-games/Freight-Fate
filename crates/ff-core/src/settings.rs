@@ -16,7 +16,7 @@ use serde_json::Value;
 
 use crate::pyfmt::{fmt_f, round_py_int};
 use crate::speech_pacing::{disposition_for, Disposition, SpeechCategory, DEFAULT_DRIVING_SPEECH};
-use crate::units::{to_distance, MILES_TO_KM};
+use crate::units::{spoken_feet_or_meters, to_distance, MILES_TO_KM};
 
 /// How score readouts balance the descriptive band and the numeric score.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -1057,6 +1057,13 @@ impl Settings {
 /// captures the player's unit as a `bool` and asks this.
 pub fn distance_text_for(miles: f64, imperial: bool, precise: bool) -> String {
     let value = to_distance(miles, imperial);
+    // A tenth is the least the precise form can say. Under it the tenths
+    // read "0.0 miles" with the thing still ahead ("Coming up: facility gate
+    // in 0.0 miles", alpha 14 sweep, 2026-12-11), so it says round feet or
+    // meters there, the words the gate warning and the stop bar use.
+    if precise && value < 0.1 {
+        return spoken_feet_or_meters(miles.max(0.0), imperial);
+    }
     let unit = if imperial { "mile" } else { "kilometer" };
     let text = if precise {
         fmt_f(value, 1)

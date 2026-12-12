@@ -648,7 +648,9 @@ pub fn route_planning_limit(
             .iter()
             .any(|leg| leg.local_limit.is_some() || leg.local_yard);
     if is_facility_approach {
-        limit = leg.street_limit_mph().unwrap_or(FACILITY_ACCESS_LIMIT_MPH);
+        limit = leg
+            .street_limit_mph_at(offset_mi)
+            .unwrap_or(FACILITY_ACCESS_LIMIT_MPH);
     } else {
         let baked = leg_speed_limit_at(leg, offset_mi);
         let toward_city = &route.cities[(leg_index + 1).min(route.cities.len() - 1)];

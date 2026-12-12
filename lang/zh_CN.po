@@ -6548,6 +6548,10 @@ msgstr "{p}本地引道{rid}是后备数据，但没有注明原因"
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p}本地引道{rid}的分段暴露了原始来源文本"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -6568,6 +6572,9 @@ msgstr "有法定街道限速，但缺少城镇或乡村依据"
 
 msgid "has a street limit without a known kind"
 msgstr "有街道限速，但类型未知"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr "有街道限速变化，但不在本街道上或类型未知"
 
 msgid "has a street control off its street or of no known kind"
 msgstr "有街道管控不在所属街道上，或类型未知"
@@ -15241,10 +15248,6 @@ msgid "and no measurement"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
@@ -15774,10 +15777,6 @@ msgstr "刹车"
 
 msgid "patrolling"
 msgstr "巡逻"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f}公里"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -26906,6 +26905,11 @@ msgstr "按计划进行"
 msgid "Running behind"
 msgstr "进度落后"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr "{now}{verdict}：{minutes}后到达，距截止时间还有{remaining}。{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -26920,15 +26924,27 @@ msgstr "按一般街道速度"
 msgid "at a typical highway pace"
 msgstr "按一般公路速度"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "到达时间 {eta} 小时 {basis}。"
+msgid "Arrival in {minutes} {basis}."
+msgstr "{basis}{minutes}后到达。"
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "截止日期{remaining}，到期{appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now}{verdict}。{basis}{minutes}后到达。截止日期{remaining}，到期{appointment}。{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "到达时间 {eta} 小时 {basis}。"
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -48668,6 +48684,9 @@ msgstr "巡航恢复，{speed}，因大风。"
 
 #~ msgid "{the_city} service area"
 #~ msgstr "{the_city}一带"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f}公里"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g}公里"

@@ -27,6 +27,8 @@
     },
     "Alaska": {
       "business_mph": 20,
+      "business_district_assumed": true,
+      "business_district_note": "The map cannot tell a business district from a residence district, so the business figure is assumed on every unposted in-town street (director ruling 2026-12-11, brief C).",
       "residence_mph": 25,
       "urban_mph": 25,
       "citation": "13 AAC 02.275(b)(2)",
@@ -403,6 +405,8 @@
     },
     "Iowa": {
       "business_mph": 20,
+      "business_district_assumed": true,
+      "business_district_note": "The map cannot tell a business district from a residence district, so the business figure is assumed on every unposted in-town street (director ruling 2026-12-11, brief C).",
       "citation": "Iowa Code Sec. 321.285(2)(a)",
       "notes": "Business and residence differ and must not be collapsed: '(1) Twenty miles per hour in any business district. (2) Twenty-five miles per hour in any residence or school district. (3) Forty-five miles per hour in any suburban district.' The school-district figure is the same 25 as residence, but school districts must be signed under Sec. 321.285(2)(b). Absolute: 'the following shall be the lawful speed and any speed in excess thereof shall be unlawful.' Note Iowa also has a distinct 'suburban district' tier at 45 mph, which sits between the residence figure and the 55 mph general limit in subsection 3. Read off the Iowa Legislature's official PDF of Iowa Code 2026, Section 321.285 (current through the 2025 Acts, ch. 118 amendment, which touched only subsection 5 paragraph e about implements of husbandry).",
       "residence_mph": 25,
@@ -1109,6 +1113,8 @@
     },
     "Oregon": {
       "business_mph": 20,
+      "business_district_assumed": true,
+      "business_district_note": "The map cannot tell a business district from a residence district, so the business figure is assumed on every unposted in-town street (director ruling 2026-12-11, brief C).",
       "citation": "Or. Rev. Stat. Sec. 811.111(1)(d)",
       "notes": "These are the enforceable SPEED LIMITS, taken verbatim from the Legislature's own ORS chapter 811 page. 811.111(1)(d): 'Except as otherwise provided in this section, drives a vehicle upon a highway at a speed greater than a speed posted by authority granted under ORS 810.180 or, if no designated speed is posted, the following: (A) Fifteen miles per hour when driving on an alley or a narrow residential roadway. (B) Twenty miles per hour in a business district. (C) Twenty-five miles per hour in a public park. (D) Twenty-five miles per hour on a highway in a residence district if the highway is not an arterial highway. (E) Sixty-five miles per hour on an interstate highway. (F) Fifty-five miles per hour in locations not otherwise described in this paragraph.' TRAP: the residence-district 25 applies only if the highway is NOT an arterial; an unposted arterial in a residence district falls through to (F), 55 mph. Do not confuse this with ORS 811.105 'Speeds that are evidence of basic rule violation', a separate prima facie list under the basic rule (ORS 811.100) whose residence-district paragraph is narrower still -- 25 mph only where 'the residence district is not located within a city' and the highway is not arterial. ORS 811.108 says the two structures do not authorize each other's higher speeds. 'Designated speeds' are the speed-zone procedure under ORS 810.180; the 811.111 numbers are what applies when nothing is posted.",
       "residence_mph": 25,

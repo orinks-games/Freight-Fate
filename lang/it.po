@@ -7477,6 +7477,10 @@ msgstr ""
 "{p} un segmento dell'avvicinamento locale {rid} espone testo grezzo della "
 "fonte"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "statutory"
 
@@ -7498,6 +7502,10 @@ msgstr ""
 
 msgid "has a street limit without a known kind"
 msgstr "ha un limite stradale di tipo sconosciuto"
+
+msgid "has a change of street limit off its street or of no known kind"
+msgstr ""
+"ha un cambio di limite stradale fuori dalla sua strada o di tipo sconosciuto"
 
 msgid "has a street control off its street or of no known kind"
 msgstr ""
@@ -17104,10 +17112,6 @@ msgid "and no measurement"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "with its measured temperature and wind"
 msgstr ""
 
@@ -17640,10 +17644,6 @@ msgstr "in frenata"
 
 msgid "patrolling"
 msgstr "di pattuglia"
-
-#. placeholders: {f}
-msgid "{f} kilometers"
-msgstr "{f} {f:chilometro|chilometri}"
 
 #. placeholders: {f}
 msgid "{f} miles per hour"
@@ -29991,6 +29991,12 @@ msgstr "In orario"
 msgid "Running behind"
 msgstr "In ritardo"
 
+#. placeholders: {now}, {verdict}, {minutes}, {remaining}, {tail}
+msgid ""
+"{now} {verdict}: arrival in {minutes}, deadline in {remaining}.{tail}"
+msgstr ""
+"{now} {verdict}: arrivo tra {minutes}, scadenza tra {remaining}.{tail}"
+
 #. placeholders: {now}, {verdict}, {eta}, {remaining}, {tail}
 msgid ""
 "{now} {verdict}: arrival in {eta} hours, deadline in {remaining}.{tail}"
@@ -30006,15 +30012,28 @@ msgstr "a un ritmo tipico in città"
 msgid "at a typical highway pace"
 msgstr "a un ritmo tipico in autostrada"
 
-#. placeholders: {eta}, {basis}
+#. placeholders: {minutes}, {basis}
 #. one sentence of a longer line
-msgid "Arrival {eta} hours {basis}."
-msgstr "Arrivo tra {eta} ore {basis}."
+msgid "Arrival in {minutes} {basis}."
+msgstr "Arrivo tra {minutes} {basis}."
 
 #. placeholders: {remaining}, {appointment}, {tail}
 #. one sentence of a longer line
 msgid "Deadline {remaining}, due {appointment}.{tail}"
 msgstr "Scadenza {remaining}, consegna prevista {appointment}.{tail}"
+
+#. placeholders: {now}, {verdict}, {minutes}, {basis}, {remaining}, {appointment}, {tail}
+msgid ""
+"{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining}, due "
+"{appointment}.{tail}"
+msgstr ""
+"{now} {verdict}. Arrivo tra {minutes} {basis}. Scadenza {remaining}, "
+"consegna prevista {appointment}.{tail}"
+
+#. placeholders: {eta}, {basis}
+#. one sentence of a longer line
+msgid "Arrival {eta} hours {basis}."
+msgstr "Arrivo tra {eta} ore {basis}."
 
 #. placeholders: {now}, {verdict}, {eta}, {basis}, {remaining}, {appointment}, {tail}
 msgid ""
@@ -55049,6 +55068,9 @@ msgstr "Cruise control in ripresa, {speed} con il vento forte."
 
 #~ msgid "{the_city} service area"
 #~ msgstr "zona di {the_city}"
+
+#~ msgid "{f} kilometers"
+#~ msgstr "{f} {f:chilometro|chilometri}"
 
 #~ msgid "{g} kilometers"
 #~ msgstr "{g} {g:chilometro|chilometri}"
