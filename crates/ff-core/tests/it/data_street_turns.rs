@@ -233,6 +233,9 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // chain, one of them over its own yard road. 137 after the 2026-12-09
     // Alaska chains. 142 after the 2026-12-10 re-bake by travel time, which
     // honours one-way streets: eight sites are now reached over their own
-    // road and three no longer are.
-    assert_eq!(yard_chains, 142, "the 2026-12-10 street-choice re-bake");
+    // road and three no longer are. 153 after the 2026-12-12 street chains
+    // for towns without them (brief 13): eleven more sites, among them
+    // Deltaport, the Peterbilt plant in Denton and three at Port Canaveral,
+    // are reached over their own road.
+    assert_eq!(yard_chains, 153, "the 2026-12-12 street chains for more towns");
 }

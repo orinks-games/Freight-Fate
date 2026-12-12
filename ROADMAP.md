@@ -203,7 +203,7 @@ bookmarks usable.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
 - [x] (Found along the way, 2026-11-25) 60 US cities had no street chains in `data/facility_approaches.json`. Since 2026-12-09 `cargo tools facility-approaches` routes the United States too: it reads the Census 2023 urban areas, or each state's incorporated places where `street_limits.json` keys the town limit to city limits, and it ports the kept-chain matcher (`chain_match.py`), so a turn-level row from before the street detail keeps its streets. A `--city` list picks the cities a run owns, and the run stops if any other city's row changes. Alaska is done: 60 rows, 21 with a street chain, Juneau and Ketchikan among them (rows of every other city: 0 changed). The agent server's `start_at departure` needs a shipper whose chain has two or more pieces: on 2026-12-09 that held in Anchorage and Seward, and never in Juneau or Ketchikan, which have no road out.
-- [ ] (Found along the way, 2026-12-09) The other 39 US cities of that list (140 sites: the missing roads towns, Plattsburgh, Cape May and the rest) still have no street chains. Run `cargo tools facility-approaches --country US --city ...` over a 2026 planet cut of their boxes, after a dry run of `facility-endpoints --curated-by-name` for them (its dry run on 2026-12-09 moved 86 rows by name, a few onto the wrong object before two fixes).
+- [x] (Found along the way, 2026-12-09; landed 2026-12-12, brief 13) The other 38 US cities of that list (Madawaska has no facilities), and the new Canadian and border towns had no street chains. `facility-endpoints --curated-by-name` ran for those towns alone and changed no other row. 120 sites were written on their own named object (seven by hand); the other 109 are stand-ins or trade matches and stay without a chain. 75 of the 120 now drive streets (Canada 10 of 22): 75 arrivals, 71 departures, 86 exit chains. The rest: 32 malls and travel centres outside the road-snap set, 8 under the approach floor, 4 disconnected, 1 past the local route distance.
 - [ ] (Found along the way, 2026-12-09) `facility-endpoints` moves a hand-placed site onto the nearest object of its trade, which can be another business (Costco Anchorage onto Greatlands Food, Sourdough Express onto Sourdough Fuel). The `--curated-by-name` flag holds a curated site to an object with its own name or operator within a mile, else a labelled stand-in at its pin; Alaska used it. Re-run the 259 hand-placed Canadian sites with the flag in their own change and review what moves.
 - [x] (Found along the way, 2026-12-09) Hearst and Kapuskasing each keep an older stand-in site ("Hearst Industrial Area", "Kapuskasing Mill Area") on the same pin as a real mill added that day. Kept on purpose, after a check on 2026-12-09: each stand-in is the town's only level 1 shipper of bulk, machinery and construction, and the mills (from level 2) ship only lumber and building materials. Remove a stand-in only once real sites cover those trades from level 1.
 - [x] (Found along the way, 2026-12-09) Lumber and paper loads reach a board. A pick whose spread town has no receiver for the freight now goes to the next spread town that has one, for every carrier and every cargo. Before, the pick was dropped. At level 8, over 40 boards of 8 with every certificate, a driver on their own authority now gets these lumber and paper loads (before, then after): Kap Paper 3 then 9, GreenFirst Kapuskasing 2 then 6, Quesnel River Pulp 7 then 14, West Fraser Quesnel 9 then 19, Sierra Pacific Aberdeen 29 then 85, and Roseburg's Dillard sawmill 5 then 15. Once one town holds half a board, a pick bound there draws its cargo again from the same site, choosing freight another spread town takes. When no such freight exists, the pick stands. Fixed 2026-12-09.
@@ -216,6 +216,8 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-10) 71 of 281 pilot chains still go from a residential street back to a bigger road. OpenStreetMap's `highway=residential` is a road class, not a truck ban, and industrial streets often carry it, so the router does not weigh it (director ruling 2026-12-10); `hgv=no` is the reading it honours. The share of chain miles on residential ways is in the layer's coverage meta.
 - [ ] (Found along the way, 2026-12-10) `hgv=designated` truck routes are not preferred: no source gives them a weight, and coverage differs from city to city (96 of 281 pilot chains use one). The share of chain miles on designated ways is in the layer's coverage meta.
 - [ ] (Found along the way, 2026-12-10) A Canadian yard's 15 mph assumed limit is spoken "Yard limit 24." in km/h. No data change for now (director ruling 2026-12-10).
+- [ ] (Found along the way, 2026-12-11) Newburgh's Amazon site is named a fulfillment center in the world file, but its endpoint sits on the building the map names "Amazon Delivery Station DYO1". The pin and the object agree; check which building the record means.
+- [ ] (Found along the way, 2026-12-11) On a streets-on drive into St. Louis Dry Warehouse, the Coming up key says "Nothing notable in the next 15 miles" through the last 0.2 miles of streets, all the way to "Holding at the entrance". The facility entrance is never named. It happened on the tree before brief 14's change too. Transcript: `roadmap-2-0-finish/brief-14/drives/gate-merged-stl-streets.txt` in the project files.
 - [ ] (Found along the way, 2026-12-10) Roundabouts on street chains have no call: the truck drives through one as a plain street, with no "At the roundabout, take the second exit." A roundabout left on the street it was entered from is folded into that street.
 - [ ] (Found along the way, 2026-12-10) 88 facility street chains (85 US, 3 Canadian) still come from the older router, which ignored one-way streets: the 2026-12-10 re-bakes could not route them again. In the first re-bake, 31 of the 228 chains then kept could be reproduced on today's map, and 16 of those drove against a one-way street arriving, 18 leaving. Re-source their endpoints. The layer's meta counts them (`turn_level_kept_from_older_router_us` and `_ca`); a fresh row carries `street_choice`. Traces: /mnt/project-files/facility-approaches/brief-b/kept-rows/.
 - [ ] (Found along the way, 2026-12-10) The wheel-seconds estimate prices a short jog off a street and back within a few seconds of staying on it, so the bake keeps some: Dothan, Baltimore and McAllen, and about 76 more returns without a called turn than the first re-bake. A candidate fix keeps the street when the jog's gain is inside the estimate's 9 percent error. No fix now.
@@ -227,6 +229,7 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-11) Some facility exit chains are never driven, because a trip's exit choice always takes a nearer exit. Allentown Grocery Distribution Center's I-78 exit 75 chain and Denver Grocery Distribution Center's I-70 exit 263 chain are two of them (each with 22 to 24 limit changes). Count them, then drop them or route a trip that uses them.
 - [ ] (Found along the way, 2026-12-10) 467 US facilities lost their street chain in the 2026-12-10 re-bake: the map object their endpoint stands on is not a freight site, so they get the plain access-road leg until a real site is found. By reason: railway track 189, power grid 82, shops 54, no site tag 37, roads 36, public amenities 22, another trade 21, transit 11, other 15. List and examples: /mnt/project-files/facility-approaches/brief-b/dropped-by-screen.md.
 - [ ] (Found along the way, 2026-12-10) A facility's street route can start at an exit farther from it than another exit of the same road. Carlisle Cross-Dock is 8.2 street miles from I-81 exit 49 (4.9 miles in a straight line), while exit 57 is 2.4 miles away. 410 sites (553 chains) have a chain over 5 miles where another exit of the same leg stands nearer in a straight line; at 334 of them it is a mile or more nearer. Counted from the 2026-12-10 bake by `facility-approaches/tools/exitchoice.py` in the project files.
+- [ ] (Found along the way, 2026-12-12) The game takes the destination exit nearest the city end of the last leg, whatever its street chain costs. So brief 13 left 336 baked exit chains out of the file (332 unnumbered, 4 numbered), because a trip would take them and be slower than today: 331 by the estimate and 5 at Trenton by the wheel. They wait for the nearer-exit rule above. List: `roadmap-2-0-finish/brief-13/left-out-slower.tsv` in the project files.
 - [x] (Found along the way, 2026-12-10; landed 2026-12-10) A pickup in another town drove a two-mile synthetic "service road" on the end of its route, with Facility streets off and at every shipper without a street chain. Its 30 and 15 sat at the end of the interstate, so cruise braked for them miles out (owner's drive, Buffalo to the Sheridan Company Yard on I-90). Such a pickup now takes the town's exit like a delivery, and the ramp ends at the gate. How a drive arrives is one value fixed at its start (`ff_core::sim::facility_arrival::ArrivalWay`). A pickup in the town the truck is already in still drives the access road.
 - [x] (Found along the way, 2026-12-10; landed 2026-12-10) Coming off the Coquihalla's 7.3 percent pitch onto 5 percent with 30 tonnes and cruise set, descent control raised its number from 32 to 72 km/h but kept the engine brake at full stage in the low gear it had held. Each downshift made the engine brake bite harder, and the truck stopped in first gear with cruise still set and no line. The engine brake now steps down while the held gear tops out short of the number, the gear hold lets the box take a taller gear, and full stage is set only near or over the number.
 - [x] (Found along the way, 2026-12-10; landed 2026-12-10) Strong descent control capped every grade of 2.5 percent or more at 55 mph, whatever the truck weighed. On the same drive an empty pickup braked from 62 to 55 on each 4 to 5 percent dip of I-90, and the cruise readout named no reason. Strong now holds the hill's safe descent speed for the truck's weight and brakes (the same number Standard holds) and brakes sooner to keep it.
@@ -8198,7 +8201,7 @@ a carrier slice (owner, 2026-10-26).
       no counties on their US side. `census-counties` now takes `--only`;
       run it for those legs on their own. Checked 2026-12-11: all 54 border
       legs have counties, and a whole-map run changes no leg.
-- [ ] (Found along the way) An exit with no number cannot be the
+- [x] (Found along the way; landed 2026-12-12, brief 13) An exit with no number cannot be the
       destination exit. Toms River to Trenton leaves NJ 29 at the unnumbered
       exit for NJ 129 into Trenton, but the call names I-295's exit 1A-B,
       3.4 miles out, which the truck drives past. Part landed 2026-12-11: a
@@ -8206,11 +8209,31 @@ a carrier slice (owner, 2026-10-26).
       another freeway) can be the destination exit once the facility has a
       street chain from that exit's ramp end, and the street chain bake now
       builds one from the nearest such exit when it is nearer the city than
-      the nearest numbered one. The NJ 129 exit was added to the leg. Open:
-      bake those chains. 53 trips call a numbered exit past a signed
-      unnumbered one and 160 end in town with one in the last 8 miles; the
-      95 cities and the bake commands are in
-      `/mnt/project-files/roadmap-2-0-finish/brief-6/chains-to-bake.md`.
+      the nearest numbered one. The NJ 129 exit was added to the leg. Brief 13 baked the 95
+      cities. A new unnumbered-exit chain is stored only where every
+      single-leg trip that would take it is no slower than today, highway
+      and streets together at relaxed pacing. That keep rule is an estimate,
+      not a measurement. Streets are priced by `facility-wheel-seconds`; the
+      highway is priced from the posted limit and the pacing, times 1.016;
+      and leaving the highway costs a mean per kind, measured from 31
+      drives: numbered exit 111 s (n 15, 82 to 216), unnumbered exit 108 s
+      (n 7, 83 to 151), ending in town 101 s (n 9, 56 to 144). Of 487 new
+      unnumbered chains at sites that already had a row, 150 were kept.
+      331 chains were left out as slower by the estimate (327 unnumbered,
+      4 numbered; `exit_chains_left_out_slower_than_today`) and 18 that no
+      trip takes (`exit_chains_left_out_no_trip_takes`). Seven kept chains
+      were checked by the wheel against today's route: six were equal or
+      faster (Moose Jaw to Regina 340 s against 430, Brooks to Medicine Hat
+      188 against 393). Philadelphia to Trenton's unnumbered NJ 33 exit was 17 s
+      slower on two pairs of drives (220 s against 203), so its five
+      Trenton chains were left out too
+      (`exit_chains_left_out_slower_by_the_wheel`). A re-baked chain slower
+      than the stored one stays as stored. Over 6,725 trips into these
+      cities, 211 change exit, 585 are faster and none is slower on the
+      estimate. Toms River to Trenton, the case above, still calls exit
+      1A-B: its NJ 129 chains were slower by the estimate and were left
+      out. It waits on the nearer-exit bullet in the 2.0 list (Carlisle,
+      410 facilities).
 - [ ] (Found along the way) The speed limit screen folds a real posting
       on a leg that rides several roads under one label: Vineland to Cape May
       is labelled NJ-55 and loses NJ-47's 45 near Heislerville (1.3 miles).

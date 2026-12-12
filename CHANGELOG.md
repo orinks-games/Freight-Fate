@@ -123,7 +123,8 @@
 - **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
 - **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
-- **Facility streets now reach many Canadian and Alaska sites, Quebec's mills and smelters and Juneau among them.**
+- **Facility streets now reach many Canadian and Alaska sites,** Quebec's mills and smelters, Juneau and Nanaimo among them.
+- **Some deliveries now leave the highway at an exit with no number.** The GPS names it by its sign: "exit for Mississippi 6 East toward Downtown Tupelo".
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
 - **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.

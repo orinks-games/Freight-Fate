@@ -92825,103 +92825,6 @@
       "estimated": false,
       "exit_chains": [
         {
-          "corner_reading": "after_lookout",
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "ashland_ky_us",
-            "highway": "US-52",
-            "to": "huntington_wv_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on Ben Williamson Memorial Bridge.",
-              "limit_basis": "town",
-              "limit_mph": 35.0,
-              "limit_source": "statutory",
-              "miles": 0.46,
-              "road": "Ben Williamson Memorial Bridge",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Martin Luther King Junior Boulevard.",
-              "limit_basis": "town",
-              "limit_mph": 35.0,
-              "limit_source": "statutory",
-              "miles": 0.05,
-              "road": "Martin Luther King Junior Boulevard",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.07,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.59,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Winchester Avenue (US 60;US 23 Business).",
-              "limit_basis": "town",
-              "limit_mph": 35.0,
-              "limit_source": "statutory",
-              "miles": 0.77,
-              "road": "Winchester Avenue (US 60;US 23 Business)",
-              "speed_mph": 25.0,
-              "turn_deg": 91.3
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.07,
-                  "kind": "stop"
-                }
-              ],
-              "cue": "Turn left onto 22nd Street.",
-              "limit_basis": "town",
-              "limit_mph": 35.0,
-              "limit_source": "statutory",
-              "miles": 0.14,
-              "road": "22nd Street",
-              "speed_mph": 25.0,
-              "turn_deg": 90.2
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 5,
-            "crosses_town_line": 0,
-            "designated_mi": 0.47,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 29,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.14,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 105
-          },
-          "terminal_node": 638569229,
-          "total_miles": 1.42
-        },
-        {
           "exit": {
             "direction": "forward",
             "exit_ref": "191",
@@ -180853,181 +180756,6 @@
           },
           "terminal_node": 1193901755,
           "total_miles": 2.94
-        },
-        {
-          "driveway": {
-            "at_mi": 7.67,
-            "kind": "service_road",
-            "lat": 32.2672816,
-            "lon": -101.4683711,
-            "node": 6746197039,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "big_spring_tx_us",
-            "highway": "US-87",
-            "to": "san_angelo_tx_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on South US Highway 87 (US 87 Bus).",
-              "limit_basis": "rural",
-              "limit_mph": 70.0,
-              "limit_source": "statutory",
-              "miles": 3.06,
-              "road": "South US Highway 87 (US 87 Bus)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.83,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.99,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.33,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.76,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.84,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.29,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.3,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto South Gregg Street (US 87 Bus).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 40.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.23,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 40.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.26,
-                  "limit_mph": 40.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 40.0,
-              "limit_source": "derived",
-              "miles": 2.31,
-              "road": "South Gregg Street (US 87 Bus)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto North Lamesa Highway (US 87 Bus).",
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 0.56,
-              "road": "North Lamesa Highway (US 87 Bus)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.09,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto North US Highway 87 (US 87 Bus).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.38,
-              "road": "North US Highway 87 (US 87 Bus)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.01,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto East Interstate 20.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 1.36,
-              "road": "East Interstate 20",
-              "speed_mph": 25.0,
-              "turn_deg": 76.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 93.4
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 13,
-            "crosses_town_line": 3,
-            "designated_mi": 5.63,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 0,
-            "intersections": 74,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 202
-          },
-          "terminal_node": 4519757090,
-          "total_miles": 7.72
         }
       ],
       "exit_chains_failed": [
@@ -254933,185 +254661,6 @@
         },
         {
           "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "buffalo_ny_us",
-            "highway": "I-90",
-            "to": "rochester_ny_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on BFNC Drive.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.12,
-              "road": "BFNC Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.1,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.24,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.37,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Goodell Street (NY 33).",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.43,
-              "road": "Goodell Street (NY 33)",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.17,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Pearl Street (NY 5).",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.4,
-              "road": "Pearl Street (NY 5)",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.06,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.06,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.11,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.18,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto East Chippewa Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.2,
-              "road": "East Chippewa Street",
-              "speed_mph": 30.0,
-              "turn_deg": 89.4
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.06,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.25,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.94,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.48,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.61,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.79,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.98,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.2,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Genesee Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 2.33,
-              "road": "Genesee Street",
-              "speed_mph": 30.0,
-              "turn_deg": 41.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Louisen Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.15,
-              "road": "Louisen Street",
-              "speed_mph": 30.0,
-              "turn_deg": 59.7
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 21,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 65,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.15,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 231
-          },
-          "terminal_node": 1116194830,
-          "total_miles": 3.63
-        },
-        {
-          "exit": {
             "direction": "forward",
             "exit_ref": "56",
             "from": "erie_pa_us",
@@ -256842,266 +256391,6 @@
           },
           "terminal_node": 1107019989,
           "total_miles": 16.39
-        },
-        {
-          "driveway": {
-            "at_mi": 5.65,
-            "kind": "service_road",
-            "lat": 42.8935477,
-            "lon": -78.782607,
-            "node": 111516232,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "buffalo_ny_us",
-            "highway": "I-90",
-            "to": "rochester_ny_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on BFNC Drive.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.12,
-              "road": "BFNC Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Goodell Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.1,
-              "road": "Goodell Street",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.21,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.37,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Michigan Avenue.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.52,
-              "road": "Michigan Avenue",
-              "speed_mph": 30.0,
-              "turn_deg": 90.1
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.16,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.28,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.53,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.71,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.98,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.49,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.55,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.6,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.68,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.69,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.97,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.3,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.3,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.79,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.03,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Broadway.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 3.16,
-              "road": "Broadway",
-              "speed_mph": 30.0,
-              "turn_deg": 120.2
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Broadway Street (NY 130).",
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 0.06,
-              "road": "Broadway Street (NY 130)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.19,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.63,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.1,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Broadway (NY 130).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.44,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.1,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 45.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 1.27,
-              "road": "Broadway (NY 130)",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.14,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Harlem Road (NY 240).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.18,
-              "road": "Harlem Road (NY 240)",
-              "speed_mph": 25.0,
-              "turn_deg": 49.1
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Gruner Road.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.09,
-              "road": "Gruner Road",
-              "speed_mph": 25.0,
-              "turn_deg": 93.3
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Bison Parkway.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.15,
-              "road": "Bison Parkway",
-              "speed_mph": 25.0,
-              "turn_deg": 89.1
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.57,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 25,
-            "crosses_town_line": 0,
-            "designated_mi": 0.18,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 0,
-            "intersections": 114,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.23,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 318
-          },
-          "terminal_node": 1116194830,
-          "total_miles": 6.22
         },
         {
           "driveway": {
@@ -276297,409 +275586,6 @@
           },
           "terminal_node": 1696778112,
           "total_miles": 7.86
-        },
-        {
-          "driveway": {
-            "at_mi": 15.25,
-            "kind": "service_road",
-            "lat": 51.002011,
-            "lon": -113.9835951,
-            "node": 360710371,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "calgary_ab_ca",
-            "highway": "Hwy 1 / Trans-Canada Highway",
-            "to": "golden_bc_ca"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on Sarcee Trail SW.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.04,
-                  "limit_mph": 31.07,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.42,
-                  "limit_mph": 49.71,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.14,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 49.71,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 31.07,
-              "limit_source": "derived",
-              "miles": 2.21,
-              "road": "Sarcee Trail SW",
-              "speed_mph": 49.71,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.74,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.54,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.77,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.11,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.67,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.05,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.56,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Bow Trail SW.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.63,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 43.5,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.74,
-                  "limit_mph": 43.5,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.55,
-                  "limit_mph": 37.28,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 3.56,
-                  "limit_mph": 43.5,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 4.85,
-                  "limit_input": "short_stretch_lower_neighbour",
-                  "limit_mph": 43.5,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 43.5,
-              "limit_source": "read",
-              "miles": 4.91,
-              "road": "Bow Trail SW",
-              "speed_mph": 43.5,
-              "turn_deg": 28.2
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.25,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.36,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.47,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.68,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.79,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.89,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.04,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.36,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.47,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.58,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.69,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.79,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.01,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.31,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.53,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto 9 Avenue SW.",
-              "limit_changes": [
-                {
-                  "at_mi": 2.53,
-                  "limit_mph": 24.85,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 2.66,
-              "road": "9 Avenue SW",
-              "speed_mph": 31.07,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto 12 Street SE.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.12,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 31.07,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.2,
-              "road": "12 Street SE",
-              "speed_mph": 31.07,
-              "turn_deg": 89.7
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.12,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.29,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto 11 Street SE.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.09,
-                  "limit_mph": 31.07,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 31.07,
-              "limit_source": "derived",
-              "miles": 0.56,
-              "road": "11 Street SE",
-              "speed_mph": 31.07,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.2,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto 26 Avenue SE.",
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.23,
-              "road": "26 Avenue SE",
-              "speed_mph": 31.07,
-              "turn_deg": 89.5
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.7,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.51,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Ogden Road SE.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.05,
-                  "limit_basis": "town",
-                  "limit_mph": 31.07,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 2.26,
-              "road": "Ogden Road SE",
-              "speed_mph": 31.07,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.57,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.57,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto 50 Avenue SE.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.65,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 31.07,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.7,
-              "road": "50 Avenue SE",
-              "speed_mph": 31.07,
-              "turn_deg": 39.6
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.42,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Barlow Trail SE.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.93,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 43.5,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 1.01,
-                  "limit_mph": 43.5,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.18,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 43.5,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 43.5,
-              "limit_source": "read",
-              "miles": 1.31,
-              "road": "Barlow Trail SE",
-              "speed_mph": 43.5,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto 56 Avenue SE.",
-              "limit_basis": "town",
-              "limit_mph": 31.07,
-              "limit_source": "statutory",
-              "miles": 0.21,
-              "road": "56 Avenue SE",
-              "speed_mph": 25.0,
-              "turn_deg": 90.7
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.06,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 35,
-            "crosses_town_line": 0,
-            "designated_mi": 1.43,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 1,
-            "end_gaps_to_reading": 6,
-            "end_gaps_to_statute": 1,
-            "intersections": 125,
-            "junction_readings_left_out": 45,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 1,
-            "street_edges": 771
-          },
-          "terminal_node": 5052665531,
-          "total_miles": 15.31
         },
         {
           "corner_reading": "after_lookout",
@@ -305970,124 +304856,6 @@
       "endpoint_source_backed": true,
       "estimated": false,
       "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 1.1,
-            "kind": "service_road",
-            "lat": 32.7837153,
-            "lon": -79.9480396,
-            "node": 6094687266,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "beaufort_sc_us",
-            "highway": "US-17",
-            "to": "charleston_sc_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.71,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.72,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Lockwood Drive (SC 30).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.28,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 35.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.33,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.71,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 35.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.82,
-              "road": "Lockwood Drive (SC 30)",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.05,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Calhoun Street (S-404).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.21,
-              "road": "Calhoun Street (S-404)",
-              "speed_mph": 25.0,
-              "turn_deg": 39.5
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Jonathan Lucas Street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.07,
-              "road": "Jonathan Lucas Street",
-              "speed_mph": 25.0,
-              "turn_deg": 90.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 79.8
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 4,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 0,
-            "intersections": 12,
-            "junction_readings_left_out": 8,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 66
-          },
-          "terminal_node": 459529891,
-          "total_miles": 1.15
-        },
         {
           "driveway": {
             "at_mi": 3.48,
@@ -715127,6 +713895,225 @@
           "total_miles": 6.93
         },
         {
+          "exit": {
+            "direction": "forward",
+            "exit_ref": "",
+            "from": "durham_nc_us",
+            "highway": "I-85",
+            "to": "greensboro_nc_us"
+          },
+          "segments": [
+            {
+              "controls": [],
+              "cue": "Start on a service road.",
+              "limit_basis": "town",
+              "limit_mph": 35.0,
+              "limit_source": "statutory",
+              "miles": 0.11,
+              "road": "a service road",
+              "speed_mph": 15.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.05,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.4,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto East Lindsay Street.",
+              "limit_changes": [
+                {
+                  "at_mi": 0.12,
+                  "limit_mph": 35.0,
+                  "limit_source": "read"
+                }
+              ],
+              "limit_input": "end_gap_adjacent_reading",
+              "limit_mph": 35.0,
+              "limit_source": "derived",
+              "miles": 0.76,
+              "road": "East Lindsay Street",
+              "speed_mph": 35.0,
+              "turn_deg": 32.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.19,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.46,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.47,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto North Dudley Street.",
+              "limit_basis": "town",
+              "limit_changes": [
+                {
+                  "at_mi": 0.47,
+                  "limit_mph": 35.0,
+                  "limit_source": "read"
+                }
+              ],
+              "limit_mph": 35.0,
+              "limit_source": "statutory",
+              "miles": 0.64,
+              "road": "North Dudley Street",
+              "speed_mph": 35.0,
+              "turn_deg": 53.2
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto Bennett Street.",
+              "limit_mph": 35.0,
+              "limit_source": "read",
+              "miles": 0.18,
+              "road": "Bennett Street",
+              "speed_mph": 35.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto Gorrell Street.",
+              "limit_mph": 25.0,
+              "limit_source": "read",
+              "miles": 0.59,
+              "road": "Gorrell Street",
+              "speed_mph": 25.0,
+              "turn_deg": 88.1
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "stop"
+                }
+              ],
+              "cue": "Turn left onto Martin Luther King Junior Drive.",
+              "limit_changes": [
+                {
+                  "at_mi": 0.13,
+                  "limit_input": "lower_reading_both_sides",
+                  "limit_mph": 25.0,
+                  "limit_source": "derived"
+                },
+                {
+                  "at_mi": 0.22,
+                  "limit_mph": 35.0,
+                  "limit_source": "read"
+                }
+              ],
+              "limit_mph": 25.0,
+              "limit_source": "read",
+              "miles": 0.75,
+              "road": "Martin Luther King Junior Drive",
+              "speed_mph": 35.0,
+              "turn_deg": 99.1
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.54,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto Randolph Avenue.",
+              "limit_mph": 35.0,
+              "limit_source": "read",
+              "miles": 1.01,
+              "road": "Randolph Avenue",
+              "speed_mph": 35.0,
+              "turn_deg": 30.2
+            },
+            {
+              "controls": [],
+              "cue": "Continue onto Patton Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 35.0,
+              "limit_source": "statutory",
+              "miles": 0.64,
+              "road": "Patton Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto Alamance Church Road.",
+              "limit_basis": "town",
+              "limit_mph": 35.0,
+              "limit_source": "statutory",
+              "miles": 0.18,
+              "road": "Alamance Church Road",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto Patton Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 35.0,
+              "limit_source": "statutory",
+              "miles": 0.71,
+              "road": "Patton Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            }
+          ],
+          "street_counts": {
+            "ambiguous": 0,
+            "conflicts": 0,
+            "controlled": 12,
+            "crosses_town_line": 0,
+            "designated_mi": 0.0,
+            "end_gaps_longer_than_reading": 1,
+            "end_gaps_past_cutoff": 0,
+            "end_gaps_to_reading": 1,
+            "end_gaps_to_statute": 1,
+            "intersections": 58,
+            "junction_readings_left_out": 0,
+            "residential_mi": 0.0,
+            "service_between_streets": 0,
+            "short_stretches_folded": 0,
+            "street_edges": 352
+          },
+          "terminal_node": 621095864,
+          "total_miles": 5.57
+        },
+        {
           "corner_reading": "after_lookout",
           "exit": {
             "direction": "forward",
@@ -867982,212 +866969,6 @@
         },
         {
           "driveway": {
-            "at_mi": 2.36,
-            "kind": "service_road",
-            "lat": 39.0978598,
-            "lon": -94.6015626,
-            "node": 190965765,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "kansas_city_mo_us",
-            "highway": "I-49",
-            "to": "joplin_mo_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.21,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on East Truman Road.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.21,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 35.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.36,
-              "road": "East Truman Road",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.05,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.18,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.24,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Truman Road North Drive.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.3,
-              "road": "Truman Road North Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 42.9
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.06,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto West 15th Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.28,
-              "road": "West 15th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.13,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Broadway Boulevard.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.22,
-              "road": "Broadway Boulevard",
-              "speed_mph": 35.0,
-              "turn_deg": 83.1
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.09,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.24,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto West 12th Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.09,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "assumed"
-                }
-              ],
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 0.92,
-              "road": "West 12th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 89.6
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Genessee Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.11,
-              "road": "Genessee Street",
-              "speed_mph": 30.0,
-              "turn_deg": 39.3
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto West 14th Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.17,
-              "road": "West 14th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 89.7
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 16,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 1,
-            "intersections": 29,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.17,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 149
-          },
-          "terminal_node": 191013398,
-          "total_miles": 2.41
-        },
-        {
-          "driveway": {
             "at_mi": 17.58,
             "kind": "service_road",
             "lat": 39.0978598,
@@ -869274,212 +868055,6 @@
           },
           "terminal_node": 190949631,
           "total_miles": 0.96
-        },
-        {
-          "driveway": {
-            "at_mi": 2.36,
-            "kind": "service_road",
-            "lat": 39.0978598,
-            "lon": -94.6015626,
-            "node": 190965765,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "kansas_city_mo_us",
-            "highway": "I-49",
-            "to": "joplin_mo_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.21,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on East Truman Road.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.21,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 35.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.36,
-              "road": "East Truman Road",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.05,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.18,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.24,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Truman Road North Drive.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.3,
-              "road": "Truman Road North Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 42.9
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.06,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto West 15th Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.28,
-              "road": "West 15th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.13,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Broadway Boulevard.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.22,
-              "road": "Broadway Boulevard",
-              "speed_mph": 35.0,
-              "turn_deg": 83.1
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.09,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.24,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto West 12th Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.09,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "assumed"
-                }
-              ],
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 0.92,
-              "road": "West 12th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 89.6
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Genessee Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.11,
-              "road": "Genessee Street",
-              "speed_mph": 30.0,
-              "turn_deg": 39.3
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto West 14th Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.17,
-              "road": "West 14th Street",
-              "speed_mph": 25.0,
-              "turn_deg": 89.7
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 16,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 1,
-            "intersections": 29,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.17,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 149
-          },
-          "terminal_node": 191013398,
-          "total_miles": 2.41
         },
         {
           "driveway": {
@@ -956779,196 +955354,6 @@
           },
           "terminal_node": 119900556,
           "total_miles": 6.92
-        },
-        {
-          "driveway": {
-            "at_mi": 8.53,
-            "kind": "service_road",
-            "lat": 38.948148,
-            "lon": -95.1879857,
-            "node": 119992040,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "coffeyville_ks_us",
-            "highway": "US-169",
-            "to": "lawrence_ks_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on North 1000 Road (CR 458).",
-              "limit_basis": "rural",
-              "limit_mph": 65.0,
-              "limit_source": "statutory",
-              "miles": 1.8,
-              "road": "North 1000 Road (CR 458)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto East 1500 Road (CR 1055).",
-              "limit_basis": "rural",
-              "limit_changes": [
-                {
-                  "at_mi": 2.11,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.56,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 65.0,
-              "limit_source": "statutory",
-              "miles": 2.66,
-              "road": "East 1500 Road (CR 1055)",
-              "speed_mph": 45.0,
-              "turn_deg": 90.1
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.28,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.41,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.46,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Haskell Avenue.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 1.46,
-              "road": "Haskell Avenue",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.65,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.15,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto East 23rd Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.58,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.15,
-                  "limit_mph": 55.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 2.09,
-              "road": "East 23rd Street",
-              "speed_mph": 55.0,
-              "turn_deg": 89.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a side street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.05,
-              "road": "a side street",
-              "speed_mph": 15.0,
-              "turn_deg": 91.6
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto East Hills Drive.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.13,
-              "road": "East Hills Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "stop"
-                }
-              ],
-              "cue": "Turn left onto Greenway Circle.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.34,
-              "road": "Greenway Circle",
-              "speed_mph": 25.0,
-              "turn_deg": 83.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.08,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 30.1
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 10,
-            "crosses_town_line": 1,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 1,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 1,
-            "intersections": 49,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 263
-          },
-          "terminal_node": 1728617524,
-          "total_miles": 8.61
         }
       ],
       "exit_chains_failed": [],
@@ -972777,221 +971162,6 @@
           },
           "terminal_node": 134933976,
           "total_miles": 2.01
-        },
-        {
-          "driveway": {
-            "at_mi": 6.53,
-            "kind": "service_road",
-            "lat": 40.8470705,
-            "lon": -96.7390475,
-            "node": 6180010068,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "lincoln_ne_us",
-            "highway": "I-29",
-            "to": "saint_joseph_mo_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on Rosa Parks Way.",
-              "limit_changes": [
-                {
-                  "at_mi": 1.48,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.74,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 50.0,
-              "limit_source": "read",
-              "miles": 1.97,
-              "road": "Rosa Parks Way",
-              "speed_mph": 50.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto K Street.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.08,
-              "road": "K Street",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.07,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.23,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.3,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.38,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.46,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.17,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto North 10th Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.07,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.77,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_input": "short_stretch_lower_neighbour",
-              "limit_mph": 25.0,
-              "limit_source": "derived",
-              "miles": 1.63,
-              "road": "North 10th Street",
-              "speed_mph": 35.0,
-              "turn_deg": 89.9
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.38,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto North 11th Street (US 6).",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.39,
-              "road": "North 11th Street (US 6)",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.77,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.02,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto West Cornhusker Highway.",
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 1.8,
-              "road": "West Cornhusker Highway",
-              "speed_mph": 45.0,
-              "turn_deg": 99.8
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Northwest 12th Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.32,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 0.61,
-              "road": "Northwest 12th Street",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto West Commerce Way.",
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 0.05,
-              "road": "West Commerce Way",
-              "speed_mph": 25.0,
-              "turn_deg": 91.6
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.08,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 29.1
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 15,
-            "crosses_town_line": 0,
-            "designated_mi": 0.44,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 45,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 1,
-            "street_edges": 362
-          },
-          "terminal_node": 892618584,
-          "total_miles": 6.61
         },
         {
           "driveway": {
@@ -1046035,172 +1044205,7 @@
       "endpoint_name": "All American Foods, Inc.",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 3.92,
-            "kind": "service_road",
-            "lat": 44.1981729,
-            "lon": -93.9943227,
-            "node": 4517223581,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "fort_dodge_ia_us",
-            "highway": "US-169",
-            "to": "mankato_mn_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.39,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.66,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.73,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.88,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.09,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.17,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.49,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.65,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.88,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.11,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.12,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on South Riverfront Drive.",
-              "limit_basis": "town",
-              "limit_changes": [
-                {
-                  "at_mi": 1.61,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 2.2,
-              "road": "South Riverfront Drive",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Lafayette Street (CR 5).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.06,
-              "road": "Lafayette Street (CR 5)",
-              "speed_mph": 25.0,
-              "turn_deg": 88.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto 3rd Avenue (CR 5).",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.97,
-              "road": "3rd Avenue (CR 5)",
-              "speed_mph": 30.0,
-              "turn_deg": 40.9
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto County Road 5 (CR 5).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.1,
-                  "limit_mph": 40.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.56,
-              "road": "County Road 5 (CR 5)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Mohr Drive.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.13,
-              "road": "Mohr Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 90.3
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 98.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 12,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 1,
-            "intersections": 46,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.13,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 180
-          },
-          "terminal_node": 186407283,
-          "total_miles": 3.97
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "mankato-mn-us:company_yard:mankato-company-yard",
       "facility_name": "Mankato Company Yard",
@@ -1047026,165 +1045031,7 @@
       "endpoint_name": "True Value Distribution Center",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 3.44,
-            "kind": "service_road",
-            "lat": 44.1934756,
-            "lon": -93.9966268,
-            "node": 186389219,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "end_resnapped": {
-            "miles": 0.05,
-            "source": "derived: the road node nearest the endpoint cannot be reached on legal streets (one-way streets, gates and truck signs honoured), so the chain ends at the nearest node that can, this far from the endpoint"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "fort_dodge_ia_us",
-            "highway": "US-169",
-            "to": "mankato_mn_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.39,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.66,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.73,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.88,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.09,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.17,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.49,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.65,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.88,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.11,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.12,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on South Riverfront Drive.",
-              "limit_basis": "town",
-              "limit_changes": [
-                {
-                  "at_mi": 1.61,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 2.2,
-              "road": "South Riverfront Drive",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Lafayette Street (CR 5).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.06,
-              "road": "Lafayette Street (CR 5)",
-              "speed_mph": 25.0,
-              "turn_deg": 88.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto 3rd Avenue (CR 5).",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.97,
-              "road": "3rd Avenue (CR 5)",
-              "speed_mph": 30.0,
-              "turn_deg": 40.9
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto County Road 5 (CR 5).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.1,
-                  "limit_mph": 40.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.21,
-              "road": "County Road 5 (CR 5)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.08,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 93.5
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 12,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 1,
-            "intersections": 42,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 158
-          },
-          "terminal_node": 186407283,
-          "total_miles": 3.52
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [
         {
           "route_failure": "disconnected",
@@ -1400113,6 +1397960,315 @@
         },
         {
           "driveway": {
+            "at_mi": 4.99,
+            "kind": "service_road",
+            "lat": 39.9807305,
+            "lon": -75.0879314,
+            "node": 5546091907,
+            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+          },
+          "exit": {
+            "direction": "forward",
+            "exit_ref": "",
+            "from": "atlantic_city_nj_us",
+            "highway": "Atlantic City Expressway",
+            "to": "philadelphia_pa_us"
+          },
+          "segments": [
+            {
+              "controls": [],
+              "cue": "Start on North Franklin Street.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.07,
+              "road": "North Franklin Street",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.23,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.66,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.86,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto North 7th Street.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.87,
+              "road": "North 7th Street",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.04,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.1,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.15,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.2,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.28,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.36,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.47,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.55,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.66,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.84,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.94,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto West Girard Avenue.",
+              "limit_changes": [
+                {
+                  "at_mi": 0.05,
+                  "limit_input": "same_reading_both_sides",
+                  "limit_mph": 30.0,
+                  "limit_source": "derived"
+                },
+                {
+                  "at_mi": 0.1,
+                  "limit_mph": 30.0,
+                  "limit_source": "read"
+                }
+              ],
+              "limit_mph": 30.0,
+              "limit_source": "read",
+              "miles": 1.09,
+              "road": "West Girard Avenue",
+              "speed_mph": 30.0,
+              "turn_deg": 95.9
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto a side street.",
+              "limit_basis": "town",
+              "limit_mph": 15.0,
+              "limit_source": "assumed",
+              "miles": 0.08,
+              "road": "a side street",
+              "speed_mph": 15.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.12,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.2,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.27,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.33,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto East Girard Avenue.",
+              "limit_changes": [
+                {
+                  "at_mi": 0.33,
+                  "limit_input": "end_gap_adjacent_reading",
+                  "limit_mph": 30.0,
+                  "limit_source": "derived"
+                }
+              ],
+              "limit_mph": 30.0,
+              "limit_source": "read",
+              "miles": 0.47,
+              "road": "East Girard Avenue",
+              "speed_mph": 30.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.21,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn left onto Aramingo Avenue.",
+              "limit_basis": "town",
+              "limit_changes": [
+                {
+                  "at_mi": 0.21,
+                  "limit_input": "short_stretch_lower_neighbour",
+                  "limit_mph": 25.0,
+                  "limit_source": "derived"
+                }
+              ],
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.28,
+              "road": "Aramingo Avenue",
+              "speed_mph": 30.0,
+              "turn_deg": 51.7
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.03,
+                  "kind": "stop"
+                },
+                {
+                  "at_mi": 0.33,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.49,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.6,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.71,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.93,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Continue onto East Thompson Street.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 1.09,
+              "road": "East Thompson Street",
+              "speed_mph": 25.0,
+              "turn_deg": 0.0
+            },
+            {
+              "controls": [
+                {
+                  "at_mi": 0.0,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.05,
+                  "kind": "signal"
+                },
+                {
+                  "at_mi": 0.15,
+                  "kind": "signal"
+                }
+              ],
+              "cue": "Turn right onto East Allegheny Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.5,
+              "road": "East Allegheny Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 88.7
+            },
+            {
+              "controls": [],
+              "cue": "Turn left onto North Delaware Avenue.",
+              "limit_basis": "town",
+              "limit_mph": 25.0,
+              "limit_source": "assumed",
+              "miles": 0.54,
+              "road": "North Delaware Avenue",
+              "speed_mph": 25.0,
+              "turn_deg": 59.7
+            },
+            {
+              "controls": [],
+              "cue": "Turn right onto a service road.",
+              "limit_mph": 15.0,
+              "limit_source": "assumed",
+              "miles": 0.05,
+              "road": "a service road",
+              "speed_mph": 15.0,
+              "turn_deg": 89.3
+            }
+          ],
+          "street_counts": {
+            "ambiguous": 0,
+            "conflicts": 0,
+            "controlled": 32,
+            "crosses_town_line": 0,
+            "designated_mi": 0.0,
+            "end_gaps_longer_than_reading": 1,
+            "end_gaps_past_cutoff": 0,
+            "end_gaps_to_reading": 1,
+            "end_gaps_to_statute": 1,
+            "intersections": 109,
+            "junction_readings_left_out": 5,
+            "residential_mi": 1.72,
+            "service_between_streets": 0,
+            "short_stretches_folded": 1,
+            "street_edges": 316
+          },
+          "terminal_node": 775433858,
+          "total_miles": 5.04
+        },
+        {
+          "driveway": {
             "at_mi": 7.19,
             "kind": "service_road",
             "lat": 39.9807305,
@@ -1500745,309 +1498901,6 @@
           },
           "terminal_node": 5853180151,
           "total_miles": 10.07
-        },
-        {
-          "corner_reading": "after_lookout",
-          "driveway": {
-            "at_mi": 6.61,
-            "kind": "service_road",
-            "lat": 35.7615585,
-            "lon": -78.6597051,
-            "node": 4143781813,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "greensboro_nc_us",
-            "highway": "I-40",
-            "to": "raleigh_nc_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 1.01,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.14,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.14,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.76,
-                  "kind": "give_way"
-                },
-                {
-                  "at_mi": 1.95,
-                  "kind": "give_way"
-                },
-                {
-                  "at_mi": 2.12,
-                  "kind": "give_way"
-                },
-                {
-                  "at_mi": 2.25,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.33,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.42,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.54,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.66,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Hillsborough Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.87,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.76,
-                  "limit_input": "lower_reading_both_sides",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 1.77,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 1.95,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 1.97,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.12,
-                  "limit_input": "lower_reading_both_sides",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 2.13,
-                  "limit_mph": 35.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.25,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.62,
-                  "limit_input": "short_stretch_lower_neighbour",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 2.65,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 2.73,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 2.75,
-              "road": "Hillsborough Street",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "give_way"
-                },
-                {
-                  "at_mi": 0.42,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Pullen Road.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.13,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.14,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.51,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 25.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 0.59,
-              "road": "Pullen Road",
-              "speed_mph": 25.0,
-              "turn_deg": 94.5
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.6,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.28,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.56,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Western Boulevard.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.13,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 45.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.27,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 1.9,
-              "road": "Western Boulevard",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Martin Luther King Jr Boulevard.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.05,
-                  "limit_basis": "town",
-                  "limit_mph": 35.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_input": "short_stretch_lower_neighbour",
-              "limit_mph": 35.0,
-              "limit_source": "derived",
-              "miles": 0.22,
-              "road": "Martin Luther King Jr Boulevard",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.25,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto South Dawson Street (US 70;US 401;NC 50).",
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 0.42,
-              "road": "South Dawson Street (US 70;US 401;NC 50)",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto South Saunders Street (US 70;US 401;NC 50).",
-              "limit_mph": 45.0,
-              "limit_source": "read",
-              "miles": 0.14,
-              "road": "South Saunders Street (US 70;US 401;NC 50)",
-              "speed_mph": 45.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Maywood Avenue.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.59,
-              "road": "Maywood Avenue",
-              "speed_mph": 35.0,
-              "turn_deg": 90.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.05,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 73.5
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 19,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 2,
-            "end_gaps_to_statute": 1,
-            "intersections": 78,
-            "junction_readings_left_out": 77,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 2,
-            "street_edges": 483
-          },
-          "terminal_node": 6970365896,
-          "total_miles": 6.66
         }
       ],
       "exit_chains_failed": [],
@@ -1507692,122 +1505545,6 @@
       "exit_chains": [
         {
           "driveway": {
-            "at_mi": 3.42,
-            "kind": "service_road",
-            "lat": 50.4967079,
-            "lon": -104.5951732,
-            "node": 2549640326,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "regina_sk_ca",
-            "highway": "Hwy 11",
-            "to": "saskatoon_sk_ca"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on Pasqua Street.",
-              "limit_mph": 43.5,
-              "limit_source": "read",
-              "miles": 0.27,
-              "road": "Pasqua Street",
-              "speed_mph": 43.5,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.75,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.96,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Armour Road.",
-              "limit_basis": "rural",
-              "limit_mph": 49.71,
-              "limit_source": "statutory",
-              "miles": 0.98,
-              "road": "Armour Road",
-              "speed_mph": 25.0,
-              "turn_deg": 94.5
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Inland Drive.",
-              "limit_basis": "rural",
-              "limit_mph": 49.71,
-              "limit_source": "statutory",
-              "miles": 1.01,
-              "road": "Inland Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Range Road 2195.",
-              "limit_basis": "rural",
-              "limit_mph": 49.71,
-              "limit_source": "statutory",
-              "miles": 1.16,
-              "road": "Range Road 2195",
-              "speed_mph": 25.0,
-              "turn_deg": 90.9
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Gate 6 Road.",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 1.02,
-              "road": "Gate 6 Road",
-              "speed_mph": 25.0,
-              "turn_deg": 83.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.66,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 89.4
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 3,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 11,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 39
-          },
-          "terminal_node": 745783431,
-          "total_miles": 5.1,
-          "yard_miles": 0.66
-        },
-        {
-          "driveway": {
             "at_mi": 5.63,
             "kind": "private_road",
             "lat": 50.4842983,
@@ -1510843,282 +1508580,6 @@
       "endpoint_source_backed": true,
       "estimated": false,
       "exit_chains": [
-        {
-          "corner_reading": "after_lookout",
-          "driveway": {
-            "at_mi": 8.29,
-            "kind": "service_road",
-            "lat": 50.476146,
-            "lon": -104.5679794,
-            "node": 8267965515,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "moose_jaw_sk_ca",
-            "highway": "Hwy 1 / Trans-Canada Highway",
-            "to": "regina_sk_ca"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on CanAm Highway (6).",
-              "limit_mph": 43.5,
-              "limit_source": "read",
-              "miles": 0.09,
-              "road": "CanAm Highway (6)",
-              "speed_mph": 43.5,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.89,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.25,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.48,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.8,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.15,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.49,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.6,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.77,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.01,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.12,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.33,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.44,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.45,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.56,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.67,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.71,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.88,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.99,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 4.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 4.11,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 4.21,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 4.43,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Albert Street (6).",
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 4.54,
-              "road": "Albert Street (6)",
-              "speed_mph": 31.07,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.51,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.51,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto 4th Avenue.",
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.77,
-              "road": "4th Avenue",
-              "speed_mph": 31.07,
-              "turn_deg": 90.3
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.32,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.83,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.32,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.33,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Ross Avenue.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.13,
-                  "limit_input": "same_reading_both_sides",
-                  "limit_mph": 31.07,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.21,
-                  "limit_mph": 31.07,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 1.81,
-              "road": "Ross Avenue",
-              "speed_mph": 31.07,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Sioux Street.",
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.17,
-              "road": "Sioux Street",
-              "speed_mph": 31.07,
-              "turn_deg": 49.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Henderson Drive.",
-              "limit_mph": 31.07,
-              "limit_source": "read",
-              "miles": 0.62,
-              "road": "Henderson Drive",
-              "speed_mph": 31.07,
-              "turn_deg": 86.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Pettigrew Avenue.",
-              "limit_basis": "town",
-              "limit_mph": 31.07,
-              "limit_source": "statutory",
-              "miles": 0.29,
-              "road": "Pettigrew Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 76.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.06,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 89.6
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 35,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 75,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.29,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 337
-          },
-          "terminal_node": 29933361,
-          "total_miles": 8.35
-        },
         {
           "corner_reading": "after_lookout",
           "driveway": {
@@ -1847516,151 +1844977,7 @@
       "endpoint_name": "C&M Automotive Warehouse",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.2,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.27,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Market Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.09,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.2,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.38,
-              "road": "Market Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.52,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto North Broad Street (US 206).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.73,
-              "road": "North Broad Street (US 206)",
-              "speed_mph": 25.0,
-              "turn_deg": 90.4
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Pennington Avenue (US 206;NJ 31).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.05,
-              "road": "Pennington Avenue (US 206;NJ 31)",
-              "speed_mph": 25.0,
-              "turn_deg": 32.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.48,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Martin Luther King Jr Boulevard (US 206).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.76,
-              "road": "Martin Luther King Jr Boulevard (US 206)",
-              "speed_mph": 25.0,
-              "turn_deg": 57.8
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 12,
-            "crosses_town_line": 0,
-            "designated_mi": 1.64,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 1,
-            "intersections": 42,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 146
-          },
-          "terminal_node": 103961057,
-          "total_miles": 1.92
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:company_yard:trenton-company-yard",
       "facility_name": "Trenton Company Yard",
@@ -1847991,164 +1845308,7 @@
       "endpoint_name": "S and S Industrial Equipment Supply Warehouse #3",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "corner_reading": "after_lookout",
-          "driveway": {
-            "at_mi": 1.86,
-            "kind": "service_road",
-            "lat": 40.2328098,
-            "lon": -74.7678533,
-            "node": 6826968160,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.2,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.27,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Market Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.09,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.2,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.38,
-              "road": "Market Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.52,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto North Broad Street (US 206).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.73,
-              "road": "North Broad Street (US 206)",
-              "speed_mph": 25.0,
-              "turn_deg": 90.4
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.04,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.2,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.32,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Pennington Avenue (NJ 31).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.58,
-              "road": "Pennington Avenue (NJ 31)",
-              "speed_mph": 25.0,
-              "turn_deg": 33.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Chelten Way.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.25,
-              "road": "Chelten Way",
-              "speed_mph": 25.0,
-              "turn_deg": 68.6
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 13,
-            "crosses_town_line": 0,
-            "designated_mi": 0.87,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 1,
-            "intersections": 31,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.17,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 153
-          },
-          "terminal_node": 103961057,
-          "total_miles": 1.94
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:cross_dock:trenton-cross-dock",
       "facility_name": "Trenton Cross-Dock",
@@ -1848873,147 +1846033,7 @@
       "endpoint_name": "Compass",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.2,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.27,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.31,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Market Street.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.09,
-                  "limit_mph": 25.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.2,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.38,
-              "road": "Market Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.52,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto North Broad Street (US 206).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.73,
-              "road": "North Broad Street (US 206)",
-              "speed_mph": 25.0,
-              "turn_deg": 90.4
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.43,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Brunswick Avenue (US 206).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.82,
-              "road": "Brunswick Avenue (US 206)",
-              "speed_mph": 25.0,
-              "turn_deg": 45.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto TerraCycle Way.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.05,
-              "road": "TerraCycle Way",
-              "speed_mph": 25.0,
-              "turn_deg": 89.7
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 11,
-            "crosses_town_line": 0,
-            "designated_mi": 1.69,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 1,
-            "intersections": 35,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.03,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 143
-          },
-          "terminal_node": 103961057,
-          "total_miles": 1.98
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:dry_warehouse:trenton-dry-warehouse",
       "facility_name": "Trenton Dry Warehouse",
@@ -1849291,187 +1846311,7 @@
       "endpoint_name": "ARM National Foods",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Market Street (NJ 33).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.13,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 30.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.16,
-              "road": "Market Street (NJ 33)",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 0.18,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.58,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.9,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.91,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto South Clinton Avenue.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.18,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 1.15,
-              "road": "South Clinton Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 38.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.11,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Liberty Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.5,
-              "road": "Liberty Street",
-              "speed_mph": 25.0,
-              "turn_deg": 95.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.14,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.33,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Lalor Street (CR 650).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.34,
-              "road": "Lalor Street (CR 650)",
-              "speed_mph": 25.0,
-              "turn_deg": 49.9
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto NJ 129.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.8,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 40.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 1.09,
-              "road": "NJ 129",
-              "speed_mph": 40.0,
-              "turn_deg": 89.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Lamberton Road.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 0.56,
-              "road": "Lamberton Road",
-              "speed_mph": 35.0,
-              "turn_deg": 87.5
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 13,
-            "crosses_town_line": 0,
-            "designated_mi": 1.2,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 3,
-            "end_gaps_to_statute": 1,
-            "intersections": 51,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 226
-          },
-          "terminal_node": 103961057,
-          "total_miles": 3.8
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:grocery_retail_dc:trenton-grocery-distribution-center",
       "facility_name": "Trenton Grocery Distribution Center",
@@ -1849773,165 +1846613,7 @@
       "endpoint_name": "Kayline Processing",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Market Street (NJ 33).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_mph": 30.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.13,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 30.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.16,
-              "road": "Market Street (NJ 33)",
-              "speed_mph": 30.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 0.18,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.34,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.5,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto South Clinton Avenue.",
-              "limit_changes": [
-                {
-                  "at_mi": 0.18,
-                  "limit_basis": "town",
-                  "limit_mph": 25.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_mph": 25.0,
-              "limit_source": "read",
-              "miles": 0.58,
-              "road": "South Clinton Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 38.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.11,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Hudson Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.23,
-              "road": "Hudson Street",
-              "speed_mph": 25.0,
-              "turn_deg": 89.9
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.05,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.14,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.29,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Cass Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.47,
-              "road": "Cass Street",
-              "speed_mph": 25.0,
-              "turn_deg": 49.6
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Coates Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.06,
-              "road": "Coates Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 12,
-            "crosses_town_line": 0,
-            "designated_mi": 0.11,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 2,
-            "end_gaps_to_statute": 1,
-            "intersections": 26,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.29,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 101
-          },
-          "terminal_node": 103961057,
-          "total_miles": 1.5
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:manufacturing_plant:trenton-manufacturing-plant",
       "facility_name": "Trenton Manufacturing Plant",
@@ -1850130,120 +1846812,7 @@
       "endpoint_name": "Kaars Inc.",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "exit": {
-            "direction": "backward",
-            "exit_ref": "",
-            "from": "trenton_nj_us",
-            "highway": "I-95",
-            "to": "philadelphia_pa_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.03,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Barlow Street.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.13,
-              "road": "Barlow Street",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Raoul Wallenberg Avenue.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.25,
-              "road": "Raoul Wallenberg Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.26,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.74,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto East State Street (CR 635).",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.93,
-              "road": "East State Street (CR 635)",
-              "speed_mph": 25.0,
-              "turn_deg": 48.8
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto North Logan Avenue.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.11,
-              "road": "North Logan Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 90.5
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Parker Avenue.",
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory",
-              "miles": 0.15,
-              "road": "Parker Avenue",
-              "speed_mph": 25.0,
-              "turn_deg": 89.2
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 6,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 19,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.26,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 117
-          },
-          "terminal_node": 103961057,
-          "total_miles": 1.57
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [],
       "facility_id": "trenton-nj-us:steel_industrial:trenton-steel-and-industrial-works",
       "facility_name": "Trenton Steel and Industrial Works",
@@ -1900622,151 +1897191,7 @@
       "endpoint_name": "Caterpillar Inc",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 4.03,
-            "kind": "service_road",
-            "lat": 28.8172351,
-            "lon": -96.9329039,
-            "node": 12315792166,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "houston_tx_us",
-            "highway": "US-59",
-            "to": "victoria_tx_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on US 59 Bus.",
-              "limit_basis": "rural",
-              "limit_mph": 70.0,
-              "limit_source": "statutory",
-              "miles": 0.05,
-              "road": "US 59 Bus",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Houston Highway (US 59 Bus).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 2.32,
-              "road": "Houston Highway (US 59 Bus)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Amhurst Street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.07,
-              "road": "Amhurst Street",
-              "speed_mph": 25.0,
-              "turn_deg": 110.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Cambridge Street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.41,
-              "road": "Cambridge Street",
-              "speed_mph": 25.0,
-              "turn_deg": 54.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Lonetree Road.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.57,
-              "road": "Lonetree Road",
-              "speed_mph": 25.0,
-              "turn_deg": 43.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.34,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 0.44,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Lone Tree Road.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.61,
-              "road": "Lone Tree Road",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.19,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 46.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto Wayne Watkins Drive.",
-              "limit_mph": 25.0,
-              "limit_source": "assumed",
-              "miles": 0.42,
-              "road": "Wayne Watkins Drive",
-              "speed_mph": 25.0,
-              "turn_deg": 65.1
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.32,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 0.0
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 2,
-            "crosses_town_line": 1,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 23,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.48,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 82
-          },
-          "terminal_node": 229067762,
-          "total_miles": 4.96
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [
         {
           "route_failure": "beyond_route_limit",
@@ -1941797,162 +1938222,6 @@
       "exit_chains": [
         {
           "driveway": {
-            "at_mi": 4.25,
-            "kind": "service_road",
-            "lat": 33.9432463,
-            "lon": -98.5027266,
-            "node": 9913446744,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "abilene_tx_us",
-            "highway": "US-277",
-            "to": "wichita_falls_tx_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.32,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Kell East Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.7,
-              "road": "Kell East Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.23,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Kell Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.37,
-              "road": "Kell Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Emanual Davis Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.41,
-              "road": "Emanual Davis Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Emanual Davis Overpass (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.2,
-              "road": "Emanual Davis Overpass (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Marconi Street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.07,
-              "road": "Marconi Street",
-              "speed_mph": 25.0,
-              "turn_deg": 45.7
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.34,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 1.1,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.34,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Martin Luther King Jr. Boulevard (TX 240).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 1.59,
-              "road": "Martin Luther King Jr. Boulevard (TX 240)",
-              "speed_mph": 25.0,
-              "turn_deg": 79.2
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Burkburnett Road (TX 240).",
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 0.91,
-              "road": "Burkburnett Road (TX 240)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.23,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 85.7
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 7,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 0,
-            "intersections": 44,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 135
-          },
-          "terminal_node": 229466769,
-          "total_miles": 4.48
-        },
-        {
-          "driveway": {
             "at_mi": 2.3,
             "kind": "service_road",
             "lat": 33.9432463,
@@ -1942909,234 +1939178,6 @@
       "endpoint_source_backed": true,
       "estimated": false,
       "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 8.47,
-            "kind": "service_road",
-            "lat": 33.9814346,
-            "lon": -98.5413827,
-            "node": 9374831855,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "abilene_tx_us",
-            "highway": "US-277",
-            "to": "wichita_falls_tx_us"
-          },
-          "segments": [
-            {
-              "controls": [
-                {
-                  "at_mi": 0.22,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.32,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Start on Kell East Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.7,
-              "road": "Kell East Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.23,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Kell Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.37,
-              "road": "Kell Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Emanual Davis Boulevard (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.41,
-              "road": "Emanual Davis Boulevard (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Continue onto Emanual Davis Overpass (Spur 447).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.2,
-              "road": "Emanual Davis Overpass (Spur 447)",
-              "speed_mph": 25.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto Marconi Street.",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 0.07,
-              "road": "Marconi Street",
-              "speed_mph": 25.0,
-              "turn_deg": 45.7
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.34,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 1.1,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.34,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn right onto Martin Luther King Jr. Boulevard (TX 240).",
-              "limit_basis": "town",
-              "limit_mph": 30.0,
-              "limit_source": "statutory",
-              "miles": 1.59,
-              "road": "Martin Luther King Jr. Boulevard (TX 240)",
-              "speed_mph": 25.0,
-              "turn_deg": 79.2
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 2.38,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 2.4,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.54,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.55,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 3.81,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto Burkburnett Road (TX 240).",
-              "limit_changes": [
-                {
-                  "at_mi": 1.42,
-                  "limit_basis": "town",
-                  "limit_mph": 30.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 3.82,
-              "road": "Burkburnett Road (TX 240)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto Missile Road.",
-              "limit_mph": 35.0,
-              "limit_source": "read",
-              "miles": 1.11,
-              "road": "Missile Road",
-              "speed_mph": 35.0,
-              "turn_deg": 90.6
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "stop"
-                },
-                {
-                  "at_mi": 0.11,
-                  "kind": "stop"
-                }
-              ],
-              "cue": "Continue onto Reilly Road (FM 3492).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.03,
-                  "limit_basis": "town",
-                  "limit_mph": 30.0,
-                  "limit_source": "statutory"
-                }
-              ],
-              "limit_input": "short_stretch_lower_neighbour",
-              "limit_mph": 30.0,
-              "limit_source": "derived",
-              "miles": 0.2,
-              "road": "Reilly Road (FM 3492)",
-              "speed_mph": 35.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.09,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 85.2
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 15,
-            "crosses_town_line": 0,
-            "designated_mi": 0.0,
-            "end_gaps_longer_than_reading": 1,
-            "end_gaps_past_cutoff": 1,
-            "end_gaps_to_reading": 0,
-            "end_gaps_to_statute": 2,
-            "intersections": 78,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 1,
-            "street_edges": 238
-          },
-          "terminal_node": 229466769,
-          "total_miles": 8.56
-        },
         {
           "driveway": {
             "at_mi": 7.35,
@@ -1954301,152 +1950342,7 @@
       "endpoint_name": "Purina",
       "endpoint_source_backed": true,
       "estimated": false,
-      "exit_chains": [
-        {
-          "driveway": {
-            "at_mi": 4.24,
-            "kind": "service_road",
-            "lat": 45.1064395,
-            "lon": -95.0733411,
-            "node": 11993324280,
-            "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-          },
-          "exit": {
-            "direction": "forward",
-            "exit_ref": "",
-            "from": "brookings_sd_us",
-            "highway": "MN-23",
-            "to": "willmar_mn_us"
-          },
-          "segments": [
-            {
-              "controls": [],
-              "cue": "Start on Highway 71 South (US 71).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.61,
-                  "limit_mph": 60.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.81,
-                  "limit_mph": 50.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 50.0,
-              "limit_source": "read",
-              "miles": 1.5,
-              "road": "Highway 71 South (US 71)",
-              "speed_mph": 50.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.51,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Continue onto 1st Street South (US 71 Business;MN 23 Business).",
-              "limit_changes": [
-                {
-                  "at_mi": 0.19,
-                  "limit_input": "lower_reading_both_sides",
-                  "limit_mph": 40.0,
-                  "limit_source": "derived"
-                },
-                {
-                  "at_mi": 0.23,
-                  "limit_mph": 40.0,
-                  "limit_source": "read"
-                },
-                {
-                  "at_mi": 0.95,
-                  "limit_input": "end_gap_adjacent_reading",
-                  "limit_mph": 40.0,
-                  "limit_source": "derived"
-                }
-              ],
-              "limit_mph": 50.0,
-              "limit_source": "read",
-              "miles": 1.01,
-              "road": "1st Street South (US 71 Business;MN 23 Business)",
-              "speed_mph": 40.0,
-              "turn_deg": 0.0
-            },
-            {
-              "controls": [
-                {
-                  "at_mi": 0.0,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 0.01,
-                  "kind": "signal"
-                },
-                {
-                  "at_mi": 1.0,
-                  "kind": "signal"
-                }
-              ],
-              "cue": "Turn left onto 19th Avenue Southwest (CR 15).",
-              "limit_changes": [
-                {
-                  "at_mi": 1.05,
-                  "limit_mph": 45.0,
-                  "limit_source": "read"
-                }
-              ],
-              "limit_mph": 40.0,
-              "limit_source": "read",
-              "miles": 1.52,
-              "road": "19th Avenue Southwest (CR 15)",
-              "speed_mph": 40.0,
-              "turn_deg": 89.7
-            },
-            {
-              "controls": [],
-              "cue": "Turn right onto 22nd Street Southwest.",
-              "limit_mph": 30.0,
-              "limit_source": "read",
-              "miles": 0.21,
-              "road": "22nd Street Southwest",
-              "speed_mph": 30.0,
-              "turn_deg": 93.2
-            },
-            {
-              "controls": [],
-              "cue": "Turn left onto a service road.",
-              "limit_mph": 15.0,
-              "limit_source": "assumed",
-              "miles": 0.15,
-              "road": "a service road",
-              "speed_mph": 15.0,
-              "turn_deg": 90.3
-            }
-          ],
-          "street_counts": {
-            "ambiguous": 0,
-            "conflicts": 0,
-            "controlled": 4,
-            "crosses_town_line": 0,
-            "designated_mi": 1.38,
-            "end_gaps_longer_than_reading": 0,
-            "end_gaps_past_cutoff": 0,
-            "end_gaps_to_reading": 1,
-            "end_gaps_to_statute": 0,
-            "intersections": 29,
-            "junction_readings_left_out": 0,
-            "residential_mi": 0.0,
-            "service_between_streets": 0,
-            "short_stretches_folded": 0,
-            "street_edges": 123
-          },
-          "terminal_node": 187177129,
-          "total_miles": 4.39
-        }
-      ],
+      "exit_chains": [],
       "exit_chains_failed": [
         {
           "route_failure": "beyond_route_limit",
@@ -2009967,16 +2005863,9 @@
     "corners_angle_read": 8086,
     "corners_angle_read_ratio": 0.97,
     "endpoint_screen_refused": 799,
-    "exit_chains_left_out_no_trip_takes": 18,
-    "exit_chains_left_out_slower_than_today": 313,
     "facilities": 5697,
     "gate_yard_dock_hints": 0,
     "nearest_road_fallback": 936,
-    "rebaked_chains_kept_as_stored_slower": {
-      "arrival": 46,
-      "departure": 61,
-      "exit": 102
-    },
     "representative_fallback": 2221,
     "road_snapped": 2540,
     "source_backed_endpoints": 3476,
@@ -2009988,38 +2005877,38 @@
         "row_unchanged_by_the_run": 133
       },
       "chains_reannotated": 9313,
-      "derived_share": 0.0417,
+      "derived_share": 0.0418,
       "end_gap_cutoffs_mi": {
         "0_to_21_mph": 1.0,
         "21_to_32_mph": 2.0,
         "32_to_47_mph": 2.0,
         "over_47_mph": 2.0
       },
-      "end_gaps_longer_than_reading": 2872,
-      "end_gaps_past_cutoff": 373,
-      "end_gaps_to_reading": 6703,
-      "end_gaps_to_statute": 3245,
-      "junction_readings_left_out": 13505,
-      "limit_changes_inside_streets": 28003,
+      "end_gaps_longer_than_reading": 2863,
+      "end_gaps_past_cutoff": 370,
+      "end_gaps_to_reading": 6683,
+      "end_gaps_to_statute": 3233,
+      "junction_readings_left_out": 13380,
+      "limit_changes_inside_streets": 27927,
       "miles_by_kind": {
-        "assumed": 1156.84,
+        "assumed": 1152.58,
         "assumed_rural": 127.94,
-        "assumed_town": 3131.89,
-        "derived_end_gap_adjacent_reading": 1167.39,
-        "derived_lower_reading_both_sides": 418.91,
-        "derived_same_reading_both_sides": 443.37,
-        "derived_short_stretch_lower_neighbour": 84.69,
-        "read": 28690.66,
-        "statutory_rural": 2591.11,
-        "statutory_town": 12484.75,
+        "assumed_town": 3131.43,
+        "derived_end_gap_adjacent_reading": 1165.92,
+        "derived_lower_reading_both_sides": 418.94,
+        "derived_same_reading_both_sides": 442.9,
+        "derived_short_stretch_lower_neighbour": 84.52,
+        "read": 28631.26,
+        "statutory_rural": 2580.94,
+        "statutory_town": 12453.54,
         "statutory_town_business_assumed": 371.66
       },
-      "read_share": 0.5662,
-      "short_stretches_folded": 1989,
+      "read_share": 0.5663,
+      "short_stretches_folded": 1985,
       "spoken_limit_changes_per_chain": {
         "median": 3,
         "p90": 7,
-        "total": 34027,
+        "total": 33944,
         "worst": 24,
         "worst_chain": "allentown-pa-us:grocery_retail_dc:allentown-grocery-distribution-center exit3:4332569592"
       },
@@ -2010176,69 +2006065,69 @@
         "unmeasured_why": {}
       },
       "exit_chains": {
-        "chains": 5555,
-        "chains_corners_read_after_lookout": 1092,
+        "chains": 5532,
+        "chains_corners_read_after_lookout": 1088,
         "chains_matched_to_osm": 0,
         "chains_unmeasured": 0,
         "chains_with_service_way_between_streets": 200,
         "controls_by_kind": {
           "all_way_stop": 1393,
-          "give_way": 816,
-          "signal": 87298,
-          "stop": 1666
+          "give_way": 812,
+          "signal": 87017,
+          "stop": 1659
         },
-        "driveways": 3513,
+        "driveways": 3496,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 630.72,
+          "assumed_past_driveway": 626.46,
           "assumed_rural": 100.87,
-          "assumed_town": 1808.29,
-          "derived_past_driveway": 3105.02,
-          "statutory_rural": 1463.24,
-          "statutory_town": 7036.78,
+          "assumed_town": 1809.56,
+          "derived_past_driveway": 3097.19,
+          "statutory_rural": 1452.52,
+          "statutory_town": 7011.42,
           "statutory_town_business_assumed": 220.71
         },
-        "hgv_designated_miles": 8280.8,
-        "hgv_designated_share": 0.2623,
-        "intersections": 318205,
-        "intersections_with_control": 91173,
+        "hgv_designated_miles": 8265.76,
+        "hgv_designated_share": 0.2628,
+        "intersections": 317171,
+        "intersections_with_control": 90881,
         "limit_miles": {
-          "assumed": 2539.88,
-          "derived": 3105.02,
-          "read": 17199.79,
-          "statutory": 8720.73
+          "assumed": 2536.89,
+          "derived": 3097.19,
+          "read": 17139.11,
+          "statutory": 8684.65
         },
         "limit_mph_miles": {
           "10.0": 4.93,
-          "15.0": 646.63,
+          "15.0": 643.89,
           "18.64": 34.92,
           "20.0": 482.95,
           "24.85": 96.58,
-          "25.0": 6347.78,
-          "30.0": 6588.52,
-          "31.07": 2137.14,
-          "35.0": 5036.07,
+          "25.0": 6335.16,
+          "30.0": 6560.06,
+          "31.07": 2119.91,
+          "35.0": 5030.48,
           "37.28": 933.85,
-          "40.0": 1956.68,
-          "43.5": 387.27,
-          "45.0": 3272.67,
-          "49.71": 576.87,
+          "40.0": 1945.14,
+          "43.5": 380.69,
+          "45.0": 3265.05,
+          "49.71": 573.72,
           "5.0": 0.94,
-          "50.0": 639.27,
+          "50.0": 634.79,
           "55.0": 1554.66,
           "55.92": 17.73,
           "60.0": 215.6,
           "62.14": 1.02,
-          "65.0": 391.12,
+          "65.0": 386.66,
           "68.35": 0.23,
-          "70.0": 241.99
+          "70.0": 238.88
         },
-        "limit_read_ratio": 0.5449,
-        "residential_miles": 1479.66,
-        "residential_share": 0.0469,
+        "limit_read_ratio": 0.5448,
+        "residential_miles": 1478.87,
+        "residential_share": 0.047,
         "screen_ambiguous_stop_on_intersection_node": 893,
-        "screen_read_limit_not_multiple_of_5": 2811,
+        "screen_read_limit_not_multiple_of_5": 2797,
         "screen_signal_and_sign_at_one_intersection": 100,
-        "segments_crossing_town_line": 1217,
+        "segments_crossing_town_line": 1212,
         "terminals_failed": {
           "beyond_route_limit": 646,
           "disconnected": 475,
@@ -2010248,15 +2006137,23 @@
           "terminal_off_graph": 59,
           "yard_too_long": 38
         },
-        "turns": 22291,
-        "turns_with_control": 9214,
+        "turns": 22208,
+        "turns_with_control": 9183,
         "unmeasured_why": {}
       }
     },
     "turn_level": 2473,
     "turn_level_end_resnapped": 137,
     "turn_level_kept_from_older_router_ca": 3,
-    "turn_level_kept_from_older_router_us": 85
+    "turn_level_kept_from_older_router_us": 85,
+    "exit_chains_left_out_no_trip_takes": 18,
+    "exit_chains_left_out_slower_than_today": 331,
+    "exit_chains_left_out_slower_by_the_wheel": 5,
+    "rebaked_chains_kept_as_stored_slower": {
+      "arrival": 46,
+      "departure": 61,
+      "exit": 102
+    }
   },
   "generated": {
     "accessed": "2026-06-27",
