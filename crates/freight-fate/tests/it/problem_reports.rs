@@ -109,6 +109,8 @@ fn test_report_a_problem_sends_the_logs_ahead_and_opens_the_site_form() {
     assert_eq!(report["version"], freight_fate::app::version());
     assert_eq!(report["description"], "");
     assert_eq!(report["crashed"], false);
+    // English asks for nothing: the form is the plain English page.
+    assert!(report.get("language").is_none(), "{report}");
 
     assert_eq!(browser.opened(), vec![page_url()]);
     assert!(
@@ -117,6 +119,24 @@ fn test_report_a_problem_sends_the_logs_ahead_and_opens_the_site_form() {
         said(&app)
     );
     assert!(menus::is::<MainMenuState>(&app), "back on the main menu");
+}
+
+#[test]
+fn test_a_report_in_polish_asks_for_the_polish_form() {
+    let mut app = TestApp::new();
+    app.ctx.set_language("pl");
+    let _browser = install_browser(true);
+    let (relay, _relay) = opening_relay();
+    push(&mut app, ProblemReportLinkState::new(false));
+    finish_send(&mut app);
+
+    let posts = relay.posts.lock().unwrap().clone();
+    assert_eq!(posts.len(), 1, "{posts:?}");
+    let (_, report) = &posts[0];
+    assert_eq!(report["language"], "pl");
+    // The rest of the report is what English sends.
+    assert_eq!(report["app"], "Freight Fate");
+    assert_eq!(report["description"], "");
 }
 
 #[test]

@@ -890,3 +890,39 @@ fn a_carrier_display_name_is_translated_when_said_alone() {
         "Pennsauken Creek Drayage está contratando."
     );
 }
+
+#[test]
+fn every_game_language_has_its_site_prefix() {
+    let expected = [
+        ("es", "es"),
+        ("fr", "fr"),
+        ("de", "de"),
+        ("pt_BR", "pt-br"),
+        ("it", "it"),
+        ("ru", "ru"),
+        ("pl", "pl"),
+        ("zh_CN", "zh-cn"),
+        ("ja", "ja"),
+        ("tr", "tr"),
+        ("vi", "vi"),
+    ];
+    for (code, prefix) in expected {
+        assert_eq!(site_prefix(code), Some(prefix), "{code}");
+    }
+    // Every built-in language but English is on the site.
+    let translated: Vec<&str> = LANGUAGES
+        .iter()
+        .map(|lang| lang.code)
+        .filter(|code| *code != ENGLISH)
+        .collect();
+    let mapped: Vec<&str> = expected.iter().map(|(code, _)| *code).collect();
+    assert_eq!(translated, mapped);
+}
+
+#[test]
+fn english_and_unknown_languages_have_no_site_prefix() {
+    assert_eq!(site_prefix(ENGLISH), None);
+    assert_eq!(site_prefix("pt_PT"), None);
+    assert_eq!(site_prefix("pt-br"), None);
+    assert_eq!(site_prefix(""), None);
+}

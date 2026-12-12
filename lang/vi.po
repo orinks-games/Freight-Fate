@@ -12219,21 +12219,17 @@ msgstr "đang ở {name}"
 msgid "at {name} in {city}"
 msgstr "đang ở {name} tại {city}"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "đang ở {area}"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "đang ở khu vực phục vụ {city}"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "đang ở bãi giữ xe tại {city_text}"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "đang ở {name} tại {area}"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "khu vực phục vụ {the_city}"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "đang ở {name} tại khu vực phục vụ {city}"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -22876,6 +22872,10 @@ msgstr "Kích hoạt"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "đã hết hạn"
 
@@ -25334,9 +25334,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "Đã lưu tiến trình."
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "khu vực phục vụ {city}"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "Đang ở trạm chính"
@@ -54494,6 +54495,15 @@ msgstr "Ga tự động đặt ở mức {speed} vì gió mạnh."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Ga tự động tiếp tục, {speed} vì gió mạnh."
+
+#~ msgid "in {area}"
+#~ msgstr "đang ở {area}"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "đang ở {name} tại {area}"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "khu vực phục vụ {the_city}"
 
 #~ msgid "{f} kilometers"
 #~ msgstr "{f} kilômét"

@@ -195,7 +195,7 @@ impl OnlineHubState {
     /// browser opener failing is never the end of the road -- a remote or
     /// streamed session is the normal case where it does nothing at all.
     fn open_setup_page(&mut self, ctx: &mut GameContext) {
-        let url = setup_page_url();
+        let url = setup_page_url(ctx.translator.language());
         let copied = ctx.write_clipboard_text(&url);
         if !open_url(&url) {
             if copied {

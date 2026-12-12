@@ -108,6 +108,7 @@
 
 ### Changed
 
+- **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills and bends in Canada and Alaska, and on the roads that cross the border, follow government elevation surveys read on the road itself.**
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
@@ -169,6 +170,7 @@
 
 ### Fixed
 
+- **Where your truck is parked is said whole in every language.** Arrival summaries no longer mix English into the service area.
 - **Readouts say feet, meters or minutes when something is close,** not "0.0 miles" or "0.0 hours".
 - **"Low traction limits descent control." is said once on an icy road,** not on every downgrade.
 - **A truck stopped on ice gets moving again.** On an upgrade too steep to climb, the game says so and points to your chains.

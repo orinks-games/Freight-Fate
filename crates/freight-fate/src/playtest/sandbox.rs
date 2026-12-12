@@ -260,10 +260,30 @@ pub fn prepare(sandbox: &Path, reset: bool, careers: bool, source: &Path) -> std
     if careers && !sandbox.join(CREATED_LINE).join("profiles").exists() {
         seed_careers(sandbox, source);
     }
-    point_online_at(OFFLINE_URL);
+    point_online_at(local_test_site().as_deref().unwrap_or(OFFLINE_URL));
     point_radio_packs_offline();
     std::env::set_var(DATA_DIR_ENV, sandbox);
     Ok(())
+}
+
+/// A stand-in site on this machine the operator named
+/// (`FREIGHT_FATE_ONLINE_URL` at `http://127.0.0.1:<port>`), which a plain
+/// sandbox may talk to instead of [`OFFLINE_URL`]: a drive can then read
+/// what the game sends and opens without any real Orinks site. Anything
+/// that is not this machine is still replaced.
+fn local_test_site() -> Option<String> {
+    let site = std::env::var(crate::online_presence::ONLINE_URL_ENV).ok()?;
+    is_this_machine(&site).then_some(site)
+}
+
+/// Whether `address` names this machine (loopback) and nothing else.
+fn is_this_machine(address: &str) -> bool {
+    url::Url::parse(address).is_ok_and(|url| {
+        matches!(
+            url.host_str(),
+            Some("127.0.0.1") | Some("localhost") | Some("[::1]")
+        )
+    })
 }
 
 /// The station packs download from the offline address too, unless the
@@ -272,17 +292,7 @@ pub fn prepare(sandbox: &Path, reset: bool, careers: bool, source: &Path) -> std
 /// `http://127.0.0.1:<port>/...`): a sandbox never fetches a published
 /// pack.
 fn point_radio_packs_offline() {
-    let local = |name: &str| {
-        std::env::var(name)
-            .ok()
-            .and_then(|url| url::Url::parse(&url).ok())
-            .is_some_and(|url| {
-                matches!(
-                    url.host_str(),
-                    Some("127.0.0.1") | Some("localhost") | Some("[::1]")
-                )
-            })
-    };
+    let local = |name: &str| std::env::var(name).is_ok_and(|url| is_this_machine(&url));
     let base_is_local = local(crate::radio_pack::URL_BASE_ENV);
     if !local(crate::radio_pack::URL_ENV) {
         if base_is_local {

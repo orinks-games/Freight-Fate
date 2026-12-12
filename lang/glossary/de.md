@@ -105,5 +105,6 @@ Page Up, F1 and the rest) and place names stay in English.
 | category | Kategorie | |
 | drivers on duty | Fahrer im Dienst | |
 | driver profile | Fahrerprofil | |
+| road journal | Straßentagebuch | Neuter. The run posts on the driver profile. Never Fahrtenbuch, which is the Logbook. orinks.net uses the same word. |
 | activation code | Aktivierungscode | |
 | backed up, backup | gesichert, Sicherung | The copy on orinks.net. |

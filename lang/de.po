@@ -11566,7 +11566,7 @@ msgid ""
 "read any time."
 msgstr ""
 "Nichts wird dir genommen. Dein Geld, deine Level, deine Erfolge, dein "
-"Fahrtenbuch und deine ganze Akte bleiben, und diese Karriere lässt sich "
+"Straßentagebuch und deine ganze Akte bleiben, und diese Karriere lässt sich "
 "jederzeit öffnen und ansehen."
 
 msgid ""
@@ -12214,22 +12214,17 @@ msgstr "bei {name}"
 msgid "at {name} in {city}"
 msgstr "bei {name} in {city}"
 
-# same as English
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "in {area}"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "im Einzugsgebiet von {city}"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "an einer Verwahrstelle in {city_text}"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "bei {name} in {area}"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "Servicebereich {the_city}"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "bei {name} im Einzugsgebiet von {city}"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -22993,6 +22988,10 @@ msgstr "Activation"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "expired"
 
@@ -25493,9 +25492,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "Fortschritt gespeichert."
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "Einzugsgebiet {city}"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "Im Depot"
@@ -49856,7 +49856,7 @@ msgid ""
 "location. Career statistics need an accepted private backup."
 msgstr ""
 "Die Profilfreigabe umfasst deine Aktivität, deine Erfolge und dein "
-"Fahrtenbuch. Öffentliche Profile lassen aktuelles Geld, vollständige "
+"Straßentagebuch. Öffentliche Profile lassen aktuelles Geld, vollständige "
 "Spielstände, Koordinaten und den genauen Standort weg. Karrierestatistiken "
 "brauchen eine angenommene private Sicherung."
 
@@ -51638,7 +51638,7 @@ msgid ""
 "private."
 msgstr ""
 "Eine öffentliche Einstellung für dein Fahrerprofil, offizielle Erfolge, "
-"automatische Fahrtenbuch-Posts, den Update-Feed und deine Aktivität im "
+"automatische Straßentagebuch-Posts, den Update-Feed und deine Aktivität im "
 "Dienst. Öffentliche Statistiken enthalten die Einnahmen deiner ganzen "
 "Laufbahn, nie das Geld, das du gerade hast. Nichts wird geteilt, bis ein "
 "Konto eingerichtet ist. Cloud-Sicherungen bleiben privat."
@@ -51838,20 +51838,21 @@ msgstr ""
 "Profilfreigabe an ist, kann orinks.net öffentlich deinen Fahrernamen und "
 "grob deine Aktivität auf der Dienstliste zeigen, freigegebene "
 "Profildetails, offizielle Erfolge, die du erreichst, und automatische "
-"Fahrtenbuch-Posts, die aus dem Spiel erzeugt werden. Öffentliche Updates "
-"können auch im Update-Feed von Freight Fate erscheinen. Jeder Post teilt "
-"orinks.net außerdem mit, welche Spielversion du nutzt. Das dient nur der "
-"Moderation und Fehlersuche und wird nie öffentlich gezeigt. Freight Fate "
-"veröffentlicht nicht deinen echten Namen, deinen vollständigen Spielstand, "
-"Koordinaten, Details zur aktuellen Ladung oder deinen genauen Standort in "
-"der echten Welt. Detaillierte Karrierestatistiken kommen nur aus der "
-"letzten angenommenen privaten Sicherung deiner öffentlichen Karriere, die "
-"du im Menü Cloud-Sicherung wählst. Sie enthalten die Einnahmen deiner "
-"ganzen Laufbahn, also die laufende Summe, die deine Karriere je verdient "
-"hat. Das Geld, das du gerade hast, wird nie veröffentlicht. Die Sicherungen "
-"selbst bleiben privat in deinem Konto und erscheinen nie als öffentliche "
-"Downloads. Wenn du die Profilfreigabe ausschaltest, werden öffentliche "
-"Details verborgen, aber die Cloud-Sicherung bleibt an."
+"Straßentagebuch-Posts, die aus dem Spiel erzeugt werden. Öffentliche "
+"Updates können auch im Update-Feed von Freight Fate erscheinen. Jeder Post "
+"teilt orinks.net außerdem mit, welche Spielversion du nutzt. Das dient nur "
+"der Moderation und Fehlersuche und wird nie öffentlich gezeigt. Freight "
+"Fate veröffentlicht nicht deinen echten Namen, deinen vollständigen "
+"Spielstand, Koordinaten, Details zur aktuellen Ladung oder deinen genauen "
+"Standort in der echten Welt. Detaillierte Karrierestatistiken kommen nur "
+"aus der letzten angenommenen privaten Sicherung deiner öffentlichen "
+"Karriere, die du im Menü Cloud-Sicherung wählst. Sie enthalten die "
+"Einnahmen deiner ganzen Laufbahn, also die laufende Summe, die deine "
+"Karriere je verdient hat. Das Geld, das du gerade hast, wird nie "
+"veröffentlicht. Die Sicherungen selbst bleiben privat in deinem Konto und "
+"erscheinen nie als öffentliche Downloads. Wenn du die Profilfreigabe "
+"ausschaltest, werden öffentliche Details verborgen, aber die "
+"Cloud-Sicherung bleibt an."
 
 msgid "orinks.net account setup"
 msgstr "Einrichtung des orinks.net-Kontos"
@@ -52312,9 +52313,9 @@ msgstr ""
 "Als Gast erscheinst du ohne Konto auf der orinks.net-Fahrerliste unter "
 "einem von orinks.net gewählten Namen, etwa Copper Fox 12. Das schaltet die "
 "Profilfreigabe ein. Dein Gastname und deine Aktivität im Dienst sind damit "
-"öffentlich auf der Liste sichtbar. Ein Fahrerprofil, Fahrtenbuch, Erfolge "
-"und Cloud-Sicherung brauchen ein Konto. Mit Profilfreigabe im Online-Menü "
-"schaltest du das Teilen aus."
+"öffentlich auf der Liste sichtbar. Ein Fahrerprofil, Straßentagebuch, "
+"Erfolge und Cloud-Sicherung brauchen ein Konto. Mit Profilfreigabe im "
+"Online-Menü schaltest du das Teilen aus."
 
 msgid "Go online as a guest"
 msgstr "Als Gast online gehen"
@@ -52581,10 +52582,10 @@ msgstr "Neuester Erfolg: {label}"
 
 #. placeholders: {summary}
 msgid "Road journal: {summary}"
-msgstr "Fahrtenbuch: {summary}"
+msgstr "Straßentagebuch: {summary}"
 
 msgid "No road journal entries yet"
-msgstr "Noch keine Einträge im Fahrtenbuch"
+msgstr "Noch keine Einträge im Straßentagebuch"
 
 #. one sentence of a longer line
 msgid "No career shared yet."
@@ -55224,6 +55225,16 @@ msgstr "Tempomat gesetzt auf {speed} bei starkem Wind."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Tempomat wieder aktiv, {speed} bei starkem Wind."
+
+# same as English
+#~ msgid "in {area}"
+#~ msgstr "in {area}"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "bei {name} in {area}"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "Servicebereich {the_city}"
 
 #~ msgid "{f} kilometers"
 #~ msgstr "{f} Kilometer"
