@@ -67,6 +67,8 @@ hearken.workspace = true
 hearken-update = { workspace = true, features = ["http"] }
 # Problem reports (see src/problem_reports.rs).
 hearken-report.workspace = true
+# Apple Game Center bridge (iOS only; safe no-op on desktop).
+hearken-game-center.workspace = true
 log.workspace = true
 env_logger.workspace = true
 serde.workspace = true

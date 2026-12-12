@@ -32,6 +32,8 @@ on:
       - "crates/freight-fate/ios/**"
       - "crates/freight-fate/build.rs"
       - "crates/freight-fate/src/touch.rs"
+      - "crates/freight-fate/src/game_center.rs"
+      - "crates/freight-fate/src/states/game_center.rs"
       - "crates/freight-fate/src/app/sdl_shell.rs"
       - "crates/freight-fate/src/app/sdl_shell/ios.rs"
       - "crates/freight-fate/Cargo.toml"

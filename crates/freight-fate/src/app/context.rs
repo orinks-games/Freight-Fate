@@ -117,6 +117,8 @@ pub struct Services {
     pub journal: JournalOutbox,
     /// The driver newspaper the site published, when the game holds one.
     pub newspaper: crate::newspaper::Newspaper,
+    /// Apple Game Center bridge (live on iOS, dormant everywhere else).
+    pub game_center: crate::game_center::GameCenterService,
 }
 
 /// A career achievement and whether this installation can publish it publicly.
@@ -783,6 +785,11 @@ impl GameContext {
             if let Err(e) = profile.save() {
                 log::error!("Could not save the profile: {e}");
             }
+            if !self.school_sandbox && !self.playtest_sandbox {
+                if let Some(profile) = self.profile.as_ref() {
+                    self.services.game_center.sync_profile_scores(profile);
+                }
+            }
         }
     }
 
@@ -1223,6 +1230,9 @@ impl GameContext {
         {
             self.services.journal.flush_async();
         }
+        if !self.school_sandbox && !self.playtest_sandbox {
+            self.services.game_center.report_live_unlock(achievement.id);
+        }
         self.achievement_notice = result.message.normal.clone();
         self.achievement_notice_timer = 12.0;
         if !announce {
@@ -1246,6 +1256,55 @@ impl GameContext {
             award: result,
             publicly_eligible,
         })
+    }
+
+    // -- game center -----------------------------------------------------------------------
+
+    /// Drain Game Center events and backfill progress once signed in.
+    pub fn poll_game_center(&mut self) {
+        if self.services.game_center.poll() {
+            self.sync_game_center_progress();
+        }
+    }
+
+    fn collect_game_center_progress(&self) -> (Vec<String>, Vec<Profile>) {
+        let mut ids = self.account_achievements.ids();
+        let mut profiles = Vec::new();
+        if let Some(profile) = self.profile.as_ref() {
+            if !profile.integrity_modified {
+                ids.extend(profile.achievements.iter().cloned());
+                profiles.push(profile.clone());
+            }
+        }
+        for path in Profile::list_saves() {
+            if let Ok(saved) = Profile::load(&path) {
+                if !saved.integrity_modified {
+                    ids.extend(saved.achievements.iter().cloned());
+                    profiles.push(saved);
+                }
+            }
+        }
+        (ids, profiles)
+    }
+
+    /// Quietly backfill earned mapped achievements and best career leaderboard
+    /// scores into Game Center.
+    pub fn sync_game_center_progress(&mut self) {
+        if self.school_sandbox || self.playtest_sandbox {
+            return;
+        }
+        let (ids, profiles) = self.collect_game_center_progress();
+        self.services.game_center.backfill_achievements(ids);
+        self.services.game_center.sync_best_scores(profiles.iter());
+    }
+
+    /// Force a full Game Center achievement and leaderboard sync from the menu.
+    pub fn force_sync_game_center(&mut self) -> (usize, usize) {
+        if self.school_sandbox || self.playtest_sandbox {
+            return (0, 0);
+        }
+        let (ids, profiles) = self.collect_game_center_progress();
+        self.services.game_center.force_sync(ids, profiles.iter())
     }
 }
 

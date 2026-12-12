@@ -878,6 +878,11 @@ impl App {
             cache_path: Some(data_dir.join(ff_core::newspaper::PAPER_FILE)),
             ..Default::default()
         });
+        let game_center = if shell.is_some() {
+            crate::game_center::GameCenterService::native()
+        } else {
+            crate::game_center::GameCenterService::dormant()
+        };
         boot_timing::mark("online services");
         let pads_allowed = crate::controller::pads_allowed(
             settings.controller_enabled,
@@ -916,6 +921,7 @@ impl App {
                 cloud,
                 journal,
                 newspaper,
+                game_center,
             },
         });
         // The windowed game speaks the player's language. Headless runs (the
@@ -1587,6 +1593,7 @@ impl App {
         for line in self.ctx.services.jaws_script.take_announcements() {
             self.ctx.say_with(line, Say::queued());
         }
+        self.ctx.poll_game_center();
         self.ctx.audio.update(dt); // advance time-based audio fades
         self.ctx.update_event_voice_report();
         self.ctx.update_speech_duck(); // restore the mix after speech
@@ -1823,6 +1830,7 @@ impl App {
         self.ctx.services.duty.start(); // opt-in on/off duty notices; dormant unless on
         self.ctx.services.cloud.start(); // opt-in save backup; dormant unless confirmed
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
+        self.ctx.services.game_center.start(); // iOS GameKit sign-in; dormant off iOS
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;

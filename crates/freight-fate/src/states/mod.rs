@@ -41,6 +41,7 @@ pub mod driving_traffic_sounds;
 pub mod driving_turns;
 pub mod driving_updates;
 pub mod driving_wrong_way;
+pub mod game_center;
 pub mod learn_sounds;
 pub mod logbook;
 pub mod main_menu;

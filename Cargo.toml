@@ -86,6 +86,10 @@ hearken-seal = { git = "https://github.com/orinks-games/hearken", rev = "8978a78
 # The game posts reports through its own client (see src/problem_reports.rs),
 # so the crate's http feature stays off.
 hearken-report = { git = "https://github.com/orinks-games/hearken", rev = "b6e52003ad29737a23e51bf3cee68e1f7e197656", default-features = false }
+# Apple Game Center (GameKit) bridge for iPhone and iPad. Standalone crate
+# from Hearken main; stays dormant off iOS so desktop builds carry no GameKit
+# dependency or runtime overhead.
+hearken-game-center = { git = "https://github.com/orinks-games/hearken", rev = "09ea0387b9b495f35f312404c3941f5ea5211573" }
 raw-window-handle = "0.6"
 # AppKit's typed `NSWindow`, for asking a Mac whether the game window is
 # covered. Already in the build through `webbrowser`; only the window class

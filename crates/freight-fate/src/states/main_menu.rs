@@ -27,6 +27,7 @@ use crate::states::base::{Menu, MenuCore, MenuItem, SimpleMenuState};
 use crate::states::city::CityMenuState;
 use crate::states::city_pickup::PickupFacilityState;
 use crate::states::driving::{DrivingState, ACTIVE_TRIP_DEADLINE_MODEL};
+use crate::states::game_center::GameCenterMenuState;
 use crate::states::learn_sounds::LearnSoundsState;
 use crate::states::online_hub::OnlineHubState;
 use crate::states::online_offer::should_offer_online;
