@@ -237,5 +237,8 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // for towns without them (brief 13): eleven more sites, among them
     // Deltaport, the Peterbilt plant in Denton and three at Port Canaveral,
     // are reached over their own road.
-    assert_eq!(yard_chains, 153, "the 2026-12-12 street chains for more towns");
+    assert_eq!(
+        yard_chains, 153,
+        "the 2026-12-12 street chains for more towns"
+    );
 }
