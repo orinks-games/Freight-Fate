@@ -52,7 +52,7 @@ pub const LEADERBOARDS: &[LeaderboardSpec] = &[
 ///
 /// Apple Game Center caps an app at 100 achievements and 1,000 total points.
 /// Freight Fate's full in-game catalog has 184 badges, so this table selects
-/// 50 progression-defining milestones across every category totaling 1,000
+/// 100 progression-defining milestones across every category totaling 1,000
 /// points.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct GameCenterAchievement {
@@ -62,262 +62,512 @@ pub struct GameCenterAchievement {
 }
 
 pub const ACHIEVEMENT_MAP: &[GameCenterAchievement] = &[
-    // Career & Rank (15 achievements, 340 pts)
+    // Career & Rank (25 achievements, 285 pts)
     GameCenterAchievement {
         catalog_id: "first_day",
         game_center_id: "net.orinks.freightfate.ach.first_day",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "five_deliveries",
         game_center_id: "net.orinks.freightfate.ach.five_deliveries",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "ten_deliveries",
         game_center_id: "net.orinks.freightfate.ach.ten_deliveries",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "twenty_five_deliveries",
         game_center_id: "net.orinks.freightfate.ach.twenty_five_deliveries",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "fifty_deliveries",
         game_center_id: "net.orinks.freightfate.ach.fifty_deliveries",
-        points: 25,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "hundred_deliveries",
         game_center_id: "net.orinks.freightfate.ach.hundred_deliveries",
-        points: 35,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "thousand_miles",
         game_center_id: "net.orinks.freightfate.ach.thousand_miles",
-        points: 15,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "ten_thousand_miles",
         game_center_id: "net.orinks.freightfate.ach.ten_thousand_miles",
-        points: 25,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "fifty_thousand_miles",
         game_center_id: "net.orinks.freightfate.ach.fifty_thousand_miles",
-        points: 35,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "level_five",
         game_center_id: "net.orinks.freightfate.ach.level_five",
-        points: 15,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "level_ten",
         game_center_id: "net.orinks.freightfate.ach.level_ten",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "level_fifteen",
         game_center_id: "net.orinks.freightfate.ach.level_fifteen",
-        points: 25,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "level_thirty",
         game_center_id: "net.orinks.freightfate.ach.level_thirty",
-        points: 40,
+        points: 20,
     },
     GameCenterAchievement {
         catalog_id: "owner_operator_buyin",
         game_center_id: "net.orinks.freightfate.ach.owner_operator_buyin",
-        points: 25,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "authority_active",
         game_center_id: "net.orinks.freightfate.ach.authority_active",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "level_three",
+        game_center_id: "net.orinks.freightfate.ach.level_three",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "garage_repair",
+        game_center_id: "net.orinks.freightfate.ach.garage_repair",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "roadside_fix",
+        game_center_id: "net.orinks.freightfate.ach.roadside_fix",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "bobtail_done",
+        game_center_id: "net.orinks.freightfate.ach.bobtail_done",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "month_on_road",
+        game_center_id: "net.orinks.freightfate.ach.month_on_road",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "top_reputation",
+        game_center_id: "net.orinks.freightfate.ach.top_reputation",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "two_hundred_deliveries",
+        game_center_id: "net.orinks.freightfate.ach.two_hundred_deliveries",
+        points: 20,
+    },
+    GameCenterAchievement {
+        catalog_id: "hundred_k_miles",
+        game_center_id: "net.orinks.freightfate.ach.hundred_k_miles",
         points: 25,
     },
-    // Business & Fleet (6 achievements, 125 pts)
+    GameCenterAchievement {
+        catalog_id: "level_twenty_five",
+        game_center_id: "net.orinks.freightfate.ach.level_twenty_five",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "max_level",
+        game_center_id: "net.orinks.freightfate.ach.max_level",
+        points: 25,
+    },
+    // Business & Fleet (11 achievements, 130 pts)
     GameCenterAchievement {
         catalog_id: "twenty_five_grand",
         game_center_id: "net.orinks.freightfate.ach.twenty_five_grand",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "hundred_grand",
         game_center_id: "net.orinks.freightfate.ach.hundred_grand",
-        points: 25,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "half_million_earned",
         game_center_id: "net.orinks.freightfate.ach.half_million_earned",
-        points: 35,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "first_upgrade",
         game_center_id: "net.orinks.freightfate.ach.first_upgrade",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "all_upgrades",
         game_center_id: "net.orinks.freightfate.ach.all_upgrades",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "three_trucks",
         game_center_id: "net.orinks.freightfate.ach.three_trucks",
-        points: 20,
+        points: 10,
     },
-    // Out on the Road & Driving Skill (12 achievements, 230 pts)
+    GameCenterAchievement {
+        catalog_id: "big_payday",
+        game_center_id: "net.orinks.freightfate.ach.big_payday",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "quarter_million_bank",
+        game_center_id: "net.orinks.freightfate.ach.quarter_million_bank",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "fleet_upgrade",
+        game_center_id: "net.orinks.freightfate.ach.fleet_upgrade",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "five_tractors",
+        game_center_id: "net.orinks.freightfate.ach.five_tractors",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "every_fleet_tier",
+        game_center_id: "net.orinks.freightfate.ach.every_fleet_tier",
+        points: 15,
+    },
+    // Out on the Road & Driving Skill (28 achievements, 265 pts)
     GameCenterAchievement {
         catalog_id: "first_delivery",
         game_center_id: "net.orinks.freightfate.ach.first_delivery",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "first_on_time",
         game_center_id: "net.orinks.freightfate.ach.first_on_time",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "clean_delivery",
         game_center_id: "net.orinks.freightfate.ach.clean_delivery",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "speed_limit_saint",
         game_center_id: "net.orinks.freightfate.ach.speed_limit_saint",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "long_haul",
         game_center_id: "net.orinks.freightfate.ach.long_haul",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "coast_to_coast",
         game_center_id: "net.orinks.freightfate.ach.coast_to_coast",
-        points: 30,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "perfect_streak",
         game_center_id: "net.orinks.freightfate.ach.perfect_streak",
-        points: 25,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "mountain_clean",
         game_center_id: "net.orinks.freightfate.ach.mountain_clean",
-        points: 25,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "manual_driver",
         game_center_id: "net.orinks.freightfate.ach.manual_driver",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "hazmat_load",
         game_center_id: "net.orinks.freightfate.ach.hazmat_load",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "reefer_load",
         game_center_id: "net.orinks.freightfate.ach.reefer_load",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "heavy_haul_load",
         game_center_id: "net.orinks.freightfate.ach.heavy_haul_load",
-        points: 30,
+        points: 15,
     },
-    // The Working Day (5 achievements, 70 pts)
+    GameCenterAchievement {
+        catalog_id: "high_value_load",
+        game_center_id: "net.orinks.freightfate.ach.high_value_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "securement_load",
+        game_center_id: "net.orinks.freightfate.ach.securement_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "tank_load",
+        game_center_id: "net.orinks.freightfate.ach.tank_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "doubles_load",
+        game_center_id: "net.orinks.freightfate.ach.doubles_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "port_load",
+        game_center_id: "net.orinks.freightfate.ach.port_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "lcv_load",
+        game_center_id: "net.orinks.freightfate.ach.lcv_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "max_gross_load",
+        game_center_id: "net.orinks.freightfate.ach.max_gross_load",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "midnight_delivery",
+        game_center_id: "net.orinks.freightfate.ach.midnight_delivery",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "dawn_run",
+        game_center_id: "net.orinks.freightfate.ach.dawn_run",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "fuel_fumes",
+        game_center_id: "net.orinks.freightfate.ach.fuel_fumes",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "spotless_long",
+        game_center_id: "net.orinks.freightfate.ach.spotless_long",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "jake_only_descent",
+        game_center_id: "net.orinks.freightfate.ach.jake_only_descent",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "predictive_crest",
+        game_center_id: "net.orinks.freightfate.ach.predictive_crest",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "five_hundred_mile_run",
+        game_center_id: "net.orinks.freightfate.ach.five_hundred_mile_run",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "first_drop_hook",
+        game_center_id: "net.orinks.freightfate.ach.first_drop_hook",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "night_shift_regular",
+        game_center_id: "net.orinks.freightfate.ach.night_shift_regular",
+        points: 10,
+    },
+    // The Working Day (10 achievements, 70 pts)
     GameCenterAchievement {
         catalog_id: "first_rest_stop",
         game_center_id: "net.orinks.freightfate.ach.first_rest_stop",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "route_refuel",
         game_center_id: "net.orinks.freightfate.ach.route_refuel",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "inspection",
         game_center_id: "net.orinks.freightfate.ach.inspection",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "scale_regular",
         game_center_id: "net.orinks.freightfate.ach.scale_regular",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "hazard_avoided",
         game_center_id: "net.orinks.freightfate.ach.hazard_avoided",
-        points: 15,
+        points: 10,
     },
-    // Weather & Seasons (4 achievements, 70 pts)
+    GameCenterAchievement {
+        catalog_id: "construction_zone",
+        game_center_id: "net.orinks.freightfate.ach.construction_zone",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "break_taken",
+        game_center_id: "net.orinks.freightfate.ach.break_taken",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "slept_on_route",
+        game_center_id: "net.orinks.freightfate.ach.slept_on_route",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "first_ticket",
+        game_center_id: "net.orinks.freightfate.ach.first_ticket",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "coffee_regular",
+        game_center_id: "net.orinks.freightfate.ach.coffee_regular",
+        points: 10,
+    },
+    // Weather & Seasons (9 achievements, 85 pts)
     GameCenterAchievement {
         catalog_id: "rain_driver",
         game_center_id: "net.orinks.freightfate.ach.rain_driver",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "winter_or_wind",
         game_center_id: "net.orinks.freightfate.ach.winter_or_wind",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "storm_driving",
         game_center_id: "net.orinks.freightfate.ach.storm_driving",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "four_seasons",
         game_center_id: "net.orinks.freightfate.ach.four_seasons",
-        points: 25,
+        points: 10,
     },
-    // Places on the Map & Radio (6 achievements, 135 pts)
+    GameCenterAchievement {
+        catalog_id: "low_visibility",
+        game_center_id: "net.orinks.freightfate.ach.low_visibility",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "winter_delivery",
+        game_center_id: "net.orinks.freightfate.ach.winter_delivery",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "desert_summer",
+        game_center_id: "net.orinks.freightfate.ach.desert_summer",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "weather_collector",
+        game_center_id: "net.orinks.freightfate.ach.weather_collector",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "christmas_delivery",
+        game_center_id: "net.orinks.freightfate.ach.christmas_delivery",
+        points: 10,
+    },
+    // Places on the Map & Radio (13 achievements, 125 pts)
     GameCenterAchievement {
         catalog_id: "state_crossing",
         game_center_id: "net.orinks.freightfate.ach.state_crossing",
-        points: 10,
+        points: 5,
     },
     GameCenterAchievement {
         catalog_id: "fifteen_states",
         game_center_id: "net.orinks.freightfate.ach.fifteen_states",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "thirty_states",
         game_center_id: "net.orinks.freightfate.ach.thirty_states",
-        points: 30,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "all_regions",
         game_center_id: "net.orinks.freightfate.ach.all_regions",
-        points: 35,
+        points: 15,
     },
     GameCenterAchievement {
         catalog_id: "route66_run",
         game_center_id: "net.orinks.freightfate.ach.route66_run",
-        points: 20,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "radio_dial_wanderer",
         game_center_id: "net.orinks.freightfate.ach.radio_dial_wanderer",
-        points: 20,
+        points: 10,
     },
-    // Deep Cuts / Hidden (2 achievements, 30 pts)
+    GameCenterAchievement {
+        catalog_id: "twenty_five_cities",
+        game_center_id: "net.orinks.freightfate.ach.twenty_five_cities",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "seventy_five_cities",
+        game_center_id: "net.orinks.freightfate.ach.seventy_five_cities",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "hundred_fifty_cities",
+        game_center_id: "net.orinks.freightfate.ach.hundred_fifty_cities",
+        points: 15,
+    },
+    GameCenterAchievement {
+        catalog_id: "texas_triangle",
+        game_center_id: "net.orinks.freightfate.ach.texas_triangle",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "radio_faded_out",
+        game_center_id: "net.orinks.freightfate.ach.radio_faded_out",
+        points: 5,
+    },
+    GameCenterAchievement {
+        catalog_id: "radio_fringe_catch",
+        game_center_id: "net.orinks.freightfate.ach.radio_fringe_catch",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "radio_three_states",
+        game_center_id: "net.orinks.freightfate.ach.radio_three_states",
+        points: 10,
+    },
+    // Deep Cuts / Hidden (4 achievements, 40 pts)
     GameCenterAchievement {
         catalog_id: "ten_four_day",
         game_center_id: "net.orinks.freightfate.ach.ten_four_day",
-        points: 15,
+        points: 10,
     },
     GameCenterAchievement {
         catalog_id: "eighty_eight_mph",
         game_center_id: "net.orinks.freightfate.ach.eighty_eight_mph",
-        points: 15,
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "fifty_five_mph",
+        game_center_id: "net.orinks.freightfate.ach.fifty_five_mph",
+        points: 10,
+    },
+    GameCenterAchievement {
+        catalog_id: "new_year_run",
+        game_center_id: "net.orinks.freightfate.ach.new_year_run",
+        points: 10,
     },
 ];
 
@@ -616,7 +866,7 @@ mod tests {
 
     #[test]
     fn achievement_map_matches_catalog_and_apple_limits() {
-        assert!(ACHIEVEMENT_MAP.len() <= 100);
+        assert_eq!(ACHIEVEMENT_MAP.len(), 100);
         let mut seen_catalog = HashSet::new();
         let mut seen_gc = HashSet::new();
         let mut total_points: u32 = 0;
