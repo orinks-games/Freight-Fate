@@ -136,6 +136,30 @@ pub const LANGUAGES: &[Language] = &[
     },
 ];
 
+/// The orinks.net address prefix for a game language: `pl` for Polish,
+/// `pt-br` for `pt_BR`, so its setup page is `/pl/freight-fate/online/setup`.
+/// `None` for English, whose pages have no prefix, and for a language the
+/// site has no pages in (one a translator added as a file).
+///
+/// The one place the game maps its codes to the site's: it must match the
+/// `po` column of `LOCALES` in the site's `lib/i18n/locales.ts`.
+pub fn site_prefix(code: &str) -> Option<&'static str> {
+    Some(match code {
+        "es" => "es",
+        "fr" => "fr",
+        "de" => "de",
+        "pt_BR" => "pt-br",
+        "it" => "it",
+        "ru" => "ru",
+        "pl" => "pl",
+        "zh_CN" => "zh-cn",
+        "ja" => "ja",
+        "tr" => "tr",
+        "vi" => "vi",
+        _ => return None,
+    })
+}
+
 /// Languages a translator added as a file alone, beyond [`LANGUAGES`].
 static ADDED: std::sync::OnceLock<Vec<Language>> = std::sync::OnceLock::new();
 

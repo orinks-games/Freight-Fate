@@ -137,6 +137,47 @@ pub fn sender() -> Arc<dyn Sender> {
         .unwrap_or_else(|| Arc::new(RelaySender))
 }
 
+/// `sender` with the game's language added to every report it posts, so
+/// the relay answers with the form in that language (`/pl/report/<code>`).
+/// `language` is the catalog code from `online_presence::site_language`;
+/// `None` (English) hands `sender` back as it is, and the report says
+/// nothing about language, as it always did.
+pub fn in_language(sender: Arc<dyn Sender>, language: Option<&str>) -> Arc<dyn Sender> {
+    match language {
+        Some(language) => Arc::new(InLanguage {
+            inner: sender,
+            language: language.to_string(),
+        }),
+        None => sender,
+    }
+}
+
+/// See [`in_language`]. The report type is Hearken's and has no language,
+/// so the field goes into its JSON on the way out; the relay reads it
+/// beside the others, and a relay that does not know it ignores it.
+struct InLanguage {
+    inner: Arc<dyn Sender>,
+    language: String,
+}
+
+impl Sender for InLanguage {
+    fn post(&self, endpoint: &str, json: &[u8]) -> Result<Answer, String> {
+        match serde_json::from_slice::<serde_json::Value>(json) {
+            Ok(serde_json::Value::Object(mut report)) => {
+                report.insert(
+                    "language".to_string(),
+                    serde_json::Value::from(self.language.as_str()),
+                );
+                let json = serde_json::to_vec(&report)
+                    .map_err(|e| format!("The report could not be packed: {e}."))?;
+                self.inner.post(endpoint, &json)
+            }
+            // Not a report this can add to: send it as it is, in English.
+            _ => self.inner.post(endpoint, json),
+        }
+    }
+}
+
 /// Replace [`sender`] on this thread for a test; `None` restores the relay.
 pub fn set_sender_override(sender: Option<Arc<dyn Sender>>) {
     SENDER_OVERRIDE.with(|slot| *slot.borrow_mut() = sender);

@@ -69,16 +69,20 @@ impl ParkedAt {
     /// "at {name} in the {city} service area", or "in the {city} service
     /// area" when only the city is known, so a sentence reads "Parked {}."
     /// without inventing a place.
+    ///
+    /// Each is one whole line for the translators, opening on a word. A
+    /// frame that opens on its hole ("{the_city} service area") matched
+    /// the whole sentence around it, so every language said "Parked in
+    /// the Chicago" inside its word for service area.
     pub fn service_area_phrase(&self, world: &World) -> String {
-        let area = city_service_area(&world.spoken_city(&self.city_key, None));
+        let spoken = world.spoken_city(&self.city_key, None);
+        let city = service_area_city(&spoken);
         match self.kind {
-            ParkedKind::City => format!("in {area}"),
+            ParkedKind::City => format!("in the {city} service area"),
             // An impound lot is in the city, never a "service area".
             ParkedKind::Impound => format!("at an impound lot in {}", self.city_text(world)),
-            _ if names_its_city(&self.name, &world.spoken_city(&self.city_key, None)) => {
-                format!("at {}", self.name)
-            }
-            _ => format!("at {} in {area}", self.name),
+            _ if names_its_city(&self.name, &spoken) => format!("at {}", self.name),
+            _ => format!("at {} in the {city} service area", self.name),
         }
     }
 
@@ -103,11 +107,11 @@ fn names_its_city(name: &str, city: &str) -> bool {
     !town.is_empty() && name.contains(town)
 }
 
-/// "the {city} service area", dropping the article when the spoken city
-/// already starts with one: "The Dalles service area", never "the The
-/// Dalles service area".
-pub fn city_service_area(city: &str) -> String {
-    format!("{} service area", crate::speech_text::the_city(city))
+/// The city as "the {city} service area" names it: a name that carries its
+/// own article drops it, so it reads "the Dalles service area", never "the
+/// The Dalles service area".
+fn service_area_city(city: &str) -> &str {
+    city.strip_prefix("The ").unwrap_or(city)
 }
 
 /// `parked_facility` value for a truck towed to an impound lot after a
@@ -496,11 +500,11 @@ mod tests {
 
     #[test]
     fn test_city_service_area_drops_the_article_for_the_dalles() {
-        assert_eq!(city_service_area("The Dalles"), "The Dalles service area");
-        assert_eq!(city_service_area("Chicago"), "the Chicago service area");
+        assert_eq!(service_area_city("The Dalles"), "Dalles");
+        assert_eq!(service_area_city("Chicago"), "Chicago");
         // Only a leading "The " word counts, not a city that merely starts
         // with the letters.
-        assert_eq!(city_service_area("Theodore"), "the Theodore service area");
+        assert_eq!(service_area_city("Theodore"), "Theodore");
         let world = get_world();
         let p = parked_at(
             world,
@@ -514,7 +518,7 @@ mod tests {
         );
         assert_eq!(p.city_key, "the_dalles_or_us");
         let phrase = p.service_area_phrase(world);
-        assert!(phrase.ends_with("in The Dalles service area"), "{phrase}");
+        assert!(phrase.ends_with("in the Dalles service area"), "{phrase}");
         assert!(!phrase.contains("the The"), "{phrase}");
     }
 

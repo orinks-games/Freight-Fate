@@ -12006,21 +12006,17 @@ msgstr "у {name}"
 msgid "at {name} in {city}"
 msgstr "{name}, {city}"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "в {area}"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "в зоне обслуживания {city}"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "на штрафстоянке в {city_text}"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "у {name} в {area}"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "зона обслуживания {the_city}"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "у {name} в зоне обслуживания {city}"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -22726,6 +22722,10 @@ msgstr "Activation"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "истёк"
 
@@ -25237,9 +25237,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "Прогресс сохранён."
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "Зона обслуживания {city}"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "В терминале"
@@ -55135,6 +55136,15 @@ msgstr "Круиз-контроль задан на {speed} из-за сильн
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Круиз-контроль возобновлён, {speed} из-за сильного ветра."
+
+#~ msgid "in {area}"
+#~ msgstr "в {area}"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "у {name} в {area}"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "зона обслуживания {the_city}"
 
 #~ msgid "{f} kilometers"
 #~ msgstr "{f} {f:километр|километра|километров}"

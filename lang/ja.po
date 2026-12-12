@@ -10821,21 +10821,17 @@ msgstr "{name}で"
 msgid "at {name} in {city}"
 msgstr "{city}の{name}にいます"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "{area}にいます"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "{city} 周辺にいます"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "{city_text}の車両保管所にいます"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "{area}の{name}にいます"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "{the_city}サービスエリア"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "{city} 周辺の{name}にいます"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -20876,6 +20872,10 @@ msgstr "Activation"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "expired"
 
@@ -23129,9 +23129,10 @@ msgstr ""
 msgid "Progress saved."
 msgstr "進行状況を保存しました。"
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "{city}サービスエリア"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "ターミナルにて"
@@ -49547,6 +49548,15 @@ msgstr "クルーズオン、強風のため{speed}。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "クルーズ再開、強風のため{speed}。"
+
+#~ msgid "in {area}"
+#~ msgstr "{area}にいます"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "{area}の{name}にいます"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "{the_city} 周辺"
 
 #~ msgid "{f} kilometers"
 #~ msgstr "{f}キロメートル"

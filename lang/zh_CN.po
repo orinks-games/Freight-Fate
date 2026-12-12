@@ -10711,21 +10711,17 @@ msgstr "在{name}"
 msgid "at {name} in {city}"
 msgstr "在{city}的{name}"
 
-#. placeholders: {area}
-msgid "in {area}"
-msgstr "在{area}"
+#. placeholders: {city}
+msgid "in the {city} service area"
+msgstr "在{city}一带"
 
 #. placeholders: {city_text}
 msgid "at an impound lot in {city_text}"
 msgstr "在{city_text}的扣车场"
 
-#. placeholders: {name}, {area}
-msgid "at {name} in {area}"
-msgstr "在{area}的{name}"
-
-#. placeholders: {the_city}
-msgid "{the_city} service area"
-msgstr "{the_city}服务区"
+#. placeholders: {name}, {city}
+msgid "at {name} in the {city} service area"
+msgstr "在{city}一带的{name}"
 
 #. placeholders: {name}, {state}
 msgid "an impound lot in {name}, {state}"
@@ -20616,6 +20612,10 @@ msgstr "Activation"
 msgid "interval"
 msgstr "interval"
 
+# leave empty: a field name sent to orinks.net, never spoken
+msgid "language"
+msgstr ""
+
 msgid "expired"
 msgstr "expired"
 
@@ -22847,9 +22847,10 @@ msgstr "{opening}眼下，{near}附近没有承运商能接纳你。{kept}准备
 msgid "Progress saved."
 msgstr "进度已保存。"
 
+# leave empty: the Discord status beside "At the terminal", never spoken; a translated frame swallows whole parked lines
 #. placeholders: {city}
 msgid "{city} service area"
-msgstr "{city}服务区"
+msgstr ""
 
 msgid "At the terminal"
 msgstr "在场站"
@@ -48674,6 +48675,15 @@ msgstr "巡航设为{speed}，因大风。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "巡航恢复，{speed}，因大风。"
+
+#~ msgid "in {area}"
+#~ msgstr "在{area}"
+
+#~ msgid "at {name} in {area}"
+#~ msgstr "在{area}的{name}"
+
+#~ msgid "{the_city} service area"
+#~ msgstr "{the_city}一带"
 
 #~ msgid "{f} kilometers"
 #~ msgstr "{f}公里"

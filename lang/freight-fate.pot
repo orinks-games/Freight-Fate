@@ -13354,9 +13354,9 @@ msgstr ""
 msgid "at {name} in {city}"
 msgstr ""
 
-#. placeholders: {area}
+#. placeholders: {city}
 #: crates/ff-core/src/models/home_base.rs
-msgid "in {area}"
+msgid "in the {city} service area"
 msgstr ""
 
 #. placeholders: {city_text}
@@ -13364,14 +13364,9 @@ msgstr ""
 msgid "at an impound lot in {city_text}"
 msgstr ""
 
-#. placeholders: {name}, {area}
+#. placeholders: {name}, {city}
 #: crates/ff-core/src/models/home_base.rs
-msgid "at {name} in {area}"
-msgstr ""
-
-#. placeholders: {the_city}
-#: crates/ff-core/src/models/home_base.rs
-msgid "{the_city} service area"
+msgid "at {name} in the {city} service area"
 msgstr ""
 
 #. placeholders: {name}, {state}
@@ -25566,6 +25561,10 @@ msgstr ""
 
 #: crates/freight-fate/src/online_activation.rs
 msgid "interval"
+msgstr ""
+
+#: crates/freight-fate/src/online_activation.rs crates/freight-fate/src/problem_reports.rs
+msgid "language"
 msgstr ""
 
 #: crates/freight-fate/src/online_activation.rs

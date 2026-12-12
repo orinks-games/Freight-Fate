@@ -538,3 +538,75 @@ fn shipped_spanish_says_the_hours_readouts_whole() {
         }
     }
 }
+
+/// A shipped catalog, as a player gets it.
+fn shipped(code: &str, po: &str) -> Translator {
+    Translator::new(Catalog::from_po(code, po).expect("the shipped catalog parses"))
+}
+
+/// Where a parked truck stands is translated whole. The old frame opened
+/// on its hole ("{the_city} service area") and matched the sentence around
+/// it, so every language said "Parked in the Chicago" inside its word for
+/// service area. In the four languages whose word meant a motorway rest
+/// area, it now reads as the area around a city, as the site says it.
+#[test]
+fn shipped_parked_lines_translate_the_service_area_whole() {
+    let cases = [
+        (
+            "ja",
+            include_str!("../../../../../lang/ja.po"),
+            [
+                "駐車中。Chicago 周辺にいます。",
+                "トラックは駐車中。Chicago 周辺のBig Rig Lotにいます。",
+            ],
+        ),
+        (
+            "zh_CN",
+            include_str!("../../../../../lang/zh_CN.po"),
+            ["在Chicago一带", "在Chicago一带的Big Rig Lot"],
+        ),
+        (
+            "it",
+            include_str!("../../../../../lang/it.po"),
+            [
+                "nella zona di Chicago",
+                "presso Big Rig Lot nella zona di Chicago",
+            ],
+        ),
+        (
+            "pt_BR",
+            include_str!("../../../../../lang/pt_BR.po"),
+            [
+                "na região de Chicago",
+                "em Big Rig Lot, na região de Chicago",
+            ],
+        ),
+        (
+            "es",
+            include_str!("../../../../../lang/es.po"),
+            [
+                "en la zona de servicio de Chicago",
+                "en Big Rig Lot, en la zona de servicio de Chicago",
+            ],
+        ),
+        (
+            "pl",
+            include_str!("../../../../../lang/pl.po"),
+            [
+                "w obszarze usługowym Chicago",
+                "przy Big Rig Lot w obszarze usługowym Chicago",
+            ],
+        ),
+    ];
+    for (code, po, [in_area, at_place]) in cases {
+        let tr = shipped(code, po);
+        let parked = tr.translate("Parked in the Chicago service area.");
+        assert!(parked.contains(in_area), "{code}: {parked}");
+        let truck = tr.translate("Truck parked at Big Rig Lot in the Chicago service area.");
+        assert!(truck.contains(at_place), "{code}: {truck}");
+        for said in [&parked, &truck] {
+            assert!(!said.contains("Parked in"), "{code}: {said}");
+            assert!(!said.contains("service area"), "{code}: {said}");
+        }
+    }
+}
