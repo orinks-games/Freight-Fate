@@ -562,6 +562,24 @@ impl GameCenterService {
                         );
                     }
                 }
+                GameCenterEvent::AchievementReported {
+                    id,
+                    error: Some(err),
+                    ..
+                } => {
+                    log::warn!("game_center: achievement {id} failed: {err}");
+                    self.reported_achievements.remove(id.as_str());
+                }
+                GameCenterEvent::ScoreSubmitted {
+                    leaderboard_id,
+                    score,
+                    error: Some(err),
+                } => {
+                    log::warn!("game_center: score {score} for {leaderboard_id} failed: {err}");
+                    if self.submitted_scores.get(leaderboard_id.as_str()) == Some(&score) {
+                        self.submitted_scores.remove(leaderboard_id.as_str());
+                    }
+                }
                 GameCenterEvent::DashboardOpened => {
                     log::debug!("game_center: dashboard opened");
                 }
@@ -685,5 +703,21 @@ mod tests {
         assert!(!guard.reported_achievements[0].show_banner);
         assert!(guard.reported_achievements[1].show_banner);
         assert_eq!(guard.submitted_scores.len(), 6);
+        drop(guard);
+
+        // Failed GameKit writes clear their dedup entry so subsequent syncs retry.
+        fake.push_event(GameCenterEvent::AchievementReported {
+            id: "net.orinks.freightfate.ach.first_delivery".into(),
+            percent_complete: 100.0,
+            error: Some("network error".into()),
+        });
+        fake.push_event(GameCenterEvent::ScoreSubmitted {
+            leaderboard_id: LB_TOTAL_MILES.into(),
+            score: 1500,
+            error: Some("network error".into()),
+        });
+        assert!(!svc.poll());
+        assert_eq!(svc.backfill_achievements(["first_delivery"]), 1);
+        assert_eq!(svc.sync_profile_scores(&profile), 1);
     }
 }

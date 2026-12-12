@@ -137,5 +137,5 @@ fn game_center_menu_signs_in_opens_dashboards_and_syncs_progress() {
     // Manual sync from menu.
     menus::move_to::<GameCenterMenuState>(&mut app, "Sync progress now");
     menus::key(&mut app, Key::Return);
-    assert!(app.main_lines().iter().any(|line| line.contains("Synced")));
+    assert!(app.main_lines().iter().any(|line| line.contains("Sent")));
 }

@@ -86,7 +86,7 @@ impl GameCenterMenuState {
         }
         let (achievements, scores) = ctx.force_sync_game_center();
         ctx.say(&format!(
-            "Synced {achievements} achievements and {scores} leaderboards with Game Center."
+            "Sent {achievements} achievements and {scores} leaderboards to Game Center."
         ));
     }
 }
