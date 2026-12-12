@@ -8,9 +8,9 @@
         "turn_level": 1077
       },
       "facility": {
-        "estimated": 5581,
-        "fallback": 5581,
-        "total": 5581,
+        "estimated": 5701,
+        "fallback": 5701,
+        "total": 5701,
         "turn_level": 0
       }
     },
@@ -18,9 +18,9 @@
     "corners_angle_assumed": 4624,
     "corners_angle_read": 0,
     "corners_angle_read_ratio": 0.0,
-    "estimated": 6373,
-    "fallback": 6373,
-    "targets": 7450,
+    "estimated": 6493,
+    "fallback": 6493,
+    "targets": 7570,
     "turn_level": 1077
   },
   "generated": {
@@ -77100,6 +77100,98 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:aberdeen-wa-us:cold_storage:ocean-cold-westport": {
+      "city": "aberdeen_wa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Ocean Cold Westport",
+      "role": "cold_storage",
+      "segments": [
+        {
+          "cue": "Use Yearout Drive for the local approach.",
+          "miles": 18.3,
+          "road": "Yearout Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 560033498 (landuse=industrial, name Ocean Cold, 1601 Yearout Drive, Westport, WA 98595) at the Westport marina, the fishing port Aberdeen stands for (OpenStreetMap planet file of 2026-11-16). Operation not confirmed from an operator page. Roles assumed from a cold store at a fishing port: frozen seafood out, chilled loads in.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 18.3,
+      "turn_level": false
+    },
+    "facility:aberdeen-wa-us:lumber_paper:sierra-pacific-industries-aberdeen-sawmill": {
+      "city": "aberdeen_wa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Sierra Pacific Industries Aberdeen Sawmill",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Hagara Street for the local approach.",
+          "miles": 2.3,
+          "road": "Hagara Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Sierra Pacific Industries sawmill list, Aberdeen, WA, 301 Hagara Street, Douglas fir and hem-fir lumber, with chips and bark as by-products (https://www.spi-ind.com/Operations/SawmillOperations, read 2026-11-23). Position read from OpenStreetMap way 558124931 (industrial=sawmill, name Sierra Pacific Industries, 301 Hagara Street; OpenStreetMap planet file of 2026-11-16). Roles derived: a sawmill ships lumber and takes in logs, carried as bulk.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:aberdeen-wa-us:port:agp-grays-harbor-export-terminal": {
+      "city": "aberdeen_wa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "AGP Grays Harbor Export Terminal",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use East Terminal Road for the local approach.",
+          "miles": 2.1,
+          "road": "East Terminal Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: AGP (Ag Processing Inc) location page for its Aberdeen, WA export terminal, shipping address 111 S Wooding, Aberdeen, WA 98520 (https://www.agp.com/locations/aberdeen-wa/, read 2026-11-23), and AGP's release on the Terminal 4 export facility's opening on 2026-07-31, where soybean products arrive by rail and load onto ships (https://www.agp.com/press_release/agp-and-port-of-grays-harbor-celebrate-grand-opening-of-terminal-4-export-facility/, read 2026-11-23). Position derived: the centroid of OpenStreetMap way 583592077 (industrial=port, name Port of Grays Harbor) at the east end of the Terminal 4 lands (OpenStreetMap planet file of 2026-11-16); AGP's own outline is not mapped. Roles derived: an export elevator receives grain and soybean meal and ships it as bulk.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:aberdeen-wa-us:shopping_mall:olympic-gateway-plaza": {
+      "city": "aberdeen_wa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Olympic Gateway Plaza",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use East Wishkah Street (US 12) for the local approach.",
+          "miles": 2.1,
+          "road": "East Wishkah Street (US 12)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 573333606 (landuse=retail, name Olympic Gateway Plaza) on US 12 (East Wishkah Street), holding the Walmart Supercenter at 909 East Wishkah Street (way 184629895, store 2037) and Ross and Marshalls (OpenStreetMap planet file of 2026-11-16); pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:abilene-tx-us:chemical_petroleum_terminal:abilene-energy-terminal": {
       "city": "abilene_tx_us",
       "estimated": true,
@@ -79229,6 +79321,75 @@
         }
       ],
       "source_note": "Representative steel or industrial facility; guided by FAF commodity framing. Generated offline as a representative Allentown metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:alpena-mi-us:construction_materials_yard:amrize-alpena-cement-plant": {
+      "city": "alpena_mi_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Amrize Alpena Cement Plant",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Ford Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Ford Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Amrize named its Alpena, Michigan manufacturing site among the cement plants carrying its Made in America label (The Alpena News, 2026-04-16, https://www.thealpenanews.com/news/2026/04/amrize-expands-made-in-america-label-to-nine-u-s-plants-including-alpena/, read 2026-11-22); the plant and its limestone quarry sit on the Lake Huron shore east of downtown (Center for Land Use Interpretation, https://clui.org/ludb/site/alpena-cement-mine-and-plant, read 2026-11-22). Position read from OpenStreetMap way 545265373 (landuse=industrial, name Amrize), OpenStreetMap planet file of 2026-11-16. Roles derived: a cement plant ships cement and bulk product and receives fuel and plant parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:alpena-mi-us:shopping_mall:thunder-bay-shopping-center": {
+      "city": "alpena_mi_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Thunder Bay Shopping Center",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use South State Avenue (US 23) for the local approach.",
+          "miles": 2.1,
+          "road": "South State Avenue (US 23)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1525526827 (landuse=retail, name Thunder Bay Shopping Center) on US 23 South beside the Gordon Food Service Store at 2400 US 23 South (way 1447553284), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:alpena-mi-us:steel_industrial:alro-steel-alpena": {
+      "city": "alpena_mi_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alro Steel Alpena",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Commerce Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Commerce Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1243245090 at 901 Commerce Drive, Alpena (industrial=manufacturing, name Alro Steel), OpenStreetMap planet file of 2026-11-16. Alro Steel is a metals service centre chain; this branch is not confirmed from a second source. Roles derived: a service centre receives steel and ships cut steel.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -81371,6 +81532,75 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ashtabula-oh-us:construction_materials_yard:r-w-sidley-ashtabula": {
+      "city": "ashtabula_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "R.W. Sidley Ashtabula",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use East 5th Street (SR 531) for the local approach.",
+          "miles": 2.1,
+          "road": "East 5th Street (SR 531)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 894940626 at 508 Front Street, Ashtabula harbor (landuse=industrial, name R.W. Sidley, Inc.), OpenStreetMap planet file of 2026-11-16. R.W. Sidley is a northeast Ohio aggregates and ready-mix company; this yard is not confirmed from a second source. Roles derived: a materials yard by the docks receives stone and sand and ships aggregate.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ashtabula-oh-us:port:kinder-morgan-pinney-dock": {
+      "city": "ashtabula_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Kinder Morgan Pinney Dock",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use West Lakecliff Drive for the local approach.",
+          "miles": 2.1,
+          "road": "West Lakecliff Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Kinder Morgan's terminal sheet for Pinney Dock, 1149 East Fifth Street, Ashtabula, OH: 310 acres on Lake Erie, loading and unloading by vessel, truck and railcar, three truck scales, iron ore, limestone, salt, fertilizer, pig iron and steel, highway access from SR 11, I-90 and the Ohio Turnpike (https://www.kindermorgan.com/WWWKM/media/Terminals-Bulk/Midwest-Pinney-Dock.pdf, read 2026-11-22); Ohio DOT's Ashtabula Harbor profile names it among the harbor's private dock owners (https://dam.assets.ohio.gov/image/upload/transportation.ohio.gov/statewide-planning/maritime/Ashtabula_040825.pdf, read 2026-11-22). Position read from OpenStreetMap way 1315824931 (landuse=industrial, name Kinder Morgan Pinney Dock), OpenStreetMap planet file of 2026-11-16.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ashtabula-oh-us:shopping_mall:marketplace-shopping-center": {
+      "city": "ashtabula_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Marketplace Shopping Center",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Market Place Drive for the local approach.",
+          "miles": 2.9,
+          "road": "Market Place Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 876255970 (landuse=retail, name Marketplace Shopping Center) off North Ridge Road East, with The Home Depot at 3200 Market Place Drive (node 8155419893) and the Walmart Supercenter at 3551 North Ridge Road East (way 818184054) beside it, OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.9,
       "turn_level": false
     },
     "facility:astoria-or-us:cold_storage:astoria-cold-storage": {
@@ -84538,6 +84768,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.8,
+      "turn_level": false
+    },
+    "facility:beaufort-sc-us:shopping_mall:walmart-supercenter-beaufort": {
+      "city": "beaufort_sc_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter Beaufort",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use WK Alston Drive for the local approach.",
+          "miles": 2.1,
+          "road": "WK Alston Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1144989223 (brand Walmart, 350 Robert Smalls Parkway, Beaufort), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the store type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false
     },
     "facility:beaumont-tx-us:chemical_petroleum_terminal:beaumont-energy-terminal": {
@@ -92188,6 +92441,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:carneys-point-nj-us:grocery_retail_dc:mclane-new-jersey": {
+      "city": "carneys_point_nj_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "McLane New Jersey",
+      "role": "grocery_retail_dc",
+      "segments": [
+        {
+          "cue": "Use Courses Landing Road (CR 628) for the local approach.",
+          "miles": 3.3,
+          "road": "Courses Landing Road (CR 628)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 955365416 (building=warehouse, name McLane New Jersey) east of the I-295 and Turnpike junction, OpenStreetMap planet file of 2026-11-16; McLane, a grocery and foodservice distributor to convenience stores, hires warehouse and transportation staff at Carneys Point (job listings at careerbuilder.com and ability.usnlx.com for Carneys Point, NJ, read 2026-11-22). Roles derived: a grocery distribution centre receives food, chilled food and store goods by the truckload and ships them out to stores.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.3,
+      "turn_level": false
+    },
+    "facility:carneys-point-nj-us:retail_distribution:amazon-carneys-point": {
+      "city": "carneys_point_nj_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Amazon Carneys Point",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Wiley Road (US 40) for the local approach.",
+          "miles": 3.9,
+          "road": "Wiley Road (US 40)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1167557701 (building=warehouse, operator Amazon, name Amazon Fulfillment Center TEB4, 747 Courses Landing Road), OpenStreetMap planet file of 2026-11-16; Amazon announced a fulfillment center in Carneys Point, Salem County (Real Estate NJ, https://re-nj.com/amazon-announces-newest-south-jersey-fulfillment-center/, read 2026-11-22). Roles derived: a fulfillment centre receives store goods by the trailer load and ships orders out.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.9,
+      "turn_level": false
+    },
     "facility:carson-city-nv-us:company_yard:carson-city-company-yard": {
       "city": "carson_city_nv_us",
       "estimated": true,
@@ -93314,6 +93613,29 @@
         }
       ],
       "source_note": "Flex-N-Gate automotive stampings and assemblies, Champaign-Urbana.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:chapleau-on-ca:travel_center:esso-chapleau": {
+      "city": "chapleau_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Esso Chapleau",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Nemigosenda Road for the local approach.",
+          "miles": 2.1,
+          "road": "Nemigosenda Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Esso station at 418 Pineland Road (Highway 129), Chapleau. Position read from OpenStreetMap node 4954790112 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/4954790112). Diesel and opening hours (07:00 to 21:00 daily) read from Esso's station page (https://www.esso.ca/en-ca/find-station/esso-chapleau-on-esso-200303067, read 2026-12-09). A fuel town: a pass-through stop with fuel, no freight.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -100032,6 +100354,29 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:corner-brook-nl-ca:lumber_paper:corner-brook-pulp-and-paper": {
+      "city": "corner_brook_nl_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Corner Brook Pulp and Paper",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Lewin Parkway (450A) for the local approach.",
+          "miles": 2.1,
+          "road": "Lewin Parkway (450A)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Kruger's newsprint mill, Corner Brook Pulp and Paper Limited. Position read from OSM way 128365124 in the OpenStreetMap planet file of 2026-11-30 (industrial=factory, operator Kruger). Operating with one paper machine: Government of Newfoundland and Labrador release of 2026-05-21 (https://www.gov.nl.ca/releases/2026/fal/0521n02/, read 2026-12-09). Derived: ships paper; receives mill chemicals and supplies from its trade, not a shipment record.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:cornwall-on-ca:company_yard:cornwall-company-yard": {
       "city": "cornwall_on_ca",
       "estimated": true,
@@ -100585,6 +100930,52 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Cottonwood metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:cranberry-township-pa-us:distribution:cardinal-health-cranberry": {
+      "city": "cranberry_township_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Cardinal Health Cranberry",
+      "role": "distribution",
+      "segments": [
+        {
+          "cue": "Use Thorn Hill Road for the local approach.",
+          "miles": 2.1,
+          "road": "Thorn Hill Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 272969316 (building=industrial, name Cardinal Health), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a medical supply distribution centre ships and receives general and chilled freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:cranberry-township-pa-us:distribution:united-stationers-cranberry": {
+      "city": "cranberry_township_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "United Stationers Cranberry",
+      "role": "distribution",
+      "segments": [
+        {
+          "cue": "Use Commonwealth Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Commonwealth Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 185617858 (building=industrial, name United Stationers Supply), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: an office supply distribution centre ships and receives general and store freight.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -101818,6 +102209,29 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:dauphin-mb-ca:travel_center:petro-pass-dauphin": {
+      "city": "dauphin_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Petro-Pass Dauphin",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Buchanon Avenue (PTH 5A;PTH 10A) for the local approach.",
+          "miles": 2.1,
+          "road": "Buchanon Avenue (PTH 5A;PTH 10A)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Petro-Pass cardlock beside the Petro-Canada station on Highway 10 at Dauphin. Name and position read from OpenStreetMap node 9127699248 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/9127699248).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:davenport-ia-us:cold_storage:davenport-cold-storage": {
       "city": "davenport_ia_us",
       "estimated": true,
@@ -102979,6 +103393,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:delta-bc-ca:cold_storage:lineage-delta-1588-cliveden-avenue": {
+      "city": "delta_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Lineage Delta (1588 Cliveden Avenue)",
+      "role": "cold_storage",
+      "segments": [
+        {
+          "cue": "Use Hampstead Close for the local approach.",
+          "miles": 8.6,
+          "road": "Hampstead Close",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Lineage cold storage at 1588 Cliveden Avenue, Delta BC V3M 6P1, 88,199 sq ft, 24/7, railcar siding (https://www.onelineage.com/facilities/delta-1588-cliveden, read 2026-12-09). Pin is the centre of OpenStreetMap way 461588124 (building=warehouse at 1588 Cliveden Avenue, still named VersaCold, the earlier operator) in the OpenStreetMap planet file of 2026-11-30. Ships and receives set by hand from what the site does.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.6,
+      "turn_level": false
+    },
+    "facility:delta-bc-ca:port_terminal:gct-deltaport-2-roberts-bank-way": {
+      "city": "delta_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "GCT Deltaport (2 Roberts Bank Way)",
+      "role": "port_terminal",
+      "segments": [
+        {
+          "cue": "Use Roberts Bank Road for the local approach.",
+          "miles": 8.3,
+          "road": "Roberts Bank Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: GCT Deltaport, the Global Container Terminals container terminal at Roberts Bank, Delta BC (Port of Vancouver). Name, operator (Global Container Terminals) and address 2 Roberts Bank Way read from OpenStreetMap way 1308709923 (industrial=port) in the OpenStreetMap planet file of 2026-11-30; pin is that way's centre. Operating: GCT's project updates for Deltaport (https://globalterminals.com/projectupdates/, read 2026-12-09). Ships and receives set by hand from what the site does (containers).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.3,
+      "turn_level": false
+    },
+    "facility:delta-bc-ca:travel_center:chevron-cardlock-2859-41b-street": {
+      "city": "delta_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Chevron Cardlock (2859 41B Street)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use 41B Street for the local approach.",
+          "miles": 4.0,
+          "road": "41B Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Chevron commercial cardlock at 2859 41B Street, Delta BC, OpenStreetMap node 4412507426 (amenity=fuel, name Chevron Cardlock) in the OpenStreetMap planet file of 2026-11-30. Diesel fuel pin for trucks; truck parking spaces not read. The Nordel truck parking (BC rest area R0012, commercial vehicles only) is on the Delta to Vancouver leg.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.0,
+      "turn_level": false
+    },
     "facility:delta-co-us:company_yard:delta-company-yard": {
       "city": "delta_co_us",
       "estimated": true,
@@ -103022,6 +103505,75 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:denton-tx-us:automotive_plant:peterbilt-motors-denton-plant": {
+      "city": "denton_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Peterbilt Motors Denton Plant",
+      "role": "automotive_plant",
+      "segments": [
+        {
+          "cue": "Use Airport Road (FM 1515) for the local approach.",
+          "miles": 2.1,
+          "road": "Airport Road (FM 1515)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Peterbilt assembles trucks at its Denton, Texas plant and marked its 750,000th truck built there (Fleet Equipment, https://www.fleetequipmentmag.com/peterbilt-marks-750000-trucks-assembled-at-denton-facility/, listed 2026-11-23). Position read from OpenStreetMap way 524256053 (Peterbilt Motors Co Manufacturing, 3200 Airport Road), OpenStreetMap planet file of 2026-11-16. Roles derived: a truck plant ships finished trucks and parts and receives steel, components and supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:denton-tx-us:manufacturing_plant:tetra-pak-denton": {
+      "city": "denton_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Tetra Pak Denton",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Airport Road (FM 1515) for the local approach.",
+          "miles": 2.1,
+          "road": "Airport Road (FM 1515)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 524256387 (building=industrial, name Tetra Pak Inc, 3300 Airport Road, Denton), OpenStreetMap planet file of 2026-11-16; not confirmed from a second source. Roles derived: a carton packaging plant receives paperboard and polymer and ships packaging material.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:denton-tx-us:shopping_mall:golden-triangle-mall": {
+      "city": "denton_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Golden Triangle Mall",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use San Jacinto Boulevard for the local approach.",
+          "miles": 5.0,
+          "road": "San Jacinto Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 491346393 (landuse=retail, name Golden Triangle Mall, 2201 South Interstate 35E, Denton), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.0,
       "turn_level": false
     },
     "facility:denver-co-us:company_yard:denver-company-yard": {
@@ -105061,6 +105613,98 @@
         }
       ],
       "source_note": "Representative parcel hub; guided by metro logistics and air/intermodal freight patterns. Generated offline as a representative Dublin metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:dubois-pa-us:cold_storage:dubois-logistics-cold-storage": {
+      "city": "dubois_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "DuBois Logistics Cold Storage",
+      "role": "cold_storage",
+      "segments": [
+        {
+          "cue": "Use East DuBois Avenue (PA 255) for the local approach.",
+          "miles": 2.1,
+          "road": "East DuBois Avenue (PA 255)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 648291216 (building=warehouse, name DuBois Logistics, Redridgerated Warehouse), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a refrigerated warehouse ships and receives chilled food.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:dubois-pa-us:dry_warehouse:dubois-logistics-warehouse": {
+      "city": "dubois_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "DuBois Logistics Warehouse",
+      "role": "dry_warehouse",
+      "segments": [
+        {
+          "cue": "Use East DuBois Avenue (PA 255) for the local approach.",
+          "miles": 2.1,
+          "road": "East DuBois Avenue (PA 255)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 648291217 (building=warehouse, name DuBois Logistics, Non-Persihable Warehouse), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a dry warehouse ships and receives general and store freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:dubois-pa-us:food_processor:danone-yogurt-plant": {
+      "city": "dubois_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Danone Yogurt Plant",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Oklahoma Salem Road (SR 4011) for the local approach.",
+          "miles": 2.3,
+          "road": "Oklahoma Salem Road (SR 4011)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 658161801 (building=industrial, man_made=works, product=yougurt, name Danone), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a dairy plant ships chilled product and receives ingredients.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:dubois-pa-us:shopping_mall:dubois-mall": {
+      "city": "dubois_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "DuBois Mall",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Bee Line Highway (PA 255) for the local approach.",
+          "miles": 2.1,
+          "road": "Bee Line Highway (PA 255)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 539274585 (shop=mall, name DuBois Mall), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -108435,6 +109079,52 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:elmira-ny-us:manufacturing_plant:caf-usa-railcar-plant": {
+      "city": "elmira_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "CAF USA Railcar Plant",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use East 18th Street for the local approach.",
+          "miles": 4.0,
+          "road": "East 18th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 705859999 (landuse=industrial, industrial=railway, name CAF USA, Incorporated), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a railcar plant receives steel and parts and ships machinery.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.0,
+      "turn_level": false
+    },
+    "facility:elmira-ny-us:manufacturing_plant:motor-components": {
+      "city": "elmira_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Motor Components",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use West 18th Street for the local approach.",
+          "miles": 4.1,
+          "road": "West 18th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1207482358 (building=warehouse, name Motor Components, LLC), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a parts plant receives steel and ships vehicle parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.1,
       "turn_level": false
     },
     "facility:ely-nv-us:company_yard:ely-company-yard": {
@@ -111842,6 +112532,29 @@
       "total_miles": 2.5,
       "turn_level": false
     },
+    "facility:flin-flon-mb-ca:travel_center:esso-flin-flon-520-main-street-south": {
+      "city": "flin_flon_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Esso Flin Flon (520 Main Street South)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Creighton Avenue (167) for the local approach.",
+          "miles": 2.1,
+          "road": "Creighton Avenue (167)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Esso station at 520 Main Street South, Flin Flon. Name, brand and position read from OpenStreetMap way 534020636 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/534020636).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:flint-mi-us:automotive_plant:gm-flint-assembly": {
       "city": "flint_mi_us",
       "estimated": true,
@@ -114518,6 +115231,98 @@
       "total_miles": 4.4,
       "turn_level": false
     },
+    "facility:freeport-tx-us:chemical_petroleum_terminal:dow-freeport-plant-a": {
+      "city": "freeport_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Dow Freeport Plant A",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Dow Chemical Plant for the local approach.",
+          "miles": 2.1,
+          "road": "Dow Chemical Plant",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap area 2178702724 (landuse=industrial, industrial=chemical, name DOW Plant A), OpenStreetMap planet file of 2026-11-16. Roles derived: a chemical plant ships packaged and bulk chemicals and receives feedstock chemicals and plant parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:freeport-tx-us:food_terminal:chiquita-fruit-terminal-freeport": {
+      "city": "freeport_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Chiquita Fruit Terminal Freeport",
+      "role": "food_terminal",
+      "segments": [
+        {
+          "cue": "Use East 9th Street for the local approach.",
+          "miles": 2.1,
+          "road": "East 9th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap area 2204635104 (landuse=industrial, name Chiquita Fruit Terminal) inside Port Freeport, OpenStreetMap planet file of 2026-11-16; not confirmed from a second source. Roles derived: a fruit import terminal ships chilled produce and receives general supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:freeport-tx-us:port:port-freeport": {
+      "city": "freeport_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port Freeport",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use East Brazos Boulevard for the local approach.",
+          "miles": 2.1,
+          "road": "East Brazos Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap area 2204635108 (landuse=industrial, industrial=port, name Port of Freeport), OpenStreetMap planet file of 2026-11-16; Port Freeport is a US Army Corps of Engineers principal port (21.1 million tons, missing roads region list). Roles derived: a container and general cargo port ships and receives boxes, general cargo and project steel.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:freeport-tx-us:retail_distribution:kroger-lake-jackson": {
+      "city": "freeport_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Kroger Lake Jackson",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use North Dixie Drive for the local approach.",
+          "miles": 9.8,
+          "road": "North Dixie Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap area 1088042034 (shop=supermarket, brand Kroger) in Lake Jackson, 7.6 mi from the pin, OpenStreetMap planet file of 2026-11-16. Freeport stands for Lake Jackson. Roles derived: a supermarket receives dry and chilled freight and ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 9.8,
+      "turn_level": false
+    },
     "facility:fresno-ca-us:cold_storage:fresno-cold-storage": {
       "city": "fresno_ca_us",
       "estimated": true,
@@ -115046,6 +115851,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:gainesville-ga-us:cold_storage:eskimo-cold-storage": {
+      "city": "gainesville_ga_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Eskimo Cold Storage",
+      "role": "cold_storage",
+      "segments": [
+        {
+          "cue": "Use Athens Highway (US 129;GA 11) for the local approach.",
+          "miles": 7.1,
+          "road": "Athens Highway (US 129;GA 11)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 34770301 (industrial=refrigerated_warehouse, operator Eskimo Cold Storage, LLC), OpenStreetMap planet file of 2026-11-16; Eskimo Cold Storage is a USDA-inspected cold storage establishment in Gainesville and opened a new freezer building there (FSIS listing https://www.fsis.usda.gov/inspection/fsis-inspected-establishments/eskimo-cold-storage and Carroll Daniel Construction, https://www.carrolldaniel.com/eskimo-cold-storage-ribbon-cutting/, read 2026-11-22). Roles derived: a public freezer warehouse receives and ships frozen and chilled food.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 7.1,
+      "turn_level": false
+    },
+    "facility:gainesville-ga-us:food_processor:fieldale-farms-gainesville": {
+      "city": "gainesville_ga_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fieldale Farms Gainesville",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Athens Street for the local approach.",
+          "miles": 2.1,
+          "road": "Athens Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 682309058 (man_made=works, name Fieldale Farms), OpenStreetMap planet file of 2026-11-16; Fieldale Farms runs a USDA-inspected poultry establishment in Gainesville (FSIS inspected establishments listing, https://www.fsis.usda.gov/inspection/fsis-inspected-establishments/fieldale-farms-corporation-1, read 2026-11-22). Roles derived: a poultry plant ships chilled and packed food and takes in packaging and chilled product.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:gainesville-ga-us:manufacturing_plant:kubota-manufacturing-of-america": {
+      "city": "gainesville_ga_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Kubota Manufacturing of America",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Ramsey Road for the local approach.",
+          "miles": 5.3,
+          "road": "Ramsey Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 595918959 (man_made=works, name Kubota Manufacturing of America), OpenStreetMap planet file of 2026-11-16; Kubota Manufacturing of America builds compact tractors and utility vehicles at its Gainesville, Hall County campus (Kubota news release of 2017-04-11, https://www.kubota.com/news/2017/20170411.html, read 2026-11-22). Roles derived: a tractor plant ships machinery and receives parts and steel.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.3,
+      "turn_level": false
+    },
     "facility:galesburg-il-us:cold_storage:galesburg-cold-storage": {
       "city": "galesburg_il_us",
       "estimated": true,
@@ -115239,6 +116113,75 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Gallup metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:galveston-tx-us:port:port-of-galveston": {
+      "city": "galveston_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Galveston",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use 37th Street for the local approach.",
+          "miles": 2.1,
+          "road": "37th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 277043291 (landuse=harbour, name Port of Galveston), OpenStreetMap planet file of 2026-11-16; Galveston is a US Army Corps of Engineers principal port (NOAA Office for Coastal Management principal ports layer). Roles derived: a general cargo port ships and receives general, bulk and chilled cargo across its wharves on Harborside Drive.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:galveston-tx-us:retail_distribution:walmart-supercenter-galveston": {
+      "city": "galveston_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter Galveston",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use 69th Street for the local approach.",
+          "miles": 3.6,
+          "road": "69th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 353307233 (shop=supermarket, operator Walmart, store 504, 6702 Seawall Boulevard, Galveston), OpenStreetMap planet file of 2026-11-16. Roles derived: a big box store receives dry and chilled freight and ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.6,
+      "turn_level": false
+    },
+    "facility:gander-nl-ca:retail_distribution:dominion-gander": {
+      "city": "gander_nl_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Dominion Gander",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Cooper Boulevard (330) for the local approach.",
+          "miles": 2.1,
+          "road": "Cooper Boulevard (330)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 334238664 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -116266,6 +117209,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:gloucester-ma-us:food_processor:gorton-s-seafood": {
+      "city": "gloucester_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Gorton's Seafood",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Rogers Street (MA 127) for the local approach.",
+          "miles": 2.1,
+          "road": "Rogers Street (MA 127)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap node 6325686438 (man_made=works, product=food, name Gorton's Seafood), OpenStreetMap planet file of 2026-11-16; pin is that node. Operation not confirmed from a second source. Roles derived: a seafood plant ships chilled and frozen product and receives raw fish and general supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:gloucester-ma-us:food_processor:mortillaro-s-lobster": {
+      "city": "gloucester_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Mortillaro's Lobster",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Commercial Street for the local approach.",
+          "miles": 2.1,
+          "road": "Commercial Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 675041438 (building=industrial, name Mortillaro's Lobster), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a lobster dealer ships chilled product and receives general supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:gloucester-ma-us:shopping_mall:market-basket-gloucester-crossing": {
+      "city": "gloucester_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Market Basket Gloucester Crossing",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use School House Road for the local approach.",
+          "miles": 2.1,
+          "road": "School House Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 213327223 (shop=supermarket, brand Market Basket, 101 Gloucester Crossing), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:golden-bc-ca:company_yard:golden-company-yard": {
       "city": "golden_bc_ca",
       "estimated": true,
@@ -116445,6 +117457,29 @@
         }
       ],
       "source_note": "Louisiana-Pacific building products plant. Name, kind and position read from OpenStreetMap way 521495881 in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/521495881).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:grand-falls-windsor-nl-ca:retail_distribution:dominion-grand-falls-windsor": {
+      "city": "grand_falls_windsor_nl_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Dominion Grand Falls-Windsor",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Pinsent Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Pinsent Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 334240296 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -120567,6 +121602,98 @@
         }
       ],
       "source_note": "UFA cardlock on Highway 9 at Hanna. Name, kind and position read from OpenStreetMap node 6696155885 in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/node/6696155885).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:hanover-pa-us:dry_warehouse:hanover-terminal": {
+      "city": "hanover_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Hanover Terminal",
+      "role": "dry_warehouse",
+      "segments": [
+        {
+          "cue": "Use Brewster Circle for the local approach.",
+          "miles": 2.1,
+          "road": "Brewster Circle",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 539322252 (building=warehouse, name Hanover Terminal, 201 Center Street), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a warehouse ships and receives general and store freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:hanover-pa-us:food_processor:snyder-s-of-hanover": {
+      "city": "hanover_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Snyder's of Hanover",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use York Street (PA 116) for the local approach.",
+          "miles": 2.3,
+          "road": "York Street (PA 116)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 175366450 (man_made=works, product=food, name Snyder's of Hanover, 1350 York Street), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a snack plant ships packaged food and receives ingredients.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:hanover-pa-us:food_processor:utz-quality-foods": {
+      "city": "hanover_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Utz Quality Foods",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Madison Street for the local approach.",
+          "miles": 2.1,
+          "road": "Madison Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 37890799 (building=warehouse, name Utz Quality Foods), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a snack plant ships packaged food and receives ingredients.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:hanover-pa-us:shopping_mall:north-hanover-mall": {
+      "city": "hanover_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "North Hanover Mall",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Eichelberger Street for the local approach.",
+          "miles": 2.1,
+          "road": "Eichelberger Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 420919921 (shop=mall, name North Hanover Mall), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -125635,6 +126762,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:international-falls-mn-us:lumber_paper:pca-international-falls-mill": {
+      "city": "international_falls_mn_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "PCA International Falls Mill",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use 2nd Street for the local approach.",
+          "miles": 2.1,
+          "road": "2nd Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Packaging Corporation of America's white paper mill at International Falls (the former Boise Paper mill beside the Rainy River bridge). Position read from OpenStreetMap way 148585649 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/148585649) (landuse=industrial, man_made=works, name Boise Paper Mill). Operating read from a PCA job posting for the International Falls white paper mill, posted 2026-08-07 (career.com). What it ships and receives is assumed from the kind of plant.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:international-falls-mn-us:retail_distribution:menards-international-falls-1985-valley-pine-circle": {
+      "city": "international_falls_mn_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Menards International Falls (1985 Valley Pine Circle)",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Voyageur Highway (US 71;MN 11) for the local approach.",
+          "miles": 2.3,
+          "road": "Voyageur Highway (US 71;MN 11)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Menards store 3507 at 1985 Valley Pine Circle, International Falls. Pin is the centre of OpenStreetMap way 774679099 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/774679099) (shop=doityourself, brand Menards, ref 3507, https://www.menards.com/store-details/store.html?store=3507). Receive-only big-box retail.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
     "facility:iowa-city-ia-us:cold_storage:iowa-city-cold-storage": {
       "city": "iowa_city_ia_us",
       "estimated": true,
@@ -126026,6 +127199,52 @@
         }
       ],
       "source_note": "Systems Control electrical substation and control-building manufacturing, Iron Mountain.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ithaca-ny-us:shopping_mall:ithaca-shopping-plaza": {
+      "city": "ithaca_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Ithaca Shopping Plaza",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use South Meadow Street (NY 13;NY 34;NY 96) for the local approach.",
+          "miles": 2.1,
+          "road": "South Meadow Street (NY 13;NY 34;NY 96)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 107649600 (shop=mall, name Ithaca Shopping Plaza, 222 Elmira Road), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ithaca-ny-us:shopping_mall:wegmans-ithaca": {
+      "city": "ithaca_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Wegmans Ithaca",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Cecil A. Malone Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Cecil A. Malone Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 91019970 (shop=supermarket, brand Wegmans, 500 South Meadow Street), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -127555,6 +128774,167 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:johnstown-pa-us:shopping_mall:bel-air-plaza": {
+      "city": "johnstown_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Bel Air Plaza",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Olim Street for the local approach.",
+          "miles": 5.2,
+          "road": "Olim Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 856223063 (landuse=retail, name Bel Air Plaza), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.2,
+      "turn_level": false
+    },
+    "facility:johnstown-pa-us:steel_industrial:johnstown-specialty-castings": {
+      "city": "johnstown_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Johnstown Specialty Castings",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Central Avenue (PA 403) for the local approach.",
+          "miles": 2.5,
+          "road": "Central Avenue (PA 403)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap node 6778447381 (man_made=works, name Johnstown Specialty Castings), OpenStreetMap planet file of 2026-11-16; pin is that node. Operation not confirmed from a second source. Roles derived: a foundry receives scrap and ships castings.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.5,
+      "turn_level": false
+    },
+    "facility:johnstown-pa-us:steel_industrial:johnstown-wire-technologies": {
+      "city": "johnstown_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Johnstown Wire Technologies",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Laurel Avenue for the local approach.",
+          "miles": 2.4,
+          "road": "Laurel Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap node 6767458172 (man_made=works, name Johnstown Wire Technologies), OpenStreetMap planet file of 2026-11-16; pin is that node. Operation not confirmed from a second source. Roles derived: a wire mill receives steel rod and ships wire as steel freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:joliet-il-us:intermodal:bnsf-logistics-park-chicago": {
+      "city": "joliet_il_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "BNSF Logistics Park Chicago",
+      "role": "intermodal",
+      "segments": [
+        {
+          "cue": "Use Baseline Road for the local approach.",
+          "miles": 9.5,
+          "road": "Baseline Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Mid-America Freight Coalition network inventory, BNSF Logistics Park Chicago, gate entrance Baseline Road at Walter Strawn Drive, Elwood, IL 60421, reached from I-55 or from I-80 by IL 53 (https://midamericafreight.org/?p=4433, read 2026-11-22). Position read from OpenStreetMap node 9384643901 (railway=yard, name Logistics Park Chicago), OpenStreetMap planet file of 2026-11-16. Roles derived as for any intermodal ramp.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 9.5,
+      "turn_level": false
+    },
+    "facility:joliet-il-us:intermodal:cn-joliet-intermodal-terminal": {
+      "city": "joliet_il_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "CN Joliet Intermodal Terminal",
+      "role": "intermodal",
+      "segments": [
+        {
+          "cue": "Use Maple Road (US 6) for the local approach.",
+          "miles": 8.2,
+          "road": "Maple Road (US 6)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap relation 14935530 (railway=container_terminal, name CN Joliet Intermodal Terminal) on East Jackson Street, Joliet, OpenStreetMap planet file of 2026-11-16. Operation not confirmed from a second source; roles derived as for any intermodal ramp.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.2,
+      "turn_level": false
+    },
+    "facility:joliet-il-us:intermodal:union-pacific-joliet-intermodal-terminal": {
+      "city": "joliet_il_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Union Pacific Joliet Intermodal Terminal",
+      "role": "intermodal",
+      "segments": [
+        {
+          "cue": "Use Centerpoint Way for the local approach.",
+          "miles": 4.6,
+          "road": "Centerpoint Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Mid-America Freight Coalition network inventory, UP Global IV, gate entrance 3000 Centerpoint Way, Joliet, IL 60436, a 550-acre intermodal terminal opened in 2010 inside the CenterPoint Intermodal Center (https://midamericafreight.org/?p=4541, read 2026-11-22). Position read from OpenStreetMap relation 14935582 (railway=container_terminal, name UP Joliet Intermodal Terminal), OpenStreetMap planet file of 2026-11-16. Roles derived: an intermodal ramp ships and receives containers and trailers.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.6,
+      "turn_level": false
+    },
+    "facility:joliet-il-us:travel_center:pilot-travel-center-laraway-road": {
+      "city": "joliet_il_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Pilot Travel Center Laraway Road",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use East Laraway Road for the local approach.",
+          "miles": 6.0,
+          "road": "East Laraway Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Pilot Company's page for Pilot Travel Center #1024, 40 E Laraway Rd, Joliet, IL 60433: open 24 hours, diesel, 22 Prime Parking truck spaces and 30 general parking spaces (https://locations.pilotflyingj.com/us/il/joliet/40-e-laraway-rd, read 2026-11-22). Position read from OpenStreetMap way 681391752 (highway=services), OpenStreetMap planet file of 2026-11-16.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.0,
       "turn_level": false
     },
     "facility:jonesboro-ar-us:cold_storage:jonesboro-cold-storage": {
@@ -134558,6 +135938,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:lancaster-pa-us:manufacturing_plant:armstrong-world-industries": {
+      "city": "lancaster_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Armstrong World Industries",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Loop Road for the local approach.",
+          "miles": 2.2,
+          "road": "Loop Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 769525298 (building=warehouse, name Armstrong World Industries), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a building products plant ships construction materials and receives raw materials.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.2,
+      "turn_level": false
+    },
+    "facility:lancaster-pa-us:shopping_mall:lancaster-shopping-center": {
+      "city": "lancaster_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Lancaster Shopping Center",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Regal Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Regal Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 39277282 (landuse=retail, shop=mall, name Lancaster Shopping Center, 1625 Lititz Pike), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:lancaster-pa-us:steel_industrial:high-steel-service-center": {
+      "city": "lancaster_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "High Steel Service Center",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Arcadia Road for the local approach.",
+          "miles": 2.6,
+          "road": "Arcadia Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 468705650 (landuse=industrial, name High Steel Service Center), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a steel service centre receives steel and ships cut steel.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.6,
+      "turn_level": false
+    },
     "facility:lansing-mi-us:automotive_plant:lansing-auto-assembly-supplier-park": {
       "city": "lansing_mi_us",
       "estimated": true,
@@ -136787,6 +138236,52 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:lexington-park-md-us:shopping_mall:st-mary-s-square": {
+      "city": "lexington_park_md_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "St. Mary's Square",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Great Mills Road (MD 246) for the local approach.",
+          "miles": 2.1,
+          "road": "Great Mills Road (MD 246)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 48255479 (landuse=retail, name St Marys Square), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:lexington-park-md-us:shopping_mall:walmart-supercenter": {
+      "city": "lexington_park_md_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Miramar Way for the local approach.",
+          "miles": 4.3,
+          "road": "Miramar Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 47916363 (shop=supermarket, brand Walmart, 45485 Miramar Way), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.3,
       "turn_level": false
     },
     "facility:libby-mt-us:company_yard:libby-company-yard": {
@@ -140426,6 +141921,29 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:manassas-va-us:cross_dock:fedex-freight-manassas-service-center": {
+      "city": "manassas_va_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "FedEx Freight Manassas Service Center",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Godwin Court for the local approach.",
+          "miles": 2.3,
+          "road": "Godwin Court",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "CONFIRMED: FedEx Freight lists its MAN service center at 9825 Godwin Court, Manassas, VA 20110. Source: https://www.fedexfreight.fedex.com/locations.do?nextAction=&shipperCity=&shipperCountryCode=US&shipperState=&shipperZipCode=22042&viewDetail=Location+details (accessed 2026-10-07). Coordinate read from the addressed OpenStreetMap way at development time.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
     "facility:manchester-nh-us:company_yard:manchester-company-yard": {
       "city": "manchester_nh_us",
       "estimated": true,
@@ -141974,6 +143492,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:massena-ny-us:manufacturing_plant:arconic-massena-operations": {
+      "city": "massena_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Arconic Massena Operations",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Jefferson Avenue for the local approach.",
+          "miles": 2.5,
+          "road": "Jefferson Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Aluminum rolling and casting works in Massena. Name and position read from OpenStreetMap way 615570020 (\"Arconic Massena Operations\", industrial=metal_processing), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.5,
       "turn_level": false
     },
     "facility:mattoon-il-us:cold_storage:mattoon-cold-storage": {
@@ -148403,6 +149944,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:morehead-city-nc-us:port:port-of-morehead-city": {
+      "city": "morehead_city_nc_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Morehead City",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use Arendell Street (US 70) for the local approach.",
+          "miles": 2.1,
+          "road": "Arendell Street (US 70)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 318522813 (landuse=industrial, industrial=port, operator North Carolina Ports, 113 Arendell Street), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. North Carolina Ports runs it as a breakbulk and bulk port. Roles: the port type's own.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:morehead-city-nc-us:shopping_mall:walmart-supercenter": {
+      "city": "morehead_city_nc_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use NC 24 for the local approach.",
+          "miles": 8.0,
+          "road": "NC 24",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 440546066 (shop=supermarket, brand Walmart, 300 NC Highway 24); pin is the centroid of that outline, OpenStreetMap planet file of 2026-11-16. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.0,
+      "turn_level": false
+    },
     "facility:morehead-ky-us:automotive_plant:morehead-auto-assembly-supplier-park": {
       "city": "morehead_ky_us",
       "estimated": true,
@@ -150669,6 +152256,98 @@
       "total_miles": 2.9,
       "turn_level": false
     },
+    "facility:nanaimo-bc-ca:lumber_paper:harmac-pacific-pulp-mill-1000-wave-place": {
+      "city": "nanaimo_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Harmac Pacific pulp mill (1000 Wave Place)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Phoenix Way for the local approach.",
+          "miles": 5.5,
+          "road": "Phoenix Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Harmac Pacific northern bleached softwood kraft pulp mill at 1000 Wave Place, Nanaimo BC, near Duke Point. Name, address and kind read from OpenStreetMap way 567880087 (industrial=paper) in the OpenStreetMap planet file of 2026-11-30; pin is its centre. Operating in 2026 (Harmac Pacific media page https://harmacpacific.com/media/ and federal funding news https://www.paperadvance.com/news/industry-news/canada-invests-c-5-5m-in-harmac-pacific-mill.html, read 2026-12-09). Ships pulp; receives process chemicals, set by hand.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.5,
+      "turn_level": false
+    },
+    "facility:nanaimo-bc-ca:lumber_paper:wfp-duke-point-sawmill-500-duke-point-highway": {
+      "city": "nanaimo_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "WFP Duke Point Sawmill (500 Duke Point Highway)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Duke Point Highway (BC 19) for the local approach.",
+          "miles": 3.0,
+          "road": "Duke Point Highway (BC 19)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Western Forest Products' Duke Point sawmill at 500 Duke Point Highway, Nanaimo BC V9X 1J2, OpenStreetMap node 4892470664 (craft=sawmill, operator WFP) in the OpenStreetMap planet file of 2026-11-30. Operating: Western's third quarter 2026 results (https://www.morningstar.com/news/globe-newswire/9871818/western-announces-third-quarter-2026-results, read 2026-12-09). Ships lumber; receives mill machinery, set by hand.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.0,
+      "turn_level": false
+    },
+    "facility:nanaimo-bc-ca:retail_distribution:costco-nanaimo-6700-island-highway-north": {
+      "city": "nanaimo_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Costco Nanaimo (6700 Island Highway North)",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Applecross Road for the local approach.",
+          "miles": 8.8,
+          "road": "Applecross Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Costco Wholesale warehouse 155 at 6700 Island Highway North, Nanaimo BC (https://www.costco.ca/w/-/bc/nanaimo/155, read 2026-12-09). Pin is the centre of OpenStreetMap way 169520476 (building=warehouse, brand Costco) in the OpenStreetMap planet file of 2026-11-30. Big-box retail receiver, as Costco Prince George. Ships general freight, assumed: big-box stores send returns and empty pallets and totes back to the mainland on the delivering trucks; no published volume for this store.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.8,
+      "turn_level": false
+    },
+    "facility:nanaimo-bc-ca:travel_center:petro-pass-cardlock-30-maki-road": {
+      "city": "nanaimo_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Petro-Pass Cardlock (30 Maki Road)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Maki Road for the local approach.",
+          "miles": 3.1,
+          "road": "Maki Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Petro-Canada Petro-Pass commercial cardlock at 30 Maki Road, Nanaimo BC, open 24/7, OpenStreetMap way 671303463 in the OpenStreetMap planet file of 2026-11-30 (operator page https://www.petro-canada.ca/en/business/petro-pass-near-me/30-maki-road-nanaimo). Diesel fuel pin for trucks; truck parking spaces not read.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.1,
+      "turn_level": false
+    },
     "facility:naples-fl-us:company_yard:naples-company-yard": {
       "city": "naples_fl_us",
       "estimated": true,
@@ -152788,6 +154467,75 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:newburgh-ny-us:distribution:amazon-newburgh-fulfillment-center": {
+      "city": "newburgh_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Amazon Newburgh Fulfillment Center",
+      "role": "distribution",
+      "segments": [
+        {
+          "cue": "Use Hudson Valley Avenue for the local approach.",
+          "miles": 2.8,
+          "road": "Hudson Valley Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 486868848 (building=warehouse, name Amazon DYO1), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a fulfilment centre ships and receives general, store and parcel freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false
+    },
+    "facility:newburgh-ny-us:dry_warehouse:tesla-distribution-center": {
+      "city": "newburgh_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Tesla Distribution Center",
+      "role": "dry_warehouse",
+      "segments": [
+        {
+          "cue": "Use I 84 for the local approach.",
+          "miles": 2.1,
+          "road": "I 84",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1137350494 (building=warehouse, name Tesla Distribution Center, 4 Matrix Drive, Town of Newburgh), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a parts warehouse ships and receives general freight and vehicle parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:newburgh-ny-us:manufacturing_plant:anheuser-busch-can-plant": {
+      "city": "newburgh_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Anheuser-Busch Can Plant",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Breunig Road for the local approach.",
+          "miles": 2.3,
+          "road": "Breunig Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 605052586 (building=industrial, product=cans, name Anheuser Busch Can Plant, 130 Breunig Road), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a can plant receives metal coil and ships empty cans as general freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
       "turn_level": false
     },
     "facility:newport-or-us:cold_storage:newport-cold-storage": {
@@ -155494,6 +157242,29 @@
         }
       ],
       "source_note": "Representative mine or quarry; guided by FAF extraction-sector freight framing. Generated offline as a representative Ogden metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ogdensburg-ny-us:port:port-of-ogdensburg": {
+      "city": "ogdensburg_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Ogdensburg",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use North Meadow Drive for the local approach.",
+          "miles": 2.1,
+          "road": "North Meadow Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Port of Ogdensburg, the Ogdensburg Bridge and Port Authority's St. Lawrence River port beside the bridge. Name and position read from OpenStreetMap way 251866505 (\"Port of Ogdensburg\", industrial=port), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -159847,6 +161618,98 @@
       "total_miles": 2.6,
       "turn_level": false
     },
+    "facility:pascagoula-ms-us:chemical_petroleum_terminal:chevron-pascagoula-refinery": {
+      "city": "pascagoula_ms_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Chevron Pascagoula Refinery",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Robert E. Lee Road for the local approach.",
+          "miles": 5.5,
+          "road": "Robert E. Lee Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 25486964 (landuse=industrial, industrial=refinery, operator Chevron, name Pascagoula Refinery), OpenStreetMap planet file of 2026-11-16. Chevron's 2024 refinery fact sheet gives 250 Industrial Road, Pascagoula, and about 369,000 barrels a day of crude made into gasoline, jet fuel and diesel, with base oils and chemicals (https://pascagoula.chevron.com/-/media/pascagoula/home-page/documents/cpr-factsheet-2024.pdf, dated 5/24, read 2026-11-23). Roles derived: a refinery loads fuel and chemical tankers and takes in process chemicals and plant parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.5,
+      "turn_level": false
+    },
+    "facility:pascagoula-ms-us:food_processor:omega-protein-moss-point": {
+      "city": "pascagoula_ms_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Omega Protein Moss Point",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Elder Ferry Road for the local approach.",
+          "miles": 6.0,
+          "road": "Elder Ferry Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 910632541 (man_made=works, industrial=food_industry, product animal_nutrition, name Omega Protein Processing), OpenStreetMap planet file of 2026-11-16; The Outlaw Ocean Project lists the Omega Protein Moss Point plant at 5735 Elder Ferry Road, Moss Point, as a fishmeal factory (https://baittoplate.theoutlawocean.com/plants/omega-protein-inc-moss-point-plant/e197b937-372a-493f-b140-34d3266431ce, read 2026-11-23). Roles derived: a menhaden plant ships fish meal in bulk and fish oil as food product, and takes in packaging and supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.0,
+      "turn_level": false
+    },
+    "facility:pascagoula-ms-us:manufacturing_plant:ingalls-shipbuilding": {
+      "city": "pascagoula_ms_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Ingalls Shipbuilding",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Jerry Saint Pe Highway for the local approach.",
+          "miles": 2.1,
+          "road": "Jerry Saint Pe Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 244343830 (landuse=industrial, industrial=shipyard, operator Huntington Ingalls Industries, name Ingalls Shipbuilding), OpenStreetMap planet file of 2026-11-16. Huntington Ingalls Industries' Ingalls fact sheet says the yard builds Navy destroyers and amphibious ships and Coast Guard cutters and employs more than 11,000 people (https://hii.com/ingalls-fact-sheet, read 2026-11-23). Roles derived: a shipyard takes in steel plate, machinery and stores, and sends out machinery for repair and outfitting.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:pascagoula-ms-us:shopping_mall:walmart-supercenter-pascagoula": {
+      "city": "pascagoula_ms_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter Pascagoula",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use 2nd Street for the local approach.",
+          "miles": 2.8,
+          "road": "2nd Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 139198227 (brand Walmart, 4253 Denny Avenue, Pascagoula), on US 90, OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the store type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false
+    },
     "facility:payson-az-us:company_yard:payson-company-yard": {
       "city": "payson_az_us",
       "estimated": true,
@@ -161990,6 +163853,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:pinehurst-nc-us:manufacturing_plant:fletcher-industries": {
+      "city": "pinehurst_nc_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fletcher Industries",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Central Drive (NC 22) for the local approach.",
+          "miles": 4.3,
+          "road": "Central Drive (NC 22)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1540166989 (building=industrial, name Fletcher Industries, 1485 Central Drive, Southern Pines), OpenStreetMap planet file of 2026-11-16; pin on that outline. Operation not confirmed from a second source. Roles: the manufacturing plant type's own.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.3,
+      "turn_level": false
+    },
+    "facility:pinehurst-nc-us:shopping_mall:walmart-supercenter": {
+      "city": "pinehurst_nc_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Commerce Avenue for the local approach.",
+          "miles": 4.0,
+          "road": "Commerce Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 429381798 (shop=supermarket, brand Walmart, 250 Turner Street, Aberdeen); pin is the centroid of that outline, OpenStreetMap planet file of 2026-11-16. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.0,
+      "turn_level": false
+    },
     "facility:pittsburgh-pa-us:company_yard:pittsburgh-company-yard": {
       "city": "pittsburgh_pa_us",
       "estimated": true,
@@ -162188,6 +164097,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:pittsfield-ma-us:manufacturing_plant:general-dynamics-pittsfield": {
+      "city": "pittsfield_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "General Dynamics Pittsfield",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Merrill Road (MA 9) for the local approach.",
+          "miles": 2.7,
+          "road": "Merrill Road (MA 9)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 707255000 (landuse=industrial, name General Dynamics), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a defence electronics plant receives parts and ships electronics and machinery.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.7,
+      "turn_level": false
+    },
+    "facility:pittsfield-ma-us:shopping_mall:big-y-pittsfield": {
+      "city": "pittsfield_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Big Y Pittsfield",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Government Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Government Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 215700883 (shop=supermarket, brand Big Y, 200 West Street), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:pittsfield-ma-us:shopping_mall:the-shops-at-unkamet-brook": {
+      "city": "pittsfield_ma_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "The Shops at Unkamet Brook",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Merrill Road (MA 9) for the local approach.",
+          "miles": 3.4,
+          "road": "Merrill Road (MA 9)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 30632569 (landuse=retail, name The Shops at Unkamet Brook), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.4,
+      "turn_level": false
+    },
     "facility:plainview-tx-us:chemical_petroleum_terminal:plainview-energy-terminal": {
       "city": "plainview_tx_us",
       "estimated": true,
@@ -162340,6 +164318,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:plattsburgh-ny-us:manufacturing_plant:alstom-plattsburgh-plant": {
+      "city": "plattsburgh_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alstom Plattsburgh Plant",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Alexs Way for the local approach.",
+          "miles": 2.2,
+          "road": "Alexs Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Railcar plant; OSM still names it Bombardier, which sold it to Alstom in 2021. Name and position read from OpenStreetMap way 594685326 (\"Bombardier\"), OpenStreetMap planet file of 2026-11-16; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.2,
       "turn_level": false
     },
     "facility:pocatello-id-us:cold_storage:pocatello-cold-storage": {
@@ -162518,6 +164519,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:point-comfort-tx-us:chemical_petroleum_terminal:formosa-plastics-point-comfort": {
+      "city": "point_comfort_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Formosa Plastics Point Comfort",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use State Highway 35 (TX 35) for the local approach.",
+          "miles": 3.8,
+          "road": "State Highway 35 (TX 35)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1094110478 (landuse=industrial, industrial=chemical, name Formosa Plastics), OpenStreetMap planet file of 2026-11-16, with the Formosa cogeneration plant (way 515589171) beside it. Roles derived: a plastics plant ships resin and chemicals and receives feedstock chemicals and plant parts.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.8,
+      "turn_level": false
+    },
+    "facility:point-comfort-tx-us:retail_distribution:walmart-supercenter-port-lavaca": {
+      "city": "point_comfort_tx_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter Port Lavaca",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Tiney Browning Boulevard for the local approach.",
+          "miles": 6.5,
+          "road": "Tiney Browning Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap area 1247910318 (shop=supermarket, operator Walmart, store 1098) in Port Lavaca across the causeway, 4.6 mi from the pin, OpenStreetMap planet file of 2026-11-16. Roles derived: a big box store receives dry and chilled freight and ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.5,
+      "turn_level": false
+    },
     "facility:ponca-city-ok-us:chemical_petroleum_terminal:ponca-city-energy-terminal": {
       "city": "ponca_city_ok_us",
       "estimated": true,
@@ -162689,6 +164736,75 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Poplar Bluff metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-alberni-bc-ca:lumber_paper:domtar-port-alberni-paper-mill-4000-stamp-avenue": {
+      "city": "port_alberni_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Domtar Port Alberni paper mill (4000 Stamp Avenue)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Stamp Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Stamp Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Domtar's Port Alberni paper mill (formerly Catalyst Paper) at 4000 Stamp Avenue, Port Alberni BC. Pin is the centre of OpenStreetMap way 156416295 (Catalyst Paper - Port Alberni Mill) in the OpenStreetMap planet file of 2026-11-30. Operating: Domtar's mill page (https://www.domtar.com/our-location/port-albernimill/) and 'Port Alberni paper mill remains operational' (https://treefrogcreative.ca/?p=358693), read 2026-12-09. Ships paper; receives process chemicals, set by hand.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-alberni-bc-ca:retail_distribution:walmart-supercentre-port-alberni-3355-johnston-road": {
+      "city": "port_alberni_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercentre Port Alberni (3355 Johnston Road)",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Broughton Road for the local approach.",
+          "miles": 3.2,
+          "road": "Broughton Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Walmart Supercentre store 1018 at 3355 Johnston Road, Port Alberni BC (https://www.walmart.ca/en/store/1018, read 2026-12-09). Pin is the centre of OpenStreetMap way 367322072 (shop=supermarket, operator Walmart, ref 1018) in the OpenStreetMap planet file of 2026-11-30. Big-box retail and grocery receiver. Ships general freight, assumed: big-box stores send returns and empty pallets and totes back to the mainland on the delivering trucks; no published volume for this store.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.2,
+      "turn_level": false
+    },
+    "facility:port-alberni-bc-ca:travel_center:chevron-3714-3rd-avenue": {
+      "city": "port_alberni_bc_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Chevron (3714 3rd Avenue)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use 3rd Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "3rd Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Chevron fuel station at 3714 3rd Avenue, Port Alberni BC, diesel, open 24/7, OpenStreetMap way 1264994053 in the OpenStreetMap planet file of 2026-11-30. No cardlock is mapped in Port Alberni; this is the diesel fuel pin. Truck parking spaces not read.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -162887,6 +165003,121 @@
         }
       ],
       "source_note": "Representative port terminal; guided by MARAD and BTS port performance datasets. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-canaveral-fl-us:chemical_petroleum_terminal:seaport-canaveral": {
+      "city": "port_canaveral_fl_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Seaport Canaveral",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Magellan Road for the local approach.",
+          "miles": 2.1,
+          "road": "Magellan Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1227712212 (industrial=fuel_depot, operator VTTI, name Seaport Canaveral), OpenStreetMap planet file of 2026-11-16; VTTI lists Seaport Canaveral as a 454,000 cubic metre storage terminal for gasoline, jet fuel, diesel and fuel oil with road access (https://www.vtti.com/terminal/seaport-canaveral-usa/, read 2026-11-22). Roles derived: a fuel terminal loads tank trucks with fuel and takes fuel in.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-canaveral-fl-us:construction_materials_yard:heidelberg-materials-port-canaveral": {
+      "city": "port_canaveral_fl_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Heidelberg Materials Port Canaveral",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Payne Way for the local approach.",
+          "miles": 2.1,
+          "road": "Payne Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1227712221 (landuse=industrial, name Heidelberg Materials), OpenStreetMap planet file of 2026-11-16; the Canaveral Port Authority reports Heidelberg Materials' 24 million dollar expansion of its slag cement plant and terminal at the port (news release of 2023-06-05, https://portcanaveral.com/media-center/latest-news/blog/2023/06/05/heidelberg-materials-completes--24-million-expansion-of-port-canaveral-facility, read 2026-11-22). Roles derived: a slag cement plant ships cement and receives bulk slag by sea.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-canaveral-fl-us:port:morton-salt-port-canaveral": {
+      "city": "port_canaveral_fl_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Morton Salt Port Canaveral",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use Payne Way for the local approach.",
+          "miles": 2.1,
+          "road": "Payne Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1227712218 (industrial=factory, name Morton Salt), OpenStreetMap planet file of 2026-11-16; the Canaveral Port Authority lists salt among the dry bulk cargoes it handles (cargo facilities page, read 2026-11-22). Roles derived: a salt terminal takes salt in by ship and ships it out by truck.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-canaveral-fl-us:port_terminal:canaveral-cargo-terminal": {
+      "city": "port_canaveral_fl_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Canaveral Cargo Terminal",
+      "role": "port_terminal",
+      "segments": [
+        {
+          "cue": "Use Grouper Road for the local approach.",
+          "miles": 2.1,
+          "road": "Grouper Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1220632416 (landuse=industrial, industrial=port, name Canaveral Cargo Terminal), OpenStreetMap planet file of 2026-11-16. The Canaveral Port Authority says its 20-acre container terminal has three mobile harbor cranes and has handled steel, boats, frozen juice concentrate, lumber, perishables, automobiles and heavy equipment (cargo facilities page, read 2026-11-22), and that GT USA operates it as Canaveral Cargo Terminal, with a bi-monthly container service to Mexico and the Northeast (news release of 2026-07-27, https://www.portcanaveral.com/media-center/latest-news/blog/2026/07/27/port-canaveral-expands-cargo-business-with-new-international-container-service, read 2026-11-22). Roles derived: a container and breakbulk terminal ships and receives general cargo, store goods and chilled cargo, and receives machinery.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-fourchon-la-us:chemical_petroleum_terminal:halliburton-port-fourchon": {
+      "city": "port_fourchon_la_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Halliburton Port Fourchon",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use N.J. Theriot Road for the local approach.",
+          "miles": 2.1,
+          "road": "N.J. Theriot Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 322541772 (landuse=industrial, name Halliburton), Port Fourchon, OpenStreetMap planet file of 2026-11-16; not confirmed from a second source. Roles derived: an oilfield service yard receives drilling chemicals, bulk material and equipment.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -164582,6 +166813,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:prescott-on-ca:port:port-of-johnstown": {
+      "city": "prescott_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Johnstown",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use Edison Avenue for the local approach.",
+          "miles": 3.1,
+          "road": "Edison Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Port of Johnstown, the St. Lawrence Seaway port in Edwardsburgh/Cardinal east of Prescott (grain elevator, bulk and break-bulk docks). Name and position read from OpenStreetMap way 842644125 (\"Port of Johnstown\"), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.1,
       "turn_level": false
     },
     "facility:prince-albert-sk-ca:cold_storage:prince-albert-cold-storage": {
@@ -166496,6 +168750,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:reading-pa-us:lumber_paper:russell-plywood": {
+      "city": "reading_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Russell Plywood",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use West Shore Bypass (US 422) for the local approach.",
+          "miles": 2.1,
+          "road": "West Shore Bypass (US 422)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 339671732 (building=industrial, industrial=timber, name Russell Plywood Inc., 401 Old Wyomissing Road), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a plywood distributor receives and ships lumber.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:reading-pa-us:manufacturing_plant:sealed-air": {
+      "city": "reading_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Sealed Air",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Canal Street for the local approach.",
+          "miles": 2.1,
+          "road": "Canal Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 260789948 (building=industrial, name Sealed Air), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a packaging plant receives resin and ships packaging as general freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:reading-pa-us:shopping_mall:the-shoppes-at-wyomissing": {
+      "city": "reading_pa_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "The Shoppes at Wyomissing",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Berkshire Boulevard for the local approach.",
+          "miles": 2.8,
+          "road": "Berkshire Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 260797642 (building=commercial, shop=mall, name The Shoppes at Wyomissing), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false
+    },
     "facility:red-deer-ab-ca:company_yard:red-deer-company-yard": {
       "city": "red_deer_ab_ca",
       "estimated": true,
@@ -166855,6 +169178,52 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:reedville-va-us:food_processor:omega-protein": {
+      "city": "reedville_va_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Omega Protein",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Menhaden Road (SR 659) for the local approach.",
+          "miles": 2.1,
+          "road": "Menhaden Road (SR 659)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 910635272 (man_made=works, industrial=seafood_processing, product=fish_oil_&_meal, name Omega Protein), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a menhaden plant ships fish oil and meal and receives supplies and fuel.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:reedville-va-us:food_processor:smith-point-seafood": {
+      "city": "reedville_va_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Smith Point Seafood",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Seaboard Drive (SR 658) for the local approach.",
+          "miles": 2.1,
+          "road": "Seaboard Drive (SR 658)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1234572831 (man_made=works, industrial=seafood_processing, product=blue_crab_processing, operator Smith Point Seafood, Inc.), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a crab house ships chilled product and receives general supplies.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false
     },
     "facility:regina-sk-ca:chemical_petroleum_terminal:co-op-refinery-regina": {
@@ -168323,6 +170692,98 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Ridgecrest metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:riverhead-ny-us:construction_materials_yard:suffolk-precast": {
+      "city": "riverhead_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Suffolk Precast",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Middle Road for the local approach.",
+          "miles": 2.2,
+          "road": "Middle Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 463327431 (building=industrial, name Suffolk Precast, 1813 Middle Road), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a precast yard receives cement, aggregate and rebar and ships concrete products.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.2,
+      "turn_level": false
+    },
+    "facility:riverhead-ny-us:distribution:frito-lay-riverhead": {
+      "city": "riverhead_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Frito-Lay Riverhead",
+      "role": "distribution",
+      "segments": [
+        {
+          "cue": "Use Columbus Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Columbus Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 463001644 (building=warehouse, name FritoLay, 82 Columbus Avenue), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a snack distribution warehouse receives and ships packaged food.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:riverhead-ny-us:manufacturing_plant:berry-specialty-tapes": {
+      "city": "riverhead_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Berry Specialty Tapes",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Foxwood Village for the local approach.",
+          "miles": 2.1,
+          "road": "Foxwood Village",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 463326688 (building=industrial, name Berry Specialty Tapes, 1852 Old Country Road), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: a tape plant receives resin and adhesives and ships general freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:riverhead-ny-us:shopping_mall:riverhead-centre": {
+      "city": "riverhead_ny_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Riverhead Centre",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Old Country Road (CR 58) for the local approach.",
+          "miles": 2.1,
+          "road": "Old Country Road (CR 58)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 190405158 (landuse=retail, name Riverhead Centre), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Operation not confirmed from a second source. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -174737,6 +177198,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:sandusky-oh-us:construction_materials_yard:huron-cement-building-supplies": {
+      "city": "sandusky_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Huron Cement Building Supplies",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Venice Road for the local approach.",
+          "miles": 2.3,
+          "road": "Venice Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 487758514 at 2925 Venice Road, Sandusky (landuse=industrial, name Huron Cement Building Supplies), OpenStreetMap planet file of 2026-11-16. Not confirmed from a second source. Roles derived: a building supply yard receives construction material.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:sandusky-oh-us:manufacturing_plant:lewco-sandusky": {
+      "city": "sandusky_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "LEWCO Sandusky",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Lane Street for the local approach.",
+          "miles": 2.1,
+          "road": "Lane Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: LEWCO, a maker of industrial ovens and conveyors, has its headquarters and industrial oven plant in Sandusky and announced an expansion there (Regional Growth Partnership and JobsOhio release, 2025-12-15, https://rgp.org/lewco-and-logistiq-announce-plans-to-create-more-than-200-jobs-in-port-clinton-and-sandusky/, read 2026-11-22). Position read from OpenStreetMap way 459261136 (name LEWCO, 706 Lane Street), OpenStreetMap planet file of 2026-11-16. Roles derived: a machinery plant receives steel and parts and ships finished equipment.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:sandusky-oh-us:shopping_mall:sandusky-mall": {
+      "city": "sandusky_oh_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Sandusky Mall",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Brook Boulevard for the local approach.",
+          "miles": 4.4,
+          "road": "Brook Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 297170658 at 4314 Milan Road (shop=mall, name Sandusky Mall, operator Cafaro Company), OpenStreetMap planet file of 2026-11-16; pin is the centroid of that outline. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.4,
+      "turn_level": false
+    },
     "facility:santa-ana-ca-us:cold_storage:santa-ana-cold-storage": {
       "city": "santa_ana_ca_us",
       "estimated": true,
@@ -179114,6 +181644,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:sikeston-mo-us:distribution:do-it-best-sikeston-retail-service-center": {
+      "city": "sikeston_mo_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Do it Best Sikeston Retail Service Center",
+      "role": "distribution",
+      "segments": [
+        {
+          "cue": "Use Rose Parkway for the local approach.",
+          "miles": 8.1,
+          "road": "Rose Parkway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap building=warehouse named Do-It-Best Corporation Sikeston Retail Service Center, 2600 Rose Parkway, Sikeston, OpenStreetMap planet file of 2026-11-16; not confirmed from a second source. Roles derived: a hardware cooperative's distribution warehouse receives and ships store goods.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.1,
+      "turn_level": false
+    },
+    "facility:sikeston-mo-us:shopping_mall:walmart-supercenter-sikeston": {
+      "city": "sikeston_mo_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Walmart Supercenter Sikeston",
+      "role": "shopping_mall",
+      "segments": [
+        {
+          "cue": "Use Hennings for the local approach.",
+          "miles": 3.7,
+          "road": "Hennings",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap building tagged shop=supermarket, brand Walmart, Walmart Supercenter, 1303 South Main Street, Sikeston, OpenStreetMap planet file of 2026-11-16. Roles derived: store deliveries of dry and chilled freight, as the store type receives; it ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.7,
+      "turn_level": false
+    },
     "facility:silverthorne-co-us:company_yard:silverthorne-company-yard": {
       "city": "silverthorne_co_us",
       "estimated": true,
@@ -181580,6 +184156,75 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:st-johns-nl-ca:port_terminal:oceanex-st-john-s-terminal": {
+      "city": "st_johns_nl_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Oceanex St. John's Terminal",
+      "role": "port_terminal",
+      "segments": [
+        {
+          "cue": "Use Water Street for the local approach.",
+          "miles": 2.1,
+          "road": "Water Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Oceanex container and ro-ro terminal on the St. John's harbour. Position read from OSM way 1234760933 in the OpenStreetMap planet file of 2026-11-30 (\"Oceanex Inc.\" building; the bus stop \"Water Street Opposite Oceanex\", node 1331080191, is beside it). Oceanex runs two ice-class ro-ro ships and one container ship, weekly from Montreal and Halifax, and carries about half the cargo that reaches the island (St. John's Port Authority port profile, https://sjpa-apsj.com/uploads/documents/SJPA_PortProfile_ENG.pdf, and https://sjpa-apsj.com/industries/container-shipping/, read 2026-12-09). Derived: the island imports far more than it ships, so it receives most kinds and ships containers and general freight.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:st-johns-nl-ca:retail_distribution:dominion-topsail-road": {
+      "city": "st_johns_nl_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Dominion Topsail Road",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Surrin Street for the local approach.",
+          "miles": 8.2,
+          "road": "Surrin Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 120689533 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.2,
+      "turn_level": false
+    },
+    "facility:st-johnsbury-vt-us:manufacturing_plant:fairbanks-scales-st-johnsbury": {
+      "city": "st_johnsbury_vt_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fairbanks Scales St. Johnsbury",
+      "role": "manufacturing_plant",
+      "segments": [
+        {
+          "cue": "Use Portland Street (US 2) for the local approach.",
+          "miles": 2.6,
+          "road": "Portland Street (US 2)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Scale works. Name and position read from OpenStreetMap way 484040013 (\"Fairbanks Scales\"), OpenStreetMap planet file of 2026-11-16; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.6,
       "turn_level": false
     },
     "facility:st-louis-mo-us:cold_storage:st-louis-cold-storage": {
@@ -184175,6 +186820,29 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:swan-river-mb-ca:travel_center:swan-valley-co-op-cardlock": {
+      "city": "swan_river_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Swan Valley Co-op Cardlock",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use 3rd Street North for the local approach.",
+          "miles": 2.1,
+          "road": "3rd Street North",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Swan Valley Co-op cardlock on Kelsey Trail (Highway 10), Swan River. Name, operator, position and diesel read from OpenStreetMap way 1251050677 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/1251050677) (fuel:diesel=yes).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:swift-current-sk-ca:cold_storage:swift-current-cold-storage": {
       "city": "swift_current_sk_ca",
       "estimated": true,
@@ -186227,6 +188895,52 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:the-pas-mb-ca:cross_dock:manitoulin-transport-the-pas-36-industrial-road": {
+      "city": "the_pas_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Manitoulin Transport The Pas (36 Industrial Road)",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Industrial Road for the local approach.",
+          "miles": 4.9,
+          "road": "Industrial Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Manitoulin Transport's terminal at 36 Industrial Road, The Pas, opened in 2020 to serve The Pas and the area around it (Truck News, 2020-06-03). Position read from the building named Manitoulin Transport (building=industrial) in the OpenStreetMap planet file of 2026-11-30.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.9,
+      "turn_level": false
+    },
+    "facility:the-pas-mb-ca:travel_center:petro-canada-the-pas-521-fischer-avenue": {
+      "city": "the_pas_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Petro-Canada The Pas (521 Fischer Avenue)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Fischer Avenue (PTH 10) for the local approach.",
+          "miles": 2.1,
+          "road": "Fischer Avenue (PTH 10)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Petro-Canada station at 521 Fischer Avenue (Highway 10), The Pas. Name, brand and position read from OpenStreetMap node 5179954959 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/node/5179954959).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false
     },
     "facility:thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road": {
@@ -191819,6 +194533,52 @@
         }
       ],
       "source_note": "Co-op station on Highway 16 in Vanderhoof. Name, kind and position read from OpenStreetMap way 532101715 in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/532101715).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:venice-la-us:chemical_petroleum_terminal:halliburton-venice": {
+      "city": "venice_la_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Halliburton Venice",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Coast Guard Road for the local approach.",
+          "miles": 2.3,
+          "road": "Coast Guard Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1334286486 (landuse=industrial, name Halliburton), Venice, OpenStreetMap planet file of 2026-11-16; not confirmed from a second source. Roles derived: an oilfield service yard receives drilling chemicals, bulk material and equipment.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:venice-la-us:retail_distribution:dollar-general-venice": {
+      "city": "venice_la_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Dollar General Venice",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use State Highway 23 (LA 23) for the local approach.",
+          "miles": 2.1,
+          "road": "State Highway 23 (LA 23)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 1016640451 (shop=variety_store, brand Dollar General, Georges Lane, Venice), OpenStreetMap planet file of 2026-11-16. Roles derived: a variety store receives dry freight and ships nothing.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
