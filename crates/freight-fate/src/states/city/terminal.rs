@@ -49,7 +49,7 @@ mod backup;
 mod home_time;
 mod restart;
 
-use restart::at_home_terminal;
+pub(crate) use restart::at_home_terminal;
 
 const BRIEFING_BACK_CUE: &str = "Choose Back or use a two-finger scrub to return to the terminal.";
 const TERMINAL_QUIT_CUE: &str =
@@ -583,6 +583,24 @@ impl CityMenuState {
             }
         });
         self.refresh(ctx, true);
+    }
+
+    /// The "Take time off here" row, at the terminal or on the home menu.
+    /// At home the screen names the home city and goes back to home.
+    fn time_off_item(ctx: &GameContext) -> MenuItem<Self> {
+        MenuItem::new("Take time off here", |_s: &mut Self, ctx| {
+            let state = if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+                crate::states::city::TimeOffState::at_home()
+            } else {
+                crate::states::city::TimeOffState::new()
+            };
+            ctx.push_state(state);
+        })
+        .help(if hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
+            "Take one to three days off. Two or more days reset your weekly hours."
+        } else {
+            "Take one to three days off."
+        })
     }
 
     fn wait_out_suspension_item(ctx: &GameContext) -> Option<MenuItem<Self>> {
@@ -1128,21 +1146,20 @@ impl Menu for CityMenuState {
         }
         if !no_carrier {
             let here_key = ctx.world.resolve_city_key(&p.current_city);
+            // An owner-operator has no home menu, so a truck parked at home
+            // offers the days off here (owner, 2026-12-12).
+            let owner_at_home = is_owner_operator(status)
+                && ff_core::models::home_base::is_at_home_for_restart(
+                    ctx.world,
+                    &p.current_city,
+                    &p.home_city,
+                    &p.home_terminal_city,
+                );
             if p.hos.destination_goal.arrived_city() == Some(here_key.as_str())
                 || p.hos.personal_travel.blocks_dispatch()
+                || owner_at_home
             {
-                items.push(
-                    MenuItem::new("Take time off here", |_s: &mut Self, ctx| {
-                        ctx.push_state(crate::states::city::TimeOffState::new());
-                    })
-                    .help(
-                        if hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
-                            "Take one to three days off. Two or more days reset your weekly hours."
-                        } else {
-                            "Take one to three days off."
-                        },
-                    ),
-                );
+                items.push(Self::time_off_item(ctx));
             }
             let goal_label = match &p.hos.destination_goal {
                 ff_core::models::destination_goal::DestinationGoalState::None => {

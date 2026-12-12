@@ -5,6 +5,7 @@
 use std::collections::BTreeMap;
 
 use ff_core::models::business::is_owner_operator;
+use ff_core::models::carrier_home_time::CarrierHomeTime;
 use ff_core::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
 use ff_core::models::home_base::{can_relocate_home_base, DOMICILE_RELOCATION_FEE};
 use ff_core::models::jobs::{
@@ -24,6 +25,8 @@ use crate::states::city::{
     DrivingLaunch, LaunchAnnouncement, DRIVE_PHASE_DELIVERY,
 };
 use crate::states::main_menu_career::{picker_region, region_menu_name};
+
+use super::terminal::at_home_terminal;
 
 /// Reachable cities from `current_city`, grouped by [`picker_region`] key,
 /// with sorted `(region_key, Vec<(city_key, miles)>)`.
@@ -400,11 +403,14 @@ impl_state_for_menu!(DestinationCityPickerState);
 
 // -- Take time off here -------------------------------------------------------------------
 
-/// Multi-day time off in a destination city, with optional own-authority
-/// home-base relocation.
+/// Multi-day time off in a destination city or at home, with optional
+/// own-authority home-base relocation.
 pub struct TimeOffState {
     menu: MenuCore<Self>,
     relocate_armed: bool,
+    /// Opened from the home menu: the line names the home city, and the
+    /// screen goes back to home rather than to the terminal.
+    at_home: bool,
 }
 
 impl Default for TimeOffState {
@@ -419,6 +425,16 @@ impl TimeOffState {
             menu: MenuCore::new("Take time off here")
                 .with_intro_help("Escape returns to the terminal."),
             relocate_armed: false,
+            at_home: false,
+        }
+    }
+
+    /// The screen opened from the home menu.
+    pub fn at_home() -> Self {
+        TimeOffState {
+            menu: MenuCore::new("Take time off here").with_intro_help("Escape goes back."),
+            relocate_armed: false,
+            at_home: true,
         }
     }
 
@@ -426,6 +442,7 @@ impl TimeOffState {
         self.relocate_armed = false;
         let hours = f64::from(days) * 24.0;
         let world = ctx.world;
+        let at_home = self.at_home;
         let (was_blocked, cycle_before, before_fatigue, start, end, city_key) = {
             let p = profile_mut(ctx);
             let was_blocked = p.hos.personal_travel.blocks_dispatch();
@@ -439,7 +456,9 @@ impl TimeOffState {
                 before_fatigue,
                 start,
                 p.game_hours,
-                world.resolve_city_key(&p.current_city),
+                // At home the driver is in the home city, wherever the
+                // truck is parked.
+                world.resolve_city_key(p.driver_city()),
             )
         };
         record_city_duty(ctx, "off_duty", start, end, "time off");
@@ -462,6 +481,10 @@ impl TimeOffState {
         {
             ctx.award_achievement("sleep_before_exhaustion");
         }
+        // The same home test as a night's sleep at the terminal.
+        let home_for_badges =
+            profile(ctx).carrier_home_time() != CarrierHomeTime::Working || at_home_terminal(ctx);
+        ctx.award_restart_badges(home_for_badges);
         let zone = city_local_zone(ctx);
         let local_hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         let city_spoken = ctx.world.spoken_city(&city_key, None);
@@ -473,7 +496,7 @@ impl TimeOffState {
         } else {
             ""
         };
-        let board_note = if was_blocked {
+        let board_note = if was_blocked && !at_home {
             " Dispatch board open."
         } else {
             ""
@@ -632,7 +655,12 @@ impl Menu for TimeOffState {
                 .help("Clear your destination request without waiting."),
             );
         }
-        items.push(MenuItem::new("Back to terminal", |s: &mut Self, ctx| {
+        let back = if self.at_home {
+            "Back"
+        } else {
+            "Back to terminal"
+        };
+        items.push(MenuItem::new(back, |s: &mut Self, ctx| {
             s.relocate_armed = false;
             s.go_back(ctx);
         }));

@@ -70,6 +70,7 @@ impl CityMenuState {
             ),
             MenuItem::new("Sleep 10 hours", |s: &mut Self, ctx| s.sleep(ctx))
                 .help("Rest off duty at home."),
+            Self::time_off_item(ctx),
         ];
         if let Some(item) = Self::wait_out_suspension_item(ctx) {
             items.insert(1, item);

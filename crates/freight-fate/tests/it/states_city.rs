@@ -31,7 +31,7 @@ use freight_fate::states::career_setback::CareerSetbackNoticeState;
 use freight_fate::states::city::{
     dispatch_cache_key, open_freight_market, relay_load_for_board, ApplyToCarrierState,
     BobtailDestState, CityMenuState, JobBoardState, JobDetailState, PayDebtState, RouteSelectState,
-    TruckStatusState, JOB_BOARD_INTRO_HELP,
+    TimeOffState, TruckStatusState, JOB_BOARD_INTRO_HELP,
 };
 use freight_fate::states::city_pickup::PickupFacilityState;
 use freight_fate::states::driving::DrivingState;
@@ -141,6 +141,148 @@ fn terminal_home_time_separates_driver_and_truck_and_survives_a_save() {
     assert!(labels::<CityMenuState>(&app)
         .iter()
         .any(|row| row == "Dispatch board"));
+}
+
+/// A company driver at home in Rockford with the truck at the Chicago
+/// terminal and most of the week's hours used.
+fn home_with_the_week_used(hos_mode: &str) -> TestApp {
+    let mut app = TestApp::new();
+    app.ctx.settings.hos_mode = hos_mode.to_string();
+    career(&mut app, "Days Off", "chicago_il_us");
+    {
+        let p = profile_mut(&mut app);
+        p.home_city = "rockford_il_us".into();
+        p.hos.cycle_entries = vec![ff_core::sim::hos::CycleEntry {
+            end_min: p.hos.cycle_clock_min,
+            on_duty_min: 60.0 * 60.0,
+        }];
+        p.fatigue = 40.0;
+    }
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+    select::<CityMenuState>(&mut app, "Park at the terminal and go home");
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtTerminal
+    );
+    app
+}
+
+#[test]
+fn days_off_at_home_reset_the_week_and_keep_the_driver_home() {
+    let mut app = home_with_the_week_used("realistic");
+    let rows = labels::<CityMenuState>(&app);
+    let sleep = rows.iter().position(|row| row == "Sleep 10 hours");
+    let time_off = rows.iter().position(|row| row == "Take time off here");
+    assert!(
+        sleep.is_some() && time_off == sleep.map(|i| i + 1),
+        "{rows:?}"
+    );
+
+    select::<CityMenuState>(&mut app, "Take time off here");
+    assert!(is::<TimeOffState>(&app));
+    let rows = labels::<TimeOffState>(&app);
+    assert_eq!(rows.last().map(String::as_str), Some("Back"), "{rows:?}");
+    app.clear_speech();
+    select::<TimeOffState>(&mut app, "Take 2 days off: 48 hours, resets weekly hours");
+    assert!(is::<CityMenuState>(&app));
+
+    let p = profile(&app);
+    assert_eq!(p.hos.cycle_used_min(), 0.0);
+    assert_eq!(p.fatigue, 0.0);
+    assert_eq!(
+        p.carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtTerminal
+    );
+    assert_eq!(p.driver_city(), "rockford_il_us");
+    assert!(p.achievements.iter().any(|a| a == "restart_34"));
+    assert!(p.achievements.iter().any(|a| a == "restart_at_home"));
+    let lines = app.main_lines();
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.starts_with("Took 2 days off in Rockford")
+                && line.contains("Weekly hours reset.")
+                && !line.contains("Dispatch board open.")),
+        "{lines:?}"
+    );
+    let rows = labels::<CityMenuState>(&app);
+    assert!(rows.iter().any(|row| row == "Return to work"), "{rows:?}");
+    assert!(!rows.iter().any(|row| row == "Dispatch board"), "{rows:?}");
+}
+
+#[test]
+fn days_off_at_home_under_relaxed_hours_say_nothing_of_the_week() {
+    let mut app = home_with_the_week_used("relaxed");
+    select::<CityMenuState>(&mut app, "Take time off here");
+    app.clear_speech();
+    select::<TimeOffState>(&mut app, "Take 1 day off: 24 hours");
+    assert!(is::<CityMenuState>(&app));
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtTerminal
+    );
+    let lines = app.main_lines();
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.starts_with("Took 1 day off in Rockford")
+                && line.ends_with("Fully rested.")),
+        "{lines:?}"
+    );
+}
+
+#[test]
+fn an_owner_operator_takes_time_off_at_the_terminal_only_when_parked_at_home() {
+    let mut app = TestApp::new();
+    app.ctx.settings.hos_mode = "realistic".to_string();
+    career(&mut app, "Owner Home", "chicago_il_us");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+        p.home_city = "chicago_il_us".into();
+        p.home_terminal_city = "chicago_il_us".into();
+    }
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+    let rows = labels::<CityMenuState>(&app);
+    assert!(
+        rows.iter().any(|row| row == "Take time off here"),
+        "{rows:?}"
+    );
+
+    select::<CityMenuState>(&mut app, "Take time off here");
+    let rows = labels::<TimeOffState>(&app);
+    assert_eq!(
+        rows.last().map(String::as_str),
+        Some("Back to terminal"),
+        "{rows:?}"
+    );
+    app.clear_speech();
+    select::<TimeOffState>(&mut app, "Take 3 days off: 72 hours, resets weekly hours");
+    assert!(is::<CityMenuState>(&app));
+    assert!(profile(&app)
+        .achievements
+        .iter()
+        .any(|a| a == "restart_at_home"));
+    let lines = app.main_lines();
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.starts_with("Took 3 days off in Chicago")),
+        "{lines:?}"
+    );
+
+    app.pop_state();
+    profile_mut(&mut app).current_city = "milwaukee_wi_us".into();
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+    let rows = labels::<CityMenuState>(&app);
+    assert!(
+        !rows.iter().any(|row| row == "Take time off here"),
+        "{rows:?}"
+    );
 }
 
 #[test]
