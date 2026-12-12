@@ -1267,26 +1267,34 @@ impl GameContext {
         }
     }
 
+    fn collect_game_center_progress(&self) -> (Vec<String>, Vec<Profile>) {
+        let mut ids = self.account_achievements.ids();
+        let mut profiles = Vec::new();
+        if let Some(profile) = self.profile.as_ref() {
+            if !profile.integrity_modified {
+                ids.extend(profile.achievements.iter().cloned());
+                profiles.push(profile.clone());
+            }
+        }
+        for path in Profile::list_saves() {
+            if let Ok(saved) = Profile::load(&path) {
+                if !saved.integrity_modified {
+                    ids.extend(saved.achievements.iter().cloned());
+                    profiles.push(saved);
+                }
+            }
+        }
+        (ids, profiles)
+    }
+
     /// Quietly backfill earned mapped achievements and best career leaderboard
     /// scores into Game Center.
     pub fn sync_game_center_progress(&mut self) {
         if self.school_sandbox || self.playtest_sandbox {
             return;
         }
-        let mut ids = self.account_achievements.ids();
-        if let Some(profile) = self.profile.as_ref() {
-            ids.extend(profile.achievements.iter().cloned());
-        }
+        let (ids, profiles) = self.collect_game_center_progress();
         self.services.game_center.backfill_achievements(ids);
-        let mut profiles = Vec::new();
-        if let Some(profile) = self.profile.as_ref() {
-            profiles.push(profile.clone());
-        }
-        for path in Profile::list_saves() {
-            if let Ok(saved) = Profile::load(&path) {
-                profiles.push(saved);
-            }
-        }
         self.services.game_center.sync_best_scores(profiles.iter());
     }
 
@@ -1295,19 +1303,7 @@ impl GameContext {
         if self.school_sandbox || self.playtest_sandbox {
             return (0, 0);
         }
-        let mut ids = self.account_achievements.ids();
-        if let Some(profile) = self.profile.as_ref() {
-            ids.extend(profile.achievements.iter().cloned());
-        }
-        let mut profiles = Vec::new();
-        if let Some(profile) = self.profile.as_ref() {
-            profiles.push(profile.clone());
-        }
-        for path in Profile::list_saves() {
-            if let Ok(saved) = Profile::load(&path) {
-                profiles.push(saved);
-            }
-        }
+        let (ids, profiles) = self.collect_game_center_progress();
         self.services.game_center.force_sync(ids, profiles.iter())
     }
 }
