@@ -380,7 +380,7 @@ msgstr ""
 msgid "James Taylor - Traffic Jam"
 msgstr ""
 
-#: crates/ff-core/src/achievements/catalog.rs crates/ff-core/src/sim/trip_models.rs crates/freight-fate/src/states/driving_core.rs
+#: crates/ff-core/src/achievements/catalog.rs crates/ff-core/src/sim/trip_models.rs crates/freight-fate/src/game_center.rs crates/freight-fate/src/states/driving_core.rs
 msgid "inspection"
 msgstr ""
 
@@ -21267,6 +21267,35 @@ msgstr ""
 msgid "{name_list} went off duty."
 msgstr ""
 
+#: crates/freight-fate/src/game_center.rs
+msgid "Total Miles Driven"
+msgstr ""
+
+#: crates/freight-fate/src/game_center.rs
+msgid "Completed Deliveries"
+msgstr ""
+
+#: crates/freight-fate/src/game_center.rs
+msgid "Lifetime Earnings"
+msgstr ""
+
+#: crates/freight-fate/src/game_center.rs
+msgid "Career Level"
+msgstr ""
+
+#: crates/freight-fate/src/game_center.rs
+msgid "On-Time Delivery Streak"
+msgstr ""
+
+#. placeholders: {display_name}
+#: crates/freight-fate/src/game_center.rs crates/freight-fate/src/states/game_center.rs
+msgid "Signed in to Game Center as {display_name}."
+msgstr ""
+
+#: crates/freight-fate/src/game_center.rs
+msgid "Could not sign in to Game Center. Check Game Center in iOS Settings."
+msgstr ""
+
 #. placeholders: {path}
 #: crates/freight-fate/src/main.rs
 msgid "The log is saved as {path}."
@@ -41165,6 +41194,97 @@ msgstr ""
 msgid "You are still in reverse, backing away from your destination."
 msgstr ""
 
+#: crates/freight-fate/src/states/game_center.rs
+msgid ""
+"Check your Game Center sign-in, open your Game Center achievements or "
+"leaderboards, or sync your earned progress now."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs crates/freight-fate/src/states/main_menu/home.rs
+msgid "Game Center"
+msgstr ""
+
+#. placeholders: {display_name}
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center: signed in as {display_name}"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center: signing in"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Sign in to Game Center"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center: unavailable"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Signing in to Game Center."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center is only available on iPhone and iPad."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Sign in to Game Center first."
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Opening {label}."
+msgstr ""
+
+#. placeholders: {achievements}, {scores}
+#: crates/freight-fate/src/states/game_center.rs
+msgid ""
+"Synced {achievements} achievements and {scores} leaderboards with Game "
+"Center."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Your Game Center account status. Activate to sign in."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Open Game Center"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Open the Apple Game Center dashboard."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center achievements"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "View your unlocked Freight Fate achievements in Game Center."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Game Center leaderboards"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Compare your miles, deliveries, earnings, level, and streaks."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Sync progress now"
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Send your earned achievements and career stats to Game Center."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Return to the main menu."
+msgstr ""
+
 #: crates/freight-fate/src/states/learn_sounds.rs
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
@@ -41988,6 +42108,10 @@ msgstr ""
 msgid ""
 "Drivers on duty, your orinks.net account, cloud backup and restore, and "
 "Discord presence."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/home.rs
+msgid "Check your Game Center sign-in, achievements, and leaderboards."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/home.rs

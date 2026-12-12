@@ -265,6 +265,14 @@ impl Menu for MainMenuState {
                  and restore, and Discord presence."
             }),
         );
+        if crate::device::iphone() {
+            items.push(
+                MenuItem::new("Game Center", |_s: &mut Self, ctx| {
+                    ctx.push_state(GameCenterMenuState::new())
+                })
+                .help("Check your Game Center sign-in, achievements, and leaderboards."),
+            );
+        }
         items.push(
             MenuItem::new("How to play", |_s: &mut Self, ctx| {
                 ctx.push_state(HelpState::new())

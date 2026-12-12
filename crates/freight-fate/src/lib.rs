@@ -16,6 +16,7 @@ pub mod controller;
 pub mod device;
 pub mod discord_presence;
 pub mod duty_watch;
+pub mod game_center;
 pub mod jaws_script;
 pub mod meaningful_play;
 pub mod net;

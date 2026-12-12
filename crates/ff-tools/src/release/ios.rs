@@ -468,11 +468,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
     match &mode {
         Signing::Identity { identity, profile } => {
             util::copy_file(profile, &app.join("embedded.mobileprovision"))?;
+            let entitlements_plist = provisioning_entitlements(profile)?;
+            if entitlements_plist
+                .get("com.apple.developer.game-center")
+                .is_none()
+            {
+                eprintln!(
+                    "warning: provisioning profile does not include \
+                     com.apple.developer.game-center; Game Center will be unavailable \
+                     on device until the Game Center capability is enabled on {BUNDLE_ID} \
+                     and the profile is regenerated."
+                );
+            }
             let entitlements = ios_build().join("entitlements.plist");
-            util::write_text(
-                &entitlements,
-                &plist::to_xml(&provisioning_entitlements(profile)?),
-            )?;
+            util::write_text(&entitlements, &plist::to_xml(&entitlements_plist))?;
             codesign(&app, identity, Some(&entitlements))?;
         }
         Signing::Simulator | Signing::Sideload => codesign(&app, "-", None)?,
