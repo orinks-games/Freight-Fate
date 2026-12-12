@@ -77,6 +77,7 @@
 
 ### Mobile
 
+- **On iPhone and iPad, Game Center now tracks 100 achievements across every category.** Already-earned badges backfill automatically the next time you sign in.
 - **On iPhone and iPad, Game Center signs you in and syncs achievements and leaderboards.** Open Game Center from the main menu to check status or view standings.
 - **On iPhone and iPad, custom actions let you navigate menus, steer, sound the horn, pause, and toggle pedals without swiping or holding.**
 
