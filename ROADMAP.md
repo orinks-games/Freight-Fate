@@ -5163,8 +5163,8 @@ Each release after 2.0 carries one feature.
   2026-12-12).
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),
-  each carrier's home-time promise, with realistic hiring, city streets
-  slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
+  each carrier's own home-time promise (it ships with realistic hiring),
+  city streets slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
 
 **Owner decisions** (2026-12-09)
 

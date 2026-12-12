@@ -172,6 +172,7 @@
 
 ### Fixed
 
+- **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
 - **The automatic settles into idle as you stop.** You hear one quiet click as the starting gear engages, without a dip in engine volume. Adjacent cab recordings now blend smoothly as revs rise and fall.
 
 - **Where your truck is parked is said whole in every language.** Arrival summaries no longer mix English into the service area.
