@@ -206,6 +206,22 @@ fn days_off_at_home_reset_the_week_and_keep_the_driver_home() {
                 && !line.contains("Dispatch board open.")),
         "{lines:?}"
     );
+    // The badges queue behind the result line instead of being cut off.
+    let calls = app.main_calls();
+    let result = calls
+        .iter()
+        .position(|(text, _)| text.starts_with("Took 2 days off"));
+    let badge = calls
+        .iter()
+        .position(|(text, _)| text.contains("Take Me Home, Country Roads"));
+    assert!(result.is_some() && badge > result, "{calls:?}");
+    assert!(
+        calls[result.unwrap_or(0)..]
+            .iter()
+            .skip(1)
+            .all(|(_, interrupt)| !interrupt),
+        "{calls:?}"
+    );
     let rows = labels::<CityMenuState>(&app);
     assert!(rows.iter().any(|row| row == "Return to work"), "{rows:?}");
     assert!(!rows.iter().any(|row| row == "Dispatch board"), "{rows:?}");

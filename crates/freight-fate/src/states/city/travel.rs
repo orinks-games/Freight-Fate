@@ -476,15 +476,9 @@ impl TimeOffState {
         };
         ctx.save_profile();
         ctx.audio.play("ui/notify");
-        if ff_core::sim::alertness::Alertness::from_fatigue(before_fatigue)
-            < ff_core::sim::alertness::Alertness::Severe
-        {
-            ctx.award_achievement("sleep_before_exhaustion");
-        }
         // The same home test as a night's sleep at the terminal.
         let home_for_badges =
             profile(ctx).carrier_home_time() != CarrierHomeTime::Working || at_home_terminal(ctx);
-        ctx.award_restart_badges(home_for_badges);
         let zone = city_local_zone(ctx);
         let local_hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         let city_spoken = ctx.world.spoken_city(&city_key, None);
@@ -506,7 +500,17 @@ impl TimeOffState {
             clock_text(local_hour),
             time_of_day(local_hour)
         );
-        ctx.say_result_then(&msg, |ctx| ctx.pop_state());
+        // Badges queue behind the result line, as after a night's sleep,
+        // rather than being cut off by it.
+        ctx.say_result_then(&msg, |ctx| {
+            if ff_core::sim::alertness::Alertness::from_fatigue(before_fatigue)
+                < ff_core::sim::alertness::Alertness::Severe
+            {
+                ctx.award_achievement("sleep_before_exhaustion");
+            }
+            ctx.award_restart_badges(home_for_badges);
+            ctx.pop_state()
+        });
     }
 
     fn relocate_here(&mut self, ctx: &mut GameContext) {
