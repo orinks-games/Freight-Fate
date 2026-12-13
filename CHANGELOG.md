@@ -176,6 +176,7 @@
 
 ### Fixed
 
+- **Windows updates now replace files even when their size and timestamp stay the same.**
 - **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
 - **Keys held while leaving a menu no longer operate the truck when you return to driving.**
   Contributed by Tim ([@trssharp](https://github.com/trssharp)) in [PR #1052](https://github.com/orinks-games/Freight-Fate/pull/1052).
