@@ -45,6 +45,7 @@ mod tests;
 use std::collections::VecDeque;
 use std::path::Path;
 
+use chrono::{Datelike, Local, NaiveDate};
 use once_cell::sync::Lazy;
 use serde::Deserialize;
 
@@ -182,7 +183,7 @@ impl DaypartHours {
     }
 }
 
-/// `data/channel3000.json`: `clips.json` from the clips branch, as is.
+/// Channel 3000's regular schedule and optional holiday takeover share a pack.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Manifest {
     pub schema: u32,
@@ -191,9 +192,27 @@ pub struct Manifest {
     pub frequency_mhz: f64,
     pub dayparts: DaypartHours,
     pub clips: Vec<Clip>,
+    #[serde(default)]
+    pub holiday_clips: Vec<Clip>,
 }
 
 impl Manifest {
+    /// The pack must cover both lineups, regardless of the build date.
+    pub fn all_clips(&self) -> impl Iterator<Item = &Clip> {
+        self.clips.iter().chain(&self.holiday_clips)
+    }
+
+    fn holiday_lineup(&self) -> Option<Self> {
+        (!self.holiday_clips.is_empty()).then(|| Self {
+            clips: self.holiday_clips.clone(),
+            holiday_clips: Vec::new(),
+            schema: self.schema,
+            notes: String::new(),
+            frequency_mhz: self.frequency_mhz,
+            dayparts: self.dayparts.clone(),
+        })
+    }
+
     pub fn from_json(text: &str) -> Result<Self, String> {
         serde_json::from_str(text).map_err(|e| format!("{CHANNEL_3000_RESOURCE}: {e}"))
     }
@@ -277,6 +296,19 @@ impl Manifest {
                 problems.push(format!("daypart {} has {openers} openers", part.name()));
             }
         }
+        if let Some(holiday) = self.holiday_lineup() {
+            problems.extend(
+                holiday
+                    .problems()
+                    .into_iter()
+                    .map(|p| format!("holiday: {p}")),
+            );
+            for clip in &self.holiday_clips {
+                if seen.contains(clip.key.as_str()) {
+                    problems.push(format!("both lineups use {}", clip.key));
+                }
+            }
+        }
         problems
     }
 }
@@ -307,6 +339,16 @@ pub fn default_manifest() -> Option<&'static Manifest> {
     DEFAULT_MANIFEST.as_ref()
 }
 
+static HOLIDAY: Lazy<Option<Manifest>> =
+    Lazy::new(|| default_manifest().and_then(Manifest::holiday_lineup));
+
+fn lineup_on(date: NaiveDate) -> Option<&'static Manifest> {
+    if date.month() == 12 || (date.month() == 1 && date.day() == 1) {
+        return HOLIDAY.as_ref().or_else(default_manifest);
+    }
+    default_manifest()
+}
+
 /// What a break slot will hold once it comes up.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Slot {
@@ -329,6 +371,8 @@ struct ProgrammeBag {
 /// One station's running order, from sign-on.
 #[derive(Debug, Clone)]
 pub struct Schedule {
+    seasonal: bool,
+    holiday_available: bool,
     manifest: &'static Manifest,
     seed: String,
     on_air: Option<usize>,
@@ -352,6 +396,8 @@ impl Schedule {
     /// (or [`Schedule::start`]) puts its first clip on the air.
     pub fn new(manifest: &'static Manifest, seed: &str) -> Self {
         Self {
+            seasonal: false,
+            holiday_available: true,
             manifest,
             seed: seed.to_string(),
             on_air: None,
@@ -364,6 +410,48 @@ impl Schedule {
             recent_glue: VecDeque::new(),
             draws: 0,
             serial: 0,
+        }
+    }
+
+    /// The player's local date chooses the season, the truck's hour the daypart.
+    pub fn broadcast(seed: &str) -> Option<Self> {
+        let mut schedule = Self::new(default_manifest()?, seed);
+        schedule.seasonal = true;
+        Some(schedule)
+    }
+
+    /// Keep the regular schedule running while a regular-only pack updates.
+    /// Re-enable the calendar at the next clip boundary once it arrives.
+    pub fn set_holiday_available(&mut self, available: bool) {
+        if self.seasonal && self.holiday_available != available {
+            self.holiday_available = available;
+            if !available {
+                if let Some(regular) = default_manifest() {
+                    self.switch_to(regular);
+                }
+            }
+        }
+    }
+
+    fn select_lineup(&mut self, date: NaiveDate) {
+        if self.holiday_available {
+            if let Some(next) = lineup_on(date) {
+                self.switch_to(next);
+            }
+        }
+    }
+
+    fn switch_to(&mut self, next: &'static Manifest) {
+        if !std::ptr::eq(next, self.manifest) {
+            // Old bag and break indices refer to a different clip table.
+            // Keep airtime overshoot and the serial used by the audio player.
+            *self = Self {
+                seasonal: true,
+                holiday_available: self.holiday_available,
+                serial: self.serial,
+                elapsed_s: self.elapsed_s,
+                ..Self::new(next, &self.seed)
+            };
         }
     }
 
@@ -426,6 +514,9 @@ impl Schedule {
 
     /// Put the next clip on the air.
     fn next_clip(&mut self, local_hour: f64) {
+        if self.seasonal {
+            self.select_lineup(Local::now().date_naive());
+        }
         let part = self.manifest.daypart_at(local_hour);
         if self.slots.is_empty() {
             self.plan_break(part);
@@ -498,7 +589,10 @@ impl Schedule {
             }
             let kind = kinds.remove(chosen);
             self.slots.push_back(kind);
-            if kind == Slot::Ad && self.draw("ad-pair") < 0.4 {
+            if kind == Slot::Ad
+                && self.draw("ad-pair") < 0.4
+                && self.manifest.pool(part, ClipKind::Ad).len() > 1
+            {
                 self.slots.push_back(Slot::Ad);
             }
         }

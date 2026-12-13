@@ -39,14 +39,14 @@ fn channel_3000_is_pinned_to_the_published_pack() {
     };
     assert_eq!(
         pin.url,
-        "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak"
+        "https://crisp-crystal-9a9y.here.now/channel3000-ca24b938.pak"
     );
     assert_eq!(
         pin.sha256,
-        "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179"
+        "ca24b9380a982e088423d2f892987bb8192eef9ebd00d320c07ffffb4908ee41"
     );
-    assert_eq!(pin.bytes, 114_351_763);
-    assert_eq!(megabytes(pin.bytes), 114);
+    assert_eq!(pin.bytes, 166_235_377);
+    assert_eq!(megabytes(pin.bytes), 166);
 }
 
 #[test]
@@ -196,7 +196,7 @@ fn every_clip_has_one_home_and_the_counts_match_the_measured_split() {
     assert_eq!(count("rap"), 49);
     // Channel 3000: every clip its manifest names, under c3k/.
     let manifest = crate::channel3000::default_manifest().expect("the manifest loads");
-    assert_eq!(count("channel3000"), manifest.clips.len());
+    assert_eq!(count("channel3000"), manifest.all_clips().count());
     for pack in RadioPack::ALL {
         assert_eq!(keys_of(pack).len(), count(pack.slug()), "{pack:?}");
     }

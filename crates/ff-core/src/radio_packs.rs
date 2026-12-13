@@ -224,9 +224,9 @@ pub const PACKS: [PackRow; 11] = [
         spoken: "Channel 3000",
         playlists: &["channel3000"],
         source: Source::Download(PackPin {
-            url: "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak",
-            sha256: "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179",
-            bytes: 114_351_763,
+            url: "https://crisp-crystal-9a9y.here.now/channel3000-ca24b938.pak",
+            sha256: "ca24b9380a982e088423d2f892987bb8192eef9ebd00d320c07ffffb4908ee41",
+            bytes: 166_235_377,
         }),
     },
 ];
@@ -420,8 +420,7 @@ pub fn keys_of(pack: RadioPack) -> Vec<String> {
         let mut keys: Vec<String> = crate::channel3000::default_manifest()
             .map(|manifest| {
                 manifest
-                    .clips
-                    .iter()
+                    .all_clips()
                     .map(|clip| crate::channel3000::clip_asset_key(&clip.key))
                     .collect()
             })

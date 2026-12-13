@@ -361,7 +361,7 @@ mod tests {
             .expect("Channel 3000 is pinned");
         let wanted = wanted_entries(pin).unwrap();
         let manifest = ff_core::channel3000::default_manifest().expect("the manifest loads");
-        assert_eq!(wanted.len(), manifest.clips.len());
+        assert_eq!(wanted.len(), manifest.all_clips().count());
         assert!(wanted.iter().all(|w| w.starts_with("c3k/")));
 
         let dir = tempfile::tempdir().unwrap();

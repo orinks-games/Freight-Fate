@@ -29,10 +29,20 @@ use crate::states::driving::DrivingState;
 /// before the drive began (the head start every station gets) at the
 /// drive's starting local hour. `None` when this build has no manifest.
 pub fn channel3000_for_drive(trip_seed: i64, local_hour: f64, airtime_s: f64) -> Option<Schedule> {
-    let manifest = default_manifest()?;
-    let mut schedule = Schedule::new(manifest, &format!("{trip_seed}|{CHANNEL_3000_ID}"));
+    let mut schedule = Schedule::broadcast(&format!("{trip_seed}|{CHANNEL_3000_ID}"))?;
     schedule.advance(airtime_s, local_hour);
     Some(schedule)
+}
+
+/// Only inspect the mounted pack when tuning or starting a clip. Older
+/// downloads contain all the regular shows but no holiday recordings.
+fn prepare_clip(schedule: &mut Schedule, hour: f64) {
+    if let Some(clip) = default_manifest().and_then(|m| m.holiday_clips.first()) {
+        schedule.set_holiday_available(super::radio_packs::clip_readable(&clip_asset_key(
+            &clip.key,
+        )));
+    }
+    schedule.advance(0.0, hour);
 }
 
 impl DrivingState {
@@ -90,7 +100,7 @@ impl DrivingState {
         let Some(schedule) = self.channel3000.as_mut() else {
             return;
         };
-        schedule.start(hour);
+        prepare_clip(schedule, hour);
         let Some(clip) = schedule.on_air() else {
             return;
         };
@@ -130,12 +140,14 @@ impl DrivingState {
             self.start_channel3000(ctx, 2500);
             return;
         }
-        let Some(schedule) = self.channel3000.as_ref() else {
+        let hour = self.trip.local_hour();
+        let Some(schedule) = self.channel3000.as_mut() else {
             return;
         };
         if schedule.serial() == self.channel3000_serial {
             return;
         }
+        prepare_clip(schedule, hour);
         let Some(clip) = schedule.on_air() else {
             return;
         };
