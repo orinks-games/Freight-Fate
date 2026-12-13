@@ -6,7 +6,7 @@ use ff_core::sim::trip_models::RoadStop;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::SharedState;
 use freight_fate::playtest::menu::menu_rows;
-use freight_fate::states::base::{InputEvent, Key};
+use freight_fate::states::base::{InputEvent, Key, Mods};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_events::stop_plan::StopPlanPurpose;
 use freight_fate::states::driving_menu_states::StopPurposeState;
@@ -122,6 +122,86 @@ fn choosing_fuel_plans_the_next_pumps_not_the_sleep_lot() {
         "{said}"
     );
     assert!(!said.contains("Sleeper Lot"), "{said}");
+}
+
+#[test]
+fn break_accelerator_plans_the_stop_without_braking_the_truck() {
+    let (mut app, drive) = setup();
+    app.ctx.settings.menu_accelerator_keys = true;
+    app.handle_event(&InputEvent::key(Key::T));
+    purpose_rows(&app);
+    app.handle_event(&InputEvent::key_text(Key::B, 'b'));
+    assert_eq!(planned(&drive, &mut app).as_deref(), Some("Sleeper Lot"));
+    assert!(app.main_lines().join(" ").contains("Break stop planned"));
+
+    app.tick(1.0 / 60.0);
+    drive_and_ctx(&drive, &mut app, |d, _| {
+        assert!(
+            !d.trip.truck.emergency_brake,
+            "the menu press reached the cab"
+        );
+    });
+    app.handle_event(&InputEvent::KeyDown {
+        key: Key::B,
+        mods: Mods::NONE,
+        text: Some('b'),
+        repeat: true,
+    });
+    app.tick(1.0 / 60.0);
+    drive_and_ctx(&drive, &mut app, |d, _| {
+        assert!(
+            !d.trip.truck.emergency_brake,
+            "the menu key repeated in the cab"
+        );
+    });
+
+    app.handle_event(&InputEvent::key_up(Key::B));
+    app.handle_event(&InputEvent::key(Key::B));
+    app.tick(1.0 / 60.0);
+    drive_and_ctx(&drive, &mut app, |d, _| {
+        assert!(
+            d.trip.truck.emergency_brake,
+            "a fresh press at the wheel must brake"
+        );
+    });
+}
+
+#[test]
+fn leaving_the_parked_truck_stop_drops_the_menu_keys() {
+    let (mut app, drive) = setup();
+    drive_and_ctx(&drive, &mut app, |d, ctx| {
+        d.trip.truck.velocity_mps = 0.0;
+        let sleeper = d.trip.stops[0].clone();
+        d.trip.position_mi = sleeper.at_mi;
+        d.open_poi_stop(ctx, &sleeper, false, None);
+    });
+    app.ctx.run_deferred();
+    assert!(app
+        .ctx
+        .state()
+        .unwrap()
+        .borrow()
+        .as_any()
+        .is::<RestStopState>());
+    app.ctx.settings.menu_accelerator_keys = false;
+    app.handle_event(&InputEvent::key_text(Key::B, 'b'));
+    assert!(app.main_lines().join(" ").contains("Back to the road"));
+    app.handle_event(&InputEvent::key(Key::Return));
+    assert!(app
+        .ctx
+        .state()
+        .unwrap()
+        .borrow()
+        .as_any()
+        .is::<DrivingState>());
+    app.tick(1.0 / 60.0);
+    drive_and_ctx(&drive, &mut app, |d, _| {
+        assert!(d.trip.truck.parking_brake);
+        assert!(
+            !d.trip.truck.emergency_brake,
+            "the menu press reached the parked cab"
+        );
+    });
 }
 
 #[test]

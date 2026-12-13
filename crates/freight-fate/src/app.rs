@@ -2012,7 +2012,14 @@ impl App {
             InputEvent::Quit => self.handle_close_request(),
             InputEvent::App(event) => self.handle_app_event(*event),
             InputEvent::Gesture(gesture) => self.dispatch_gesture(*gesture),
-            InputEvent::KeyDown { key, mods, .. } => {
+            InputEvent::KeyDown {
+                key, mods, repeat, ..
+            } => {
+                // After a menu closes, a key held there may still repeat.
+                // The cab needs a fresh press before it can use that key.
+                if *repeat && !self.ctx.input.physically_down(*key) && self.ctx.top_is_driving() {
+                    return;
+                }
                 self.ctx.input.press(*key, *mods);
                 self.dispatch_to_state(event);
             }
