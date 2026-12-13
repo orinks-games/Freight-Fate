@@ -610,13 +610,35 @@ fn coverage_reproduces_the_committed_file() {
     let rows = file.get("approaches").and_then(Value::as_object).unwrap();
     // Compared as the writer dumps them: the file is sorted, the block is built in order.
     let show = |v: &Value| pyjson::dumps(v, &pyjson::Options::indent(2).sorted());
-    // `street_limits` is written by `facility-limit-merge` from the run it
-    // merged, not from the rows, so it is left out of the comparison.
-    let mut stored = file.get("coverage").unwrap().clone();
-    if let Value::Object(block) = &mut stored {
-        block.remove("street_limits");
+    let mut stored = file
+        .get("coverage")
+        .and_then(Value::as_object)
+        .unwrap()
+        .clone();
+    // `street_limits` describes the run merged by `facility-limit-merge`.
+    stored.remove("street_limits");
+
+    // The brief 13 audit in ROADMAP.md counts rejected candidates that
+    // never became rows and slower re-bakes whose older chains were kept.
+    for (key, count) in [
+        ("exit_chains_left_out_no_trip_takes", 18),
+        ("exit_chains_left_out_slower_than_today", 331),
+        ("exit_chains_left_out_slower_by_the_wheel", 5),
+    ] {
+        assert_eq!(
+            stored.remove(key).and_then(|v| v.as_i64()),
+            Some(count),
+            "{key}"
+        );
     }
-    assert_eq!(show(&approach_coverage(rows)), show(&stored));
+    let kept = stored
+        .remove("rebaked_chains_kept_as_stored_slower")
+        .expect("slower re-bake counts");
+    let expected =
+        Value::Object(pyobj! { "arrival" => 46i64, "departure" => 61i64, "exit" => 102i64 });
+    assert_eq!(show(&kept), show(&expected));
+
+    assert_eq!(show(&approach_coverage(rows)), show(&Value::Object(stored)));
 }
 
 #[test]
