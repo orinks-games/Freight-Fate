@@ -56,6 +56,7 @@ use crate::online_journal::{queue_achievement, JournalOutbox};
 use crate::online_presence::{OnlineIdentity, OnlinePresence};
 use crate::speech::{apply_speech_settings, EventSpeechPacer, SpeechSink};
 use crate::states::base::State;
+use crate::states::driving::DrivingState;
 
 use super::held_keys::HeldKeys;
 use super::Say;
@@ -98,6 +99,7 @@ struct StackEntry {
     /// `paces_main_speech`, read when the state was pushed: the stack's
     /// top may be borrowed for its own handler when `say` needs the answer.
     paces_main_speech: bool,
+    is_driving: bool,
 }
 
 enum Deferred {
@@ -591,6 +593,10 @@ impl GameContext {
             .is_some_and(|entry| entry.paces_main_speech)
     }
 
+    pub(super) fn top_is_driving(&self) -> bool {
+        self.stack.last().is_some_and(|entry| entry.is_driving)
+    }
+
     fn enter_now_or_later(&mut self, state: &SharedState) {
         match state.try_borrow_mut() {
             Ok(mut s) => s.enter(self),
@@ -674,16 +680,20 @@ impl GameContext {
     }
 
     pub fn push_shared_with(&mut self, shared: SharedState, should_enter: bool) {
-        let paces_main_speech = shared
+        let (paces_main_speech, is_driving) = shared
             .try_borrow()
-            .map(|s| s.paces_main_speech())
-            .unwrap_or(false);
-        // A new screen never inherits the last one's held keys -- above all
-        // a pulse a screen reader's re-injected press train left running.
-        self.input.clear_pulses();
+            .map(|s| (s.paces_main_speech(), s.as_any().is::<DrivingState>()))
+            .unwrap_or_default();
+        if is_driving {
+            // Physical holds from menus must not operate the truck.
+            self.input.clear();
+        } else {
+            self.input.clear_pulses();
+        }
         self.stack.push(StackEntry {
             state: Rc::clone(&shared),
             paces_main_speech,
+            is_driving,
         });
         if should_enter {
             self.enter_now_or_later(&shared);
@@ -711,6 +721,9 @@ impl GameContext {
 
     pub fn pop_state_with(&mut self, should_exit: bool, reentry: bool) {
         self.take_top(should_exit);
+        if self.top_is_driving() {
+            self.input.clear();
+        }
         match self.state() {
             Some(revealed) => {
                 if reentry {
