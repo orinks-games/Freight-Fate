@@ -41,7 +41,6 @@ current idle, start, and shutdown cues.
 | Truck idle, interior | `engine_classic/idle.ogg` | In-cab idle loop, shared by Darren Duff; ships in-repo as the classic engine sound (was `engine/idle.ogg` until the rebuilt engine landed 2026-07-27) |
 | Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and DC-cleaned 2026-12-03) |
 | Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and lifted +3 dB 2026-12-03) |
-| Truck horn, interior | `vehicle/horn.ogg` | In-cab horn cue (trimmed from Take 2), shared by Darren Duff (flagged for future licensed/CC0 replacement; M/S tightened and lifted +2.5 dB 2026-12-03 with exact 44,100 Hz loop frames preserved) |
 | Gear shift, interior & banks (automatic and manual) | `vehicle/gear_shift.ogg`, `vehicle/shift_auto_01.ogg` to `_15`, `vehicle/shift_manual_01.ogg` to `_15` | Real in-cab mechanical shift cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Ford 115 T350 - Gearstickwav" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/819019/) and "busshift.wav" by Mihacappy (https://freesound.org/people/Mihacappy/sounds/803768/), soft-limited and LUFS-matched on 2026-12-03 (`shift_manual_14` and `_15` rebuilt from clean siblings `shift_manual_03` and `_06` in the same bank to remove bus-engine rev bleed) |
 | Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; phase-aligned and de-harshed 2026-12-03) |
 | Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and de-harshed 2026-12-03) |
@@ -86,12 +85,13 @@ current idle, start, and shutdown cues.
 
 ## Licensed Driving Sounds
 
-The encrypted Career 1.9 sound pack includes commercially licensed sounds
+The encrypted sound pack includes commercially licensed sounds
 obtained through Splice. The original source recordings remain local and are
 not distributed in this repository.
 
 | Sound | File | Source |
 | --- | --- | --- |
+| Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. |
 | Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
 | Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Same pack: the under-hood rush and release of a Mack (`SemiTruckStart_BWU.103`) shaped toward the cab, with the in-cab compressor whistle of a Mack E7-460 (`SemiTruckMac_S08IN.888`) |
 
@@ -105,8 +105,9 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 | Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
 | Cab blower fan | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
 | A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |
-| Wet windshield wiper swipe | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
-| Dry windshield wiper squeak | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
+| Front wipers, low and high, wet and dry | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
+| Wet windshield wiper swipe (fallback) | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
+| Dry windshield wiper squeak (fallback) | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
 | Light rain on windshield | `cab/rain_glass_light.ogg` | "Interior - Car - State Street - Pendleton, Indiana - During Rain" by thestoryshop (https://freesound.org/people/thestoryshop/sounds/251491/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 180 Hz and calibrated to -26.0 dBFS RMS |
 | Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
 | Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |

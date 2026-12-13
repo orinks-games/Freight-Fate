@@ -227,3 +227,32 @@ fn test_shipped_cab_sounds_resolve_as_ogg_and_skip_generated_fallback() {
         );
     }
 }
+
+#[test]
+fn shipped_wiper_cycles_match_the_motion_and_keep_both_channels() {
+    if !shipped_sounds() {
+        return;
+    }
+    use freight_fate::audio::{asset_length_s, probe_clip};
+    for surface in ["swipe", "squeak"] {
+        for (speed, seconds) in [("low", 1.4), ("high", 0.75)] {
+            let mut first = None;
+            for take in ["a", "b"] {
+                let key = format!("cab/wiper_{surface}_{speed}_{take}");
+                let (data, ext) = asset_bytes(&key, SFX_EXTENSIONS).expect("packed wiper cycle");
+                assert_eq!(ext, "ogg");
+                assert!((asset_length_s(&key) - seconds).abs() < 0.02, "{key}");
+                assert_eq!(probe_clip(data.clone()).unwrap().sample_rate, 44_100);
+                let identification = data
+                    .windows(7)
+                    .position(|s| s == b"\x01vorbis")
+                    .expect("Vorbis identification packet");
+                assert_eq!(data[identification + 11], 2, "{key} must be stereo");
+                if let Some(previous) = &first {
+                    assert!(previous != &data, "{key} duplicates the first sweep");
+                }
+                first = Some(data);
+            }
+        }
+    }
+}

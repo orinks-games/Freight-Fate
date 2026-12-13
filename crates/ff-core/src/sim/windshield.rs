@@ -15,6 +15,8 @@
 //!   slack and visual fog; radar assists, state troopers, lane-keeping
 //!   availability, engine audio, and speech stay untouched.
 
+mod motion;
+
 use crate::cab_sounds::{
     FOG_CUE_KEY, FROST_CUE_KEY, GLASS_CLEAR_KEY, RAIN_GLASS_HEAVY_KEY, RAIN_GLASS_LIGHT_KEY,
     RAIN_GLASS_MEDIUM_KEY,
@@ -693,7 +695,7 @@ pub struct Windshield {
     wet_clarity: f64,
     fog_level: f64,
     frost_level: f64,
-    pass_timer_s: f64,
+    motion: motion::WiperMotion,
 }
 
 impl Default for Windshield {
@@ -705,7 +707,7 @@ impl Default for Windshield {
             wet_clarity: 1.0,
             fog_level: 0.0,
             frost_level: 0.0,
-            pass_timer_s: 0.0,
+            motion: motion::WiperMotion::default(),
         }
     }
 }
@@ -728,7 +730,7 @@ impl Windshield {
             wet_clarity: 1.0,
             fog_level: 0.0,
             frost_level,
-            pass_timer_s: 0.0,
+            motion: motion::WiperMotion::default(),
         }
     }
 
@@ -794,18 +796,14 @@ impl Windshield {
     /// Cycle wiper speed (`Off -> Intermittent -> Low -> High -> Off`) and
     /// return its two-word spoken confirmation.
     pub fn step_wipers(&mut self) -> &'static str {
-        let was_off = self.wipers == Wipers::Off;
-        self.wipers = self.wipers.next();
-        if was_off || self.wipers == Wipers::Off {
-            self.pass_timer_s = 0.0;
-        }
+        self.set_wipers(self.wipers.next());
         self.wipers.spoken_confirmation()
     }
 
     /// Set wipers directly (for `auto_wipers` or `scenario` staging).
     pub fn set_wipers(&mut self, wipers: Wipers) {
-        if self.wipers != wipers && (self.wipers == Wipers::Off || wipers == Wipers::Off) {
-            self.pass_timer_s = 0.0;
+        if self.wipers != wipers {
+            self.motion.change_speed();
         }
         self.wipers = wipers;
     }
@@ -967,29 +965,20 @@ impl Windshield {
         self.issue = next_issue;
 
         // 5. Wiper swipe / dry squeak audio event (based strictly on exterior wetness).
-        let pass = if !input.engine_on || self.wipers == Wipers::Off {
-            self.pass_timer_s = 0.0;
-            None
-        } else {
-            self.pass_timer_s -= dt_real_s;
-            if self.pass_timer_s <= 0.0 {
-                self.pass_timer_s = self
-                    .wipers
-                    .pass_interval_s(input.speed_mps)
-                    .unwrap_or(WIPER_LOW_INTERVAL_S);
+        let pass = self
+            .motion
+            .start_cycle(dt_real_s, self.wipers, input.speed_mps, input.engine_on)
+            .then(|| {
                 let dry_glass = wet == 0.0 && prev_wet_clarity >= 0.99;
                 let too_fast_for_snow = self.wipers == Wipers::High
                     && input.weather == WeatherKind::Snow
                     && prev_wet_clarity >= 0.99;
-                Some(if dry_glass || too_fast_for_snow {
+                if dry_glass || too_fast_for_snow {
                     WiperPass::DrySqueak
                 } else {
                     WiperPass::WetSwipe
-                })
-            } else {
-                None
-            }
-        };
+                }
+            });
 
         WindshieldStep {
             pass,

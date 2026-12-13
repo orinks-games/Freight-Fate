@@ -164,6 +164,8 @@
 
 ### Improved
 
+- **The wipers sweep out and back.** You can hear the blades move across the windshield on headphones. Change speeds mid-sweep and they finish the return before picking up the new pace.
+- **The air horn has a lower, fuller sound.** Tap twice for two short blasts, or hold for one long blast. If air pressure is too low, you’ll hear why the horn won’t sound.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
 - **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
 - **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.

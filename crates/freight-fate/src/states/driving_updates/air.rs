@@ -364,10 +364,26 @@ impl DrivingState {
         );
     }
 
-    /// The pressure protection valve, audibly: below its threshold the
-    /// horn dies mid-blast and the brakes keep their air (FMVSS 121 -- see
-    /// `TruckState::horn_available`). Say why once; the driver hearing
-    /// the horn cut out otherwise reads as a broken speaker.
+    /// Check the valve before playing the attack or startling wildlife.
+    pub(crate) fn sound_horn(&mut self, ctx: &mut GameContext) {
+        if self.trip.truck.horn_on {
+            return;
+        }
+        if !self.trip.truck.horn_available() {
+            ctx.say_event_with(
+                "Not enough air for the horn.",
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Status),
+            );
+            return;
+        }
+        ctx.audio.horn_start();
+        self.trip.truck.horn_on = true;
+        self.horn_scare_animals(ctx);
+    }
+
+    /// Explain a mid-blast cutoff once. Only a new press can restart it.
     pub fn update_horn_protection(&mut self, ctx: &mut GameContext) {
         if self.trip.truck.horn_on && !self.trip.truck.horn_available() {
             ctx.audio.horn_stop();

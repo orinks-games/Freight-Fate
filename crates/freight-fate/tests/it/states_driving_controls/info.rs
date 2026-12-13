@@ -982,6 +982,7 @@ fn test_the_tap_answers_the_side_that_was_asked_for() {
 fn test_h_starts_the_horn_and_releasing_it_stops() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);
+    d.trip.truck.set_air_ready(true);
     d.handle_key_event(&mut app.ctx, &key(Key::H));
     assert!(d.trip.truck.horn_on);
     d.handle_key_event(&mut app.ctx, &InputEvent::key_up(Key::H));

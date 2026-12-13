@@ -218,7 +218,7 @@ pub struct HearkenBackend {
     pub(super) loops: HashMap<u32, LoopEntry>,
     pub(super) sustains: HashSet<u32>,
     /// slot -> (key, sound) still ringing out its release tail after a
-    /// release, so a repeat press cannot stack a second sound on the tail.
+    /// release. A fresh press fades it out before the next attack.
     pub(super) releasing: HashMap<u32, (String, Sound)>,
     pub(super) exclusive_cues: HashMap<String, Sound>,
     pub(super) music_track: Option<String>,
@@ -595,22 +595,10 @@ impl HearkenBackend {
         }
     }
 
-    /// True while `channel` is still ringing out a release tail of `key`.
-    fn release_tail_playing(&mut self, channel: u32, key: &str) -> bool {
-        let Some((tail_key, sound)) = self.releasing.get(&channel) else {
-            return false;
-        };
-        if !self.audio.is_playing(*sound) {
-            self.releasing.remove(&channel);
-            return false;
-        }
-        tail_key == key
-    }
-
     /// Play `key` and loop only the interior region `spec` describes; the
     /// attack plays once, the region repeats until
     /// [`Self::release_sustain_loop`]. A repeat call while the same key is
-    /// already sounding on `channel` -- held or ringing out -- is ignored.
+    /// already held on `channel` is ignored. A new press can interrupt a tail.
     pub(super) fn start_sustain_loop(
         &mut self,
         channel: u32,
@@ -621,9 +609,6 @@ impl HearkenBackend {
         let current_key = self.loops.get(&channel).map(|entry| entry.key.clone());
         if current_key.as_deref() == Some(key) && self.sustains.contains(&channel) {
             self.set_loop_volume(channel, volume);
-            return;
-        }
-        if self.release_tail_playing(channel, key) {
             return;
         }
         if current_key.is_some() {
@@ -646,7 +631,10 @@ impl HearkenBackend {
             log::warn!("Could not play {key}");
             return;
         }
-        self.releasing.remove(&channel);
+        if let Some((_, tail)) = self.releasing.remove(&channel) {
+            // Keep a double tap responsive without layering two full horns.
+            self.audio.stop(tail, 12);
+        }
         self.loops.insert(
             channel,
             LoopEntry {

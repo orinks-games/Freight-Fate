@@ -151,9 +151,16 @@ impl DrivingState {
             );
         }
         if let Some(pass) = windshield_step.pass {
-            let key = match pass {
-                WiperPass::WetSwipe => WIPER_SWIPE_KEY,
-                WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
+            let cycle = self.cab.windshield.wiper_cycle_key(pass);
+            let key = if crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS) {
+                cycle
+            } else {
+                // Older packs and checkouts without the pack still have the
+                // original wet and dry cues or their generated fallbacks.
+                match pass {
+                    WiperPass::WetSwipe => WIPER_SWIPE_KEY,
+                    WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
+                }
             };
             ctx.audio.play_with(key, 0.55, 0.0);
         }

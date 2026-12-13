@@ -834,6 +834,7 @@ fn test_hearken_horn_press_during_release_tail_does_not_stack() {
         return;
     };
     r.engine.horn_start();
+    let first = r.channel("vehicle/horn");
     r.engine.horn_stop(); // tail is now ringing out on the channel
     let tail = r
         .hearken()
@@ -841,12 +842,17 @@ fn test_hearken_horn_press_during_release_tail_does_not_stack() {
         .expect("a ringing tail");
     assert!(r.hearken().pool().is_playing(tail.1));
     let plays = r.rec.played().len();
-    r.engine.horn_start(); // pressed again mid-tail: must be ignored, not stacked
+    r.engine.horn_start();
+    r.engine.horn_start(); // repeated keydown must still be a single attack
     let h = r.hearken();
-    assert!(h.sustain_channels().is_empty()); // no new held loop
-    assert!(r.engine.backend().loop_entry(CH_HORN).is_none());
-    assert_eq!(h.releasing_entry(CH_HORN), Some(tail)); // same tail, no new sound
-    assert_eq!(r.rec.played().len(), plays); // nothing new played
+    assert_eq!(h.sustain_channels(), vec![CH_HORN]);
+    assert!(h.releasing_entry(CH_HORN).is_none());
+    assert_ne!(h.loop_sound(CH_HORN), Some(tail.1));
+    assert_eq!(r.rec.played().len(), plays + 1);
+    assert!(r.rec.calls().iter().any(|call| matches!(
+        call,
+        Call::Stop { channel, fade_ms: 12 } if *channel == first
+    )));
 }
 
 #[test]
