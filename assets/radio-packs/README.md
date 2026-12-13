@@ -50,9 +50,11 @@ writes the same as `pins.json`.
 | `radio-synthwave-e0948eed.pak` | 23 | 18,427,884 |
 
 The Sticky's pack, `radio-rap.pak`, was built on its own from its clips; see
-`assets/radio-rap/README.md`. Channel 3000's, `channel3000-a8343d91.pak`
-(114,351,763 bytes), is the pack that shipped inside the game until 2.0,
-byte for byte, with its clips under `c3k/`; the cut never touches it.
+`assets/radio-rap/README.md`. Channel 3000 uses `channel3000-ca24b938.pak`
+(166,235,377 bytes). Its 98 regular and 43 holiday clips share `c3k/`.
+The player's local calendar selects the holiday lineup December 1 through
+January 1. A clip already playing finishes before the change. The truck's
+local hour still selects the daypart. The music pack split leaves it alone.
 
 ## Publishing
 

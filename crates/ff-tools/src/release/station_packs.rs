@@ -114,9 +114,9 @@ pub const STATION_PACKS: [StationPin; 11] = [
     StationPin {
         slug: "channel3000",
         file: "channel3000.pak",
-        url: "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak",
-        sha256: "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179",
-        bytes: 114_351_763,
+        url: "https://crisp-crystal-9a9y.here.now/channel3000-ca24b938.pak",
+        sha256: "ca24b9380a982e088423d2f892987bb8192eef9ebd00d320c07ffffb4908ee41",
+        bytes: 166_235_377,
     },
 ];
 

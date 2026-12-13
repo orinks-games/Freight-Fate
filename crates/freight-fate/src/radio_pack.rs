@@ -723,7 +723,12 @@ impl RadioPackService {
                 }
                 Effect::Unmount => runtime.slot.clear(),
                 Effect::Swap => {
-                    swap_in_update(&self.data_dir(), pack, &runtime.pin);
+                    if !swap_in_update(&self.data_dir(), pack, &runtime.pin) {
+                        let mut packs = lock(&self.inner.packs);
+                        let mut state = packs.get(pack);
+                        state.install = Install::InstalledStale;
+                        packs.reset(pack, state);
+                    }
                 }
                 Effect::Delete => {
                     // A checkout's copy is let go, never deleted.

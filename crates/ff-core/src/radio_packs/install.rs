@@ -101,6 +101,8 @@ pub enum Install {
         total: u64,
     },
     Installed,
+    /// The older copy still plays after a failed update.
+    InstalledStale,
     Failed(Failure),
 }
 
@@ -204,7 +206,10 @@ impl PackState {
     pub fn installed(&self) -> bool {
         matches!(
             self.install,
-            Install::Installed | Install::Updating { .. } | Install::Queued { update: true, .. }
+            Install::Installed
+                | Install::InstalledStale
+                | Install::Updating { .. }
+                | Install::Queued { update: true, .. }
         )
     }
 
@@ -299,9 +304,9 @@ impl PackState {
                 match self.install {
                     Install::Downloading { .. } => effects.push(Cancel),
                     Install::Updating { .. } => effects.extend([Cancel, Unmount, Delete]),
-                    Install::Installed | Install::Queued { update: true, .. } => {
-                        effects.extend([Unmount, Delete])
-                    }
+                    Install::Installed
+                    | Install::InstalledStale
+                    | Install::Queued { update: true, .. } => effects.extend([Unmount, Delete]),
                     Install::Queued { .. }
                     | Install::Checking
                     | Install::NotInstalled
@@ -400,7 +405,7 @@ impl PackState {
                     }
                 }
                 // The old copy keeps playing; the next start tries again.
-                Install::Updating { .. } => next.install = Install::Installed,
+                Install::Updating { .. } => next.install = Install::InstalledStale,
                 Install::Checking => next.install = Install::Failed(why),
                 _ => {}
             },
@@ -445,7 +450,7 @@ impl PackState {
                 format!("downloading {done} of {total} bytes")
             }
             Install::Updating { done, total } => format!("updating {done} of {total} bytes"),
-            Install::Installed => "installed".to_string(),
+            Install::Installed | Install::InstalledStale => "installed".to_string(),
             Install::Failed(Failure::Network) => "failed: network".to_string(),
             Install::Failed(Failure::Digest) => "failed: digest".to_string(),
             Install::Failed(Failure::Disk) => "failed: disk".to_string(),

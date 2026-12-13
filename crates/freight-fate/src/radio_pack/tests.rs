@@ -542,7 +542,8 @@ fn a_failed_update_keeps_the_old_copy() {
     });
     service.start(&[(RAP, Choice::Yes)]);
     service.poll();
-    assert_eq!(service.state(RAP).install, Install::Installed);
+    assert_eq!(service.state(RAP).install, Install::InstalledStale);
+    assert!(service.installed(RAP));
     assert_eq!(slot.read("music/clip.opus").unwrap(), b"an old song");
     assert_eq!(std::fs::read(installed_path(&data, RAP)).unwrap(), old);
 }
@@ -689,16 +690,16 @@ fn download_all_over_the_eleven_pinned_packs() {
             (pack, PackState::default(), pin.bytes)
         })
         .collect();
-    assert_eq!(download_all_value(&rows), "11 packs, 521 megabytes");
+    assert_eq!(download_all_value(&rows), "11 packs, 573 megabytes");
 }
 
 #[test]
 fn channel_3000_reads_like_the_other_rows() {
     let c3k = RadioPack::Channel3000;
-    let bytes = 114_351_763;
+    let bytes = 166_235_377;
     assert_eq!(
         row_state(&PackState::default(), bytes),
-        "not installed, 114 megabytes"
+        "not installed, 166 megabytes"
     );
     assert_eq!(
         row_help(c3k, bytes),
