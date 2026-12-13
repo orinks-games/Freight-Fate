@@ -78,7 +78,7 @@ hearken = { git = "https://github.com/orinks-games/hearken", rev = "dcf48aabefcc
 # downloads (only the files that changed, when it can) and swap. The game
 # uses its HTTPS client; ff-tools signs the manifests and writes the file
 # indexes with it.
-hearken-update = { git = "https://github.com/orinks-games/hearken", rev = "dcf48aabefccedd851764e897cd2d5ce857a4be2", default-features = false }
+hearken-update = { git = "https://github.com/orinks-games/hearken", rev = "7c9ee09c60412ef88773fce7b163a74bcfd7da79", default-features = false }
 hearken-seal = { git = "https://github.com/orinks-games/hearken", rev = "dcf48aabefccedd851764e897cd2d5ce857a4be2", default-features = false }
 # Problem reports (the report type, its limits and the crash marker), from a
 # later Hearken commit than the engine pin: the crate stands alone, so it is
