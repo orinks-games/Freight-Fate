@@ -366,7 +366,7 @@ When you arrive, the row reads "Destination request: arrived in Phoenix", and th
 
 ### Taking time off
 
-Take time off here appears when you are home, after you reach your destination request, and after a personal road trip. Take one, two or three days off. You wake fully rested. Under Realistic hours of service, two or more days also reset your weekly hours. The same menu clears the destination request, and on your own authority it can move your home base to this city.
+Take time off here appears when you are home, after you reach the city you requested, and after a personal road trip. Take one, two or three days off. You wake fully rested. Under Realistic hours of service, two or more days also reset your weekly hours. The same menu lets you clear a completed destination request or, on your own authority, move your home base here.
 
 ### Personal road trips
 
