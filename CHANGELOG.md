@@ -172,6 +172,7 @@
 
 ### Fixed
 
+- **Keys held while leaving a menu no longer operate the truck when you return to driving.**
 - **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
 - **The automatic settles into idle as you stop,** with one quiet click as the gear engages. Engine sounds blend smoothly as revs rise and fall.
 - **The Mack no longer knocks while coasting.**
