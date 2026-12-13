@@ -174,6 +174,7 @@
 
 ### Fixed
 
+- **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
 - **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
 - **The automatic settles into idle as you stop,** with one quiet click as the gear engages. Engine sounds blend smoothly as revs rise and fall.
 - **The Mack no longer knocks while coasting.**

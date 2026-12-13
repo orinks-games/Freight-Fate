@@ -284,6 +284,7 @@ fn transition_table() {
         (at(Yes, downloading(true)), add(), at(Yes, downloading(true)), vec![]),
         // ...and removes, which also cancels a download.
         (at(Yes, Install::Installed), Remove, at(No, Install::NotInstalled), vec![SaveChoice, Unmount, Delete]),
+        (at(Yes, Install::InstalledStale), Remove, at(No, Install::NotInstalled), vec![SaveChoice, Unmount, Delete]),
         (at(Yes, downloading(false)), Remove, at(No, Install::NotInstalled), vec![SaveChoice, Cancel]),
         (at(Yes, failed), Remove, at(No, Install::NotInstalled), vec![SaveChoice, Delete]),
         (at(No, Install::NotInstalled), Remove, at(No, Install::NotInstalled), vec![Delete]),
@@ -317,7 +318,7 @@ fn transition_table() {
         (at(No, Install::NotInstalled), Verified, at(No, Install::NotInstalled), vec![]),
         (at(No, Install::NotInstalled), Failed(Failure::Network), at(No, Install::NotInstalled), vec![]),
     ];
-    assert_eq!(table.len(), 38);
+    assert_eq!(table.len(), 39);
     for (i, (from, event, to, effects)) in table.into_iter().enumerate() {
         let (got, got_effects) = from.next(event, TOTAL, false);
         assert_eq!(got, to, "row {i}: {from:?} + {event:?}");
@@ -371,7 +372,7 @@ fn transition_table_with_a_queue_and_an_update() {
         (at(Yes, queued_update), SlotFree, false, at(Yes, updating), vec![Update]),
         (at(Yes, updating), Progress { done: 300, total: TOTAL }, false, at(Yes, Install::Updating { done: 300, total: TOTAL }), vec![]),
         (at(Yes, updating), Verified, false, at(Yes, Install::Installed), vec![Unmount, Swap, Mount]),
-        (at(Yes, updating), Failed(Failure::Network), false, at(Yes, Install::Installed), vec![]),
+        (at(Yes, updating), Failed(Failure::Network), false, at(Yes, Install::InstalledStale), vec![]),
         (at(Yes, updating), Remove, false, at(No, Install::NotInstalled), vec![SaveChoice, Cancel, Unmount, Delete]),
         (at(Yes, queued_update), Remove, false, at(No, Install::NotInstalled), vec![SaveChoice, Unmount, Delete]),
         (at(Yes, updating), add(), false, at(Yes, updating), vec![]),

@@ -27,15 +27,22 @@ use crate::states::driving::DrivingState;
 
 /// The schedule this drive's Channel 3000 runs, signed on `airtime_s`
 /// before the drive began (the head start every station gets) at the
-/// drive's starting local hour. `None` when this build has no manifest.
-pub fn channel3000_for_drive(trip_seed: i64, local_hour: f64, airtime_s: f64) -> Option<Schedule> {
+/// drive's starting local hour. The install state lets the schedule start
+/// without opening the pack. `None` when this build has no manifest.
+pub fn channel3000_for_drive(
+    trip_seed: i64,
+    local_hour: f64,
+    airtime_s: f64,
+    holiday_available: bool,
+) -> Option<Schedule> {
     let mut schedule = Schedule::broadcast(&format!("{trip_seed}|{CHANNEL_3000_ID}"))?;
+    schedule.set_holiday_available(holiday_available);
     schedule.advance(airtime_s, local_hour);
     Some(schedule)
 }
 
-/// Only inspect the mounted pack when tuning or starting a clip. Older
-/// downloads contain all the regular shows but no holiday recordings.
+/// Check the mounted pack when tuning or changing clips. Older downloads
+/// contain the regular shows alone.
 fn prepare_clip(schedule: &mut Schedule, hour: f64) {
     if let Some(clip) = default_manifest().and_then(|m| m.holiday_clips.first()) {
         schedule.set_holiday_available(super::radio_packs::clip_readable(&clip_asset_key(

@@ -67,7 +67,7 @@ pub fn row_state(state: &PackState, bytes: u64) -> String {
             format!("updating, {} percent", state.percent().unwrap_or(0))
         }
         Install::Checking => "checking".to_string(),
-        Install::Installed => "installed".to_string(),
+        Install::Installed | Install::InstalledStale => "installed".to_string(),
         Install::Failed(_) => "download failed".to_string(),
     }
 }

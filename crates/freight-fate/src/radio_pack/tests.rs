@@ -542,7 +542,8 @@ fn a_failed_update_keeps_the_old_copy() {
     });
     service.start(&[(RAP, Choice::Yes)]);
     service.poll();
-    assert_eq!(service.state(RAP).install, Install::Installed);
+    assert_eq!(service.state(RAP).install, Install::InstalledStale);
+    assert!(service.installed(RAP));
     assert_eq!(slot.read("music/clip.opus").unwrap(), b"an old song");
     assert_eq!(std::fs::read(installed_path(&data, RAP)).unwrap(), old);
 }

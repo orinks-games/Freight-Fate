@@ -351,10 +351,18 @@ impl DrivingState {
         let music_night = is_night(trip.local_start_hour());
 
         let mut catalog: Vec<RadioStation> = default_radio_catalog().to_vec();
+        let channel3000_pack = ctx
+            .services
+            .radio_packs
+            .state(ff_core::radio_packs::RadioPack::Channel3000);
+        // An absent station can already run the current season. Only a mounted
+        // older copy needs the regular lineup until it is replaced.
         let channel3000 = channel3000_for_drive(
             trip_seed,
             trip.local_start_hour(),
             initial_airtime_s(trip_seed),
+            !channel3000_pack.installed()
+                || channel3000_pack.install == ff_core::radio_packs::install::Install::Installed,
         );
         if channel3000.is_none() {
             catalog.retain(|station| !DrivingState::is_channel3000(station));

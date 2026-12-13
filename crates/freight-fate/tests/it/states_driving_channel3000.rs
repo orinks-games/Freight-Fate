@@ -8,7 +8,9 @@
 //! the audio is a recorder. The pack's slot is the process's, so each test
 //! holds `channel3000_pack_lock` while it adds or removes the pack.
 
-use ff_core::channel3000::{ClipKind, Daypart, CHANNEL_3000_ID};
+use ff_core::channel3000::{
+    clip_asset_key, default_manifest, ClipKind, Daypart, Schedule, CHANNEL_3000_ID,
+};
 use ff_core::data::world::get_world;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
@@ -19,6 +21,7 @@ use ff_core::radio_packs::RadioPack;
 use freight_fate::app::testing::{channel3000_pack_lock, AudioLog, RecordingAudio, TestApp};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
+use freight_fate::states::driving_updates::radio_channel3000::channel3000_for_drive;
 
 /// The Denver run, starting at `local_hour` on Denver's clock.
 fn a_drive_at(app: &mut TestApp, local_hour: f64) -> DrivingState {
@@ -95,6 +98,43 @@ fn clip_for(d: &DrivingState, track: &str) -> &'static ff_core::channel3000::Cli
         .iter()
         .find(|c| c.key == key)
         .expect("the clip is in the manifest")
+}
+
+#[test]
+fn a_regular_only_pack_runs_its_schedule_before_tuning_in() {
+    let _pack = channel3000_pack_lock();
+    let mut app = TestApp::new();
+    let fixture = tempfile::tempdir().unwrap();
+    let source = fixture.path().join("source");
+    let manifest = default_manifest().unwrap();
+    for clip in &manifest.clips {
+        let entry = source.join(format!("{}.ogg", clip_asset_key(&clip.key)));
+        std::fs::create_dir_all(entry.parent().unwrap()).unwrap();
+        std::fs::write(entry, b"x").unwrap();
+    }
+    let pack = fixture.path().join(RadioPack::Channel3000.file());
+    ff_core::assets_pack::write_pack(&source, &pack, None, None).unwrap();
+    app.ctx
+        .services
+        .radio_packs
+        .mount_stand_in(RadioPack::Channel3000, &pack);
+
+    let mut expected = Schedule::new(manifest, &format!("3000|{CHANNEL_3000_ID}"));
+    expected.advance(1234.5, 10.0);
+    let actual = channel3000_for_drive(3000, 10.0, 1234.5, false).unwrap();
+    assert_eq!(actual.on_air(), expected.on_air());
+    assert_eq!(actual.elapsed_s(), expected.elapsed_s());
+
+    let mut drive = a_drive_at(&mut app, 10.0);
+    drive.channel3000 = Some(actual);
+    let log = install_audio(&mut app);
+    drive.trip.truck.start_engine();
+    drive.reset_cab_for_outside(&app.ctx);
+    let schedule = drive.channel3000.as_ref().unwrap();
+    let key = clip_asset_key(&schedule.on_air().unwrap().key);
+    let elapsed = schedule.elapsed_s();
+    drive.tune_radio_to(&mut app.ctx, CHANNEL_3000_ID);
+    assert_eq!(last_track(&log), (key, elapsed));
 }
 
 #[test]
