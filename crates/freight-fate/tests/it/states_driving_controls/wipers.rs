@@ -46,7 +46,7 @@ fn test_alt_w_cycles_wipers_with_two_word_confirmations_and_respects_ignition() 
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_swipe" || k == "cab/wiper_squeak"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_swipe") || k.starts_with("cab/wiper_squeak")),
         "wipers must not move when the engine is off: {:?}",
         audio.borrow().played
     );
@@ -105,7 +105,7 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_swipe"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_swipe")),
         "wet swipe expected: {:?}",
         audio.borrow().played
     );
@@ -114,7 +114,7 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_squeak")),
         "wet glass should not squeak: {:?}",
         audio.borrow().played
     );
@@ -132,7 +132,7 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_squeak")),
         "dry squeak expected: {:?}",
         audio.borrow().played
     );
@@ -311,7 +311,7 @@ fn test_auto_wipers_matches_rain_clears_residual_and_restores_across_co_driver_h
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_squeak")),
         "auto wipers should turn off before squeaking"
     );
 
@@ -357,4 +357,33 @@ fn test_drive_view_captures_driver_visibility_and_windshield_hud_pills() {
         clear_view.weather.visibility_ft,
         blocked_view.weather.visibility_ft
     );
+}
+
+#[test]
+fn wiper_cycles_follow_the_glass_and_wait_for_the_return_stroke() {
+    use ff_core::sim::cab::Wipers;
+    use freight_fate::audio::{has_shipped_asset, SFX_EXTENSIONS};
+    if !has_shipped_asset("cab/wiper_swipe_low_a", SFX_EXTENSIONS) {
+        return;
+    }
+    let mut app = TestApp::new();
+    let audio = app.record_audio();
+    let mut d = warm_clear_drive(&mut app);
+    app.ctx.settings.auto_wipers = false;
+    d.trip.truck.start_engine();
+    d.trip.weather.current = WeatherKind::Rain;
+    d.cab.set_wipers(Wipers::Intermittent);
+    d.update_cab_audio(&mut app.ctx, 0.01);
+    d.cab.set_wipers(Wipers::High);
+    d.update_cab_audio(&mut app.ctx, 0.70);
+    d.update_cab_audio(&mut app.ctx, 0.70);
+    d.trip.weather.current = WeatherKind::Clear;
+    d.cab.set_windshield_clarity(1.0);
+    d.update_cab_audio(&mut app.ctx, 0.75);
+    d.cab.set_wipers(Wipers::Off);
+    d.update_cab_audio(&mut app.ctx, 2.0);
+    let heard = audio.borrow();
+    let keys: Vec<_> = heard.played.iter().map(|(key, ..)| key.as_str())
+        .filter(|key| key.starts_with("cab/wiper_")).collect();
+    assert_eq!(keys, ["cab/wiper_swipe_low_a", "cab/wiper_swipe_high_b", "cab/wiper_squeak_high_a"]);
 }

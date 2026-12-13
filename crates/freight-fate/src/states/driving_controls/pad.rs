@@ -39,8 +39,8 @@ impl DrivingState {
                         == Some(Action::Horn)
                 {
                     ctx.audio.horn_stop();
+                    self.trip.truck.horn_on = false;
                 }
-                self.trip.truck.horn_on = false; // release the horn button to stop it
                 return;
             }
             InputEvent::ControllerButtonDown { button, .. } => *button,
@@ -100,11 +100,7 @@ impl DrivingState {
             Action::Speed => self.speak_speed(ctx),
             Action::Cruise => self.toggle_cruise(ctx),
             Action::CruiseResume => self.resume_cruise(ctx),
-            Action::Horn => {
-                ctx.audio.horn_start();
-                self.trip.truck.horn_on = true;
-                self.horn_scare_animals(ctx);
-            }
+            Action::Horn => self.sound_horn(ctx),
             Action::EngineBrake => self.toggle_engine_brake(ctx),
             Action::AutoJake => self.toggle_auto_jake_enabled(ctx),
             Action::Route => self.speak_route_status(ctx),

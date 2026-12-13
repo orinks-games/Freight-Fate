@@ -101,7 +101,7 @@ fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
             .borrow()
             .played
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
+            .any(|(k, ..)| k.starts_with("cab/wiper_squeak")),
         "dry wipers should squeak on frosted glass"
     );
     d.cab.set_wipers(ff_core::sim::cab::Wipers::Off);

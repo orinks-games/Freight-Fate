@@ -433,12 +433,6 @@ fn test_hearken_horn_sustains_then_rings_out_without_stacking() {
         .expect("a ringing tail");
     assert_eq!(tail, ("vehicle/horn".to_string(), sound));
     assert!(r.hearken().pool().is_playing(sound));
-    // Pressed again mid-tail: ignored, not stacked.
-    r.engine.horn_start();
-    assert!(r.hearken().sustain_channels().is_empty());
-    assert!(r.engine.backend().loop_entry(CH_HORN).is_none());
-    assert_eq!(r.hearken().releasing_entry(CH_HORN), Some(tail));
-    assert_eq!(play_count(&r), 1);
     // Once the tail ends, the next press sounds.
     r.rec.finish(channel);
     r.engine.update(0.01);

@@ -144,8 +144,8 @@ pub const CUE_HOLD_TIMEOUT_S: f64 = 0.4;
 /// an attack -> sustain -> release sound: play the attack, loop this tuned
 /// interior region while the key/button is held, then let the release tail
 /// ring out.
-pub const HORN_LOOP_START: u32 = 11816;
-pub const HORN_LOOP_END: u32 = 12379;
+pub const HORN_LOOP_START: u32 = 5562;
+pub const HORN_LOOP_END: u32 = 11218;
 /// The horn's loop region as the sustain-loop machinery takes it.
 pub const HORN_LOOP: SustainLoopSpec =
     SustainLoopSpec::samples(HORN_LOOP_START as f64, HORN_LOOP_END as f64);

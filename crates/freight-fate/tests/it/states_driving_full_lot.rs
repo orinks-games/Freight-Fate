@@ -135,6 +135,9 @@ fn a_full_lot_menu_takes_the_break_and_keeps_its_shortcut_out_of_the_cab() {
         .as_any()
         .is::<ParkingFullState>());
 
+    // A fresh press must be able to sound the horn. With empty tanks a
+    // leaked menu repeat would be indistinguishable from a blocked blast.
+    with_drive(&drive, |d| d.trip.truck.set_air_ready(true));
     app.handle_event(&InputEvent::key_text(Key::D, 'd'));
     assert!(app
         .ctx

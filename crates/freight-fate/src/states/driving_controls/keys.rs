@@ -81,7 +81,8 @@ impl DrivingState {
             if repeat
                 && matches!(
                     action,
-                    Action::CruiseUp
+                    Action::Horn
+                        | Action::CruiseUp
                         | Action::CruiseDown
                         | Action::RadioFavorite
                         | Action::RadioRemoveFavorite
@@ -214,11 +215,7 @@ impl DrivingState {
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
             Action::Wipers => self.step_wipers(ctx),
-            Action::Horn => {
-                ctx.audio.horn_start();
-                self.trip.truck.horn_on = true;
-                self.horn_scare_animals(ctx);
-            }
+            Action::Horn => self.sound_horn(ctx),
             Action::TransmissionMode => {
                 // The AMT's manual-mode button: flips the transmission
                 // setting; the existing manual shift controls take over.

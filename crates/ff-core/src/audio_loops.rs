@@ -105,7 +105,7 @@ pub fn to_seconds_units(
 /// A sustain loop described in the caller's units: the loop region the
 /// backend must seek over while the sound is held.
 ///
-/// The horn is `SustainLoopSpec::samples(11816, 12379)` (`HORN_LOOP_START`
+/// The horn is `SustainLoopSpec::samples(5562, 11218)` (`HORN_LOOP_START`
 /// / `HORN_LOOP_END` in the audio module). [`SustainLoopSpec::resolve`] is
 /// what the Python `SustainLoop.__init__` did before touching BASS: convert
 /// both points to seconds and refuse an inverted region.
@@ -158,14 +158,14 @@ mod tests {
     use super::*;
 
     // The shipped horn's loop points (audio.HORN_LOOP_START / HORN_LOOP_END).
-    const HORN_LOOP_START: f64 = 11816.0;
-    const HORN_LOOP_END: f64 = 12379.0;
+    const HORN_LOOP_START: f64 = 5562.0;
+    const HORN_LOOP_END: f64 = 11218.0;
 
     #[test]
     fn test_to_seconds_samples_uses_frequency() {
         assert_eq!(to_seconds(44100.0, "samples", Some(44100.0)).unwrap(), 1.0);
-        let got = to_seconds(11816.0, "samples", Some(44100.0)).unwrap();
-        assert!((got - 11816.0 / 44100.0).abs() < 1e-12);
+        let got = to_seconds(5562.0, "samples", Some(44100.0)).unwrap();
+        assert!((got - 5562.0 / 44100.0).abs() < 1e-12);
     }
 
     #[test]
@@ -177,11 +177,11 @@ mod tests {
     #[test]
     fn test_to_seconds_rejects_samples_without_frequency() {
         assert_eq!(
-            to_seconds(11816.0, "samples", None),
+            to_seconds(5562.0, "samples", None),
             Err(LoopPointError::MissingFrequency)
         );
         assert_eq!(
-            to_seconds(11816.0, "samples", Some(0.0)),
+            to_seconds(5562.0, "samples", Some(0.0)),
             Err(LoopPointError::MissingFrequency)
         );
     }
@@ -206,10 +206,10 @@ mod tests {
         let spec = SustainLoopSpec::samples(HORN_LOOP_START, HORN_LOOP_END);
         let resolved = spec.resolve(Some(44100.0)).unwrap();
         // Verified against the shipped 44100 Hz horn asset: 16-bit stereo is
-        // four bytes a frame, so the loop start lands on byte 47264.
+        // four bytes a frame, so the loop start lands on byte 22248.
         let start_frame = resolved.start_s * 44100.0;
         assert!((start_frame - HORN_LOOP_START).abs() < 1e-9);
-        assert_eq!(start_frame.round() as u64 * 4, 47264);
+        assert_eq!(start_frame.round() as u64 * 4, 22248);
     }
 
     #[test]
