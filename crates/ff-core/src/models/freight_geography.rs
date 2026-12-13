@@ -822,14 +822,10 @@ mod tests {
         );
         assert!(parse_freight_geography(&bad_region).is_err());
 
-        let bad_season = text.replacen(
-            r#""seasonal_provenance": {
-    "kind": "assumed""#,
-            r#""seasonal_provenance": {
-    "kind": "read""#,
-            1,
-        );
-        assert_ne!(bad_season, text);
-        assert!(parse_freight_geography(&bad_season).is_err());
+        let mut bad_season: serde_json::Value = serde_json::from_str(&text).unwrap();
+        let kind = &mut bad_season["seasonal_provenance"]["kind"];
+        assert_eq!(*kind, "assumed");
+        *kind = serde_json::json!("read");
+        assert!(parse_freight_geography(&bad_season.to_string()).is_err());
     }
 }
