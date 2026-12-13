@@ -5158,9 +5158,13 @@ Each release after 2.0 carries one feature.
 - 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
   Cycle 1 and 70 hours in 8 days are legal on their own.
+- 2.5: home time. Dispatch plans a load for the driver's return from home,
+  and a company truck is serviced while the driver is home (owner,
+  2026-12-12).
 - Later: Driving School finished, headlights as a control, realistic
-  hiring and probation (the 11 decisions in its plan wait until then), city
-  streets slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
+  hiring and probation (the 11 decisions in its plan wait until then),
+  each carrier's own home-time promise (it ships with realistic hiring),
+  city streets slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
 
 **Owner decisions** (2026-12-09)
 
@@ -5449,6 +5453,10 @@ remain planned or explicitly deferred.
       offer a free `RestartPlace::Terminal` restart at `home_city` or
       `home_terminal_city`; away cities offer a paid `RestartPlace::Motel`
       restart plus a free poor-sleep `RestartPlace::Lot` fallback.
+- [x] **Days off at home** (owner, 2026-12-12). The home menu offers Take
+      time off here after Sleep 10 hours, and an owner-operator gets the
+      terminal row when the truck is parked at home. The line names the
+      home city, and a weekly-hours reset there earns the home restart badge.
 - [x] **Cycle-aware dispatch warnings and restart budgeting.**
       `JobBoardState` and `JobDetailState` warn `"Requires a 34-hour restart along the way."`
       (or `"36-hour"` in Canada) and `models/jobs/{deadline,hos_stops}.rs`

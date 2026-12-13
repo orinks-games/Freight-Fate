@@ -10,7 +10,7 @@ use super::*;
 
 /// Parked at the carrier's home terminal (or own-authority home), where a
 /// terminal sleep earns its home badge.
-pub(super) fn at_home_terminal(ctx: &GameContext) -> bool {
+pub(crate) fn at_home_terminal(ctx: &GameContext) -> bool {
     let p = profile(ctx);
     !p.is_unassigned_company_driver()
         && home_base::is_at_home_terminal(
