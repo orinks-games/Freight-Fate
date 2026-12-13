@@ -28239,6 +28239,19 @@ msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr ""
 
+#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/city/travel.rs
+msgid "Take time off here"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Take one to three days off. Two or more days reset your weekly hours."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Take one to three days off."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "The clock jumps to the day it ends."
@@ -28406,19 +28419,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Ferry sailings"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/city/travel.rs
-msgid "Take time off here"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid ""
-"Take one to three days off. Two or more days reset your weekly hours."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid "Take one to three days off."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -28881,6 +28881,10 @@ msgstr ""
 msgid "Back to regions"
 msgstr ""
 
+#: crates/freight-fate/src/states/city/travel.rs crates/freight-fate/src/states/main_menu/careers.rs
+msgid "Escape goes back."
+msgstr ""
+
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "time off"
 msgstr ""
@@ -29003,10 +29007,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "Browse cities by region"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/travel.rs crates/freight-fate/src/states/main_menu/careers.rs
-msgid "Escape goes back."
 msgstr ""
 
 #. placeholders: {region_menu_name}

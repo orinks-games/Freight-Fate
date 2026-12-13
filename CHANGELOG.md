@@ -107,6 +107,7 @@
 - **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 - **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
+- **Take time off here is now offered at home.** Owner-operators find it at the terminal when the truck is parked at home.
 
 ### Changed
 
@@ -173,8 +174,9 @@
 
 ### Fixed
 
-- **The automatic settles into idle as you stop.** You hear one quiet click as the starting gear engages, without a dip in engine volume. Adjacent cab recordings now blend smoothly as revs rise and fall.
-
+- **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
+- **The automatic settles into idle as you stop,** with one quiet click as the gear engages. Engine sounds blend smoothly as revs rise and fall.
+- **The Mack no longer knocks while coasting.**
 - **Where your truck is parked is said whole in every language.** Arrival summaries no longer mix English into the service area.
 - **Readouts say feet, meters or minutes when something is close,** not "0.0 miles" or "0.0 hours".
 - **"Low traction limits descent control." is said once on an icy road,** not on every downgrade.

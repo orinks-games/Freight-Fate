@@ -278,7 +278,7 @@ The terminal is your stop between jobs. Before taking another load, you can revi
 | Choose a carrier | Only for a career carried over from 1.9 with Prairie Link Regional, and only once. Stay with Prairie Link or pick another carrier; the dispatch board opens once you choose. |
 | Drive to a nearby city without a trailer | Owner-operators only. Drive empty to another city's dispatch board, on duty, or take an off-duty personal road trip. See [Personal road trips](#personal-road-trips). |
 | Ferry sailings | Owner-operators only, in a ferry port. Board a ferry with the truck. See [Ferries](#ferries). |
-| Take time off here | Shown after you reach your destination request, or after a personal road trip. Take one to three days off. See [Taking time off](#taking-time-off). |
+| Take time off here | Shown when you are home, after you reach your destination request, and after a personal road trip. Take one to three days off. See [Taking time off](#taking-time-off). |
 | Destination request | Pick any reachable city. Dispatch then favors paid loads heading there. See [Destination request](#destination-request). |
 | Career plan | Review your next career objective after the first dispatch. |
 | Business status | Review company-driver or owner-operator status. |
@@ -344,9 +344,11 @@ A company driver can go home from the terminal between loads. The terminal menu 
 - **Park at the terminal and go home.** Offered at your home terminal. The truck stays in the yard, and you go to your home city.
 - **Park the truck at home.** Offered in your home city when your carrier lets drivers keep the truck at home. The local carriers do.
 
-At home, the terminal menu is short: Return to work, Sleep 10 hours, Logbook, Settings and Quit to main menu. Under Realistic hours of service the restart rows are there too, and they are free. Wait out the CDL suspension is offered while your CDL is suspended. Time at home is off duty.
+At home, the terminal menu is short: Return to work, Sleep 10 hours, Take time off here, Logbook, Settings and Quit to main menu. Under Realistic hours of service the restart rows are there too, and they are free. Wait out the CDL suspension is offered while your CDL is suspended. Time at home is off duty.
 
 Return to work puts you back at the terminal. If the truck is parked at home, you first drive it to the terminal, empty.
+
+An owner-operator has no home menu. When your truck is parked in your home city or at your home terminal, the terminal offers Take time off here.
 
 ### Heading home
 
@@ -364,7 +366,7 @@ When you arrive, the row reads "Destination request: arrived in Phoenix", and th
 
 ### Taking time off
 
-Take time off here appears after you reach your destination request, and after a personal road trip. Take one, two or three days off. You wake fully rested. Under Realistic hours of service, two or more days also reset your weekly hours. The same menu clears the destination request, and on your own authority it can move your home base to this city.
+Take time off here appears when you are home, after you reach your destination request, and after a personal road trip. Take one, two or three days off. You wake fully rested. Under Realistic hours of service, two or more days also reset your weekly hours. The same menu clears the destination request, and on your own authority it can move your home base to this city.
 
 ### Personal road trips
 
