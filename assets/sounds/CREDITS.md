@@ -54,7 +54,7 @@ current idle, start, and shutdown cues.
 | Concrete bridge deck bed | `vehicle/bridge_deck.ogg` | Seamless equal-power loop cut from "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), high-passed at 130 Hz |
 | Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
 | Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
-| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | In-cab turbo spool loop and lift-off release cut from licensed Splice recordings of Mack trucks (see "Licensed Driving Sounds" below), replacing the earlier synthesized whine and the Freesound exterior release |
+| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
 | Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
 | Car, pickup and patrol pass-by | `traffic/car_pass.ogg`, `traffic/pickup_pass.ogg`, `traffic/trooper_pass.ogg` | "Car passing by" by colorsCrimsonTears (https://freesound.org/people/colorsCrimsonTears/sounds/538687/), CC0 1.0; `trooper_pass.ogg` rebuilt on 2026-11-26 from CC0 highway rolling sources (`car_loop.ogg`, `highway_bed.ogg`) with full approach, Doppler peak and receding tail |
 | Semi and box-truck pass-by | `traffic/semi_pass.ogg`, `traffic/box_truck_pass.ogg` | "Semi Pass.wav" by ecfike (https://freesound.org/people/ecfike/sounds/183488/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono cuts from the 0:06–0:12 diesel pass with wind trimmed/reduced and level-matched |
@@ -99,7 +99,7 @@ not distributed in this repository.
 | --- | --- | --- |
 | Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. |
 | Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
-| Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Same pack: the under-hood rush and release of a Mack (`SemiTruckStart_BWU.103`) shaped toward the cab, with the in-cab compressor whistle of a Mack E7-460 (`SemiTruckMac_S08IN.888`) |
+| Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Splice Large Vehicles. Under-hood air and release from a Mack (`SemiTruckStart_BWU.103`), compressor whistle from a Mack E7-460 (`SemiTruckMac_S08IN.888`), and an original synthesized vane tone. |
 
 ## Cab Sounds
 
@@ -114,7 +114,7 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 | Front wipers, low and high, wet and dry | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
 | Wet windshield wiper swipe (fallback) | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
 | Dry windshield wiper squeak (fallback) | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
-| Light rain on windshield | `cab/rain_glass_light.ogg` | "Interior - Car - State Street - Pendleton, Indiana - During Rain" by thestoryshop (https://freesound.org/people/thestoryshop/sounds/251491/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 180 Hz and calibrated to -26.0 dBFS RMS |
+| Light rain on windshield | `cab/rain_glass_light.ogg` | Short excerpts from "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 19-second stereo loop that follows truck speed. |
 | Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
 | Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |
 | Windshield frost onset cue | `cab/frost_cue.ogg` | "Ice crackles under pressure" by Wigglesworth (https://freesound.org/people/Wigglesworth/sounds/838106/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 0.60s crystalline crackle slice, high-passed at 200 Hz and calibrated to -22.5 dBFS RMS |
@@ -125,11 +125,11 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 
 | Sound | File | Description |
 | --- | --- | --- |
-| Light rain | `weather/rain_light.ogg` | Isolated in-cab light rain layer |
-| Heavy rain | `weather/rain_heavy.ogg` | Isolated in-cab heavy rain layer |
-| Snow and wind | `weather/snow_wind.ogg` | Dry snow against the truck cab |
+| Light rain | `weather/rain_light.ogg` | Short excerpts from "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 29-second stereo roof loop. |
+| Heavy rain | `weather/rain_heavy.ogg` | Original synthesis of a dense shower on the roof. 23-second stereo loop under the recorded windshield layer. |
+| Snow and wind | `weather/snow_wind.ogg` | Original synthesis of dry snow and gusts moving across the cab. 31-second stereo loop. |
 | Fog horn | `weather/fog_horn.ogg` | Distant fog-horn ambience without engine bed |
-| Wind | `weather/wind.ogg` | Isolated wind around the truck cab shell |
+| Wind | `weather/wind.ogg` | Original synthesis of low gusts around the door and air passing the window seals. 37-second stereo loop. |
 | Thunder | `weather/thunder.ogg` | Filtered in-cab thunder one-shot |
 
 ## Route Events And POIs

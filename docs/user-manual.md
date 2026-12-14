@@ -1318,9 +1318,10 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Radio stations | Add or remove Freight Fate's radio station downloads. See [Radio stations](#radio-stations). |
 | Lower game sounds during speech | Off by default. On, the engine, weather, outside sounds, and radio drop to half volume while the road voice speaks, then come back. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
-| Traffic sound | Stereo is the default. Choose Headphones to hear where vehicles are as they approach, pass the cab and fall behind. Lane guidance, speech and the radio stay the same. |
 
-The Headphones setting and the wipers use measurements by Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994.
+Nearby traffic moves around the cab as vehicles approach, pass and fall behind. Headphones make front and rear positions easier to distinguish. Lane guidance, speech and the radio keep their usual positions.
+
+Passing vehicles and wipers use measurements by Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994.
 
 ### Speech settings
 

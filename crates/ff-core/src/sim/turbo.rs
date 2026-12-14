@@ -196,10 +196,14 @@ impl TurboState {
             0.0
         } else {
             let audible = (self.boost - AUDIBLE_BOOST) / (1.0 - AUDIBLE_BOOST);
-            (audible * audible.sqrt() * level * MAX_SPOOL_LEVEL).clamp(0.0, MAX_SPOOL_LEVEL)
-                * window
+            // Gear changes usually come well before full boost. Bring the
+            // whistle forward through the working range, then ease into
+            // the same full-boost ceiling, even with the window open.
+            let presence = audible * (2.0 - audible);
+            presence * level * MAX_SPOOL_LEVEL * window
         };
-        let spool_rate = 0.72 + 0.50 * self.boost;
+        // Let the pitch follow the turbine through a pull and its run-down.
+        let spool_rate = 0.62 + 0.76 * self.boost;
 
         TurboOutput {
             spool_level,
@@ -342,6 +346,33 @@ mod tests {
         assert!(low.spool_rate < 0.80, "low rate {}", low.spool_rate);
         assert!(high.spool_rate > 1.10, "high rate {}", high.spool_rate);
         assert!(high.spool_level > low.spool_level);
+    }
+
+    #[test]
+    fn a_normal_pull_carries_the_whistle_before_the_next_shift() {
+        let pull = |rpm, turbo_level| {
+            let mut state = TurboState::default();
+            let input = TurboInput {
+                rpm,
+                turbo_level,
+                throttle: 1.0,
+                hold_throttle: 0.4,
+                ..base_input()
+            };
+            for _ in 0..15 {
+                state.step(input);
+            }
+            state.step(input)
+        };
+        let early = pull(1_100.0, 0.50);
+        let working = pull(1_400.0, 0.50);
+        let heavy = pull(1_400.0, 0.95);
+        assert!(early.spool_level > 0.05);
+        assert!(working.spool_level > 0.10);
+        assert!(working.spool_rate > early.spool_rate + 0.1);
+        assert!(heavy.spool_level > working.spool_level);
+        assert!(heavy.spool_level <= MAX_SPOOL_LEVEL);
+        assert_eq!(pull(1_400.0, 0.0).spool_level, 0.0);
     }
 
     #[test]

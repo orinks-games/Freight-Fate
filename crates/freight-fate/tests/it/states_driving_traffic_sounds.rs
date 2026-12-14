@@ -110,7 +110,6 @@ fn test_a_car_alongside_on_the_left_is_heard_on_the_left() {
 fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_freeway_drive(&mut app);
-    app.ctx.settings.headphone_traffic = true;
     for (ft, expected) in [(-80.0, -135.0), (0.0, -90.0), (80.0, -45.0)] {
         drive.trip.traffic_manager.vehicles = vec![car("overtaking", ft, 70.0, 1, "car", &drive)];
         let v = drive.heard_traffic().remove(0);

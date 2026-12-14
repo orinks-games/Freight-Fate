@@ -388,14 +388,11 @@ impl DrivingState {
             // start_loop dedupes on a running key, so this is also the level
             // update, and it restarts the loop if anything stopped it.
             let glance_gain = self.mirror_glance.audio_gain_for_pan(vehicle.pan);
-            let azimuth = ctx.settings.headphone_traffic.then_some(vehicle.azimuth);
-            let mut volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0);
-            if azimuth.is_some() {
-                volume *= traffic_headphone_gain(vehicle.pan);
-            }
+            let volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0)
+                * traffic_headphone_gain(vehicle.pan);
             ctx.audio.start_loop_with(channel, vehicle.key, volume, 150);
             ctx.audio
-                .set_traffic_position(channel, vehicle.pan, azimuth);
+                .set_traffic_position(channel, vehicle.pan, Some(vehicle.azimuth));
             ctx.audio.set_loop_rate(channel, vehicle.rate);
             if let Some(id) = vehicle.id.strip_prefix("cross:") {
                 if let Some(bubble) = self.cross_bubble.as_mut() {
