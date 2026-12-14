@@ -171,6 +171,26 @@ fn cab_loop_row(
 }
 
 pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
+    if key.starts_with(super::STEREO_LADDER_PREFIX) {
+        type LadderCacheMap = std::collections::HashMap<(String, usize), Arc<[u8]>>;
+        static LADDER_CACHE: std::sync::OnceLock<std::sync::Mutex<LadderCacheMap>> =
+            std::sync::OnceLock::new();
+        let cache = LADDER_CACHE.get_or_init(|| std::sync::Mutex::new(Default::default()));
+        let cache_key = (key.to_string(), bytes.len());
+        if let Ok(guard) = cache.lock() {
+            if let Some(hit) = guard.get(&cache_key) {
+                return Some(Arc::clone(hit));
+            }
+        }
+        let samples = cab_loop_samples(key, bytes)?;
+        let mut out = ff_core::wav::pcm16_header(samples.len() / 2, 2, CAB_SAMPLE_RATE);
+        out.extend_from_slice(&samples);
+        let arc: Arc<[u8]> = out.into();
+        if let Ok(mut guard) = cache.lock() {
+            guard.insert(cache_key, Arc::clone(&arc));
+        }
+        return Some(arc);
+    }
     let samples = cab_loop_samples(key, bytes)?;
     let mut out = ff_core::wav::pcm16_header(samples.len() / 2, 2, CAB_SAMPLE_RATE);
     out.extend_from_slice(&samples);
@@ -183,6 +203,7 @@ const LADDER_LEVEL_HALF_WINDOW_BLOCKS: usize = 30; // +/-150 ms = 300 ms circula
 const LADDER_FADE_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2; // 500 ms equal-power overlap
 const LADDER_SEARCH_FRAMES: usize = CAB_SAMPLE_RATE as usize / 4; // 250 ms phase search
 const LADDER_CORR_FRAMES: usize = CAB_SAMPLE_RATE as usize / 10; // 100 ms correlation window
+const LADDER_SEARCH_DECIM: usize = 16; // 2.75 kHz coarse grid for fast O(N) phase search
 
 /// Align a ladder loop's wrap seam to the best-correlated engine firing cycle
 /// with a long equal-power crossfade, then level slow RMS drift circularly
@@ -198,8 +219,9 @@ fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
         pcm.push(f64::from(i16::from_le_bytes(chunk)));
     }
 
-    // 1. Phase-locked correlation search across up to 250 ms, scored over the
-    // center of the equal-power overlap where both halves carry equal weight.
+    // 1. Two-stage phase-locked correlation search across up to 250 ms:
+    // coarse 16x-decimated scan followed by +/-16 frame full-rate refinement
+    // over the center of the equal-power overlap.
     let fade = LADDER_FADE_FRAMES.min(frames / 3);
     let search = LADDER_SEARCH_FRAMES.min(frames / 4);
     let corr_len = LADDER_CORR_FRAMES.min(fade);
@@ -229,21 +251,21 @@ fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
         if t0 <= fade {
             break;
         }
-        let sc = corr_at(t0, 4);
+        let sc = corr_at(t0, LADDER_SEARCH_DECIM);
         if sc > best_score {
             best_score = sc;
             best_d = d;
         }
-        d += 4;
+        d += LADDER_SEARCH_DECIM;
     }
-    let refine_lo = best_d.saturating_sub(6);
-    let refine_hi = (best_d + 6).min(search);
+    let refine_lo = best_d.saturating_sub(LADDER_SEARCH_DECIM);
+    let refine_hi = (best_d + LADDER_SEARCH_DECIM).min(search);
     for d in refine_lo..=refine_hi {
         let t0 = frames - fade - d;
         if t0 <= fade {
             break;
         }
-        let sc = corr_at(t0, 2);
+        let sc = corr_at(t0, 4);
         if sc > best_score {
             best_score = sc;
             best_d = d;
