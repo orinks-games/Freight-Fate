@@ -166,8 +166,8 @@
 - **The turbo winds up sooner under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
-- **Passing traffic is easier to hear in light rain.** The wipers get louder as rain picks up.
-- **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
+- **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
+- **You can hear both strokes of the wipers.** When you change speed, the blades finish their return first.
 - **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
 - **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
@@ -180,6 +180,7 @@
 
 ### Fixed
 
+- **Raindrops sound softer on the windshield and roof, with less ticking.**
 - **Passing traffic no longer clicks or cuts out when a recording repeats.**
 - **Weather reports now say “1 mile” and “1 degree.”** Temperatures that round to zero lose the minus sign.
 - **Windows updates now replace files even when their size and timestamp stay the same.**
