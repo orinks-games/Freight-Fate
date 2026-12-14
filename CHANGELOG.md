@@ -103,7 +103,6 @@
 - **Page Up and Page Down now move ten options at a time in every menu.**
 - **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
 - **Alt+Left and Alt+Right check your left or right mirror.** You hear whether that lane is clear while traffic audio focuses on that side.
-- **On turbocharged trucks, the turbo spools up under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
 - **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 - **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
@@ -164,7 +163,7 @@
 
 ### Improved
 
-- **The turbo winds up sooner when you accelerate or pull a hill.** It quiets down at cruising speed.
+- **The turbo winds up sooner under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
 - **Passing traffic is easier to hear in light rain.** The wipers get louder as rain picks up.
