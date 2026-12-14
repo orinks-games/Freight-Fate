@@ -30,6 +30,7 @@ pub const RAIN_GLASS_HEAVY_KEY: &str = "cab/rain_glass_heavy";
 pub const FROST_CUE_KEY: &str = "cab/frost_cue";
 pub const FOG_CUE_KEY: &str = "cab/fog_cue";
 pub const GLASS_CLEAR_KEY: &str = "cab/glass_clear";
+pub const SPLITTER_CLICK_KEY: &str = "cab/splitter_click";
 
 const RATE: u32 = 44100;
 
@@ -344,7 +345,48 @@ const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
     (FROST_CUE_KEY, frost_cue_wav),
     (FOG_CUE_KEY, fog_cue_wav),
     (GLASS_CLEAR_KEY, glass_clear_wav),
+    (SPLITTER_CLICK_KEY, splitter_click_wav),
 ];
+
+/// Eaton-style pneumatic range/splitter switch: tactile thumb-toggle detent
+/// followed by a brief air-valve puff and soft range-piston seat click.
+pub fn splitter_click_wav() -> Vec<u8> {
+    let frames = (RATE as f64 * 0.240) as usize;
+    let unit_rms = |mut buf: Vec<f64>| {
+        let rms = (buf.iter().map(|v| v * v).sum::<f64>() / buf.len().max(1) as f64).sqrt();
+        if rms > 0.0 {
+            for v in &mut buf {
+                *v /= rms;
+            }
+        }
+        buf
+    };
+    let body_n = unit_rms(band_noise(frames, 0x5eed_5017, 700.0, 2600.0, 1));
+    let edge_n = unit_rms(band_noise(frames, 0x5eed_5018, 2200.0, 5200.0, 1));
+    let air_n = unit_rms(band_noise(frames, 0x5eed_5019, 1500.0, 8500.0, 1));
+    let seat_n = unit_rms(band_noise(frames, 0x5eed_501a, 250.0, 1100.0, 1));
+
+    let mut mono = vec![0.0; frames];
+    for i in 0..frames {
+        let t = i as f64 / RATE as f64;
+        if t < 0.025 {
+            let e_body = (1.0 - (-t / 0.0008).exp()) * (-t / 0.0055).exp();
+            let e_edge = (1.0 - (-t / 0.0005).exp()) * (-t / 0.0032).exp();
+            mono[i] += 0.90 * e_body * body_n[i] + 0.55 * e_edge * edge_n[i];
+        }
+        if t >= 0.010 {
+            let ta = t - 0.010;
+            let e_air = (1.0 - (-ta / 0.006).exp()) * (-ta / 0.052).exp();
+            mono[i] += 0.72 * e_air * air_n[i];
+        }
+        if (0.058..0.110).contains(&t) {
+            let ts = t - 0.058;
+            let e_seat = (1.0 - (-ts / 0.0012).exp()) * (-ts / 0.009).exp();
+            mono[i] += 0.45 * e_seat * seat_n[i] + 0.22 * e_seat * body_n[i];
+        }
+    }
+    to_wav(&mono, -16.0)
+}
 
 /// Publish synthesized cab placeholders only for keys where no shipped asset
 /// exists (`!is_shipped(key)`), leaving shipped `.ogg`/`.wav` assets unshadowed.
@@ -436,6 +478,7 @@ mod tests {
         assert_eq!(frost_cue_wav(), frost_cue_wav());
         assert_eq!(fog_cue_wav(), fog_cue_wav());
         assert_eq!(glass_clear_wav(), glass_clear_wav());
+        assert_eq!(splitter_click_wav(), splitter_click_wav());
     }
 
     #[test]
@@ -455,6 +498,7 @@ mod tests {
             FROST_CUE_KEY,
             FOG_CUE_KEY,
             GLASS_CLEAR_KEY,
+            SPLITTER_CLICK_KEY,
         ] {
             let (_, ext) = crate::assets_pack::generated_sound(key).unwrap();
             assert_eq!(ext, "wav");

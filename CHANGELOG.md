@@ -163,6 +163,8 @@
 
 ### Improved
 
+- **Manual revs stay full volume and spool down gradually on clutch press.** Shifting between fifth and sixth gear plays a pneumatic splitter click.
+- **Highway engine loops no longer click or pulse at speed.**
 - **The turbo winds up sooner under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.

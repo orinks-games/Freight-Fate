@@ -177,11 +177,130 @@ pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
     Some(out.into())
 }
 
+const LADDER_LOOP_MIN_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2;
+const LADDER_LEVEL_BLOCK_FRAMES: usize = CAB_SAMPLE_RATE as usize / 200; // 5 ms
+const LADDER_LEVEL_HALF_WINDOW_BLOCKS: usize = 40; // +/-200 ms = 400 ms window
+const LADDER_FADE_FRAMES: usize = CAB_SAMPLE_RATE as usize / 20; // 50 ms
+const LADDER_SEARCH_FRAMES: usize = CAB_SAMPLE_RATE as usize / 4; // 250 ms
+
+/// Level slow amplitude drift across a ladder loop and align its wrap seam to
+/// the best-correlated engine firing cycle with a correlation-compensated
+/// crossfade so highway loops play without boundary clicks or volume pulses.
+fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
+    let frames = samples.len() / CAB_FRAME_BYTES;
+    if frames < LADDER_LOOP_MIN_FRAMES {
+        return Some(samples.to_vec());
+    }
+    let mut pcm = Vec::with_capacity(frames * 2);
+    for &chunk in samples.as_chunks::<2>().0 {
+        pcm.push(f64::from(i16::from_le_bytes(chunk)));
+    }
+
+    // 1. Slow RMS leveling over a 400 ms sliding window (5 ms blocks).
+    let blk = LADDER_LEVEL_BLOCK_FRAMES;
+    let nb = frames.div_ceil(blk);
+    let mut blk_e = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let i0 = b * blk * 2;
+        let i1 = ((b + 1) * blk).min(frames) * 2;
+        let seg = &pcm[i0..i1];
+        let e = seg.iter().map(|&x| x * x).sum::<f64>() / seg.len().max(1) as f64;
+        blk_e.push(e);
+    }
+    let mean_rms = (blk_e.iter().sum::<f64>() / nb.max(1) as f64).sqrt();
+    let mut gains = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let w0 = b.saturating_sub(LADDER_LEVEL_HALF_WINDOW_BLOCKS);
+        let w1 = (b + LADDER_LEVEL_HALF_WINDOW_BLOCKS + 1).min(nb);
+        let loc_rms = (blk_e[w0..w1].iter().sum::<f64>() / (w1 - w0) as f64).sqrt();
+        gains.push((mean_rms / loc_rms.max(1.0)).clamp(0.75, 1.33));
+    }
+    for i in 0..frames {
+        let pos_b = i as f64 / blk as f64;
+        let b0 = (pos_b as usize).min(nb - 1);
+        let b1 = (b0 + 1).min(nb - 1);
+        let frac = pos_b - b0 as f64;
+        let g = gains[b0] * (1.0 - frac) + gains[b1] * frac;
+        pcm[i * 2] *= g;
+        pcm[i * 2 + 1] *= g;
+    }
+
+    // 2. Phase-locked correlation search across up to 250 ms.
+    let fade = LADDER_FADE_FRAMES.min(frames / 6);
+    let search = LADDER_SEARCH_FRAMES.min(frames / 3);
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| (pcm[i * 2] + pcm[i * 2 + 1]) * 0.5)
+        .collect();
+    let corr_at = |t0: usize, step: usize| -> f64 {
+        let (mut dot, mut e1, mut e2) = (0.0, 0.0, 0.0);
+        let mut i = 0;
+        while i < fade {
+            let a = mono[i];
+            let b = mono[t0 + i];
+            dot += a * b;
+            e1 += a * a;
+            e2 += b * b;
+            i += step;
+        }
+        dot / ((e1 * e2).sqrt() + 1e-9)
+    };
+    let mut best_d = 0usize;
+    let mut best_score = f64::NEG_INFINITY;
+    let mut d = 0usize;
+    while d <= search {
+        let t0 = frames - fade - d;
+        if t0 <= fade {
+            break;
+        }
+        let sc = corr_at(t0, 4);
+        if sc > best_score {
+            best_score = sc;
+            best_d = d;
+        }
+        d += 4;
+    }
+    let refine_lo = best_d.saturating_sub(6);
+    let refine_hi = (best_d + 6).min(search);
+    for d in refine_lo..=refine_hi {
+        let t0 = frames - fade - d;
+        if t0 <= fade {
+            break;
+        }
+        let sc = corr_at(t0, 2);
+        if sc > best_score {
+            best_score = sc;
+            best_d = d;
+        }
+    }
+    let t0 = frames - fade - best_d;
+    let c_clamped = best_score.clamp(0.0, 1.0);
+
+    // 3. Emit [fade..t0] followed by the correlation-compensated seam crossfade.
+    let mut out = Vec::with_capacity(t0 * CAB_FRAME_BYTES);
+    for &sample in &pcm[fade * 2..t0 * 2] {
+        let v = sample
+            .round()
+            .clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
+        out.extend_from_slice(&v.to_le_bytes());
+    }
+    for i in 0..fade {
+        let u = i as f64 / fade as f64;
+        let norm = ((1.0 - u).powi(2) + u * u + 2.0 * c_clamped * u * (1.0 - u)).sqrt();
+        let w_tail = (1.0 - u) / norm;
+        let w_head = u / norm;
+        for ch in 0..2 {
+            let val = pcm[(t0 + i) * 2 + ch] * w_tail + pcm[i * 2 + ch] * w_head;
+            let v = val.round().clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
+            out.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+    Some(out)
+}
+
 fn cab_loop_samples(key: &str, bytes: &[u8]) -> Option<Vec<u8>> {
     let samples = cab_wav_samples(bytes)?;
     if key.starts_with(super::STEREO_LADDER_PREFIX) {
-        // Cut seamless, so it loops whole.
-        return Some(samples.to_vec());
+        return prepare_ladder_loop_samples(samples);
     }
     let frames = samples.len() / CAB_FRAME_BYTES;
     if let Some(&(_, _, start, end, _)) = cab_loop_row(key, frames) {
@@ -348,5 +467,35 @@ mod tests {
         let wav = hearken::synth::wav_bytes(&[0.0; 10], 44_100);
         ff_core::assets_pack::register_generated_sound(key, wav.clone(), "wav");
         assert_eq!(clips.load(key).as_deref(), Some(&wav[..]));
+    }
+
+    #[test]
+    fn ladder_loop_phase_aligns_and_smooths_wrap_seam() {
+        // 1.2 s synthetic 90 Hz stereo tone with a non-integer cycle count so
+        // raw wrap has a large discontinuity, plus a slow amplitude swell.
+        let frames = CAB_SAMPLE_RATE as usize * 6 / 5;
+        let pcm: Vec<i16> = (0..frames)
+            .flat_map(|i| {
+                let t = i as f64 / f64::from(CAB_SAMPLE_RATE);
+                let swell = 1.0 + 0.18 * (2.0 * std::f64::consts::PI * 0.8 * t).sin();
+                let v =
+                    (9000.0 * swell * (2.0 * std::f64::consts::PI * 93.7 * t).sin()).round() as i16;
+                [v, v]
+            })
+            .collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples("engine_stereo/ladder/p1858", &wav).unwrap();
+        let out_frames = looped.len() / CAB_FRAME_BYTES;
+        assert!(out_frames > frames / 2 && out_frames < frames);
+        let first = i16::from_le_bytes([looped[0], looped[1]]);
+        let last = i16::from_le_bytes([
+            looped[(out_frames - 1) * CAB_FRAME_BYTES],
+            looped[(out_frames - 1) * CAB_FRAME_BYTES + 1],
+        ]);
+        let seam_jump = (i32::from(first) - i32::from(last)).abs();
+        assert!(
+            seam_jump < 400,
+            "expected phase-aligned seam jump < 400, got {seam_jump}"
+        );
     }
 }

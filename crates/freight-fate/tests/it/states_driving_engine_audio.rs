@@ -405,6 +405,11 @@ fn test_manual_clutch_out_ducks_load_but_keeps_live_revs() {
         close(load, SHIFT_LOAD_CAP),
         "live revs, ducked load: {load}"
     );
+    assert_eq!(
+        log.borrow().ducks.last().copied(),
+        Some(1.0),
+        "manual clutch-out keeps full engine volume for rev audibility"
+    );
 
     harness.with_drive(|drive, _| drive.truck_mut().rpm = 1650.0); // the blip climbs
     update_audio(&mut harness, 0.0);
@@ -667,11 +672,36 @@ fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
         truck.transmission.clutch = 1.0; // pedal down
     });
     log.borrow_mut().banks.clear();
+    log.borrow_mut().played.clear();
     harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 5));
     assert_eq!(
         log.borrow().banks.as_slice(),
-        &[("vehicle/shift_auto".to_string(), 1.0)],
+        &[("vehicle/shift_manual".to_string(), 1.0)],
         "the lever clunk, at full level"
+    );
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "low-range 4->5 shift does not cross the range split"
+    );
+
+    // Crossing the 10-speed range split (5 -> 6) adds the splitter click.
+    log.borrow_mut().banks.clear();
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 6));
+    assert_eq!(
+        log.borrow().banks.as_slice(),
+        &[("vehicle/shift_manual".to_string(), 1.0)],
+    );
+    assert!(
+        log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "5->6 range split plays the splitter click: {:#?}",
+        log.borrow().played
     );
 
     // Clutch still down through the lever time: nothing engages, nothing
@@ -688,7 +718,7 @@ fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
     update_audio(&mut harness, 0.0);
     assert_eq!(
         log.borrow().banks.as_slice(),
-        &[("vehicle/shift_auto".to_string(), SHIFT_END_CLUNK_VOLUME)],
+        &[("vehicle/shift_manual".to_string(), SHIFT_END_CLUNK_VOLUME)],
         "the engagement clunk, softer"
     );
 

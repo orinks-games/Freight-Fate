@@ -262,7 +262,14 @@ impl DrivingState {
         if (automatic && shifting) || manual_clutch_out {
             self.shift_recover_t = 0.0;
             cap = SHIFT_LOAD_CAP;
-            duck = SHIFT_DISENGAGE_DUCK;
+            // Manual drivers rely on hearing revs spool and throttle blips
+            // while the clutch is pressed, so keep full volume in manual mode
+            // and only duck automated shift interrupts.
+            duck = if manual_clutch_out {
+                1.0
+            } else {
+                SHIFT_DISENGAGE_DUCK
+            };
             if automatic && self.trip.truck.engine_on {
                 // Marker only: an auto shift is in flight. The voice follows
                 // the live physics rpm, which already sighs down toward the
@@ -281,7 +288,11 @@ impl DrivingState {
             self.shift_recover_t = 1.0f64.min(self.shift_recover_t + step);
             let recovered = shift_recovery_curve(self.shift_recover_t);
             cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
-            duck = SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered;
+            duck = if automatic {
+                SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered
+            } else {
+                1.0
+            };
             if self.shift_hold_rpm.is_some() {
                 if self.trip.truck.engine_on {
                     // Engagement: the gear takes. Keep unloaded braking
@@ -321,7 +332,7 @@ impl DrivingState {
                 self.manual_engage_clunk_pending = false;
             } else if !tr.shifting() && tr.clutch <= 0.5 {
                 ctx.audio.play_bank_with(
-                    "vehicle/shift_auto",
+                    "vehicle/shift_manual",
                     "vehicle/gear_shift",
                     SHIFT_END_CLUNK_VOLUME,
                     0.0,
