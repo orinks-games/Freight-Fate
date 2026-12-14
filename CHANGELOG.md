@@ -14,11 +14,8 @@
 
 ### Added
 
-- **You can hear nearby traffic approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
-- **The turbo winds up sooner when you accelerate or pull a hill.** It fades as you settle into a steady cruise.
-- **Light rain sounds softer in the cab.** You can hear individual drops on the glass without the bubbling sound underneath. Heavy rain drums on the roof and snow brushes across the cab in gusts.
+- **You can hear vehicles approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
 - **Channel 3000 plays Christmas shows, sketches and songs from December 1 through January 1.** Tune to 87.7.
-
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska's spring weight limits now apply.** From April to mid-June, offers on thawing highways carry lighter loads and name the road.
@@ -106,7 +103,7 @@
 - **Page Up and Page Down now move ten options at a time in every menu.**
 - **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
 - **Alt+Left and Alt+Right check your left or right mirror.** You hear whether that lane is clear while traffic audio focuses on that side.
-- **Turbocharged tractors now spool under load and release pressure on shifts, from real Mack recordings.** Rolling the driver window down makes the turbo louder, as an open window does in American Truck Simulator.
+- **On turbocharged trucks, the turbo spools up under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
 - **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 - **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
@@ -167,10 +164,13 @@
 
 ### Improved
 
-- **Weather reports now say “1 mile” and “1 degree.”** Temperatures just below zero round to zero without a minus sign.
-- **Passing traffic is easier to hear in light rain.** The wipers get louder as rain picks up. The dry squeak stays at its usual volume.
-- **The wipers sweep out and back.** You can hear the blades move across the windshield on headphones. Change speeds mid-sweep and they finish the return before picking up the new pace.
-- **The air horn has a lower, fuller sound.** Tap twice for two short blasts, or hold for one long blast. If air pressure is too low, you’ll hear why the horn won’t sound.
+- **The turbo winds up sooner when you accelerate or pull a hill.** It quiets down at cruising speed.
+- **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
+- **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
+- **Passing traffic is easier to hear in light rain.** The wipers get louder as rain picks up.
+- **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
+- **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
+- **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
 - **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
 - **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.
@@ -181,10 +181,11 @@
 
 ### Fixed
 
-- **Passing traffic no longer clicks or cuts out as the same recording repeats.**
+- **Passing traffic no longer clicks or cuts out when a recording repeats.**
+- **Weather reports now say “1 mile” and “1 degree.”** Temperatures that round to zero lose the minus sign.
 - **Windows updates now replace files even when their size and timestamp stay the same.**
 - **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
-- **Keys held while leaving a menu no longer operate the truck when you return to driving.**
+- **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.
   Contributed by Tim ([@trssharp](https://github.com/trssharp)) in [PR #1052](https://github.com/orinks-games/Freight-Fate/pull/1052).
 - **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
 - **The automatic settles into idle as you stop,** with one quiet click as the gear engages. Engine sounds blend smoothly as revs rise and fall.
