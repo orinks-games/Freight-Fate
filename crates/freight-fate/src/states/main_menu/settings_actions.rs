@@ -574,6 +574,12 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
+    pub(super) fn toggle_headphone_traffic(&mut self, ctx: &mut GameContext, _d: i64) {
+        ctx.settings.headphone_traffic = !ctx.settings.headphone_traffic;
+        save_settings(&ctx.settings);
+        self.announce(ctx);
+    }
+
     pub(super) fn toggle_duck_for_speech(&mut self, ctx: &mut GameContext, _d: i64) {
         ctx.settings.duck_audio_for_speech = !ctx.settings.duck_audio_for_speech;
         save_settings(&ctx.settings);

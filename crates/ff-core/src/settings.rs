@@ -893,6 +893,8 @@ settings_fields! {
     auto_climate: bool = true => bool_strict,
     /// Random road hazards frequency ("normal" default or "rare").
     road_hazards: String = "normal" => str_checked,
+    /// Use listener-relative headphone placement for individual nearby vehicles.
+    headphone_traffic: bool = false => bool_strict,
 }
 
 impl Settings {

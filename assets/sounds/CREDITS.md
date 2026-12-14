@@ -83,6 +83,12 @@ current idle, start, and shutdown cues.
 | Stop-bar solid tone | `vehicle/bar_solid.wav` | Original synthesized continuous alert (`sound-test/transverse_strips.py`): the parking-sensor beeps going solid in the bar's final leeway, a calm 400 Hz you can hold for seconds at a time (pitched down from 1250 by ear, 2026-08-03) |
 | Liquid surge, tank trailer | `vehicle/liquid_wash.wav`, `vehicle/liquid_hit.wav`, `vehicle/liquid_hit_lateral.wav` | Original synthesized tank-surge layer (deterministic seeded spectral-domain DSP, `sound-test/liquid_surge.py`): a wash bed held only while the liquid is running, plus the arrival slap through the shell's modal ring, fore-aft and lateral distinguished by ring. Banded 1.5-4 kHz on purpose -- the engine and road beds own everything below a kilohertz and the jake runs at full gain during exactly the deceleration that produces surge |
 
+Sixteen of the traffic loops above were trimmed and crossfaded to remove
+dropouts. Each has a short lead-in and tail outside its marked loop.
+In Headphones mode, Hearken positions the nearby vehicles using Bill Gardner
+and Keith Martin's [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html),
+MIT Media Lab, 1994.
+
 ## Licensed Driving Sounds
 
 The encrypted sound pack includes commercially licensed sounds

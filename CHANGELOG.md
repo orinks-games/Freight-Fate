@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Choose Headphones under Settings > Audio > Traffic sound to hear vehicles approach from behind and pass the cab.** Stereo remains the default.
 - **Channel 3000 plays Christmas shows, sketches and songs from December 1 through January 1.** Tune to 87.7.
 
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
@@ -176,6 +177,7 @@
 
 ### Fixed
 
+- **Passing traffic no longer clicks or cuts out as the same recording repeats.**
 - **Windows updates now replace files even when their size and timestamp stay the same.**
 - **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
 - **Keys held while leaving a menu no longer operate the truck when you return to driving.**

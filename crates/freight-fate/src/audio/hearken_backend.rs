@@ -540,6 +540,8 @@ impl HearkenBackend {
         }
         let bus = if channel == CH_RADIO_FX {
             RADIO_BUS
+        } else if let Some(bus) = self.new_traffic_bus(channel) {
+            bus
         } else {
             bus_of(loop_category(channel))
         };

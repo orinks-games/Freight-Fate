@@ -37,6 +37,7 @@ mod hearken_engine;
 mod hearken_ladder;
 mod hearken_music;
 mod hearken_radio;
+mod hearken_traffic;
 mod null;
 pub mod youtube;
 
@@ -606,6 +607,11 @@ pub trait Audio {
     }
     fn set_loop_volume(&mut self, channel: u32, volume: f64);
     fn set_loop_pan(&mut self, channel: u32, pan: f64);
+    /// One moving vehicle. Backends without headphone processing keep the
+    /// ordinary pan, even when the caller has supplied an azimuth.
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, _azimuth: Option<f64>) {
+        self.set_loop_pan(channel, pan);
+    }
     /// Playback-rate multiplier for a running loop: 1.0 is as recorded,
     /// 0.75 a quarter lower in pitch. A backend without pitch control (the
     /// null one, the fakes) ignores it.

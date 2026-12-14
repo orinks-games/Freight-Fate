@@ -409,6 +409,10 @@ impl Audio for AudioEngine {
         self.backend.set_loop_pan(channel, pan);
     }
 
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, azimuth: Option<f64>) {
+        self.backend.set_traffic_position(channel, pan, azimuth);
+    }
+
     fn set_loop_rate(&mut self, channel: u32, rate: f64) {
         self.backend.set_loop_rate(channel, rate);
     }
