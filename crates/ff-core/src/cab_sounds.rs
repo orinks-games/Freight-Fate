@@ -350,8 +350,10 @@ const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
 
 /// Eaton-style pneumatic range/splitter switch: tactile thumb-toggle detent
 /// followed by a brief air-valve puff and soft range-piston seat click.
+/// Offset 35 ms so the switch snap and air hiss sit cleanly past the initial
+/// gear-lever clunk when layered over `vehicle/shift_manual`.
 pub fn splitter_click_wav() -> Vec<u8> {
-    let frames = (RATE as f64 * 0.240) as usize;
+    let frames = (RATE as f64 * 0.280) as usize;
     let unit_rms = |mut buf: Vec<f64>| {
         let rms = (buf.iter().map(|v| v * v).sum::<f64>() / buf.len().max(1) as f64).sqrt();
         if rms > 0.0 {
@@ -369,23 +371,24 @@ pub fn splitter_click_wav() -> Vec<u8> {
     let mut mono = vec![0.0; frames];
     for i in 0..frames {
         let t = i as f64 / RATE as f64;
-        if t < 0.025 {
-            let e_body = (1.0 - (-t / 0.0008).exp()) * (-t / 0.0055).exp();
-            let e_edge = (1.0 - (-t / 0.0005).exp()) * (-t / 0.0032).exp();
-            mono[i] += 0.90 * e_body * body_n[i] + 0.55 * e_edge * edge_n[i];
+        if (0.035..0.062).contains(&t) {
+            let tc = t - 0.035;
+            let e_body = (1.0 - (-tc / 0.0008).exp()) * (-tc / 0.0055).exp();
+            let e_edge = (1.0 - (-tc / 0.0005).exp()) * (-tc / 0.0032).exp();
+            mono[i] += 0.95 * e_body * body_n[i] + 0.65 * e_edge * edge_n[i];
         }
-        if t >= 0.010 {
-            let ta = t - 0.010;
-            let e_air = (1.0 - (-ta / 0.006).exp()) * (-ta / 0.052).exp();
-            mono[i] += 0.72 * e_air * air_n[i];
+        if t >= 0.045 {
+            let ta = t - 0.045;
+            let e_air = (1.0 - (-ta / 0.006).exp()) * (-ta / 0.055).exp();
+            mono[i] += 0.80 * e_air * air_n[i];
         }
-        if (0.058..0.110).contains(&t) {
-            let ts = t - 0.058;
+        if (0.105..0.165).contains(&t) {
+            let ts = t - 0.105;
             let e_seat = (1.0 - (-ts / 0.0012).exp()) * (-ts / 0.009).exp();
-            mono[i] += 0.45 * e_seat * seat_n[i] + 0.22 * e_seat * body_n[i];
+            mono[i] += 0.50 * e_seat * seat_n[i] + 0.25 * e_seat * body_n[i];
         }
     }
-    to_wav(&mono, -16.0)
+    to_wav(&mono, -6.0)
 }
 
 /// Publish synthesized cab placeholders only for keys where no shipped asset
