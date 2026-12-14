@@ -11,11 +11,11 @@ use super::{
     CHAIN_SNAP_DAMAGE_PCT, CHAIN_WEAR_BARE_MULT, CHAIN_WEAR_OVERSPEED_MULT,
     CHAIN_WEAR_PCT_PER_MILE, CRUISE_MPG, ENGINE_MOTORING_DRAG_FRACTION,
     ENGINE_ROTATING_INERTIA_KG_M2, ENGINE_WEAR_FUEL_PENALTY, ENGINE_WEAR_LUG_PCT_PER_S,
-    ENGINE_WEAR_OVER_REV_PCT_PER_S, ENGINE_WEAR_PCT_PER_H_FULL_LOAD, ENGINE_WEAR_PCT_PER_H_IDLE, G,
-    LUG_RPM_FRACTION, LUG_THROTTLE, MAX_REVERSE_MPS, OVER_REV_RPM_MULT, ROAD_OVERSPEED_RPM_MULT,
-    RUNAWAY_DAMAGE_PCT_PER_S, RUNAWAY_SPEED_MPH, SHIFT_SYNC_BRAKE_FRACTION,
-    SHIFT_SYNC_FUEL_FRACTION, TIRE_WEAR_BRAKING_PCT, TIRE_WEAR_PCT_PER_MILE, TIRE_WINTER,
-    WINTER_TREAD_WEAR_MULT,
+    ENGINE_WEAR_OVER_REV_PCT_PER_S, ENGINE_WEAR_PCT_PER_H_FULL_LOAD, ENGINE_WEAR_PCT_PER_H_IDLE,
+    FREE_REV_FALL_RATE, FREE_REV_RISE_RATE, G, LUG_RPM_FRACTION, LUG_THROTTLE, MAX_REVERSE_MPS,
+    OVER_REV_RPM_MULT, ROAD_OVERSPEED_RPM_MULT, RUNAWAY_DAMAGE_PCT_PER_S, RUNAWAY_SPEED_MPH,
+    SHIFT_SYNC_BRAKE_FRACTION, SHIFT_SYNC_FUEL_FRACTION, TIRE_WEAR_BRAKING_PCT,
+    TIRE_WEAR_PCT_PER_MILE, TIRE_WINTER, WINTER_TREAD_WEAR_MULT,
 };
 
 impl TruckState {
@@ -181,9 +181,7 @@ impl TruckState {
                 // instead of lugging against the held brake or stalling; the
                 // brake, not the driveline, is what keeps the truck stopped.
                 if self.parking_brake && self.velocity_mps.abs() < 0.1 {
-                    let floor = self.idle_floor_rpm();
-                    let target = floor.max(s.idle_rpm + (s.max_rpm - s.idle_rpm) * self.throttle);
-                    self.rpm += (target - self.rpm) * (4.0 * dt).min(1.0);
+                    self.step_free_rev(dt);
                     return;
                 }
                 // Launch regime: in a low gear the clutch slips and the engine
@@ -224,10 +222,20 @@ impl TruckState {
                 self.rpm = (s.max_rpm * ROAD_OVERSPEED_RPM_MULT).min(road_rpm);
             }
         } else {
-            let floor = self.idle_floor_rpm();
-            let target = floor.max(s.idle_rpm + (s.max_rpm - s.idle_rpm) * self.throttle);
-            self.rpm += (target - self.rpm) * (4.0 * dt).min(1.0);
+            self.step_free_rev(dt);
         }
+    }
+
+    fn step_free_rev(&mut self, dt: f64) {
+        let floor = self.idle_floor_rpm();
+        let target = floor
+            .max(self.specs.idle_rpm + (self.specs.max_rpm - self.specs.idle_rpm) * self.throttle);
+        let rate = if target >= self.rpm {
+            FREE_REV_RISE_RATE
+        } else {
+            FREE_REV_FALL_RATE
+        };
+        self.rpm += (target - self.rpm) * (rate * dt).min(1.0);
     }
 
     /// The engine is coupled in fourth or taller with the road turning it

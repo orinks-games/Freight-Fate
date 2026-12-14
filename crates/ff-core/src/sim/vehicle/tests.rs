@@ -2183,3 +2183,34 @@ fn test_a_loaded_truck_builds_speed_in_real_seconds_at_every_pace() {
         );
     }
 }
+
+#[test]
+fn test_clutch_in_spools_down_slowly_while_blip_rises_fast() {
+    let mut t = TruckState::default();
+    t.set_air_ready(false);
+    t.start_engine();
+    t.transmission.automatic = false;
+    t.transmission.gear = 5;
+    t.transmission.clutch = 1.0;
+    t.rpm = 1800.0;
+    t.throttle = 0.0;
+
+    // Holding the clutch for 0.4 s should spool down into the rev-match band
+    // rather than plunging straight to idle (~650 RPM).
+    drive(&mut t, 0.4);
+    assert!(
+        t.rpm > 1250.0 && t.rpm < 1650.0,
+        "expected gradual flywheel spool-down after 0.4 s, got {:.1} RPM",
+        t.rpm
+    );
+
+    // A throttle blip should climb back up much faster than the fall.
+    let before_blip = t.rpm;
+    t.throttle = 1.0;
+    drive(&mut t, 0.25);
+    assert!(
+        t.rpm - before_blip > 350.0,
+        "expected snappy throttle blip, climbed only {:.1} RPM",
+        t.rpm - before_blip
+    );
+}

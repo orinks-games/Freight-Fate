@@ -108,6 +108,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/fan", "The fan, right after the key that set it."),
     ("cab/ac_clutch", "As the fan."),
     (
+        "cab/splitter_click",
+        "Range-split switch cue layered over manual 5-to-6 gear changes.",
+    ),
+    (
         "cab/wiper_swipe",
         "The wipers at the speed you or Automatic wipers set: texture, not \
          a decision.",

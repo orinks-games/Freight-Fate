@@ -364,6 +364,11 @@ pub const SHIFT_SYNC_FUEL_FRACTION: f64 = 0.35;
 /// The share of the engine brake an automated upshift uses to pull the revs
 /// down to sync.
 pub const SHIFT_SYNC_BRAKE_FRACTION: f64 = 0.5;
+/// Uncoupled free-rev rise rate (1/s): snappy throttle blips for rev-matching.
+pub const FREE_REV_RISE_RATE: f64 = 4.0;
+/// Uncoupled free-rev fall rate (1/s): heavy diesel flywheel coasts down over
+/// ~0.71 s time constant instead of snapping straight to idle on clutch press.
+pub const FREE_REV_FALL_RATE: f64 = 1.4;
 
 // -- brake heat -------------------------------------------------------------------
 // Heating is the real dissipated power (service brake force times speed)

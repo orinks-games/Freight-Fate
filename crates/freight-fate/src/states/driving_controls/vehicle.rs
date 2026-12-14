@@ -415,7 +415,14 @@ impl DrivingState {
             // clutch comes back in -- is played by update_audio when it
             // actually happens, the way an automatic's engagement is.
             ctx.audio
-                .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
+                .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
+            // Crossing the 10-speed low/high range split (gears 1-5 <-> 6-10)
+            // flips the pneumatic range/splitter selector.
+            let range_split = from >= 1 && gear >= 1 && (from <= 5) != (gear <= 5);
+            if range_split {
+                ctx.audio
+                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 1.0, 0.0);
+            }
             self.manual_engage_clunk_pending = true;
             if by_touch && from == NEUTRAL && gear >= 1 {
                 // Retires the gear sentence in the touch neutral line.
