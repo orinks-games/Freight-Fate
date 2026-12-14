@@ -14,7 +14,9 @@
 
 ### Added
 
-- **Choose Headphones under Settings > Audio > Traffic sound to hear vehicles approach from behind and pass the cab.** Stereo remains the default.
+- **You can hear nearby traffic approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
+- **The turbo winds up sooner when you accelerate or pull a hill.** It fades as you settle into a steady cruise.
+- **Light rain taps on the glass, heavy rain drums on the roof and snow brushes across the cab in gusts.**
 - **Channel 3000 plays Christmas shows, sketches and songs from December 1 through January 1.** Tune to 87.7.
 
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.

@@ -718,22 +718,6 @@ fn test_settings_menu_f1_has_help_for_every_item() {
 }
 
 #[test]
-fn headphone_traffic_is_opt_in_and_saves_in_both_directions() {
-    let mut app = TestApp::new();
-    open_settings_category(&mut app, "Audio");
-    move_to::<Cat>(&mut app, "Traffic sound: Stereo");
-    key(&mut app, Key::Right);
-    assert!(app.ctx.settings.headphone_traffic);
-    assert!(Settings::load().headphone_traffic);
-    assert!(app.ctx.settings.radio_cab_speakers);
-    assert_eq!(app.ctx.settings.ui_volume, Settings::default().ui_volume);
-    move_to::<Cat>(&mut app, "Traffic sound: Headphones");
-    key(&mut app, Key::Left);
-    assert!(!app.ctx.settings.headphone_traffic);
-    assert!(!Settings::load().headphone_traffic);
-}
-
-#[test]
 fn test_outside_and_road_surface_rows_step_their_own_volume() {
     let mut app = TestApp::new();
     open_settings_category(&mut app, "Audio");
