@@ -388,7 +388,21 @@ pub fn splitter_click_wav() -> Vec<u8> {
             mono[i] += 0.50 * e_seat * seat_n[i] + 0.25 * e_seat * body_n[i];
         }
     }
-    to_wav(&mono, -6.0)
+    // Peak-normalize to -1.5 dBFS so the transient switch snap and pneumatic
+    // air puff cut cleanly through `vehicle/shift_manual` with zero clipped frames.
+    let peak = mono.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    let gain = if peak > 0.0 {
+        0.84 * 32767.0 / peak
+    } else {
+        0.0
+    };
+    let mut samples = Vec::with_capacity(frames * 2);
+    for x in &mono {
+        let v = (x * gain).round().clamp(-32768.0, 32767.0) as i16;
+        samples.push(v);
+        samples.push(v);
+    }
+    write_wav_pcm16(RATE, 2, &samples)
 }
 
 /// Publish synthesized cab placeholders only for keys where no shipped asset
@@ -482,6 +496,18 @@ mod tests {
         assert_eq!(fog_cue_wav(), fog_cue_wav());
         assert_eq!(glass_clear_wav(), glass_clear_wav());
         assert_eq!(splitter_click_wav(), splitter_click_wav());
+    }
+
+    #[test]
+    fn splitter_click_does_not_clip() {
+        let pcm = mono(&splitter_click_wav());
+        let peak = pcm.iter().map(|&v| v.abs()).fold(0.0_f64, f64::max) / 32767.0;
+        assert!(
+            (0.75..=0.90).contains(&peak),
+            "splitter cue peak should be punchy without clipping, got {peak:.3}"
+        );
+        let clipped = pcm.iter().filter(|&&v| v.abs() >= 32766.5).count();
+        assert_eq!(clipped, 0, "splitter cue should have zero clipped frames");
     }
 
     #[test]
