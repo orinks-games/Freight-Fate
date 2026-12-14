@@ -179,13 +179,15 @@ pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
 
 const LADDER_LOOP_MIN_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2;
 const LADDER_LEVEL_BLOCK_FRAMES: usize = CAB_SAMPLE_RATE as usize / 200; // 5 ms
-const LADDER_LEVEL_HALF_WINDOW_BLOCKS: usize = 40; // +/-200 ms = 400 ms window
-const LADDER_FADE_FRAMES: usize = CAB_SAMPLE_RATE as usize / 20; // 50 ms
-const LADDER_SEARCH_FRAMES: usize = CAB_SAMPLE_RATE as usize / 4; // 250 ms
+const LADDER_LEVEL_HALF_WINDOW_BLOCKS: usize = 30; // +/-150 ms = 300 ms circular window
+const LADDER_FADE_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2; // 500 ms equal-power overlap
+const LADDER_SEARCH_FRAMES: usize = CAB_SAMPLE_RATE as usize / 4; // 250 ms phase search
+const LADDER_CORR_FRAMES: usize = CAB_SAMPLE_RATE as usize / 10; // 100 ms correlation window
 
-/// Level slow amplitude drift across a ladder loop and align its wrap seam to
-/// the best-correlated engine firing cycle with a correlation-compensated
-/// crossfade so highway loops play without boundary clicks or volume pulses.
+/// Align a ladder loop's wrap seam to the best-correlated engine firing cycle
+/// with a long equal-power crossfade, then level slow RMS drift circularly
+/// across the assembled loop so highway loops play without boundary clicks,
+/// timbre jumps, or crossfade volume pulses.
 fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
     let frames = samples.len() / CAB_FRAME_BYTES;
     if frames < LADDER_LOOP_MIN_FRAMES {
@@ -196,45 +198,20 @@ fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
         pcm.push(f64::from(i16::from_le_bytes(chunk)));
     }
 
-    // 1. Slow RMS leveling over a 400 ms sliding window (5 ms blocks).
-    let blk = LADDER_LEVEL_BLOCK_FRAMES;
-    let nb = frames.div_ceil(blk);
-    let mut blk_e = Vec::with_capacity(nb);
-    for b in 0..nb {
-        let i0 = b * blk * 2;
-        let i1 = ((b + 1) * blk).min(frames) * 2;
-        let seg = &pcm[i0..i1];
-        let e = seg.iter().map(|&x| x * x).sum::<f64>() / seg.len().max(1) as f64;
-        blk_e.push(e);
-    }
-    let mean_rms = (blk_e.iter().sum::<f64>() / nb.max(1) as f64).sqrt();
-    let mut gains = Vec::with_capacity(nb);
-    for b in 0..nb {
-        let w0 = b.saturating_sub(LADDER_LEVEL_HALF_WINDOW_BLOCKS);
-        let w1 = (b + LADDER_LEVEL_HALF_WINDOW_BLOCKS + 1).min(nb);
-        let loc_rms = (blk_e[w0..w1].iter().sum::<f64>() / (w1 - w0) as f64).sqrt();
-        gains.push((mean_rms / loc_rms.max(1.0)).clamp(0.75, 1.33));
-    }
-    for i in 0..frames {
-        let pos_b = i as f64 / blk as f64;
-        let b0 = (pos_b as usize).min(nb - 1);
-        let b1 = (b0 + 1).min(nb - 1);
-        let frac = pos_b - b0 as f64;
-        let g = gains[b0] * (1.0 - frac) + gains[b1] * frac;
-        pcm[i * 2] *= g;
-        pcm[i * 2 + 1] *= g;
-    }
-
-    // 2. Phase-locked correlation search across up to 250 ms.
-    let fade = LADDER_FADE_FRAMES.min(frames / 6);
-    let search = LADDER_SEARCH_FRAMES.min(frames / 3);
+    // 1. Phase-locked correlation search across up to 250 ms, scored over the
+    // center of the equal-power overlap where both halves carry equal weight.
+    let fade = LADDER_FADE_FRAMES.min(frames / 3);
+    let search = LADDER_SEARCH_FRAMES.min(frames / 4);
+    let corr_len = LADDER_CORR_FRAMES.min(fade);
+    let corr_off = (fade - corr_len) / 2;
     let mono: Vec<f64> = (0..frames)
         .map(|i| (pcm[i * 2] + pcm[i * 2 + 1]) * 0.5)
         .collect();
     let corr_at = |t0: usize, step: usize| -> f64 {
         let (mut dot, mut e1, mut e2) = (0.0, 0.0, 0.0);
-        let mut i = 0;
-        while i < fade {
+        let mut i = corr_off;
+        let end = corr_off + corr_len;
+        while i < end {
             let a = mono[i];
             let b = mono[t0 + i];
             dot += a * b;
@@ -273,24 +250,58 @@ fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
         }
     }
     let t0 = frames - fade - best_d;
-    let c_clamped = best_score.clamp(0.0, 1.0);
 
-    // 3. Emit [fade..t0] followed by the correlation-compensated seam crossfade.
-    let mut out = Vec::with_capacity(t0 * CAB_FRAME_BYTES);
-    for &sample in &pcm[fade * 2..t0 * 2] {
-        let v = sample
-            .round()
-            .clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
-        out.extend_from_slice(&v.to_le_bytes());
-    }
+    // 2. Assemble [fade..t0] followed by the long equal-power seam crossfade.
+    let mut assembled = Vec::with_capacity(t0 * 2);
+    assembled.extend_from_slice(&pcm[fade * 2..t0 * 2]);
+    let half_pi = std::f64::consts::FRAC_PI_2;
     for i in 0..fade {
         let u = i as f64 / fade as f64;
-        let norm = ((1.0 - u).powi(2) + u * u + 2.0 * c_clamped * u * (1.0 - u)).sqrt();
-        let w_tail = (1.0 - u) / norm;
-        let w_head = u / norm;
+        let w_tail = (u * half_pi).cos();
+        let w_head = (u * half_pi).sin();
         for ch in 0..2 {
-            let val = pcm[(t0 + i) * 2 + ch] * w_tail + pcm[i * 2 + ch] * w_head;
-            let v = val.round().clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
+            assembled.push(pcm[(t0 + i) * 2 + ch] * w_tail + pcm[i * 2 + ch] * w_head);
+        }
+    }
+
+    // 3. Circular slow RMS leveling on the assembled loop so any crossfade
+    // energy bump/dip and any recording swell are flattened seamlessly.
+    let out_frames = assembled.len() / 2;
+    let blk = LADDER_LEVEL_BLOCK_FRAMES;
+    let nb = out_frames.div_ceil(blk);
+    let mut blk_e = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let i0 = b * blk * 2;
+        let i1 = ((b + 1) * blk).min(out_frames) * 2;
+        let seg = &assembled[i0..i1];
+        let e = seg.iter().map(|&x| x * x).sum::<f64>() / seg.len().max(1) as f64;
+        blk_e.push(e);
+    }
+    let mean_rms = (blk_e.iter().sum::<f64>() / nb.max(1) as f64).sqrt();
+    let half = LADDER_LEVEL_HALF_WINDOW_BLOCKS.min(nb / 2);
+    let win_len = (half * 2 + 1) as f64;
+    let mut gains = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let mut sum = 0.0;
+        for off in 0..=(half * 2) {
+            let idx = (b + nb + off - half) % nb;
+            sum += blk_e[idx];
+        }
+        let loc_rms = (sum / win_len).sqrt();
+        gains.push((mean_rms / loc_rms.max(1.0)).clamp(0.65, 1.50));
+    }
+
+    let mut out = Vec::with_capacity(out_frames * CAB_FRAME_BYTES);
+    for i in 0..out_frames {
+        let pos_b = i as f64 / blk as f64;
+        let b0 = (pos_b as usize).min(nb - 1);
+        let b1 = (b0 + 1) % nb;
+        let frac = pos_b - b0 as f64;
+        let g = gains[b0] * (1.0 - frac) + gains[b1] * frac;
+        for ch in 0..2 {
+            let v = (assembled[i * 2 + ch] * g)
+                .round()
+                .clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
             out.extend_from_slice(&v.to_le_bytes());
         }
     }
