@@ -4,6 +4,7 @@
 
 use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
 use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, WiperPass, Wipers};
+use ff_core::sim::weather::WeatherKind;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
 
@@ -152,17 +153,25 @@ impl DrivingState {
         }
         if let Some(pass) = windshield_step.pass {
             let cycle = self.cab.windshield.wiper_cycle_key(pass);
-            let key = if crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS) {
-                cycle
+            let has_cycle = crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS);
+            let (key, gain) = if has_cycle {
+                // Leave room for passing traffic. Louder rain on the glass can
+                // mask the blades, and the dry squeak is a warning in any weather.
+                let gain = match (pass, weather) {
+                    (WiperPass::DrySqueak, _) | (_, WeatherKind::Thunderstorm) => 0.55,
+                    (_, WeatherKind::HeavyRain) => 0.40,
+                    _ => 0.28,
+                };
+                (cycle, gain)
             } else {
-                // Older packs and checkouts without the pack still have the
-                // original wet and dry cues or their generated fallbacks.
-                match pass {
+                // Keep the original level for older packs and generated cues.
+                let key = match pass {
                     WiperPass::WetSwipe => WIPER_SWIPE_KEY,
                     WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
-                }
+                };
+                (key, 0.55)
             };
-            ctx.audio.play_with(key, 0.55, 0.0);
+            ctx.audio.play_with(key, gain, 0.0);
         }
         match windshield_step.rain_glass {
             Some((key, gain, rate)) => {

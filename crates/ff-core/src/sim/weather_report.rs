@@ -122,6 +122,22 @@ pub fn wind_line(details: &ObservationDetails, wind_kmh: f64, imperial: bool) ->
     }
 }
 
+/// Live and simulated reports choose the unit after rounding for speech.
+pub(super) fn temperature_phrase(celsius: f64, imperial: bool) -> String {
+    let value = if imperial {
+        celsius * 9.0 / 5.0 + 32.0
+    } else {
+        celsius
+    };
+    let f = round_py_int(value);
+    match (imperial, f) {
+        (true, -1 | 1) => format!("{f} degree"),
+        (true, _) => format!("{f} degrees"),
+        (false, -1 | 1) => format!("{f} degree Celsius"),
+        (false, _) => format!("{f} degrees Celsius"),
+    }
+}
+
 /// One decimal below ten, whole numbers from ten up, no trailing ".0".
 /// The simulated conditions line rounds metric visibility the same way.
 pub(crate) fn short_number(value: f64) -> String {

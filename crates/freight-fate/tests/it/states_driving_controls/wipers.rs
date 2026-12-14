@@ -377,13 +377,30 @@ fn wiper_cycles_follow_the_glass_and_wait_for_the_return_stroke() {
     d.cab.set_wipers(Wipers::High);
     d.update_cab_audio(&mut app.ctx, 0.70);
     d.update_cab_audio(&mut app.ctx, 0.70);
+    d.trip.weather.current = WeatherKind::HeavyRain;
+    d.update_cab_audio(&mut app.ctx, 0.75);
+    d.trip.weather.current = WeatherKind::Thunderstorm;
+    d.update_cab_audio(&mut app.ctx, 0.75);
     d.trip.weather.current = WeatherKind::Clear;
     d.cab.set_windshield_clarity(1.0);
     d.update_cab_audio(&mut app.ctx, 0.75);
     d.cab.set_wipers(Wipers::Off);
     d.update_cab_audio(&mut app.ctx, 2.0);
     let heard = audio.borrow();
-    let keys: Vec<_> = heard.played.iter().map(|(key, ..)| key.as_str())
-        .filter(|key| key.starts_with("cab/wiper_")).collect();
-    assert_eq!(keys, ["cab/wiper_swipe_low_a", "cab/wiper_swipe_high_b", "cab/wiper_squeak_high_a"]);
+    let cycles: Vec<_> = heard
+        .played
+        .iter()
+        .filter(|(key, ..)| key.starts_with("cab/wiper_"))
+        .map(|(key, level, _)| (key.as_str(), *level))
+        .collect();
+    assert_eq!(
+        cycles,
+        [
+            ("cab/wiper_swipe_low_a", 0.28),
+            ("cab/wiper_swipe_high_b", 0.28),
+            ("cab/wiper_swipe_high_a", 0.40),
+            ("cab/wiper_swipe_high_b", 0.55),
+            ("cab/wiper_squeak_high_a", 0.55),
+        ]
+    );
 }

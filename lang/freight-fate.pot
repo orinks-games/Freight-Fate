@@ -19369,7 +19369,7 @@ msgid "{f} degrees Fahrenheit"
 msgstr ""
 
 #. placeholders: {f}
-#: crates/ff-core/src/sim/season.rs crates/ff-core/src/sim/weather.rs crates/freight-fate/src/states/city/weather.rs
+#: crates/ff-core/src/sim/season.rs crates/ff-core/src/sim/weather_report.rs crates/freight-fate/src/states/city/weather.rs
 msgid "{f} degrees Celsius"
 msgstr ""
 
@@ -21488,7 +21488,7 @@ msgid "Cargo temperature {cargo_temp_degrees}"
 msgstr ""
 
 #. placeholders: {f}
-#: crates/ff-core/src/sim/vehicle/hotel.rs crates/ff-core/src/sim/weather.rs crates/freight-fate/src/states/city/weather.rs
+#: crates/ff-core/src/sim/vehicle/hotel.rs crates/ff-core/src/sim/weather_report.rs crates/freight-fate/src/states/city/weather.rs
 msgid "{f} degrees"
 msgstr ""
 
@@ -21660,6 +21660,10 @@ msgstr ""
 msgid "observation {observation}; treated as {value} for driving"
 msgstr ""
 
+#: crates/ff-core/src/sim/weather.rs
+msgid "1 mile"
+msgstr ""
+
 #. placeholders: {g}
 #: crates/ff-core/src/sim/weather.rs
 msgid "{g} miles"
@@ -21773,6 +21777,16 @@ msgstr ""
 #. placeholders: {sustained}
 #: crates/ff-core/src/sim/weather_report.rs
 msgid "Wind: {sustained}."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/ff-core/src/sim/weather_report.rs
+msgid "{f} degree"
+msgstr ""
+
+#. placeholders: {f}
+#: crates/ff-core/src/sim/weather_report.rs
+msgid "{f} degree Celsius"
 msgstr ""
 
 #. placeholders: {distance}

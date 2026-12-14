@@ -96,6 +96,17 @@ fn test_compass_points_round_to_the_nearest_of_eight() {
 }
 
 #[test]
+fn spoken_temperature_uses_the_rounded_number() {
+    assert_eq!(temperature_phrase(-17.2, true), "1 degree");
+    assert_eq!(temperature_phrase(-18.4, true), "-1 degree");
+    assert_eq!(temperature_phrase(-17.8, true), "0 degrees");
+    assert_eq!(temperature_phrase(1.1, false), "1 degree Celsius");
+    assert_eq!(temperature_phrase(-1.3, false), "-1 degree Celsius");
+    assert_eq!(temperature_phrase(-0.1, false), "0 degrees Celsius");
+    assert_eq!(temperature_phrase(1.5, false), "2 degrees Celsius");
+}
+
+#[test]
 fn test_the_visibility_line_uses_short_numbers() {
     let mut d = details();
     assert_eq!(

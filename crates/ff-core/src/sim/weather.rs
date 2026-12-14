@@ -16,7 +16,7 @@ use super::season::{
     adjust_for_calendar, adjust_for_temperature, date_text, real_clock_game_hours, season,
     temperature_c,
 };
-use crate::pyfmt::fmt_f;
+use super::weather_report::temperature_phrase;
 use crate::pyrandom::PyRandom;
 use crate::sim::timezones::{TimeZone, EASTERN};
 use crate::sim::weather_service::WeatherService;
@@ -870,11 +870,7 @@ impl WeatherSystem {
             self.last_observed_temperature
         };
         if let Some(observed) = observed {
-            if imperial {
-                parts.push(format!("{} degrees", fmt_f(observed * 9.0 / 5.0 + 32.0, 0)));
-            } else {
-                parts.push(format!("{} degrees Celsius", fmt_f(observed, 0)));
-            }
+            parts.push(temperature_phrase(observed, imperial));
         }
         let observation = parts.join(", ");
         if observed_kind != self.current {
@@ -1051,14 +1047,12 @@ impl WeatherSystem {
             self.temperature()
         };
         if let Some(temp_c) = temp_c {
-            if imperial {
-                parts.push(format!("{} degrees", fmt_f(temp_c * 9.0 / 5.0 + 32.0, 0)));
-            } else {
-                parts.push(format!("{} degrees Celsius", fmt_f(temp_c, 0)));
-            }
+            parts.push(temperature_phrase(temp_c, imperial));
         }
         if eff.visibility_mi < 2.0 {
-            let visibility = if imperial {
+            let visibility = if imperial && eff.visibility_mi == 1.0 {
+                "1 mile".to_string()
+            } else if imperial {
                 format!("{} miles", fmt_g(eff.visibility_mi))
             } else {
                 // Rounded like the Weather app's Visibility line.

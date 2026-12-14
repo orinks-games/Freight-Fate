@@ -577,7 +577,7 @@ fn test_describe_reads_visibility_with_python_g_formatting() {
     assert_eq!(fog.describe(false, false), "fog, visibility 0.5 kilometers");
     assert_eq!(
         storm.describe(true, false),
-        "thunderstorm, visibility 1 miles, slick roads"
+        "thunderstorm, visibility 1 mile, slick roads"
     );
     assert_eq!(
         storm.describe(false, false),
