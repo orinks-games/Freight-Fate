@@ -180,6 +180,7 @@
 
 ### Fixed
 
+- **Light rain has a softer patter on the windshield and roof.**
 - **Passing traffic no longer clicks or cuts out when a recording repeats.**
 - **Weather reports now say “1 mile” and “1 degree.”** Temperatures that round to zero lose the minus sign.
 - **Windows updates now replace files even when their size and timestamp stay the same.**

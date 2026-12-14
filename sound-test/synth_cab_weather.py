@@ -69,37 +69,40 @@ def light_rain(rng, cab_dir, *, glass=False):
     # The source clips are also in the game as the louder rain layers.
     clip = cab_dir / ("rain_glass_heavy.ogg" if glass else "rain_glass_medium.ogg")
     source, rate = sf.read(clip, always_2d=True)
-    if rate != RATE or source.shape[1] != 2 or len(source) < RATE:
-        raise ValueError(f"Expected at least one second of {RATE} Hz stereo rain in {clip}")
+    max_excerpt = RATE * 4 // 3
+    if rate != RATE or source.shape[1] != 2 or len(source) < max_excerpt:
+        raise ValueError(f"Expected {RATE} Hz stereo rain of at least {max_excerpt} frames in {clip}")
 
-    # Suppress the low rumble and bring out taps that rise above the local
-    # background. Smooth the gain across both channels to preserve direction.
-    source = filtered(source, 800 if glass else 580, 5800 if glass else 4350)
-    source = filtered(source, 550 if glass else 340, 7500)
+    # Keep the body of each drop. A sharp gate on the high frequencies made
+    # the individual taps sound like clicks, especially without engine noise.
+    source = filtered(source, 510 if glass else 350, 3650 if glass else 2870)
+    source = filtered(source, 270 if glass else 225, 4300 if glass else 3300)
     power = np.mean(source**2, axis=1)
-    immediate = ndimage.uniform_filter1d(power, size=300)
-    background = np.maximum(ndimage.uniform_filter1d(power, size=10900), 1e-12)
-    gain = np.clip((immediate / background - 0.93) / 1.3, 0.02, 1)
-    source *= ndimage.uniform_filter1d(gain, size=325)[:, None]
-    source /= np.sqrt(background[:, None])
+    if not np.isfinite(power).all() or not np.any(power):
+        raise ValueError(f"Expected audible, finite rain samples in {clip}")
+    near = ndimage.uniform_filter1d(power, size=950)
+    background = np.maximum(ndimage.uniform_filter1d(power, size=10900), 1e-10)
+    presence = np.clip((near / background) ** 0.46, 0.40, 1.23)
+    source *= ndimage.uniform_filter1d(presence, size=480)[:, None]
+    source /= np.sqrt(np.maximum(np.mean(power), near))[:, None] ** 0.32
 
     # Keep small clusters of real drops intact. Crossfade overlapping excerpts
     # around the loop boundary too, so the 4.5-second recording never restarts.
     n = RATE * (19 if glass else 29)
-    stretch = (0.74, 1.01) if glass else (0.80, 1.08)
+    stretch = (0.93, 1.13) if glass else (0.99, 1.19)
     result = np.zeros((n, 2))
     i = 0
     while i < n:
-        length = rng.integers(RATE // 4, RATE * 2 // 3)
+        length = rng.integers(RATE // 2, max_excerpt)
         start = rng.integers(0, len(source) - length)
         part = source[start:start + length] * signal.windows.tukey(length, 0.42)[:, None]
         duration = round(length * rng.uniform(*stretch))
         layer = signal.resample(part, duration, axis=0)
         pan = rng.uniform(-0.30, 0.30)
         indices = (i + np.arange(duration)) % n
-        result[indices] += layer * rng.uniform(0.48, 1.0) * np.sqrt([1 - pan, 1 + pan])
+        result[indices] += layer * rng.uniform(0.71, 1.0) * np.sqrt([1 - pan, 1 + pan])
         i += round(0.82 * duration)
-    return level(np.tanh(level(result, -15)), -32.5 if glass else -37.0)
+    return level(result, -30.9 if glass else -35.8)
 
 
 def heavy_rain(rng):
