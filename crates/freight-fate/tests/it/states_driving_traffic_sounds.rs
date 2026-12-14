@@ -12,7 +12,8 @@ use freight_fate::audio::{CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_traffic_sounds::{
-    traffic_sound_key, traffic_sound_key_for, traffic_sound_takes,
+    traffic_azimuth, traffic_headphone_gain, traffic_sound_key, traffic_sound_key_for,
+    traffic_sound_takes,
 };
 
 const FRAME: f64 = 1.0 / 60.0;
@@ -103,6 +104,31 @@ fn test_a_car_alongside_on_the_left_is_heard_on_the_left() {
     );
     assert!(heard[0].pan < -0.5, "{heard:?}");
     assert!(heard[0].volume > 0.3, "{heard:?}");
+}
+
+#[test]
+fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_freeway_drive(&mut app);
+    app.ctx.settings.headphone_traffic = true;
+    for (ft, expected) in [(-80.0, -135.0), (0.0, -90.0), (80.0, -45.0)] {
+        drive.trip.traffic_manager.vehicles = vec![car("overtaking", ft, 70.0, 1, "car", &drive)];
+        let v = drive.heard_traffic().remove(0);
+        assert!((v.azimuth - expected).abs() < 0.01, "{v:?}");
+        assert!((v.azimuth + traffic_azimuth(12.0, ft)).abs() < 0.01);
+        drive.update_traffic_sounds(&mut app.ctx, FRAME);
+        let heard = sounds(&log);
+        assert_eq!(heard.len(), 1);
+        // A backend without headphone processing still gets a left pan.
+        assert_eq!(heard[0].pan, v.pan);
+        assert!(v.pan < 0.0);
+        let expected_gain = v.volume * traffic_headphone_gain(v.pan);
+        assert!((heard[0].volume - expected_gain).abs() < 0.001);
+    }
+    assert_eq!(traffic_azimuth(0.0, 0.0), 0.0);
+    assert_eq!(traffic_azimuth(0.0, -30.0).abs(), 180.0);
+    assert_eq!(traffic_headphone_gain(0.0), 1.0);
+    assert_eq!(traffic_headphone_gain(-0.85), traffic_headphone_gain(0.85));
 }
 
 #[test]

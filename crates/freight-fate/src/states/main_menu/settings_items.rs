@@ -556,6 +556,7 @@ impl SettingsCategoryState {
                     adjust(|_s, _ctx, _d| {}),
                     adjust(|s, ctx, d| s.toggle_duck_for_speech(ctx, d)),
                     adjust(|s, ctx, d| s.volume(ctx, "ui_volume", 0.1 * d as f64)),
+                    adjust(|s, ctx, d| s.toggle_headphone_traffic(ctx, d)),
                 ]);
                 actions
             }
@@ -988,6 +989,17 @@ impl SettingsCategoryState {
                 dyn_label(|s| format!("Menu and UI sounds volume: {} percent", pct(s.ui_volume))),
                 adjust(|s, ctx, d| s.volume(ctx, "ui_volume", 0.1 * d as f64)),
                 "Menu movement, selection, warning, and cash sounds.",
+            ),
+            row(
+                dyn_label(|s| {
+                    if s.headphone_traffic {
+                        "Traffic sound: Headphones".to_owned()
+                    } else {
+                        "Traffic sound: Stereo".to_owned()
+                    }
+                }),
+                adjust(|s, ctx, d| s.toggle_headphone_traffic(ctx, d)),
+                "Choose Headphones to hear nearby vehicles move from behind the cab to the front. Use Stereo for speakers.",
             ),
             back_row(),
         ]);

@@ -81,6 +81,8 @@ pub struct HeardVehicle {
     pub distance_ft: f64,
     pub volume: f64,
     pub pan: f64,
+    /// Degrees clockwise from the windshield, including the rear half.
+    pub azimuth: f64,
     pub rate: f64,
 }
 
@@ -173,6 +175,23 @@ pub fn traffic_sound_pan(across_ft: f64, along_ft: f64) -> f64 {
         return 0.0;
     }
     (0.85 * across_ft / spread).clamp(-0.85, 0.85)
+}
+
+/// Retain the same lane separation as stereo at a distance. Pan alone
+/// cannot distinguish an overtaking car from one still up the road.
+pub fn traffic_azimuth(across_ft: f64, along_ft: f64) -> f64 {
+    if across_ft == 0.0 && along_ft == 0.0 {
+        return 0.0;
+    }
+    across_ft.atan2(along_ft * PAN_ALONG_SHARE).to_degrees()
+}
+
+/// Stereo balance turns down the far side. The two-ear filter already
+/// supplies that difference, so match the energy of the original pan
+/// instead of turning down either ear a second time.
+pub fn traffic_headphone_gain(pan: f64) -> f64 {
+    let far = 1.0 - pan.abs().min(1.0);
+    ((1.0 + far * far) * 0.5).sqrt()
 }
 
 /// Playback rate: a slower vehicle sounds lower, and one closing on the cab
@@ -279,6 +298,7 @@ impl DrivingState {
                     * behind_share(along)
                     * rolling_share(vehicle.speed_mph),
                 pan: traffic_sound_pan(across, along),
+                azimuth: traffic_azimuth(across, along),
                 rate: traffic_sound_rate(vehicle.speed_mph, approach),
             });
         }
@@ -307,6 +327,7 @@ impl DrivingState {
                     distance_ft: distance,
                     volume: traffic_sound_volume(distance) * rolling_share(vehicle.speed_mph),
                     pan: traffic_sound_pan(across, setback),
+                    azimuth: traffic_azimuth(across, setback),
                     rate: traffic_sound_rate(vehicle.speed_mph, approach),
                 });
             }
@@ -367,9 +388,14 @@ impl DrivingState {
             // start_loop dedupes on a running key, so this is also the level
             // update, and it restarts the loop if anything stopped it.
             let glance_gain = self.mirror_glance.audio_gain_for_pan(vehicle.pan);
-            let volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0);
+            let azimuth = ctx.settings.headphone_traffic.then_some(vehicle.azimuth);
+            let mut volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0);
+            if azimuth.is_some() {
+                volume *= traffic_headphone_gain(vehicle.pan);
+            }
             ctx.audio.start_loop_with(channel, vehicle.key, volume, 150);
-            ctx.audio.set_loop_pan(channel, vehicle.pan);
+            ctx.audio
+                .set_traffic_position(channel, vehicle.pan, azimuth);
             ctx.audio.set_loop_rate(channel, vehicle.rate);
             if let Some(id) = vehicle.id.strip_prefix("cross:") {
                 if let Some(bubble) = self.cross_bubble.as_mut() {

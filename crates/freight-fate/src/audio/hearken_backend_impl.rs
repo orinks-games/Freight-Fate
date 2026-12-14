@@ -64,6 +64,10 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::set_loop_pan(self, channel, pan);
     }
 
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, azimuth: Option<f64>) {
+        self.position_traffic(channel, pan, azimuth);
+    }
+
     fn set_loop_rate(&mut self, channel: u32, rate: f64) {
         HearkenBackend::set_loop_rate(self, channel, rate);
     }
