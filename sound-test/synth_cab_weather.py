@@ -81,6 +81,17 @@ def glass(rng):
     return level(np.tanh(0.40 * beads + 0.19 * mist), -28.0)
 
 
+def wind(rng):
+    n = RATE * 37
+    gust = drift(rng, n, (2, 3, 5, 9))[:, None]
+    edge = drift(rng, n, (4, 7, 13, 17))[:, None]
+    left = 0.56 + 0.38 * gust + 0.20 * edge
+    sweep = np.column_stack([left[:, 0], np.roll(left[:, 0], int(0.48 * RATE))])
+    door = air(rng, n, 85, 355, 0.34) * (0.78 + 0.42 * gust)
+    seal = air(rng, n, 350, 1020, 0.8) + 0.19 * air(rng, n, 900, 2900, 1.0)
+    return level(door + seal * sweep, -25.5)
+
+
 def powder(rng):
     n = RATE * 31
     gust = drift(rng, n, (2, 5, 8))[:, None]
@@ -114,6 +125,7 @@ def main():
         ("weather/rain_light", rain(np.random.default_rng(540))),
         ("weather/rain_heavy", rain(np.random.default_rng(541), True)),
         ("cab/rain_glass_light", glass(np.random.default_rng(542))),
+        ("weather/wind", wind(np.random.default_rng(544))),
         ("weather/snow_wind", powder(np.random.default_rng(543))),
     ):
         path = args.overlay / (name + ".ogg")

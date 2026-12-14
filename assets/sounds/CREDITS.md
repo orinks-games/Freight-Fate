@@ -129,7 +129,7 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 | Heavy rain | `weather/rain_heavy.ogg` | Original synthesis of a dense shower on the roof. 23-second stereo loop under the recorded windshield layer. |
 | Snow and wind | `weather/snow_wind.ogg` | Original synthesis of dry snow and gusts moving across the cab. 31-second stereo loop. |
 | Fog horn | `weather/fog_horn.ogg` | Distant fog-horn ambience without engine bed |
-| Wind | `weather/wind.ogg` | Isolated wind around the truck cab shell |
+| Wind | `weather/wind.ogg` | Original synthesis of low gusts around the door and air passing the window seals. 37-second stereo loop. |
 | Thunder | `weather/thunder.ogg` | Filtered in-cab thunder one-shot |
 
 ## Route Events And POIs
