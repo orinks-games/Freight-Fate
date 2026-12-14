@@ -1,8 +1,11 @@
 """Build looping cab weather effects for pack-sounds.
 
 Usage: python sound-test/synth_cab_weather.py <overlay directory>
-Requires NumPy, SciPy and SoundFile. Pass --mack with the unmodified licensed
-turbo loop to mix a compressor track alongside the weather effects.
+Requires NumPy, SciPy, SoundFile and FFmpeg with libvorbis. The light rain
+uses rain_glass_medium.ogg and rain_glass_heavy.ogg from assets/sounds/cab.
+Use --cab-dir if you extracted those files elsewhere from the sound pack.
+Pass --mack with the unmodified licensed turbo loop to mix a compressor
+track alongside the weather effects.
 Use the original loop from the 8e0f7d858 pack, not a previously mixed output.
 Keep the licensed input and the loose mix outside the source tree.
 """
@@ -12,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy import signal
+from scipy import ndimage, signal
 
 
 RATE = 44100
@@ -61,24 +64,55 @@ def scatter(rng, n, density, low, high, tail, tone):
     return level(filtered(out[:n], low * 0.55, high * 1.4), 0)
 
 
-def rain(rng, heavy=False):
-    n = RATE * (23 if heavy else 29)
+def light_rain(rng, cab_dir, *, glass=False):
+    # Use separate CC0 car-interior recordings for the roof and windshield.
+    # The source clips are also in the game as the louder rain layers.
+    clip = cab_dir / ("rain_glass_heavy.ogg" if glass else "rain_glass_medium.ogg")
+    source, rate = sf.read(clip, always_2d=True)
+    if rate != RATE or source.shape[1] != 2 or len(source) < RATE:
+        raise ValueError(f"Expected at least one second of {RATE} Hz stereo rain in {clip}")
+
+    # Suppress the low rumble and bring out taps that rise above the local
+    # background. Smooth the gain across both channels to preserve direction.
+    source = filtered(source, 800 if glass else 580, 5800 if glass else 4350)
+    source = filtered(source, 550 if glass else 340, 7500)
+    power = np.mean(source**2, axis=1)
+    immediate = ndimage.uniform_filter1d(power, size=300)
+    background = np.maximum(ndimage.uniform_filter1d(power, size=10900), 1e-12)
+    gain = np.clip((immediate / background - 0.93) / 1.3, 0.02, 1)
+    source *= ndimage.uniform_filter1d(gain, size=325)[:, None]
+    source /= np.sqrt(background[:, None])
+
+    # Keep small clusters of real drops intact. Crossfade overlapping excerpts
+    # around the loop boundary too, so the 4.5-second recording never restarts.
+    n = RATE * (19 if glass else 29)
+    stretch = (0.74, 1.01) if glass else (0.80, 1.08)
+    result = np.zeros((n, 2))
+    i = 0
+    while i < n:
+        length = rng.integers(RATE // 4, RATE * 2 // 3)
+        start = rng.integers(0, len(source) - length)
+        part = source[start:start + length] * signal.windows.tukey(length, 0.42)[:, None]
+        duration = round(length * rng.uniform(*stretch))
+        layer = signal.resample(part, duration, axis=0)
+        pan = rng.uniform(-0.30, 0.30)
+        indices = (i + np.arange(duration)) % n
+        result[indices] += layer * rng.uniform(0.48, 1.0) * np.sqrt([1 - pan, 1 + pan])
+        i += round(0.82 * duration)
+    return level(np.tanh(level(result, -15)), -32.5 if glass else -37.0)
+
+
+def heavy_rain(rng):
+    n = RATE * 23
     shower = drift(rng, n, (2, 3, 7, 11))[:, None]
     # Soft roof impacts sit behind the closer windscreen layer. Keep the
     # wash diffuse so the two sides do not suggest another passing car.
-    roof = scatter(rng, n, 205 if heavy else 65, 325, 1310, 0.010, 0.52)
-    spray = scatter(rng, n, 400 if heavy else 185, 1070, 4020, 0.005, 0.08)
+    roof = scatter(rng, n, 205, 325, 1310, 0.010, 0.52)
+    spray = scatter(rng, n, 400, 1070, 4020, 0.005, 0.08)
     wash = air(rng, n, 310, 2550, 1.1) + 0.25 * air(rng, n, 1820, 5450, 1.7)
-    bed = 0.62 * roof + 0.40 * spray + (1.2 if heavy else 0.66) * wash
+    bed = 0.62 * roof + 0.40 * spray + 1.2 * wash
     bed *= 1.0 + 0.34 * shower
-    return level(np.tanh(bed * 0.27), -24.5 if heavy else -32.0)
-
-
-def glass(rng):
-    n = RATE * 19
-    beads = scatter(rng, n, 34, 530, 1750, 0.012, 0.42)
-    mist = scatter(rng, n, 110, 1200, 3650, 0.005, 0.12)
-    return level(np.tanh(0.40 * beads + 0.19 * mist), -28.0)
+    return level(np.tanh(bed * 0.27), -24.5)
 
 
 def wind(rng):
@@ -120,11 +154,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("overlay", type=Path)
     parser.add_argument("--mack", type=Path)
+    parser.add_argument(
+        "--cab-dir", type=Path,
+        default=Path(__file__).resolve().parents[1] / "assets" / "sounds" / "cab",
+    )
     args = parser.parse_args()
     for name, effect in (
-        ("weather/rain_light", rain(np.random.default_rng(540))),
-        ("weather/rain_heavy", rain(np.random.default_rng(541), True)),
-        ("cab/rain_glass_light", glass(np.random.default_rng(542))),
+        ("weather/rain_light", light_rain(np.random.default_rng(540), args.cab_dir)),
+        ("weather/rain_heavy", heavy_rain(np.random.default_rng(541))),
+        ("cab/rain_glass_light", light_rain(np.random.default_rng(542), args.cab_dir, glass=True)),
         ("weather/wind", wind(np.random.default_rng(544))),
         ("weather/snow_wind", powder(np.random.default_rng(543))),
     ):

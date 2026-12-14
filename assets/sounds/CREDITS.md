@@ -114,7 +114,7 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 | Front wipers, low and high, wet and dry | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
 | Wet windshield wiper swipe (fallback) | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
 | Dry windshield wiper squeak (fallback) | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
-| Light rain on windshield | `cab/rain_glass_light.ogg` | Original synthesis of droplets on glass. The 19-second loop runs independently of the roof and follows truck speed. |
+| Light rain on windshield | `cab/rain_glass_light.ogg` | Short excerpts from "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 19-second stereo loop that follows truck speed. |
 | Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
 | Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |
 | Windshield frost onset cue | `cab/frost_cue.ogg` | "Ice crackles under pressure" by Wigglesworth (https://freesound.org/people/Wigglesworth/sounds/838106/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 0.60s crystalline crackle slice, high-passed at 200 Hz and calibrated to -22.5 dBFS RMS |
@@ -125,7 +125,7 @@ In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated unde
 
 | Sound | File | Description |
 | --- | --- | --- |
-| Light rain | `weather/rain_light.ogg` | Original synthesis of scattered drops and spray on the cab roof. 29-second stereo loop. |
+| Light rain | `weather/rain_light.ogg` | Short excerpts from "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 29-second stereo roof loop. |
 | Heavy rain | `weather/rain_heavy.ogg` | Original synthesis of a dense shower on the roof. 23-second stereo loop under the recorded windshield layer. |
 | Snow and wind | `weather/snow_wind.ogg` | Original synthesis of dry snow and gusts moving across the cab. 31-second stereo loop. |
 | Fog horn | `weather/fog_horn.ogg` | Distant fog-horn ambience without engine bed |
