@@ -165,6 +165,7 @@
 
 ### Improved
 
+- **Weather reports now say “1 mile” and “1 degree.”** Temperatures just below zero round to zero without a minus sign.
 - **Passing traffic is easier to hear in light rain.** The wipers get louder as rain picks up. The dry squeak stays at its usual volume.
 - **The wipers sweep out and back.** You can hear the blades move across the windshield on headphones. Change speeds mid-sweep and they finish the return before picking up the new pace.
 - **The air horn has a lower, fuller sound.** Tap twice for two short blasts, or hold for one long blast. If air pressure is too low, you’ll hear why the horn won’t sound.
