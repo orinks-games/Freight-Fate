@@ -54,6 +54,15 @@ fn ios_touch_surface_allows_direct_touch_without_exposing_a_slider() {
 }
 
 #[test]
+fn ios_touch_surface_requires_voiceover_activation_for_direct_touch() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    assert!(bridge.contains(
+        "self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;"
+    ));
+    assert!(!bridge.contains("UIAccessibilityDirectTouchOptionSilentOnTouch"));
+}
+
+#[test]
 fn ios_custom_actions_are_metadata_on_the_existing_touch_element() {
     let bridge = include_str!("../../ios/ff_touch.m");
     let publish = bridge

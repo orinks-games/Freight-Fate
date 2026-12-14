@@ -83,6 +83,7 @@
 
 - **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
 - **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
+- **On iOS 17 and later, VoiceOver Direct Touch waits for you to activate the game area.**
 - **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**
 - **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
 - **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.

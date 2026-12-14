@@ -816,7 +816,7 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     self.accessibilityHint = @"A flick is one step, a swipe and hold is continuous. Swipe up and hold "
                              @"for gas, swipe down and hold to brake, anywhere on the screen.";
     if (@available(iOS 17.0, *)) {
-        self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionSilentOnTouch;
+        self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;
     }
     NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
     for (NSNotificationName name in @[UISceneWillDeactivateNotification,
