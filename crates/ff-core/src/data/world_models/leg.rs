@@ -200,6 +200,59 @@ impl Leg {
         crate::data::route_words::spoken_road(&self.a, &self.b, &self.highway)
     }
 
+    /// A corridor can list successive roads in either order. Only override
+    /// known itineraries, preserving shared shields and named highway aliases.
+    /// The yard chain ends at a city anchor, sometimes short of the signed road.
+    pub fn departure_target(&self) -> Option<&'static str> {
+        match (self.a.as_str(), self.highway.as_str()) {
+            // BC LKI, Highway 11 at Gladys Avenue: US Border / Hwy 11 South.
+            ("abbotsford_bc_ca", "Hwy 11 / SR 9 / SR 546 / SR 539") => {
+                Some("Highway 11 south toward the U.S. border")
+            }
+            ("bellingham_wa_us", "Hwy 11 / SR 9 / SR 546 / SR 539") => {
+                Some("Guide Meridian north toward Lynden")
+            }
+            ("brandon_mb_ca", "Hwy 10 / Hwy 16 / Hwy 5") => Some("Highway 10 north"),
+            ("dauphin_mb_ca", "Hwy 10 / Hwy 16 / Hwy 5") => Some("Highway 5 east"),
+            (
+                "moncton_nb_ca",
+                "Route 15 / Route 16 / Route 1" | "Route 1A / Route 1 / Route 16 / Route 15",
+            ) => Some("Route 15 east"),
+            ("summerside_pe_ca", "Route 1A / Route 1 / Route 16 / Route 15") => {
+                Some("Route 1A south")
+            }
+            ("charlottetown_pe_ca", "Route 15 / Route 16 / Route 1") => Some("Route 1 west"),
+            ("moncton_nb_ca", "Route 2 / Hwy 104 / Trans-Canada Highway") => Some("Route 2 east"),
+            ("amherst_ns_ca", "Route 2 / Hwy 104 / Trans-Canada Highway") => {
+                Some("Highway 104 west")
+            }
+            ("sandpoint_id_us", "Hwy 3 / Hwy 95 / US 95") => Some("U.S. 95 north"),
+            ("cranbrook_bc_ca", "Hwy 3 / Hwy 95 / US 95") => {
+                Some("Highway 3 west and Highway 95 south")
+            }
+            ("argentia_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Route 100 north")
+            }
+            ("clarenville_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Trans-Canada Highway east")
+            }
+            ("st_johns_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Trans-Canada Highway west")
+            }
+            ("new_york_ny_us", "I-95 / I-84 / I-90") => Some("Interstate 95 north"),
+            ("delta_bc_ca", "Hwy 10 / Hwy 99 / Hwy 15") => Some("Surrey"),
+            ("surrey_bc_ca", "Hwy 10 / Hwy 99 / Hwy 15") => Some("Delta"),
+            _ => None,
+        }
+    }
+
+    pub fn departure_landmark(&self) -> String {
+        match self.departure_target() {
+            Some(target) => format!("the junction for {target}"),
+            None => format!("the {} on-ramp", self.spoken_highway()),
+        }
+    }
+
     /// A leg with no corridor detail (every deferred field empty), as Python's
     /// plain `Leg(a, b, miles, highway, terrain, stops)`.
     pub fn new(

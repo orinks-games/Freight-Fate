@@ -672,7 +672,7 @@ impl DrivingState {
             .as_ref()
             .and_then(|trip| trip.route.legs.first());
         match first {
-            Some(leg) => format!("the {} on-ramp", leg.spoken_highway()),
+            Some(leg) => leg.departure_landmark(),
             None => "the highway on-ramp".to_string(),
         }
     }

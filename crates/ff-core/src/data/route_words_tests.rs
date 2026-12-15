@@ -157,3 +157,38 @@ fn the_state_table_matches_the_world_geography() {
         assert_eq!(states[*code].as_str(), Some(*name), "{code}");
     }
 }
+
+#[test]
+fn departure_guidance_uses_the_local_end_of_an_itinerary() {
+    use crate::data::world_models::Leg;
+    let road = "Hwy 11 / SR 9 / SR 546 / SR 539";
+    let leg = |a, b, name| Leg::new(a, b, 34.0, name, "hills", vec![]);
+    let bc = "abbotsford_bc_ca";
+    let wa = "bellingham_wa_us";
+    let south = leg(bc, wa, road);
+    assert_eq!(
+        south.departure_landmark(),
+        "the junction for Highway 11 south toward the U.S. border"
+    );
+    assert_eq!(south.highway, road);
+    assert_eq!(
+        leg(wa, bc, road).departure_target(),
+        Some("Guide Meridian north toward Lynden")
+    );
+    assert_eq!(
+        leg(
+            "moncton_nb_ca",
+            "summerside_pe_ca",
+            "Route 1A / Route 1 / Route 16 / Route 15"
+        )
+        .departure_target(),
+        Some("Route 15 east")
+    );
+    for name in ["I-90 / I-94", "Hwy 1 / Trans-Canada Highway", "Hwy 11"] {
+        let original = leg(bc, wa, name);
+        assert_eq!(
+            original.departure_landmark(),
+            format!("the {} on-ramp", original.spoken_highway())
+        );
+    }
+}
