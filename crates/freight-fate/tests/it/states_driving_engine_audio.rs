@@ -655,6 +655,48 @@ fn test_jake_pitch_follows_the_revs_so_a_manual_driver_can_hear_the_shift_point(
 }
 
 #[test]
+fn manual_neutral_plays_the_lever_once_without_engaging() {
+    use freight_fate::states::base::Key;
+    let (mut harness, log) = a_drive("Manual Neutral");
+    for keyboard in [true, false] {
+        harness.with_drive(|drive, _| {
+            let tr = &mut drive.truck_mut().transmission;
+            tr.automatic = false;
+            tr.gear = 1;
+            tr.clutch = 1.0;
+        });
+        log.borrow_mut().banks.clear();
+        if keyboard {
+            harness.press_key(Key::N, None);
+            harness.press_key(Key::N, None);
+        } else {
+            use freight_fate::controller::ControllerButton;
+            use freight_fate::states::base::InputEvent;
+            harness.with_drive(|drive, ctx| {
+                drive.handle_controller_event(
+                    ctx,
+                    &InputEvent::ControllerButtonDown {
+                        button: ControllerButton::X,
+                        instance_id: 0,
+                    },
+                );
+            });
+        }
+        harness.with_drive(|drive, _| {
+            let tr = &mut drive.truck_mut().transmission;
+            assert!(tr.in_neutral());
+            tr.clutch = 0.0;
+            tr.shift_timer = 0.0;
+        });
+        update_audio(&mut harness, 0.0);
+        assert_eq!(
+            log.borrow().banks.as_slice(),
+            &[("vehicle/shift_manual".to_string(), 1.0)]
+        );
+    }
+}
+
+#[test]
 fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
     // Automatic shifts are kachunk -- sigh -- kachunk; a manual one used to
     // be a single clunk at the lever and silence when the clutch came back
@@ -695,13 +737,10 @@ fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
         log.borrow().banks.as_slice(),
         &[("vehicle/shift_manual".to_string(), 1.0)],
     );
-    assert!(
-        log.borrow()
-            .played
-            .iter()
-            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
-        "5->6 range split plays the splitter click: {:#?}",
-        log.borrow().played
+    assert_eq!(
+        log.borrow().played.as_slice(),
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        "one quieter splitter click on entry to high range"
     );
 
     // Clutch still down through the lever time: nothing engages, nothing

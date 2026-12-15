@@ -363,9 +363,9 @@ pub fn splitter_click_wav() -> Vec<u8> {
         }
         buf
     };
-    let body_n = unit_rms(band_noise(frames, 0x5eed_5017, 700.0, 2600.0, 1));
-    let edge_n = unit_rms(band_noise(frames, 0x5eed_5018, 2200.0, 5200.0, 1));
-    let air_n = unit_rms(band_noise(frames, 0x5eed_5019, 1500.0, 8500.0, 1));
+    let body_n = unit_rms(band_noise(frames, 0x5eed_5017, 390.0, 1750.0, 1));
+    let edge_n = unit_rms(band_noise(frames, 0x5eed_5018, 1700.0, 3500.0, 1));
+    let air_n = unit_rms(band_noise(frames, 0x5eed_5019, 850.0, 3800.0, 1));
     let seat_n = unit_rms(band_noise(frames, 0x5eed_501a, 250.0, 1100.0, 1));
 
     let mut mono = vec![0.0; frames];
@@ -373,19 +373,19 @@ pub fn splitter_click_wav() -> Vec<u8> {
         let t = i as f64 / RATE as f64;
         if (0.035..0.062).contains(&t) {
             let tc = t - 0.035;
-            let e_body = (1.0 - (-tc / 0.0008).exp()) * (-tc / 0.0055).exp();
-            let e_edge = (1.0 - (-tc / 0.0005).exp()) * (-tc / 0.0032).exp();
-            mono[i] += 0.95 * e_body * body_n[i] + 0.65 * e_edge * edge_n[i];
+            let e_body = (1.0 - (-tc / 0.0018).exp()) * (-tc / 0.0055).exp();
+            let e_edge = (1.0 - (-tc / 0.0012).exp()) * (-tc / 0.0032).exp();
+            mono[i] += 0.95 * e_body * body_n[i] + 0.18 * e_edge * edge_n[i];
         }
         if t >= 0.045 {
             let ta = t - 0.045;
             let e_air = (1.0 - (-ta / 0.006).exp()) * (-ta / 0.055).exp();
-            mono[i] += 0.80 * e_air * air_n[i];
+            mono[i] += 0.35 * e_air * air_n[i];
         }
         if (0.105..0.165).contains(&t) {
             let ts = t - 0.105;
             let e_seat = (1.0 - (-ts / 0.0012).exp()) * (-ts / 0.009).exp();
-            mono[i] += 0.50 * e_seat * seat_n[i] + 0.25 * e_seat * body_n[i];
+            mono[i] += 0.68 * e_seat * seat_n[i] + 0.25 * e_seat * body_n[i];
         }
     }
     // Peak-normalize to -1.5 dBFS so the transient switch snap and pneumatic
