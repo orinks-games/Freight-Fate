@@ -2,58 +2,72 @@
 
 ## Unreleased
 
+## 1.9.8 - 2026-12-16
+
+### Compatibility
+
+- **You can continue your 1.9.7 careers in 1.9.8.** Careers created in the 2.0 alpha still need 2.0.
+
+### Highlights
+
+- **Cruise holds highway speed past towns on the Interstate and slows for your exit.**
+- **You can arm Auto Jake on a gentle grade without losing speed at your cruise setting.**
+- **Even when the lot is full at night, you can save or take a 30-minute break.**
+- **You can turn down birds and insects without losing the sound of rain.** Road surface sounds have their own volume too.
+- **Page Up and Page Down let you skip ten choices at a time in long menus.**
+- **Windows updates now catch outdated files that used to get skipped.**
+
 ### Added
 
-- **Settings, Audio now has Outside sounds volume and Road surface volume.** Birds, insects, rivers, seams and bridge joints no longer share a volume with weather or gameplay cues.
+- **Settings, Audio adds separate controls for Outside sounds volume and Road surface volume.** They inherit your Weather sounds and Gameplay cues levels.
 - **Page Up and Page Down now move ten options at a time in every menu.**
 - **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
-- **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
+- **The weekly Newspaper is available in Driver apps and Online.** It covers driver news, records and carrier standings from orinks.net.
 
 ### Improved
 
-- **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
+- **Menu music and internal radio stations now crossfade between tracks.** DJ breaks, jingles and ads play without gaps.
 
 ### Removed
 
-- **Tires no longer whine on grooved concrete.**
+- **Tires no longer whine on grooved concrete as they did in earlier 1.9 test builds.**
 
 ### Fixed
 
 - **Windows updates replace outdated files even when their size and timestamp match.**
 - **Interstate speed limits stay at highway speeds past towns.** You still slow down for your exit.
-- **Arming Auto Jake at cruising speed on mild grades no longer slows you down.** Cruise uses the service brakes for lower limits on level roads.
-- **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
+- **Auto Jake no longer brakes at cruising speed on mild grades.** Cruise uses service brakes for lower limits on level roads.
+- **Radio status says whether the station is a favorite.** Press O to save it or Shift+O to remove it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)
 - **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
-
-- **Changing the Speech voice on Windows no longer crashes when using SAPI.**
-- **Cruise no longer slows on the highway for a town limit past your exit,** then speeds up again before the exit. It eases to its exit speed by the exit.
+- **Changing your SAPI voice in Speech settings no longer crashes the game on Windows.**
+- **Cruise no longer slows for a town limit beyond your exit.** It slows for the ramp as you approach it.
 - **The ramp curve warning comes before the exit when the truck needs more room than the exit lane to slow.**
 - **The GPS no longer calls a speed limit drop that lies past the exit you are taking.**
-- **The engine cab sound no longer has a short, phasey echo.**
+- **The engine no longer has a short echo inside the cab.**
 - **The Logbook now includes driving, unloading and 30-minute breaks in its entries and daily totals.**
-- **Weather reports and alerts now use the selected language.** Players hear over a thousand fewer English lines.
-- **Town streets at the start and end of a road no longer get the highway's speed limit.** Where no sign is mapped, the town limit applies instead.
-- **Mac VoiceOver users regain immediate key response after switching back to the game.** (Johann Tan, @johanntan; [#810](https://github.com/orinks-games/Freight-Fate/pull/810).)
+- **Weather reports and alerts now use your selected language.**
+- **Town streets at either end of a route use the town limit when no sign is mapped.**
+- **On Mac, keys respond immediately when you switch back to the game with VoiceOver.** (Johann Tan, @johanntan, [#810](https://github.com/orinks-games/Freight-Fate/pull/810))
 - **Chains no longer wear fast in the first 2 miles of bare road.** That leaves room to stop and take them off.
 - **Holding chain speed on cruise no longer wears the chains as if you were speeding.**
-- **Cruise now keeps the truck at chain speed downhill.** It used to drift over and wear the chains faster.
-- **"Too fast for chains" is now spoken every time you go over, not once per drive.**
-- **Left curve calls say "left" again in every language.** They are spoken in English for now.
+- **Cruise now keeps the truck at chain speed downhill.**
+- **You hear "Too fast for chains" each time you exceed chain speed.**
+- **Left curve calls include the direction again in every language.** These calls still play in English.
 - **The hours of service countdown plays a chime again.** The alarm tone is still kept for a violation.
 - **Lines that were said twice or late are now said once, in order.** This covers the first drive, stop arrivals and leaving Settings.
 - **An open weigh station is announced once, then its exit signal.** The stop callout that repeated it is gone.
 - **Report a problem now says plainly when orinks.net cannot be reached.** It used to read the error text aloud.
 - **A successful cloud restore no longer leaves the newer-copy warning in the Cloud backup menu.**
-- **A co-driver braking downhill no longer cancels their own chain stop.** Chains stayed on bare road and broke.
+- **A co-driver who brakes downhill still stops to take off the chains on bare roads.**
 - **Co-driver June's name no longer changes to the month in Vietnamese or Turkish.**
 - **Chain work your co-driver does no longer adds to your fatigue.** You get one note per job when you wake.
 - **A chain control no longer cites a truck that was already on the grade when the snow began.**
 - **The chain law call no longer says "ahead".**
-- **A stop with a full lot at night still offers the 30-minute break and Save at this stop.** Only sleeping there is turned away.
+- **A full lot at night still offers a 30-minute break and Save at this stop.** You need a space to sleep.
 - **Sharp bend calls no longer come on straight road where a divided highway narrows to one road.**
-- **A sharp bend is called in time when cruise is still bringing the truck up to speed.** Pulling away from a yard, the first word of it used to be "too fast", already in the bend.
+- **Sharp bend warnings come early enough to slow down even while cruise is accelerating out of a yard.**
 
 ### Changed
 
@@ -66,12 +80,12 @@
 ### Mobile
 
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
-- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
+- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** (SeanTerry, @SeanTerry01, [#851](https://github.com/orinks-games/Freight-Fate/pull/851))
 - **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
 - **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
 - **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
 - **On iPhone and iPad, the first-day briefing explains how to go back and save your career before returning to the main menu.**
-- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
+- **On Android, Bluetooth keyboard arrows work in menus and while driving even on keyboards with volume wheels.** (SeanTerry, @SeanTerry01, [#853](https://github.com/orinks-games/Freight-Fate/pull/853))
 
 ## 1.9.7 - 2026-11-21
 
