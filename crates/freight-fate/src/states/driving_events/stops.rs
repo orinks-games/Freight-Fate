@@ -101,14 +101,6 @@ impl DrivingState {
             self.say_plain(ctx, message);
             return;
         }
-        if self.in_departure_yard() {
-            if !secure_truck_for_stopped_menu(self, ctx) {
-                self.say_plain(ctx, "Come to a complete stop first.");
-                return;
-            }
-            self.push_yard_sleep_confirmation(ctx);
-            return;
-        }
         let stop = self.trip.nearest_stop_within(1.5).cloned();
         if self.trip.truck.speed_mph() <= DOCKING_MAX_MPH {
             let Some(stop) = stop else {
@@ -118,6 +110,10 @@ impl DrivingState {
                 }
                 if !secure_truck_for_stopped_menu(self, ctx) {
                     self.say_plain(ctx, "Come to a complete stop first.");
+                    return;
+                }
+                if self.in_departure_yard() {
+                    self.push_yard_sleep_confirmation(ctx);
                     return;
                 }
                 let Some(reason) = self.emergency_shoulder_sleep_reason(ctx) else {

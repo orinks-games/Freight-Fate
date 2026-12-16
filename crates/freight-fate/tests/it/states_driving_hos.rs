@@ -1733,6 +1733,33 @@ fn test_canadian_departure_chain_on_us_bound_load_offers_ten_hour_yard_sleep() {
     assert!(!said.contains("8-hour"), "{said}");
 }
 
+#[test]
+fn test_departure_yard_t_opens_nearby_stop_menu_when_in_range() {
+    let mut harness = a_drive("Yard Near Stop");
+    let mut stop = RoadStop::new("Yard Gate Travel Center", 0.5, "travel_center");
+    stop.actions = ["park", "save", "fuel", "food", "break", "sleep"]
+        .iter()
+        .map(|a| a.to_string())
+        .collect();
+    stop.services = ["diesel", "food", "parking"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    stop.parking = "confirmed".to_string();
+    harness.with_drive(move |d, _| {
+        d.trip.stops = vec![stop];
+        d.trip.position_mi = 0.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+
+    press_t(&mut harness);
+    assert!(
+        harness.state_is::<RestStopState>(),
+        "nearby route stop services must not be hidden by yard sleep"
+    );
+}
+
 // -- the snapshot the drive carries ---------------------------------------------------
 
 #[test]
