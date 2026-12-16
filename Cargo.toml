@@ -72,7 +72,7 @@ sdl2 = "0.38"
 #   [patch."https://github.com/orinks-games/hearken"]
 #   hearken = { path = "../hearken/crates/hearken" }
 # to a cargo config (never commit it).
-hearken = { git = "https://github.com/orinks-games/hearken", rev = "8978a787d3208606d7e916bbfc2afa2166c1d866", default-features = false, features = ["kira", "radio"] }
+hearken = { git = "https://github.com/orinks-games/hearken", rev = "95fd79f7d0b94f8496579941fb03d905c055f706", default-features = false, features = ["kira", "radio"] }
 # The engine's signed self-updater, on its own: Freight Fate keeps its own
 # update screens and release tooling, and uses the engine's checks,
 # downloads (only the files that changed, when it can) and swap. The game
