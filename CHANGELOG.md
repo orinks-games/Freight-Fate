@@ -4,6 +4,8 @@
 
 ### Compatibility
 
+- **Known issue — some departure and merge directions stay in English when you choose another language.** This includes Highway 11 south from Abbotsford.
+- **Known issue — shifting through neutral between fifth and sixth skips the splitter click.** Shift directly between those gears to hear it.
 - **1.9 careers carry over on your first 2.0 start, and the originals stay playable in 1.9.** Continue picks the one you played last.
 - **Carried 1.9 Prairie Link drivers now choose a carrier at the terminal.** Stay with Prairie Link or pick another; money, level, trucks and record stay.
 - **Carried 1.9 careers keep the home city their first delivery left from,** instead of wherever the truck was parked.
@@ -172,7 +174,7 @@
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
 - **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
-- **You can hear both strokes of the wipers.** When you change speed, the blades finish their return first.
+- **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
 - **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
 - **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
