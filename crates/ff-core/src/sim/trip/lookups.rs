@@ -79,7 +79,7 @@ impl Trip {
     /// (lanes in the direction of travel, divided) at a route mile, or None
     /// where the lane bake found no tag -- honest absence, speak nothing.
     pub fn lanes_at(&self, mile: Option<f64>) -> Option<(i64, bool)> {
-        let sample_mile = mile.unwrap_or(self.position_mi);
+        let sample_mile = self.lane_road_mile(mile.unwrap_or(self.position_mi));
         let (leg_i, leg_start) = self.leg_at_mile(sample_mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
@@ -100,7 +100,7 @@ impl Trip {
         if let Some((lanes, _)) = self.lanes_at(mile) {
             return 1.max(MAX_DRIVABLE_LANES.min(lanes));
         }
-        let (leg_i, _) = self.leg_at_mile(mile.unwrap_or(self.position_mi));
+        let (leg_i, _) = self.leg_at_mile(self.lane_road_mile(mile.unwrap_or(self.position_mi)));
         let leg = &self.route.legs[leg_i];
         if leg.divided == Some(false) {
             return 1;
@@ -280,6 +280,8 @@ impl Trip {
         if self.active_zone_at(mile).is_some() {
             return (false, None);
         }
+        // On the Interstate past a town: the posting the held limit is.
+        let mile = self.lane_road_mile(mile);
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
@@ -390,12 +392,11 @@ impl Trip {
         best
     }
 
-    pub fn corridor_limit_at(&self, mile: f64) -> f64 {
-        if let Some((until_mi, highway)) = self.town_streets_driven {
-            if mile < until_mi {
-                return highway;
-            }
-        }
+    /// The leg's own reading of the limit, town stretches included, with no
+    /// regard for where the truck actually drives: the input the
+    /// through-town windows are found from. Everything else reads
+    /// [`Trip::corridor_limit_at`].
+    pub fn raw_corridor_limit_at(&self, mile: f64) -> f64 {
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
@@ -425,6 +426,9 @@ impl Trip {
     /// an assumed town stretch, or past the posted town streets it is
     /// leaving. None on the open road.
     pub fn limit_past_town(&self, mile: f64) -> Option<f64> {
+        if self.on_interstate_past_town(mile) {
+            return None;
+        }
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
@@ -463,7 +467,11 @@ impl Trip {
     /// [`TOWN_DEPARTURE_SCAN_MI`] from the start, so cruise handed over on
     /// the streets builds to the highway once the town ends. None on the
     /// open road or when no highway limit comes within the scan.
-    fn highway_limit_leaving_town(&self, mile: f64, leg_start: f64) -> Option<(f64, f64)> {
+    pub(super) fn highway_limit_leaving_town(
+        &self,
+        mile: f64,
+        leg_start: f64,
+    ) -> Option<(f64, f64)> {
         if mile - leg_start > URBAN_RADIUS_MI
             || self.corridor_limit_at(mile) >= GAP_HOLD_HIGHWAY_MPH
         {
@@ -479,39 +487,6 @@ impl Trip {
             }
         }
         None
-    }
-
-    /// The truck drove the origin's own streets to the on-ramp (the facility
-    /// street chain), so the town miles at the start of this trip's first
-    /// leg are behind it: from here they read the highway limit the ramp
-    /// joins, the first highway-speed one within [`TOWN_DEPARTURE_SCAN_MI`].
-    /// Nothing changes where the trip already starts at a highway limit.
-    pub fn join_highway_after_streets(&mut self) {
-        self.town_streets_driven = None;
-        self.town_streets_driven = self.highway_limit_leaving_town(0.0, 0.0);
-    }
-
-    /// The assumed town limit's source where the truck is in a town stretch
-    /// at a leg end, or None. Diagnostic: the agent server's inspector.
-    pub fn town_limit_source_at(&self, mile: f64) -> Option<String> {
-        if self
-            .town_streets_driven
-            .is_some_and(|(until_mi, _)| mile < until_mi)
-        {
-            return None;
-        }
-        let (leg_i, leg_start) = self.leg_at_mile(mile);
-        let leg = &self.route.legs[leg_i];
-        let forward = self.route.cities[leg_i] == leg.a;
-        let offset = if forward {
-            mile - leg_start
-        } else {
-            leg.miles - (mile - leg_start)
-        };
-        self.town_ends
-            .get(leg_i)?
-            .stretch_at(offset)
-            .map(|s| format!("{} mph, {}", s.mph, s.source))
     }
 
     /// The limit a car would be given where the leg has no posting: the
@@ -1329,6 +1304,7 @@ impl Trip {
         if runs.is_empty() {
             return Vec::new();
         }
+        let mut runs = self.lane_runs_past_towns(runs);
         runs.sort_by(|a, b| {
             a.start_mi
                 .partial_cmp(&b.start_mi)

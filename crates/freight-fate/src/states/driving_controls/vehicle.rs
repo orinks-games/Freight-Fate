@@ -27,7 +27,7 @@ impl DrivingState {
     pub fn toggle_engine_brake(&mut self, ctx: &mut GameContext) {
         let foot_on_it = self.held(ctx, Action::Accelerate)
             || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05);
-        if foot_on_it && !self.trip.truck.engine_brake() {
+        if foot_on_it && !self.trip.truck.engine_brake() && !self.auto_jake {
             ctx.say("Release the accelerator before turning the jake on.");
             return;
         }
@@ -47,7 +47,6 @@ impl DrivingState {
             self.auto_jake = true;
             self.auto_jake_hold_mph = Some(5.0f64.max(self.trip.truck.speed_mph()));
             self.auto_jake_cooldown_s = 0.0;
-            self.trip.truck.engine_brake_stage = 1; // the controller climbs from here
             ctx.say("Jake on, automatic.");
             return;
         }
@@ -67,13 +66,15 @@ impl DrivingState {
         if !self.auto_jake_enabled && self.auto_jake {
             // Managing right now: hand the current stage over to the driver.
             self.auto_jake = false;
-            let stage = 1.max(self.trip.truck.engine_brake_stage);
-            self.jake_selected_stage = stage;
-            ctx.say(&format!(
-                "Automatic jake off. Holding stage {}.",
-                jake_stage_word(stage)
-            ));
-            return;
+            let stage = self.trip.truck.engine_brake_stage;
+            if stage > 0 {
+                self.jake_selected_stage = stage;
+                ctx.say(&format!(
+                    "Automatic jake off. Holding stage {}.",
+                    jake_stage_word(stage)
+                ));
+                return;
+            }
         }
         let state = if self.auto_jake_enabled { "on" } else { "off" };
         ctx.say(&format!("Automatic jake {state}."));

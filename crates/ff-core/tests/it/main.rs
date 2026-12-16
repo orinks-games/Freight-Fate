@@ -14,6 +14,7 @@
 //! binary each, which is what process-global state costs.
 
 mod data_support;
+mod sim_stray_posting;
 mod sim_support;
 
 mod data_city_keys;
@@ -64,6 +65,7 @@ mod sim_scale_check_in_guidance;
 mod sim_speech_clocks;
 mod sim_steer_build;
 mod sim_street_detail;
+mod sim_through_town;
 mod sim_town_limits;
 mod sim_traffic_bubble;
 mod sim_traffic_manager;
