@@ -6903,6 +6903,89 @@ msgstr "{items}和{items2}"
 msgid "{join}, and {n}"
 msgstr "{join}和{n}"
 
+msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
+msgstr ""
+
+msgid "Highway 11 south toward the U.S. border"
+msgstr ""
+
+msgid "Guide Meridian north toward Lynden"
+msgstr ""
+
+msgid "Highway 10 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 16 / Hwy 5"
+msgstr ""
+
+msgid "Highway 5 east"
+msgstr ""
+
+msgid "Route 15 / Route 16 / Route 1"
+msgstr ""
+
+msgid "Route 1A / Route 1 / Route 16 / Route 15"
+msgstr ""
+
+msgid "Route 15 east"
+msgstr ""
+
+msgid "Route 1A south"
+msgstr ""
+
+msgid "Route 1 west"
+msgstr ""
+
+msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 2 east"
+msgstr ""
+
+msgid "Highway 104 west"
+msgstr ""
+
+msgid "Hwy 3 / Hwy 95 / US 95"
+msgstr ""
+
+msgid "U.S. 95 north"
+msgstr ""
+
+msgid "Highway 3 west and Highway 95 south"
+msgstr ""
+
+msgid "Route 100 / Route 1 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 100 north"
+msgstr ""
+
+msgid "Trans-Canada Highway east"
+msgstr ""
+
+msgid "Trans-Canada Highway west"
+msgstr ""
+
+msgid "Interstate 95 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 99 / Hwy 15"
+msgstr ""
+
+msgid "Surrey"
+msgstr ""
+
+msgid "Delta"
+msgstr "Delta"
+
+#. placeholders: {target}
+msgid "the junction for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "the {highway} on-ramp"
+msgstr "{highway}入口匝道"
+
 #. placeholders: {a}, {b}, {highway}, {miles}
 msgid "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
 msgstr "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
@@ -20555,9 +20638,6 @@ msgstr "Bravo"
 msgid "Charlie"
 msgstr "Charlie"
 
-msgid "Delta"
-msgstr "Delta"
-
 msgid "Echo"
 msgstr "Echo"
 
@@ -30823,14 +30903,9 @@ msgstr "到了{place}。把车停下。"
 msgid "Come to a stop."
 msgstr "把车停下。"
 
-#. placeholders: {distance}, {merge_highway}
-#. one sentence of a longer line
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "离{merge_highway}入口匝道还有{distance}。"
-
 #. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to the {merge_highway} on-ramp."
-msgstr "{street}。{distance} 至 {merge_highway} 入口匝道。"
+msgid "{street}. {distance} to {merge_highway}."
+msgstr ""
 
 msgid "advance"
 msgstr "advance"
@@ -30838,22 +30913,25 @@ msgstr "advance"
 msgid "near"
 msgstr "near"
 
+#. placeholders: {target}
+msgid "Follow signs for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "Up the ramp onto {highway}"
+msgstr ""
+
 msgid "acceleration lane"
 msgstr "加速车道"
-
-#. placeholders: {merge_highway}
-#. one sentence of a longer line
-msgid "Up the ramp onto {merge_highway}."
-msgstr "沿匝道驶上{merge_highway}。"
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
-msgstr "沿匝道驶上{merge_highway}。加速车道还有{lane_text}。"
 
 #. placeholders: {lane_text}
 #. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "加速车道还有{lane_text}。"
+
+#. placeholders: {merge_highway}, {lane_text}
+msgid "{merge_highway}. {lane_text} of acceleration lane."
+msgstr ""
 
 msgid "merge speed reached"
 msgstr "已达到汇入速度"
@@ -32592,10 +32670,6 @@ msgstr "在城市街道，{street}"
 
 msgid "on the facility approach"
 msgstr "在厂区引道上"
-
-#. placeholders: {highway}
-msgid "the {highway} on-ramp"
-msgstr "{highway}入口匝道"
 
 msgid "the highway on-ramp"
 msgstr "公路入口匝道"
@@ -48696,6 +48770,20 @@ msgstr "巡航设为{speed}，因大风。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "巡航恢复，{speed}，因大风。"
+
+#. A departure without a local override still joins the highway by an on-ramp.
+#. The landmark and ramp instruction are now built separately from the distances.
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "离{merge_highway}入口匝道还有{distance}。"
+
+msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgstr "{street}。{distance} 至 {merge_highway} 入口匝道。"
+
+msgid "Up the ramp onto {merge_highway}."
+msgstr "沿匝道驶上{merge_highway}。"
+
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
+msgstr "沿匝道驶上{merge_highway}。加速车道还有{lane_text}。"
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "车流声：耳机"

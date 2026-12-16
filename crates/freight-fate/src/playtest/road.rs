@@ -705,7 +705,8 @@ fn departure_hits(
             .into_iter()
             .filter_map(|destination| {
                 let mut trip = build_trip(world, &origin_key, &destination, seed)?;
-                let highway = trip.route.legs.first()?.highway.clone();
+                let leg = trip.route.legs.first()?;
+                let highway = leg.departure_target().unwrap_or(&leg.highway).to_owned();
                 let (limit, _) = trip.speed_limit_at(0.0);
                 let destination_name = speakable(world, &destination);
                 Some((

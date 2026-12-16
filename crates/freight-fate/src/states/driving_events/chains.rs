@@ -450,7 +450,7 @@ impl DrivingState {
             .route
             .legs
             .first()
-            .map(|leg| leg.spoken_highway())
+            .map(|leg| leg.departure_landmark())
             .unwrap_or_default();
         let surface = Trip::new(
             route.clone(),
@@ -481,10 +481,7 @@ impl DrivingState {
             let distance = self.trip.distance_text(route.miles());
             let mut opts = SayEvent::queued().priority(EventPriority::Important);
             opts.category = Some(SpeechCategory::Navigation);
-            ctx.say_event_with(
-                format!("{street}. {distance} to the {merge_highway} on-ramp."),
-                opts,
-            );
+            ctx.say_event_with(format!("{street}. {distance} to {merge_highway}."), opts);
             self.mark_start_cue_said();
         }
         true
@@ -525,7 +522,10 @@ impl DrivingState {
             .route
             .legs
             .first()
-            .map(|leg| leg.spoken_highway())
+            .map(|leg| match leg.departure_target() {
+                Some(target) => format!("Follow signs for {target}"),
+                None => format!("Up the ramp onto {}", leg.spoken_highway()),
+            })
             .unwrap_or_default();
         // The acceleration lane is a real stretch of road with a real length,
         // not a moment. Handing straight to the highway meant arriving at the
@@ -583,7 +583,7 @@ impl DrivingState {
         let mut opts = SayEvent::queued().priority(EventPriority::Important);
         opts.category = Some(SpeechCategory::Navigation);
         ctx.say_event_with(
-            format!("Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."),
+            format!("{merge_highway}. {lane_text} of acceleration lane."),
             opts,
         );
     }
