@@ -8633,6 +8633,116 @@ msgstr ""
 msgid "{join}, and {n}"
 msgstr ""
 
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Highway 11 south toward the U.S. border"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Guide Meridian north toward Lynden"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Highway 10 north"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Hwy 10 / Hwy 16 / Hwy 5"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Highway 5 east"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 15 / Route 16 / Route 1"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 1A / Route 1 / Route 16 / Route 15"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 15 east"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 1A south"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 1 west"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 2 east"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Highway 104 west"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Hwy 3 / Hwy 95 / US 95"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "U.S. 95 north"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Highway 3 west and Highway 95 south"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 100 / Route 1 / Trans-Canada Highway"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Route 100 north"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Trans-Canada Highway east"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Trans-Canada Highway west"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Interstate 95 north"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Hwy 10 / Hwy 99 / Hwy 15"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "Surrey"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models/leg.rs crates/freight-fate/src/online_activation.rs
+msgid "Delta"
+msgstr ""
+
+#. placeholders: {target}
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "the junction for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+#: crates/ff-core/src/data/world_models/leg.rs
+msgid "the {highway} on-ramp"
+msgstr ""
+
 #. placeholders: {a}, {b}, {highway}, {miles}
 #: crates/ff-core/src/data/world_models/leg.rs
 msgid "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
@@ -25487,10 +25597,6 @@ msgid "Charlie"
 msgstr ""
 
 #: crates/freight-fate/src/online_activation.rs
-msgid "Delta"
-msgstr ""
-
-#: crates/freight-fate/src/online_activation.rs
 msgid "Echo"
 msgstr ""
 
@@ -38100,15 +38206,9 @@ msgstr ""
 msgid "Come to a stop."
 msgstr ""
 
-#. placeholders: {distance}, {merge_highway}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr ""
-
 #. placeholders: {street}, {distance}, {merge_highway}
 #: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgid "{street}. {distance} to {merge_highway}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/chains.rs crates/freight-fate/src/states/driving_turns.rs
@@ -38119,25 +38219,29 @@ msgstr ""
 msgid "near"
 msgstr ""
 
+#. placeholders: {target}
+#: crates/freight-fate/src/states/driving_events/chains.rs
+msgid "Follow signs for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+#: crates/freight-fate/src/states/driving_events/chains.rs
+msgid "Up the ramp onto {highway}"
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_events/chains.rs crates/freight-fate/src/states/driving_events/cruise.rs crates/freight-fate/src/states/driving_speed_control.rs
 msgid "acceleration lane"
-msgstr ""
-
-#. placeholders: {merge_highway}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "Up the ramp onto {merge_highway}."
-msgstr ""
-
-#. placeholders: {merge_highway}, {lane_text}
-#: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 
 #. placeholders: {lane_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/chains.rs
 msgid "{lane_text} of acceleration lane."
+msgstr ""
+
+#. placeholders: {merge_highway}, {lane_text}
+#: crates/freight-fate/src/states/driving_events/chains.rs
+msgid "{merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/chains.rs
@@ -40333,11 +40437,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_location.rs
 msgid "on the facility approach"
-msgstr ""
-
-#. placeholders: {highway}
-#: crates/freight-fate/src/states/driving_location.rs
-msgid "the {highway} on-ramp"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_location.rs
@@ -59659,4 +59758,22 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "Cruise resuming, {speed} in the high winds."
+msgstr ""
+
+#. A departure without a local override still joins the highway by an on-ramp.
+#. The landmark and ramp instruction are now built separately from the distances.
+#: lang/extra.pot
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr ""
+
+#: lang/extra.pot
+msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgstr ""
+
+#: lang/extra.pot
+msgid "Up the ramp onto {merge_highway}."
+msgstr ""
+
+#: lang/extra.pot
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""

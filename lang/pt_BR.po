@@ -7762,6 +7762,89 @@ msgstr "{items} e {items2}"
 msgid "{join}, and {n}"
 msgstr "{join} e {n}"
 
+msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
+msgstr ""
+
+msgid "Highway 11 south toward the U.S. border"
+msgstr ""
+
+msgid "Guide Meridian north toward Lynden"
+msgstr ""
+
+msgid "Highway 10 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 16 / Hwy 5"
+msgstr ""
+
+msgid "Highway 5 east"
+msgstr ""
+
+msgid "Route 15 / Route 16 / Route 1"
+msgstr ""
+
+msgid "Route 1A / Route 1 / Route 16 / Route 15"
+msgstr ""
+
+msgid "Route 15 east"
+msgstr ""
+
+msgid "Route 1A south"
+msgstr ""
+
+msgid "Route 1 west"
+msgstr ""
+
+msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 2 east"
+msgstr ""
+
+msgid "Highway 104 west"
+msgstr ""
+
+msgid "Hwy 3 / Hwy 95 / US 95"
+msgstr ""
+
+msgid "U.S. 95 north"
+msgstr ""
+
+msgid "Highway 3 west and Highway 95 south"
+msgstr ""
+
+msgid "Route 100 / Route 1 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 100 north"
+msgstr ""
+
+msgid "Trans-Canada Highway east"
+msgstr ""
+
+msgid "Trans-Canada Highway west"
+msgstr ""
+
+msgid "Interstate 95 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 99 / Hwy 15"
+msgstr ""
+
+msgid "Surrey"
+msgstr ""
+
+msgid "Delta"
+msgstr "Delta"
+
+#. placeholders: {target}
+msgid "the junction for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "the {highway} on-ramp"
+msgstr "o acesso à {highway}"
+
 #. placeholders: {a}, {b}, {highway}, {miles}
 msgid "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
 msgstr "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
@@ -22775,9 +22858,6 @@ msgstr "Bravo"
 msgid "Charlie"
 msgstr "Charlie"
 
-msgid "Delta"
-msgstr "Delta"
-
 msgid "Echo"
 msgstr "Echo"
 
@@ -34251,14 +34331,9 @@ msgstr "Em {place}. Pare o caminhão."
 msgid "Come to a stop."
 msgstr "Pare o caminhão."
 
-#. placeholders: {distance}, {merge_highway}
-#. one sentence of a longer line
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "{distance} até o acesso à {merge_highway}."
-
 #. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to the {merge_highway} on-ramp."
-msgstr "{street}. {distance} até o acesso à {merge_highway}."
+msgid "{street}. {distance} to {merge_highway}."
+msgstr ""
 
 msgid "advance"
 msgstr "advance"
@@ -34266,23 +34341,25 @@ msgstr "advance"
 msgid "near"
 msgstr "near"
 
+#. placeholders: {target}
+msgid "Follow signs for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "Up the ramp onto {highway}"
+msgstr ""
+
 msgid "acceleration lane"
 msgstr "faixa de aceleração"
-
-#. placeholders: {merge_highway}
-#. one sentence of a longer line
-msgid "Up the ramp onto {merge_highway}."
-msgstr "Subindo a rampa para a {merge_highway}."
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
-msgstr ""
-"Subindo a rampa para a {merge_highway}. {lane_text} de faixa de aceleração."
 
 #. placeholders: {lane_text}
 #. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "{lane_text} de faixa de aceleração."
+
+#. placeholders: {merge_highway}, {lane_text}
+msgid "{merge_highway}. {lane_text} of acceleration lane."
+msgstr ""
 
 msgid "merge speed reached"
 msgstr "velocidade de entrada alcançada"
@@ -36114,10 +36191,6 @@ msgstr "pelas ruas da cidade, {street}"
 
 msgid "on the facility approach"
 msgstr "no acesso à instalação"
-
-#. placeholders: {highway}
-msgid "the {highway} on-ramp"
-msgstr "o acesso à {highway}"
 
 msgid "the highway on-ramp"
 msgstr "o acesso à rodovia"
@@ -54854,6 +54927,21 @@ msgstr "Piloto automático ligado a {speed} com ventos fortes."
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "Piloto automático retomando, {speed} com ventos fortes."
+
+#. A departure without a local override still joins the highway by an on-ramp.
+#. The landmark and ramp instruction are now built separately from the distances.
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "{distance} até o acesso à {merge_highway}."
+
+msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgstr "{street}. {distance} até o acesso à {merge_highway}."
+
+msgid "Up the ramp onto {merge_highway}."
+msgstr "Subindo a rampa para a {merge_highway}."
+
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
+msgstr ""
+"Subindo a rampa para a {merge_highway}. {lane_text} de faixa de aceleração."
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "Som do trânsito: Fones de ouvido"

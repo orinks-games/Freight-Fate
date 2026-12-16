@@ -6965,6 +6965,89 @@ msgstr "{items}と{items2}"
 msgid "{join}, and {n}"
 msgstr "{join}、そして{n}"
 
+msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
+msgstr ""
+
+msgid "Highway 11 south toward the U.S. border"
+msgstr ""
+
+msgid "Guide Meridian north toward Lynden"
+msgstr ""
+
+msgid "Highway 10 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 16 / Hwy 5"
+msgstr ""
+
+msgid "Highway 5 east"
+msgstr ""
+
+msgid "Route 15 / Route 16 / Route 1"
+msgstr ""
+
+msgid "Route 1A / Route 1 / Route 16 / Route 15"
+msgstr ""
+
+msgid "Route 15 east"
+msgstr ""
+
+msgid "Route 1A south"
+msgstr ""
+
+msgid "Route 1 west"
+msgstr ""
+
+msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 2 east"
+msgstr ""
+
+msgid "Highway 104 west"
+msgstr ""
+
+msgid "Hwy 3 / Hwy 95 / US 95"
+msgstr ""
+
+msgid "U.S. 95 north"
+msgstr ""
+
+msgid "Highway 3 west and Highway 95 south"
+msgstr ""
+
+msgid "Route 100 / Route 1 / Trans-Canada Highway"
+msgstr ""
+
+msgid "Route 100 north"
+msgstr ""
+
+msgid "Trans-Canada Highway east"
+msgstr ""
+
+msgid "Trans-Canada Highway west"
+msgstr ""
+
+msgid "Interstate 95 north"
+msgstr ""
+
+msgid "Hwy 10 / Hwy 99 / Hwy 15"
+msgstr ""
+
+msgid "Surrey"
+msgstr ""
+
+msgid "Delta"
+msgstr "デルタ"
+
+#. placeholders: {target}
+msgid "the junction for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "the {highway} on-ramp"
+msgstr "{highway}の入口ランプ"
+
 #. placeholders: {a}, {b}, {highway}, {miles}
 msgid "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
 msgstr "LazyLeg({a} -> {b}, {highway}, {miles} mi)"
@@ -20815,9 +20898,6 @@ msgstr "ブラボー"
 msgid "Charlie"
 msgstr "チャーリー"
 
-msgid "Delta"
-msgstr "デルタ"
-
 msgid "Echo"
 msgstr "エコー"
 
@@ -31205,14 +31285,9 @@ msgstr "{place}に着きました。停車してください。"
 msgid "Come to a stop."
 msgstr "停車してください。"
 
-#. placeholders: {distance}, {merge_highway}
-#. one sentence of a longer line
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "{merge_highway}の入口ランプまで{distance}です。"
-
 #. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to the {merge_highway} on-ramp."
-msgstr "{street}。{merge_highway}の入口ランプまで{distance}です。"
+msgid "{street}. {distance} to {merge_highway}."
+msgstr ""
 
 msgid "advance"
 msgstr "advance"
@@ -31220,22 +31295,25 @@ msgstr "advance"
 msgid "near"
 msgstr "near"
 
+#. placeholders: {target}
+msgid "Follow signs for {target}"
+msgstr ""
+
+#. placeholders: {highway}
+msgid "Up the ramp onto {highway}"
+msgstr ""
+
 msgid "acceleration lane"
 msgstr "加速車線"
-
-#. placeholders: {merge_highway}
-#. one sentence of a longer line
-msgid "Up the ramp onto {merge_highway}."
-msgstr "ランプを上って{merge_highway}に入ります。"
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
-msgstr "ランプを上って{merge_highway}に入ります。加速車線は{lane_text}です。"
 
 #. placeholders: {lane_text}
 #. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "加速車線は{lane_text}です。"
+
+#. placeholders: {merge_highway}, {lane_text}
+msgid "{merge_highway}. {lane_text} of acceleration lane."
+msgstr ""
 
 msgid "merge speed reached"
 msgstr "合流速度に達しました"
@@ -32977,10 +33055,6 @@ msgstr "市街地、{street}"
 
 msgid "on the facility approach"
 msgstr "施設への進入路"
-
-#. placeholders: {highway}
-msgid "the {highway} on-ramp"
-msgstr "{highway}の入口ランプ"
 
 msgid "the highway on-ramp"
 msgstr "高速道路の入口ランプ"
@@ -49569,6 +49643,20 @@ msgstr "クルーズオン、強風のため{speed}。"
 
 msgid "Cruise resuming, {speed} in the high winds."
 msgstr "クルーズ再開、強風のため{speed}。"
+
+#. A departure without a local override still joins the highway by an on-ramp.
+#. The landmark and ramp instruction are now built separately from the distances.
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "{merge_highway}の入口ランプまで{distance}です。"
+
+msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgstr "{street}。{merge_highway}の入口ランプまで{distance}です。"
+
+msgid "Up the ramp onto {merge_highway}."
+msgstr "ランプを上って{merge_highway}に入ります。"
+
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
+msgstr "ランプを上って{merge_highway}に入ります。加速車線は{lane_text}です。"
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "周囲の車の音：ヘッドホン"
