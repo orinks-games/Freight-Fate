@@ -152,7 +152,7 @@ impl DrivingState {
         }
         if self.trip.truck.transmission.request_gear(NEUTRAL).ok {
             ctx.audio
-                .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
+                .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
             ctx.say("Neutral.");
         }
         self.toggle_engine_with(ctx, Say::queued());
@@ -421,7 +421,7 @@ impl DrivingState {
             let range_split = from >= 1 && gear >= 1 && (from <= 5) != (gear <= 5);
             if range_split {
                 ctx.audio
-                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 1.0, 0.0);
+                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 0.5, 0.0);
             }
             self.manual_engage_clunk_pending = true;
             if by_touch && from == NEUTRAL && gear >= 1 {

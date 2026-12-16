@@ -110,21 +110,23 @@ fn settle_roles(bands: &mut [EngineBand]) {
 
 impl HearkenBackend {
     /// One engine loop, silent, at the engine's pan.
-    pub(super) fn start_engine_loop(&mut self, key: &str) -> Option<hearken::audio::Sound> {
+    fn start_engine_loop(&mut self, key: &str) -> Option<Sound> {
+        self.start_engine_loop_on(key, bus_of(Category::Engine))
+    }
+
+    pub(super) fn start_engine_loop_on(&mut self, key: &str, bus: Bus) -> Option<Sound> {
         let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
         if is_stereo_cab_loop(key) {
             let data = self.sfx_bytes(key)?;
             let data = cab_loop_wav(key, &data).unwrap_or(data);
-            let sound = self
-                .audio
-                .play_clip(key, data, bus_of(Category::Engine), start);
+            let sound = self.audio.play_clip(key, data, bus, start);
             if sound == Sound::NONE {
                 log::warn!("Could not play {key}");
                 return None;
             }
             return Some(sound);
         }
-        self.start_sfx(key, bus_of(Category::Engine), start)
+        self.start_sfx(key, bus, start)
     }
 
     fn start_engine_bands(&mut self, bands: &[CabLoop]) {
@@ -673,6 +675,13 @@ mod tests {
                     heard.len()
                 );
                 for band in heard {
+                    let key = &engine.engine_ladder[band.band].key;
+                    let channel = recording.channel_of(key).unwrap();
+                    assert_eq!(
+                        recording.inserted(channel),
+                        band.role == BandRole::Pull,
+                        "{key}"
+                    );
                     assert!(
                         (band.last_rate - 1.0).abs() <= super::super::LADDER_PITCH_WINDOW + 1e-9,
                         "{rpm}: loop at {} plays at {}",

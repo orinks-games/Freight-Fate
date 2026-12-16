@@ -15,9 +15,9 @@ use hearken::audio::{Bus, Sound, Start};
 use serde::Deserialize;
 
 use super::assets::asset_bytes;
-use super::backend::Category;
-use super::hearken_backend::{bus_of, BandRole, EngineBand, HearkenBackend};
+use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::cab_loop_wav;
+use super::hearken_powertrain::engine_bus;
 use super::{ladder_weights, STEREO_LADDER_MANIFEST_KEY, STEREO_LADDER_PREFIX};
 
 /// A loop stays running while the engine is within this ratio of its
@@ -205,6 +205,7 @@ impl HearkenBackend {
             .iter()
             .map(|band| (band.native, band.role))
             .collect();
+        self.powertrain.set_load(throttle);
         let shares = ladder_volumes(&roles, rpm, throttle);
         let lowest = roles.first().map_or(0.0, |(native, _)| *native);
         let starter_running = self.engine_ignition.starter().is_some();
@@ -269,7 +270,13 @@ impl HearkenBackend {
             .map(|&i| format!("{}@{frames}", self.engine_ladder[i].key))
             .collect();
         let mut starts = vec![(super::STEREO_ENGINE_START_KEY, bus, start)];
-        starts.extend(keys.iter().map(|key| (key.as_str(), bus, loop_config)));
+        starts.extend(keys.iter().zip(&first).map(|(key, &i)| {
+            (
+                key.as_str(),
+                engine_bus(self.engine_ladder[i].role),
+                loop_config,
+            )
+        }));
         let sounds = self.audio.start_together(&starts);
         if sounds.contains(&Sound::NONE) {
             for sound in sounds {
@@ -300,16 +307,15 @@ impl HearkenBackend {
     fn start_ladder_loop(&mut self, i: usize) -> Option<Sound> {
         let cab = self.engine_ladder.get(i)?;
         let (key, clip) = (cab.key.clone(), cab.clip.clone());
+        let bus = engine_bus(cab.role);
         let Some(clip) = clip else {
-            return self.start_engine_loop(&key);
+            return self.start_engine_loop_on(&key, bus);
         };
         if !self.sfx_allowed(&key) {
             return None;
         }
         let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
-        let sound = self
-            .audio
-            .play_clip(&key, clip, bus_of(Category::Engine), start);
+        let sound = self.audio.play_clip(&key, clip, bus, start);
         if sound == Sound::NONE {
             log::warn!("Could not play {key}");
             return None;

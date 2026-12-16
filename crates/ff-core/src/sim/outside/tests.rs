@@ -163,18 +163,30 @@ fn the_mix_follows_the_glass_and_the_road() {
     let half = bed_mix(0.8, 0.5, 0.5, 0.75);
     assert!((half.open - 0.2).abs() < 1e-9, "{half:?}");
     assert!((half.sealed - 0.3).abs() < 1e-9, "{half:?}");
+    let road_mask = |speed| BIRDS.road_masks(speed).0;
     assert_eq!(road_mask(0.0), 1.0);
-    assert_eq!(road_mask(30.0), 0.5);
-    assert_eq!(road_mask(45.0), 0.5);
-    assert!((road_mask(15.0) - 0.75).abs() < 1e-9);
+    assert_eq!(road_mask(30.0), BIRDS.open_road_floor);
+    assert_eq!(road_mask(45.0), BIRDS.open_road_floor);
+    assert!(road_mask(3.0) > 0.95);
+    assert!(road_mask(20.0) < 0.18);
+    for i in 0..300 {
+        let speed = f64::from(i) / 10.0;
+        assert!(road_mask(speed + 0.1) <= road_mask(speed));
+    }
     assert_eq!(road_mask_to(30.0, 0.8), 0.8);
     assert_eq!(road_mask_to(0.0, 0.8), 1.0);
 }
 
 #[test]
 fn the_closed_window_ducks_insects_below_road_at_highway_speed() {
-    const { assert!(INSECTS.sealed_road_floor < ROAD_FLOOR && INSECTS.sealed_road_floor > 0.0) };
-    assert_eq!(BIRDS.sealed_road_floor, ROAD_FLOOR);
+    let (open_insects, insects) = INSECTS.road_masks(25.0);
+    let (open_birds, birds) = BIRDS.road_masks(25.0);
+    assert!(birds > 0.0 && birds < open_birds && open_birds <= 0.15);
+    assert!(insects > 0.25 && insects < open_insects && open_insects < 0.4);
+    for bed in [INSECTS, BIRDS] {
+        assert_eq!(bed.road_masks(0.0), (1.0, 1.0));
+    }
+    assert_eq!(RIVER.road_masks(30.0), (1.0, 1.0));
 }
 
 #[test]

@@ -2,14 +2,18 @@
 //! the wind through the open window, the blower, the lift the open window
 //! gives the outside, and edge-triggered frost/fog/clear cues.
 
-use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
-use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, WiperPass, Wipers};
+use ff_core::cab_sounds::{
+    FAN_KEY, WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY,
+};
+use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, Window, WiperPass, Wipers};
 use ff_core::sim::weather::WeatherKind;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
 
 use crate::app::{GameContext, SayEvent};
-use crate::audio::{RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_RAIN_GLASS};
+use crate::audio::{
+    RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, WINDOW_TRAVEL_TAIL,
+};
 use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 
@@ -17,6 +21,52 @@ use crate::states::driving::DrivingState;
 const WIND_RUSH_PAN: f64 = -0.5;
 
 impl DrivingState {
+    /// One channel follows the glass. A reversal cuts the old direction
+    /// short, and only arriving at an end can play its stop.
+    pub(in crate::states) fn sync_window_audio(&self, ctx: &mut GameContext, before: Window) {
+        let now = self.cab.window();
+        let moving = matches!(now, Window::Lowering { .. } | Window::Raising { .. });
+        if !moving && before == now {
+            return;
+        }
+        let (switch, travel, stop) = if now.switched_open() {
+            (
+                "cab/window_lower_switch",
+                "cab/window_lower",
+                "cab/window_bottom",
+            )
+        } else {
+            (
+                "cab/window_raise_switch",
+                "cab/window_raise",
+                "cab/window_seal",
+            )
+        };
+        let audio = &mut ctx.audio;
+        let pressed = before.switched_open() != now.switched_open();
+        if !moving || pressed {
+            audio.stop_loop_with(CH_CAB_WINDOW, 25);
+        }
+        let recorded = audio.has_asset(travel) && audio.has_asset(stop) && audio.has_asset(switch);
+        if !moving {
+            if recorded {
+                audio.play_with(stop, 0.82, WIND_RUSH_PAN);
+            }
+            return;
+        }
+        if recorded {
+            // A resume can restart travel, but only a real press clicks.
+            if pressed {
+                audio.play_with(switch, 0.86, WIND_RUSH_PAN);
+            }
+            audio.start_sustain_loop_with(CH_CAB_WINDOW, travel, WINDOW_TRAVEL_TAIL, 0.86);
+        } else {
+            // A legacy pack or a clean clone has one motor with a built-in stop.
+            audio.start_loop_with(CH_CAB_WINDOW, WINDOW_MOTOR_KEY, 0.6, 15);
+        }
+        audio.set_loop_pan(CH_CAB_WINDOW, WIND_RUSH_PAN);
+    }
+
     /// Stage cab & windshield playtest overrides onto `cab`.
     pub fn apply_playtest_cab(cab: &mut CabState, ctx: &GameContext) {
         if let Some(down) = ctx.playtest_window_down {
@@ -77,7 +127,9 @@ impl DrivingState {
     /// Called first in `update_audio`, so the road and weather loops set
     /// later in the same frame already carry the window's lift.
     pub fn update_cab_audio(&mut self, ctx: &mut GameContext, dt: f64) {
+        let before = self.cab.window();
         self.cab.step(dt);
+        self.sync_window_audio(ctx, before);
         ctx.audio.set_outside_lift(self.cab.outside_lift());
         self.apply_radio_voicing(ctx);
 
