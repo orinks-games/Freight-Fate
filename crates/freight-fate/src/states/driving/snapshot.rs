@@ -461,6 +461,15 @@ impl DrivingState {
         }
         state.resumed = true;
         state.facility_streets_on = facility_streets;
+        // Saved on the highway after the origin's streets were driven: the
+        // town miles the on-ramp replaced read the highway limit again, as
+        // they did before the save. A save on those streets re-enters them
+        // below, and the on-ramp does this itself.
+        if !b(data, "departure_chain", false) && state.departure_chain_route(ctx).is_some() {
+            state.trip.join_highway_after_streets();
+            state.trip.announced_speed_limit =
+                Some(state.trip.corridor_limit_at(state.trip.position_mi));
+        }
         state.start_damage = f(data, "start_damage", state.start_damage);
         // A save from before the damage bands carries neither key: derive
         // the announced band from the damage it does carry, so a resumed

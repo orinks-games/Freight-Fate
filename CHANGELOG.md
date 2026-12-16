@@ -19,6 +19,9 @@
 
 ### Fixed
 
+- **Windows updates replace outdated files even when their size and timestamp match.**
+- **Interstate speed limits stay at highway speeds past towns.** You still slow down for your exit.
+- **Arming Auto Jake at cruising speed on mild grades no longer slows you down.** Cruise uses the service brakes for lower limits on level roads.
 - **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)
