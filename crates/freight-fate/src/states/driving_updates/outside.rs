@@ -8,9 +8,8 @@
 //! crossfade of two aligned recordings.
 
 use ff_core::sim::outside::{
-    bed_mix, road_mask, road_mask_to, scene_bed, Bed, BedFader, DayPhase, OutsideConditions,
-    OutsideScene, NATURE_LEVEL, RIVER, SCENE_FADE_S, WATER_FADE_IN_S, WATER_FADE_OUT_S,
-    WATER_LEVEL,
+    bed_mix, scene_bed, Bed, BedFader, DayPhase, OutsideConditions, OutsideScene, NATURE_LEVEL,
+    RIVER, SCENE_FADE_S, WATER_FADE_IN_S, WATER_FADE_OUT_S, WATER_LEVEL,
 };
 
 use crate::app::GameContext;
@@ -64,16 +63,13 @@ impl DrivingState {
         let glass = self.cab.glass();
         let speed = self.trip.truck.velocity_mps;
         let (nature, river) = (o.nature, o.river);
-        let masks = nature.bed.map_or((1.0, 1.0), |bed| {
-            (road_mask(speed), road_mask_to(speed, bed.sealed_road_floor))
-        });
         play_bed(
             ctx,
             (CH_NATURE_SEALED, CH_NATURE_OPEN),
             nature,
             NATURE_LEVEL,
             glass,
-            masks,
+            speed,
         );
         // The tires do not cover the river: it is short, and it is the point.
         play_bed(
@@ -82,7 +78,7 @@ impl DrivingState {
             river,
             WATER_LEVEL,
             glass,
-            (1.0, 1.0),
+            speed,
         );
     }
 }
@@ -94,13 +90,15 @@ fn play_bed(
     fader: BedFader,
     level: f64,
     glass: f64,
-    (open_mask, sealed_mask): (f64, f64),
+    speed: f64,
 ) {
-    let Some(Bed { open, sealed, .. }) = fader.bed else {
+    let Some(bed) = fader.bed else {
         ctx.audio.stop_loop_with(sealed_ch, STOP_FADE_MS);
         ctx.audio.stop_loop_with(open_ch, STOP_FADE_MS);
         return;
     };
+    let Bed { open, sealed, .. } = bed;
+    let (open_mask, sealed_mask) = bed.road_masks(speed);
     let mix = bed_mix(level * fader.level, glass, open_mask, sealed_mask);
     // Same key as last frame: the backend only moves the level.
     ctx.audio.start_loop_with(sealed_ch, sealed, mix.sealed, 0);

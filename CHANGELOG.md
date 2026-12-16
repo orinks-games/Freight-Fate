@@ -163,9 +163,12 @@
 
 ### Improved
 
-- **Manual revs stay full volume and spool down gradually on clutch press.** Shifting between fifth and sixth gear plays a pneumatic splitter click.
-- **Highway engine loops no longer click or pulse at speed.**
-- **The turbo winds up sooner under load and releases pressure on shifts.** Roll down the driver’s window to hear it more clearly.
+- **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
+- **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
+- **The engine sounds steadier on the highway near 1,850 RPM.** You’ll hear more low rumble pulling a heavy load.
+- **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
+- **The turbo whistle rises under load.** Roll down the driver’s window to hear more air escape on shifts.
+- **You can hear the engine rev against the parking brake without the turbo winding up.**
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
 - **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
@@ -266,7 +269,7 @@
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)
 - **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
-- **Night insects through a closed cab window are now quieter at highway speed.**
+- **Birds and insects fade as you pick up speed.** Slow down or open the driver’s window to hear more outside.
 - **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
 - **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
 - **Cruise no longer slows on the highway for a town limit past your exit,** then speeds up again before the exit. It eases to its exit speed by the exit.

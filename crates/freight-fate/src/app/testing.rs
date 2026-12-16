@@ -448,6 +448,8 @@ pub fn stepping_clock(step: f64) -> ff_core::speech_pacing::Clock {
 /// What a [`RecordingAudio`] was asked to do.
 #[derive(Debug, Default)]
 pub struct AudioCalls {
+    /// Assets to withhold when exercising a fallback. All others are present.
+    pub missing_assets: Vec<String>,
     /// `play(key, volume, pan)` in order.
     pub played: Vec<(String, f64, f64)>,
     /// `set_speech_duck(level)` in order.
@@ -566,8 +568,13 @@ impl Audio for RecordingAudio {
         self.log.borrow_mut().ducks.push(duck);
     }
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn has_asset(&mut self, _key: &str) -> bool {
-        true
+    fn has_asset(&mut self, key: &str) -> bool {
+        !self
+            .log
+            .borrow()
+            .missing_assets
+            .iter()
+            .any(|asset| asset == key)
     }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, _fade_ms: u32) {
         let mut log = self.log.borrow_mut();
@@ -613,13 +620,16 @@ impl Audio for RecordingAudio {
     }
     fn start_sustain_loop_with(
         &mut self,
-        _channel: u32,
-        _key: &str,
+        channel: u32,
+        key: &str,
         _spec: SustainLoopSpec,
-        _volume: f64,
+        volume: f64,
     ) {
+        self.start_loop_with(channel, key, volume, 0);
     }
-    fn release_sustain_loop_with(&mut self, _channel: u32, _fade_ms: u32) {}
+    fn release_sustain_loop_with(&mut self, channel: u32, fade_ms: u32) {
+        self.stop_loop_with(channel, fade_ms);
+    }
     fn hold_alert_with(&mut self, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn release_alert_with(&mut self, _fade_ms: u32) {}
     fn hold_cue(&mut self, _name: &str) {}

@@ -11,9 +11,9 @@ use ff_core::pyrandom::PyRandom;
 use super::{
     asset_bytes, Audio, AudioBackend, AudioError, Buses, HearkenBackend, KeyProbe, NullBackend,
     RadioVoicing, SustainLoopSpec, VolumeUpdate, ALERT_HOLD_TIMEOUT_S, CH_AIR, CH_ALERT,
-    CH_AMBIENT, CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_DIFF, CH_EDGE, CH_HORN, CH_JAKE,
-    CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_ROAD, CH_ROAD_SONG, CH_SCALE,
-    CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
+    CH_AMBIENT, CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_DIFF, CH_EDGE, CH_HORN,
+    CH_JAKE, CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_ROAD, CH_ROAD_SONG,
+    CH_SCALE, CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
     CUE_HOLD_TIMEOUT_S, HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY, SFX_EXTENSIONS,
 };
 
@@ -602,6 +602,8 @@ impl Audio for AudioEngine {
         // A pause or an arrival cuts the alert now, without the watchdog's
         // fraction of a second of tone over the top of the menu.
         self.release_alert_with(200);
+        // The glass freezes with the drive, even halfway through travel.
+        self.stop_loop_with(CH_CAB_WINDOW, 25);
         for ch in [
             CH_ROAD,
             CH_WEATHER,

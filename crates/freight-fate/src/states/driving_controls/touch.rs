@@ -245,7 +245,7 @@ impl DrivingState {
         }
         self.touch_clutch = self.touch_clutch.next(TouchClutchEvent::Lug);
         ctx.audio
-            .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
+            .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
         let text = if self.instruction_retired(ctx, TOUCH_GEAR_FROM_NEUTRAL) {
             "Neutral."
         } else {

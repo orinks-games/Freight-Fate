@@ -4,7 +4,7 @@
 //! change is otherwise inaudible, and a toggle the player cannot hear land
 //! is a toggle they press twice.
 
-use ff_core::cab_sounds::{AC_CLUTCH_KEY, WINDOW_MOTOR_KEY};
+use ff_core::cab_sounds::AC_CLUTCH_KEY;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, Say};
@@ -12,8 +12,9 @@ use crate::states::driving::DrivingState;
 
 impl DrivingState {
     pub fn toggle_driver_window(&mut self, ctx: &mut GameContext) {
+        let before = self.cab.window();
         let line = self.cab.toggle_window();
-        ctx.audio.play_with(WINDOW_MOTOR_KEY, 0.6, -0.5);
+        self.sync_window_audio(ctx, before);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
