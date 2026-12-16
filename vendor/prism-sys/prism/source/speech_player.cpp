@@ -172,8 +172,11 @@ SpeechPlayer::~SpeechPlayer() {
   janitor.request_stop();
   if (janitor.joinable())
     janitor.join();
-  for (auto &utterance : graveyard)
+  for (auto &utterance : graveyard) {
+    (void)utterance.voice->Stop(0);
+    (void)utterance.voice->FlushSourceBuffers();
     utterance.voice->DestroyVoice();
+  }
   release_engine();
 }
 
@@ -305,10 +308,6 @@ PRISM_SUPPRESS("f.6", "splicing lists that share an allocator does not throw")
 void SpeechPlayer::retire_all_locked() noexcept {
   if (queue.empty())
     return;
-  for (auto &utterance : queue) {
-    (void)utterance.voice->Stop(0);
-    (void)utterance.voice->FlushSourceBuffers();
-  }
   graveyard.splice(graveyard.end(), queue);
   janitor_cv.notify_one();
 }
@@ -354,8 +353,11 @@ void SpeechPlayer::janitor_proc(const std::stop_token &stop) {
       dying.splice(dying.end(), graveyard);
       janitor_busy = true;
     }
-    for (auto &utterance : dying)
+    for (auto &utterance : dying) {
+      (void)utterance.voice->Stop(0);
+      (void)utterance.voice->FlushSourceBuffers();
       utterance.voice->DestroyVoice();
+    }
     dying.clear();
     {
       std::scoped_lock lock(mutex);

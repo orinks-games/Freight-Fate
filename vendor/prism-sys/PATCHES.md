@@ -39,6 +39,14 @@ iOS and Android compile the same Prism sources as the crates.io package.
   the mastering voice (the later read is removed) and passes that path as
   `szDeviceId`. If the path is empty or the call fails, logs a warning and
   makes the original `nullptr` call.
+- `SpeechPlayer::retire_all_locked()`, `janitor_proc()`, and `~SpeechPlayer()`:
+  `retire_all_locked()` only splices `queue` into `graveyard` and wakes the
+  janitor, moving `Stop(0)` and `FlushSourceBuffers()` off-lock onto the
+  janitor thread (and destructor after `janitor.join()`). Calling
+  `FlushSourceBuffers()` under `mutex` inside XAudio2's `OnCriticalError`
+  callback re-entered `on_buffer_end()` on the same thread, throwing
+  `std::system_error` (`resource_deadlock_would_occur`) from a `noexcept`
+  callback (`0xE06D7363`).
 
 `prism/source/backends/onecore.cpp` (OneCore playback through AudioGraph):
 
@@ -84,5 +92,7 @@ lost is cut, as it was before.
 Drop `vendor/prism-sys`, its `exclude` entry and the `[patch.crates-io]`
 block in the root `Cargo.toml` once a prism-sys release names the device
 itself (or lets the program choose one), switches SAPI voices without
-opening the default output device for a format probe, and no longer keeps
-its SAPI catalog tokens until shutdown.
+opening the default output device for a format probe, no longer keeps
+its SAPI catalog tokens until shutdown, and retires XAudio2 voices without
+calling `FlushSourceBuffers()` under `SpeechPlayer::mutex` inside
+`OnCriticalError`.
