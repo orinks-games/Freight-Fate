@@ -99,6 +99,7 @@ not distributed in this repository.
 | --- | --- | --- |
 | Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. |
 | Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
+| Highway pull at 1,858 RPM | `engine_stereo/ladder/p1858.wav` | Splice "Large Vehicles" pack. Three in-cab passages from the 1997 Mack 427 (`SemiTruck_S08IN.858` and `.859`), matched to a steady RPM and crossfaded. |
 | Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Splice Large Vehicles. Under-hood air and release from a Mack (`SemiTruckStart_BWU.103`), compressor whistle from a Mack E7-460 (`SemiTruckMac_S08IN.888`), and an original synthesized vane tone. |
 
 ## Cab Sounds

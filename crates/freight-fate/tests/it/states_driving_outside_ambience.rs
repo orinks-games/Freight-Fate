@@ -143,6 +143,26 @@ fn test_z_moves_the_insects_to_the_clear_copy_on_the_drivers_side() {
 }
 
 #[test]
+fn highway_birds_recede_through_both_window_positions_and_return_at_a_stop() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_drive(&mut app, 12.0);
+    run(&mut drive, &mut app, 4.0);
+    let parked = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    assert!(parked > 0.5);
+    drive.trip.truck.velocity_mps = 25.0;
+    run(&mut drive, &mut app, 0.1);
+    let closed = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    assert!(closed > 0.0 && closed < parked * 0.1);
+    drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Z));
+    run(&mut drive, &mut app, GLASS_TRAVEL_S + 0.1);
+    let open = on(&log, CH_NATURE_OPEN).unwrap().volume;
+    assert!(open > closed && open < parked * 0.15);
+    drive.trip.truck.velocity_mps = 0.0;
+    run(&mut drive, &mut app, 0.1);
+    assert_eq!(on(&log, CH_NATURE_OPEN).unwrap().volume, parked);
+}
+
+#[test]
 fn test_day_plays_birds_and_dusk_swaps_them_for_insects() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_drive(&mut app, 12.0);

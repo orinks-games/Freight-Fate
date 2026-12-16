@@ -180,7 +180,7 @@ impl TruckState {
                 // answers the throttle. Let it free-rev like an idle-in-neutral
                 // instead of lugging against the held brake or stalling; the
                 // brake, not the driveline, is what keeps the truck stopped.
-                if self.parking_brake && self.velocity_mps.abs() < 0.1 {
+                if self.stationary_on_parking_brake() {
                     self.step_free_rev(dt);
                     return;
                 }
@@ -226,6 +226,12 @@ impl TruckState {
         }
     }
 
+    /// At rest with the parking brake set the engine can rev independently
+    /// of the wheels, even in gear. Audio and physics use the same cutoff.
+    pub fn stationary_on_parking_brake(&self) -> bool {
+        self.parking_brake && self.velocity_mps.abs() < 0.1
+    }
+
     fn step_free_rev(&mut self, dt: f64) {
         let floor = self.idle_floor_rpm();
         let target = floor
@@ -253,7 +259,7 @@ impl TruckState {
         if ratio == 0.0 || tr.clutch > 0.5 || tr.shifting() {
             return false;
         }
-        if self.parking_brake && self.velocity_mps.abs() < 0.1 {
+        if self.stationary_on_parking_brake() {
             return false;
         }
         let wheel_rps = self.velocity_mps.abs() / (2.0 * PI * s.wheel_radius_m);

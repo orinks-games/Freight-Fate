@@ -148,7 +148,7 @@ pub use crate::states::driving_core::OVERREV_GRACE_S;
 pub const OVERREV_REPEAT_S: f64 = 10.0;
 
 // An automatic shift caps audible engine load so the bed doesn't duck out.
-pub const SHIFT_LOAD_CAP: f64 = 0.58;
+pub use crate::audio::SHIFT_LOAD_CAP;
 // ...but the load floor (0.68) keeps a capped engine at 82 percent of full
 // level -- the "undertone at the last rpm" the owner heard through every
 // shift. The disengage duck drops the whole bed below that floor through

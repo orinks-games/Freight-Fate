@@ -468,6 +468,8 @@ fn turbocharger_spools_under_load_and_stays_silent_on_trainer_day_cab() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_drive(&mut app, "Jacksonville", "Miami", 10.0);
     drive.trip.truck.specs = heavy;
+    drive.trip.truck.set_air_ready(false);
+    drive.trip.truck.velocity_mps = 13.0;
     drive.trip.truck.engine_on = true;
     drive.trip.truck.transmission.gear = 6;
     drive.trip.truck.rpm = 1_650.0;
@@ -499,6 +501,7 @@ fn turbocharger_spools_under_load_and_stays_silent_on_trainer_day_cab() {
     let (mut neutral_drive, neutral_log) = a_drive(&mut app, "Jacksonville", "Miami", 10.0);
     neutral_drive.trip.truck.specs = build_truck_specs("heavy_hauler", &NO_UPGRADES);
     neutral_drive.trip.truck.engine_on = true;
+    neutral_drive.trip.truck.set_air_ready(false);
     neutral_drive.trip.truck.transmission.gear = 0;
     neutral_drive.trip.truck.rpm = 1_800.0;
     neutral_drive.trip.truck.throttle = 1.0;

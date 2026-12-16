@@ -36,6 +36,7 @@ pub mod hearken_clips;
 mod hearken_engine;
 mod hearken_ladder;
 mod hearken_music;
+mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
 mod null;
@@ -55,6 +56,9 @@ pub use hearken_backend::{headless_requested, BandRole, HearkenBackend, HearkenE
 pub use hearken::audio::{probe_clip, ClipInfo};
 pub use hearken_radio::radio_stream_options;
 pub use null::NullBackend;
+
+/// A free-revving engine stays audible without the extra bass of a loaded pull.
+pub const SHIFT_LOAD_CAP: f64 = 0.58;
 
 // Reserved loop slots. The Python pygame backend mapped them onto mixer
 // channels; the Hearken backend uses them as keys for its loop table.
