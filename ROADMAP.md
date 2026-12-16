@@ -5147,8 +5147,20 @@ Each release after 2.0 carries one feature.
 
 **After 2.0** (owner, 2026-12-09)
 
-- 2.1: the local short-haul board
-  ([working week](#working-week-and-home-terminal)).
+- 2.1: safety and maintenance, alongside the
+  [local short-haul board](#working-week-and-home-terminal) (updated 2026-12-16).
+  - [ ] Track individual tire and brake defects. Separate cosmetic damage
+    from structural faults so a dent alone cannot sideline a truck.
+  - [ ] Let drivers spot defects before departure, report them after a trip
+    and schedule preventive service by component.
+  - [ ] Expand roadside inspections. Use the defects found and their severity
+    to distinguish citations from out-of-service orders. Explain whether the
+    order applies to the driver, the vehicle or both, and how each clears.
+  - [ ] Offer roadside repairs or towing for a disabled truck. Record the
+    repairs required for its return to service. Let a qualified relief driver
+    take over a safe truck or transfer the load to another truck when needed.
+  - [ ] Reflect violations and downtime in company safety ratings, insurance
+    premiums and operating costs as appropriate.
 - 2.2: each truck's own engine sound, gearing, power curve and top speed
   ([trucks](#trucks-that-drive-differently)).
 - 2.3: ice roads and more winter roads, resting in the cold, and the two
