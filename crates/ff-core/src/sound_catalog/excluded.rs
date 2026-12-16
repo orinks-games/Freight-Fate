@@ -104,6 +104,27 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "The driver window, right after the key that moved it, which says \
          what changed.",
     ),
+    (
+        "cab/window_lower_switch",
+        "The driver presses the window switch down.",
+    ),
+    (
+        "cab/window_raise_switch",
+        "The driver presses the window switch up.",
+    ),
+    (
+        "cab/window_lower",
+        "Glass sliding down with spoken confirmation.",
+    ),
+    (
+        "cab/window_raise",
+        "Glass sliding up with spoken confirmation.",
+    ),
+    (
+        "cab/window_bottom",
+        "The window reaching the bottom of its travel.",
+    ),
+    ("cab/window_seal", "The window seating in the frame."),
     ("cab/wind", "The wind through the open window, same reason."),
     ("cab/fan", "The fan, right after the key that set it."),
     ("cab/ac_clutch", "As the fan."),

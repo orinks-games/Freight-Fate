@@ -442,6 +442,29 @@ fn test_hearken_horn_sustains_then_rings_out_without_stacking() {
 }
 
 #[test]
+fn pausing_stops_the_window_without_playing_its_end_stop() {
+    if !shipped_sounds() {
+        return;
+    }
+    let mut r = hearken_rig();
+    for key in ["cab/window_lower", "cab/window_raise"] {
+        assert!(r.engine.has_asset(key), "missing {key}");
+        let length = asset_length_s(key);
+        assert!(length >= WINDOW_TRAVEL_TAIL.loop_end);
+        r.engine
+            .start_sustain_loop_with(CH_CAB_WINDOW, key, WINDOW_TRAVEL_TAIL, 0.86);
+        let first = r.hearken().loop_sound(CH_CAB_WINDOW).unwrap();
+        r.engine
+            .start_sustain_loop_with(CH_CAB_WINDOW, key, WINDOW_TRAVEL_TAIL, 0.86);
+        assert_eq!(r.hearken().loop_sound(CH_CAB_WINDOW), Some(first));
+        assert!(r.hearken().sustain_channels().contains(&CH_CAB_WINDOW));
+        r.engine.stop_world();
+        assert!(!r.hearken().sustain_channels().contains(&CH_CAB_WINDOW));
+        assert!(r.hearken().loop_sound(CH_CAB_WINDOW).is_none());
+    }
+}
+
+#[test]
 fn test_hearken_stop_world_drops_the_surge_scale_and_lane_guide() {
     if !shipped_sounds() {
         return;

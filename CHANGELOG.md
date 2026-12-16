@@ -166,6 +166,7 @@
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
 - **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
 - **The engine sounds steadier on the highway near 1,850 RPM.** You’ll hear more low rumble pulling a heavy load.
+- **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
 - **The turbo whistle rises under load.** Roll down the driver’s window to hear more air escape on shifts.
 - **You can hear the engine rev against the parking brake without the turbo winding up.**
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.

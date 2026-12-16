@@ -104,11 +104,12 @@ not distributed in this repository.
 
 ## Cab Sounds
 
-In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated under -20 dBFS RMS (`assets/sounds/cab/*.ogg`).
+Cab recordings include the driver’s window, climate controls, wipers, rain on the windshield and frost or fog cues.
 
 | Sound | File | Source |
 | --- | --- | --- |
-| Driver power window motor | `cab/window_motor.ogg` | "car_window_close.wav" by AndrewAlexander (https://freesound.org/people/AndrewAlexander/sounds/369060/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); trimmed and crossfaded to 2.14s (matching `GLASS_TRAVEL_S`) and calibrated to -23.0 dBFS RMS |
+| Driver window switch, travel and stops | `cab/window_lower_switch.wav`, `cab/window_lower.wav`, `cab/window_bottom.wav`, `cab/window_raise_switch.wav`, `cab/window_raise.wav`, `cab/window_seal.wav` | Splice "Large Vehicles" pack. Air-operated semi window recorded in both directions (`SemiTruckWindow_S08IN.923` down and `.924` up), cut to two seconds of travel with separate switch clicks, lower stop and closing seal. |
+| Legacy window motor | `cab/window_motor.ogg` | "car_window_close.wav" by AndrewAlexander (https://freesound.org/people/AndrewAlexander/sounds/369060/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); trimmed and crossfaded to 2.14s and calibrated to -23.0 dBFS RMS |
 | Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
 | Cab blower fan | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
 | A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |

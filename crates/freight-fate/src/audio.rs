@@ -102,6 +102,8 @@ pub const CH_TURBO: u32 = 33;
 pub const CH_DIFF: u32 = 34;
 /// Rain pattering on the cab windshield (light, medium, or heavy).
 pub const CH_RAIN_GLASS: u32 = 35;
+/// Driver window travel, interrupted by a reversal or either end stop.
+pub const CH_CAB_WINDOW: u32 = 36;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -116,7 +118,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = 36;
+pub const NUM_CHANNELS: u32 = CH_CAB_WINDOW + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
@@ -154,6 +156,13 @@ pub const HORN_LOOP_END: u32 = 11218;
 /// The horn's loop region as the sustain-loop machinery takes it.
 pub const HORN_LOOP: SustainLoopSpec =
     SustainLoopSpec::samples(HORN_LOOP_START as f64, HORN_LOOP_END as f64);
+
+/// The window recordings have 300 ms of silence after travel. Hold in
+/// that silence on a long frame. The glass itself triggers the end stop.
+pub const WINDOW_TRAVEL_TAIL: SustainLoopSpec = SustainLoopSpec::seconds(
+    ff_core::sim::cab::GLASS_TRAVEL_S + 0.08,
+    ff_core::sim::cab::GLASS_TRAVEL_S + 0.23,
+);
 
 /// The licensed cab engine: one calibrated stereo loop per RPM band, and the
 /// RPM each was recorded at. The natives are those of the in-cab Mack set in

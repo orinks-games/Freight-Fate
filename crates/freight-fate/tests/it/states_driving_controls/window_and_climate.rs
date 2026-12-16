@@ -9,7 +9,7 @@ fn shift(k: Key) -> InputEvent {
 
 #[test]
 fn test_z_lowers_the_driver_window_and_the_road_comes_in() {
-    use freight_fate::audio::CH_CAB_WIND;
+    use freight_fate::audio::{CH_CAB_WIND, CH_CAB_WINDOW};
     let mut app = TestApp::new();
     let audio = app.record_audio();
     let mut d = a_drive(&mut app);
@@ -19,17 +19,19 @@ fn test_z_lowers_the_driver_window_and_the_road_comes_in() {
 
     d.handle_key_event(&mut app.ctx, &key(Key::Z));
     assert_eq!(last(&app), "Driver window down.");
-    assert!(audio
-        .borrow()
-        .played
-        .iter()
-        .any(|(k, ..)| k == "cab/window_motor"));
+    let motor = audio.borrow().loops[&CH_CAB_WINDOW].clone();
+    assert_eq!(motor.key, "cab/window_lower");
+    assert!(motor.pan < 0.0);
 
     // The glass takes its two seconds; the outside follows it down.
     d.update_cab_audio(&mut app.ctx, 1.0);
     let half = audio.borrow().outside_lift.unwrap();
+    assert!(audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+    assert!(window_stops(&audio).is_empty());
     d.update_cab_audio(&mut app.ctx, 1.0);
     let full = audio.borrow().outside_lift.unwrap();
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+    assert_eq!(window_stops(&audio), ["cab/window_bottom"]);
     assert!(1.0 < half && half < full, "{half} then {full}");
     let rush = audio.borrow().loops.get(&CH_CAB_WIND).cloned().unwrap();
     assert_eq!(rush.key, "cab/wind");
@@ -37,9 +39,109 @@ fn test_z_lowers_the_driver_window_and_the_road_comes_in() {
 
     d.handle_key_event(&mut app.ctx, &key(Key::Z));
     assert_eq!(last(&app), "Driver window up.");
+    let motor = audio.borrow().loops[&CH_CAB_WINDOW].clone();
+    assert_eq!(motor.key, "cab/window_raise");
+    assert!(motor.pan < 0.0);
     d.update_cab_audio(&mut app.ctx, 3.0);
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+    assert_eq!(
+        window_stops(&audio),
+        ["cab/window_bottom", "cab/window_seal"]
+    );
     assert_eq!(audio.borrow().outside_lift, Some(1.0));
     assert!(!audio.borrow().loops.contains_key(&CH_CAB_WIND));
+}
+
+fn window_stops(audio: &freight_fate::app::testing::AudioLog) -> Vec<String> {
+    audio
+        .borrow()
+        .played
+        .iter()
+        .filter(|(key, ..)| matches!(key.as_str(), "cab/window_bottom" | "cab/window_seal"))
+        .map(|(key, _, pan)| {
+            assert!(*pan < 0.0);
+            key.clone()
+        })
+        .collect()
+}
+
+#[test]
+fn reversing_the_window_only_sounds_the_stop_the_glass_reaches() {
+    use ff_core::sim::cab::GLASS_TRAVEL_S;
+    use freight_fate::audio::CH_CAB_WINDOW;
+
+    let mut app = TestApp::new();
+    let audio = app.record_audio();
+    let mut d = a_drive(&mut app);
+    d.trip.truck.engine_on = false;
+    let quarter = GLASS_TRAVEL_S / 4.0;
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    d.update_cab_audio(&mut app.ctx, quarter);
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    assert_eq!(audio.borrow().loops[&CH_CAB_WINDOW].key, "cab/window_raise");
+    d.update_cab_audio(&mut app.ctx, quarter / 2.0);
+    assert!(window_stops(&audio).is_empty());
+    d.update_cab_audio(&mut app.ctx, quarter / 2.0);
+    assert_eq!(window_stops(&audio), ["cab/window_seal"]);
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+
+    // Let the old two-second timer pass. A staged position is silent too.
+    d.update_cab_audio(&mut app.ctx, GLASS_TRAVEL_S);
+    d.cab.set_window(true);
+    d.update_cab_audio(&mut app.ctx, 0.0);
+    assert_eq!(window_stops(&audio), ["cab/window_seal"]);
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    d.update_cab_audio(&mut app.ctx, quarter);
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    assert_eq!(audio.borrow().loops[&CH_CAB_WINDOW].key, "cab/window_lower");
+    d.update_cab_audio(&mut app.ctx, quarter);
+    d.update_cab_audio(&mut app.ctx, GLASS_TRAVEL_S);
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+    assert_eq!(
+        window_stops(&audio),
+        ["cab/window_seal", "cab/window_bottom"]
+    );
+}
+
+#[test]
+fn a_window_resume_only_restarts_the_travel_and_an_old_pack_uses_one_motor() {
+    use freight_fate::audio::CH_CAB_WINDOW;
+
+    let mut app = TestApp::new();
+    let audio = app.record_audio();
+    let mut d = a_drive(&mut app);
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    d.update_cab_audio(&mut app.ctx, 0.6);
+    app.ctx.audio.stop_loop_with(CH_CAB_WINDOW, 25);
+    d.update_cab_audio(&mut app.ctx, 0.0);
+    assert_eq!(audio.borrow().loops[&CH_CAB_WINDOW].key, "cab/window_lower");
+    d.update_cab_audio(&mut app.ctx, 1.5);
+    let presses = audio
+        .borrow()
+        .played
+        .iter()
+        .filter(|(key, _, pan)| key == "cab/window_lower_switch" && *pan < 0.0)
+        .count();
+    assert_eq!(presses, 1);
+    assert_eq!(window_stops(&audio), ["cab/window_bottom"]);
+
+    // A partial or older pack cannot supply the upper stop. The old
+    // recording already includes one, so never play a second stop.
+    audio
+        .borrow_mut()
+        .missing_assets
+        .push("cab/window_seal".to_owned());
+    audio.borrow_mut().played.clear();
+    d.handle_key_event(&mut app.ctx, &key(Key::Z));
+    assert_eq!(last(&app), "Driver window up.");
+    assert_eq!(audio.borrow().loops[&CH_CAB_WINDOW].key, "cab/window_motor");
+    d.update_cab_audio(&mut app.ctx, 2.1);
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_WINDOW));
+    assert!(audio
+        .borrow()
+        .played
+        .iter()
+        .all(|(key, ..)| !key.starts_with("cab/window_")));
 }
 
 #[test]
@@ -110,7 +212,10 @@ fn test_the_radio_voicing_follows_the_glass_and_the_setting() {
     let mut app = TestApp::new();
     let audio = app.record_audio();
     let mut d = a_drive(&mut app);
-    assert!(app.ctx.settings.radio_cab_speakers, "cab speakers by default");
+    assert!(
+        app.ctx.settings.radio_cab_speakers,
+        "cab speakers by default"
+    );
 
     d.update_cab_audio(&mut app.ctx, 0.1);
     assert_eq!(
@@ -124,16 +229,34 @@ fn test_the_radio_voicing_follows_the_glass_and_the_setting() {
     // Half way down after a second: the tone glides with the glass.
     d.handle_key_event(&mut app.ctx, &key(Key::Z));
     d.update_cab_audio(&mut app.ctx, 1.0);
-    let half = audio.borrow().radio_voicing.last().copied().flatten().unwrap();
+    let half = audio
+        .borrow()
+        .radio_voicing
+        .last()
+        .copied()
+        .flatten()
+        .unwrap();
     assert!((half.window - 0.5).abs() < 1e-9, "{half:?}");
     d.update_cab_audio(&mut app.ctx, 1.0);
-    let down = audio.borrow().radio_voicing.last().copied().flatten().unwrap();
+    let down = audio
+        .borrow()
+        .radio_voicing
+        .last()
+        .copied()
+        .flatten()
+        .unwrap();
     assert_eq!(down.window, 1.0);
 
     // Clean is heard at once, even with a menu over the drive.
     app.ctx.settings.radio_cab_speakers = false;
     d.tick_drive_music(&mut app.ctx, 0.0);
-    let clean = audio.borrow().radio_voicing.last().copied().flatten().unwrap();
+    let clean = audio
+        .borrow()
+        .radio_voicing
+        .last()
+        .copied()
+        .flatten()
+        .unwrap();
     assert!(!clean.cab_speakers);
 
     // The drive over, the music channel plays clean for the menus.
