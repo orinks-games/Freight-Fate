@@ -1671,6 +1671,68 @@ fn test_moving_out_of_yard_switches_to_emergency_shoulder_sleep() {
     );
 }
 
+#[test]
+fn test_canadian_departure_chain_on_us_bound_load_offers_ten_hour_yard_sleep() {
+    let mut harness = PlaytestHarness::new();
+    let setup = RouteSetup::seeded(4242)
+        .named("Canada Departure US Bound")
+        .origin_location("Carlisle Dry Warehouse");
+    harness.start_route("Carlisle", "Pittsburgh", setup);
+    let ca_city = harness
+        .app
+        .ctx
+        .world
+        .cities
+        .iter()
+        .find(|(_, c)| c.country.eq_ignore_ascii_case("CA"))
+        .map(|(k, _)| k.clone())
+        .expect("world has a Canadian city");
+    let us_city = harness
+        .app
+        .ctx
+        .world
+        .cities
+        .iter()
+        .find(|(_, c)| c.country.eq_ignore_ascii_case("US"))
+        .map(|(k, _)| k.clone())
+        .expect("world has a US city");
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.rules = HosRules::CanadaSouth60;
+        p.hos.drive(640.0);
+        p.fatigue = 95.0;
+    }
+    let began = harness.with_drive(|d, ctx| {
+        d.departure_checked = true;
+        d.begin_departure_chain(ctx, false)
+    });
+    assert!(began, "test drive should have a departure chain");
+    harness.with_drive(|d, _| {
+        let highway = d
+            .highway_trip
+            .as_mut()
+            .expect("departure chain stashed highway");
+        highway.route.cities = vec![ca_city.clone(), us_city.clone()];
+        d.trip.route.cities = vec![ca_city.clone()];
+        d.trip.border_booths.clear();
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.trip.road_ahead_stays_in_canada()));
+    assert_eq!(
+        harness.with_drive(|d, ctx| freight_fate::states::driving_core::full_night_of(ctx, d)),
+        ff_core::sim::hos::FullNight::TenHours
+    );
+
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let said = last(&harness);
+    assert!(said.contains("Full 10-hour rest"), "{said}");
+    assert!(!said.contains("8-hour"), "{said}");
+}
+
 // -- the snapshot the drive carries ---------------------------------------------------
 
 #[test]

@@ -157,8 +157,16 @@ pub fn hos_mut_of(ctx: &mut GameContext) -> &mut HosClock {
 
 /// The full night this drive's rest offers: 8 hours only under Canadian
 /// rules on a road that stays in Canada ([`FullNight::choose`]).
+///
+/// While on a local departure street chain, `d.trip` only holds the shipper's
+/// city streets and has no border crossing; check `d.highway_trip` as well so
+/// a US-bound load leaving a Canadian shipper still offers a 10-hour rest.
 pub fn full_night_of(ctx: &GameContext, d: &DrivingState) -> FullNight {
-    hos_of(ctx).full_night(d.trip.road_ahead_stays_in_canada())
+    let stays_in_canada = d.trip.road_ahead_stays_in_canada()
+        && d.highway_trip
+            .as_ref()
+            .is_none_or(|h| h.road_ahead_stays_in_canada());
+    hos_of(ctx).full_night(stays_in_canada)
 }
 
 // -- pure helpers ---------------------------------------------------------------------
