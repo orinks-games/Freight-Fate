@@ -1760,6 +1760,38 @@ fn test_departure_yard_t_opens_nearby_stop_menu_when_in_range() {
     );
 }
 
+#[test]
+fn test_departure_yard_t_wins_over_gate_short_hint_on_short_route() {
+    let mut harness = a_drive("Short Yard Pickup");
+    harness.with_drive(|d, _| {
+        d.phase = "pickup";
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        if let Some(leg) = d.trip.route.legs.first_mut() {
+            std::sync::Arc::make_mut(leg).miles = 0.4;
+        }
+        d.trip.route.legs.truncate(1);
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+    assert!(
+        harness
+            .with_drive(|d, ctx| d.gate_short_hint(ctx))
+            .is_some(),
+        "short pickup route triggers gate_short_hint"
+    );
+
+    press_t(&mut harness);
+    assert!(
+        harness.state_is::<ShoulderSleepConfirmationState>(),
+        "yard sleep should open before gate_short_hint while still at mile 0.0"
+    );
+    assert_eq!(
+        harness.with_state::<ShoulderSleepConfirmationState, _>(|s, _| s.kind),
+        RoadsideSleepKind::DepartureYard
+    );
+}
+
 // -- the snapshot the drive carries ---------------------------------------------------
 
 #[test]
