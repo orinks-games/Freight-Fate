@@ -35525,6 +35525,63 @@ msgid ""
 "tired.{after_clocks}"
 msgstr ""
 
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+#: crates/freight-fate/src/states/driving_core/state_helpers.rs
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 #: crates/freight-fate/src/states/driving_core/state_helpers.rs
 msgid ""
@@ -44516,12 +44573,6 @@ msgstr ""
 msgid "You slept 8 hours and woke still tired."
 msgstr ""
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr ""
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
 msgid ""
@@ -45670,12 +45721,62 @@ msgstr ""
 msgid "No lift while the last coffee lasts."
 msgstr ""
 
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid "Held at the chain control."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid "Sleep at the chain control"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "You are still parked in the yard."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep in the yard"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "You have already left the yard."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs crates/freight-fate/src/states/online_states/guest.rs crates/freight-fate/src/states/online_states.rs
@@ -45728,6 +45829,29 @@ msgid ""
 "enforced. The deadline keeps running. {current}"
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid "Ticket and light damage possible."
@@ -45750,36 +45874,32 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
+msgid "Yard sleep canceled."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Shoulder sleep canceled. Back on the road."
 msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Back on the road."
+msgid "Swipe up and hold to release it and drive."
 msgstr ""
 
-#. placeholders: {hint}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Parking brake set, {hint} releases it."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Shoulder sleep canceled."
-msgstr ""
-
-#. placeholders: {hint}
+#. placeholders: {prefix}
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
 
+#. placeholders: {prefix}, {hint}
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+msgid "{prefix} Parking brake set, {hint} releases it."
+msgstr ""
+
+#. placeholders: {prefix}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "{prefix} Parking brake set."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rollover.rs
