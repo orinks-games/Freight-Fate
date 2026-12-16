@@ -1,6 +1,9 @@
 //! The sounds Learn game sounds deliberately does not teach, and the ones
 //! that wait on a recording before it can.
 
+const DRIVER_WINDOW: &str =
+    "The driver window, right after the key that moved it, which says what changed.";
+
 // What is deliberately not taught, and why. An exclusion is a decision on the
 // record, not a gap: the completeness test fails on any played cue that is
 // neither catalogued above nor listed here. A trailing "/*" excludes a whole
@@ -99,32 +102,13 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("vehicle/truck_door", "A door."),
     // Listed one by one rather than as "cab/*": the windshield's frost, fog
     // and clear cues live in the same folder and ARE taught.
-    (
-        "cab/window_motor",
-        "The driver window, right after the key that moved it, which says \
-         what changed.",
-    ),
-    (
-        "cab/window_lower_switch",
-        "The driver presses the window switch down.",
-    ),
-    (
-        "cab/window_raise_switch",
-        "The driver presses the window switch up.",
-    ),
-    (
-        "cab/window_lower",
-        "Glass sliding down with spoken confirmation.",
-    ),
-    (
-        "cab/window_raise",
-        "Glass sliding up with spoken confirmation.",
-    ),
-    (
-        "cab/window_bottom",
-        "The window reaching the bottom of its travel.",
-    ),
-    ("cab/window_seal", "The window seating in the frame."),
+    ("cab/window_motor", DRIVER_WINDOW),
+    ("cab/window_lower_switch", DRIVER_WINDOW),
+    ("cab/window_raise_switch", DRIVER_WINDOW),
+    ("cab/window_lower", DRIVER_WINDOW),
+    ("cab/window_raise", DRIVER_WINDOW),
+    ("cab/window_bottom", DRIVER_WINDOW),
+    ("cab/window_seal", DRIVER_WINDOW),
     ("cab/wind", "The wind through the open window, same reason."),
     ("cab/fan", "The fan, right after the key that set it."),
     ("cab/ac_clutch", "As the fan."),
