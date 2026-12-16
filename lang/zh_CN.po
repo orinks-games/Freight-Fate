@@ -28686,6 +28686,53 @@ msgstr ""
 "{engine_off}你在路肩上睡得很差，一次次被过往的卡车吵醒。现在是{clock_text}。{hours_reset_text}你仍然很累。{a"
 "fter_clocks}"
 
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr "{engine_off}{slept}现在是{clock_text}。"
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
 "Police ticketed you for illegal parking, {grouped} "
@@ -36009,11 +36056,6 @@ msgstr "你睡了8小时，醒来精神饱满。"
 msgid "You slept 8 hours and woke still tired."
 msgstr "你睡了8小时，醒来仍然疲惫。"
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr "{engine_off}{slept}现在是{clock_text}。"
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
@@ -36992,11 +37034,51 @@ msgstr "喝咖啡休息。{clock_text}。上一杯咖啡仍在生效，这杯不
 msgid "No lift while the last coffee lasts."
 msgstr "上一杯咖啡仍在生效，这杯不会提神。"
 
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 msgid "Held at the chain control."
 msgstr "被防滑链检查站拦下。"
 
 msgid "Sleep at the chain control"
 msgstr "在检查站睡觉"
+
+msgid "You are still parked in the yard."
+msgstr ""
+
+msgid "Sleep in the yard"
+msgstr ""
+
+msgid "You have already left the yard."
+msgstr ""
 
 msgid "Cancel"
 msgstr "取消"
@@ -37038,6 +37120,25 @@ msgid ""
 "enforced. The deadline keeps running. {current}"
 msgstr "{title}。{reason}休息质量不佳的10小时；如果启用工时规则，则重置驾驶工时。截止时间继续计时。{current}"
 
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
 msgstr "可能有罚单和轻微损坏。"
@@ -37058,32 +37159,28 @@ msgstr ""
 "{title}。{reason}紧急在路肩睡觉：休息质量差，共10小时。若强制执行驾驶工时，则会重置计时。可能收到罚单并遭受轻微损坏。截止时间仍在倒计时"
 "。{current}"
 
+msgid "Yard sleep canceled."
+msgstr ""
+
+msgid "Shoulder sleep canceled. Back on the road."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}
 msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
-msgstr "已取消路肩睡眠。回到路上。驻车制动已拉起。向上滑动并按住，松开后起步。"
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
+msgstr ""
 
-#. one sentence of a longer line
-msgid "Back on the road."
-msgstr "回到路上了。"
+#. placeholders: {prefix}, {hint}
+msgid "{prefix} Parking brake set, {hint} releases it."
+msgstr ""
 
-#. placeholders: {hint}
-#. one sentence of a longer line
-msgid "Parking brake set, {hint} releases it."
-msgstr "驻车制动已拉上，{hint}松开。"
-
-#. one sentence of a longer line
-msgid "Shoulder sleep canceled."
-msgstr "路肩睡觉已取消。"
-
-#. placeholders: {hint}
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
-msgstr "路肩睡觉已取消。回到路上了。驻车制动已拉上，{hint}松开。"
-
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
-msgstr "已取消路肩睡眠。回到路上。驻车制动已拉起。"
+#. placeholders: {prefix}
+msgid "{prefix} Parking brake set."
+msgstr ""
 
 msgid "Ramp curve"
 msgstr "匝道弯"
@@ -48784,6 +48881,28 @@ msgstr "沿匝道驶上{merge_highway}。"
 
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr "沿匝道驶上{merge_highway}。加速车道还有{lane_text}。"
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
+#~ "hold to release it and drive."
+#~ msgstr "已取消路肩睡眠。回到路上。驻车制动已拉起。向上滑动并按住，松开后起步。"
+
+#~ msgid "Back on the road."
+#~ msgstr "回到路上了。"
+
+#~ msgid "Parking brake set, {hint} releases it."
+#~ msgstr "驻车制动已拉上，{hint}松开。"
+
+#~ msgid "Shoulder sleep canceled."
+#~ msgstr "路肩睡觉已取消。"
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
+#~ "releases it."
+#~ msgstr "路肩睡觉已取消。回到路上了。驻车制动已拉上，{hint}松开。"
+
+#~ msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#~ msgstr "已取消路肩睡眠。回到路上。驻车制动已拉起。"
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "车流声：耳机"

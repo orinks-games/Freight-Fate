@@ -31971,6 +31971,53 @@ msgstr ""
 "camion che passano. Sono le {clock_text}. {hours_reset_text} Sei ancora "
 "stanco.{after_clocks}"
 
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr "{engine_off}{slept} Sono le {clock_text}."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
 "Police ticketed you for illegal parking, {grouped} "
@@ -40096,11 +40143,6 @@ msgstr "Hai dormito 8 ore e ti svegli riposato."
 msgid "You slept 8 hours and woke still tired."
 msgstr "Hai dormito 8 ore e ti svegli ancora stanco."
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr "{engine_off}{slept} Sono le {clock_text}."
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
@@ -41204,11 +41246,51 @@ msgstr ""
 msgid "No lift while the last coffee lasts."
 msgstr "Nessun effetto finché dura l'ultimo caffè."
 
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 msgid "Held at the chain control."
 msgstr "Trattenuto al posto di controllo catene."
 
 msgid "Sleep at the chain control"
 msgstr "Dormi al posto di controllo"
+
+msgid "You are still parked in the yard."
+msgstr ""
+
+msgid "Sleep in the yard"
+msgstr ""
+
+msgid "You have already left the yard."
+msgstr ""
 
 msgid "Cancel"
 msgstr "Annulla"
@@ -41258,6 +41340,25 @@ msgstr ""
 "{title}. {reason} 10 ore di riposo scarso, ore di servizio azzerate se il "
 "controllo è attivo. La scadenza continua a correre. {current}"
 
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
 msgstr "Possibili multa e danni lievi."
@@ -41281,39 +41382,28 @@ msgstr ""
 "riposo scarso, ore di servizio azzerate se il controllo è attivo. Possibili "
 "multa e danni lievi. La scadenza continua a correre. {current}"
 
+msgid "Yard sleep canceled."
+msgstr ""
+
+msgid "Shoulder sleep canceled. Back on the road."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}
 msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
-"Sonno sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
-"stazionamento inserito. Scorri verso l'alto e tieni premuto per rilasciarlo "
-"e partire."
 
-#. one sentence of a longer line
-msgid "Back on the road."
-msgstr "Di nuovo in strada."
-
-#. placeholders: {hint}
-#. one sentence of a longer line
-msgid "Parking brake set, {hint} releases it."
-msgstr "Freno di stazionamento inserito, {hint} lo toglie."
-
-#. one sentence of a longer line
-msgid "Shoulder sleep canceled."
-msgstr "Riposo sulla corsia d'emergenza annullato."
-
-#. placeholders: {hint}
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
+#. placeholders: {prefix}, {hint}
+msgid "{prefix} Parking brake set, {hint} releases it."
 msgstr ""
-"Riposo sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
-"stazionamento inserito, {hint} lo toglie."
 
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#. placeholders: {prefix}
+msgid "{prefix} Parking brake set."
 msgstr ""
-"Sonno sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
-"stazionamento inserito."
 
 msgid "Ramp curve"
 msgstr "Curva della rampa"
@@ -55167,6 +55257,35 @@ msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 "Su per la rampa verso la {merge_highway}. {lane_text} di corsia di "
 "accelerazione."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
+#~ "hold to release it and drive."
+#~ msgstr ""
+#~ "Sonno sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
+#~ "stazionamento inserito. Scorri verso l'alto e tieni premuto per rilasciarlo "
+#~ "e partire."
+
+#~ msgid "Back on the road."
+#~ msgstr "Di nuovo in strada."
+
+#~ msgid "Parking brake set, {hint} releases it."
+#~ msgstr "Freno di stazionamento inserito, {hint} lo toglie."
+
+#~ msgid "Shoulder sleep canceled."
+#~ msgstr "Riposo sulla corsia d'emergenza annullato."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
+#~ "releases it."
+#~ msgstr ""
+#~ "Riposo sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
+#~ "stazionamento inserito, {hint} lo toglie."
+
+#~ msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#~ msgstr ""
+#~ "Sonno sulla corsia d'emergenza annullato. Di nuovo in strada. Freno di "
+#~ "stazionamento inserito."
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "Suono del traffico: Cuffie"

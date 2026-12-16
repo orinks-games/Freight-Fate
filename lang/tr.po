@@ -31239,6 +31239,53 @@ msgstr ""
 "tekrar uyandırıyor. Saat {clock_text}. {hours_reset_text} Hâlâ "
 "yorgunsunuz.{after_clocks}"
 
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr "{engine_off}{slept} Saat {clock_text}."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
 "Police ticketed you for illegal parking, {grouped} "
@@ -39147,11 +39194,6 @@ msgstr "8 saat uyuyup dinç uyandınız."
 msgid "You slept 8 hours and woke still tired."
 msgstr "8 saat uyudunuz ama yorgun uyandınız."
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr "{engine_off}{slept} Saat {clock_text}."
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
@@ -40214,11 +40256,51 @@ msgstr ""
 msgid "No lift while the last coffee lasts."
 msgstr "Önceki kahvenin etkisi sürerken yenisi işe yaramaz."
 
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 msgid "Held at the chain control."
 msgstr "Zincir kontrol noktasında tutuluyorsunuz."
 
 msgid "Sleep at the chain control"
 msgstr "Kontrol noktasında uyu"
+
+msgid "You are still parked in the yard."
+msgstr ""
+
+msgid "Sleep in the yard"
+msgstr ""
+
+msgid "You have already left the yard."
+msgstr ""
 
 msgid "Cancel"
 msgstr "İptal"
@@ -40268,6 +40350,25 @@ msgstr ""
 "{title}. {reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme "
 "süreleri sıfırlanır. Teslim süresi işlemeye devam eder. {current}"
 
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
 msgstr "Ceza ve hafif hasar olabilir."
@@ -40291,37 +40392,28 @@ msgstr ""
 "açıksa çalışma ve dinlenme süreleri sıfırlanır. Ceza ve hafif hasar "
 "olabilir. Teslim süresi işlemeye devam eder. {current}"
 
+msgid "Yard sleep canceled."
+msgstr ""
+
+msgid "Shoulder sleep canceled. Back on the road."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}
 msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
-"Emniyet şeridinde uyku iptal edildi. Yeniden yoldasınız. Park freni çekili. "
-"Freni bırakıp hareket etmek için yukarı kaydırıp basılı tutun."
 
-#. one sentence of a longer line
-msgid "Back on the road."
-msgstr "Yeniden yoldasınız."
-
-#. placeholders: {hint}
-#. one sentence of a longer line
-msgid "Parking brake set, {hint} releases it."
-msgstr "El freni çekili, {hint} ile indirirsiniz."
-
-#. one sentence of a longer line
-msgid "Shoulder sleep canceled."
-msgstr "Banket uykusu iptal edildi."
-
-#. placeholders: {hint}
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
+#. placeholders: {prefix}, {hint}
+msgid "{prefix} Parking brake set, {hint} releases it."
 msgstr ""
-"Banket uykusu iptal edildi. Yeniden yoldasınız. El freni çekili, {hint} ile "
-"indirirsiniz."
 
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#. placeholders: {prefix}
+msgid "{prefix} Parking brake set."
 msgstr ""
-"Emniyet şeridinde uyku iptal edildi. Yeniden yoldasınız. Park freni çekili."
 
 msgid "Ramp curve"
 msgstr "Rampa virajı"
@@ -53913,6 +54005,33 @@ msgstr "Rampadan {merge_highway} yoluna çıkılıyor."
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 "Rampadan {merge_highway} yoluna çıkılıyor. {lane_text} hızlanma şeridi."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
+#~ "hold to release it and drive."
+#~ msgstr ""
+#~ "Emniyet şeridinde uyku iptal edildi. Yeniden yoldasınız. Park freni çekili. "
+#~ "Freni bırakıp hareket etmek için yukarı kaydırıp basılı tutun."
+
+#~ msgid "Back on the road."
+#~ msgstr "Yeniden yoldasınız."
+
+#~ msgid "Parking brake set, {hint} releases it."
+#~ msgstr "El freni çekili, {hint} ile indirirsiniz."
+
+#~ msgid "Shoulder sleep canceled."
+#~ msgstr "Banket uykusu iptal edildi."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
+#~ "releases it."
+#~ msgstr ""
+#~ "Banket uykusu iptal edildi. Yeniden yoldasınız. El freni çekili, {hint} ile "
+#~ "indirirsiniz."
+
+#~ msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#~ msgstr ""
+#~ "Emniyet şeridinde uyku iptal edildi. Yeniden yoldasınız. Park freni çekili."
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "Trafik sesi: Kulaklık"

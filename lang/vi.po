@@ -31764,6 +31764,53 @@ msgstr ""
 "đánh thức. Bây giờ là {clock_text}. {hours_reset_text} Bạn vẫn còn "
 "mệt.{after_clocks}"
 
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr "{engine_off}{slept} Bây giờ là {clock_text}."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
 "Police ticketed you for illegal parking, {grouped} "
@@ -39756,11 +39803,6 @@ msgstr "Bạn đã ngủ đủ 8 tiếng và thức dậy tỉnh táo."
 msgid "You slept 8 hours and woke still tired."
 msgstr "Bạn đã ngủ đủ 8 tiếng nhưng thức dậy vẫn thấy mệt."
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr "{engine_off}{slept} Bây giờ là {clock_text}."
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
@@ -40847,11 +40889,51 @@ msgid "No lift while the last coffee lasts."
 msgstr ""
 "Cà phê trước vẫn còn tác dụng, uống thêm lúc này không có thêm hiệu quả."
 
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 msgid "Held at the chain control."
 msgstr "Đang bị giữ tại chốt kiểm tra xích lốp."
 
 msgid "Sleep at the chain control"
 msgstr "Ngủ tại chốt kiểm tra xích lốp"
+
+msgid "You are still parked in the yard."
+msgstr ""
+
+msgid "Sleep in the yard"
+msgstr ""
+
+msgid "You have already left the yard."
+msgstr ""
 
 msgid "Cancel"
 msgstr "Hủy"
@@ -40902,6 +40984,25 @@ msgstr ""
 "đặt lại nếu đang bật chế độ kiểm soát. Hạn giao hàng vẫn tiếp tục trôi. "
 "{current}"
 
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
 msgstr "Có thể bị phạt và hư hỏng nhẹ."
@@ -40925,36 +41026,28 @@ msgstr ""
 "giờ lái quy định được đặt lại nếu đang bật chế độ kiểm soát. Có thể bị phạt "
 "và hư hỏng nhẹ. Hạn giao hàng vẫn tiếp tục trôi. {current}"
 
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
+msgid "Yard sleep canceled."
 msgstr ""
-"Đã hủy ngủ bên lề đường. Trở lại đường. Đã gài phanh đỗ. Vuốt lên và giữ để "
-"nhả phanh và lái đi."
 
-#. one sentence of a longer line
-msgid "Back on the road."
-msgstr "Trở lại đường chạy."
-
-#. placeholders: {hint}
-#. one sentence of a longer line
-msgid "Parking brake set, {hint} releases it."
-msgstr "Phanh đỗ đang kéo, nhấn {hint} để nhả phanh."
-
-#. one sentence of a longer line
-msgid "Shoulder sleep canceled."
-msgstr "Đã hủy ngủ ở lề đường."
-
-#. placeholders: {hint}
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
+msgid "Shoulder sleep canceled. Back on the road."
 msgstr ""
-"Đã hủy ngủ ở lề đường. Trở lại đường chạy. Phanh đỗ đang kéo, nhấn {hint} "
-"để nhả phanh."
 
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
-msgstr "Đã hủy ngủ ở lề đường. Trở lại đường chạy. Phanh đỗ đang kéo."
+#. one sentence of a longer line
+msgid "Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}
+msgid ""
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}, {hint}
+msgid "{prefix} Parking brake set, {hint} releases it."
+msgstr ""
+
+#. placeholders: {prefix}
+msgid "{prefix} Parking brake set."
+msgstr ""
 
 msgid "Ramp curve"
 msgstr "Khúc cua đường dẫn"
@@ -54604,6 +54697,32 @@ msgstr "Đang lên nhánh nhập vào {merge_highway}."
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 "Đang lên nhánh nhập vào {merge_highway}. Làn tăng tốc dài {lane_text}."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
+#~ "hold to release it and drive."
+#~ msgstr ""
+#~ "Đã hủy ngủ bên lề đường. Trở lại đường. Đã gài phanh đỗ. Vuốt lên và giữ để "
+#~ "nhả phanh và lái đi."
+
+#~ msgid "Back on the road."
+#~ msgstr "Trở lại đường chạy."
+
+#~ msgid "Parking brake set, {hint} releases it."
+#~ msgstr "Phanh đỗ đang kéo, nhấn {hint} để nhả phanh."
+
+#~ msgid "Shoulder sleep canceled."
+#~ msgstr "Đã hủy ngủ ở lề đường."
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
+#~ "releases it."
+#~ msgstr ""
+#~ "Đã hủy ngủ ở lề đường. Trở lại đường chạy. Phanh đỗ đang kéo, nhấn {hint} "
+#~ "để nhả phanh."
+
+#~ msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#~ msgstr "Đã hủy ngủ ở lề đường. Trở lại đường chạy. Phanh đỗ đang kéo."
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "Âm thanh giao thông: Tai nghe"

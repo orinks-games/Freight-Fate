@@ -34,7 +34,7 @@ pub use roadside::{
     EnforcementStopState, FelonyStopState, LicencePulledState, RoadsideExit, TrafficStopState,
 };
 pub use short_stay::{ShortStay, SAVE_ROW};
-pub use shoulder::ShoulderSleepConfirmationState;
+pub use shoulder::{yard_sleep_row_text, RoadsideSleepKind, ShoulderSleepConfirmationState};
 
 use ff_core::models::enforcement;
 use ff_core::pyfmt::fmt_f;
@@ -329,6 +329,19 @@ impl DrivingState {
             DriveRef::active(ctx),
             reason,
             Some(anchor_mi),
+            true,
+        );
+        ctx.push_state(state);
+    }
+
+    /// Push the confirmation screen for a full yard rest before moving.
+    pub fn push_yard_sleep_confirmation(&mut self, ctx: &mut GameContext) {
+        let night = crate::states::driving_core::full_night_of(ctx, self);
+        let personal_road_trip = self.job.personal_road_trip;
+        let state = ShoulderSleepConfirmationState::in_yard(
+            DriveRef::active(ctx),
+            night,
+            personal_road_trip,
             true,
         );
         ctx.push_state(state);

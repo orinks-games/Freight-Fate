@@ -360,6 +360,23 @@ impl DrivingState {
         best
     }
 
+    /// Whether the truck is still parked in the departure yard before moving.
+    ///
+    /// Accepting a job puts the player at the wheel at mile 0.0. Until the truck
+    /// actually moves out of the yard, sleeping here is a full yard rest rather
+    /// than an emergency shoulder sleep on the highway.
+    pub fn in_departure_yard(&self) -> bool {
+        self.phase != DRIVE_PHASE_SCHOOL
+            && !self.surface_chain
+            && self.stop_chain.is_none()
+            && self.ramp_stop.is_none()
+            && !self.chain_checkpoint_hold
+            && !self.co_driver_driving()
+            && !self.job.ferry.as_ref().is_some_and(|f| f.crossed())
+            && self.trip.truck.speed_mph() <= DOCKING_MAX_MPH
+            && self.journey_position_mi() <= 0.0
+    }
+
     /// `emergency_shoulder_sleep_reason()`: why shoulder sleep is offered
     /// now, or None when it is not.
     ///
@@ -369,6 +386,9 @@ impl DrivingState {
     /// closing in with no reachable stop) but the option itself is always
     /// there.
     pub fn emergency_shoulder_sleep_reason(&self, ctx: &GameContext) -> Option<String> {
+        if self.in_departure_yard() {
+            return None; // still parked in the yard; offer full yard rest instead
+        }
         if self.trip.truck.speed_mph() > DOCKING_MAX_MPH {
             return None;
         }

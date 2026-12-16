@@ -187,6 +187,7 @@
 
 ### Fixed
 
+- **You can now take a full 10-hour rest in the yard before moving after accepting a job.** Press T or open the pause menu.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Departure directions name the local road on more routes.** Leaving Abbotsford for Bellingham, you hear Highway 11 south toward the U.S. border.
 

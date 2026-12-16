@@ -29027,6 +29027,53 @@ msgstr ""
 "{engine_off}路肩ではよく眠れず、通過するトラックに何度も起こされました。{clock_text}です。{hours_reset_text}ま"
 "だ疲れています。{after_clocks}"
 
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
+"woke still tired."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 10 hours in the yard and woke still tired."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke rested."
+msgstr ""
+
+msgid "You slept 8 hours in the yard and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}
+#. one sentence of a longer line
+msgid "{engine_off}{slept} It is {clock_text}."
+msgstr "{engine_off}{slept}今は{clock_text}です。"
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {after_clocks}, {deadline_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
+msgstr ""
+
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
 "Police ticketed you for illegal parking, {grouped} "
@@ -36432,11 +36479,6 @@ msgstr "8時間眠って、すっきり目覚めました。"
 msgid "You slept 8 hours and woke still tired."
 msgstr "8時間眠りましたが、目覚めてもまだ疲れています。"
 
-#. placeholders: {engine_off}, {slept}, {clock_text}
-#. one sentence of a longer line
-msgid "{engine_off}{slept} It is {clock_text}."
-msgstr "{engine_off}{slept}今は{clock_text}です。"
-
 #. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
@@ -37432,11 +37474,51 @@ msgstr ""
 msgid "No lift while the last coffee lasts."
 msgstr "前のコーヒーが効いている間は、効果がありません。"
 
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
+msgstr ""
+
+msgid ""
+"Your rest since you parked counts. Full reset and fresh hours of service in "
+"the yard. Sleep takes off 8 points of fatigue an hour."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
+msgstr ""
+
+msgid "Sleep 10 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
+"hours."
+msgstr ""
+
+msgid "Sleep 8 hours in the yard"
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
+"hours."
+msgstr ""
+
 msgid "Held at the chain control."
 msgstr "チェーンの検問所で足止めされています。"
 
 msgid "Sleep at the chain control"
 msgstr "検問所で眠る"
+
+msgid "You are still parked in the yard."
+msgstr ""
+
+msgid "Sleep in the yard"
+msgstr ""
+
+msgid "You have already left the yard."
+msgstr ""
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -37479,6 +37561,25 @@ msgid ""
 msgstr ""
 "{title}。{reason}10時間の浅い休息です。規制が適用されていれば、運転時間規制はリセットされます。期限は進み続けます。{current}"
 
+msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {deadline}, {current}
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {reason}, {hours}
+#. one sentence of a longer line
+msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
+msgid ""
+"{title}. {reason} Full {hours}-hour rest, hours of service reset if "
+"enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
+msgstr ""
+
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
 msgstr "違反切符や軽い損傷の恐れがあります。"
@@ -37499,32 +37600,28 @@ msgstr ""
 "{title}。{reason}路肩での緊急の睡眠：10時間の浅い休息です。規制が適用されていれば、運転時間規制はリセットされます。違反切符や軽い損傷の"
 "恐れがあります。期限は進み続けます。{current}"
 
+msgid "Yard sleep canceled."
+msgstr ""
+
+msgid "Shoulder sleep canceled. Back on the road."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Swipe up and hold to release it and drive."
+msgstr ""
+
+#. placeholders: {prefix}
 msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
-"hold to release it and drive."
-msgstr "路肩での睡眠を取り消しました。道路に戻ります。駐車ブレーキがかかっています。上にスワイプして長押しで解除して走り出します。"
+"{prefix} Parking brake set. Swipe up and hold to release it and drive."
+msgstr ""
 
-#. one sentence of a longer line
-msgid "Back on the road."
-msgstr "道路に戻りました。"
+#. placeholders: {prefix}, {hint}
+msgid "{prefix} Parking brake set, {hint} releases it."
+msgstr ""
 
-#. placeholders: {hint}
-#. one sentence of a longer line
-msgid "Parking brake set, {hint} releases it."
-msgstr "駐車ブレーキがかかっています。{hint}で解除します。"
-
-#. one sentence of a longer line
-msgid "Shoulder sleep canceled."
-msgstr "路肩での睡眠を取り消しました。"
-
-#. placeholders: {hint}
-msgid ""
-"Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
-"releases it."
-msgstr "路肩での睡眠を取り消しました。道路に戻りました。駐車ブレーキがかかっています。{hint}で解除します。"
-
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
-msgstr "路肩での睡眠を取り消しました。道路に戻ります。駐車ブレーキがかかっています。"
+#. placeholders: {prefix}
+msgid "{prefix} Parking brake set."
+msgstr ""
 
 msgid "Ramp curve"
 msgstr "ランプのカーブ"
@@ -49657,6 +49754,28 @@ msgstr "ランプを上って{merge_highway}に入ります。"
 
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr "ランプを上って{merge_highway}に入ります。加速車線は{lane_text}です。"
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
+#~ "hold to release it and drive."
+#~ msgstr "路肩での睡眠を取り消しました。道路に戻ります。駐車ブレーキがかかっています。上にスワイプして長押しで解除して走り出します。"
+
+#~ msgid "Back on the road."
+#~ msgstr "道路に戻りました。"
+
+#~ msgid "Parking brake set, {hint} releases it."
+#~ msgstr "駐車ブレーキがかかっています。{hint}で解除します。"
+
+#~ msgid "Shoulder sleep canceled."
+#~ msgstr "路肩での睡眠を取り消しました。"
+
+#~ msgid ""
+#~ "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
+#~ "releases it."
+#~ msgstr "路肩での睡眠を取り消しました。道路に戻りました。駐車ブレーキがかかっています。{hint}で解除します。"
+
+#~ msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+#~ msgstr "路肩での睡眠を取り消しました。道路に戻ります。駐車ブレーキがかかっています。"
 
 #~ msgid "Traffic sound: Headphones"
 #~ msgstr "周囲の車の音：ヘッドホン"
