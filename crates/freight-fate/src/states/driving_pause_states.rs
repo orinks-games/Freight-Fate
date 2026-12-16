@@ -16,16 +16,17 @@ use crate::states::base::{
 use crate::states::city::CityMenuState;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_on_duty_clock, clock_text, deadline_text, is_night, player_pays_operating_costs,
-    profile_mut_of, profile_of, road_repair_cost, secure_truck_for_stopped_menu, CHAIN_REMOVE_MIN,
-    CHAIN_REPAIR_MIN, CHAIN_SAFE_MPH, CHAIN_SLAP_WARN_PCT, CHAIN_TIGHTEN_MIN, DRIVE_PHASE_PICKUP,
-    FIELD_REPAIR_DAMAGE_PCT, MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN,
+    advance_on_duty_clock, clock_text, deadline_text, full_night_of, is_night,
+    player_pays_operating_costs, profile_mut_of, profile_of, road_repair_cost,
+    secure_truck_for_stopped_menu, CHAIN_REMOVE_MIN, CHAIN_REPAIR_MIN, CHAIN_SAFE_MPH,
+    CHAIN_SLAP_WARN_PCT, CHAIN_TIGHTEN_MIN, DRIVE_PHASE_PICKUP, FIELD_REPAIR_DAMAGE_PCT,
+    MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN,
 };
 use crate::states::driving_dispatch_call::DispatchCallState;
 use crate::states::driving_menu_states::{
     keep_rows, push_over_drive, DriveRef, DrivingCommandsState,
 };
-use crate::states::driving_rest_states::ShoulderSleepConfirmationState;
+use crate::states::driving_rest_states::{yard_sleep_row_text, ShoulderSleepConfirmationState};
 use crate::states::learn_sounds::LearnSoundsState;
 use crate::states::main_menu::{
     controls_help_page, open_career_achievements, practice_row, HelpState, InputPracticeState,
@@ -324,6 +325,16 @@ impl PauseMenuState {
                      remains, and the deadline keeps running.",
                 ),
             );
+        } else if d.in_departure_yard() {
+            let settings_index = items
+                .iter()
+                .position(|item| item.text(self, ctx) == "Settings")
+                .unwrap_or(items.len());
+            let (label, help) = yard_sleep_row_text(ctx, full_night_of(ctx, d));
+            items.insert(
+                settings_index,
+                MenuItem::new(label, |s: &mut Self, ctx| s.sleep_in_yard(ctx)).help(help),
+            );
         } else if d.emergency_shoulder_sleep_reason(ctx).is_some() {
             let settings_index = items
                 .iter()
@@ -477,6 +488,37 @@ impl PauseMenuState {
         let anchor = self.driving.read(|d| d.trip.position_mi).unwrap_or(0.0);
         let state =
             ShoulderSleepConfirmationState::at_chain_checkpoint(self.driving.clone(), anchor);
+        ctx.push_state(state);
+    }
+
+    fn sleep_in_yard(&mut self, ctx: &mut GameContext) {
+        let in_yard = self
+            .driving
+            .read(|d| d.in_departure_yard())
+            .unwrap_or(false);
+        if !in_yard {
+            self.refresh(ctx, true);
+            return;
+        }
+        let secured = self
+            .driving
+            .with(ctx, secure_truck_for_stopped_menu)
+            .unwrap_or(false);
+        if !secured {
+            ctx.say("Come to a complete stop first.");
+            self.refresh(ctx, true);
+            return;
+        }
+        let (night, personal_road_trip) = self
+            .driving
+            .read(|d| (full_night_of(ctx, d), d.job.personal_road_trip))
+            .unwrap_or((ff_core::sim::hos::FullNight::TenHours, false));
+        let state = ShoulderSleepConfirmationState::in_yard(
+            self.driving.clone(),
+            night,
+            personal_road_trip,
+            false,
+        );
         ctx.push_state(state);
     }
 

@@ -106,6 +106,7 @@ fn test_pause_menu_emergency_shoulder_sleep_sits_between_mechanic_and_settings()
     // is no seam here, so the real condition is arranged instead: stopped,
     // nowhere near a route point, and too tired to keep going.
     with_drive(&drive, |d| {
+        d.trip.position_mi = 1.0;
         d.trip.truck.velocity_mps = 0.0;
         d.trip.stops.clear();
     });
