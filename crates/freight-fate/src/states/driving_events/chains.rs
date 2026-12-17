@@ -445,13 +445,12 @@ impl DrivingState {
             hold_passed_towns: true,
             ..Default::default()
         };
-        let merge_highway = self
+        let departure_closing = self
             .trip
             .route
             .legs
             .first()
-            .map(|leg| leg.departure_landmark())
-            .unwrap_or_default();
+            .map(|leg| (leg.departure_target(), leg.spoken_highway()));
         let surface = Trip::new(
             route.clone(),
             self.trip.truck.clone(),
@@ -479,9 +478,16 @@ impl DrivingState {
                 first.local_cue.trim_end_matches('.').to_string()
             };
             let distance = self.trip.distance_text(route.miles());
+            let closing = match departure_closing {
+                Some((Some(target), _)) => format!("{distance} to the junction for {target}."),
+                Some((None, merge_highway)) => {
+                    format!("{distance} to the {merge_highway} on-ramp.")
+                }
+                None => format!("{distance} to the highway on-ramp."),
+            };
             let mut opts = SayEvent::queued().priority(EventPriority::Important);
             opts.category = Some(SpeechCategory::Navigation);
-            ctx.say_event_with(format!("{street}. {distance} to {merge_highway}."), opts);
+            ctx.say_event_with(format!("{street}. {closing}"), opts);
             self.mark_start_cue_said();
         }
         true
@@ -517,14 +523,17 @@ impl DrivingState {
         self.departure_chain = false;
         // Coming up the ramp you are in the right lane, merging left.
         self.lane.recentre(0);
-        let merge_highway = self
+        let merge_lead = self
             .trip
             .route
             .legs
             .first()
             .map(|leg| match leg.departure_target() {
-                Some(target) => format!("Follow signs for {target}"),
-                None => format!("Up the ramp onto {}", leg.spoken_highway()),
+                Some(target) => format!("Follow signs for {target}."),
+                None => {
+                    let merge_highway = leg.spoken_highway();
+                    format!("Up the ramp onto {merge_highway}.")
+                }
             })
             .unwrap_or_default();
         // The acceleration lane is a real stretch of road with a real length,
@@ -582,10 +591,13 @@ impl DrivingState {
         ctx.audio.play_with("vehicle/signal_tone", 0.6, -0.6);
         let mut opts = SayEvent::queued().priority(EventPriority::Important);
         opts.category = Some(SpeechCategory::Navigation);
-        ctx.say_event_with(
-            format!("{merge_highway}. {lane_text} of acceleration lane."),
-            opts,
-        );
+        let lane_clause = format!("{lane_text} of acceleration lane.");
+        let line = if merge_lead.is_empty() {
+            lane_clause
+        } else {
+            format!("{merge_lead} {lane_clause}")
+        };
+        ctx.say_event_with(line, opts);
     }
 
     /// Run down the acceleration lane after pulling out of a facility.

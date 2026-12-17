@@ -7732,19 +7732,19 @@ msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
 msgid "Highway 11 south toward the U.S. border"
-msgstr ""
+msgstr "Highway 11 na południe w kierunku granicy USA"
 
 msgid "Guide Meridian north toward Lynden"
-msgstr ""
+msgstr "Guide Meridian na północ w kierunku Lynden"
 
 msgid "Highway 10 north"
-msgstr ""
+msgstr "Highway 10 na północ"
 
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
-msgstr ""
+msgstr "Highway 5 na wschód"
 
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
@@ -7753,46 +7753,46 @@ msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
 msgid "Route 15 east"
-msgstr ""
+msgstr "Route 15 na wschód"
 
 msgid "Route 1A south"
-msgstr ""
+msgstr "Route 1A na południe"
 
 msgid "Route 1 west"
-msgstr ""
+msgstr "Route 1 na zachód"
 
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 2 east"
-msgstr ""
+msgstr "Route 2 na wschód"
 
 msgid "Highway 104 west"
-msgstr ""
+msgstr "Highway 104 na zachód"
 
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
 msgid "U.S. 95 north"
-msgstr ""
+msgstr "U.S. 95 na północ"
 
 msgid "Highway 3 west and Highway 95 south"
-msgstr ""
+msgstr "Highway 3 na zachód i Highway 95 na południe"
 
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 100 north"
-msgstr ""
+msgstr "Route 100 na północ"
 
 msgid "Trans-Canada Highway east"
-msgstr ""
+msgstr "Trans-Canada Highway na wschód"
 
 msgid "Trans-Canada Highway west"
-msgstr ""
+msgstr "Trans-Canada Highway na zachód"
 
 msgid "Interstate 95 north"
-msgstr ""
+msgstr "Interstate 95 na północ"
 
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
@@ -7805,7 +7805,7 @@ msgstr "Delta"
 
 #. placeholders: {target}
 msgid "the junction for {target}"
-msgstr ""
+msgstr "zjazd na {target}"
 
 #. placeholders: {highway}
 msgid "the {highway} on-ramp"
@@ -34526,9 +34526,17 @@ msgstr "Jesteś przy {place}. Zatrzymaj się."
 msgid "Come to a stop."
 msgstr "Zatrzymaj się."
 
-#. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to {merge_highway}."
-msgstr ""
+#. placeholders: {distance}, {target}
+msgid "{distance} to the junction for {target}."
+msgstr "Do zjazdu na {target}: {distance}."
+
+#. placeholders: {distance}, {merge_highway}
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "Do wjazdu na {merge_highway}: {distance}."
+
+#. placeholders: {distance}
+msgid "{distance} to the highway on-ramp."
+msgstr "Do wjazdu na autostradę: {distance}."
 
 msgid "advance"
 msgstr "advance"
@@ -34537,24 +34545,19 @@ msgid "near"
 msgstr "near"
 
 #. placeholders: {target}
-msgid "Follow signs for {target}"
-msgstr ""
+msgid "Follow signs for {target}."
+msgstr "Kieruj się znakami na {target}."
 
-#. placeholders: {highway}
-msgid "Up the ramp onto {highway}"
-msgstr ""
+#. placeholders: {merge_highway}
+msgid "Up the ramp onto {merge_highway}."
+msgstr "Rampą w górę na {merge_highway}."
 
 msgid "acceleration lane"
 msgstr "pas rozbiegowy"
 
 #. placeholders: {lane_text}
-#. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "Pas rozbiegowy: {lane_text}."
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "{merge_highway}. {lane_text} of acceleration lane."
-msgstr ""
 
 msgid "merge speed reached"
 msgstr "osiągnięto prędkość włączania się"
@@ -55204,17 +55207,15 @@ msgstr "Tempomat wznowiony, {speed} z powodu silnego wiatru."
 
 #. A departure without a local override still joins the highway by an on-ramp.
 #. The landmark and ramp instruction are now built separately from the distances.
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "Do wjazdu na {merge_highway}: {distance}."
-
 msgid "{street}. {distance} to the {merge_highway} on-ramp."
 msgstr "{street}. Do wjazdu na {merge_highway}: {distance}."
 
-msgid "Up the ramp onto {merge_highway}."
-msgstr "Rampą w górę na {merge_highway}."
-
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr "Rampą w górę na {merge_highway}. Pas rozbiegowy: {lane_text}."
+
+#. Local location readout at the end of a departure chain with a local override.
+msgid "At the junction for {target}."
+msgstr "Jesteś przy zjeździe na {target}."
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

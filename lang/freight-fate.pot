@@ -38263,9 +38263,19 @@ msgstr ""
 msgid "Come to a stop."
 msgstr ""
 
-#. placeholders: {street}, {distance}, {merge_highway}
+#. placeholders: {distance}, {target}
 #: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "{street}. {distance} to {merge_highway}."
+msgid "{distance} to the junction for {target}."
+msgstr ""
+
+#. placeholders: {distance}, {merge_highway}
+#: crates/freight-fate/src/states/driving_events/chains.rs
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr ""
+
+#. placeholders: {distance}
+#: crates/freight-fate/src/states/driving_events/chains.rs
+msgid "{distance} to the highway on-ramp."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/chains.rs crates/freight-fate/src/states/driving_turns.rs
@@ -38278,12 +38288,12 @@ msgstr ""
 
 #. placeholders: {target}
 #: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "Follow signs for {target}"
+msgid "Follow signs for {target}."
 msgstr ""
 
-#. placeholders: {highway}
+#. placeholders: {merge_highway}
 #: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "Up the ramp onto {highway}"
+msgid "Up the ramp onto {merge_highway}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/chains.rs crates/freight-fate/src/states/driving_events/cruise.rs crates/freight-fate/src/states/driving_speed_control.rs
@@ -38291,14 +38301,8 @@ msgid "acceleration lane"
 msgstr ""
 
 #. placeholders: {lane_text}
-#. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/chains.rs
 msgid "{lane_text} of acceleration lane."
-msgstr ""
-
-#. placeholders: {merge_highway}, {lane_text}
-#: crates/freight-fate/src/states/driving_events/chains.rs
-msgid "{merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/chains.rs
@@ -59883,17 +59887,14 @@ msgstr ""
 #. A departure without a local override still joins the highway by an on-ramp.
 #. The landmark and ramp instruction are now built separately from the distances.
 #: lang/extra.pot
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr ""
-
-#: lang/extra.pot
 msgid "{street}. {distance} to the {merge_highway} on-ramp."
 msgstr ""
 
 #: lang/extra.pot
-msgid "Up the ramp onto {merge_highway}."
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 
+#. Local location readout at the end of a departure chain with a local override.
 #: lang/extra.pot
-msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
+msgid "At the junction for {target}."
 msgstr ""

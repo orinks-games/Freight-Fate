@@ -947,7 +947,7 @@ fn ends_full_width(text: &str) -> bool {
 
 /// Sentences, each with the whitespace that followed it: a break is a
 /// `.`, `!` or `?` followed by a space and then a capital letter, a digit
-/// or a quote.
+/// or a quote, except after a dotted route prefix such as "U.S. 95".
 fn split_sentences(text: &str) -> Vec<(&str, &str)> {
     split_at_marks(text, |text, at| {
         let before = text[..at].chars().next_back();
@@ -960,6 +960,13 @@ fn split_sentences(text: &str) -> Vec<(&str, &str)> {
             return None;
         }
         let next = rest[gap..].chars().next()?;
+        if next.is_ascii_digit()
+            && text[..at]
+                .strip_suffix("U.S.")
+                .is_some_and(|prefix| prefix.is_empty() || !prefix.ends_with(char::is_alphanumeric))
+        {
+            return None;
+        }
         (next.is_uppercase() || next.is_ascii_digit() || next == '"').then_some(gap)
     })
 }

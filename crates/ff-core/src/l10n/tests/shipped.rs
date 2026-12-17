@@ -610,3 +610,121 @@ fn shipped_parked_lines_translate_the_service_area_whole() {
         }
     }
 }
+
+#[test]
+fn every_shipped_language_translates_departure_and_merge_directions() {
+    let catalogs = [
+        ("de", include_str!("../../../../../lang/de.po")),
+        ("es", include_str!("../../../../../lang/es.po")),
+        ("fr", include_str!("../../../../../lang/fr.po")),
+        ("it", include_str!("../../../../../lang/it.po")),
+        ("ja", include_str!("../../../../../lang/ja.po")),
+        ("pl", include_str!("../../../../../lang/pl.po")),
+        ("pt_BR", include_str!("../../../../../lang/pt_BR.po")),
+        ("ru", include_str!("../../../../../lang/ru.po")),
+        ("tr", include_str!("../../../../../lang/tr.po")),
+        ("vi", include_str!("../../../../../lang/vi.po")),
+        ("zh_CN", include_str!("../../../../../lang/zh_CN.po")),
+    ];
+    let directional_targets = [
+        "Highway 11 south toward the U.S. border",
+        "Guide Meridian north toward Lynden",
+        "Highway 10 north",
+        "Highway 5 east",
+        "Route 15 east",
+        "Route 1A south",
+        "Route 1 west",
+        "Route 2 east",
+        "Highway 104 west",
+        "U.S. 95 north",
+        "Highway 3 west and Highway 95 south",
+        "Route 100 north",
+        "Trans-Canada Highway east",
+        "Trans-Canada Highway west",
+        "Interstate 95 north",
+    ];
+    let place_targets = ["Surrey", "Delta"];
+
+    for (code, po) in catalogs {
+        let tr = shipped(code, po);
+
+        for target in directional_targets {
+            let start = format!("Start on Gladys Avenue. 1.2 miles to the junction for {target}.");
+            let start_out = tr.translate(&start);
+            assert_ne!(start_out, start, "{code}: {start}");
+            for leak in [
+                "Start on",
+                "the junction for",
+                "toward",
+                "U.S. border",
+                " north",
+                " south",
+                " east",
+                " west",
+            ] {
+                assert!(
+                    !start_out.contains(leak),
+                    "{code} leaked {leak:?} in start line: {start_out}"
+                );
+            }
+
+            let merge = format!("Follow signs for {target}. 600 feet of acceleration lane.");
+            let merge_out = tr.translate(&merge);
+            assert_ne!(merge_out, merge, "{code}: {merge}");
+            for leak in [
+                "Follow signs for",
+                "acceleration lane",
+                "toward",
+                "U.S. border",
+                " north",
+                " south",
+                " east",
+                " west",
+            ] {
+                assert!(
+                    !merge_out.contains(leak),
+                    "{code} leaked {leak:?} in merge line: {merge_out}"
+                );
+            }
+
+            let at = format!("At the junction for {target}.");
+            let at_out = tr.translate(&at);
+            assert_ne!(at_out, at, "{code}: {at}");
+            assert!(
+                !at_out.contains("the junction for"),
+                "{code} leaked junction in at line: {at_out}"
+            );
+        }
+
+        for target in place_targets {
+            let start = format!("Start on Main Street. 1.2 miles to the junction for {target}.");
+            let start_out = tr.translate(&start);
+            assert!(
+                !start_out.contains("the junction for"),
+                "{code}: {start_out}"
+            );
+            let merge = format!("Follow signs for {target}. 600 feet of acceleration lane.");
+            let merge_out = tr.translate(&merge);
+            assert!(
+                !merge_out.contains("Follow signs for"),
+                "{code}: {merge_out}"
+            );
+            assert!(
+                !merge_out.contains("acceleration lane"),
+                "{code}: {merge_out}"
+            );
+        }
+
+        // Standard on-ramp departures and merges keep working across every language.
+        let ramp_start =
+            tr.translate("Start on Main Street. 0.5 miles to the Interstate 5 on-ramp.");
+        assert!(!ramp_start.contains("on-ramp"), "{code}: {ramp_start}");
+        let ramp_merge =
+            tr.translate("Up the ramp onto Interstate 5. 600 feet of acceleration lane.");
+        assert!(!ramp_merge.contains("Up the ramp"), "{code}: {ramp_merge}");
+        assert!(
+            !ramp_merge.contains("acceleration lane"),
+            "{code}: {ramp_merge}"
+        );
+    }
+}

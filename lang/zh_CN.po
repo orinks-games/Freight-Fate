@@ -6907,19 +6907,19 @@ msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
 msgid "Highway 11 south toward the U.S. border"
-msgstr ""
+msgstr "开往美国边境方向的Highway 11南行"
 
 msgid "Guide Meridian north toward Lynden"
-msgstr ""
+msgstr "开往Lynden方向的Guide Meridian北行"
 
 msgid "Highway 10 north"
-msgstr ""
+msgstr "Highway 10北行"
 
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
-msgstr ""
+msgstr "Highway 5东行"
 
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
@@ -6928,46 +6928,46 @@ msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
 msgid "Route 15 east"
-msgstr ""
+msgstr "Route 15东行"
 
 msgid "Route 1A south"
-msgstr ""
+msgstr "Route 1A南行"
 
 msgid "Route 1 west"
-msgstr ""
+msgstr "Route 1西行"
 
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 2 east"
-msgstr ""
+msgstr "Route 2东行"
 
 msgid "Highway 104 west"
-msgstr ""
+msgstr "Highway 104西行"
 
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
 msgid "U.S. 95 north"
-msgstr ""
+msgstr "U.S. 95北行"
 
 msgid "Highway 3 west and Highway 95 south"
-msgstr ""
+msgstr "Highway 3西行和Highway 95南行"
 
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 100 north"
-msgstr ""
+msgstr "Route 100北行"
 
 msgid "Trans-Canada Highway east"
-msgstr ""
+msgstr "Trans-Canada Highway东行"
 
 msgid "Trans-Canada Highway west"
-msgstr ""
+msgstr "Trans-Canada Highway西行"
 
 msgid "Interstate 95 north"
-msgstr ""
+msgstr "Interstate 95北行"
 
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
@@ -6980,7 +6980,7 @@ msgstr "Delta"
 
 #. placeholders: {target}
 msgid "the junction for {target}"
-msgstr ""
+msgstr "通往{target}的路口"
 
 #. placeholders: {highway}
 msgid "the {highway} on-ramp"
@@ -30950,9 +30950,17 @@ msgstr "到了{place}。把车停下。"
 msgid "Come to a stop."
 msgstr "把车停下。"
 
-#. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to {merge_highway}."
-msgstr ""
+#. placeholders: {distance}, {target}
+msgid "{distance} to the junction for {target}."
+msgstr "离通往{target}的路口还有{distance}。"
+
+#. placeholders: {distance}, {merge_highway}
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "离{merge_highway}入口匝道还有{distance}。"
+
+#. placeholders: {distance}
+msgid "{distance} to the highway on-ramp."
+msgstr "离公路入口匝道还有{distance}。"
 
 msgid "advance"
 msgstr "advance"
@@ -30961,24 +30969,19 @@ msgid "near"
 msgstr "near"
 
 #. placeholders: {target}
-msgid "Follow signs for {target}"
-msgstr ""
+msgid "Follow signs for {target}."
+msgstr "请按路标驶往{target}。"
 
-#. placeholders: {highway}
-msgid "Up the ramp onto {highway}"
-msgstr ""
+#. placeholders: {merge_highway}
+msgid "Up the ramp onto {merge_highway}."
+msgstr "沿匝道驶上{merge_highway}。"
 
 msgid "acceleration lane"
 msgstr "加速车道"
 
 #. placeholders: {lane_text}
-#. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "加速车道还有{lane_text}。"
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "{merge_highway}. {lane_text} of acceleration lane."
-msgstr ""
 
 msgid "merge speed reached"
 msgstr "已达到汇入速度"
@@ -48870,17 +48873,15 @@ msgstr "巡航恢复，{speed}，因大风。"
 
 #. A departure without a local override still joins the highway by an on-ramp.
 #. The landmark and ramp instruction are now built separately from the distances.
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "离{merge_highway}入口匝道还有{distance}。"
-
 msgid "{street}. {distance} to the {merge_highway} on-ramp."
 msgstr "{street}。{distance} 至 {merge_highway} 入口匝道。"
 
-msgid "Up the ramp onto {merge_highway}."
-msgstr "沿匝道驶上{merge_highway}。"
-
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr "沿匝道驶上{merge_highway}。加速车道还有{lane_text}。"
+
+#. Local location readout at the end of a departure chain with a local override.
+msgid "At the junction for {target}."
+msgstr "已到达通往{target}的路口。"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

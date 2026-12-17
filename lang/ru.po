@@ -7687,19 +7687,19 @@ msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
 msgid "Highway 11 south toward the U.S. border"
-msgstr ""
+msgstr "Highway 11 на юг в сторону границы США"
 
 msgid "Guide Meridian north toward Lynden"
-msgstr ""
+msgstr "Guide Meridian на север в сторону Lynden"
 
 msgid "Highway 10 north"
-msgstr ""
+msgstr "Highway 10 на север"
 
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
-msgstr ""
+msgstr "Highway 5 на восток"
 
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
@@ -7708,46 +7708,46 @@ msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
 msgid "Route 15 east"
-msgstr ""
+msgstr "Route 15 на восток"
 
 msgid "Route 1A south"
-msgstr ""
+msgstr "Route 1A на юг"
 
 msgid "Route 1 west"
-msgstr ""
+msgstr "Route 1 на запад"
 
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 2 east"
-msgstr ""
+msgstr "Route 2 на восток"
 
 msgid "Highway 104 west"
-msgstr ""
+msgstr "Highway 104 на запад"
 
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
 msgid "U.S. 95 north"
-msgstr ""
+msgstr "U.S. 95 на север"
 
 msgid "Highway 3 west and Highway 95 south"
-msgstr ""
+msgstr "Highway 3 на запад и Highway 95 на юг"
 
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 100 north"
-msgstr ""
+msgstr "Route 100 на север"
 
 msgid "Trans-Canada Highway east"
-msgstr ""
+msgstr "Trans-Canada Highway на восток"
 
 msgid "Trans-Canada Highway west"
-msgstr ""
+msgstr "Trans-Canada Highway на запад"
 
 msgid "Interstate 95 north"
-msgstr ""
+msgstr "Interstate 95 на север"
 
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
@@ -7760,7 +7760,7 @@ msgstr "Дельта"
 
 #. placeholders: {target}
 msgid "the junction for {target}"
-msgstr ""
+msgstr "развязка на {target}"
 
 #. placeholders: {highway}
 msgid "the {highway} on-ramp"
@@ -34609,9 +34609,17 @@ msgstr "{place}. Остановитесь полностью."
 msgid "Come to a stop."
 msgstr "Остановитесь полностью."
 
-#. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to {merge_highway}."
-msgstr ""
+#. placeholders: {distance}, {target}
+msgid "{distance} to the junction for {target}."
+msgstr "До развязки на {target}: {distance}."
+
+#. placeholders: {distance}, {merge_highway}
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "До въезда на {merge_highway}: {distance}."
+
+#. placeholders: {distance}
+msgid "{distance} to the highway on-ramp."
+msgstr "До въезда на трассу: {distance}."
 
 msgid "advance"
 msgstr "advance"
@@ -34620,24 +34628,19 @@ msgid "near"
 msgstr "near"
 
 #. placeholders: {target}
-msgid "Follow signs for {target}"
-msgstr ""
+msgid "Follow signs for {target}."
+msgstr "Следуйте по указателям на {target}."
 
-#. placeholders: {highway}
-msgid "Up the ramp onto {highway}"
-msgstr ""
+#. placeholders: {merge_highway}
+msgid "Up the ramp onto {merge_highway}."
+msgstr "Поднимаемся по въезду на {merge_highway}."
 
 msgid "acceleration lane"
 msgstr "полоса разгона"
 
 #. placeholders: {lane_text}
-#. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "Полоса разгона: {lane_text}."
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "{merge_highway}. {lane_text} of acceleration lane."
-msgstr ""
 
 msgid "merge speed reached"
 msgstr "скорость для слияния набрана"
@@ -55326,18 +55329,16 @@ msgstr "Круиз-контроль возобновлён, {speed} из-за с
 
 #. A departure without a local override still joins the highway by an on-ramp.
 #. The landmark and ramp instruction are now built separately from the distances.
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "До въезда на {merge_highway}: {distance}."
-
 msgid "{street}. {distance} to the {merge_highway} on-ramp."
 msgstr "{street}. До въезда на {merge_highway}: {distance}."
-
-msgid "Up the ramp onto {merge_highway}."
-msgstr "Поднимаемся по въезду на {merge_highway}."
 
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 "Поднимаемся по въезду на {merge_highway}. Полоса разгона: {lane_text}."
+
+#. Local location readout at the end of a departure chain with a local override.
+msgid "At the junction for {target}."
+msgstr "У развязки на {target}."
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
