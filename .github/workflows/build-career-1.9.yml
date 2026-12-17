@@ -30,7 +30,8 @@ name: Freight Fate builds
 # repository is public, so they cost nothing; Linux packages on 22.04 (x86_64
 # and ARM64) for the glibc floor.
 #
-# Shape (2026-11-27): six jobs. Prepare, one Build per platform, Release.
+# Shape (2026-12-17): seven jobs. Prepare, one Build per platform (including
+# Android arm64), Release.
 # This workflow builds and packages; it runs no tests. The full suite, the
 # whole-map sweeps included, is the Tests workflow (tests.yml), each night
 # and on request, and a session runs `cargo test-all`, clippy and the
@@ -694,9 +695,140 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  build_android:
+    name: Build (Android arm64)
+    needs: prepare
+    if: needs.prepare.outputs.should_build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: always
+      RUST_BACKTRACE: "1"
+      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.commit_sha }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Rust, Android SDK and NDK
+        # No rust-cache entry here: keeps the 10 GB cache budget free for the
+        # Windows and macOS builds, as the Linux jobs do.
+        run: |
+          rustup show
+          rustup target add aarch64-linux-android
+          echo "CARGO_BUILD_JOBS=$(nproc)" >> "$GITHUB_ENV"
+          echo "CARGO_INCREMENTAL=0" >> "$GITHUB_ENV"
+          if ! command -v ninja >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ninja-build
+          fi
+          cargo install --locked cargo-ndk
+
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          packages=()
+          if [ ! -f "$SDK/platforms/android-36/android.jar" ]; then
+            packages+=("platforms;android-36")
+          fi
+          if ! compgen -G "$SDK/build-tools/36.*" >/dev/null 2>&1; then
+            packages+=("build-tools;36.0.0")
+          fi
+          FOUND_NDK=""
+          if [ -d "$SDK/ndk" ]; then
+            for dir in $(ls -1 "$SDK/ndk" | sort -V); do
+              major="${dir%%.*}"
+              if [ "$major" -ge 28 ] 2>/dev/null; then
+                FOUND_NDK="$SDK/ndk/$dir"
+              fi
+            done
+          fi
+          if [ -z "$FOUND_NDK" ]; then
+            NDK_VER="28.2.13676358"
+            packages+=("ndk;$NDK_VER")
+            FOUND_NDK="$SDK/ndk/$NDK_VER"
+          fi
+          if [ "${#packages[@]}" -gt 0 ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDK" "${packages[@]}" >/dev/null || [ "${PIPESTATUS[1]}" -eq 0 ]
+          fi
+          echo "ANDROID_NDK_HOME=$FOUND_NDK" >> "$GITHUB_ENV"
+
+      - name: Build the release tooling
+        run: |
+          cargo build -p ff-tools --locked
+          echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
+
+      - name: Ship the accepted community stations
+        uses: actions/download-artifact@v7
+        with:
+          name: community-stations
+          path: data
+
+      - name: Import Android signing keystore
+        # Signs with the persistent release keystore when configured, so
+        # players can install new releases over existing installs without
+        # losing local saves. Falls back to a debug key otherwise.
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not configured; this APK is signed with a throwaway debug key."
+            exit 0
+          fi
+          keystore="$RUNNER_TEMP/freight-fate-release.jks"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          chmod 600 "$keystore"
+          echo "ANDROID_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+
+      - name: Build the Android APK
+        env:
+          HEARKEN_SEAL_KEY: ${{ secrets.HEARKEN_SEAL_KEY }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          APK="dist/FreightFate-${{ needs.prepare.outputs.tag }}-android-arm64.apk"
+          "$FF_TOOLS" build-android --tag "${{ needs.prepare.outputs.tag }}" --out "$APK"
+          echo "ANDROID_APK=$APK" >> "$GITHUB_ENV"
+
+      - name: Verify the Android APK
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BT_DIR="$(ls -1d "$SDK"/build-tools/* | sort -V | tail -n 1)"
+          "$BT_DIR/apksigner" verify --verbose "$ANDROID_APK"
+          entries="$(unzip -Z1 "$ANDROID_APK")"
+          for required in \
+            classes.dex \
+            lib/arm64-v8a/libmain.so \
+            lib/arm64-v8a/libSDL2.so \
+            lib/arm64-v8a/libc++_shared.so \
+            assets/game/freight_fate/data/world.ffdata \
+            assets/game/freight_fate/sounds.pak \
+            assets/game/freight_fate/music.pak; do
+            if ! grep -Fxq "$required" <<<"$entries"; then
+              echo "::error::APK is missing $required"
+              exit 1
+            fi
+          done
+
+      - name: Remove the signing keystore
+        if: always()
+        run: rm -f "${ANDROID_KEYSTORE_PATH:-/nonexistent}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-Android-arm64
+          path: dist/FreightFate-*-android-arm64.apk
+          if-no-files-found: error
+          compression-level: 0
+
   release:
     name: Release
-    needs: [prepare, build_windows, build_macos, build_linux]
+    needs: [prepare, build_windows, build_macos, build_linux, build_android]
     if: needs.prepare.outputs.should_build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -770,6 +902,11 @@ jobs:
             echo "Expected exactly one Linux ARM64 AppImage; found ${#linux_arm64_appimages[@]}." >&2
             exit 1
           fi
+          android_apks=(release-assets/FreightFate-*-android-arm64.apk)
+          if [ "${#android_apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one Android APK; found ${#android_apks[@]}." >&2
+            exit 1
+          fi
 
       - name: Prepare and verify release notes and checksums
         env:
@@ -784,7 +921,7 @@ jobs:
           # The translator's kit is one download beside the game archives,
           # not a folder inside each of them.
           "$FF_TOOLS" translation-kit --label "$TAG" --out release-assets
-          (cd release-assets && sha256sum FreightFate-*-windows-portable.zip FreightFate-*-macos-arm64.zip FreightFate-*-linux-x64.tar.gz FreightFate-*-linux-x86_64.AppImage FreightFate-*-linux-arm64.tar.gz FreightFate-*-linux-aarch64.AppImage FreightFate-*-translation-kit.zip > checksums.txt)
+          (cd release-assets && sha256sum FreightFate-*-windows-portable.zip FreightFate-*-macos-arm64.zip FreightFate-*-linux-x64.tar.gz FreightFate-*-linux-x86_64.AppImage FreightFate-*-linux-arm64.tar.gz FreightFate-*-linux-aarch64.AppImage FreightFate-*-android-arm64.apk FreightFate-*-translation-kit.zip > checksums.txt)
           (cd release-assets && sha256sum -c checksums.txt)
 
           if [ "$IS_PRERELEASE" = "true" ]; then
