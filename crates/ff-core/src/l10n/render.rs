@@ -119,6 +119,9 @@ fn is_career_name_hole(template: &Template, name: &str) -> bool {
             "Picked up X where you left off ",
             "X changed on another device.",
             "Cloud backup removed X,",
+            "X, your hire, ",
+            "X, 1 team load.",
+            "X, X team loads.",
         ]
         .iter()
         .any(|prefix| template.filled.starts_with(prefix)),

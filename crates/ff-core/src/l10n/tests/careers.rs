@@ -96,6 +96,11 @@ fn a_custom_career_name_skips_capitalization_and_article_contraction() {
 #[test]
 fn a_co_driver_named_june_stays_verbatim_while_calendar_months_translate() {
     let cases = [
+        (
+            "pt_BR",
+            include_str!("../../../../../lang/pt_BR.po"),
+            "Junho",
+        ),
         ("vi", include_str!("../../../../../lang/vi.po"), "Tháng Sáu"),
         ("tr", include_str!("../../../../../lang/tr.po"), "Haziran"),
     ];
@@ -114,9 +119,15 @@ fn a_co_driver_named_june_stays_verbatim_while_calendar_months_translate() {
             assert!(departure.contains("June"), "{language}: {departure}");
             assert!(!departure.contains(month), "{language}: {departure}");
         }
-        let pairing = translator.translate("June, your co-driver.");
-        assert_ne!(pairing, "June, your co-driver.", "{language}: {pairing}");
-        assert!(pairing.starts_with("June"), "{language}: {pairing}");
+        for line in [
+            "June, your co-driver.",
+            "June, your hire, 1 team load.",
+            "June, 2 team loads.",
+        ] {
+            let translated = translator.translate(line);
+            assert_ne!(translated, line, "{language}: {translated}");
+            assert!(translated.starts_with("June"), "{language}: {translated}");
+        }
 
         let date = crate::sim::season::date_text(24.0 * 100.0);
         let (date_month, day) = date
@@ -125,7 +136,10 @@ fn a_co_driver_named_june_stays_verbatim_while_calendar_months_translate() {
         assert_eq!((date_month, day), ("June", "29"));
         assert_eq!(translator.translate(date_month), month);
         assert!(
-            translator.translate("Locked: June").contains(month),
+            translator
+                .translate("Locked: June")
+                .to_lowercase()
+                .contains(&month.to_lowercase()),
             "{language} generic name placeholder should remain translatable"
         );
     }
