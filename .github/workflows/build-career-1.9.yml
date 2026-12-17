@@ -759,7 +759,7 @@ jobs:
 
       - name: Build the release tooling
         run: |
-          cargo build -p ff-tools --no-default-features --locked
+          cargo build -p ff-tools --locked
           echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
 
       - name: Ship the accepted community stations
