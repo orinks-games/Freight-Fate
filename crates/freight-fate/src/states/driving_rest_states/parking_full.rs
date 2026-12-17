@@ -298,11 +298,19 @@ impl ParkingFullState {
             "The truck parking at {} is full tonight.",
             self.stop.spoken_name()
         );
+        let deadline_running = self
+            .driving
+            .read(|d| {
+                !d.job.personal_road_trip
+                    && d.phase != crate::states::driving_core::DRIVE_PHASE_PICKUP
+            })
+            .unwrap_or(true);
         let state = ShoulderSleepConfirmationState::from_menu(
             self.driving.clone(),
             &reason,
             Some(self.stop.at_mi),
-        );
+        )
+        .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 

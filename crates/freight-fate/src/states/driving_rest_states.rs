@@ -325,23 +325,27 @@ impl DrivingState {
     ) {
         // Pushed from the drive's own handler, so it IS the direct-from-
         // driving case; nothing in this screen's entry reads the drive.
+        let deadline_running = !self.job.personal_road_trip
+            && self.phase != crate::states::driving_core::DRIVE_PHASE_PICKUP;
         let state = ShoulderSleepConfirmationState::new(
             DriveRef::active(ctx),
             reason,
             Some(anchor_mi),
             true,
-        );
+        )
+        .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 
     /// Push the confirmation screen for a full yard rest before moving.
     pub fn push_yard_sleep_confirmation(&mut self, ctx: &mut GameContext) {
         let night = crate::states::driving_core::full_night_of(ctx, self);
-        let personal_road_trip = self.job.personal_road_trip;
+        let deadline_running = !self.job.personal_road_trip
+            && self.phase != crate::states::driving_core::DRIVE_PHASE_PICKUP;
         let state = ShoulderSleepConfirmationState::in_yard(
             DriveRef::active(ctx),
             night,
-            personal_road_trip,
+            deadline_running,
             true,
         );
         ctx.push_state(state);

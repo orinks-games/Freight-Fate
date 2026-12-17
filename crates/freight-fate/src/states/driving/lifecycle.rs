@@ -308,7 +308,7 @@ impl DrivingState {
                 // a translated line split them mid-sentence and left the
                 // parking brake in English.
                 let status = format!("{speed_control}{}", self.parked_entry_status());
-                let text = if self.job.personal_road_trip {
+                let text = if self.job.personal_road_trip || self.phase == DRIVE_PHASE_PICKUP {
                     format!(
                         "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} hours \
                          in. {now}. {mode}. {report_lead}. {status}"
@@ -334,6 +334,11 @@ impl DrivingState {
                     format!(
                         "Resuming {drive_name} to {destination}. {progress} {hours_used:.1} hours \
                          in, no deadline. {now}. {transmission} {report_lead}. {status}"
+                    )
+                } else if self.phase == DRIVE_PHASE_PICKUP {
+                    format!(
+                        "Resuming {drive_name} to {destination}. {progress} {hours_used:.1} hours \
+                         in. {now}. {transmission} {report_lead}. {status}"
                     )
                 } else {
                     format!(

@@ -29621,6 +29621,12 @@ msgstr ""
 msgid "{progress} {hours_used} hours in, no deadline."
 msgstr "{progress} Đã chạy {hours_used} giờ, không có hạn giao hàng."
 
+#. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
+msgid ""
+"Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
+"{now}. {transmission} {report_lead}. {status}"
+msgstr ""
+
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
 msgid ""
@@ -31712,6 +31718,11 @@ msgstr " Đã tắt máy, khí nén {psi} PSI."
 msgid "Personal road trip, no deadline."
 msgstr "Chuyến đi riêng, không có hạn giao hàng."
 
+#. placeholders: {deadline_game_h}
+msgid ""
+"Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
+msgstr ""
+
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
 msgstr ""
@@ -32896,6 +32907,12 @@ msgstr ""
 "tình hình thay đổi."
 
 #. placeholders: {used}, {unit}, {hours_value}
+msgid ""
+"{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
+"after loading."
+msgstr ""
+
+#. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
 msgstr "Đã dùng {used} {unit} trong khung giao hàng {hours_value} giờ."
 
@@ -32928,6 +32945,27 @@ msgstr "Hàng hư hại {cargo_damage_pct} phần trăm."
 
 msgid "Driver requested dispatch assistance."
 msgstr "Tài xế đã yêu cầu điều phối hỗ trợ."
+
+#. one sentence of a longer line
+msgid "Continue safely to pickup."
+msgstr ""
+
+#. placeholders: {hours_value}
+#. one sentence of a longer line
+msgid ""
+"The delivery deadline starts after loading, with {hours_value} hours to "
+"deliver."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You have not loaded yet."
+msgstr ""
+
+#. placeholders: {hours_value}
+msgid ""
+"You have not loaded yet. The delivery deadline starts after loading, with "
+"{hours_value} hours to deliver. Continue safely to pickup."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -37363,6 +37401,10 @@ msgstr "Trạng thái"
 msgid "personal road trip, no deadline"
 msgstr "chuyến đi riêng, không có hạn giao hàng"
 
+#. placeholders: {f}
+msgid "delivery deadline starts after loading, {f} hours to deliver"
+msgstr ""
+
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "còn {f} giờ trước hạn giao hàng, lịch hẹn {deadline_appointment}"
@@ -37704,6 +37746,10 @@ msgstr ""
 "Ngủ tạm bợ tại trạm kiểm tra xích. Đặt lại giờ lái quy định. Độ mệt mỏi vẫn "
 "còn, và hạn giao hàng vẫn tiếp tục trôi."
 
+msgid ""
+"Poor sleep at the chain control. Resets hours of service. Fatigue remains."
+msgstr ""
+
 msgid "Emergency shoulder sleep"
 msgstr "Ngủ khẩn cấp trên lề đường"
 
@@ -37715,6 +37761,11 @@ msgstr ""
 "Ngủ tạm bợ trên lề đường. Đặt lại giờ lái quy định. Độ mệt mỏi vẫn còn, có "
 "thể bị lập biên bản phạt, có thể hư hại nhẹ xe đầu kéo, và hạn giao hàng "
 "vẫn tiếp tục trôi."
+
+msgid ""
+"Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
+"possible ticket, and possible minor truck damage."
+msgstr ""
 
 msgid "Every driving command by name, in groups."
 msgstr "Toàn bộ lệnh lái xe theo tên, chia theo nhóm."
@@ -39375,6 +39426,10 @@ msgid "Your work day ends in {hours_text2} at {cutoff}."
 msgstr "Ngày làm việc kết thúc sau {hours_text2}, lúc {cutoff}."
 
 #. placeholders: {f}
+msgid "Delivery deadline starts after loading, {f} hours to deliver."
+msgstr ""
+
+#. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
 msgstr "Hạn giao hàng sẽ còn {f} giờ nữa."
 
@@ -40914,6 +40969,11 @@ msgid ""
 "hours."
 msgstr ""
 
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
+msgstr ""
+
 msgid "Sleep 8 hours in the yard"
 msgstr ""
 
@@ -40921,6 +40981,11 @@ msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
 
 msgid "Held at the chain control."
@@ -40951,6 +41016,9 @@ msgstr ""
 "Ngủ tạm không thoải mái tại chốt kiểm tra xích lốp. Đặt lại giờ lái quy "
 "định. Hạn giao hàng vẫn tiếp tục trôi."
 
+msgid "Poor rest at the chain control. Resets hours of service."
+msgstr ""
+
 msgid "Cancel and keep looking for a safe stop"
 msgstr "Hủy và tiếp tục tìm điểm dừng an toàn"
 
@@ -40966,6 +41034,9 @@ msgid ""
 msgstr ""
 "Ngủ không sâu, có thể bị phạt, có thể hư hỏng nhẹ xe, và mất thêm thời gian "
 "hạn giao hàng."
+
+msgid "Poor rest, possible ticket, and possible minor truck damage."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -40986,6 +41057,12 @@ msgstr ""
 "{title}. {reason} Nghỉ tạm 10 giờ không thoải mái, giờ lái quy định được "
 "đặt lại nếu đang bật chế độ kiểm soát. Hạn giao hàng vẫn tiếp tục trôi. "
 "{current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced. {current}"
+msgstr ""
 
 msgid " The deadline keeps running."
 msgstr ""
@@ -41028,6 +41105,12 @@ msgstr ""
 "{title}. {reason} Ngủ khẩn cấp ở lề đường: 10 giờ nghỉ tạm không thoải mái, "
 "giờ lái quy định được đặt lại nếu đang bật chế độ kiểm soát. Có thể bị phạt "
 "và hư hỏng nhẹ. Hạn giao hàng vẫn tiếp tục trôi. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+"service reset if enforced. Ticket and light damage possible. {current}"
+msgstr ""
 
 msgid "Yard sleep canceled."
 msgstr ""

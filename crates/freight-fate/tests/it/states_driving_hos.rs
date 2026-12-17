@@ -1672,6 +1672,165 @@ fn test_moving_out_of_yard_switches_to_emergency_shoulder_sleep() {
 }
 
 #[test]
+fn test_pre_pickup_rest_never_announces_past_delivery_deadline() {
+    use freight_fate::states::driving_core::{DRIVE_PHASE_DELIVERY, DRIVE_PHASE_PICKUP};
+    use freight_fate::states::driving_dispatch_call::{
+        dispatch_request, local_dispatch_response, CALL_DELAY,
+    };
+    use freight_fate::states::driving_menu_states::{DriveRef, DrivingStatusScreenState};
+
+    let mut harness = a_drive("Pre-Pickup Rest");
+    let stop = sleep_stop_here(&mut harness);
+    harness.with_drive(|d, _| {
+        d.phase = DRIVE_PHASE_PICKUP;
+        d.job.deadline_game_h = 3.0;
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.trip.game_minutes = 12.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+
+    // 1. Yard sleep confirmation and wake-up before pickup never say the
+    // delivery deadline is running or past due.
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let confirm = last(&harness);
+    assert!(
+        !confirm.contains("The deadline keeps running"),
+        "pre-pickup yard sleep confirmation should not say deadline is running: {confirm}"
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    assert!(harness.state_is::<DrivingState>());
+    let yard_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You slept 10 hours in the yard"))
+        .unwrap_or_else(|| panic!("no yard wake line: {:#?}", spoken(&harness)));
+    assert!(
+        !yard_wake.contains("past the deadline"),
+        "pre-pickup yard sleep should not announce past deadline: {yard_wake}"
+    );
+    assert!(
+        yard_wake.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{yard_wake}"
+    );
+
+    // 2. Moving out of the yard and taking shoulder sleep before pickup also
+    // reports that the delivery deadline starts after loading.
+    park_away_from_stops(&mut harness, &stop);
+    harness.with_drive(|d, _| d.truck_mut().velocity_mps = 0.0);
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let shoulder_confirm = last(&harness);
+    assert!(
+        !shoulder_confirm.contains("The deadline keeps running"),
+        "pre-pickup shoulder sleep confirmation should not say deadline is running: {shoulder_confirm}"
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep on the shoulder anyway");
+    assert!(harness.state_is::<DrivingState>());
+    let shoulder_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You sleep poorly on the shoulder"))
+        .unwrap_or_else(|| panic!("no shoulder wake line: {:#?}", spoken(&harness)));
+    assert!(
+        !shoulder_wake.contains("past the deadline"),
+        "pre-pickup shoulder sleep should not announce past deadline: {shoulder_wake}"
+    );
+    assert!(
+        shoulder_wake.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{shoulder_wake}"
+    );
+
+    // 3. Driver status screen and dispatch delay call during pickup agree.
+    let drive_ref = DriveRef::active(&harness.app.ctx);
+    harness
+        .app
+        .push_state(DrivingStatusScreenState::new(drive_ref, "driver"));
+    let driver_rows = harness.menu_labels();
+    let time_row = driver_rows
+        .iter()
+        .find(|row| row.starts_with("Time:"))
+        .unwrap_or_else(|| panic!("no Time row: {driver_rows:#?}"));
+    assert!(
+        !time_row.contains("past the deadline"),
+        "driver status during pickup should not say past deadline: {time_row}"
+    );
+    assert!(
+        time_row.contains("delivery deadline starts after loading, 3.0 hours to deliver"),
+        "{time_row}"
+    );
+    harness.key(InputEvent::key(Key::Escape));
+    assert!(harness.state_is::<DrivingState>());
+
+    let reply = harness.with_drive(|d, ctx| {
+        let req = dispatch_request(d, ctx, CALL_DELAY);
+        local_dispatch_response(&req, d, ctx).message
+    });
+    assert!(
+        !reply.contains("already late"),
+        "dispatch delay call during pickup should not say already late: {reply}"
+    );
+    assert!(reply.contains("You have not loaded yet."), "{reply}");
+
+    // 4. Rest-stop sleep preview during pickup does not forecast being past
+    // the delivery deadline.
+    let rest_stop = sleep_stop_here(&mut harness);
+    harness.with_drive(|d, _| {
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    let drive_ref = DriveRef::active(&harness.app.ctx);
+    harness.clear_speech();
+    harness
+        .app
+        .push_state(RestStopState::with_drive(drive_ref, rest_stop, false));
+    assert!(harness.state_is::<RestStopState>());
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours");
+    let preview = last(&harness);
+    assert!(
+        !preview.contains("past the delivery deadline"),
+        "pre-pickup sleep preview should not forecast past deadline: {preview}"
+    );
+    assert!(
+        preview.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{preview}"
+    );
+    harness.key(InputEvent::key(Key::Escape));
+    assert!(harness.state_is::<DrivingState>());
+
+    // 5. Once in the delivery phase, sleeping past the 3-hour deadline still
+    // announces how many hours past the deadline the driver is.
+    harness.with_drive(|d, _| {
+        d.phase = DRIVE_PHASE_DELIVERY;
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.trip.game_minutes = 12.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    assert!(
+        last(&harness).contains("The deadline keeps running."),
+        "loaded yard sleep confirmation should still note the deadline: {}",
+        last(&harness)
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    let loaded_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You slept 10 hours in the yard"))
+        .unwrap_or_else(|| panic!("no loaded yard wake line: {:#?}", spoken(&harness)));
+    assert!(
+        loaded_wake.contains("You are now 7.2 hours past the deadline."),
+        "{loaded_wake}"
+    );
+}
+
+#[test]
 fn test_canadian_departure_chain_on_us_bound_load_offers_ten_hour_yard_sleep() {
     let mut harness = PlaytestHarness::new();
     let setup = RouteSetup::seeded(4242)

@@ -30166,6 +30166,12 @@ msgstr ""
 msgid "{progress} {hours_used} hours in, no deadline."
 msgstr "{progress} {hours_used} heures écoulées, sans délai."
 
+#. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
+msgid ""
+"Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
+"{now}. {transmission} {report_lead}. {status}"
+msgstr ""
+
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
 msgid ""
@@ -32313,6 +32319,11 @@ msgstr " Moteur coupé, air {psi} psi."
 msgid "Personal road trip, no deadline."
 msgstr "Voyage personnel, sans délai."
 
+#. placeholders: {deadline_game_h}
+msgid ""
+"Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
+msgstr ""
+
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
 msgstr ""
@@ -33523,6 +33534,12 @@ msgstr ""
 "C'est noté. Continuez prudemment et rappelez si la situation change."
 
 #. placeholders: {used}, {unit}, {hours_value}
+msgid ""
+"{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
+"after loading."
+msgstr ""
+
+#. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
 msgstr ""
 "Vous en êtes à {used} {unit} sur une fenêtre de livraison de {hours_value} "
@@ -33558,6 +33575,27 @@ msgstr "Les dégâts au chargement sont de {cargo_damage_pct} pour cent."
 
 msgid "Driver requested dispatch assistance."
 msgstr "Le chauffeur a demandé l'aide du dispatch."
+
+#. one sentence of a longer line
+msgid "Continue safely to pickup."
+msgstr ""
+
+#. placeholders: {hours_value}
+#. one sentence of a longer line
+msgid ""
+"The delivery deadline starts after loading, with {hours_value} hours to "
+"deliver."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You have not loaded yet."
+msgstr ""
+
+#. placeholders: {hours_value}
+msgid ""
+"You have not loaded yet. The delivery deadline starts after loading, with "
+"{hours_value} hours to deliver. Continue safely to pickup."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -38057,6 +38095,10 @@ msgstr "État"
 msgid "personal road trip, no deadline"
 msgstr "voyage personnel, sans délai"
 
+#. placeholders: {f}
+msgid "delivery deadline starts after loading, {f} hours to deliver"
+msgstr ""
+
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr ""
@@ -38408,6 +38450,10 @@ msgstr ""
 "Mauvais sommeil sur l'aire du point de contrôle. Remet à zéro le temps de "
 "service. La fatigue reste, et le délai de livraison continue de courir."
 
+msgid ""
+"Poor sleep at the chain control. Resets hours of service. Fatigue remains."
+msgstr ""
+
 msgid "Emergency shoulder sleep"
 msgstr "Sommeil d'urgence sur le bas-côté"
 
@@ -38419,6 +38465,11 @@ msgstr ""
 "Mauvais sommeil sur le bas-côté. Remet à zéro le temps de service. La "
 "fatigue reste, contravention possible, petits dégâts possibles au camion, "
 "et le délai de livraison continue de courir."
+
+msgid ""
+"Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
+"possible ticket, and possible minor truck damage."
+msgstr ""
 
 msgid "Every driving command by name, in groups."
 msgstr "Toutes les commandes de conduite par leur nom, par groupes."
@@ -40132,6 +40183,10 @@ msgid "Your work day ends in {hours_text2} at {cutoff}."
 msgstr "Votre journée de travail se termine dans {hours_text2}, à {cutoff}."
 
 #. placeholders: {f}
+msgid "Delivery deadline starts after loading, {f} hours to deliver."
+msgstr ""
+
+#. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
 msgstr "Le délai de livraison sera dans {f} heures."
 
@@ -41729,6 +41784,11 @@ msgid ""
 "hours."
 msgstr ""
 
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
+msgstr ""
+
 msgid "Sleep 8 hours in the yard"
 msgstr ""
 
@@ -41736,6 +41796,11 @@ msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
 
 msgid "Held at the chain control."
@@ -41766,6 +41831,9 @@ msgstr ""
 "Mauvais repos sur l'aire du point de contrôle. Remet à zéro le temps de "
 "service. Le délai de livraison continue de courir."
 
+msgid "Poor rest at the chain control. Resets hours of service."
+msgstr ""
+
 msgid "Cancel and keep looking for a safe stop"
 msgstr "Annuler et continuer à chercher un arrêt sûr"
 
@@ -41781,6 +41849,9 @@ msgid ""
 msgstr ""
 "Mauvais repos, contravention possible, petits dégâts possibles au camion, "
 "et du temps perdu sur le délai de livraison."
+
+msgid "Poor rest, possible ticket, and possible minor truck damage."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -41801,6 +41872,12 @@ msgstr ""
 "{title}. {reason} 10 heures de mauvais repos, temps de service remis à zéro "
 "si le contrôle est actif. Le délai de livraison continue de courir. "
 "{current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced. {current}"
+msgstr ""
 
 msgid " The deadline keeps running."
 msgstr ""
@@ -41844,6 +41921,12 @@ msgstr ""
 "repos, temps de service remis à zéro si le contrôle est actif. "
 "Contravention et petits dégâts possibles. Le délai de livraison continue de "
 "courir. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+"service reset if enforced. Ticket and light damage possible. {current}"
+msgstr ""
 
 msgid "Yard sleep canceled."
 msgstr ""
