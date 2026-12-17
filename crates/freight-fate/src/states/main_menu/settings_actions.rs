@@ -728,6 +728,14 @@ impl SettingsCategoryState {
         self.announce_speech_preview(ctx, attr);
     }
 
+    pub(super) fn adjust_event_pan(&mut self, ctx: &mut GameContext, delta: f64) {
+        let next = round_py_n(ctx.settings.event_speech_pan + delta, 2).clamp(-1.0, 1.0);
+        ctx.settings.event_speech_pan = if next.abs() < 1e-6 { 0.0 } else { next };
+        save_settings(&ctx.settings);
+        ctx.apply_speech();
+        self.announce_speech_preview(ctx, "event_speech_pan");
+    }
+
     pub(super) fn cycle_language(&mut self, ctx: &mut GameContext, d: i64) {
         let mut options = vec![l10n::AUTO];
         options.extend(language::offered_languages().iter().map(|lang| lang.code));

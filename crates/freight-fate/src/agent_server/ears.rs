@@ -153,6 +153,12 @@ impl SpeechSink for TeeSpeech {
     fn event_supports_rate(&self) -> bool {
         self.inner.event_supports_rate()
     }
+    fn event_supports_pan(&self) -> bool {
+        self.inner.event_supports_pan()
+    }
+    fn set_event_pan(&mut self, pan: f64) {
+        self.inner.set_event_pan(pan);
+    }
     fn event_backend_options(&self) -> Vec<String> {
         self.inner.event_backend_options()
     }

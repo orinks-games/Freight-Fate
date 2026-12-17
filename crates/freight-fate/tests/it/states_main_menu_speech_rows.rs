@@ -21,6 +21,7 @@ fn screen_reader_only() -> CaptureProfile {
         supports_pitch: false,
         supports_volume: false,
         event_supports_rate: false,
+        event_supports_pan: false,
         event_backend_options: vec!["OneCore".to_string()],
         main_backend_options: vec!["NVDA".to_string(), "OneCore".to_string()],
         voice_names: Vec::new(),
@@ -35,6 +36,7 @@ fn with_onecore() -> CaptureProfile {
         supports_pitch: true,
         supports_volume: true,
         event_supports_rate: true,
+        event_supports_pan: true,
         voice_names: vec!["David".to_string(), "Zira".to_string()],
         ..screen_reader_only()
     }
@@ -192,4 +194,55 @@ fn moving_on_before_the_switch_settles_speaks_only_the_new_row() {
     assert!(current_label::<Cat>(&app).starts_with("Driving event voice"));
     // The rows are the new voice's.
     assert_eq!(control_rows(&app), [true; 4]);
+}
+
+#[test]
+fn driving_voice_pan_row_adjusts_persists_and_previews() {
+    let mut app = TestApp::new();
+    app.speech_mut().set_profile(with_onecore());
+    app.push_state(Cat::new("speech"));
+    assert!(has_row(&app, "Driving voice pan"));
+
+    move_to::<Cat>(&mut app, "Driving voice pan");
+    assert_eq!(current_label::<Cat>(&app), "Driving voice pan: Center");
+
+    app.clear_speech();
+    key(&mut app, Key::Left);
+    assert_eq!(
+        current_label::<Cat>(&app),
+        "Driving voice pan: 10 percent left"
+    );
+    assert_eq!(app.ctx.settings.event_speech_pan, -0.1);
+    assert!(app.speech().event_pan_calls().contains(&-0.1));
+    assert!(app
+        .speech()
+        .previews()
+        .iter()
+        .any(|(setting, _, _)| setting == "event_speech_pan"));
+
+    // Step right twice to cross center to +10 percent right.
+    key(&mut app, Key::Right);
+    assert_eq!(current_label::<Cat>(&app), "Driving voice pan: Center");
+    assert_eq!(app.ctx.settings.event_speech_pan, 0.0);
+    key(&mut app, Key::Right);
+    assert_eq!(
+        current_label::<Cat>(&app),
+        "Driving voice pan: 10 percent right"
+    );
+    assert_eq!(app.ctx.settings.event_speech_pan, 0.1);
+
+    // Clamps at +100% right.
+    for _ in 0..15 {
+        key(&mut app, Key::Right);
+    }
+    assert_eq!(
+        current_label::<Cat>(&app),
+        "Driving voice pan: 100 percent right"
+    );
+    assert_eq!(app.ctx.settings.event_speech_pan, 1.0);
+
+    // Hides when the driving voice cannot pan.
+    app.speech_mut().set_profile(screen_reader_only());
+    app.tick(FRAME);
+    assert!(!has_row(&app, "Driving voice pan"));
 }

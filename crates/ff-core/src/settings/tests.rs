@@ -182,12 +182,13 @@ fn the_struct_carries_the_persisted_fields_in_python_order() {
     // touch_tilt_dead_degrees (2026-11-24), and radio_rap_pack (2026-11-30)
     // and radio_pack_choices and radio_packs_notice_seen (2026-12-01),
     // driving_physics (2026-12-02), auto_wipers (2026-12-03),
-    // auto_climate (2026-12-04), and road_hazards (2026-12-05).
-    assert_eq!(Settings::FIELD_NAMES.len(), 120);
+    // auto_climate (2026-12-04), road_hazards (2026-12-05), and
+    // event_speech_pan (2026-12-17).
+    assert_eq!(Settings::FIELD_NAMES.len(), 121);
     assert_eq!(Settings::FIELD_NAMES[0], "online_services");
     assert_eq!(Settings::FIELD_NAMES[88], "settings_layout_notice_from");
     let pairs = Settings::default().ordered_values();
-    assert_eq!(pairs.len(), 120);
+    assert_eq!(pairs.len(), 121);
     for ((name, _), field) in pairs.iter().zip(Settings::FIELD_NAMES) {
         assert_eq!(name, field);
     }
@@ -254,14 +255,15 @@ fn the_defaults_match_the_python_dataclass() {
         "touch_tilt_dead_degrees": 4.0,
         "touch_shared_recogniser": false, "radio_rap_pack": "", "radio_pack_choices": "",
         "radio_packs_notice_seen": false, "driving_physics": "chill",
-        "auto_wipers": true, "auto_climate": true, "road_hazards": "normal"
+        "auto_wipers": true, "auto_climate": true, "road_hazards": "normal",
+        "event_speech_pan": 0.0
     }"#,
     )
     .unwrap();
     let Value::Object(expected) = expected else {
         unreachable!()
     };
-    assert_eq!(expected.len(), 120);
+    assert_eq!(expected.len(), 121);
     for (name, value) in s.ordered_values() {
         assert_eq!(Some(&value), expected.get(name), "{name}");
     }
@@ -382,7 +384,7 @@ fn the_file_text_is_what_json_dump_wrote() {
          \"touch_rotate_degrees\": 30.0,\n  \"touch_parking_brake_mph\": 1.0,\n  \
          \"steering_guide_inverted\": false,\n  \"assist_preset_chosen\": false,\n  \"facility_streets\": true,\n  \"language\": \"auto\",\n  \
          \"visual_display\": true,\n  \"achievement_sort\": \"earned\",\n  \"driving_hints\": true,\n  \
-         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"radio_rap_pack\": \"\",\n  \"radio_pack_choices\": \"\",\n  \"radio_packs_notice_seen\": false,\n  \"driving_physics\": \"chill\",\n  \"auto_wipers\": true,\n  \"auto_climate\": true,\n  \"road_hazards\": \"normal\",\n  \"steering_assist\": \"off\",\n  \"imperial_units\": true\n}"
+         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"radio_rap_pack\": \"\",\n  \"radio_pack_choices\": \"\",\n  \"radio_packs_notice_seen\": false,\n  \"driving_physics\": \"chill\",\n  \"auto_wipers\": true,\n  \"auto_climate\": true,\n  \"road_hazards\": \"normal\",\n  \"event_speech_pan\": 0.0,\n  \"steering_assist\": \"off\",\n  \"imperial_units\": true\n}"
     ));
     assert!(text.contains("\n  \"time_scale\": 10.0,\n"));
     assert!(text.contains("\n  \"radio_volume\": 0.25,\n"));
@@ -1851,4 +1853,49 @@ fn precise_distance_never_says_zero() {
         assert!(!s.distance_text(miles, true).starts_with("0.0"), "{miles}");
         assert!(!m.distance_text(miles, true).starts_with("0.0"), "{miles}");
     }
+}
+
+#[test]
+fn event_speech_pan_defaults_clamps_and_round_trips() {
+    assert_eq!(Settings::default().event_speech_pan, 0.0);
+    assert_eq!(
+        from_json(json!({"event_speech_pan": -0.6})).event_speech_pan,
+        -0.6
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": 0.4})).event_speech_pan,
+        0.4
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": -3.5})).event_speech_pan,
+        -1.0
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": 2.5})).event_speech_pan,
+        1.0
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": "-0.3"})).event_speech_pan,
+        -0.3
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": "bogus"})).event_speech_pan,
+        0.0
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": true})).event_speech_pan,
+        0.0
+    );
+    assert_eq!(
+        from_json(json!({"event_speech_pan": null})).event_speech_pan,
+        0.0
+    );
+
+    with_data_dir(|_| {
+        let mut s = Settings::default();
+        s.event_speech_pan = -0.5;
+        s.save().unwrap();
+        let reloaded = Settings::load();
+        assert_eq!(reloaded.event_speech_pan, -0.5);
+    });
 }

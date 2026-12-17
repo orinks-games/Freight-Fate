@@ -140,6 +140,23 @@ pub(crate) mod coerce {
         }
     }
 
+    /// A stereo pan value in -1..1 (0 = center). Same tolerant parsing as
+    /// [`level`]; clamping and non-finite fallback happen in `from_dict`.
+    pub(crate) fn pan(target: &mut f64, value: &Value, key: &str) {
+        let parsed = match value {
+            Value::Number(n) => n.as_f64(),
+            Value::String(s) => python_float(s),
+            _ => None,
+        };
+        match parsed {
+            Some(f) => *target = f,
+            None => log::warn!(
+                "Setting {key} is not a pan value ({}); using the default",
+                super::py_repr(value)
+            ),
+        }
+    }
+
     /// `float(text)`: surrounding whitespace allowed, underscores between
     /// digits allowed, inf/nan spellings accepted.
     fn python_float(text: &str) -> Option<f64> {
@@ -638,6 +655,16 @@ impl Settings {
         ] {
             *level = py_clamp_unit(*level);
         }
+        s.event_speech_pan = if s.event_speech_pan.is_finite() {
+            let clamped = s.event_speech_pan.clamp(-1.0, 1.0);
+            if clamped.abs() < 1e-6 {
+                0.0
+            } else {
+                clamped
+            }
+        } else {
+            0.0
+        };
         // The language setting arrived with the translations. A player who
         // already had a settings file has been hearing English, so that is
         // what they keep until they choose otherwise; only a fresh install

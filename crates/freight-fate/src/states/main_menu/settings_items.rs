@@ -60,6 +60,17 @@ fn pct(level: f64) -> i64 {
     round_py_int(level * 100.0)
 }
 
+fn pan_label(pan: f64) -> String {
+    let p = round_py_int(pan.clamp(-1.0, 1.0) * 100.0);
+    if p == 0 {
+        "Center".to_string()
+    } else if p < 0 {
+        format!("{} percent left", -p)
+    } else {
+        format!("{} percent right", p)
+    }
+}
+
 fn dyn_label(f: impl Fn(&Settings) -> String + 'static) -> Label<SettingsCategoryState> {
     Label::dynamic(move |_s, ctx| f(&ctx.settings))
 }
@@ -404,6 +415,17 @@ impl SettingsCategoryState {
             action: adjust(|s, ctx, d| s.cycle_event_voice(ctx, d)),
             help: event_voice_help(),
         });
+        if speech.event_supports_pan() {
+            specs.push(SpeechSpec {
+                label: dyn_label(|s| {
+                    format!("Driving voice pan: {}", pan_label(s.event_speech_pan))
+                }),
+                action: adjust(|s, ctx, d| s.adjust_event_pan(ctx, 0.1 * d as f64)),
+                help: "Where the driving event voice sits in stereo, from 100 percent left \
+                       through center to 100 percent right. Applies to driving announcements \
+                       when the driving voice supports stereo panning.",
+            });
+        }
         // Braille only needs NVDA or JAWS, which phones and tablets do not
         // have.
         if !crate::device::phone() {
