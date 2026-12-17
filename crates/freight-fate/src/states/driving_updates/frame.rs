@@ -313,6 +313,11 @@ impl DrivingState {
         } else {
             0.0
         };
+        let selected_stop_brake = if self.ramp_mi.is_some() || self.stop_chain.is_some() {
+            self.selected_stop_assist_brake
+        } else {
+            0.0
+        };
         let assist_floor = self
             .keeper_snub
             .max(self.aeb_brake)
@@ -324,6 +329,7 @@ impl DrivingState {
             })
             .max(ramp_terminal_brake)
             .max(decel_lane_brake)
+            .max(selected_stop_brake)
             .max(self.curve_servo.as_ref().map_or(0.0, |servo| servo.brake))
             .clamp(0.0, 1.0);
         {
