@@ -208,8 +208,8 @@ fn version_key(path: &Path) -> Vec<u64> {
         .collect()
 }
 
-/// `versionCode` from a version label: `1.9.7` is 1090700, and a snapshot's
-/// `.devN` adds N, so each snapshot installs over the one before it.
+/// `versionCode` from a version label: `1.9.7` is 1090700, and a `.devN`
+/// suffix adds N.
 fn version_code(label: &str) -> u32 {
     let mut numbers = label
         .trim_start_matches('v')
@@ -221,6 +221,24 @@ fn version_code(label: &str) -> u32 {
     let patch = numbers.next().unwrap_or(0);
     let extra = numbers.next().unwrap_or(0).min(99);
     major * 1_000_000 + minor.min(99) * 10_000 + patch.min(99) * 100 + extra
+}
+
+/// `versionCode` for a release or snapshot label, anchored to `crate_version`
+/// so snapshots never block upgrading to the next stable APK:
+/// - a beta snapshot (`1.9-tester-YYYYMMDD` on `1.9.8`) gets `1_090_801`
+///   (above `v1.9.8` and below `v1.9.9`);
+/// - an alpha snapshot (`alpha-YYYYMMDDHHMMSS` on `2.0.0`) gets `1_999_999`
+///   (above any `1.9.x` build and below `v2.0.0`);
+/// - Android allows installing an equal `versionCode` in place across same-track
+///   snapshots.
+fn version_code_for(label: &str, crate_version: &str) -> u32 {
+    if label.starts_with("alpha-") {
+        return version_code(crate_version).saturating_sub(1).max(1);
+    }
+    if label.contains("-tester-") {
+        return version_code(crate_version).saturating_add(1);
+    }
+    version_code(label)
 }
 
 /// The workspace's target folder, as cargo-ndk will use it.
@@ -597,6 +615,7 @@ fn link_resources(
     tools: &Toolchain,
     work: &Path,
     label: &str,
+    code: u32,
     debuggable: bool,
 ) -> Result<PathBuf> {
     let res = work.join("res");
@@ -641,7 +660,7 @@ fn link_resources(
             )
             .args(["--min-sdk-version", &MIN_SDK.to_string()])
             .args(["--target-sdk-version", &COMPILE_SDK.to_string()])
-            .args(["--version-code", &version_code(label).to_string()])
+            .args(["--version-code", &code.to_string()])
             .args(["--version-name", label.trim_start_matches('v')])
             .arg(&compiled),
     )?;
@@ -728,6 +747,56 @@ fn debug_keystore(tools: &Toolchain) -> Result<PathBuf> {
     Ok(keystore)
 }
 
+#[derive(Debug, PartialEq, Eq)]
+enum SigningKey {
+    Debug,
+    Release {
+        keystore: PathBuf,
+        alias: Option<String>,
+        key_pass_env: &'static str,
+    },
+}
+
+fn non_empty_env(name: &str) -> Option<String> {
+    std::env::var(name)
+        .ok()
+        .map(|v| v.trim().to_string())
+        .filter(|v| !v.is_empty())
+}
+
+fn signing_key_from_vars(
+    keystore_path: Option<String>,
+    keystore_pass: Option<String>,
+    key_alias: Option<String>,
+    key_pass: Option<String>,
+) -> Result<SigningKey> {
+    let Some(path) = keystore_path else {
+        return Ok(SigningKey::Debug);
+    };
+    let keystore = PathBuf::from(&path);
+    if !keystore.is_file() {
+        return Err(format!(
+            "ANDROID_KEYSTORE_PATH does not exist: {}",
+            keystore.display()
+        ));
+    }
+    if keystore_pass.is_none() {
+        return Err(
+            "ANDROID_KEYSTORE_PASSWORD must be set when ANDROID_KEYSTORE_PATH is set.".into(),
+        );
+    }
+    let key_pass_env = if key_pass.is_some() {
+        "ANDROID_KEY_PASSWORD"
+    } else {
+        "ANDROID_KEYSTORE_PASSWORD"
+    };
+    Ok(SigningKey::Release {
+        keystore,
+        alias: key_alias,
+        key_pass_env,
+    })
+}
+
 fn align_and_sign(tools: &Toolchain, linked: &Path, out: &Path) -> Result<()> {
     let aligned = linked.with_file_name("aligned.apk");
     util::run(
@@ -736,24 +805,47 @@ fn align_and_sign(tools: &Toolchain, linked: &Path, out: &Path) -> Result<()> {
             .arg(linked)
             .arg(&aligned),
     )?;
-    let keystore = debug_keystore(tools)?;
-    util::run(
-        Command::new(tools.tool("apksigner"))
-            .arg("sign")
-            .arg("--ks")
-            .arg(&keystore)
-            .args(["--ks-pass", "pass:android", "--key-pass", "pass:android"])
-            .arg("--out")
-            .arg(out)
-            .arg(&aligned),
-    )
+    let signing = signing_key_from_vars(
+        non_empty_env("ANDROID_KEYSTORE_PATH"),
+        non_empty_env("ANDROID_KEYSTORE_PASSWORD"),
+        non_empty_env("ANDROID_KEY_ALIAS"),
+        non_empty_env("ANDROID_KEY_PASSWORD"),
+    )?;
+    let mut cmd = Command::new(tools.tool("apksigner"));
+    cmd.args(["sign", "--v4-signing-enabled", "false"]);
+    match signing {
+        SigningKey::Release {
+            keystore,
+            alias,
+            key_pass_env,
+        } => {
+            cmd.arg("--ks")
+                .arg(&keystore)
+                .args(["--ks-pass", "env:ANDROID_KEYSTORE_PASSWORD"])
+                .args(["--key-pass", &format!("env:{key_pass_env}")]);
+            if let Some(alias) = alias {
+                cmd.args(["--ks-key-alias", &alias]);
+            }
+        }
+        SigningKey::Debug => {
+            let keystore = debug_keystore(tools)?;
+            cmd.arg("--ks").arg(&keystore).args([
+                "--ks-pass",
+                "pass:android",
+                "--key-pass",
+                "pass:android",
+            ]);
+        }
+    }
+    util::run(cmd.arg("--out").arg(out).arg(&aligned))
 }
 
-const USAGE: &str = "usage: build-android [--debug] [--unsealed] [--tag LABEL] [--no-music] \
+const USAGE: &str =
+    "usage: build-android [--debug] [--unsealed] [--tag LABEL] [--out PATH] [--no-music] \
 [--abi arm64-v8a|x86_64] [--cargo-config PATH] [--install] [--launch] [--app-id]";
 
 const SPEC: Spec = Spec {
-    values: &["tag", "abi", "cargo-config"],
+    values: &["tag", "out", "abi", "cargo-config"],
     flags: &[
         "debug", "unsealed", "no-music", "install", "launch", "app-id",
     ],
@@ -785,9 +877,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let assets = work.join("assets");
     stage_game_files(&assets, &label, !args.flag("no-music"))?;
     let dex = build_dex(&tools, &work, args.value("cargo-config"))?;
-    let linked = link_resources(&tools, &work, &label, !sealed)?;
+    let crate_version = super::crate_version()?;
+    let code = version_code_for(&label, &crate_version);
+    let linked = link_resources(&tools, &work, &label, code, !sealed)?;
     add_code(&linked, &dex, &abi, &libs, &assets)?;
-    let apk = android_build().join(APK_NAME);
+    let apk = match args.path("out") {
+        Some(path) => {
+            if let Some(parent) = path.parent() {
+                if !parent.as_os_str().is_empty() {
+                    std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                }
+            }
+            path
+        }
+        None => android_build().join(APK_NAME),
+    };
     align_and_sign(&tools, &linked, &apk)?;
     println!("Built {}", apk.display());
     if !sealed {
@@ -816,6 +920,61 @@ mod tests {
         assert_eq!(version_code("1.9.7.dev3"), 1_090_703);
         assert!(version_code("1.10.0") > version_code("1.9.99.dev9"));
         assert_eq!(version_code("dev"), 0);
+        assert_eq!(version_code_for("v1.9.8", "1.9.8"), 1_090_800);
+        assert_eq!(version_code_for("1.9-tester-20261217", "1.9.8"), 1_090_801);
+        assert!(version_code_for("1.9-tester-20261217", "1.9.8") > version_code("v1.9.8"));
+        assert!(version_code_for("1.9-tester-20261217", "1.9.8") < version_code("v1.9.9"));
+        assert_eq!(version_code_for("alpha-20261216015956", "2.0.0"), 1_999_999);
+        assert!(version_code_for("alpha-20261216015956", "2.0.0") > version_code("v1.9.9"));
+        assert!(version_code_for("alpha-20261216015956", "2.0.0") < version_code("v2.0.0"));
+    }
+
+    #[test]
+    fn signing_key_defaults_to_debug_and_validates_release_env() {
+        assert_eq!(
+            signing_key_from_vars(None, None, None, None),
+            Ok(SigningKey::Debug)
+        );
+        assert!(signing_key_from_vars(
+            Some("/nonexistent/release.jks".into()),
+            Some("secret".into()),
+            None,
+            None,
+        )
+        .is_err());
+        let dir = tempfile::tempdir().unwrap();
+        let ks = dir.path().join("release.jks");
+        std::fs::write(&ks, b"stub").unwrap();
+        assert!(
+            signing_key_from_vars(Some(ks.to_string_lossy().into_owned()), None, None, None,)
+                .is_err()
+        );
+        assert_eq!(
+            signing_key_from_vars(
+                Some(ks.to_string_lossy().into_owned()),
+                Some("storepass".into()),
+                Some("release".into()),
+                None,
+            ),
+            Ok(SigningKey::Release {
+                keystore: ks.clone(),
+                alias: Some("release".into()),
+                key_pass_env: "ANDROID_KEYSTORE_PASSWORD",
+            })
+        );
+        assert_eq!(
+            signing_key_from_vars(
+                Some(ks.to_string_lossy().into_owned()),
+                Some("storepass".into()),
+                Some("release".into()),
+                Some("keypass".into()),
+            ),
+            Ok(SigningKey::Release {
+                keystore: ks,
+                alias: Some("release".into()),
+                key_pass_env: "ANDROID_KEY_PASSWORD",
+            })
+        );
     }
 
     #[test]

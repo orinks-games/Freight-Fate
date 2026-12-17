@@ -105,10 +105,15 @@ connected over USB (with USB debugging on), and starts it. Other options:
   other unsealed builds; cloud backups are unaffected.
 - `--no-music` makes a smaller APK without the music pack.
 - `--debug` builds the debug profile (always unsealed).
+- `--out PATH` writes the signed APK to `PATH` instead of
+  `build/android/FreightFate.apk`.
 - `--abi x86_64` builds for the emulator instead of a phone.
 
 The APK is signed with the Android debug key (`~/.android/debug.keystore`,
-made on first use), which is what installing over USB needs.
+made on first use), which is what installing over USB needs. To sign with a
+release keystore instead (used by CI when configured), set
+`ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, and optionally
+`ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
 
 What goes into the APK, and why each piece is there, is described at the top
 of `crates/ff-tools/src/release/android.rs`. In short:
