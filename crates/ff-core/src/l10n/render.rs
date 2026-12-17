@@ -746,6 +746,15 @@ impl Pass<'_, '_, '_> {
                             out.push_str(&phrase);
                             continue;
                         }
+                        // A lowercase generic phrase in a road/place hole
+                        // ("a service road") is not a proper name and has its
+                        // own exact catalog entry.
+                        if starts_lowercase(raw) {
+                            if let Some(hit) = self.catalog.exact.get(raw) {
+                                out.push_str(hit);
+                                continue;
+                            }
+                        }
                     }
                     if is_proper_name_hole(name) || depth >= MAX_DEPTH {
                         // "{the_city}" holds "the Chicago" in English; the

@@ -901,4 +901,12 @@ fn shipped_pt_br_translates_issue_1068_audit_patterns() {
         clock_pickup.contains("Coleta em Chicago Parcel Hub"),
         "{clock_pickup}"
     );
+    assert_eq!(
+        tr.translate("Start on a service road, then 2 miles on it."),
+        "Comece em uma via de serviço. Depois, siga 2 milhas."
+    );
+    assert_eq!(
+        tr.translate("Start on a service road"),
+        "Comece por uma via de serviço"
+    );
 }
