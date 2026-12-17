@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Over 400 more local AM and FM radio stations now come in across the United States and Quebec.** (Thanks to Jennifer, @lightsrage, #1062.)
 - **You can hear vehicles approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
 - **Channel 3000 plays Christmas shows, sketches and songs from December 1 through January 1.** Tune to 87.7.
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
