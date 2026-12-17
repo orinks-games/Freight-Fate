@@ -884,4 +884,21 @@ fn shipped_pt_br_translates_issue_1068_audit_patterns() {
     assert!(tr
         .translate("last saved Dec 15, 2026 at 10:25 PM")
         .contains("15 de dezembro de 2026 às 22:25"));
+    // Regression checks from live desktop playtest in pt_BR.
+    assert_eq!(
+        tr.translate("In the right lane, centered. Open on your left."),
+        "Na faixa da direita, centralizado. Livre à sua esquerda."
+    );
+    assert_eq!(tr.translate("Freezing rain"), "Chuva congelante");
+    let clock_pickup = tr.translate(
+        "5:01 AM Central, March 21, spring. Pickup Chicago Parcel Hub in Chicago, Illinois, 2 miles.",
+    );
+    assert!(
+        !clock_pickup.contains("Pickup"),
+        "leaked Pickup: {clock_pickup}"
+    );
+    assert!(
+        clock_pickup.contains("Coleta em Chicago Parcel Hub"),
+        "{clock_pickup}"
+    );
 }

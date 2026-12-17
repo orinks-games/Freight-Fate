@@ -662,6 +662,14 @@ impl Pass<'_, '_, '_> {
             {
                 return false;
             }
+            // `{at} the {noun}.` and `{at} the {noun}. {what}.` are ramp
+            // crossing announcements where `{at}` is "At" or "Stopped at",
+            // never a lane readout like "In the right lane, centered.".
+            if let Some(at) = caps.get("at") {
+                if !matches!(*at, "At" | "Stopped at") {
+                    return false;
+                }
+            }
             // A name never holds a lead-in: "{carrier} is looking for ..."
             // must not take "Career objective: Northstar Freight Lines" as
             // the carrier and leave the label English; nor does a hole that
