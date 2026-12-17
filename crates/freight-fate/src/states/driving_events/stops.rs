@@ -422,6 +422,36 @@ impl DrivingState {
             self.say_plain(ctx, "Come to a complete stop first.");
             return;
         }
+        // Entering a stop menu manually (e.g. pressing the rest/stop key while
+        // stopped short on that stop's ramp) must leave that entry ramp behind;
+        // otherwise returning to the road keeps the ramp and its approach
+        // assists active. Leave unrelated ramps (such as a delivery ramp, where
+        // `ramp_stop` is `None`) untouched.
+        if self
+            .stop_chain
+            .as_ref()
+            .is_some_and(|chain| chain.key() == stop.key())
+        {
+            self.finish_stop_chain(ctx);
+        }
+        if self.ramp_mi.is_some()
+            && self
+                .ramp_stop
+                .as_ref()
+                .is_some_and(|ramp| ramp.key() == stop.key())
+        {
+            self.ramp_mi = None;
+            self.ramp_stop = None;
+            self.ramp_control = String::new();
+            self.ramp_end_said = false;
+            self.ramp_arrival_grace_s = 0.0;
+            self.exit_signal_on = false;
+            self.cruise_exit_mph = None;
+            self.reset_exit_lane_state();
+            self.trip.on_ramp = false;
+        }
+        self.selected_stop_assist_brake = 0.0;
+        self.selected_stop_assist_said = false;
         let selected_rest_intent = self.is_selected_stop(Some(stop));
         let preferred_rest = preferred_rest.unwrap_or_else(|| {
             let has = |name: &str| stop.actions.iter().any(|action| action == name);

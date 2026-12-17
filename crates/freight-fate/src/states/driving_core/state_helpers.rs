@@ -292,6 +292,10 @@ pub fn secure_truck_for_stopped_menu_at(
     // released (Shane, Jerry and Jessie, 2026-09-21).
     driving.destination_arrival_active = false;
     driving.destination_assist_brake = 0.0;
+    driving.selected_stop_assist_brake = 0.0;
+    driving.ramp_assist_brake = 0.0;
+    driving.decel_lane_brake = 0.0;
+    driving.chain_stop_brake = 0.0;
     driving.keeper_snub = 0.0;
     driving.keeper_corner_braking = false;
     driving.aeb_brake = 0.0;
