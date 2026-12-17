@@ -251,6 +251,13 @@ impl Transmission {
             Some(to_range) => (to_range, to_range != from_range),
             None => (from_range, false),
         };
+        let from_forward = if self.gear >= 1 {
+            Some(self.gear)
+        } else if self.gear == NEUTRAL {
+            self.last_forward_gear
+        } else {
+            None
+        };
         self.range = next_range;
         if target >= 1 {
             self.last_forward_gear = Some(target);
@@ -259,7 +266,7 @@ impl Transmission {
         } else if target == REVERSE || self.gear == REVERSE {
             self.last_forward_gear = None;
         }
-        self.rev_match = target >= 1 && target < self.gear;
+        self.rev_match = target >= 1 && from_forward.is_some_and(|from| target < from);
         self.gear = target;
         self.shift_timer = MANUAL_LEVER_TIME;
         ShiftResult {
@@ -962,5 +969,28 @@ mod tests {
         assert_eq!(tr.last_forward_gear, Some(6));
         tr.reset_to_neutral();
         assert_eq!(tr.last_forward_gear, None);
+    }
+
+    #[test]
+    fn test_rev_match_on_downshift_through_neutral() {
+        let mut tr = Transmission::default();
+        tr.clutch = 1.0;
+
+        // Fresh neutral -> 1st is not a downshift.
+        assert!(tr.request_gear(1).ok);
+        assert!(!tr.rev_match);
+
+        // 5 -> N -> 6 is an upshift, not a downshift.
+        assert!(tr.request_gear(5).ok);
+        assert!(tr.request_gear(NEUTRAL).ok);
+        assert!(!tr.rev_match);
+        assert!(tr.request_gear(6).ok);
+        assert!(!tr.rev_match);
+
+        // 6 -> N -> 5 is a downshift and arms rev matching.
+        assert!(tr.request_gear(NEUTRAL).ok);
+        assert!(!tr.rev_match);
+        assert!(tr.request_gear(5).ok);
+        assert!(tr.rev_match);
     }
 }
