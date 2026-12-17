@@ -740,38 +740,57 @@ impl Trip {
         congestion_limit_mph(ratio, self.corridor_limit_at(start_mi))
     }
 
+    /// Effective limit of a zone right now without mutating it, or `None` when
+    /// a congestion zone is flowing free.
+    pub fn zone_limit_now(&self, zone: &Zone) -> Option<f64> {
+        let Some(aadt) = zone.aadt else {
+            return Some(zone.limit_mph);
+        };
+        // Today's volume, not the annual mean: the same draw the zone formed
+        // under, so a run stays consistent with itself.
+        self.congestion_limit_now(aadt * zone.day_factor, zone.lanes, zone.start_mi)
+    }
+
+    /// Read-only view of [`Self::speed_limit_at`] for display surfaces that
+    /// hold `&Trip`. Evaluates congestion activity and live speed identically
+    /// without mutating `self.zones`.
+    pub fn peek_speed_limit_at(&self, mile: f64) -> (f64, Option<String>) {
+        let mut best: Option<(f64, &str)> = None;
+        for zone in &self.zones {
+            if !(zone.start_mi <= mile && mile <= zone.end_mi) {
+                continue;
+            }
+            let Some(limit) = self.zone_limit_now(zone) else {
+                continue;
+            };
+            if best.is_none_or(|(best_limit, _)| limit < best_limit) {
+                best = Some((limit, zone.reason.as_str()));
+            }
+        }
+        match best {
+            Some((limit, reason)) => (limit, Some(reason.to_string())),
+            None => (self.corridor_limit_at(mile), None),
+        }
+    }
+
     /// Whether a zone applies right now. Fixed zones always do; congestion
     /// zones follow the clock, and an active one gets its effective traffic
     /// speed refreshed here.
     pub fn zone_is_active(&self, zone: &mut Zone) -> bool {
-        let Some(aadt) = zone.aadt else {
-            return true;
+        let Some(limit) = self.zone_limit_now(zone) else {
+            return false;
         };
-        // Today's volume, not the annual mean: the same draw the zone formed
-        // under, so a run stays consistent with itself.
-        match self.congestion_limit_now(aadt * zone.day_factor, zone.lanes, zone.start_mi) {
-            None => false,
-            Some(limit) => {
-                zone.limit_mph = limit;
-                true
-            }
-        }
+        zone.limit_mph = limit;
+        true
     }
 
     /// `zone_is_active` for the zone at `index` in `self.zones`.
     pub fn zone_is_active_index(&mut self, index: usize) -> bool {
-        let Some(aadt) = self.zones[index].aadt else {
-            return true;
+        let Some(limit) = self.zone_limit_now(&self.zones[index]) else {
+            return false;
         };
-        let (lanes, start_mi) = (self.zones[index].lanes, self.zones[index].start_mi);
-        let aadt = aadt * self.zones[index].day_factor;
-        match self.congestion_limit_now(aadt, lanes, start_mi) {
-            None => false,
-            Some(limit) => {
-                self.zones[index].limit_mph = limit;
-                true
-            }
-        }
+        self.zones[index].limit_mph = limit;
+        true
     }
 
     /// Index into `zones` of the slowest zone active at this mile.

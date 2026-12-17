@@ -188,6 +188,8 @@
 ### Fixed
 
 - **Resting before loading no longer says your delivery is late.** Rest prompts, wake-ups, and status readouts state that the delivery deadline starts after loading.
+- **The HUD speed limit sign now matches the spoken speed limit when a heavy-traffic zone is inactive.** Off-peak drives no longer show a phantom heavy-traffic limit.
+- **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
 - **Brazilian Portuguese uses a complete retranslation, and clocks, dates, exits, pacenotes, and assembled readouts now translate.** Spoken times use 24-hour format outside English, and HUD weather and clock text match the selected language.
   Contributed by Tadeu Jr. ([@tadeujrtec](https://github.com/tadeujrtec)) in [issue #1068](https://github.com/orinks-games/Freight-Fate/issues/1068).
 - **Departure and merge directions now translate into every supported language.** Local route directions like Highway 11 south from Abbotsford no longer stay in English.
