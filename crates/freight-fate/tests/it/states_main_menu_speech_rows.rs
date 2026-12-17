@@ -214,11 +214,16 @@ fn driving_voice_pan_row_adjusts_persists_and_previews() {
     );
     assert_eq!(app.ctx.settings.event_speech_pan, -0.1);
     assert!(app.speech().event_pan_calls().contains(&-0.1));
-    assert!(app
-        .speech()
-        .previews()
-        .iter()
-        .any(|(setting, _, _)| setting == "event_speech_pan"));
+    assert_eq!(app.event_lines().len(), 1);
+    assert!(
+        app.event_lines()[0].starts_with("Driving voice pan: 10 percent left"),
+        "pan preview queues asynchronously on the event channel: {:?}",
+        app.event_lines()
+    );
+    assert!(
+        app.speech().previews().is_empty(),
+        "must not block the main thread with a synchronous adjustment preview"
+    );
 
     // Step right twice to cross center to +10 percent right.
     key(&mut app, Key::Right);

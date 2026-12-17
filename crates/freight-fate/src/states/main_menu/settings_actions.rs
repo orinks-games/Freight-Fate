@@ -733,7 +733,7 @@ impl SettingsCategoryState {
         ctx.settings.event_speech_pan = if next.abs() < 1e-6 { 0.0 } else { next };
         save_settings(&ctx.settings);
         ctx.apply_speech();
-        self.announce_speech_preview(ctx, "event_speech_pan");
+        self.announce_event_pan_preview(ctx);
     }
 
     pub(super) fn cycle_language(&mut self, ctx: &mut GameContext, d: i64) {
