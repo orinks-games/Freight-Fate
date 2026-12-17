@@ -20062,7 +20062,7 @@ msgid "Speed limit {verb} to {speed_value}."
 msgstr ""
 
 #. placeholders: {speed_value}
-#: crates/ff-core/src/sim/trip/limits.rs
+#: crates/ff-core/src/sim/trip/limits.rs crates/freight-fate/src/states/driving_controls/info.rs
 msgid "Speed limit {speed_value}."
 msgstr ""
 
@@ -34400,9 +34400,9 @@ msgstr ""
 msgid "{rpm} RPM"
 msgstr ""
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
 #: crates/freight-fate/src/states/driving_controls/info.rs
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/info.rs crates/freight-fate/src/states/driving_events/cruise.rs crates/freight-fate/src/states/driving_events/exits.rs
@@ -34429,17 +34429,6 @@ msgstr ""
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr ""
 
-#. placeholders: {reason}
-#: crates/freight-fate/src/states/driving_controls/info.rs
-msgid ", in a {reason} zone"
-msgstr ""
-
-#. placeholders: {reason}
-#. one clause of a longer line
-#: crates/freight-fate/src/states/driving_controls/info.rs
-msgid "in a {reason} zone"
-msgstr ""
-
 #. placeholders: {state}
 #: crates/freight-fate/src/states/driving_controls/info.rs
 msgid " {state} holds trucks to this."
@@ -34450,12 +34439,19 @@ msgstr ""
 msgid " The bend here advises {speed_text}."
 msgstr ""
 
+#. placeholders: {speed_value}, {reason}
 #: crates/freight-fate/src/states/driving_controls/info.rs
-msgid "Truck limit"
+msgid "Truck limit {speed_value}, in a {reason} zone."
 msgstr ""
 
+#. placeholders: {speed_value}
 #: crates/freight-fate/src/states/driving_controls/info.rs
-msgid "Speed limit"
+msgid "Truck limit {speed_value}."
+msgstr ""
+
+#. placeholders: {speed_value}, {reason}
+#: crates/freight-fate/src/states/driving_controls/info.rs
+msgid "Speed limit {speed_value}, in a {reason} zone."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/info.rs
@@ -59805,6 +59801,16 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "Closed."
+msgstr ""
+
+#. An unnumbered exit for a weigh station named after the highway it is on.
+#: lang/extra.pot
+msgid "the {highway} Weigh Station exit"
+msgstr ""
+
+#. The safe-speed readout when a downgrade sets the speed.
+#: lang/extra.pot
+msgid "Safe speed {spoken} for the grade."
 msgstr ""
 
 #. The small-debris call, built from the catalog noun with "the" dropped.

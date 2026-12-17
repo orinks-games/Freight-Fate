@@ -526,6 +526,9 @@ impl Pass<'_, '_, '_> {
         if let Some(hit) = self.catalog.exact.get(core) {
             return Some((usize::MAX, hit.clone()));
         }
+        if let Some(label) = self.signed_road(core) {
+            return Some((usize::MAX, label));
+        }
         let mut chars = core.chars();
         let first = chars.next()?;
         let upper = first.is_uppercase();
@@ -591,12 +594,24 @@ impl Pass<'_, '_, '_> {
         out
     }
 
+    fn signed_road(&self, raw: &str) -> Option<String> {
+        let (road, direction) = raw.split_once(' ')?;
+        if !is_numbered_road(road) || !matches!(direction, "North" | "South" | "East" | "West") {
+            return None;
+        }
+        let direction = self.catalog.exact.get(direction)?;
+        Some(format!("{road} {direction}"))
+    }
+
     /// The best template the line fills, rendered with its captures, and
     /// that template's literal weight.
     /// A name with a catalog frame of its own whose every hole is a name
     /// ("freight terminal Macon Terminal in Macon"): the frame translated,
     /// the names kept.
     fn place_phrase(&self, raw: &str) -> Option<String> {
+        if let Some(label) = self.signed_road(raw) {
+            return Some(label);
+        }
         if !raw.contains(' ') {
             return None;
         }
@@ -819,6 +834,19 @@ impl Pass<'_, '_, '_> {
             .all(|seg| !matches!(seg, Seg::Hole(name) if !captures.contains_key(name.as_str()))));
         Some((template.weight, out))
     }
+}
+
+fn is_numbered_road(road: &str) -> bool {
+    let Some((prefix, number)) = road.split_once('-') else {
+        return false;
+    };
+    (1..=2).contains(&prefix.len())
+        && prefix.bytes().all(|c| c.is_ascii_uppercase())
+        && number.starts_with(|c: char| c.is_ascii_digit())
+        && number
+            .trim_end_matches(|c: char| c.is_ascii_uppercase())
+            .bytes()
+            .all(|c| c.is_ascii_digit())
 }
 
 /// `text` with its first letter capitalized.

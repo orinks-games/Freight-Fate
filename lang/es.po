@@ -31114,9 +31114,9 @@ msgstr ", {rpm} revoluciones por minuto"
 msgid "{rpm} RPM"
 msgstr "{rpm} revoluciones por minuto"
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
-msgstr " Señal {signal_verb} para {armed_exit_name}, {distance_text}."
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
+msgstr " Señal {signal_verb} para {signal_target}, {distance_text}."
 
 msgid "set"
 msgstr "puesta"
@@ -31137,15 +31137,6 @@ msgstr " Unas {speed_text} por encima."
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr "Límite de velocidad {limit_text}.{comparison}"
 
-#. placeholders: {reason}
-msgid ", in a {reason} zone"
-msgstr ", en una zona de {reason}"
-
-#. placeholders: {reason}
-#. one clause of a longer line
-msgid "in a {reason} zone"
-msgstr "en una zona de {reason}"
-
 #. placeholders: {state}
 msgid " {state} holds trucks to this."
 msgstr " {state} limita a los camiones a esto."
@@ -31154,11 +31145,17 @@ msgstr " {state} limita a los camiones a esto."
 msgid " The bend here advises {speed_text}."
 msgstr " La curva de aquí recomienda {speed_text}."
 
-msgid "Truck limit"
-msgstr "Límite para camiones"
+#. placeholders: {speed_value}, {reason}
+msgid "Truck limit {speed_value}, in a {reason} zone."
+msgstr "Límite para camiones de {speed_value}, en una zona de {reason}."
 
-msgid "Speed limit"
-msgstr "Límite de velocidad"
+#. placeholders: {speed_value}
+msgid "Truck limit {speed_value}."
+msgstr "Límite para camiones de {speed_value}."
+
+#. placeholders: {speed_value}, {reason}
+msgid "Speed limit {speed_value}, in a {reason} zone."
+msgstr "Límite de velocidad de {speed_value}, en una zona de {reason}."
 
 msgid " for the grade"
 msgstr " por la pendiente"
@@ -55331,6 +55328,14 @@ msgstr "Abierta."
 msgid "Closed."
 msgstr "Cerrada."
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr "la salida a la estación de pesaje de la {highway}"
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr "Velocidad segura de {spoken} para la pendiente."
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Restos de neumático."
@@ -55777,6 +55782,7 @@ msgstr ""
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
 msgstr ""
+"Pendiente del {grade} por ciento {direction} durante otros {distance}."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
@@ -55819,16 +55825,16 @@ msgstr ""
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
-msgstr ""
+msgstr "Sentido norte."
 
 msgid "Southbound."
-msgstr ""
+msgstr "Sentido sur."
 
 msgid "Eastbound."
-msgstr ""
+msgstr "Sentido este."
 
 msgid "Westbound."
-msgstr ""
+msgstr "Sentido oeste."
 
 msgid "On {highway} North."
 msgstr ""
@@ -55855,6 +55861,21 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+#~ msgstr " Señal {signal_verb} para {armed_exit_name}, {distance_text}."
+
+#~ msgid ", in a {reason} zone"
+#~ msgstr ", en una zona de {reason}"
+
+#~ msgid "in a {reason} zone"
+#~ msgstr "en una zona de {reason}"
+
+#~ msgid "Truck limit"
+#~ msgstr "Límite para camiones"
+
+#~ msgid "Speed limit"
+#~ msgstr "Límite de velocidad"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

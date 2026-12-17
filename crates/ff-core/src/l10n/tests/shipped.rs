@@ -1,5 +1,137 @@
 use super::{Catalog, Translator};
 
+#[test]
+fn shipped_brazilian_portuguese_translates_driving_readouts() {
+    let po = include_str!("../../../../../lang/pt_BR.po");
+    let tr = Translator::new(Catalog::from_po("pt_BR", po).expect("pt_BR catalog parses"));
+    for (english, portuguese) in [
+        (
+            "Signal set for the I-75 Weigh Station exit, 0.5 miles.",
+            "Sinal acionado para a saída do posto de pesagem da I-75, 0,5 milhas.",
+        ),
+        (
+            "Coming up: signal on for the I-75 Weigh Station exit, in 0.5 miles.",
+            "A seguir: sinal ligado para a saída do posto de pesagem da I-75, em 0,5 milhas.",
+        ),
+        (
+            "Truck limit 55 miles per hour.",
+            "Limite para caminhões de 55 milhas por hora.",
+        ),
+        (
+            "Truck limit 55 miles per hour, in a heavy traffic zone.",
+            "Limite para caminhões de 55 milhas por hora, numa zona de trânsito pesado.",
+        ),
+        (
+            "Speed limit 65 miles per hour.",
+            "Limite de velocidade de 65 milhas por hora.",
+        ),
+        (
+            "Safe speed 45 miles per hour for the grade.",
+            "Velocidade segura de 45 milhas por hora pela rampa.",
+        ),
+        (
+            "Grade 5.0 percent downhill for another 2 miles.",
+            "Inclinação de 5,0 por cento descida por mais 2 milhas.",
+        ),
+        ("grade", "rampa"),
+        ("Northbound.", "Sentido norte."),
+        ("On I-75 North.", "Na I-75 sentido norte."),
+        ("On US-101 North.", "Na US-101 sentido norte."),
+        ("On US-101.", "Em US-101."),
+        ("On North Street.", "Em North Street."),
+        ("On US-101 North Street.", "Em US-101 North Street."),
+        (
+            "Merge onto US-101 North toward Eureka.",
+            "Entre em US-101 Norte sentido Eureka.",
+        ),
+        ("", ""),
+    ] {
+        assert_eq!(tr.translate(english), portuguese, "{english}");
+    }
+}
+
+#[test]
+fn shipped_catalogs_translate_signed_road_directions() {
+    for (code, po, directions) in [
+        (
+            "de",
+            include_str!("../../../../../lang/de.po"),
+            ["Norden", "Süden", "Osten", "Westen"],
+        ),
+        (
+            "es",
+            include_str!("../../../../../lang/es.po"),
+            ["Norte", "Sur", "Este", "Oeste"],
+        ),
+        (
+            "fr",
+            include_str!("../../../../../lang/fr.po"),
+            ["Nord", "Sud", "Est", "Ouest"],
+        ),
+        (
+            "it",
+            include_str!("../../../../../lang/it.po"),
+            ["Nord", "Sud", "Est", "Ovest"],
+        ),
+        (
+            "ja",
+            include_str!("../../../../../lang/ja.po"),
+            ["北", "南", "東", "西"],
+        ),
+        (
+            "pl",
+            include_str!("../../../../../lang/pl.po"),
+            ["Północ", "Południe", "Wschód", "Zachód"],
+        ),
+        (
+            "pt_BR",
+            include_str!("../../../../../lang/pt_BR.po"),
+            ["Norte", "Sul", "Leste", "Oeste"],
+        ),
+        (
+            "ru",
+            include_str!("../../../../../lang/ru.po"),
+            ["Север", "Юг", "Восток", "Запад"],
+        ),
+        (
+            "tr",
+            include_str!("../../../../../lang/tr.po"),
+            ["Kuzey", "Güney", "Doğu", "Batı"],
+        ),
+        (
+            "vi",
+            include_str!("../../../../../lang/vi.po"),
+            ["Bắc", "Nam", "Đông", "Tây"],
+        ),
+        (
+            "zh_CN",
+            include_str!("../../../../../lang/zh_CN.po"),
+            ["北", "南", "东", "西"],
+        ),
+    ] {
+        let tr = Translator::new(Catalog::from_po(code, po).expect("catalog parses"));
+        for ((road, direction), localized) in [
+            ("I-75", "North"),
+            ("US-101", "South"),
+            ("I-88", "East"),
+            ("SR-12A", "West"),
+        ]
+        .into_iter()
+        .zip(directions)
+        {
+            let source = format!("{road} {direction}");
+            let expected = format!("{road} {localized}");
+            assert_eq!(tr.translate(&source), expected, "{code}: {source}");
+            let wrapped = format!("On {source}.");
+            let out = tr.translate(&wrapped);
+            assert!(
+                out.contains(road) && out.to_lowercase().contains(&localized.to_lowercase()),
+                "{code}: {wrapped} translated to {out}"
+            );
+        }
+    }
+}
+
 /// The shipped Spanish catalog, as a player gets it.
 fn shipped_spanish() -> Translator {
     let po = include_str!("../../../../../lang/es.po");
