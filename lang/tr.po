@@ -7572,19 +7572,19 @@ msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
 msgid "Highway 11 south toward the U.S. border"
-msgstr ""
+msgstr "ABD sınırı yönünde Highway 11 güney"
 
 msgid "Guide Meridian north toward Lynden"
-msgstr ""
+msgstr "Lynden yönünde Guide Meridian kuzey"
 
 msgid "Highway 10 north"
-msgstr ""
+msgstr "Highway 10 kuzey"
 
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
-msgstr ""
+msgstr "Highway 5 doğu"
 
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
@@ -7593,46 +7593,46 @@ msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
 msgid "Route 15 east"
-msgstr ""
+msgstr "Route 15 doğu"
 
 msgid "Route 1A south"
-msgstr ""
+msgstr "Route 1A güney"
 
 msgid "Route 1 west"
-msgstr ""
+msgstr "Route 1 batı"
 
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 2 east"
-msgstr ""
+msgstr "Route 2 doğu"
 
 msgid "Highway 104 west"
-msgstr ""
+msgstr "Highway 104 batı"
 
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
 msgid "U.S. 95 north"
-msgstr ""
+msgstr "U.S. 95 kuzey"
 
 msgid "Highway 3 west and Highway 95 south"
-msgstr ""
+msgstr "Highway 3 batı ve Highway 95 güney"
 
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
 msgid "Route 100 north"
-msgstr ""
+msgstr "Route 100 kuzey"
 
 msgid "Trans-Canada Highway east"
-msgstr ""
+msgstr "Trans-Canada Highway doğu"
 
 msgid "Trans-Canada Highway west"
-msgstr ""
+msgstr "Trans-Canada Highway batı"
 
 msgid "Interstate 95 north"
-msgstr ""
+msgstr "Interstate 95 kuzey"
 
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
@@ -7645,7 +7645,7 @@ msgstr "Delta"
 
 #. placeholders: {target}
 msgid "the junction for {target}"
-msgstr ""
+msgstr "{target} kavşağı"
 
 #. placeholders: {highway}
 msgid "the {highway} on-ramp"
@@ -33716,9 +33716,17 @@ msgstr "Konum: {place}. Durun."
 msgid "Come to a stop."
 msgstr "Durun."
 
-#. placeholders: {street}, {distance}, {merge_highway}
-msgid "{street}. {distance} to {merge_highway}."
-msgstr ""
+#. placeholders: {distance}, {target}
+msgid "{distance} to the junction for {target}."
+msgstr "{target} kavşağına {distance}."
+
+#. placeholders: {distance}, {merge_highway}
+msgid "{distance} to the {merge_highway} on-ramp."
+msgstr "{merge_highway} giriş rampasına {distance}."
+
+#. placeholders: {distance}
+msgid "{distance} to the highway on-ramp."
+msgstr "Otoyol giriş rampasına {distance}."
 
 msgid "advance"
 msgstr "önceden"
@@ -33727,24 +33735,19 @@ msgid "near"
 msgstr "yakın"
 
 #. placeholders: {target}
-msgid "Follow signs for {target}"
-msgstr ""
+msgid "Follow signs for {target}."
+msgstr "{target} tabelalarını takip edin."
 
-#. placeholders: {highway}
-msgid "Up the ramp onto {highway}"
-msgstr ""
+#. placeholders: {merge_highway}
+msgid "Up the ramp onto {merge_highway}."
+msgstr "Rampadan {merge_highway} yoluna çıkılıyor."
 
 msgid "acceleration lane"
 msgstr "hızlanma şeridi"
 
 #. placeholders: {lane_text}
-#. one sentence of a longer line
 msgid "{lane_text} of acceleration lane."
 msgstr "{lane_text} hızlanma şeridi."
-
-#. placeholders: {merge_highway}, {lane_text}
-msgid "{merge_highway}. {lane_text} of acceleration lane."
-msgstr ""
 
 msgid "merge speed reached"
 msgstr "katılma hızına ulaşıldı"
@@ -53993,18 +53996,16 @@ msgstr "Hız sabitleyici devam ediyor, kuvvetli rüzgar nedeniyle {speed}."
 
 #. A departure without a local override still joins the highway by an on-ramp.
 #. The landmark and ramp instruction are now built separately from the distances.
-msgid "{distance} to the {merge_highway} on-ramp."
-msgstr "{merge_highway} giriş rampasına {distance}."
-
 msgid "{street}. {distance} to the {merge_highway} on-ramp."
 msgstr "{street}. {merge_highway} giriş rampasına {distance}."
-
-msgid "Up the ramp onto {merge_highway}."
-msgstr "Rampadan {merge_highway} yoluna çıkılıyor."
 
 msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
 msgstr ""
 "Rampadan {merge_highway} yoluna çıkılıyor. {lane_text} hızlanma şeridi."
+
+#. Local location readout at the end of a departure chain with a local override.
+msgid "At the junction for {target}."
+msgstr "{target} kavşağındasınız."
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
