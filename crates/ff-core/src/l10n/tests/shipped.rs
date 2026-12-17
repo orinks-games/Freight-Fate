@@ -882,6 +882,9 @@ fn shipped_pt_br_translates_issue_1068_audit_patterns() {
         .translate("5:33 AM Eastern Time, March 21, spring.")
         .contains("21 de março"));
     assert!(tr
+        .translate("5:33 AM Eastern Time, June 15, summer.")
+        .contains("15 de junho"));
+    assert!(tr
         .translate("last saved Dec 15, 2026 at 10:25 PM")
         .contains("15 de dezembro de 2026 às 22:25"));
     // Regression checks from live desktop playtest in pt_BR.
