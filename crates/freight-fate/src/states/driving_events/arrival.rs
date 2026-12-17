@@ -6,7 +6,7 @@ use ff_core::models::business::player_pays_operating_costs;
 use ff_core::models::trucks::TRUCK_CATALOG;
 use ff_core::pyfmt::{fmt_grouped, round_py_int};
 use ff_core::sim::hos::{clock_text, time_of_day};
-use ff_core::sim::trip_models::{RoadStop, Zone};
+use ff_core::sim::trip_models::RoadStop;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -917,22 +917,9 @@ impl DrivingState {
         ]
     }
 
-    /// `speed_limit_at(position)` for the window, without the congestion
-    /// recompute `Trip::speed_limit_at` performs (`lines()` is `&self`).
+    /// `speed_limit_at(position)` for the window and HUD (`lines()` and
+    /// `DriveView::capture` take `&self`).
     pub(crate) fn display_speed_limit(&self) -> (f64, Option<String>) {
-        let mile = self.trip.position_mi;
-        let mut best: Option<&Zone> = None;
-        for zone in &self.trip.zones {
-            if !(zone.start_mi <= mile && mile <= zone.end_mi) {
-                continue;
-            }
-            if best.is_none_or(|found| zone.limit_mph < found.limit_mph) {
-                best = Some(zone);
-            }
-        }
-        match best {
-            Some(zone) => (zone.limit_mph, Some(zone.reason.clone())),
-            None => (self.trip.corridor_limit_at(mile), None),
-        }
+        self.trip.peek_speed_limit_at(self.trip.position_mi)
     }
 }
