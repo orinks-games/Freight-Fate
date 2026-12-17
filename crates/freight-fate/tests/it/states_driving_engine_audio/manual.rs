@@ -203,7 +203,7 @@ fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
     );
     assert_eq!(
         log.borrow().played.as_slice(),
-        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 1.0)],
         "one quieter splitter click on entry to high range"
     );
 
@@ -272,7 +272,7 @@ fn test_manual_splitter_click_plays_when_shifting_through_neutral_between_5th_an
     harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 6));
     assert_eq!(
         log.borrow().played.as_slice(),
-        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 1.0)],
         "5 -> N -> 6 should play the splitter click on entering 6th"
     );
 
@@ -291,7 +291,7 @@ fn test_manual_splitter_click_plays_when_shifting_through_neutral_between_5th_an
     harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 5));
     assert_eq!(
         log.borrow().played.as_slice(),
-        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 1.0)],
         "6 -> N -> 5 should play the splitter click on entering 5th"
     );
 
@@ -353,7 +353,7 @@ fn test_default_keyboard_neutral_shifts_between_5th_and_6th_and_plays_splitter_c
     );
     assert_eq!(
         log.borrow().played.as_slice(),
-        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 1.0)],
         "5 -> N -> 6 via default keyboard bindings should play the splitter click"
     );
 
@@ -380,7 +380,7 @@ fn test_default_keyboard_neutral_shifts_between_5th_and_6th_and_plays_splitter_c
     );
     assert_eq!(
         log.borrow().played.as_slice(),
-        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 1.0)],
         "6 -> N -> 5 via default keyboard bindings should play the splitter click"
     );
 }

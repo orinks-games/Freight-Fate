@@ -348,12 +348,12 @@ const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
     (SPLITTER_CLICK_KEY, splitter_click_wav),
 ];
 
-/// Eaton-style pneumatic range/splitter switch: tactile thumb-toggle detent
-/// followed by a brief air-valve puff and soft range-piston seat click.
-/// Offset 35 ms so the switch snap and air hiss sit cleanly past the initial
-/// gear-lever clunk when layered over `vehicle/shift_manual`.
+/// Eaton-style pneumatic range/splitter switch: crisp thumb-toggle detent
+/// followed by an unmistakable air-valve puff and range-piston seat clack.
+/// Soft-limited before peak normalization so the air hiss and seat click cut
+/// cleanly past `vehicle/shift_manual` and the diesel engine bed.
 pub fn splitter_click_wav() -> Vec<u8> {
-    let frames = (RATE as f64 * 0.280) as usize;
+    let frames = (RATE as f64 * 0.340) as usize;
     let unit_rms = |mut buf: Vec<f64>| {
         let rms = (buf.iter().map(|v| v * v).sum::<f64>() / buf.len().max(1) as f64).sqrt();
         if rms > 0.0 {
@@ -363,36 +363,49 @@ pub fn splitter_click_wav() -> Vec<u8> {
         }
         buf
     };
-    let body_n = unit_rms(band_noise(frames, 0x5eed_5017, 390.0, 1750.0, 1));
-    let edge_n = unit_rms(band_noise(frames, 0x5eed_5018, 1700.0, 3500.0, 1));
-    let air_n = unit_rms(band_noise(frames, 0x5eed_5019, 850.0, 3800.0, 1));
-    let seat_n = unit_rms(band_noise(frames, 0x5eed_501a, 250.0, 1100.0, 1));
+    let body_n = unit_rms(band_noise(frames, 0x5eed_5017, 500.0, 1900.0, 1));
+    let edge_n = unit_rms(band_noise(frames, 0x5eed_5018, 2400.0, 6200.0, 1));
+    let air_n = unit_rms(band_noise(frames, 0x5eed_5019, 2000.0, 7500.0, 1));
+    let seat_n = unit_rms(band_noise(frames, 0x5eed_501a, 400.0, 1500.0, 1));
 
     let mut mono = vec![0.0; frames];
     for i in 0..frames {
         let t = i as f64 / RATE as f64;
-        if (0.035..0.062).contains(&t) {
-            let tc = t - 0.035;
-            let e_body = (1.0 - (-tc / 0.0018).exp()) * (-tc / 0.0055).exp();
-            let e_edge = (1.0 - (-tc / 0.0012).exp()) * (-tc / 0.0032).exp();
-            mono[i] += 0.95 * e_body * body_n[i] + 0.18 * e_edge * edge_n[i];
+        // 1. Crisp thumb-toggle switch detent snap (18-50 ms).
+        if (0.018..0.052).contains(&t) {
+            let tc = t - 0.018;
+            let e_body = (1.0 - (-tc / 0.0010).exp()) * (-tc / 0.0060).exp();
+            let e_edge = (1.0 - (-tc / 0.0006).exp()) * (-tc / 0.0045).exp();
+            let detent = (std::f64::consts::TAU * 2450.0 * tc).sin() * 0.55
+                + (std::f64::consts::TAU * 3900.0 * tc).sin() * 0.35;
+            mono[i] +=
+                0.75 * e_body * body_n[i] + 0.80 * e_edge * edge_n[i] + 0.85 * e_edge * detent;
         }
-        if t >= 0.045 {
-            let ta = t - 0.045;
-            let e_air = (1.0 - (-ta / 0.006).exp()) * (-ta / 0.055).exp();
-            mono[i] += 0.35 * e_air * air_n[i];
+        // 2. Pneumatic range-valve air burst ("psshht", 40-260 ms).
+        if t >= 0.040 {
+            let ta = t - 0.040;
+            let e_air = (1.0 - (-ta / 0.004).exp()) * (-ta / 0.072).exp();
+            mono[i] += 1.05 * e_air * air_n[i];
         }
-        if (0.105..0.165).contains(&t) {
-            let ts = t - 0.105;
-            let e_seat = (1.0 - (-ts / 0.0012).exp()) * (-ts / 0.009).exp();
-            mono[i] += 0.68 * e_seat * seat_n[i] + 0.25 * e_seat * body_n[i];
+        // 3. Range-piston seat click (165-240 ms, clearly past the lever clunk).
+        if (0.165..0.245).contains(&t) {
+            let ts = t - 0.165;
+            let e_seat = (1.0 - (-ts / 0.0009).exp()) * (-ts / 0.011).exp();
+            let e_ring = (1.0 - (-ts / 0.0006).exp()) * (-ts / 0.0055).exp();
+            let clack = (std::f64::consts::TAU * 980.0 * ts).sin() * 0.50
+                + (std::f64::consts::TAU * 2850.0 * ts).sin() * 0.45;
+            mono[i] +=
+                0.75 * e_seat * seat_n[i] + 0.70 * e_ring * edge_n[i] + 0.85 * e_ring * clack;
         }
+        // Gentle soft-saturation controls random-noise crest factor so the air
+        // puff and piston click stay punchy after peak normalization.
+        mono[i] = (mono[i] * 1.5).tanh();
     }
-    // Peak-normalize to -1.5 dBFS so the transient switch snap and pneumatic
-    // air puff cut cleanly through `vehicle/shift_manual` with zero clipped frames.
+    // Peak-normalize to -1.3 dBFS so the transient switch snap, pneumatic air
+    // puff, and seat click cut cleanly through `vehicle/shift_manual` with zero clipped frames.
     let peak = mono.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
     let gain = if peak > 0.0 {
-        0.84 * 32767.0 / peak
+        0.86 * 32767.0 / peak
     } else {
         0.0
     };
