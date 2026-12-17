@@ -186,6 +186,7 @@ pub(super) struct RowsSignature {
     rate: bool,
     pitch: bool,
     volume: bool,
+    event_pan: bool,
     voices: bool,
     jaws: bool,
 }
@@ -195,6 +196,7 @@ pub(super) fn rows_signature(speech: &dyn SpeechSink) -> RowsSignature {
         rate: speech.supports_rate(),
         pitch: speech.supports_pitch(),
         volume: speech.supports_volume(),
+        event_pan: speech.event_supports_pan(),
         voices: !speech.voice_names().is_empty(),
         jaws: speech.backend_name().eq_ignore_ascii_case("jaws"),
     }

@@ -50288,6 +50288,20 @@ msgid "Clean"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Center"
+msgstr ""
+
+#. placeholders: {p}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "{p} percent left"
+msgstr ""
+
+#. placeholders: {p}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "{p} percent right"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
 "Off plays the full dial, including real public streams and personal "
 "playlists. On keeps the radio to built-in safe stations, for streaming or "
@@ -50679,6 +50693,18 @@ msgstr ""
 #. placeholders: {event_voice_label}
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid "Driving event voice: {event_voice_label}"
+msgstr ""
+
+#. placeholders: {pan_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving voice pan: {pan_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Where the driving event voice sits in stereo, from 100 percent left through "
+"center to 100 percent right. Applies to driving announcements when the "
+"driving voice supports stereo panning."
 msgstr ""
 
 #. placeholders: {output_label}

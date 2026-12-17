@@ -478,6 +478,22 @@ impl SettingsCategoryState {
         }
     }
 
+    pub(super) fn announce_event_pan_preview(&mut self, ctx: &mut GameContext) {
+        self.refresh(ctx, true);
+        save_settings(&ctx.settings);
+        ctx.audio.play("ui/menu_select");
+        let text = self.current_text(ctx);
+        let heard = ctx.tr(&text);
+        if ctx.speech.event_supports_pan() {
+            // Queue asynchronously on the event channel rather than blocking on
+            // say_adjustment_preview: AVSpeech speak_to_memory syncs onto the
+            // main thread, and say_event also honours braille_only.
+            ctx.speech.say_event(&heard, true);
+        } else {
+            ctx.say(&text);
+        }
+    }
+
     /// Where this session's log is, in words a player can act on.
     ///
     /// The log already records every spoken line, so it is the most useful

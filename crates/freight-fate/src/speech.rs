@@ -189,5 +189,6 @@ pub fn apply_speech_settings(sink: &mut dyn SpeechSink, settings: &mut Settings)
         Some(settings.speech_volume),
         voice.as_deref(),
     );
+    sink.set_event_pan(settings.event_speech_pan);
     sink.set_braille_only(settings.braille_only);
 }

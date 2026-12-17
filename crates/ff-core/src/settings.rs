@@ -893,6 +893,8 @@ settings_fields! {
     auto_climate: bool = true => bool_strict,
     /// Random road hazards frequency ("normal" default or "rare").
     road_hazards: String = "normal" => str_checked,
+    /// Stereo pan for the driving event voice, -1.0 (left) to 1.0 (right).
+    event_speech_pan: f64 = 0.0 => pan,
 }
 
 impl Settings {
