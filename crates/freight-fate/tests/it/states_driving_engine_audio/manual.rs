@@ -242,3 +242,70 @@ fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
     update_audio(&mut harness, 0.0);
     assert!(log.borrow().banks.is_empty(), "{:#?}", log.borrow().banks);
 }
+
+#[test]
+fn test_manual_splitter_click_plays_when_shifting_through_neutral_between_5th_and_6th() {
+    let (mut harness, log) = a_drive("Manual Splitter Neutral");
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.set_air_ready(false);
+        truck.start_engine();
+        truck.transmission.automatic = false;
+        truck.transmission.gear = 5;
+        truck.velocity_mps = 15.0;
+        truck.rpm = 1600.0;
+        truck.transmission.clutch = 1.0;
+    });
+
+    // 5 -> N -> 6 plays the splitter click on entering 6th, not on entering neutral.
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 0));
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "shifting 5 -> N should not click the splitter"
+    );
+
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 6));
+    assert_eq!(
+        log.borrow().played.as_slice(),
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        "5 -> N -> 6 should play the splitter click on entering 6th"
+    );
+
+    // 6 -> N -> 5 plays the splitter click on entering 5th, not on entering neutral.
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 0));
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "shifting 6 -> N should not click the splitter"
+    );
+
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 5));
+    assert_eq!(
+        log.borrow().played.as_slice(),
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        "6 -> N -> 5 should play the splitter click on entering 5th"
+    );
+
+    // Returning to the same range through neutral (5 -> N -> 5) does not click.
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| {
+        drive.manual_shift(ctx, 0);
+        drive.manual_shift(ctx, 5);
+    });
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "5 -> N -> 5 stays in low range and should not click the splitter"
+    );
+}

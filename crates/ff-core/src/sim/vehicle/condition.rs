@@ -147,6 +147,7 @@ impl TruckState {
                 ok: false,
                 message: "Reverse will not go in at this speed. Stop the truck first.".to_string(),
                 grind: true,
+                range_split: false,
             };
         }
         self.transmission.request_gear(target)

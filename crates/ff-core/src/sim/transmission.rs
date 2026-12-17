@@ -64,11 +64,33 @@ pub const PROGRESSIVE_UPSHIFT_RPM: [f64; 10] = [
     1450.0, 1550.0, 1650.0, 1700.0, 1750.0, 1800.0, 1800.0, 1800.0, 1800.0, 1850.0,
 ];
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum TransmissionRange {
+    #[default]
+    Low,
+    High,
+}
+
+impl TransmissionRange {
+    /// Active range for an engaged gear: Low for reverse and 1st-5th, High for
+    /// 6th-10th, and `None` for neutral (which leaves the selector where it was).
+    pub fn for_gear(gear: i32) -> Option<Self> {
+        if gear >= 6 {
+            Some(Self::High)
+        } else if gear == REVERSE || (1..=5).contains(&gear) {
+            Some(Self::Low)
+        } else {
+            None
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ShiftResult {
     pub ok: bool,
     pub message: String,
     pub grind: bool,
+    pub range_split: bool,
 }
 
 impl ShiftResult {
@@ -77,6 +99,7 @@ impl ShiftResult {
             ok: false,
             message: message.to_string(),
             grind: false,
+            range_split: false,
         }
     }
 }
@@ -126,6 +149,10 @@ pub struct Transmission {
     pub automatic: bool,
     /// -1 = reverse, 0 = neutral, 1..10
     pub gear: i32,
+    /// Active range of the 10-speed pneumatic range/splitter selector.
+    /// Preserved across neutral so shifting through neutral between low
+    /// (1st-5th) and high (6th-10th) still detects the range change.
+    pub range: TransmissionRange,
     /// 0 engaged .. 1 fully pressed
     pub clutch: f64,
     /// Seconds of torque interruption left on the shift in progress.
@@ -143,6 +170,7 @@ impl Default for Transmission {
         Transmission {
             automatic: false,
             gear: NEUTRAL,
+            range: TransmissionRange::Low,
             clutch: 0.0,
             shift_timer: 0.0,
             gear_hold_timer: 999.0,
@@ -208,8 +236,17 @@ impl Transmission {
                 ok: false,
                 message: "Clutch not pressed".to_string(),
                 grind: true,
+                range_split: false,
             };
         }
+        // Sync from the currently engaged gear so callers/tests that mutate
+        // `transmission.gear` directly still report the right range split.
+        let from_range = TransmissionRange::for_gear(self.gear).unwrap_or(self.range);
+        let (next_range, range_split) = match TransmissionRange::for_gear(target) {
+            Some(to_range) => (to_range, to_range != from_range),
+            None => (from_range, false),
+        };
+        self.range = next_range;
         self.rev_match = target >= 1 && target < self.gear;
         self.gear = target;
         self.shift_timer = MANUAL_LEVER_TIME;
@@ -217,6 +254,7 @@ impl Transmission {
             ok: true,
             message: Self::gear_name(target),
             grind: false,
+            range_split,
         }
     }
 
@@ -262,6 +300,7 @@ impl Transmission {
         if self.gear == NEUTRAL {
             if throttle > 0.05 {
                 self.gear = start_gear.min(self.num_gears()).max(1);
+                self.sync_range_to_gear();
                 self.shift_timer = shift_time_for(self.gear);
                 self.gear_hold_timer = 0.0;
                 return Some(self.gear);
@@ -277,6 +316,7 @@ impl Transmission {
             // regardless used to throw away the light rig's start gear
             // before the truck had rolled a foot.
             self.gear = restart_gear;
+            self.sync_range_to_gear();
             self.shift_timer = shift_time_for(self.gear);
             self.gear_hold_timer = 0.0;
             return Some(self.gear);
@@ -308,6 +348,7 @@ impl Transmission {
         let hold_gear = (braking || engine_braking) && rpm < JAKE_MAX_RPM;
         if rpm > upshift_rpm && self.gear < self.num_gears() && !hold_gear && can_upshift {
             self.gear = self.num_gears().min(self.gear + upshift_steps.max(1));
+            self.sync_range_to_gear();
             self.shift_timer = shift_time_for(self.gear);
             self.gear_hold_timer = 0.0;
             return Some(self.gear);
@@ -325,6 +366,7 @@ impl Transmission {
             let current = GEAR_RATIOS[(self.gear - 1) as usize];
             if rpm * lower / current <= JAKE_MAX_RPM - JAKE_PRESELECT_LANDING_MARGIN_RPM {
                 self.gear -= 1;
+                self.sync_range_to_gear();
                 // Downshifts stay deliberate at the full interruption: the
                 // quick low-box time is a POWER-shift feel. On a jake
                 // descent the box cycles preselect-down against
@@ -346,6 +388,7 @@ impl Transmission {
                 Some(t) => t,
             };
             self.gear = (self.gear - 1).min(target).max(1);
+            self.sync_range_to_gear();
             self.shift_timer = DOWNSHIFT_TIME;
             self.gear_hold_timer = 0.0;
             return Some(self.gear);
@@ -362,6 +405,7 @@ impl Transmission {
             return None;
         }
         self.gear -= 1;
+        self.sync_range_to_gear();
         self.shift_timer = shift_time_for(self.gear);
         self.gear_hold_timer = 0.0;
         Some(self.gear)
@@ -377,10 +421,17 @@ impl Transmission {
         }
     }
 
+    fn sync_range_to_gear(&mut self) {
+        if let Some(range) = TransmissionRange::for_gear(self.gear) {
+            self.range = range;
+        }
+    }
+
     /// Clear a stopped recovery's drive state without a simulated shift.
     pub fn reset_to_neutral(&mut self) {
         self.rev_match = false;
         self.gear = NEUTRAL;
+        self.range = TransmissionRange::Low;
         self.shift_timer = 0.0;
         self.gear_hold_timer = 0.0;
     }
@@ -794,5 +845,73 @@ mod tests {
     fn test_top_gear_cruises_in_diesel_rpm_band() {
         let rpm = rpm_at_speed_mph(60.0, 10);
         assert!((1200.0..=1500.0).contains(&rpm));
+    }
+
+    #[test]
+    fn test_range_split_direct_and_through_neutral() {
+        let mut tr = Transmission::default();
+        tr.clutch = 1.0;
+
+        // Fresh neutral (Low) -> 1..5 stays Low.
+        assert!(!tr.request_gear(1).range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
+        assert!(!tr.request_gear(5).range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
+
+        // Direct 5 -> 6 and 6 -> 5 cross the range split.
+        assert!(tr.request_gear(6).range_split);
+        assert_eq!(tr.range, TransmissionRange::High);
+        assert!(tr.request_gear(5).range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
+
+        // 5 -> N -> 6: entering neutral keeps Low without splitting; engaging 6 splits.
+        let to_neutral = tr.request_gear(NEUTRAL);
+        assert!(to_neutral.ok);
+        assert!(!to_neutral.range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
+        let to_sixth = tr.request_gear(6);
+        assert!(to_sixth.ok);
+        assert!(to_sixth.range_split);
+        assert_eq!(tr.range, TransmissionRange::High);
+
+        // 6 -> N -> 5: entering neutral keeps High without splitting; engaging 5 splits.
+        let to_neutral = tr.request_gear(NEUTRAL);
+        assert!(to_neutral.ok);
+        assert!(!to_neutral.range_split);
+        assert_eq!(tr.range, TransmissionRange::High);
+        let to_fifth = tr.request_gear(5);
+        assert!(to_fifth.ok);
+        assert!(to_fifth.range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
+
+        // Same-range trips through neutral (5 -> N -> 5 and 6 -> N -> 6) never split.
+        assert!(!tr.request_gear(NEUTRAL).range_split);
+        assert!(!tr.request_gear(5).range_split);
+        assert!(tr.request_gear(6).range_split);
+        assert!(!tr.request_gear(NEUTRAL).range_split);
+        assert!(!tr.request_gear(6).range_split);
+    }
+
+    #[test]
+    fn test_range_split_preserved_after_grind_and_direct_gear_setup() {
+        let mut tr = Transmission::default();
+        tr.gear = 6; // direct setup without calling request_gear
+        let to_neutral = tr.request_gear(NEUTRAL);
+        assert!(to_neutral.ok);
+        assert!(!to_neutral.range_split);
+        assert_eq!(tr.range, TransmissionRange::High);
+
+        // Grinding without clutch leaves range High so the valid shift still splits.
+        let grind = tr.request_gear(5);
+        assert!(!grind.ok);
+        assert!(grind.grind);
+        assert!(!grind.range_split);
+        assert_eq!(tr.range, TransmissionRange::High);
+
+        tr.clutch = 1.0;
+        let to_fifth = tr.request_gear(5);
+        assert!(to_fifth.ok);
+        assert!(to_fifth.range_split);
+        assert_eq!(tr.range, TransmissionRange::Low);
     }
 }

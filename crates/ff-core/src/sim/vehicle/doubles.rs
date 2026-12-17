@@ -199,6 +199,7 @@ impl TruckState {
             ok: false,
             message: message.to_string(),
             grind: false,
+            range_split: false,
         })
     }
 
