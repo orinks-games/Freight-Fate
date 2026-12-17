@@ -269,17 +269,19 @@ impl Menu for ShoulderSleepConfirmationState {
         let title = self.menu.title.clone();
         let reason = self.reason.clone();
         let current = self.current_text(ctx);
-        let deadline = if self.deadline_running {
-            " The deadline keeps running."
-        } else {
-            ""
-        };
         match self.kind {
             RoadsideSleepKind::ChainCheckpoint => {
-                ctx.say(&format!(
-                    "{title}. {reason} 10 hours of poor rest, hours of service reset if \
-                     enforced.{deadline} {current}"
-                ));
+                if self.deadline_running {
+                    ctx.say(&format!(
+                        "{title}. {reason} 10 hours of poor rest, hours of service reset if \
+                         enforced. The deadline keeps running. {current}"
+                    ));
+                } else {
+                    ctx.say(&format!(
+                        "{title}. {reason} 10 hours of poor rest, hours of service reset if \
+                         enforced. {current}"
+                    ));
+                }
             }
             RoadsideSleepKind::DepartureYard => {
                 let hours = if self.night == FullNight::EightHours {
@@ -287,17 +289,29 @@ impl Menu for ShoulderSleepConfirmationState {
                 } else {
                     10
                 };
+                let deadline = if self.deadline_running {
+                    " The deadline keeps running."
+                } else {
+                    ""
+                };
                 ctx.say(&format!(
                     "{title}. {reason} Full {hours}-hour rest, hours of service reset if \
                      enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
                 ));
             }
             RoadsideSleepKind::Shoulder => {
-                ctx.say(&format!(
-                    "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of \
-                     service reset if enforced. Ticket and light damage possible.{deadline} \
-                     {current}"
-                ));
+                if self.deadline_running {
+                    ctx.say(&format!(
+                        "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours \
+                         of service reset if enforced. Ticket and light damage possible. The \
+                         deadline keeps running. {current}"
+                    ));
+                } else {
+                    ctx.say(&format!(
+                        "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours \
+                         of service reset if enforced. Ticket and light damage possible. {current}"
+                    ));
+                }
             }
         }
     }

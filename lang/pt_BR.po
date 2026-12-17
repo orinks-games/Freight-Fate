@@ -42066,20 +42066,32 @@ msgstr ""
 msgid "Poor rest, possible ticket, and possible minor truck damage."
 msgstr ""
 
-msgid " The deadline keeps running."
-msgstr ""
-
-#. placeholders: {reason}, {deadline}, {current}
 #. one sentence of a longer line
-msgid ""
-"{reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
-msgstr ""
+msgid "The deadline keeps running."
+msgstr "O prazo continua correndo."
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {reason}
+#. one sentence of a longer line
+msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
+msgstr ""
+"{reason} 10 horas de descanso ruim, horas de serviço reiniciadas se a "
+"fiscalização estiver ligada."
+
+#. placeholders: {title}, {reason}, {current}
 msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
+"enforced. The deadline keeps running. {current}"
+msgstr ""
+"{title}. {reason} 10 horas de descanso ruim, horas de serviço reiniciadas "
+"se a fiscalização estiver ligada. O prazo continua correndo. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced. {current}"
+msgstr ""
+
+msgid " The deadline keeps running."
 msgstr ""
 
 #. placeholders: {deadline}, {current}
@@ -42098,10 +42110,9 @@ msgid ""
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
 
-#. placeholders: {deadline}, {current}
 #. one sentence of a longer line
-msgid "Ticket and light damage possible.{deadline} {current}"
-msgstr ""
+msgid "Ticket and light damage possible."
+msgstr "Multa e dano leve possíveis."
 
 #. placeholders: {reason}
 #. one sentence of a longer line
@@ -42112,11 +42123,20 @@ msgstr ""
 "{reason} Sono de emergência no acostamento: 10 horas de descanso ruim, "
 "horas de serviço reiniciadas se a fiscalização estiver ligada."
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {title}, {reason}, {current}
 msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-"service reset if enforced. Ticket and light damage possible.{deadline} "
-"{current}"
+"service reset if enforced. Ticket and light damage possible. The deadline "
+"keeps running. {current}"
+msgstr ""
+"{title}. {reason} Sono de emergência no acostamento: 10 horas de descanso "
+"ruim, horas de serviço reiniciadas se a fiscalização estiver ligada. Multa "
+"e dano leve possíveis. O prazo continua correndo. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+"service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
 
 msgid "Yard sleep canceled."
@@ -56380,33 +56400,6 @@ msgstr "de menos de um minuto atrás"
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr "Coleta em {facility}, {remaining}."
-
-#~ msgid "The deadline keeps running."
-#~ msgstr "O prazo continua correndo."
-
-#~ msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
-#~ msgstr ""
-#~ "{reason} 10 horas de descanso ruim, horas de serviço reiniciadas se a "
-#~ "fiscalização estiver ligada."
-
-#~ msgid ""
-#~ "{title}. {reason} 10 hours of poor rest, hours of service reset if "
-#~ "enforced. The deadline keeps running. {current}"
-#~ msgstr ""
-#~ "{title}. {reason} 10 horas de descanso ruim, horas de serviço reiniciadas "
-#~ "se a fiscalização estiver ligada. O prazo continua correndo. {current}"
-
-#~ msgid "Ticket and light damage possible."
-#~ msgstr "Multa e dano leve possíveis."
-
-#~ msgid ""
-#~ "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-#~ "service reset if enforced. Ticket and light damage possible. The deadline "
-#~ "keeps running. {current}"
-#~ msgstr ""
-#~ "{title}. {reason} Sono de emergência no acostamento: 10 horas de descanso "
-#~ "ruim, horas de serviço reiniciadas se a fiscalização estiver ligada. Multa "
-#~ "e dano leve possíveis. O prazo continua correndo. {current}"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

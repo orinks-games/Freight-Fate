@@ -41420,20 +41420,32 @@ msgstr ""
 msgid "Poor rest, possible ticket, and possible minor truck damage."
 msgstr ""
 
-msgid " The deadline keeps running."
-msgstr ""
-
-#. placeholders: {reason}, {deadline}, {current}
 #. one sentence of a longer line
-msgid ""
-"{reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
-msgstr ""
+msgid "The deadline keeps running."
+msgstr "Termin dalej biegnie."
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {reason}
+#. one sentence of a longer line
+msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
+msgstr ""
+"{reason} 10 godzin kiepskiego odpoczynku, czas pracy kierowcy zeruje się, "
+"jeśli przepisy są egzekwowane."
+
+#. placeholders: {title}, {reason}, {current}
 msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
+"enforced. The deadline keeps running. {current}"
+msgstr ""
+"{title}. {reason} 10 godzin kiepskiego odpoczynku, czas pracy kierowcy "
+"zeruje się, jeśli przepisy są egzekwowane. Termin dalej biegnie. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced. {current}"
+msgstr ""
+
+msgid " The deadline keeps running."
 msgstr ""
 
 #. placeholders: {deadline}, {current}
@@ -41452,10 +41464,9 @@ msgid ""
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
 
-#. placeholders: {deadline}, {current}
 #. one sentence of a longer line
-msgid "Ticket and light damage possible.{deadline} {current}"
-msgstr ""
+msgid "Ticket and light damage possible."
+msgstr "Możliwy mandat i drobne uszkodzenia."
 
 #. placeholders: {reason}
 #. one sentence of a longer line
@@ -41466,11 +41477,20 @@ msgstr ""
 "{reason} Awaryjny sen na poboczu: 10 godzin kiepskiego odpoczynku, czas "
 "pracy kierowcy zeruje się, jeśli przepisy są egzekwowane."
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {title}, {reason}, {current}
 msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-"service reset if enforced. Ticket and light damage possible.{deadline} "
-"{current}"
+"service reset if enforced. Ticket and light damage possible. The deadline "
+"keeps running. {current}"
+msgstr ""
+"{title}. {reason} Awaryjny sen na poboczu: 10 godzin kiepskiego odpoczynku, "
+"czas pracy kierowcy zeruje się, jeśli przepisy są egzekwowane. Możliwy "
+"mandat i drobne uszkodzenia. Termin dalej biegnie. {current}"
+
+#. placeholders: {title}, {reason}, {current}
+msgid ""
+"{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+"service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
 
 msgid "Yard sleep canceled."
@@ -55643,33 +55663,6 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
-
-#~ msgid "The deadline keeps running."
-#~ msgstr "Termin dalej biegnie."
-
-#~ msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
-#~ msgstr ""
-#~ "{reason} 10 godzin kiepskiego odpoczynku, czas pracy kierowcy zeruje się, "
-#~ "jeśli przepisy są egzekwowane."
-
-#~ msgid ""
-#~ "{title}. {reason} 10 hours of poor rest, hours of service reset if "
-#~ "enforced. The deadline keeps running. {current}"
-#~ msgstr ""
-#~ "{title}. {reason} 10 godzin kiepskiego odpoczynku, czas pracy kierowcy "
-#~ "zeruje się, jeśli przepisy są egzekwowane. Termin dalej biegnie. {current}"
-
-#~ msgid "Ticket and light damage possible."
-#~ msgstr "Możliwy mandat i drobne uszkodzenia."
-
-#~ msgid ""
-#~ "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-#~ "service reset if enforced. Ticket and light damage possible. The deadline "
-#~ "keeps running. {current}"
-#~ msgstr ""
-#~ "{title}. {reason} Awaryjny sen na poboczu: 10 godzin kiepskiego odpoczynku, "
-#~ "czas pracy kierowcy zeruje się, jeśli przepisy są egzekwowane. Możliwy "
-#~ "mandat i drobne uszkodzenia. Termin dalej biegnie. {current}"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

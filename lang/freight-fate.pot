@@ -45901,23 +45901,33 @@ msgstr ""
 msgid "Poor rest, possible ticket, and possible minor truck damage."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid " The deadline keeps running."
-msgstr ""
-
-#. placeholders: {reason}, {deadline}, {current}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid ""
-"{reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
+msgid "The deadline keeps running."
 msgstr ""
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {reason}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
+msgstr ""
+
+#. placeholders: {title}, {reason}, {current}
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
-"enforced.{deadline} {current}"
+"enforced. The deadline keeps running. {current}"
+msgstr ""
+
+#. placeholders: {title}, {reason}, {current}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced. {current}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid " The deadline keeps running."
 msgstr ""
 
 #. placeholders: {deadline}, {current}
@@ -45939,10 +45949,9 @@ msgid ""
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
 
-#. placeholders: {deadline}, {current}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Ticket and light damage possible.{deadline} {current}"
+msgid "Ticket and light damage possible."
 msgstr ""
 
 #. placeholders: {reason}
@@ -45953,12 +45962,19 @@ msgid ""
 "reset if enforced."
 msgstr ""
 
-#. placeholders: {title}, {reason}, {deadline}, {current}
+#. placeholders: {title}, {reason}, {current}
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-"service reset if enforced. Ticket and light damage possible.{deadline} "
-"{current}"
+"service reset if enforced. Ticket and light damage possible. The deadline "
+"keeps running. {current}"
+msgstr ""
+
+#. placeholders: {title}, {reason}, {current}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+"service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
