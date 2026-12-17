@@ -366,10 +366,12 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
 
 fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
     let hud = &view.hud;
+    let clock = text.tr_drawn(&hud.clock);
+    let weather_name = text.tr_drawn(&hud.weather_name);
     let big = 20.0 * u;
     let small = 12.0 * u;
-    let clock_w = text.measure(&hud.clock, big, Weight::Bold);
-    let weather_w = text.measure(&hud.weather_name, small, Weight::Regular);
+    let clock_w = text.measure(&clock, big, Weight::Bold);
+    let weather_w = text.measure(&weather_name, small, Weight::Regular);
     let bw = clock_w.max(weather_w + 24.0 * u) + 24.0 * u;
     let (x, y) = (w - bw - 14.0 * u, 14.0 * u);
     p.round_rect(x, y, bw, 54.0 * u, 8.0 * u, PANEL);
@@ -377,7 +379,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
         p,
         x + bw - 12.0 * u - clock_w,
         y + 24.0 * u,
-        &hud.clock,
+        &clock,
         big,
         Weight::Bold,
         INK,
@@ -387,7 +389,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
         p,
         wx,
         y + 44.0 * u,
-        &hud.weather_name,
+        &weather_name,
         small,
         Weight::Regular,
         DIM,

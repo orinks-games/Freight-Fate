@@ -283,6 +283,22 @@ impl Catalog {
             let segs = parse_source(&entry.msgid);
             let names = hole_names(&segs);
             if names.is_empty() {
+                if let (Some(src), Some(dst)) = (
+                    entry.msgid.strip_suffix(", "),
+                    entry.msgstr.strip_suffix(", "),
+                ) {
+                    tails.push((src.to_string(), dst.to_string()));
+                }
+                if let Some(src) = entry.msgid.strip_prefix(". ") {
+                    let dst = entry
+                        .msgstr
+                        .strip_prefix(". ")
+                        .or_else(|| entry.msgstr.strip_prefix("。"))
+                        .or_else(|| entry.msgstr.strip_prefix('.'));
+                    if let Some(dst) = dst {
+                        tails.push((src.trim().to_string(), dst.trim().to_string()));
+                    }
+                }
                 exact.insert(entry.msgid, entry.msgstr);
                 continue;
             }

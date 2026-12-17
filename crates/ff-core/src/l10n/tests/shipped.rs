@@ -490,10 +490,17 @@ fn shipped_catalogs_keep_loose_frames_off_whole_lines() {
     // empty" in every language; these lines pin what they broke.
     for (code, tr) in shipped_catalogs() {
         let curve = tr.translate("Sharp left, half a mile. Advise 35 miles per hour.");
-        assert!(
-            curve.starts_with("Sharp left, half a mile."),
-            "{code} lost the curve direction: {curve}"
-        );
+        if code == "pt_BR" {
+            assert!(
+                curve.starts_with("Curva fechada à esquerda, meia milha."),
+                "{code} failed to translate curve pacenote: {curve}"
+            );
+        } else {
+            assert!(
+                curve.starts_with("Sharp left, half a mile."),
+                "{code} lost the curve direction: {curve}"
+            );
+        }
         let start = tr.translate("Truck starts at Northstar Freight Lines Chicago terminal.");
         assert!(
             start.contains("Northstar Freight Lines Chicago terminal"),
@@ -727,4 +734,154 @@ fn every_shipped_language_translates_departure_and_merge_directions() {
             "{code}: {ramp_merge}"
         );
     }
+}
+
+#[test]
+fn shipped_pt_br_translates_issue_1068_audit_patterns() {
+    let tr = Translator::new(
+        Catalog::from_po("pt_BR", include_str!("../../../../../lang/pt_BR.po"))
+            .expect("pt_BR catalog parses"),
+    );
+    let cases: &[(&str, &str, &[&str])] = &[
+        (
+            "C1",
+            "Locked job 5 of 5: 16 tons of bulk materials from Abilene, Texas to Lawton, Oklahoma.",
+            &["Locked job", "tons", "from "],
+        ),
+        (
+            "C2",
+            "Playtest: level 1, Acme company driver, 5,000 dollars, in Abilene, Texas, 0 deliveries, last saved Dec 15, 2026 at 10:25 PM",
+            &["level", "company driver", "dollars", "deliveries", "last saved", "Dec", "PM"],
+        ),
+        ("C3", "7:15 PM.", &["PM"]),
+        (
+            "C4",
+            "3 kilometers to the gate at Abilene Cross-Dock in Abilene, Texas.",
+            &["kilometers", "the gate at"],
+        ),
+        ("1a", "It is 7:15 PM.", &["It is", "PM"]),
+        ("1b", "7 AM Central Time tomorrow", &["AM", "Central Time", "tomorrow"]),
+        ("2a", "5:33 AM Eastern Time, March 21, spring.", &["AM", "Eastern Time", "March", "spring"]),
+        ("2b", "It clears Wednesday, March 21, next year.", &["Wednesday", "March", "next year"]),
+        ("3", "Exit 42 for OK-53 West toward Comanche now.", &["Exit ", "toward", "now."]),
+        (
+            "4",
+            "Planned stop, public rest area: Sweetwater Rest Area in 3 miles. Press X to signal for the exit.",
+            &["Planned stop", "public rest area", "miles", "Press X"],
+        ),
+        (
+            "5a",
+            "120 miles via I-70, 3 legs, terrain rolling hills, divided, two lanes your side",
+            &["miles", "legs", "terrain", "divided", "your side"],
+        ),
+        (
+            "5b",
+            "Divided, two lanes your side. Current grade 2.5 percent uphill, terrain hills.",
+            &["Divided", "Current grade", "percent", "uphill"],
+        ),
+        (
+            "6a",
+            "maintenance reserve 45 dollars, trailer program 30 dollars",
+            &["maintenance reserve", "trailer program", "dollars"],
+        ),
+        (
+            "6b",
+            "carrier-authorized unloading service 185 dollars",
+            &["unloading service", "dollars"],
+        ),
+        ("7", "Requires Dry van, or Flatbed trailer program.", &["Requires", "Dry van", "Flatbed", "trailer program"]),
+        (
+            "8a",
+            "Flying J specialty: showers, public laundry facilities, premium wifi, and game room",
+            &["specialty", "showers", "laundry", "game room"],
+        ),
+        (
+            "8b",
+            "Big Buck's is a roadside landmark known for snacks. No big rigs allowed, so you can stop here only without a trailer.",
+            &["roadside landmark", "No big rigs allowed", "without a trailer"],
+        ),
+        (
+            "9a",
+            "Tuned to KLON, Fixture Lone Station. news. strong signal.",
+            &["Tuned to", "news", "strong signal"],
+        ),
+        (
+            "9b",
+            "Selected KLON, Fixture Lone Station, news, strong signal.",
+            &["Selected", "news", "strong signal"],
+        ),
+        (
+            "10",
+            "Record: two citations and one safety incident in the last 30 days, two serious violations, one major offense.",
+            &["Record:", "citations", "safety incident", "serious violations", "major offense"],
+        ),
+        ("11a", "Route: Abilene, Texas to Lawton, Oklahoma", &["Route:", " to "]),
+        ("11b", "Route: Abilene to Lawton.", &["Route:", " to "]),
+        (
+            "12",
+            "Also posted today: 16 tons of bulk materials to Lawton, Oklahoma, 451 miles; 20 tons of steel to Dallas, Texas, 300 miles.",
+            &["Also posted today", "tons", "miles"],
+        ),
+        ("13a", "Loaded trip is 451 miles via I-35, then US-81.", &["Loaded trip", "miles", "then"]),
+        ("13b", "Ahead: rain, then snow.", &["Ahead:", "rain", "then", "snow"]),
+        (
+            "14",
+            "Safety record: 2 citations, 0 serious violations, 1 major offense, 0 carrier terminations, 0 repossessions",
+            &["Safety record", "citations", "serious violations", "major offense", "terminations", "repossessions"],
+        ),
+        ("15a", "Sharp left, half a mile.", &["Sharp left", "half a mile"]),
+        ("15b", "Hairpin right, just ahead.", &["Hairpin right", "just ahead"]),
+        ("16", "Grade 5.0 percent uphill for another 2 miles.", &["Grade", "percent", "uphill", "for another", "miles"]),
+        (
+            "17a",
+            "Driving since 7:15 AM at I-35 from Abilene, Texas to Lawton, Oklahoma.",
+            &["Driving since", "AM", " from "],
+        ),
+        (
+            "17b",
+            "On duty, not driving, 7:15 AM to 10:25 PM, 3 hours, Abilene, Texas.",
+            &["On duty", "not driving", "AM", "PM", "hours"],
+        ),
+        ("18a", "Clear", &["Clear"]),
+        ("18b", "7:15 PM", &["PM"]),
+        (
+            "19a",
+            "A trooper pulled Dan over. The trooper lets Dan off with a warning.",
+            &["A trooper", "lets Dan off", "warning"],
+        ),
+        ("20a", "Then turn right now onto Main Street.", &["Then", "turn right", "onto"]),
+        (
+            "20b",
+            "Coming up: sharp left in half a mile, advise 35 miles per hour.",
+            &["Coming up", "sharp left", "half a mile", "advise", "miles per hour"],
+        ),
+        ("21a", "Driving speech: urgent only", &["Driving speech", "urgent only"]),
+        ("21b", "Following gap: close, 2 and a half seconds.", &["Following gap", "close", "half seconds"]),
+        ("22a", "On I-35 North.", &["On ", "North"]),
+        ("22b", "Northbound.", &["Northbound"]),
+        (
+            "23a",
+            "Career experience bonus for demanding freight and a 5-delivery on-time streak.",
+            &["Career experience bonus", "demanding freight", "on-time streak"],
+        ),
+        ("24a", "5 minutes old", &["minutes old"]),
+        ("24b", "less than a minute old", &["less than a minute old"]),
+    ];
+    for (id, line, forbidden) in cases {
+        let out = tr.translate(line);
+        assert_ne!(out, *line, "[{id}] stayed untranslated: {out}");
+        for leak in *forbidden {
+            assert!(!out.contains(leak), "[{id}] leaked \"{leak}\": {out}");
+        }
+    }
+    // Check 24h clock and localized date formatting directly.
+    assert_eq!(tr.translate("7:15 PM."), "19:15.");
+    assert_eq!(tr.translate("12 AM"), "00:00");
+    assert_eq!(tr.translate("12:30 PM"), "12:30");
+    assert!(tr
+        .translate("5:33 AM Eastern Time, March 21, spring.")
+        .contains("21 de março"));
+    assert!(tr
+        .translate("last saved Dec 15, 2026 at 10:25 PM")
+        .contains("15 de dezembro de 2026 às 22:25"));
 }

@@ -93,7 +93,7 @@ fn exact_lines_translate() {
 #[test]
 fn templates_carry_their_captures() {
     let tr = spanish();
-    assert_eq!(tr.translate("It is 3:15 PM."), "Son las 3:15 PM.");
+    assert_eq!(tr.translate("It is 3:15 PM."), "Son las 15:15.");
     assert_eq!(
         tr.translate("Truck damage is 12 percent."),
         "El camión tiene un 12 por ciento de daños."
@@ -127,12 +127,12 @@ fn sentences_translate_one_at_a_time() {
     let tr = spanish();
     assert_eq!(
         tr.translate("It is 9:00 AM. Truck damage is 3 percent."),
-        "Son las 9:00 AM. El camión tiene un 3 por ciento de daños."
+        "Son las 09:00. El camión tiene un 3 por ciento de daños."
     );
     // An unknown sentence stays English beside a known one.
     assert_eq!(
         tr.translate("It is 9:00 AM. Nobody knows this one."),
-        "Son las 9:00 AM. Nobody knows this one."
+        "Son las 09:00. Nobody knows this one."
     );
 }
 
@@ -196,10 +196,7 @@ fn non_ascii_text_survives_splitting() {
         )
         .expect("parses"),
     );
-    assert_eq!(
-        tr.translate("It is 9:00 AM. Settings"),
-        "现在是9:00 AM。设置"
-    );
+    assert_eq!(tr.translate("It is 9:00 AM. Settings"), "现在是09:00。设置");
     // Already-translated text passes through without panicking on
     // multi-byte boundaries.
     assert_eq!(tr.translate("现在是。 设置: 你好"), "现在是。 设置: 你好");
@@ -271,7 +268,7 @@ fn a_known_passage_inside_a_longer_line_translates_whole() {
     let tr = spanish();
     assert_eq!(
         tr.translate("Billboard: Nuts. We sell them. Next exit. It is 3:15 PM."),
-        "Valla: Nueces. Las vendemos. Próxima salida. Son las 3:15 PM."
+        "Valla: Nueces. Las vendemos. Próxima salida. Son las 15:15."
     );
 }
 
@@ -753,7 +750,7 @@ fn a_sentence_opens_with_a_capital_and_names_need_few_letters_of_frame() {
     let tr = listen();
     assert_eq!(
         tr.translate("It is 8 AM. 451 miles remaining of 451."),
-        "Son las 8 AM. Quedan 451 miles de 451."
+        "Son las 08:00. Quedan 451 miles de 451."
     );
     assert_eq!(
         tr.translate("Next place in 20 miles: Groton, South Dakota on US-12."),
@@ -808,7 +805,7 @@ msgstr "vence mañana"
     let tr = Translator::new(Catalog::from_po("es", po).expect("parses"));
     assert_eq!(
         tr.translate("Time: 8:02 AM Central Time, due tomorrow."),
-        "Hora: 8:02 AM hora del Centro, vence mañana."
+        "Hora: 08:02 hora del Centro, vence mañana."
     );
 }
 
