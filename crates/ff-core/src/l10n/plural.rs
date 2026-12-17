@@ -143,6 +143,53 @@ pub fn localize_number(language: &str, text: &str) -> Option<String> {
     Some(out)
 }
 
+/// A spoken 12-hour English clock time ("7 AM", "7:15 PM", "12:00 AM")
+/// rewritten as a 24-hour clock ("07:00", "19:15", "00:00") for languages
+/// that do not speak AM/PM. Returns `None` for English or anything that is
+/// not a bare clock reading.
+pub fn localize_clock(language: &str, text: &str) -> Option<String> {
+    let base = language.split(['_', '-']).next().unwrap_or(language);
+    if base.is_empty() || base == "en" {
+        return None;
+    }
+    let (time_part, is_pm) = if let Some(t) = text.strip_suffix(" AM") {
+        (t, false)
+    } else {
+        (text.strip_suffix(" PM")?, true)
+    };
+    let (hour_str, minute_str) = match time_part.split_once(':') {
+        Some((h, m)) => (h, Some(m)),
+        None => (time_part, None),
+    };
+    if hour_str.is_empty() || hour_str.len() > 2 || !hour_str.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let h12: u8 = hour_str.parse().ok()?;
+    if !(1..=12).contains(&h12) {
+        return None;
+    }
+    let minute: u8 = match minute_str {
+        Some(m) => {
+            if m.len() != 2 || !m.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            let min: u8 = m.parse().ok()?;
+            if min > 59 {
+                return None;
+            }
+            min
+        }
+        None => 0,
+    };
+    let hour24 = match (h12, is_pm) {
+        (12, false) => 0,
+        (12, true) => 12,
+        (h, false) => h,
+        (h, true) => h + 12,
+    };
+    Some(format!("{hour24:02}:{minute:02}"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::plural_index;

@@ -229,7 +229,8 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
         let over = hud.speed_mph > limit + 1.0;
         if let Some(reason) = &hud.limit_reason {
             let s = 11.0 * u;
-            let label = text.ellipsize(reason, s, Weight::Bold, 120.0 * u);
+            let reason = text.tr_drawn(reason);
+            let label = text.ellipsize(&reason, s, Weight::Bold, 120.0 * u);
             let tw = text.measure(&label, s, Weight::Bold);
             p.round_rect(x, y + sh + 6.0 * u, tw + 12.0 * u, 18.0 * u, 5.0 * u, PANEL);
             text.draw(
@@ -286,10 +287,11 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
             ink,
         );
         let label = curve_label(text, *mph, severity, hud.imperial);
+        let distance = text.tr_drawn(distance);
         let s = 12.0 * u;
         let tw =
             text.measure(&label, s, Weight::Bold)
-                .max(text.measure(distance, s, Weight::Regular));
+                .max(text.measure(&distance, s, Weight::Regular));
         let bx = cx - r * 0.2;
         let by = cy + r + 6.0 * u;
         p.round_rect(bx - 6.0 * u, by, tw + 12.0 * u, 34.0 * u, 5.0 * u, PANEL);
@@ -302,7 +304,7 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
             Weight::Bold,
             Rgba::rgb(250, 200, 30),
         );
-        text.draw(p, bx, by + 28.0 * u, distance, s, Weight::Regular, INK);
+        text.draw(p, bx, by + 28.0 * u, &distance, s, Weight::Regular, INK);
     }
 }
 
@@ -310,14 +312,16 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
     let Some((what, distance)) = &view.hud.next_cue else {
         return;
     };
+    let what = text.tr_drawn(what);
+    let distance = text.tr_drawn(distance);
     let size = 15.0 * u;
     let max_w = (w * 0.42).min(420.0 * u);
     let lines: Vec<String> = text
-        .wrap(what, size, Weight::Bold, max_w - 24.0 * u)
+        .wrap(&what, size, Weight::Bold, max_w - 24.0 * u)
         .into_iter()
         .take(2)
         .collect();
-    let distance_w = text.measure(distance, size * 0.9, Weight::Bold);
+    let distance_w = text.measure(&distance, size * 0.9, Weight::Bold);
     let widest = lines
         .iter()
         .map(|l| text.measure(l, size, Weight::Bold))
@@ -352,12 +356,12 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
         row += size * 1.25;
     }
     let s = size * 0.9;
-    let tw = text.measure(distance, s, Weight::Bold);
+    let tw = text.measure(&distance, s, Weight::Bold);
     text.draw(
         p,
         w * 0.5 - tw * 0.5,
         row + 2.0 * u,
-        distance,
+        &distance,
         s,
         Weight::Bold,
         Rgba::rgb(255, 222, 120),
@@ -366,10 +370,12 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
 
 fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
     let hud = &view.hud;
+    let clock = text.tr_drawn(&hud.clock);
+    let weather_name = text.tr_drawn(&hud.weather_name);
     let big = 20.0 * u;
     let small = 12.0 * u;
-    let clock_w = text.measure(&hud.clock, big, Weight::Bold);
-    let weather_w = text.measure(&hud.weather_name, small, Weight::Regular);
+    let clock_w = text.measure(&clock, big, Weight::Bold);
+    let weather_w = text.measure(&weather_name, small, Weight::Regular);
     let bw = clock_w.max(weather_w + 24.0 * u) + 24.0 * u;
     let (x, y) = (w - bw - 14.0 * u, 14.0 * u);
     p.round_rect(x, y, bw, 54.0 * u, 8.0 * u, PANEL);
@@ -377,7 +383,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
         p,
         x + bw - 12.0 * u - clock_w,
         y + 24.0 * u,
-        &hud.clock,
+        &clock,
         big,
         Weight::Bold,
         INK,
@@ -387,7 +393,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
         p,
         wx,
         y + 44.0 * u,
-        &hud.weather_name,
+        &weather_name,
         small,
         Weight::Regular,
         DIM,
@@ -516,7 +522,8 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
         ACCENT,
     );
     let label_size = 11.0 * u;
-    let title = text.ellipsize(&hud.title, label_size, Weight::Bold, pw * 0.65);
+    let title = text.tr_drawn(&hud.title);
+    let title = text.ellipsize(&title, label_size, Weight::Bold, pw * 0.65);
     text.draw(p, px, y + 30.0 * u, &title, label_size, Weight::Bold, DIM);
     let rw = text.measure(&hud.remaining_text, label_size, Weight::Bold);
     text.draw(

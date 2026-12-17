@@ -221,8 +221,9 @@ pub fn panel(
     let row_size = 16.5 * u;
     let row_h = 32.0 * u;
 
+    let title_text = text.tr_drawn(&panel.title);
     let title_lines: Vec<String> = text
-        .wrap(&panel.title, title_size, Weight::Bold, inner - 70.0 * u)
+        .wrap(&title_text, title_size, Weight::Bold, inner - 70.0 * u)
         .into_iter()
         .take(2)
         .collect();
@@ -233,7 +234,8 @@ pub fn panel(
             body.push((String::new(), false));
             continue;
         }
-        for part in text.wrap(line, body_size, Weight::Regular, inner - 10.0 * u) {
+        let translated = text.tr_drawn(line);
+        for part in text.wrap(&translated, body_size, Weight::Regular, inner - 10.0 * u) {
             body.push((part, focused));
         }
     }
@@ -251,7 +253,8 @@ pub fn panel(
             } else {
                 Weight::Regular
             };
-            let mut lines = text.wrap(row, row_size, weight, inner - 16.0 * u);
+            let translated = text.tr_drawn(row);
+            let mut lines = text.wrap(&translated, row_size, weight, inner - 16.0 * u);
             if lines.len() > 3 {
                 let rest = lines[2..].join(" ");
                 lines.truncate(2);
@@ -546,7 +549,8 @@ pub fn achievement(p: &mut Painter, text: &mut Text, notice: &str, w: f32, h: f3
     p.set_layer(Layer::Hud);
     let u = unit_of(w, h);
     let size = 15.0 * u;
-    let line = text.ellipsize(notice, size, Weight::Bold, w * 0.6);
+    let notice = text.tr_drawn(notice);
+    let line = text.ellipsize(&notice, size, Weight::Bold, w * 0.6);
     let tw = text.measure(&line, size, Weight::Bold);
     let (bw, bh) = (tw + 56.0 * u, 40.0 * u);
     let x = w * 0.5 - bw * 0.5;

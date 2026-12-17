@@ -185,6 +185,8 @@
 
 ### Fixed
 
+- **Brazilian Portuguese uses a complete retranslation, and clocks, dates, exits, pacenotes, and assembled readouts now translate.** Spoken times use 24-hour format outside English, and HUD weather and clock text match the selected language.
+  Contributed by Tadeu Jr. ([@tadeujrtec](https://github.com/tadeujrtec)) in [issue #1068](https://github.com/orinks-games/Freight-Fate/issues/1068).
 - **Departure and merge directions now translate into every supported language.** Local route directions like Highway 11 south from Abbotsford no longer stay in English.
 - **Shifting through neutral between fifth and sixth now plays the splitter click.**
 - **You can now take a full 10-hour rest in the yard before moving after accepting a job.** Press T or open the pause menu.

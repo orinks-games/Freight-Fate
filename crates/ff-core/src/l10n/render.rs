@@ -119,6 +119,9 @@ fn is_career_name_hole(template: &Template, name: &str) -> bool {
             "Picked up X where you left off ",
             "X changed on another device.",
             "Cloud backup removed X,",
+            "X, your hire, ",
+            "X, 1 team load.",
+            "X, X team loads.",
         ]
         .iter()
         .any(|prefix| template.filled.starts_with(prefix)),
@@ -310,6 +313,17 @@ impl Pass<'_, '_, '_> {
             let out = self.with_full_stop(hit.clone());
             return Some(wrap(out));
         }
+        if let Some(out) = self.localize_temporal(core) {
+            return Some(wrap(out));
+        }
+        if let Some(bare) = core
+            .strip_suffix('.')
+            .filter(|bare| !bare.ends_with(['.', ':', ',', ';']))
+        {
+            if let Some(out) = self.localize_temporal(bare) {
+                return Some(wrap(self.with_full_stop(out)));
+            }
+        }
         let direct = self.lookup(core, depth);
         // "Dispatch board." is the catalog's "Dispatch board" with the full
         // stop a menu adds after an item.
@@ -363,6 +377,7 @@ impl Pass<'_, '_, '_> {
         }
         for (clauses, splitter) in [
             (false, split_sentences as fn(&str) -> Vec<(&str, &str)>),
+            (false, split_lowercase_sentences),
             (true, split_clauses),
         ] {
             // A capture is split into sentences only when it holds several;
@@ -534,6 +549,15 @@ impl Pass<'_, '_, '_> {
                 }
             }
         }
+        if let Some(upper_form) = flipped.as_deref().filter(|_| !upper) {
+            if !self.catalog.exact.contains_key(upper_form) {
+                if let Some((weight, out)) = self.template(upper_form, depth) {
+                    if direct.as_ref().is_none_or(|(best, _)| weight > *best) {
+                        return Some((weight, lowercase_first(&out)));
+                    }
+                }
+            }
+        }
         if direct.is_some() {
             return direct;
         }
@@ -543,6 +567,16 @@ impl Pass<'_, '_, '_> {
             usize::MAX,
             if upper { capitalize(hit) } else { hit.clone() },
         ))
+    }
+
+    fn localize_temporal(&self, text: &str) -> Option<String> {
+        if let Some(clock) = plural::localize_clock(&self.catalog.language, text) {
+            return Some(clock);
+        }
+        if let Some(saved) = localize_saved_timestamp(self.catalog, text) {
+            return Some(saved);
+        }
+        localize_calendar_date(self.catalog, text)
     }
 
     fn with_full_stop(&self, mut out: String) -> String {
@@ -616,10 +650,28 @@ impl Pass<'_, '_, '_> {
             // match would swallow ("ELD status on duty not driving").
             if template.numbers_only()
                 && !caps.iter().all(|(name, value)| {
-                    is_number(value) || (is_proper_name_hole(name) && reads_as_name(value))
+                    is_number(value)
+                        || plural::localize_clock(&self.catalog.language, value).is_some()
+                        || (is_proper_name_hole(name) && reads_as_name(value))
                 })
             {
                 return false;
+            }
+            // An `{amount}` hole holds one value ("45", "1,200", "1 hour"),
+            // never a comma-separated span of multiple items.
+            if caps
+                .iter()
+                .any(|(name, value)| *name == "amount" && value.contains(", "))
+            {
+                return false;
+            }
+            // `{at} the {noun}.` and `{at} the {noun}. {what}.` are ramp
+            // crossing announcements where `{at}` is "At" or "Stopped at",
+            // never a lane readout like "In the right lane, centered.".
+            if let Some(at) = caps.get("at") {
+                if !matches!(*at, "At" | "Stopped at") {
+                    return false;
+                }
             }
             // A name never holds a lead-in: "{carrier} is looking for ..."
             // must not take "Career objective: Northstar Freight Lines" as
@@ -684,6 +736,10 @@ impl Pass<'_, '_, '_> {
                         out.push_str(&number);
                         continue;
                     }
+                    if let Some(temporal) = self.localize_temporal(raw) {
+                        out.push_str(&temporal);
+                        continue;
+                    }
                     if is_proper_name_hole(name) && depth < MAX_DEPTH {
                         // A name hole can hold a place phrase around names:
                         // "retail distribution hub {place_name} in {city}"
@@ -692,6 +748,15 @@ impl Pass<'_, '_, '_> {
                         if let Some(phrase) = self.place_phrase(raw) {
                             out.push_str(&phrase);
                             continue;
+                        }
+                        // A lowercase generic phrase in a road/place hole
+                        // ("a service road") is not a proper name and has its
+                        // own exact catalog entry.
+                        if starts_lowercase(raw) {
+                            if let Some(hit) = self.catalog.exact.get(raw) {
+                                out.push_str(hit);
+                                continue;
+                            }
                         }
                     }
                     if is_proper_name_hole(name) || depth >= MAX_DEPTH {
@@ -763,6 +828,141 @@ fn capitalize(text: &str) -> String {
         Some(first) => first.to_uppercase().chain(chars).collect(),
         None => String::new(),
     }
+}
+
+/// `text` with its first letter lowercased.
+fn lowercase_first(text: &str) -> String {
+    let mut chars = text.chars();
+    match chars.next() {
+        Some(first) => first.to_lowercase().chain(chars).collect(),
+        None => String::new(),
+    }
+}
+
+const FULL_MONTHS: &[(&str, &str)] = &[
+    ("Jan", "January"),
+    ("Feb", "February"),
+    ("Mar", "March"),
+    ("Apr", "April"),
+    ("May", "May"),
+    ("Jun", "June"),
+    ("Jul", "July"),
+    ("Aug", "August"),
+    ("Sep", "September"),
+    ("Oct", "October"),
+    ("Nov", "November"),
+    ("Dec", "December"),
+];
+
+fn localized_month_for_day(catalog: &Catalog, english_month: &str) -> Option<String> {
+    let translated = catalog.exact.get(english_month)?;
+    let base = catalog
+        .language
+        .split(['_', '-'])
+        .next()
+        .unwrap_or_default();
+    let form = match base {
+        "pl" => match english_month {
+            "January" => "stycznia",
+            "February" => "lutego",
+            "March" => "marca",
+            "April" => "kwietnia",
+            "May" => "maja",
+            "June" => "czerwca",
+            "July" => "lipca",
+            "August" => "sierpnia",
+            "September" => "września",
+            "October" => "października",
+            "November" => "listopada",
+            "December" => "grudnia",
+            _ => translated.as_str(),
+        },
+        "ru" => match english_month {
+            "January" => "января",
+            "February" => "февраля",
+            "March" => "марта",
+            "April" => "апреля",
+            "May" => "мая",
+            "June" => "июня",
+            "July" => "июля",
+            "August" => "августа",
+            "September" => "сентября",
+            "October" => "октября",
+            "November" => "ноября",
+            "December" => "декабря",
+            _ => translated.as_str(),
+        },
+        _ => translated.as_str(),
+    };
+    Some(form.to_string())
+}
+
+/// A calendar date like "March 21", localized using the catalog's month names.
+fn localize_calendar_date(catalog: &Catalog, text: &str) -> Option<String> {
+    let (month_word, day_str) = text.split_once(' ')?;
+    if !FULL_MONTHS.iter().any(|&(_, full)| full == month_word) {
+        return None;
+    }
+    if day_str.is_empty() || day_str.len() > 2 || !day_str.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let day: u8 = day_str.parse().ok()?;
+    if !(1..=31).contains(&day) {
+        return None;
+    }
+    let month = localized_month_for_day(catalog, month_word)?;
+    let base = catalog
+        .language
+        .split(['_', '-'])
+        .next()
+        .unwrap_or_default();
+    Some(match base {
+        "pt" | "es" => format!("{day} de {month}"),
+        "de" => format!("{day}. {month}"),
+        "zh" | "ja" => format!("{month}{day}日"),
+        _ => format!("{day} {month}"),
+    })
+}
+
+/// A save timestamp like "Dec 15, 2026 at 10:25 PM", localized using the
+/// catalog's month names and 24-hour clock formatting.
+fn localize_saved_timestamp(catalog: &Catalog, text: &str) -> Option<String> {
+    let (date_part, clock_part) = text.split_once(" at ")?;
+    let (month_day, year_str) = date_part.split_once(", ")?;
+    if year_str.len() != 4 || !year_str.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let (mon_abbr, day_str) = month_day.split_once(' ')?;
+    let full_month = FULL_MONTHS
+        .iter()
+        .find_map(|&(abbr, full)| (abbr == mon_abbr || full == mon_abbr).then_some(full))?;
+    if day_str.is_empty() || day_str.len() > 2 || !day_str.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let day: u8 = day_str.parse().ok()?;
+    if !(1..=31).contains(&day) {
+        return None;
+    }
+    let month = localized_month_for_day(catalog, full_month)?;
+    let clock = plural::localize_clock(&catalog.language, clock_part)?;
+    let base = catalog
+        .language
+        .split(['_', '-'])
+        .next()
+        .unwrap_or_default();
+    Some(match base {
+        "pt" => format!("{day} de {month} de {year_str} às {clock}"),
+        "es" => format!("{day} de {month} de {year_str} a las {clock}"),
+        "fr" => format!("{day} {month} {year_str} à {clock}"),
+        "de" => format!("{day}. {month} {year_str} um {clock}"),
+        "it" => format!("{day} {month} {year_str} alle {clock}"),
+        "pl" => format!("{day} {month} {year_str} o {clock}"),
+        "ru" => format!("{day} {month} {year_str} в {clock}"),
+        "tr" => format!("{day} {month} {year_str} saat {clock}"),
+        "vi" => format!("{day} {month} {year_str} lúc {clock}"),
+        "zh" | "ja" => format!("{year_str}年{month}{day}日 {clock}"),
+        _ => format!("{day} {month} {year_str} {clock}"),
+    })
 }
 
 /// The first letter is lowercase ("the Down arrow ..."): English did not
@@ -971,17 +1171,46 @@ fn split_sentences(text: &str) -> Vec<(&str, &str)> {
     })
 }
 
+/// Sentence breaks followed by a lowercase word (e.g. radio readouts:
+/// "Tuned to KLON, Fixture Lone Station. news. strong signal."). Used only
+/// in all-or-nothing mode like clause splitting.
+fn split_lowercase_sentences(text: &str) -> Vec<(&str, &str)> {
+    split_at_marks(text, |text, at| {
+        let before = text[..at].chars().next_back();
+        if !matches!(before, Some('.' | '!' | '?')) {
+            return None;
+        }
+        let rest = &text[at..];
+        let gap = rest.len() - rest.trim_start().len();
+        if gap == 0 {
+            return None;
+        }
+        let next = rest[gap..].chars().next()?;
+        next.is_lowercase().then_some(gap)
+    })
+}
+
 /// Clauses: split at ", ", ": ", "; " and " -- ", keeping the separator.
 fn split_clauses(text: &str) -> Vec<(&str, &str)> {
     split_at_marks(text, |text, at| {
         let rest = &text[at..];
         for sep in [", ", ": ", "; ", " -- "] {
             if rest.starts_with(sep) {
+                // Keep "Dec 15, 2026 at 10:25 PM" intact so the saved-timestamp
+                // localizer sees the whole date and time together.
+                if sep == ", " && looks_like_saved_year_at(&rest[2..]) {
+                    return None;
+                }
                 return Some(sep.len());
             }
         }
         None
     })
+}
+
+fn looks_like_saved_year_at(rest: &str) -> bool {
+    let bytes = rest.as_bytes();
+    bytes.len() >= 8 && bytes[..4].iter().all(u8::is_ascii_digit) && rest[4..].starts_with(" at ")
 }
 
 /// Walk `text`; `mark(text, at)` returns the separator length starting at
