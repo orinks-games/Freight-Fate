@@ -31041,9 +31041,9 @@ msgstr ", {rpm} giri al minuto"
 msgid "{rpm} RPM"
 msgstr "{rpm} giri al minuto"
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
-msgstr " Freccia {signal_verb} per {armed_exit_name}, {distance_text}."
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
+msgstr " Freccia {signal_verb} per {signal_target}, {distance_text}."
 
 msgid "set"
 msgstr "inserita"
@@ -31064,15 +31064,6 @@ msgstr " Circa {speed_text} oltre."
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr "Limite di velocità {limit_text}.{comparison}"
 
-#. placeholders: {reason}
-msgid ", in a {reason} zone"
-msgstr ", in zona {reason}"
-
-#. placeholders: {reason}
-#. one clause of a longer line
-msgid "in a {reason} zone"
-msgstr "in una zona {reason}"
-
 #. placeholders: {state}
 msgid " {state} holds trucks to this."
 msgstr " {state} limita i camion a questa velocità."
@@ -31081,11 +31072,17 @@ msgstr " {state} limita i camion a questa velocità."
 msgid " The bend here advises {speed_text}."
 msgstr " Per la curva qui si consigliano {speed_text}."
 
-msgid "Truck limit"
-msgstr "Limite per i camion"
+#. placeholders: {speed_value}, {reason}
+msgid "Truck limit {speed_value}, in a {reason} zone."
+msgstr "Limite per i camion di {speed_value}, in zona {reason}."
 
-msgid "Speed limit"
-msgstr "Limite di velocità"
+#. placeholders: {speed_value}
+msgid "Truck limit {speed_value}."
+msgstr "Limite per i camion di {speed_value}."
+
+#. placeholders: {speed_value}, {reason}
+msgid "Speed limit {speed_value}, in a {reason} zone."
+msgstr "Limite di velocità di {speed_value}, in zona {reason}."
 
 msgid " for the grade"
 msgstr " per la pendenza"
@@ -31193,9 +31190,13 @@ msgstr "lunga {distance_text}."
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "Si fa più ripida fino al {pct} per cento {distance}, {running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "Poi, una {direction} del {pct} per cento {distance}, {running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "Tra {distance}, una {direction} del {pct} per cento per {run}."
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "Subito più avanti, una {direction} del {pct} per cento per {run}."
 
 msgid "Nothing else steep"
 msgstr "Nient'altro di ripido"
@@ -43640,21 +43641,13 @@ msgstr "Inserisci il freno motore. {touch_instruction}."
 msgid "Set the jake with {control_hint}."
 msgstr "Inserisci il freno motore con {control_hint}."
 
-msgid "at least "
-msgstr "almeno "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "almeno {distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " per {about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{pct} percento {direction}{length}."
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "{pct} percento {direction}{length}. {advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{direction} del {pct} per cento per {distance_text}."
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -55181,6 +55174,21 @@ msgstr "Aperta."
 msgid "Closed."
 msgstr "Chiusa."
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr "l'uscita per la stazione di pesatura sulla {highway}"
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr "Velocità sicura di {spoken} per la pendenza."
+
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "Uscita verso {dest}"
+
+msgid "Exit toward Weigh Station"
+msgstr "Uscita per la stazione di pesatura"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Pezzi di pneumatico."
@@ -55629,7 +55637,7 @@ msgstr ""
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
-msgstr ""
+msgstr "Pendenza del {grade} per cento {direction} per altri {distance}."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
@@ -55672,16 +55680,16 @@ msgstr ""
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
-msgstr ""
+msgstr "Verso nord."
 
 msgid "Southbound."
-msgstr ""
+msgstr "Verso sud."
 
 msgid "Eastbound."
-msgstr ""
+msgstr "Verso est."
 
 msgid "Westbound."
-msgstr ""
+msgstr "Verso ovest."
 
 msgid "On {highway} North."
 msgstr ""
@@ -55708,6 +55716,36 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "Poi, una {direction} del {pct} per cento {distance}, {running}"
+
+#~ msgid "at least "
+#~ msgstr "almeno "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " per {about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{pct} percento {direction}{length}."
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "{pct} percento {direction}{length}. {advice}"
+
+#~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+#~ msgstr " Freccia {signal_verb} per {armed_exit_name}, {distance_text}."
+
+#~ msgid ", in a {reason} zone"
+#~ msgstr ", in zona {reason}"
+
+#~ msgid "in a {reason} zone"
+#~ msgstr "in una zona {reason}"
+
+#~ msgid "Truck limit"
+#~ msgstr "Limite per i camion"
+
+#~ msgid "Speed limit"
+#~ msgstr "Limite di velocità"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

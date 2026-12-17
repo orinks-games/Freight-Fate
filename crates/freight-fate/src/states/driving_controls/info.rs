@@ -151,13 +151,14 @@ impl DrivingState {
         // exit I am"). Asked for, never volunteered.
         // "set" until the blinker runs, "on" once it clicks, as the X line.
         let armed = match self.armed_exit() {
-            Some(stop) => format!(
-                " Signal {} for {}, {}.",
-                self.signal_verb(),
-                self.armed_exit_name(ctx, &stop),
-                ctx.settings
-                    .distance_text(stop.at_mi - self.trip.position_mi, true)
-            ),
+            Some(stop) => {
+                let signal_verb = self.signal_verb();
+                let signal_target = self.armed_exit_name(ctx, &stop);
+                let distance_text = ctx
+                    .settings
+                    .distance_text(stop.at_mi - self.trip.position_mi, true);
+                format!(" Signal {signal_verb} for {signal_target}, {distance_text}.")
+            }
             None => String::new(),
         };
         ctx.say(&format!("{speed}, {gear}{rpm}.{control}{air}{armed}"));
@@ -247,12 +248,7 @@ impl DrivingState {
         let position = self.trip.position_mi;
         let (limit, reason) = self.trip.speed_limit_at(position);
         // A street is not a zone: its limit is its own (`spoken_zone`).
-        let zone = match reason {
-            Some(reason) if !ff_core::sim::trip::is_street_zone_reason(&reason) => {
-                format!(", in a {reason} zone")
-            }
-            _ => String::new(),
-        };
+        let zone = reason.filter(|reason| !ff_core::sim::trip::is_street_zone_reason(reason));
         let over = self.trip.truck.speed_mph() - limit;
         let comparison = if over >= 1.0 {
             format!(" About {} over.", ctx.settings.speed_text(over))
@@ -286,15 +282,14 @@ impl DrivingState {
             ),
             _ => String::new(),
         };
-        let lead = if is_truck_limit {
-            "Truck limit"
-        } else {
-            "Speed limit"
+        let speed_value = ctx.settings.speed_text(limit);
+        let posted = match (is_truck_limit, zone) {
+            (true, Some(reason)) => format!("Truck limit {speed_value}, in a {reason} zone."),
+            (true, None) => format!("Truck limit {speed_value}."),
+            (false, Some(reason)) => format!("Speed limit {speed_value}, in a {reason} zone."),
+            (false, None) => format!("Speed limit {speed_value}."),
         };
-        let limit_text = ctx.settings.speed_text(limit);
-        ctx.say(&format!(
-            "{lead} {limit_text}{zone}.{split}{comparison}{advisory}"
-        ));
+        ctx.say(&format!("{posted}{split}{comparison}{advisory}"));
     }
 
     /// The limit of the ramp past the destination exit: the destination
@@ -590,22 +585,27 @@ impl DrivingState {
                         "downhill grade"
                     };
                     let ahead = probe - position;
-                    let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
-                        format!("in {}", self.trip.distance_text(ahead))
-                    } else {
-                        "just ahead".to_string()
-                    };
-                    let running = format!("running {}.", self.trip.distance_text(run_mi));
+                    let pct = pct.abs();
+                    let distance_text = self.trip.distance_text(run_mi);
                     if steepened {
-                        return format!(
-                            "It steepens to {:.1} percent {distance}, {running}",
-                            pct.abs()
-                        );
+                        let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
+                            let distance_text = self.trip.distance_text(ahead);
+                            format!("in {distance_text}")
+                        } else {
+                            "just ahead".to_string()
+                        };
+                        let running = format!("running {distance_text}.");
+                        return format!("It steepens to {pct:.1} percent {distance}, {running}");
                     }
-                    return format!(
-                        "Next, a {:.1} percent {direction} {distance}, {running}",
-                        pct.abs()
-                    );
+                    let run = distance_text;
+                    return if ahead >= GRADE_WARN_MIN_RUN_MI {
+                        let distance = self.trip.distance_text(ahead);
+                        format!(
+                            "Next, a {pct:.1} percent {direction} in {distance}, running {run}."
+                        )
+                    } else {
+                        format!("Next, a {pct:.1} percent {direction} just ahead, running {run}.")
+                    };
                 }
             }
             if pct.abs() < GRADE_WARN_CLEAR_PCT {

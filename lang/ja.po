@@ -28135,9 +28135,9 @@ msgstr "、{rpm} RPM"
 msgid "{rpm} RPM"
 msgstr "毎分{rpm}回転"
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
-msgstr " {armed_exit_name}へのウインカー{signal_verb}、{distance_text}。"
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
+msgstr " {signal_target}へのウインカー{signal_verb}、{distance_text}。"
 
 msgid "set"
 msgstr "オン"
@@ -28158,15 +28158,6 @@ msgstr " 約{speed_text}超過しています。"
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr "制限速度{limit_text}。{comparison}"
 
-#. placeholders: {reason}
-msgid ", in a {reason} zone"
-msgstr "、{reason}区間"
-
-#. placeholders: {reason}
-#. one clause of a longer line
-msgid "in a {reason} zone"
-msgstr "{reason}区間"
-
 #. placeholders: {state}
 msgid " {state} holds trucks to this."
 msgstr " {state}では、トラックはこの速度までです。"
@@ -28175,11 +28166,17 @@ msgstr " {state}では、トラックはこの速度までです。"
 msgid " The bend here advises {speed_text}."
 msgstr " ここのカーブの推奨速度は{speed_text}です。"
 
-msgid "Truck limit"
-msgstr "トラックの制限速度"
+#. placeholders: {speed_value}, {reason}
+msgid "Truck limit {speed_value}, in a {reason} zone."
+msgstr "トラックの制限速度{speed_value}、{reason}区間。"
 
-msgid "Speed limit"
-msgstr "制限速度"
+#. placeholders: {speed_value}
+msgid "Truck limit {speed_value}."
+msgstr "トラックの制限速度{speed_value}。"
+
+#. placeholders: {speed_value}, {reason}
+msgid "Speed limit {speed_value}, in a {reason} zone."
+msgstr "制限速度{speed_value}、{reason}区間。"
 
 msgid " for the grade"
 msgstr " 勾配のため"
@@ -28285,9 +28282,13 @@ msgstr "{distance_text}続きます。"
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "{distance}{pct}パーセントに急になり、{running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "次は{distance}{pct}パーセントの{direction}、{running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "{distance}先に{pct}パーセントの{direction}があり、{run}続きます。"
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "すぐ先に{pct}パーセントの{direction}があり、{run}続きます。"
 
 msgid "Nothing else steep"
 msgstr "ほかに急な坂はありません"
@@ -39620,21 +39621,13 @@ msgstr "エンジンブレーキをかけてください。{touch_instruction}�
 msgid "Set the jake with {control_hint}."
 msgstr "{control_hint}でエンジンブレーキをかけてください。"
 
-msgid "at least "
-msgstr "少なくとも "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "少なくとも{distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " {about}{distance_text}続く"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{length}{pct}パーセントの{direction}。"
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "{length}{pct}パーセントの{direction}。{advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{pct}パーセントの{direction}が{distance_text}続きます。"
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -49686,6 +49679,21 @@ msgstr "営業中。"
 msgid "Closed."
 msgstr "閉鎖中。"
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr "{highway}の計量所出口"
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr "勾配での安全速度は{spoken}。"
+
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "{dest}方面の出口"
+
+msgid "Exit toward Weigh Station"
+msgstr "計量所への出口"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "タイヤの破片。"
@@ -50123,7 +50131,7 @@ msgstr ""
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
-msgstr ""
+msgstr "この先{distance}は{direction}{grade}パーセント。"
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
@@ -50166,16 +50174,16 @@ msgstr ""
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
-msgstr ""
+msgstr "北行き。"
 
 msgid "Southbound."
-msgstr ""
+msgstr "南行き。"
 
 msgid "Eastbound."
-msgstr ""
+msgstr "東行き。"
 
 msgid "Westbound."
-msgstr ""
+msgstr "西行き。"
 
 msgid "On {highway} North."
 msgstr ""
@@ -50202,6 +50210,36 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "次は{distance}{pct}パーセントの{direction}、{running}"
+
+#~ msgid "at least "
+#~ msgstr "少なくとも "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " {about}{distance_text}続く"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{length}{pct}パーセントの{direction}。"
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "{length}{pct}パーセントの{direction}。{advice}"
+
+#~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+#~ msgstr " {armed_exit_name}へのウインカー{signal_verb}、{distance_text}。"
+
+#~ msgid ", in a {reason} zone"
+#~ msgstr "、{reason}区間"
+
+#~ msgid "in a {reason} zone"
+#~ msgstr "{reason}区間"
+
+#~ msgid "Truck limit"
+#~ msgstr "トラックの制限速度"
+
+#~ msgid "Speed limit"
+#~ msgstr "制限速度"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

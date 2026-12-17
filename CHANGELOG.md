@@ -187,6 +187,8 @@
 
 ### Fixed
 
+- **Driving readouts translate weigh station exits, truck limits, grades, and signed highway directions.**
+- **Downhill advisories, weigh station exit signs, and directions on highways with longer names no longer fall back to English.**
 - **Resting before loading no longer says your delivery is late.** Rest prompts, wake-ups, and status readouts state that the delivery deadline starts after loading.
 - **The HUD speed limit sign now matches the spoken speed limit when a heavy-traffic zone is inactive.** Off-peak drives no longer show a phantom heavy-traffic limit.
 - **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.

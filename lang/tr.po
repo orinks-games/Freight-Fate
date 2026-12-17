@@ -30310,9 +30310,9 @@ msgstr ", {rpm} devir"
 msgid "{rpm} RPM"
 msgstr "{rpm} devir"
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
-msgstr " Sinyal {signal_verb}: {armed_exit_name}, {distance_text}."
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
+msgstr " Sinyal {signal_verb}: {signal_target}, {distance_text}."
 
 msgid "set"
 msgstr "açık"
@@ -30333,15 +30333,6 @@ msgstr " Yaklaşık {speed_text} fazla."
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr "Hız sınırı {limit_text}.{comparison}"
 
-#. placeholders: {reason}
-msgid ", in a {reason} zone"
-msgstr ", {reason} bölgesinde"
-
-#. placeholders: {reason}
-#. one clause of a longer line
-msgid "in a {reason} zone"
-msgstr "{reason} bölgesinde"
-
 #. placeholders: {state}
 msgid " {state} holds trucks to this."
 msgstr " {state}, tırlar için bu sınırı uygular."
@@ -30350,11 +30341,17 @@ msgstr " {state}, tırlar için bu sınırı uygular."
 msgid " The bend here advises {speed_text}."
 msgstr " Buradaki viraj için önerilen hız {speed_text}."
 
-msgid "Truck limit"
-msgstr "Tır sınırı"
+#. placeholders: {speed_value}, {reason}
+msgid "Truck limit {speed_value}, in a {reason} zone."
+msgstr "Tır hız sınırı {speed_value}, {reason} bölgesinde."
 
-msgid "Speed limit"
-msgstr "Hız sınırı"
+#. placeholders: {speed_value}
+msgid "Truck limit {speed_value}."
+msgstr "Tır hız sınırı {speed_value}."
+
+#. placeholders: {speed_value}, {reason}
+msgid "Speed limit {speed_value}, in a {reason} zone."
+msgstr "Hız sınırı {speed_value}, {reason} bölgesinde."
 
 msgid " for the grade"
 msgstr " eğimde"
@@ -30460,9 +30457,13 @@ msgstr "{distance_text} boyunca."
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "{distance} yüzde {pct} eğime dikleşiyor, {running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "Sırada yüzde {pct} {direction}, {distance}, {running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "{distance} sonra {run} boyunca yüzde {pct} {direction}."
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "Hemen ileride {run} boyunca yüzde {pct} {direction}."
 
 msgid "Nothing else steep"
 msgstr "Başka dik eğim yok"
@@ -42618,21 +42619,13 @@ msgstr "Motor frenini devreye alın. {touch_instruction}."
 msgid "Set the jake with {control_hint}."
 msgstr "Motor frenini {control_hint} ile açın."
 
-msgid "at least "
-msgstr "en az "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "en az {distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " {about}{distance_text} boyunca"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "Yüzde {pct} {direction}{length}."
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "Yüzde {pct} {direction}{length}. {advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{distance_text} boyunca yüzde {pct} {direction}."
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -53925,6 +53918,21 @@ msgstr "Açık."
 msgid "Closed."
 msgstr "Kapalı."
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr "{highway} üzerindeki kantar istasyonu çıkışı"
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr "Eğim için güvenli hız {spoken}."
+
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "{dest} yönüne çıkış"
+
+msgid "Exit toward Weigh Station"
+msgstr "Kantar istasyonuna çıkış"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Lastik parçaları."
@@ -54370,7 +54378,7 @@ msgstr ""
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
-msgstr ""
+msgstr "{distance} daha {direction}, eğim yüzde {grade}."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
@@ -54413,16 +54421,16 @@ msgstr ""
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
-msgstr ""
+msgstr "Kuzey yönü."
 
 msgid "Southbound."
-msgstr ""
+msgstr "Güney yönü."
 
 msgid "Eastbound."
-msgstr ""
+msgstr "Doğu yönü."
 
 msgid "Westbound."
-msgstr ""
+msgstr "Batı yönü."
 
 msgid "On {highway} North."
 msgstr ""
@@ -54449,6 +54457,36 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "Sırada yüzde {pct} {direction}, {distance}, {running}"
+
+#~ msgid "at least "
+#~ msgstr "en az "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " {about}{distance_text} boyunca"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "Yüzde {pct} {direction}{length}."
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "Yüzde {pct} {direction}{length}. {advice}"
+
+#~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+#~ msgstr " Sinyal {signal_verb}: {armed_exit_name}, {distance_text}."
+
+#~ msgid ", in a {reason} zone"
+#~ msgstr ", {reason} bölgesinde"
+
+#~ msgid "in a {reason} zone"
+#~ msgstr "{reason} bölgesinde"
+
+#~ msgid "Truck limit"
+#~ msgstr "Tır sınırı"
+
+#~ msgid "Speed limit"
+#~ msgstr "Hız sınırı"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

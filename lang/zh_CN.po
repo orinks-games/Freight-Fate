@@ -27798,9 +27798,9 @@ msgstr ", {rpm} 转速"
 msgid "{rpm} RPM"
 msgstr "{rpm} 转速"
 
-#. placeholders: {signal_verb}, {armed_exit_name}, {distance_text}
-msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
-msgstr " 转向灯{signal_verb}，前往{armed_exit_name}，{distance_text}。"
+#. placeholders: {signal_verb}, {signal_target}, {distance_text}
+msgid " Signal {signal_verb} for {signal_target}, {distance_text}."
+msgstr " 转向灯{signal_verb}，前往{signal_target}，{distance_text}。"
 
 msgid "set"
 msgstr "已打开"
@@ -27821,15 +27821,6 @@ msgstr " 大约超速{speed_text}。"
 msgid "Speed limit {limit_text}.{comparison}"
 msgstr "限速{limit_text}。{comparison}"
 
-#. placeholders: {reason}
-msgid ", in a {reason} zone"
-msgstr "，在{reason}区域"
-
-#. placeholders: {reason}
-#. one clause of a longer line
-msgid "in a {reason} zone"
-msgstr "在{reason}区域"
-
 #. placeholders: {state}
 msgid " {state} holds trucks to this."
 msgstr " {state}对卡车限速于此。"
@@ -27838,11 +27829,17 @@ msgstr " {state}对卡车限速于此。"
 msgid " The bend here advises {speed_text}."
 msgstr " 这里的弯道建议车速{speed_text}。"
 
-msgid "Truck limit"
-msgstr "卡车限速"
+#. placeholders: {speed_value}, {reason}
+msgid "Truck limit {speed_value}, in a {reason} zone."
+msgstr "卡车限速{speed_value}，在{reason}区域。"
 
-msgid "Speed limit"
-msgstr "限速"
+#. placeholders: {speed_value}
+msgid "Truck limit {speed_value}."
+msgstr "卡车限速{speed_value}。"
+
+#. placeholders: {speed_value}, {reason}
+msgid "Speed limit {speed_value}, in a {reason} zone."
+msgstr "限速{speed_value}，在{reason}区域。"
 
 msgid " for the grade"
 msgstr " ，因为坡道"
@@ -27948,9 +27945,13 @@ msgstr "持续{distance_text}。"
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "{distance}变陡到百分之{pct}，{running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "接下来，{distance}有一段百分之{pct}的{direction}，{running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "{distance}后有一段百分之{pct}的{direction}，持续{run}。"
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "前方就是百分之{pct}的{direction}，持续{run}。"
 
 msgid "Nothing else steep"
 msgstr "没有别的陡坡"
@@ -39148,21 +39149,13 @@ msgstr "设置发动机制动。{touch_instruction}。"
 msgid "Set the jake with {control_hint}."
 msgstr "用 {control_hint} 设置杰克。"
 
-msgid "at least "
-msgstr "至少 "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "至少{distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " ，持续{about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "百分之{pct}的{direction}{length}。"
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "百分之{pct}的{direction}{length}。{advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "百分之{pct}的{direction}持续{distance_text}。"
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -48817,6 +48810,21 @@ msgstr "开放。"
 msgid "Closed."
 msgstr "关闭。"
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr "{highway}称重站出口"
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr "坡道安全速度为{spoken}。"
+
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "往{dest}方向的出口"
+
+msgid "Exit toward Weigh Station"
+msgstr "前往称重站的出口"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "轮胎碎片。"
@@ -49251,7 +49259,7 @@ msgstr ""
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
-msgstr ""
+msgstr "接下来{distance}是百分之{grade}的坡道，{direction}。"
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
@@ -49294,16 +49302,16 @@ msgstr ""
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
-msgstr ""
+msgstr "向北。"
 
 msgid "Southbound."
-msgstr ""
+msgstr "向南。"
 
 msgid "Eastbound."
-msgstr ""
+msgstr "向东。"
 
 msgid "Westbound."
-msgstr ""
+msgstr "向西。"
 
 msgid "On {highway} North."
 msgstr ""
@@ -49330,6 +49338,36 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "接下来，{distance}有一段百分之{pct}的{direction}，{running}"
+
+#~ msgid "at least "
+#~ msgstr "至少 "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " ，持续{about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "百分之{pct}的{direction}{length}。"
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "百分之{pct}的{direction}{length}。{advice}"
+
+#~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
+#~ msgstr " 转向灯{signal_verb}，前往{armed_exit_name}，{distance_text}。"
+
+#~ msgid ", in a {reason} zone"
+#~ msgstr "，在{reason}区域"
+
+#~ msgid "in a {reason} zone"
+#~ msgstr "在{reason}区域"
+
+#~ msgid "Truck limit"
+#~ msgstr "卡车限速"
+
+#~ msgid "Speed limit"
+#~ msgstr "限速"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "
