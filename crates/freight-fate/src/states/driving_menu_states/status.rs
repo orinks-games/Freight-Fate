@@ -11,7 +11,7 @@ use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving_core::{
     clock_text, deadline_appointment, join_phrase, poi_offers_text, profile_of, unique_consecutive,
-    KG_PER_TON,
+    DRIVE_PHASE_PICKUP, KG_PER_TON,
 };
 use crate::states::driving_menu_states::apps::DriverAppsState;
 use crate::states::driving_menu_states::commands::DrivingCommandsState;
@@ -162,6 +162,11 @@ impl DrivingStatusScreenState {
                 let hours_used = d.trip.game_minutes / 60.0;
                 let deadline_text = if d.job.personal_road_trip {
                     "personal road trip, no deadline".to_string()
+                } else if d.phase == DRIVE_PHASE_PICKUP {
+                    format!(
+                        "delivery deadline starts after loading, {} hours to deliver",
+                        fmt_f(d.job.deadline_game_h, 1)
+                    )
                 } else {
                     let deadline = d.job.deadline_game_h - hours_used;
                     if deadline >= 0.0 {

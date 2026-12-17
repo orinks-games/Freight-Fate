@@ -24,7 +24,11 @@ pub enum RoadsideSleepKind {
 }
 
 /// Menu row label and help text for taking a full rest in the departure yard.
-pub fn yard_sleep_row_text(ctx: &GameContext, night: FullNight) -> (String, &'static str) {
+pub fn yard_sleep_row_text(
+    ctx: &GameContext,
+    night: FullNight,
+    deadline_running: bool,
+) -> (String, &'static str) {
     let canadian_reset = night == FullNight::EightHours;
     match (hos_of(ctx).reset_minutes_left(night), canadian_reset) {
         (Some(left), false) => (
@@ -45,13 +49,23 @@ pub fn yard_sleep_row_text(ctx: &GameContext, night: FullNight) -> (String, &'st
         ),
         (None, false) => (
             "Sleep 10 hours in the yard".to_string(),
-            "Full 10-hour rest in the yard before departing. Resets hours of service. Sleep \
-             takes off 8 points of fatigue an hour. Clock and deadline advance 10 hours.",
+            if deadline_running {
+                "Full 10-hour rest in the yard before departing. Resets hours of service. Sleep \
+                 takes off 8 points of fatigue an hour. Clock and deadline advance 10 hours."
+            } else {
+                "Full 10-hour rest in the yard before departing. Resets hours of service. Sleep \
+                 takes off 8 points of fatigue an hour. Clock advances 10 hours."
+            },
         ),
         (None, true) => (
             "Sleep 8 hours in the yard".to_string(),
-            "Full 8-hour rest in the yard before departing. Resets hours of service. Sleep takes \
-             off 8 points of fatigue an hour. Clock and deadline advance 8 hours.",
+            if deadline_running {
+                "Full 8-hour rest in the yard before departing. Resets hours of service. Sleep \
+                 takes off 8 points of fatigue an hour. Clock and deadline advance 8 hours."
+            } else {
+                "Full 8-hour rest in the yard before departing. Resets hours of service. Sleep \
+                 takes off 8 points of fatigue an hour. Clock advances 8 hours."
+            },
         ),
     }
 }
@@ -66,7 +80,7 @@ pub struct ShoulderSleepConfirmationState {
     direct_from_driving: bool,
     pub kind: RoadsideSleepKind,
     night: FullNight,
-    personal_road_trip: bool,
+    deadline_running: bool,
 }
 
 impl ShoulderSleepConfirmationState {
@@ -84,8 +98,13 @@ impl ShoulderSleepConfirmationState {
             direct_from_driving,
             kind: RoadsideSleepKind::Shoulder,
             night: FullNight::TenHours,
-            personal_road_trip: false,
+            deadline_running: true,
         }
+    }
+
+    pub fn with_deadline_running(mut self, deadline_running: bool) -> Self {
+        self.deadline_running = deadline_running;
+        self
     }
 
     /// Sleep while held at a chain checkpoint, from the pause menu. The
@@ -107,7 +126,7 @@ impl ShoulderSleepConfirmationState {
     pub fn in_yard(
         driving: DriveRef,
         night: FullNight,
-        personal_road_trip: bool,
+        deadline_running: bool,
         direct_from_driving: bool,
     ) -> Self {
         let mut state = Self::new(
@@ -119,7 +138,7 @@ impl ShoulderSleepConfirmationState {
         state.menu = MenuCore::new("Sleep in the yard").with_intro_help(SHOULDER_INTRO_HELP);
         state.kind = RoadsideSleepKind::DepartureYard;
         state.night = night;
-        state.personal_road_trip = personal_road_trip;
+        state.deadline_running = deadline_running;
         state
     }
 
@@ -212,13 +231,15 @@ impl Menu for ShoulderSleepConfirmationState {
                 MenuItem::new("Sleep at the chain control", |s: &mut Self, ctx| {
                     s.sleep(ctx)
                 })
-                .help(
+                .help(if self.deadline_running {
                     "Poor rest at the chain control. Resets hours of service. The deadline \
-                     keeps running.",
-                ),
+                     keeps running."
+                } else {
+                    "Poor rest at the chain control. Resets hours of service."
+                }),
             ],
             RoadsideSleepKind::DepartureYard => {
-                let (label, help) = yard_sleep_row_text(ctx, self.night);
+                let (label, help) = yard_sleep_row_text(ctx, self.night, self.deadline_running);
                 vec![
                     MenuItem::new("Cancel", |s: &mut Self, ctx| s.go_back(ctx))
                         .help("Back without sleeping."),
@@ -234,10 +255,12 @@ impl Menu for ShoulderSleepConfirmationState {
                 MenuItem::new("Sleep on the shoulder anyway", |s: &mut Self, ctx| {
                     s.sleep(ctx)
                 })
-                .help(
+                .help(if self.deadline_running {
                     "Poor rest, possible ticket, possible minor truck damage, and deadline time \
-                     lost.",
-                ),
+                     lost."
+                } else {
+                    "Poor rest, possible ticket, and possible minor truck damage."
+                }),
             ],
         }
     }
@@ -246,11 +269,16 @@ impl Menu for ShoulderSleepConfirmationState {
         let title = self.menu.title.clone();
         let reason = self.reason.clone();
         let current = self.current_text(ctx);
+        let deadline = if self.deadline_running {
+            " The deadline keeps running."
+        } else {
+            ""
+        };
         match self.kind {
             RoadsideSleepKind::ChainCheckpoint => {
                 ctx.say(&format!(
-                    "{title}. {reason} 10 hours of poor rest, hours of service reset if enforced. \
-                     The deadline keeps running. {current}"
+                    "{title}. {reason} 10 hours of poor rest, hours of service reset if \
+                     enforced.{deadline} {current}"
                 ));
             }
             RoadsideSleepKind::DepartureYard => {
@@ -258,11 +286,6 @@ impl Menu for ShoulderSleepConfirmationState {
                     8
                 } else {
                     10
-                };
-                let deadline = if self.personal_road_trip {
-                    ""
-                } else {
-                    " The deadline keeps running."
                 };
                 ctx.say(&format!(
                     "{title}. {reason} Full {hours}-hour rest, hours of service reset if \
@@ -272,8 +295,8 @@ impl Menu for ShoulderSleepConfirmationState {
             RoadsideSleepKind::Shoulder => {
                 ctx.say(&format!(
                     "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of \
-                     service reset if enforced. Ticket and light damage possible. The deadline \
-                     keeps running. {current}"
+                     service reset if enforced. Ticket and light damage possible.{deadline} \
+                     {current}"
                 ));
             }
         }

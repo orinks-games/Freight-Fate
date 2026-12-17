@@ -19,7 +19,7 @@ use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_on_duty_clock, clock_text, deadline_appointment, hos_of, player_pays_operating_costs,
-    profile_mut_of, profile_of, DRIVE_PHASE_DELIVERY, FIELD_REPAIR_DAMAGE_PCT,
+    profile_mut_of, profile_of, DRIVE_PHASE_DELIVERY, DRIVE_PHASE_PICKUP, FIELD_REPAIR_DAMAGE_PCT,
     MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN, ROAD_CHAIN_SET_COST,
 };
 use crate::states::driving_menu_states::DriveRef;
@@ -333,10 +333,17 @@ fn request_summary(driving: &DrivingState, ctx: &GameContext, kind: &str) -> Str
         CALL_DELAY => {
             let used = hours_value(driving.trip.game_minutes / 60.0);
             let unit = if used == "1" { "hour" } else { "hours" };
-            format!(
-                "{used} {unit} used of a {} hour delivery window.",
-                hours_value(driving.job.deadline_game_h)
-            )
+            if driving.phase == DRIVE_PHASE_PICKUP {
+                format!(
+                    "{used} {unit} on the pickup drive; delivery window is {} hours after loading.",
+                    hours_value(driving.job.deadline_game_h)
+                )
+            } else {
+                format!(
+                    "{used} {unit} used of a {} hour delivery window.",
+                    hours_value(driving.job.deadline_game_h)
+                )
+            }
         }
         CALL_HOURS => hos_of(ctx).summary(&ctx.settings.hos_mode),
         CALL_ROAD => {
@@ -386,6 +393,17 @@ fn hours_value(hours: f64) -> String {
 }
 
 fn delay_response(driving: &DrivingState) -> (&'static str, String, JsonObject) {
+    if driving.phase == DRIVE_PHASE_PICKUP {
+        return (
+            "continue",
+            format!(
+                "You have not loaded yet. The delivery deadline starts after loading, with {} \
+                 hours to deliver. Continue safely to pickup.",
+                hours_value(driving.job.deadline_game_h)
+            ),
+            JsonObject::new(),
+        );
+    }
     let hours_used = driving.trip.game_minutes / 60.0;
     let hours_left = driving.job.deadline_game_h - hours_used;
     let travel_hours = driving.trip.remaining_miles() / 50.0;

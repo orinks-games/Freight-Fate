@@ -6,7 +6,9 @@ use ff_core::sim::hos::{self, RestartOffer, RestartPlace};
 
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;
-use crate::states::driving_core::{clock_text, full_night_of, profile_of, MOTEL_COST};
+use crate::states::driving_core::{
+    clock_text, full_night_of, profile_of, DRIVE_PHASE_PICKUP, MOTEL_COST,
+};
 
 /// Said in a sleep's forecast when live cattle would pass the 28-hour limit
 /// before the driver wakes.
@@ -165,6 +167,11 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
     };
     let deadline = if d.job.personal_road_trip {
         "Personal road trip, no deadline.".to_string()
+    } else if d.phase == DRIVE_PHASE_PICKUP {
+        format!(
+            "Delivery deadline starts after loading, {} hours to deliver.",
+            fmt_f(d.job.deadline_game_h, 1)
+        )
     } else {
         let deadline_left = d.job.deadline_game_h - (d.trip.game_minutes + minutes) / 60.0;
         if deadline_left > 0.0 {

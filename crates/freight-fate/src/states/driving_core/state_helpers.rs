@@ -19,7 +19,7 @@ use crate::states::driving::DrivingState;
 
 use super::{
     full_night_of, hos_mut_of, hos_of, profile_mut_of, profile_of, set_engine_running,
-    DOCKING_MAX_MPH,
+    DOCKING_MAX_MPH, DRIVE_PHASE_PICKUP,
 };
 
 /// Resting advances game time, so deadlines keep counting.
@@ -347,6 +347,12 @@ pub fn deadline_appointment(driving: &DrivingState, ctx: &GameContext) -> String
 pub fn deadline_text(driving: &DrivingState, ctx: &GameContext) -> String {
     if driving.job.personal_road_trip {
         return "Personal road trip, no deadline.".to_string();
+    }
+    if driving.phase == DRIVE_PHASE_PICKUP {
+        return format!(
+            "Delivery deadline starts after loading, {:.1} hours to deliver.",
+            driving.job.deadline_game_h
+        );
     }
     let remaining = driving.job.deadline_game_h - driving.trip.game_minutes / 60.0;
     if remaining > 0.0 {

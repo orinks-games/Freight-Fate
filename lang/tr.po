@@ -29079,6 +29079,12 @@ msgstr ""
 msgid "{progress} {hours_used} hours in, no deadline."
 msgstr "{progress} {hours_used} saattir yoldasınız, teslim süresi yok."
 
+#. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
+msgid ""
+"Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
+"{now}. {transmission} {report_lead}. {status}"
+msgstr ""
+
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
 msgid ""
@@ -31189,6 +31195,11 @@ msgstr " Motor kapalı, hava {psi} psi."
 msgid "Personal road trip, no deadline."
 msgstr "Kişisel yolculuk, teslim süresi yok."
 
+#. placeholders: {deadline_game_h}
+msgid ""
+"Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
+msgstr ""
+
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
 msgstr "Teslime {remaining} saat kaldı, son saat {deadline_appointment}."
@@ -32356,6 +32367,12 @@ msgid ""
 msgstr "Bilgiyi aldım. Güvenle devam edin, durum değişirse yeniden arayın."
 
 #. placeholders: {used}, {unit}, {hours_value}
+msgid ""
+"{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
+"after loading."
+msgstr ""
+
+#. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
 msgstr "{hours_value} saatlik teslimat aralığının {used} {unit} kullanıldı."
 
@@ -32387,6 +32404,27 @@ msgstr "Yük hasarı yüzde {cargo_damage_pct}."
 
 msgid "Driver requested dispatch assistance."
 msgstr "Şoför sevkiyattan yardım istedi."
+
+#. one sentence of a longer line
+msgid "Continue safely to pickup."
+msgstr ""
+
+#. placeholders: {hours_value}
+#. one sentence of a longer line
+msgid ""
+"The delivery deadline starts after loading, with {hours_value} hours to "
+"deliver."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You have not loaded yet."
+msgstr ""
+
+#. placeholders: {hours_value}
+msgid ""
+"You have not loaded yet. The delivery deadline starts after loading, with "
+"{hours_value} hours to deliver. Continue safely to pickup."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -36783,6 +36821,10 @@ msgstr "Durum"
 msgid "personal road trip, no deadline"
 msgstr "kişisel yolculuk, teslim süresi yok"
 
+#. placeholders: {f}
+msgid "delivery deadline starts after loading, {f} hours to deliver"
+msgstr ""
+
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "Teslim süresine {f} saat, teslim saati {deadline_appointment}"
@@ -37119,6 +37161,10 @@ msgstr ""
 "Denetim noktası alanında kötü bir uyku. Çalışma ve dinlenme sürelerini "
 "sıfırlar. Yorgunluk kalır ve teslim süresi işlemeye devam eder."
 
+msgid ""
+"Poor sleep at the chain control. Resets hours of service. Fatigue remains."
+msgstr ""
+
 msgid "Emergency shoulder sleep"
 msgstr "Emniyet şeridinde acil uyku"
 
@@ -37130,6 +37176,11 @@ msgstr ""
 "Emniyet şeridinde kötü bir uyku. Çalışma ve dinlenme sürelerini sıfırlar. "
 "Yorgunluk kalır, ceza yiyebilirsiniz, tır biraz hasar görebilir ve teslim "
 "süresi işlemeye devam eder."
+
+msgid ""
+"Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
+"possible ticket, and possible minor truck damage."
+msgstr ""
 
 msgid "Every driving command by name, in groups."
 msgstr "Her sürüş komutu adıyla, gruplar halinde."
@@ -38768,6 +38819,10 @@ msgid "Your work day ends in {hours_text2} at {cutoff}."
 msgstr "İş gününüz {hours_text2} sonra, saat {cutoff} itibarıyla biter."
 
 #. placeholders: {f}
+msgid "Delivery deadline starts after loading, {f} hours to deliver."
+msgstr ""
+
+#. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
 msgstr "Teslim süresi {f} saat sonra dolacak."
 
@@ -40282,6 +40337,11 @@ msgid ""
 "hours."
 msgstr ""
 
+msgid ""
+"Full 10-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
+msgstr ""
+
 msgid "Sleep 8 hours in the yard"
 msgstr ""
 
@@ -40289,6 +40349,11 @@ msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
+msgstr ""
+
+msgid ""
+"Full 8-hour rest in the yard before departing. Resets hours of service. "
+"Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
 
 msgid "Held at the chain control."
@@ -40319,6 +40384,9 @@ msgstr ""
 "Kontrol noktası alanında kötü dinlenme. Çalışma ve dinlenme sürelerini "
 "sıfırlar. Teslim süresi işlemeye devam eder."
 
+msgid "Poor rest at the chain control. Resets hours of service."
+msgstr ""
+
 msgid "Cancel and keep looking for a safe stop"
 msgstr "İptal et ve güvenli bir mola yeri aramaya devam et"
 
@@ -40335,26 +40403,23 @@ msgstr ""
 "Kötü dinlenme, olası ceza, tırda olası hafif hasar ve teslim süresinden "
 "kayıp."
 
-#. one sentence of a longer line
-msgid "The deadline keeps running."
-msgstr "Teslim süresi işlemeye devam eder."
-
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
+msgid "Poor rest, possible ticket, and possible minor truck damage."
 msgstr ""
-"{reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme süreleri "
-"sıfırlanır."
-
-#. placeholders: {title}, {reason}, {current}
-msgid ""
-"{title}. {reason} 10 hours of poor rest, hours of service reset if "
-"enforced. The deadline keeps running. {current}"
-msgstr ""
-"{title}. {reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme "
-"süreleri sıfırlanır. Teslim süresi işlemeye devam eder. {current}"
 
 msgid " The deadline keeps running."
+msgstr ""
+
+#. placeholders: {reason}, {deadline}, {current}
+#. one sentence of a longer line
+msgid ""
+"{reason} 10 hours of poor rest, hours of service reset if "
+"enforced.{deadline} {current}"
+msgstr ""
+
+#. placeholders: {title}, {reason}, {deadline}, {current}
+msgid ""
+"{title}. {reason} 10 hours of poor rest, hours of service reset if "
+"enforced.{deadline} {current}"
 msgstr ""
 
 #. placeholders: {deadline}, {current}
@@ -40373,9 +40438,10 @@ msgid ""
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
 
+#. placeholders: {deadline}, {current}
 #. one sentence of a longer line
-msgid "Ticket and light damage possible."
-msgstr "Ceza ve hafif hasar olabilir."
+msgid "Ticket and light damage possible.{deadline} {current}"
+msgstr ""
 
 #. placeholders: {reason}
 #. one sentence of a longer line
@@ -40386,15 +40452,12 @@ msgstr ""
 "{reason} Banket üzerinde acil uyku: 10 saat kötü dinlenme, denetim açıksa "
 "çalışma ve dinlenme süreleri sıfırlanır."
 
-#. placeholders: {title}, {reason}, {current}
+#. placeholders: {title}, {reason}, {deadline}, {current}
 msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
-"service reset if enforced. Ticket and light damage possible. The deadline "
-"keeps running. {current}"
+"service reset if enforced. Ticket and light damage possible.{deadline} "
+"{current}"
 msgstr ""
-"{title}. {reason} Banket üzerinde acil uyku: 10 saat kötü dinlenme, denetim "
-"açıksa çalışma ve dinlenme süreleri sıfırlanır. Ceza ve hafif hasar "
-"olabilir. Teslim süresi işlemeye devam eder. {current}"
 
 msgid "Yard sleep canceled."
 msgstr ""
@@ -54366,6 +54429,33 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "The deadline keeps running."
+#~ msgstr "Teslim süresi işlemeye devam eder."
+
+#~ msgid "{reason} 10 hours of poor rest, hours of service reset if enforced."
+#~ msgstr ""
+#~ "{reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme süreleri "
+#~ "sıfırlanır."
+
+#~ msgid ""
+#~ "{title}. {reason} 10 hours of poor rest, hours of service reset if "
+#~ "enforced. The deadline keeps running. {current}"
+#~ msgstr ""
+#~ "{title}. {reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme "
+#~ "süreleri sıfırlanır. Teslim süresi işlemeye devam eder. {current}"
+
+#~ msgid "Ticket and light damage possible."
+#~ msgstr "Ceza ve hafif hasar olabilir."
+
+#~ msgid ""
+#~ "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
+#~ "service reset if enforced. Ticket and light damage possible. The deadline "
+#~ "keeps running. {current}"
+#~ msgstr ""
+#~ "{title}. {reason} Banket üzerinde acil uyku: 10 saat kötü dinlenme, denetim "
+#~ "açıksa çalışma ve dinlenme süreleri sıfırlanır. Ceza ve hafif hasar "
+#~ "olabilir. Teslim süresi işlemeye devam eder. {current}"
 
 #~ msgid ""
 #~ "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and "

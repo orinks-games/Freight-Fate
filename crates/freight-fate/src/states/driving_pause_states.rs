@@ -321,8 +321,12 @@ impl PauseMenuState {
                     |s: &mut Self, ctx| s.sleep_at_chain_checkpoint(ctx),
                 )
                 .help(
-                    "Poor sleep at the chain control. Resets hours of service. Fatigue \
-                     remains, and the deadline keeps running.",
+                    if !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP {
+                        "Poor sleep at the chain control. Resets hours of service. Fatigue \
+                         remains, and the deadline keeps running."
+                    } else {
+                        "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
+                    },
                 ),
             );
         } else if d.in_departure_yard() {
@@ -330,7 +334,8 @@ impl PauseMenuState {
                 .iter()
                 .position(|item| item.text(self, ctx) == "Settings")
                 .unwrap_or(items.len());
-            let (label, help) = yard_sleep_row_text(ctx, full_night_of(ctx, d));
+            let deadline_running = !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP;
+            let (label, help) = yard_sleep_row_text(ctx, full_night_of(ctx, d), deadline_running);
             items.insert(
                 settings_index,
                 MenuItem::new(label, |s: &mut Self, ctx| s.sleep_in_yard(ctx)).help(help),
@@ -340,16 +345,20 @@ impl PauseMenuState {
                 .iter()
                 .position(|item| item.text(self, ctx) == "Settings")
                 .unwrap_or(items.len());
+            let deadline_running = !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP;
             items.insert(
                 settings_index,
                 MenuItem::new("Emergency shoulder sleep", |s: &mut Self, ctx| {
                     s.emergency_shoulder_sleep(ctx)
                 })
-                .help(
+                .help(if deadline_running {
                     "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, \
                      possible ticket, possible minor truck damage, and the deadline keeps \
-                     running.",
-                ),
+                     running."
+                } else {
+                    "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, \
+                     possible ticket, and possible minor truck damage."
+                }),
             );
         }
         // A three-finger tap can land as one finger; the list is also here.
@@ -485,9 +494,18 @@ impl PauseMenuState {
             self.refresh(ctx, true);
             return;
         }
-        let anchor = self.driving.read(|d| d.trip.position_mi).unwrap_or(0.0);
+        let (anchor, deadline_running) = self
+            .driving
+            .read(|d| {
+                (
+                    d.trip.position_mi,
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((0.0, true));
         let state =
-            ShoulderSleepConfirmationState::at_chain_checkpoint(self.driving.clone(), anchor);
+            ShoulderSleepConfirmationState::at_chain_checkpoint(self.driving.clone(), anchor)
+                .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 
@@ -509,14 +527,19 @@ impl PauseMenuState {
             self.refresh(ctx, true);
             return;
         }
-        let (night, personal_road_trip) = self
+        let (night, deadline_running) = self
             .driving
-            .read(|d| (full_night_of(ctx, d), d.job.personal_road_trip))
-            .unwrap_or((ff_core::sim::hos::FullNight::TenHours, false));
+            .read(|d| {
+                (
+                    full_night_of(ctx, d),
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((ff_core::sim::hos::FullNight::TenHours, true));
         let state = ShoulderSleepConfirmationState::in_yard(
             self.driving.clone(),
             night,
-            personal_road_trip,
+            deadline_running,
             false,
         );
         ctx.push_state(state);
@@ -541,9 +564,18 @@ impl PauseMenuState {
             self.refresh(ctx, true);
             return;
         }
-        let anchor = self.driving.read(|d| d.trip.position_mi).unwrap_or(0.0);
+        let (anchor, deadline_running) = self
+            .driving
+            .read(|d| {
+                (
+                    d.trip.position_mi,
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((0.0, true));
         let state =
-            ShoulderSleepConfirmationState::from_menu(self.driving.clone(), &reason, Some(anchor));
+            ShoulderSleepConfirmationState::from_menu(self.driving.clone(), &reason, Some(anchor))
+                .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 
