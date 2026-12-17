@@ -257,6 +257,11 @@ fn check_music_pack_names(names: &[String], homes: &[(String, String)]) -> Resul
 pub const REQUIRED_LICENSED_ENGINE_ENTRIES: &[&str] = &[
     "engine_stereo/start.wav",
     "engine_stereo/shutdown.wav",
+    "engine_stereo/ladder/bands.json",
+    "engine_stereo/ladder/idle.wav",
+];
+
+const LEGACY_STEREO_ENGINE_BAND_ENTRIES: &[&str] = &[
     "engine_stereo/idle.wav",
     "engine_stereo/low.wav",
     "engine_stereo/mid.wav",
@@ -265,11 +270,16 @@ pub const REQUIRED_LICENSED_ENGINE_ENTRIES: &[&str] = &[
 ];
 
 /// Return any required licensed stereo cab engine entries missing from `names`.
+/// Accepts either the stepped ladder (`engine_stereo/ladder/bands.json` +
+/// `idle.wav`) or the legacy five-band ring alongside `start.wav` and
+/// `shutdown.wav`.
 pub fn missing_licensed_engine_entries(names: &[String]) -> Vec<&'static str> {
+    let has = |req: &str| names.iter().any(|n| n == req);
+    let has_legacy_ring = LEGACY_STEREO_ENGINE_BAND_ENTRIES.iter().all(|req| has(req));
     REQUIRED_LICENSED_ENGINE_ENTRIES
         .iter()
         .copied()
-        .filter(|req| !names.iter().any(|n| n == req))
+        .filter(|req| !(has(req) || (has_legacy_ring && req.starts_with("engine_stereo/ladder/"))))
         .collect()
 }
 
@@ -449,7 +459,7 @@ mod tests {
 
         let err = verify_staged_engine_pack(&pack).unwrap_err();
         assert!(
-            err.contains("engine_stereo/idle.wav"),
+            err.contains("engine_stereo/ladder/bands.json"),
             "expected missing stereo engine error, got: {err}"
         );
     }
@@ -488,12 +498,12 @@ mod tests {
         .unwrap();
         let err = verify_sound_packs(&build, Path::new("ff-pack-names")).unwrap_err();
         assert!(
-            err.contains("engine_stereo/idle.wav"),
+            err.contains("engine_stereo/ladder/bands.json"),
             "expected missing stereo engine error, got: {err}"
         );
 
         let overlay = dir.path().join("overlay");
-        std::fs::create_dir_all(overlay.join("engine_stereo")).unwrap();
+        std::fs::create_dir_all(overlay.join("engine_stereo").join("ladder")).unwrap();
         for entry in REQUIRED_LICENSED_ENGINE_ENTRIES {
             std::fs::write(overlay.join(entry), b"wav").unwrap();
         }

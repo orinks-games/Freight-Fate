@@ -454,9 +454,7 @@ fn test_hearken_engine_model_matches_available_cuts_on_the_facade() {
     let Some(mut r) = recordings_rig() else {
         return;
     };
-    let have_all_cuts = STEREO_ENGINE_BANDS
-        .iter()
-        .all(|(key, _rpm)| asset_bytes(key, SFX_EXTENSIONS).is_some());
+    let have_all_cuts = freight_fate::audio::stereo_engine_available();
     r.engine.engine_start_with(false);
     assert!(r.engine.engine_running());
     let h = r.hearken();
@@ -483,9 +481,7 @@ fn test_engine_voice_setting_switches_models_live() {
     let Some(mut r) = recordings_rig() else {
         return;
     };
-    let have_all_cuts = STEREO_ENGINE_BANDS
-        .iter()
-        .all(|(key, _rpm)| asset_bytes(key, SFX_EXTENSIONS).is_some());
+    let have_all_cuts = freight_fate::audio::stereo_engine_available();
     r.engine.set_engine_voice(true); // classic
     r.engine.engine_start_with(false);
     assert!(r.hearken().engine_bands().is_empty());
@@ -598,9 +594,7 @@ fn test_silent_engine_start_skips_the_ignition_crank() {
     assert!(r.engine.engine_running());
     let h = r.hearken();
     assert!(!h.requested_keys().iter().any(|k| k == "engine/start")); // the crank must not replay
-    let have_stereo = STEREO_ENGINE_BANDS
-        .iter()
-        .all(|(key, _)| asset_bytes(key, SFX_EXTENSIONS).is_some());
+    let have_stereo = freight_fate::audio::stereo_engine_available();
     assert_eq!(
         h.engine_bands().len(),
         usize::from(have_stereo) * stereo_engine_band_count()

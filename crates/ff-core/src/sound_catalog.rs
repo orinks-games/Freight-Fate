@@ -61,11 +61,11 @@ const LANE: SoundCategory = SoundCategory {
         SoundEntry::new(
             "The engine lean",
             &[
-                Cue::new("engine_stereo/mid")
+                Cue::new("engine_stereo/ladder/p1310")
                     .volume(0.6)
                     .pan(-0.8)
                     .hold_s(2.0),
-                Cue::new("engine_stereo/mid")
+                Cue::new("engine_stereo/ladder/p1310")
                     .volume(0.6)
                     .pan(0.8)
                     .delay_s(2.4)

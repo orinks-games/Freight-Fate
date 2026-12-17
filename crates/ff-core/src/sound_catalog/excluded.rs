@@ -18,6 +18,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("engine_stereo/idle", "It is the running engine."),
     ("engine_stereo/low", "It is the running engine."),
+    ("engine_stereo/mid", "It is the running engine."),
     ("engine_stereo/midhigh", "It is the running engine."),
     ("engine_stereo/high", "It is the running engine."),
     // The pull and coast layers of each band, and the stepped loops, are the
@@ -32,7 +33,9 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("engine_stereo/midhigh_coast", "It is the running engine."),
     ("engine_stereo/high_pull", "It is the running engine."),
     ("engine_stereo/high_coast", "It is the running engine."),
-    ("engine_stereo/ladder/*", "It is the running engine."),
+    // Listed by manifest key rather than as "engine_stereo/ladder/*":
+    // engine_stereo/ladder/p1310 is taught as The engine lean.
+    ("engine_stereo/ladder/bands", "It is the running engine."),
     (
         "engine_stereo/shutdown",
         "An engine stopping, immediately after you stopped it.",

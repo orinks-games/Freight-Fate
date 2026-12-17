@@ -125,6 +125,54 @@ fn test_default_pack_has_no_legacy_engine_samples() {
 }
 
 #[test]
+fn test_default_pack_has_no_removed_unused_assets() {
+    if !shipped_sounds() {
+        return;
+    }
+    let path =
+        ff_core::assets_pack::default_pack_dir().join(ff_core::assets_pack::DEFAULT_PACK_NAME);
+    if !ff_core::assets_pack::pack_available(&path) {
+        return;
+    }
+    let names = SoundPack::open(&path).unwrap().names();
+    for removed in [
+        "engine_stereo/idle.wav",
+        "engine_stereo/low.wav",
+        "engine_stereo/low_coast.wav",
+        "engine_stereo/mid.wav",
+        "engine_stereo/mid_coast.wav",
+        "engine_stereo/midhigh.wav",
+        "engine_stereo/midhigh_coast.wav",
+        "engine_stereo/high.wav",
+        "engine_stereo/high_pull.wav",
+        "engine_stereo/high_coast.wav",
+        "engine_stereo/loopcheck-ladder.json",
+        "engine/rev_launch.ogg",
+        "engine/rev_load.ogg",
+        "radio/imaging/radio_imaging_impact.ogg",
+        "radio/imaging/radio_imaging_riser.ogg",
+        "radio/imaging/radio_imaging_shimmer.ogg",
+        "radio/imaging/radio_imaging_stinger.ogg",
+        "radio/imaging/radio_imaging_whoosh_long.ogg",
+        "radio/imaging/radio_imaging_whoosh_short.ogg",
+        "traffic/box_truck_pass.ogg",
+        "traffic/bus_pass.ogg",
+        "traffic/motorcycle_pass.ogg",
+        "traffic/pickup_pass.ogg",
+        "traffic/semi_pass.ogg",
+        "traffic/tractor_pass.ogg",
+        "vehicle/lane_drift.ogg",
+        "vehicle/tined_whine.ogg",
+        "weather/fog_horn.ogg",
+    ] {
+        assert!(
+            !names.iter().any(|n| n == removed),
+            "{removed} remained in the default pack"
+        );
+    }
+}
+
+#[test]
 fn test_older_pack_still_serves_the_keys_it_has() {
     // munchkinbear's case: an older pack alongside a current checkout.
     // Keys the old pack carries play from it; keys added since come off

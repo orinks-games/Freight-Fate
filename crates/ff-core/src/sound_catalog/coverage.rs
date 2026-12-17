@@ -229,7 +229,8 @@ fn nothing_awaiting_a_recording_is_also_taught_or_left_out() {
 
 #[test]
 fn a_folder_glob_reaches_nested_folders() {
-    assert!(is_excluded("engine_stereo/ladder/c1100"));
-    assert!(!is_excluded("engine_stereo/mid"));
+    let nested = [("engine_stereo/ladder/*", "It is the running engine.")];
+    assert!(listed(&nested, "engine_stereo/ladder/c1100"));
+    assert!(!listed(&nested, "engine_stereo/mid"));
     assert!(is_awaiting_recording("livestock/settled_loop"));
 }
