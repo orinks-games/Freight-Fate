@@ -420,7 +420,7 @@ impl DrivingState {
             // flips the pneumatic range/splitter selector, including through neutral.
             if result.range_split {
                 ctx.audio
-                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 0.5, 0.0);
+                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 1.0, 0.0);
             }
             self.manual_engage_clunk_pending = true;
             if by_touch && from == NEUTRAL && gear >= 1 {
