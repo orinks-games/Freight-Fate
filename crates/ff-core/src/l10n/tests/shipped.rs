@@ -51,6 +51,38 @@ fn shipped_brazilian_portuguese_translates_driving_readouts() {
 }
 
 #[test]
+fn shipped_brazilian_portuguese_translates_grade_advisories_and_exit_sign() {
+    let po = include_str!("../../../../../lang/pt_BR.po");
+    let tr = Translator::new(Catalog::from_po("pt_BR", po).expect("pt_BR catalog parses"));
+    for (english, portuguese) in [
+        (
+            "5.5 percent downhill grade for 2 miles.",
+            "Descida de 5,5 por cento por 2 milhas.",
+        ),
+        (
+            "5.5 percent downhill grade for at least 12 miles.",
+            "Descida de 5,5 por cento por pelo menos 12 milhas.",
+        ),
+        (
+            "5.5 percent downhill grade for 2 miles. Pick your gear before it starts.",
+            "Descida de 5,5 por cento por 2 milhas. Escolha sua marcha antes de ele começar.",
+        ),
+        (
+            "Next, a 5.5 percent downhill grade just ahead, running 2 miles.",
+            "A seguir, descida de 5,5 por cento logo à frente, por 2 milhas.",
+        ),
+        (
+            "Next, a 4.3 percent downhill grade in 4 miles, running 2 miles.",
+            "A seguir, descida de 4,3 por cento em 4 milhas, por 2 milhas.",
+        ),
+        ("Exit toward Weigh Station", "Saída para o posto de pesagem"),
+        ("Exit toward North Street", "Saída para North Street"),
+    ] {
+        assert_eq!(tr.translate(english), portuguese, "{english}");
+    }
+}
+
+#[test]
 fn shipped_catalogs_translate_signed_road_directions() {
     for (code, po, directions) in [
         (
@@ -110,15 +142,15 @@ fn shipped_catalogs_translate_signed_road_directions() {
         ),
     ] {
         let tr = Translator::new(Catalog::from_po(code, po).expect("catalog parses"));
-        for ((road, direction), localized) in [
-            ("I-75", "North"),
-            ("US-101", "South"),
-            ("I-88", "East"),
-            ("SR-12A", "West"),
-        ]
-        .into_iter()
-        .zip(directions)
-        {
+        for (road, direction, localized) in [
+            ("I-75", "North", directions[0]),
+            ("US-101", "South", directions[1]),
+            ("I-88", "East", directions[2]),
+            ("SR-12A", "West", directions[3]),
+            ("Highway 401", "North", directions[0]),
+            ("I-80 / I-90", "East", directions[2]),
+            ("State Route 12A", "West", directions[3]),
+        ] {
             let source = format!("{road} {direction}");
             let expected = format!("{road} {localized}");
             assert_eq!(tr.translate(&source), expected, "{code}: {source}");
@@ -126,6 +158,15 @@ fn shipped_catalogs_translate_signed_road_directions() {
             let out = tr.translate(&wrapped);
             assert!(
                 out.contains(road) && out.to_lowercase().contains(&localized.to_lowercase()),
+                "{code}: {wrapped} translated to {out}"
+            );
+        }
+        assert_eq!(tr.translate("4th Avenue East"), "4th Avenue East");
+        for street in ["North Street", "US-101 North Street"] {
+            let wrapped = format!("On {street}.");
+            let out = tr.translate(&wrapped);
+            assert!(
+                out.contains(street),
                 "{code}: {wrapped} translated to {out}"
             );
         }

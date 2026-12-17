@@ -31262,9 +31262,17 @@ msgstr "durante {distance_text}."
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "Se empina al {pct} por ciento {distance}, {running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "Después, una {direction} del {pct} por ciento {distance}, {running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr ""
+"A continuación, una {direction} del {pct} por ciento en {distance}, durante "
+"{run}."
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr ""
+"A continuación, una {direction} del {pct} por ciento justo delante, durante "
+"{run}."
 
 msgid "Nothing else steep"
 msgstr "Nada más empinado"
@@ -43730,21 +43738,13 @@ msgstr "Activa el freno motor. {touch_instruction}."
 msgid "Set the jake with {control_hint}."
 msgstr "Pon el freno motor con {control_hint}."
 
-msgid "at least "
-msgstr "al menos "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "al menos {distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " durante {about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{pct} por ciento {direction}{length}."
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "{pct} por ciento {direction}{length}. {advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{direction} del {pct} por ciento durante {distance_text}."
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -55336,6 +55336,13 @@ msgstr "la salida a la estación de pesaje de la {highway}"
 msgid "Safe speed {spoken} for the grade."
 msgstr "Velocidad segura de {spoken} para la pendiente."
 
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "Salida en dirección a {dest}"
+
+msgid "Exit toward Weigh Station"
+msgstr "Salida hacia la estación de pesaje"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Restos de neumático."
@@ -55861,6 +55868,21 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "Después, una {direction} del {pct} por ciento {distance}, {running}"
+
+#~ msgid "at least "
+#~ msgstr "al menos "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " durante {about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{pct} por ciento {direction}{length}."
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "{pct} por ciento {direction}{length}. {advice}"
 
 #~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
 #~ msgstr " Señal {signal_verb} para {armed_exit_name}, {distance_text}."

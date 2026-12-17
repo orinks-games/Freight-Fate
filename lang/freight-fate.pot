@@ -34588,9 +34588,14 @@ msgstr ""
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr ""
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
+#. placeholders: {pct}, {direction}, {distance}, {run}
 #: crates/freight-fate/src/states/driving_controls/info.rs
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr ""
+
+#. placeholders: {pct}, {direction}, {run}
+#: crates/freight-fate/src/states/driving_controls/info.rs
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/info.rs
@@ -48277,24 +48282,14 @@ msgstr ""
 msgid "Set the jake with {control_hint}."
 msgstr ""
 
+#. placeholders: {distance_text}
 #: crates/freight-fate/src/states/driving_updates/hazards.rs
-msgid "at least "
+msgid "at least {distance_text}"
 msgstr ""
 
-#. placeholders: {about}, {distance_text}
+#. placeholders: {pct}, {direction}, {distance_text}
 #: crates/freight-fate/src/states/driving_updates/hazards.rs
-msgid " for {about}{distance_text}"
-msgstr ""
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_updates/hazards.rs
-msgid "{pct} percent {direction}{length}."
-msgstr ""
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-#: crates/freight-fate/src/states/driving_updates/hazards.rs
-msgid "{pct} percent {direction}{length}. {advice}"
+msgid "{pct} percent {direction} for {distance_text}."
 msgstr ""
 
 #. placeholders: {hazard_names_text}
@@ -59811,6 +59806,15 @@ msgstr ""
 #. The safe-speed readout when a downgrade sets the speed.
 #: lang/extra.pot
 msgid "Safe speed {spoken} for the grade."
+msgstr ""
+
+#. An unnumbered exit on the navigation sign.
+#: lang/extra.pot
+msgid "Exit toward {dest}"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Exit toward Weigh Station"
 msgstr ""
 
 #. The small-debris call, built from the catalog noun with "the" dropped.

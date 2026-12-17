@@ -30990,9 +30990,13 @@ msgstr "kéo dài {distance_text}."
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "Độ dốc gắt thêm tới {pct} phần trăm {distance}, {running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "Tiếp theo là {direction} {pct} phần trăm {distance}, {running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "Cách {distance} có {direction} {pct} phần trăm, kéo dài {run}."
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "Ngay phía trước là {direction} {pct} phần trăm, kéo dài {run}."
 
 msgid "Nothing else steep"
 msgstr "Không còn dốc gắt nào nữa"
@@ -43239,21 +43243,13 @@ msgstr "Bật phanh jake. {touch_instruction}."
 msgid "Set the jake with {control_hint}."
 msgstr "Bật phanh động cơ bằng {control_hint}."
 
-msgid "at least "
-msgstr "ít nhất "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "ít nhất {distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " dài {about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{direction} {pct} phần trăm{length}."
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "{direction} {pct} phần trăm{length}. {advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{direction} {pct} phần trăm, kéo dài {distance_text}."
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -54625,6 +54621,13 @@ msgstr "lối ra vào trạm cân trên {highway}"
 msgid "Safe speed {spoken} for the grade."
 msgstr "Tốc độ an toàn trên dốc là {spoken}."
 
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "Lối ra hướng về {dest}"
+
+msgid "Exit toward Weigh Station"
+msgstr "Lối ra đến trạm cân"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Mảnh lốp vỡ."
@@ -55145,6 +55148,21 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "Tiếp theo là {direction} {pct} phần trăm {distance}, {running}"
+
+#~ msgid "at least "
+#~ msgstr "ít nhất "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " dài {about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{direction} {pct} phần trăm{length}."
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "{direction} {pct} phần trăm{length}. {advice}"
 
 #~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
 #~ msgstr ""

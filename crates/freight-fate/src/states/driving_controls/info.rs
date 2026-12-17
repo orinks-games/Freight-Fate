@@ -585,22 +585,27 @@ impl DrivingState {
                         "downhill grade"
                     };
                     let ahead = probe - position;
-                    let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
-                        format!("in {}", self.trip.distance_text(ahead))
-                    } else {
-                        "just ahead".to_string()
-                    };
-                    let running = format!("running {}.", self.trip.distance_text(run_mi));
+                    let pct = pct.abs();
+                    let distance_text = self.trip.distance_text(run_mi);
                     if steepened {
-                        return format!(
-                            "It steepens to {:.1} percent {distance}, {running}",
-                            pct.abs()
-                        );
+                        let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
+                            let distance_text = self.trip.distance_text(ahead);
+                            format!("in {distance_text}")
+                        } else {
+                            "just ahead".to_string()
+                        };
+                        let running = format!("running {distance_text}.");
+                        return format!("It steepens to {pct:.1} percent {distance}, {running}");
                     }
-                    return format!(
-                        "Next, a {:.1} percent {direction} {distance}, {running}",
-                        pct.abs()
-                    );
+                    let run = distance_text;
+                    return if ahead >= GRADE_WARN_MIN_RUN_MI {
+                        let distance = self.trip.distance_text(ahead);
+                        format!(
+                            "Next, a {pct:.1} percent {direction} in {distance}, running {run}."
+                        )
+                    } else {
+                        format!("Next, a {pct:.1} percent {direction} just ahead, running {run}.")
+                    };
                 }
             }
             if pct.abs() < GRADE_WARN_CLEAR_PCT {

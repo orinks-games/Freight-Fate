@@ -28282,9 +28282,13 @@ msgstr "{distance_text}続きます。"
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "{distance}{pct}パーセントに急になり、{running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "次は{distance}{pct}パーセントの{direction}、{running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "{distance}先に{pct}パーセントの{direction}があり、{run}続きます。"
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "すぐ先に{pct}パーセントの{direction}があり、{run}続きます。"
 
 msgid "Nothing else steep"
 msgstr "ほかに急な坂はありません"
@@ -39617,21 +39621,13 @@ msgstr "エンジンブレーキをかけてください。{touch_instruction}�
 msgid "Set the jake with {control_hint}."
 msgstr "{control_hint}でエンジンブレーキをかけてください。"
 
-msgid "at least "
-msgstr "少なくとも "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "少なくとも{distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " {about}{distance_text}続く"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{length}{pct}パーセントの{direction}。"
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "{length}{pct}パーセントの{direction}。{advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "{pct}パーセントの{direction}が{distance_text}続きます。"
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -49691,6 +49687,13 @@ msgstr "{highway}の計量所出口"
 msgid "Safe speed {spoken} for the grade."
 msgstr "勾配での安全速度は{spoken}。"
 
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "{dest}方面の出口"
+
+msgid "Exit toward Weigh Station"
+msgstr "計量所への出口"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "タイヤの破片。"
@@ -50207,6 +50210,21 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "次は{distance}{pct}パーセントの{direction}、{running}"
+
+#~ msgid "at least "
+#~ msgstr "少なくとも "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " {about}{distance_text}続く"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{length}{pct}パーセントの{direction}。"
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "{length}{pct}パーセントの{direction}。{advice}"
 
 #~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
 #~ msgstr " {armed_exit_name}へのウインカー{signal_verb}、{distance_text}。"

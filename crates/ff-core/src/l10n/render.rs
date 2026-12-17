@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use super::matcher::{Part, Seg, Template};
 use super::{plural, Catalog};
+use crate::data::route_words::US_STATES;
 
 /// Placeholder words whose value is a place or a proper name: never sent
 /// through the catalog, so "Mobile" stays a city in Alabama and never
@@ -595,8 +596,8 @@ impl Pass<'_, '_, '_> {
     }
 
     fn signed_road(&self, raw: &str) -> Option<String> {
-        let (road, direction) = raw.split_once(' ')?;
-        if !is_numbered_road(road) || !matches!(direction, "North" | "South" | "East" | "West") {
+        let (road, direction) = raw.rsplit_once(' ')?;
+        if !matches!(direction, "North" | "South" | "East" | "West") || !is_numbered_road(road) {
             return None;
         }
         let direction = self.catalog.exact.get(direction)?;
@@ -837,16 +838,36 @@ impl Pass<'_, '_, '_> {
 }
 
 fn is_numbered_road(road: &str) -> bool {
-    let Some((prefix, number)) = road.split_once('-') else {
-        return false;
-    };
-    (1..=2).contains(&prefix.len())
-        && prefix.bytes().all(|c| c.is_ascii_uppercase())
-        && number.starts_with(|c: char| c.is_ascii_digit())
-        && number
-            .trim_end_matches(|c: char| c.is_ascii_uppercase())
-            .bytes()
-            .all(|c| c.is_ascii_digit())
+    road.split('/').all(|shield| {
+        let Some((prefix, number)) = shield.trim().rsplit_once([' ', '-']) else {
+            return false;
+        };
+        let route_prefix = (1..=3).contains(&prefix.len())
+            && prefix.bytes().all(|c| c.is_ascii_uppercase())
+            || matches!(
+                prefix,
+                "Highway"
+                    | "Hwy"
+                    | "Interstate"
+                    | "Route"
+                    | "Autoroute"
+                    | "Trunk"
+                    | "State Road"
+                    | "State Route"
+                    | "State Highway"
+                    | "County Road"
+                    | "County Route"
+                    | "Regional Road"
+                    | "Provincial Road"
+            )
+            || US_STATES.iter().any(|(_, name)| *name == prefix);
+        route_prefix
+            && number.starts_with(|c: char| c.is_ascii_digit())
+            && number
+                .trim_end_matches(|c: char| c.is_ascii_uppercase())
+                .bytes()
+                .all(|c| c.is_ascii_digit())
+    })
 }
 
 /// `text` with its first letter capitalized.

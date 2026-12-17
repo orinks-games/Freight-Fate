@@ -27945,9 +27945,13 @@ msgstr "持续{distance_text}。"
 msgid "It steepens to {pct} percent {distance}, {running}"
 msgstr "{distance}变陡到百分之{pct}，{running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
-msgstr "接下来，{distance}有一段百分之{pct}的{direction}，{running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
+msgstr "{distance}后有一段百分之{pct}的{direction}，持续{run}。"
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr "前方就是百分之{pct}的{direction}，持续{run}。"
 
 msgid "Nothing else steep"
 msgstr "没有别的陡坡"
@@ -39145,21 +39149,13 @@ msgstr "设置发动机制动。{touch_instruction}。"
 msgid "Set the jake with {control_hint}."
 msgstr "用 {control_hint} 设置杰克。"
 
-msgid "at least "
-msgstr "至少 "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "至少{distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " ，持续{about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "百分之{pct}的{direction}{length}。"
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
-msgstr "百分之{pct}的{direction}{length}。{advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
+msgstr "百分之{pct}的{direction}持续{distance_text}。"
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -48822,6 +48818,13 @@ msgstr "{highway}称重站出口"
 msgid "Safe speed {spoken} for the grade."
 msgstr "坡道安全速度为{spoken}。"
 
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "往{dest}方向的出口"
+
+msgid "Exit toward Weigh Station"
+msgstr "前往称重站的出口"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "轮胎碎片。"
@@ -49335,6 +49338,21 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr "接下来，{distance}有一段百分之{pct}的{direction}，{running}"
+
+#~ msgid "at least "
+#~ msgstr "至少 "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " ，持续{about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "百分之{pct}的{direction}{length}。"
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr "百分之{pct}的{direction}{length}。{advice}"
 
 #~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
 #~ msgstr " 转向灯{signal_verb}，前往{armed_exit_name}，{distance_text}。"

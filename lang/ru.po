@@ -31155,11 +31155,17 @@ msgstr ""
 "Уклон растёт до {pct} {pct:процента|процентов|процентов} {distance}, "
 "{running}"
 
-#. placeholders: {pct}, {direction}, {distance}, {running}
-msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#. placeholders: {pct}, {direction}, {distance}, {run}
+msgid "Next, a {pct} percent {direction} in {distance}, running {run}."
 msgstr ""
-"Далее {direction}, {pct} {pct:процент|процента|процентов}, {distance}, "
-"{running}"
+"Через {distance} {direction}, уклон {pct} {pct:процент|процента|процентов}, "
+"на протяжении {run}."
+
+#. placeholders: {pct}, {direction}, {run}
+msgid "Next, a {pct} percent {direction} just ahead, running {run}."
+msgstr ""
+"Прямо впереди {direction}, уклон {pct} {pct:процент|процента|процентов}, на "
+"протяжении {run}."
 
 msgid "Nothing else steep"
 msgstr "Больше ничего крутого"
@@ -43750,22 +43756,15 @@ msgstr "Включите моторный тормоз. {touch_instruction}."
 msgid "Set the jake with {control_hint}."
 msgstr "Включите моторный тормоз клавишей {control_hint}."
 
-msgid "at least "
-msgstr "не меньше "
+#. placeholders: {distance_text}
+msgid "at least {distance_text}"
+msgstr "не меньше {distance_text}"
 
-#. placeholders: {about}, {distance_text}
-msgid " for {about}{distance_text}"
-msgstr " на протяжении {about}{distance_text}"
-
-#. placeholders: {pct}, {direction}, {length}
-#. one sentence of a longer line
-msgid "{pct} percent {direction}{length}."
-msgstr "{direction}, уклон {pct} {pct:процент|процента|процентов}{length}."
-
-#. placeholders: {pct}, {direction}, {length}, {advice}
-msgid "{pct} percent {direction}{length}. {advice}"
+#. placeholders: {pct}, {direction}, {distance_text}
+msgid "{pct} percent {direction} for {distance_text}."
 msgstr ""
-"{direction}, уклон {pct} {pct:процент|процента|процентов}{length}. {advice}"
+"{direction}, уклон {pct} {pct:процент|процента|процентов}, на протяжении "
+"{distance_text}."
 
 #. placeholders: {hazard_names_text}
 msgid "The horn does it, {hazard_names_text} clears the road."
@@ -55267,6 +55266,13 @@ msgstr "съезд к пункту весового контроля на {highw
 msgid "Safe speed {spoken} for the grade."
 msgstr "Безопасная скорость на уклоне: {spoken}."
 
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr "Съезд в сторону {dest}"
+
+msgid "Exit toward Weigh Station"
+msgstr "Съезд к пункту весового контроля"
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr "Куски шины."
@@ -55793,6 +55799,24 @@ msgstr ""
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
 msgstr ""
+
+#~ msgid "Next, a {pct} percent {direction} {distance}, {running}"
+#~ msgstr ""
+#~ "Далее {direction}, {pct} {pct:процент|процента|процентов}, {distance}, "
+#~ "{running}"
+
+#~ msgid "at least "
+#~ msgstr "не меньше "
+
+#~ msgid " for {about}{distance_text}"
+#~ msgstr " на протяжении {about}{distance_text}"
+
+#~ msgid "{pct} percent {direction}{length}."
+#~ msgstr "{direction}, уклон {pct} {pct:процент|процента|процентов}{length}."
+
+#~ msgid "{pct} percent {direction}{length}. {advice}"
+#~ msgstr ""
+#~ "{direction}, уклон {pct} {pct:процент|процента|процентов}{length}. {advice}"
 
 #~ msgid " Signal {signal_verb} for {armed_exit_name}, {distance_text}."
 #~ msgstr " Сигнал {signal_verb}: {armed_exit_name}, {distance_text}."
