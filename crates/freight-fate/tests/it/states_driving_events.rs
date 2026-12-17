@@ -1805,6 +1805,61 @@ fn test_the_status_line_is_what_the_window_shows() {
 }
 
 #[test]
+fn test_hud_speed_limit_matches_spoken_limit_for_congestion_zones() {
+    use ff_core::sim::trip_models::Zone;
+    use freight_fate::visuals::scene_drive::DriveView;
+
+    let mut app = TestApp::new();
+    let mut d = a_real_drive(&mut app);
+    let pos = 10.0_f64.min(d.trip.total_miles() / 2.0);
+    d.trip.position_mi = pos;
+    let tz_offset = d.trip.current_timezone().offset_h;
+    let corridor = d.trip.corridor_limit_at(pos);
+    // Congestion zone initialized with the 50 mph placeholder used by place_congestion_zones.
+    d.trip.zones = vec![Zone::new(pos - 2.0, pos + 2.0, 50.0, "heavy traffic")
+        .with_congestion(Some(140_000.0), 2)
+        .with_day_factor(1.0)];
+
+    // 3:58 AM: traffic flows free, so the heavy-traffic zone is inactive.
+    d.trip.start_hour = (3.0 + 58.0 / 60.0) - tz_offset;
+    d.trip.game_minutes = 0.0;
+    let spoken_inactive = d.trip.speed_limit_at(pos);
+    assert_eq!(spoken_inactive, (corridor, None));
+
+    let view_inactive = DriveView::capture(&d, &app.ctx);
+    assert_eq!(view_inactive.hud.limit_mph, Some(corridor));
+    assert_eq!(view_inactive.hud.limit_reason, None);
+
+    let speed_line_inactive = d
+        .visible_lines(&app.ctx)
+        .into_iter()
+        .find(|line| line.starts_with("Speed:"))
+        .expect("Speed line");
+    assert!(
+        !speed_line_inactive.contains("heavy traffic"),
+        "{speed_line_inactive}"
+    );
+    assert!(
+        speed_line_inactive.contains(&format!("limit {:.0}", corridor)),
+        "{speed_line_inactive}"
+    );
+
+    // 5:00 PM: rush-hour congestion is active and overrides the placeholder 50 mph.
+    d.trip.start_hour = 17.0 - tz_offset;
+    d.trip.game_minutes = 0.0;
+    // Reset the stored zone limit to verify HUD computes the live limit without mutating first.
+    d.trip.zones[0].limit_mph = 50.0;
+    let view_active = DriveView::capture(&d, &app.ctx);
+    let spoken_active = d.trip.speed_limit_at(pos);
+    assert_eq!(spoken_active.1.as_deref(), Some("heavy traffic"));
+    assert_eq!(view_active.hud.limit_mph, Some(spoken_active.0));
+    assert_eq!(
+        view_active.hud.limit_reason.as_deref(),
+        Some("heavy traffic")
+    );
+}
+
+#[test]
 fn test_the_drivers_board_line_adds_the_radio_and_discord_does_not() {
     let mut app = TestApp::new();
     let mut d = a_real_drive(&mut app);

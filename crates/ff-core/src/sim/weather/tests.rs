@@ -3474,3 +3474,32 @@ fn test_weather_is_asked_again_at_a_state_line() {
         "the lookup point must be the same from the crossing onward"
     );
 }
+
+#[test]
+fn test_peek_speed_limit_at_matches_speed_limit_at_for_congestion_zones() {
+    use crate::sim::trip_models::Zone;
+
+    let mut trip = make_trip(2, 1.0);
+    let pos = 10.0_f64.min(trip.total_miles() / 2.0);
+    trip.position_mi = pos;
+    let tz_offset = trip.current_timezone().offset_h;
+    let corridor = trip.corridor_limit_at(pos);
+    trip.zones = vec![Zone::new(pos - 2.0, pos + 2.0, 50.0, "heavy traffic")
+        .with_congestion(Some(140_000.0), 2)
+        .with_day_factor(1.0)];
+
+    // Off-peak (3:58 AM): congestion zone is inactive; peek must not return the 50 mph placeholder.
+    trip.start_hour = (3.0 + 58.0 / 60.0) - tz_offset;
+    trip.game_minutes = 0.0;
+    assert_eq!(trip.peek_speed_limit_at(pos), (corridor, None));
+    assert_eq!(trip.speed_limit_at(pos), (corridor, None));
+
+    // Peak (5:00 PM): congestion zone is active; peek must return the live limit, not 50.
+    trip.start_hour = 17.0 - tz_offset;
+    trip.game_minutes = 0.0;
+    trip.zones[0].limit_mph = 50.0;
+    let peeked = trip.peek_speed_limit_at(pos);
+    let live = trip.speed_limit_at(pos);
+    assert_eq!(peeked.1.as_deref(), Some("heavy traffic"));
+    assert_eq!(peeked, live);
+}
