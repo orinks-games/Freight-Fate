@@ -180,7 +180,11 @@ impl DrivingState {
                     return;
                 }
                 let tr = &self.trip.truck.transmission;
-                if tr.in_neutral() {
+                if tr.in_neutral() && ctx.touch_hints() {
+                    // Touch: the lowest gear the road speed does not over-rev.
+                    let gear = self.trip.truck.lowest_gear_for_road_speed();
+                    self.manual_shift(ctx, gear);
+                } else if tr.in_neutral() {
                     let gear = self.trip.truck.gear_from_neutral(1);
                     self.manual_shift(ctx, gear);
                 } else if tr.in_reverse() {

@@ -371,6 +371,19 @@ fn a_touch_flick_up_from_neutral_while_rolling_takes_a_gear_that_fits() {
 }
 
 #[test]
+fn a_touch_flick_up_from_neutral_after_fifth_still_takes_lowest_fitting_gear() {
+    let mut harness = a_manual_truck("Touch Neutral After Fifth", true);
+    rolling(&mut harness, 5, 16.0);
+    harness.with_drive(|drive, _| {
+        assert!(drive.trip.truck.transmission.request_gear(0).ok);
+    });
+    harness.app.dispatch_gesture(Gesture::LowerHoldSwipeUp);
+    let expected = harness.read_drive(|drive| drive.trip.truck.lowest_gear_for_road_speed());
+    assert_eq!(gear(&harness), expected);
+    assert_eq!(expected, 5);
+}
+
+#[test]
 fn a_touch_flick_up_from_neutral_when_stopped_takes_first() {
     let mut harness = a_manual_truck("Touch Neutral Stopped Gear", true);
     harness.app.dispatch_gesture(Gesture::LowerHoldSwipeUp);
