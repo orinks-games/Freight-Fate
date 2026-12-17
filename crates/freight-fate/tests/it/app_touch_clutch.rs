@@ -378,9 +378,25 @@ fn a_touch_flick_up_from_neutral_when_stopped_takes_first() {
 }
 
 #[test]
-fn a_keyboard_shift_up_from_neutral_while_rolling_still_takes_first() {
+fn a_keyboard_shift_up_from_neutral_while_rolling_takes_a_gear_that_fits() {
     let mut harness = a_manual_truck("Keyboard Neutral Rolling Gear", false);
     rolling(&mut harness, 0, 10.0);
+    harness
+        .app
+        .ctx
+        .input
+        .press(Key::LShift, freight_fate::states::base::Mods::NONE);
+    frames(&mut harness, 1.0 / 60.0);
+    harness.key(key_event(Key::W, Some('w')));
+    let g = gear(&harness);
+    assert!(g > 1, "expected a rolling gear above 1st, got {g}");
+    let (rpm, max) = governed(&harness);
+    assert!(rpm <= max, "gear {g} at {rpm:.0} rpm over {max:.0}");
+}
+
+#[test]
+fn a_keyboard_shift_up_from_neutral_when_stopped_takes_first() {
+    let mut harness = a_manual_truck("Keyboard Neutral Stopped Gear", false);
     harness
         .app
         .ctx

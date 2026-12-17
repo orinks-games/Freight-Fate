@@ -153,6 +153,10 @@ pub struct Transmission {
     /// Preserved across neutral so shifting through neutral between low
     /// (1st-5th) and high (6th-10th) still detects the range change.
     pub range: TransmissionRange,
+    /// Most recent engaged forward gear (1..=10) before entering neutral.
+    /// Cleared on reverse or stopped recovery so shifting out of neutral while
+    /// rolling can step to the adjacent gear (`5 -> N -> 6`, `6 -> N -> 5`).
+    pub last_forward_gear: Option<i32>,
     /// 0 engaged .. 1 fully pressed
     pub clutch: f64,
     /// Seconds of torque interruption left on the shift in progress.
@@ -171,6 +175,7 @@ impl Default for Transmission {
             automatic: false,
             gear: NEUTRAL,
             range: TransmissionRange::Low,
+            last_forward_gear: None,
             clutch: 0.0,
             shift_timer: 0.0,
             gear_hold_timer: 999.0,
@@ -247,6 +252,13 @@ impl Transmission {
             None => (from_range, false),
         };
         self.range = next_range;
+        if target >= 1 {
+            self.last_forward_gear = Some(target);
+        } else if target == NEUTRAL && self.gear >= 1 {
+            self.last_forward_gear = Some(self.gear);
+        } else if target == REVERSE || self.gear == REVERSE {
+            self.last_forward_gear = None;
+        }
         self.rev_match = target >= 1 && target < self.gear;
         self.gear = target;
         self.shift_timer = MANUAL_LEVER_TIME;
@@ -425,6 +437,11 @@ impl Transmission {
         if let Some(range) = TransmissionRange::for_gear(self.gear) {
             self.range = range;
         }
+        if self.gear >= 1 {
+            self.last_forward_gear = Some(self.gear);
+        } else if self.gear == REVERSE {
+            self.last_forward_gear = None;
+        }
     }
 
     /// Clear a stopped recovery's drive state without a simulated shift.
@@ -432,6 +449,7 @@ impl Transmission {
         self.rev_match = false;
         self.gear = NEUTRAL;
         self.range = TransmissionRange::Low;
+        self.last_forward_gear = None;
         self.shift_timer = 0.0;
         self.gear_hold_timer = 0.0;
     }
@@ -913,5 +931,36 @@ mod tests {
         assert!(to_fifth.ok);
         assert!(to_fifth.range_split);
         assert_eq!(tr.range, TransmissionRange::Low);
+    }
+
+    #[test]
+    fn test_last_forward_gear_tracks_through_neutral_and_clears_on_reverse_or_reset() {
+        let mut tr = Transmission::default();
+        assert_eq!(tr.last_forward_gear, None);
+
+        tr.clutch = 1.0;
+        assert!(tr.request_gear(5).ok);
+        assert_eq!(tr.last_forward_gear, Some(5));
+
+        // Dropping into neutral preserves the forward gear we came from.
+        assert!(tr.request_gear(NEUTRAL).ok);
+        assert_eq!(tr.last_forward_gear, Some(5));
+
+        // A failed grind from neutral keeps last_forward_gear intact.
+        tr.clutch = 0.0;
+        assert!(tr.request_gear(6).grind);
+        assert_eq!(tr.last_forward_gear, Some(5));
+
+        // Reverse and reset clear last_forward_gear.
+        tr.clutch = 1.0;
+        assert!(tr.request_gear(REVERSE).ok);
+        assert_eq!(tr.last_forward_gear, None);
+        assert!(tr.request_gear(NEUTRAL).ok);
+        assert_eq!(tr.last_forward_gear, None);
+
+        assert!(tr.request_gear(6).ok);
+        assert_eq!(tr.last_forward_gear, Some(6));
+        tr.reset_to_neutral();
+        assert_eq!(tr.last_forward_gear, None);
     }
 }

@@ -309,3 +309,78 @@ fn test_manual_splitter_click_plays_when_shifting_through_neutral_between_5th_an
         "5 -> N -> 5 stays in low range and should not click the splitter"
     );
 }
+
+#[test]
+fn test_default_keyboard_neutral_shifts_between_5th_and_6th_and_plays_splitter_click() {
+    use freight_fate::states::base::{InputEvent, Key, Mods};
+
+    let (mut harness, log) = a_drive("Keyboard Neutral 5th 6th Splitter");
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.set_air_ready(false);
+        truck.start_engine();
+        truck.transmission.automatic = false;
+        truck.transmission.gear = 5;
+        truck.velocity_mps = 16.0 / 2.23694; // ~1755 RPM in 5th, ~1256 RPM in 6th
+        truck.rpm = 1755.0;
+    });
+
+    // Press N -> Neutral (no splitter click).
+    log.borrow_mut().played.clear();
+    harness.press_key(Key::N, None);
+    assert_eq!(
+        harness.read_drive(|d| d.truck().transmission.gear),
+        0,
+        "N should enter neutral"
+    );
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "5 -> N should not click the splitter"
+    );
+
+    // Hold Shift and press W -> 6th gear with splitter click.
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| {
+        drive.handle_key_event(ctx, &InputEvent::key_mods(Key::W, Mods::SHIFT));
+    });
+    assert_eq!(
+        harness.read_drive(|d| d.truck().transmission.gear),
+        6,
+        "Shift+W from neutral after 5th at 16 mph should engage 6th gear"
+    );
+    assert_eq!(
+        log.borrow().played.as_slice(),
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        "5 -> N -> 6 via default keyboard bindings should play the splitter click"
+    );
+
+    // Press N -> Neutral, then Shift+Q -> 5th gear with splitter click.
+    log.borrow_mut().played.clear();
+    harness.press_key(Key::N, None);
+    assert_eq!(harness.read_drive(|d| d.truck().transmission.gear), 0);
+    assert!(
+        !log.borrow()
+            .played
+            .iter()
+            .any(|(k, _)| k == ff_core::cab_sounds::SPLITTER_CLICK_KEY),
+        "6 -> N should not click the splitter"
+    );
+
+    log.borrow_mut().played.clear();
+    harness.with_drive(|drive, ctx| {
+        drive.handle_key_event(ctx, &InputEvent::key_mods(Key::Q, Mods::SHIFT));
+    });
+    assert_eq!(
+        harness.read_drive(|d| d.truck().transmission.gear),
+        5,
+        "Shift+Q from neutral after 6th at 16 mph should engage 5th gear"
+    );
+    assert_eq!(
+        log.borrow().played.as_slice(),
+        &[(ff_core::cab_sounds::SPLITTER_CLICK_KEY.to_string(), 0.5)],
+        "6 -> N -> 5 via default keyboard bindings should play the splitter click"
+    );
+}

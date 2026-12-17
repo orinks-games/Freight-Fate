@@ -645,14 +645,14 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | Key | Controller | Action |
 | --- | --- | --- |
 | Left Shift or Right Shift, hold | Left bumper, hold | Clutch. |
-| W | A | Shift up a gear. W from neutral or reverse selects first gear. |
-| Q | X | Shift down a gear. |
+| W | A | Shift up a gear. W from neutral selects first gear when stopped or the next fitting gear while rolling; W from reverse selects first gear. |
+| Q | X | Shift down a gear. Q from neutral while rolling selects the previous fitting gear. |
 | N | X from first gear | Neutral. |
 | Backspace | X from neutral | Reverse. |
 
 On a controller, A and X step through the gears one at a time, so X from first selects neutral, X again selects reverse, and A steps back up the same way.
 
-For a manual shift, hold either Shift key, or the left bumper, as the clutch before changing gear. Without the clutch, you'll hear the gears grind. Shifting up from neutral or reverse selects first gear. Alt with keypad 1 to 5 gives the same location readouts as Alt+1 to Alt+5.
+For a manual shift, hold either Shift key, or the left bumper, as the clutch before changing gear. Without the clutch, you'll hear the gears grind. Shifting up from neutral selects first gear when stopped and the next fitting gear while rolling; shifting up from reverse selects first gear. Alt with keypad 1 to 5 gives the same location readouts as Alt+1 to Alt+5.
 
 ### Controller controls
 

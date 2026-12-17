@@ -180,21 +180,27 @@ impl DrivingState {
                     return;
                 }
                 let tr = &self.trip.truck.transmission;
-                if tr.in_neutral() && ctx.touch_hints() {
-                    // Touch only: the gear that fits the road speed, so a
-                    // truck that took neutral rolling pulls on again.
-                    let gear = self.trip.truck.lowest_gear_for_road_speed();
+                if tr.in_neutral() {
+                    let gear = self.trip.truck.gear_from_neutral(1);
                     self.manual_shift(ctx, gear);
-                } else if tr.in_reverse() || tr.in_neutral() {
+                } else if tr.in_reverse() {
                     self.manual_shift(ctx, 1);
-                } else if tr.gear < 10 {
+                } else if tr.gear < tr.num_gears() {
                     let next = tr.gear + 1;
                     self.manual_shift(ctx, next);
                 }
             }
             Action::ShiftDown => {
+                if automatic {
+                    return;
+                }
                 let tr = &self.trip.truck.transmission;
-                if !automatic && !tr.in_neutral() && tr.gear > 1 {
+                if tr.in_neutral() {
+                    if self.trip.truck.speed_mph() > 1.0 {
+                        let gear = self.trip.truck.gear_from_neutral(-1);
+                        self.manual_shift(ctx, gear);
+                    }
+                } else if tr.gear > 1 {
                     let next = tr.gear - 1;
                     self.manual_shift(ctx, next);
                 }

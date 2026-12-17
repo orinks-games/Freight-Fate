@@ -2214,3 +2214,48 @@ fn test_clutch_in_spools_down_slowly_while_blip_rises_fast() {
         t.rpm - before_blip
     );
 }
+
+#[test]
+fn test_gear_from_neutral_steps_adjacent_when_in_band_and_falls_back_to_road_speed() {
+    let mut t = TruckState::default();
+    t.transmission.automatic = false;
+    t.transmission.clutch = 1.0;
+
+    // Stopped in neutral -> 1st.
+    t.velocity_mps = 0.0;
+    assert_eq!(t.gear_from_neutral(1), 1);
+
+    // 5th -> Neutral at ~16 mph (~1755 RPM in 5th, ~1256 RPM in 6th) -> ShiftUp picks 6th.
+    assert!(t.transmission.request_gear(5).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 16.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(1), 6);
+
+    // 6th -> Neutral at ~18 mph (~1975 RPM in 5th) -> ShiftDown picks 5th.
+    assert!(t.transmission.request_gear(6).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 18.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(-1), 5);
+
+    // 6th -> Neutral at 25 mph (5th would over-rev past 2200 RPM) -> falls back to road-speed gear.
+    t.velocity_mps = 25.0 / 2.23694;
+    let fallback = t.gear_from_neutral(-1);
+    assert!(
+        t.coupled_rpm(Some(fallback)) <= t.specs.max_rpm,
+        "gear {fallback} over-revs at 25 mph"
+    );
+    assert_eq!(fallback, t.lowest_gear_for_road_speed());
+
+    // 5th -> Neutral -> braked to a stop -> ShiftUp picks 1st.
+    assert!(t.transmission.request_gear(5).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 0.0;
+    assert_eq!(t.gear_from_neutral(1), 1);
+
+    // 10th -> Neutral -> slowed to 10 mph -> ShiftUp falls back to road-speed gear (not 10th).
+    assert!(t.transmission.request_gear(10).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 10.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(1), t.lowest_gear_for_road_speed());
+    assert!(t.gear_from_neutral(1) > 1 && t.gear_from_neutral(1) < 10);
+}

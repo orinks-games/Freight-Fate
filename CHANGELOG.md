@@ -187,6 +187,7 @@
 
 ### Fixed
 
+- **Shifting up or down from neutral on keyboard now engages the fitting gear while rolling.** First gear still engages from a stop.
 - **Driving readouts translate weigh station exits, truck limits, grades, and signed highway directions.**
 - **Downhill advisories, weigh station exit signs, and directions on highways with longer names no longer fall back to English.**
 - **Resting before loading no longer says your delivery is late.** Rest prompts, wake-ups, and status readouts state that the delivery deadline starts after loading.
