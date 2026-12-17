@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Over 400 more local AM and FM radio stations now come in across the United States.** (Thanks to Jennifer, @lightsrage, #1062.)
+- **Over 380 more local AM and FM radio stations now come in across the United States.** (Thanks to Jennifer, @lightsrage, #1062.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
 
 - **Delete account in the Online menu opens the orinks.net account deletion page.**
