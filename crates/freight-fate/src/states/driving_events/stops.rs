@@ -423,13 +423,23 @@ impl DrivingState {
             return;
         }
         // Entering a stop menu manually (e.g. pressing the rest/stop key while
-        // stopped short on a ramp) must also leave the entry ramp behind;
+        // stopped short on that stop's ramp) must leave that entry ramp behind;
         // otherwise returning to the road keeps the ramp and its approach
-        // assists active.
-        if self.stop_chain.is_some() {
+        // assists active. Leave unrelated ramps (such as a delivery ramp, where
+        // `ramp_stop` is `None`) untouched.
+        if self
+            .stop_chain
+            .as_ref()
+            .is_some_and(|chain| chain.key() == stop.key())
+        {
             self.finish_stop_chain(ctx);
         }
-        if self.ramp_mi.is_some() {
+        if self.ramp_mi.is_some()
+            && self
+                .ramp_stop
+                .as_ref()
+                .is_some_and(|ramp| ramp.key() == stop.key())
+        {
             self.ramp_mi = None;
             self.ramp_stop = None;
             self.ramp_control = String::new();
