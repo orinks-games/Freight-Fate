@@ -29,6 +29,7 @@
 
 ### Fixed
 
+- **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
