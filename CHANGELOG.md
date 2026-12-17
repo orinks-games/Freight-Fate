@@ -5,7 +5,6 @@
 ### Compatibility
 
 - **Known issue — some departure and merge directions stay in English when you choose another language.** This includes Highway 11 south from Abbotsford.
-- **Known issue — shifting through neutral between fifth and sixth skips the splitter click.** Shift directly between those gears to hear it.
 - **1.9 careers carry over on your first 2.0 start, and the originals stay playable in 1.9.** Continue picks the one you played last.
 - **Carried 1.9 Prairie Link drivers now choose a carrier at the terminal.** Stay with Prairie Link or pick another; money, level, trucks and record stay.
 - **Carried 1.9 careers keep the home city their first delivery left from,** instead of wherever the truck was parked.
@@ -187,6 +186,7 @@
 
 ### Fixed
 
+- **Shifting through neutral between fifth and sixth now plays the splitter click.**
 - **You can now take a full 10-hour rest in the yard before moving after accepting a job.** Press T or open the pause menu.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Departure directions name the local road on more routes.** Leaving Abbotsford for Bellingham, you hear Highway 11 south toward the U.S. border.

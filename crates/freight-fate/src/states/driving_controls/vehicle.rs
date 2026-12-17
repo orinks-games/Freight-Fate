@@ -417,9 +417,8 @@ impl DrivingState {
             ctx.audio
                 .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
             // Crossing the 10-speed low/high range split (gears 1-5 <-> 6-10)
-            // flips the pneumatic range/splitter selector.
-            let range_split = from >= 1 && gear >= 1 && (from <= 5) != (gear <= 5);
-            if range_split {
+            // flips the pneumatic range/splitter selector, including through neutral.
+            if result.range_split {
                 ctx.audio
                     .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 0.5, 0.0);
             }
