@@ -208,24 +208,9 @@ fn version_key(path: &Path) -> Vec<u64> {
         .collect()
 }
 
-/// `versionCode` from a version label: `1.9.7` is 1090700, a `.devN` adds N,
-/// a beta snapshot (`1.9-tester-YYYYMMDD`) uses `YYYYMMDD`, and an alpha
-/// snapshot (`alpha-YYYYMMDDHHMMSS`) uses minutes since 2000-01-01 in
-/// `YYMMDD * 1440 + HH * 60 + MM`, so every release and snapshot stays positive
-/// within Android's 32-bit signed `versionCode` range and increases monotonically.
+/// `versionCode` from a version label: `1.9.7` is 1090700, and a `.devN`
+/// suffix adds N.
 fn version_code(label: &str) -> u32 {
-    if let Some(rest) = label.strip_prefix("alpha-") {
-        if let Some(code) = alpha_timestamp_version_code(rest) {
-            return code;
-        }
-    }
-    if let Some((_, date)) = label.rsplit_once("-tester-") {
-        if date.len() == 8 && date.bytes().all(|b| b.is_ascii_digit()) {
-            if let Ok(code) = date.parse::<u32>() {
-                return code;
-            }
-        }
-    }
     let mut numbers = label
         .trim_start_matches('v')
         .split(|c: char| !c.is_ascii_digit())
@@ -238,17 +223,22 @@ fn version_code(label: &str) -> u32 {
     major * 1_000_000 + minor.min(99) * 10_000 + patch.min(99) * 100 + extra
 }
 
-fn alpha_timestamp_version_code(ts: &str) -> Option<u32> {
-    if ts.len() < 12 || !ts.bytes().all(|b| b.is_ascii_digit()) {
-        return None;
+/// `versionCode` for a release or snapshot label, anchored to `crate_version`
+/// so snapshots never block upgrading to the next stable APK:
+/// - a beta snapshot (`1.9-tester-YYYYMMDD` on `1.9.8`) gets `1_090_801`
+///   (above `v1.9.8` and below `v1.9.9`);
+/// - an alpha snapshot (`alpha-YYYYMMDDHHMMSS` on `2.0.0`) gets `1_999_999`
+///   (above any `1.9.x` build and below `v2.0.0`);
+/// - Android allows installing an equal `versionCode` in place across same-track
+///   snapshots.
+fn version_code_for(label: &str, crate_version: &str) -> u32 {
+    if label.starts_with("alpha-") {
+        return version_code(crate_version).saturating_sub(1).max(1);
     }
-    let year: u32 = ts[0..4].parse().ok()?;
-    let month: u32 = ts[4..6].parse().ok()?;
-    let day: u32 = ts[6..8].parse().ok()?;
-    let hour: u32 = ts[8..10].parse().ok()?;
-    let minute: u32 = ts[10..12].parse().ok()?;
-    let yymmdd = (year % 100) * 10_000 + month.min(12) * 100 + day.min(31);
-    Some(yymmdd * 1_440 + hour.min(23) * 60 + minute.min(59))
+    if label.contains("-tester-") {
+        return version_code(crate_version).saturating_add(1);
+    }
+    version_code(label)
 }
 
 /// The workspace's target folder, as cargo-ndk will use it.
@@ -625,6 +615,7 @@ fn link_resources(
     tools: &Toolchain,
     work: &Path,
     label: &str,
+    code: u32,
     debuggable: bool,
 ) -> Result<PathBuf> {
     let res = work.join("res");
@@ -669,7 +660,7 @@ fn link_resources(
             )
             .args(["--min-sdk-version", &MIN_SDK.to_string()])
             .args(["--target-sdk-version", &COMPILE_SDK.to_string()])
-            .args(["--version-code", &version_code(label).to_string()])
+            .args(["--version-code", &code.to_string()])
             .args(["--version-name", label.trim_start_matches('v')])
             .arg(&compiled),
     )?;
@@ -886,7 +877,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let assets = work.join("assets");
     stage_game_files(&assets, &label, !args.flag("no-music"))?;
     let dex = build_dex(&tools, &work, args.value("cargo-config"))?;
-    let linked = link_resources(&tools, &work, &label, !sealed)?;
+    let crate_version = super::crate_version()?;
+    let code = version_code_for(&label, &crate_version);
+    let linked = link_resources(&tools, &work, &label, code, !sealed)?;
     add_code(&linked, &dex, &abi, &libs, &assets)?;
     let apk = match args.path("out") {
         Some(path) => {
@@ -927,13 +920,13 @@ mod tests {
         assert_eq!(version_code("1.9.7.dev3"), 1_090_703);
         assert!(version_code("1.10.0") > version_code("1.9.99.dev9"));
         assert_eq!(version_code("dev"), 0);
-        assert_eq!(version_code("1.9-tester-20261217"), 20_261_217);
-        assert!(version_code("1.9-tester-20261218") > version_code("1.9-tester-20261217"));
-        assert!(version_code("1.9-tester-20261217") > version_code("v1.9.8"));
-        let a1 = version_code("alpha-20261216015956");
-        let a2 = version_code("alpha-20261216020000");
-        assert!(a1 > 0 && a1 < i32::MAX as u32);
-        assert!(a2 > a1);
+        assert_eq!(version_code_for("v1.9.8", "1.9.8"), 1_090_800);
+        assert_eq!(version_code_for("1.9-tester-20261217", "1.9.8"), 1_090_801);
+        assert!(version_code_for("1.9-tester-20261217", "1.9.8") > version_code("v1.9.8"));
+        assert!(version_code_for("1.9-tester-20261217", "1.9.8") < version_code("v1.9.9"));
+        assert_eq!(version_code_for("alpha-20261216015956", "2.0.0"), 1_999_999);
+        assert!(version_code_for("alpha-20261216015956", "2.0.0") > version_code("v1.9.9"));
+        assert!(version_code_for("alpha-20261216015956", "2.0.0") < version_code("v2.0.0"));
     }
 
     #[test]
