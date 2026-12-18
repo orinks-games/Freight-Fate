@@ -88,8 +88,8 @@ pub use hearken::speech::{
 
 pub use hearken::speech::backend::{
     narrator_running, pick_backend, pick_backend_gated, pick_event_backend,
-    preserve_backend_default_pitch, usable, BackendId, PrismRegistry, PrismVoice, VoiceBackend,
-    VoiceFeatures, VoiceRegistry,
+    preserve_backend_default_pitch, usable, BackendId, PrismRegistry, PrismVoice, SpeechError,
+    VoiceBackend, VoiceFeatures, VoiceRegistry,
 };
 pub use hearken::speech::builtin::wake_output as wake_builtin_voice_output;
 pub use hearken::speech::capture::{
@@ -111,16 +111,237 @@ pub const NO_SPEECH_ENV: &str = "FREIGHT_FATE_NO_SPEECH";
 /// Environment variable that forces a specific Prism backend by registry name.
 pub const SPEECH_BACKEND_ENV: &str = "FREIGHT_FATE_SPEECH_BACKEND";
 
+/// Prism's registry name for Android's system text-to-speech backend.
+pub const ANDROID_TTS_BACKEND: &str = "Android Text to Speech";
+
+/// Synthetic registry name for the second, independent Android TTS instance
+/// used for driving events so menu speech and road events never cut each
+/// other off.
+pub const ANDROID_EVENT_TTS_BACKEND: &str = "Android Text to Speech (events)";
+
+/// Synthetic registry id for [`ANDROID_EVENT_TTS_BACKEND`].
+const ANDROID_EVENT_TTS_ID: BackendId = 0x414E_4452_4556_0001;
+
+/// A [`VoiceBackend`] that presents an inner backend under a different
+/// registry name so Hearken's event-voice selection treats it as distinct
+/// from the main backend.
+struct RenamedVoice {
+    inner: Box<dyn VoiceBackend>,
+    name: String,
+}
+
+impl RenamedVoice {
+    fn new(inner: Box<dyn VoiceBackend>, name: impl Into<String>) -> Self {
+        Self {
+            inner,
+            name: name.into(),
+        }
+    }
+}
+
+impl VoiceBackend for RenamedVoice {
+    fn name(&self) -> String {
+        self.name.clone()
+    }
+
+    fn features(&self) -> VoiceFeatures {
+        self.inner.features()
+    }
+
+    fn output(&mut self, text: &str, interrupt: bool) -> Result<(), SpeechError> {
+        self.inner.output(text, interrupt)
+    }
+
+    fn speak(&mut self, text: &str, interrupt: bool) -> Result<(), SpeechError> {
+        self.inner.speak(text, interrupt)
+    }
+
+    fn speak_to_memory(
+        &mut self,
+        text: &str,
+        on_audio: &mut (dyn FnMut(&[f32], u32, u32) + Send),
+    ) -> Result<(), SpeechError> {
+        self.inner.speak_to_memory(text, on_audio)
+    }
+
+    fn braille(&mut self, text: &str) -> Result<(), SpeechError> {
+        self.inner.braille(text)
+    }
+
+    fn stop(&mut self) -> Result<(), SpeechError> {
+        self.inner.stop()
+    }
+
+    fn is_speaking(&self) -> Result<bool, SpeechError> {
+        self.inner.is_speaking()
+    }
+
+    fn speaking_report(&self) -> Option<bool> {
+        self.inner.speaking_report()
+    }
+
+    fn set_rate(&mut self, rate: f64) -> Result<(), SpeechError> {
+        self.inner.set_rate(rate)
+    }
+
+    fn set_pitch(&mut self, pitch: f64) -> Result<(), SpeechError> {
+        self.inner.set_pitch(pitch)
+    }
+
+    fn set_volume(&mut self, volume: f64) -> Result<(), SpeechError> {
+        self.inner.set_volume(volume)
+    }
+
+    fn voices_count(&self) -> Result<usize, SpeechError> {
+        self.inner.voices_count()
+    }
+
+    fn voice_name(&self, index: usize) -> Result<String, SpeechError> {
+        self.inner.voice_name(index)
+    }
+
+    fn set_voice(&mut self, index: usize) -> Result<(), SpeechError> {
+        self.inner.set_voice(index)
+    }
+}
+
+/// A [`VoiceRegistry`] wrapper that exposes a second, independent Android
+/// text-to-speech backend under [`ANDROID_EVENT_TTS_BACKEND`].
+///
+/// Android forces [`ANDROID_TTS_BACKEND`] as the main voice and Prism
+/// registers only one instance of it, so Hearken excludes it from
+/// `event_backend_options()`. Pairing the main registry with a fresh
+/// secondary registry lets driving events bind their own `TextToSpeech`
+/// instance without cutting off menu speech.
+pub struct AndroidEventTtsRegistry {
+    main: Box<dyn VoiceRegistry>,
+    event: Box<dyn VoiceRegistry>,
+    event_source_id: Option<BackendId>,
+}
+
+impl AndroidEventTtsRegistry {
+    pub fn new(main: Box<dyn VoiceRegistry>, event: Box<dyn VoiceRegistry>) -> Self {
+        let event_source_id = event.id_by_name(ANDROID_TTS_BACKEND);
+        Self {
+            main,
+            event,
+            event_source_id,
+        }
+    }
+
+    fn has_event_tts(&self) -> bool {
+        self.event_source_id.is_some()
+    }
+}
+
+impl VoiceRegistry for AndroidEventTtsRegistry {
+    fn backend_count(&self) -> usize {
+        self.main.backend_count() + usize::from(self.has_event_tts())
+    }
+
+    fn id_at(&self, index: usize) -> Option<BackendId> {
+        let count = self.main.backend_count();
+        if index < count {
+            self.main.id_at(index)
+        } else if index == count && self.has_event_tts() {
+            Some(ANDROID_EVENT_TTS_ID)
+        } else {
+            None
+        }
+    }
+
+    fn id_by_name(&self, name: &str) -> Option<BackendId> {
+        if self.has_event_tts() && name == ANDROID_EVENT_TTS_BACKEND {
+            return Some(ANDROID_EVENT_TTS_ID);
+        }
+        self.main.id_by_name(name)
+    }
+
+    fn name_of(&self, id: BackendId) -> Option<String> {
+        if self.has_event_tts() && id == ANDROID_EVENT_TTS_ID {
+            return Some(ANDROID_EVENT_TTS_BACKEND.to_string());
+        }
+        self.main.name_of(id)
+    }
+
+    fn priority_of(&self, id: BackendId) -> i32 {
+        if id == ANDROID_EVENT_TTS_ID {
+            if let Some(source_id) = self.event_source_id {
+                return self.event.priority_of(source_id).saturating_sub(1);
+            }
+        }
+        self.main.priority_of(id)
+    }
+
+    fn acquire(&self, id: BackendId) -> Result<Box<dyn VoiceBackend>, SpeechError> {
+        if id == ANDROID_EVENT_TTS_ID {
+            let Some(source_id) = self.event_source_id else {
+                return Err(hearken::speech::prismer::Error::BackendNotAvailable);
+            };
+            let inner = self.event.acquire(source_id)?;
+            return Ok(Box::new(RenamedVoice::new(
+                inner,
+                ANDROID_EVENT_TTS_BACKEND,
+            )));
+        }
+        self.main.acquire(id)
+    }
+
+    fn settle(&self) {
+        self.main.settle();
+        self.event.settle();
+    }
+}
+
 /// The environment variables the game's speech reads: [`NO_SPEECH_ENV`],
 /// [`SPEECH_BACKEND_ENV`] and `FREIGHT_FATE_STREAM_TRANSCRIPT`.
 pub fn env() -> SpeechEnv {
     SpeechEnv::with_prefix("FREIGHT_FATE")
 }
 
+#[cfg(target_os = "android")]
+fn build_android_speech(env: &SpeechEnv, after_wedge: bool) -> Speech {
+    let override_name = std::env::var(&env.backend)
+        .ok()
+        .filter(|name| !name.is_empty());
+    if std::env::var_os(&env.no_speech).is_some_and(|value| !value.is_empty()) {
+        log::info!("Speech disabled via {}", env.no_speech);
+        return Speech::disabled();
+    }
+    let main_registry = if after_wedge {
+        PrismRegistry::new_fresh()
+    } else {
+        PrismRegistry::new()
+    };
+    let inner: Option<Box<dyn VoiceRegistry>> = match main_registry {
+        Ok(main) => {
+            let registry: Box<dyn VoiceRegistry> = match PrismRegistry::new_fresh() {
+                Ok(event) => Box::new(AndroidEventTtsRegistry::new(
+                    Box::new(main),
+                    Box::new(event),
+                )),
+                Err(err) => {
+                    log::warn!("Could not open separate Android event speech registry: {err}");
+                    Box::new(main)
+                }
+            };
+            Some(registry)
+        }
+        Err(err) => {
+            log::error!("Screen reader speech unavailable: {err}");
+            None
+        }
+    };
+    let registry = Box::new(hearken::speech::builtin::WithBuiltin::new(inner));
+    Speech::with_registry(registry, override_name)
+}
+
 /// The game's speech: Prism built on its own worker thread.
 ///
 /// On Android the worker first attaches itself to the Java VM, which
-/// Prism's Android voices require of a thread the runtime did not start.
+/// Prism's Android voices require of a thread the runtime did not start,
+/// and pairs Prism with a fresh secondary registry so driving events get
+/// their own Android text-to-speech instance.
 pub fn spawn_worker() -> ThreadedSpeech {
     #[cfg(not(target_os = "android"))]
     {
@@ -131,11 +352,7 @@ pub fn spawn_worker() -> ThreadedSpeech {
         let env = env();
         ThreadedSpeech::spawn_with(move |after_wedge| {
             crate::android::attach_current_thread();
-            if after_wedge {
-                Box::new(Speech::new_after_wedge(&env))
-            } else {
-                Box::new(Speech::new(&env))
-            }
+            Box::new(build_android_speech(&env, after_wedge))
         })
     }
 }
@@ -194,4 +411,103 @@ pub fn apply_speech_settings(sink: &mut dyn SpeechSink, settings: &mut Settings)
     );
     sink.set_event_pan(settings.event_speech_pan);
     sink.set_braille_only(settings.braille_only);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::speech::fakes::{FakeRegistry, FakeVoice};
+
+    fn android_tts_features() -> VoiceFeatures {
+        VoiceFeatures {
+            supports_speak_to_memory: true,
+            ..VoiceFeatures::ADJUSTABLE
+        }
+    }
+
+    #[test]
+    fn android_event_registry_exposes_separate_event_voice_and_routes_independently() {
+        let main_voice = FakeVoice::with_voices(
+            ANDROID_TTS_BACKEND,
+            0,
+            android_tts_features(),
+            &["Voice A", "Voice B"],
+        );
+        let event_voice = FakeVoice::with_voices(
+            ANDROID_TTS_BACKEND,
+            0,
+            android_tts_features(),
+            &["Voice A", "Voice B"],
+        );
+        let main_reg = FakeRegistry::new(vec![main_voice.clone()]);
+        let event_reg = FakeRegistry::new(vec![event_voice.clone()]);
+        let wrapped = AndroidEventTtsRegistry::new(Box::new(main_reg), Box::new(event_reg));
+
+        let mut speech =
+            Speech::with_registry(Box::new(wrapped), Some(ANDROID_TTS_BACKEND.to_string()));
+        assert_eq!(speech.backend_name(), ANDROID_TTS_BACKEND);
+        assert_eq!(
+            speech.event_backend_options(),
+            vec![ANDROID_EVENT_TTS_BACKEND.to_string()]
+        );
+        assert!(speech.has_separate_event_voice());
+        assert_eq!(speech.event_backend_name(), ANDROID_EVENT_TTS_BACKEND);
+        assert!(speech.event_supports_pan());
+
+        let mut settings = Settings::default();
+        assert_eq!(settings.event_backend, "SAPI");
+        apply_speech_settings(&mut speech, &mut settings);
+        assert_eq!(settings.event_backend, ANDROID_EVENT_TTS_BACKEND);
+
+        speech.say("Main menu", true);
+        speech.say_event("Weigh station ahead", true);
+        assert_eq!(
+            main_voice.state().spoken,
+            vec![("Main menu".to_string(), true)]
+        );
+        assert_eq!(
+            event_voice.state().spoken,
+            vec![("Weigh station ahead".to_string(), true)]
+        );
+
+        speech.configure(Some(0.7), Some(0.6), Some(0.8), Some("Voice B"));
+        assert_eq!(main_voice.state().rate, Some(0.7));
+        assert_eq!(event_voice.state().rate, Some(0.7));
+        assert_eq!(main_voice.state().voice, Some(1));
+        assert_eq!(event_voice.state().voice, Some(1));
+    }
+
+    #[test]
+    fn android_event_registry_is_transparent_without_android_tts() {
+        let main_voice = FakeVoice::new("SAPI", 97, VoiceFeatures::ADJUSTABLE);
+        let wrapped = AndroidEventTtsRegistry::new(
+            Box::new(FakeRegistry::new(vec![main_voice])),
+            Box::new(FakeRegistry::new(vec![])),
+        );
+        assert_eq!(wrapped.backend_count(), 1);
+        assert_eq!(wrapped.id_by_name(ANDROID_EVENT_TTS_BACKEND), None);
+        assert_eq!(wrapped.name_of(ANDROID_EVENT_TTS_ID), None);
+        assert!(wrapped.acquire(ANDROID_EVENT_TTS_ID).is_err());
+    }
+
+    #[test]
+    fn renamed_voice_delegates_speak_to_memory_and_speaking_report() {
+        let inner = FakeVoice::new(ANDROID_TTS_BACKEND, 0, android_tts_features());
+        inner.state_mut().speaking_report = Some(true);
+        let mut voice = RenamedVoice::new(Box::new(inner.clone()), ANDROID_EVENT_TTS_BACKEND);
+
+        assert_eq!(voice.name(), ANDROID_EVENT_TTS_BACKEND);
+        assert_eq!(voice.speaking_report(), Some(true));
+        let mut called = false;
+        voice
+            .speak_to_memory("Exit ahead", &mut |_samples, _ch, _rate| {
+                called = true;
+            })
+            .expect("speak_to_memory should delegate");
+        assert!(called);
+        assert_eq!(
+            inner.state().spoken_to_memory,
+            vec!["Exit ahead".to_string()]
+        );
+    }
 }

@@ -61,6 +61,9 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
   private List<VoiceEntry> voiceList;
   private ConcurrentHashMap<String, Consumer<Integer>> pendingUtterances =
       new ConcurrentHashMap<>();
+  // Utterance IDs currently queued or speaking on this instance's TextToSpeech client,
+  // so isSpeaking() reflects only this instance rather than the shared Android TTS service.
+  private final Set<String> activeSpeechUtterances = ConcurrentHashMap.newKeySet();
   // Keeps speech out of a controller's haptic motors; set before the first engine is configured.
   private volatile SpeechRoute route;
 
@@ -192,6 +195,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
 
           @Override
           public void onDone(String utteranceId) {
+            activeSpeechUtterances.remove(utteranceId);
             final SpeechRoute r = route;
             if (r != null && r.onEnd(utteranceId)) return;
             final Consumer<Integer> callback = pendingUtterances.get(utteranceId);
@@ -202,6 +206,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
 
           @Override
           public void onError(String utteranceId) {
+            activeSpeechUtterances.remove(utteranceId);
             final SpeechRoute r = route;
             if (r != null && r.onEnd(utteranceId)) return;
             final Consumer<Integer> callback = pendingUtterances.get(utteranceId);
@@ -212,6 +217,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
 
           @Override
           public void onStop(String utteranceId, boolean interrupted) {
+            activeSpeechUtterances.remove(utteranceId);
             final SpeechRoute r = route;
             if (r != null) r.onEnd(utteranceId);
           }
@@ -250,6 +256,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
       } else {
         if (interrupt) {
           r.cancel();
+          activeSpeechUtterances.clear();
           tts.stop();
         }
         if (out.remaining() >= TextToSpeech.getMaxSpeechInputLength()) {
@@ -265,25 +272,35 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
     }
     Bundle params = new Bundle();
     params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, ttsVolume);
+    if (interrupt) {
+      activeSpeechUtterances.clear();
+    }
     if (out.remaining() >= TextToSpeech.getMaxSpeechInputLength()) {
       var segments =
           TextChunker.split(out, out.remaining(), TextToSpeech.getMaxSpeechInputLength());
       for (int segment = 0; segment < segments.size(); ++segment) {
-        if (segment == 0 && interrupt) {
-          if (tts.speak(segments.get(segment), TextToSpeech.QUEUE_FLUSH, params, null)
-              != TextToSpeech.SUCCESS) return Outcome.fromError(BackendError.SPEAK_FAILURE);
-        } else {
-          if (tts.speak(segments.get(segment), TextToSpeech.QUEUE_ADD, params, null)
-              != TextToSpeech.SUCCESS) return Outcome.fromError(BackendError.SPEAK_FAILURE);
+        final String utteranceId = UUID.randomUUID().toString();
+        final int queueMode =
+            (segment == 0 && interrupt) ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+        activeSpeechUtterances.add(utteranceId);
+        if (tts.speak(segments.get(segment), queueMode, params, utteranceId)
+            != TextToSpeech.SUCCESS) {
+          activeSpeechUtterances.remove(utteranceId);
+          return Outcome.fromError(BackendError.SPEAK_FAILURE);
         }
       }
     } else {
+      final String utteranceId = UUID.randomUUID().toString();
+      activeSpeechUtterances.add(utteranceId);
       if (tts.speak(
               out.toString(),
               interrupt ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD,
               params,
-              null)
-          != TextToSpeech.SUCCESS) return Outcome.fromError(BackendError.SPEAK_FAILURE);
+              utteranceId)
+          != TextToSpeech.SUCCESS) {
+        activeSpeechUtterances.remove(utteranceId);
+        return Outcome.fromError(BackendError.SPEAK_FAILURE);
+      }
     }
     return Outcome.fromResult(new Unit());
   }
@@ -394,10 +411,12 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
         ByteBuffer pcmBuf = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
         ShortBuffer shortBuf = pcmBuf.asShortBuffer();
         int sampleCount = shortBuf.remaining();
-        ByteBuffer floatBytes = ByteBuffer.allocate(sampleCount * 4).order(ByteOrder.nativeOrder());
+        ByteBuffer floatBytes =
+            ByteBuffer.allocateDirect(sampleCount * 4).order(ByteOrder.nativeOrder());
         FloatBuffer floatBuf = floatBytes.asFloatBuffer();
+        final float gain = ttsVolume;
         for (int i = 0; i < sampleCount; i++) {
-          float sample = shortBuf.get(i) / 32768.0f;
+          float sample = (shortBuf.get(i) / 32768.0f) * gain;
           floatBuf.put(sample);
         }
         callback.onAudio(userdata, floatBytes, sampleCount, channels, sampleRate);
@@ -419,7 +438,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
   public Outcome<Boolean, BackendError> isSpeaking() {
     if (!isTTSInitialized) return Outcome.fromError(BackendError.NOT_INITIALIZED);
     final SpeechRoute r = route;
-    return Outcome.fromResult((r != null && r.busy()) || tts.isSpeaking());
+    return Outcome.fromResult((r != null && r.busy()) || !activeSpeechUtterances.isEmpty());
   }
 
   @Override
@@ -427,6 +446,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
     if (!isTTSInitialized) return Outcome.fromError(BackendError.NOT_INITIALIZED);
     final SpeechRoute r = route;
     if (r != null) r.cancel();
+    activeSpeechUtterances.clear();
     if (tts.stop() != TextToSpeech.SUCCESS)
       return Outcome.fromError(BackendError.INTERNAL_BACKEND_ERROR);
     pendingUtterances.clear();
@@ -551,6 +571,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
     final SpeechRoute r = route;
     if (r != null) r.cancel();
     shutdownEngine(engine);
+    activeSpeechUtterances.clear();
     pendingUtterances.clear();
   }
 
@@ -679,6 +700,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
       activeEngine = entry.engine();
     }
     shutdownEngine(previous);
+    activeSpeechUtterances.clear();
     return Outcome.fromResult(new Unit());
   }
 

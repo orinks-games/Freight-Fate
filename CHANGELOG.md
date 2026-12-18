@@ -327,6 +327,7 @@
 - **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
 - **On Android, returning to the game from the home screen no longer leaves the display black.**
 - **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
+- **On Android, the Driving event voice now uses its own voice instead of the main voice.** Menu lines no longer cut off road events.
 
 ## 1.9.8 - 2026-12-16
 
