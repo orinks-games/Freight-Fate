@@ -48,11 +48,9 @@ fn exercise(a: &mut AudioEngine) {
 }
 
 fn all_engine_cuts() -> bool {
-    let all = STEREO_ENGINE_BANDS
-        .iter()
-        .all(|(key, _rpm)| asset_bytes(key, SFX_EXTENSIONS).is_some());
+    let all = freight_fate::audio::stereo_engine_available();
     if !all {
-        eprintln!("SKIPPING the ring checks: the engine band cuts are not all here");
+        eprintln!("SKIPPING the ring checks: the stereo engine cuts are not all here");
     }
     all
 }
