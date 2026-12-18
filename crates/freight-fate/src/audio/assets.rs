@@ -105,18 +105,35 @@ pub fn has_shipped_asset(key: &str, extensions: &[&str]) -> bool {
     asset_path(key, extensions).is_some()
 }
 
-/// Stereo is a complete, calibrated ring of WAV cuts. Check membership
-/// before opening tracks so a partial overlay never starts.
-pub(super) fn stereo_engine_available() -> bool {
+/// Stereo is a complete, calibrated stepped ladder or legacy five-band ring of
+/// WAV cuts. Check membership before opening tracks so a partial overlay never
+/// starts.
+pub fn stereo_engine_available() -> bool {
     let pack = assets_pack::open_default();
     let roots = asset_roots();
-    STEREO_ENGINE_BANDS.iter().all(|(key, _)| {
+    let has_wav = |key: &str| {
         generated_sound(key).is_some()
             || pack
                 .as_ref()
                 .is_some_and(|pack| pack.has(&format!("{key}.wav")))
             || asset_path_in(&roots, key, &["wav"]).is_some()
-    })
+    };
+    if let Some((bytes, _)) = asset_bytes_from(
+        pack.as_deref(),
+        &roots,
+        super::STEREO_LADDER_MANIFEST_KEY,
+        &["json"],
+    ) {
+        if let Some(loops) = super::hearken_ladder::parse_manifest(&bytes) {
+            if loops
+                .iter()
+                .any(|cab| cab.role != super::BandRole::Coast && has_wav(&cab.key))
+            {
+                return true;
+            }
+        }
+    }
+    STEREO_ENGINE_BANDS.iter().all(|(key, _)| has_wav(key))
 }
 
 /// Bytes and extension for a sound key, from `pack` or the loose `roots`.
