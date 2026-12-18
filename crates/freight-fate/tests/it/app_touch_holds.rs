@@ -37,7 +37,7 @@ fn a_drive(name: &str) -> PlaytestHarness {
 fn rolling(harness: &mut PlaytestHarness, mph: f64) {
     harness.with_drive(|drive, _| {
         drive.trip.truck.start_engine();
-        drive.trip.truck.parking_brake = false;
+        drive.trip.truck.set_air_ready(false);
         drive.trip.truck.velocity_mps = mph / MPH_PER_MPS;
     });
     harness.clear_speech();

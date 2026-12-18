@@ -92,13 +92,14 @@ fn on_iphone_the_drive_keeps_ticking_in_background_until_a_call() {
     let mut app = TestApp::new();
     let _phone = IPhoneRun;
     freight_fate::device::force_phone(true);
+    send(&mut app, &[AppEvent::DidBecomeActive]);
     let shared = start_drive(&mut app);
     let stop = json!({"kind": "delivery", "position_mi": 0.0});
     app.ctx.profile.as_mut().unwrap().active_trip = Some(stop.clone());
     with_drive(&shared, |drive| {
         drive.trip.position_mi = 10.0;
         drive.trip.truck.start_engine();
-        drive.trip.truck.parking_brake = false;
+        drive.trip.truck.set_air_ready(false);
         drive.trip.truck.velocity_mps = 20.0;
     });
     app.handle_event(&InputEvent::key(Key::H));
@@ -110,6 +111,9 @@ fn on_iphone_the_drive_keeps_ticking_in_background_until_a_call() {
     assert!(top_is::<DrivingState>(&app));
     assert!(!with_drive(&shared, |drive| drive.trip.truck.horn_on));
     app.handle_event(&InputEvent::key(Key::Escape));
+    app.handle_event(&InputEvent::IosCustomAction(
+        freight_fate::app::ios_actions::CustomAction::Pause,
+    ));
     assert!(
         top_is::<DrivingState>(&app),
         "queued input is not used off screen"

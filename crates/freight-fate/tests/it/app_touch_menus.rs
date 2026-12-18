@@ -124,6 +124,7 @@ fn ios_custom_actions_navigate_without_replaying_rebound_gestures() {
     app.handle_event(&InputEvent::IosCustomAction(CustomAction::NextOption));
     assert_eq!(current_label::<SimpleMenuState>(&app), "First");
     force_phone(true);
+    app.handle_event(&InputEvent::App(AppEvent::DidBecomeActive));
     app.handle_event(&InputEvent::IosCustomAction(CustomAction::NextOption));
     assert_eq!(current_label::<SimpleMenuState>(&app), "Second");
     app.handle_event(&InputEvent::IosCustomAction(CustomAction::PreviousOption));

@@ -375,9 +375,14 @@ fn holds_highway_speed(mut harness: PlaytestHarness, at_mi: f64) {
 
 #[test]
 fn cruise_holds_highway_speed_past_bloomington() {
-    let harness = on_i55("springfield_il_us", 126.0, 202.0, "Bloomington");
-    let raw = harness.read_drive(|d| d.trip.raw_corridor_limit_at(132.0));
-    // The legs' own reading off Bloomington's streets; the trip reads 70.
-    assert!(raw < 45.0, "{raw}");
-    holds_highway_speed(harness, 126.0);
+    // On the 207-mile Career 2 route the street postings run from
+    // 134.85 to 142.45. Drive both ends, including the return to 70.
+    let harness = on_i55("springfield_il_us", 128.0, 207.0, "Bloomington");
+    harness.read_drive(|d| {
+        for (mile, street) in [(136.0, 30.0), (141.0, 45.0)] {
+            assert_eq!(d.trip.raw_corridor_limit_at(mile), street, "mile {mile}");
+            assert_eq!(d.trip.corridor_limit_at(mile), 70.0, "mile {mile}");
+        }
+    });
+    holds_highway_speed(harness, 128.0);
 }

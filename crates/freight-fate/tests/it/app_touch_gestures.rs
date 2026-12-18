@@ -223,6 +223,7 @@ fn magic_tap_pauses_the_drive() {
 #[test]
 fn emergency_and_horn_holds_keep_their_controls_whatever_the_keys() {
     let mut harness = a_drive("Touch held bindings");
+    harness.with_drive(|drive, _| drive.trip.truck.set_air_ready(true));
     assert!(matches!(
         harness
             .app

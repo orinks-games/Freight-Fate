@@ -2025,6 +2025,7 @@ impl App {
                     | InputEvent::ControllerButtonDown { .. }
                     | InputEvent::ControllerAxis { .. }
                     | InputEvent::Gesture(_)
+                    | InputEvent::IosCustomAction(_)
             )
         {
             return;

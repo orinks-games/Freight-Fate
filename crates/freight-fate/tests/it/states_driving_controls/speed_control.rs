@@ -534,6 +534,9 @@ fn ios_custom_actions_use_toggle_pedals_only_at_the_active_wheel() {
     use freight_fate::states::driving_pause_states::PauseMenuState;
     let mut app = TestApp::new();
     force_phone(true);
+    app.handle_event(&InputEvent::App(
+        ff_core::app_lifecycle::AppEvent::DidBecomeActive,
+    ));
     let d = a_drive(&mut app);
     app.ctx.push_state_with(d, false);
     let send = |app: &mut TestApp, action| app.handle_event(&InputEvent::IosCustomAction(action));
