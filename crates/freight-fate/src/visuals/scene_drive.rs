@@ -108,8 +108,8 @@ pub struct TrafficView {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum SignKind {
-    /// MUTCD R2-1.
-    SpeedLimit(u32),
+    /// MUTCD R2-1. Keep the exact mph until the display units are known.
+    SpeedLimit(f64),
     /// Curve warning (W1-2) with its advisory speed plaque.
     Curve {
         left: bool,
@@ -255,6 +255,13 @@ pub struct Hud {
     pub glass_issue: ff_core::sim::cab::GlassIssue,
     pub frost_level: f32,
     pub fog_level: f32,
+}
+
+impl Hud {
+    /// Convert once, then round just as the spoken speed readout does.
+    pub fn speed_value(&self, mph: f64) -> String {
+        ff_core::pyfmt::round_py_int(ff_core::units::to_distance(mph, self.imperial)).to_string()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -705,18 +712,14 @@ fn sign_views(tr: &Translator, trip: &Trip, lanes: &LaneLook) -> Vec<SignView> {
     // very spot, so a repeater never disagrees with what is enforced.
     if !lanes.street && !lanes.ramp {
         if let Some((boundary, limit)) = trip.next_limit_drop() {
-            push(
-                ahead(boundary),
-                1,
-                SignKind::SpeedLimit(limit.round() as u32),
-            );
+            push(ahead(boundary), 1, SignKind::SpeedLimit(limit));
         }
         let first = (pos / 4.0).ceil() * 4.0;
         let mut mile = first;
         while mile < pos + window_mi {
             let limit = trip.corridor_limit_at(mile);
             if limit > 0.0 {
-                push(ahead(mile), 1, SignKind::SpeedLimit(limit.round() as u32));
+                push(ahead(mile), 1, SignKind::SpeedLimit(limit));
             }
             mile += 4.0;
         }
@@ -759,11 +762,7 @@ fn sign_views(tr: &Translator, trip: &Trip, lanes: &LaneLook) -> Vec<SignView> {
         .filter(|z| z.reason.contains("construction"))
     {
         push(ahead(z.start_mi) - 1500.0, 1, SignKind::RoadWork);
-        push(
-            ahead(z.start_mi),
-            1,
-            SignKind::SpeedLimit(z.limit_mph.round() as u32),
-        );
+        push(ahead(z.start_mi), 1, SignKind::SpeedLimit(z.limit_mph));
         push(ahead(z.end_mi), 1, SignKind::EndRoadWork);
     }
 

@@ -142,45 +142,52 @@ pub fn draw(p: &mut Painter, text: &mut Text, f: &RoadFrame, sign: &SignView) {
                     Weight::Bold,
                     ink,
                 );
+                let number = f.view.hud.speed_value(*mph);
+                // Three digits (such as 105 km/h) must fit between the borders.
+                let size = if number.len() >= 3 { 0.34 } else { 0.42 };
                 centered(
                     p,
                     text,
                     x,
-                    top + ph * 0.88,
-                    &mph.to_string(),
-                    ph * 0.42,
+                    top + ph * 0.72,
+                    &number,
+                    ph * size,
                     Weight::Bold,
                     ink,
                 );
             }
         }
         SignKind::Curve { left: to_left, mph } => {
-            let plaque_h = ph * 0.42;
-            let d = ph - plaque_h * 0.2;
+            let plaque_h = ph * 0.67;
+            let d = ph * 0.92;
             diamond(p, x, top + d * 0.5, d * 0.5, paint(YELLOW), ink, b);
             if legible {
                 curve_arrow(p, x, top + d * 0.5, d * 0.25, *to_left, ink);
             }
             let py = top + ph + 0.5 * b;
-            p.rect(x - pw * 0.36, py, pw * 0.72, plaque_h, paint(YELLOW));
-            frame(p, x - pw * 0.36, py, pw * 0.72, plaque_h, ink, b);
+            p.rect(x - pw * 0.45, py, pw * 0.90, plaque_h, paint(YELLOW));
+            frame(p, x - pw * 0.45, py, pw * 0.90, plaque_h, ink, b);
             if legible {
                 centered(
                     p,
                     text,
                     x,
-                    py + plaque_h * 0.5,
-                    &mph.to_string(),
-                    plaque_h * 0.42,
+                    py + plaque_h * 0.35,
+                    &f.view.hud.speed_value(f64::from(*mph)),
+                    plaque_h * 0.47,
                     Weight::Bold,
                     ink,
                 );
-                let label = text.tr_drawn("MPH");
+                let label = if f.view.hud.imperial {
+                    text.tr_drawn("MPH")
+                } else {
+                    text.tr_drawn("km/h")
+                };
                 centered(
                     p,
                     text,
                     x,
-                    py + plaque_h * 0.88,
+                    py + plaque_h * 0.73,
                     &label,
                     plaque_h * 0.3,
                     Weight::Bold,

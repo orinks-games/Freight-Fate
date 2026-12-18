@@ -98,7 +98,7 @@ pub fn showcase() -> DriveView {
             SignView {
                 ahead_ft: 260.0,
                 side: 1,
-                kind: SignKind::SpeedLimit(70),
+                kind: SignKind::SpeedLimit(70.0),
             },
         ],
         zones: Vec::new(),

@@ -188,6 +188,7 @@
 
 ### Fixed
 
+- **Roadside speed limits and curve advisories now match your dashboard units.** Automatic switches to kilometres per hour in Canada.
 - **Shifting up or down from neutral on keyboard now engages the fitting gear while rolling.** First gear still engages from a stop.
 - **Driving readouts translate weigh station exits, truck limits, grades, and signed highway directions.**
 - **Downhill advisories, weigh station exit signs, and directions on highways with longer names no longer fall back to English.**

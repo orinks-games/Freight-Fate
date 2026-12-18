@@ -207,13 +207,8 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
                 ink,
             );
         }
-        let shown = if hud.imperial {
-            limit
-        } else {
-            limit * 1.609_344
-        };
-        let number = format!("{:.0}", shown);
-        let s = 27.0 * u;
+        let number = hud.speed_value(limit);
+        let s = if number.len() >= 3 { 21.0 } else { 27.0 } * u;
         let tw = text.measure(&number, s, Weight::Bold);
         text.draw(
             p,
