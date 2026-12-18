@@ -112,6 +112,7 @@
 
 ### Changed
 
+- **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
 - **Hills and bends in Canada and Alaska, and on the roads that cross the border, follow government elevation surveys read on the road itself.**

@@ -229,6 +229,36 @@ fn test_shipped_cab_sounds_resolve_as_ogg_and_skip_generated_fallback() {
 }
 
 #[test]
+fn shipped_manual_shifts_and_selector_use_the_recorded_cab_cuts() {
+    if !shipped_sounds() {
+        return;
+    }
+    let selector = ff_core::cab_sounds::SPLITTER_CLICK_KEY;
+    let mut takes = std::collections::HashSet::new();
+    for key in std::iter::once(selector.to_owned())
+        .chain((1..=15).map(|slot| format!("vehicle/shift_manual_{slot:02}")))
+    {
+        assert!(
+            freight_fate::audio::has_shipped_asset(&key, SFX_EXTENSIONS),
+            "{key}"
+        );
+        let (bytes, ext) = asset_bytes(&key, SFX_EXTENSIONS).unwrap();
+        assert_eq!(ext, "wav", "{key}");
+        let clip = freight_fate::audio::probe_clip(bytes.clone()).unwrap();
+        assert_eq!(clip.sample_rate, 48_000, "{key}");
+        let duration = freight_fate::audio::asset_length_s(&key);
+        assert!((0.10..0.20).contains(&duration), "{key}: {duration}");
+        if key != selector {
+            takes.insert(bytes);
+        }
+    }
+    assert!(
+        takes.len() >= 5,
+        "expected at least five different lever sounds"
+    );
+}
+
+#[test]
 fn shipped_wiper_cycles_match_the_motion_and_keep_both_channels() {
     if !shipped_sounds() {
         return;
