@@ -36,6 +36,13 @@ enum DisplayAction {
     ShowAndInvalidate,
 }
 
+/// How many frames to force-present after a window show, focus gain, or
+/// mobile foreground resume. Android's `SurfaceView` uses a multi-buffered
+/// swapchain whose first `eglSwapBuffers` right at `AppDidEnterForeground`
+/// can precede window focus / compositor latch, leaving a static menu black
+/// if only one frame is presented.
+const RESUME_REDRAW_FRAMES: u8 = 4;
+
 fn display_action(event: &Event) -> Option<DisplayAction> {
     match event {
         Event::Window {
@@ -50,6 +57,7 @@ fn display_action(event: &Event) -> Option<DisplayAction> {
                 | WindowEvent::Restored
                 | WindowEvent::Maximized
                 | WindowEvent::Exposed
+                | WindowEvent::FocusGained
                 | WindowEvent::SizeChanged(..)
                 | WindowEvent::Resized(..)
                 | WindowEvent::DisplayChanged(..),
@@ -68,13 +76,26 @@ fn display_action(event: &Event) -> Option<DisplayAction> {
 const OCCLUSION_POLL: std::time::Duration = std::time::Duration::from_millis(500);
 
 impl SdlShell {
+    fn request_redraw(&mut self, frames: u8) {
+        self.redraw_frames = self.redraw_frames.max(frames);
+    }
+
+    fn take_redraw(&mut self) -> bool {
+        if self.redraw_frames > 0 {
+            self.redraw_frames -= 1;
+            true
+        } else {
+            false
+        }
+    }
+
     /// Update visibility, GPU atlas validity, and redraw flags from an SDL event.
     pub(super) fn note_display_event(&mut self, event: &Event) {
         match display_action(event) {
             Some(DisplayAction::Hide) => self.hidden = true,
             Some(DisplayAction::ShowAndRedraw) => {
                 self.hidden = false;
-                self.redraw = true;
+                self.request_redraw(RESUME_REDRAW_FRAMES);
             }
             Some(DisplayAction::InvalidateAndRedraw) => self.invalidate_display(),
             Some(DisplayAction::ShowAndInvalidate) => {
@@ -102,7 +123,7 @@ impl SdlShell {
     /// (needed after SDL resets render targets/device or Android recreates its
     /// GLES context on foreground resume).
     fn invalidate_display(&mut self) {
-        self.redraw = true;
+        self.request_redraw(RESUME_REDRAW_FRAMES);
         #[cfg(feature = "visuals")]
         {
             self.destroy_atlas();
@@ -161,7 +182,9 @@ impl SdlShell {
                 }
             );
             // Uncovered: whatever is on screen now is stale.
-            self.redraw |= !covered;
+            if !covered {
+                self.request_redraw(1);
+            }
         }
         self.occluded = covered;
     }
@@ -173,7 +196,7 @@ impl SdlShell {
         #[cfg(feature = "visuals")]
         if self.showing_visuals {
             self.showing_visuals = false;
-            self.redraw = true;
+            self.request_redraw(1);
             // The atlas and frame memory are let go; turning the display
             // back on builds them again.
             self.visuals = None;
@@ -181,10 +204,9 @@ impl SdlShell {
         }
         // Presented only when the window needs repainting, so whether it is
         // covered is not worth asking AppKit.
-        if !self.redraw || self.hidden {
+        if self.hidden || !self.take_redraw() {
             return;
         }
-        self.redraw = false;
         self.canvas
             .set_draw_color(Color::RGB(BG_COLOR.0, BG_COLOR.1, BG_COLOR.2));
         self.canvas.clear();
@@ -196,10 +218,10 @@ impl SdlShell {
     pub fn render_scene(&mut self, scene: Scene, log: &MessageLog, translator: &Arc<Translator>) {
         if !self.showing_visuals {
             self.showing_visuals = true;
-            self.redraw = true;
+            self.request_redraw(1);
         }
         let size = self.canvas.output_size().unwrap_or(WINDOW_SIZE);
-        let force = std::mem::take(&mut self.redraw);
+        let force = self.take_redraw();
         let visuals = self.visuals.get_or_insert_with(Visuals::new);
         visuals.set_translator(translator);
         #[cfg(target_os = "ios")]
@@ -274,6 +296,14 @@ mod tests {
                 timestamp: 0,
                 window_id: 1,
                 win_event: WindowEvent::Restored,
+            }),
+            Some(DisplayAction::ShowAndRedraw)
+        );
+        assert_eq!(
+            display_action(&Event::Window {
+                timestamp: 0,
+                window_id: 1,
+                win_event: WindowEvent::FocusGained,
             }),
             Some(DisplayAction::ShowAndRedraw)
         );

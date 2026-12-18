@@ -93,9 +93,10 @@ pub struct SdlShell {
     /// Its glyph atlas on the GPU.
     #[cfg(feature = "visuals")]
     atlas: Option<Texture>,
-    /// The next frame must be drawn: the window was shown, uncovered,
-    /// resized, or the display was switched on or off.
-    redraw: bool,
+    /// Number of upcoming frames that must be drawn even if the scene is
+    /// unchanged: the window was shown, focused, uncovered, resized, or
+    /// resumed onto a fresh multi-buffered mobile surface.
+    redraw_frames: u8,
     /// Minimized or hidden: nothing can be seen, so nothing is drawn.
     hidden: bool,
     /// Entirely covered by other windows, as AppKit last said, and when it
@@ -280,7 +281,7 @@ impl SdlShell {
             visuals: None,
             #[cfg(feature = "visuals")]
             atlas: None,
-            redraw: true,
+            redraw_frames: 1,
             hidden: false,
             #[cfg(all(target_os = "macos", feature = "visuals"))]
             occluded: false,
