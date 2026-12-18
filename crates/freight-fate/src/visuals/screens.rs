@@ -16,6 +16,7 @@ use super::scene_drive::{
     TrafficView, VehicleKind, WeatherLook, ROAD_SAMPLES,
 };
 use super::text::{Text, Weight};
+use super::SafeInsets;
 
 /// Where the panel goes: on its own over the backdrop, or beside a drive.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -171,7 +172,7 @@ pub fn scrim(p: &mut Painter, w: f32, h: f32, placement: Placement, strength: f3
 }
 
 /// The game's name, top right, on screens that are not the road.
-pub fn brand(p: &mut Painter, text: &mut Text, w: f32, h: f32) {
+pub fn brand(p: &mut Painter, text: &mut Text, w: f32, h: f32, safe: SafeInsets) {
     p.set_layer(Layer::Hud);
     let u = unit_of(w, h);
     let size = 20.0 * u;
@@ -183,8 +184,8 @@ pub fn brand(p: &mut Painter, text: &mut Text, w: f32, h: f32) {
         .map(|c| text.measure(&c.to_string(), size, Weight::Bold) + spacing)
         .sum::<f32>()
         - spacing;
-    let mut x = w - 28.0 * u - total;
-    let y = 40.0 * u;
+    let mut x = w - safe.right - 28.0 * u - total;
+    let y = safe.top + 40.0 * u;
     p.rect(x, y + 8.0 * u, total, 3.0 * u, ACCENT);
     for c in word.chars() {
         let s = c.to_string();
@@ -201,19 +202,22 @@ pub fn panel(
     w: f32,
     h: f32,
     place: Placement,
-    safe_top: f32,
+    safe: SafeInsets,
 ) {
     p.set_layer(Layer::Hud);
     let u = unit_of(w, h);
-    let pw = (w * 0.48).clamp(320.0 * u, 560.0 * u).min(w - 32.0 * u);
+    let avail_w = (w - safe.left - safe.right).max(1.0);
+    let pw = (avail_w * 0.48)
+        .clamp(320.0 * u, 560.0 * u)
+        .min((avail_w - 32.0 * u).max(1.0));
     let margin = 28.0 * u;
     let px = match place {
-        Placement::Left => margin,
-        Placement::Right => w - pw - margin,
+        Placement::Left => safe.left + margin,
+        Placement::Right => w - safe.right - pw - margin,
     };
-    let top = margin.max(safe_top);
-    let bottom_room = 88.0 * u; // captions sit below the panel
-    let max_h = h - top - bottom_room;
+    let top = safe.top + margin;
+    let bottom_room = 88.0 * u + safe.bottom; // captions sit below the panel
+    let max_h = (h - top - bottom_room).max(120.0 * u);
     let pad = 20.0 * u;
     let inner = pw - pad * 2.0;
     let title_size = 22.0 * u;
@@ -474,6 +478,7 @@ fn more_marker(p: &mut Painter, x: f32, y: f32, dir: f32, u: f32) {
 
 /// Spoken lines as captions, newest at the bottom, just above whatever
 /// the bottom of the screen holds.
+#[allow(clippy::too_many_arguments)]
 pub fn captions(
     p: &mut Painter,
     text: &mut Text,
@@ -482,6 +487,7 @@ pub fn captions(
     h: f32,
     driving: bool,
     now: Instant,
+    safe: SafeInsets,
 ) {
     if captions.is_empty() {
         return;
@@ -489,7 +495,7 @@ pub fn captions(
     p.set_layer(Layer::Hud);
     let u = unit_of(w, h);
     let size = 16.0 * u;
-    let max_w = (w * 0.72).min(720.0 * u);
+    let max_w = ((w - safe.left - safe.right).max(1.0) * 0.72).min(720.0 * u);
     let mut blocks: Vec<(Vec<String>, f32, bool)> = Vec::new();
     for c in captions.visible() {
         let lines: Vec<String> = text
@@ -501,9 +507,9 @@ pub fn captions(
     }
     let line_h = size * 1.3;
     let mut bottom = if driving {
-        cluster_top(w, h) - 10.0 * u
+        cluster_top(w, h, safe.bottom) - 10.0 * u
     } else {
-        h - 18.0 * u
+        h - safe.bottom - 18.0 * u
     };
     for (lines, alpha, event) in blocks.iter().rev() {
         let widest = lines
@@ -545,7 +551,15 @@ pub fn captions(
 
 /// An achievement just earned: under the route sign while driving, above
 /// the captions on other screens, never over the panel being read.
-pub fn achievement(p: &mut Painter, text: &mut Text, notice: &str, w: f32, h: f32, driving: bool) {
+pub fn achievement(
+    p: &mut Painter,
+    text: &mut Text,
+    notice: &str,
+    w: f32,
+    h: f32,
+    driving: bool,
+    safe: SafeInsets,
+) {
     p.set_layer(Layer::Hud);
     let u = unit_of(w, h);
     let size = 15.0 * u;
@@ -554,7 +568,11 @@ pub fn achievement(p: &mut Painter, text: &mut Text, notice: &str, w: f32, h: f3
     let tw = text.measure(&line, size, Weight::Bold);
     let (bw, bh) = (tw + 56.0 * u, 40.0 * u);
     let x = w * 0.5 - bw * 0.5;
-    let y = if driving { 96.0 * u } else { h - 200.0 * u };
+    let y = if driving {
+        safe.top + 96.0 * u
+    } else {
+        h - safe.bottom - 200.0 * u
+    };
     let gold = Rgba::rgb(232, 182, 60);
     p.round_rect_vgrad(x, y, bw, bh, 12.0 * u, gold.shade(1.1), gold.shade(0.8));
     // A star.

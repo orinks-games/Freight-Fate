@@ -397,9 +397,7 @@ impl SdlShell {
         }))
         .ok()?;
         for event in &raw {
-            if let Event::Window { win_event, .. } = event {
-                self.note_window_event(win_event);
-            }
+            self.note_display_event(event);
         }
         #[cfg(not(touch_screen))]
         let events = translate_events(raw);

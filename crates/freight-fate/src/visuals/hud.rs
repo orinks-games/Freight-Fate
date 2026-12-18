@@ -9,6 +9,7 @@ use super::draw::{Layer, Painter, Rgba};
 use super::palette::ACCENT;
 use super::scene_drive::{DriveView, Signal, VehicleKind};
 use super::text::{Text, Weight};
+use super::SafeInsets;
 
 pub const PANEL: Rgba = Rgba::new(14, 16, 22, 222);
 pub const PANEL_EDGE: Rgba = Rgba::new(255, 255, 255, 26);
@@ -25,9 +26,9 @@ pub fn unit_of(w: f32, h: f32) -> f32 {
 }
 
 /// Where the cluster sits, so captions can stack above it.
-pub fn cluster_top(w: f32, h: f32) -> f32 {
+pub fn cluster_top(w: f32, h: f32, safe_bottom: f32) -> f32 {
     let u = unit_of(w, h);
-    h - 10.0 * u - 136.0 * u
+    h - safe_bottom - 10.0 * u - 136.0 * u
 }
 
 /// The lane line's text size and the column it has, in layout units.
@@ -115,14 +116,22 @@ fn speed_units(text: &Text, view: &DriveView) -> (f64, String, f64) {
     }
 }
 
-pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, t: f32) {
+pub fn draw(
+    p: &mut Painter,
+    text: &mut Text,
+    view: &DriveView,
+    w: f32,
+    h: f32,
+    t: f32,
+    safe: SafeInsets,
+) {
     p.set_layer(Layer::Hud);
     glass_vignette(p, view, w, h);
     let u = unit_of(w, h);
-    top_left(p, text, view, u, t);
-    next_cue(p, text, view, w, u);
-    top_right(p, text, view, w, u);
-    cluster(p, text, view, w, h, u, t);
+    top_left(p, text, view, u, t, safe);
+    next_cue(p, text, view, w, u, safe);
+    top_right(p, text, view, w, u, safe);
+    cluster(p, text, view, w, h, u, t, safe);
     if view.hud.pulled_over || view.hud.siren {
         let flash = (t * 2.5).fract() < 0.5;
         let c = if flash { RED } else { Rgba::rgb(60, 110, 255) };
@@ -135,7 +144,7 @@ pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, 
         let size = 18.0 * u;
         let tw = text.measure(label, size, Weight::Bold);
         let (bw, bh) = (tw + 30.0 * u, 34.0 * u);
-        let y = 92.0 * u;
+        let y = safe.top + 92.0 * u;
         p.round_rect(w * 0.5 - bw * 0.5, y, bw, bh, 8.0 * u, c.alpha(0.88));
         text.draw(
             p,
@@ -172,9 +181,9 @@ fn glass_vignette(p: &mut Painter, view: &DriveView, w: f32, h: f32) {
     p.rect_hgrad(w - band_w, 0.0, band_w, h, clear, edge);
 }
 
-fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) {
+fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32, safe: SafeInsets) {
     let hud = &view.hud;
-    let (x, y) = (14.0 * u, 14.0 * u);
+    let (x, y) = (safe.left + 14.0 * u, safe.top + 14.0 * u);
     let mut right = x;
     if let Some(limit) = hud.limit_mph {
         let (sw, sh) = (54.0 * u, 68.0 * u);
@@ -303,14 +312,14 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
     }
 }
 
-fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
+fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32, safe: SafeInsets) {
     let Some((what, distance)) = &view.hud.next_cue else {
         return;
     };
     let what = text.tr_drawn(what);
     let distance = text.tr_drawn(distance);
     let size = 15.0 * u;
-    let max_w = (w * 0.42).min(420.0 * u);
+    let max_w = ((w - safe.left - safe.right).max(1.0) * 0.42).min(420.0 * u);
     let lines: Vec<String> = text
         .wrap(&what, size, Weight::Bold, max_w - 24.0 * u)
         .into_iter()
@@ -324,7 +333,7 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
     let bw = widest + 28.0 * u;
     let bh = 18.0 * u + lines.len() as f32 * size * 1.25 + size;
     let x = w * 0.5 - bw * 0.5;
-    let y = 12.0 * u;
+    let y = safe.top + 12.0 * u;
     let green = Rgba::rgb(0, 106, 62);
     p.round_rect(x, y, bw, bh, 8.0 * u, green.alpha(0.95));
     p.round_rect_outline(
@@ -363,7 +372,7 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
     );
 }
 
-fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
+fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32, safe: SafeInsets) {
     let hud = &view.hud;
     let clock = text.tr_drawn(&hud.clock);
     let weather_name = text.tr_drawn(&hud.weather_name);
@@ -372,7 +381,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
     let clock_w = text.measure(&clock, big, Weight::Bold);
     let weather_w = text.measure(&weather_name, small, Weight::Regular);
     let bw = clock_w.max(weather_w + 24.0 * u) + 24.0 * u;
-    let (x, y) = (w - bw - 14.0 * u, 14.0 * u);
+    let (x, y) = (w - safe.right - bw - 14.0 * u, safe.top + 14.0 * u);
     p.round_rect(x, y, bw, 54.0 * u, 8.0 * u, PANEL);
     text.draw(
         p,
@@ -489,12 +498,24 @@ fn needle_angle(frac: f32) -> f32 {
     0.75 * std::f32::consts::PI + 1.5 * std::f32::consts::PI * frac.clamp(0.0, 1.0)
 }
 
-fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u: f32, t: f32) {
+#[allow(clippy::too_many_arguments)]
+fn cluster(
+    p: &mut Painter,
+    text: &mut Text,
+    view: &DriveView,
+    w: f32,
+    h: f32,
+    u: f32,
+    t: f32,
+    safe: SafeInsets,
+) {
     let hud = &view.hud;
-    let cw = (w - 28.0 * u).min(880.0 * u);
+    let cw = (w - safe.left - safe.right - 28.0 * u)
+        .min(880.0 * u)
+        .max(0.0);
     let ch = 136.0 * u;
-    let x = (w - cw) * 0.5;
-    let y = h - ch - 10.0 * u;
+    let x = safe.left + ((w - safe.left - safe.right) - cw) * 0.5;
+    let y = h - safe.bottom - ch - 10.0 * u;
     p.round_rect(x, y, cw, ch, 14.0 * u, PANEL);
     p.round_rect_outline(x, y, cw, ch, 14.0 * u, 1.0, PANEL_EDGE);
     // Route progress along the top edge.

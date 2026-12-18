@@ -228,7 +228,15 @@ fn hud_vignette_draws_for_frost_or_fog_and_melts_cleanly_to_clear_baseline() {
         view.hud.glass_issue = issue;
         view.hud.frost_level = frost;
         view.hud.fog_level = fog;
-        hud::draw(painter, text, &view, 900.0, 640.0, 0.0);
+        hud::draw(
+            painter,
+            text,
+            &view,
+            900.0,
+            640.0,
+            0.0,
+            super::SafeInsets::default(),
+        );
         painter.vertex_count()
     };
 

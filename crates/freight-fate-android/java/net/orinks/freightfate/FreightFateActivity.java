@@ -12,11 +12,14 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.WindowInsets;
+import android.view.WindowMetrics;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 import android.window.OnBackInvokedDispatcher;
@@ -57,6 +60,11 @@ public class FreightFateActivity extends SDLActivity {
     /** Long enough for TalkBack to finish announcing the game's window. */
     private static final long TALKBACK_REMINDER_DELAY_MS = 1500;
 
+    /** Latest system-bar and cutout insets packed as (top<<48)|(bottom<<32)|(left<<16)|right. */
+    private volatile long safeAreaInsets;
+
+    private volatile boolean safeAreaInsetsReady;
+
     @Override
     protected String[] getLibraries() {
         // Prism is C++; SDL is its own library (HIDAPI inside it) so its
@@ -81,6 +89,18 @@ public class FreightFateActivity extends SDLActivity {
         getOnBackInvokedDispatcher()
                 .registerOnBackInvokedCallback(
                         OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::sendBackToGame);
+        getWindow()
+                .getDecorView()
+                .setOnApplyWindowInsetsListener(
+                        (view, insets) -> {
+                            Insets bars =
+                                    insets.getInsets(
+                                            WindowInsets.Type.systemBars()
+                                                    | WindowInsets.Type.displayCutout());
+                            safeAreaInsets = packInsets(bars);
+                            safeAreaInsetsReady = true;
+                            return view.onApplyWindowInsets(insets);
+                        });
         AccessibilityManager manager = getSystemService(AccessibilityManager.class);
         if (manager != null) {
             manager.addTouchExplorationStateChangeListener(
@@ -172,6 +192,33 @@ public class FreightFateActivity extends SDLActivity {
     /** Pixels per dp, which the game's gesture distances are measured in. */
     public float displayDensity() {
         return getResources().getDisplayMetrics().density;
+    }
+
+    /**
+     * System-bar and display-cutout insets in physical pixels, packed as four
+     * unsigned 16-bit counts: (top << 48) | (bottom << 32) | (left << 16) | right.
+     * Android 15+ draws edge-to-edge under the status and navigation bars, so
+     * menus, captions and HUD panels stay clear of them.
+     */
+    public long safeAreaInsets() {
+        if (safeAreaInsetsReady) {
+            return safeAreaInsets;
+        }
+        WindowMetrics metrics = getWindowManager().getCurrentWindowMetrics();
+        Insets bars =
+                metrics.getWindowInsets()
+                        .getInsets(
+                                WindowInsets.Type.systemBars()
+                                        | WindowInsets.Type.displayCutout());
+        return packInsets(bars);
+    }
+
+    private static long packInsets(Insets insets) {
+        long top = Math.max(0, Math.min(0xFFFF, insets.top));
+        long bottom = Math.max(0, Math.min(0xFFFF, insets.bottom));
+        long left = Math.max(0, Math.min(0xFFFF, insets.left));
+        long right = Math.max(0, Math.min(0xFFFF, insets.right));
+        return (top << 48) | (bottom << 32) | (left << 16) | right;
     }
 
     /**
