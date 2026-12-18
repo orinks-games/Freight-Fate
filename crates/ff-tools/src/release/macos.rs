@@ -55,7 +55,10 @@ pub fn dynamic_sdl_dependency(executable: &Path) -> Result<Option<String>> {
 
 /// A numeric Finder build identity, including the snapshot date.
 pub fn bundle_version(label: &str) -> String {
-    if let Some(date) = label.strip_prefix("1.9-tester-") {
+    if let Some(date) = label
+        .strip_prefix("2.0-tester-")
+        .or_else(|| label.strip_prefix("1.9-tester-"))
+    {
         if date.len() == 8 && date.bytes().all(|b| b.is_ascii_digit()) {
             return format!("{}.{}.{}", &date[..4], &date[4..6], &date[6..]);
         }
@@ -357,6 +360,7 @@ mod tests {
 
     #[test]
     fn bundle_versions() {
+        assert_eq!(bundle_version("2.0-tester-20261218"), "2026.12.18");
         assert_eq!(bundle_version("1.9-tester-20261017"), "2026.10.17");
         assert_eq!(bundle_version("v1.9.4.1"), "1.9.4.1");
         assert_eq!(bundle_version("1.9.0.dev0"), "1.9.0");

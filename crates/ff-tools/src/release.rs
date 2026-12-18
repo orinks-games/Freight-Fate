@@ -236,13 +236,14 @@ pub fn cargo_exe_name(platform: &str) -> String {
     )
 }
 
-/// True for public 1.8 nightlies and Career 1.9 tester prereleases.
+/// Recognize current and legacy snapshot tags, including 1.8 nightlies.
 pub fn is_snapshot_label(label: &str) -> bool {
     if label.starts_with("nightly-") || label.starts_with("alpha-") || label.starts_with("beta-") {
         return true;
     }
     label
-        .strip_prefix("1.9-tester-")
+        .strip_prefix("2.0-tester-")
+        .or_else(|| label.strip_prefix("1.9-tester-"))
         .is_some_and(|d| d.len() == 8 && d.bytes().all(|b| b.is_ascii_digit()))
 }
 

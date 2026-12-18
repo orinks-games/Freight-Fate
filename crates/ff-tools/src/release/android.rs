@@ -927,6 +927,11 @@ mod tests {
         assert_eq!(version_code_for("alpha-20261216015956", "2.0.0"), 1_999_999);
         assert!(version_code_for("alpha-20261216015956", "2.0.0") > version_code("v1.9.9"));
         assert!(version_code_for("alpha-20261216015956", "2.0.0") < version_code("v2.0.0"));
+        let beta = version_code_for("2.0-tester-20261218", "2.0.0");
+        assert_eq!(beta, 2_000_001);
+        assert!(beta > version_code_for("alpha-20261217144357", "2.0.0"));
+        assert!(beta > version_code_for("1.9-tester-20261217", "1.9.8"));
+        assert!(beta < version_code_for("v2.0.1", "2.0.1"));
     }
 
     #[test]

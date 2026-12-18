@@ -2,6 +2,9 @@ use super::*;
 
 #[test]
 fn snapshot_labels() {
+    assert!(is_snapshot_label("2.0-tester-20261218"));
+    assert!(!is_snapshot_label("2.0-tester-2026121"));
+    assert!(!is_snapshot_label("2.0-tester-2026121x"));
     assert!(is_snapshot_label("1.9-tester-20261017"));
     assert!(is_snapshot_label("nightly-20260611"));
     assert!(!is_snapshot_label("1.9-tester-2026101"));

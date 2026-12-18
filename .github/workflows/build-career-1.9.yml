@@ -4,7 +4,7 @@ name: Freight Fate builds
 # Explicit version tags remain the stable release path (see CAREER_BRANCH).
 #
 # A push to dev is the snapshot's main start (2026-11-09): the run uses dev's
-# own copy of this file and publishes the day's `1.9-tester-YYYYMMDD` once
+# own copy of this file and publishes the day's `2.0-tester-YYYYMMDD` once
 # every platform's package passes. Another push while it runs cancels it and
 # starts over on the newer commit; the snapshot a tester sees is always the
 # newest dev that built. A push whose commits add no curated changelog entry
@@ -76,10 +76,6 @@ on:
         type: choice
         options: [beta, alpha]
         default: beta
-      release_candidate:
-        description: "Also publish as the 1.9 release candidate under nightly-YYYYMMDD, where 1.8 developer-snapshot players' updater finds it"
-        type: boolean
-        default: false
 permissions:
   contents: write
 
@@ -191,7 +187,7 @@ jobs:
         id: early
         if: github.event_name == 'schedule'
         run: |
-          if [ -n "$(git tag --points-at HEAD --list '1.9-tester-*')" ]; then
+          if [ -n "$(git tag --points-at HEAD --list '2.0-tester-*')" ]; then
             echo "The last snapshot already built $(git rev-parse --short HEAD); nothing new."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -243,7 +239,7 @@ jobs:
           if [ "$UPDATE_CHANNEL" = "alpha" ]; then
             echo "tag=alpha-$(date -u +%Y%m%d%H%M%S)" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=1.9-tester-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+            echo "tag=2.0-tester-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
           fi
           echo "version=" >> "$GITHUB_OUTPUT"
           echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
@@ -259,7 +255,7 @@ jobs:
           # entry or ask for a build in a commit message. The newest
           # snapshot may be today's, cut by an earlier push: then only what
           # landed since that push counts, and a docs-only merge stops here.
-          LAST_TAG=$(git tag --list "1.9-tester-*" --sort=-version:refname | head -1)
+          LAST_TAG=$(git tag --list "2.0-tester-*" --sort=-version:refname | head -1)
           if [ -z "$LAST_TAG" ]; then
             echo "should_build=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -928,7 +924,7 @@ jobs:
             if [ "$CHANNEL" = "alpha" ]; then
               TAG_PATTERN="alpha-*"
             else
-              TAG_PATTERN="1.9-tester-*"
+              TAG_PATTERN="2.0-tester-*"
             fi
             LAST_TAG=$(git tag --list "$TAG_PATTERN" --sort=-version:refname | grep -v "^$TAG$" | head -1)
             if [ -n "$LAST_TAG" ]; then
@@ -937,6 +933,10 @@ jobs:
                 --previous-tag "$LAST_TAG" \
                 --exclude-notes previous-notes.md \
                 --output notes.md
+            elif [ "$CHANNEL" = "beta" ]; then
+              # The first 2.0 tester has no previous 2.0 tag. Anchor its notes
+              # to the last stable so untagged early releases stay in history.
+              "$FF_TOOLS" release-notes nightly --first-snapshot --previous-tag v1.9.8 --output notes.md
             else
               "$FF_TOOLS" release-notes nightly --first-snapshot --output notes.md
             fi
@@ -990,57 +990,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           "$FF_TOOLS" prune-snapshots --keep 7
-
-      # The 1.8 updater's developer-snapshot channel looks only at the 20
-      # newest releases for a `nightly-YYYYMMDD` prerelease, and on a Mac
-      # for an asset ending `-macos.zip`; it has never heard of
-      # `1.9-tester-*`. This republishes the same archives under that name
-      # so a 1.8 nightly player is offered 1.9. Every 1.8 Mac build was
-      # Apple Silicon only, so the arm64 app is the right one for them. The
-      # archives keep their own build_info.json, so once installed the game
-      # follows `1.9-tester-*` like any tester build.
-      - name: Publish the release candidate for 1.8 developer snapshots
-        if: ${{ inputs.dry_run != true && inputs.release_candidate && inputs.channel != 'alpha' && needs.prepare.outputs.is_prerelease == 'true' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ needs.prepare.outputs.tag }}
-          COMMIT_SHA: ${{ needs.prepare.outputs.commit_sha }}
-        run: |
-          BRIDGE="nightly-${TAG#1.9-tester-}"
-          mkdir bridge-assets
-          cp release-assets/FreightFate-* bridge-assets/
-          for zip in bridge-assets/FreightFate-*-macos-arm64.zip; do
-            cp "$zip" "${zip%-macos-arm64.zip}-macos.zip"
-          done
-          (cd bridge-assets && sha256sum FreightFate-* > checksums.txt)
-
-          VERSION=$("$FF_TOOLS" version --release-line)
-          "$FF_TOOLS" release-notes stable --version "$VERSION" --output stable-notes.md
-          {
-            echo "Freight Fate 1.9 release candidate. Careers from 1.8 do not carry over to 1.9, so you start a new career; your 1.8 career files are left as they are."
-            echo
-            cat stable-notes.md
-          } > bridge-notes.md
-          "$FF_TOOLS" release-notes check-size --input bridge-notes.md --max-characters 125000
-
-          if gh release view "$BRIDGE" >/dev/null 2>&1; then
-            gh release delete "$BRIDGE" -y --cleanup-tag
-          elif git ls-remote --exit-code --tags origin "refs/tags/$BRIDGE" >/dev/null 2>&1; then
-            git push origin ":refs/tags/$BRIDGE"
-          fi
-          # GitHub shows an asset's label in place of its file name. The
-          # updaters match on the name, so the plain Mac copy keeps it and
-          # gets a label saying it is the same app as the arm64 zip.
-          assets=()
-          for f in bridge-assets/*; do
-            case "$f" in
-              *-macos.zip) assets+=("$f#$(basename "$f") (in-game updater copy, same app as the macos-arm64 zip)") ;;
-              *) assets+=("$f") ;;
-            esac
-          done
-          gh release create "$BRIDGE" "${assets[@]}" --notes-file bridge-notes.md \
-            --title "Freight Fate 1.9 release candidate $(date -u +%Y-%m-%d)" \
-            --prerelease --latest=false --target "$COMMIT_SHA"
 
       - name: Create stable release
         if: ${{ inputs.dry_run != true && needs.prepare.outputs.is_prerelease == 'false' }}

@@ -110,6 +110,7 @@
 
 ### Changed
 
+- **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
 - **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.

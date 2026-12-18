@@ -170,6 +170,10 @@ fn test_build_info_stamp_marks_stable_and_nightly_channels() {
     );
     assert_eq!(tester.tag, "1.9-tester-20260828");
     assert_eq!(tester.channel, "dev");
+
+    let career_two = build_info_from_dict(&json!({"tag": "2.0-tester-20261218"}), "2.0.0.dev0");
+    assert_eq!(resolve_channel("", Some(&career_two)), "beta");
+    assert_eq!(resolve_channel("stable", Some(&career_two)), "stable");
 }
 
 #[test]
@@ -498,6 +502,65 @@ fn a_signed_newer_release_is_offered_and_nothing_else() {
     )
     .unwrap_err();
     assert!(refused.contains("not signed by Freight Fate"), "{refused}");
+}
+
+#[test]
+fn signed_career_two_offers_reach_testers_without_moving_stable_players_to_beta() {
+    struct Feed<'a>(&'a SecretKey, &'a str);
+
+    impl UpdateSource for Feed<'_> {
+        fn find(&self, query: &Query, _: &dyn Fetch) -> Result<Option<Found>, SourceError> {
+            let version = match query.channel.as_str() {
+                "beta" => "2.0.1-dev.202612180015",
+                "stable" => self.1,
+                _ => return Ok(None),
+            };
+            let signed =
+                hearken_update::manifest::sign(&manifest(version, &query.channel), self.0).unwrap();
+            Ok(Some(Found {
+                manifest: signed.into_bytes(),
+                location: format!(
+                    "https://example.test/releases/update-{}-windows-x64.json",
+                    query.channel
+                ),
+                files: Vec::new(),
+            }))
+        }
+
+        fn describe(&self) -> String {
+            "local signed beta and stable manifests".into()
+        }
+    }
+
+    let key = SecretKey::generate().unwrap();
+    let install = Install::Folder {
+        dir: std::env::temp_dir(),
+        exe: "FreightFate.exe".into(),
+    };
+    let offer = |channel: &str, current: &str, stable: &str| {
+        let mut running = running_on(&key, current);
+        running.channel = channel.into();
+        updater::check_with(
+            &Feed(&key, stable),
+            &NoNetwork,
+            &running,
+            &install,
+            channel,
+            &AtomicBool::new(false),
+        )
+        .unwrap()
+        .map(|info| info.update.version().to_owned())
+    };
+    let beta = "2.0.1-dev.202612180015";
+    for (channel, current) in [
+        ("alpha", "2.0.1-alpha.202612171021"),
+        ("beta", "1.9.9-dev.202612171508"),
+    ] {
+        assert_eq!(offer(channel, current, "1.9.8").as_deref(), Some(beta));
+        assert_eq!(offer(channel, current, "2.0.1").as_deref(), Some("2.0.1"));
+    }
+    assert_eq!(offer("stable", "1.9.8", "1.9.8"), None);
+    assert_eq!(offer("beta", beta, "2.0.1").as_deref(), Some("2.0.1"));
 }
 
 #[test]

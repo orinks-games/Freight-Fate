@@ -21,13 +21,11 @@
 > conveyance controls remain in the 2.0 plan; company-driver personal
 > conveyance is deferred past 2.0 (owner, 2026-12-07).
 
-> Current stable: **1.8.8.1** (hotfix shipped 2026-08-08). Next release: **1.9.0**, in
-> flight on `dev`, released from `main` -- driving realism between the exits
-> (discrete lanes, ramp terminals, congestion, real surface streets) plus the
-> highway-spider world expansion, roadside narration, and real time zones.
-> The package version is set to 1.9.0 so developer snapshots report it; the stable tag
-> follows at release. Keep this file current: when a feature lands on the 1.9
-> line, check it off here in the same change.
+> **Career 2.0 release plan, 2026-12-17.** Stable is 1.9.8. Use
+> 2.0-tester-YYYYMMDD for beta snapshots from dev. Keep the Cargo version at
+> 2.0.0 during beta so the desktop updater builds 2.0.1-dev snapshots.
+> The first stable release in this series will be v2.0.1. It can update
+> both 2.0.1-alpha and 2.0.1-dev installations.
 
 > Current stable: **1.9.7** (2026-11-21). `feat/career-2.0` merges into
 > dev next and becomes the beta channel; a 1.9 fix after that ships as

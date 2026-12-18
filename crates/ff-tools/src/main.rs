@@ -95,7 +95,7 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     (
         "prune-snapshots",
-        "delete old 1.9 tester snapshot releases, keeping the newest few",
+        "delete old 2.0 tester snapshot releases, keeping the newest few",
         prune_snapshots::main,
     ),
     (

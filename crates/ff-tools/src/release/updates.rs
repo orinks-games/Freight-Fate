@@ -472,6 +472,24 @@ mod tests {
     }
 
     #[test]
+    fn career_2_beta_advances_both_snapshot_channels_and_leaves_room_for_stable() {
+        let label = "2.0-tester-20261218";
+        assert_eq!(channel_of(label), "beta");
+        let beta = update_version(label, "2.0.0", "202612180015").unwrap();
+        assert_eq!(beta, "2.0.1-dev.202612180015");
+        let version = |s: &str| Version::parse(s).unwrap();
+        for old in [
+            "1.9.8",
+            "1.9.9-dev.202612171508",
+            "2.0.1-alpha.202612171021",
+        ] {
+            assert!(version(&beta).is_newer_than(&version(old)));
+        }
+        let stable = update_version("v2.0.1", "2.0.1", "").unwrap();
+        assert!(version(&stable).is_newer_than(&version(&beta)));
+    }
+
+    #[test]
     fn alpha_branch_builds_and_legacy_beta_manifests_are_separate() {
         assert_eq!(channel_of("alpha-20261101090000"), "alpha");
         assert_eq!(channel_of("1.9-tester-20261101"), "beta");

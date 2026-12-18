@@ -1,10 +1,10 @@
-//! `prune-snapshots`: delete old Career 1.9 tester snapshot releases, keeping
+//! `prune-snapshots`: delete old Career 2.0 tester snapshot releases, keeping
 //! the newest few.
 //!
-//! Only releases tagged `1.9-tester-YYYYMMDD` are considered: stable
+//! Only releases tagged `2.0-tester-YYYYMMDD` are considered: stable
 //! releases, the `nightly-*` bridge for 1.8 players and anything else are
 //! never touched. The git tags stay, because the snapshot workflow writes
-//! each build's notes against the previous `1.9-tester-*` tag, and a kept
+//! each build's notes against the previous `2.0-tester-*` tag, and a kept
 //! tag keeps the history. Needs `gh` and `GH_TOKEN`.
 
 use std::process::Command;
@@ -16,7 +16,7 @@ use crate::util::{self, Result};
 const DEFAULT_KEEP: usize = 7;
 
 fn is_tester_tag(tag: &str) -> bool {
-    tag.strip_prefix("1.9-tester-")
+    tag.strip_prefix("2.0-tester-")
         .is_some_and(|d| d.len() == 8 && d.bytes().all(|b| b.is_ascii_digit()))
 }
 
@@ -96,19 +96,22 @@ mod tests {
     #[test]
     fn keeps_the_newest_testers_and_ignores_other_tags() {
         let tags: Vec<String> = [
+            "2.0-tester-20261001",
+            "v2.0.1",
+            "alpha-20261217144357",
             "1.9-tester-20261001",
-            "v1.9.4",
-            "1.9-tester-20261003",
+            "1.9-tester-20261217",
+            "2.0-tester-20261003",
             "nightly-20260601",
-            "1.9-tester-20261002",
-            "1.9-tester-2026100",
+            "2.0-tester-20261002",
+            "2.0-tester-2026100",
         ]
         .iter()
         .map(|s| s.to_string())
         .collect();
         assert_eq!(
             releases_to_prune(&tags, 1).unwrap(),
-            vec!["1.9-tester-20261002", "1.9-tester-20261001"]
+            vec!["2.0-tester-20261002", "2.0-tester-20261001"]
         );
         assert!(releases_to_prune(&tags, 0).is_err());
     }
