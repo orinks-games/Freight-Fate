@@ -26,7 +26,13 @@ extern "C" {
     fn ff_touch_take_field_edit(len: *mut usize, cursor: *mut usize) -> *const u8;
     fn ff_refresh_orientations(window: *mut std::ffi::c_void);
     #[cfg(feature = "visuals")]
-    fn ff_phone_safe_top_fraction(window: *mut std::ffi::c_void) -> f64;
+    fn ff_phone_safe_insets_fraction(
+        window: *mut std::ffi::c_void,
+        top: *mut f64,
+        bottom: *mut f64,
+        left: *mut f64,
+        right: *mut f64,
+    );
     fn ff_touch_next() -> i32;
     fn ff_touch_set_custom_actions(entries: *const CustomActionEntry, count: usize);
     fn ff_touch_set_haptics(enabled: i32);
@@ -161,13 +167,25 @@ pub(super) fn install_touch_surface(window: &sdl2::video::Window) {
 }
 
 #[cfg(feature = "visuals")]
-pub(super) fn phone_safe_top(window: &sdl2::video::Window, output_height: u32) -> f32 {
+pub(super) fn phone_safe_insets(
+    window: &sdl2::video::Window,
+    output_size: (u32, u32),
+) -> crate::visuals::SafeInsets {
     let Some(ui_window) = ui_window(window) else {
-        return 0.0;
+        return crate::visuals::SafeInsets::default();
     };
+    let (mut top, mut bottom, mut left, mut right) = (0.0, 0.0, 0.0, 0.0);
     // SAFETY: SDL owns the live UIWindow; the main thread reads it while the
-    // SDL window is borrowed.
-    (unsafe { ff_phone_safe_top_fraction(ui_window) } * f64::from(output_height)) as f32
+    // SDL window is borrowed, and all four out pointers are valid.
+    unsafe {
+        ff_phone_safe_insets_fraction(ui_window, &mut top, &mut bottom, &mut left, &mut right);
+    }
+    crate::visuals::SafeInsets {
+        top: (top * f64::from(output_size.1)) as f32,
+        bottom: (bottom * f64::from(output_size.1)) as f32,
+        left: (left * f64::from(output_size.0)) as f32,
+        right: (right * f64::from(output_size.0)) as f32,
+    }
 }
 
 #[repr(C)]

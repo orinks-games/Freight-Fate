@@ -128,6 +128,35 @@ pub fn display_density() -> f32 {
     })
 }
 
+/// System-bar and display-cutout insets in physical pixels: `(top, bottom, left, right)`.
+/// Returns all zeros when the activity cannot be reached.
+pub fn safe_area_insets() -> (f32, f32, f32, f32) {
+    let (Some(vm), Some(activity)) = (VM.get(), ACTIVITY.get()) else {
+        return (0.0, 0.0, 0.0, 0.0);
+    };
+    let packed = vm
+        .attach_current_thread(|env| -> jni::errors::Result<i64> {
+            env.call_method(
+                activity.as_obj(),
+                jni_str!("safeAreaInsets"),
+                jni_sig!(() -> jlong),
+                &[],
+            )?
+            .j()
+        })
+        .unwrap_or_else(|err| {
+            log::warn!("Activity call failed: {err}");
+            0
+        });
+    let bits = packed as u64;
+    (
+        ((bits >> 48) & 0xFFFF) as f32,
+        ((bits >> 32) & 0xFFFF) as f32,
+        ((bits >> 16) & 0xFFFF) as f32,
+        (bits & 0xFFFF) as f32,
+    )
+}
+
 /// The phone's language as Android names it in that language ("English
 /// (United States)"), the way Prism names each voice's language; `None`
 /// when the activity cannot be reached.
