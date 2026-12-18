@@ -44,7 +44,8 @@ mod tilt_sensor;
 use ios::{install_touch_surface, next_touch_event, TouchEvent};
 #[cfg(target_os = "ios")]
 pub(crate) use ios::{
-    set_touch_haptics, set_touch_tuning, software_keyboard_shown, voice_over_running,
+    play_touch_haptic, set_touch_haptics, set_touch_tuning, software_keyboard_shown,
+    voice_over_running,
 };
 
 #[cfg(target_os = "ios")]
@@ -599,8 +600,35 @@ pub(crate) fn set_touch_haptics(enabled: bool) {
     super::android_touch::set_haptics(enabled);
 }
 
+#[cfg(target_os = "android")]
+pub(crate) fn play_touch_haptic(enabled: bool, kind: ff_core::touch::Haptic) {
+    if enabled {
+        crate::android::haptic(kind.code());
+    }
+}
+
 #[cfg(not(touch_screen))]
 pub(crate) fn set_touch_haptics(_enabled: bool) {}
+
+#[cfg(not(touch_screen))]
+pub(crate) fn play_touch_haptic(enabled: bool, kind: ff_core::touch::Haptic) {
+    if enabled && crate::device::phone() {
+        TOUCH_HAPTICS.with(|log| log.borrow_mut().push(kind));
+    }
+}
+
+#[cfg(not(touch_screen))]
+thread_local! {
+    static TOUCH_HAPTICS: std::cell::RefCell<Vec<ff_core::touch::Haptic>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Touch haptics fired on this thread since the last call, for tests playing
+/// as a phone (`device::force_phone(true)`).
+#[cfg(not(touch_screen))]
+pub fn take_touch_haptics() -> Vec<ff_core::touch::Haptic> {
+    TOUCH_HAPTICS.with(|log| log.take())
+}
 
 /// Off iOS the last tuning is kept so a test can see what the phone would
 /// have been handed; on Android it also goes to the gesture recognizer.

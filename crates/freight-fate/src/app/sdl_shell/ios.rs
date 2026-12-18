@@ -104,6 +104,15 @@ pub(crate) fn set_touch_haptics(enabled: bool) {
     unsafe { ff_touch_set_haptics(i32::from(enabled)) };
 }
 
+pub(crate) fn play_touch_haptic(enabled: bool, kind: ff_core::touch::Haptic) {
+    if !enabled {
+        return;
+    }
+    // SAFETY: a plain integer on the app thread; the UIKit shim also checks
+    // its haptics flag before firing feedback.
+    unsafe { ff_touch_haptic(kind.code()) };
+}
+
 /// Tell the gesture surface whether to report how far each hold travelled.
 pub(super) fn set_report_travel(enabled: bool) {
     // SAFETY: the UIKit shim stores an integer flag on the app thread.

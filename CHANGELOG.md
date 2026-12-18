@@ -328,6 +328,7 @@
 - **On Android, returning to the game from the home screen no longer leaves the display black.**
 - **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
 - **On Android, the Driving event voice now uses its own voice instead of the main voice.** Menu lines no longer cut off road events.
+- **On phones and tablets, changing lanes now plays a light haptic tick when Touch haptics is on.**
 
 ## 1.9.8 - 2026-12-16
 

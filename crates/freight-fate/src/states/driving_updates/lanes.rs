@@ -789,6 +789,12 @@ impl DrivingState {
                 return;
             }
         }
+        if !quiet {
+            crate::app::sdl_shell::play_touch_haptic(
+                ctx.settings.touch_haptics,
+                ff_core::touch::Haptic::Tick,
+            );
+        }
         if self.hazard_deadline.is_some() && self.hazard_dodgeable && lane_index != self.hazard_lane
         {
             // The swerve answered it, so the assist's application comes off

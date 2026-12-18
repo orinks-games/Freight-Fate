@@ -300,3 +300,49 @@ fn leaving_the_app_stops_tilt_and_the_return_takes_level() {
     assert_eq!(harness.app.ctx.tilt.state().key(), "live");
     assert_eq!(harness.app.ctx.tilt.state().level(), Some(12.0));
 }
+
+#[test]
+fn tilt_lane_change_plays_a_haptic_tick_when_touch_haptics_is_on() {
+    let mut harness = a_tilt_drive("Tilt Haptic Tick", "full");
+    harness.app.ctx.settings.touch_haptics = true;
+    let _ = freight_fate::app::sdl_shell::take_touch_haptics();
+    tilt(&mut harness, Some(-22.0), 3.0);
+    assert!(
+        heard(&harness, "In the second lane."),
+        "{:?}",
+        harness.transcript()
+    );
+    assert_eq!(
+        freight_fate::app::sdl_shell::take_touch_haptics(),
+        vec![ff_core::touch::Haptic::Tick]
+    );
+}
+
+#[test]
+fn lane_change_haptic_tick_respects_touch_haptics_setting_device_and_repeat() {
+    let mut harness = a_tilt_drive("Tilt Haptic Off", "full");
+    harness.app.ctx.settings.touch_haptics = false;
+    let _ = freight_fate::app::sdl_shell::take_touch_haptics();
+    tilt(&mut harness, Some(-22.0), 3.0);
+    assert!(
+        heard(&harness, "In the second lane."),
+        "{:?}",
+        harness.transcript()
+    );
+    assert!(freight_fate::app::sdl_shell::take_touch_haptics().is_empty());
+
+    harness.app.ctx.settings.touch_haptics = true;
+    freight_fate::device::force_phone(false);
+    harness.with_drive(|drive, ctx| drive.finish_lane_change(ctx, false));
+    assert!(freight_fate::app::sdl_shell::take_touch_haptics().is_empty());
+
+    freight_fate::device::force_phone(true);
+    harness.with_drive(|drive, ctx| drive.finish_lane_change(ctx, true));
+    assert!(freight_fate::app::sdl_shell::take_touch_haptics().is_empty());
+
+    harness.with_drive(|drive, ctx| drive.finish_lane_change(ctx, false));
+    assert_eq!(
+        freight_fate::app::sdl_shell::take_touch_haptics(),
+        vec![ff_core::touch::Haptic::Tick]
+    );
+}
