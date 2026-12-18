@@ -252,6 +252,7 @@ fn check_music_pack_names(names: &[String], homes: &[(String, String)]) -> Resul
     Ok(())
 }
 
+#[cfg(not(feature = "world"))]
 /// The calibrated stereo cab engine startup, shutdown, and running loops
 /// required in every licensed release `sounds.pak`.
 pub const REQUIRED_LICENSED_ENGINE_ENTRIES: &[&str] = &[
@@ -261,6 +262,7 @@ pub const REQUIRED_LICENSED_ENGINE_ENTRIES: &[&str] = &[
     "engine_stereo/ladder/idle.wav",
 ];
 
+#[cfg(not(feature = "world"))]
 const LEGACY_STEREO_ENGINE_BAND_ENTRIES: &[&str] = &[
     "engine_stereo/idle.wav",
     "engine_stereo/low.wav",
@@ -269,6 +271,7 @@ const LEGACY_STEREO_ENGINE_BAND_ENTRIES: &[&str] = &[
     "engine_stereo/high.wav",
 ];
 
+#[cfg(not(feature = "world"))]
 /// Return any required licensed stereo cab engine entries missing from `names`.
 /// Accepts either the stepped ladder (`engine_stereo/ladder/bands.json` +
 /// `idle.wav`) or the legacy five-band ring alongside `start.wav` and
@@ -347,15 +350,20 @@ pub fn verify_sound_packs(build: &Path, lister: &Path) -> Result<()> {
         );
     }
     if !allow_unlicensed_release() {
-        let missing = missing_licensed_engine_entries(&names);
-        if !missing.is_empty() {
-            return Err(format!(
-                "Packaged sound pack is missing licensed stereo cab engine cuts ({}), so \
-                 the build would fall back silently to the 1.9 mono engine; provide \
-                 assets/sounds-licensed (or FREIGHT_FATE_LICENSED_SOUNDS) when staging \
-                 (or set FREIGHT_FATE_ALLOW_UNLICENSED_RELEASE=1 for an open test build)",
-                missing.join(", ")
-            ));
+        #[cfg(feature = "world")]
+        crate::pack_sounds::verify_licensed_engine_in_pack(&package.join("sounds.pak"))?;
+        #[cfg(not(feature = "world"))]
+        {
+            let missing = missing_licensed_engine_entries(&names);
+            if !missing.is_empty() {
+                return Err(format!(
+                    "Packaged sound pack is missing licensed stereo cab engine cuts ({}), so \
+                     the build would fall back silently to the 1.9 mono engine; provide \
+                     assets/sounds-licensed (or FREIGHT_FATE_LICENSED_SOUNDS) when staging \
+                     (or set FREIGHT_FATE_ALLOW_UNLICENSED_RELEASE=1 for an open test build)",
+                    missing.join(", ")
+                ));
+            }
         }
     }
     let music = pack_names(lister, &package.join("music.pak"))?;
@@ -504,8 +512,13 @@ mod tests {
 
         let overlay = dir.path().join("overlay");
         std::fs::create_dir_all(overlay.join("engine_stereo").join("ladder")).unwrap();
-        for entry in REQUIRED_LICENSED_ENGINE_ENTRIES {
-            std::fs::write(overlay.join(entry), b"wav").unwrap();
+        for entry in crate::pack_sounds::REQUIRED_LICENSED_ENGINE_ENTRIES {
+            let bytes: &[u8] = if *entry == "engine_stereo/ladder/bands.json" {
+                br#"{"loops":[{"key":"engine_stereo/ladder/idle","rpm":600.0,"role":"both"}]}"#
+            } else {
+                b"wav"
+            };
+            std::fs::write(overlay.join(entry), bytes).unwrap();
         }
         ff_core::assets_pack::write_pack_with_base(
             Some(&pkg.join("sounds.pak")),

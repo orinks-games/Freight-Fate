@@ -18,7 +18,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("engine_stereo/idle", "It is the running engine."),
     ("engine_stereo/low", "It is the running engine."),
-    ("engine_stereo/mid", "It is the running engine."),
     ("engine_stereo/midhigh", "It is the running engine."),
     ("engine_stereo/high", "It is the running engine."),
     // The pull and coast layers of each band, and the stepped loops, are the
