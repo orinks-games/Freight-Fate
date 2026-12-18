@@ -414,8 +414,9 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
         ByteBuffer floatBytes =
             ByteBuffer.allocateDirect(sampleCount * 4).order(ByteOrder.nativeOrder());
         FloatBuffer floatBuf = floatBytes.asFloatBuffer();
+        final float gain = ttsVolume;
         for (int i = 0; i < sampleCount; i++) {
-          float sample = shortBuf.get(i) / 32768.0f;
+          float sample = (shortBuf.get(i) / 32768.0f) * gain;
           floatBuf.put(sample);
         }
         callback.onAudio(userdata, floatBytes, sampleCount, channels, sampleRate);
