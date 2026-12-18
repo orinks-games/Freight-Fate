@@ -85,6 +85,19 @@ impl SdlShell {
         }
     }
 
+    /// Destroy the GPU glyph-atlas texture, if one is allocated.
+    #[cfg(feature = "visuals")]
+    fn destroy_atlas(&mut self) {
+        if let Some(atlas) = self.atlas.take() {
+            // SAFETY: `self.atlas` was created from `self.canvas`, which is
+            // still alive on the SDL main thread, and `sdl2/unsafe_textures`
+            // requires explicit destruction instead of `Drop`.
+            unsafe {
+                atlas.destroy();
+            }
+        }
+    }
+
     /// Drop GPU-side display resources and force a redraw on the next frame
     /// (needed after SDL resets render targets/device or Android recreates its
     /// GLES context on foreground resume).
@@ -92,7 +105,7 @@ impl SdlShell {
         self.redraw = true;
         #[cfg(feature = "visuals")]
         {
-            self.atlas = None;
+            self.destroy_atlas();
             self.geometry_failed = false;
             if let Some(visuals) = self.visuals.as_mut() {
                 visuals.invalidate_atlas();
@@ -164,7 +177,7 @@ impl SdlShell {
             // The atlas and frame memory are let go; turning the display
             // back on builds them again.
             self.visuals = None;
-            self.atlas = None;
+            self.destroy_atlas();
         }
         // Presented only when the window needs repainting, so whether it is
         // covered is not worth asking AppKit.
