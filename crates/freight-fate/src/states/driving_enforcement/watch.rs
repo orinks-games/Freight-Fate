@@ -567,45 +567,13 @@ impl DrivingState {
                 )
             };
             let detail = &observation.detail;
-            let lights_message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                if canadian {
-                    format!(
-                        "Lights and siren behind you. A police officer saw {detail} and \
-                     wants a look at the truck. Double tap to signal, then stop on the shoulder."
-                    )
-                } else {
-                    format!(
-                        "Lights and siren behind you. A trooper saw {detail} and \
-                     wants a look at the truck. Double tap to signal, then stop on the shoulder."
-                    )
-                }
-            } else if self.driving_hints(ctx) {
-                if canadian {
-                    format!(
-                        "Lights and siren behind you. A police officer saw {detail} and \
-                     wants a look at the truck. Signal with {} and stop on the shoulder.",
-                        ctx.control_hint("take_exit")
-                    )
-                } else {
-                    format!(
-                        "Lights and siren behind you. A trooper saw {detail} and \
-                     wants a look at the truck. Signal with {} and stop on the shoulder.",
-                        ctx.control_hint("take_exit")
-                    )
-                }
+            let officer = if canadian {
+                "police officer"
             } else {
-                if canadian {
-                    format!(
-                        "Lights and siren behind you. A police officer saw {detail} and \
-                     wants a look at the truck. Signal and stop on the shoulder."
-                    )
-                } else {
-                    format!(
-                        "Lights and siren behind you. A trooper saw {detail} and \
-                     wants a look at the truck. Signal and stop on the shoulder."
-                    )
-                }
+                "trooper"
             };
+            let prefix = format!("Lights and siren behind you. A {officer} saw {detail} and wants a look at the truck.");
+            let lights_message = self.observed_signal_prompt(ctx, &prefix);
             self.begin_enforcement_pull_over(
                 ctx,
                 "roadside_walkaround",
@@ -620,45 +588,13 @@ impl DrivingState {
         }
         let (summary, fine, return_message) = self.observed_stop_terms(observation);
         let seen = saw_you(&observation.what);
-        let lights_message = if self.driving_hints(ctx) && ctx.touch_hints() {
-            if canadian {
-                format!(
-                    "Lights and siren behind you. A police officer saw {seen}. Double tap \
-                 to signal, then stop on the shoulder."
-                )
-            } else {
-                format!(
-                    "Lights and siren behind you. A trooper saw {seen}. Double tap \
-                 to signal, then stop on the shoulder."
-                )
-            }
-        } else if self.driving_hints(ctx) {
-            if canadian {
-                format!(
-                    "Lights and siren behind you. A police officer saw {seen}. Signal with \
-                 {} and stop on the shoulder.",
-                    ctx.control_hint("take_exit")
-                )
-            } else {
-                format!(
-                    "Lights and siren behind you. A trooper saw {seen}. Signal with \
-                 {} and stop on the shoulder.",
-                    ctx.control_hint("take_exit")
-                )
-            }
+        let officer = if canadian {
+            "police officer"
         } else {
-            if canadian {
-                format!(
-                    "Lights and siren behind you. A police officer saw {seen}. Signal and \
-                 stop on the shoulder."
-                )
-            } else {
-                format!(
-                    "Lights and siren behind you. A trooper saw {seen}. Signal and \
-                 stop on the shoulder."
-                )
-            }
+            "trooper"
         };
+        let prefix = format!("Lights and siren behind you. A {officer} saw {seen}.");
+        let lights_message = self.observed_signal_prompt(ctx, &prefix);
         self.begin_enforcement_pull_over(
             ctx,
             "observed",
@@ -669,6 +605,27 @@ impl DrivingState {
             &return_message,
             &lights_message,
         );
+    }
+
+    fn observed_signal_prompt(&self, ctx: &GameContext, prefix: &str) -> String {
+        if self.driving_hints(ctx) {
+            if ctx.touch_hints() {
+                if let Some(line) = ctx.touch_action_line(
+                    crate::bindings::Action::TakeExit,
+                    crate::bindings::TouchForm::Opening,
+                    &format!("{prefix} Double tap to signal, then stop on the shoulder."),
+                    |signal| format!("{prefix} {signal} to signal, then stop on the shoulder."),
+                ) {
+                    return line;
+                }
+            } else {
+                return format!(
+                    "{prefix} Signal with {} and stop on the shoulder.",
+                    ctx.control_hint("take_exit")
+                );
+            }
+        }
+        format!("{prefix} Signal and stop on the shoulder.")
     }
 
     pub fn observed_stop_terms(&self, observation: &Observation) -> (String, f64, String) {

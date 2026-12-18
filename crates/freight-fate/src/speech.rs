@@ -91,11 +91,14 @@ pub use hearken::speech::backend::{
     preserve_backend_default_pitch, usable, BackendId, PrismRegistry, PrismVoice, VoiceBackend,
     VoiceFeatures, VoiceRegistry,
 };
+pub use hearken::speech::builtin::wake_output as wake_builtin_voice_output;
 pub use hearken::speech::capture::{
     CaptureProfile, CaptureSpeech, ConfigureCall, NullSpeech, SharedCapture, SpeechChannel,
     SpokenEntry,
 };
 pub use hearken::speech::live::{Speech, SpeechConfig};
+#[cfg(target_os = "ios")]
+pub(crate) use hearken::speech::set_output_suspended as set_voice_output_suspended;
 pub use hearken::speech::threaded::ThreadedSpeech;
 pub use hearken::speech::{
     PreviewFeature, SpeechEnv, SpeechSink, VoiceReport, BUILTIN_BACKEND, EVENT_BACKEND,

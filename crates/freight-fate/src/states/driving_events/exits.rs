@@ -8,7 +8,7 @@ use ff_core::sim::trip_models::{
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
-use crate::bindings::Action;
+use crate::bindings::{Action, TouchForm};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::live;
@@ -115,7 +115,17 @@ impl DrivingState {
                 let message = if !self.driving_hints(ctx) {
                     format!("Signal stays {stays}.")
                 } else if ctx.touch_hints() {
-                    format!("Signal stays {stays}. Double tap again to cancel the exit.")
+                    ctx.touch_action_line(
+                        Action::TakeExit,
+                        TouchForm::Opening,
+                        &format!("Signal stays {stays}. Double tap again to cancel the exit."),
+                        |touch_signal| {
+                            format!(
+                                "Signal stays {stays}. {touch_signal} again to cancel the exit."
+                            )
+                        },
+                    )
+                    .unwrap_or_else(|| format!("Signal stays {stays}."))
                 } else {
                     format!(
                         "Signal stays {stays}. Press {} again to cancel the exit.",

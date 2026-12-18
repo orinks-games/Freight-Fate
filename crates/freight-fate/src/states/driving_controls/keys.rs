@@ -1,7 +1,7 @@
 //! `handle_event` / `_handle_key`: the whole discrete keyboard table at the
 //! wheel, plus the assist-off tap lane change the arrows fall back to.
 
-use crate::app::GameContext;
+use crate::app::{GameContext, TogglePedalSource};
 use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key};
 use crate::states::driving::DrivingState;
@@ -62,9 +62,7 @@ impl DrivingState {
         let minus = matches!(key, Key::Minus | Key::KpMinus) || text == Some('-');
 
         if matches!(key, Key::LCtrl | Key::RCtrl) {
-            ctx.stop_event_speech();
-            self.warnings_stopped_by_player(ctx);
-            self.set_status("Event voice stopped.");
+            self.stop_event_voice(ctx);
             return;
         }
         if key == Key::Escape {
@@ -94,6 +92,32 @@ impl DrivingState {
             // still gets its answer.
             if self.co_driver_driving() && !co_driver_leaves_to_player(action) {
                 return;
+            }
+            if ctx.settings.toggle_pedals {
+                use ff_core::sim::pedal_latch::TogglePedalEvent;
+                match action {
+                    Action::Accelerate | Action::Brake => {
+                        if !repeat {
+                            self.press_toggle_pedal(
+                                ctx,
+                                if action == Action::Accelerate {
+                                    TogglePedalEvent::PressGas
+                                } else {
+                                    TogglePedalEvent::PressBrake
+                                },
+                                if ctx.controller.touch_keys {
+                                    TogglePedalSource::Touch
+                                } else {
+                                    TogglePedalSource::Keyboard
+                                },
+                            );
+                        }
+                        return;
+                    }
+                    Action::EmergencyBrake => ctx.release_toggle_pedal(),
+                    Action::Reverse | Action::ShiftUp if automatic && repeat => return,
+                    _ => {}
+                }
             }
             self.run_key_action(ctx, action);
             return;
@@ -146,6 +170,14 @@ impl DrivingState {
         }
     }
 
+    /// Control at the wheel, and "Stop speech" by touch: the driving voice
+    /// stops, and so do the warnings it was repeating.
+    pub(crate) fn stop_event_voice(&mut self, ctx: &mut GameContext) {
+        ctx.stop_event_speech();
+        self.warnings_stopped_by_player(ctx);
+        self.set_status("Event voice stopped.");
+    }
+
     /// One keyboard action, whatever key it arrived on.
     ///
     /// The held controls (pedals, steering, the emergency brake, the
@@ -171,12 +203,17 @@ impl DrivingState {
                 }
             }
             Action::Reverse => {
-                if !automatic {
+                if automatic && ctx.settings.toggle_pedals {
+                    self.select_toggle_direction(ctx, true);
+                } else if !automatic {
                     self.manual_shift(ctx, REVERSE);
                 }
             }
             Action::ShiftUp => {
                 if automatic {
+                    if ctx.settings.toggle_pedals {
+                        self.select_toggle_direction(ctx, false);
+                    }
                     return;
                 }
                 let tr = &self.trip.truck.transmission;
@@ -300,12 +337,14 @@ impl DrivingState {
             Action::Radio => self.toggle_radio(ctx),
             Action::RadioFavorite => self.set_radio_favorite(ctx, true),
             Action::RadioRemoveFavorite => self.set_radio_favorite(ctx, false),
-            Action::RadioTuneNext
-            | Action::RadioTunePrev
-            | Action::RadioVolumeUp
-            | Action::RadioVolumeDown
-            | Action::RadioCategoryNext
-            | Action::RadioCategoryPrev => {}
+            // No key has these by default; a touch gesture or a key the
+            // player chose does.
+            Action::RadioTuneNext => self.tune_radio(ctx, 1),
+            Action::RadioTunePrev => self.tune_radio(ctx, -1),
+            Action::RadioVolumeUp => self.adjust_radio_volume(ctx, 1),
+            Action::RadioVolumeDown => self.adjust_radio_volume(ctx, -1),
+            Action::RadioCategoryNext => self.jump_radio_category(ctx, 1),
+            Action::RadioCategoryPrev => self.jump_radio_category(ctx, -1),
             Action::RadioNowPlaying => self.speak_radio_now_playing(ctx),
             Action::RadioStatus => self.speak_radio_status(ctx),
             Action::Accelerate | Action::Brake | Action::EmergencyBrake | Action::Straighten => {}

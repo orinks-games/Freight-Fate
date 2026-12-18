@@ -9,6 +9,7 @@ use ff_core::sim::fatigue_costs::{
     OFFICER_FATIGUE_WARNING,
 };
 use ff_core::sim::hos::HosRules;
+use ff_core::sim::pedal_latch::TogglePedal;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -406,6 +407,14 @@ impl DrivingState {
     }
 
     pub fn update_microsleep(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.advance_microsleep(ctx, dt, false);
+    }
+
+    pub(crate) fn catch_microsleep_with_steering(&mut self, ctx: &mut GameContext) {
+        self.advance_microsleep(ctx, 0.0, true);
+    }
+
+    fn advance_microsleep(&mut self, ctx: &mut GameContext, dt: f64, steering_tap: bool) {
         if !self.nod.demands_driver() {
             return;
         }
@@ -420,10 +429,13 @@ impl DrivingState {
         let reacted = !crawling && {
             let pad_reacted = ctx.controller.active()
                 && (ctx.controller.steering().abs() > 0.0 || ctx.controller.brake() > 0.05);
-            ctx.bindings.pressed(&ctx.input, Action::SteerLeft)
-                || ctx.bindings.pressed(&ctx.input, Action::SteerRight)
-                || ctx.bindings.pressed(&ctx.input, Action::Brake)
-                || ctx.bindings.pressed(&ctx.input, Action::EmergencyBrake)
+            let tapped_brake = ctx.settings.toggle_pedals && ctx.toggle_pedal == TogglePedal::Brake;
+            steering_tap
+                || ctx.control_held(Action::SteerLeft)
+                || ctx.control_held(Action::SteerRight)
+                || ctx.control_held(Action::Brake)
+                || ctx.control_held(Action::EmergencyBrake)
+                || tapped_brake
                 || pad_reacted
         };
         let outcome = if reacted {
@@ -439,6 +451,7 @@ impl DrivingState {
         match outcome {
             NodOutcome::None | NodOutcome::CaughtSilent => {}
             NodOutcome::Began => {
+                ctx.release_toggle_pedal();
                 self.cancel_cruise(ctx, false); // the nod takes your hands off the wheel
                 ctx.audio.play_with("vehicle/rumble_strip", 1.0, 0.0);
                 ctx.controller.rumble.alert();

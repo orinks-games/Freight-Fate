@@ -262,12 +262,12 @@ impl OnlinePresence {
         self.inner.enabled.load(Ordering::SeqCst)
     }
 
-    /// Adopt freshly confirmed credentials (from the setup flow).
+    /// Adopt credentials or park the worker when the server revokes them.
     pub fn set_identity(&self, identity: Option<OnlineIdentity>) {
         let none = identity.is_none();
         *self.inner.identity.lock().unwrap() = identity;
-        if none {
-            self.set_enabled(false);
+        if none && self.inner.enabled.swap(false, Ordering::SeqCst) {
+            self.inner.close();
         }
     }
 
@@ -416,6 +416,9 @@ impl OnlinePresence {
                 st.step(DutyEvent::SignOfLife, now, self.inner.times);
             }
             self.start();
+            if self.inner.threaded {
+                self.inner.wake.set();
+            }
         } else {
             self.inner.close();
             self.inner.stop_worker();
@@ -484,6 +487,9 @@ impl Inner {
     /// a pending change (once the change throttle allows it), otherwise the
     /// next scheduled heartbeat.
     fn worker_wait(&self) -> f64 {
+        if !self.enabled() {
+            return WORKER_TICK_S;
+        }
         let now = (self.clock)();
         let st = self.state.lock().unwrap();
         let clock_wait = st

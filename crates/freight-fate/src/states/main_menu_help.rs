@@ -3,11 +3,12 @@
 
 use crate::app::GameContext;
 use crate::bindings::Action;
+use crate::bindings::MenuCommand;
 use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
-use crate::touch::Gesture;
 
-use super::main_menu_help_phone::{touch_page, PHONE_LINES};
+use super::main_menu_help_moved::touch_line;
+use super::main_menu_help_phone::{render_phone_touch, touch_page, PHONE_LINES};
 
 /// Control names in the page text are `{{id}}` placeholders (`{{engine}}`,
 /// `{{pad:fuel}}`, `{{key:horn}}`) resolved at render time against the
@@ -317,6 +318,18 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
 /// player and device. A placeholder that names nothing the table knows is
 /// left as written, so a typo reads aloud in a test instead of vanishing.
 pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
+    // A touch player hears the gestures their layout has, or the pause menu
+    // path for driving commands and readouts that would otherwise be left out.
+    let touch;
+    let template = if ctx.touch_hints() {
+        // Menu gestures first, then the driving ones: a line's driving
+        // template can name a menu gesture too.
+        let menu = ctx.bindings.menu_line(template);
+        touch = render_phone_touch(&ctx.bindings, &menu).unwrap_or_default();
+        touch.as_str()
+    } else {
+        template
+    };
     // The page's own bumper words follow the Second layer bumper row before
     // any name is filled in; the swapped lines are in lang/extra.pot.
     let template = ctx.bumper_words(template);
@@ -338,16 +351,11 @@ pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
         // command, as a verb ("Tap", "Flick up with three fingers").
         let instruction = token.starts_with("do:");
         let name = match Action::from_id(id) {
-            Some(action) if instruction && ctx.touch_hints() => {
-                // A sentence start takes the capital: the line's start, or
-                // after a full stop or question mark.
-                let opens = out.trim_end().is_empty() || out.trim_end().ends_with(['.', '?', '!']);
-                if opens {
-                    ctx.touch_instruction(action)
-                } else {
-                    ctx.touch_instruction_mid(action)
-                }
-            }
+            // Touch lines were filled in above; this is a desktop line's
+            // instruction read off a touch screen, named by the command.
+            Some(action) if instruction && ctx.touch_hints() => ctx
+                .touch_instruction(action)
+                .unwrap_or_else(|| action.label().to_string()),
             Some(action) => match device {
                 Some(ShortcutDevice::Controller) => ctx.pad_name(action),
                 Some(ShortcutDevice::Keyboard) => ctx.bindings.spoken(action),
@@ -403,7 +411,10 @@ fn page_lines(
     let touch = ctx.touch_hints();
     if touch {
         if let Some((_, touch_lines)) = touch_page(title) {
-            return touch_lines.to_vec();
+            return touch_lines
+                .iter()
+                .map(|line| touch_line(&ctx.bindings, line))
+                .collect();
         }
     }
     lines
@@ -412,7 +423,7 @@ fn page_lines(
             |line| match PHONE_LINES.iter().find(|(desktop, ..)| desktop == line) {
                 Some((_, keyboard, by_touch)) => {
                     if touch {
-                        *by_touch
+                        by_touch.map(|line| touch_line(&ctx.bindings, line))
                     } else {
                         *keyboard
                     }
@@ -441,6 +452,7 @@ pub fn help_page(ctx: &GameContext, page: usize) -> (&'static str, Vec<String>) 
         page_lines(ctx, title, lines)
             .into_iter()
             .map(|line| render_help_line(ctx, line))
+            .filter(|line| !line.is_empty())
             .collect(),
     )
 }
@@ -524,8 +536,12 @@ impl Default for HelpState {
 
 impl State for HelpState {
     fn enter(&mut self, ctx: &mut GameContext) {
+        let menu_line;
         let controls = match ctx.controller.device() {
-            ff_core::input_hints::TOUCH => "Flick right or left to read one line at a time. Flick up for the next page and down for the previous one. Double tap reads the whole page, and a flick down with two fingers goes back.",
+            ff_core::input_hints::TOUCH => {
+                menu_line = ctx.bindings.menu_line("Flick right or left to read one line at a time. Flick up for the next page and down for the previous one. Double tap reads the whole page, and a flick down with two fingers goes back.");
+                &*menu_line
+            }
             ff_core::input_hints::CONTROLLER => "D-pad Left and Right change pages, Up and Down read one line at a time. A reads the whole page, Back stops speech, and B goes back.",
             _ => "Left and Right arrows or Page Up and Page Down change pages. Up and Down read one line at a time. Enter or Space reads the whole page, either Control or F1 stops speech, and Escape goes back.",
         };
@@ -568,9 +584,9 @@ impl State for HelpState {
         }
     }
 
-    /// A tap reads the current line again.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the current line again.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command != MenuCommand::ReadAgain {
             return false;
         }
         let (_, lines) = help_page(ctx, self.page);

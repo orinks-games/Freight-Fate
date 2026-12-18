@@ -26,6 +26,7 @@ use crate::states::base::{Menu, MenuCore, MenuItem, SimpleMenuState};
 use crate::states::city::CityMenuState;
 use crate::states::city_pickup::PickupFacilityState;
 use crate::states::driving::{DrivingState, ACTIVE_TRIP_DEADLINE_MODEL};
+use crate::states::game_center::GameCenterMenuState;
 use crate::states::learn_sounds::LearnSoundsState;
 use crate::states::online_hub::OnlineHubState;
 use crate::states::online_offer::should_offer_online;
@@ -48,7 +49,9 @@ mod settings_actions;
 mod settings_items;
 mod shortcuts;
 mod speech_voices;
+mod touch_gesture_groups;
 mod touch_gestures;
+mod touch_menu_gestures;
 mod touch_practice;
 
 pub use achievements::{
@@ -67,7 +70,9 @@ pub use settings::{
     SETTINGS_LAYOUT_NOTICES,
 };
 pub use shortcuts::{ShortcutDevice, ShortcutsState};
-pub use touch_gestures::{TouchCommandPickerState, TouchGesturesState};
+pub use touch_gesture_groups::{DrivingGesturesState, GestureGroupState, TouchCommandPickerState};
+pub use touch_gestures::TouchGesturesState;
+pub use touch_menu_gestures::{MenuCommandPickerState, MenuGestureGroupState, MenuGesturesState};
 pub use touch_practice::{TouchLeave, TouchLeaveEvent, TouchPracticeOfferState};
 
 pub use crate::states::main_menu_career::{

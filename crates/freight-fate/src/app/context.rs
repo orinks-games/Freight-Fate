@@ -120,6 +120,8 @@ pub struct Services {
     pub journal: JournalOutbox,
     /// The driver newspaper the site published, when the game holds one.
     pub newspaper: crate::newspaper::Newspaper,
+    /// Apple Game Center bridge (live on iOS, dormant everywhere else).
+    pub game_center: crate::game_center::GameCenterService,
     /// The radio station packs: the startup checks and the downloads.
     pub radio_packs: crate::radio_pack::RadioPackService,
 }
@@ -139,6 +141,7 @@ pub struct AwardedAchievement {
 pub struct GameContext {
     pub speech: Box<dyn SpeechSink>,
     pub audio: Box<dyn Audio>,
+    pub(super) app_lifecycle: ff_core::app_lifecycle::AppLifecycle,
     pub controller: ControllerManager,
     /// Tilt steering: the motion sensor's reading and the machine it feeds.
     pub tilt: super::tilt::TiltInput,
@@ -200,7 +203,7 @@ pub struct GameContext {
     /// The co-driver's logbook counters a sandbox scenario asked for, put
     /// on the next co-driver paired for a load. `None` in the shipped game.
     pub playtest_co_driver_hos: Option<crate::playtest::scenario::CoDriverHos>,
-    /// The last run ended without quitting and the main menu has not asked
+    /// A previous run crashed and the main menu has not asked
     /// about it yet (`problem_reports::take_crash_offer`, read once when the
     /// app is built). The menu clears it when it asks, or when the player
     /// turned the question off.
@@ -236,6 +239,11 @@ pub struct GameContext {
     pub clipboard: Box<dyn Clipboard>,
     pub services: Services,
     pub input: HeldKeys,
+    /// What the touch holds keep pressed (gas, brake, steering and the
+    /// rest), read beside the keys by [`GameContext::control_held`].
+    pub touch_holds: ff_core::touch_holds::TouchHolds,
+    pub toggle_pedal: ff_core::sim::pedal_latch::TogglePedal,
+    pub(super) toggle_pedal_source: Option<super::touch_holds::TogglePedalSource>,
     /// `App.running`.
     pub running: bool,
 
@@ -344,6 +352,7 @@ impl GameContext {
         Self {
             speech: parts.speech,
             audio: parts.audio,
+            app_lifecycle: super::lifecycle::at_launch(),
             controller: parts.controller,
             tilt: super::tilt::TiltInput::default(),
             bindings: KeyBindings::from_settings(&parts.settings),
@@ -389,6 +398,9 @@ impl GameContext {
             clipboard: parts.clipboard,
             services: parts.services,
             input: HeldKeys::default(),
+            touch_holds: Default::default(),
+            toggle_pedal: Default::default(),
+            toggle_pedal_source: None,
             running: false,
             speech_ducked: false,
             speech_requested: false,
@@ -680,6 +692,7 @@ impl GameContext {
     }
 
     pub fn push_shared_with(&mut self, shared: SharedState, should_enter: bool) {
+        self.release_toggle_pedal();
         let (paces_main_speech, is_driving) = shared
             .try_borrow()
             .map(|s| (s.paces_main_speech(), s.as_any().is::<DrivingState>()))
@@ -706,6 +719,7 @@ impl GameContext {
     /// the last state; the rebuilding methods below empty it on their way to
     /// a new state, so they use this instead of `pop_state`.
     fn take_top(&mut self, should_exit: bool) {
+        self.release_toggle_pedal();
         self.input.clear_pulses();
         if let Some(entry) = self.stack.pop() {
             if should_exit {
@@ -811,14 +825,7 @@ impl GameContext {
     // -- profile and settings reflectors ------------------------------------------------
 
     pub fn save_profile(&mut self) {
-        // Driving-school sandbox: the profile is a throwaway copy and must
-        // never reach disk; the real save is restored when school ends.
-        // Playtest-lever sandbox: a forced scenario run is temporary by
-        // default -- the career file on disk stays exactly as it was.
-        if self.school_sandbox || self.playtest_sandbox {
-            return;
-        }
-        if let Some(profile) = &self.profile {
+        if let Some(profile) = self.profile_to_save() {
             let save_name = profile.name.clone();
             let slot_name = crate::cloud_saves::cloud_slot_name(&save_name);
             let already_marked = self
@@ -848,7 +855,31 @@ impl GameContext {
             if let Err(e) = profile.save() {
                 log::error!("Could not save the profile: {e}");
             }
+            if !self.school_sandbox && !self.playtest_sandbox {
+                if let Some(profile) = self.profile.as_ref() {
+                    self.services.game_center.sync_profile_scores(profile);
+                }
+            }
         }
+    }
+
+    pub(super) fn save_profile_locally(&self) {
+        if let Some(profile) = self.profile_to_save() {
+            if let Err(e) = profile.save_local() {
+                log::error!("Could not save the profile: {e}");
+            }
+        }
+    }
+
+    fn profile_to_save(&self) -> Option<&Profile> {
+        // Driving-school sandbox: the profile is a throwaway copy and must
+        // never reach disk; the real save is restored when school ends.
+        // Playtest-lever sandbox: a forced scenario run is temporary by
+        // default -- the career file on disk stays exactly as it was.
+        if self.school_sandbox || self.playtest_sandbox {
+            return None;
+        }
+        self.profile.as_ref()
     }
 
     /// Record a durable gameplay event for this career's next accepted upload.
@@ -994,37 +1025,61 @@ impl GameContext {
     /// How a touch player runs `action` at the wheel, as an instruction that
     /// opens a sentence: "Turn two fingers right", "Tap", or, for a command
     /// with no gesture, "Tap with three fingers and open Road and stops for
-    /// Rest stop".
-    pub fn touch_instruction(&self, action: crate::bindings::Action) -> String {
-        if let Some(gesture) = self.bindings.touch_instruction(action) {
-            return gesture.to_string();
-        }
-        match crate::states::driving_menu_states::command_group_label(action) {
-            Some(group) => format!(
-                "Tap with three fingers and open {group} for {}",
-                action.label()
-            ),
-            None => format!("Tap with three fingers for {}", action.label()),
-        }
+    /// Rest stop" (the gesture that opens the list). `None` when nothing
+    /// reaches it: the line leaves its instruction out.
+    pub fn touch_instruction(&self, action: crate::bindings::Action) -> Option<String> {
+        self.bindings.touch_words(
+            crate::bindings::TouchCommand::Action(action),
+            crate::bindings::TouchForm::Opening,
+        )
     }
 
     /// [`Self::touch_instruction`] for a sentence about a held pedal, where
     /// a second-finger slot is named before the plain gesture.
-    pub fn touch_instruction_while_pedal(&self, action: crate::bindings::Action) -> String {
+    pub fn touch_instruction_while_pedal(&self, action: crate::bindings::Action) -> Option<String> {
         match self.bindings.touch_instruction_while_pedal(action) {
-            Some(gesture) => gesture.to_string(),
+            Some(gesture) => Some(gesture),
             None => self.touch_instruction(action),
         }
     }
 
     /// [`Self::touch_instruction`] for the middle of a sentence.
-    pub fn touch_instruction_mid(&self, action: crate::bindings::Action) -> String {
-        let text = self.touch_instruction(action);
-        let mut chars = text.chars();
-        match chars.next() {
-            Some(first) => first.to_lowercase().chain(chars).collect(),
-            None => text,
-        }
+    pub fn touch_instruction_mid(&self, action: crate::bindings::Action) -> Option<String> {
+        self.bindings.touch_words(
+            crate::bindings::TouchCommand::Action(action),
+            crate::bindings::TouchForm::Mid,
+        )
+    }
+
+    /// A touch line that names the gesture for `command`: `default`, the
+    /// line as it has always read, while the default layout's gesture runs
+    /// it; `moved(words)` once the player moved it, with the words in
+    /// `form`; `None` when nothing reaches the command, so the caller says
+    /// the line without its instruction. See [`crate::bindings::TouchForm`].
+    pub fn touch_line(
+        &self,
+        command: crate::bindings::TouchCommand,
+        form: crate::bindings::TouchForm,
+        default: &str,
+        moved: impl FnOnce(&str) -> String,
+    ) -> Option<String> {
+        self.bindings.touch_line(command, form, default, moved)
+    }
+
+    /// [`Self::touch_line`] for an [`crate::bindings::Action`].
+    pub fn touch_action_line(
+        &self,
+        action: crate::bindings::Action,
+        form: crate::bindings::TouchForm,
+        default: &str,
+        moved: impl FnOnce(&str) -> String,
+    ) -> Option<String> {
+        self.touch_line(
+            crate::bindings::TouchCommand::Action(action),
+            form,
+            default,
+            moved,
+        )
     }
 
     /// Name a control for a spoken prompt, following the active device and
@@ -1257,6 +1312,9 @@ impl GameContext {
         {
             self.services.journal.flush_async();
         }
+        if !self.school_sandbox && !self.playtest_sandbox {
+            self.services.game_center.report_live_unlock(achievement.id);
+        }
         self.achievement_notice = result.message.normal.clone();
         self.achievement_notice_timer = 12.0;
         if !announce {
@@ -1280,6 +1338,55 @@ impl GameContext {
             award: result,
             publicly_eligible,
         })
+    }
+
+    // -- game center -----------------------------------------------------------------------
+
+    /// Drain Game Center events and backfill progress once signed in.
+    pub fn poll_game_center(&mut self) {
+        if self.services.game_center.poll() {
+            self.sync_game_center_progress();
+        }
+    }
+
+    fn collect_game_center_progress(&self) -> (Vec<String>, Vec<Profile>) {
+        let mut ids = self.account_achievements.ids();
+        let mut profiles = Vec::new();
+        if let Some(profile) = self.profile.as_ref() {
+            if !profile.integrity_modified {
+                ids.extend(profile.achievements.iter().cloned());
+                profiles.push(profile.clone());
+            }
+        }
+        for path in Profile::list_saves() {
+            if let Ok(saved) = Profile::load(&path) {
+                if !saved.integrity_modified {
+                    ids.extend(saved.achievements.iter().cloned());
+                    profiles.push(saved);
+                }
+            }
+        }
+        (ids, profiles)
+    }
+
+    /// Quietly backfill earned mapped achievements and best career leaderboard
+    /// scores into Game Center.
+    pub fn sync_game_center_progress(&mut self) {
+        if self.school_sandbox || self.playtest_sandbox {
+            return;
+        }
+        let (ids, profiles) = self.collect_game_center_progress();
+        self.services.game_center.backfill_achievements(ids);
+        self.services.game_center.sync_best_scores(profiles.iter());
+    }
+
+    /// Force a full Game Center achievement and leaderboard sync from the menu.
+    pub fn force_sync_game_center(&mut self) -> (usize, usize) {
+        if self.school_sandbox || self.playtest_sandbox {
+            return (0, 0);
+        }
+        let (ids, profiles) = self.collect_game_center_progress();
+        self.services.game_center.force_sync(ids, profiles.iter())
     }
 }
 

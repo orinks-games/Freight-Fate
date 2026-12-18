@@ -25,8 +25,12 @@ impl DrivingState {
     /// pedal the driver can release, and the downgrade call asks for J with
     /// cruise still pulling up to the crest (agent drive, I-70, 2026-09-25).
     pub fn toggle_engine_brake(&mut self, ctx: &mut GameContext) {
-        let foot_on_it = self.held(ctx, Action::Accelerate)
-            || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05);
+        let foot_on_it = if ctx.settings.toggle_pedals && !self.co_driver_driving() {
+            ctx.toggle_pedal == ff_core::sim::pedal_latch::TogglePedal::Gas
+        } else {
+            self.held(ctx, Action::Accelerate)
+                || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05)
+        };
         if foot_on_it && !self.trip.truck.engine_brake() && !self.auto_jake {
             ctx.say("Release the accelerator before turning the jake on.");
             return;
@@ -248,17 +252,43 @@ impl DrivingState {
         }
         // On touch, gas releases the parking brake and drives.
         if ctx.touch_hints() {
+            use crate::bindings::TouchForm;
             if !self.trip.truck.parking_brake {
-                return "Air ready. Swipe up and hold to drive.".to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to drive.",
+                        |gas| format!("Air ready. {gas} to drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
             if self.trip.truck.air_ready() {
-                return "Air ready. Swipe up and hold to release the parking brake and drive."
-                    .to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to release the parking brake and drive.",
+                        |gas| format!("Air ready. {gas} to release the parking brake and drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
-            return format!(
-                "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking brake \
-                 and drive."
-            );
+            return ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    &format!(
+                        "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking \
+                         brake and drive."
+                    ),
+                    |gas| {
+                        format!(
+                            "Air {psi:.0} psi. At 100 psi, {gas} to release the parking brake \
+                             and drive."
+                        )
+                    },
+                )
+                .unwrap_or_else(|| self.air_readout());
         }
         let brake_hint = ctx.control_hint("parking_brake");
         if self.trip.truck.parking_brake {
@@ -324,6 +354,7 @@ impl DrivingState {
             }
             return;
         }
+        ctx.release_toggle_pedal();
         self.trip.truck.set_parking_brake();
         // Before anything is said: the confirmation below can cut a queued
         // "Set the parking brake to check in.", and the hand-back reads the
@@ -392,9 +423,13 @@ impl DrivingState {
             && gear == REVERSE
             && self.trip.truck.speed_mph() > REVERSE_ENGAGE_MAX_MPH;
         let by_touch = ctx.touch_hints() && !self.trip.truck.transmission.automatic;
-        let before = (self.touch_clutch, self.trip.truck.transmission.clutch);
         let from = self.trip.truck.transmission.gear;
-        if by_touch {
+        let no_hold_direction = ctx.settings.toggle_pedals
+            && self.trip.truck.velocity_mps.abs() < 0.3
+            && (gear == REVERSE || (from <= NEUTRAL && gear == 1));
+        let works_clutch = by_touch || no_hold_direction;
+        let before = (self.touch_clutch, self.trip.truck.transmission.clutch);
+        if works_clutch {
             self.touch_clutch = self
                 .touch_clutch
                 .next(TouchClutchEvent::Shift { from, to: gear });
@@ -402,7 +437,7 @@ impl DrivingState {
             tr.clutch = tr.clutch.max(self.touch_clutch.pedal());
         }
         let result = self.trip.truck.request_gear(gear);
-        if by_touch && !result.ok {
+        if works_clutch && !result.ok {
             (self.touch_clutch, self.trip.truck.transmission.clutch) = before;
         }
         if let Some(refusal) = doubles_refusal {
@@ -411,6 +446,9 @@ impl DrivingState {
             self.set_status(refusal);
             ctx.say(refusal);
         } else if result.ok {
+            if no_hold_direction {
+                ctx.release_toggle_pedal();
+            }
             // The lever: kachunk. The second half -- the gear taking as the
             // clutch comes back in -- is played by update_audio when it
             // actually happens, the way an automatic's engagement is.

@@ -12,10 +12,10 @@
 //!
 //! The rules the actions keep:
 //!
-//! - Leaving the foreground at the wheel pauses the drive, so the truck never
-//!   rolls unheard, and lets go of every control held.
-//! - Reaching the background saves the career and the drive in progress, so
-//!   the system ending the app loses nothing. Coming back puts the save back
+//! - Leaving the foreground releases held controls. The drive pauses unless
+//!   the platform keeps playing its audio in the background.
+//! - Reaching the background saves a checkpoint of the career and the drive
+//!   in progress in case the system ends the app. Coming back puts the save back
 //!   at the last stop, because the game's rule stays that a drive is saved
 //!   only at a stop; the background save is there for the system, not the
 //!   player.
@@ -23,6 +23,9 @@
 //!   being said when the player left was cut off.
 //! - Sound that the system took (a call, an alarm, Siri) or the output that
 //!   went away (headphones out) pauses the drive as leaving does.
+//! - On platforms using a running marker for problem reports, a run is
+//!   tracked only while the app is active. iOS instead records explicit
+//!   crash evidence, regardless of whether the app is active.
 //! - Once the system says the app is ending, nothing after it is a return.
 //!   Android ends an app swiped out of its recent apps screen by waking it
 //!   to quit: SDL queues the quit and "terminating", then the four
@@ -37,6 +40,10 @@
 /// Where the app is, as the platform reports it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AppPlace {
+    /// Started, and not yet seen on screen: iOS may have started the app
+    /// ahead of the player and can suspend it here without a word. The run
+    /// is not tracked for problem reports until the app comes forward.
+    Launching,
     /// In the foreground and taking touches.
     #[default]
     Active,
@@ -84,9 +91,9 @@ pub enum AppAction {
     SaveForBackground,
     /// Put the save back at the drive's last stop once the app is back.
     RestoreStopSave,
-    /// The run counts as ended cleanly while it is away (problem reports).
+    /// Clear the running marker on platforms that use it for problem reports.
     EndReportSession,
-    /// The run is tracked again (problem reports).
+    /// Restore the running marker on platforms that use it.
     ResumeReportSession,
     /// Ask the system for the sound again.
     WakeAudio,
@@ -96,6 +103,12 @@ pub enum AppAction {
 }
 
 use AppAction::*;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BackgroundDrive {
+    Pause,
+    ContinueWithAudio,
+}
 
 /// Where the app is, and whether the system holds its sound.
 ///
@@ -113,12 +126,31 @@ pub struct AppLifecycle {
 }
 
 impl AppLifecycle {
+    /// A phone app that started without being on screen yet; the run is
+    /// tracked once it comes forward.
+    pub fn launching() -> Self {
+        Self {
+            place: AppPlace::Launching,
+            sound_taken: false,
+        }
+    }
+
     /// The state after `event`, and what to do about it.
     pub fn next(self, event: AppEvent) -> (Self, &'static [AppAction]) {
+        self.next_with_background_drive(event, BackgroundDrive::Pause)
+    }
+
+    /// Apply a platform event using the platform's background driving policy.
+    pub fn next_with_background_drive(
+        self,
+        event: AppEvent,
+        background_drive: BackgroundDrive,
+    ) -> (Self, &'static [AppAction]) {
         use AppEvent::*;
         if self.place == AppPlace::Ending {
             return (self, &[]);
         }
+        let continuing = background_drive == BackgroundDrive::ContinueWithAudio;
         let active = self.place == AppPlace::Active;
         match event {
             AudioInterruptionBegan => {
@@ -126,10 +158,13 @@ impl AppLifecycle {
                     sound_taken: true,
                     ..self
                 };
-                let actions: &'static [AppAction] = if active {
-                    &[ReleaseControls, PauseDrive]
-                } else {
-                    &[]
+                let actions: &'static [AppAction] = match self.place {
+                    AppPlace::Active => &[ReleaseControls, PauseDrive],
+                    AppPlace::Inactive if continuing => &[ReleaseControls, PauseDrive],
+                    AppPlace::Background if continuing => {
+                        &[ReleaseControls, PauseDrive, SaveForBackground]
+                    }
+                    _ => &[],
                 };
                 (next, actions)
             }
@@ -146,7 +181,31 @@ impl AppLifecycle {
                 (next, actions)
             }
             _ => {
-                let (place, actions) = self.place.next(event);
+                let (place, actions) = if continuing {
+                    use AppPlace::*;
+                    match (self.place, event) {
+                        (Active, WillResignActive) => {
+                            (Inactive, &[EndReportSession, ReleaseControls][..])
+                        }
+                        (Active, DidEnterBackground) => (
+                            Background,
+                            &[EndReportSession, ReleaseControls, SaveForBackground][..],
+                        ),
+                        (Inactive, OutputDeviceLost) => {
+                            (Inactive, &[ReleaseControls, PauseDrive][..])
+                        }
+                        (Background, OutputDeviceLost) => (
+                            Background,
+                            &[ReleaseControls, PauseDrive, SaveForBackground][..],
+                        ),
+                        (Active | Inactive | Background, WillTerminate) => {
+                            (Ending, &[EndReportSession, SaveForBackground][..])
+                        }
+                        _ => self.place.next(event),
+                    }
+                } else {
+                    self.place.next(event)
+                };
                 let sound_taken = if event == DidBecomeActive && !active {
                     false
                 } else {
@@ -175,10 +234,21 @@ impl AppPlace {
         use AppEvent::*;
         use AppPlace::*;
         match (self, event) {
+            // The first sight of an app started out of view: the run is
+            // tracked from here, the sound session (refused while out of
+            // view) is asked for again, and the screen is read. The game
+            // skips that read when the first screen is still being read.
+            (Launching, DidBecomeActive) => {
+                (Active, &[ResumeReportSession, WakeAudio, ReadScreenAgain])
+            }
+            // Still out of view: nothing to save, and nothing tracked.
+            (Launching, DidEnterBackground) => (Background, &[]),
             // Leaving: a call, Siri, Control Center, the switcher, the lock.
-            (Active, WillResignActive) => (Inactive, &[ReleaseControls, PauseDrive]),
+            (Active, WillResignActive) => {
+                (Inactive, &[EndReportSession, ReleaseControls, PauseDrive])
+            }
             // ... and on into the background.
-            (Inactive, DidEnterBackground) => (Background, &[SaveForBackground, EndReportSession]),
+            (Inactive, DidEnterBackground) => (Background, &[SaveForBackground]),
             // A background with no resign before it (a platform that skips
             // one): everything leaving does, at once.
             (Active, DidEnterBackground) => (
@@ -186,15 +256,13 @@ impl AppPlace {
                 &[
                     ReleaseControls,
                     PauseDrive,
-                    SaveForBackground,
                     EndReportSession,
+                    SaveForBackground,
                 ],
             ),
             // Coming back from the background, which may still stop at
             // inactive (the switcher held open) before it is active.
-            (Background, WillEnterForeground) => {
-                (Inactive, &[ResumeReportSession, RestoreStopSave])
-            }
+            (Background, WillEnterForeground) => (Inactive, &[RestoreStopSave]),
             (Background, DidBecomeActive) => (
                 Active,
                 &[
@@ -205,7 +273,9 @@ impl AppPlace {
                 ],
             ),
             // Back from inactive, whether or not it reached the background.
-            (Inactive, DidBecomeActive) => (Active, &[WakeAudio, ReadScreenAgain]),
+            (Inactive, DidBecomeActive) => {
+                (Active, &[ResumeReportSession, WakeAudio, ReadScreenAgain])
+            }
             // The output gone while playing: the drive pauses as it does
             // when the player leaves.
             (Active, OutputDeviceLost) => (Active, &[ReleaseControls, PauseDrive]),
@@ -221,6 +291,7 @@ impl AppPlace {
     /// The name `status` and `scenario` use.
     pub fn key(self) -> &'static str {
         match self {
+            Self::Launching => "launching",
             Self::Active => "active",
             Self::Inactive => "inactive",
             Self::Background => "background",
@@ -276,17 +347,19 @@ mod tests {
 
     const NONE: &[AppAction] = &[];
     const LEAVE: &[AppAction] = &[ReleaseControls, PauseDrive];
+    const RESIGN: &[AppAction] = &[EndReportSession, ReleaseControls, PauseDrive];
     const BACK: &[AppAction] = &[WakeAudio, ReadScreenAgain];
     const WAKE: &[AppAction] = &[WakeAudio];
-    const SAVE: &[AppAction] = &[SaveForBackground, EndReportSession];
+    const SAVE: &[AppAction] = &[SaveForBackground];
     const LEAVE_AND_SAVE: &[AppAction] = &[
         ReleaseControls,
         PauseDrive,
-        SaveForBackground,
         EndReportSession,
+        SaveForBackground,
     ];
-    const FOREGROUND: &[AppAction] = &[ResumeReportSession, RestoreStopSave];
+    const FOREGROUND: &[AppAction] = &[RestoreStopSave];
     const END: &[AppAction] = &[EndReportSession];
+    const ACTIVATE: &[AppAction] = &[ResumeReportSession, WakeAudio, ReadScreenAgain];
     const BACK_FROM_BACKGROUND: &[AppAction] = &[
         ResumeReportSession,
         RestoreStopSave,
@@ -313,8 +386,24 @@ mod tests {
     #[test]
     fn transition_table() {
         #[rustfmt::skip]
-        let table: [Row; 64] = [
-            (Active, false, WillResignActive, Inactive, false, LEAVE),
+        let table: [Row; 80] = [
+            (Launching, false, WillResignActive, Launching, false, NONE),
+            (Launching, false, DidEnterBackground, Background, false, NONE),
+            (Launching, false, WillEnterForeground, Launching, false, NONE),
+            (Launching, false, DidBecomeActive, Active, false, ACTIVATE),
+            (Launching, false, AudioInterruptionBegan, Launching, true, NONE),
+            (Launching, false, AudioInterruptionEnded, Launching, false, WAKE),
+            (Launching, false, OutputDeviceLost, Launching, false, NONE),
+            (Launching, false, WillTerminate, Ending, false, END),
+            (Launching, true, WillResignActive, Launching, true, NONE),
+            (Launching, true, DidEnterBackground, Background, true, NONE),
+            (Launching, true, WillEnterForeground, Launching, true, NONE),
+            (Launching, true, DidBecomeActive, Active, false, ACTIVATE),
+            (Launching, true, AudioInterruptionBegan, Launching, true, NONE),
+            (Launching, true, AudioInterruptionEnded, Launching, false, WAKE),
+            (Launching, true, OutputDeviceLost, Launching, true, NONE),
+            (Launching, true, WillTerminate, Ending, true, END),
+            (Active, false, WillResignActive, Inactive, false, RESIGN),
             (Active, false, DidEnterBackground, Background, false, LEAVE_AND_SAVE),
             (Active, false, WillEnterForeground, Active, false, NONE),
             (Active, false, DidBecomeActive, Active, false, NONE),
@@ -322,7 +411,7 @@ mod tests {
             (Active, false, AudioInterruptionEnded, Active, false, WAKE),
             (Active, false, OutputDeviceLost, Active, false, LEAVE),
             (Active, false, WillTerminate, Ending, false, END),
-            (Active, true, WillResignActive, Inactive, true, LEAVE),
+            (Active, true, WillResignActive, Inactive, true, RESIGN),
             (Active, true, DidEnterBackground, Background, true, LEAVE_AND_SAVE),
             (Active, true, WillEnterForeground, Active, true, NONE),
             (Active, true, DidBecomeActive, Active, true, NONE),
@@ -333,7 +422,7 @@ mod tests {
             (Inactive, false, WillResignActive, Inactive, false, NONE),
             (Inactive, false, DidEnterBackground, Background, false, SAVE),
             (Inactive, false, WillEnterForeground, Inactive, false, NONE),
-            (Inactive, false, DidBecomeActive, Active, false, BACK),
+            (Inactive, false, DidBecomeActive, Active, false, ACTIVATE),
             (Inactive, false, AudioInterruptionBegan, Inactive, true, NONE),
             (Inactive, false, AudioInterruptionEnded, Inactive, false, WAKE),
             (Inactive, false, OutputDeviceLost, Inactive, false, NONE),
@@ -341,7 +430,7 @@ mod tests {
             (Inactive, true, WillResignActive, Inactive, true, NONE),
             (Inactive, true, DidEnterBackground, Background, true, SAVE),
             (Inactive, true, WillEnterForeground, Inactive, true, NONE),
-            (Inactive, true, DidBecomeActive, Active, false, BACK),
+            (Inactive, true, DidBecomeActive, Active, false, ACTIVATE),
             (Inactive, true, AudioInterruptionBegan, Inactive, true, NONE),
             (Inactive, true, AudioInterruptionEnded, Inactive, false, WAKE),
             (Inactive, true, OutputDeviceLost, Inactive, true, NONE),
@@ -386,7 +475,7 @@ mod tests {
                 "{place:?} (sound taken {taken}) + {event:?}"
             );
         }
-        for place in [Active, Inactive, Background, Ending] {
+        for place in [Launching, Active, Inactive, Background, Ending] {
             for taken in [false, true] {
                 for event in AppEvent::ALL {
                     assert!(
@@ -397,6 +486,85 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    #[test]
+    fn background_audio_policy_keeps_driving_until_sound_is_lost() {
+        const RELEASE: &[AppAction] = &[EndReportSession, ReleaseControls];
+        const SAVE_AND_RELEASE: &[AppAction] =
+            &[EndReportSession, ReleaseControls, SaveForBackground];
+        const PAUSE_AND_SAVE: &[AppAction] = &[ReleaseControls, PauseDrive, SaveForBackground];
+        const SAVE_AND_END: &[AppAction] = &[EndReportSession, SaveForBackground];
+        let table: &[Row] = &[
+            (Active, false, WillResignActive, Inactive, false, RELEASE),
+            (Inactive, false, DidEnterBackground, Background, false, SAVE),
+            (
+                Active,
+                false,
+                DidEnterBackground,
+                Background,
+                false,
+                SAVE_AND_RELEASE,
+            ),
+            (
+                Inactive,
+                false,
+                AudioInterruptionBegan,
+                Inactive,
+                true,
+                LEAVE,
+            ),
+            (
+                Background,
+                false,
+                AudioInterruptionBegan,
+                Background,
+                true,
+                PAUSE_AND_SAVE,
+            ),
+            (
+                Background,
+                false,
+                OutputDeviceLost,
+                Background,
+                false,
+                PAUSE_AND_SAVE,
+            ),
+            (
+                Background,
+                true,
+                AudioInterruptionEnded,
+                Background,
+                false,
+                WAKE,
+            ),
+            (
+                Background,
+                false,
+                WillEnterForeground,
+                Inactive,
+                false,
+                FOREGROUND,
+            ),
+            (Inactive, false, DidBecomeActive, Active, false, ACTIVATE),
+            (
+                Background,
+                false,
+                WillTerminate,
+                Ending,
+                false,
+                SAVE_AND_END,
+            ),
+            (Ending, false, DidBecomeActive, Ending, false, NONE),
+        ];
+        for &(place, taken, event, to, to_taken, actions) in table {
+            assert_eq!(
+                at(place, taken)
+                    .next_with_background_drive(event, BackgroundDrive::ContinueWithAudio),
+                (at(to, to_taken), actions),
+                "{place:?} + {event:?}"
+            );
         }
     }
 
@@ -428,12 +596,12 @@ mod tests {
         assert_eq!(
             actions,
             [
+                EndReportSession,
                 ReleaseControls,
                 PauseDrive,
                 SaveForBackground,
-                EndReportSession,
-                ResumeReportSession,
                 RestoreStopSave,
+                ResumeReportSession,
                 WakeAudio,
                 ReadScreenAgain,
             ]
@@ -446,8 +614,30 @@ mod tests {
         assert_eq!(state, AppLifecycle::default());
         assert_eq!(
             actions,
-            [ReleaseControls, PauseDrive, WakeAudio, ReadScreenAgain]
+            [
+                EndReportSession,
+                ReleaseControls,
+                PauseDrive,
+                ResumeReportSession,
+                WakeAudio,
+                ReadScreenAgain,
+            ]
         );
+    }
+
+    #[test]
+    fn an_interrupted_return_does_not_track_a_run() {
+        let (state, actions) = run(&[
+            WillResignActive,
+            DidEnterBackground,
+            WillEnterForeground,
+            WillResignActive,
+            DidEnterBackground,
+        ]);
+        assert_eq!(state.place, Background);
+        assert_eq!(count(&actions, EndReportSession), 1);
+        assert_eq!(count(&actions, ResumeReportSession), 0);
+        assert_eq!(state.next(DidBecomeActive).1, BACK_FROM_BACKGROUND);
     }
 
     /// A call, in every order iOS may send its pieces, and with the end
@@ -521,6 +711,44 @@ mod tests {
         assert_eq!(count(&actions, ResumeReportSession), 0);
         assert_eq!(count(&actions, ReadScreenAgain), 0);
         assert_eq!(actions.last(), Some(&EndReportSession));
+    }
+
+    /// Started by iOS ahead of the player and suspended out of view: the
+    /// run is never tracked, so its end is not offered as a crash. Opened
+    /// later, it is tracked from the first sight and read once.
+    #[test]
+    fn a_run_started_out_of_view_is_tracked_from_its_first_sight() {
+        let from_launch = |events: &[AppEvent]| {
+            let mut state = AppLifecycle::launching();
+            let mut done = Vec::new();
+            for &event in events {
+                let (next, actions) = state.next(event);
+                state = next;
+                done.extend_from_slice(actions);
+            }
+            (state, done)
+        };
+        let (state, actions) = from_launch(&[]);
+        assert_eq!(state.key(), "launching");
+        assert!(actions.is_empty());
+
+        let (state, actions) = from_launch(&[WillEnterForeground, WillResignActive]);
+        assert_eq!(state.key(), "launching");
+        assert!(actions.is_empty());
+
+        let (state, actions) = from_launch(&[DidBecomeActive]);
+        assert_eq!(state, AppLifecycle::default());
+        assert_eq!(actions, [ResumeReportSession, WakeAudio, ReadScreenAgain]);
+        // SDL and the iOS bridge can both report the first activation.
+        let (_, actions) = from_launch(&[DidBecomeActive, DidBecomeActive]);
+        assert_eq!(count(&actions, ResumeReportSession), 1);
+        assert_eq!(count(&actions, ReadScreenAgain), 1);
+
+        let (state, actions) = from_launch(&[WillEnterForeground, DidBecomeActive]);
+        assert_eq!(state, AppLifecycle::default());
+        assert_eq!(count(&actions, ResumeReportSession), 1);
+        assert_eq!(count(&actions, ReadScreenAgain), 1);
+        assert_eq!(count(&actions, SaveForBackground), 0);
     }
 
     #[test]

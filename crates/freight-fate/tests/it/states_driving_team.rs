@@ -1,6 +1,7 @@
 //! The co-driver driving whole loads through the real frame: the app's
 //! own tick, the player's controls, and the screens the road opens.
 
+use ff_core::app_lifecycle::AppEvent;
 use ff_core::models::business::LEASED_OWNER_OPERATOR;
 use ff_core::models::co_driver::{self, PairingReason};
 use ff_core::sim::weather::WeatherKind;
@@ -9,6 +10,7 @@ use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::{ArrivalState, FacilityArrivalState};
+use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::driving_team::{TeamDrive, TeamMode};
 
 use crate::states_driving_team_sleep_jump::a_scale_wanting_the_truck_in;
@@ -273,6 +275,43 @@ fn the_pause_menu_offers_a_co_driver_only_on_a_load_that_left_with_one() {
         rows.contains(&"Hand the wheel to Dan and sleep".to_string()),
         "{rows:?}"
     );
+}
+
+#[test]
+fn the_wheel_cannot_change_hands_from_pause_while_the_sound_is_held() {
+    let mut harness = team_ready();
+    harness.with_drive(|d, ctx| d.ensure_team(ctx));
+
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionBegan));
+    for row in [
+        "Hand the wheel to Dan and ride along",
+        "Hand the wheel to Dan and sleep",
+    ] {
+        harness.select_menu_item(row);
+        assert!(harness.state_is::<PauseMenuState>());
+        assert!(!harness.app.ctx.co_driver_away);
+    }
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionEnded));
+    harness.select_menu_item("Hand the wheel to Dan and ride along");
+    assert!(harness.state_is::<DrivingState>());
+    assert!(harness.app.ctx.co_driver_away);
+
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionBegan));
+    harness.select_menu_item("Take the wheel back");
+    assert!(harness.state_is::<PauseMenuState>());
+    assert!(harness.app.ctx.co_driver_away);
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionEnded));
+    harness.select_menu_item("Take the wheel back");
+    assert!(harness.state_is::<DrivingState>());
+    assert!(!harness.app.ctx.co_driver_away);
 }
 
 #[test]

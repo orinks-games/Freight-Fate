@@ -46,6 +46,9 @@ use crate::app::{GameContext, Say};
 use crate::states::base::{Menu, MenuItem, SimpleMenuState};
 use crate::states::driving::DrivingState;
 use crate::states::main_menu::TouchPracticeOfferState;
+use crate::states::main_menu_help_phone::{
+    render_phone_touch, FUEL_TOUCH_LINE, RADIO_POWER_TOUCH_LINE, SPEED_LIMIT_TOUCH_LINE,
+};
 
 mod board;
 mod choose_carrier;
@@ -256,8 +259,8 @@ pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<Strin
     } else {
         format!("Truck parked {}.", first_day_parked_location(ctx))
     };
-    if option.is_owner_operator() {
-        return vec![
+    let mut lines = if option.is_owner_operator() {
+        vec![
             format!(
                 "{prefix}First-day briefing: leased to {}.",
                 option.carrier_name
@@ -268,26 +271,37 @@ pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<Strin
                 fmt_grouped(p.money(), 0)
             ),
             "Fuel, repairs, wear, trailers, and reserves come out of your cash.".to_string(),
-            "Next: the dispatch board.".to_string(),
+        ]
+    } else {
+        let mut lines = vec![
+            format!("{prefix}First-day briefing: {}.", option.carrier_name),
+            where_line,
         ];
+        // Say how a hire got to an out-of-town carrier terminal.
+        if let Some(home) = travelled_from_home_city(ctx, p) {
+            lines.push(format!(
+                "The carrier paid your travel from {home} and a hotel."
+            ));
+        }
+        lines.extend([
+            "Carrier covers fuel, repairs, insurance, and trailers.".to_string(),
+            format!("Dispatch style: {}.", option.dispatch_profile().summary()),
+            "Dispatch assigns your loads. A refusal goes on your record.".to_string(),
+        ]);
+        lines
+    };
+    if crate::device::phone() && ctx.touch_hints() {
+        lines.extend(
+            [
+                FUEL_TOUCH_LINE,
+                SPEED_LIMIT_TOUCH_LINE,
+                RADIO_POWER_TOUCH_LINE,
+            ]
+            .into_iter()
+            .filter_map(|line| render_phone_touch(&ctx.bindings, line)),
+        );
     }
-    let mut lines = vec![
-        format!("{prefix}First-day briefing: {}.", option.carrier_name),
-        where_line,
-    ];
-    // A new hire whose carrier terminal is in another city got there on the
-    // carrier: say so, instead of letting the terminal city pass as home.
-    if let Some(home) = travelled_from_home_city(ctx, p) {
-        lines.push(format!(
-            "The carrier paid your travel from {home} and a hotel."
-        ));
-    }
-    lines.extend([
-        "Carrier covers fuel, repairs, insurance, and trailers.".to_string(),
-        format!("Dispatch style: {}.", option.dispatch_profile().summary()),
-        "Dispatch assigns your loads. A refusal goes on your record.".to_string(),
-        "Next: the dispatch board.".to_string(),
-    ]);
+    lines.push("Next: the dispatch board.".to_string());
     lines
 }
 

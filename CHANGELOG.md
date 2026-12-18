@@ -14,6 +14,8 @@
 
 ### Added
 
+- **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
+- **Delete account in the Online menu opens the orinks.net account deletion page.**
 - **You can pan the driving voice left or right in Settings, Speech.** Set it from 100 percent left to 100 percent right on supported voices.
 - **Nearly 400 more local AM and FM radio stations now come in across the United States and Quebec.** (Thanks to Jennifer, @lightsrage, #1062.)
 - **You can hear vehicles approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
@@ -101,13 +103,9 @@
 - **The career ladder goes to level 40, and experience past level 30 now counts.** The dispatch board shows nine offers from level 31.
 - **Levels 33 to 39 add experience pay for company drivers and lower settlement fees for owner-operators.**
 - **Billboards follow each state's and province's sign law, notice what you haul, and keep each country's holidays.**
-- **Settings, Audio now has Outside sounds volume and Road surface volume.** Birds, insects, rivers, seams and bridge joints no longer share a volume with weather or gameplay cues.
-- **Page Up and Page Down now move ten options at a time in every menu.**
-- **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
 - **Alt+Left and Alt+Right check your left or right mirror.** You hear whether that lane is clear while traffic audio focuses on that side.
 - **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
-- **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
 - **Take time off here is now offered at home.** Owner-operators find it at the terminal when the truck is parked at home.
 
 ### Changed
@@ -141,11 +139,7 @@
 - **Truck dealer rows give each tractor's miles per gallon, and the heavy hauler now costs 78,000 dollars.**
 - **Traffic glides smoothly between lanes, passes on two-lane highways, yields to your turn signal, and launches in waves from red lights.**
 - **Freeway traffic, passing vehicles and ramp cross traffic now use real recordings.** Vehicles driving alongside hold a steady exterior sound by lane.
-- **The GPS no longer calls out low bridges and weight limits.** Your route already clears every one of them.
-- **The player manual has been rewritten in a clearer, more conversational style and covers 2.0,** with new pages on hours of service, going home and time off.
-- **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
-- **F1 in a text field now repeats how the field works.**
-- **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
+- **The manual now covers hours of service, going home and time off in Career 2.0.**
 - **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.**
 - **A new career starts at your carrier's terminal, such as Northstar Freight Lines Chicago terminal.** Pick a region, a home city, then a carrier.
 - **The terminal says where your truck really is:** at your carrier's terminal, a facility, a truck stop, or just the city.
@@ -161,6 +155,7 @@
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **The terminal's Logbook help now says it reads your hours left to drive.** Those lines come first, before the recent entries.
 - **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
 - **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
 
@@ -179,34 +174,29 @@
 - **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
 - **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
-- **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
 - **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.
-
-### Removed
-
-- **Tires no longer whine on grooved concrete.**
 
 ### Fixed
 
+- **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
+- **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
+- **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
+- **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Roadside speed limits and curve advisories now match your dashboard units.** Automatic switches to kilometres per hour in Canada.
 - **Shifting up or down from neutral on keyboard now engages the fitting gear while rolling.** First gear still engages from a stop.
 - **Driving readouts translate weigh station exits, truck limits, grades, and signed highway directions.**
 - **Downhill advisories, weigh station exit signs, and directions on highways with longer names no longer fall back to English.**
 - **Resting before loading no longer says your delivery is late.** Rest prompts, wake-ups, and status readouts state that the delivery deadline starts after loading.
 - **The HUD speed limit sign now matches the spoken speed limit when a heavy-traffic zone is inactive.** Off-peak drives no longer show a phantom heavy-traffic limit.
-- **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
 - **Brazilian Portuguese uses a complete retranslation, and clocks, dates, exits, pacenotes, and assembled readouts now translate.** Spoken times use 24-hour format outside English, and HUD weather and clock text match the selected language.
   Contributed by Tadeu Jr. ([@tadeujrtec](https://github.com/tadeujrtec)) in [issue #1068](https://github.com/orinks-games/Freight-Fate/issues/1068).
 - **Departure and merge directions now translate into every supported language.** Local route directions like Highway 11 south from Abbotsford no longer stay in English.
 - **Shifting through neutral between fifth and sixth now plays the splitter click.**
 - **You can now take a full 10-hour rest in the yard before moving after accepting a job.** Press T or open the pause menu.
-- **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Departure directions name the local road on more routes.** Leaving Abbotsford for Bellingham, you hear Highway 11 south toward the U.S. border.
-
 - **Raindrops sound softer on the windshield and roof, with less ticking.**
 - **Passing traffic no longer clicks or cuts out when a recording repeats.**
 - **Weather reports now say “1 mile” and “1 degree.”** Temperatures that round to zero lose the minus sign.
-- **Windows updates now replace files even when their size and timestamp stay the same.**
 - **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
 - **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.
   Contributed by Tim ([@trssharp](https://github.com/trssharp)) in [PR #1052](https://github.com/orinks-games/Freight-Fate/pull/1052).
@@ -222,7 +212,6 @@
 - **The redline warning is said once while the automatic gearbox shifts up out of it.**
 - **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
 - **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
-- **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
 - **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
 - **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
 - **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
@@ -259,20 +248,17 @@
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
 - **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
 - **Cruise eases in behind slow traffic in faster driving modes instead of braking hard.** Time slows while you close on a vehicle you cannot pass.
-- **The engine brake no longer comes on for short dips, mild grades or a lower limit on flat road.** It still comes on for long descents. (Reported by Armstrong25)
-- **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
+- **The engine brake stays off through short dips and still engages on long descents.** (Reported by Armstrong25)
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2 and US-54.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
 - **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
-- **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
-- **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
+- **On Windows, you can quit the game while using a third-party SAPI voice.**
 - **Loading at a pickup no longer takes you off duty.**
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
-- **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.
 - **Stop names in the approach call and the stop menu start with a capital, and so does the parking line after the name,** such as "Travel center" and "Limited truck parking."
 - **A newly tuned station no longer reads out the last station's song.** Now playing waits for the new station's own title.
@@ -282,39 +268,16 @@
 - **Named river and bridge announcements no longer get crowded out by roadside chatter.**
 - **Every river you hear under the truck is now named.** Rivers near a town, a billboard or another river used to pass with no name.
 - **Relayed pickups now keep highway driving until the shipper's streets begin, then hand off to speed keeper and slow for corners.**
-- **Saving a radio favorite keeps your place on the dial.** (#825)
-- **Call dispatch has a Back option to hang up.** (#823)
-- **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
+- **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Birds and insects fade as you pick up speed.** Slow down or open the driver’s window to hear more outside.
 - **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
 - **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
-- **Cruise no longer slows on the highway for a town limit past your exit,** then speeds up again before the exit. It eases to its exit speed by the exit.
-- **The ramp curve warning comes before the exit when the truck needs more room than the exit lane to slow.**
-- **The GPS no longer calls a speed limit drop that lies past the exit you are taking.**
 - **Automatic upshifts under power now clunk once, with a softer cue so the rev drop stays clear, and highway ambience no longer has repeating beeps.** Crossing a ramp light on yellow no longer chimes green.
 - **The Golden Gate Bridge is now named on northbound trips.**
 - **Deliveries no longer end at a freeway exit miles short of town.** Dallas to Tyler now drives US 69 into Tyler.
 - **The truck dealer no longer offers the standard rig for nothing.** It is listed only if you own it.
 - **The truck's starter gives way to a brief idle before the engine revs up to build air.**
 - **Automatic gear changes start with a softer clunk so the drop in revs is easier to hear.**
-- **The engine cab sound no longer has a short, phasey echo.**
-- **The Logbook now includes driving, unloading and 30-minute breaks in its entries and daily totals.**
-- **Weather reports and alerts now use the selected language.** Players hear over a thousand fewer English lines.
-- **Town streets at the start and end of a road no longer get the highway's speed limit.** Where no sign is mapped, the town limit applies instead.
-- **Mac VoiceOver users regain immediate key response after switching back to the game.** (Johann Tan, @johanntan; [#810](https://github.com/orinks-games/Freight-Fate/pull/810).)
-- **Chains no longer wear fast in the first 2 miles of bare road.** That leaves room to stop and take them off.
-- **Holding chain speed on cruise no longer wears the chains as if you were speeding.**
-- **Cruise now keeps the truck at chain speed downhill.** It used to drift over and wear the chains faster.
-- **"Too fast for chains" is now spoken every time you go over, not once per drive.**
-- **A co-driver braking downhill no longer cancels their own chain stop.** Chains stayed on bare road and broke.
-- **Co-driver June's name no longer changes to the month in Vietnamese or Turkish.**
-- **Chain work your co-driver does no longer adds to your fatigue.** You get one note per job when you wake.
-- **A chain control no longer cites a truck that was already on the grade when the snow began.**
-- **The chain law call no longer says "ahead".**
-- **A stop with a full lot at night still offers the 30-minute break and Save at this stop.** Only sleeping there is turned away.
-- **Sharp bend calls no longer come on straight road where a divided highway narrows to one road.**
-- **A sharp bend is called in time when cruise is still bringing the truck up to speed.** Pulling away from a yard, the first word of it used to be "too fast", already in the bend.
-- **Left curve calls say "left" again in every language.** They are spoken in English for now.
 - **Crossing into the District of Columbia now says "the District of Columbia."**
 - **Toll lines no longer say the word toll twice,** as in toll at Alligator Alley commercial toll.
 - **A roadside attraction board is no longer skipped when a joke board came just before it.**
@@ -331,25 +294,120 @@
 - **The delivery screen now reads deductibles, an uncovered balance, road tickets and any freight claim.** They had only reached the spoken summary.
 - **A team load's deadline no longer leaves room for a 10-hour sleep,** at any urgency.
 - **A refused load's settlement no longer reads a pay figure or an on-time bonus.** It says the receiver refused it.
-- **The hours of service countdown plays its old warning tone again.** It no longer sounds like a menu notice.
-- **Lines that were said twice or late are now said once, in order.** This covers the first drive, stop arrivals and leaving Settings.
-- **An open weigh station is announced once, then its exit signal.** The stop callout that repeated it is gone.
-- **Report a problem now says plainly when orinks.net cannot be reached.** It used to read the error text aloud.
-- **A successful cloud restore no longer leaves the newer-copy warning in the Cloud backup menu.**
 
 ### Mobile
 
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
-- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
-- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
 - **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
+- **On Android, the first-day briefing explains how to save your career and return to the main menu.**
+- **Closing the game from Android's recent apps screen no longer offers a problem report at the next start.** It also no longer reads the menu as it closes.
+- **On iPhone and iPad, Game Center now tracks 100 achievements across every category.** Already-earned badges backfill automatically the next time you sign in.
+- **On iPhone and iPad, Game Center signs you in and syncs achievements and leaderboards.** Open Game Center from the main menu to check status or view standings.
+- **On iPhone and iPad, custom actions let you navigate menus, steer, sound the horn, pause, and toggle pedals without swiping or holding.**
+- **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
+- **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
+- **On iOS 17 and later, VoiceOver Direct Touch waits for you to activate the game area.**
+- **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**
+- **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
+- **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
+- **On a phone or tablet, a three-finger hold while driving switches the radio on or off.** Touch gestures settings can move it.
+- **On a phone or tablet, every tap, flick and turn at the wheel can run another command.** Settings lists them under Driving gestures.
+- **On a phone or tablet, the holds at the wheel can run other commands too.** Gas and brake can swap holds, but always keep one.
+- **On a phone or tablet, spoken prompts and How to play name the gesture you chose for each command.**
+- **On a phone or tablet, menu gestures can run other commands too.** Settings lists them under Menu gestures.
+- **On iPhone and iPad, music or a podcast from another app always plays alongside the game.** There is no longer an Other apps' audio setting.
+- **On phones and tablets, How to play and the first-day briefing teach the fuel, speed limit, and radio power controls.**
+- **On iPhone and iPad, game sounds come back as soon as a phone call ends.** They could stay silent for up to 16 seconds.
+- **On iPhone and iPad, the game no longer reports a crash after iOS starts it in the background before you open it.** Game sounds start once the game is on screen.
+- **On iPhone and iPad, reopening after a normal closure or TestFlight update no longer triggers a crash report.**
+- **On a phone or tablet, a gesture given a radio tuning, volume or category command now works.**
+- **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+
+## 1.9.8 - 2026-12-16
+
+### Compatibility
+
+- **You can continue your 1.9.7 careers in 1.9.8.** Careers created in the 2.0 alpha still need 2.0.
+
+### Highlights
+
+- **Cruise holds highway speed past towns on the Interstate and slows for your exit.**
+- **You can arm Auto Jake on a gentle grade without losing speed at your cruise setting.**
+- **Even when the lot is full at night, you can save or take a 30-minute break.**
+- **You can turn down birds and insects without losing the sound of rain.** Road surface sounds have their own volume too.
+- **Page Up and Page Down let you skip ten choices at a time in long menus.**
+- **Windows updates now catch outdated files that used to get skipped.**
+
+### Added
+
+- **Settings, Audio adds separate controls for Outside sounds volume and Road surface volume.** They inherit your Weather sounds and Gameplay cues levels.
+- **Page Up and Page Down now move ten options at a time in every menu.**
+- **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
+- **The weekly Newspaper is available in Driver apps and Online.** It covers driver news, records and carrier standings from orinks.net.
+
+### Improved
+
+- **Menu music and internal radio stations now crossfade between tracks.** DJ breaks, jingles and ads play without gaps.
+
+### Removed
+
+- **Tires no longer whine on grooved concrete as they did in earlier 1.9 test builds.**
+
+### Fixed
+
+- **Windows updates replace outdated files even when their size and timestamp match.**
+- **Interstate speed limits stay at highway speeds past towns.** You still slow down for your exit.
+- **Auto Jake no longer brakes at cruising speed on mild grades.** Cruise uses service brakes for lower limits on level roads.
+- **Radio status says whether the station is a favorite.** Press O to save it or Shift+O to remove it. (#897)
+- **Saving a radio favorite keeps your place on the dial.** (#825)
+- **Call dispatch has a Back option to hang up.** (#823)
+- **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
+- **Changing your SAPI voice in Speech settings no longer crashes the game on Windows.**
+- **Cruise no longer slows for a town limit beyond your exit.** It slows for the ramp as you approach it.
+- **The ramp curve warning comes before the exit when the truck needs more room than the exit lane to slow.**
+- **The GPS no longer calls a speed limit drop that lies past the exit you are taking.**
+- **The engine no longer has a short echo inside the cab.**
+- **The Logbook now includes driving, unloading and 30-minute breaks in its entries and daily totals.**
+- **Weather reports and alerts now use your selected language.**
+- **Town streets at either end of a route use the town limit when no sign is mapped.**
+- **On Mac, keys respond immediately when you switch back to the game with VoiceOver.** (Johann Tan, @johanntan, [#810](https://github.com/orinks-games/Freight-Fate/pull/810))
+- **Chains no longer wear fast in the first 2 miles of bare road.** That leaves room to stop and take them off.
+- **Holding chain speed on cruise no longer wears the chains as if you were speeding.**
+- **Cruise now keeps the truck at chain speed downhill.**
+- **You hear "Too fast for chains" each time you exceed chain speed.**
+- **Left curve calls include the direction again in every language.** These calls still play in English.
+- **The hours of service countdown plays a chime again.** The alarm tone is still kept for a violation.
+- **Lines that were said twice or late are now said once, in order.** This covers the first drive, stop arrivals and leaving Settings.
+- **An open weigh station is announced once, then its exit signal.** The stop callout that repeated it is gone.
+- **Report a problem now says plainly when orinks.net cannot be reached.** It used to read the error text aloud.
+- **A successful cloud restore no longer leaves the newer-copy warning in the Cloud backup menu.**
+- **A co-driver who brakes downhill still stops to take off the chains on bare roads.**
+- **Co-driver June's name no longer changes to the month in Vietnamese or Turkish.**
+- **Chain work your co-driver does no longer adds to your fatigue.** You get one note per job when you wake.
+- **A chain control no longer cites a truck that was already on the grade when the snow began.**
+- **The chain law call no longer says "ahead".**
+- **A full lot at night still offers a 30-minute break and Save at this stop.** You need a space to sleep.
+- **Sharp bend calls no longer come on straight road where a divided highway narrows to one road.**
+- **Sharp bend warnings come early enough to slow down even while cruise is accelerating out of a yard.**
+
+### Changed
+
+- **The player manual has been rewritten in a clearer, more conversational style.** It walks through each part of the game step by step.
+- **The GPS no longer calls out low bridges and weight limits.** Your route already clears every one of them.
+- **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
+- **F1 in a text field now repeats how the field works.**
+- **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
+
+### Mobile
+
+- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
+- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** (SeanTerry, @SeanTerry01, [#851](https://github.com/orinks-games/Freight-Fate/pull/851))
 - **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
 - **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
 - **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
-- **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
-- **Closing the game from Android's recent apps screen no longer offers a problem report at the next start.** It also no longer reads the menu as it closes.
-- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
+- **On iPhone and iPad, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+- **On Android, Bluetooth keyboard arrows work in menus and while driving even on keyboards with volume wheels.** (SeanTerry, @SeanTerry01, [#853](https://github.com/orinks-games/Freight-Fate/pull/853))
 
 ## 1.9.7 - 2026-11-21
 

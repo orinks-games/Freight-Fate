@@ -451,7 +451,8 @@ impl CityMenuState {
             self.confirm_sleep_rested = true;
             ctx.audio.play("ui/warning");
             if ctx.touch_hints() {
-                ctx.say("Already rested. Double tap again to sleep anyway.");
+                let line = "Already rested. Double tap again to sleep anyway.";
+                ctx.say(&ctx.bindings.menu_line(line));
             } else {
                 ctx.say("Already rested. Enter again to sleep anyway.");
             }
@@ -1276,7 +1277,7 @@ impl Menu for CityMenuState {
         );
         items.push(
             MenuItem::new("Logbook", |s: &mut Self, ctx| s.logbook(ctx))
-                .help("Recent logbook entries."),
+                .help("Your hours left to drive, then recent logbook entries."),
         );
         items.push(
             MenuItem::new("Sleep 10 hours", |s: &mut Self, ctx| s.sleep(ctx)).help(

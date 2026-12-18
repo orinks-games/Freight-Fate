@@ -251,8 +251,18 @@ impl SettingsCategoryState {
             let note = if ctx.settings.lane_is_automated()
                 && ctx.controller.device() == ff_core::input_hints::TOUCH
             {
-                "Lane keeping full: the truck holds the lane, flick left or right to change lanes."
-                    .to_string()
+                use crate::bindings::{PairWords, TouchForm};
+                match ctx.bindings.lane_change_words(TouchForm::Mid) {
+                    PairWords::Default => "Lane keeping full: the truck holds the lane, flick \
+                                           left or right to change lanes."
+                        .to_string(),
+                    PairWords::Moved(lanes) => {
+                        format!("Lane keeping full: the truck holds the lane, {lanes}.")
+                    }
+                    PairWords::Missing => {
+                        "Lane keeping full: the truck holds the lane.".to_string()
+                    }
+                }
             } else if ctx.settings.lane_is_automated() {
                 format!(
                     "Lane keeping full: the truck holds the lane, tap {} or {} to change lanes.",
@@ -284,7 +294,7 @@ impl SettingsCategoryState {
         }
         if matches!(
             field,
-            "curve_callouts" | "predictive_cruise" | "speed_keeper"
+            "curve_callouts" | "predictive_cruise" | "speed_keeper" | "toggle_pedals"
         ) {
             // Input-accessibility aids and information layers, not realism
             // choices: they live outside the presets, so toggling one never
@@ -293,6 +303,7 @@ impl SettingsCategoryState {
             match field {
                 "curve_callouts" => s.curve_callouts = !s.curve_callouts,
                 "predictive_cruise" => s.predictive_cruise = !s.predictive_cruise,
+                "toggle_pedals" => s.toggle_pedals = !s.toggle_pedals,
                 _ => s.speed_keeper = !s.speed_keeper,
             }
             self.announce(ctx);

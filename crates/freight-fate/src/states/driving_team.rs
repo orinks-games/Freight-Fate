@@ -262,7 +262,7 @@ impl DrivingState {
     }
 
     /// Whether this held control is down: the co-driver's pedals while they
-    /// drive, the player's keyboard otherwise. The co-driver never steers
+    /// drive, the player's keys or touch holds otherwise. The co-driver never steers
     /// or touches the emergency brake; the assists do the one and the
     /// automatic braking the other.
     pub fn held(&self, ctx: &GameContext, action: Action) -> bool {
@@ -272,7 +272,7 @@ impl DrivingState {
                 Action::Brake => wheel.pedals.brake,
                 _ => false,
             },
-            None => ctx.bindings.pressed(&ctx.input, action),
+            None => ctx.control_held(action),
         }
     }
 
@@ -365,6 +365,7 @@ impl DrivingState {
         let Some(team) = self.team.as_mut() else {
             return;
         };
+        ctx.release_toggle_pedal();
         std::mem::swap(hos_mut_of(ctx), &mut team.off_wheel_hos);
         let player_rest_owed = !co_driver::fully_rested(&team.off_wheel_hos);
         let cycle_used_before = team.off_wheel_hos.cycle_used_min();

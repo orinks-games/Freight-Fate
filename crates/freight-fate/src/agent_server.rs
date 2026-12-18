@@ -227,6 +227,7 @@ pub enum Command {
         /// way the phone does while Practice gestures is open.
         length: Option<u16>,
     },
+    IosCustomAction(crate::app::ios_actions::CustomAction),
     /// Raw finger events through the shared recognizer, each at its time
     /// from the call's start.
     Fingers {
@@ -568,8 +569,7 @@ pub struct AgentPolicy {
     timed_hold: Option<(Key, f64)>,
     /// A `cruise` call in progress across frames.
     cruise_plan: Option<CruisePlan>,
-    /// The touch screen's translator, holding whatever a gesture hold keeps
-    /// down, the way `ios/ff_touch.m` feeds it.
+    /// The touch screen's translator, the way `ios/ff_touch.m` feeds it.
     touch: crate::touch::TouchInput,
     /// A timed `gesture` hold: what lifts it, the real seconds left, and
     /// the length it reports as it lifts.
@@ -849,6 +849,24 @@ impl AgentPolicy {
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));
+                text.push_str(&format!(
+                    "\nTOGGLE PEDALS: {}.",
+                    input.toggle_pedal_status()
+                ));
+                let moved = input.bindings().touch_saved();
+                text.push_str(&format!(
+                    "\nTOUCH BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
+                let moved = input.bindings().menu_saved();
+                text.push_str(&format!(
+                    "\nTOUCH MENU BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
+                text.push_str(&format!(
+                    "\nTOUCH HOLDS: {}.",
+                    input.touch_holds().describe()
+                ));
                 let (choice, main, event) = input.speech_state();
                 text.push_str(&format!(
                     "\nCLOUD RESUME: {:?}.",
@@ -999,6 +1017,11 @@ impl AgentPolicy {
                     if self.send_gesture(gesture, seconds, length, reply) {
                         break;
                     }
+                }
+                Command::IosCustomAction(action) => {
+                    input.queue_player_input(InputEvent::IosCustomAction(action));
+                    self.wait_until(PEDAL_SETTLE_SECONDS, Until::Elapsed, false, reply);
+                    break;
                 }
                 Command::Fingers { events } => {
                     if self.send_fingers(events, reply) {

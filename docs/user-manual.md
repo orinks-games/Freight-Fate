@@ -1319,6 +1319,10 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Lower game sounds during speech | Off by default. On, the engine, weather, outside sounds, and radio drop to half volume while the road voice speaks, then come back. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
 
+On iPhone and iPad, music and podcasts from other apps play alongside the
+game. The truck keeps driving if you lock the screen or switch apps, so
+pause before leaving if you want it to stop. Calls still pause the drive.
+
 Nearby traffic moves around the cab as vehicles approach, pass and fall behind. Headphones make front and rear positions easier to distinguish. Lane guidance, speech and the radio keep their usual positions.
 
 Passing vehicles and wipers use measurements by Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994.
@@ -1579,6 +1583,6 @@ If the truck won't move, check the basics first: fuel, engine, air pressure, and
 
 If your controller doesn't respond, see [If the controller doesn't respond](#if-the-controller-doesnt-respond).
 
-If you're trying to rest, T opens a supported stop when you're fully stopped or plans rest while rolling. You need to stop completely before shoulder sleep. For a missed destination exit, follow the turnaround guidance.
+Trying to rest? **T** plans a stop while rolling and opens a supported stop's services once you are stopped. For emergency shoulder sleep, come to a complete stop first. If you missed a destination exit, follow the turnaround guidance.
 
-If you can't resolve a problem while playing, open Problem reports. Where the game log is saved tells you where to find the record of what happened and what the game said. You can include it in a report. The log stays on your computer unless you share it.
+Still stuck, or ran into a bug? Open **Problem reports** in Settings or **Report a problem** on the main menu. **Where the game log is saved** shows where your session transcript and log live. They stay on your computer unless you choose to send a report.

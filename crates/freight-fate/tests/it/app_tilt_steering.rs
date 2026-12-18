@@ -277,6 +277,7 @@ fn a_sensor_found_missing_once_on_turns_the_switch_off() {
 fn leaving_the_app_stops_tilt_and_the_return_takes_level() {
     use ff_core::app_lifecycle::AppEvent;
     use freight_fate::states::base::InputEvent;
+    use freight_fate::states::driving::DrivingState;
     let mut harness = a_tilt_drive("Tilt Leave App", "full");
     assert_eq!(harness.app.ctx.tilt.state().level(), Some(0.0));
     harness
@@ -289,8 +290,12 @@ fn leaving_the_app_stops_tilt_and_the_return_takes_level() {
         .app
         .handle_event(&InputEvent::App(AppEvent::DidBecomeActive));
     tilt(&mut harness, Some(12.0), 0.1);
-    // Leaving at the wheel paused the drive; resuming takes level.
-    harness.app.ctx.pop_state();
+    // The iPhone drive kept running without tilt; no pause menu to dismiss.
+    assert!(harness
+        .app
+        .ctx
+        .state()
+        .is_some_and(|state| state.borrow().as_any().is::<DrivingState>()));
     frames(&mut harness, 0.5);
     assert_eq!(harness.app.ctx.tilt.state().key(), "live");
     assert_eq!(harness.app.ctx.tilt.state().level(), Some(12.0));

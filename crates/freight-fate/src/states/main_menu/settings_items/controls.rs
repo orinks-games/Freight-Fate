@@ -80,12 +80,22 @@ fn stepped(label: Label<SettingsCategoryState>, action: Adjust, help: &str) -> C
 /// The transmission row's help on a touch screen, naming the gestures the
 /// shift commands are on now.
 fn transmission_touch_help(ctx: &GameContext) -> String {
-    let up = ctx.touch_instruction(Action::ShiftUp);
-    let down = ctx.touch_instruction(Action::ShiftDown);
-    format!(
-        "Automatic shifts for you. In manual, the clutch works itself. \
-         {up} to shift up. {down} to shift down."
-    )
+    match (
+        ctx.touch_instruction(Action::ShiftUp),
+        ctx.touch_instruction(Action::ShiftDown),
+    ) {
+        (Some(up), Some(down)) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. \
+             {up} to shift up. {down} to shift down."
+        ),
+        (Some(up), None) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. {up} to shift up."
+        ),
+        (None, Some(down)) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. {down} to shift down."
+        ),
+        (None, None) => "Automatic shifts for you. In manual, the clutch works itself.".to_string(),
+    }
 }
 
 /// Map the label to the row it names, for keeping focus across a rebuild:

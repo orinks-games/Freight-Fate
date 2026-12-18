@@ -690,6 +690,7 @@ impl DrivingState {
 
     /// Owner-operator: their truck, their bill, and it is not refusable.
     pub fn roadside_repair_out_of_pocket(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         let cost = self.roadside_service_cost();
@@ -788,12 +789,8 @@ impl DrivingState {
             ctx.control_hint("engine")
         );
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, SayEvent::new().category(SpeechCategory::Safety));
     }
 
@@ -805,6 +802,7 @@ impl DrivingState {
     /// dispatch-trust layer, which reads the event; nothing here terminates
     /// anybody.
     pub fn carrier_grounds_the_tractor(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         {
@@ -930,12 +928,8 @@ impl DrivingState {
             ctx.control_hint("engine")
         );
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, SayEvent::new().category(SpeechCategory::Safety));
     }
 

@@ -417,6 +417,161 @@ fn test_the_restricted_zone_look_ahead_waits_for_the_spoken_warning() {
 
 const DT: f64 = 1.0 / 60.0;
 
+#[test]
+fn toggle_pedals_latches_keys_and_touch_and_releases_when_the_drive_is_covered() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::touch::Gesture;
+    let mut app = TestApp::new();
+    let d = a_drive(&mut app);
+    app.ctx.push_state_with(d, false);
+    app.ctx.settings.toggle_pedals = true;
+    let gas = InputEvent::key(Key::Up);
+    app.handle_event(&gas);
+    app.handle_event(&InputEvent::KeyDown {
+        key: Key::Up,
+        mods: Mods::NONE,
+        text: None,
+        repeat: true,
+    });
+    app.handle_event(&InputEvent::KeyUp { key: Key::Up, mods: Mods::NONE });
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    app.dispatch_gesture(Gesture::HoldLowerBegan);
+    app.dispatch_gesture(Gesture::HoldEnded);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    app.dispatch_gesture(Gesture::HoldLowerBegan);
+    app.dispatch_gesture(Gesture::HoldEnded);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    app.handle_event(&gas);
+    app.handle_event(&InputEvent::key(Key::Escape));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+}
+
+#[test]
+fn keyboard_disconnect_releases_toggle_pedals() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::touch::Gesture;
+
+    let mut app = TestApp::new();
+    let drive = a_drive(&mut app);
+    app.ctx.push_state_with(drive, false);
+    app.ctx.settings.toggle_pedals = true;
+    app.dispatch_gesture(Gesture::KeyboardConnected);
+    app.handle_event(&InputEvent::key(Key::Up));
+    app.handle_event(&InputEvent::key_up(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    app.dispatch_gesture(Gesture::KeyboardDisconnected);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(app.event_lines().iter().any(|line| line == "Gas released."));
+}
+
+#[test]
+fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    d.trip.truck.transmission.automatic = true;
+    d.trip.truck.transmission.gear = 1;
+    d.trip.truck.velocity_mps = 1.0;
+    let reverse = InputEvent::key(Key::Backspace);
+    d.handle_key_event(&mut app.ctx, &reverse);
+    assert!(!d.trip.truck.transmission.in_reverse());
+    d.trip.truck.velocity_mps = 0.0;
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Down));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    d.handle_key_event(&mut app.ctx, &reverse);
+    assert!(d.trip.truck.transmission.in_reverse());
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::W));
+    assert_eq!(d.trip.truck.transmission.gear, 1);
+}
+
+#[test]
+fn ios_custom_actions_toggle_gas_releases_the_parking_brake_when_air_is_ready() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    assert!(drive.trip.truck.parking_brake);
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    assert!(!drive.trip.truck.parking_brake);
+}
+
+#[test]
+fn ios_custom_actions_toggle_gas_speaks_after_parking_brake_release_on_shared_voice() {
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    app.ctx.settings.sapi_events = false;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    app.clear_speech();
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    let calls = app.main_calls();
+    assert!(
+        matches!(calls.as_slice(), [(brake, true), (gas, false)]
+            if brake.starts_with("Parking brake released.") && gas == "Gas latched."),
+        "{calls:?}"
+    );
+}
+
+#[test]
+fn ios_custom_actions_use_toggle_pedals_only_at_the_active_wheel() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::app::ios_actions::CustomAction::*;
+    use freight_fate::device::force_phone;
+    use freight_fate::states::driving_pause_states::PauseMenuState;
+    let mut app = TestApp::new();
+    force_phone(true);
+    let d = a_drive(&mut app);
+    app.ctx.push_state_with(d, false);
+    let send = |app: &mut TestApp, action| app.handle_event(&InputEvent::IosCustomAction(action));
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    app.ctx.settings.toggle_pedals = true;
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    send(&mut app, ToggleBrake);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    send(&mut app, ToggleBrake);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    send(&mut app, ToggleGas);
+    send(&mut app, Pause);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(app.ctx.state().unwrap().borrow().as_any().is::<PauseMenuState>());
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    force_phone(false);
+}
+
+#[test]
+fn toggle_pedals_works_the_manual_clutch_for_direction_selection_at_a_stop() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    app.ctx.settings.automatic_transmission = false;
+    d.trip.truck.transmission.automatic = false;
+    d.trip.truck.transmission.gear = 1;
+    d.trip.truck.velocity_mps = 0.0;
+    d.trip.truck.transmission.clutch = 0.0;
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Backspace));
+    assert!(d.trip.truck.transmission.in_reverse());
+    assert!(d.touch_clutch.pressed());
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::W));
+    assert_eq!(d.trip.truck.transmission.gear, 1);
+}
+
 /// Tap, release, press and hold through the catch window.
 fn catch_gesture(d: &mut DrivingState, app: &mut TestApp, throttle: bool, seconds_held: f64) {
     let run = |held: bool, seconds: f64, d: &mut DrivingState, app: &mut TestApp| {

@@ -286,3 +286,98 @@ fn cruise_holds_highway_speed_past_joplin_onto_us_69() {
     assert!(text.contains("US-69"), "the cue for US-69\n{text}");
     assert!(!text.contains("Speed limit drops to 25"), "{text}");
 }
+
+/// Staged two miles short of `at_mi` on I-55 out of Chicago with a 20-ton
+/// load, cruise at 65, Facility streets off. Traffic and random friction are
+/// off, so the limit is the only thing that could slow the truck.
+fn on_i55(destination: &str, at_mi: f64, total_mi: f64, label: &str) -> PlaytestHarness {
+    let opts = RoadOptions {
+        origin: Some("chicago_il_us".to_string()),
+        destination: Some(destination.to_string()),
+        seed: Some(7),
+        trip_seed: Some(7),
+        cargo: 20.0,
+        cargo_type: "general".to_string(),
+        lead: Some(2.0),
+        cruise: 65.0,
+        speed: 65.0,
+        sandbox: false,
+        ..Default::default()
+    };
+    let hit = Hit {
+        origin: "chicago_il_us".to_string(),
+        destination: destination.to_string(),
+        at_mi,
+        total_mi,
+        magnitude: 0.0,
+        run_mi: 0.0,
+        limit_mph: 65.0,
+        label: label.to_string(),
+        trip_seed: Some(7),
+        origin_location: None,
+    };
+    let mut harness = PlaytestHarness::new();
+    {
+        let s = &mut harness.app.ctx.settings;
+        s.facility_streets = false;
+        s.lane_keeping = "full".to_string();
+    }
+    harness.start_road_feature(&hit, &opts);
+    harness.with_drive(|d, _| {
+        // No work zone on the stretch driven either: a zone's limit is the
+        // zone's, not the town's.
+        d.trip
+            .zones
+            .retain(|z| z.end_mi < at_mi - 3.0 || z.start_mi > at_mi + 17.0);
+        assert!(d.truck().cargo_kg >= 19.0 * KG_PER_TON);
+    });
+    harness.clear_speech();
+    harness
+}
+
+/// Drives from two miles short of `at_mi` to 16 miles past it on cruise:
+/// never under 55, no damage, no roll, no drop to 40.
+fn holds_highway_speed(mut harness: PlaytestHarness, at_mi: f64) {
+    let start = harness.read_drive(|d| d.trip.position_mi);
+    assert!((start - (at_mi - 2.0)).abs() < 0.1, "{start}");
+    let until = at_mi + 16.0;
+    let mut slowest = f64::INFINITY;
+    let mut slowest_at = start;
+    for _ in 0..(FRAMES_PER_S * 60 * 20) {
+        frame(&mut harness);
+        let (mile, mph) = harness.read_drive(|d| (d.trip.position_mi, d.truck().speed_mph()));
+        if mph < slowest {
+            slowest = mph;
+            slowest_at = mile;
+        }
+        if mile >= until {
+            break;
+        }
+    }
+    let (mile, damage, cargo) = harness.read_drive(|d| {
+        (
+            d.trip.position_mi,
+            d.truck().damage_pct,
+            d.truck().cargo_damage_pct,
+        )
+    });
+    let text = harness.transcript_text();
+    assert!(mile >= until, "stopped short at {mile:.2}\n{text}");
+    assert!(
+        slowest >= 55.0,
+        "slowed to {slowest:.1} mph at mile {slowest_at:.2}\n{text}"
+    );
+    assert_eq!(damage, 0.0, "{text}");
+    assert_eq!(cargo, 0.0, "{text}");
+    assert!(!text.contains(ROLLED), "{text}");
+    assert!(!text.contains("Speed limit drops to 40"), "{text}");
+}
+
+#[test]
+fn cruise_holds_highway_speed_past_bloomington() {
+    let harness = on_i55("springfield_il_us", 126.0, 202.0, "Bloomington");
+    let raw = harness.read_drive(|d| d.trip.raw_corridor_limit_at(132.0));
+    // The legs' own reading off Bloomington's streets; the trip reads 70.
+    assert!(raw < 45.0, "{raw}");
+    holds_highway_speed(harness, 126.0);
+}

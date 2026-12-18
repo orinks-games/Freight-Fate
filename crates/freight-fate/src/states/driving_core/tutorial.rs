@@ -5,6 +5,7 @@ use ff_core::first_run::{FirstRun, FirstRunCue, FirstRunEvent, FirstRunStep, ROL
 use ff_core::sim::vehicle::TruckState;
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 
 use super::profile_mut_of;
 
@@ -63,14 +64,24 @@ impl Tutorial {
         let text = match cue {
             // On touch, gas releases the parking brake and drives, and a
             // shift works its own clutch.
-            FirstRunCue::AfterEngine if touch && automatic => {
-                "At air ready, swipe up and hold to release the parking brake and drive."
-                    .to_string()
-            }
+            FirstRunCue::AfterEngine if touch && automatic => ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    "At air ready, swipe up and hold to release the parking brake and drive.",
+                    |gas| format!("At air ready, {gas} to release the parking brake and drive."),
+                )
+                .unwrap_or_default(),
             FirstRunCue::AfterEngine if touch => {
-                "At air ready, swipe up and hold to release the parking brake, then flick up with \
-                 a second finger for first gear."
-                    .to_string()
+                let default = "At air ready, swipe up and hold to release the parking brake, then \
+                 flick up with a second finger for first gear.";
+                Self::touch_gas_and_gear(ctx, default, |gas, gear| match gear {
+                    Some(gear) => format!(
+                        "At air ready, {gas} to release the parking brake, then {gear} for \
+                         first gear."
+                    ),
+                    None => format!("At air ready, {gas} to release the parking brake."),
+                })
             }
             FirstRunCue::AfterEngine if automatic => format!(
                 "At air ready, press {} to release the parking brake, then hold {} to \
@@ -94,17 +105,19 @@ impl Tutorial {
             FirstRunCue::BrakeReleasedManual => {
                 "Parking brake released. Shift into first gear.".to_string()
             }
-            FirstRunCue::InGear if touch => "In gear. Swipe up and hold to accelerate.".to_string(),
+            FirstRunCue::InGear if touch => ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Opening,
+                    "In gear. Swipe up and hold to accelerate.",
+                    |gas| format!("In gear. {gas} to accelerate."),
+                )
+                .unwrap_or_else(|| "In gear.".to_string()),
             FirstRunCue::InGear => format!(
                 "In gear. Hold {} to accelerate.",
                 ctx.control_hint("accelerate")
             ),
-            FirstRunCue::Rolling if touch => format!(
-                "Rolling. {} for your speed. Tap with three fingers, then double tap, for a \
-                 full report. Flick up with two fingers for all the controls. Brake hard at \
-                 a hazard warning. Swipe down deep and hold to stop fast.",
-                ctx.touch_instruction(crate::bindings::Action::Speed)
-            ),
+            FirstRunCue::Rolling if touch => Self::touch_rolling(ctx),
             FirstRunCue::Rolling => format!(
                 "Rolling. {} for your speed, {} for a full report, {} for all the controls. Brake \
                  hard at a hazard warning. {} stops fast.",
@@ -118,13 +131,73 @@ impl Tutorial {
         ctx.say_with(text, Say::queued());
     }
 
+    /// A line naming gas and the gear up together: `default` while both
+    /// read as the default layout has them, else `moved(gas, gear)` with
+    /// the gear's words, if any gesture shifts up, in the middle of a
+    /// sentence.
+    fn touch_gas_and_gear(
+        ctx: &GameContext,
+        default: &str,
+        moved: impl FnOnce(&str, Option<&str>) -> String,
+    ) -> String {
+        let commands = [Action::Accelerate, Action::ShiftUp].map(TouchCommand::Action);
+        if ctx.bindings.touch_at_default(&commands) {
+            return default.to_string();
+        }
+        let gas = ctx
+            .touch_instruction_mid(Action::Accelerate)
+            .unwrap_or_default();
+        let gear = ctx.touch_instruction_mid(Action::ShiftUp);
+        moved(&gas, gear.as_deref())
+    }
+
+    /// The first rolling cue on touch: speed, the full report, the help
+    /// and the emergency brake, each on the gesture that runs it.
+    fn touch_rolling(ctx: &GameContext) -> String {
+        let speed = ctx.touch_instruction(Action::Speed);
+        let fixed = [
+            TouchCommand::Action(Action::Status),
+            TouchCommand::Help,
+            TouchCommand::Action(Action::EmergencyBrake),
+        ];
+        if let (Some(touch_instruction), true) = (&speed, ctx.bindings.touch_at_default(&fixed)) {
+            return format!(
+                "Rolling. {touch_instruction} for your speed. Tap with three fingers, then double tap, for a \
+                 full report. Flick up with two fingers for all the controls. Brake hard at \
+                 a hazard warning. Swipe down deep and hold to stop fast."
+            );
+        }
+        let words = |command| ctx.bindings.touch_words(command, TouchForm::Opening);
+        let mut line = "Rolling.".to_string();
+        if let Some(speed) = speed {
+            line.push_str(&format!(" {speed} for your speed."));
+        }
+        if let Some(status) = words(TouchCommand::Action(Action::Status)) {
+            line.push_str(&format!(" {status} for a full report."));
+        }
+        if let Some(help) = words(TouchCommand::Help) {
+            line.push_str(&format!(" {help} for all the controls."));
+        }
+        line.push_str(" Brake hard at a hazard warning.");
+        if let Some(stop) = words(TouchCommand::Action(Action::EmergencyBrake)) {
+            line.push_str(&format!(" {stop} to stop fast."));
+        }
+        line
+    }
+
     fn reminder_text(ctx: &GameContext, step: FirstRunStep, truck: Option<&TruckState>) -> String {
         let touch = ctx.touch_hints();
         let brake_set = truck.is_some_and(|t| t.parking_brake);
         let air_ready = truck.is_some_and(|t| t.air_ready());
         if step == FirstRunStep::StartEngine {
             return if touch {
-                "Reminder: turn two fingers right to start the engine.".to_string()
+                ctx.touch_line(
+                    TouchCommand::StartEngine,
+                    TouchForm::Mid,
+                    "Reminder: turn two fingers right to start the engine.",
+                    |engine| format!("Reminder: {engine} to start the engine."),
+                )
+                .unwrap_or_else(|| "Reminder: start the engine.".to_string())
             } else {
                 format!(
                     "Reminder: press {} to start the engine.",
@@ -133,8 +206,15 @@ impl Tutorial {
             };
         }
         if brake_set && air_ready && touch {
-            "Reminder: air is ready. Swipe up and hold to release the parking brake and drive."
-                .to_string()
+            ctx.touch_action_line(
+                Action::Accelerate,
+                TouchForm::Opening,
+                "Reminder: air is ready. Swipe up and hold to release the parking brake and drive.",
+                |gas| {
+                    format!("Reminder: air is ready. {gas} to release the parking brake and drive.")
+                },
+            )
+            .unwrap_or_default()
         } else if brake_set && air_ready {
             // The timer does not know the compressor finished: "wait for
             // air" right after "Air ready" contradicted the truck (agent
@@ -144,9 +224,19 @@ impl Tutorial {
                 ctx.control_hint("parking_brake")
             )
         } else if brake_set && touch {
-            "Reminder: wait for air pressure to reach 100 psi, then swipe up and hold to \
-             release the parking brake and drive."
-                .to_string()
+            ctx.touch_action_line(
+                Action::Accelerate,
+                TouchForm::Mid,
+                "Reminder: wait for air pressure to reach 100 psi, then swipe up and hold to \
+                 release the parking brake and drive.",
+                |gas| {
+                    format!(
+                        "Reminder: wait for air pressure to reach 100 psi, then {gas} to release \
+                         the parking brake and drive."
+                    )
+                },
+            )
+            .unwrap_or_default()
         } else if brake_set {
             format!(
                 "Reminder: wait for air pressure to reach 100 psi, then press {} to release \
@@ -154,7 +244,13 @@ impl Tutorial {
                 ctx.control_hint("parking_brake")
             )
         } else if touch {
-            "Reminder: hold a pedal and flick up with a second finger for first gear.".to_string()
+            ctx.touch_action_line(
+                Action::ShiftUp,
+                TouchForm::Mid,
+                "Reminder: hold a pedal and flick up with a second finger for first gear.",
+                |gear| format!("Reminder: {gear} for first gear."),
+            )
+            .unwrap_or_else(|| "Reminder: shift into first gear.".to_string())
         } else {
             format!(
                 "Reminder: hold {}, select {}, then release the clutch.",
@@ -168,7 +264,13 @@ impl Tutorial {
 impl Instructor for Tutorial {
     fn begin(&mut self, ctx: &mut GameContext) {
         let text = if ctx.touch_hints() {
-            "Your first run. Turn two fingers right to start the engine.".to_string()
+            ctx.touch_line(
+                TouchCommand::StartEngine,
+                TouchForm::Opening,
+                "Your first run. Turn two fingers right to start the engine.",
+                |engine| format!("Your first run. {engine} to start the engine."),
+            )
+            .unwrap_or_else(|| "Your first run.".to_string())
         } else {
             format!(
                 "Your first run. Press {} to start the engine.",

@@ -5,12 +5,13 @@ use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::hos::{duration_text, HosClock};
 
 use crate::app::{GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::controller::{ControllerAction, ControllerButton};
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::online_presence::PAUSED_ACTIVITY;
 use crate::states::base::{
-    default_handle_gesture, end_sentence, InputEvent, Label, Menu, MenuCore, MenuItem,
+    default_handle_menu_command, end_sentence, InputEvent, Label, Menu, MenuCore, MenuItem,
     SimpleMenuState,
 };
 use crate::states::city::CityMenuState;
@@ -33,7 +34,6 @@ use crate::states::main_menu::{
     MainMenuState, SettingsState, CAREER_ACHIEVEMENTS_HELP,
 };
 use crate::states::online_states::DriversOnlineState;
-use crate::touch::Gesture;
 
 /// Discard unsaved driver state before returning to the title.
 ///
@@ -377,6 +377,9 @@ impl PauseMenuState {
     /// The command list over the drive, as the three-finger tap opens it: a
     /// command chosen there runs on the resumed drive.
     fn driving_commands(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         self.leave_pause();
         ctx.resume_event_speech();
         ctx.pop_state();
@@ -580,6 +583,9 @@ impl PauseMenuState {
     }
 
     fn resume(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         ctx.audio.play("ui/unpause");
         // Anything that reached the voice while the menu was up describes a
         // road the player was not on. They come back to the road as it is
@@ -946,13 +952,13 @@ impl Menu for PauseMenuState {
         self.resume(ctx);
     }
 
-    /// The two-finger double tap pauses and resumes, as Start does.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture == Gesture::MagicTap {
+    /// Resume from pause resumes, as Start does.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command == MenuCommand::Resume {
             self.resume(ctx);
             return true;
         }
-        default_handle_gesture(self, ctx, gesture)
+        default_handle_menu_command(self, ctx, command)
     }
 }
 

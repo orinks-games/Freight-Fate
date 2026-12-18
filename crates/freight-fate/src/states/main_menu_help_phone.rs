@@ -14,6 +14,33 @@
 //! player moves: each page says once which group of the three-finger tap
 //! list it is in.
 
+use crate::bindings::KeyBindings;
+
+use super::main_menu_help_moved::{render_touch, COMMAND_LIST_TOUCH_TEMPLATE};
+
+pub(super) const FUEL_TOUCH_LINE: &str = "To hear fuel and remaining range, {{do:fuel}}.";
+pub(super) const SPEED_LIMIT_TOUCH_LINE: &str =
+    "To hear the posted limit, the zone, and how far over you are, {{do:speed_limit}}.";
+pub(super) const RADIO_POWER_TOUCH_LINE: &str = "{{do:radio}} to switch the radio on or off.";
+
+pub(super) fn render_phone_touch(b: &KeyBindings, line: &str) -> Option<String> {
+    render_touch(b, line).or_else(|| {
+        let fallback = match line {
+            FUEL_TOUCH_LINE => {
+                "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel."
+            }
+            SPEED_LIMIT_TOUCH_LINE => {
+                "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit."
+            }
+            COMMAND_LIST_TOUCH_TEMPLATE => {
+                "Scrub with two fingers to pause, then open Driving commands. Flick to a command and double tap to run it."
+            }
+            _ => return None,
+        };
+        Some(fallback.to_string())
+    })
+}
+
 /// Lines a phone or tablet build reads differently: `(desktop line, with a
 /// keyboard, by touch)`, `None` leaving the line out. Phones have no
 /// personal playlists (their Playlists folder is out of the player's reach),
@@ -50,12 +77,12 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward.",
         Some("With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward."),
-        Some("The radio plays while the engine runs. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
+        Some("The radio plays while the engine runs. {{do:radio}} to switch it on or off. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
     ),
     (
         "Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, your playlists, favorites, and broadcast or web stations.",
         Some("Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, favorites, and broadcast or web stations."),
-        Some("Radio and CB on the three-finger tap list turns the radio on or off, saves favorites, and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
+        Some("Radio and CB on the three-finger tap list saves favorites and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
     ),
     (
         "Hold Shift to change volume in ten percent steps: Page Up or semicolon raises it, Page Down or apostrophe lowers it.",
@@ -105,7 +132,7 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "How do I change stations or play my own music? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes. Put playlist files in the Playlists folder inside your saves folder. Radio status gives its location.",
         Some("How do I change stations? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes."),
-        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the three-finger tap list."),
+        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off."),
     ),
     (
         "Can I play in braille only? Set Output to braille only under Settings, Speech. It needs NVDA or JAWS.",
@@ -196,15 +223,17 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Double tap to signal for an announced exit or cancel the signal.",
             "Everything else is on the three-finger tap list. Tap with three fingers, flick to a command, and double tap to run it.",
             "Its first row is the Status menu, with Route, Driver, Map, and Radio reports, plus Driver apps.",
-            "Under Speed and cruise, Posted speed limit reads the limit, the zone, and how far over you are. Safe speed is there too.",
+            SPEED_LIMIT_TOUCH_LINE,
+            "Safe speed is under Speed and cruise.",
             "Under Road and stops are Grade, Weather, and Lane position, which also says whether the lane beside you is open.",
             "Rest stop, also under Road and stops, plans rest while moving or opens a nearby stop when fully stopped.",
             "Repeat the last announcement is on the list. Repeat the last CB chatter, under Radio and CB, gives its current distance.",
             "Where am I has the state, the road, the town or nearest town, the direction, and the county.",
-            "Under Truck, Fuel reads fuel and range.",
+            FUEL_TOUCH_LINE,
             "Under Hours and clock, Clock reads the clock, deadline, and nearest hours limit. Time at the wheel reads how long you have driven since your last rest. What ends this shift adds the rest stops you can reach.",
             "Tap with two fingers to stop the driving event voice. Flick down with two fingers to pause. Flick up with two fingers for the wheel's help.",
             "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio.",
+            RADIO_POWER_TOUCH_LINE,
             "Most gestures can be moved under Settings, Gameplay, Controls, then Touch gestures. These pages follow your assignments.",
         ],
     ),
@@ -347,7 +376,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "I missed my exit. What now? Keep driving and follow the turnaround guidance. {{do:route}} for the distance left.",
             "The truck will not move. What should I check? Fuel, the engine, air pressure, and the parking brake. Damage, worn parts, or a suspended CDL can also stop you.",
             "How do I know when a hill ends? Grade, under Road and stops on the list, reads the grade under the wheels and the next one worth planning for.",
-            "How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the list.",
+            "How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off.",
             "Can I hear a weather warning again? With live weather on, the Weather app under Driver apps lists active alerts. A two-finger flick left also steps back through recent messages.",
             "Can I steer myself? Yes. Choose the Realistic preset, or set lane keeping to off, under Settings, Gameplay, Driving assistance.",
         ],

@@ -354,6 +354,9 @@ impl PauseMenuState {
     }
 
     fn hand_over(&mut self, ctx: &mut GameContext, mode: TeamMode) {
+        if ctx.sound_held() {
+            return;
+        }
         let line = self
             .drive()
             .with(ctx, |d, ctx| {
@@ -368,6 +371,9 @@ impl PauseMenuState {
     }
 
     fn take_the_wheel_back(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         let lines = self
             .drive()
             .with(ctx, |d, ctx| d.wake_and_take_wheel_back(ctx))

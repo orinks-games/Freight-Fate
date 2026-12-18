@@ -286,6 +286,7 @@ revision {} is waiting in the Cloud backup menu",
 
     pub(super) fn upload_slot(&self, name: &str, pending: Pending) {
         let _transfer = self.transfer.read().unwrap();
+        let identity = self.identity.lock().unwrap().clone();
         if !self
             .state
             .lock()
@@ -366,7 +367,7 @@ copy no longer exists; restarting the slot fresh"
                 return;
             }
         }
-        let identity = match self.identity.lock().unwrap().clone() {
+        let identity = match identity {
             Some(id) => id,
             None => {
                 self.finish_auth_backup(name, &snapshot, token);
@@ -382,7 +383,23 @@ copy no longer exists; restarting the slot fresh"
             meaningful_play.as_ref(),
             self.transport.as_ref(),
         );
-        if truthy(result.get("ok")) {
+        let accepted = truthy(result.get("ok"));
+        let still_current = self
+            .identity
+            .lock()
+            .unwrap()
+            .as_ref()
+            .is_some_and(|current| {
+                if accepted {
+                    current.driver_id == identity.driver_id
+                } else {
+                    current == &identity
+                }
+            });
+        if !still_current {
+            return;
+        }
+        if accepted {
             let revision = json_int(result.get("revision")).unwrap_or(0);
             self.sync_state.record_synced_for_driver(
                 name,

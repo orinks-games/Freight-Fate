@@ -149,7 +149,11 @@ impl<S: 'static> MenuItem<S> {
     /// iPad player can connect a keyboard mid-session.
     pub fn help_text(&self, state: &S, ctx: &GameContext) -> String {
         match &self.touch_help {
-            Some(touch) if ctx.touch_hints() => touch.text(state, ctx),
+            // A touch line names the gestures the player's menu layout has.
+            Some(touch) if ctx.touch_hints() => {
+                let text = touch.text(state, ctx);
+                ctx.bindings.menu_line(&text).into_owned()
+            }
             _ => self.help.text(state, ctx),
         }
     }
@@ -234,10 +238,8 @@ impl<S> MenuCore<S> {
     /// The intro help for the device in use, picked as it is spoken.
     pub fn intro(&self, ctx: &GameContext) -> String {
         if ctx.touch_hints() {
-            return self
-                .touch_help
-                .clone()
-                .unwrap_or_else(|| TOUCH_INTRO_HELP.to_string());
+            let help = self.touch_help.as_deref().unwrap_or(TOUCH_INTRO_HELP);
+            return ctx.bindings.menu_line(help).into_owned();
         }
         self.intro_help.clone()
     }
@@ -365,11 +367,21 @@ pub trait Menu: Sized + 'static {
         default_handle_event(self, ctx, event)
     }
 
-    /// A touch gesture the menu answers itself: a tap reads the focused row
-    /// again, the way VoiceOver's does. The pause menu also takes the
-    /// two-finger double tap, which no other menu answers.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: crate::touch::Gesture) -> bool {
-        default_handle_gesture(self, ctx, gesture)
+    /// A touch gesture with no menu row that the menu answers itself; none
+    /// does by default. Gestures with a row arrive as a menu command.
+    fn handle_gesture(&mut self, _ctx: &mut GameContext, _gesture: crate::touch::Gesture) -> bool {
+        false
+    }
+
+    /// A menu command the menu answers itself: Read it again reads the
+    /// focused row, the way VoiceOver's tap does. The pause menu also takes
+    /// Resume from pause, which no other menu answers.
+    fn handle_menu_command(
+        &mut self,
+        ctx: &mut GameContext,
+        command: crate::bindings::MenuCommand,
+    ) -> bool {
+        default_handle_menu_command(self, ctx, command)
     }
 
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
@@ -605,6 +617,13 @@ macro_rules! impl_state_for_menu {
             ) -> bool {
                 <Self as $crate::states::base::Menu>::handle_gesture(self, ctx, gesture)
             }
+            fn handle_menu_command(
+                &mut self,
+                ctx: &mut $crate::app::GameContext,
+                command: $crate::bindings::MenuCommand,
+            ) -> bool {
+                <Self as $crate::states::base::Menu>::handle_menu_command(self, ctx, command)
+            }
             fn on_controller_disconnect(&mut self, ctx: &mut $crate::app::GameContext) {
                 <Self as $crate::states::base::Menu>::on_controller_disconnect(self, ctx)
             }
@@ -798,13 +817,14 @@ pub fn default_handle_controller<S: Menu>(menu: &mut S, ctx: &mut GameContext, e
     }
 }
 
-/// The provided [`Menu::handle_gesture`]: a tap reads the focused row.
-pub fn default_handle_gesture<S: Menu>(
+/// The provided [`Menu::handle_menu_command`]: Read it again reads the
+/// focused row.
+pub fn default_handle_menu_command<S: Menu>(
     menu: &mut S,
     ctx: &mut GameContext,
-    gesture: crate::touch::Gesture,
+    command: crate::bindings::MenuCommand,
 ) -> bool {
-    if gesture != crate::touch::Gesture::Tap {
+    if command != crate::bindings::MenuCommand::ReadAgain {
         return false;
     }
     menu.speak_current(ctx);

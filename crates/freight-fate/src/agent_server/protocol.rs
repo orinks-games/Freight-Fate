@@ -100,9 +100,6 @@ fn scenario_properties() -> Value {
         "out_of_service_events": {"type": "integer"},
         "rested": {"type": "boolean"},
         "first_run": {"type": "boolean"},
-        "touch_gestures": {"type": "boolean"},
-        "tilt_steering": {"type": "boolean"},
-        "phone": {"type": "boolean", "description": "true plays this run as an iPhone with no hardware keyboard: the phone's menus, settings rows and help, and prompts that name gestures; false goes back to the desktop"},
         "fatigue": {"type": "number", "description": "0 to 100; 40 worn, 60 drowsy, 80 severe"},
         "hos_driving_min": {"type": "number"},
         "hos_duty_min": {"type": "number"},
@@ -115,8 +112,11 @@ fn scenario_properties() -> Value {
         "board_load_to": {"type": "string", "description": "a city or a facility by name (SCI Cross Dock): the next dispatch board adds a load delivered there as its last row"},
         "came_from": {"type": "string"},
         "newspaper": {"type": "string", "description": "a file holding a driver newspaper issue in the site's body (crates/ff-core/src/newspaper/fixture_issue.json is a made-up one) for the game to hold, or none for no issue"},
-        "settings": {"type": "object"},
     });
+    properties["touch_gestures"] = json!({"type": "boolean"});
+    properties["tilt_steering"] = json!({"type": "boolean"});
+    properties["phone"] = json!({"type": "boolean", "description": "true plays this run as an iPhone with no hardware keyboard: the phone's menus, settings rows and help, and prompts that name gestures; false goes back to the desktop"});
+    properties["settings"] = json!({"type": "object", "description": "Setting names and values, e.g. toggle_pedals: true"});
     for key in [
         "co_driver_driving_min",
         "co_driver_duty_min",
@@ -265,13 +265,23 @@ fn tools_list() -> Value {
             &["key", "seconds"],
         ),
         tool(
+            "ios_action",
+            "Invoke a fixed iOS custom action after UIKit, through the game's input dispatch. \
+             Menu: next_option, previous_option, next_value, previous_value, choose, back. \
+             Wheel: steer_left, steer_right, horn, pause, driving_commands, toggle_gas, toggle_brake. \
+             Actions outside their active context do nothing, as on iPhone and iPad.",
+            json!({"name": {"type": "string"}}),
+            &["name"],
+        ),
+        tool(
             "gesture",
             "Send an iPhone touch gesture by name, through the same translator and \
              dispatch the touch screen uses, then reply with what was heard. Names: tap, \
              double_tap, flick_up/down/left/right, two_finger_tap, two_finger_double_tap, \
              two_finger_scrub, two_finger_flick_up/down/left/right, two_finger_hold, \
-             two_finger_turn_right/left, three_finger_tap, three_finger_flick_up/down/\
-             left/right, gas_hold, brake_hold, steer_left_hold, steer_right_hold, \
+             two_finger_turn_right/left, three_finger_tap, three_finger_hold, \
+             three_finger_flick_up/down/left/right, gas_hold, brake_hold, \
+             steer_left_hold, steer_right_hold, \
              deep_swipe, still_hold, lift, gas_hold_tap, gas_hold_double_tap, \
              gas_hold_flick_up/down/left/right, the same six for brake_hold_, \
              second_finger_steer_left/right, second_finger_lift, and keyboard_disconnected \
@@ -279,7 +289,18 @@ fn tools_list() -> Value {
              hold stays down until \
              lift, or give seconds and the game lifts it, as pedal does. A deep swipe \
              grows out of a brake hold, so send brake_hold first, then deep_swipe. \
-             status reports the touch mode and, at the wheel, what a double tap answers. \
+             At the wheel a gesture runs the command Settings, Touch gestures, Driving \
+             gestures has on it; scenario settings touch_bindings moves them \
+             (id=command;id=command). A hold keeps its held control (gas, brake, \
+             steering, emergency brake, straighten, horn) pressed until the lift, or \
+             runs a one-time command once as it begins; a second finger's steer hold \
+             runs what the same one-finger hold runs. In a menu a gesture runs the \
+             menu command Settings, Touch gestures, Menu gestures has on it; scenario \
+             settings touch_menu_bindings moves them (id=command, ids such as \
+             next_option, choose, read_again, back), and a swipe and hold runs what \
+             the flick in its direction runs. status reports the touch mode, the moved \
+             gestures at the wheel and in menus, what the holds are pressing and, at \
+             the wheel, what the road's answer would do. \
              length (points) on a timed one-finger hold, a deep_swipe or a lift sends \
              how far the finger travelled as it lifts, which Practice gestures reads.",
             json!({
@@ -930,6 +951,12 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             }
             Ok(Command::Pedal { key, seconds })
         }
+        "ios_action" => args
+            .get("name")
+            .and_then(Value::as_str)
+            .and_then(crate::app::ios_actions::CustomAction::from_id)
+            .map(Command::IosCustomAction)
+            .ok_or_else(|| "Unknown iOS custom action.".to_string()),
         "gesture" => {
             let name = args
                 .get("name")

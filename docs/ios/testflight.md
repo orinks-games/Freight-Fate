@@ -12,11 +12,21 @@ to the desktop snapshot. A push build never goes to the Friends group. Its
 
 Uploads run one at a time. A run in flight is never cancelled, and GitHub keeps
 only the newest waiting run, so a burst of merges builds the first commit and
-then the latest one. A push that changes only files the app does not ship (the
-roadmap, agent notes, other workflows) builds nothing.
-A push whose every commit says `[skip ios]` (a desktop-only change) builds
-nothing either. For a merged pull request, put the tag in its title, since the
-merge commit carries the title.
+then the latest one.
+
+A push builds only when it changes something the app is built from: iOS code,
+shared game code, world data, sounds, translations or the build setup. A push
+that changes only documentation, the changelog, tests, the Android app, the
+agent server or other workflows builds nothing. The changelog and the manual
+are bundled into the app, so a text-only change reaches the phone with the
+next build. `.github/scripts/ios-needs-build.sh` holds the full rule, and a
+file it does not know about builds.
+
+Two tags change this. A push whose every commit says `[skip ios]` (a
+desktop-only change) builds nothing. A commit that says `[build ios]` builds
+whatever it changed. For a merged pull request, put the tag in its title,
+since the merge commit carries the title. A manual run (below) also builds
+any commit.
 
 The build number is the next one after the highest already in TestFlight, so
 push builds and dispatched builds never reuse a number.

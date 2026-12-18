@@ -265,3 +265,20 @@ fn force_controller(app: &mut TestApp) {
     c.set_id_pending(false);
     c.note_controller();
 }
+
+#[test]
+fn other_apps_audio_is_not_a_setting_on_desktop_or_iphone() {
+    let mut app = TestApp::new();
+    app.push_state(SettingsCategoryState::new("audio"));
+    assert!(!labels::<SettingsCategoryState>(&app)
+        .iter()
+        .any(|row| row.starts_with("Other apps' audio")));
+    app.ctx.pop_state();
+    app.ctx.run_deferred();
+
+    let _phone = Phone::on(&mut app);
+    app.push_state(SettingsCategoryState::new("audio"));
+    assert!(!labels::<SettingsCategoryState>(&app)
+        .iter()
+        .any(|row| row.starts_with("Other apps' audio")));
+}

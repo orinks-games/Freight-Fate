@@ -7,7 +7,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::bindings::Action;
 use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
-use freight_fate::states::base::{InputEvent, Key};
+use freight_fate::states::base::InputEvent;
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::{DRIVE_PHASE_DELIVERY, PULL_OVER_LIGHTS};
 use freight_fate::states::driving_menu_states::{DrivingCommandsState, DrivingStatusState};
@@ -337,8 +337,8 @@ fn two_finger_tap_stops_speech_at_the_wheel_and_in_menus() {
             .ctx
             .bindings
             .touch_command(Gesture::TwoFingerTap),
-        None,
-        "two-finger tap is not a slot any more"
+        Some(freight_fate::bindings::TouchCommand::StopSpeech),
+        "two-finger tap stops speech by default"
     );
     let before = harness.app.speech().stop_event_calls();
     harness.app.dispatch_gesture(Gesture::TwoFingerTap);
@@ -463,10 +463,6 @@ fn with_lesson<R>(harness: &mut PlaytestHarness, f: impl FnOnce(&mut DrivingStat
     f(school.drive_mut())
 }
 
-fn bound_key(harness: &PlaytestHarness, action: Action) -> Key {
-    harness.app.ctx.bindings.chords(action)[0].key
-}
-
 #[test]
 fn in_a_lesson_a_deep_swipe_while_moving_holds_the_emergency_brake() {
     let mut harness = a_lesson("Touch School Deep Swipe");
@@ -475,25 +471,23 @@ fn in_a_lesson_a_deep_swipe_while_moving_holds_the_emergency_brake() {
         drive.trip.truck.parking_brake = false;
         drive.trip.truck.velocity_mps = 30.0 / MPH_PER_MPS;
     });
-    let emergency = bound_key(&harness, Action::EmergencyBrake);
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::HoldLowerBegan);
     touch(&mut harness, &mut input, Gesture::DeepSwipeDownBegan);
-    assert!(!harness.app.ctx.input.physically_down(Key::Down));
-    assert!(harness.app.ctx.input.physically_down(emergency));
+    assert!(!harness.app.ctx.control_held(Action::Brake));
+    assert!(harness.app.ctx.control_held(Action::EmergencyBrake));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(emergency));
+    assert!(!harness.app.ctx.control_held(Action::EmergencyBrake));
 }
 
 #[test]
 fn in_a_lesson_a_still_hold_straightens_the_wheel() {
     let mut harness = a_lesson("Touch School Straighten");
-    let straighten = bound_key(&harness, Action::Straighten);
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::StillHoldBegan);
-    assert!(harness.app.ctx.input.physically_down(straighten));
+    assert!(harness.app.ctx.control_held(Action::Straighten));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(straighten));
+    assert!(!harness.app.ctx.control_held(Action::Straighten));
 }
 
 #[test]
@@ -511,5 +505,5 @@ fn in_a_lesson_gas_releases_the_parking_brake_first() {
         .trip
         .truck
         .parking_brake));
-    assert!(harness.app.ctx.input.physically_down(Key::Up));
+    assert!(harness.app.ctx.control_held(Action::Accelerate));
 }

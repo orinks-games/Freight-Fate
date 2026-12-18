@@ -21,10 +21,14 @@ the game first.
 
 With VoiceOver on, the game screen is a direct-touch area (silent on touch on
 iOS 17 and later): once VoiceOver focus lands on it (it does at launch), your
-gestures go straight to the game. VoiceOver's own standard actions are also
-answered.
+gestures go straight to the game. Keep Direct Touch enabled in VoiceOver
+for touch navigation and driving. VoiceOver's double tap, escape scrub,
+magic tap and three-finger scroll are also answered when Direct Touch is
+off, but single-finger swipes then don't navigate the game's menus.
 
-In menus, and the readers and prompts outside the drive:
+In menus, and the readers and prompts outside the drive, these are the
+defaults. Each gesture runs a menu command, and Settings, Gameplay, Controls,
+Touch gestures, Menu gestures puts another command on it:
 
 | Gesture | Does | Key |
 |---|---|---|
@@ -33,7 +37,6 @@ In menus, and the readers and prompts outside the drive:
 | Swipe and hold, or the deep swipe | The flick in that direction, once | as the flick |
 | Tap | Read the focused row or line again | none |
 | Double tap, or VoiceOver double tap | Choose | Enter |
-| VoiceOver swipe up / down (direct touch off) | Previous / next row | Up / Down |
 | Two-finger tap | Stop speech, on every screen | Control |
 | Two-finger double tap (magic tap) | Resume from the pause menu; nothing in other menus | none |
 | Two-finger flick up | Help | F1 |
@@ -42,6 +45,26 @@ In menus, and the readers and prompts outside the drive:
 | Three-finger flick up / down | Top / bottom of the list | Home / End |
 | Three-finger flick left / right | Ten rows back / forward, or the previous / next page where a list has pages | Page Up / Page Down |
 | Three-finger tap | What the screen can tell you: the job board's market summary, the weather along a route on the route picker, a download's progress | Tab |
+
+The menu commands are Next option, Previous option, Next value, Previous
+value, Choose, Read it again, Stop speech, Resume from pause, Help, Go back,
+Previous message, Next message, First option, Last option, Ten options back,
+Ten options forward, Screen summary and Nothing. Several gestures may run one
+command. Next option, Previous option and Choose always keep a gesture. A
+change that would take the last gesture from one of them swaps it onto the
+gesture that ran the chosen command, or is refused when no gesture did. A
+saved layout without one gets that command's default gesture back on load.
+Reset every touch gesture to its default resets the menu gestures too.
+
+Some gestures stay fixed in menus. The two-finger scrub always goes back,
+and VoiceOver's own double tap chooses. A swipe and hold, the deep swipe and a
+second finger's swipe and hold run what the flick in their direction runs, once.
+Hold still and the two-finger hold do nothing. Name fields and Practice
+gestures keep their own gestures. Practice gestures leaves on two of the
+gesture that runs Go back, or two scrubs.
+
+Menu help, How to play and the menu prompts name the gestures the player's
+layout has. With the default layout they read as the table above.
 
 In a name field the flicks keep the keys they had: flick left and right
 review the letters, flick up and down are Up and Down, a three-finger tap
@@ -105,16 +128,30 @@ Other driving gestures:
 | Two-finger double tap (magic tap) | Pause |
 | Three-finger flick up | Route and location |
 | Three-finger flick down | Road ahead |
+| Three-finger hold | Radio on or off |
 
-The tap, flick up and down, second-finger and multi-finger slots can be moved
-to any other command in Settings, Gameplay, Controls, Touch gestures, the way
-keyboard keys and controller buttons can. A two-finger flick down or scrub
-pauses, a two-finger flick up is help, two-finger flicks left and right review
-messages, and three-finger flicks left and right tune the radio. Everything
+The tables give the defaults. Every gesture in them can be given another
+command in Settings, Gameplay, Controls, Touch gestures, Driving gestures, the
+way keyboard keys and controller buttons can. The two-finger scrub is the one
+exception. It always pauses. Spoken prompts and How to play name the gestures
+the player chose.
+
+A hold can run a held control (Accelerate, Brake, Steer left, Steer right,
+Emergency brake, Straighten up, Horn) until you lift, or a one-time command,
+which runs once as the hold begins. Accelerate and Brake always keep a hold.
+Putting one of them where the other is swaps the two holds. A change that
+would leave one with no hold is refused. A second finger's swipe left or right
+and hold runs what the same one-finger swipe and hold runs. The deep swipe
+grows out of the swipe down and hold, so with Nothing on the deep swipe the
+swipe down's command carries on. The three-finger hold runs a one-time command
+only. By default a
+two-finger flick down also pauses, a two-finger flick up is help, two-finger
+flicks left and right review messages, and three-finger flicks left and right
+tune the radio. Everything
 else is on the driving command list: a three-finger tap opens it, flick to a
 command, and double tap runs it. The Status menu is its first row, so a three-finger tap
 and then a double tap opens it. The pause menu's second row, Driving commands,
-opens the same list, and the Touch gestures screen can put it on any slot as
+opens the same list, and Driving gestures can put it on any gesture as
 "Driving command list". A command chosen from the list resumes the drive and
 runs. The game opts out of iOS's three-finger editing gestures (undo, redo and
 the shortcut bar, iOS 13 and later) so they do not take the tap. The list is
@@ -188,9 +225,7 @@ The game recognises the two-finger scrub itself (two or more quick reversals
 of sideways direction within about a second, decided when the fingers lift),
 so it goes back with direct touch on as well as off. Because of that, the
 two-finger flicks left and right arrive when the fingers lift rather than
-mid-stroke. VoiceOver's adjustable swipes (up and down with VoiceOver focus on
-the game and direct touch off) move through a menu's rows, since they are then
-the only way through a list.
+mid-stroke.
 
 ## How gestures are recognised
 
@@ -207,7 +242,7 @@ only: "New gesture reading", off by default.
   timestamps and ticks it on the same clock each frame, so a slow frame
   cannot turn a flick into a hold. The haptics are the same table either
   way. VoiceOver's own actions (double tap with direct touch off, the
-  adjustable swipes, the escape scrub, the magic tap, the three-finger
+  escape scrub, the magic tap, the three-finger
   scroll) are not finger events and arrive the same way with the row on or
   off.
 - Switching lets go of anything a finger was holding first: a pedal, the
@@ -362,6 +397,10 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   Bluetooth device going away, pauses it too. Coming back reads the pause
   menu from its title; any other screen reads its focused row again. The
   rules are `ff_core::app_lifecycle`.
+- VoiceOver's Direct Touch is off while a call or sound interruption is in
+  progress, or while the game is inactive. It is available again when the
+  game is active and neither the interruption nor an open text field or
+  keyboard is in the way. iOS controls focus and gestures on the call screen.
 - Going to the background saves the career, with the drive in progress
   where it was, so iOS ending the app there loses nothing: Continue resumes
   the drive at that spot, parked. When the app comes back the save points at
@@ -382,26 +421,35 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   BASS (which had no Simulator device); speech is heard there. The game
   sets the `AVAudioSession` category to Playback before the audio engine
   opens (`ios/ff_lifecycle.m`), so it plays with the ring/silent switch on
-  silent, and stops other apps' audio while it plays. cpal stops and resumes
-  its stream around an interruption; the game asks for the session again
-  when it is active.
+  silent and mixes with other apps. The background audio mode lets the
+  drive and its audio continue without drawing the window. The game
+  saves a parked checkpoint on entry and refreshes it every 30 seconds
+  at the wheel; iOS need not warn the game before ending it.
 
 ## Manual VoiceOver test checklist
 
-- Leaving and coming back, mid-drive at speed: take a call, pull down
-  Control Center, press the lock button, and swipe up to the Home screen.
-  Each time the truck stops where it was, and coming back reads "Paused."
-  and the focused row. Do it again from a menu (Status, the terminal): the
-  focused row is read once.
+- At cruise speed with lane keeping on, press the lock button, then unlock
+  and check that the truck covered ground while the cab was audible.
+  Repeat by leaving for the Home screen or another app. From a menu
+  (Status, the terminal), coming back reads the focused row once.
+- Start music or an audiobook in another app and return to the game.
+  Listen for both that app and the cab; Settings, Audio has no switch for it.
 - An alarm or timer going off mid-drive pauses the drive; the game's sound
   comes back when it is dismissed.
 - With the ring/silent switch on silent, the game's sound plays.
 - Unplug wired headphones or switch off Bluetooth headphones mid-drive: the
   drive pauses, as a controller unplugged does.
 - Mid-drive, swipe up to the app switcher and swipe the game away. Open it
-  again and Continue: the drive resumes where it was, not at the last stop.
+  again and Continue: the drive resumes parked at its latest checkpoint,
+  not at the last stop. The game does not offer a crash report.
 
 - Test with VoiceOver on and off; on iOS 17 or later, confirm direct touch is silent when the screen is touched.
+- With VoiceOver on, receive a call at the wheel. Answer from the banner
+  using VoiceOver, check that the cab goes quiet, then hang up. The drive
+  stays paused and game gestures work again. Repeat with the phone locked.
+  Open Control Center or the app switcher and return; game gestures should
+  not take over system gestures while away.
+- With VoiceOver on, focus the Freight Fate touch area in the main menu and in Settings. It is not announced as adjustable.
 - Help and practice say the core rule first: a flick is one step, a swipe and hold is continuous.
 - At the centre, corners and every edge: swipe up and hold for gas, lift and hear the truck coast; swipe down and hold for brake. Edge strokes must not open Control Center, Notification Center or the app switcher on the first swipe.
 - Flick up with cruise off: the first time it sets the current speed, after that it resumes the last one. Flick down with cruise off does nothing and says nothing; a short brake swipe must not set cruise. With cruise on, flicks raise and lower the target. Flick left and right for one lane each.
@@ -427,7 +475,8 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
 - At the wheel with tilt steering on, turn the phone from portrait to landscape: the screen stays put. Open the pause menu and turn it: the screen turns. Resume holding the phone tilted: the new pose is level.
 - Put "Set tilt level" on a gesture slot, tilt the phone a little at the wheel, run it, and hear "Level set."; the truck no longer drifts.
 - Repeat the tilt checks with VoiceOver on.
-- Verify magic tap pauses, a three-finger hold does nothing, the three-finger double tap does nothing, and the haptics switch changes feedback.
+- With the engine running, hold three fingers at the wheel. Hear the radio switch off or on, without sounding the horn or opening the command list. Lift and hold again to switch it back.
+- Verify magic tap pauses, the three-finger double tap does nothing, and the haptics switch changes feedback.
 - Enter Practice gestures from the main menu row, flick up: it is named as a flick, never as an arrow key. Flick down with two fingers, wait ten seconds, and flick down again: practice closes. Verify the first-drive practice offer appears once.
 - Pause the drive: Driving commands is the second row. Open it, choose a radio command: the drive resumes and the command runs.
 - On Touch gestures, put "Driving command list" on the tap: a tap at the wheel opens the list.

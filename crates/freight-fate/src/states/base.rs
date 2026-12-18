@@ -39,8 +39,8 @@ mod menu;
 
 pub use menu::{
     default_announce_entry, default_enter, default_go_back, default_handle_controller,
-    default_handle_event, default_handle_gesture, DynamicLabel, Label, Menu, MenuAction, MenuCore,
-    MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
+    default_handle_event, default_handle_menu_command, DynamicLabel, Label, Menu, MenuAction,
+    MenuCore, MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
 };
 
 // -- spoken helpers ---------------------------------------------------------------
@@ -99,6 +99,12 @@ pub enum InputEvent {
     /// A touch gesture on iPhone or iPad. The state takes it with
     /// [`State::handle_gesture`], or the app presses the key it stands for.
     Gesture(Gesture),
+    IosCustomAction(crate::app::ios_actions::CustomAction),
+    /// A raw finger over the talking keyboard
+    /// ([`ff_core::touch::keyboard`]), its position in fractions of the
+    /// screen from the top left. Only a text field gets these, and only on
+    /// a phone whose screen reader is suspended.
+    Finger(ff_core::touch::FingerEvent),
     /// A phone app leaving or coming back, or its sound taken or lost
     /// (`ff_core::app_lifecycle`). The app takes it; no state sees it.
     App(ff_core::app_lifecycle::AppEvent),
@@ -247,6 +253,34 @@ pub trait State: AsAny {
     /// the drive) has the app press the gesture's key instead.
     fn handle_gesture(&mut self, _ctx: &mut GameContext, _gesture: Gesture) -> bool {
         false
+    }
+
+    fn handle_ios_custom_action(
+        &mut self,
+        _ctx: &mut GameContext,
+        _action: crate::app::ios_actions::CustomAction,
+    ) {
+    }
+
+    /// A menu command a touch gesture ran on this screen, which the screen
+    /// answers itself (reading the row again, resuming from pause). `false`
+    /// has the app press the command's key, if it has one.
+    fn handle_menu_command(
+        &mut self,
+        _ctx: &mut GameContext,
+        _command: crate::bindings::MenuCommand,
+    ) -> bool {
+        false
+    }
+
+    /// Touch holds let go of these controls (the fingers lifted, or the app
+    /// left). Gas, brake and steering are read each frame and need nothing
+    /// here; the drive stops the horn.
+    fn touch_controls_released(
+        &mut self,
+        _ctx: &mut GameContext,
+        _released: &[ff_core::touch_holds::HeldControl],
+    ) {
     }
 
     /// Controller buttons a plain keyboard-driven state understands,
@@ -671,9 +705,13 @@ impl State for TimedMessageState {
         }
     }
 
-    /// A tap reads the status again, as Enter does.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the status again, as Enter does.
+    fn handle_menu_command(
+        &mut self,
+        ctx: &mut GameContext,
+        command: crate::bindings::MenuCommand,
+    ) -> bool {
+        if command != crate::bindings::MenuCommand::ReadAgain {
             return false;
         }
         ctx.say(&self.status);

@@ -8,6 +8,7 @@
 //! gesture does where it lands. Nothing here touches a platform, so every
 //! rule is tested on the desktop.
 
+pub mod keyboard;
 pub mod recognizer;
 
 /// A gesture a touch screen recognized: the native surface on iPhone and
@@ -43,9 +44,9 @@ pub enum Gesture {
     MagicTap,
     /// VoiceOver's double tap, when direct touch is not active.
     Activate,
-    /// VoiceOver's swipe up on the adjustable element.
+    /// Legacy VoiceOver adjustable swipe up, available for scripted input.
     Increment,
-    /// VoiceOver's swipe down on the adjustable element.
+    /// Legacy VoiceOver adjustable swipe down, available for scripted input.
     Decrement,
     /// A second finger's tap while gas is held.
     UpperHoldTap,
@@ -84,6 +85,9 @@ pub enum Gesture {
     RotateRight,
     /// Two fingers turned left (stop the engine).
     RotateLeft,
+    /// Three fingers held still anywhere (the radio on or off, by default).
+    /// It fires once; lifting sends nothing.
+    ThreeFingerHoldBegan,
     /// A hardware keyboard connected or went away.
     KeyboardConnected,
     KeyboardDisconnected,
@@ -150,6 +154,7 @@ impl Gesture {
             47 => Gesture::RotateLeft,
             48 => Gesture::KeyboardConnected,
             49 => Gesture::KeyboardDisconnected,
+            50 => Gesture::ThreeFingerHoldBegan,
             travel
                 if (TRAVEL_CODE_BASE..=TRAVEL_CODE_BASE + i32::from(MAX_TRAVEL_POINTS))
                     .contains(&travel) =>
@@ -185,6 +190,7 @@ impl Gesture {
             | G::HoldRightBegan
             | G::StillHoldBegan
             | G::HornHoldBegan
+            | G::ThreeFingerHoldBegan
             | G::SecondSteerLeftBegan
             | G::SecondSteerRightBegan
             | G::SecondSteerEnded
@@ -239,6 +245,7 @@ const NAMES: &[(Gesture, &str)] = &[
     (Gesture::RotateRight, "two_finger_turn_right"),
     (Gesture::RotateLeft, "two_finger_turn_left"),
     (Gesture::ThreeFingerTap, "three_finger_tap"),
+    (Gesture::ThreeFingerHoldBegan, "three_finger_hold"),
     (Gesture::ThreeFingerSwipeUp, "three_finger_flick_up"),
     (Gesture::ThreeFingerSwipeDown, "three_finger_flick_down"),
     (Gesture::ThreeFingerSwipeLeft, "three_finger_flick_left"),
