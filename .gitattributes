@@ -9,6 +9,9 @@ tools/appimage/*.desktop text eol=lf
 # Marked -text so no checkout can newline-convert the pack. Git's own binary
 # detection already spares it, this just refuses to depend on that.
 assets/sounds.pak -text
+# Release builds add the credits to the pack verbatim. Keep its checksum
+# identical on Windows, Linux and macOS.
+assets/sounds/CREDITS.md text eol=lf
 
 # ff-bake copies these data files into world.ffdata byte for byte (the
 # baked TEXT_FILES), so a checkout's line endings would reach the container

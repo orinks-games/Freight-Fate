@@ -511,15 +511,7 @@ mod tests {
         );
 
         let overlay = dir.path().join("overlay");
-        std::fs::create_dir_all(overlay.join("engine_stereo").join("ladder")).unwrap();
-        for entry in crate::pack_sounds::REQUIRED_LICENSED_ENGINE_ENTRIES {
-            let bytes: &[u8] = if *entry == "engine_stereo/ladder/bands.json" {
-                br#"{"loops":[{"key":"engine_stereo/ladder/idle","rpm":600.0,"role":"both"}]}"#
-            } else {
-                b"wav"
-            };
-            std::fs::write(overlay.join(entry), bytes).unwrap();
-        }
+        crate::pack_sounds::write_test_stereo_ladder(&overlay);
         ff_core::assets_pack::write_pack_with_base(
             Some(&pkg.join("sounds.pak")),
             &src,

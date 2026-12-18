@@ -68,19 +68,44 @@ fn has_legacy_stereo_ring(names: &[String]) -> bool {
         .all(|req| names.iter().any(|n| n == req))
 }
 
-fn ladder_manifest_has_running_loop(pack: &SoundPack) -> Result<bool> {
-    let Some(bytes) = pack.read("engine_stereo/ladder/bands.json") else {
-        return Ok(false);
-    };
+/// A single idle clip can keep the runtime from falling back to the old
+/// five-band engine. Check the whole declared ladder before shipping it.
+fn verify_stereo_ladder(pack: &SoundPack) -> Result<()> {
+    let bytes = pack
+        .read("engine_stereo/ladder/bands.json")
+        .ok_or_else(|| "Missing engine_stereo/ladder/bands.json".to_string())?;
     let manifest: LadderManifest = serde_json::from_slice(&bytes).map_err(|err| {
         format!("engine_stereo/ladder/bands.json is not valid ladder JSON: {err}")
     })?;
-    Ok(manifest.loops.iter().any(|row| {
-        row.key.starts_with(STEREO_LADDER_PREFIX)
-            && (300.0..=3000.0).contains(&row.rpm)
-            && matches!(row.role.as_str(), "pull" | "both")
-            && pack.has(&format!("{}.wav", row.key))
-    }))
+    let mut running = false;
+    for row in &manifest.loops {
+        if !row.key.starts_with(STEREO_LADDER_PREFIX)
+            || !(300.0..=3000.0).contains(&row.rpm)
+            || !matches!(row.role.as_str(), "pull" | "both" | "coast")
+        {
+            return Err(format!("Invalid stereo engine band {}", row.key));
+        }
+        let file = format!("{}.wav", row.key);
+        if !pack.has(&file) {
+            return Err(format!("Missing declared stereo engine loop {file}"));
+        }
+        running |= row.key != "engine_stereo/ladder/idle" && row.role != "coast";
+    }
+    if !running {
+        return Err("No non-idle stereo engine pull loop".into());
+    }
+
+    // Learn Game Sounds uses a running band in both ears. Follow the
+    // catalog so changing that recording does not require a second edit.
+    for cue in ff_core::sound_catalog::catalog_entries().flat_map(|entry| entry.plays) {
+        if cue.key.starts_with(STEREO_LADDER_PREFIX)
+            && !pack.has(&format!("{}.wav", cue.key))
+            && (cue.fallback.is_empty() || !pack.has(&format!("{}.wav", cue.fallback)))
+        {
+            return Err(format!("Missing engine demonstration clip {}", cue.key));
+        }
+    }
+    Ok(())
 }
 
 /// Return any required licensed stereo cab engine entries missing from `names`.
@@ -98,7 +123,7 @@ pub fn missing_licensed_engine_entries(names: &[String]) -> Vec<&'static str> {
 }
 
 /// Fail loudly if `path` is missing any licensed stereo cab engine entry or
-/// carries a ladder band table with no available non-coast running loop.
+/// carries an incomplete engine ladder.
 pub fn verify_licensed_engine_in_pack(path: &Path) -> Result<()> {
     let pack = SoundPack::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let names = pack.names();
@@ -112,13 +137,9 @@ pub fn verify_licensed_engine_in_pack(path: &Path) -> Result<()> {
             missing.join(", ")
         ));
     }
-    if !has_legacy_stereo_ring(&names) && !ladder_manifest_has_running_loop(&pack)? {
-        return Err(format!(
-            "Sound pack {} has engine_stereo/ladder/bands.json with no available non-coast \
-             running loop, so the stereo cab engine would be silent; rebuild with a complete \
-             ladder overlay",
-            path.display()
-        ));
+    if pack.has("engine_stereo/ladder/bands.json") {
+        verify_stereo_ladder(&pack)
+            .map_err(|err| format!("Sound pack {}: {err}", path.display()))?;
     }
     Ok(())
 }
@@ -242,6 +263,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
 }
 
 #[cfg(test)]
+pub(crate) fn write_test_stereo_ladder(overlay: &Path) {
+    std::fs::create_dir_all(overlay.join("engine_stereo").join("ladder")).unwrap();
+    for entry in REQUIRED_LICENSED_ENGINE_ENTRIES {
+        let bytes: &[u8] = if *entry == "engine_stereo/ladder/bands.json" {
+            br#"{"loops":[
+                {"key":"engine_stereo/ladder/idle","rpm":600.0,"role":"both"},
+                {"key":"engine_stereo/ladder/p1310","rpm":1310.0,"role":"pull"}
+            ]}"#
+        } else {
+            b"wav"
+        };
+        std::fs::write(overlay.join(entry), bytes).unwrap();
+    }
+    std::fs::write(overlay.join("engine_stereo/ladder/p1310.wav"), b"pull").unwrap();
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -267,7 +305,6 @@ mod tests {
         let overlay = assets.join("sounds-licensed");
         std::fs::create_dir_all(sounds.join("vehicle")).unwrap();
         std::fs::create_dir_all(sounds.join("engine")).unwrap();
-        std::fs::create_dir_all(overlay.join("engine_stereo").join("ladder")).unwrap();
         std::fs::write(sounds.join("vehicle/horn.ogg"), b"base-horn").unwrap();
         std::fs::write(sounds.join("engine/idle.wav"), b"legacy-engine").unwrap();
         let base_pack = assets.join("sounds.pak");
@@ -276,14 +313,7 @@ mod tests {
         // Without the licensed overlay, verification refuses the pack.
         assert!(verify_licensed_engine_in_pack(&base_pack).is_err());
 
-        for entry in REQUIRED_LICENSED_ENGINE_ENTRIES {
-            let bytes: &[u8] = if *entry == "engine_stereo/ladder/bands.json" {
-                br#"{"loops":[{"key":"engine_stereo/ladder/idle","rpm":600.0,"role":"both"}]}"#
-            } else {
-                b"wav"
-            };
-            std::fs::write(overlay.join(entry), bytes).unwrap();
-        }
+        write_test_stereo_ladder(&overlay);
         let staged = dir.path().join("staged_sounds.pak");
         stage_effects_pack(&assets, &staged, None).unwrap();
         verify_licensed_engine_in_pack(&staged).unwrap();
@@ -294,15 +324,52 @@ mod tests {
             assert!(names.iter().any(|n| n == entry));
         }
 
-        // A ladder manifest naming no available non-coast loop is refused.
+        // Even one missing band must be reported by name.
         std::fs::write(
             overlay.join("engine_stereo/ladder/bands.json"),
-            br#"{"loops":[{"key":"engine_stereo/ladder/missing","rpm":1300.0,"role":"pull"}]}"#,
+            br#"{"loops":[
+                {"key":"engine_stereo/ladder/p1310","rpm":1310.0,"role":"pull"},
+                {"key":"engine_stereo/ladder/missing","rpm":1300.0,"role":"coast"}
+            ]}"#,
         )
         .unwrap();
         let broken = dir.path().join("broken_sounds.pak");
         pack(Some(&base_pack), &sounds, &overlay, &broken, false).unwrap();
         let err = verify_licensed_engine_in_pack(&broken).unwrap_err();
-        assert!(err.contains("no available non-coast running loop"), "{err}");
+        assert!(err.contains("engine_stereo/ladder/missing.wav"), "{err}");
+    }
+
+    #[test]
+    fn idle_alone_and_a_ladder_without_the_demo_are_refused_but_legacy_works() {
+        let dir = tempfile::tempdir().unwrap();
+        let sounds = dir.path().join("sounds");
+        let ladder = sounds.join("engine_stereo/ladder");
+        std::fs::create_dir_all(&ladder).unwrap();
+        for key in ["start", "shutdown", "ladder/idle", "ladder/p1200"] {
+            std::fs::write(sounds.join(format!("engine_stereo/{key}.wav")), b"wav").unwrap();
+        }
+        let write = |name: &str| {
+            let dest = dir.path().join(name);
+            ff_core::assets_pack::write_pack(&sounds, &dest, None, None).unwrap();
+            verify_licensed_engine_in_pack(&dest)
+        };
+        let table = ladder.join("bands.json");
+        std::fs::write(
+            &table,
+            br#"{"loops":[{"key":"engine_stereo/ladder/idle","rpm":600.0,"role":"both"}]}"#,
+        )
+        .unwrap();
+        assert!(write("idle.pak").unwrap_err().contains("pull loop"));
+        std::fs::write(
+            &table,
+            br#"{"loops":[{"key":"engine_stereo/ladder/p1200","rpm":1200.0,"role":"pull"}]}"#,
+        )
+        .unwrap();
+        assert!(write("no-demo.pak").unwrap_err().contains("demonstration"));
+        std::fs::remove_file(&table).unwrap();
+        for key in LEGACY_STEREO_ENGINE_BAND_ENTRIES {
+            std::fs::write(sounds.join(key), b"wav").unwrap();
+        }
+        write("legacy.pak").unwrap();
     }
 }
