@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
 - **Delete account in the Online menu opens the orinks.net account deletion page.**
 - **You can pan the driving voice left or right in Settings, Speech.** Set it from 100 percent left to 100 percent right on supported voices.
