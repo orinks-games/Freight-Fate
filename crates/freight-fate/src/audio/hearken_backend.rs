@@ -411,6 +411,7 @@ impl HearkenBackend {
         self.radio_voicing = voicing;
         let Some(now) = voicing else {
             self.audio.set_bus_insert(Bus::MUSIC, None);
+            self.powertrain.set_window(0.0, 0);
             return;
         };
         if was.is_none() {

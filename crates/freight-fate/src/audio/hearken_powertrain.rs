@@ -322,6 +322,15 @@ mod tests {
             }
             last_high = high;
         }
+        // Leaving a drive with the window down must reset cab-glass filters so
+        // title-screen sound lessons play consistently between drives.
+        engine.set_radio_voicing(None);
+        let p = &engine.powertrain;
+        assert_eq!(p.engine.window(), 0.0);
+        assert_eq!(p.pull.window(), 0.0);
+        assert_eq!(p.spool.window(), 0.0);
+        assert_eq!(p.release.window(), 0.0);
+        assert_eq!(p.exterior.window(), 0.0);
     }
 
     #[test]
