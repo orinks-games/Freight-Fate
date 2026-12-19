@@ -40,7 +40,13 @@ fn only_the_three_nearby_vehicles_follow_their_own_angles() {
         assert!(log.inserted(log.channel_of(keys[i]).unwrap()));
     }
     engine.start_loop(CH_TRAFFIC_BED, keys[3], 0.5, 0);
-    assert!(!log.inserted(log.channel_of(keys[3]).unwrap()));
+    assert!(traffic_bus(CH_TRAFFIC_BED).is_none());
+    assert!(matches!(
+        engine
+            .pool()
+            .bus_insert(crate::audio::hearken_powertrain::EXTERIOR_BUS),
+        Some(Insert::CabSpeakers(_))
+    ));
     let departing = source(&engine, 0);
     let slot = CH_TRAFFIC_SOUNDS[0];
     engine.start_loop(slot, keys[4], 0.4, 150);
