@@ -38,9 +38,12 @@ use hearken::audio::{
 
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
-use super::hearken_powertrain::{Powertrain, RELEASE_BUS, SPOOL_BUS};
+use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
-use super::{KeyProbe, RadioVoicing, CH_RADIO_FX, CH_REVERSE, CH_ROAD, ENGINE_RPM_IDLE};
+use super::{
+    KeyProbe, RadioVoicing, CH_RADIO_FX, CH_REVERSE, CH_ROAD, CH_TRAFFIC_BED, CH_WEATHER,
+    CH_WEATHER_B, ENGINE_RPM_IDLE,
+};
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
 /// so the cab-speaker voicing reaches them along with the station. Like
@@ -89,12 +92,32 @@ pub(super) const RADIO_VOICING_SWITCH_MS: u32 = 300;
 /// position to the next: a little over a frame, so the 2 s travel glides.
 pub(super) const RADIO_WINDOW_FOLLOW_MS: u32 = 50;
 
-/// Radio and turbo releases carry their own filters on dedicated buses.
+/// The bus a non-traffic loop rides: radio, turbo spool, and exterior
+/// weather/road/traffic beds carry their own cab-glass inserts.
+pub(super) fn loop_bus(channel: u32) -> Bus {
+    if channel == CH_RADIO_FX {
+        RADIO_BUS
+    } else if channel == super::CH_TURBO {
+        SPOOL_BUS
+    } else if matches!(
+        channel,
+        CH_ROAD | CH_TRAFFIC_BED | CH_WEATHER | CH_WEATHER_B
+    ) {
+        EXTERIOR_BUS
+    } else {
+        bus_of(loop_category(channel))
+    }
+}
+
+/// Radio, turbo releases, and exterior weather/traffic cues carry their own
+/// filters on dedicated buses.
 pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
     if key.starts_with("radio/") {
         RADIO_BUS
     } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
         RELEASE_BUS
+    } else if key.starts_with("weather/") || key.starts_with("traffic/") {
+        EXTERIOR_BUS
     } else {
         bus_of(category)
     }
@@ -388,6 +411,7 @@ impl HearkenBackend {
         self.radio_voicing = voicing;
         let Some(now) = voicing else {
             self.audio.set_bus_insert(Bus::MUSIC, None);
+            self.powertrain.set_window(0.0, 0);
             return;
         };
         if was.is_none() {
@@ -546,15 +570,9 @@ impl HearkenBackend {
             }
             self.stop_loop(channel, fade_ms.min(300));
         }
-        let bus = if channel == CH_RADIO_FX {
-            RADIO_BUS
-        } else if channel == super::CH_TURBO {
-            SPOOL_BUS
-        } else if let Some(bus) = self.new_traffic_bus(channel) {
-            bus
-        } else {
-            bus_of(loop_category(channel))
-        };
+        let bus = self
+            .new_traffic_bus(channel)
+            .unwrap_or_else(|| loop_bus(channel));
         let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0)) else {
             return;
         };

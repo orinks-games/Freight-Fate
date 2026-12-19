@@ -205,7 +205,6 @@ impl HearkenBackend {
             .iter()
             .map(|band| (band.native, band.role))
             .collect();
-        self.powertrain.set_load(throttle);
         let shares = ladder_volumes(&roles, rpm, throttle);
         let lowest = roles.first().map_or(0.0, |(native, _)| *native);
         let starter_running = self.engine_ignition.starter().is_some();

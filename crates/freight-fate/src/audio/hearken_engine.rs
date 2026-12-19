@@ -677,11 +677,7 @@ mod tests {
                 for band in heard {
                     let key = &engine.engine_ladder[band.band].key;
                     let channel = recording.channel_of(key).unwrap();
-                    assert_eq!(
-                        recording.inserted(channel),
-                        band.role == BandRole::Pull,
-                        "{key}"
-                    );
+                    assert!(recording.inserted(channel), "{key}");
                     assert!(
                         (band.last_rate - 1.0).abs() <= super::super::LADDER_PITCH_WINDOW + 1e-9,
                         "{rpm}: loop at {} plays at {}",
