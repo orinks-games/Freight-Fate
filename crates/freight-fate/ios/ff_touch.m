@@ -722,8 +722,9 @@ static FFDirection ff_direction(CGFloat dx, CGFloat dy) {
 
 @interface FFTouchView : UIView <UIGestureRecognizerDelegate>
 @property(nonatomic) BOOL softwareKeyboardShown;
-- (void)updateDirectTouch;
+- (BOOL)updateDirectTouch;
 - (BOOL)allowsDirectTouch;
+- (void)syncForegroundActive;
 - (void)setGameCustomActions:(NSArray<UIAccessibilityCustomAction *> *)actions;
 - (BOOL)setFieldLabel:(NSString *)label text:(NSString *)text cursor:(NSUInteger)cursor;
 - (const char *)takeFieldEdit:(size_t *)len cursor:(size_t *)cursor;
@@ -763,10 +764,20 @@ void ff_touch_set_custom_actions(const FFCustomActionEntry *entries, size_t coun
 
 // app/lifecycle/direct_touch.rs.
 int32_t ff_touch_allows_direct_touch(int32_t active, int32_t held, int32_t keyboard, int32_t field);
+int32_t ff_touch_consumes_activate(int32_t requires_activation,
+                                   int32_t allows_direct_touch,
+                                   int32_t voice_over_running);
 
 void ff_touch_update_sound_hold(int32_t held) {
     ff_touch_sound_held = held != 0;
-    [ff_touch_surface updateDirectTouch];
+    FFTouchView *surface = ff_touch_surface;
+    if ([surface updateDirectTouch] && UIAccessibilityIsVoiceOverRunning()) {
+        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, surface);
+    }
+}
+
+void ff_touch_scene_connected(void) {
+    [ff_touch_surface syncForegroundActive];
 }
 
 int32_t ff_touch_voice_over_running(void) {
@@ -990,13 +1001,26 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     }
 }
 
-- (void)didMoveToWindow {
-    [super didMoveToWindow];
+- (BOOL)sceneIsForegroundActive {
     UIWindowScene *scene = self.window.windowScene;
-    _foregroundActive = self.window && (scene
+    return self.window && (scene
         ? scene.activationState == UISceneActivationStateForegroundActive
         : UIApplication.sharedApplication.applicationState == UIApplicationStateActive);
+}
+
+- (void)didMoveToWindow {
+    [super didMoveToWindow];
+    _foregroundActive = [self sceneIsForegroundActive];
     [self updateDirectTouch];
+}
+
+- (void)syncForegroundActive {
+    BOOL wasActive = _foregroundActive;
+    _foregroundActive = [self sceneIsForegroundActive];
+    BOOL enabled = [self updateDirectTouch];
+    if ((!wasActive || enabled) && [self allowsDirectTouch] && UIAccessibilityIsVoiceOverRunning()) {
+        UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);
+    }
 }
 
 - (BOOL)notificationMatchesWindow:(NSNotification *)notification {
@@ -1016,6 +1040,9 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     if ([self notificationMatchesWindow:notification]) {
         _foregroundActive = YES;
         [self updateDirectTouch];
+        if ([self allowsDirectTouch] && UIAccessibilityIsVoiceOverRunning()) {
+            UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);
+        }
     }
 }
 
@@ -1032,14 +1059,17 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     return [self allowsDirectTouch] && _gameCustomActions.count ? _gameCustomActions : nil;
 }
 
-- (void)updateDirectTouch {
+- (BOOL)updateDirectTouch {
     UIAccessibilityTraits traits = self.accessibilityTraits;
-    UIAccessibilityTraits next = [self allowsDirectTouch]
+    BOOL allowed = [self allowsDirectTouch];
+    UIAccessibilityTraits next = allowed
         ? traits | UIAccessibilityTraitAllowsDirectInteraction
         : traits & ~UIAccessibilityTraitAllowsDirectInteraction;
     if (next != traits) {
         self.accessibilityTraits = next;
+        return allowed;
     }
+    return NO;
 }
 
 - (void)voiceOverChanged:(NSNotification *)notification {
@@ -1224,6 +1254,14 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 }
 
 - (BOOL)accessibilityActivate {
+    BOOL requiresActivation = NO;
+    if (@available(iOS 17.0, *)) {
+        requiresActivation = YES;
+    }
+    if (!ff_touch_consumes_activate(requiresActivation, [self allowsDirectTouch],
+                                    UIAccessibilityIsVoiceOverRunning())) {
+        return NO;
+    }
     ff_emit(FF_ACTIVATE);
     return YES;
 }

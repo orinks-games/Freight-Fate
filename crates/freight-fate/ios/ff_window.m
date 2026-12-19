@@ -72,6 +72,9 @@ void ff_phone_safe_insets_fraction(
 static UIWindowScene *ff_scene;
 static NSPointerArray *ff_unplaced_windows;
 
+// ff_touch.m.
+void ff_touch_scene_connected(void);
+
 static void ff_place_window(UIWindow *window) {
     if (window.windowScene) {
         return;
@@ -107,6 +110,7 @@ static void ff_place_window(UIWindow *window) {
     }
     ff_unplaced_windows = nil;
     [shown makeKeyAndVisible];
+    ff_touch_scene_connected();
 }
 
 - (void)sceneDidDisconnect:(UIScene *)scene {

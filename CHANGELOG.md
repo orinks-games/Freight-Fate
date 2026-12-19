@@ -330,6 +330,7 @@
 - **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
 - **On Android, the Driving event voice now uses its own voice instead of the main voice.** Menu lines no longer cut off road events.
 - **On phones and tablets, changing lanes now plays a light haptic tick when Touch haptics is on.**
+- **On iPhone and iPad, VoiceOver now focuses the game area at launch and double-tapping activates Direct Touch.**
 
 ## 1.9.8 - 2026-12-16
 

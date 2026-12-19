@@ -60,6 +60,34 @@ fn ios_touch_surface_requires_voiceover_activation_for_direct_touch() {
         "self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;"
     ));
     assert!(!bridge.contains("UIAccessibilityDirectTouchOptionSilentOnTouch"));
+    let activate = bridge
+        .rsplit_once("- (BOOL)accessibilityActivate {")
+        .unwrap()
+        .1
+        .split_once("\n}")
+        .unwrap()
+        .0;
+    assert!(activate.contains("ff_touch_consumes_activate("));
+    assert!(activate.contains("return NO;"));
+}
+
+#[test]
+fn ios_touch_surface_focuses_voiceover_when_scene_activates() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    let window = include_str!("../../ios/ff_window.m");
+    let became_active = bridge
+        .split_once("- (void)becameActive:(NSNotification *)notification {")
+        .unwrap()
+        .1
+        .split_once("\n}")
+        .unwrap()
+        .0;
+    assert!(became_active.contains("[self updateDirectTouch];"));
+    assert!(became_active.contains(
+        "UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);"
+    ));
+    assert!(bridge.contains("void ff_touch_scene_connected(void)"));
+    assert!(window.contains("ff_touch_scene_connected();"));
 }
 
 #[test]
