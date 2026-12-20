@@ -180,6 +180,7 @@
 
 ### Fixed
 
+- **With the driver window up, road seams and bridge joints now muffle alongside the road noise.** Lowering the window opens them back up.
 - **With the driver window up, outside sounds stay muffled and the truck engine sounds inside the cab.** Lowering the window opens them up.
 - **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.

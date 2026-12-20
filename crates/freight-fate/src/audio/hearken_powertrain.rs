@@ -178,8 +178,8 @@ mod tests {
     use super::*;
     use crate::audio::hearken_backend::{loop_bus, one_shot_bus};
     use crate::audio::{
-        HearkenBackend, RadioVoicing, CH_RAIN_GLASS, CH_ROAD, CH_TRAFFIC_BED, CH_TURBO, CH_WEATHER,
-        CH_WEATHER_B,
+        HearkenBackend, RadioVoicing, CH_BRIDGE_DECK, CH_HORN, CH_RAIN_GLASS, CH_ROAD,
+        CH_ROAD_SONG, CH_TRAFFIC_BED, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
     };
     use ff_core::assets_pack::{register_generated_sound, unregister_generated_sound};
     use ff_core::sim::turbo::TURBO_BLOWOFF_KEY;
@@ -290,9 +290,17 @@ mod tests {
     fn closed_window_occludes_exterior_buses_and_keeps_rain_on_glass_clear() {
         let (backend, _) = RecordingBackend::new();
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
-        for ch in [CH_WEATHER, CH_WEATHER_B, CH_ROAD, CH_TRAFFIC_BED] {
+        for ch in [
+            CH_WEATHER,
+            CH_WEATHER_B,
+            CH_ROAD,
+            CH_ROAD_SONG,
+            CH_BRIDGE_DECK,
+            CH_TRAFFIC_BED,
+        ] {
             assert_eq!(loop_bus(ch), EXTERIOR_BUS);
         }
+        assert_eq!(loop_bus(CH_HORN), bus_of(Category::Sfx));
         assert_eq!(loop_bus(CH_RAIN_GLASS), bus_of(Category::Weather));
         assert_eq!(
             one_shot_bus("weather/thunder", Category::Weather),
@@ -300,6 +308,22 @@ mod tests {
         );
         assert_eq!(
             one_shot_bus("traffic/car_pass", Category::Sfx),
+            EXTERIOR_BUS
+        );
+        assert_eq!(
+            one_shot_bus("vehicle/horn", Category::Sfx),
+            bus_of(Category::Sfx)
+        );
+        assert_eq!(
+            one_shot_bus("vehicle/seam_steer_01", Category::Road),
+            EXTERIOR_BUS
+        );
+        assert_eq!(
+            one_shot_bus("vehicle/seam_drive_01", Category::Road),
+            EXTERIOR_BUS
+        );
+        assert_eq!(
+            one_shot_bus("vehicle/bridge_joint_01", Category::Road),
             EXTERIOR_BUS
         );
         assert_eq!(
@@ -416,5 +440,53 @@ mod tests {
             one_shot_bus("engine/start", Category::Engine),
             bus_of(Category::Engine)
         );
+    }
+
+    #[test]
+    fn horn_stays_unmuffled_with_window_up() {
+        use ff_core::audio_loops::SustainLoopSpec;
+
+        let key = "probe/horn_unmuffled";
+        register_generated_sound(key, probe_tone(2500.0), "wav");
+        let mut engine =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48000).unwrap()));
+        let spec = SustainLoopSpec::seconds(0.01, 0.08);
+        engine.start_sustain_loop(CH_HORN, key, spec, 0.5);
+        unregister_generated_sound(key);
+        let sound = engine.loops[&CH_HORN].sound;
+        let mut listen = |window| {
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+            let frames = engine.audio.render(12288).unwrap();
+            assert_eq!(engine.loops[&CH_HORN].sound, sound);
+            frames[8192..].iter().map(|s| s[0].powi(2)).sum::<f32>()
+        };
+        let closed = listen(0.0);
+        let open = listen(1.0);
+        assert!(closed > 0.00001, "{closed}");
+        assert!((open / closed - 1.0).abs() < 0.05, "{closed} {open}");
+    }
+
+    #[test]
+    fn road_seams_follow_cab_glass_with_road_bed() {
+        let key = "vehicle/seam_steer_glass_probe";
+        let render_at = |window| {
+            register_generated_sound(key, probe_tone(2500.0), "wav");
+            let mut engine =
+                HearkenBackend::with_backend(Box::new(KiraBackend::offline(48000).unwrap()));
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+            engine.play(key, 0.5, 0.0);
+            unregister_generated_sound(key);
+            let frames = engine.audio.render(4800).unwrap();
+            frames[512..].iter().map(|s| s[0].powi(2)).sum::<f32>()
+        };
+        let closed = render_at(0.0);
+        let open = render_at(1.0);
+        assert!(closed > 0.00001 && open > 8.0 * closed, "{closed} {open}");
     }
 }
