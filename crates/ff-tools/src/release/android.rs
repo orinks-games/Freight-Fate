@@ -47,8 +47,9 @@ mod elf;
 /// The application id, kept the same as the iOS bundle id.
 const APP_ID: &str = "net.orinks.freightfate";
 const ACTIVITY: &str = "net.orinks.freightfate/.FreightFateActivity";
-/// Android 14: the oldest release the port is tested on.
-const MIN_SDK: u32 = 34;
+/// Android 8.0 (Oreo): the oldest release that carries AAudio (which cpal
+/// requires) and `VibrationEffect`.
+const MIN_SDK: u32 = 26;
 /// The platform the Java sources compile against, and the target SDK.
 const COMPILE_SDK: u32 = 36;
 /// The one ABI built until other phones are tested: 64-bit ARM.
@@ -319,6 +320,9 @@ fn sdl_settings_hash(cmake_dir: &Path) -> Result<String> {
         .collect();
     files.sort();
     let mut hasher = Sha256::new();
+    hasher.update(b"min_sdk\0");
+    hasher.update(MIN_SDK.to_string().as_bytes());
+    hasher.update([0]);
     for file in &files {
         hasher.update(
             file.file_name()
@@ -487,6 +491,10 @@ struct JavaOverride {
 ///   engine's voices named "engine: language: voice", and moves to another
 ///   engine when one of its voices is chosen. It stays until Prism itself
 ///   does both.
+/// - Prism's text chunker. Upstream Prism 0.1.6 uses `List.of()` and
+///   `List.copyOf()`, which require Android 11 (API 30). The copy uses
+///   `Collections.emptyList()` and `Collections.unmodifiableList(...)` so long
+///   spoken lines work down to `MIN_SDK`.
 /// - SDL 2.26's HIDAPI device manager. Android 14 refuses its broadcast
 ///   receivers (registered without the exported flag) and its USB
 ///   permission request (a mutable PendingIntent with an implicit Intent),
@@ -504,6 +512,12 @@ const JAVA_OVERRIDES: &[JavaOverride] = &[
         library: Library::Prism,
         path: "prism/source/backends/android/AndroidTextToSpeechBackend.java",
         made_from: "71a123b679702801030e47ba26e2fe8cf71179700824aec825b8df6107be6dc0",
+        folder: "prism",
+    },
+    JavaOverride {
+        library: Library::Prism,
+        path: "prism/source/backends/android/TextChunker.java",
+        made_from: "f750dc6632db9a3f8691e1c0f3589c2cec2483bddf2603ae1e2b2efff4ceb765",
         folder: "prism",
     },
     JavaOverride {
@@ -1005,5 +1019,20 @@ mod tests {
         assert_eq!(ndk_major(r29), Some(29));
         assert_eq!(ndk_major("Pkg.Revision=27.1.12297006"), Some(27));
         assert_eq!(ndk_major("Pkg.Desc = Android NDK"), None);
+    }
+
+    #[test]
+    fn min_sdk_supports_android_8_and_overrides_exist() {
+        assert_eq!(MIN_SDK, 26);
+        let crate_dir = util::repo_root().join(CRATE_DIR);
+        for item in JAVA_OVERRIDES {
+            let name = Path::new(item.path).file_name().unwrap();
+            let copy = crate_dir.join(item.folder).join(name);
+            assert!(
+                copy.is_file(),
+                "missing JAVA_OVERRIDES copy at {}",
+                copy.display()
+            );
+        }
     }
 }

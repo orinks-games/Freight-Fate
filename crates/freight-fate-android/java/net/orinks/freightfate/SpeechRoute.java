@@ -21,6 +21,7 @@ import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 import android.speech.tts.TextToSpeech;
@@ -53,6 +54,7 @@ public final class SpeechRoute {
   private final AudioManager audio;
   private final AudioAttributes attributes;
   private final Supplier<TextToSpeech> engine;
+  private final File cacheDir;
   private final File logFile;
   private final LinkedBlockingDeque<Line> queue = new LinkedBlockingDeque<>();
   private final ConcurrentHashMap<String, Utterance> utterances = new ConcurrentHashMap<>();
@@ -82,6 +84,7 @@ public final class SpeechRoute {
     this.audio = context.getSystemService(AudioManager.class);
     this.attributes = attributes;
     this.engine = engine;
+    this.cacheDir = context.getCacheDir();
     this.logFile = new File(context.getFilesDir(), "FreightFate/logs/speech-route.log");
     Thread worker = new Thread(this::run, "speech route");
     worker.setDaemon(true);
@@ -186,13 +189,22 @@ public final class SpeechRoute {
     utterances.put(id, utterance);
     current = utterance;
     ParcelFileDescriptor sink = null;
+    File tempFile = null;
     AudioTrack track = null;
     try {
-      // The engine writes the line to a file as well; it is only memory, and is thrown away.
-      FileDescriptor memory = Os.memfd_create("speech_route", 0);
-      sink = ParcelFileDescriptor.dup(memory);
-      Os.close(memory);
-      if (tts.synthesizeToFile(line.text(), new Bundle(), sink, id) != TextToSpeech.SUCCESS) {
+      // The engine writes the line to a file as well; on Android 11+ it is only memory,
+      // and on Android 8-10 a cache temp file, both thrown away when the line finishes.
+      int synthResult;
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        FileDescriptor memory = Os.memfd_create("speech_route", 0);
+        sink = ParcelFileDescriptor.dup(memory);
+        Os.close(memory);
+        synthResult = tts.synthesizeToFile(line.text(), new Bundle(), sink, id);
+      } else {
+        tempFile = File.createTempFile("speech_route_", ".wav", cacheDir);
+        synthResult = tts.synthesizeToFile(line.text(), new Bundle(), tempFile, id);
+      }
+      if (synthResult != TextToSpeech.SUCCESS) {
         return;
       }
       long deadline = System.currentTimeMillis() + SYNTHESIS_TIMEOUT_MS;
@@ -246,6 +258,9 @@ public final class SpeechRoute {
           sink.close();
         } catch (IOException ignored) {
         }
+      }
+      if (tempFile != null) {
+        tempFile.delete();
       }
     }
   }

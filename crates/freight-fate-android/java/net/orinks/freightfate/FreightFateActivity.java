@@ -13,10 +13,12 @@ import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.content.res.Configuration;
 import android.graphics.Insets;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
+import android.view.DisplayCutout;
 import android.view.KeyEvent;
 import android.view.WindowInsets;
 import android.view.WindowMetrics;
@@ -28,6 +30,7 @@ import com.github.ethindp.prism.PrismContext;
 
 import org.libsdl.app.SDLActivity;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -81,23 +84,21 @@ public class FreightFateActivity extends SDLActivity {
         PrismContext.set(this);
         super.onCreate(savedInstanceState);
         // Back goes back in the game, as the two-finger scrub does. Android
-        // 16 no longer sends the Back key to an app built for it: Back runs
-        // the app's callback, or with none sends the game to the home
-        // screen. The manifest opts in on Android 14 and 15 as well, so every
-        // version takes this one path. The on-screen keyboard's own callback
-        // comes first, so Back still lowers the keyboard.
-        getOnBackInvokedDispatcher()
-                .registerOnBackInvokedCallback(
-                        OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::sendBackToGame);
+        // 13+ (API 33+) with enableOnBackInvokedCallback routes Back through
+        // OnBackInvokedDispatcher (and Android 16 no longer sends KEYCODE_BACK
+        // at all). On Android 8-12, SDL_ANDROID_TRAP_BACK_BUTTON=1 receives
+        // KEYCODE_BACK directly. The on-screen keyboard's own callback comes
+        // first, so Back still lowers the keyboard.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher()
+                    .registerOnBackInvokedCallback(
+                            OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::sendBackToGame);
+        }
         getWindow()
                 .getDecorView()
                 .setOnApplyWindowInsetsListener(
                         (view, insets) -> {
-                            Insets bars =
-                                    insets.getInsets(
-                                            WindowInsets.Type.systemBars()
-                                                    | WindowInsets.Type.displayCutout());
-                            safeAreaInsets = packInsets(bars);
+                            safeAreaInsets = extractInsets(insets);
                             safeAreaInsetsReady = true;
                             return view.onApplyWindowInsets(insets);
                         });
@@ -146,12 +147,19 @@ public class FreightFateActivity extends SDLActivity {
                             if (manager == null || !manager.isTouchExplorationEnabled()) {
                                 return;
                             }
-                            AccessibilityEvent event =
-                                    new AccessibilityEvent(AccessibilityEvent.TYPE_ANNOUNCEMENT);
+                            AccessibilityEvent event = newAnnouncementEvent();
                             event.getText().add(SUSPEND_TALKBACK);
                             manager.sendAccessibilityEvent(event);
                         },
                         TALKBACK_REMINDER_DELAY_MS);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static AccessibilityEvent newAnnouncementEvent() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return new AccessibilityEvent(AccessibilityEvent.TYPE_ANNOUNCEMENT);
+        }
+        return AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT);
     }
 
     /**
@@ -204,21 +212,44 @@ public class FreightFateActivity extends SDLActivity {
         if (safeAreaInsetsReady) {
             return safeAreaInsets;
         }
-        WindowMetrics metrics = getWindowManager().getCurrentWindowMetrics();
-        Insets bars =
-                metrics.getWindowInsets()
-                        .getInsets(
-                                WindowInsets.Type.systemBars()
-                                        | WindowInsets.Type.displayCutout());
-        return packInsets(bars);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowMetrics metrics = getWindowManager().getCurrentWindowMetrics();
+            return extractInsets(metrics.getWindowInsets());
+        }
+        return 0L;
     }
 
-    private static long packInsets(Insets insets) {
-        long top = Math.max(0, Math.min(0xFFFF, insets.top));
-        long bottom = Math.max(0, Math.min(0xFFFF, insets.bottom));
-        long left = Math.max(0, Math.min(0xFFFF, insets.left));
-        long right = Math.max(0, Math.min(0xFFFF, insets.right));
-        return (top << 48) | (bottom << 32) | (left << 16) | right;
+    @SuppressWarnings("deprecation")
+    private static long extractInsets(WindowInsets insets) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Insets bars =
+                    insets.getInsets(
+                            WindowInsets.Type.systemBars()
+                                    | WindowInsets.Type.displayCutout());
+            return packInsets(bars.top, bars.bottom, bars.left, bars.right);
+        }
+        int top = insets.getSystemWindowInsetTop();
+        int bottom = insets.getSystemWindowInsetBottom();
+        int left = insets.getSystemWindowInsetLeft();
+        int right = insets.getSystemWindowInsetRight();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            DisplayCutout cutout = insets.getDisplayCutout();
+            if (cutout != null) {
+                top = Math.max(top, cutout.getSafeInsetTop());
+                bottom = Math.max(bottom, cutout.getSafeInsetBottom());
+                left = Math.max(left, cutout.getSafeInsetLeft());
+                right = Math.max(right, cutout.getSafeInsetRight());
+            }
+        }
+        return packInsets(top, bottom, left, right);
+    }
+
+    private static long packInsets(int top, int bottom, int left, int right) {
+        long t = Math.max(0, Math.min(0xFFFF, top));
+        long b = Math.max(0, Math.min(0xFFFF, bottom));
+        long l = Math.max(0, Math.min(0xFFFF, left));
+        long r = Math.max(0, Math.min(0xFFFF, right));
+        return (t << 48) | (b << 32) | (l << 16) | r;
     }
 
     /**
@@ -247,22 +278,46 @@ public class FreightFateActivity extends SDLActivity {
         if (vibrator == null || !vibrator.hasVibrator()) {
             return;
         }
-        int effect;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            int effect;
+            switch (kind) {
+                case 0:
+                    effect = VibrationEffect.EFFECT_CLICK;
+                    break;
+                case 2:
+                    effect = VibrationEffect.EFFECT_HEAVY_CLICK;
+                    break;
+                case 3:
+                    effect = VibrationEffect.EFFECT_DOUBLE_CLICK;
+                    break;
+                default:
+                    effect = VibrationEffect.EFFECT_TICK;
+                    break;
+            }
+            vibrator.vibrate(VibrationEffect.createPredefined(effect));
+            return;
+        }
+        // Android 8-9 (API 26-28) lack createPredefined; use one-shots and a waveform.
+        VibrationEffect effect;
         switch (kind) {
             case 0:
-                effect = VibrationEffect.EFFECT_CLICK;
+                effect = VibrationEffect.createOneShot(15, 180);
                 break;
             case 2:
-                effect = VibrationEffect.EFFECT_HEAVY_CLICK;
+                effect = VibrationEffect.createOneShot(25, 255);
                 break;
             case 3:
-                effect = VibrationEffect.EFFECT_DOUBLE_CLICK;
+                effect =
+                        VibrationEffect.createWaveform(
+                                new long[] {0, 15, 40, 15},
+                                new int[] {0, 180, 0, 220},
+                                -1);
                 break;
             default:
-                effect = VibrationEffect.EFFECT_TICK;
+                effect = VibrationEffect.createOneShot(8, 100);
                 break;
         }
-        vibrator.vibrate(VibrationEffect.createPredefined(effect));
+        vibrator.vibrate(effect);
     }
 
     /** The orientation request a lock replaced, put back when it ends. */
@@ -339,16 +394,26 @@ public class FreightFateActivity extends SDLActivity {
 
     private static byte[] readAsset(AssetManager assets, String path) throws IOException {
         try (InputStream in = assets.open(path)) {
-            return in.readAllBytes();
+            return readAllBytes(in);
         }
     }
 
     private static byte[] readFile(File file) {
         try (InputStream in = new java.io.FileInputStream(file)) {
-            return in.readAllBytes();
+            return readAllBytes(in);
         } catch (IOException e) {
             return new byte[0];
         }
+    }
+
+    private static byte[] readAllBytes(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+        }
+        return out.toByteArray();
     }
 
     private static void deleteTree(File file) {

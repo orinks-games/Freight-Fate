@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.nio.*;
 import java.nio.charset.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -595,7 +596,7 @@ public class AndroidTextToSpeechBackend extends TextToSpeechBackend implements A
     try {
       engines = current.getEngines();
     } catch (RuntimeException e) {
-      engines = List.of();
+      engines = Collections.emptyList();
     }
     final List<Set<String>> listed = new ArrayList<>();
     addVoices(voices, currentEngine, engineLabel(engines, currentEngine), current, listed);

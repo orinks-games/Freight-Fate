@@ -300,6 +300,7 @@
 
 ### Mobile
 
+- **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
 - **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
