@@ -53,9 +53,9 @@ jobs:
       # test legs. Applies only when building for Linux.
       CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: "-C link-arg=-fno-lto -C link-arg=-fuse-ld=mold"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           repository: orinks-games/hearken
           ref: ${{ inputs.hearken_ref }}
