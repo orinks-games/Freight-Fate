@@ -6,7 +6,7 @@ Android's text to speech. The screen is one full-screen touch area with the
 iPhone's gestures: every gesture, threshold and setting in
 [the iPhone guide](../ios/README.md#gestures) works the same way here, at the
 wheel and in menus, and game controllers work as they do on the desktop.
-Android 14 or newer is needed.
+Android 8.0 or newer is needed.
 
 ## TalkBack
 
@@ -124,12 +124,14 @@ of `crates/ff-tools/src/release/android.rs`. In short:
 - The activity, `FreightFateActivity`, subclasses SDL's activity. It unpacks
   the game files into the app's storage and answers the game's few questions
   about the phone (TalkBack, haptics, screen density, a keyboard).
-- The game compiles its own copies of three library files in place of the
+- The game compiles its own copies of four library files in place of the
   library's:
-  - Prism's Android text to speech voice (`crates/freight-fate-android/prism/`),
+  - Prism's Android text to speech voice and text chunker
+    (`crates/freight-fate-android/prism/`),
     which centres rate and pitch on the voice's normal values, lists every
-    engine's voices, and, while a controller's sound output is connected,
-    hands each line to `SpeechRoute` to play on its headphone channels;
+    engine's voices, avoids Android 11-only collection helpers in the chunker,
+    and, while a controller's sound output is connected, hands each line to
+    `SpeechRoute` to play on its headphone channels;
   - SDL's HIDAPI device manager (`crates/freight-fate-android/sdl/`), which
     Android 14 otherwise refuses at startup, leaving PlayStation controllers
     without rumble;
