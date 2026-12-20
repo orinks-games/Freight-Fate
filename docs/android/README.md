@@ -6,7 +6,7 @@ Android's text to speech. The screen is one full-screen touch area with the
 iPhone's gestures: every gesture, threshold and setting in
 [the iPhone guide](../ios/README.md#gestures) works the same way here, at the
 wheel and in menus, and game controllers work as they do on the desktop.
-Android 14 or newer is needed.
+Android 8.0 or newer is needed.
 
 ## TalkBack
 
@@ -105,10 +105,15 @@ connected over USB (with USB debugging on), and starts it. Other options:
   other unsealed builds; cloud backups are unaffected.
 - `--no-music` makes a smaller APK without the music pack.
 - `--debug` builds the debug profile (always unsealed).
+- `--out PATH` writes the signed APK to `PATH` instead of
+  `build/android/FreightFate.apk`.
 - `--abi x86_64` builds for the emulator instead of a phone.
 
 The APK is signed with the Android debug key (`~/.android/debug.keystore`,
-made on first use), which is what installing over USB needs.
+made on first use), which is what installing over USB needs. To sign with a
+release keystore instead (used by CI when configured), set
+`ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, and optionally
+`ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
 
 What goes into the APK, and why each piece is there, is described at the top
 of `crates/ff-tools/src/release/android.rs`. In short:
@@ -119,12 +124,14 @@ of `crates/ff-tools/src/release/android.rs`. In short:
 - The activity, `FreightFateActivity`, subclasses SDL's activity. It unpacks
   the game files into the app's storage and answers the game's few questions
   about the phone (TalkBack, haptics, screen density, a keyboard).
-- The game compiles its own copies of three library files in place of the
+- The game compiles its own copies of four library files in place of the
   library's:
-  - Prism's Android text to speech voice (`crates/freight-fate-android/prism/`),
+  - Prism's Android text to speech voice and text chunker
+    (`crates/freight-fate-android/prism/`),
     which centres rate and pitch on the voice's normal values, lists every
-    engine's voices, and, while a controller's sound output is connected,
-    hands each line to `SpeechRoute` to play on its headphone channels;
+    engine's voices, avoids Android 11-only collection helpers in the chunker,
+    and, while a controller's sound output is connected, hands each line to
+    `SpeechRoute` to play on its headphone channels;
   - SDL's HIDAPI device manager (`crates/freight-fate-android/sdl/`), which
     Android 14 otherwise refuses at startup, leaving PlayStation controllers
     without rumble;

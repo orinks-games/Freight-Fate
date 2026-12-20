@@ -1,0 +1,185 @@
+{
+  "base_provenance": {
+    "kind": "assumed",
+    "source": "Hand-set regional indices. They follow the broad pattern of the FHWA Freight Analysis Framework version 5 (FAF5): strong outbound truck freight from producing and port regions, and more inbound than outbound in consumption, peninsula and mountain regions. No FAF5 figures were computed into these numbers.",
+    "notes": "base_outbound and base_inbound sit around 1.0, national parity. Strong headhaul origins sit above 1.0 (california, heartland, great_lakes, corn_belt, gulf_coast, southern_plains, mid_south, atlantic_southeast); thinner backhaul, peninsula and mountain regions sit below it (florida, rockies, northeast, desert_southwest, great_basin). They set dispatch board size, destination draw weighting and directional lane rates. Canadian and Alaskan cities inherit their assigned Freight Fate region. A derivation from FAF5 truck tonnage by origin and destination region would replace them and be labelled derived."
+  },
+  "seasonal_provenance": {
+    "kind": "assumed",
+    "source": "Published US truckload seasonal freight patterns for spring/summer produce, late-summer/autumn agricultural harvest, and autumn/early-winter holiday retail replenishment.",
+    "notes": "Day-of-year windows and additive seasonal balance adjustments are assumed gameplay parameters layered onto the assumed base indices.",
+    "layers": {
+      "produce": {
+        "kind": "assumed",
+        "start_day": 91,
+        "end_day": 181,
+        "window": "April 1 through June 30 (spring and early summer)",
+        "notes": "Boosts outbound freight in california, florida, atlantic_southeast, and desert_southwest."
+      },
+      "harvest": {
+        "kind": "assumed",
+        "start_day": 213,
+        "end_day": 297,
+        "window": "August 1 through October 24 (late summer and autumn)",
+        "notes": "Boosts outbound freight in corn_belt, upper_midwest, heartland, southern_plains, and pacific_northwest."
+      },
+      "holiday_retail": {
+        "kind": "assumed",
+        "start_day": 298,
+        "end_day": 360,
+        "window": "October 25 through December 26 (autumn and early winter)",
+        "notes": "Lifts port and distribution outbound in california, atlantic_southeast, mid_south, heartland, and southern_plains, and lifts inbound draw in consumption markets northeast, florida, great_lakes, and rockies."
+      }
+    }
+  },
+  "regions": {
+    "appalachia": {
+      "display_name": "Appalachia",
+      "base_outbound": 0.96,
+      "base_inbound": 1.02,
+      "provenance_kind": "assumed",
+      "notes": "Coal, steel, industrial manufacturing, and I-81 corridor distribution; near balanced with a modest net inbound tilt."
+    },
+    "atlantic_southeast": {
+      "display_name": "the Atlantic Southeast",
+      "base_outbound": 1.08,
+      "base_inbound": 1.02,
+      "provenance_kind": "assumed",
+      "notes": "Savannah, Charleston, and Norfolk ports paired with Atlanta and Piedmont distribution hubs; high volume both ways with a slight headhaul edge."
+    },
+    "california": {
+      "display_name": "California",
+      "base_outbound": 1.24,
+      "base_inbound": 0.96,
+      "provenance_kind": "assumed",
+      "notes": "Major Pacific ports, Central Valley agriculture, and Southern California distribution; one of the strongest domestic truckload headhaul origins."
+    },
+    "corn_belt": {
+      "display_name": "the Corn Belt",
+      "base_outbound": 1.16,
+      "base_inbound": 0.92,
+      "provenance_kind": "assumed",
+      "notes": "Grain processing, food manufacturing, automotive suppliers, and central Midwest freight hubs; steady net outbound surplus."
+    },
+    "desert_southwest": {
+      "display_name": "the Desert Southwest",
+      "base_outbound": 0.84,
+      "base_inbound": 1.12,
+      "provenance_kind": "assumed",
+      "notes": "Growing Phoenix, Las Vegas, and Sunbelt consumption markets outweigh local outbound outside seasonal produce and border crossings."
+    },
+    "florida": {
+      "display_name": "Florida",
+      "base_outbound": 0.64,
+      "base_inbound": 1.24,
+      "provenance_kind": "assumed",
+      "notes": "Peninsula consumer economy with heavy retail and construction inbound and thin outbound reload freight outside spring produce season."
+    },
+    "great_basin": {
+      "display_name": "the Great Basin",
+      "base_outbound": 0.86,
+      "base_inbound": 1.04,
+      "provenance_kind": "assumed",
+      "notes": "Intermountain corridor linking Reno and Boise distribution; thinner outbound volume than central industrial regions."
+    },
+    "great_lakes": {
+      "display_name": "the Great Lakes",
+      "base_outbound": 1.18,
+      "base_inbound": 1.02,
+      "provenance_kind": "assumed",
+      "notes": "Chicago intermodal gateways, Detroit automotive manufacturing, and Great Lakes steel corridors; high-velocity headhaul origin."
+    },
+    "gulf_coast": {
+      "display_name": "the Gulf Coast",
+      "base_outbound": 1.22,
+      "base_inbound": 0.94,
+      "provenance_kind": "assumed",
+      "notes": "Petrochemical complexes, refineries, and Gulf deepwater ports shipping heavily inland."
+    },
+    "heartland": {
+      "display_name": "the Heartland",
+      "base_outbound": 1.15,
+      "base_inbound": 0.90,
+      "provenance_kind": "assumed",
+      "notes": "Agricultural exports, meat and food processing, and Kansas City and Omaha logistics hubs; consistent outbound surplus."
+    },
+    "mid_south": {
+      "display_name": "the Mid-South",
+      "base_outbound": 1.11,
+      "base_inbound": 0.97,
+      "provenance_kind": "assumed",
+      "notes": "Memphis and Louisville parcel and distribution gateways alongside regional manufacturing; net outbound origin."
+    },
+    "northeast": {
+      "display_name": "the Northeast",
+      "base_outbound": 0.82,
+      "base_inbound": 1.22,
+      "provenance_kind": "assumed",
+      "notes": "Dense consumer population corridor with heavy inbound retail and food deliveries outpacing domestic truckload outbound."
+    },
+    "pacific_northwest": {
+      "display_name": "the Pacific Northwest",
+      "base_outbound": 1.04,
+      "base_inbound": 0.98,
+      "provenance_kind": "assumed",
+      "notes": "Puget Sound and Columbia River ports, lumber, paper, and specialty agriculture; moderately balanced with mild outbound strength."
+    },
+    "rockies": {
+      "display_name": "the Rockies",
+      "base_outbound": 0.74,
+      "base_inbound": 1.14,
+      "provenance_kind": "assumed",
+      "notes": "Mountain states consumption centers from Denver to Montana and Alberta with long hauls between thin outbound reload points."
+    },
+    "southern_plains": {
+      "display_name": "the Southern Plains",
+      "base_outbound": 1.13,
+      "base_inbound": 1.01,
+      "provenance_kind": "assumed",
+      "notes": "Dallas-Fort Worth distribution, energy supply chains, and plains agriculture; reliable outbound freight hub."
+    },
+    "upper_midwest": {
+      "display_name": "the Upper Midwest",
+      "base_outbound": 1.06,
+      "base_inbound": 0.96,
+      "provenance_kind": "assumed",
+      "notes": "Dairy, food processing, forest products, and Twin Cities manufacturing; modest net outbound balance."
+    }
+  },
+  "seasonal_layers": {
+    "produce": {
+      "outbound": {
+        "california": 0.16,
+        "florida": 0.40,
+        "atlantic_southeast": 0.14,
+        "desert_southwest": 0.18
+      },
+      "inbound": {}
+    },
+    "harvest": {
+      "outbound": {
+        "corn_belt": 0.20,
+        "upper_midwest": 0.18,
+        "heartland": 0.22,
+        "southern_plains": 0.14,
+        "pacific_northwest": 0.16
+      },
+      "inbound": {}
+    },
+    "holiday_retail": {
+      "outbound": {
+        "california": 0.18,
+        "atlantic_southeast": 0.14,
+        "mid_south": 0.16,
+        "heartland": 0.12,
+        "southern_plains": 0.14
+      },
+      "inbound": {
+        "northeast": 0.20,
+        "florida": 0.18,
+        "great_lakes": 0.14,
+        "rockies": 0.16
+      }
+    }
+  }
+}

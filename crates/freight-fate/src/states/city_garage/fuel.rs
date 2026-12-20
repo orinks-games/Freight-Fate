@@ -3,7 +3,27 @@
 use super::*;
 
 impl GarageState {
+    /// Shut the tractor off so the island (and this bay) will fuel.
+    pub fn shut_down_engine(&mut self, ctx: &mut GameContext) {
+        if !profile(ctx).truck_engine_on() {
+            ctx.say("The engine is already off.");
+            return;
+        }
+        profile_mut(ctx).set_truck_engine_on(false);
+        ctx.save_profile();
+        ctx.audio.play("ui/notify");
+        ctx.say("Engine off.");
+        self.refresh(ctx, true);
+    }
+
     pub fn refuel(&mut self, ctx: &mut GameContext) {
+        // Engine first, then the tank: the same order as the fuel island.
+        // Reefer and APU may stay on; only the tractor must be off.
+        if let Some(msg) = refuel_engine_gate_message(profile(ctx).truck_engine_on()) {
+            ctx.audio.play("ui/error");
+            ctx.say(msg);
+            return;
+        }
         let tank = Self::tank_gal(ctx);
         let need = tank - profile(ctx).truck_fuel_gal();
         if need < 1.0 {
@@ -28,7 +48,9 @@ impl GarageState {
             self.refresh(ctx, true);
             return;
         }
-        let cost = ctx.economy.fuel_cost(&Self::region(ctx), need);
+        let region = Self::region(ctx);
+        let state_code = Self::state_code(ctx);
+        let cost = ctx.economy.fuel_cost_at(&region, &state_code, need);
         if profile(ctx).money() < cost {
             self.partial_refuel(ctx, tank);
             return;
@@ -56,7 +78,8 @@ impl GarageState {
 
     fn partial_refuel(&mut self, ctx: &mut GameContext, tank: f64) {
         let region = Self::region(ctx);
-        let price = ctx.economy.fuel_price(&region);
+        let state_code = Self::state_code(ctx);
+        let price = ctx.economy.fuel_price_at(&region, &state_code);
         let gallons = if price > 0.0 {
             profile(ctx).money() / price
         } else {
@@ -64,10 +87,14 @@ impl GarageState {
         };
         if gallons < 1.0 {
             ctx.audio.play("ui/error");
-            ctx.say("Not enough money for one gallon of fuel.");
+            ctx.say(if ctx.settings.imperial() {
+                "Not enough money for one gallon of fuel."
+            } else {
+                "Not enough money for fuel."
+            });
             return;
         }
-        let cost = ctx.economy.fuel_cost(&region, gallons);
+        let cost = ctx.economy.fuel_cost_at(&region, &state_code, gallons);
         let minutes = town_hand_work_min(ctx, TERMINAL_FUEL_MIN);
         let (start, end, money) = {
             let p = profile_mut(ctx);
@@ -82,14 +109,26 @@ impl GarageState {
         profile_mut(ctx).hos.on_duty(minutes);
         ctx.save_profile();
         ctx.audio.play("vehicle/fuel_pump");
-        ctx.say(&format!(
-            "Partial fuel: added {} gallons for \
-             {} dollars. \
-             You have {} dollars left.",
-            fmt_f(gallons, 0),
-            fmt_grouped(cost, 0),
-            fmt_grouped(money, 0)
-        ));
+        let added = if ctx.settings.imperial() {
+            format!(
+                "Partial fuel: added {} gallons for \
+                 {} dollars. \
+                 You have {} dollars left.",
+                fmt_f(gallons, 0),
+                fmt_grouped(cost, 0),
+                fmt_grouped(money, 0)
+            )
+        } else {
+            format!(
+                "Partial fuel: added {} for \
+                 {} dollars. \
+                 You have {} dollars left.",
+                ctx.settings.volume_text(gallons),
+                fmt_grouped(cost, 0),
+                fmt_grouped(money, 0)
+            )
+        };
+        ctx.say(&added);
         ctx.award_achievement("route_refuel");
         self.refresh(ctx, true);
     }

@@ -5,14 +5,15 @@
 
 use ff_core::sim::weather::WeatherKind;
 
-use freight_fate::bindings::{Action, Chord, TouchCommand};
+use freight_fate::bindings::{Action, Chord, TouchCommand, TouchGroup};
 use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::DrivingCommandsState;
 use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::main_menu::{
-    InputPracticeState, TouchCommandPickerState, TouchGesturesState,
+    DrivingGesturesState, GestureGroupState, InputPracticeState, TouchCommandPickerState,
+    TouchGesturesState,
 };
 use freight_fate::touch::{Gesture, TouchInput};
 
@@ -89,7 +90,7 @@ fn hold_gas_then_tap_a_second_finger_sets_cruise_with_the_pedal_down() {
     rolling(&mut harness, 24.0);
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::HoldUpperBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::Up));
+    assert!(harness.app.ctx.control_held(Action::Accelerate));
 
     touch(&mut harness, &mut input, Gesture::UpperHoldTap);
     assert!(harness.state_is::<DrivingState>(), "no menu in between");
@@ -99,13 +100,13 @@ fn hold_gas_then_tap_a_second_finger_sets_cruise_with_the_pedal_down() {
         harness.transcript()
     );
     assert!(
-        harness.app.ctx.input.physically_down(Key::Up),
+        harness.app.ctx.control_held(Action::Accelerate),
         "the tap must not lift the pedal"
     );
     assert_eq!(harness.transcript(), expected);
 
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::Up));
+    assert!(!harness.app.ctx.control_held(Action::Accelerate));
 }
 
 #[test]
@@ -165,7 +166,7 @@ fn a_second_finger_on_the_brake_runs_the_engine_brake_or_what_is_assigned() {
     );
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::HoldLowerBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::Down));
+    assert!(harness.app.ctx.control_held(Action::Brake));
     let engine_before = harness.with_drive(|d, _| d.trip.truck.engine_on);
     touch(&mut harness, &mut input, Gesture::LowerHoldDoubleTap);
     // Same answer as the key, with gas named as what releases the brake.
@@ -184,7 +185,7 @@ fn a_second_finger_on_the_brake_runs_the_engine_brake_or_what_is_assigned() {
     assert_eq!(engine_after, engine_by_key);
     assert_ne!(engine_before, engine_after);
 
-    assert!(harness.app.ctx.input.physically_down(Key::Down));
+    assert!(harness.app.ctx.control_held(Action::Brake));
     assert!(harness.state_is::<DrivingState>());
     drop(harness);
 
@@ -205,7 +206,7 @@ fn a_second_finger_on_the_brake_runs_the_engine_brake_or_what_is_assigned() {
         harness.with_drive(|d, _| d.trip.truck.parking_brake),
         brake_by_key
     );
-    assert!(harness.app.ctx.input.physically_down(Key::Down));
+    assert!(harness.app.ctx.control_held(Action::Brake));
 }
 
 #[test]
@@ -220,8 +221,9 @@ fn magic_tap_pauses_the_drive() {
 }
 
 #[test]
-fn emergency_and_horn_holds_follow_rebound_keys() {
+fn emergency_and_horn_holds_keep_their_controls_whatever_the_keys() {
     let mut harness = a_drive("Touch held bindings");
+    harness.with_drive(|drive, _| drive.trip.truck.set_air_ready(true));
     assert!(matches!(
         harness
             .app
@@ -232,13 +234,15 @@ fn emergency_and_horn_holds_follow_rebound_keys() {
     ));
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::EmergencyBrakeHoldBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(harness.app.ctx.control_held(Action::EmergencyBrake));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(!harness.app.ctx.control_held(Action::EmergencyBrake));
     touch(&mut harness, &mut input, Gesture::HornHoldBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::H));
+    assert!(harness.app.ctx.control_held(Action::Horn));
+    assert!(harness.with_drive(|drive, _| drive.trip.truck.horn_on));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::H));
+    assert!(!harness.app.ctx.control_held(Action::Horn));
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.horn_on));
 }
 
 #[test]
@@ -264,7 +268,7 @@ fn touch_practice_takes_pedal_and_bound_holds_before_they_press_keys() {
         "{:?}",
         harness.transcript()
     );
-    assert!(!harness.app.ctx.input.physically_down(Key::Up));
+    assert!(!harness.app.ctx.control_held(Action::Accelerate));
 
     harness.clear_speech();
     harness
@@ -278,7 +282,7 @@ fn touch_practice_takes_pedal_and_bound_holds_before_they_press_keys() {
         "{:?}",
         harness.transcript()
     );
-    assert!(!harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(!harness.app.ctx.control_held(Action::EmergencyBrake));
 }
 
 #[test]
@@ -340,6 +344,7 @@ fn single_gestures_run_their_default_commands() {
     for (gesture, action) in [
         (Gesture::Tap, Action::Speed),
         (Gesture::ThreeFingerSwipeUp, Action::Route),
+        (Gesture::ThreeFingerHoldBegan, Action::Radio),
     ] {
         let (expected, _) = by_key("Touch Single Key", |h| rolling(h, 30.0), action, |_| ());
         let mut harness = a_drive("Touch Single");
@@ -372,6 +377,28 @@ fn the_fixed_gestures_keep_their_keys_at_the_wheel() {
     // Back out with the two-finger swipe down, which is Escape.
     touch(&mut harness, &mut input, Gesture::TwoFingerSwipeDown);
     assert!(harness.state_is::<DrivingState>());
+}
+
+#[test]
+fn a_three_finger_hold_speaks_both_radio_power_states() {
+    let mut harness = a_drive("Touch Radio Power");
+    rolling(&mut harness, 30.0);
+    harness.with_drive(|drive, _| drive.radio.enabled = true);
+    let mut input = TouchInput::new();
+
+    touch(&mut harness, &mut input, Gesture::ThreeFingerHoldBegan);
+    assert!(!harness.with_drive(|drive, _| drive.radio.enabled));
+    let spoken = harness.transcript();
+    assert!(spoken.iter().any(|line| line == "Radio off."), "{spoken:?}");
+
+    harness.clear_speech();
+    touch(&mut harness, &mut input, Gesture::ThreeFingerHoldBegan);
+    assert!(harness.with_drive(|drive, _| drive.radio.enabled));
+    let spoken = harness.transcript();
+    assert!(
+        spoken.iter().any(|line| line.starts_with("Radio on.")),
+        "{spoken:?}"
+    );
 }
 
 #[test]
@@ -424,10 +451,7 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
     harness.app.push_state(TouchGesturesState::new());
     let labels = harness.menu_labels();
     for wanted in [
-        "Tap: Speed",
-        "Gas hold, tap with a second finger: Cruise",
-        "Brake hold, double tap with a second finger: Nothing",
-        "Two-finger double tap: Pause",
+        "Driving gestures",
         "Reset every touch gesture to its default",
     ] {
         assert!(
@@ -435,7 +459,41 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
             "{wanted:?} not in {labels:#?}"
         );
     }
-    assert!(!labels.iter().any(|l| l.starts_with("Swipe left")));
+    harness.select_menu_item("Driving gestures");
+    assert!(harness.state_is::<DrivingGesturesState>());
+    assert_eq!(
+        harness.menu_labels(),
+        [
+            "One finger",
+            "Two fingers",
+            "Three fingers",
+            "Second finger while holding gas",
+            "Second finger while holding brake",
+            "Back",
+        ]
+    );
+    for (group, wanted) in [
+        ("Two fingers", "Two-finger double tap: Pause"),
+        ("Two fingers", "Two-finger flick down: Pause"),
+        ("Three fingers", "Three-finger hold: Radio on or off"),
+        ("Second finger while holding gas", "Tap: Cruise"),
+        ("Second finger while holding brake", "Double tap: Nothing"),
+    ] {
+        harness.select_menu_item(group);
+        assert!(harness.state_is::<GestureGroupState>());
+        let labels = harness.menu_labels();
+        let wanted = wanted.replace("Radio on or off", Action::Radio.label());
+        assert!(labels.contains(&wanted), "{wanted:?} not in {labels:#?}");
+        harness.select_menu_item("Back");
+        assert!(harness.state_is::<DrivingGesturesState>());
+    }
+    harness.select_menu_item("One finger");
+    let labels = harness.menu_labels();
+    assert!(!labels.iter().any(|l| l.starts_with("Swipe left:")));
+    assert!(
+        labels.iter().any(|l| l == "Flick left: Steer left"),
+        "{labels:#?}"
+    );
 
     harness.select_menu_item("Tap: Speed");
     assert!(harness.state_is::<TouchCommandPickerState>());
@@ -478,17 +536,22 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
         .iter()
         .any(|row| row == Action::Fuel.label()));
     harness.select_menu_item(Action::Fuel.label());
-    assert!(harness.state_is::<TouchGesturesState>());
+    assert!(harness.state_is::<GestureGroupState>());
     assert_eq!(harness.app.ctx.settings.touch_bindings, "tap=fuel");
     assert_eq!(
         harness.app.ctx.bindings.touch_command(Gesture::Tap),
         Some(TouchCommand::Action(Action::Fuel))
     );
-    assert!(harness
-        .transcript()
-        .iter()
-        .any(|l| l == &format!("Tap now runs {}.", Action::Fuel.label())));
+    assert!(harness.transcript().iter().any(|l| l
+        == &format!(
+            "Tap now runs {}. {} has no gesture now.",
+            Action::Fuel.label(),
+            Action::Speed.label()
+        )));
 
+    harness.select_menu_item("Back");
+    harness.select_menu_item("Back");
+    assert!(harness.state_is::<TouchGesturesState>());
     harness.select_menu_item("Reset every touch gesture to its default");
     assert_eq!(harness.app.ctx.settings.touch_bindings, "");
 }
@@ -525,7 +588,7 @@ fn a_deep_swipe_at_a_stop_sets_the_parking_brake_and_gas_releases_it() {
         "{:?}",
         harness.transcript()
     );
-    assert!(harness.app.ctx.input.physically_down(Key::Up));
+    assert!(harness.app.ctx.control_held(Action::Accelerate));
 }
 
 #[test]
@@ -544,11 +607,11 @@ fn a_deep_swipe_while_moving_holds_the_emergency_brake() {
 
     touch(&mut harness, &mut input, Gesture::HoldLowerBegan);
     touch(&mut harness, &mut input, Gesture::DeepSwipeDownBegan);
-    assert!(!harness.app.ctx.input.physically_down(Key::Down));
-    assert!(harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(!harness.app.ctx.control_held(Action::Brake));
+    assert!(harness.app.ctx.control_held(Action::EmergencyBrake));
     assert!(!harness.with_drive(|drive, _| drive.trip.truck.parking_brake));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(!harness.app.ctx.control_held(Action::EmergencyBrake));
 }
 
 #[test]
@@ -576,7 +639,7 @@ fn steering_holds_follow_the_lane_keeping_rule() {
 
     harness.app.ctx.settings.lane_keeping = "full".to_string();
     touch(&mut harness, &mut input, Gesture::HoldLeftBegan);
-    assert!(!harness.app.ctx.input.physically_down(Key::Left));
+    assert!(!harness.app.ctx.control_held(Action::SteerLeft));
     assert!(
         said(&harness, "flick left or right"),
         "{:?}",
@@ -587,17 +650,17 @@ fn steering_holds_follow_the_lane_keeping_rule() {
     for mode in ["off", "partial"] {
         harness.app.ctx.settings.lane_keeping = mode.to_string();
         touch(&mut harness, &mut input, Gesture::HoldRightBegan);
-        assert!(harness.app.ctx.input.physically_down(Key::Right), "{mode}");
+        assert!(harness.app.ctx.control_held(Action::SteerRight), "{mode}");
         touch(&mut harness, &mut input, Gesture::HoldEnded);
-        assert!(!harness.app.ctx.input.physically_down(Key::Right), "{mode}");
+        assert!(!harness.app.ctx.control_held(Action::SteerRight), "{mode}");
     }
 
     touch(&mut harness, &mut input, Gesture::HoldUpperBegan);
     touch(&mut harness, &mut input, Gesture::SecondSteerLeftBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::Left));
+    assert!(harness.app.ctx.control_held(Action::SteerLeft));
     touch(&mut harness, &mut input, Gesture::SecondSteerEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::Left));
-    assert!(harness.app.ctx.input.physically_down(Key::Up));
+    assert!(!harness.app.ctx.control_held(Action::SteerLeft));
+    assert!(harness.app.ctx.control_held(Action::Accelerate));
 }
 
 #[test]
@@ -613,9 +676,9 @@ fn a_still_hold_straightens_the_wheel_until_it_lifts() {
     ));
     let mut input = TouchInput::new();
     touch(&mut harness, &mut input, Gesture::StillHoldBegan);
-    assert!(harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(harness.app.ctx.control_held(Action::Straighten));
     touch(&mut harness, &mut input, Gesture::HoldEnded);
-    assert!(!harness.app.ctx.input.physically_down(Key::Backslash));
+    assert!(!harness.app.ctx.control_held(Action::Straighten));
 }
 
 #[test]
@@ -691,13 +754,10 @@ fn a_cruise_flick_presses_no_pedal() {
     for gesture in [Gesture::SwipeUp, Gesture::SwipeDown] {
         touch(&mut harness, &mut input, gesture);
         assert!(
-            !harness.app.ctx.input.physically_down(Key::Up),
+            !harness.app.ctx.control_held(Action::Accelerate),
             "{gesture:?}"
         );
-        assert!(
-            !harness.app.ctx.input.physically_down(Key::Down),
-            "{gesture:?}"
-        );
+        assert!(!harness.app.ctx.control_held(Action::Brake), "{gesture:?}");
     }
 }
 
@@ -790,7 +850,9 @@ fn right(harness: &mut PlaytestHarness) {
 #[test]
 fn back_from_a_picker_group_returns_to_its_row() {
     let mut harness = PlaytestHarness::new();
-    harness.app.push_state(TouchGesturesState::new());
+    harness
+        .app
+        .push_state(GestureGroupState::new(TouchGroup::OneFinger));
     harness.select_menu_item("Tap: Speed");
     assert!(harness.state_is::<TouchCommandPickerState>());
     harness.select_menu_item("Truck");
@@ -804,7 +866,7 @@ fn back_from_a_picker_group_returns_to_its_row() {
     assert_eq!(harness.focused_label().as_deref(), Some("Truck"));
     harness.key(InputEvent::key(Key::Escape));
     harness.app.ctx.run_deferred();
-    assert!(harness.state_is::<TouchGesturesState>());
+    assert!(harness.state_is::<GestureGroupState>());
     assert_eq!(
         harness.app.ctx.bindings.touch_command(Gesture::Tap),
         Some(TouchCommand::Action(Action::Speed)),

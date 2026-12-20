@@ -12,7 +12,8 @@ use freight_fate::audio::{CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_traffic_sounds::{
-    traffic_sound_key, traffic_sound_key_for, traffic_sound_takes,
+    traffic_azimuth, traffic_headphone_gain, traffic_sound_key, traffic_sound_key_for,
+    traffic_sound_takes,
 };
 
 const FRAME: f64 = 1.0 / 60.0;
@@ -103,6 +104,30 @@ fn test_a_car_alongside_on_the_left_is_heard_on_the_left() {
     );
     assert!(heard[0].pan < -0.5, "{heard:?}");
     assert!(heard[0].volume > 0.3, "{heard:?}");
+}
+
+#[test]
+fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_freeway_drive(&mut app);
+    for (ft, expected) in [(-80.0, -135.0), (0.0, -90.0), (80.0, -45.0)] {
+        drive.trip.traffic_manager.vehicles = vec![car("overtaking", ft, 70.0, 1, "car", &drive)];
+        let v = drive.heard_traffic().remove(0);
+        assert!((v.azimuth - expected).abs() < 0.01, "{v:?}");
+        assert!((v.azimuth + traffic_azimuth(12.0, ft)).abs() < 0.01);
+        drive.update_traffic_sounds(&mut app.ctx, FRAME);
+        let heard = sounds(&log);
+        assert_eq!(heard.len(), 1);
+        // A backend without headphone processing still gets a left pan.
+        assert_eq!(heard[0].pan, v.pan);
+        assert!(v.pan < 0.0);
+        let expected_gain = v.volume * traffic_headphone_gain(v.pan);
+        assert!((heard[0].volume - expected_gain).abs() < 0.001);
+    }
+    assert_eq!(traffic_azimuth(0.0, 0.0), 0.0);
+    assert_eq!(traffic_azimuth(0.0, -30.0).abs(), 180.0);
+    assert_eq!(traffic_headphone_gain(0.0), 1.0);
+    assert_eq!(traffic_headphone_gain(-0.85), traffic_headphone_gain(0.85));
 }
 
 #[test]
@@ -256,6 +281,7 @@ fn a_crossing(position_ft: f64, from_side: &'static str) -> CrossTraffic {
         crossed: false,
         committed: false,
         sound_started: false,
+        release_delay_s: 0.0,
         id: 7,
     }];
     bubble
@@ -388,4 +414,50 @@ fn test_a_vehicle_keeps_one_take_and_a_string_of_cars_uses_them_all() {
         .collect();
     assert_eq!(heard.len(), traffic_sound_takes("car").len(), "{heard:?}");
     assert_eq!(traffic_sound_key_for("tanker", "x"), "traffic/tanker_loop");
+}
+
+#[test]
+fn test_oncoming_vehicle_pans_left_with_combined_closing_speed() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_freeway_drive(&mut app);
+    let oncoming = TrafficVehicle::new(
+        "oncoming:1",
+        drive.trip.position_mi + 150.0 / 5280.0,
+        55.0,
+        55.0,
+        -1,
+        "cruising",
+        "car",
+    )
+    .with_oncoming(true);
+    drive.trip.traffic_manager.vehicles = vec![oncoming];
+    drive.update_traffic_sounds(&mut app.ctx, FRAME);
+    let live = sounds(&log);
+    assert_eq!(live.len(), 1, "{live:?}");
+    assert!(live[0].pan < -0.1, "expected left pan, got {}", live[0].pan);
+    assert!(
+        live[0].rate > 1.02,
+        "expected Doppler pitch lift on closing oncoming car, got {}",
+        live[0].rate
+    );
+}
+
+#[test]
+fn test_visual_lane_glides_pan_during_lane_change() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_freeway_drive(&mut app);
+    let mut vehicle = car("probe:glide", 10.0, 65.0, 1, "car", &drive);
+    vehicle.visual_lane = 0.25;
+    drive.trip.traffic_manager.vehicles = vec![vehicle];
+    drive.update_traffic_sounds(&mut app.ctx, FRAME);
+    let early_pan = sounds(&log)[0].pan;
+
+    drive.trip.traffic_manager.vehicles[0].visual_lane = 1.0;
+    drive.update_traffic_sounds(&mut app.ctx, FRAME);
+    let final_pan = sounds(&log)[0].pan;
+
+    assert!(
+        early_pan > final_pan,
+        "pan should glide farther left as visual_lane moves 0.25 -> 1.0 ({early_pan} -> {final_pan})"
+    );
 }

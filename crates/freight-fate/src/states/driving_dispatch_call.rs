@@ -1,7 +1,7 @@
 //! Offline dispatch calls from a stopped drive.
 
 use chrono::Utc;
-use ff_core::models::cargo_condition::cargo_condition_text;
+use ff_core::models::cargo_condition::{cargo_condition_text, cargo_outcome, CARGO_OUTCOME_CLEAN};
 use ff_core::models::dispatch_policy::DECLINE_REPUTATION_PENALTY;
 use ff_core::models::enforcement::count_word;
 use ff_core::models::exchange::{stable_id, DispatchCallRequest, DispatchCallResponse, JsonObject};
@@ -19,7 +19,7 @@ use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_on_duty_clock, clock_text, deadline_appointment, hos_of, player_pays_operating_costs,
-    profile_mut_of, profile_of, DRIVE_PHASE_DELIVERY, FIELD_REPAIR_DAMAGE_PCT,
+    profile_mut_of, profile_of, DRIVE_PHASE_DELIVERY, DRIVE_PHASE_PICKUP, FIELD_REPAIR_DAMAGE_PCT,
     MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN, ROAD_CHAIN_SET_COST,
 };
 use crate::states::driving_menu_states::DriveRef;
@@ -62,7 +62,7 @@ impl DispatchCallState {
                 answer.push(' ');
                 answer.push_str(&repair_trailer_on_the_road(driving, ctx));
             }
-            if chainless_in_chain_law(driving, ctx) {
+            if chainless_in_chain_law(driving, ctx) || chainless_on_icy_grade(driving, ctx) {
                 answer.push(' ');
                 answer.push_str(&bring_chains_on_the_road(driving, ctx));
             }
@@ -330,32 +330,80 @@ pub fn local_dispatch_response(
 
 fn request_summary(driving: &DrivingState, ctx: &GameContext, kind: &str) -> String {
     match kind {
-        CALL_DELAY => format!(
-            "{} hours used of a {} hour delivery window.",
-            driving.trip.game_minutes / 60.0,
-            driving.job.deadline_game_h
-        ),
+        CALL_DELAY => {
+            let used = hours_value(driving.trip.game_minutes / 60.0);
+            let unit = if used == "1" { "hour" } else { "hours" };
+            if driving.phase == DRIVE_PHASE_PICKUP {
+                format!(
+                    "{used} {unit} on the pickup drive; delivery window is {} hours after loading.",
+                    hours_value(driving.job.deadline_game_h)
+                )
+            } else {
+                format!(
+                    "{used} {unit} used of a {} hour delivery window.",
+                    hours_value(driving.job.deadline_game_h)
+                )
+            }
+        }
         CALL_HOURS => hos_of(ctx).summary(&ctx.settings.hos_mode),
-        CALL_ROAD => format!("{} miles remain.", driving.trip.remaining_miles()),
+        CALL_ROAD => {
+            // In the player's unit, like every other spoken distance; one
+            // decimal only while the decimal still matters.
+            let miles = driving.trip.remaining_miles();
+            let left = ctx.settings.distance_text(miles, miles < 10.0);
+            let verb = if left.ends_with("mile") || left.ends_with("kilometer") {
+                "remains"
+            } else {
+                "remain"
+            };
+            format!("{left} {verb}.")
+        }
         CALL_TRUCK => {
-            let mut summary = format!("Truck damage is {} percent.", driving.trip.truck.damage_pct);
+            let mut summary = format!(
+                "Truck damage is {:.0} percent.",
+                driving.trip.truck.damage_pct
+            );
             if let Some(defect) = visible_trailer_defect(driving, ctx) {
                 summary.push_str(&format!(" Trailer: {defect}."));
             }
             if chainless_in_chain_law(driving, ctx) {
                 summary.push_str(" No usable chains under an active chain law.");
+            } else if chainless_on_icy_grade(driving, ctx) {
+                summary.push_str(" No usable chains, stopped on a grade too icy to climb.");
             }
             summary
         }
         CALL_LOAD => format!(
-            "Cargo condition is {} percent.",
+            "Cargo damage is {:.0} percent.",
             driving.trip.truck.cargo_damage_pct
         ),
         _ => "Driver requested dispatch assistance.".to_string(),
     }
 }
 
+/// Hours for a spoken readout: a whole number without a trailing ".0"
+/// ("a 14 hour delivery window"), one decimal otherwise ("1.7 hours").
+fn hours_value(hours: f64) -> String {
+    let tenths = (hours * 10.0).round() / 10.0;
+    if tenths.fract() == 0.0 {
+        format!("{tenths:.0}")
+    } else {
+        format!("{tenths:.1}")
+    }
+}
+
 fn delay_response(driving: &DrivingState) -> (&'static str, String, JsonObject) {
+    if driving.phase == DRIVE_PHASE_PICKUP {
+        return (
+            "continue",
+            format!(
+                "You have not loaded yet. The delivery deadline starts after loading, with {} \
+                 hours to deliver. Continue safely to pickup.",
+                hours_value(driving.job.deadline_game_h)
+            ),
+            JsonObject::new(),
+        );
+    }
     let hours_used = driving.trip.game_minutes / 60.0;
     let hours_left = driving.job.deadline_game_h - hours_used;
     let travel_hours = driving.trip.remaining_miles() / 50.0;
@@ -402,14 +450,15 @@ fn hours_response(ctx: &GameContext) -> (&'static str, String, JsonObject) {
             JsonObject::new(),
         );
     };
-    let message = if limit.remaining_min <= 0.0 {
-        format!("You are out of legal time. Park safely now; {}.", limit.due)
-    } else {
-        format!(
-            "Your next limit is in about {}: {}.",
-            duration_text(limit.remaining_min),
-            limit.due
-        )
+    let message = match hos_of(ctx).hours_state(&ctx.settings.hos_mode, true) {
+        ff_core::sim::hos::HoursState::OutOfHours { limit, owed, .. } => {
+            format!("Park safely now. {}", limit.spent_sentence(owed))
+        }
+        ff_core::sim::hos::HoursState::CanDrive { next, after_break } => match after_break {
+            Some(after) => format!("{} {}", next.left_sentence(), after.left_sentence()),
+            None => next.left_sentence(),
+        },
+        _ => hos_of(ctx).summary(&ctx.settings.hos_mode),
     };
     (
         if limit.remaining_min <= 0.0 {
@@ -469,6 +518,12 @@ fn chainless_in_chain_law(driving: &DrivingState, ctx: &GameContext) -> bool {
         && driving.trip.chain_law_level() > 0
         && !driving.trip.rig_compliant_at(here)
         && !driving.usable_chains_aboard(ctx)
+}
+
+/// Stopped on a grade too icy to climb with no set that can go on: the climb
+/// line sends the driver to dispatch for one, so dispatch brings it.
+fn chainless_on_icy_grade(driving: &DrivingState, ctx: &GameContext) -> bool {
+    driving.trip.truck.cannot_climb() && !driving.usable_chains_aboard(ctx)
 }
 
 /// Dispatch sends the roadside mechanic to the trailer: the fault is fixed
@@ -534,6 +589,7 @@ fn truck_response(driving: &DrivingState, ctx: &GameContext) -> (&'static str, S
     let damage = driving.trip.truck.damage_pct;
     let trailer = visible_trailer_defect(driving, ctx);
     let chainless = chainless_in_chain_law(driving, ctx);
+    let icy_grade = chainless_on_icy_grade(driving, ctx);
     if damage > FIELD_REPAIR_DAMAGE_PCT {
         return (
             "repair_authorized",
@@ -548,6 +604,15 @@ fn truck_response(driving: &DrivingState, ctx: &GameContext) -> (&'static str, S
                 "I have the {defect}. I'm sending a mechanic out to fix it where you're parked."
             ),
             JsonObject::from_iter([("trailer_repair_authorized".to_string(), json!(true))]),
+        );
+    }
+    if icy_grade && !chainless {
+        return (
+            "repair_authorized",
+            "You have no chains that can go on, and the grade is too icy to climb. I'm sending \
+             road service out with a new set."
+                .to_string(),
+            JsonObject::from_iter([("chain_delivery_authorized".to_string(), json!(true))]),
         );
     }
     if chainless {
@@ -570,20 +635,29 @@ fn truck_response(driving: &DrivingState, ctx: &GameContext) -> (&'static str, S
 }
 
 fn load_response(driving: &DrivingState) -> (&'static str, String, JsonObject) {
-    let condition = driving.trip.truck.cargo_damage_pct;
-    let words = cargo_condition_text(condition, driving.trip.truck.liquid.is_some());
-    if condition < 1.0 {
+    let damage = driving.trip.truck.cargo_damage_pct;
+    let words = cargo_condition_text(damage, driving.trip.truck.cargo_vocabulary());
+    if damage < 1.0 {
         return (
             "continue",
             format!("The freight is {words}. Continue and protect it through the next stop."),
             JsonObject::new(),
         );
     }
+    // The condition word and the number say one thing: under the exception
+    // line the load is "shifted but sound", and calling that same load
+    // "damaged" in the next breath contradicted it ("as shifted but sound,
+    // 3 percent damaged"), while above it the word already says damaged.
+    let report = if cargo_outcome(damage) == CARGO_OUTCOME_CLEAN {
+        format!("I have the freight report as {words}, with only {damage:.0} percent cargo damage.")
+    } else {
+        format!("I have the freight report as {words}, with {damage:.0} percent cargo damage.")
+    };
     (
         "protect_load",
         format!(
-            "I have the freight report as {words}, {condition:.0} percent. Slow the handling down \
-             and avoid any hard stop or sharp bend you can safely avoid."
+            "{report} Brake and steer gently, and avoid hard stops and sharp bends where you \
+             safely can."
         ),
         JsonObject::from_iter([("cargo_exception_recorded".to_string(), json!(true))]),
     )

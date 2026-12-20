@@ -247,6 +247,20 @@ fn check_run(auto_jake: bool) {
         }
     }
 
+    // A steep pitch keeps its number to its bottom. Counted forward only,
+    // the 5.8 lost it three quarters of a mile early, and the retarder
+    // manager let go there and set full again for the seven percent below.
+    for pair in frames.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        if a.grade_pct <= -5.5 && b.grade_pct <= -5.5 && a.safe_mph.is_some() {
+            assert!(
+                b.safe_mph.is_some(),
+                "{who}: the hill lost its safe descent speed before its bottom: {}",
+                line(b)
+            );
+        }
+    }
+
     // The retarder does not hunt: no up-down-up or down-up-down inside the
     // reversal time, anywhere on a downgrade.
     let changes: Vec<(f64, i32)> = frames

@@ -197,6 +197,14 @@ impl Trip {
         let distance = cap_first(&self.ahead_text(ahead_mi.max(0.0)));
         let confidence = self.cb_confidence(post);
         let side = Self::cb_side(post);
+        let canadian = self.police_words_at(post.at_mi).is_canadian();
+        if post.kind == KIND_WORK_ZONE && canadian {
+            return match confidence {
+                "strong" => format!("{distance}: two drivers say police are working {side}."),
+                "ordinary" => format!("{distance}: a driver says police are working {side}."),
+                _ => format!("{distance}: an old report of police {side}."),
+            };
+        }
         if post.kind == KIND_WORK_ZONE {
             return match confidence {
                 "strong" => format!("{distance}: two drivers say troopers are working {side}."),
@@ -233,6 +241,13 @@ impl Trip {
                 _ => {
                     format!("{distance}: an old report of the chain control checking rigs {side}.")
                 }
+            };
+        }
+        if canadian {
+            return match confidence {
+                "strong" => format!("{distance}: two drivers call a police car {side}."),
+                "ordinary" => format!("{distance}: a driver reports a police car {side}."),
+                _ => format!("{distance}: an old report of a police car {side}."),
             };
         }
         match confidence {

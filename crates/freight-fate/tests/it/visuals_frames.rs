@@ -61,6 +61,64 @@ fn drive_scene(h: &PlaytestHarness) -> Scene {
 }
 
 #[test]
+fn roadside_speeds_match_the_readout_in_ontario_and_with_an_override() {
+    use ff_core::data::world::get_world;
+    use freight_fate::playtest::road::{find_feature_seeded, RoadOptions};
+    let pairs = [("toronto_on_ca".into(), "montreal_qc_ca".into())];
+    let opts = RoadOptions {
+        feature: "wide".into(),
+        seed: Some(7),
+        trip_seed: Some(7),
+        weather: Some("clear".into()),
+        ..Default::default()
+    };
+    let hits = find_feature_seeded(get_world(), &pairs, "wide", &opts);
+    let mut h = PlaytestHarness::new();
+    h.start_road_feature(&hits[0], &opts);
+    h.with_drive(|d, _| d.trip.position_mi = 36.0 - 45.0 / 5280.0);
+    h.drive_frames(1);
+    for (units, limit, bend) in [
+        ("automatic", "105", "56"),
+        ("imperial", "65", "35"),
+        ("metric", "105", "56"),
+    ] {
+        h.app.ctx.settings.units = units.into();
+        let scene = drive_scene(&h);
+        let Screen::Drive { view, .. } = &scene.screen else {
+            unreachable!()
+        };
+        let posted = view
+            .signs
+            .iter()
+            .find_map(|s| match s.kind {
+                SignKind::SpeedLimit(mph) if s.ahead_ft < 100.0 => Some(mph),
+                _ => None,
+            })
+            .expect("Whitby repeater");
+        assert_eq!(Some(posted), view.hud.limit_mph);
+        assert_eq!(view.hud.speed_value(posted), limit);
+        assert_eq!(view.hud.speed_value(35.0), bend);
+        for mph in [posted, 35.0, 45.0, 66.49] {
+            assert_eq!(
+                view.hud.speed_value(mph),
+                h.app.ctx.settings.speed_value(mph)
+            );
+        }
+        if let Some(dir) = std::env::var_os("FREIGHT_FATE_VISUALS_SHOTS") {
+            std::fs::create_dir_all(&dir).expect("shots dir");
+            let path = std::path::PathBuf::from(dir).join(format!("whitby-{units}.bmp"));
+            shoot(
+                &mut Visuals::new(),
+                scene,
+                &MessageLog::new(),
+                (1800, 1280),
+                &path,
+            );
+        }
+    }
+}
+
+#[test]
 fn a_real_drive_captures_its_road_traffic_and_readings() {
     let h = drive_with_traffic();
     let scene = drive_scene(&h);
@@ -93,10 +151,12 @@ fn a_real_drive_captures_its_road_traffic_and_readings() {
         for sign in &view.signs {
             if let SignKind::SpeedLimit(limit) = sign.kind {
                 let mile = d.trip.position_mi + sign.ahead_ft as f64 / 5280.0;
-                let corridor = |m: f64| d.trip.corridor_limit_at(m).round() as u32;
-                let zone_start = d.trip.zones.iter().any(|z| {
-                    (z.start_mi - mile).abs() < 0.01 && z.limit_mph.round() as u32 == limit
-                });
+                let corridor = |m: f64| d.trip.corridor_limit_at(m);
+                let zone_start = d
+                    .trip
+                    .zones
+                    .iter()
+                    .any(|z| (z.start_mi - mile).abs() < 0.01 && z.limit_mph == limit);
                 // A drop's sign stands at its boundary, where either side's
                 // limit is the one just taking effect.
                 assert!(
@@ -291,7 +351,7 @@ fn render_frames_to_disk() {
                     SignView {
                         ahead_ft: 420.0,
                         side: 1,
-                        kind: SignKind::SpeedLimit(45),
+                        kind: SignKind::SpeedLimit(45.0),
                     },
                     SignView {
                         ahead_ft: 700.0,

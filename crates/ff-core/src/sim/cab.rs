@@ -11,6 +11,14 @@
 //! saved. The state lives here, headless, so a test can assert what a key
 //! press did without a game.
 
+pub use super::windshield::{
+    blur_lane_guide_gain, blur_lane_pan, effective_driver_visibility_mi, fog_build_rate_per_s,
+    fog_clear_rate_per_s, frost_build_rate_per_s, frost_cap, frost_clear_rate_per_s,
+    is_fog_weather, lane_bed_blur_factor, rain_glass_bed, recommended_climate, wetting_rate_per_s,
+    Glass, GlassCue, GlassEvent, GlassIssue, GlassIssueEvent, Windshield, WindshieldInput,
+    WindshieldStep, WiperPass, Wipers, DEEP_COLD_BELOW_C, FOG_BELOW_C, FROST_BELOW_C,
+};
+
 /// Seconds the glass takes to travel all the way, which is also how long
 /// the window motor runs. The outside sounds follow the glass, so the cab
 /// opens up over the same two seconds the motor is heard.
@@ -55,6 +63,27 @@ impl FanSpeed {
             FanSpeed::High => Some((0.6, 1.15)),
         }
     }
+
+    /// Canonical tag reported by the agent server and accepted by `scenario`.
+    pub fn name(self) -> &'static str {
+        match self {
+            FanSpeed::Off => "off",
+            FanSpeed::Low => "low",
+            FanSpeed::Medium => "medium",
+            FanSpeed::High => "high",
+        }
+    }
+
+    /// Parse from a canonical tag.
+    pub fn from_tag(tag: &str) -> Option<Self> {
+        match tag {
+            "off" => Some(FanSpeed::Off),
+            "low" => Some(FanSpeed::Low),
+            "medium" => Some(FanSpeed::Medium),
+            "high" => Some(FanSpeed::High),
+            _ => None,
+        }
+    }
 }
 
 /// Whether the fan blows warm or cold air.
@@ -69,6 +98,23 @@ impl ClimateMode {
         match self {
             ClimateMode::Heat => ClimateMode::AirConditioning,
             ClimateMode::AirConditioning => ClimateMode::Heat,
+        }
+    }
+
+    /// Canonical tag reported by the agent server and accepted by `scenario`.
+    pub fn name(self) -> &'static str {
+        match self {
+            ClimateMode::Heat => "heat",
+            ClimateMode::AirConditioning => "ac",
+        }
+    }
+
+    /// Parse from a canonical tag.
+    pub fn from_tag(tag: &str) -> Option<Self> {
+        match tag {
+            "heat" => Some(ClimateMode::Heat),
+            "ac" | "air_conditioning" => Some(ClimateMode::AirConditioning),
+            _ => None,
         }
     }
 }
@@ -162,25 +208,34 @@ pub struct CabState {
     window: Window,
     pub fan: FanSpeed,
     pub mode: ClimateMode,
+    pub windshield: Windshield,
 }
 
 impl Default for CabState {
     fn default() -> Self {
-        Self::for_outside(None)
+        Self::for_outside(None, false)
     }
 }
 
 impl CabState {
     /// A fresh cab: window up, fan off, the mode picked by the weather.
-    pub fn for_outside(temperature_c: Option<f64>) -> Self {
+    ///
+    /// A truck parked below freezing with the engine off cold-starts with the
+    /// windshield blocked by frost; an idling truck starts clear.
+    pub fn for_outside(temperature_c: Option<f64>, engine_on: bool) -> Self {
         let mode = match temperature_c {
             Some(t) if t >= HEAT_BELOW_C => ClimateMode::AirConditioning,
             _ => ClimateMode::Heat,
+        };
+        let windshield = match temperature_c {
+            Some(t) if !engine_on && t < FROST_BELOW_C => Windshield::cold_start_frosted(t),
+            _ => Windshield::default(),
         };
         Self {
             window: Window::Up,
             fan: FanSpeed::Off,
             mode,
+            windshield,
         }
     }
 
@@ -232,6 +287,94 @@ impl CabState {
             ClimateMode::Heat => "Heat.",
             ClimateMode::AirConditioning => "Air conditioning.",
         }
+    }
+
+    /// Step the windshield wipers and return the two-word confirmation.
+    pub fn step_wipers(&mut self) -> &'static str {
+        self.windshield.step_wipers()
+    }
+
+    pub fn wipers(&self) -> Wipers {
+        self.windshield.wipers()
+    }
+
+    pub fn set_wipers(&mut self, wipers: Wipers) {
+        self.windshield.set_wipers(wipers);
+    }
+
+    pub fn windshield_glass(&self) -> Glass {
+        self.windshield.glass()
+    }
+
+    pub fn windshield_clarity(&self) -> f64 {
+        self.windshield.clarity()
+    }
+
+    pub fn windshield_wet_clarity(&self) -> f64 {
+        self.windshield.wet_clarity()
+    }
+
+    pub fn windshield_frost(&self) -> f64 {
+        self.windshield.frost_level()
+    }
+
+    pub fn windshield_fog(&self) -> f64 {
+        self.windshield.fog_level()
+    }
+
+    pub fn windshield_issue(&self) -> GlassIssue {
+        self.windshield.issue()
+    }
+
+    pub fn set_windshield_glass(&mut self, glass: Glass) {
+        self.windshield.set_glass(glass);
+    }
+
+    pub fn set_windshield_clarity(&mut self, clarity: f64) {
+        self.windshield.set_clarity(clarity);
+    }
+
+    pub fn set_windshield_issue(&mut self, issue: GlassIssue) {
+        self.windshield.set_issue(issue);
+    }
+
+    pub fn set_windshield_frost(&mut self, frost: f64) {
+        self.windshield.set_frost(frost);
+    }
+
+    pub fn set_windshield_fog(&mut self, fog: f64) {
+        self.windshield.set_fog(fog);
+    }
+
+    pub fn step_windshield(
+        &mut self,
+        weather: crate::sim::weather::WeatherKind,
+        speed_mps: f64,
+        outside_temp_c: Option<f64>,
+        engine_on: bool,
+        dt_real_s: f64,
+    ) -> WindshieldStep {
+        let input = WindshieldInput {
+            weather,
+            speed_mps,
+            outside_temp_c,
+            engine_on,
+            fan: self.fan,
+            mode: self.mode,
+            window_open: self.window_open(),
+        };
+        self.windshield.step(input, dt_real_s)
+    }
+
+    pub fn windshield_status_line(&self) -> Option<&'static str> {
+        self.windshield.status_line()
+    }
+
+    pub fn windshield_weather_suffix(
+        &self,
+        weather: crate::sim::weather::WeatherKind,
+    ) -> Option<&'static str> {
+        self.windshield.weather_suffix(weather)
     }
 
     /// Whether the compressor clutch should click in: air conditioning with
@@ -302,12 +445,64 @@ mod tests {
 
     #[test]
     fn the_mode_starts_on_what_the_weather_asks_for() {
-        assert_eq!(CabState::for_outside(Some(-5.0)).mode, ClimateMode::Heat);
         assert_eq!(
-            CabState::for_outside(Some(30.0)).mode,
+            CabState::for_outside(Some(-5.0), false).mode,
+            ClimateMode::Heat
+        );
+        assert_eq!(
+            CabState::for_outside(Some(30.0), false).mode,
             ClimateMode::AirConditioning
         );
-        assert_eq!(CabState::for_outside(None).mode, ClimateMode::Heat);
+        assert_eq!(CabState::for_outside(None, false).mode, ClimateMode::Heat);
+    }
+
+    #[test]
+    fn cold_start_parks_blocked_below_freezing_while_idling_starts_clear() {
+        let parked_mild = CabState::for_outside(Some(-5.0), false);
+        assert_eq!(parked_mild.windshield_glass(), Glass::Blocked);
+        assert_eq!(parked_mild.windshield_issue(), GlassIssue::Frosting);
+        assert_eq!(
+            parked_mild.windshield_status_line(),
+            Some("Windshield: frosted")
+        );
+
+        let parked_deep = CabState::for_outside(Some(-25.0), false);
+        assert_eq!(parked_deep.windshield_glass(), Glass::Blocked);
+        assert_eq!(parked_deep.windshield_issue(), GlassIssue::Frosting);
+        assert!(parked_deep.windshield_frost() > parked_mild.windshield_frost());
+
+        let idling = CabState::for_outside(Some(-25.0), true);
+        assert_eq!(idling.windshield_glass(), Glass::Clear);
+        assert_eq!(idling.windshield_issue(), GlassIssue::Clear);
+        assert_eq!(idling.windshield_frost(), 0.0);
+        assert_eq!(idling.windshield_status_line(), None);
+
+        let parked_above_freezing = CabState::for_outside(Some(0.0), false);
+        assert_eq!(parked_above_freezing.windshield_glass(), Glass::Clear);
+        assert_eq!(parked_above_freezing.windshield_issue(), GlassIssue::Clear);
+    }
+
+    #[test]
+    fn fan_and_climate_tags_round_trip() {
+        for fan in [
+            FanSpeed::Off,
+            FanSpeed::Low,
+            FanSpeed::Medium,
+            FanSpeed::High,
+        ] {
+            assert_eq!(FanSpeed::from_tag(fan.name()), Some(fan));
+        }
+        assert_eq!(FanSpeed::from_tag("turbo"), None);
+        assert_eq!(ClimateMode::from_tag("heat"), Some(ClimateMode::Heat));
+        assert_eq!(
+            ClimateMode::from_tag("ac"),
+            Some(ClimateMode::AirConditioning)
+        );
+        assert_eq!(
+            ClimateMode::from_tag("air_conditioning"),
+            Some(ClimateMode::AirConditioning)
+        );
+        assert_eq!(ClimateMode::from_tag("defrost"), None);
     }
 
     #[test]
@@ -390,7 +585,7 @@ mod tests {
 
     #[test]
     fn the_fan_steps_round_and_the_mode_flips() {
-        let mut cab = CabState::for_outside(Some(0.0));
+        let mut cab = CabState::for_outside(Some(0.0), false);
         assert_eq!(cab.step_fan(), "Fan low.");
         assert_eq!(cab.step_fan(), "Fan medium.");
         assert_eq!(cab.step_fan(), "Fan high.");
@@ -405,7 +600,7 @@ mod tests {
 
     #[test]
     fn the_status_line_names_only_what_was_changed() {
-        let mut cab = CabState::for_outside(Some(0.0));
+        let mut cab = CabState::for_outside(Some(0.0), false);
         cab.toggle_mode();
         assert_eq!(cab.status_line(), None, "a mode with no air is not news");
         cab.step_fan();

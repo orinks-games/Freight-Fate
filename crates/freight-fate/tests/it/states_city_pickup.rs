@@ -6,18 +6,20 @@
 //! would have built and pin what happens on it.
 
 use crate::states_city_support::*;
+use ff_core::data::seasonal_weight::{seasonal_gvw_cap_kg, strictest_on_route};
 use ff_core::models::business::LEASED_OWNER_OPERATOR;
 use ff_core::models::jobs::{cargo_type, Job};
 use ff_core::models::trailer_yard::{
     preloaded_trailer, DROP_HOOK_MIN, LIVE_LOAD_MIN, TRAILER_SWAP_MIN,
 };
+use ff_core::sim::vehicle::{TrailerSet, TruckState, KG_PER_TON};
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::GameContext;
 use freight_fate::states::base::{Key, TimedMessageState};
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::city_pickup::{
     job_origin_exists, pickup_snapshot, PickupFacilityState, PickupOptions, PickupSnapshotOptions,
-    RouteSelectState,
+    RouteSelectState, SEASONAL_WEIGHT_REROUTE_NOTE,
 };
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_pause_states::PauseMenuState;
@@ -114,6 +116,24 @@ fn test_pickup_facility_walks_check_in_then_loading() {
     assert_eq!(
         current_label::<PickupFacilityState>(&app),
         "Depart for destination"
+    );
+}
+
+#[test]
+fn test_f1_on_the_opening_row_says_what_escape_does_here() {
+    // Escape on the pickup screen reads the status instead of leaving. The
+    // menu's intro said so, but an intro is heard only when the menu has no
+    // rows, so the row focus opens on carries it (director, 2026-12-11).
+    let mut app = TestApp::new();
+    career(&mut app, "Help Reader", "Chicago");
+    let mut job = drop_yard_job("chicago-help-load", 92.0);
+    job.origin_type = "mine_quarry".to_string();
+    push_pickup(&mut app, job, PickupOptions::default());
+    app.clear_speech();
+    key(&mut app, Key::F1);
+    assert_eq!(
+        app.main_lines().last().map(String::as_str),
+        Some("Gets the dock assignment. Escape repeats the pickup status.")
     );
 }
 
@@ -441,6 +461,114 @@ fn test_owner_operator_route_menu_lists_routes_and_starts_one() {
         .main_lines()
         .iter()
         .any(|line| line.contains("Navigation set for")));
+}
+
+fn seasonal_hours(month: u32, day: u32, hour: f64) -> f64 {
+    use chrono::Datelike;
+
+    let ordinal = f64::from(
+        chrono::NaiveDate::from_ymd_opt(2001, month, day)
+            .expect("test date is valid")
+            .ordinal(),
+    );
+    (ordinal - 80.0).rem_euclid(365.0) * 24.0 + hour
+}
+
+fn route_selection_at(
+    job: Job,
+    calendar_hours: f64,
+) -> (Vec<ff_core::data::world_models::Route>, Vec<String>) {
+    let mut app = TestApp::new();
+    career(&mut app, "Seasonal Route", "anchorage_ak_us");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+        p.sync_calendar_to(calendar_hours);
+    }
+    let pickup = loaded_pickup(&app, job);
+    app.push_state(pickup);
+    app.clear_speech();
+    key(&mut app, Key::Return);
+    assert!(is::<RouteSelectState>(&app));
+    let routes = with_state::<RouteSelectState, _>(&app, |state, _| state.routes.clone());
+    (routes, app.main_lines())
+}
+
+#[test]
+fn seasonal_route_menu_drops_overweight_lanes_but_keeps_summer_options() {
+    let mut app = TestApp::new();
+    let world = app.ctx.world;
+    let active_hours = seasonal_hours(5, 1, 12.0);
+    let options = world
+        .supported_route_options("anchorage_ak_us", "fairbanks_ak_us", 3)
+        .expect("supported route options");
+    assert!(
+        options
+            .iter()
+            .any(|route| strictest_on_route(route, active_hours).is_some()),
+        "Anchorage to Fairbanks options must include a spring-restricted lane"
+    );
+    assert!(
+        options
+            .iter()
+            .any(|route| strictest_on_route(route, active_hours).is_none()),
+        "Anchorage to Fairbanks options must include an unrestricted lane"
+    );
+    let restricted_route = options
+        .iter()
+        .find(|route| strictest_on_route(route, active_hours).is_some())
+        .expect("a restricted option");
+
+    career(&mut app, "Seasonal Route", "anchorage_ak_us");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+        p.sync_calendar_to(active_hours);
+    }
+    let mut truck = TruckState::new(profile(&app).truck_specs());
+    profile(&app).load_truck_condition(&mut truck);
+    truck.trailer_set = TrailerSet::legacy_trip_on_route(
+        cargo_type("general").unwrap().key,
+        world,
+        Some(restricted_route),
+    );
+    let restricted_cap = seasonal_gvw_cap_kg(&truck, 85);
+    let legal_gross = truck.trailer_set.legal_gvw_kg;
+    let weight_tons = ((restricted_cap + legal_gross) / 2.0 - truck.tare_kg()) / KG_PER_TON;
+    assert!(weight_tons > 0.0);
+    assert!(restricted_cap < legal_gross);
+
+    let job = Job::new(
+        cargo_type("general").unwrap(),
+        weight_tons,
+        "anchorage_ak_us",
+        "Anchorage freight terminal",
+        "fairbanks_ak_us",
+        options[0].miles(),
+        18_000.0,
+        48.0,
+    );
+    drop(app);
+    let (spring_routes, spring_speech) = route_selection_at(job.clone(), active_hours);
+    assert!(spring_routes
+        .iter()
+        .all(|route| strictest_on_route(route, active_hours).is_none()));
+    assert_eq!(
+        SEASONAL_WEIGHT_REROUTE_NOTE,
+        "Routes where spring weight limits would make this load overweight are not offered."
+    );
+    assert!(spring_speech
+        .iter()
+        .any(|line| line.contains(SEASONAL_WEIGHT_REROUTE_NOTE)));
+
+    let summer_hours = seasonal_hours(7, 1, 12.0);
+    let (summer_routes, summer_speech) = route_selection_at(job, summer_hours);
+    assert_eq!(summer_routes.len(), options.len());
+    assert!(!summer_speech
+        .iter()
+        .any(|line| line.contains(SEASONAL_WEIGHT_REROUTE_NOTE)));
 }
 
 // -- the stale-facility guard ------------------------------------------------------------
@@ -1287,6 +1415,95 @@ fn test_dispatch_departs_by_the_route_511_construction_recommends() {
     assert!(departure.contains(&expected), "{departure}");
     let driven = with_state::<DrivingState, _>(&app, |d, _| d.trip.route.cities.clone());
     assert_eq!(driven, routes[routing.pick()].cities);
+}
+
+/// The board posts the first lane. When 511 construction sends a company
+/// driver the long way (Dodge City to Liberal: 83 miles on US-54 posted,
+/// 120 on US-50 and US-83 driven), pay and the credited miles follow the
+/// road, and the departure says so; the posted miles stay on the job.
+#[test]
+fn a_longer_road_from_dispatch_is_paid_by_the_mile() {
+    use std::sync::Arc;
+
+    use ff_core::data::world::get_world;
+    use ff_core::sim::real_traffic::{wall_time, RealTrafficProvider, TrafficData};
+    use ff_core::sim::real_traffic_parsers::TrafficEvent;
+    use ff_core::sim::route_roadwork::route_state_keys;
+
+    let world = get_world();
+    let (origin, destination) = ("dodge_city_ks_us", "liberal_ks_us");
+    let routes = world
+        .supported_route_options(origin, destination, 3)
+        .expect("routes to Liberal");
+    let posted = routes[0].miles();
+    let mut job = Job::new(
+        cargo_type("general").unwrap(),
+        12.0,
+        origin,
+        "Dodge City Cross-Dock",
+        destination,
+        posted,
+        800.0,
+        9.0,
+    );
+    job.origin_type = "mine_quarry".to_string();
+    job.origin_facility_id = "dodge-live-load".to_string();
+
+    let mut app = TestApp::new();
+    career(&mut app, "Long Way Dispatch", "Dodge City");
+    push_pickup(&mut app, job.clone(), PickupOptions::default());
+    key(&mut app, Key::Return); // check in
+    key(&mut app, Key::Return); // load cargo
+    finish_timed_state(&mut app);
+
+    // A short lane closure on the posted road: once dispatch sees any
+    // construction it ranks the lanes by time, and the long way is quicker.
+    let leg = &routes[0].legs[0];
+    let points = leg.route_points();
+    let point = &points[points.len() / 2];
+    let state = route_state_keys(&routes[0])
+        .first()
+        .cloned()
+        .expect("the first leg names its state");
+    let mut event = TrafficEvent::new("open", "construction", "low", "Roadwork", "Test");
+    event.latitude = Some(point.lat);
+    event.longitude = Some(point.lon);
+    event.closure = "one lane closed".to_string();
+    event.work_type = "construction".to_string();
+    let provider = Arc::new(RealTrafficProvider::offline());
+    let now = wall_time();
+    provider.seed_cache(
+        &format!("{state}:construction"),
+        TrafficData::new(&state, vec![event], now, now, "test"),
+    );
+    app.ctx.settings.real_traffic = true;
+    app.ctx.set_real_traffic_provider(Arc::clone(&provider));
+
+    app.clear_speech();
+    key(&mut app, Key::Return); // depart for destination
+    assert!(is::<DrivingState>(&app));
+    let departure = app
+        .main_lines()
+        .into_iter()
+        .rev()
+        .find(|text| text.contains("Dispatch routed you to"))
+        .expect("a departure line");
+    let (driven, credited, posted_kept, pay) = with_state::<DrivingState, _>(&app, |d, _| {
+        (
+            d.trip.route.miles(),
+            d.job.credited_mi(),
+            d.job.distance_mi,
+            d.job.pay,
+        )
+    });
+    assert!(
+        driven > posted + 0.5,
+        "dispatch took the long way: {departure}"
+    );
+    assert!((credited - driven).abs() < 0.1, "{credited} vs {driven}");
+    assert_eq!(posted_kept, posted);
+    assert!((pay - job.pay * credited / posted).abs() < 0.05, "{pay}");
+    assert!(departure.contains("The load now pays for "), "{departure}");
 }
 
 #[test]

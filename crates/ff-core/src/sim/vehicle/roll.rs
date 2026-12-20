@@ -49,8 +49,6 @@
 //! speed (the game layer's `spoken_advisory_mph`).
 
 use super::{TruckState, G, MPS_TO_MPH, M_PER_FT};
-use crate::data::corners::{rollover_threshold_g, TRUCK_ROLLOVER_G};
-use crate::data::curves::ADVISORY_ACCEPTABLE_MAX_G;
 use crate::sim::lane::{MAX_CREDITED_BANK, MAX_ROAD_LATERAL_G, MAX_STEER_LATERAL_G};
 use crate::sim::surge::lateral_accel_mps2;
 
@@ -60,7 +58,8 @@ use crate::sim::surge::lateral_accel_mps2;
 /// trailer goes over, so a full load starts to pay exactly where it is being
 /// taken faster than any sign would ever have posted. The same share of any
 /// other load's threshold is that point for it.
-pub const ROLL_WARN_SHARE: f64 = ADVISORY_ACCEPTABLE_MAX_G / TRUCK_ROLLOVER_G;
+pub const ROLL_WARN_SHARE: f64 =
+    crate::data::curves::ADVISORY_ACCEPTABLE_MAX_G / crate::data::corners::TRUCK_ROLLOVER_G;
 
 impl TruckState {
     /// The static rollover threshold of the load aboard, in g: a steady bend.
@@ -70,14 +69,16 @@ impl TruckState {
         } else {
             0.0
         };
-        rollover_threshold_g(load)
+        self.physics_tuning().roll_threshold_for(load)
     }
 
     /// What a part-filled tank's wave can take off the threshold at worst, g.
     fn tank_roll_penalty_g(&self) -> f64 {
+        let t = self.physics_tuning();
         match &self.liquid {
             Some(liquid) if self.trailer_attached && self.cargo_kg > 0.0 => {
-                (rollover_threshold_g(liquid.fill_fraction) - rollover_threshold_g(1.0)).max(0.0)
+                (t.roll_threshold_for(liquid.fill_fraction) - t.roll_threshold_for(1.0)).max(0.0)
+                    * t.tank_roll_penalty_mult
             }
             _ => 0.0,
         }
@@ -122,10 +123,12 @@ impl TruckState {
     }
 
     /// The fastest this load takes a bend of `radius_ft` built with `bank`
-    /// before the bend costs it anything, in mph: [`ROLL_WARN_SHARE`] of the
-    /// planning threshold, bank on top.
+    /// before the bend costs it anything, in mph: this mode's corner warning
+    /// share of the planning threshold, bank on top.
     pub fn roll_safe_mph(&self, radius_ft: f64, bank: f64) -> f64 {
-        let lateral_g = ROLL_WARN_SHARE * self.planning_roll_threshold_g() + bank.max(0.0);
+        let lateral_g = self.physics_tuning().cargo_corner_warn_share
+            * self.planning_roll_threshold_g()
+            + bank.max(0.0);
         (lateral_g * G * radius_ft.max(0.0) * M_PER_FT).sqrt() * MPS_TO_MPH
     }
 

@@ -6,6 +6,7 @@
 
 use std::sync::Mutex;
 
+use crate::app::ios_actions::CustomAction;
 use crate::states::base::InputEvent;
 use crate::touch::recognizer::{Recognizer, Tuning};
 use crate::touch::{fingers, FingerEvent, FingerKind, Gesture, TouchInput};
@@ -25,8 +26,15 @@ extern "C" {
     fn ff_touch_take_field_edit(len: *mut usize, cursor: *mut usize) -> *const u8;
     fn ff_refresh_orientations(window: *mut std::ffi::c_void);
     #[cfg(feature = "visuals")]
-    fn ff_phone_safe_top_fraction(window: *mut std::ffi::c_void) -> f64;
+    fn ff_phone_safe_insets_fraction(
+        window: *mut std::ffi::c_void,
+        top: *mut f64,
+        bottom: *mut f64,
+        left: *mut f64,
+        right: *mut f64,
+    );
     fn ff_touch_next() -> i32;
+    fn ff_touch_set_custom_actions(entries: *const CustomActionEntry, count: usize);
     fn ff_touch_set_haptics(enabled: i32);
     fn ff_touch_haptic(kind: i32);
     fn ff_fingers_set_shared(on: i32);
@@ -96,6 +104,15 @@ pub(crate) fn set_touch_haptics(enabled: bool) {
     unsafe { ff_touch_set_haptics(i32::from(enabled)) };
 }
 
+pub(crate) fn play_touch_haptic(enabled: bool, kind: ff_core::touch::Haptic) {
+    if !enabled {
+        return;
+    }
+    // SAFETY: a plain integer on the app thread; the UIKit shim also checks
+    // its haptics flag before firing feedback.
+    unsafe { ff_touch_haptic(kind.code()) };
+}
+
 /// Tell the gesture surface whether to report how far each hold travelled.
 pub(super) fn set_report_travel(enabled: bool) {
     // SAFETY: the UIKit shim stores an integer flag on the app thread.
@@ -159,24 +176,66 @@ pub(super) fn install_touch_surface(window: &sdl2::video::Window) {
 }
 
 #[cfg(feature = "visuals")]
-pub(super) fn phone_safe_top(window: &sdl2::video::Window, output_height: u32) -> f32 {
+pub(super) fn phone_safe_insets(
+    window: &sdl2::video::Window,
+    output_size: (u32, u32),
+) -> crate::visuals::SafeInsets {
     let Some(ui_window) = ui_window(window) else {
-        return 0.0;
+        return crate::visuals::SafeInsets::default();
     };
+    let (mut top, mut bottom, mut left, mut right) = (0.0, 0.0, 0.0, 0.0);
     // SAFETY: SDL owns the live UIWindow; the main thread reads it while the
-    // SDL window is borrowed.
-    (unsafe { ff_phone_safe_top_fraction(ui_window) } * f64::from(output_height)) as f32
+    // SDL window is borrowed, and all four out pointers are valid.
+    unsafe {
+        ff_phone_safe_insets_fraction(ui_window, &mut top, &mut bottom, &mut left, &mut right);
+    }
+    crate::visuals::SafeInsets {
+        top: (top * f64::from(output_size.1)) as f32,
+        bottom: (bottom * f64::from(output_size.1)) as f32,
+        left: (left * f64::from(output_size.0)) as f32,
+        right: (right * f64::from(output_size.0)) as f32,
+    }
 }
 
-pub(super) fn next_gesture() -> Option<crate::touch::Gesture> {
+#[repr(C)]
+struct CustomActionEntry {
+    code: i32,
+    label: *const u8,
+    len: usize,
+}
+
+pub(super) fn set_custom_actions(actions: &[CustomAction], ctx: &crate::app::GameContext) {
+    let labels: Vec<_> = actions.iter().map(|action| action.label(ctx)).collect();
+    let entries: Vec<_> = actions
+        .iter()
+        .zip(&labels)
+        .map(|(action, label)| CustomActionEntry {
+            code: *action as i32,
+            label: label.as_ptr(),
+            len: label.len(),
+        })
+        .collect();
+    // SAFETY: UIKit copies the entries' labels on this call on the main thread.
+    unsafe { ff_touch_set_custom_actions(entries.as_ptr(), entries.len()) };
+}
+
+pub(super) enum TouchEvent {
+    Gesture(Gesture),
+    CustomAction(CustomAction),
+}
+
+pub(super) fn next_touch_event() -> Option<TouchEvent> {
     loop {
         // SAFETY: a plain queue pop, no arguments.
         let code = unsafe { ff_touch_next() };
         if code < 0 {
             return None;
         }
-        if let Some(gesture) = crate::touch::Gesture::from_code(code) {
-            return Some(gesture);
+        if let Some(gesture) = Gesture::from_code(code) {
+            return Some(TouchEvent::Gesture(gesture));
+        }
+        if let Some(action) = CustomAction::from_code(code) {
+            return Some(TouchEvent::CustomAction(action));
         }
     }
 }

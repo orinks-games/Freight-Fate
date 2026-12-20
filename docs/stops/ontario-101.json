@@ -1,0 +1,34 @@
+{
+  "about": "Curated stops for Highway 101 from Wawa through Chapleau to Timmins (2026-12-09), placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. Wawa to Chapleau (85 miles) has no fuel between the towns.",
+  "truck_access": {
+    "read": 0,
+    "assumed": 1,
+    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source."
+  },
+  "stops": [
+    {
+      "name": "Foleyet General Store",
+      "type": "fuel_station",
+      "lat": 48.24468,
+      "lon": -82.44101,
+      "reach_mi": 0.5,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "parking",
+        "gasoline",
+        "diesel",
+        "restrooms"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position and name read from OSM node 12020613837, OpenStreetMap planet extract 2026-11-30, on Highway 101 at Foleyet. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road."
+    }
+  ]
+}

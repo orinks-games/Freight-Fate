@@ -9,6 +9,9 @@ use crate::bindings::Action;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
+const TOGGLE_DIRECTION_HELP: &str =
+    "To change direction, stop and choose Reverse or Shift up from Driving commands, Gears and engine brake. Gas drives in either direction.";
+
 impl DrivingState {
     /// `_objective_help()`.
     pub fn objective_help(&self, ctx: &GameContext) -> String {
@@ -59,6 +62,8 @@ impl DrivingState {
         let speed_limit = n(Action::SpeedLimit);
         let grade = n(Action::Grade);
         let fuel = n(Action::Fuel);
+        let reefer = n(Action::Reefer);
+        let apu = n(Action::Apu);
         let hos_wheel = n(Action::HosWheel);
         let hos_break = n(Action::HosBreak);
         let hos_drive = n(Action::HosDrive);
@@ -71,6 +76,8 @@ impl DrivingState {
         let weather = n(Action::Weather);
         let lane = n(Action::Lane);
         let lane_locator = n(Action::LaneLocator);
+        let mirror_left = n(Action::MirrorLeft);
+        let mirror_right = n(Action::MirrorRight);
         let last_announcement = n(Action::LastAnnouncement);
         let cb = n(Action::Cb);
         let copy_last = n(Action::CopyLastSpoken);
@@ -90,30 +97,38 @@ impl DrivingState {
         let window = n(Action::DriverWindow);
         let fan = n(Action::Fan);
         let climate = n(Action::Climate);
+        let wipers = n(Action::Wipers);
 
         // Each spoken sentence is one whole literal, so a catalog can
         // translate it as a unit. Sentences are joined with a space.
         let mut lines: Vec<String> = Vec::new();
-        lines.push(format!("Hold {up} to accelerate, {down} to brake."));
-        if ctx.settings.pedal_latch != "off" {
-            lines.push(
-                "Tap the brake, then press again and hold half a second to latch it \
-                 hands-free."
-                    .to_string(),
-            );
-            lines.push("A click means it is latched.".to_string());
+        if ctx.settings.toggle_pedals {
             lines.push(format!(
-                "{down} once releases it, and so does the accelerator."
+                "Press {up} for gas or {down} for brake. Press again to release."
             ));
-            lines.push("The throttle key never latches.".to_string());
+            lines.push(TOGGLE_DIRECTION_HELP.to_string());
+        } else {
+            lines.push(format!("Hold {up} to accelerate, {down} to brake."));
+            if ctx.settings.pedal_latch != "off" {
+                lines.push(
+                    "Tap the brake, then press again and hold half a second to latch it \
+                 hands-free."
+                        .to_string(),
+                );
+                lines.push("A click means it is latched.".to_string());
+                lines.push(format!(
+                    "{down} once releases it, and so does the accelerator."
+                ));
+                lines.push("The throttle key never latches.".to_string());
+            }
+            lines.push(format!(
+                "In automatic, stop, release {down}, then press and hold it again to reverse."
+            ));
+            lines.push(format!(
+                "While reversing, stop with {up}, release, then hold it again for forward."
+            ));
+            lines.push("A brake held through a stop keeps the truck stopped.".to_string());
         }
-        lines.push(format!(
-            "In automatic, stop, release {down}, then press and hold it again to reverse."
-        ));
-        lines.push(format!(
-            "While reversing, stop with {up}, release, then hold it again for forward."
-        ));
-        lines.push("A brake held through a stop keeps the truck stopped.".to_string());
         lines.push(format!(
             "Hold {emergency_brake} for the emergency brake, the hardest possible stop."
         ));
@@ -217,6 +232,7 @@ impl DrivingState {
         ));
         lines.push(format!("{status} status menu."));
         lines.push(format!("{fuel} fuel."));
+        lines.push(format!("{reefer} reefer on or off. {apu} APU on or off."));
         lines.push(format!(
             "{clock} clock, deadline, and the hours limit that comes first."
         ));
@@ -240,6 +256,10 @@ impl DrivingState {
         lines.push(format!(
             "{lane_locator} turns the lane locator on and off: a soft tock once a beat, \
              panned to where you sit in your lane, on lane keeping partial or off."
+        ));
+        lines.push(format!(
+            "{mirror_left} and {mirror_right} check the left or right mirror and blind spot, \
+             briefly focusing traffic audio on that side."
         ));
         lines.push(format!(
             "{last_announcement} repeats the last driving announcement."
@@ -314,6 +334,7 @@ impl DrivingState {
             "{window} lowers or raises the driver window, {fan} steps the fan, \
              {climate} switches heat and air conditioning."
         ));
+        lines.push(format!("{wipers} wipers."));
         lines.push(format!("{engine_brake} engine brake."));
         lines.push(format!(
             "On an automatic it manages its own stage, and {jake1}, {jake2}, {jake3} take \
@@ -360,6 +381,12 @@ impl DrivingState {
             "The left stick steers.".to_string(),
             "With lane keeping on full, pushing it left or right changes one lane.".to_string(),
         ];
+        if ctx.settings.toggle_pedals {
+            lines.push(
+                "Pull and release a trigger to latch the pedal; pull again to release it."
+                    .to_string(),
+            );
+        }
         if manual {
             let shift_down = n(Action::ShiftDown);
             let shift_up_cap = c(Action::ShiftUp);
@@ -371,7 +398,7 @@ impl DrivingState {
             lines.push(format!(
                 "{shift_up_cap} shifts up a gear, {shift_down} shifts down."
             ));
-        } else {
+        } else if !ctx.settings.toggle_pedals {
             lines.push(
                 "In automatic, stop, let the left \
                  trigger return to neutral, then press and hold it again to reverse."
@@ -383,6 +410,9 @@ impl DrivingState {
                     .to_string(),
             );
             lines.push("A brake held through a stop keeps the truck stopped.".to_string());
+        }
+        if ctx.settings.toggle_pedals {
+            lines.push(TOGGLE_DIRECTION_HELP.to_string());
         }
         let cruise = n(Action::Cruise);
         let cruise_cap = c(Action::Cruise);
@@ -396,7 +426,9 @@ impl DrivingState {
         let horn = c(Action::Horn);
         let engine_brake = n(Action::EngineBrake);
         let engine = c(Action::Engine);
-        let fuel = n(Action::Fuel);
+        let fuel_cap = c(Action::Fuel);
+        let reefer = n(Action::Reefer);
+        let apu = n(Action::Apu);
         let speed_limit_cap = c(Action::SpeedLimit);
         let parking_brake_cap = c(Action::ParkingBrake);
         let rest = n(Action::Rest);
@@ -439,8 +471,9 @@ impl DrivingState {
             "{horn} sounds the horn, {engine_brake} the engine brake."
         ));
         lines.push(format!(
-            "{engine} starts or stops the engine, and {fuel} reads fuel."
+            "{engine} starts or stops the engine, {reefer} the reefer, and {apu} the APU."
         ));
+        lines.push(format!("{fuel_cap} reads fuel."));
         lines.push(format!(
             "{speed_limit_cap} reads the posted speed limit and how far over you are."
         ));
@@ -490,28 +523,84 @@ impl DrivingState {
 }
 
 impl DrivingState {
-    /// The touch-screen layout, from the player's own touch bindings.
+    /// The touch-screen layout, from the player's own touch bindings. A
+    /// sentence about a gesture that was fixed is read while the gesture
+    /// runs its default; once it moves, the row list below names it.
     pub fn speak_touch_help(&mut self, ctx: &mut GameContext) {
+        use crate::bindings::{PairWords, TouchForm};
+        use crate::touch::Gesture as G;
+        let at = |gestures: &[G]| {
+            gestures
+                .iter()
+                .all(|gesture| ctx.bindings.touch_row_at_default(*gesture))
+        };
         // The core rule comes first; everything after it is an example.
-        let mut text = String::from(
-            "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
-             on the screen. Swipe up and hold for gas. Lift to coast. Swipe down and hold to \
-             brake. Swipe down three times as deep for the emergency brake. Stopped, that \
-             sets the parking brake, and gas releases it. ",
-        );
+        let mut text = String::new();
+        if ctx.settings.toggle_pedals {
+            text.push_str("Start the gas or brake gesture, then lift. Repeat the gesture to release the pedal. ");
+            text.push_str(TOGGLE_DIRECTION_HELP);
+            text.push(' ');
+        } else if at(&[G::HoldUpperBegan, G::HoldLowerBegan, G::DeepSwipeDownBegan]) {
+            text.push_str(
+                "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
+                 on the screen. Swipe up and hold for gas. Lift to coast. Swipe down and hold to \
+                 brake. Swipe down three times as deep for the emergency brake. Stopped, that \
+                 sets the parking brake, and gas releases it. ",
+            );
+        } else {
+            text.push_str(
+                "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
+                 on the screen. ",
+            );
+            if at(&[G::HoldUpperBegan]) {
+                text.push_str("Swipe up and hold for gas. Lift to coast. ");
+            }
+            if at(&[G::HoldLowerBegan]) {
+                text.push_str("Swipe down and hold to brake. ");
+            }
+            if at(&[G::DeepSwipeDownBegan]) {
+                text.push_str(
+                    "Swipe down three times as deep for the emergency brake. Stopped, that sets \
+                     the parking brake, and gas releases it. ",
+                );
+            }
+        }
         let lane_full = ctx.settings.lane_is_automated();
         let tilt = crate::app::tilt::wanted(&ctx.settings);
+        let flicks = ctx.bindings.lane_change_words(TouchForm::Opening);
+        let holds = ctx.bindings.steer_hold_words(TouchForm::Mid);
         // With tilt on, the flicks are not the only lane control any more.
-        text.push_str(match (lane_full, tilt) {
-            (true, false) => {
+        match (&flicks, &holds, lane_full, tilt) {
+            (PairWords::Default, _, true, false) => text.push_str(
                 "Flick left or right to change lanes. With lane keeping on full, flicks are the \
-                 only lane control. "
+                 only lane control. ",
+            ),
+            (PairWords::Default, _, true, true) => {
+                text.push_str("Flick left or right to change lanes. ")
             }
-            (true, true) => "Flick left or right to change lanes. ",
-            (false, _) => {
-                "Flick left or right to change lanes, or swipe left or right and hold to steer. "
+            (PairWords::Default, PairWords::Default, false, _) => text.push_str(
+                "Flick left or right to change lanes, or swipe left or right and hold to steer. ",
+            ),
+            _ => {
+                if let PairWords::Moved(lanes) = &flicks {
+                    text.push_str(&format!("{lanes}. "));
+                } else if flicks == PairWords::Default {
+                    text.push_str("Flick left or right to change lanes. ");
+                }
+                if !lane_full {
+                    match &holds {
+                        PairWords::Moved(steer) => {
+                            text.push_str(&ff_core::speech_text::sentence_start(steer));
+                            text.push_str(". ");
+                        }
+                        PairWords::Default => {
+                            text.push_str("Swipe left or right and hold to steer. ")
+                        }
+                        PairWords::Missing => {}
+                    }
+                }
             }
-        });
+        }
         if tilt {
             text.push_str(if lane_full {
                 "Tilt the phone left or right to change one lane, and bring it back level \
@@ -520,26 +609,77 @@ impl DrivingState {
                 "Tilt the phone left or right to steer. "
             });
         }
-        text.push_str(
-            "Hold one finger still for half a second to straighten the wheel. With cruise \
-             off, flick up to turn it on. Double tap to take an exit, pull over, or confirm \
-             arrival at a gate. Tap with two fingers to stop speech. Turn two fingers right \
-             to start the engine, and left to stop it once the truck has stopped. \
-             Hold two fingers for the horn. While holding a pedal, a second finger's flicks \
-             and holds work the same way. ",
-        );
-        for gesture in crate::bindings::touch_slots() {
-            let (Some(name), Some(command)) = (
-                crate::bindings::touch_gesture_name(gesture),
-                ctx.bindings.touch_command(gesture),
-            ) else {
+        let fixed = [
+            G::StillHoldBegan,
+            G::SwipeUp,
+            G::DoubleTap,
+            G::TwoFingerTap,
+            G::RotateRight,
+            G::RotateLeft,
+            G::HornHoldBegan,
+        ];
+        if at(&fixed) {
+            text.push_str(
+                "Hold one finger still for half a second to straighten the wheel. With cruise \
+                 off, flick up to turn it on. Double tap to take an exit, pull over, or confirm \
+                 arrival at a gate. Tap with two fingers to stop speech. Turn two fingers right \
+                 to start the engine, and left to stop it once the truck has stopped. \
+                 Hold two fingers for the horn. While holding a pedal, a second finger's flicks \
+                 and holds work the same way. ",
+            );
+        } else {
+            let sentences: [(&[G], &str); 7] = [
+                (
+                    &[G::StillHoldBegan],
+                    "Hold one finger still for half a second to straighten the wheel. ",
+                ),
+                (&[G::SwipeUp], "With cruise off, flick up to turn it on. "),
+                (
+                    &[G::DoubleTap],
+                    "Double tap to take an exit, pull over, or confirm arrival at a gate. ",
+                ),
+                (&[G::TwoFingerTap], "Tap with two fingers to stop speech. "),
+                (
+                    &[G::RotateRight, G::RotateLeft],
+                    "Turn two fingers right to start the engine, and left to stop it once the \
+                     truck has stopped. ",
+                ),
+                (&[G::HornHoldBegan], "Hold two fingers for the horn. "),
+                (
+                    &[],
+                    "While holding a pedal, a second finger's flicks and holds work the same \
+                     way. ",
+                ),
+            ];
+            for (gestures, sentence) in sentences {
+                if at(gestures) {
+                    text.push_str(sentence);
+                } else if gestures == [G::RotateRight, G::RotateLeft] {
+                    // One turn still at its default keeps its own sentence.
+                    if at(&[G::RotateRight]) {
+                        text.push_str("Turn two fingers right to start the engine. ");
+                    } else if at(&[G::RotateLeft]) {
+                        text.push_str(
+                            "Turn two fingers left to stop the engine once the truck has \
+                             stopped. ",
+                        );
+                    }
+                }
+            }
+        }
+        for row in crate::bindings::touch_rows() {
+            let Some(command) = ctx.bindings.touch_command(row.gesture) else {
                 continue;
             };
+            let gesture = row.gesture;
+            let name = ctx.bindings.row_name(row);
             use crate::bindings::{Action, TouchCommand};
-            // An automatic picks its own gears, and with lane keeping on
-            // full the flicks above are the lane control, so neither has
-            // its second-finger rows read here.
+            // A gesture the sentences above describe is listed only once
+            // it is moved. An automatic picks its own gears, and with lane
+            // keeping on full the flicks above are the lane control, so
+            // neither has its second-finger rows read here.
             let skip = match command {
+                _ if row.was_fixed && command == row.default => true,
                 TouchCommand::Nothing => true,
                 TouchCommand::Action(Action::ShiftUp | Action::ShiftDown) => {
                     self.trip.truck.transmission.automatic
@@ -553,19 +693,51 @@ impl DrivingState {
                 text.push_str(&format!("{name}: {}. ", command.label()));
             }
         }
-        if !self.trip.truck.transmission.automatic {
+        let shifts = [
+            G::UpperHoldSwipeUp,
+            G::UpperHoldSwipeDown,
+            G::LowerHoldSwipeUp,
+            G::LowerHoldSwipeDown,
+        ];
+        if !self.trip.truck.transmission.automatic && at(&shifts) {
             text.push_str(
                 "In a manual, hold a pedal and flick up or down with a second finger to \
                  shift. The flick works the clutch. Slowing in a tall gear takes neutral, \
                  and a flick up from neutral takes the gear that fits your speed. ",
             );
+        } else if !self.trip.truck.transmission.automatic {
+            text.push_str(
+                "In a manual, the shift works the clutch. Slowing in a tall gear takes \
+                 neutral, and a shift up from neutral takes the gear that fits your speed. ",
+            );
         }
-        text.push_str(
-            "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
-             flicks left and right review messages, and three-finger flicks left and right \
-             tune the radio. A three-finger tap lists the driving commands in groups, Status \
-             menu first. Flick to one and double tap to run it or open its group. ",
-        );
+        let reviews = [
+            G::TwoFingerSwipeDown,
+            G::TwoFingerSwipeUp,
+            G::TwoFingerSwipeLeft,
+            G::TwoFingerSwipeRight,
+            G::ThreeFingerSwipeLeft,
+            G::ThreeFingerSwipeRight,
+        ];
+        if at(&reviews) && at(&[G::ThreeFingerTap]) {
+            text.push_str(
+                "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
+                 flicks left and right review messages, and three-finger flicks left and right \
+                 tune the radio. A three-finger tap lists the driving commands in groups, Status \
+                 menu first. Flick to one and double tap to run it or open its group. ",
+            );
+        } else if at(&reviews) {
+            text.push_str(
+                "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
+                 flicks left and right review messages, and three-finger flicks left and right \
+                 tune the radio. ",
+            );
+        } else if at(&[G::ThreeFingerTap]) {
+            text.push_str(
+                "A three-finger tap lists the driving commands in groups, Status menu first. \
+                 Flick to one and double tap to run it or open its group. ",
+            );
+        }
         text.push_str(&self.objective_help(ctx));
         text.push_str("Gestures can be moved in Settings, Gameplay, Controls, Touch gestures.");
         ctx.say(&text);

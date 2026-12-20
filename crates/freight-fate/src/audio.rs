@@ -5,10 +5,8 @@
 //!
 //! * **Hearken** ([`HearkenBackend`]) -- the real one: Hearken's pool of
 //!   sounds over Kira, with live radio through Hearken's streams. The truck
-//!   engine is a multisample ring: one real cab loop per rpm band,
-//!   crossfaded equal-power with per-band playback-rate tracking. When the
-//!   licensed cuts are absent it falls back to the single idle loop pitched
-//!   up with RPM. With no audio device (headless CI) it plays through
+//!   engine blends bounded stereo cab recordings across RPM. With
+//!   no audio device (headless CI) it plays through
 //!   Hearken's silent backend, so the full code path still runs.
 //! * **null** ([`NullBackend`]) -- every primitive a no-op, so game logic
 //!   never needs to check for audio availability. The Python build had a
@@ -29,8 +27,6 @@
 
 use std::fmt;
 
-use ff_core::pyrandom::PyRandom;
-
 pub mod assets;
 mod backend;
 pub mod classic_music;
@@ -38,25 +34,36 @@ mod engine;
 mod hearken_backend;
 pub mod hearken_clips;
 mod hearken_engine;
+mod hearken_ladder;
 mod hearken_music;
+mod hearken_powertrain;
 mod hearken_radio;
+mod hearken_traffic;
 mod null;
 pub mod youtube;
 
 pub use assets::{
     asset_bytes, asset_bytes_from, asset_length_s, asset_path, asset_path_in, asset_roots,
-    assets_dir, assets_licensed_dir, playback_bytes, verify_sound_assets, AssetBytes,
-    MODULE_EXTENSIONS, MUSIC_EXTENSIONS, SFX_EXTENSIONS, SOUND_ASSETS_MISSING,
+    assets_dir, assets_licensed_dir, has_shipped_asset, playback_bytes, stereo_engine_available,
+    verify_sound_assets, AssetBytes, MODULE_EXTENSIONS, MUSIC_EXTENSIONS, SFX_EXTENSIONS,
+    SOUND_ASSETS_MISSING,
 };
 pub use backend::{loop_category, one_shot_category, AudioBackend, Buses, Category, VolumeUpdate};
 pub use engine::{AudioEngine, BANK_JITTER};
 pub use ff_core::assets_pack::{generated_sound_keys, register_generated_sound};
 pub use ff_core::audio_loops::{to_seconds, LoopUnits, SustainLoopSpec};
-pub use hearken_backend::{headless_requested, HearkenBackend, HearkenEngineBand};
+pub use hearken_backend::{headless_requested, BandRole, HearkenBackend, HearkenEngineBand};
 // The device-free decode check, used by the smoke run and the music picker.
 pub use hearken::audio::{probe_clip, ClipInfo};
+// The system gave the sound back: a silent output reopens at once.
+#[cfg(target_os = "ios")]
+pub(crate) use hearken::audio::set_output_suspended;
+pub use hearken::audio::{output_wakes, wake_output};
 pub use hearken_radio::radio_stream_options;
 pub use null::NullBackend;
+
+/// A free-revving engine stays audible without the extra bass of a loaded pull.
+pub const SHIFT_LOAD_CAP: f64 = 0.58;
 
 // Reserved loop slots. The Python pygame backend mapped them onto mixer
 // channels; the Hearken backend uses them as keys for its loop table.
@@ -92,6 +99,16 @@ pub const CH_WATER_OPEN: u32 = 30; // the same river, window open
 /// The four outside bed slots, sealed and open for nature then water.
 /// The tires' song: the grate deck's hum.
 pub const CH_ROAD_SONG: u32 = 31;
+/// Hollow acoustic bed of a concrete/long-span bridge deck under the wheels.
+pub const CH_BRIDGE_DECK: u32 = 32;
+/// In-cab diesel turbocharger spool loop, driven by RPM and throttle load.
+pub const CH_TURBO: u32 = 33;
+/// The rear axle's whine, by driveshaft speed and how the gears are loaded.
+pub const CH_DIFF: u32 = 34;
+/// Rain pattering on the cab windshield (light, medium, or heavy).
+pub const CH_RAIN_GLASS: u32 = 35;
+/// Driver window travel, interrupted by a reversal or either end stop.
+pub const CH_CAB_WINDOW: u32 = 36;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -106,12 +123,16 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = 32;
+pub const NUM_CHANNELS: u32 = CH_CAB_WINDOW + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
 const _: () = assert!(CH_WATER_OPEN < NUM_CHANNELS);
 const _: () = assert!(CH_ROAD_SONG < NUM_CHANNELS);
+const _: () = assert!(CH_BRIDGE_DECK < NUM_CHANNELS);
+const _: () = assert!(CH_TURBO < NUM_CHANNELS);
+const _: () = assert!(CH_DIFF < NUM_CHANNELS);
+const _: () = assert!(CH_RAIN_GLASS < NUM_CHANNELS);
 
 /// A held alert tone is a dead man's switch. Its owner re-asserts it every
 /// frame through `hold_alert`, and it stops on its own the moment that stops
@@ -135,110 +156,87 @@ pub const CUE_HOLD_TIMEOUT_S: f64 = 0.4;
 /// an attack -> sustain -> release sound: play the attack, loop this tuned
 /// interior region while the key/button is held, then let the release tail
 /// ring out.
-pub const HORN_LOOP_START: u32 = 11816;
-pub const HORN_LOOP_END: u32 = 12379;
+pub const HORN_LOOP_START: u32 = 5562;
+pub const HORN_LOOP_END: u32 = 11218;
 /// The horn's loop region as the sustain-loop machinery takes it.
 pub const HORN_LOOP: SustainLoopSpec =
     SustainLoopSpec::samples(HORN_LOOP_START as f64, HORN_LOOP_END as f64);
 
-/// The multisample engine voice: one steady cab loop per band, cut from the
-/// real 896 recording at these native rpms. The Hearken backend crossfades the
-/// ring with [`engine_band_weights`] and slides each band's playback rate to
-/// track rpm inside the band (see `ENGINE_BAND_RATE_*`).
-pub const ENGINE_BANDS: [(&str, f64); 5] = [
-    ("engine/idle", 680.0),
-    ("engine/low", 950.0),
-    ("engine/mid", 1150.0),
-    ("engine/midhigh", 1425.0),
-    ("engine/high", 1900.0),
+/// The window recordings have 300 ms of silence after travel. Hold in
+/// that silence on a long frame. The glass itself triggers the end stop.
+pub const WINDOW_TRAVEL_TAIL: SustainLoopSpec = SustainLoopSpec::seconds(
+    ff_core::sim::cab::GLASS_TRAVEL_S + 0.08,
+    ff_core::sim::cab::GLASS_TRAVEL_S + 0.23,
+);
+
+/// The licensed cab engine: one calibrated stereo loop per RPM band, and the
+/// RPM each was recorded at. The natives are those of the in-cab Mack set in
+/// the committed pack; an older pack's loops are recognised by their length
+/// and keep their own natives (see `hearken_clips::cab_loop_native`).
+pub const STEREO_ENGINE_BANDS: [(&str, f64); 5] = [
+    ("engine_stereo/idle", 649.1),
+    ("engine_stereo/low", 1133.8),
+    ("engine_stereo/mid", 1322.4),
+    ("engine_stereo/midhigh", 1629.6),
+    ("engine_stereo/high", 1902.7),
 ];
 
-/// Whether `key` is one of the five engine band cuts (`ENGINE_BAND_KEYS`).
-pub fn is_engine_band_key(key: &str) -> bool {
-    ENGINE_BANDS.iter().any(|(band, _native)| *band == key)
+/// Each band's optional on-throttle and off-throttle pair, by band. A pull
+/// loop stands in for its band's plain loop; a coast loop blends against it
+/// by throttle. Either may be missing from a pack, and a band with no coast
+/// plays its one loop at the band's whole weight.
+pub const STEREO_ENGINE_PAIRS: [(&str, &str); 5] = [
+    ("engine_stereo/idle_pull", "engine_stereo/idle_coast"),
+    ("engine_stereo/low_pull", "engine_stereo/low_coast"),
+    ("engine_stereo/mid_pull", "engine_stereo/mid_coast"),
+    ("engine_stereo/midhigh_pull", "engine_stereo/midhigh_coast"),
+    ("engine_stereo/high_pull", "engine_stereo/high_coast"),
+];
+
+/// The RPM each band's coast loop was recorded at, for a length
+/// `cab_loop_native` does not know. In the Mack set each coast was measured
+/// on its own, apart from its band's pull. The idle band has no coast.
+pub const STEREO_COAST_NATIVES: [f64; 5] = [649.1, 1126.3, 1352.4, 1588.9, 1667.5];
+
+const STEREO_HIGH_PULL: (&str, f64) = (STEREO_ENGINE_PAIRS[4].0, 1902.7);
+const STEREO_HIGH_COAST: (&str, f64) = (STEREO_ENGINE_PAIRS[4].1, 1667.5);
+
+/// Where a stepped cab engine keeps its loops: one per RPM step, named in
+/// the pack's band table ([`STEREO_LADDER_MANIFEST_KEY`]). Each file is a
+/// seamless loop as it stands.
+pub const STEREO_LADDER_PREFIX: &str = "engine_stereo/ladder/";
+/// The pack's band table for a stepped cab engine. Without it the engine
+/// plays the five bands.
+pub const STEREO_LADDER_MANIFEST_KEY: &str = "engine_stereo/ladder/bands";
+
+fn is_stereo_cab_loop(key: &str) -> bool {
+    (key.starts_with(STEREO_LADDER_PREFIX) && key != STEREO_LADDER_MANIFEST_KEY)
+        || STEREO_ENGINE_BANDS.iter().any(|(band, _)| *band == key)
+        || STEREO_ENGINE_PAIRS
+            .iter()
+            .any(|(pull, coast)| *pull == key || *coast == key)
 }
 
-/// The five engine band keys, in ring order.
-pub fn engine_band_keys() -> Vec<&'static str> {
-    ENGINE_BANDS.iter().map(|(key, _native)| *key).collect()
-}
-
-// The jake voice A/B: only the 1600 rpm band has a classic alternative -- it
-// is the one representative cut kept from the original synthesized jake, not
-// a full second ring -- so this is a single key swap, not a per-band table.
+// The recorded engine-brake growl replaces every obsolete per-RPM and classic
+// synthesized key.
 pub const JAKE_RECORDED_KEY: &str = "engine/jake_1600";
-pub const JAKE_CLASSIC_KEY: &str = "engine/jake_1600_synth";
-/// Every recorded jake cut is `engine/jake_<rpm band>`; the classic voice is
-/// the one synthesized cut that stands in for all of them. Derived from
-/// [`JAKE_RECORDED_KEY`] rather than written out: a bare prefix literal
-/// reads as a sound key to the asset-existence sweep, and there is no file
-/// by that name.
+/// Every obsolete engine-brake key is `engine/jake_<suffix>`. Derived from
+/// [`JAKE_RECORDED_KEY`] rather than written out: a bare prefix literal reads
+/// as a sound key to the asset-existence sweep, and there is no file by that
+/// name.
 pub const JAKE_BAND_PREFIX: &str = "engine/jake_";
-// Crossfades live in a narrow window around each adjacent pair's GEOMETRIC
-// midpoint (log-space), this fraction of the gap wide. Two things follow:
-// a cut never plays far from its recorded speed (rate excursions stay under
-// ~16 percent -- past that the moving formants smear, the launch-pull
-// weirdness the owner heard), and the two members of a blend always track
-// the same rpm honestly, so there is no clamped-versus-tracking pitch clash
-// (the ~10 Hz "stop-start" beat at 1700-1800 under the old full-gap fade).
-pub const ENGINE_XFADE_LOG_FRAC: f64 = 0.30;
-// Safety clamp only -- the windows above keep normal tracking well inside.
-// 0.78 covers the widest pair's window edge (the 950 cut entering at ~764);
-// 1.30 up lets the 1800 cut reach redline (2200/1800 = 1.22).
-pub const ENGINE_BAND_RATE_MIN: f64 = 0.78;
-pub const ENGINE_BAND_RATE_MAX: f64 = 1.30;
-
-// Legacy engine model: one idle loop, pitched up with RPM. Still the
-// fallback when the licensed multisample cuts are absent (a clean clone has
-// only the synthesized engine/idle).
-pub const ENGINE_LOOP_KEY: &str = "engine/idle";
 // The classic voice: the 1.8.x recording under its own key, because the
-// licensed overlay owns "engine/idle" -- when the rebuilt cuts are installed
-// the shared key IS the rebuilt idle, and the Settings "classic" promise
-// (the original engine sound) must not quietly follow it.
+// default engine uses the licensed stereo ring. It stays at its recorded
+// speed rather than being pitched across the RPM range.
 pub const ENGINE_CLASSIC_LOOP_KEY: &str = "engine_classic/idle";
 pub const ENGINE_RPM_IDLE: f64 = 600.0;
-pub const ENGINE_RPM_MAX: f64 = 2200.0;
-pub const ENGINE_FREQ_MAX_MULT: f64 = 1.75;
-pub const ENGINE_SLIDE_MS: u32 = 120;
-// A large rpm jump is a shift re-entry: the engine is ALREADY at the new
-// speed when the clutch hooks up, so the voice must step, not glide -- the
-// 120 ms slide across a 400 rpm drop reads as a little meow on every shift,
-// machine-gunned through a launch (owner's ear, 2026-07-22).
-pub const ENGINE_SLIDE_SNAP_MS: u32 = 25;
-pub const ENGINE_SLIDE_SNAP_RPM: f64 = 150.0;
 pub const ENGINE_LOOP_GAIN: f64 = 1.0;
-// Loop-repetition camouflage (owner + outside review, 2026-07-27): even a
-// seam-clean 1-2 s loop is recognizable -- the ear locks onto its spectral
-// fingerprint recurring at a perfectly fixed period. Each band's playback
-// rate and gain take a slow, bounded random walk, so the loop period is
-// never exactly the same twice and the recurrence stops landing where the
-// ear predicted. Rate stays within ~5 cents (well under the formant-smear
-// threshold); gain within ~0.5 dB. Multisample ring only.
-pub const ENGINE_WOBBLE_RATE_MAX: f64 = 0.003; // +/- fraction of playback rate (~5 cents)
-pub const ENGINE_WOBBLE_RATE_STEP: f64 = 0.004; // random-walk speed, fraction per second
-pub const ENGINE_WOBBLE_GAIN_MAX: f64 = 0.06; // +/- fraction of band gain (~0.5 dB)
-pub const ENGINE_WOBBLE_GAIN_STEP: f64 = 0.10;
 
-// Ignition crossfade. When the engine is deliberately started, the
-// "engine/start" one-shot plays at full volume while the idle loop is held
-// silent; near the tail of the clip the two crossfade over
-// ENGINE_START_CROSSFADE_S seconds. Tune these to taste -- curve names are
-// keys into `audio_fades::CURVES` (linear, ease_in, ease_out, ease_in_out,
-// exponential, equal_power_in/out).
-pub const ENGINE_START_CROSSFADE_S: f64 = 0.3; // length of the tail blend
-pub const ENGINE_START_TAIL_ANCHOR: bool = true; // blend ends at the clip's end; false = blend from t=0
-pub const ENGINE_START_FADE_OUT_CURVE: &str = "equal_power_out"; // start.ogg 1.0 -> 0.0
-pub const ENGINE_START_FADE_IN_CURVE: &str = "equal_power_in"; // engine loop 0.0 -> 1.0
-pub const ENGINE_START_ASSUMED_LEN_S: f64 = 2.0; // fallback if the clip length can't be queried
-                                                 // Short fade-in for a silent (no-crank) engine loop start, e.g. resuming a
-                                                 // trip whose engine was already running, or coming back from an in-trip menu.
+// The ignition cue finishes before the running engine starts.
+const STEREO_ENGINE_START_KEY: &str = "engine_stereo/start";
+const STEREO_ENGINE_SHUTDOWN_KEY: &str = "engine_stereo/shutdown";
+// Soft return when the engine was already running, such as after a menu.
 pub const ENGINE_RESUME_FADE_S: f64 = 0.25;
-// After the crank hands off, the loop starts at the crank's (full-load)
-// volume so there is no dip, then eases down to its true off-throttle load
-// over this window.
-pub const ENGINE_START_SETTLE_S: f64 = 0.6; // ease from crank level down to idle load
-pub const ENGINE_START_SETTLE_CURVE: &str = "ease_out"; // key into audio_fades.CURVES
 
 /// How far the ducked channels (engine, weather, and the music slot the
 /// radio rides) drop while the event voice speaks, when the Settings > Audio
@@ -413,54 +411,97 @@ fn quoted_field<'a>(raw: &'a str, key: &str) -> Option<&'a str> {
     Some(value[..value.find('"')?].trim())
 }
 
-/// Playback-frequency multiplier for the legacy engine loop at `rpm`.
+/// Crossfade adjacent engine recordings in a narrow window around their
+/// logarithmic midpoint.
 ///
-/// Linear from 1.0 at idle (600 RPM) to 1.75x at redline (2200 RPM), clamped
-/// at both ends.
-pub fn engine_freq_mult(rpm: f64) -> f64 {
-    let t = (rpm - ENGINE_RPM_IDLE) / (ENGINE_RPM_MAX - ENGINE_RPM_IDLE);
-    (1.0 + t * (ENGINE_FREQ_MAX_MULT - 1.0)).clamp(1.0, ENGINE_FREQ_MAX_MULT)
-}
-
-/// Crossfade weights for the engine band ring at `rpm`.
-///
-/// Below the first native rpm the first band carries alone, above the last
-/// the last does. Between neighbours, one band carries alone until the rpm
-/// enters the pair's narrow log-space window around their geometric midpoint
-/// (ENGINE_XFADE_LOG_FRAC of the gap); inside it the pair blends equal-power
-/// (the loops are uncorrelated recordings, so cos/sin keeps the summed level
-/// flat). The pure zones either side of each window are what keep every
-/// sounding cut close to its recorded speed.
+/// Both recordings track the same RPM while they overlap, so the transition
+/// changes timbre without making the engine note step between fixed pitches.
 pub fn engine_band_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
-    let n = natives.len();
-    let mut weights = vec![0.0; n];
-    if n == 0 {
+    const XFADE_LOG_FRAC: f64 = 0.30;
+
+    let mut weights = vec![0.0; natives.len()];
+    if natives.is_empty() {
         return weights;
     }
     if rpm <= natives[0] {
         weights[0] = 1.0;
-    } else if rpm >= natives[n - 1] {
-        weights[n - 1] = 1.0;
-    } else {
-        for i in 0..n - 1 {
-            if rpm <= natives[i + 1] {
-                // Position within the gap in log space, remapped through the
-                // centered window: below it the lower band is pure, above it
-                // the upper band is pure.
-                let t = (rpm / natives[i]).ln() / (natives[i + 1] / natives[i]).ln();
-                let half = ENGINE_XFADE_LOG_FRAC / 2.0;
-                let s = (t - (0.5 - half)) / ENGINE_XFADE_LOG_FRAC;
-                if s <= 0.0 {
-                    weights[i] = 1.0;
-                } else if s >= 1.0 {
-                    weights[i + 1] = 1.0;
-                } else {
-                    weights[i] = (s * std::f64::consts::PI / 2.0).cos();
-                    weights[i + 1] = (s * std::f64::consts::PI / 2.0).sin();
-                }
-                break;
-            }
+        return weights;
+    }
+    if rpm >= natives[natives.len() - 1] {
+        weights[natives.len() - 1] = 1.0;
+        return weights;
+    }
+    for i in 0..natives.len() - 1 {
+        if rpm > natives[i + 1] {
+            continue;
         }
+        let position = (rpm / natives[i]).ln() / (natives[i + 1] / natives[i]).ln();
+        let start = 0.5 - XFADE_LOG_FRAC / 2.0;
+        let blend = ((position - start) / XFADE_LOG_FRAC).clamp(0.0, 1.0);
+        if blend <= 0.0 {
+            weights[i] = 1.0;
+            return weights;
+        }
+        if blend >= 1.0 {
+            weights[i + 1] = 1.0;
+            return weights;
+        }
+        weights[i] = (blend * std::f64::consts::FRAC_PI_2).cos();
+        weights[i + 1] = (blend * std::f64::consts::FRAC_PI_2).sin();
+        return weights;
+    }
+    weights
+}
+
+/// How far a stepped loop may play from the speed it was recorded at, as a
+/// fraction: neighbours hand over inside this window wherever their steps
+/// are close enough.
+pub const LADDER_PITCH_WINDOW: f64 = 0.06;
+
+/// Equal-power weights for a ladder of loops recorded at `natives`
+/// (ascending) at `rpm`. At most two neighbours sound. Where the step
+/// between them is under twice [`LADDER_PITCH_WINDOW`], the hand-over sits
+/// where both are inside the window; a wider step hands over across its
+/// middle half, and the stretch is the price of the missing recording.
+pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
+    let mut weights = vec![0.0; natives.len()];
+    let (Some(&first), Some(&last)) = (natives.first(), natives.last()) else {
+        return weights;
+    };
+    if rpm <= first {
+        weights[0] = 1.0;
+        return weights;
+    }
+    if rpm >= last {
+        weights[natives.len() - 1] = 1.0;
+        return weights;
+    }
+    let window = (1.0 + LADDER_PITCH_WINDOW).ln();
+    for i in 0..natives.len() - 1 {
+        if rpm > natives[i + 1] {
+            continue;
+        }
+        let gap = (natives[i + 1] / natives[i]).ln();
+        let x = (rpm / natives[i]).ln();
+        let (from, to) = if gap <= window {
+            // A blend extending past a native RPM leaves a neighbour
+            // audible right until the next pair replaces it.
+            (0.0, gap)
+        } else if gap < 2.0 * window {
+            (gap - window, window)
+        } else {
+            (gap * 0.25, gap * 0.75)
+        };
+        let blend = ((x - from) / (to - from)).clamp(0.0, 1.0);
+        if blend <= 0.0 {
+            weights[i] = 1.0;
+        } else if blend >= 1.0 {
+            weights[i + 1] = 1.0;
+        } else {
+            weights[i] = (blend * std::f64::consts::FRAC_PI_2).cos();
+            weights[i + 1] = (blend * std::f64::consts::FRAC_PI_2).sin();
+        }
+        break;
     }
     weights
 }
@@ -477,43 +518,14 @@ pub fn facility_ambient_key(facility_type: &str) -> &'static str {
     }
 }
 
-/// Audible engine effort: present off-throttle, fuller under power.
+/// Audible engine effort: solid and present off-throttle, fuller under power.
 ///
 /// The load carries real feedback -- a truck holding speed uphill sits on
 /// more throttle and sounds fuller, and an automatic shift briefly unloads
-/// the engine. Both stay audible here. The floor sits at 0.68 (not 0.55) so
-/// coasting is not too quiet, while the 0.32 span keeps the load contour
-/// clearly perceptible. Pumping from accelerator release and adaptive-cruise
-/// corrections is handled upstream by smoothing the throttle before it
-/// reaches this envelope, not by flattening the range.
+/// the engine. Keeping the floor at 0.82 prevents the engine from fading out
+/// when lifting off the throttle while preserving a clear load contour.
 pub fn engine_load_gain(throttle: f64) -> f64 {
-    0.68 + 0.32 * throttle.clamp(0.0, 1.0)
-}
-
-/// Advance the per-band anti-repetition walks by `dt` seconds.
-///
-/// Each entry is `[rate walk, gain walk]`. Diffusion scales with `sqrt(dt)`
-/// so the walk speed is frame-rate independent; the clamp keeps each walk
-/// meandering inside its box. The Hearken backend calls this from `update` and
-/// applies the walks in `set_engine_rpm`; it is public so the walk can be
-/// pinned without a device.
-pub fn advance_engine_wobble(wobble: &mut [[f64; 2]], dt: f64, rng: &mut PyRandom) {
-    if wobble.is_empty() || dt <= 0.0 {
-        return;
-    }
-    let scale = dt.sqrt();
-    for wob in wobble.iter_mut() {
-        for (i, (step, bound)) in [
-            (ENGINE_WOBBLE_RATE_STEP, ENGINE_WOBBLE_RATE_MAX),
-            (ENGINE_WOBBLE_GAIN_STEP, ENGINE_WOBBLE_GAIN_MAX),
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            wob[i] += rng.uniform(-step, step) * scale;
-            wob[i] = wob[i].clamp(-bound, bound);
-        }
-    }
+    0.82 + 0.18 * throttle.clamp(0.0, 1.0)
 }
 
 /// The `AudioEngine` facade surface: what the rest of the game calls.
@@ -569,7 +581,7 @@ pub trait Audio {
     fn engine_volume(&self) -> f64;
     fn ui_volume(&self) -> f64;
     fn engine_running(&self) -> bool;
-    /// True while a deliberate ignition is still crossfading into the loop.
+    /// True while the ignition one-shot is playing.
     fn engine_starting(&self) -> bool;
 
     /// Hold back the game's own cues -- the `ui/` and `events/` one-shots
@@ -605,7 +617,6 @@ pub trait Audio {
     fn set_engine_duck(&mut self, duck: f64);
     fn set_speech_duck(&mut self, duck: f64);
     fn set_engine_voice(&mut self, classic: bool);
-    fn set_jake_voice(&mut self, classic: bool);
     /// Whether a sound key resolves (pack, licensed overlay, or loose).
     fn has_asset(&mut self, key: &str) -> bool;
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32);
@@ -614,6 +625,11 @@ pub trait Audio {
     }
     fn set_loop_volume(&mut self, channel: u32, volume: f64);
     fn set_loop_pan(&mut self, channel: u32, pan: f64);
+    /// One moving vehicle. Backends without headphone processing keep the
+    /// ordinary pan, even when the caller has supplied an azimuth.
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, _azimuth: Option<f64>) {
+        self.set_loop_pan(channel, pan);
+    }
     /// Playback-rate multiplier for a running loop: 1.0 is as recorded,
     /// 0.75 a quarter lower in pitch. A backend without pitch control (the
     /// null one, the fakes) ignores it.
@@ -721,6 +737,11 @@ pub trait Audio {
     ) {
         self.play_music_at(track, transition.fade_in_ms, transition.start_s);
     }
+    /// Loop a shipped music track seamlessly on the music bus (used for the
+    /// sleeper berth bed while sleeping through a co-driver's shift).
+    fn play_music_loop(&mut self, track: &str, fade_ms: u32) {
+        self.play_music_with(track, fade_ms);
+    }
     fn play_radio_stream_with(&mut self, url: &str, fade_ms: u32) -> Result<(), AudioError>;
     fn play_radio_stream(&mut self, url: &str) -> Result<(), AudioError> {
         self.play_radio_stream_with(url, 1500)
@@ -792,22 +813,6 @@ mod tests {
     #[test]
     fn reservation_covers_every_named_slot() {
         assert_eq!(RESERVED, 20);
-    }
-
-    #[test]
-    fn wobble_walks_stay_inside_their_boxes() {
-        let mut rng = PyRandom::new_from_i64(7);
-        let mut wobble = vec![[0.0, 0.0]];
-        for _ in 0..120 {
-            advance_engine_wobble(&mut wobble, 1.0 / 60.0, &mut rng);
-        }
-        let [rate, gain] = wobble[0];
-        assert!(rate != 0.0 && rate.abs() <= ENGINE_WOBBLE_RATE_MAX);
-        assert!(gain != 0.0 && gain.abs() <= ENGINE_WOBBLE_GAIN_MAX);
-        // Nothing moves with no time.
-        let before = wobble.clone();
-        advance_engine_wobble(&mut wobble, 0.0, &mut rng);
-        assert_eq!(before, wobble);
     }
 
     #[test]

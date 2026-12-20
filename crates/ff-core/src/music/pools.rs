@@ -102,7 +102,7 @@ const HOST_TABLES: &[(&str, &str, &str, [f64; 8])] = &[
         "roadhouse",
         "Freight Fate Roadhouse",
         "FFR host segment",
-        [6.7, 4.9, 6.5, 6.4, 6.5, 6.6, 7.8, 7.0],
+        [5.3, 4.6, 5.8, 5.5, 5.1, 5.6, 6.2, 6.4],
     ),
     (
         "nightline",
@@ -226,10 +226,15 @@ pub static ROADHOUSE_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> = Lazy::new(|| host_po
 pub static NIGHTLINE_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> = Lazy::new(|| host_pool("nightline"));
 
 /// The per-station host pools (`STATION_HOST_SEGMENTS`), in table order.
+/// The Sticky's pool comes last, from its optional pack's manifest.
 pub static STATION_HOST_SEGMENTS: Lazy<Vec<(String, Vec<MusicTrack>)>> = Lazy::new(|| {
     HOST_TABLES
         .iter()
         .map(|(slug, ..)| (slug.to_string(), host_pool(slug)))
+        .chain(std::iter::once((
+            crate::radio_rap::RAP_HOST.to_string(),
+            crate::radio_rap::RAP_HOST_SEGMENTS.clone(),
+        )))
         .collect()
 });
 
@@ -260,6 +265,12 @@ pub static STATION_PLAYLISTS: Lazy<Vec<(String, Vec<MusicTrack>)>> = Lazy::new(|
         ("gospel".to_string(), GOSPEL_TRACKS.clone()),
         ("tejano".to_string(), TEJANO_TRACKS.clone()),
         ("synthwave".to_string(), SYNTHWAVE_TRACKS.clone()),
+        // The rap station's songs come from its own optional pack, not
+        // music.pak, so they stay out of ALL_MUSIC_TRACKS.
+        (
+            crate::radio_rap::RAP_PLAYLIST.to_string(),
+            crate::radio_rap::RAP_TRACKS.clone(),
+        ),
     ]
 });
 
@@ -304,10 +315,27 @@ pub static ALL_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> = Lazy::new(|| {
         .collect()
 });
 
+/// Co-driver sleeper berth bed, looped while the player sleeps through a
+/// co-driver's simulated shift (`TeamMode::SleepThrough`). Lives outside
+/// `ALL_MUSIC_TRACKS` (the menu and radio rotation catalog) while sharing the
+/// duration index.
+pub const SLEEPER_BERTH_TRACK_KEY: &str = "sleeper_berth";
+
+pub static SLEEPER_BERTH_TRACK: Lazy<MusicTrack> = Lazy::new(|| {
+    MusicTrack::new(
+        SLEEPER_BERTH_TRACK_KEY,
+        "Sleeper Berth",
+        "Ambient sleeper berth loop for co-driver sleep",
+        13.8,
+    )
+});
+
 pub(super) static TRACKS_BY_KEY: Lazy<HashMap<String, MusicTrack>> = Lazy::new(|| {
     ALL_MUSIC_TRACKS
         .iter()
         .chain(ALL_HOST_SEGMENTS.iter())
+        .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
+        .chain(crate::radio_rap::RAP_TRACKS.iter())
         .map(|track| (track.key.clone(), track.clone()))
         .collect()
 });

@@ -24,6 +24,7 @@ use ff_core::data::world::get_world;
 use ff_core::data::world_models::Interchange;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::trip_models::{
     NavigationCue, RoadStop, TripEvent, TripEventData, TripEventKind, Zone,
 };
@@ -42,8 +43,20 @@ const MPH_PER_MPS: f64 = 2.23694;
 // -- rigging -------------------------------------------------------------------------
 
 fn a_drive(name: &str) -> PlaytestHarness {
+    a_drive_ranked(name, 0)
+}
+
+/// The board row the new career's first load is taken from in the cases
+/// that need a destination exit with a number: the first row goes to
+/// Owatonna, whose exit has none (board draw, 2026-12-09).
+const LABELED_EXIT_RANK: usize = 1;
+
+fn a_drive_ranked(name: &str, job_rank: usize) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery::named(name));
+    harness.start_delivery(StartDelivery {
+        job_rank,
+        ..StartDelivery::named(name)
+    });
     harness.with_drive(|drive, _| {
         drive.tutorial = None;
         drive.departure_checked = true;
@@ -874,12 +887,16 @@ fn test_a_zone_past_the_destination_exit_is_never_announced() {
         last_event(&harness)
     );
 
-    // A pickup leg drives all the way to the gate, so it keeps the warning.
+    // A pickup that drives the shipper's own road all the way to the gate
+    // (one in the town the truck starts in) keeps the warning.
     // The clock moves first: in one instant the previous line is still
     // notionally mid-sentence, so this one cuts it and the pacer hands it
     // back to be requeued -- which would leave the requeued line last.
     harness.advance_clock(10.0);
-    harness.with_drive(|drive, _| drive.phase = "pickup");
+    harness.with_drive(|drive, _| {
+        drive.phase = "pickup";
+        drive.arrival_way = ArrivalWay::RouteEnd;
+    });
     harness.clear_speech();
     let cue = gate_cue(gate, "In 2 miles, facility gate. Speed limit 15.");
     harness.with_drive(move |drive, ctx| drive.handle_trip_event(ctx, &cue));
@@ -1144,7 +1161,7 @@ fn test_the_gore_of_a_labeled_exit_never_invents_a_second_destination_exit() {
     // exit 286A the scan found nothing ahead, the drive fell back to an
     // estimated exit near the route's end, and the cab said "In 3 miles, the
     // destination exit" seconds before the truck took 286A.
-    let mut harness = a_drive("Gore");
+    let mut harness = a_drive_ranked("Gore", LABELED_EXIT_RANK);
     let labeled = harness.with_drive(|drive, ctx| drive.scan_destination_exit_details(ctx, false));
     let (exit_at, _, _) = labeled.expect("the default delivery route has a labeled exit");
 

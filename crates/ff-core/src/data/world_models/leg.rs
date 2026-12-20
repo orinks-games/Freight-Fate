@@ -9,9 +9,11 @@ use parking_lot::Mutex;
 
 use super::{
     lane_word, DataError, ElevationSample, GradeSegment, HpmsTerrain, Interchange, Landmark,
-    LaneSegment, RouteCheckpoint, RoutePoint, RouteRestriction, SpeedLimitSample, StateCrossing,
-    StateMileage, Stop, StreetControl, StreetLimit, TollEvent, TrafficVolumeSample,
+    LaneSegment, LimitChange, RouteCheckpoint, RoutePoint, RouteRestriction, SpeedLimitSample,
+    StateCrossing, StateMileage, Stop, StreetControl, StreetLimit, TollEvent, TrafficVolumeSample,
+    TunnelData,
 };
+use crate::data::bridges::Bridges;
 use crate::data::counties::CountyRun;
 use crate::data::pavement::Pavement;
 use crate::data::world::World;
@@ -50,10 +52,13 @@ pub struct CorridorDetail {
     pub landmarks: Vec<Landmark>,
     pub restrictions: Vec<RouteRestriction>,
     pub lane_segments: Vec<LaneSegment>,
+    pub tunnel: Option<TunnelData>,
     pub billboard_bans: Vec<BillboardBan>,
     pub counties: Vec<CountyRun>,
     /// Surface and structures from HPMS, when the leg has a reading.
     pub pavement: Option<Pavement>,
+    /// The named bridges the leg drives over (`corridor.bridges`).
+    pub bridges: Bridges,
 }
 
 /// The raw corridor JSON plus its parse context, held by a lazy leg until the
@@ -156,6 +161,9 @@ pub struct Leg {
     /// its READ traffic controls (`tools/street_chain.py`). None and empty on
     /// highways, on chains baked before the street detail, and outbound.
     pub local_limit: Option<StreetLimit>,
+    /// Each change of limit further along the street, from the leg's start
+    /// (`LimitChange`); empty where the street has one limit.
+    pub local_limit_changes: Vec<LimitChange>,
     pub local_controls: Vec<StreetControl>,
     /// The leg lies past the facility's driveway, on its own service or
     /// private way: the yard, not a public street. Derived from the chain's
@@ -166,6 +174,13 @@ pub struct Leg {
     /// oneway-pair geometry (Track D2). None where the bake was mixed or
     /// thin -- honest absence; the runtime infers from road class instead.
     pub divided: Option<bool>,
+    /// Truck rules at real tunnels and bridges on this leg. Eager, so the
+    /// route graph plans around them without parsing the corridor.
+    pub crossings: Vec<super::RoadCrossing>,
+    /// The bypassed crossing's name when this leg is the real legal road
+    /// around it: a second road between the same two cities, not the other
+    /// direction of the leg it bypasses. Empty on every ordinary leg.
+    pub detour_for: String,
     /// Dispatch-completeness precomputed at world load from raw corridor
     /// counts (see `world_corridor::raw_metadata_complete`). None means "not
     /// precomputed" -- direct-constructed legs (tests, overlays) fall back to
@@ -178,6 +193,66 @@ pub struct Leg {
 }
 
 impl Leg {
+    /// The road's name as the GPS says it, route codes as words ("Oregon
+    /// 58", "Highway 401"). `highway` stays as read: routing, traffic feeds
+    /// and the trip models match on it.
+    pub fn spoken_highway(&self) -> String {
+        crate::data::route_words::spoken_road(&self.a, &self.b, &self.highway)
+    }
+
+    /// A corridor can list successive roads in either order. Only override
+    /// known itineraries, preserving shared shields and named highway aliases.
+    /// The yard chain ends at a city anchor, sometimes short of the signed road.
+    pub fn departure_target(&self) -> Option<&'static str> {
+        match (self.a.as_str(), self.highway.as_str()) {
+            // BC LKI, Highway 11 at Gladys Avenue: US Border / Hwy 11 South.
+            ("abbotsford_bc_ca", "Hwy 11 / SR 9 / SR 546 / SR 539") => {
+                Some("Highway 11 south toward the U.S. border")
+            }
+            ("bellingham_wa_us", "Hwy 11 / SR 9 / SR 546 / SR 539") => {
+                Some("Guide Meridian north toward Lynden")
+            }
+            ("brandon_mb_ca", "Hwy 10 / Hwy 16 / Hwy 5") => Some("Highway 10 north"),
+            ("dauphin_mb_ca", "Hwy 10 / Hwy 16 / Hwy 5") => Some("Highway 5 east"),
+            (
+                "moncton_nb_ca",
+                "Route 15 / Route 16 / Route 1" | "Route 1A / Route 1 / Route 16 / Route 15",
+            ) => Some("Route 15 east"),
+            ("summerside_pe_ca", "Route 1A / Route 1 / Route 16 / Route 15") => {
+                Some("Route 1A south")
+            }
+            ("charlottetown_pe_ca", "Route 15 / Route 16 / Route 1") => Some("Route 1 west"),
+            ("moncton_nb_ca", "Route 2 / Hwy 104 / Trans-Canada Highway") => Some("Route 2 east"),
+            ("amherst_ns_ca", "Route 2 / Hwy 104 / Trans-Canada Highway") => {
+                Some("Highway 104 west")
+            }
+            ("sandpoint_id_us", "Hwy 3 / Hwy 95 / US 95") => Some("U.S. 95 north"),
+            ("cranbrook_bc_ca", "Hwy 3 / Hwy 95 / US 95") => {
+                Some("Highway 3 west and Highway 95 south")
+            }
+            ("argentia_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Route 100 north")
+            }
+            ("clarenville_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Trans-Canada Highway east")
+            }
+            ("st_johns_nl_ca", "Route 100 / Route 1 / Trans-Canada Highway") => {
+                Some("Trans-Canada Highway west")
+            }
+            ("new_york_ny_us", "I-95 / I-84 / I-90") => Some("Interstate 95 north"),
+            ("delta_bc_ca", "Hwy 10 / Hwy 99 / Hwy 15") => Some("Surrey"),
+            ("surrey_bc_ca", "Hwy 10 / Hwy 99 / Hwy 15") => Some("Delta"),
+            _ => None,
+        }
+    }
+
+    pub fn departure_landmark(&self) -> String {
+        match self.departure_target() {
+            Some(target) => format!("the junction for {target}"),
+            None => format!("the {} on-ramp", self.spoken_highway()),
+        }
+    }
+
     /// A leg with no corridor detail (every deferred field empty), as Python's
     /// plain `Leg(a, b, miles, highway, terrain, stops)`.
     pub fn new(
@@ -202,9 +277,12 @@ impl Leg {
             local_speed_mph: 0.0,
             local_turn_deg: 0.0,
             local_limit: None,
+            local_limit_changes: Vec::new(),
             local_controls: Vec::new(),
             local_yard: false,
             divided: None,
+            crossings: Vec::new(),
+            detour_for: String::new(),
             meta_complete: None,
             corridor: OnceCell::new(),
             detail_source: Mutex::new(None),
@@ -242,6 +320,51 @@ impl Leg {
         self
     }
 
+    /// The changes of limit along this street (`local_limit_changes`).
+    pub fn with_limit_changes(mut self, changes: Vec<LimitChange>) -> Self {
+        self.local_limit_changes = changes;
+        self
+    }
+
+    /// The street's limits by mile, as (miles from the leg's start, limit):
+    /// its own limit from 0.0, then each change. Empty without one.
+    pub fn street_limit_spans(&self) -> Vec<(f64, StreetLimit)> {
+        let Some(first) = &self.local_limit else {
+            return Vec::new();
+        };
+        std::iter::once((0.0, first.clone()))
+            .chain(
+                self.local_limit_changes
+                    .iter()
+                    .map(|change| (change.at_mi, change.limit())),
+            )
+            .collect()
+    }
+
+    /// The same street driven the other way: its last limit first, and each
+    /// change at its distance from the other end.
+    pub fn reversed_street_limits(&self) -> (Option<StreetLimit>, Vec<LimitChange>) {
+        let spans = self.street_limit_spans();
+        let Some((_, last)) = spans.last() else {
+            return (self.local_limit.clone(), Vec::new());
+        };
+        let changes = spans
+            .windows(2)
+            .rev()
+            .map(|pair| {
+                let (_, before) = &pair[0];
+                let (at, _) = pair[1];
+                LimitChange {
+                    at_mi: crate::pyfmt::round_py_n(self.miles - at, 2),
+                    mph: before.mph,
+                    source: before.source.clone(),
+                    basis: before.basis.clone(),
+                }
+            })
+            .collect();
+        (Some(last.clone()), changes)
+    }
+
     /// Mark this local leg as past the driveway (see `local_yard`).
     pub fn with_yard(mut self, yard: bool) -> Self {
         self.local_yard = yard;
@@ -257,6 +380,22 @@ impl Leg {
             return Some(crate::sim::trip_models::YARD_LIMIT_MPH);
         }
         self.local_limit.as_ref().map(|limit| limit.mph)
+    }
+
+    /// [`Leg::street_limit_mph`] `offset_mi` miles into the leg: the limit
+    /// of the stretch the truck is on, once the street changes limit.
+    pub fn street_limit_mph_at(&self, offset_mi: f64) -> Option<f64> {
+        if self.local_yard {
+            return Some(crate::sim::trip_models::YARD_LIMIT_MPH);
+        }
+        let first = self.local_limit.as_ref()?.mph;
+        Some(
+            self.local_limit_changes
+                .iter()
+                .rev()
+                .find(|change| change.at_mi <= offset_mi)
+                .map_or(first, |change| change.mph),
+        )
     }
 
     /// A leg whose corridor detail is parsed from `source` on first read.
@@ -416,6 +555,12 @@ impl Leg {
         self.corridor().pavement.as_ref()
     }
 
+    /// The named bridges on the leg; resolve by direction with
+    /// [`Bridges::for_direction`].
+    pub fn bridges(&self) -> &Bridges {
+        &self.corridor().bridges
+    }
+
     pub fn restrictions(&self) -> &[RouteRestriction] {
         &self.corridor().restrictions
     }
@@ -483,9 +628,12 @@ impl Clone for Leg {
             local_speed_mph: self.local_speed_mph,
             local_turn_deg: self.local_turn_deg,
             local_limit: self.local_limit.clone(),
+            local_limit_changes: self.local_limit_changes.clone(),
             local_controls: self.local_controls.clone(),
             local_yard: self.local_yard,
             divided: self.divided,
+            crossings: self.crossings.clone(),
+            detour_for: self.detour_for.clone(),
             meta_complete: self.meta_complete,
             corridor,
             detail_source: Mutex::new(self.detail_source.lock().clone()),
@@ -615,10 +763,19 @@ impl Route {
             .collect()
     }
 
+    /// The tolls this route is charged, in leg order: a booth that collects
+    /// one way only counts on the legs driven that way, as the drive bills
+    /// it, so the quote before a trip matches what the trip charges.
     pub fn toll_events(&self) -> Vec<&TollEvent> {
         self.legs
             .iter()
-            .flat_map(|leg| leg.toll_events().iter())
+            .enumerate()
+            .flat_map(|(index, leg)| {
+                let forward = self.cities.get(index).is_none_or(|city| city == &leg.a);
+                leg.toll_events()
+                    .iter()
+                    .filter(move |toll| toll.applies_to_direction(forward))
+            })
             .collect()
     }
 

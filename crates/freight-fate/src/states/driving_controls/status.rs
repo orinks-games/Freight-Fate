@@ -50,7 +50,7 @@ impl DrivingState {
     pub fn status_lines(&mut self, ctx: &mut GameContext) -> Vec<String> {
         let position = self.trip.position_mi;
         let (limit, reason) = self.trip.speed_limit_at(position);
-        let imperial = ctx.settings.imperial_units;
+        let imperial = ctx.settings.imperial();
         let progress = if self.phase == DRIVE_PHASE_PICKUP {
             self.pickup_progress_summary(ctx)
         } else {
@@ -89,6 +89,22 @@ impl DrivingState {
                 "Fuel: {:.0} percent",
                 self.trip.truck.fuel_fraction() * 100.0
             ),
+            {
+                let reefer = if self.trip.truck.reefer_on {
+                    "on"
+                } else {
+                    "off"
+                };
+                let apu = if self.trip.truck.apu_on { "on" } else { "off" };
+                if self.trip.truck.cargo_needs_reefer() {
+                    format!(
+                        "Reefer: {reefer}. {}. APU: {apu}",
+                        self.trip.truck.reefer_temp_status_text(imperial)
+                    )
+                } else {
+                    format!("APU: {apu}")
+                }
+            },
             format!("Air brakes: {}", self.air_status_text(true)),
             format!("Weather: {}", self.trip.weather.report_lead(imperial)),
             format!("Radio: {}", self.radio.status_text()),
@@ -169,13 +185,21 @@ impl DrivingState {
             if let Some(band) = self.alertness.readout_word() {
                 lines.push(format!("Fatigue: {fatigue:.0} percent, {band}"));
             }
-            let mode = ctx.settings.hos_mode.clone();
-            let summary = hos_of(ctx).summary(&mode);
-            lines.push(format!("HOS: {}", summary.trim_end_matches('.')));
-            let context = self.hos_route_context(ctx);
-            if !context.is_empty() {
-                lines.push(format!("HOS route: {context}"));
+            if self.job.personal_road_trip {
+                lines.push("Hours of service: paused (personal road trip).".to_string());
+            } else {
+                let mode = ctx.settings.hos_mode.clone();
+                let summary =
+                    hos_of(ctx).summary_ahead(&mode, self.trip.road_ahead_stays_in_canada());
+                lines.push(format!("HOS: {}", summary.trim_end_matches('.')));
+                let context = self.hos_route_context(ctx);
+                if !context.is_empty() {
+                    lines.push(format!("HOS route: {context}"));
+                }
             }
+        }
+        if let Some(windshield) = self.cab.windshield_status_line() {
+            lines.push(windshield.to_string());
         }
         lines
     }

@@ -227,6 +227,18 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // 89 after the 2026-09-17 yard-road re-route; 121 after the 2026-09-20
     // sweep, which gave the four unruled families and the six sibling types
     // their first sourced endpoints -- a yard reached only over its own road
-    // is exactly the kind of site those families are.
-    assert_eq!(yard_chains, 121, "the 2026-09-20 family and sibling sweep");
+    // is exactly the kind of site those families are. 135 after the
+    // 2026-11-30 Canadian chain build, which added 14 Canadian yards. 136
+    // after the 2026-12-01 matcher words gave ten more Canadian sites a
+    // chain, one of them over its own yard road. 137 after the 2026-12-09
+    // Alaska chains. 142 after the 2026-12-10 re-bake by travel time, which
+    // honours one-way streets: eight sites are now reached over their own
+    // road and three no longer are. 153 after the 2026-12-12 street chains
+    // for towns without them (brief 13): eleven more sites, among them
+    // Deltaport, the Peterbilt plant in Denton and three at Port Canaveral,
+    // are reached over their own road.
+    assert_eq!(
+        yard_chains, 153,
+        "the 2026-12-12 street chains for more towns"
+    );
 }

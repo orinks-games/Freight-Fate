@@ -5,7 +5,9 @@
 use std::path::PathBuf;
 
 use ff_core::models::profile::{find_save_path, LegacyCareerError, Profile};
-use ff_core::models::start_options::{apply_start_option, option_for_profile};
+use ff_core::models::start_options::{
+    apply_start_option, option_for_profile, reset_start_for_no_carrier,
+};
 use ff_core::playtest_levers::apply_continue_levers;
 use ff_core::pyfmt::fmt_grouped;
 
@@ -224,8 +226,7 @@ pub struct CareerActionsState {
 impl CareerActionsState {
     pub fn new(path: PathBuf, profile: Profile) -> Self {
         Self {
-            menu: MenuCore::new("Career actions")
-                .with_intro_help("Reset and delete both ask for confirmation. Escape goes back."),
+            menu: MenuCore::new("Career actions").with_intro_help("Escape goes back."),
             path,
             profile,
         }
@@ -325,8 +326,16 @@ impl ConfirmCareerActionState {
             && !ctx
                 .cloud_saves_service()
                 .sync_state()
-                .slot(&self.name)
+                .slot(&self.cloud_save_name())
                 .is_empty()
+    }
+
+    fn cloud_save_name(&self) -> String {
+        if self.profile.is_none() {
+            cloud_saves::save_slot_name(&self.name)
+        } else {
+            cloud_saves::cloud_slot_name(&self.name)
+        }
     }
 
     fn reset(&mut self, ctx: &mut GameContext) {
@@ -338,8 +347,35 @@ impl ConfirmCareerActionState {
             return;
         };
         let name = self.name.clone();
-        let mut fresh = Profile::named_in(&name, &old.current_city);
-        apply_start_option(&mut fresh, option_for_profile(old));
+        // A reset starts over from the driver's home city (or, on a career
+        // from before it was recorded, the old home terminal city).
+        let home = if old.home_city.is_empty() {
+            &old.home_terminal_city
+        } else {
+            &old.home_city
+        };
+        // With no carrier there is nothing to carry over: the start is
+        // picked the way the start picker would, from carriers that hire at
+        // the home city (the current city on a save with no home recorded).
+        let no_carrier_start = if old.is_unassigned_company_driver() {
+            reset_start_for_no_carrier(
+                ctx.world,
+                &[&old.home_city, &old.current_city, &old.home_terminal_city],
+            )
+        } else {
+            None
+        };
+        let (option, home) = match &no_carrier_start {
+            Some((option, city)) => (*option, city.as_str()),
+            None => (option_for_profile(old), home.as_str()),
+        };
+        let mut fresh = Profile::named_in(&name, home);
+        apply_start_option(&mut fresh, option);
+        // An older career never recorded its home city; the terminal city it
+        // was seeded from must not become the driver's home.
+        if old.home_city.is_empty() {
+            fresh.home_city.clear();
+        }
         match fresh.save() {
             // A career loaded from a file named apart from it: the reset went
             // to the file its name points at, so the old career goes.
@@ -387,7 +423,7 @@ impl ConfirmCareerActionState {
         };
         self.busy = true;
         ctx.say("Removing the cloud backups.");
-        let save_name = self.name.clone();
+        let save_name = self.cloud_save_name();
         let outcome = self.outcome.clone();
         let transport = ctx.cloud_saves_service().transport().clone();
         run_worker(self.threaded, "career-delete-cloud", move || {
@@ -417,7 +453,9 @@ impl ConfirmCareerActionState {
         // means a new career with the same name meets those backups as a
         // choice, instead of quietly uploading over them as their next
         // revision.
-        ctx.cloud_saves_service().sync_state().forget(&name);
+        ctx.cloud_saves_service()
+            .sync_state()
+            .forget(&self.cloud_save_name());
         if ctx.profile.as_ref().is_some_and(|p| p.name == name) {
             ctx.profile = None;
         }

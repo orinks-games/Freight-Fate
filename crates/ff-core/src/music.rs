@@ -593,9 +593,10 @@ mod tests {
     }
 
     #[test]
-    fn test_host_segments_number_one_hundred_fifty_two() {
-        // 19 voiced stations, 8 breaks each (the asset contract).
-        assert_eq!(ALL_HOST_SEGMENTS.len(), 152);
+    fn test_host_segments_number_one_hundred_sixty() {
+        // 20 voiced stations, 8 breaks each (the asset contract); The
+        // Sticky's 8 come from its optional pack.
+        assert_eq!(ALL_HOST_SEGMENTS.len(), 160);
         assert_eq!(ROADHOUSE_HOST_SEGMENTS[0].key, "host_roadhouse_01");
         assert_eq!(
             ROADHOUSE_HOST_SEGMENTS[0].title,
@@ -607,7 +608,7 @@ mod tests {
     #[test]
     fn test_music_track_duration_falls_back_to_a_minute() {
         assert_eq!(music_track_duration_s("open_road"), 131.6);
-        assert_eq!(music_track_duration_s("host_roadhouse_01"), 6.7);
+        assert_eq!(music_track_duration_s("host_roadhouse_01"), 5.3);
         assert_eq!(music_track_duration_s("no_such_key"), 60.0);
     }
 
@@ -616,9 +617,17 @@ mod tests {
         let keys: Vec<&str> = ALL_MUSIC_TRACKS
             .iter()
             .chain(ALL_HOST_SEGMENTS.iter())
+            .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
             .map(|t| t.key.as_str())
             .collect();
         let unique: HashSet<&str> = keys.iter().cloned().collect();
         assert_eq!(keys.len(), unique.len());
+    }
+
+    #[test]
+    fn test_sleeper_berth_track_metadata() {
+        assert_eq!(SLEEPER_BERTH_TRACK.key, SLEEPER_BERTH_TRACK_KEY);
+        assert_eq!(SLEEPER_BERTH_TRACK.title, "Sleeper Berth");
+        assert_eq!(music_track_duration_s(SLEEPER_BERTH_TRACK_KEY), 13.8);
     }
 }

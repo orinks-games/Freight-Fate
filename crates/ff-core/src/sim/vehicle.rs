@@ -12,22 +12,44 @@
 
 use std::f64::consts::PI;
 
+use crate::settings::DrivingPhysicsMode;
+use crate::sim::livestock::LivestockLoad;
 use crate::sim::surge::LiquidLoad;
 use crate::sim::transmission::Transmission;
 
 mod air;
 mod axles;
+pub mod climb;
 mod condition;
 mod descent;
+mod doubles;
 mod forces;
+mod hotel;
 mod mass;
+pub mod physics_tuning;
 mod roll;
 mod shifting;
+pub mod traction;
 mod updates;
+pub use physics_tuning::{PhysicsTuning, CHILL_TUNING, REALISTIC_TUNING};
 pub use updates::chain_wear_pct_per_mile;
 
+pub use traction::{
+    crosswind_lateral_g, single_trailer_offtrack_clipping, single_trailer_offtrack_ft,
+    single_trailer_sway_step, AbsEvent, AbsState, DriveTractionEvent, DriveTractionState,
+    TrailerSwayEvent, TrailerSwayState, ASSIST_BRAKE_PEDAL_CAP, ASSIST_TRACTION_MARGIN,
+    ASSIST_TRACTION_RECOVER_MARGIN,
+};
+
 pub use axles::{AxleLoads, TANDEM_LIMIT_LB};
+pub use climb::{ClimbEvent, ClimbState};
 pub use descent::{DESCENT_SPEED_STEP_MPH, GSRS_BRAKE_LIMIT_C};
+pub use doubles::{combination_tare_for_trailer_kg, TrailerSet, REAR_WHIP_MIN_MPH};
+pub use hotel::{
+    cargo_needs_reefer_key, reefer_running_announcement, spoken_cargo_temp_degrees, HotelEvents,
+    APU_BURN_GAL_PER_S, REEFER_BAND_C, REEFER_BURN_GAL_PER_S, REEFER_DRIFT_RATE, REEFER_HOLD_RATE,
+    REEFER_SETPOINT_C, REEFER_SPOIL_GRACE_MIN,
+};
 pub use mass::DIESEL_KG_PER_GAL;
 pub use roll::ROLL_WARN_SHARE;
 
@@ -36,9 +58,15 @@ mod chain_wear_tests;
 #[cfg(test)]
 mod damage_band_tests;
 #[cfg(test)]
+mod icy_grade_tests;
+#[cfg(test)]
+mod launch_tests;
+#[cfg(test)]
 mod physics_bench_tests;
 #[cfg(test)]
 mod realism_tests;
+#[cfg(test)]
+mod slick_assist_tests;
 #[cfg(test)]
 mod tests;
 
@@ -336,6 +364,11 @@ pub const SHIFT_SYNC_FUEL_FRACTION: f64 = 0.35;
 /// The share of the engine brake an automated upshift uses to pull the revs
 /// down to sync.
 pub const SHIFT_SYNC_BRAKE_FRACTION: f64 = 0.5;
+/// Uncoupled free-rev rise rate (1/s): snappy throttle blips for rev-matching.
+pub const FREE_REV_RISE_RATE: f64 = 4.0;
+/// Uncoupled free-rev fall rate (1/s): heavy diesel flywheel coasts down over
+/// ~0.71 s time constant instead of snapping straight to idle on clutch press.
+pub const FREE_REV_FALL_RATE: f64 = 1.4;
 
 // -- brake heat -------------------------------------------------------------------
 // Heating is the real dissipated power (service brake force times speed)
@@ -461,6 +494,8 @@ pub struct TruckSpecs {
     pub fuel_burn_factor: f64,
     /// Stage-3 retarding torque near rated RPM.
     pub engine_brake_torque_nm: f64,
+    /// In-cab turbocharger prominence in `0.0..=1.0` (`0.0` = no audible turbo).
+    pub turbo_level: f64,
     // Air-brake thresholds follow official CDL references: FMCSA gives
     // typical compressor cut-out/cut-in ranges, California places low-air
     // warnings at 55-75 psi, and Georgia describes spring brakes applying
@@ -510,6 +545,7 @@ impl Default for TruckSpecs {
             fuel_tank_gal: 150.0,
             fuel_burn_factor: 1.0,
             engine_brake_torque_nm: 1_800.0,
+            turbo_level: 0.50,
             air_governor_cut_out_psi: 125.0,
             air_governor_cut_in_psi: 100.0,
             air_low_warning_psi: 60.0,
@@ -580,10 +616,27 @@ pub struct TruckState {
     pub odometer_mi: f64,
     /// Payload aboard; default = full reference load.
     pub cargo_kg: f64,
+    /// The dispatched cargo identity, retained by the driving model for road
+    /// access rules that distinguish hazardous freight.
+    pub cargo_key: String,
+    /// A placard is a property of the dispatched load, not of the endorsement.
+    pub placarded_hazmat: bool,
+    /// The placarded load's hazard class, where the job names one.
+    pub hazard_class: Option<crate::data::world_models::HazardClass>,
+    /// Overall dimensions of the actual combination.  The stock values are
+    /// the game's WB-67 combination; tests and future oversize permits may
+    /// supply a different measured rig.
+    pub rig_length_ft: f64,
+    pub rig_width_ft: f64,
+    pub rig_height_ft: f64,
     /// False = true bobtail: the tractor alone, nothing on the fifth wheel.
     /// Deadheading with an empty box keeps this True; the difference is the
     /// trailer's tare, its air line, and how a light box gets shifted.
     pub trailer_attached: bool,
+    /// What is on the fifth wheel when `trailer_attached`: one box, or a set
+    /// of doubles with its own tare, legal gross and handling. Not persisted;
+    /// the driving layer sets it from the job, as it does `liquid`.
+    pub trailer_set: TrailerSet,
 
     // environment, set each frame by the trip/weather layer
     /// +uphill, e.g. 0.06 = 6%
@@ -642,6 +695,31 @@ pub struct TruckState {
     /// boxes must not be able to tell this code exists.
     pub liquid: Option<LiquidLoad>,
 
+    /// Live cattle aboard, and their five state machines
+    /// (`sim::livestock`). None for every other kind of freight. The
+    /// driving layer builds it from the job and feeds it each frame; the
+    /// vehicle model only records the braking the cattle feel.
+    pub livestock: Option<LivestockLoad>,
+    /// The braking the load felt in the last physics step, in g, engine
+    /// brake included.
+    pub last_decel_g: f64,
+
+    /// Reefer TRU running. Burns diesel from the tractor tank (v1 simplification).
+    pub reefer_on: bool,
+    /// Auxiliary power unit running. Low hotel burn from the tractor tank.
+    pub apu_on: bool,
+    /// Coarse cargo temperature (°C). Meaningful when `cargo_needs_reefer`.
+    pub cargo_temp_c: f64,
+    /// Outdoor air the cargo drifts toward when the TRU is off. Set by the
+    /// driving layer from weather when available.
+    pub ambient_temp_c: f64,
+    /// Current job needs the reefer TRU. Set by the driving layer from cargo.
+    pub cargo_needs_reefer: bool,
+    /// Game minutes the cargo has sat outside the coarse reefer band.
+    pub reefer_out_of_range_min: f64,
+    /// One-shot: TRU quit because the tractor tank ran dry.
+    pub reefer_just_starved: bool,
+
     /// ECM road-speed governor: above this the engine simply stops fuelling,
     /// exactly like the rpm governor below. None = ungoverned. Not persisted --
     /// the driving layer sets it from the damage bands every frame.
@@ -668,6 +746,20 @@ pub struct TruckState {
     /// to take straight back. Not persisted -- the driving layer sets it
     /// every frame cruise runs.
     pub descent_gear_hold: bool,
+    /// Explicit ABS modulation state on slick surfaces.
+    pub abs_state: AbsState,
+    /// Explicit drive-axle traction state (static grip vs. low-grip wheelspin).
+    pub drive_traction_state: DriveTractionState,
+    /// Whether the drive wheels can pull the stopped truck up its grade.
+    pub climb_state: ClimbState,
+    /// Single-trailer crosswind sway angle in degrees (doubles use `trailer_set`).
+    pub trailer_sway_deg: f64,
+    /// Explicit single-trailer stability state (`Steady`, `Swaying`, `OffTracking`).
+    pub trailer_sway_state: TrailerSwayState,
+    /// Physics tuning mode (`Chill` vs `Realistic`). Not persisted here; synced
+    /// from `Settings` by the driving layer (`TruckState::default` stays
+    /// `Realistic` so pure vehicle-physics tests keep pinned baselines).
+    pub physics_mode: DrivingPhysicsMode,
 }
 
 impl Default for TruckState {
@@ -712,7 +804,14 @@ impl TruckState {
             chains_just_snapped: false,
             odometer_mi: 0.0,
             cargo_kg: REFERENCE_CARGO_KG,
+            cargo_key: String::new(),
+            placarded_hazmat: false,
+            hazard_class: None,
+            rig_length_ft: crate::sim::cross_traffic::COMBINATION_LENGTH_FT,
+            rig_width_ft: 8.5,
+            rig_height_ft: 13.5,
             trailer_attached: true,
+            trailer_set: TrailerSet::default(),
             grade: 0.0,
             grip: 1.0,
             water_mm: 0.0,
@@ -729,6 +828,15 @@ impl TruckState {
             corner_radius_ft: 0.0,
             corner_bank: 0.0,
             liquid: None,
+            livestock: None,
+            last_decel_g: 0.0,
+            reefer_on: false,
+            apu_on: false,
+            cargo_temp_c: AMBIENT_C,
+            ambient_temp_c: AMBIENT_C,
+            cargo_needs_reefer: false,
+            reefer_out_of_range_min: 0.0,
+            reefer_just_starved: false,
             speed_cap_mph: None,
             stalled: false,
             lug_to_neutral: false,
@@ -736,7 +844,62 @@ impl TruckState {
             high_idle_rpm: None,
             last_service_air_application: 0.0,
             descent_gear_hold: false,
+            abs_state: AbsState::Inactive,
+            drive_traction_state: DriveTractionState::Grip,
+            climb_state: ClimbState::Able,
+            trailer_sway_deg: 0.0,
+            trailer_sway_state: TrailerSwayState::Steady,
+            physics_mode: DrivingPhysicsMode::Realistic,
         }
+    }
+
+    /// Active physics tuning table for this truck.
+    pub const fn physics_tuning(&self) -> &'static PhysicsTuning {
+        physics_tuning::tuning_for(self.physics_mode)
+    }
+
+    pub fn abs_active(&self) -> bool {
+        self.abs_state.is_active()
+    }
+
+    pub fn drive_wheels_spinning(&self) -> bool {
+        self.drive_traction_state.is_spinning()
+    }
+
+    /// Updates single-trailer crosswind sway and tight-ramp off-tracking state.
+    pub fn update_single_trailer_stability(
+        &mut self,
+        dt: f64,
+        wind_lateral_g: f64,
+        curvature_per_ft: f64,
+        lane_offset: f64,
+    ) -> TrailerSwayState {
+        let speed_mph = self.speed_mph();
+        let doubles = self.doubles_hooked();
+        if !self.trailer_attached || doubles {
+            self.trailer_sway_deg = 0.0;
+        } else {
+            self.trailer_sway_deg = single_trailer_sway_step(
+                self.trailer_sway_deg,
+                wind_lateral_g,
+                self.load_fraction(),
+                speed_mph,
+                dt,
+            );
+        }
+        let offtrack_clip = self.trailer_attached
+            && !doubles
+            && single_trailer_offtrack_clipping(curvature_per_ft, lane_offset, speed_mph);
+        self.trailer_sway_state = self.trailer_sway_state.next_tuned(
+            TrailerSwayEvent {
+                trailer_attached: self.trailer_attached,
+                doubles_hooked: doubles,
+                sway_deg: self.trailer_sway_deg,
+                offtrack_clip,
+            },
+            self.physics_tuning(),
+        );
+        self.trailer_sway_state
     }
 
     // Not a dataclass field: the bool view proxies the staged jake so every
@@ -952,10 +1115,17 @@ impl TruckState {
         self.tare_kg() + self.cargo_kg.max(0.0)
     }
 
-    /// Whether this combination is over the federal 80,000 lb GVW cap.
-    /// Includes the tractor, attached trailer, cargo, and remaining diesel.
+    /// Whether this combination is over its legal gross: the federal
+    /// 80,000 lb cap, or a turnpike-doubles set's route cap
+    /// (`trailer_set.legal_gvw_kg`). Includes the tractor, attached
+    /// trailers and dolly, cargo, and remaining diesel.
     pub fn is_over_legal_gvw(&self) -> bool {
-        self.gross_mass_kg() > LEGAL_GVW_KG
+        self.gross_mass_kg() > self.legal_gvw_kg()
+    }
+
+    /// The legal gross for what is hooked, kilograms.
+    pub fn legal_gvw_kg(&self) -> f64 {
+        self.trailer_set.legal_gvw_kg
     }
 
     /// Engine RPM implied by road speed in the given gear (the current gear
@@ -974,14 +1144,33 @@ impl TruckState {
     }
 
     /// The lowest forward gear the road speed does not drive past the
-    /// governor: first when stopped. A touch shift up from neutral asks for
-    /// it, so a driver who slowed in a tall gear and took neutral pulls on
-    /// again without over-revving first gear.
+    /// governor: first when stopped.
     pub fn lowest_gear_for_road_speed(&self) -> i32 {
         let top = self.transmission.num_gears();
         (1..=top)
             .find(|&g| self.coupled_rpm(Some(g)) <= self.specs.max_rpm)
             .unwrap_or(top)
+    }
+
+    /// Forward gear to engage when shifting out of neutral (`direction > 0`
+    /// for shift up, `direction < 0` for shift down).
+    ///
+    /// When the truck dropped into neutral from a forward gear and the
+    /// adjacent gear in `direction` sits inside the usable engine band
+    /// (`idle_rpm..=max_rpm`), step to that gear so manual shift-through-
+    /// neutral sequences like `5 -> N -> 6` and `6 -> N -> 5` work with
+    /// default keyboard bindings. Otherwise fall back to the lowest gear the
+    /// current road speed does not over-rev (first when stopped).
+    pub fn gear_from_neutral(&self, direction: i32) -> i32 {
+        let top = self.transmission.num_gears();
+        if let Some(prev) = self.transmission.last_forward_gear {
+            let candidate = (prev + direction.signum()).clamp(1, top);
+            let rpm = self.coupled_rpm(Some(candidate));
+            if rpm >= self.specs.idle_rpm && rpm <= self.specs.max_rpm {
+                return candidate;
+            }
+        }
+        self.lowest_gear_for_road_speed()
     }
 
     // -- convenience ---------------------------------------------------------------

@@ -6,19 +6,24 @@ use ff_core::models::business::player_pays_operating_costs;
 use ff_core::models::trucks::TRUCK_CATALOG;
 use ff_core::pyfmt::{fmt_grouped, round_py_int};
 use ff_core::sim::hos::{clock_text, time_of_day};
-use ff_core::sim::trip_models::{RoadStop, Zone};
+use ff_core::sim::trip_models::RoadStop;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::discord_presence::{driving_presence, PresenceState};
 use crate::online_presence::RADIO_CLAUSE;
 use crate::states::base::TimedMessageState;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_menu_states::{replace_drive_with, DriveRef, FacilityArrivalState};
+use crate::states::driving_menu_states::{
+    replace_drive_with, settlement_hours, DriveRef, FacilityArrivalState,
+};
 use crate::states::driving_updates::live;
 use ff_core::sim::arrival_gate::{GateCue, GateEvent};
 
+/// What the roadside rescue puts in an empty tank.
+const ROADSIDE_RESCUE_GAL: f64 = 30.0;
 impl DrivingState {
     /// Once-per-threshold low-fuel cue at about 15 percent remaining, naming
     /// the next fuel stop on the route (or that none is listed).
@@ -174,7 +179,8 @@ impl DrivingState {
                 "on the carrier account, and dispatch noted the service call".to_string()
             }
         };
-        self.trip.truck.refuel(Some(30.0));
+        self.trip.truck.refuel(Some(ROADSIDE_RESCUE_GAL));
+        ctx.release_toggle_pedal();
         self.trip.truck.recover_from_fuel_depletion();
         self.cancel_cruise(ctx, false);
         self.rescue_offered = false;
@@ -185,18 +191,22 @@ impl DrivingState {
         let engine = ctx.control_hint("engine");
         let mut opts = SayEvent::queued().priority(EventPriority::Important);
         opts.category = Some(SpeechCategory::Safety);
-        let message = format!(
-            "Out of fuel. Roadside rescue brought thirty gallons {billing}. Press {engine} to \
-             restart the engine."
-        );
+        let message = if ctx.settings.imperial() {
+            format!(
+                "Out of fuel. Roadside rescue brought thirty gallons {billing}. Press {engine} to \
+                 restart the engine."
+            )
+        } else {
+            let rescue = ctx.settings.volume_text(ROADSIDE_RESCUE_GAL);
+            format!(
+                "Out of fuel. Roadside rescue brought {rescue} {billing}. Press {engine} to \
+                 restart the engine."
+            )
+        };
         let restart = format!("Press {engine} to restart the engine.");
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, opts);
     }
 
@@ -226,7 +236,9 @@ impl DrivingState {
             // the second miss stranded the trip at 0 miles remaining with
             // no exit left to signal for (owner playtest, Sedona to Camp
             // Verde on AZ-260, 2026-07-18).
-            None => 0.0f64.max(self.trip.total_miles() - DESTINATION_EXIT_BEFORE_END_MI),
+            None => {
+                crate::states::driving_events::destination_exit::in_town_mile(ctx.world, &self.trip)
+            }
         };
         // Every miss loops back. The say-once latch must never swallow
         // this reposition: when it did, the second miss stranded the trip
@@ -255,7 +267,15 @@ impl DrivingState {
             } else if !self.driving_hints(ctx) {
                 "Destination exit ahead again. Signal for it.".to_string()
             } else if ctx.touch_hints() {
-                "Destination exit ahead again. Double tap to signal.".to_string()
+                ctx.touch_action_line(
+                    Action::TakeExit,
+                    TouchForm::Opening,
+                    "Destination exit ahead again. Double tap to signal.",
+                    |touch_signal| {
+                        format!("Destination exit ahead again. {touch_signal} to signal.")
+                    },
+                )
+                .unwrap_or_else(|| "Destination exit ahead again. Signal for it.".to_string())
             } else {
                 format!(
                     "Destination exit ahead again. Press {} to signal.",
@@ -273,9 +293,22 @@ impl DrivingState {
         } else if !self.driving_hints(ctx) {
             "You turned around, and the destination exit is ahead again. Signal for it.".to_string()
         } else if ctx.touch_hints() {
-            "You turned around, and the destination exit is ahead again. Double tap to signal \
-             for it."
-                .to_string()
+            ctx.touch_action_line(
+                Action::TakeExit,
+                TouchForm::Opening,
+                "You turned around, and the destination exit is ahead again. Double tap to \
+                 signal for it.",
+                |touch_signal| {
+                    format!(
+                        "You turned around, and the destination exit is ahead again. \
+                         {touch_signal} to signal for it."
+                    )
+                },
+            )
+            .unwrap_or_else(|| {
+                "You turned around, and the destination exit is ahead again. Signal for it."
+                    .to_string()
+            })
         } else {
             format!(
                 "You turned around, and the destination exit is ahead again. Press {} to signal \
@@ -288,7 +321,7 @@ impl DrivingState {
         // A mandatory-stop miss, not an optional one: the route just changed
         // and this names the maneuver that still gets the load delivered, so
         // it must survive quiet/urgent_only as words.
-        let facility = self.destination_facility_text(ctx);
+        let facility = self.arrival_facility_text(ctx);
         let mut opts = SayEvent::new();
         opts.category = Some(SpeechCategory::Navigation);
         ctx.say_event_with(
@@ -355,9 +388,19 @@ impl DrivingState {
             self.refresh_live_facts();
             let mut opts = SayEvent::new().valid(|| !live::arrival_menu_open());
             opts.category = Some(SpeechCategory::Navigation);
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Holding at the entrance. Double tap to continue.".to_string()
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_line(
+                        TouchCommand::AnswerRoad,
+                        TouchForm::Opening,
+                        "Holding at the entrance. Double tap to continue.",
+                        |gesture| format!("Holding at the entrance. {gesture} to continue."),
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "Holding at the entrance. Press {} to continue.",
                     ctx.control_hint("confirm")
@@ -524,6 +567,12 @@ impl DrivingState {
         // Stopped with the brake off, "stop to dock" is not what the gate is
         // waiting for: the brake is (first player report, 1.9.6).
         let brake_missing = self.at_rest_without_parking_brake(ctx);
+        // Off at the town's exit, the gate is at the end of the ramp: not
+        // there while the ramp or the exit is still ahead.
+        let gate_by_exit = self.phase != DRIVE_PHASE_PICKUP || self.arrives_by_town_exit();
+        if gate_by_exit && (self.ramp_mi.is_some() || !self.destination_exit_taken) {
+            return None;
+        }
         if self.phase == DRIVE_PHASE_PICKUP {
             // The facility is named inline so the lines keep the
             // placeholder names their translations were written against.
@@ -535,9 +584,6 @@ impl DrivingState {
             } else {
                 format!("At {}. Stop to check in.", self.pickup_facility_text(ctx))
             });
-        }
-        if self.ramp_mi.is_some() || !self.destination_exit_taken {
-            return None;
         }
         Some(if brake_missing {
             format!(
@@ -620,6 +666,25 @@ impl DrivingState {
                 move |ctx: &mut GameContext| {
                     let handle = drive.clone();
                     drive.with(ctx, |drive, ctx| {
+                        // An empty run has nothing to drop or unload: it
+                        // parks and settles, with no dock menu offering to
+                        // drop a loaded trailer it never had.
+                        if drive.job.bobtail {
+                            let hours = settlement_hours(drive);
+                            drive.replace_with_arrival_state_at(ctx, hours);
+                            return;
+                        }
+                        // A load that rides the ferry pulls into the
+                        // terminal's lanes, not a dock.
+                        if drive.job.ferry_ahead() {
+                            drive.set_status("Parked at the ferry terminal.");
+                            let state =
+                                crate::states::driving_menu_states::FerryTerminalState::open(
+                                    ctx, handle, drive,
+                                );
+                            replace_drive_with(ctx, state);
+                            return;
+                        }
                         drive.set_status("Parked at destination. Dock and deliver.");
                         // `FacilityArrivalState(self.ctx, self)`: the drive
                         // it covers is the one that pulled in, not whatever
@@ -683,6 +748,17 @@ impl DrivingState {
         (done / total).clamp(0.0, 1.0)
     }
 
+    /// Miles covered along the whole run, the highway and street chains
+    /// counted as one (the numerator of `journey_progress_fraction`). The
+    /// drivers board reads it moving as a sign of life.
+    pub fn journey_position_mi(&self) -> f64 {
+        let mut done = self.trip.position_mi;
+        if let Some(highway) = &self.highway_trip {
+            done += highway.position_mi;
+        }
+        done
+    }
+
     /// `journey_progress_fraction` as the whole percent the readouts speak.
     ///
     /// Never 100 before the gate: the last mile of streets is a tenth of a
@@ -710,7 +786,7 @@ impl DrivingState {
             self.phase,
             self.job.spoken_origin(),
             self.job.spoken_destination(),
-            self.job.cargo.label,
+            self.job.spoken_cargo_label(),
             fraction,
             moving,
             truck_label,
@@ -870,22 +946,9 @@ impl DrivingState {
         ]
     }
 
-    /// `speed_limit_at(position)` for the window, without the congestion
-    /// recompute `Trip::speed_limit_at` performs (`lines()` is `&self`).
+    /// `speed_limit_at(position)` for the window and HUD (`lines()` and
+    /// `DriveView::capture` take `&self`).
     pub(crate) fn display_speed_limit(&self) -> (f64, Option<String>) {
-        let mile = self.trip.position_mi;
-        let mut best: Option<&Zone> = None;
-        for zone in &self.trip.zones {
-            if !(zone.start_mi <= mile && mile <= zone.end_mi) {
-                continue;
-            }
-            if best.is_none_or(|found| zone.limit_mph < found.limit_mph) {
-                best = Some(zone);
-            }
-        }
-        match best {
-            Some(zone) => (zone.limit_mph, Some(zone.reason.clone())),
-            None => (self.trip.corridor_limit_at(mile), None),
-        }
+        self.trip.peek_speed_limit_at(self.trip.position_mi)
     }
 }

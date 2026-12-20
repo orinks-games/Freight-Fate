@@ -22,6 +22,9 @@ impl Menu for MainMenuState {
     }
 
     fn enter(&mut self, ctx: &mut GameContext) {
+        // No career open: the menus speak in the home country's units.
+        ctx.settings
+            .move_units(ff_core::units::UnitsEvent::NoCareer);
         ctx.cloud_saves_service()
             .check_resume(ctx.online_enabled(ctx.settings.cloud_resume));
         let (sequence, ambience) = reuse_loadable_saves_scan(|| {
@@ -87,9 +90,9 @@ impl Menu for MainMenuState {
             }
         }
         ctx.update_music_rotation(dt);
-        // The last run never quit: ask once, before the update prompt can
+        // The last run crashed: ask once, before the update prompt can
         // land on top of the question.
-        if ctx.crash_offer_pending {
+        if ctx.crash_offer_pending && crate::problem_reports::ready_to_offer_crash_report() {
             ctx.crash_offer_pending = false;
             if ctx.settings.crash_report_offer {
                 ctx.push_state(CrashReportOfferState::new());
@@ -265,6 +268,14 @@ impl Menu for MainMenuState {
                  and restore, and Discord presence."
             }),
         );
+        if crate::device::iphone() {
+            items.push(
+                MenuItem::new("Game Center", |_s: &mut Self, ctx| {
+                    ctx.push_state(GameCenterMenuState::new())
+                })
+                .help("Check your Game Center sign-in, achievements, and leaderboards."),
+            );
+        }
         items.push(
             MenuItem::new("How to play", |_s: &mut Self, ctx| {
                 ctx.push_state(HelpState::new())

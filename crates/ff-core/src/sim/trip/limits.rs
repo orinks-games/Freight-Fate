@@ -3,8 +3,8 @@
 //! pacenote (the limit section of `trip.py`).
 
 use crate::pyfmt::round_py_n;
-use crate::sim::hos::clock_text;
 use crate::sim::road_event_pacing::SPOKEN_CHARS_PER_REAL_S;
+use crate::sim::timezones::clock_change_line;
 use crate::sim::trip_models::*;
 use crate::sim::trip_route_helpers::zone_key;
 use crate::speech_text::SpokenMessage;
@@ -436,12 +436,13 @@ impl Trip {
         }
         let previous = self.last_timezone;
         self.last_timezone = zone;
+        // A new name on the same clock (Prince George's Pacific Time to
+        // Dawson Creek's Mountain Time, both UTC-7) is not a clock change.
+        if zone.offset_h == previous.offset_h {
+            return;
+        }
         // The new local time is the whole message.
-        let message = format!(
-            "Crossing into {}. It is now {}.",
-            zone.name,
-            clock_text(self.local_hour())
-        );
+        let message = clock_change_line(previous, zone, self.local_hour());
         self.emit(
             TripEventKind::TimezoneCrossing,
             SpokenMessage::new(message),
@@ -567,10 +568,36 @@ impl Trip {
                 }
             }
         }
-        format!(
-            "Speed limit {verb} to {}{where_}{span}.",
-            self.speed_value(limit)
-        )
+        let to = self.position_mi + length.unwrap_or(LIMIT_SCAN_MAX_MI);
+        let speed_value = self.posted_limit_value(limit, self.position_mi, to);
+        format!("Speed limit {verb} to {speed_value}{where_}{span}.")
+    }
+
+    /// A posted limit's number as the arrival and drop lines say it, for a
+    /// posting that holds from `from` to `to`. On the Automatic units a sign
+    /// in the other country's units is said in its own, with the unit: the
+    /// Canadian 30 posted just before the line northbound, or the American
+    /// 40 before the units switch southbound, rather than a converted 19 or
+    /// 64 (alpha drive at Blaine). Otherwise the bare number.
+    fn posted_limit_value(&self, mph: f64, from: f64, to: f64) -> String {
+        if !self.automatic_units {
+            return self.speed_value(mph);
+        }
+        let country = self.country_at((from + to) / 2.0);
+        if country.is_empty() {
+            return self.speed_value(mph);
+        }
+        let imperial = crate::units::country_units(&country).is_imperial();
+        if imperial == self.imperial {
+            return self.speed_value(mph);
+        }
+        let value = crate::pyfmt::fmt_f(crate::units::to_distance(mph, imperial), 0);
+        let unit = if imperial {
+            "miles per hour"
+        } else {
+            "kilometers per hour"
+        };
+        format!("{value} {unit}")
     }
 
     /// Why a drop with no city to blame is happening: a road stop just
@@ -614,6 +641,24 @@ impl Trip {
             probe += LIMIT_SCAN_STRIDE_MI;
         }
         (samples.iter().sum::<f64>() / samples.len() as f64) <= LIMIT_DOWNGRADE_PCT
+    }
+
+    /// The country a posting that starts at `at` stands in: the country at
+    /// the middle of its run, as `posted_limit_value` reads it. Blaine's
+    /// Canadian 30 starts a little before the line on the map, so the
+    /// country at its first sign is still the US.
+    pub fn posting_country(&self, at: f64) -> String {
+        let limit = self.corridor_limit_at(at);
+        let end = self.total_miles().min(at + LIMIT_SCAN_MAX_MI);
+        let mut mi = at;
+        while mi < end {
+            let next = end.min(mi + LIMIT_SCAN_STRIDE_MI);
+            if self.corridor_limit_at(next) != limit {
+                break;
+            }
+            mi = next;
+        }
+        self.country_at((at + mi) / 2.0)
     }
 
     /// How far the just-entered corridor limit holds from the current
@@ -702,7 +747,7 @@ impl Trip {
     /// The boundary of a further drop below the limit just entered, when its
     /// "drops to" pacenote is due now or was already spoken.
     fn further_drop_to_warn(&self) -> Option<f64> {
-        if self.is_facility_approach_route() {
+        if self.on_facility_approach(self.position_mi) {
             return None;
         }
         let (boundary_mi, limit) = self.next_limit_drop()?;
@@ -717,7 +762,7 @@ impl Trip {
 
     /// Warn before a big posted-limit drop, like a curve pacenote.
     pub fn check_limit_drop_ahead(&mut self) {
-        if self.entered_zone.is_some() || self.is_facility_approach_route() {
+        if self.entered_zone.is_some() || self.on_facility_approach(self.position_mi) {
             return;
         }
         let Some((boundary_mi, limit)) = self.next_limit_drop() else {
@@ -735,9 +780,9 @@ impl Trip {
             return;
         }
         self.warned_limit_drops.push(boundary_mi);
+        let speed_value = self.posted_limit_value(limit, boundary_mi, boundary_mi + 1.0);
         let message = format!(
-            "Speed limit drops to {} in {}.",
-            self.speed_value(limit),
+            "Speed limit drops to {speed_value} in {}.",
             spoken_short_miles(ahead, self.imperial())
         );
         let key = round_py_n(limit, 1);
@@ -749,6 +794,9 @@ impl Trip {
             SpokenMessage::new(message),
             TripEventData {
                 limit_change: Some(true),
+                // How far the sign is. It marks the advance warning, which
+                // the driving layer keeps waiting behind a long callout.
+                ahead_mi: Some(ahead),
                 ..Default::default()
             },
         );

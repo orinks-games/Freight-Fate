@@ -66,7 +66,7 @@ fn after_the_pass_lane_keeping_returns_right_once_the_car_is_behind() {
     // The lane it comes back to is not announced as open first: the truck
     // takes it, and the arrival says so.
     assert!(
-        !said_any(&harness, "Right lane open."),
+        !said_any(&harness, "Open on your right."),
         "{:#?}",
         spoken(&harness)
     );
@@ -125,7 +125,7 @@ fn lining_up_for_an_exit_the_call_stays_the_drivers() {
     raise(&mut harness, Some(1.5));
     assert_eq!(
         the_call(&harness),
-        "Change lanes or brake! Slow car. Left lane open."
+        "Change lanes or brake! Slow car. Open on your left."
     );
     assert!(harness.read_drive(|d| d.lane_change_target).is_none());
 
@@ -182,6 +182,7 @@ fn meet_a_slow_car_beside_a_passing_lane(forward: bool) -> PlaytestHarness {
                 lanes_backward: 1,
                 oneway: false,
                 source: "test bench".to_string(),
+                sides_follow_leg: false,
             }],
             ..Default::default()
         };
@@ -530,7 +531,7 @@ fn a_tap_back_into_the_vehicle_being_passed_waits_for_the_lane() {
     assert_eq!(harness.read_drive(|d| d.lane.lane), 1);
     harness.with_drive(|d, ctx| d.tap_lane_change(ctx, -1));
     assert!(
-        said_any(&harness, "Right lane blocked by a"),
+        said_any(&harness, "Blocked on your right by a"),
         "{:#?}",
         spoken(&harness)
     );

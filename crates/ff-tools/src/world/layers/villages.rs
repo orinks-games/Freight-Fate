@@ -14,20 +14,31 @@
 //! as one place ("Camp Verde / Matthi:wa"). A village the road runs through
 //! (half a mile or closer) that sits just before a speed drop to 45 or less
 //! moves to 0.2 mile ahead of the drop, so its name explains the limit.
-//! Run after `osm-landmarks`.
+//! With `--boundaries` (an extract holding the province and state
+//! boundaries), a place on the other side of the Canada–United States border
+//! from the road is dropped: Youngstown, New York is across the Niagara from
+//! the QEW, not on it. A place within a mile of the road's own crossing is
+//! kept, since the road itself is on both sides there. A First Nations
+//! reserve's number is not spoken ("Okanagan 1" is "Okanagan"), and the
+//! neighbourhoods in [`CITY_NEIGHBOURHOODS`] are not named on legs to their
+//! city. Run after `osm-landmarks`.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
+use super::border::Provinces;
 use super::features::{self, tag, Select};
 use super::landmarks::clean_name;
+use super::town_water::Water;
+use super::water_drops::{self, Drop, Ledger};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, round, Grid, Only, Route, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::osm::geo::{haversine_m, M_PER_MI};
+use crate::world::osm::region::{canadian_states, LegRegions};
 
-const USAGE: &str = "usage: osm-villages --pbf FILE [--pbf FILE ...] [--only from:to;from:to] \
-                     [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
+const USAGE: &str = "usage: osm-villages --pbf FILE [--pbf FILE ...] [--boundaries FILE] \
+                     [--water FILE ... --bridges FILE ...] [--stored] [--report FILE] [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
 
 pub const CATCHMENT_MI: f64 = 12.0;
 pub const CITY_DEDUPE_MI: f64 = 4.0;
@@ -39,6 +50,51 @@ pub const MAX_PER_LEG: usize = 30;
 pub const ENTER_OFF_MI: f64 = 0.5;
 const UNSPEAKABLE: &[char] = &['/', ':', ';', '|', '(', ')', '='];
 const CELL_DEG: f64 = 0.25;
+/// A place this close to the road's own country crossing is not judged by
+/// side: the road is in both countries there.
+pub const BORDER_KEEP_MI: f64 = 1.0;
+
+/// A city's own neighbourhoods that OpenStreetMap maps as villages, as
+/// `(place, city slug)`. On a leg to or from that city the name would sound
+/// like one more town before the city itself. No distance separates these
+/// from a real town beside a small city (Muscle Shoals by Florence, Pouce
+/// Coupe by Dawson Creek), so they are named.
+pub const CITY_NEIGHBOURHOODS: &[(&str, &str)] = &[
+    ("Steele Creek", "fairbanks_ak_us"),
+    ("Farmers Loop", "fairbanks_ak_us"),
+];
+
+/// `name` without a First Nations reserve's number ("Chapel Island 5",
+/// "Okanagan 1", "Sahhaltkum 4"; a letter may follow, "6A"). A number after
+/// "Lot" is the name itself, as in Prince Edward Island's "Belmont Lot 16".
+pub fn reserve_number_dropped(name: &str) -> String {
+    let Some((head, last)) = name.rsplit_once(' ') else {
+        return name.to_string();
+    };
+    let digits = last.trim_end_matches(|c: char| c.is_ascii_alphabetic());
+    let is_number = !digits.is_empty()
+        && digits.chars().all(|c| c.is_ascii_digit())
+        && last.len() - digits.len() <= 1;
+    let lot = head
+        .rsplit(' ')
+        .next()
+        .is_some_and(|w| matches!(w.to_lowercase().as_str(), "lot" | "no." | "no" | "number"));
+    if is_number && !lot && head.chars().any(char::is_alphabetic) {
+        head.trim_end().to_string()
+    } else {
+        name.to_string()
+    }
+}
+
+/// Whether a place is a neighbourhood of either end city.
+fn is_neighbourhood(leg: &Value, name: &str) -> bool {
+    ["from", "to"].iter().any(|end| {
+        let slug = leg.get(end).and_then(Value::as_str).unwrap_or("");
+        CITY_NEIGHBOURHOODS
+            .iter()
+            .any(|(place, city)| *place == name && *city == slug)
+    })
+}
 
 #[derive(Debug, Clone)]
 pub struct Place {
@@ -150,10 +206,38 @@ fn taken_names(leg: &Value, world: &Object) -> HashSet<String> {
     taken
 }
 
+/// Whether `place=city` nodes are named on this leg as well as towns and
+/// villages. In the United States the cities between two dispatch cities
+/// are spoken from the GNIS checkpoints; a Canadian leg has no such list,
+/// so OpenStreetMap's cities (Chilliwack, Abbotsford) are its only source.
+/// A leg that starts or ends in Canada takes them.
+pub fn names_cities(leg: &Value, world: &Object) -> bool {
+    crate::world::country::leg_touches(world, leg, "CA")
+}
+
 #[derive(Default)]
 pub struct Counts {
     pub paired: usize,
     pub unspeakable: usize,
+    pub across_border: usize,
+    pub unjudged: usize,
+    /// Places dropped as across water, in the order found.
+    pub across_water: Vec<Drop>,
+    /// Villages left out because the across-water ledger holds them.
+    pub pinned: usize,
+}
+
+/// The places read from the extracts, their grid, and the dispatch cities.
+pub struct Found {
+    pub places: Vec<Place>,
+    pub grid: Grid,
+    pub anchors: Vec<(f64, f64, String)>,
+}
+
+/// The border check for one leg: the provinces, and the leg's stretches.
+pub struct Sides<'a> {
+    pub provinces: &'a Provinces,
+    pub regions: LegRegions,
 }
 
 /// The leg's village records, in mile order.
@@ -161,19 +245,28 @@ pub fn bake_leg(
     leg: &Value,
     world: &Object,
     route: &Route,
-    places: &[Place],
-    grid: &Grid,
-    anchors: &[(f64, f64, String)],
+    found: &Found,
+    sides: Option<&Sides>,
+    water: Option<&Water>,
     counts: &mut Counts,
 ) -> Vec<Object> {
+    let Found {
+        places,
+        grid,
+        anchors,
+    } = found;
     let miles = leg_miles(leg);
     let taken = taken_names(leg, world);
+    let cities_named = names_cities(leg, world);
     let reach = (CATCHMENT_MI / 69.0 / CELL_DEG).ceil() as i64 + 1;
     let mut best: BTreeMap<String, Object> = BTreeMap::new();
     for i in grid.along(&route.points, reach) {
         let place = &places[i as usize];
-        let name = clean_name(&place.name);
-        if name.is_empty() {
+        if place.rank == "city" && !cities_named {
+            continue;
+        }
+        let name = reserve_number_dropped(&clean_name(&place.name));
+        if name.is_empty() || is_neighbourhood(leg, &name) {
             continue;
         }
         if !speakable(&name) {
@@ -184,7 +277,7 @@ pub fn bake_leg(
         if taken.contains(&key) {
             continue;
         }
-        let (at_mi, off_mi, _, _) = route.project(place.lat, place.lon);
+        let (at_mi, off_mi, foot_lat, foot_lon) = route.project(place.lat, place.lon);
         if off_mi > CATCHMENT_MI {
             continue;
         }
@@ -199,6 +292,22 @@ pub fn bake_leg(
         if is_city {
             continue;
         }
+        if let Some(sides) = sides {
+            let at = at_mi.clamp(0.0, miles);
+            let near_line = sides
+                .regions
+                .borders
+                .iter()
+                .any(|b| (b.mile() - at).abs() <= BORDER_KEEP_MI);
+            match sides.provinces.in_canada(place.lat, place.lon) {
+                None => counts.unjudged += 1,
+                Some(canada) if canada != sides.regions.in_canada(at) && !near_line => {
+                    counts.across_border += 1;
+                    continue;
+                }
+                Some(_) => {}
+            }
+        }
         let off = round(off_mi, 2);
         if best
             .get(&key)
@@ -206,6 +315,20 @@ pub fn bake_leg(
             .and_then(Value::as_f64)
             .is_some_and(|prev| prev <= off)
         {
+            continue;
+        }
+        if let Some(span) =
+            water.and_then(|w| w.separating((foot_lat, foot_lon), (place.lat, place.lon)))
+        {
+            counts.across_water.push(Drop {
+                leg: leg_id(leg),
+                name: name.clone(),
+                node: place.id,
+                kind: span.kind,
+                water: span.name,
+                span_mi: span.span_mi,
+                crossing_mi: span.crossing_mi,
+            });
             continue;
         }
         best.insert(
@@ -251,6 +374,180 @@ pub fn bake_leg(
     records
 }
 
+/// The places read from the extracts, by node id.
+pub struct PlaceIndex<'a> {
+    pub places: &'a [Place],
+    pub by_id: HashMap<i64, usize>,
+}
+
+/// The node id in a village record's source note.
+pub fn source_node(record: &Value) -> Option<i64> {
+    let source = record.get("source").and_then(Value::as_str)?;
+    let rest = source.split(" node ").nth(1)?;
+    let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+    digits.parse().ok()
+}
+
+/// One `--report` line: a place, how far it is from the road, and each
+/// stretch of water on the straight line between them.
+fn report_line(
+    leg: &str,
+    name: &str,
+    kind: &str,
+    node: Option<i64>,
+    off_mi: f64,
+    spans: &[super::town_water::Span],
+) -> String {
+    let spans: Vec<serde_json::Value> = spans
+        .iter()
+        .map(|s| {
+            serde_json::json!({
+                "kind": s.kind.word(),
+                "name": s.name,
+                "span_mi": round(s.span_mi, 3),
+                "crossing_mi": s.crossing_mi.map(|d| round(d, 2)),
+                "way_across": s.way_across,
+                "separates": s.separates(),
+            })
+        })
+        .collect();
+    serde_json::json!({
+        "leg": leg, "name": name, "kind": kind, "node": node,
+        "off_mi": round(off_mi, 2), "spans": spans,
+    })
+    .to_string()
+}
+
+/// Prints each village a run dropped as across water.
+fn print_drops(drops: &[Drop]) {
+    for d in drops {
+        println!(
+            "  across water: {}: {} ({} {}, {:.2} mi of water)",
+            d.leg,
+            d.name,
+            d.kind.word(),
+            d.water,
+            d.span_mi
+        );
+    }
+}
+
+/// Leaves out the leg's village records whose node the across-water ledger
+/// holds, so a run without the water files keeps the towns it dropped.
+/// Returns how many it left out.
+fn leave_out_pinned(leg: &str, records: &mut Vec<Object>, ledger: &Ledger) -> usize {
+    let before = records.len();
+    records.retain(|r| {
+        r.get("source")
+            .and_then(Value::as_str)
+            .and_then(|s| s.split(" node ").nth(1))
+            .and_then(|rest| {
+                let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+                digits.parse::<i64>().ok()
+            })
+            .is_none_or(|node| !ledger.holds(leg, node))
+    });
+    before - records.len()
+}
+
+/// `--stored`: judge the leg's stored village records against the water
+/// and drop the ones across it, leaving every other record as it is. This
+/// applies the water rule without re-reading the places, so a newer extract
+/// changes nothing else. Returns how many village records are kept.
+fn prune_stored(
+    leg: &mut Value,
+    route: &Route,
+    places: &PlaceIndex,
+    water: &Water,
+    counts: &mut Counts,
+    unresolved: &mut usize,
+    report: &mut Option<Vec<String>>,
+) -> Result<usize> {
+    let id = leg_id(leg);
+    if let Some(lines) = report.as_mut() {
+        for cp in leg
+            .get("corridor")
+            .and_then(|c| c.get("checkpoints"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|c| c.get("type").and_then(Value::as_str) == Some("place"))
+        {
+            let (Some(lat), Some(lon)) = (
+                cp.get("lat").and_then(Value::as_f64),
+                cp.get("lon").and_then(Value::as_f64),
+            ) else {
+                continue;
+            };
+            let (_, off_mi, flat, flon) = route.project(lat, lon);
+            let name = cp.get("name").map(Value::py_str).unwrap_or_default();
+            lines.push(report_line(
+                &id,
+                &name,
+                "checkpoint",
+                None,
+                off_mi,
+                &water.spans((flat, flon), (lat, lon)),
+            ));
+        }
+    }
+    let corridor = corridor_mut(leg)?;
+    let Some(rows) = corridor.get("landmarks").and_then(Value::as_array) else {
+        return Ok(0);
+    };
+    let mut kept_rows = Vec::with_capacity(rows.len());
+    let mut kept = 0;
+    let mut dropped = false;
+    for row in rows {
+        if row.get("category").and_then(Value::as_str) != Some("village") {
+            kept_rows.push(row.clone());
+            continue;
+        }
+        let place = source_node(row)
+            .and_then(|id| places.by_id.get(&id))
+            .map(|&i| &places.places[i]);
+        let Some(place) = place else {
+            *unresolved += 1;
+            kept += 1;
+            kept_rows.push(row.clone());
+            continue;
+        };
+        let (_, off_mi, foot_lat, foot_lon) = route.project(place.lat, place.lon);
+        if let Some(lines) = report.as_mut() {
+            let name = row.get("name").map(Value::py_str).unwrap_or_default();
+            let spans = water.spans((foot_lat, foot_lon), (place.lat, place.lon));
+            lines.push(report_line(
+                &id,
+                &name,
+                "village",
+                Some(place.id),
+                off_mi,
+                &spans,
+            ));
+        }
+        if let Some(span) = water.separating((foot_lat, foot_lon), (place.lat, place.lon)) {
+            let name = row.get("name").map(Value::py_str).unwrap_or_default();
+            counts.across_water.push(Drop {
+                leg: id.clone(),
+                name,
+                node: place.id,
+                kind: span.kind,
+                water: span.name,
+                span_mi: span.span_mi,
+                crossing_mi: span.crossing_mi,
+            });
+            dropped = true;
+            continue;
+        }
+        kept += 1;
+        kept_rows.push(row.clone());
+    }
+    if dropped {
+        corridor.insert("landmarks", Value::Array(kept_rows));
+    }
+    Ok(kept)
+}
+
 /// Tags that mark a place nobody lives in any more: a ghost town, a site
 /// kept for its history, or a town abandoned or flooded. Mappers often keep
 /// the old `place=village` on such a node, so the rank alone lets them in.
@@ -290,7 +587,7 @@ pub fn is_gone(t: &[(&str, &str)]) -> bool {
 pub fn read_places(pbfs: &[std::path::PathBuf]) -> Result<Vec<Place>> {
     let keep = |t: &[(&str, &str)]| {
         let has = |k: &str| t.iter().find(|(tk, _)| *tk == k).map(|(_, v)| *v);
-        matches!(has("place"), Some("town" | "village"))
+        matches!(has("place"), Some("town" | "village" | "city"))
             && has("name").is_some_and(|n| !n.trim().is_empty())
             && !is_gone(t)
     };
@@ -307,7 +604,10 @@ pub fn read_places(pbfs: &[std::path::PathBuf]) -> Result<Vec<Place>> {
         .into_iter()
         .map(|n| Place {
             id: n.id,
-            name: tag(&n.tags, "name").unwrap_or("").trim().to_string(),
+            name: crate::world::spoken_name::spoken_name(
+                tag(&n.tags, "name").unwrap_or(""),
+                tag(&n.tags, "name:en"),
+            ),
             rank: tag(&n.tags, "place").unwrap_or("").to_string(),
             lat: n.lat,
             lon: n.lon,
@@ -315,16 +615,45 @@ pub fn read_places(pbfs: &[std::path::PathBuf]) -> Result<Vec<Place>> {
         .collect())
 }
 
+/// The water and bridge extracts of a run, or `None` for a run with no water
+/// check. Water without bridges is refused: the bridges are what keep a town
+/// with a way across, so a run without them drops towns it should keep.
+fn water_inputs(
+    water: &[String],
+    bridges: &[String],
+) -> Result<Option<(Vec<std::path::PathBuf>, Vec<std::path::PathBuf>)>> {
+    let paths = |v: &[String]| v.iter().map(std::path::PathBuf::from).collect::<Vec<_>>();
+    match (water.is_empty(), bridges.is_empty()) {
+        (true, true) => Ok(None),
+        (false, true) => Err(format!(
+            "--water needs --bridges FILE: bridges and tunnels are read only from the \
+             --bridges files (the water cut's bridges-places15.osm.pbf)\n{USAGE}"
+        )),
+        (true, false) => Err(format!("--bridges needs --water FILE\n{USAGE}")),
+        (false, false) => Ok(Some((paths(water), paths(bridges)))),
+    }
+}
+
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["pbf", "only", "extract-date", "snapshot"],
-            flags: &["write"],
+            values: &[
+                "pbf",
+                "boundaries",
+                "water",
+                "bridges",
+                "report",
+                "only",
+                "extract-date",
+                "snapshot",
+            ],
+            flags: &["write", "stored"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
     let pbfs = pbf_paths(&args, USAGE)?;
+    let water_files = water_inputs(args.all("water"), args.all("bridges"))?;
     let _ = super::extract_date(&args, &pbfs)?;
     let only = Only::parse(&args);
     let mut run = Run::load()?;
@@ -334,10 +663,73 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for (i, p) in places.iter().enumerate() {
         grid.insert_point(p.lat, p.lon, i as u32);
     }
-    let anchors = city_anchors(&run.world);
+    let found = Found {
+        places,
+        grid,
+        anchors: city_anchors(&run.world),
+    };
     let world = run.world.clone();
+    let canadian = canadian_states(&world);
+    let provinces = match args.value("boundaries") {
+        Some(path) => {
+            let p = Provinces::read(&std::path::PathBuf::from(path), &canadian)?;
+            println!(
+                "Border check from {} provinces; left out (their boundary does not close in \
+                 the extract): {}",
+                p.read.len(),
+                if p.left_out.is_empty() {
+                    "none".to_string()
+                } else {
+                    p.left_out.join(", ")
+                }
+            );
+            Some(p)
+        }
+        None => {
+            println!(
+                "WARNING: no --boundaries file, so places across the Canada–United States \
+                 border from the road are not dropped."
+            );
+            None
+        }
+    };
+    let water = match water_files {
+        None => {
+            println!(
+                "WARNING: no --water file, so places across wide water from the road are not \
+                 dropped."
+            );
+            None
+        }
+        Some((water_paths, bridge_paths)) => {
+            let w = Water::read(&water_paths, &bridge_paths)?;
+            println!(
+                "Water check from {} bodies of water ({} edges) and {} road bridges and tunnels \
+                 over them",
+                w.bodies.len(),
+                w.edge_count(),
+                w.crossing_count()
+            );
+            Some(w)
+        }
+    };
+    let by_id: HashMap<i64, usize> = found
+        .places
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.id, i))
+        .collect();
+    let by_id = PlaceIndex {
+        places: &found.places,
+        by_id,
+    };
+    let mut unresolved = 0usize;
+    let mut report: Option<Vec<String>> = args.value("report").map(|_| Vec::new());
     let archive = std::mem::take(&mut run.archive);
     let mut counts = Counts::default();
+    let ledger_path = water_drops::path();
+    let ledger = Ledger::read(&ledger_path)?;
+    let mut ran: HashSet<String> = HashSet::new();
     let (mut changed, mut same, mut total, mut no_archive) = (0, 0, 0, 0);
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
@@ -349,7 +741,50 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         };
         let route = Route::new(line, leg_miles(leg));
-        let records = bake_leg(leg, &world, &route, &places, &grid, &anchors, &mut counts);
+        if args.flag("stored") {
+            let Some(water) = water.as_ref() else {
+                return Err(format!("--stored needs --water\n{USAGE}"));
+            };
+            ran.insert(id.clone());
+            let before = counts.across_water.len();
+            let kept = prune_stored(
+                leg,
+                &route,
+                &by_id,
+                water,
+                &mut counts,
+                &mut unresolved,
+                &mut report,
+            )?;
+            print_drops(&counts.across_water[before..]);
+            total += kept;
+            if counts.across_water.len() > before {
+                changed += 1;
+            } else {
+                same += 1;
+            }
+            continue;
+        }
+        let sides = provinces.as_ref().map(|provinces| Sides {
+            provinces,
+            regions: LegRegions::of(leg, line, &canadian),
+        });
+        let before = counts.across_water.len();
+        let records = bake_leg(
+            leg,
+            &world,
+            &route,
+            &found,
+            sides.as_ref(),
+            water.as_ref(),
+            &mut counts,
+        );
+        print_drops(&counts.across_water[before..]);
+        let mut records = records;
+        if water.is_none() {
+            counts.pinned += leave_out_pinned(&id, &mut records, &ledger);
+        }
+        ran.insert(id.clone());
         total += records.len();
         if only.is_some() {
             let list: Vec<String> = records
@@ -385,78 +820,50 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
     }
     run.archive = archive;
+    if let (Some(path), Some(lines)) = (args.value("report"), report.as_ref()) {
+        std::fs::write(path, lines.join("\n") + "\n").map_err(|e| format!("{path}: {e}"))?;
+        println!("Wrote {} places to the report {path}", lines.len());
+    }
+    if water.is_some() {
+        if args.flag("write") {
+            let planet = args.value("extract-date").unwrap_or("unknown");
+            let text = ledger.rewritten(&ran, &counts.across_water, planet);
+            std::fs::write(&ledger_path, text)
+                .map_err(|e| format!("{}: {e}", ledger_path.display()))?;
+            println!(
+                "Wrote the across-water ledger {} ({} records from this run).",
+                ledger_path.display(),
+                counts.across_water.len()
+            );
+        }
+    } else if !ledger.is_empty() {
+        println!(
+            "{} villages left out as across water by the ledger ({} records); run with \
+             --water to judge new ones.",
+            counts.pinned,
+            ledger.len()
+        );
+    }
+    if args.flag("stored") {
+        println!(
+            "Judged the stored village records only; {unresolved} records whose node is not \
+             in the extracts were kept."
+        );
+    }
     println!(
-        "{total} villages; {} placed ahead of a speed zone, {} names refused as unspeakable; \
+        "{total} villages; {} placed ahead of a speed zone, {} names refused as unspeakable, \
+         {} across the border from the road dropped, {} not judged by side, \
+         {} across water from the road dropped; \
          {changed} legs changed, {same} the same, {no_archive} with no archived road kept.",
-        counts.paired, counts.unspeakable
+        counts.paired,
+        counts.unspeakable,
+        counts.across_border,
+        counts.unjudged,
+        counts.across_water.len()
     );
     run.finish(args.flag("write"))
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_village_moves_ahead_of_the_drop_it_explains() {
-        assert_eq!(paired_mile(10.0, &[10.6, 30.0]), Some(10.4));
-        assert_eq!(paired_mile(10.0, &[12.0]), None);
-        assert_eq!(paired_mile(0.1, &[0.2]), Some(0.0));
-    }
-
-    #[test]
-    fn only_steps_down_into_a_town_zone_count() {
-        let leg = crate::pyjson::loads(
-            r#"{"corridor": {"speed_limits": [
-                {"at_mi": 0.0, "mph": 65}, {"at_mi": 5.0, "mph": 45},
-                {"at_mi": 6.0, "mph": 35}, {"at_mi": 7.0, "mph": 45},
-                {"at_mi": 9.0, "mph": null}, {"at_mi": 12.0, "mph": 40}]}}"#,
-        )
-        .unwrap();
-        assert_eq!(zone_starts(&leg), vec![5.0, 6.0, 12.0]);
-    }
-
-    #[test]
-    fn ghost_towns_are_not_read_as_places() {
-        let live = [
-            ("place", "village"),
-            ("name", "Savage"),
-            ("population", "269"),
-        ];
-        assert!(!is_gone(&live));
-        assert!(!is_gone(&[
-            ("place", "town"),
-            ("name", "Pine"),
-            ("disused", "no")
-        ]));
-        assert!(!is_gone(&[
-            ("place", "village"),
-            ("name", "Bean Hill"),
-            ("historic", "district")
-        ]));
-        for gone in [
-            ("historic", "ghost_town"),
-            ("abandoned", "yes"),
-            ("abandoned:place", "village"),
-            ("end_date", "1958"),
-            ("population", "0"),
-        ] {
-            assert!(
-                is_gone(&[("place", "village"), ("name", "Bodie"), gone]),
-                "{gone:?}"
-            );
-        }
-        assert!(is_gone(&[
-            ("place", "village"),
-            ("name", "Ore'q (historical)")
-        ]));
-    }
-
-    #[test]
-    fn slashed_names_are_not_spoken() {
-        assert!(!speakable("Camp Verde / Matthi:wa"));
-        assert!(speakable("Pine"));
-        assert_eq!(spoken("Pine", 0.2), "Entering Pine");
-        assert_eq!(spoken("Pine", 3.0), "Passing Pine");
-    }
-}
+#[path = "villages_tests.rs"]
+mod tests;

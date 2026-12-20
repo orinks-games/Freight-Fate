@@ -118,6 +118,7 @@ fn info_plist(version: &str, target: Target, build_number: Option<&str>) -> Plis
             Plist::Array(vec![Plist::Int(1), Plist::Int(2)]),
         ),
         ("UILaunchScreen", Plist::Dict(Vec::new())),
+        ("UIBackgroundModes", Plist::strings(&["audio"])),
         // iOS 27 will not launch an app built against its SDK without a
         // scene lifecycle; `FFSceneDelegate` (in `ff_window.m`) puts SDL2's
         // windows on the scene.
@@ -322,7 +323,7 @@ fn stage_app(
     let assets = repo.join(super::SOURCE_ASSETS);
     let package = app.join("freight_fate");
     super::packs::require_real_pack(&assets.join("sounds.pak"))?;
-    util::copy_file(&assets.join("sounds.pak"), &package.join("sounds.pak"))?;
+    super::packs::stage_effects_pack(&assets, &package.join("sounds.pak"))?;
     if music {
         super::packs::ensure_music_pack(None)?;
         util::copy_file(&assets.join("music.pak"), &package.join("music.pak"))?;
@@ -467,11 +468,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
     match &mode {
         Signing::Identity { identity, profile } => {
             util::copy_file(profile, &app.join("embedded.mobileprovision"))?;
+            let entitlements_plist = provisioning_entitlements(profile)?;
+            if entitlements_plist
+                .get("com.apple.developer.game-center")
+                .is_none()
+            {
+                eprintln!(
+                    "warning: provisioning profile does not include \
+                     com.apple.developer.game-center; Game Center will be unavailable \
+                     on device until the Game Center capability is enabled on {BUNDLE_ID} \
+                     and the profile is regenerated."
+                );
+            }
             let entitlements = ios_build().join("entitlements.plist");
-            util::write_text(
-                &entitlements,
-                &plist::to_xml(&provisioning_entitlements(profile)?),
-            )?;
+            util::write_text(&entitlements, &plist::to_xml(&entitlements_plist))?;
             codesign(&app, identity, Some(&entitlements))?;
         }
         Signing::Simulator | Signing::Sideload => codesign(&app, "-", None)?,
@@ -520,6 +530,17 @@ mod tests {
         assert!(xml.contains("<string>ExtendedGamepad</string>"));
         assert!(xml.contains("<string>iPhoneOS</string>"));
         assert!(xml.contains("<string>FFSceneDelegate</string>"));
+    }
+
+    #[test]
+    fn info_plist_allows_background_audio() {
+        for target in [DEVICE, SIMULATOR] {
+            let info = info_plist("1.9.0", target, None);
+            assert_eq!(
+                info.get("UIBackgroundModes"),
+                Some(&Plist::strings(&["audio"]))
+            );
+        }
     }
 
     #[test]

@@ -256,6 +256,8 @@ impl TestApp {
             online_offer_seen: true,
             // The one-time Driving assistance picker likewise.
             assist_preset_chosen: true,
+            // And the message at start about the radio stations.
+            radio_packs_notice_seen: true,
             // The live diesel feed is on by default for players; a test app
             // must not ask the network for it on every frame (the guard
             // would refuse it, noisily, from a worker thread). Tests that
@@ -270,12 +272,22 @@ impl TestApp {
             // inherit a player-facing default that changes what the truck
             // does for you.
             destination_approach_assist: false,
+            // Existing driving and terminal tests pin the strict 14-hour
+            // window, 70-hour cycle, and manual planning opt-in while the
+            // shipped defaults start new players on Relaxed hours and hints on.
+            hos_mode: "realistic".to_string(),
+            hos_planning_hints: false,
             ..Default::default()
         };
         let _ = settings.save();
         let capture = Rc::new(RefCell::new(speech));
         let mut app = App::new_headless(Box::new(SharedCapture(Rc::clone(&capture))));
         app.ctx.dispatch_board_seed = Some(DISPATCH_BOARD_SEED);
+        for (pack, path) in stand_in_station_packs() {
+            if *pack != ff_core::radio_packs::RadioPack::Channel3000 {
+                app.ctx.services.radio_packs.mount_stand_in(*pack, path);
+            }
+        }
         TestApp {
             app,
             data_dir,
@@ -292,6 +304,24 @@ impl TestApp {
     /// The capture behind `ctx.speech`, to script how it answers.
     pub fn speech_mut(&self) -> std::cell::RefMut<'_, CaptureSpeech> {
         self.capture.borrow_mut()
+    }
+
+    /// Install Channel 3000's stand-in pack, as a player who added it from
+    /// Settings has it: the station goes on the dial of the next drive.
+    /// Every test that adds or removes the pack holds
+    /// [`channel3000_pack_lock`] first, since the pack's slot is the
+    /// process's.
+    pub fn add_channel3000(&mut self) {
+        use ff_core::radio_packs::RadioPack;
+        if let Some((_, path)) = stand_in_station_packs()
+            .iter()
+            .find(|(pack, _)| *pack == RadioPack::Channel3000)
+        {
+            self.ctx
+                .services
+                .radio_packs
+                .mount_stand_in(RadioPack::Channel3000, path);
+        }
     }
 
     /// Raise the loaded career past the new-driver warnings, so a test of
@@ -418,6 +448,8 @@ pub fn stepping_clock(step: f64) -> ff_core::speech_pacing::Clock {
 /// What a [`RecordingAudio`] was asked to do.
 #[derive(Debug, Default)]
 pub struct AudioCalls {
+    /// Assets to withhold when exercising a fallback. All others are present.
+    pub missing_assets: Vec<String>,
     /// `play(key, volume, pan)` in order.
     pub played: Vec<(String, f64, f64)>,
     /// `set_speech_duck(level)` in order.
@@ -426,6 +458,12 @@ pub struct AudioCalls {
     /// Seconds into the track each `music` entry was asked to start at.
     /// Parallel to `music`; zero for a track played from the top.
     pub music_start_s: Vec<f64>,
+    /// `play_music_loop(track, fade_ms)` in order.
+    pub music_loops: Vec<(String, u32)>,
+    /// `stop_music_with(fade_ms)` in order.
+    pub music_stops: Vec<u32>,
+    /// `set_volumes(&update)` in order.
+    pub volumes: Vec<VolumeUpdate>,
     /// `"start"` / `"stop"` for every horn call, in order.
     pub horn: Vec<&'static str>,
     /// `set_engine_rpm(rpm, throttle)` in order. What the engine loop was
@@ -433,6 +471,8 @@ pub struct AudioCalls {
     /// holds: a stop that settles the truck to idle without telling the audio
     /// leaves the loop roaring at highway revs.
     pub engine_rpm: Vec<(f64, f64)>,
+    /// Shift gain before speech and user volume are applied.
+    pub engine_duck: Vec<f64>,
     /// The loops sounding now, by channel: what a listener would hear.
     pub loops: std::collections::HashMap<u32, RecordedLoop>,
     /// The last `set_outside_lift`: what the open driver window adds.
@@ -521,14 +561,20 @@ impl Audio for RecordingAudio {
     fn play_bank_with(&mut self, base: &str, _fallback: &str, volume: f64, pan: f64) {
         self.play_with(base, volume, pan);
     }
-    fn set_engine_duck(&mut self, _duck: f64) {}
+    fn set_engine_duck(&mut self, duck: f64) {
+        self.log.borrow_mut().engine_duck.push(duck);
+    }
     fn set_speech_duck(&mut self, duck: f64) {
         self.log.borrow_mut().ducks.push(duck);
     }
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn set_jake_voice(&mut self, _classic: bool) {}
-    fn has_asset(&mut self, _key: &str) -> bool {
-        true
+    fn has_asset(&mut self, key: &str) -> bool {
+        !self
+            .log
+            .borrow()
+            .missing_assets
+            .iter()
+            .any(|asset| asset == key)
     }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, _fade_ms: u32) {
         let mut log = self.log.borrow_mut();
@@ -574,13 +620,16 @@ impl Audio for RecordingAudio {
     }
     fn start_sustain_loop_with(
         &mut self,
-        _channel: u32,
-        _key: &str,
+        channel: u32,
+        key: &str,
         _spec: SustainLoopSpec,
-        _volume: f64,
+        volume: f64,
     ) {
+        self.start_loop_with(channel, key, volume, 0);
     }
-    fn release_sustain_loop_with(&mut self, _channel: u32, _fade_ms: u32) {}
+    fn release_sustain_loop_with(&mut self, channel: u32, fade_ms: u32) {
+        self.stop_loop_with(channel, fade_ms);
+    }
     fn hold_alert_with(&mut self, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn release_alert_with(&mut self, _fade_ms: u32) {}
     fn hold_cue(&mut self, _name: &str) {}
@@ -619,6 +668,12 @@ impl Audio for RecordingAudio {
         log.music.push((track.to_string(), fade_ms));
         log.music_start_s.push(start_s);
     }
+    fn play_music_loop(&mut self, track: &str, fade_ms: u32) {
+        self.log
+            .borrow_mut()
+            .music_loops
+            .push((track.to_string(), fade_ms));
+    }
     fn play_radio_stream_with(&mut self, _url: &str, _fade_ms: u32) -> Result<(), AudioError> {
         Ok(())
     }
@@ -631,7 +686,54 @@ impl Audio for RecordingAudio {
     fn radio_now_playing(&self) -> Option<String> {
         None
     }
-    fn stop_music_with(&mut self, _fade_ms: u32) {}
-    fn set_volumes(&mut self, _volumes: &VolumeUpdate) {}
+    fn stop_music_with(&mut self, fade_ms: u32) {
+        self.log.borrow_mut().music_stops.push(fade_ms);
+    }
+    fn set_volumes(&mut self, volumes: &VolumeUpdate) {
+        self.log.borrow_mut().volumes.push(*volumes);
+    }
     fn shutdown(&mut self) {}
+}
+
+/// Held by every test that adds or removes Channel 3000's pack.
+pub fn channel3000_pack_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// One stand-in per station pack except the Sticky's, written once per
+/// process: every clip name the pack holds, one byte each. A test app
+/// mounts them so the dial is whole on any machine, with or without the
+/// real packs in `assets/`. The Sticky stays a pack the player has not
+/// added, as it was before the cut, and so does Channel 3000 until a test
+/// adds it ([`TestApp::add_channel3000`]).
+fn stand_in_station_packs() -> &'static [(ff_core::radio_packs::RadioPack, std::path::PathBuf)] {
+    use ff_core::radio_packs::{keys_of, RadioPack};
+    static PACKS: once_cell::sync::Lazy<Vec<(RadioPack, std::path::PathBuf)>> =
+        once_cell::sync::Lazy::new(|| {
+            let root =
+                std::env::temp_dir().join(format!("ff-stand-in-packs-{}", std::process::id()));
+            RadioPack::ALL
+                .into_iter()
+                .filter(|pack| *pack != RadioPack::Rap)
+                .filter_map(|pack| {
+                    let tree = root.join(pack.slug());
+                    let folder = pack.slot().prefix();
+                    for key in keys_of(pack) {
+                        let stem = if key.starts_with(folder) {
+                            key
+                        } else {
+                            format!("{folder}{key}")
+                        };
+                        let file = tree.join(format!("{stem}.ogg"));
+                        std::fs::create_dir_all(file.parent()?).ok()?;
+                        std::fs::write(&file, b"x").ok()?;
+                    }
+                    let out = root.join(pack.file());
+                    ff_core::assets_pack::write_pack(&tree, &out, None, None).ok()?;
+                    Some((pack, out))
+                })
+                .collect()
+        });
+    &PACKS
 }

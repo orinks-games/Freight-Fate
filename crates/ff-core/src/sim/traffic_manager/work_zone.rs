@@ -8,7 +8,7 @@
 //! rolling, so the merge it invited sideswiped a car that had come up from
 //! behind meanwhile (player report, 2026-10-16).
 //!
-//! The vehicles that wait are the ones still behind the sideswipe window.
+//! The vehicles that wait are the ones still behind the mirror check's window.
 //! One already alongside goes on by: pulling it back would be a jump the
 //! driver hears, and it clears the truck on its own in a few seconds.
 
@@ -41,7 +41,7 @@ impl TrafficManager {
     }
 
     /// Whether a vehicle in the merge lane, where it was before this frame
-    /// moved it, is still behind the sideswipe window and so waits.
+    /// moved it, is still behind the mirror check's window and so waits.
     pub(super) fn makes_merge_room(&self, vehicle: &TrafficVehicle, position_mi: f64) -> bool {
         vehicle.position_mi <= position_mi - vehicle.length_mi - DODGE_CLEARANCE_BEHIND_MI
     }

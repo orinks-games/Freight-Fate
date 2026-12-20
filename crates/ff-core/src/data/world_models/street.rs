@@ -8,16 +8,44 @@
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct StreetLimit {
     pub mph: f64,
-    /// `read` (OSM maxspeed on most of its miles), `statutory` (a state
+    /// `read` (OSM maxspeed on this stretch), `derived` (filled from the
+    /// readings beside it, `LimitChange`), `statutory` (a state
     /// default for an unposted road, which `basis` says), or `assumed`
     /// (neither: the old 25 named / 15 unnamed in town, the table's median
     /// rural default outside it, and every stretch past the driveway).
     pub source: String,
     /// Which statute a filled limit follows: `town` (the in-town district
     /// default, inside the Census boundary the state's code keys on) or
-    /// `rural` (the default for an unposted road outside town); "" for a
-    /// read limit or a stretch past the driveway.
+    /// `rural` (the default for an unposted road outside town), or
+    /// `town_business_assumed` (the in-town figure is a business district's
+    /// and the map cannot see the district); "" for a read or derived limit
+    /// or a stretch past the driveway.
     pub basis: String,
+}
+
+/// A change of limit along one street (`limit_changes`): from `at_mi`
+/// miles past the street's start to the next change or the street's end,
+/// the street is posted `mph`, of the kind `source` says. A change inside a
+/// street is driven as a change between two streets is.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct LimitChange {
+    pub at_mi: f64,
+    pub mph: f64,
+    /// As [`StreetLimit::source`], plus `derived`: filled from the readings
+    /// beside an untagged stretch, or a stretch under 420 feet folded into
+    /// the lower limit beside it.
+    pub source: String,
+    pub basis: String,
+}
+
+impl LimitChange {
+    pub fn limit(&self) -> StreetLimit {
+        StreetLimit {
+            mph: self.mph,
+            source: self.source.clone(),
+            basis: self.basis.clone(),
+        }
+    }
 }
 
 /// A READ traffic control on a street. Where OSM is silent there is none.
@@ -40,6 +68,8 @@ pub struct LocalGeometrySegment {
     pub turn_deg: f64,
     /// None on a chain baked before the street detail was.
     pub limit: Option<StreetLimit>,
+    /// Each change of limit further along the street, in order.
+    pub limit_changes: Vec<LimitChange>,
     pub controls: Vec<StreetControl>,
 }
 
@@ -52,6 +82,7 @@ impl Default for LocalGeometrySegment {
             speed_mph: 25.0,
             turn_deg: 0.0,
             limit: None,
+            limit_changes: Vec::new(),
             controls: Vec::new(),
         }
     }

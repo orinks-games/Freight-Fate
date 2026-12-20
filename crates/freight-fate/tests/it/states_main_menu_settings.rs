@@ -11,6 +11,7 @@ use crate::states_main_menu_support::*;
 use ff_core::models::profile::Profile;
 use ff_core::settings::{Settings, PACE_RETIRED_NOTICES};
 use ff_core::sim::season::{date_text, real_clock_game_hours};
+use ff_core::units::UnitsMode;
 use freight_fate::app::testing::{set_headless_env, DataDirGuard, TempDir, TestApp};
 use freight_fate::app::App;
 use freight_fate::speech::CaptureSpeech;
@@ -74,6 +75,32 @@ fn test_settings_menu_cycles_hours_of_service() {
     assert_eq!(app.ctx.settings.hos_mode, "realistic");
     key(&mut app, Key::Left);
     assert_eq!(app.ctx.settings.hos_mode, "relaxed");
+}
+
+#[test]
+fn test_settings_menu_cycles_road_hazards() {
+    let mut app = TestApp::new();
+    assert_eq!(app.ctx.settings.road_hazards, "normal");
+    open_settings_category(&mut app, "Difficulty and hours of service");
+    move_to::<Cat>(&mut app, "Road hazards");
+    assert_eq!(current_label::<Cat>(&app), "Road hazards: Normal");
+    key(&mut app, Key::Return);
+    assert_eq!(app.ctx.settings.road_hazards, "rare");
+    assert_eq!(current_label::<Cat>(&app), "Road hazards: Rare");
+    assert_eq!(Settings::load().road_hazards, "rare");
+    key(&mut app, Key::Left);
+    assert_eq!(app.ctx.settings.road_hazards, "normal");
+    assert_eq!(Settings::load().road_hazards, "normal");
+    let help = cat_rows(&mut app, "difficulty")
+        .into_iter()
+        .find(|(label, _)| label.starts_with("Hours of service:"))
+        .map(|(_, help)| help)
+        .unwrap();
+    assert!(!help.contains("road hazards"), "{help}");
+    assert!(
+        help.contains("Realistic adds the work day and weekly hours"),
+        "{help}"
+    );
 }
 
 #[test]
@@ -225,6 +252,8 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
     match category {
         "assistance" => &[
             "Driving assistance preset",
+            "Steering assist",
+            "Speed assist",
             "Automatic emergency braking",
             "Lane-departure warning",
             "Stop-and-go assistance",
@@ -233,7 +262,10 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
             "Facility stopping assistance",
             "Curve assistance",
             "Ramp assistance",
+            "Automatic wipers",
+            "Automatic climate",
             "Latching brake",
+            "Toggle pedals",
             "Predictive cruise",
             "Curve callouts",
             "Low-speed cruise",
@@ -243,7 +275,9 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
         ],
         "difficulty" => &[
             "Driving mode",
+            "Driving physics",
             "Hours of service",
+            "Road hazards",
             "Hours of service planning hints",
             "Back",
         ],
@@ -459,6 +493,7 @@ fn test_every_gameplay_setting_stays_reachable_after_the_split() {
     assert!(!reachable("controls", "Low-speed cruise"));
     assert!(reachable("difficulty", "Driving mode"));
     assert!(reachable("difficulty", "Hours of service"));
+    assert!(reachable("difficulty", "Road hazards"));
     assert!(reachable("difficulty", "Hours of service planning hints"));
     // The overspeed warning lost its row: it no longer fires at speeds
     // cruise itself picks, so there is nothing to turn off.
@@ -490,31 +525,29 @@ fn test_settings_menu_toggles_speed_keeper() {
 }
 
 #[test]
-fn test_settings_menu_toggles_jake_voice_and_persists() {
+fn test_settings_menu_omits_removed_classic_jake_voice_option() {
     let mut app = TestApp::new();
     assert_eq!(app.ctx.settings.jake_voice, "real");
     open_settings_category(&mut app, "Audio");
-    move_to::<Cat>(&mut app, "Engine brake sound");
-    assert_eq!(current_label::<Cat>(&app), "Engine brake sound: recorded");
-    assert!(current_help::<Cat>(&app).starts_with("Recorded is the real engine brake growl"));
-    key(&mut app, Key::Return);
-    assert_eq!(app.ctx.settings.jake_voice, "classic");
-    assert_eq!(Settings::load().jake_voice, "classic");
-    assert_eq!(current_label::<Cat>(&app), "Engine brake sound: classic");
-    key(&mut app, Key::Left);
-    assert_eq!(app.ctx.settings.jake_voice, "real");
-    assert_eq!(current_label::<Cat>(&app), "Engine brake sound: recorded");
+    let items = labels::<Cat>(&app);
+    assert!(
+        !items.iter().any(|l| l.starts_with("Engine brake sound")),
+        "synthesized engine-brake voice toggle should be removed: {items:?}"
+    );
 }
 
 #[test]
 fn test_settings_menu_saves_each_change() {
     let mut app = TestApp::new();
     open_settings_category(&mut app, "Controls");
-    assert!(app.ctx.settings.imperial_units);
+    assert_eq!(app.ctx.settings.units_mode(), UnitsMode::Automatic);
     move_to::<Cat>(&mut app, "Units");
     key(&mut app, Key::Return);
-    assert!(!app.ctx.settings.imperial_units);
-    assert!(!Settings::load().imperial_units);
+    assert_eq!(app.ctx.settings.units_mode(), UnitsMode::Imperial);
+    assert_eq!(Settings::load().units_mode(), UnitsMode::Imperial);
+    key(&mut app, Key::Return);
+    assert!(!app.ctx.settings.imperial());
+    assert!(!Settings::load().imperial());
 }
 
 #[test]
@@ -767,6 +800,8 @@ fn test_driving_assistance_preset_keyboard_path_and_custom_transition() {
     assert_eq!(app.ctx.settings.time_scale, 10.0);
     assert_eq!(app.ctx.settings.hos_mode, "realistic");
     key(&mut app, Key::Down);
+    key(&mut app, Key::Down);
+    key(&mut app, Key::Down);
     key(&mut app, Key::Return);
     assert_eq!(app.ctx.settings.driving_assistance_preset, "custom");
     assert_eq!(labels::<Cat>(&app)[0], "Driving assistance preset: Custom");
@@ -788,12 +823,14 @@ fn test_driving_assistance_preset_keyboard_path_and_custom_transition() {
     );
     key(&mut app, Key::Right);
     assert_eq!(app.ctx.settings.driving_assistance_preset, "realistic");
-    assert_eq!(original_index, 1);
+    assert_eq!(original_index, 3);
 
     // A toggle that lands on Custom queues the preset note after the
     // spoken on/off state instead of interrupting it, and later toggles
     // while already Custom do not repeat the note.
     app.clear_speech();
+    key(&mut app, Key::Down);
+    key(&mut app, Key::Down);
     key(&mut app, Key::Down);
     key(&mut app, Key::Return);
     assert_eq!(app.ctx.settings.driving_assistance_preset, "custom");
@@ -1118,6 +1155,10 @@ fn test_every_row_answers_the_arrow_keys() {
         // arrows to step; they sit after every adjustable row so the two
         // lists still line up.
         let opens_a_screen = ["Back", "Keyboard shortcuts", "Controller buttons"];
+        // Radio stations opens its list on Enter only, so brushing an arrow
+        // never starts a download; it sits among the audio rows, and its
+        // adjust entry is a no-op that keeps the two lists lined up.
+        let radio_stations_row = freight_fate::states::radio_stations_menu::TITLE;
         let rows: Vec<String> = labels::<Cat>(&app)
             .into_iter()
             .filter(|label| !opens_a_screen.contains(&label.as_str()))
@@ -1135,7 +1176,7 @@ fn test_every_row_answers_the_arrow_keys() {
                     break;
                 }
             }
-            if !answered {
+            if !answered && row != radio_stations_row {
                 deaf.push(row.clone());
             }
         }
@@ -1270,6 +1311,32 @@ fn test_a_row_notice_is_heard_when_that_row_is_the_one_you_land_on() {
         .any(|line| line.contains("used to offer Realistic")));
 }
 
+#[test]
+fn test_driving_physics_defaults_to_chill_and_cycles() {
+    let mut app = TestApp::new();
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Chill
+    );
+    open_settings_category(&mut app, "Difficulty and hours of service");
+    key(&mut app, Key::Down);
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Chill");
+
+    key(&mut app, Key::Right);
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Realistic
+    );
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Realistic");
+
+    key(&mut app, Key::Left);
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Chill
+    );
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Chill");
+}
+
 /// The Controller row says which controller the game is listening to, so a
 /// player can tell whether a new pad was found.
 #[test]
@@ -1332,7 +1399,7 @@ fn test_the_assist_help_says_what_chain_work_costs_and_that_nothing_is_bought() 
         .find(|(label, _)| label.starts_with("Facility stopping assistance"))
         .map(|(_, help)| help)
         .expect("a facility stopping row");
-    assert!(facility.contains("about 30 minutes on duty"), "{facility}");
+    assert!(facility.contains("about 30 minutes"), "{facility}");
     assert!(facility.contains("It never buys chains."), "{facility}");
     assert!(!facility.contains("money"), "{facility}");
     open_settings_category(&mut app, "Difficulty and hours of service");

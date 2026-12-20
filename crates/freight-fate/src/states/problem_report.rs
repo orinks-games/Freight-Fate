@@ -102,8 +102,12 @@ impl State for ProblemReportLinkState {
             return;
         }
         ctx.say(PREPARING);
-        // Read on the game thread: a test's fake sender lives there.
-        let sender: Arc<dyn Sender> = problem_reports::sender();
+        // Read on the game thread: a test's fake sender lives there. The
+        // form opens in the game's language when the site has it.
+        let sender: Arc<dyn Sender> = problem_reports::in_language(
+            problem_reports::sender(),
+            crate::online_presence::site_language(ctx.translator.language()),
+        );
         let outcome = self.outcome.clone();
         let crashed = self.crashed;
         let endpoint = problem_reports::endpoint();
@@ -182,11 +186,7 @@ pub struct CrashReportOfferState {
 impl CrashReportOfferState {
     pub fn new() -> Self {
         Self {
-            menu: MenuCore::new("Report the last crash?").with_intro_help(
-                "Report it opens the report form in your web browser with the previous \
-                 run's log attached. Not now closes this. Stop asking turns the question \
-                 off; Settings, Problem reports turns it back on.",
-            ),
+            menu: MenuCore::new("Report the last crash?"),
         }
     }
 

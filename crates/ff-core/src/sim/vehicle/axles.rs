@@ -54,16 +54,36 @@ impl AxleLoads {
     /// The ticket as spoken: each group and the gross in pounds, then
     /// either the groups that are over and by how much, or that it is legal.
     pub fn ticket_text(&self) -> String {
+        self.ticket_text_in(true)
+    }
+
+    /// [`Self::ticket_text`] in kilograms when the readouts are metric
+    /// (Metric, or Automatic in Canada): the same limits, converted.
+    pub fn ticket_text_in(&self, imperial: bool) -> String {
         let lb = |kg: f64| (kg / KG_PER_LB).round();
         let pounds = |kg: f64| format!("{} pounds", fmt_grouped(lb(kg), 0));
-        let mut parts = vec![
-            format!("Steer axle {}.", pounds(self.steer_kg)),
-            format!("Drive axles {}.", pounds(self.drive_kg)),
-        ];
-        if self.trailer_kg > 0.0 {
-            parts.push(format!("Trailer axles {}.", pounds(self.trailer_kg)));
-        }
-        parts.push(format!("Gross {}.", pounds(self.gross_kg())));
+        let kilograms = |kg: f64| format!("{} kilograms", fmt_grouped(kg.round(), 0));
+        let mut parts = if imperial {
+            let mut parts = vec![
+                format!("Steer axle {}.", pounds(self.steer_kg)),
+                format!("Drive axles {}.", pounds(self.drive_kg)),
+            ];
+            if self.trailer_kg > 0.0 {
+                parts.push(format!("Trailer axles {}.", pounds(self.trailer_kg)));
+            }
+            parts.push(format!("Gross {}.", pounds(self.gross_kg())));
+            parts
+        } else {
+            let mut parts = vec![
+                format!("Steer axle {}.", kilograms(self.steer_kg)),
+                format!("Drive axles {}.", kilograms(self.drive_kg)),
+            ];
+            if self.trailer_kg > 0.0 {
+                parts.push(format!("Trailer axles {}.", kilograms(self.trailer_kg)));
+            }
+            parts.push(format!("Gross {}.", kilograms(self.gross_kg())));
+            parts
+        };
         let limits = [
             ("Drive axles", self.drive_kg, TANDEM_LIMIT_LB),
             ("Trailer axles", self.trailer_kg, TANDEM_LIMIT_LB),
@@ -73,11 +93,20 @@ impl AxleLoads {
             .iter()
             .filter(|(_, kg, limit)| lb(*kg) > *limit)
             .map(|(name, kg, limit)| {
-                format!(
-                    "{name} {} pounds over the {} pound limit.",
-                    fmt_grouped(lb(*kg) - limit, 0),
-                    fmt_grouped(*limit, 0)
-                )
+                if imperial {
+                    format!(
+                        "{name} {} pounds over the {} pound limit.",
+                        fmt_grouped(lb(*kg) - limit, 0),
+                        fmt_grouped(*limit, 0)
+                    )
+                } else {
+                    let limit_kg = (limit * KG_PER_LB).round();
+                    format!(
+                        "{name} {} kilograms over the {} kilogram limit.",
+                        fmt_grouped((*kg - limit_kg).max(1.0).round(), 0),
+                        fmt_grouped(limit_kg, 0)
+                    )
+                }
             })
             .collect();
         if over.is_empty() {
@@ -90,10 +119,47 @@ impl AxleLoads {
 }
 
 impl TruckState {
+    /// Largest gross weight whose steer axle is within `steer_limit_kg` and
+    /// both tandem groups are within `tandem_limit_kg`, using this truck's
+    /// current fuel and trailer set.
+    pub fn gross_cap_for_axle_limits_kg(&self, steer_limit_kg: f64, tandem_limit_kg: f64) -> f64 {
+        let legal = self.trailer_set.legal_gvw_kg;
+        let mut probe = self.clone();
+        let max_cargo = (legal - probe.tare_kg()).max(0.0);
+        let within_limits = |truck: &TruckState| {
+            let axles = truck.axle_loads();
+            axles.steer_kg <= steer_limit_kg
+                && axles.drive_kg <= tandem_limit_kg
+                && axles.trailer_kg <= tandem_limit_kg
+        };
+
+        probe.cargo_kg = 0.0;
+        if !within_limits(&probe) {
+            return 0.0;
+        }
+        probe.cargo_kg = max_cargo;
+        if within_limits(&probe) {
+            return legal.min(probe.gross_mass_kg());
+        }
+
+        let mut low = 0.0;
+        let mut high = max_cargo;
+        for _ in 0..60 {
+            let mid = (low + high) / 2.0;
+            probe.cargo_kg = mid;
+            if within_limits(&probe) {
+                low = mid;
+            } else {
+                high = mid;
+            }
+        }
+        legal.min(self.tare_kg() + low)
+    }
+
     /// The tractor alone, with whatever diesel is aboard.
     fn tractor_kg(&self) -> f64 {
         let trailer = if self.trailer_attached {
-            TRAILER_TARE_KG
+            self.trailer_set.tare_kg
         } else {
             0.0
         };
@@ -137,6 +203,7 @@ impl TruckState {
 mod tests {
     use super::super::{TruckSpecs, LEGAL_GVW_KG};
     use super::*;
+    use crate::data::seasonal_weight::seasonal_gvw_cap_kg;
 
     fn lb(kg: f64) -> f64 {
         (kg / KG_PER_LB).round()
@@ -204,5 +271,46 @@ mod tests {
         let text = axles.ticket_text();
         assert!(!text.contains("Trailer"));
         assert!(text.starts_with("Steer axle "));
+    }
+
+    #[test]
+    fn seasonal_axle_cap_holds_tandems_to_eighty_five_percent() {
+        let mut truck = truck(TruckSpecs::default());
+        let stock = TruckState::new(TruckSpecs::default());
+        let cap = seasonal_gvw_cap_kg(&truck, 85);
+        truck.trailer_set.legal_gvw_kg = cap;
+        truck.cargo_kg = cap - truck.tare_kg();
+        let axles = truck.axle_loads();
+        let max_tandem_lb = axles.drive_kg.max(axles.trailer_kg) / KG_PER_LB;
+        println!("85% seasonal gross cap: {:.2} lb", cap / KG_PER_LB);
+
+        assert!(
+            (max_tandem_lb - 32_300.0).abs() <= 1.0,
+            "drive {}, trailer {}, cap {} lb",
+            lb(axles.drive_kg),
+            lb(axles.trailer_kg),
+            cap / KG_PER_LB
+        );
+        assert!(lb(axles.steer_kg) <= 17_000.0);
+        assert!(cap / KG_PER_LB < 80_000.0);
+        assert!((seasonal_gvw_cap_kg(&stock, 100) - LEGAL_GVW_KG).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_metric_ticket_reads_kilograms_and_the_limits_converted() {
+        let axles = AxleLoads {
+            steer_kg: 5_000.0,
+            drive_kg: 16_000.0,
+            trailer_kg: 15_000.0,
+        };
+        let text = axles.ticket_text_in(false);
+        assert!(text.starts_with("Steer axle 5,000 kilograms."), "{text}");
+        assert!(text.contains("Gross 36,000 kilograms."), "{text}");
+        assert!(
+            text.contains("Drive axles 578 kilograms over the 15,422 kilogram limit."),
+            "{text}"
+        );
+        assert!(!text.contains("pound"), "{text}");
+        assert_eq!(axles.ticket_text(), axles.ticket_text_in(true));
     }
 }

@@ -46,7 +46,10 @@ fn back_to_back_berth_sleeps_count_toward_the_reset() {
         woke.contains("Finish the split or sleep 4 hours more here to finish a 10-hour reset"),
         "{woke}"
     );
-    assert_eq!(hos(&h).reset_minutes_left(), Some(240.0));
+    assert_eq!(
+        hos(&h).reset_minutes_left(ff_core::sim::hos::FullNight::TenHours),
+        Some(240.0)
+    );
 
     let before = h.read_drive(|d| d.trip.local_hour());
     h.clear_speech();
@@ -65,7 +68,7 @@ fn back_to_back_berth_sleeps_count_toward_the_reset() {
         "{:?}",
         h.menu_labels()
     );
-    assert!(woke.contains("Driving and duty clocks reset"), "{woke}");
+    assert!(woke.contains("Driving hours and work day reset."), "{woke}");
     let clock = hos(&h);
     assert_eq!(clock.driving_min, 0.0);
     assert_eq!(clock.duty_min, 0.0);

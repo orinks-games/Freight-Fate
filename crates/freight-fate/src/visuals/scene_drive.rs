@@ -68,9 +68,9 @@ pub struct LaneLook {
     /// How hard the rumble strip is buzzing, 0..1.
     pub rumble: f32,
     /// Traffic holds the lane to the left / right beside the truck: the
-    /// blind-spot lights. Read through the same check the game uses for a
-    /// sideswipe and for the spoken "lane open" cue, so a lane drawn clear
-    /// is one the truck can move into.
+    /// blind-spot lights. Read through the same mirror check the spoken
+    /// "lane open" cue uses, so a lane drawn clear is one the truck can move
+    /// into.
     pub blocked_left: bool,
     pub blocked_right: bool,
 }
@@ -108,8 +108,8 @@ pub struct TrafficView {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum SignKind {
-    /// MUTCD R2-1.
-    SpeedLimit(u32),
+    /// MUTCD R2-1. Keep the exact mph until the display units are known.
+    SpeedLimit(f64),
     /// Curve warning (W1-2) with its advisory speed plaque.
     Curve {
         left: bool,
@@ -250,6 +250,18 @@ pub struct Hud {
     pub siren: bool,
     pub pulled_over: bool,
     pub deadhead: bool,
+    pub wipers: ff_core::sim::cab::Wipers,
+    pub glass: ff_core::sim::cab::Glass,
+    pub glass_issue: ff_core::sim::cab::GlassIssue,
+    pub frost_level: f32,
+    pub fog_level: f32,
+}
+
+impl Hud {
+    /// Convert once, then round just as the spoken speed readout does.
+    pub fn speed_value(&self, mph: f64) -> String {
+        ff_core::pyfmt::round_py_int(ff_core::units::to_distance(mph, self.imperial)).to_string()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -284,7 +296,7 @@ impl DriveView {
         let truck = &trip.truck;
         let road = sample_road(trip);
         let lanes = lane_look(d);
-        let weather = weather_look(trip);
+        let weather = weather_look(trip, d.cab.windshield_clarity());
         let traffic = traffic_views(d);
         let signs = sign_views(&ctx.translator, trip, &lanes);
         let zones = trip
@@ -381,10 +393,15 @@ impl DriveView {
             weather_name: capitalize(trip.weather.current.value()),
             lane_name: capitalize(d.lane.lane_name()),
             lane_assist: settings.lane_keeping.clone(),
-            imperial: settings.imperial_units,
+            imperial: settings.imperial(),
             siren: d.siren.active,
             pulled_over: d.pull_over.is_some(),
             deadhead: d.phase == DRIVE_PHASE_PICKUP,
+            wipers: d.cab.wipers(),
+            glass: d.cab.windshield_glass(),
+            glass_issue: d.cab.windshield_issue(),
+            frost_level: d.cab.windshield_frost() as f32,
+            fog_level: d.cab.windshield_fog() as f32,
         };
         DriveView {
             position_ft: pos * FT_PER_MI,
@@ -500,7 +517,9 @@ fn lane_look(d: &DrivingState) -> LaneLook {
     let count = if ramp {
         1
     } else {
-        d.lane.lane_count.clamp(1, 6) as i32
+        d.lane
+            .lane_count
+            .clamp(1, ff_core::sim::trip_models::MAX_MAPPED_LANES) as i32
     };
     let lane = d.lane.lane;
     let blocked =
@@ -524,9 +543,13 @@ fn lane_look(d: &DrivingState) -> LaneLook {
     }
 }
 
-fn weather_look(trip: &Trip) -> WeatherLook {
+fn weather_look(trip: &Trip, windshield_clarity: f64) -> WeatherLook {
     let kind = trip.weather.current;
     let effects = trip.weather.effects();
+    let vis_mi = ff_core::sim::cab::effective_driver_visibility_mi(
+        effects.visibility_mi,
+        windshield_clarity,
+    );
     let season = match trip.weather.season().unwrap_or("summer") {
         "winter" => Season::Winter,
         "spring" => Season::Spring,
@@ -541,7 +564,7 @@ fn weather_look(trip: &Trip) -> WeatherLook {
     };
     WeatherLook {
         kind,
-        visibility_ft: (effects.visibility_mi * FT_PER_MI) as f32,
+        visibility_ft: (vis_mi * FT_PER_MI) as f32,
         wind: effects.wind as f32,
         wet: effects.water_mm > 0.0
             || matches!(
@@ -689,18 +712,14 @@ fn sign_views(tr: &Translator, trip: &Trip, lanes: &LaneLook) -> Vec<SignView> {
     // very spot, so a repeater never disagrees with what is enforced.
     if !lanes.street && !lanes.ramp {
         if let Some((boundary, limit)) = trip.next_limit_drop() {
-            push(
-                ahead(boundary),
-                1,
-                SignKind::SpeedLimit(limit.round() as u32),
-            );
+            push(ahead(boundary), 1, SignKind::SpeedLimit(limit));
         }
         let first = (pos / 4.0).ceil() * 4.0;
         let mut mile = first;
         while mile < pos + window_mi {
             let limit = trip.corridor_limit_at(mile);
             if limit > 0.0 {
-                push(ahead(mile), 1, SignKind::SpeedLimit(limit.round() as u32));
+                push(ahead(mile), 1, SignKind::SpeedLimit(limit));
             }
             mile += 4.0;
         }
@@ -743,11 +762,7 @@ fn sign_views(tr: &Translator, trip: &Trip, lanes: &LaneLook) -> Vec<SignView> {
         .filter(|z| z.reason.contains("construction"))
     {
         push(ahead(z.start_mi) - 1500.0, 1, SignKind::RoadWork);
-        push(
-            ahead(z.start_mi),
-            1,
-            SignKind::SpeedLimit(z.limit_mph.round() as u32),
-        );
+        push(ahead(z.start_mi), 1, SignKind::SpeedLimit(z.limit_mph));
         push(ahead(z.end_mi), 1, SignKind::EndRoadWork);
     }
 

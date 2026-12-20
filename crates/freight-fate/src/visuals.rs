@@ -62,6 +62,36 @@ pub fn tr_drawn(translator: &Translator, english: &str) -> String {
     translator.translate(english).into_owned()
 }
 
+/// Pixels along each edge of the canvas occupied by system bars or a
+/// display cutout, so panels, captions and HUD elements stay clear of them.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct SafeInsets {
+    pub top: f32,
+    pub bottom: f32,
+    pub left: f32,
+    pub right: f32,
+}
+
+impl SafeInsets {
+    /// Clamp each inset to a non-negative, finite value that leaves room for
+    /// the display.
+    pub fn clamped(self, width: f32, height: f32) -> Self {
+        let clamp = |value: f32, limit: f32| {
+            if value.is_finite() {
+                value.clamp(0.0, limit.max(0.0))
+            } else {
+                0.0
+            }
+        };
+        Self {
+            top: clamp(self.top, height * 0.25),
+            bottom: clamp(self.bottom, height * 0.25),
+            left: clamp(self.left, width * 0.25),
+            right: clamp(self.right, width * 0.25),
+        }
+    }
+}
+
 pub struct Visuals {
     text: Text,
     painter: Painter,
@@ -75,7 +105,7 @@ pub struct Visuals {
     /// the curves the truck drives through.
     drift_heading: f32,
     last_position_ft: Option<f64>,
-    panel_safe_top: f32,
+    safe_insets: SafeInsets,
     needs_redraw: bool,
 }
 
@@ -98,7 +128,7 @@ impl Visuals {
             last_size: (0, 0),
             drift_heading: 4.7,
             last_position_ft: None,
-            panel_safe_top: 0.0,
+            safe_insets: SafeInsets::default(),
             needs_redraw: false,
         }
     }
@@ -108,10 +138,10 @@ impl Visuals {
         self.needs_redraw |= self.text.set_translator(translator);
     }
 
-    #[cfg(any(target_os = "ios", test))]
-    pub(crate) fn set_panel_safe_top(&mut self, top: f32) {
-        self.needs_redraw |= self.panel_safe_top != top;
-        self.panel_safe_top = top;
+    #[cfg(any(target_os = "ios", target_os = "android", test))]
+    pub(crate) fn set_safe_insets(&mut self, insets: SafeInsets) {
+        self.needs_redraw |= self.safe_insets != insets;
+        self.safe_insets = insets;
     }
 
     /// Build this frame's geometry for a `size` pixel canvas. Returns false
@@ -137,6 +167,7 @@ impl Visuals {
         self.last_frame = Some(now);
         self.last_size = size;
         let (w, h) = (size.0 as f32, size.1 as f32);
+        let safe = self.safe_insets.clamped(w, h);
         let t = now.duration_since(self.started).as_secs_f32();
         if let Screen::Drive { view, .. } = &scene.screen {
             self.drift(view);
@@ -158,18 +189,11 @@ impl Visuals {
                     dt,
                     t,
                     true,
+                    safe,
                 );
                 if let Some(panel) = overlay {
                     screens::scrim(p, w, h, Placement::Right, 1.0);
-                    screens::panel(
-                        p,
-                        &mut self.text,
-                        panel,
-                        w,
-                        h,
-                        Placement::Right,
-                        self.panel_safe_top,
-                    );
+                    screens::panel(p, &mut self.text, panel, w, h, Placement::Right, safe);
                 }
             }
             Screen::Panel(panel) => {
@@ -185,26 +209,19 @@ impl Visuals {
                     0.0,
                     0.0,
                     false,
+                    safe,
                 );
                 screens::scrim(p, w, h, Placement::Left, 1.0);
-                screens::brand(p, &mut self.text, w, h);
-                screens::panel(
-                    p,
-                    &mut self.text,
-                    panel,
-                    w,
-                    h,
-                    Placement::Left,
-                    self.panel_safe_top,
-                );
+                screens::brand(p, &mut self.text, w, h, safe);
+                screens::panel(p, &mut self.text, panel, w, h, Placement::Left, safe);
             }
         }
         // Captions clear the dashboard whenever the road is on screen.
         let on_road = matches!(&scene.screen, Screen::Drive { .. });
-        screens::captions(p, &mut self.text, &self.captions, w, h, on_road, now);
+        screens::captions(p, &mut self.text, &self.captions, w, h, on_road, now, safe);
         if let Some(notice) = &scene.achievement {
             let at_wheel = matches!(&scene.screen, Screen::Drive { overlay: None, .. });
-            screens::achievement(p, &mut self.text, notice, w, h, at_wheel);
+            screens::achievement(p, &mut self.text, notice, w, h, at_wheel, safe);
         }
         self.last_scene = Some(scene);
         true
@@ -307,6 +324,7 @@ fn draw_drive(
     dt: f32,
     t: f32,
     with_hud: bool,
+    safe: SafeInsets,
 ) {
     let (w, h) = size;
     let geom = Geom::new(&view.lanes);
@@ -341,7 +359,7 @@ fn draw_drive(
     road::draw(p, text, &frame);
     sky::draw_weather(p, &sky);
     if with_hud {
-        hud::draw(p, text, view, w, h, t);
+        hud::draw(p, text, view, w, h, t, safe);
     }
 }
 
@@ -358,11 +376,103 @@ mod tests {
             achievement: None,
         };
         let size = (1206, 2622);
+        let insets = SafeInsets {
+            top: 186.0,
+            bottom: 102.0,
+            left: 0.0,
+            right: 0.0,
+        };
         assert!(visuals.build(scene.clone(), &log, size, false));
-        visuals.set_panel_safe_top(186.0);
+        visuals.set_safe_insets(insets);
         assert!(visuals.build(scene.clone(), &log, size, false));
-        visuals.set_panel_safe_top(186.0);
+        visuals.set_safe_insets(insets);
         assert!(!visuals.build(scene, &log, size, false));
+    }
+
+    #[test]
+    fn invalidate_atlas_marks_entire_atlas_dirty_for_reupload() {
+        let mut visuals = Visuals::new();
+        let log = MessageLog::new();
+        let scene = Scene {
+            screen: Screen::Panel(Panel::from_lines(&["Freight Fate".to_string()]).unwrap()),
+            achievement: None,
+        };
+        assert!(visuals.build(scene, &log, (900, 640), false));
+        let (_, first_dirty) = visuals.atlas();
+        assert!(first_dirty.is_some());
+        let (_, after_take) = visuals.atlas();
+        assert!(after_take.is_none());
+        visuals.invalidate_atlas();
+        let (_, reupload) = visuals.atlas();
+        assert_eq!(reupload, Some([0, 0, text::ATLAS_SIZE, text::ATLAS_SIZE]));
+    }
+
+    #[test]
+    fn portrait_safe_insets_keep_menu_captions_and_driving_hud_clear_of_system_bars() {
+        let mut visuals = Visuals::new();
+        let mut log = MessageLog::new();
+        log.add("Main menu", ff_core::message_log::MessageCategory::General);
+        let size = (1080, 2400);
+        let insets = SafeInsets {
+            top: 120.0,
+            bottom: 130.0,
+            left: 0.0,
+            right: 0.0,
+        };
+        visuals.set_safe_insets(insets);
+
+        // Menu + captions: every HUD vertex stays inside [top, h - bottom].
+        let menu_scene = Scene {
+            screen: Screen::Panel(
+                Panel::from_lines(&[
+                    "Freight Fate".to_string(),
+                    String::new(),
+                    "> Continue".to_string(),
+                ])
+                .unwrap(),
+            ),
+            achievement: None,
+        };
+        assert!(visuals.build(menu_scene, &log, size, true));
+        // Skip the full-screen scrim quad (indices 0..4 cover 0..h); check all
+        // panel, brand, and caption vertices drawn after it.
+        let hud_verts = &visuals.batches()[draw::Layer::Hud as usize].vertices;
+        assert!(hud_verts.len() > 4);
+        for v in &hud_verts[4..] {
+            assert!(
+                v.position.y >= insets.top && v.position.y <= size.1 as f32 - insets.bottom,
+                "menu HUD vertex y={} outside safe band [{}..{}]",
+                v.position.y,
+                insets.top,
+                size.1 as f32 - insets.bottom
+            );
+        }
+
+        // Driving HUD + captions: every HUD vertex stays inside [top, h - bottom].
+        let mut view = screens::showcase();
+        view.hud.clock = "14:30".to_string();
+        view.hud.weather_name = "Clear".to_string();
+        view.hud.limit_mph = Some(65.0);
+        view.hud.next_cue = Some(("Exit 42".to_string(), "1 mile".to_string()));
+        let drive_scene = Scene {
+            screen: Screen::Drive {
+                view: Box::new(view),
+                overlay: None,
+            },
+            achievement: None,
+        };
+        assert!(visuals.build(drive_scene, &log, size, true));
+        let drive_hud = &visuals.batches()[draw::Layer::Hud as usize].vertices;
+        assert!(!drive_hud.is_empty());
+        for v in drive_hud {
+            assert!(
+                v.position.y >= insets.top && v.position.y <= size.1 as f32 - insets.bottom,
+                "drive HUD vertex y={} outside safe band [{}..{}]",
+                v.position.y,
+                insets.top,
+                size.1 as f32 - insets.bottom
+            );
+        }
     }
 
     #[test]

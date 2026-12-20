@@ -45,7 +45,8 @@ fn test_sustain_loop_computes_its_region_from_samples() {
     assert_eq!(region.start, f64::from(HORN_LOOP_START) / 44_100.0);
     let end = region.end.expect("a closed region");
     assert_eq!(end, f64::from(HORN_LOOP_END) / 44_100.0);
-    assert!(end > region.start);
+    assert!(end - region.start > 0.1, "too short for a steady hold");
+    assert!(freight_fate::audio::asset_length_s("vehicle/horn") > end + 0.1);
     assert_eq!(r.hearken().sustain_channels(), vec![CH_HORN]);
     r.engine.stop_loop_with(CH_HORN, 0);
 }

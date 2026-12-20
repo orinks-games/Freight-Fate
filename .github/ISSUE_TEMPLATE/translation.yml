@@ -1,14 +1,14 @@
 name: Translation correction
-description: A line the game says wrongly, awkwardly, or still in English in your language.
+description: A line the game or orinks.net says wrongly, awkwardly, or still in English in your language.
 title: "[Translation]: "
 labels: ["translation"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping the game speak your language. One line per issue
-        is easiest, but a list is fine too. You can write in your own
-        language.
+        Thanks for helping the game and the website speak your language.
+        One line per issue is easiest, but a list is fine too. You can write
+        in your own language.
   - type: dropdown
     id: language
     attributes:
@@ -23,7 +23,18 @@ body:
         - Polish
         - Simplified Chinese
         - Japanese
+        - Turkish
+        - Vietnamese
         - Another language
+    validations:
+      required: true
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where is the mistake?
+      options:
+        - In the game
+        - On the website (orinks.net)
     validations:
       required: true
   - type: textarea
@@ -31,9 +42,9 @@ body:
     attributes:
       label: What the game said
       description: >
-        The exact words, if you can: message review (the comma key while
-        driving) replays them, and your screen reader's speech history has
-        them too.
+        The exact words the game or the page said, if you can. In the game,
+        message review (the comma key while driving) replays them, and your
+        screen reader's speech history has them too.
     validations:
       required: true
   - type: textarea
@@ -50,8 +61,9 @@ body:
     attributes:
       label: Where you heard it
       description: >
-        The menu, screen, or what was happening on the road. Optional, but
-        it helps when one English line has two meanings.
+        The menu, screen, or what was happening on the road. For the
+        website, the page address. Optional, but it helps when one English
+        line has two meanings.
     validations:
       required: false
   - type: textarea

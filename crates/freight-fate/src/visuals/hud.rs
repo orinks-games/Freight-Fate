@@ -9,6 +9,7 @@ use super::draw::{Layer, Painter, Rgba};
 use super::palette::ACCENT;
 use super::scene_drive::{DriveView, Signal, VehicleKind};
 use super::text::{Text, Weight};
+use super::SafeInsets;
 
 pub const PANEL: Rgba = Rgba::new(14, 16, 22, 222);
 pub const PANEL_EDGE: Rgba = Rgba::new(255, 255, 255, 26);
@@ -25,9 +26,9 @@ pub fn unit_of(w: f32, h: f32) -> f32 {
 }
 
 /// Where the cluster sits, so captions can stack above it.
-pub fn cluster_top(w: f32, h: f32) -> f32 {
+pub fn cluster_top(w: f32, h: f32, safe_bottom: f32) -> f32 {
     let u = unit_of(w, h);
-    h - 10.0 * u - 136.0 * u
+    h - safe_bottom - 10.0 * u - 136.0 * u
 }
 
 /// The lane line's text size and the column it has, in layout units.
@@ -36,20 +37,23 @@ pub(super) const LANE_LINE_WIDTH: f32 = 190.0;
 
 /// The lane line under the telltales, a whole line for each lane. The
 /// spoken lane names are shaped for sentences ("carril de la mitad"), so
-/// the drawn line never fills one in; anything but the middle, left or
-/// right lane of a multi-lane road reads as the single lane.
+/// the drawn line never fills one in; a name it does not know, the one lane
+/// of a one-lane road among them, reads as the single lane.
 pub(super) fn lane_line(text: &Text, lane_name: &str, lane_assist: &str) -> String {
-    use ff_core::sim::lane::lane_label;
-    let is = |index, count| lane_name.eq_ignore_ascii_case(lane_label(index, count));
-    if is(1, 3) {
-        text.tr_drawn(&format!("Middle lane  ·  lane keeping {lane_assist}"))
-    } else if is(1, 2) {
-        text.tr_drawn(&format!("Left lane  ·  lane keeping {lane_assist}"))
-    } else if is(0, 2) {
-        text.tr_drawn(&format!("Right lane  ·  lane keeping {lane_assist}"))
-    } else {
-        text.tr_drawn(&format!("Single lane  ·  lane keeping {lane_assist}"))
-    }
+    let line = match lane_name.to_ascii_lowercase().as_str() {
+        "right" => format!("Right lane  ·  lane keeping {lane_assist}"),
+        "left" => format!("Left lane  ·  lane keeping {lane_assist}"),
+        "middle" => format!("Middle lane  ·  lane keeping {lane_assist}"),
+        "second" => format!("Second lane  ·  lane keeping {lane_assist}"),
+        "third" => format!("Third lane  ·  lane keeping {lane_assist}"),
+        "fourth" => format!("Fourth lane  ·  lane keeping {lane_assist}"),
+        "fifth" => format!("Fifth lane  ·  lane keeping {lane_assist}"),
+        "sixth" => format!("Sixth lane  ·  lane keeping {lane_assist}"),
+        "seventh" => format!("Seventh lane  ·  lane keeping {lane_assist}"),
+        "eighth" => format!("Eighth lane  ·  lane keeping {lane_assist}"),
+        _ => format!("Single lane  ·  lane keeping {lane_assist}"),
+    };
+    text.tr_drawn(&line)
 }
 
 /// The next bend's advisory and severity, in the player's units: the number
@@ -112,13 +116,22 @@ fn speed_units(text: &Text, view: &DriveView) -> (f64, String, f64) {
     }
 }
 
-pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, t: f32) {
+pub fn draw(
+    p: &mut Painter,
+    text: &mut Text,
+    view: &DriveView,
+    w: f32,
+    h: f32,
+    t: f32,
+    safe: SafeInsets,
+) {
     p.set_layer(Layer::Hud);
+    glass_vignette(p, view, w, h);
     let u = unit_of(w, h);
-    top_left(p, text, view, u, t);
-    next_cue(p, text, view, w, u);
-    top_right(p, text, view, w, u);
-    cluster(p, text, view, w, h, u, t);
+    top_left(p, text, view, u, t, safe);
+    next_cue(p, text, view, w, u, safe);
+    top_right(p, text, view, w, u, safe);
+    cluster(p, text, view, w, h, u, t, safe);
     if view.hud.pulled_over || view.hud.siren {
         let flash = (t * 2.5).fract() < 0.5;
         let c = if flash { RED } else { Rgba::rgb(60, 110, 255) };
@@ -131,7 +144,7 @@ pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, 
         let size = 18.0 * u;
         let tw = text.measure(label, size, Weight::Bold);
         let (bw, bh) = (tw + 30.0 * u, 34.0 * u);
-        let y = 92.0 * u;
+        let y = safe.top + 92.0 * u;
         p.round_rect(w * 0.5 - bw * 0.5, y, bw, bh, 8.0 * u, c.alpha(0.88));
         text.draw(
             p,
@@ -145,9 +158,32 @@ pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, 
     }
 }
 
-fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) {
+/// Subtle translucent edge vignette for interior frost (cool icy white/blue)
+/// or interior fog (soft grey-white), melting back to nothing as heat clears.
+fn glass_vignette(p: &mut Painter, view: &DriveView, w: f32, h: f32) {
+    let frost = view.hud.frost_level.clamp(0.0, 1.0);
+    let fog = view.hud.fog_level.clamp(0.0, 1.0);
+    let (strength, tint, wash_scale) = if frost >= fog && frost > 0.01 {
+        (frost, Rgba::rgb(212, 234, 252), 0.14)
+    } else if fog > 0.01 {
+        (fog, Rgba::rgb(226, 230, 236), 0.18)
+    } else {
+        return;
+    };
+    p.rect(0.0, 0.0, w, h, tint.alpha(wash_scale * strength));
+    let edge = tint.alpha(0.42 * strength);
+    let clear = tint.alpha(0.0);
+    let band_h = h * (0.14 + 0.14 * strength);
+    let band_w = w * (0.12 + 0.12 * strength);
+    p.rect_vgrad(0.0, 0.0, w, band_h, edge, clear);
+    p.rect_vgrad(0.0, h - band_h, w, band_h, clear, edge);
+    p.rect_hgrad(0.0, 0.0, band_w, h, edge, clear);
+    p.rect_hgrad(w - band_w, 0.0, band_w, h, clear, edge);
+}
+
+fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32, safe: SafeInsets) {
     let hud = &view.hud;
-    let (x, y) = (14.0 * u, 14.0 * u);
+    let (x, y) = (safe.left + 14.0 * u, safe.top + 14.0 * u);
     let mut right = x;
     if let Some(limit) = hud.limit_mph {
         let (sw, sh) = (54.0 * u, 68.0 * u);
@@ -180,13 +216,8 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
                 ink,
             );
         }
-        let shown = if hud.imperial {
-            limit
-        } else {
-            limit * 1.609_344
-        };
-        let number = format!("{:.0}", shown);
-        let s = 27.0 * u;
+        let number = hud.speed_value(limit);
+        let s = if number.len() >= 3 { 21.0 } else { 27.0 } * u;
         let tw = text.measure(&number, s, Weight::Bold);
         text.draw(
             p,
@@ -202,7 +233,8 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
         let over = hud.speed_mph > limit + 1.0;
         if let Some(reason) = &hud.limit_reason {
             let s = 11.0 * u;
-            let label = text.ellipsize(reason, s, Weight::Bold, 120.0 * u);
+            let reason = text.tr_drawn(reason);
+            let label = text.ellipsize(&reason, s, Weight::Bold, 120.0 * u);
             let tw = text.measure(&label, s, Weight::Bold);
             p.round_rect(x, y + sh + 6.0 * u, tw + 12.0 * u, 18.0 * u, 5.0 * u, PANEL);
             text.draw(
@@ -259,10 +291,11 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
             ink,
         );
         let label = curve_label(text, *mph, severity, hud.imperial);
+        let distance = text.tr_drawn(distance);
         let s = 12.0 * u;
         let tw =
             text.measure(&label, s, Weight::Bold)
-                .max(text.measure(distance, s, Weight::Regular));
+                .max(text.measure(&distance, s, Weight::Regular));
         let bx = cx - r * 0.2;
         let by = cy + r + 6.0 * u;
         p.round_rect(bx - 6.0 * u, by, tw + 12.0 * u, 34.0 * u, 5.0 * u, PANEL);
@@ -275,22 +308,24 @@ fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) 
             Weight::Bold,
             Rgba::rgb(250, 200, 30),
         );
-        text.draw(p, bx, by + 28.0 * u, distance, s, Weight::Regular, INK);
+        text.draw(p, bx, by + 28.0 * u, &distance, s, Weight::Regular, INK);
     }
 }
 
-fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
+fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32, safe: SafeInsets) {
     let Some((what, distance)) = &view.hud.next_cue else {
         return;
     };
+    let what = text.tr_drawn(what);
+    let distance = text.tr_drawn(distance);
     let size = 15.0 * u;
-    let max_w = (w * 0.42).min(420.0 * u);
+    let max_w = ((w - safe.left - safe.right).max(1.0) * 0.42).min(420.0 * u);
     let lines: Vec<String> = text
-        .wrap(what, size, Weight::Bold, max_w - 24.0 * u)
+        .wrap(&what, size, Weight::Bold, max_w - 24.0 * u)
         .into_iter()
         .take(2)
         .collect();
-    let distance_w = text.measure(distance, size * 0.9, Weight::Bold);
+    let distance_w = text.measure(&distance, size * 0.9, Weight::Bold);
     let widest = lines
         .iter()
         .map(|l| text.measure(l, size, Weight::Bold))
@@ -298,7 +333,7 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
     let bw = widest + 28.0 * u;
     let bh = 18.0 * u + lines.len() as f32 * size * 1.25 + size;
     let x = w * 0.5 - bw * 0.5;
-    let y = 12.0 * u;
+    let y = safe.top + 12.0 * u;
     let green = Rgba::rgb(0, 106, 62);
     p.round_rect(x, y, bw, bh, 8.0 * u, green.alpha(0.95));
     p.round_rect_outline(
@@ -325,32 +360,34 @@ fn next_cue(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) 
         row += size * 1.25;
     }
     let s = size * 0.9;
-    let tw = text.measure(distance, s, Weight::Bold);
+    let tw = text.measure(&distance, s, Weight::Bold);
     text.draw(
         p,
         w * 0.5 - tw * 0.5,
         row + 2.0 * u,
-        distance,
+        &distance,
         s,
         Weight::Bold,
         Rgba::rgb(255, 222, 120),
     );
 }
 
-fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32) {
+fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32, safe: SafeInsets) {
     let hud = &view.hud;
+    let clock = text.tr_drawn(&hud.clock);
+    let weather_name = text.tr_drawn(&hud.weather_name);
     let big = 20.0 * u;
     let small = 12.0 * u;
-    let clock_w = text.measure(&hud.clock, big, Weight::Bold);
-    let weather_w = text.measure(&hud.weather_name, small, Weight::Regular);
+    let clock_w = text.measure(&clock, big, Weight::Bold);
+    let weather_w = text.measure(&weather_name, small, Weight::Regular);
     let bw = clock_w.max(weather_w + 24.0 * u) + 24.0 * u;
-    let (x, y) = (w - bw - 14.0 * u, 14.0 * u);
+    let (x, y) = (w - safe.right - bw - 14.0 * u, safe.top + 14.0 * u);
     p.round_rect(x, y, bw, 54.0 * u, 8.0 * u, PANEL);
     text.draw(
         p,
         x + bw - 12.0 * u - clock_w,
         y + 24.0 * u,
-        &hud.clock,
+        &clock,
         big,
         Weight::Bold,
         INK,
@@ -360,7 +397,7 @@ fn top_right(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, u: f32)
         p,
         wx,
         y + 44.0 * u,
-        &hud.weather_name,
+        &weather_name,
         small,
         Weight::Regular,
         DIM,
@@ -461,12 +498,24 @@ fn needle_angle(frac: f32) -> f32 {
     0.75 * std::f32::consts::PI + 1.5 * std::f32::consts::PI * frac.clamp(0.0, 1.0)
 }
 
-fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u: f32, t: f32) {
+#[allow(clippy::too_many_arguments)]
+fn cluster(
+    p: &mut Painter,
+    text: &mut Text,
+    view: &DriveView,
+    w: f32,
+    h: f32,
+    u: f32,
+    t: f32,
+    safe: SafeInsets,
+) {
     let hud = &view.hud;
-    let cw = (w - 28.0 * u).min(880.0 * u);
+    let cw = (w - safe.left - safe.right - 28.0 * u)
+        .min(880.0 * u)
+        .max(0.0);
     let ch = 136.0 * u;
-    let x = (w - cw) * 0.5;
-    let y = h - ch - 10.0 * u;
+    let x = safe.left + ((w - safe.left - safe.right) - cw) * 0.5;
+    let y = h - safe.bottom - ch - 10.0 * u;
     p.round_rect(x, y, cw, ch, 14.0 * u, PANEL);
     p.round_rect_outline(x, y, cw, ch, 14.0 * u, 1.0, PANEL_EDGE);
     // Route progress along the top edge.
@@ -489,7 +538,8 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
         ACCENT,
     );
     let label_size = 11.0 * u;
-    let title = text.ellipsize(&hud.title, label_size, Weight::Bold, pw * 0.65);
+    let title = text.tr_drawn(&hud.title);
+    let title = text.ellipsize(&title, label_size, Weight::Bold, pw * 0.65);
     text.draw(p, px, y + 30.0 * u, &title, label_size, Weight::Bold, DIM);
     let rw = text.measure(&hud.remaining_text, label_size, Weight::Bold);
     text.draw(
@@ -664,6 +714,16 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
     if !hud.engine_on {
         lights.push((text.tr_drawn("ENGINE OFF"), AMBER));
     }
+    use ff_core::sim::cab::{Glass, GlassIssue};
+    match (hud.glass, hud.glass_issue) {
+        (Glass::Clear, _) => {}
+        (Glass::Hazy, GlassIssue::Frosting) => lights.push((text.tr_drawn("FROST"), AMBER)),
+        (Glass::Blocked, GlassIssue::Frosting) => lights.push((text.tr_drawn("FROST"), RED)),
+        (Glass::Hazy, GlassIssue::Fogging) => lights.push((text.tr_drawn("FOGGED"), AMBER)),
+        (Glass::Blocked, GlassIssue::Fogging) => lights.push((text.tr_drawn("FOGGED"), RED)),
+        (Glass::Hazy, _) => lights.push((text.tr_drawn("GLASS HAZY"), AMBER)),
+        (Glass::Blocked, _) => lights.push((text.tr_drawn("GLASS BLOCKED"), RED)),
+    }
     if let Some(set) = hud.cruise_mph {
         lights.push((text.tr_drawn(&format!("CRUISE {:.0}", set * factor)), GREEN));
     }
@@ -672,6 +732,14 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
     }
     if hud.jake_stage > 0 {
         lights.push((text.tr_drawn(&format!("JAKE {}", hud.jake_stage)), GREEN));
+    }
+    match hud.wipers {
+        ff_core::sim::cab::Wipers::Off => {}
+        ff_core::sim::cab::Wipers::Intermittent => {
+            lights.push((text.tr_drawn("WIPERS INT"), CYAN));
+        }
+        ff_core::sim::cab::Wipers::Low => lights.push((text.tr_drawn("WIPERS LOW"), CYAN)),
+        ff_core::sim::cab::Wipers::High => lights.push((text.tr_drawn("WIPERS HIGH"), CYAN)),
     }
     if hud.truck_damage >= 60.0 {
         lights.push((text.tr_drawn("CHECK ENGINE"), AMBER));
@@ -932,7 +1000,7 @@ mod tests {
         assert_eq!(curve_label(&text, 20, "hairpin", false), "32 km/h hairpin");
         // The number is the one the spoken warning gives for the same bend.
         let metric = Settings {
-            imperial_units: false,
+            units: "metric".to_string(),
             ..Settings::default()
         };
         for mph in [15, 25, 35, 45, 55, 65] {

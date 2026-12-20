@@ -7,12 +7,13 @@
 //! shared with the pickup side.
 
 use ff_core::models::business::{build_business_settlement, SettlementTerms};
+use ff_core::models::doubles::{doubles_break_line, doubles_break_text};
 use ff_core::models::trailer_yard::{delivery_plan, DeliveryPlan};
 use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
 use ff_core::sim::vehicle::TruckState;
 
-use crate::app::GameContext;
+use crate::app::{GameContext, Say};
 use crate::audio::facility_ambient_key;
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
@@ -20,8 +21,9 @@ use crate::states::base::{Menu, MenuCore, MenuItem, TimedMessageState};
 use crate::states::city_pickup::sync_facility_engine_audio;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder,
-    is_owner_operator, profile_of, wallet_delta, FacilityEngine, DOCKING_MAX_MPH, UNLOADING_WAIT_S,
+    advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder, hos,
+    hos_mut_of, hos_of, is_owner_operator, profile_of, wallet_delta, FacilityEngine,
+    DOCKING_MAX_MPH, UNLOADING_WAIT_S,
 };
 use crate::states::driving_menu_states::{keep_rows, settlement_hours, DriveRef};
 
@@ -30,8 +32,7 @@ pub struct FacilityArrivalState {
     driving: DriveRef,
 }
 
-const FACILITY_INTRO_HELP: &str =
-    "Arrows navigate, Enter selects. Dock and deliver completes the job.";
+const FACILITY_INTRO_HELP: &str = "Arrows navigate, Enter selects.";
 
 impl FacilityArrivalState {
     pub fn new(ctx: &GameContext) -> Self {
@@ -74,13 +75,34 @@ impl FacilityArrivalState {
         // "Pulling into X." was the line just before (owner, 2026-11-04);
         // the menu opens on its first row.
         let current = self.current_text(ctx);
-        ctx.say(&current);
+        // The drive is already in hand here, so read the cargo off it
+        // rather than through the handle.
+        let doubles = match doubles_break_text(driving.job.cargo.key) {
+            text if text.is_empty() => text,
+            text => format!(" {text}"),
+        };
+        ctx.say(&format!("{current}{doubles}"));
     }
 
     pub fn facility(&self, ctx: &mut GameContext) -> String {
         self.driving
             .with(ctx, |d, ctx| d.destination_facility_text(ctx))
             .unwrap_or_default()
+    }
+
+    /// Breaking a set of doubles, with a leading space, or empty for a
+    /// single trailer. Spoken on arrival and when the work starts, and shown
+    /// on this screen.
+    fn doubles_clause(&self) -> String {
+        let text = self
+            .driving
+            .read(|d| doubles_break_text(d.job.cargo.key))
+            .unwrap_or_default();
+        if text.is_empty() {
+            text
+        } else {
+            format!(" {text}")
+        }
     }
 
     /// How the freight comes off here: dropped in the yard, or a live dock.
@@ -169,7 +191,7 @@ impl FacilityArrivalState {
         }
         let (weight_tons, cargo_label) = self
             .driving
-            .read(|d| (d.job.weight_tons, d.job.cargo.label.to_string()))
+            .read(|d| (d.job.weight_tons, d.job.spoken_cargo_label().to_string()))
             .unwrap_or_default();
         self.driving.read(|d| {
             d.trip.truck.throttle = 0.0;
@@ -187,18 +209,46 @@ impl FacilityArrivalState {
         let minutes = plan.minutes;
         let defect = self.hooked_defect(ctx);
         let complete = move |ctx: &mut GameContext| {
-            drive.with(ctx, |d, ctx| {
-                // The rest clock burns the dock wait's idle fuel. The
-                // settlement already reports the tank, so this one is felt
-                // rather than announced.
-                let location = d.destination_facility_text(ctx);
-                advance_on_duty_clock_at(d, ctx, minutes, None, "receiver unloading", &location);
-                d.set_status(if drop_hook {
-                    "Trailer dropped. Hooked to an empty, paperwork signed."
-                } else {
-                    "Unloaded. Delivery paperwork signed."
-                });
-            });
+            let grace_notice = drive
+                .with(ctx, |d, ctx| {
+                    // The rest clock burns the dock wait's idle fuel. The
+                    // settlement already reports the tank, so this one is felt
+                    // rather than announced.
+                    let location = d.destination_facility_text(ctx);
+                    advance_on_duty_clock_at(
+                        d,
+                        ctx,
+                        minutes,
+                        None,
+                        "receiver unloading",
+                        &location,
+                    );
+                    let mode = ctx.settings.hos_mode.clone();
+                    // The grace covers an empty drive to safe parking, and
+                    // only an owner-operator drives empty: a company
+                    // driver's truck goes where dispatch sends it, so the
+                    // grace line would offer a drive the terminal has no
+                    // row for (PR 951 drive).
+                    let out_of_hours = !d.job.personal_road_trip
+                        && !hos::is_non_enforced(&mode)
+                        && hos_of(ctx).raw_in_violation(&mode)
+                        && is_owner_operator(&profile_of(ctx).business_status);
+                    let notice = hos_mut_of(ctx).apply_safe_parking_event(
+                        hos::SafeParkingEvent::ReceiverUnloadFinished { out_of_hours },
+                    );
+                    let base = if drop_hook {
+                        "Trailer dropped. Hooked to an empty, paperwork signed."
+                    } else {
+                        "Unloaded. Delivery paperwork signed."
+                    };
+                    if let Some(notice) = notice {
+                        d.set_status(format!("{base} {}", notice.text()));
+                    } else {
+                        d.set_status(base);
+                    }
+                    notice
+                })
+                .flatten();
             if drop_hook {
                 ctx.award_achievement("first_delivery_drop");
                 if defect {
@@ -210,25 +260,45 @@ impl FacilityArrivalState {
             drive.with(ctx, |d, ctx| {
                 d.replace_with_arrival_state_at(ctx, arrival_hours)
             });
+            if let Some(notice) = grace_notice {
+                ctx.say_with(notice.text(), Say::queued());
+            }
         };
 
+        // Breaking a set of doubles was said on arrival and stays on the
+        // screen; the work itself does not say it again.
         let (title, message, status) = if drop_hook {
             (
                 "Dropping the trailer",
-                format!(
-                    "Dropping the loaded trailer at {facility}, {} tons of {cargo_label}. \
-                     Hooking an empty.",
-                    fmt_f(weight_tons, 0)
-                ),
+                if ctx.settings.imperial() {
+                    format!(
+                        "Dropping the loaded trailer at {facility}, {} tons of {cargo_label}. \
+                         Hooking an empty.",
+                        fmt_f(weight_tons, 0)
+                    )
+                } else {
+                    format!(
+                        "Dropping the loaded trailer at {facility}, {} of {cargo_label}. \
+                         Hooking an empty.",
+                        ctx.settings.tons_text(weight_tons)
+                    )
+                },
                 "Dropping the trailer.",
             )
         } else {
             (
                 "Unloading cargo",
-                format!(
-                    "Docked at {facility}. Unloading {} tons of {cargo_label}.",
-                    fmt_f(weight_tons, 0)
-                ),
+                if ctx.settings.imperial() {
+                    format!(
+                        "Docked at {facility}. Unloading {} tons of {cargo_label}.",
+                        fmt_f(weight_tons, 0)
+                    )
+                } else {
+                    format!(
+                        "Docked at {facility}. Unloading {} of {cargo_label}.",
+                        ctx.settings.tons_text(weight_tons)
+                    )
+                },
                 "Unloading cargo.",
             )
         };
@@ -293,6 +363,7 @@ impl FacilityArrivalState {
                         record_surcharge: ff_core::models::enforcement::record_insurance_surcharge(
                             profile,
                         ),
+                        level: Some(profile.career.level()),
                     },
                 )
                 .net_before_advance
@@ -343,9 +414,9 @@ impl FacilityArrivalState {
         let finish = self.finish_instruction(ctx);
         let Some(text) = self.driving.with(ctx, |d, ctx| {
             format!(
-                "At {facility}. {} tons of {}. Speed {}. {}. Stop, then {finish}.",
-                fmt_f(d.job.weight_tons, 0),
-                d.job.cargo.label,
+                "At {facility}. {} of {}. Speed {}. {}. Stop, then {finish}.",
+                ctx.settings.tons_text(d.job.weight_tons),
+                d.job.spoken_cargo_label(),
                 ctx.settings.speed_text(d.trip.truck.speed_mph()),
                 if d.trip.truck.engine_on {
                     "Engine running"
@@ -428,7 +499,8 @@ impl Menu for FacilityArrivalState {
         ctx.set_ambient(Some(facility_ambient_key(&destination_type)));
         let facility = self.facility(ctx);
         let current = self.current_text(ctx);
-        ctx.say(&format!("At {facility}. {current}"));
+        let doubles = self.doubles_clause();
+        ctx.say(&format!("At {facility}. {current}{doubles}"));
     }
 
     fn presence(&self, _ctx: &GameContext) -> Option<PresenceState> {
@@ -436,7 +508,7 @@ impl Menu for FacilityArrivalState {
             .driving
             .read(|d| {
                 (
-                    d.job.cargo.label.to_string(),
+                    d.job.spoken_cargo_label().to_string(),
                     d.job.spoken_destination().to_string(),
                 )
             })
@@ -447,8 +519,9 @@ impl Menu for FacilityArrivalState {
         ))
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::hauling)
     }
 
     fn go_back(&mut self, ctx: &mut GameContext) {
@@ -472,8 +545,15 @@ impl Menu for FacilityArrivalState {
             format!("Speed: {}", ctx.settings.hud_speed_text(speed)),
             format!("Engine: {}", if engine_on { "running" } else { "off" }),
             "Stopping required before delivery settlement.".to_string(),
-            String::new(),
         ];
+        if let Some(line) = self
+            .driving
+            .read(|d| doubles_break_line(d.job.cargo.key))
+            .flatten()
+        {
+            out.push(line);
+        }
+        out.push(String::new());
         for (i, item) in self.menu.items.iter().enumerate() {
             let marker = if i == self.menu.index { "> " } else { "  " };
             out.push(format!("{marker}{}", item.text(self, ctx)));

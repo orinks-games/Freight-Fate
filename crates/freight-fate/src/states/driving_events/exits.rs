@@ -8,7 +8,7 @@ use ff_core::sim::trip_models::{
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
-use crate::bindings::Action;
+use crate::bindings::{Action, TouchForm};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::live;
@@ -115,7 +115,17 @@ impl DrivingState {
                 let message = if !self.driving_hints(ctx) {
                     format!("Signal stays {stays}.")
                 } else if ctx.touch_hints() {
-                    format!("Signal stays {stays}. Double tap again to cancel the exit.")
+                    ctx.touch_action_line(
+                        Action::TakeExit,
+                        TouchForm::Opening,
+                        &format!("Signal stays {stays}. Double tap again to cancel the exit."),
+                        |touch_signal| {
+                            format!(
+                                "Signal stays {stays}. {touch_signal} again to cancel the exit."
+                            )
+                        },
+                    )
+                    .unwrap_or_else(|| format!("Signal stays {stays}."))
                 } else {
                     format!(
                         "Signal stays {stays}. Press {} again to cancel the exit.",
@@ -369,6 +379,12 @@ impl DrivingState {
     /// a 70 lane for the last half mile (owner-approved redesign,
     /// 2026-09-24). Road speed is read at the gore, so a work zone there
     /// counts.
+    ///
+    /// Never over road speed either. The ramp number floors at the design
+    /// minimum, so on a slow road it can sit above the posting: at the Blue
+    /// Water Bridge approach, posted 50 km/h, cruise set 56 "for the exit"
+    /// and the game then warned the driver twice about a speed it chose
+    /// itself (agent drive, 2026-11-22).
     pub fn exit_approach_floor_mph(&mut self, stop: Option<&RoadStop>) -> f64 {
         let ramp_cruise = self.armed_ramp_cruise_mph(stop);
         let gore_mi = stop
@@ -379,7 +395,7 @@ impl DrivingState {
             return ramp_cruise;
         };
         let (road, _) = self.trip.speed_limit_at(gore_mi);
-        ramp_cruise.max(road - EXIT_MAINLINE_EASE_MPH)
+        ramp_cruise.max(road - EXIT_MAINLINE_EASE_MPH).min(road)
     }
 
     /// The speed route-transition assistance stays engaged down to, once it
@@ -793,7 +809,8 @@ impl DrivingState {
         // gravity put the truck straight back over after each application,
         // and every application costs air.
         let over = self.trip.truck.speed_mph() - self.gore_acceptance_mph(Some(stop)) - margin;
-        self.trip.truck.brake = self.trip.truck.brake.max(0.35 * over.min(1.0));
+        let pedal = self.trip.truck.assist_brake_pedal(0.35 * over.min(1.0));
+        self.trip.truck.brake = self.trip.truck.brake.max(pedal);
         if self.assist_exit_slowing_said {
             return;
         }

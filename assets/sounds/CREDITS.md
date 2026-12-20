@@ -39,30 +39,33 @@ current idle, start, and shutdown cues.
 | Sound | File | Description |
 | --- | --- | --- |
 | Truck idle, interior | `engine_classic/idle.ogg` | In-cab idle loop, shared by Darren Duff; ships in-repo as the classic engine sound (was `engine/idle.ogg` until the rebuilt engine landed 2026-07-27) |
-| Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff |
-| Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff |
-| Truck horn, interior | `vehicle/horn.ogg` | In-cab horn cue (trimmed from Take 2), shared by Darren Duff |
-| Gear shift, interior | `vehicle/gear_shift.ogg` | In-cab gear-shift cue (split from a two-shift source), shared by Darren Duff |
-| Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff |
-| Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff |
-| Driver yawn | `driver/yawn.ogg` | Drowsiness yawn cue, shared by Darren Duff |
+| Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and DC-cleaned 2026-12-03) |
+| Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and lifted +3 dB 2026-12-03) |
+| Gear shift, interior and automatic bank | `vehicle/gear_shift.ogg`, `vehicle/shift_auto_01.ogg` to `_15` | Real in-cab mechanical shift cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Ford 115 T350 - Gearstickwav" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/819019/) and "busshift.wav" by Mihacappy (https://freesound.org/people/Mihacappy/sounds/803768/), soft-limited and LUFS-matched on 2026-12-03 |
+| Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; phase-aligned and de-harshed 2026-12-03) |
+| Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and de-harshed 2026-12-03) |
+| Driver yawn | `driver/yawn.ogg` | Drowsiness yawn cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and M/S tightened 2026-12-03) |
 | Air dryer purge | `vehicle/air_dryer_purge.ogg` | ElevenLabs-generated compressor cut-out purge, played when air pressure is ready |
 | Low air buzzer | `vehicle/low_air_buzzer.ogg` | ElevenLabs-generated low-air-pressure / spring-brake warning buzzer |
-| Highway road bed | `vehicle/road.ogg` | ElevenLabs-generated in-cab road ambience; raised 6 dB on 2026-10-08, when it sat about 15 dB under the engine |
+| Highway road bed | `vehicle/road.ogg` | ElevenLabs-generated in-cab road ambience; raised 6 dB on 2026-10-08 and spectrally smoothed on 2026-11-26 to remove rhythmic pulsing |
 | Road seam thump | `vehicle/road_joint.ogg` | Short low thump synthesized in-repo; the fallback for the seam banks, and the small debris strike |
-| Road seams, steer and drive axles | `vehicle/seam_steer_01.ogg` to `_04`, `vehicle/seam_drive_01.ogg` to `_04` | Pitched cuts of the in-repo seam thump, the drive cuts lower and duller, made by `sound-test/road_seams.sh` |
-| Bridge end joint | `vehicle/bridge_joint_01.ogg` to `_03` | The in-repo seam thump pitched down with a second strike, made by `sound-test/road_seams.sh` |
-| Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Sine tones and shaped noise synthesized in-repo by `sound-test/synth_road_song.py` (whine b: 19 mm grooves, 1,529 Hz at 65 mph) |
-| Steel grate deck hum | `vehicle/grate_hum.ogg` | Sine tones and shaped noise synthesized in-repo by `sound-test/synth_road_song.py` (grate a: 5 inch bars, 158 Hz at 45 mph), raised 4 dB so it carries over the engine |
-| Car pass-by | `traffic/car_pass.ogg` | ElevenLabs-generated nearby passenger-car pass-by cue |
-| Box truck pass-by | `traffic/box_truck_pass.ogg` | ElevenLabs-generated nearby medium-truck pass-by cue |
-| Semi pass-by | `traffic/semi_pass.ogg` | ElevenLabs-generated nearby tractor-trailer pass-by cue |
-| State trooper pass-by | `traffic/trooper_pass.ogg` | ElevenLabs-generated patrol-car pass-by cue without siren |
-| Pickup, motorcycle, bus and tractor pass-bys | `traffic/pickup_pass.ogg`, `traffic/motorcycle_pass.ogg`, `traffic/bus_pass.ogg`, `traffic/tractor_pass.ogg` | ElevenLabs Sound Effects API pass-by cues, 2026-09-11; replaced the deterministic numpy stand-ins (tools/generate_sounds.py, still the no-key fallback) that shipped under the same keys from 2026-08-20 |
-| Cross traffic at ramp ends (car, pickup, box truck, semi, motorcycle, bus, tractor) | `traffic/car_cross.ogg`, `traffic/pickup_cross.ogg`, `traffic/box_truck_cross.ogg`, `traffic/semi_cross.ogg`, `traffic/motorcycle_cross.ogg`, `traffic/bus_cross.ogg`, `traffic/tractor_cross.ogg` | ElevenLabs Sound Effects API crossing cues (a vehicle driving through in front of the stopped truck, panned by the game), 2026-09-11; replaced the numpy stand-ins that shipped from 2026-08-20 |
-| Traffic sounds (car, pickup, box truck, semi, motorcycle, bus, tractor, patrol car) | `traffic/car_loop.ogg`, `traffic/pickup_loop.ogg`, `traffic/box_truck_loop.ogg`, `traffic/semi_loop.ogg`, `traffic/motorcycle_loop.ogg`, `traffic/bus_loop.ogg`, `traffic/tractor_loop.ogg`, `traffic/trooper_loop.ogg` | Original synthesized steady loops of a vehicle holding its distance at road speed (tires, wind and a modelled engine), rendered with the genny CLI from `sound-test/traffic_sounds.json` (2026-10-08), then lifted 12 dB around 1.2 kHz and cut 3 dB around 300 Hz at the same loudness (2026-10-09) so the tires stand out from the cab's engine; the game sets each one's level, pan and pitch from a real NPC vehicle every frame |
-| More traffic sounds (second and third takes of the car, semi, pickup, SUV and motorcycle; minivan, sports car, RV, tanker and car hauler) | `traffic/car_loop_2.ogg`, `traffic/car_loop_3.ogg`, `traffic/suv_loop.ogg`, `traffic/suv_loop_2.ogg`, `traffic/minivan_loop.ogg`, `traffic/sports_car_loop.ogg`, `traffic/pickup_loop_2.ogg`, `traffic/rv_loop.ogg`, `traffic/semi_loop_2.ogg`, `traffic/semi_loop_3.ogg`, `traffic/tanker_loop.ogg`, `traffic/car_hauler_loop.ogg`, `traffic/motorcycle_loop_2.ogg` | Original synthesized steady loops in the same shape as the first set, rendered with genny 0.2.0 from `sound-test/traffic_variety.json` (2026-11-04), given the same EQ, and level-matched to the shipped loop of the nearest class |
-| Freeway traffic bed | `traffic/highway_bed.ogg` | Original synthesized distant-traffic roar, steady shaped-noise bands and soft far-off passes, from `sound-test/highway_bed.py` (2026-10-09); replaced a genny render that swelled like surf |
+| Road seams, steer and drive axles | `vehicle/seam_steer_01.ogg` to `_04`, `vehicle/seam_drive_01.ogg` to `_04` | Eight distinct mono interior bump cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Car Suspension Bumps" by buddhafish (https://freesound.org/people/buddhafish/sounds/327717/), "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), and "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), filtered and softened for in-cab air-ride suspension, then raised on 2026-12-10 to the loudness of the 1.9 seams |
+| Bridge end joint | `vehicle/bridge_joint_01.ogg` to `_03` | Three distinct expansion-joint impact cuts from "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), low-shelf weighted for heavy cab axles |
+| Concrete bridge deck bed | `vehicle/bridge_deck.ogg` | Seamless equal-power loop cut from "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), high-passed at 130 Hz |
+| Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
+| Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
+| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
+| Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
+| Car, pickup and patrol pass-by | `traffic/car_pass.ogg`, `traffic/pickup_pass.ogg`, `traffic/trooper_pass.ogg` | "Car passing by" by colorsCrimsonTears (https://freesound.org/people/colorsCrimsonTears/sounds/538687/), CC0 1.0; `trooper_pass.ogg` rebuilt on 2026-11-26 from CC0 highway rolling sources (`car_loop.ogg`, `highway_bed.ogg`) with full approach, Doppler peak and receding tail |
+| Semi and box-truck pass-by | `traffic/semi_pass.ogg`, `traffic/box_truck_pass.ogg` | "Semi Pass.wav" by ecfike (https://freesound.org/people/ecfike/sounds/183488/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono cuts from the 0:06–0:12 diesel pass with wind trimmed/reduced and level-matched |
+| Motorcycle pass-by | `traffic/motorcycle_pass.ogg` | "HARLEY DAVIDSON - 2" by SamuelGremaud (https://freesound.org/people/SamuelGremaud/sounds/545763/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono pass cut trimmed and level-matched |
+| Bus and tractor pass-bys | `traffic/bus_pass.ogg`, `traffic/tractor_pass.ogg` | ElevenLabs Sound Effects API pass-by cues, 2026-09-11; replaced the deterministic numpy stand-ins (`tools/generate_sounds.py`, still the no-key fallback) that shipped under the same keys from 2026-08-20 |
+| Cross traffic at ramp ends (car, pickup, box truck, semi, motorcycle) | `traffic/car_cross.ogg`, `traffic/pickup_cross.ogg`, `traffic/box_truck_cross.ogg`, `traffic/semi_cross.ogg`, `traffic/motorcycle_cross.ogg` | Tight mono crossing cuts from the same CC0 1.0 Freesound recordings above (colorsCrimsonTears 538687, ecfike 183488, SamuelGremaud 545763), level-matched and panned by the game |
+| Cross traffic at ramp ends (bus, tractor) | `traffic/bus_cross.ogg`, `traffic/tractor_cross.ogg` | ElevenLabs Sound Effects API crossing cues (a vehicle driving through in front of the stopped truck, panned by the game), 2026-09-11; replaced the numpy stand-ins that shipped from 2026-08-20 |
+| Steady exterior passenger-vehicle loops (car, SUV, minivan, sports car, patrol car) | `traffic/car_loop.ogg`, `traffic/car_loop_2.ogg`, `traffic/car_loop_3.ogg`, `traffic/suv_loop.ogg`, `traffic/suv_loop_2.ogg`, `traffic/minivan_loop.ogg`, `traffic/sports_car_loop.ogg`, `traffic/trooper_loop.ogg` | Mono equal-power seamless highway-speed tire and wind loops built from CC0 1.0 Freesound highway recordings (`car_atspeed_loop.wav` by AndrewAlexander 369045, `DrivingCarOnHighWayStable.WAV` by Dr. Macak 483575, `car moving 02.wav` by jazbavac 198522) and `highway_bed.ogg` (logancircle2 807396, CC BY 4.0); the game sets each vehicle's level, pan and pitch every frame |
+| Steady exterior truck, pickup, bus, RV and tractor loops | `traffic/semi_loop.ogg`, `traffic/semi_loop_2.ogg`, `traffic/semi_loop_3.ogg`, `traffic/tanker_loop.ogg`, `traffic/car_hauler_loop.ogg`, `traffic/box_truck_loop.ogg`, `traffic/pickup_loop.ogg`, `traffic/pickup_loop_2.ogg`, `traffic/bus_loop.ogg`, `traffic/rv_loop.ogg`, `traffic/tractor_loop.ogg` | Mono equal-power seamless highway-speed loops rebuilt on 2026-11-26 from highway tire roar and passing-truck rolling body (`Semi Pass.wav` by ecfike 183488, `car_atspeed_loop.wav` by AndrewAlexander 369045, `highway_bed.ogg` by logancircle2 807396) with smooth cruising hum, replacing earlier stationary diesel idle recordings |
+| Steady exterior motorcycle loops | `traffic/motorcycle_loop.ogg`, `traffic/motorcycle_loop_2.ogg` | Mono equal-power seamless steady loops cut and level-matched from "HARLEY DAVIDSON - 2" by SamuelGremaud (https://freesound.org/people/SamuelGremaud/sounds/545763/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) |
+| Freeway traffic bed | `traffic/highway_bed.ogg` | "Busy Suburban Highway - Northern Virginia Rt. 66" by logancircle2 (https://freesound.org/people/logancircle2/sounds/807396/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); stereo 22-second equal-power seamless loop, high-passed at 80 Hz and level-matched under the cab engine |
 | Lane drift | `vehicle/lane_drift.ogg` | ElevenLabs-generated directional lane drift beep |
 | Lane centered | `vehicle/lane_centered.ogg` | ElevenLabs-generated centered-lane confirmation chime |
 | Turn signal | `vehicle/turn_signal.ogg` | Original synthesized flasher cycle, a relay tick then a softer tock, rendered with the genny CLI from `sound-test/turn_signal.json` (2026-09-29); replaced an ElevenLabs-generated click recording |
@@ -70,7 +73,7 @@ current idle, start, and shutdown cues.
 | Tire screech | `vehicle/tire_screech.ogg` | ElevenLabs-generated emergency-braking skid for microsleep forced stops |
 | Brake squeal | `vehicle/brake_squeal.ogg` | ElevenLabs-generated overheated-brake squeal past the fade temperature |
 | Air pressurization fill | `vehicle/air_pressurize.ogg` | Original parametric DSP loop (seeded frequency-domain synthesis, `sound-test/air_fallback.py`); superseded by the Career 1.9 sound-pack version |
-| Jake brake growl | `engine/jake_1200.ogg` ... `engine/jake_2200.ogg` | Original synthesized engine-brake loops at six rpm points (deterministic pulse-train DSP, `sound-test/jake_v2.py` family; approved by ear 2026-07-18) |
+| Jake brake growl | `engine/jake_1600.wav` | Recorded engine-brake growl used across all RPM bands (the earlier synthesized `jake_1200..2200` and `jake_1600_synth` cuts were removed) |
 | Edge-boundary ladder | `vehicle/edge_clip.wav`, `vehicle/edge_strip.wav`, `vehicle/edge_shoulder.wav` | Original synthesized boundary loops (deterministic pulse-train DSP from the `sound-test/edge_nav.py` audition machinery, baked by `sound-test/edge_ladder.py`); intermittent / periodic / aperiodic structural states |
 | Turn-signal tone | `vehicle/signal_tone.wav` | Original synthesized indicator tick-tone (`sound-test/signal_tone.py`), the designed modern-cab indicator sound; supersedes the relay click for signaling (the click remains for a future vintage-equipment option) |
 | Dead-man's-curve strips | `vehicle/transverse_strips.wav` | Original synthesized transverse rumble-bar crossing (`sound-test/transverse_strips.py`): three grouped bar sets under all axles, the real DOT hairpin warning |
@@ -80,21 +83,56 @@ current idle, start, and shutdown cues.
 | Stop-bar solid tone | `vehicle/bar_solid.wav` | Original synthesized continuous alert (`sound-test/transverse_strips.py`): the parking-sensor beeps going solid in the bar's final leeway, a calm 400 Hz you can hold for seconds at a time (pitched down from 1250 by ear, 2026-08-03) |
 | Liquid surge, tank trailer | `vehicle/liquid_wash.wav`, `vehicle/liquid_hit.wav`, `vehicle/liquid_hit_lateral.wav` | Original synthesized tank-surge layer (deterministic seeded spectral-domain DSP, `sound-test/liquid_surge.py`): a wash bed held only while the liquid is running, plus the arrival slap through the shell's modal ring, fore-aft and lateral distinguished by ring. Banded 1.5-4 kHz on purpose -- the engine and road beds own everything below a kilohertz and the jake runs at full gain during exactly the deceleration that produces surge |
 
+Sixteen of the traffic loops above were trimmed and crossfaded to remove
+dropouts. Each has a short lead-in and tail outside its marked loop.
+In Headphones mode, Hearken positions the nearby vehicles using Bill Gardner
+and Keith Martin's [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html),
+MIT Media Lab, 1994.
+
 ## Licensed Driving Sounds
 
-The encrypted Career 1.9 sound pack includes commercially licensed sounds
+The encrypted sound pack includes commercially licensed sounds
 obtained through Splice. The original source recordings remain local and are
 not distributed in this repository.
+
+| Sound | File | Source |
+| --- | --- | --- |
+| Manual lever and range selector | `vehicle/shift_manual_01.wav` to `_15`, `cab/splitter_click.wav` | Splice "Large Vehicles". Five lever cuts and one selector click from Mack E7-460 (`SemiTruckMac_S08IN.887`, `.888`, `.896`) and 1997 Mack 427 (`SemiTruck_S08IN.859`) cab recordings. The five lever cuts repeat across the fifteen slots. |
+| Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. |
+| Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
+| Highway pull at 1,858 RPM | `engine_stereo/ladder/p1858.wav` | Splice "Large Vehicles" pack. Three in-cab passages from the 1997 Mack 427 (`SemiTruck_S08IN.858` and `.859`), matched to a steady RPM and crossfaded. |
+| Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Splice Large Vehicles. Under-hood air and release from a Mack (`SemiTruckStart_BWU.103`), compressor whistle from a Mack E7-460 (`SemiTruckMac_S08IN.888`), and an original synthesized vane tone. |
+
+## Cab Sounds
+
+Cab recordings include the driver’s window, climate controls, wipers, rain on the windshield and frost or fog cues.
+
+| Sound | File | Source |
+| --- | --- | --- |
+| Driver window switch, travel and stops | `cab/window_lower_switch.wav`, `cab/window_lower.wav`, `cab/window_bottom.wav`, `cab/window_raise_switch.wav`, `cab/window_raise.wav`, `cab/window_seal.wav` | Splice "Large Vehicles" pack. Air-operated semi window recorded in both directions (`SemiTruckWindow_S08IN.923` down and `.924` up), cut to two seconds of travel with separate switch clicks, lower stop and closing seal. |
+| Legacy window motor | `cab/window_motor.ogg` | "car_window_close.wav" by AndrewAlexander (https://freesound.org/people/AndrewAlexander/sounds/369060/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); trimmed and crossfaded to 2.14s and calibrated to -23.0 dBFS RMS |
+| Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
+| Cab blower fan | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
+| A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |
+| Front wipers, low and high, wet and dry | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
+| Wet windshield wiper swipe (fallback) | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
+| Dry windshield wiper squeak (fallback) | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
+| Light rain on windshield | `cab/rain_glass_light.ogg` | Short excerpts from "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 19-second stereo loop that follows truck speed. |
+| Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
+| Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |
+| Windshield frost onset cue | `cab/frost_cue.ogg` | "Ice crackles under pressure" by Wigglesworth (https://freesound.org/people/Wigglesworth/sounds/838106/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 0.60s crystalline crackle slice, high-passed at 200 Hz and calibrated to -22.5 dBFS RMS |
+| Windshield interior fog onset cue | `cab/fog_cue.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); 0.72s soft non-vocal condensation swell, high-passed at 220 Hz with 3 kHz treble boost and calibrated to -20.7 dBFS RMS |
+| Windshield clear cue | `cab/glass_clear.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); 0.65s defroster air whoosh with rising two-note chime, high-passed at 120 Hz and calibrated to -21.0 dBFS RMS |
 
 ## Weather
 
 | Sound | File | Description |
 | --- | --- | --- |
-| Light rain | `weather/rain_light.ogg` | Isolated in-cab light rain layer |
-| Heavy rain | `weather/rain_heavy.ogg` | Isolated in-cab heavy rain layer |
-| Snow and wind | `weather/snow_wind.ogg` | Dry snow against the truck cab |
+| Light rain | `weather/rain_light.ogg` | Short excerpts from "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 29-second stereo roof loop. |
+| Heavy rain | `weather/rain_heavy.ogg` | Original synthesis of a dense shower on the roof. 23-second stereo loop under the recorded windshield layer. |
+| Snow and wind | `weather/snow_wind.ogg` | Original synthesis of dry snow and gusts moving across the cab. 31-second stereo loop. |
 | Fog horn | `weather/fog_horn.ogg` | Distant fog-horn ambience without engine bed |
-| Wind | `weather/wind.ogg` | Isolated wind around the truck cab shell |
+| Wind | `weather/wind.ogg` | Original synthesis of low gusts around the door and air passing the window seals. 37-second stereo loop. |
 | Thunder | `weather/thunder.ogg` | Filtered in-cab thunder one-shot |
 
 ## Route Events And POIs
@@ -299,12 +337,17 @@ represented.
 
 | Sound | File | Source |
 | --- | --- | --- |
-| Roadhouse host breaks | `music/host_roadhouse_01.opus` … `music/host_roadhouse_08.opus` | ElevenLabs TTS host segments for the Freight Fate Roadhouse; regenerated 2026-08-14 with a new host voice |
+| Roadhouse host breaks | `music/host_roadhouse_01.opus` … `music/host_roadhouse_08.opus` | ElevenLabs `eleven_v4` host segments for the Freight Fate Roadhouse, voice Clyde, re-read 2026-11-25 |
 | Night Line host breaks | `music/host_nightline_01.opus` … `music/host_nightline_08.opus` | ElevenLabs TTS host segments for the Freight Fate Night Line; regenerated 2026-08-14 |
 | Host breaks, other 17 stations (The Rawhide, Big Wheel Country, Prairie Line, Big Sky Country, The Grind, Desert Rock, Chrome, The Ridge, The Sound, The Delta, Bayou Soul, Southern Soul, Nashville After Hours, Cruisin' Gold, Glory Road, Puro Tejano, Neon Drive) | `music/host_<station>_01.opus` … `music/host_<station>_08.opus` | ElevenLabs TTS host segments, eight per station, 2026-08-14 station-identity batch |
 | Station jingles, all 19 stations | `music/id_<station>_01.opus`, `music/id_<station>_02.opus` | ElevenLabs Eleven Music sung station jingles, two per station, 2026-08-14 station-identity batch |
-| Station legal IDs, all 19 stations | `music/id_<station>_03.opus` | ElevenLabs TTS spoken legal ID, run through the in-repo imaging chain (tools/radio_generate_content.py) and mixed with the imaging beds below, 2026-08-14 station-identity batch |
+| Roadhouse IDs 4–7, Neon Drive IDs 4–7, and Desert Rock IDs 4 and 5 | `music/id_roadhouse_04.opus` … `_07.opus`, `music/id_neondrive_04.opus` … `_07.opus`, `music/id_desertrock_04.opus`, `music/id_desertrock_05.opus` | Suno station IDs, written for Freight Fate (2026-09-25 pack) |
+| Roadhouse Coast to Coast ID | `music/id_roadhouse_08.opus` | Suno station ID, written for Freight Fate |
+| Roadhouse legal ID and liners | `music/id_roadhouse_03.opus`, `music/id_roadhouse_09.opus`, `music/id_roadhouse_10.opus` | ElevenLabs `eleven_v4` spoken legal ID and two spoken liners, voice Clyde, 2026-11-25 |
+| Station legal IDs, the other 18 stations | `music/id_<station>_03.opus` | ElevenLabs TTS spoken legal ID, run through the in-repo imaging chain (tools/radio_generate_content.py) and mixed with the imaging beds below, 2026-08-14 station-identity batch |
 | Radio ad reads (18 fictional ads: travel centers, a diner, tire and truck-wash shops, insurance, boots, headsets, and more) | `music/ad_*.opus` | ElevenLabs TTS ad reads for the shared radio ad rotation, 2026-08-14 station-identity batch |
+| Carrier hiring ads for fifteen 2.0 carriers | `music/ad_northstar_freight_hiring.opus`, `music/ad_prairie_link_hiring.opus`, `music/ad_summit_value_hiring.opus`, `music/ad_great_lakes_training_hiring.opus`, `music/ad_winterset_refrigerated_hiring.opus`, `music/ad_double_springs_hiring.opus`, `music/ad_open_hearth_hiring.opus`, `music/ad_longspur_hiring.opus`, `music/ad_great_shield_hiring.opus`, `music/ad_chehalis_freight_hiring.opus`, `music/ad_tehachapi_hiring.opus`, `music/ad_lone_mesa_hiring.opus`, `music/ad_androscoggin_hiring.opus`, `music/ad_chatanika_freight_hiring.opus`, `music/ad_olentangy_valley_hiring.opus` | ElevenLabs `eleven_v4` reads (Hale, Beth, Rachelle, Laurel, A. Michael Smith, Noah, Ivan Smith, Chad, Jerry B., Coach Dave, Piper) mixed over Eleven Music v2.5 instrumental beds, written for Freight Fate |
 | Radio imaging beds | `radio/imaging/radio_imaging_impact.ogg`, `radio_imaging_riser.ogg`, `radio_imaging_shimmer.ogg`, `radio_imaging_stinger.ogg`, `radio_imaging_whoosh_long.ogg`, `radio_imaging_whoosh_short.ogg` | ElevenLabs Sound Effects API beds, mixed under the spoken station legal IDs by the in-repo imaging chain, 2026-08-14 station-identity batch |
-| Radio static burst | `radio/static_burst.ogg` | Procedurally generated band-limited noise (tools/generate_radio.py) |
+| Radio static burst | `radio/static_burst.ogg` | Procedurally generated band-limited noise (tools/generate_radio.py), 6.2 kHz cab bandwidth roll-off applied 2026-12-03 |
 | Overspeed dash chime | `vehicle/overspeed_chime.ogg` | Procedurally synthesized two-partial bell strike (deterministic numpy/soundfile recipe, 2026-07-14) |
+| UI tick | `ui/tick.ogg` | Original synthesized 32 ms wooden keypress tick (`sound-test/audio_polish_2_0.py`, 2026-12-03) |

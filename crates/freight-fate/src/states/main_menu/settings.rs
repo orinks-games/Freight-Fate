@@ -5,7 +5,8 @@
 //! `settings_actions`.
 
 use crate::states::base::{
-    default_announce_entry, default_handle_controller, default_handle_event, default_handle_gesture,
+    default_announce_entry, default_handle_controller, default_handle_event,
+    default_handle_menu_command,
 };
 use crate::touch::Gesture;
 use std::rc::Rc;
@@ -13,6 +14,7 @@ use std::rc::Rc;
 use ff_core::settings::{lane_keeping_to_legacy, Settings};
 
 use crate::app::{active_log_path, GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
 
@@ -177,9 +179,8 @@ impl GameplaySettingsState {
 
     pub fn new() -> Self {
         Self {
-            menu: MenuCore::new("Gameplay").with_intro_help(
-                "Four screens. Up and Down pick one, Enter opens it, Escape goes back.",
-            ),
+            menu: MenuCore::new("Gameplay")
+                .with_intro_help("Up and Down pick one, Enter opens it, Escape goes back."),
         }
     }
 }
@@ -479,6 +480,22 @@ impl SettingsCategoryState {
         }
     }
 
+    pub(super) fn announce_event_pan_preview(&mut self, ctx: &mut GameContext) {
+        self.refresh(ctx, true);
+        save_settings(&ctx.settings);
+        ctx.audio.play("ui/menu_select");
+        let text = self.current_text(ctx);
+        let heard = ctx.tr(&text);
+        if ctx.speech.event_supports_pan() {
+            // Queue asynchronously on the event channel rather than blocking on
+            // say_adjustment_preview: AVSpeech speak_to_memory syncs onto the
+            // main thread, and say_event also honours braille_only.
+            ctx.speech.say_event(&heard, true);
+        } else {
+            ctx.say(&text);
+        }
+    }
+
     /// Where this session's log is, in words a player can act on.
     ///
     /// The log already records every spoken line, so it is the most useful
@@ -575,9 +592,14 @@ impl Menu for SettingsCategoryState {
         default_handle_controller(self, ctx, event);
     }
 
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
+    fn handle_gesture(&mut self, ctx: &mut GameContext, _gesture: Gesture) -> bool {
         self.step_rows_wait(ctx, RowsEvent::OtherInput);
-        default_handle_gesture(self, ctx, gesture)
+        false
+    }
+
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        self.step_rows_wait(ctx, RowsEvent::OtherInput);
+        default_handle_menu_command(self, ctx, command)
     }
 
     /// D-pad left/right on a controller maps to the same per-item adjust.

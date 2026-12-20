@@ -34,7 +34,7 @@ use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
 use freight_fate::states::driving_core::shut_down_engine;
 use freight_fate::states::driving_updates::road_texture::SEAM_LEVEL;
 use freight_fate::states::driving_updates::{
-    JAKE_RATE_MAX, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP,
+    ENGINE_LOAD_SMOOTH_S, JAKE_RATE_MAX, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP,
 };
 
 // -- the recording backend --------------------------------------------------------------
@@ -130,7 +130,6 @@ impl Audio for TrackingAudio {
     }
     fn set_speech_duck(&mut self, _duck: f64) {}
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn set_jake_voice(&mut self, _classic: bool) {}
     fn has_asset(&mut self, _key: &str) -> bool {
         true
     }
@@ -332,7 +331,7 @@ fn test_engine_audio_load_eases_without_dropping_out_during_automatic_shift() {
 
     let (rpm, load) = last_rpm(&log);
     assert_eq!(rpm, 1700.0);
-    assert!(close(load, 0.45), "{load}");
+    assert!(close(load, SHIFT_LOAD_CAP), "{load}");
     assert!(engine_load_gain(load) >= 0.75);
 }
 
@@ -345,6 +344,7 @@ fn test_auto_shift_voice_sighs_with_physics_and_clunks_on_engagement() {
     let (mut harness, log) = a_drive("Shift Voice");
     harness.with_drive(|drive, _| {
         let truck = drive.truck_mut();
+        truck.engine_on = true;
         truck.transmission.automatic = true;
         truck.transmission.gear = 4;
         truck.rpm = 1400.0;
@@ -383,68 +383,7 @@ fn test_auto_shift_voice_sighs_with_physics_and_clunks_on_engagement() {
     assert!(log.borrow().banks.is_empty(), "{:#?}", log.borrow().banks);
 }
 
-#[test]
-fn test_manual_clutch_out_ducks_load_but_keeps_live_revs() {
-    // Manual shifting: the player owns the engine while the clutch is out --
-    // a throttle blip must stay audible (rev-matching is a skill) -- but the
-    // engine unloads to the shift cap and swells back on engagement.
-    let (mut harness, log) = a_drive("Clutch Out");
-    harness.with_drive(|drive, _| {
-        let truck = drive.truck_mut();
-        truck.transmission.automatic = false;
-        truck.transmission.gear = 5;
-        truck.transmission.clutch = 1.0; // pedal down
-        truck.throttle = 1.0; // a blip while the clutch is out
-        truck.rpm = 1400.0;
-    });
-
-    update_audio(&mut harness, 0.0);
-    let (rpm, load) = last_rpm(&log);
-    assert_eq!(rpm, 1400.0);
-    assert!(
-        close(load, SHIFT_LOAD_CAP),
-        "live revs, ducked load: {load}"
-    );
-
-    harness.with_drive(|drive, _| drive.truck_mut().rpm = 1650.0); // the blip climbs
-    update_audio(&mut harness, 0.0);
-    let (rpm, load) = last_rpm(&log);
-    assert_eq!(rpm, 1650.0, "the voice must follow, not hold");
-    assert!(close(load, SHIFT_LOAD_CAP), "{load}");
-
-    harness.with_drive(|drive, _| drive.truck_mut().transmission.clutch = 0.0); // hooked back up
-    update_audio(&mut harness, 0.1); // recovery ramps with real time, not a sync
-    let (rpm, load) = last_rpm(&log);
-    assert_eq!(rpm, 1650.0);
-    assert!(
-        load > SHIFT_LOAD_CAP,
-        "the engine speaks under load again: {load}"
-    );
-}
-
-#[test]
-fn test_engine_audio_load_tracks_manual_throttle_smoothly() {
-    let (mut harness, log) = a_drive("Throttle Filter");
-    harness.with_drive(|drive, _| {
-        drive.truck_mut().transmission.shift_timer = 0.0;
-        drive.engine_audio_throttle = 0.5;
-        drive.truck_mut().throttle = 0.75;
-    });
-    update_audio(&mut harness, 0.1);
-    let rising = last_rpm(&log).1;
-    harness.with_drive(|drive, _| drive.truck_mut().throttle = 0.25);
-    update_audio(&mut harness, 0.1);
-    let falling = last_rpm(&log).1;
-
-    // Raw throttle still controls audible load, but the 450-millisecond
-    // filter prevents an immediate gain step for a cruise correction.
-    assert!(close(rising, 0.5 + (0.75 - 0.5) * (0.1 / 0.45)), "{rising}");
-    assert!(
-        close(falling, rising + (0.25 - rising) * (0.1 / 0.45)),
-        "{falling}"
-    );
-    assert!(0.25 < falling && falling < rising && rising < 0.75);
-}
+mod manual;
 
 // -- the loops ------------------------------------------------------------------------
 
@@ -649,67 +588,6 @@ fn test_jake_pitch_follows_the_revs_so_a_manual_driver_can_hear_the_shift_point(
         "{:?}",
         jake_rate(&log)
     );
-}
-
-#[test]
-fn test_manual_shift_clunks_at_the_lever_and_again_when_the_gear_takes() {
-    // Automatic shifts are kachunk -- sigh -- kachunk; a manual one used to
-    // be a single clunk at the lever and silence when the clutch came back
-    // in (tester ask, 2026-09-14). The second clunk waits for the gear to
-    // actually take: clutch in, lever time over.
-    let (mut harness, log) = a_drive("Manual Clunk");
-    harness.with_drive(|drive, _| {
-        let truck = drive.truck_mut();
-        truck.set_air_ready(false);
-        truck.start_engine();
-        truck.transmission.automatic = false;
-        truck.transmission.gear = 4;
-        truck.velocity_mps = 12.0;
-        truck.rpm = 1500.0;
-        truck.transmission.clutch = 1.0; // pedal down
-    });
-    log.borrow_mut().banks.clear();
-    harness.with_drive(|drive, ctx| drive.manual_shift(ctx, 5));
-    assert_eq!(
-        log.borrow().banks.as_slice(),
-        &[("vehicle/shift_auto".to_string(), 1.0)],
-        "the lever clunk, at full level"
-    );
-
-    // Clutch still down through the lever time: nothing engages, nothing
-    // plays.
-    log.borrow_mut().banks.clear();
-    update_audio(&mut harness, 0.0);
-    assert!(log.borrow().banks.is_empty(), "{:#?}", log.borrow().banks);
-
-    // Clutch back in and the lever time up: the gear takes.
-    harness.with_drive(|drive, _| {
-        drive.truck_mut().transmission.clutch = 0.0;
-        drive.truck_mut().transmission.shift_timer = 0.0;
-    });
-    update_audio(&mut harness, 0.0);
-    assert_eq!(
-        log.borrow().banks.as_slice(),
-        &[("vehicle/shift_auto".to_string(), SHIFT_END_CLUNK_VOLUME)],
-        "the engagement clunk, softer"
-    );
-
-    // Once only.
-    log.borrow_mut().banks.clear();
-    update_audio(&mut harness, 0.0);
-    assert!(log.borrow().banks.is_empty(), "{:#?}", log.borrow().banks);
-
-    // A shift taken to neutral engages nothing, so it owes nothing.
-    harness.with_drive(|drive, _| {
-        drive.truck_mut().transmission.clutch = 1.0;
-        drive.manual_engage_clunk_pending = true;
-        drive.truck_mut().transmission.gear = 0;
-        drive.truck_mut().transmission.clutch = 0.0;
-        drive.truck_mut().transmission.shift_timer = 0.0;
-    });
-    log.borrow_mut().banks.clear();
-    update_audio(&mut harness, 0.0);
-    assert!(log.borrow().banks.is_empty(), "{:#?}", log.borrow().banks);
 }
 
 /// The key the jake channel was last started on, if it was started.

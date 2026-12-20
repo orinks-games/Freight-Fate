@@ -245,3 +245,153 @@ fn test_the_trip_applies_the_town_limit_in_both_directions() {
     );
     assert!(forward.corridor_limit_at(0.1) <= MAX_PLAUSIBLE_MPH);
 }
+
+#[test]
+fn test_canada_and_alaska_town_limits_and_canadian_80_kmh_tail_screening() {
+    use ff_core::sim::town_limits::town_mph;
+
+    let (ak_mph, ak_src) = town_mph("Alaska");
+    assert!(
+        (ak_mph - 20.0).abs() < 0.01,
+        "Alaska statutory business limit: {ak_mph}"
+    );
+    assert!(ak_src.contains("13 AAC 02.275"), "{ak_src}");
+
+    let (bc_mph, bc_src) = town_mph("British Columbia");
+    assert!(
+        (bc_mph - 31.07).abs() < 0.05,
+        "BC 50 km/h statutory limit: {bc_mph}"
+    );
+    assert!(bc_src.contains("Motor Vehicle Act"), "{bc_src}");
+
+    let (yt_mph, _) = town_mph("Yukon");
+    assert!(
+        (yt_mph - 31.07).abs() < 0.05,
+        "Yukon 50 km/h limit: {yt_mph}"
+    );
+
+    // An 80 km/h (~49.7 mph) Canadian highway posting carried to the far end
+    // of a leg must still be screened into the town stretch on arrival.
+    let leg = Leg::new("A", "B", 20.0, "BC-97", "flat", Vec::new()).with_detail(CorridorDetail {
+        speed_limits: vec![sample(1.0, Some(49.7))],
+        state_miles: vec![StateMileage {
+            state: "British Columbia".to_string(),
+            miles: 20.0,
+        }],
+        ..Default::default()
+    });
+    let ends = town_ends(&leg, &[bend(19.0, 19.6, 20, true)]);
+    let end = ends
+        .end
+        .expect("80 km/h Canadian highway tail should be screened into town");
+    assert!((end.mph - 31.07).abs() < 0.05);
+}
+
+// -- Short of the first posting (`limit_gaps::first_posting_caps`) ----------
+
+#[test]
+fn test_a_far_town_posting_does_not_cap_the_open_road_before_it() {
+    use ff_core::sim::limit_gaps::{first_posting_caps, is_unposted};
+    // US-54 out of Liberal: one posting, Dodge City's 30 at mile 82.7.
+    let leg = world_leg("liberal_ks_us", "dodge_city_ks_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(30.0));
+    assert!(first.at_mi > 80.0, "{}", first.at_mi);
+    let mut trip = one_leg_trip(&leg, true);
+    assert_eq!(trip.corridor_limit_at(40.0), 65.0);
+    // Nothing was read there: the unposted rule, credited to no posting.
+    assert!(is_unposted(&leg, 40.0));
+    assert!(!first_posting_caps(&leg, 40.0));
+    assert!(trip.town_limit_source_at(40.0).is_none());
+    assert_eq!(trip.truck_limit_at(40.0), (false, None));
+    // Dodge City's own streets keep their posting.
+    assert_eq!(trip.corridor_limit_at(first.at_mi + 0.1), 30.0);
+}
+
+#[test]
+fn test_route_167_reads_quebecs_default_before_saguenays_streets() {
+    use ff_core::data::province_limits::province_limit;
+    let leg = world_leg("chibougamau_qc_ca", "saguenay_qc_ca");
+    let first = leg.speed_limits()[0].clone();
+    assert!(first.at_mi > 140.0, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let default = province_limit("Quebec")
+        .expect("Quebec's default")
+        .mph_for(&leg.highway);
+    assert_eq!(trip.corridor_limit_at(60.0), default);
+    assert_eq!((default * ff_core::units::MILES_TO_KM).round(), 90.0);
+}
+
+#[test]
+fn test_a_first_posting_at_highway_speed_still_caps_the_road_before_it() {
+    // Palestine to Lufkin: nothing read until a 55 at mile 70.
+    let leg = world_leg("palestine_tx_us", "lufkin_tx_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(55.0));
+    assert!(first.at_mi > 60.0, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let mut mile = 0.0;
+    while mile < first.at_mi {
+        assert!(trip.corridor_limit_at(mile) <= 55.0, "{mile:.1}");
+        mile += 0.1;
+    }
+}
+
+#[test]
+fn test_a_town_posting_inside_the_start_town_still_caps_the_streets_before_it() {
+    // Peoria to Quincy: the first posting is Peoria's own 30 at mile 5.2.
+    let leg = world_leg("peoria_il_us", "quincy_il_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(30.0));
+    assert!(first.at_mi <= URBAN_RADIUS_MI, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let mut mile = 0.0;
+    while mile < first.at_mi {
+        assert!(trip.corridor_limit_at(mile) <= 30.0, "{mile:.1}");
+        mile += 0.1;
+    }
+}
+
+/// Stage 3 (2026-12-10): the corrections ledger writes agency postings on
+/// town miles the map had none for, before a leg's first posting (the
+/// Liberty Memorial Bridge out of Bismarck is 40). The town stretch must end
+/// at or before the new first posting, the miles before it must not read
+/// above it, and no town bend on the miles the old town stretch covered
+/// may now carry a highway number.
+#[test]
+fn test_agency_postings_before_the_old_first_posting_end_the_town_there() {
+    for (a, b, old_first_mi) in [
+        ("bismarck_nd_us", "dickinson_nd_us", 2.3),
+        ("great_falls_mt_us", "havre_mt_us", 3.6),
+    ] {
+        let leg = world_leg(a, b);
+        let first = leg.speed_limits()[0].clone();
+        assert!(
+            first.at_mi < old_first_mi && first.source.starts_with("Agency read: "),
+            "{a}: the first posting is the agency's, before mile {old_first_mi}: {first:?}"
+        );
+        let curves = leg_curves(&format!("{a}:{b}"), false);
+        let start = town_ends(&leg, &curves).start.expect("a town stretch");
+        assert!(start.to_mi <= first.at_mi, "{a}: town to {}", start.to_mi);
+        let trip = one_leg_trip(&leg, true);
+        let mut mile = 0.0;
+        while mile < first.at_mi {
+            assert!(
+                trip.corridor_limit_at(mile) <= first.mph.unwrap(),
+                "{a} at {mile:.1}"
+            );
+            mile += 0.05;
+        }
+        for bend in curves.iter().filter(|c| {
+            c.start_mi < old_first_mi.min(URBAN_RADIUS_MI)
+                && (c.connector || c.advisory_mph <= TOWN_BEND_MAX_ADVISORY_MPH)
+        }) {
+            let limit = trip.corridor_limit_at(bend.start_mi);
+            assert!(
+                limit < GAP_HOLD_HIGHWAY_MPH,
+                "{a}: town bend at {:.2} reads {limit}",
+                bend.start_mi
+            );
+        }
+    }
+}

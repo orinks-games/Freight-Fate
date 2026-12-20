@@ -177,13 +177,29 @@ fn test_premium_lane_board_offers_eight_jobs() {
 
     let jobs = open_freight_market(&mut app.ctx);
 
-    // Seniority deepens the board: eight offers at the premium rank.
-    assert_eq!(jobs.len(), 8);
-    let cache = app
+    // Seniority deepens the board: eight base offers at the premium rank,
+    // scaled by Chicago's outbound freight geography.
+    let p = app.ctx.profile.as_ref().expect("a career");
+    let region = app
         .ctx
-        .profile
-        .as_ref()
-        .expect("a career")
+        .world
+        .cities
+        .get(&app.ctx.world.resolve_city_key(&p.current_city))
+        .map(|c| c.region.as_str())
+        .unwrap_or("");
+    let doy = ff_core::models::freight_geography::day_of_year_from_calendar_hours(
+        p.calendar_game_hours(),
+    );
+    let expected = ff_core::models::freight_geography::scale_board_offer_count(
+        8,
+        region,
+        doy,
+        p.market.seed as u64,
+        p.market.day,
+    );
+    assert_eq!(jobs.len(), expected);
+    assert!(jobs.len() >= 8);
+    let cache = p
         .dispatch_board_cache
         .clone()
         .expect("the board caches itself");

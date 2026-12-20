@@ -154,6 +154,87 @@ fn clamp_note(raw: f64, capped: f64, ceiling: f64, road_class: &str, terrain: &s
     )
 }
 
+/// A road agency's published steepest grade for one stretch of a directed
+/// leg, in leg miles. Read from the agency's own grade profile; the miles
+/// are where that profile's end points fall on the leg.
+pub struct PostedMax {
+    pub from: &'static str,
+    pub to: &'static str,
+    pub start_mi: f64,
+    pub end_mi: f64,
+    pub pct: f64,
+    pub source: &'static str,
+}
+
+const BC_COQUIHALLA: &str = "BC Ministry of Transportation and Transit, Highway 5 \
+    Coquihalla Pass grade profile, Hope to Merritt: steepest section 8.5 percent";
+const BC_KICKING_HORSE: &str = "BC Ministry of Transportation and Transit, Highway 1 \
+    Kicking Horse Pass grade profile, Golden to the Alberta line: steepest section 8 percent";
+
+/// Stretches whose steepest grade an agency publishes. An elevation model
+/// reads short spikes no such road holds; on these stretches the published
+/// figure is the ceiling. The Kicking Horse miles end at the province line
+/// the leg's own `state_crossings` record.
+pub const POSTED_GRADE_MAX: &[PostedMax] = &[
+    PostedMax {
+        from: "hope_bc_ca",
+        to: "merritt_bc_ca",
+        start_mi: 0.0,
+        end_mi: f64::MAX,
+        pct: 8.5,
+        source: BC_COQUIHALLA,
+    },
+    PostedMax {
+        from: "merritt_bc_ca",
+        to: "hope_bc_ca",
+        start_mi: 0.0,
+        end_mi: f64::MAX,
+        pct: 8.5,
+        source: BC_COQUIHALLA,
+    },
+    PostedMax {
+        from: "golden_bc_ca",
+        to: "calgary_ab_ca",
+        start_mi: 0.0,
+        end_mi: 45.1,
+        pct: 8.0,
+        source: BC_KICKING_HORSE,
+    },
+    PostedMax {
+        from: "calgary_ab_ca",
+        to: "golden_bc_ca",
+        start_mi: 119.6,
+        end_mi: f64::MAX,
+        pct: 8.0,
+        source: BC_KICKING_HORSE,
+    },
+];
+
+/// The strictest published maximum over a segment of a directed leg.
+pub fn posted_max_for(
+    leg_from: &str,
+    leg_to: &str,
+    start_mi: f64,
+    end_mi: f64,
+) -> Option<&'static PostedMax> {
+    POSTED_GRADE_MAX
+        .iter()
+        .filter(|p| p.from == leg_from && p.to == leg_to)
+        .filter(|p| start_mi < p.end_mi && end_mi > p.start_mi)
+        .min_by(|a, b| a.pct.total_cmp(&b.pct))
+}
+
+fn posted_note(raw: f64, capped: f64, posted: &PostedMax) -> String {
+    format!(
+        " Slope clamped at load from {} to {} percent -- derived, not read: \
+         above the published maximum for this stretch ({}) \
+         (freight_fate.data.grades).",
+        signed(raw, 2),
+        signed(capped, 2),
+        posted.source
+    )
+}
+
 /// Level ground by two independent sources: the FHWA HPMS class (a reading)
 /// and the profile's own terrain label (derived from net elevation change).
 /// Only when both agree is there provably no climb for a clamp to preserve.
@@ -220,6 +301,18 @@ pub fn screen_grade_segments(
     highway: &str,
     hpms_terrain: Option<i64>,
 ) -> Vec<GradeSegment> {
+    screen_leg_grade_segments(segments, highway, hpms_terrain, "", "")
+}
+
+/// [`screen_grade_segments`] for one directed leg, so a stretch with a
+/// published maximum ([`POSTED_GRADE_MAX`]) is held to that maximum.
+pub fn screen_leg_grade_segments(
+    segments: &[GradeSegment],
+    highway: &str,
+    hpms_terrain: Option<i64>,
+    leg_from: &str,
+    leg_to: &str,
+) -> Vec<GradeSegment> {
     // HPMS leads where the leg has a class; the segment's own label is the
     // fallback, and stays the fallback rather than being overwritten, so a
     // leg HPMS never classified screens exactly as it did before.
@@ -229,12 +322,15 @@ pub fn screen_grade_segments(
     let mut screened = Vec::with_capacity(segments.len());
     for segment in segments {
         let terrain = leg_terrain.unwrap_or(segment.terrain.as_str());
-        let ceiling = grade_ceiling_pct(highway, terrain);
+        let by_class = grade_ceiling_pct(highway, terrain);
+        let posted = posted_max_for(leg_from, leg_to, segment.start_mi, segment.end_mi)
+            .filter(|p| p.pct < by_class);
+        let ceiling = posted.map_or(by_class, |p| p.pct);
         if segment.avg_grade_pct.abs() <= ceiling {
             screened.push(segment.clone());
             continue;
         }
-        if level_by_both_sources(leg_terrain, &segment.terrain) {
+        if posted.is_none() && level_by_both_sources(leg_terrain, &segment.terrain) {
             let note = reject_note(segment.avg_grade_pct, ceiling, road_class(highway));
             screened.push(GradeSegment {
                 start_mi: segment.start_mi,
@@ -250,13 +346,16 @@ pub fn screen_grade_segments(
         } else {
             -ceiling
         };
-        let note = clamp_note(
-            segment.avg_grade_pct,
-            capped,
-            ceiling,
-            road_class(highway),
-            terrain,
-        );
+        let note = match posted {
+            Some(p) => posted_note(segment.avg_grade_pct, capped, p),
+            None => clamp_note(
+                segment.avg_grade_pct,
+                capped,
+                ceiling,
+                road_class(highway),
+                terrain,
+            ),
+        };
         screened.push(GradeSegment {
             start_mi: segment.start_mi,
             end_mi: segment.end_mi,
@@ -287,6 +386,72 @@ mod tests {
 
     fn mseg(pct: f64) -> GradeSegment {
         seg(pct, "mountain", 10.0, 0.3)
+    }
+
+    #[test]
+    fn a_published_maximum_holds_its_stretch_and_nothing_else() {
+        // The Coquihalla: a 13.24 percent quarter mile the elevation model
+        // read is held to the ministry's 8.5; the same reading on a leg with
+        // no published maximum keeps the state-road ceiling of 12.
+        let spike = seg(13.24, "mountain", 19.5, 0.3);
+        let coq = screen_leg_grade_segments(
+            std::slice::from_ref(&spike),
+            "Hwy 5",
+            Some(3),
+            "hope_bc_ca",
+            "merritt_bc_ca",
+        );
+        assert_eq!(coq[0].avg_grade_pct, 8.5);
+        assert!(
+            coq[0].source.contains("published maximum"),
+            "{}",
+            coq[0].source
+        );
+        let other = screen_leg_grade_segments(
+            std::slice::from_ref(&spike),
+            "Hwy 5",
+            Some(3),
+            "kamloops_bc_ca",
+            "merritt_bc_ca",
+        );
+        assert_eq!(other[0].avg_grade_pct, 12.0);
+        // A grade under the published figure is untouched.
+        let real = seg(-7.8, "mountain", 30.0, 0.5);
+        assert_eq!(
+            screen_leg_grade_segments(
+                std::slice::from_ref(&real),
+                "Hwy 5",
+                Some(3),
+                "merritt_bc_ca",
+                "hope_bc_ca",
+            )[0],
+            real
+        );
+        // Kicking Horse is published from Golden to the Alberta line only.
+        let past_line = seg(9.0, "mountain", 50.0, 0.3);
+        assert_eq!(
+            screen_leg_grade_segments(
+                std::slice::from_ref(&past_line),
+                "Hwy 1",
+                Some(3),
+                "golden_bc_ca",
+                "calgary_ab_ca",
+            )[0]
+            .avg_grade_pct,
+            9.0
+        );
+        let in_yoho = seg(9.0, "mountain", 8.9, 0.3);
+        assert_eq!(
+            screen_leg_grade_segments(
+                std::slice::from_ref(&in_yoho),
+                "Hwy 1",
+                Some(3),
+                "golden_bc_ca",
+                "calgary_ab_ca",
+            )[0]
+            .avg_grade_pct,
+            8.0
+        );
     }
 
     #[test]

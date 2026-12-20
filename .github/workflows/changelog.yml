@@ -17,10 +17,10 @@ permissions:
 
 on:
   push:
-    branches: [main, dev, feat/career-1.9, feat/rust-port]
+    branches: [main, dev, feat/career-1.9, feat/career-2.0, feat/rust-port]
   pull_request:
     types: [opened, synchronize, reopened, edited]
-    branches: [main, dev, feat/career-1.9]
+    branches: [main, dev, feat/career-1.9, feat/career-2.0]
 
 concurrency:
   group: changelog-${{ github.ref }}

@@ -11,7 +11,8 @@ use ff_core::sim::weather::WeatherKind;
 use freight_fate::app::share;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::SharedState;
-use freight_fate::states::base::InputEvent;
+use freight_fate::playtest::harness::key_event;
+use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 use freight_fate::states::driving_menu_states::DrivingStatusState;
@@ -80,6 +81,107 @@ fn leaving_at_the_wheel_pauses_the_drive() {
 }
 
 #[test]
+fn on_iphone_the_drive_keeps_ticking_in_background_until_a_call() {
+    struct IPhoneRun;
+    impl Drop for IPhoneRun {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+
+    let mut app = TestApp::new();
+    let _phone = IPhoneRun;
+    freight_fate::device::force_phone(true);
+    send(&mut app, &[AppEvent::DidBecomeActive]);
+    let shared = start_drive(&mut app);
+    let stop = json!({"kind": "delivery", "position_mi": 0.0});
+    app.ctx.profile.as_mut().unwrap().active_trip = Some(stop.clone());
+    with_drive(&shared, |drive| {
+        drive.trip.position_mi = 10.0;
+        drive.trip.truck.start_engine();
+        drive.trip.truck.set_air_ready(false);
+        drive.trip.truck.velocity_mps = 20.0;
+    });
+    app.handle_event(&InputEvent::key(Key::H));
+    assert!(with_drive(&shared, |drive| drive.trip.truck.horn_on));
+    send(
+        &mut app,
+        &[AppEvent::WillResignActive, AppEvent::DidEnterBackground],
+    );
+    assert!(top_is::<DrivingState>(&app));
+    assert!(!with_drive(&shared, |drive| drive.trip.truck.horn_on));
+    app.handle_event(&InputEvent::key(Key::Escape));
+    app.handle_event(&InputEvent::IosCustomAction(
+        freight_fate::app::ios_actions::CustomAction::Pause,
+    ));
+    assert!(
+        top_is::<DrivingState>(&app),
+        "queued input is not used off screen"
+    );
+    let saved_position = |app: &TestApp| {
+        app.ctx
+            .profile
+            .as_ref()
+            .unwrap()
+            .active_trip
+            .as_ref()
+            .unwrap()["position_mi"]
+            .as_f64()
+            .unwrap()
+    };
+    assert_eq!(saved_position(&app), 10.0);
+    app.frame(0.1);
+    let progressed = with_drive(&shared, |drive| drive.trip.position_mi);
+    assert!(progressed > 10.0);
+
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(top_is::<PauseMenuState>(&app));
+    assert!(app.app_lifecycle().sound_taken);
+    assert_eq!(saved_position(&app), progressed);
+    app.frame(0.1);
+    assert_eq!(
+        with_drive(&shared, |drive| drive.trip.position_mi),
+        progressed
+    );
+    send(
+        &mut app,
+        &[
+            AppEvent::AudioInterruptionEnded,
+            AppEvent::WillEnterForeground,
+            AppEvent::DidBecomeActive,
+        ],
+    );
+    assert!(top_is::<PauseMenuState>(&app));
+    assert_eq!(app.ctx.profile.as_ref().unwrap().active_trip, Some(stop));
+    app.shutdown();
+}
+
+#[test]
+fn background_releases_toggle_pedals_without_covering_the_iphone_drive() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    struct IPhoneRun;
+    impl Drop for IPhoneRun {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+    let mut app = TestApp::new();
+    let _phone = IPhoneRun;
+    freight_fate::device::force_phone(true);
+    start_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    send(&mut app, &[AppEvent::DidBecomeActive]);
+    app.handle_event(&InputEvent::key(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    send(
+        &mut app,
+        &[AppEvent::WillResignActive, AppEvent::DidEnterBackground],
+    );
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(top_is::<DrivingState>(&app));
+}
+
+#[test]
 fn the_sound_taken_or_headphones_out_pause_the_drive() {
     for event in [AppEvent::AudioInterruptionBegan, AppEvent::OutputDeviceLost] {
         let mut app = TestApp::new();
@@ -144,6 +246,33 @@ fn coming_back_to_a_menu_reads_its_focused_row_once() {
     assert!(app.main_lines().is_empty(), "{:?}", app.main_lines());
     send(&mut app, &[AppEvent::DidBecomeActive]);
     assert_eq!(app.main_lines().len(), 1, "{:?}", app.main_lines());
+    app.shutdown();
+}
+
+/// Swiped out of Android's recent apps: SDL queues the quit's
+/// "terminating", then wakes the loop with the foreground events. That
+/// wake is not a return: nothing is read to a player who closed the game.
+#[test]
+fn an_app_ended_from_recent_apps_reads_nothing_on_its_way_out() {
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    let status = DrivingStatusState::new(&app.ctx);
+    app.push_state(status);
+    send(
+        &mut app,
+        &[AppEvent::WillResignActive, AppEvent::DidEnterBackground],
+    );
+    app.clear_speech();
+    send(
+        &mut app,
+        &[
+            AppEvent::WillTerminate,
+            AppEvent::WillEnterForeground,
+            AppEvent::DidBecomeActive,
+        ],
+    );
+    assert_eq!(app.app_place(), AppPlace::Ending);
+    assert!(app.main_lines().is_empty(), "{:?}", app.main_lines());
     app.shutdown();
 }
 
@@ -417,5 +546,55 @@ fn a_name_field_says_its_prompt_again_on_return() {
     let lines = app.main_lines();
     assert_eq!(lines.len(), 1, "{lines:?}");
     assert!(lines[0].starts_with("Driver name."), "{lines:?}");
+    app.shutdown();
+}
+
+/// A call iOS ends without "should resume" leaves the output stopped; the
+/// return wakes it, so a silent stream reopens at once.
+#[test]
+fn the_sound_is_woken_after_a_call() {
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    let before = freight_fate::audio::output_wakes();
+    send(
+        &mut app,
+        &[
+            AppEvent::AudioInterruptionBegan,
+            AppEvent::WillResignActive,
+            AppEvent::DidEnterBackground,
+            AppEvent::WillEnterForeground,
+            AppEvent::DidBecomeActive,
+        ],
+    );
+    assert!(freight_fate::audio::output_wakes() > before);
+    let before = freight_fate::audio::output_wakes();
+    send(&mut app, &[AppEvent::AudioInterruptionEnded]);
+    assert!(freight_fate::audio::output_wakes() > before);
+    app.shutdown();
+}
+
+#[test]
+fn an_interruption_stops_an_utterance_even_if_the_app_already_resigned() {
+    let mut app = TestApp::new();
+    send(&mut app, &[AppEvent::WillResignActive]);
+    let before = app.speech().stop_calls();
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(app.speech().stop_calls() > before);
+    app.shutdown();
+}
+
+#[test]
+fn a_paused_drive_cannot_resume_until_the_sound_is_back() {
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(top_is::<PauseMenuState>(&app));
+    for key in [Key::Return, Key::Escape] {
+        app.handle_event(&key_event(key, None));
+        assert!(top_is::<PauseMenuState>(&app), "{key:?}");
+    }
+    send(&mut app, &[AppEvent::AudioInterruptionEnded]);
+    app.handle_event(&key_event(Key::Return, None));
+    assert!(top_is::<DrivingState>(&app));
     app.shutdown();
 }

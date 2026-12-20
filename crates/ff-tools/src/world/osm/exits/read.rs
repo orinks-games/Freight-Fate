@@ -36,6 +36,13 @@ pub struct LinkWay {
     pub oneway: Oneway,
     pub destination: String,
     pub destination_ref: String,
+    /// A bilingual sign's halves, from `destination:lang:en` and
+    /// `destination:lang:fr` (and the same for `destination:ref`), empty
+    /// when the sign carries no such tag.
+    pub destination_en: String,
+    pub destination_fr: String,
+    pub destination_ref_en: String,
+    pub destination_ref_fr: String,
     /// `maxspeed:advisory` resolved for travel along the way's node order,
     /// and against it.
     pub advisory_along: Option<f64>,
@@ -111,6 +118,7 @@ fn tagged_node<'a>(
     tags: impl Iterator<Item = (&'a str, &'a str)>,
 ) -> Option<TaggedNode> {
     let (mut highway, mut barrier, mut signals, mut exit_ref, mut name) = ("", "", "", "", "");
+    let mut name_en = None;
     for (k, v) in tags {
         match k {
             "highway" => highway = v,
@@ -118,6 +126,7 @@ fn tagged_node<'a>(
             "traffic_signals" => signals = v,
             "ref" => exit_ref = v,
             "name" => name = v,
+            "name:en" => name_en = Some(v),
             _ => {}
         }
     }
@@ -131,7 +140,7 @@ fn tagged_node<'a>(
                 lat,
                 lon,
                 exit_ref: exit_ref.trim().to_string(),
-                name: name.to_string(),
+                name: crate::world::spoken_name::spoken_name(name, name_en),
             }))
         }
         "traffic_signals" => "signal",
@@ -200,8 +209,15 @@ fn motorway_ways_of(block: &PrimitiveBlock) -> Vec<MotorwayWay> {
                     out.push(MotorwayWay::Link(LinkWay {
                         refs: way.refs().collect(),
                         oneway: Oneway::parse(get("oneway")),
-                        destination: get("destination").to_string(),
+                        destination: crate::world::spoken_name::spoken_name(
+                            get("destination"),
+                            Some(get("destination:en")),
+                        ),
                         destination_ref: get("destination:ref").trim().to_string(),
+                        destination_en: get("destination:lang:en").trim().to_string(),
+                        destination_fr: get("destination:lang:fr").trim().to_string(),
+                        destination_ref_en: get("destination:ref:lang:en").trim().to_string(),
+                        destination_ref_fr: get("destination:ref:lang:fr").trim().to_string(),
                         advisory_along: advisory("forward"),
                         advisory_against: advisory("backward"),
                     }));

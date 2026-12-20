@@ -73,10 +73,17 @@ fn test_the_radios_own_sounds_carry_the_voicing_and_nothing_else_does() {
             eprintln!("SKIPPING {key}: not in this checkout's sounds");
         }
     }
-    for key in ["ui/menu_select", "vehicle/road"] {
-        if played.iter().any(|k| k == key) {
-            assert!(!r.rec.inserted(r.channel(key)), "{key} is not the radio");
-        }
+    if played.iter().any(|k| k == "ui/menu_select") {
+        assert!(
+            !r.rec.inserted(r.channel("ui/menu_select")),
+            "ui/menu_select is not the radio"
+        );
+    }
+    if played.iter().any(|k| k == "vehicle/road") {
+        assert!(
+            r.rec.inserted(r.channel("vehicle/road")),
+            "vehicle/road carries the exterior cab-glass insert"
+        );
     }
     // Every sound the pool started without an insert played as before.
     assert!(r

@@ -12,7 +12,12 @@
 //! cargo tools osm-restrictions --pbf FILE [--only a:b;c:d] [--write]
 //! cargo tools osm-landmarks    --pbf FILE [--only a:b;c:d] [--write]
 //! cargo tools osm-villages     --pbf FILE [--only a:b;c:d] [--write]
+//! cargo tools osm-water        --pbf FILE [--only a:b;c:d] [--table FILE] [--write]
+//! cargo tools osm-bridges      --pbf FILE [--only a:b;c:d] [--scope north|all] [--write]
+//! cargo tools osm-stops        (--pbf FILE | --stops FILE) [--only a:b;c:d] [--write]
 //! cargo tools hpms-traffic     [--only a:b;c:d] [--write]
+//! cargo tools ca-traffic       [--only a:b;c:d] [--write]
+//! cargo tools leg-lanes        [--only a:b;c:d] [--write]
 //! cargo tools hpms-terrain     [--only a:b;c:d] [--write]
 //! cargo tools hpms-pavement    [--only a:b;c:d] [--write]
 //! cargo tools nbi-decks        [--only a:b;c:d] [--write]
@@ -28,13 +33,26 @@
 //! until `--write`, which saves the world source and runs `index-world`;
 //! re-bake `world.ffdata` afterwards.
 
+pub mod border;
+pub mod bridges;
+pub mod ca_traffic;
+pub mod exit_route_ways;
+pub mod exit_routes;
+pub mod exit_signs;
 pub mod features;
 pub mod hpms;
 pub mod landmarks;
 pub mod lanes;
+pub mod lanes_audit;
+pub mod lanes_match;
+pub mod leg_lanes;
 pub mod nbi;
 pub mod restrictions;
+pub mod stops;
+pub mod town_water;
 pub mod villages;
+pub mod water;
+pub mod water_drops;
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -43,7 +61,7 @@ use super::osm::geo::{self, LegLine, M_PER_MI};
 use super::{load_world, save_world, source_root};
 use crate::cli::Args;
 use crate::pyjson::{Object, Value};
-use crate::util::{self, Result};
+use crate::util::Result;
 
 pub fn leg_id(leg: &Value) -> String {
     let end = |k| leg.get(k).map(Value::py_str).unwrap_or_default();
@@ -253,7 +271,7 @@ pub struct Run {
 impl Run {
     pub fn load() -> Result<Self> {
         let world = load_world(&source_root())?;
-        let archive = geo::load_archive(&util::repo_root().join("data/world_data/us/geometry"))?;
+        let archive = crate::world::country::load_archives()?;
         Ok(Self { world, archive })
     }
 

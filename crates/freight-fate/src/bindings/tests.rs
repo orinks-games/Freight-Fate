@@ -331,3 +331,11 @@ fn every_reserved_reason_reads_as_it_always_has() {
         Rebind::Done
     );
 }
+
+#[test]
+fn alt_w_triggers_wipers_and_touch_offers_it() {
+    let b = KeyBindings::default();
+    assert_eq!(b.action_for(Key::W, Mods::ALT), Some(Action::Wipers));
+    assert!(crate::bindings::touch::TouchCommand::all()
+        .any(|c| c == crate::bindings::touch::TouchCommand::Action(Action::Wipers)));
+}

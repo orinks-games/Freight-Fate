@@ -4,7 +4,7 @@
 //! conditions incidents.
 
 use crate::data::world_models::py_capitalize;
-use crate::pyfmt::{fmt_f, py_str_float};
+use crate::pyfmt::py_str_float;
 use crate::sim::hos::is_night;
 use crate::sim::trip::Trip;
 use crate::sim::trip_models::*;
@@ -109,7 +109,10 @@ impl Trip {
                     start + 0.6,
                     "route_merge",
                     "right",
-                    format!("traffic merging for {}", self.route.legs[i].highway),
+                    format!(
+                        "traffic merging for {}",
+                        self.route.legs[i].spoken_highway()
+                    ),
                 );
             }
         }
@@ -143,7 +146,15 @@ impl Trip {
         let legs = self.route.legs.clone();
         for (i, (start, leg)) in self.leg_starts.clone().iter().zip(legs.iter()).enumerate() {
             let forward = self.route.cities[i] == leg.a;
+            let tunnel_toll_text = leg
+                .corridor()
+                .tunnel
+                .as_ref()
+                .map(|tunnel| tunnel.toll_text.clone());
             for toll in leg.toll_events() {
+                if !toll.applies_to_direction(forward) {
+                    continue;
+                }
                 let offset = stop_offset_for_direction(toll.at_mi, leg.miles, forward);
                 let at_mi = start + offset;
                 let key = format!("{i}:{}:{}", py_str_float(toll.at_mi), toll.name);
@@ -160,14 +171,19 @@ impl Trip {
                     event: toll.clone(),
                     amount: toll.amount,
                 });
-                self.emit(
-                    TripEventKind::TollCharged,
+                let spoken = if let Some(text) = tunnel_toll_text.as_ref() {
+                    SpokenMessage::new(text.clone())
+                } else {
                     toll_charged(
                         &toll.method_label(),
                         &toll.name,
-                        &fmt_f(toll.amount, 0),
+                        &crate::speech_text::toll_amount_text(toll),
                         toll.estimated,
-                    ),
+                    )
+                };
+                self.emit(
+                    TripEventKind::TollCharged,
+                    spoken,
                     TripEventData {
                         toll: Some(toll.clone()),
                         amount: Some(toll.amount),
@@ -227,7 +243,8 @@ impl Trip {
                 let crossing = if city_state != prev_state
                     && !self.leg_maps_crossing_into(i - 1, &city_state)
                 {
-                    format!("Crossing into {city_state}. ")
+                    let name = crate::data::place_article::with_article(&city_state);
+                    format!("Crossing into {name}. ")
                 } else {
                     String::new()
                 };
@@ -498,9 +515,13 @@ impl Trip {
         );
     }
 
-    /// Low visibility shortens the normal hazard reaction slack.
+    /// Low visibility (weather or clouded windshield) shortens the normal
+    /// hazard reaction slack toward fog levels.
     pub fn visibility_reaction_factor(&self) -> f64 {
-        let vis = self.weather.effects().visibility_mi;
+        let vis = crate::sim::windshield::effective_driver_visibility_mi(
+            self.weather.effects().visibility_mi,
+            self.windshield_clarity,
+        );
         if vis >= 3.0 {
             return 1.0;
         }

@@ -64,6 +64,12 @@ pub struct HighwayFrame {
     pub native_offset: f64,
 }
 
+pub struct HighwayFrameRef<'a> {
+    pub leg: &'a Arc<Leg>,
+    pub toward_city: &'a str,
+    pub native_offset: f64,
+}
+
 /// A town near the truck: straight-line miles to it, its position along the
 /// leg relative to the truck (native frame), how far off the road it sits,
 /// and its spoken name.
@@ -105,7 +111,9 @@ impl DrivingState {
             self.say_local_status(ctx, &target, None, None);
             return;
         }
-        if self.destination_exit_taken {
+        // A drive that is all town streets never left a highway: the
+        // facility approach readout below answers it.
+        if self.destination_exit_taken && !self.all_town_streets() {
             let mut target = self.approach_facility_text(ctx);
             if self.ramp_continues_to_destination_streets(ctx)
                 && self.surface_chain_route(ctx).is_some()
@@ -134,7 +142,7 @@ impl DrivingState {
         // The pickup drive is a local approach from end to end -- there is no
         // highway leg under it to frame, and its route starts and ends in the
         // one city, so "toward" it says nothing.
-        if self.trip.is_facility_approach_route() {
+        if self.trip.on_facility_approach(self.trip.position_mi) {
             let target = format!("the gate at {}", self.approach_facility_text(ctx));
             self.say_local_status(ctx, &target, None, None);
             return;
@@ -152,7 +160,9 @@ impl DrivingState {
         };
 
         let heading = leg_heading(ctx.world, &leg.highway, &from_city, &toward_city);
-        let road = format!("{} {heading}", leg.highway).trim().to_string();
+        let road = format!("{} {heading}", leg.spoken_highway())
+            .trim()
+            .to_string();
         let state = {
             let read = leg_state_at(&leg, native_offset);
             if read.is_empty() {
@@ -218,7 +228,9 @@ impl DrivingState {
     /// 552).
     pub fn local_route_city(&self) -> String {
         let cities = &self.trip.route.cities;
-        let city = if self.destination_exit_taken {
+        let city = if self.destination_exit_taken
+            || self.trip.on_facility_approach(self.trip.position_mi)
+        {
             cities.last()
         } else {
             cities.first()
@@ -233,7 +245,7 @@ impl DrivingState {
             || self.departure_chain
             || self.stop_chain.is_some()
             || self.destination_exit_taken
-            || self.trip.is_facility_approach_route()
+            || self.trip.on_facility_approach(self.trip.position_mi)
     }
 
     /// `_highway_frame()`: the leg under the wheels and where the truck sits
@@ -260,6 +272,28 @@ impl DrivingState {
         Some(HighwayFrame {
             leg,
             from_city,
+            toward_city,
+            native_offset,
+        })
+    }
+
+    pub fn highway_frame_ref(&self) -> Option<HighwayFrameRef<'_>> {
+        if self.on_local_streets() || self.trip.route.legs.is_empty() {
+            return None;
+        }
+        let (leg_index, leg_start) = self.trip.leg_at_mile(self.trip.position_mi);
+        let leg = &self.trip.route.legs[leg_index];
+        let from_city = self.trip.route.cities[leg_index].as_str();
+        let toward_city = self.trip.route.cities[leg_index + 1].as_str();
+        let forward = from_city == leg.a;
+        let leg_offset = 0.0f64.max(leg.miles.min(self.trip.position_mi - leg_start));
+        let native_offset = if forward {
+            leg_offset
+        } else {
+            leg.miles - leg_offset
+        };
+        Some(HighwayFrameRef {
+            leg,
             toward_city,
             native_offset,
         })
@@ -339,7 +373,7 @@ impl DrivingState {
             &frame.from_city,
             &frame.toward_city,
         );
-        let mut place = format!("{} {heading}", frame.leg.highway)
+        let mut place = format!("{} {heading}", frame.leg.spoken_highway())
             .trim()
             .to_string();
         if let Some(town) = self.nearest_town(ctx, &frame) {
@@ -356,24 +390,24 @@ impl DrivingState {
     }
 
     pub fn speak_current_state(&mut self, ctx: &mut GameContext) {
-        let state = match self.highway_frame() {
-            None => {
-                let city = self.local_route_city();
-                city_state(ctx, &city)
-            }
-            Some(frame) => {
-                let read = leg_state_at(&frame.leg, frame.native_offset);
-                if read.is_empty() {
-                    city_state(ctx, &frame.toward_city)
-                } else {
-                    read
-                }
-            }
-        };
+        let state = self.current_jurisdiction(ctx);
         if state.is_empty() {
             ctx.say("No state known here.");
         } else {
             ctx.say(&format!("In {state}."));
+        }
+    }
+
+    /// Current jurisdiction, using the highway leg or local route city.
+    pub fn current_jurisdiction(&self, ctx: &GameContext) -> String {
+        let Some(frame) = self.highway_frame_ref() else {
+            return city_state(ctx, &self.local_route_city());
+        };
+        let state = leg_state_at(frame.leg, frame.native_offset);
+        if state.is_empty() {
+            city_state(ctx, frame.toward_city)
+        } else {
+            state
         }
     }
 
@@ -399,7 +433,7 @@ impl DrivingState {
             &frame.from_city,
             &frame.toward_city,
         );
-        let road = format!("{} {heading}", frame.leg.highway)
+        let road = format!("{} {heading}", frame.leg.spoken_highway())
             .trim()
             .to_string();
         if road.is_empty() {
@@ -575,7 +609,7 @@ impl DrivingState {
             }
             return Some(left.unwrap_or_else(|| self.trip.remaining_miles()));
         }
-        if !self.departure_chain && self.trip.is_facility_approach_route() {
+        if !self.departure_chain && self.trip.on_facility_approach(self.trip.position_mi) {
             return Some(self.trip.remaining_miles());
         }
         None
@@ -597,15 +631,22 @@ impl DrivingState {
     /// "facility access road", which is not a street name and must not be
     /// spoken as one.
     pub fn street_under_the_wheels(&self) -> String {
+        self.leg_under_the_wheels()
+            .map(|leg| leg.spoken_highway())
+            .unwrap_or_default()
+    }
+
+    /// The street leg the truck is on right now, when it is on one.
+    pub(crate) fn leg_under_the_wheels(&self) -> Option<&ff_core::data::world_models::Leg> {
         if self.trip.route.legs.is_empty() {
-            return String::new();
+            return None;
         }
         let (leg_index, _) = self.trip.leg_at_mile(self.trip.position_mi);
         let leg = &self.trip.route.legs[leg_index];
         if leg.local_speed_mph <= 0.0 && leg.local_cue.is_empty() {
-            return String::new();
+            return None;
         }
-        leg.highway.clone()
+        Some(leg)
     }
 
     /// `_local_where_text()`: where the truck is on a local street route,
@@ -631,7 +672,7 @@ impl DrivingState {
             .as_ref()
             .and_then(|trip| trip.route.legs.first());
         match first {
-            Some(leg) => format!("the {} on-ramp", leg.highway),
+            Some(leg) => leg.departure_landmark(),
             None => "the highway on-ramp".to_string(),
         }
     }

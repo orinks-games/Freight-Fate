@@ -10,6 +10,8 @@
 //! - [`OutsideScene`]: quiet, birds or insects, from the clock, the
 //!   temperature and the weather.
 //! - [`Water`]: whether the truck is over a river, held a few real seconds.
+//!   The trip moves it, with the river's name, through
+//!   `sim::river_crossing::RiverCrossing`.
 //! - [`BedFader`]: the bed actually playing and its level, which fades out
 //!   before a new bed fades in.
 //!
@@ -133,6 +135,8 @@ pub struct Bed {
     pub name: &'static str,
     pub open: &'static str,
     pub sealed: &'static str,
+    /// Fraction left through the open window at highway speed.
+    pub open_road_floor: f64,
     /// How far the road may cover the muffled copy at speed (see
     /// [`road_mask_to`]). The insects keep more: through a closed window at
     /// highway speed they are how the driver knows it is night (Orinks,
@@ -140,28 +144,36 @@ pub struct Bed {
     pub sealed_road_floor: f64,
 }
 
-/// How far the road covers a bed at speed, unless the bed says otherwise.
-pub const ROAD_FLOOR: f64 = 0.5;
-/// The insects' muffled copy at speed. Orinks's ear sets it.
-pub const INSECTS_SEALED_ROAD_FLOOR: f64 = 0.8;
+/// Keep the night chorus above the level of daytime birds at speed.
+pub const INSECTS_OPEN_ROAD_FLOOR: f64 = 0.30;
+pub const BIRDS_OPEN_ROAD_FLOOR: f64 = 0.12;
+/// Birds recede further behind closed glass than the night insects.
+pub const BIRDS_SEALED_ROAD_FLOOR: f64 = 0.055;
+/// The insects' muffled copy at speed. Kept under the cab road bed through
+/// closed glass at highway speed while still audible when stopped or with the
+/// window cracked.
+pub const INSECTS_SEALED_ROAD_FLOOR: f64 = 0.27;
 
 pub const INSECTS: Bed = Bed {
     name: "insects",
     open: "ambient/insects",
     sealed: "ambient/insects_sealed",
+    open_road_floor: INSECTS_OPEN_ROAD_FLOOR,
     sealed_road_floor: INSECTS_SEALED_ROAD_FLOOR,
 };
 pub const BIRDS: Bed = Bed {
     name: "birds_day",
     open: "ambient/birds_day",
     sealed: "ambient/birds_day_sealed",
-    sealed_road_floor: ROAD_FLOOR,
+    open_road_floor: BIRDS_OPEN_ROAD_FLOOR,
+    sealed_road_floor: BIRDS_SEALED_ROAD_FLOOR,
 };
 pub const RIVER: Bed = Bed {
     name: "river",
     open: "ambient/river",
     sealed: "ambient/river_sealed",
-    sealed_road_floor: ROAD_FLOOR,
+    open_road_floor: 1.0,
+    sealed_road_floor: 1.0,
 };
 
 /// Within this many route miles of a river point the truck is over it.
@@ -230,11 +242,11 @@ pub fn near_river(rivers: &[f64], position_mi: f64) -> bool {
 }
 
 /// The level of a nature bed (birds, insects) with the window down and the
-/// truck parked. Orinks's ear sets it. Its loops ride the Weather volume,
+/// truck parked. Orinks's ear sets it. Its loops ride the Outside volume,
 /// 0.65 by default, where the old night bed rode Effects at 0.8; the 1.8 dB
 /// between them is in the recordings, so a warm night is as loud as it was.
 /// Never above 1: the engine clamps a sound there, and a bed above it would
-/// flatten at a high Weather volume.
+/// flatten at a high Outside volume.
 pub const NATURE_LEVEL: f64 = 1.0;
 /// The river's level, window down. Orinks's ear sets it. The 6 dB the river
 /// sits above the nature beds is in its recording, so the two share a level.
@@ -264,15 +276,23 @@ pub fn bed_mix(level: f64, glass: f64, open_mask: f64, sealed_mask: f64) -> BedM
     }
 }
 
-/// The tires cover a nature bed at speed: full parked, half at 30 m/s
-/// (about 67 mph) and above.
-pub fn road_mask(speed_mps: f64) -> f64 {
-    road_mask_to(speed_mps, ROAD_FLOOR)
+impl Bed {
+    /// Open and closed glass at the same road speed, including the
+    /// outgoing bed while one time of day fades into the next.
+    pub fn road_masks(self, speed_mps: f64) -> (f64, f64) {
+        (
+            road_mask_to(speed_mps, self.open_road_floor),
+            road_mask_to(speed_mps, self.sealed_road_floor),
+        )
+    }
 }
 
-/// The road's mask falling from 1 parked to `floor` at 30 m/s and above.
+/// Ease out of the parked level and settle at highway speed (about 51 mph).
+/// A river crossing has its own cue and does not use this mask.
 pub fn road_mask_to(speed_mps: f64, floor: f64) -> f64 {
-    1.0 - (1.0 - floor) * (speed_mps.max(0.0) / 30.0).min(1.0)
+    let t = (speed_mps / 23.0).clamp(0.0, 1.0);
+    let remaining = 1.0 - t * t * (3.0 - 2.0 * t);
+    floor + (1.0 - floor) * remaining
 }
 
 /// The bed playing now and its level. A new bed waits for the old one to

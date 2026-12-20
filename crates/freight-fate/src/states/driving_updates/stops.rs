@@ -6,6 +6,7 @@ use ff_core::models::enforcement::FAILURE_TO_STOP_CITATION_FINE;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::live;
@@ -137,18 +138,45 @@ impl DrivingState {
         let message = if final_warning {
             // The one line that has to be heard: what running is, and what
             // it costs this driver. The pursuit tracker starts on it.
-            let cost = if profile_of(ctx).driving_record.major_count() >= 1 {
-                "A second major offense disqualifies your CDL for life, and this career will \
-                 not drive again."
-            } else {
-                "It is a felony, it cancels this load, and it disqualifies your CDL for a year."
+            let p = profile_of(ctx);
+            let second = p.driving_record.major_count() >= 1;
+            let cost = match (p.home_words().licence(), second) {
+                (Some(licence), true) => format!(
+                    "A second major offence disqualifies your {licence} for life, and this career \
+                     will not drive again."
+                ),
+                (Some(licence), false) => format!(
+                    "It is a criminal offence, it cancels this load, and it disqualifies your \
+                     {licence} for a year."
+                ),
+                (None, true) => "A second major offense disqualifies your CDL for life, and this \
+                                 career will not drive again."
+                    .to_string(),
+                (None, false) => "It is a felony, it cancels this load, and it disqualifies your \
+                                  CDL for a year."
+                    .to_string(),
             };
             format!("Final warning. Slow down now or you are running from the police. {cost}")
         } else if self.pull_over_signaled {
             "Signaled, but still moving with lights behind you. Stop on the shoulder.".to_string()
-        } else if self.driving_hints(ctx) && ctx.touch_hints() {
-            "Failure-to-stop warning. Double tap to signal, then stop on the shoulder.".to_string()
-        } else if self.driving_hints(ctx) {
+        } else if let Some(touch) = (self.driving_hints(ctx) && ctx.touch_hints())
+            .then(|| {
+                ctx.touch_action_line(
+                    crate::bindings::Action::TakeExit,
+                    crate::bindings::TouchForm::Opening,
+                    "Failure-to-stop warning. Double tap to signal, then stop on the shoulder.",
+                    |touch_signal| {
+                        format!(
+                            "Failure-to-stop warning. {touch_signal} to signal, then stop on the \
+                             shoulder."
+                        )
+                    },
+                )
+            })
+            .flatten()
+        {
+            touch
+        } else if self.driving_hints(ctx) && !ctx.touch_hints() {
             format!(
                 "Failure-to-stop warning. Signal with {} and stop on the shoulder.",
                 ctx.control_hint("take_exit")
@@ -179,7 +207,10 @@ impl DrivingState {
         let fine = self.pull_over_fine;
         let reputation_hit = self.pull_over_reputation_hit;
         let return_message = self.pull_over_return.clone();
-        let construction_zone = self.pull_over_construction_zone;
+        let fine_is_final = kind == "border_port_running";
+        let charged_to_carrier =
+            fine_is_final && crate::states::driving_border::border_penalty_charged_to_carrier(ctx);
+        let construction_zone = self.pull_over_construction_zone && !fine_is_final;
         // Read the tracker before the reset zeroes it.
         let clean_stop = self.pull_over_compliance >= PULL_OVER_FULL_COMPLIANCE;
         self.trip.pull_over_active = false;
@@ -205,6 +236,8 @@ impl DrivingState {
                     out_of_service: kind == "hos_out_of_service",
                     warned,
                     construction_zone,
+                    fine_is_final,
+                    charged_to_carrier,
                     inspection_on_stop: kind == "weigh_station_bypass",
                     inspection_level: match kind.as_str() {
                         "roadside_inspection" => {
@@ -332,9 +365,14 @@ impl DrivingState {
             ctx,
             EnforcementStopParams {
                 title: "Failure-to-stop stop".to_string(),
-                summary: "Troopers boxed you in and stopped the truck. Failing to pull over \
-                          promptly for an officer is a serious violation."
-                    .to_string(),
+                summary: if self.trip.police_words().is_canadian() {
+                    "Police boxed you in and stopped the truck. Failing to pull over promptly for \
+                     an officer is a serious violation."
+                } else {
+                    "Troopers boxed you in and stopped the truck. Failing to pull over \
+                     promptly for an officer is a serious violation."
+                }
+                .to_string(),
                 fine: FAILURE_TO_STOP_CITATION_FINE,
                 reputation_hit: hos::HOS_REPUTATION_HIT * 2.0,
                 signaled,
@@ -342,6 +380,8 @@ impl DrivingState {
                 out_of_service: false,
                 warned: true,
                 construction_zone,
+                fine_is_final: false,
+                charged_to_carrier: false,
                 inspection_on_stop: false,
                 inspection_level: None,
             },
@@ -361,5 +401,50 @@ impl DrivingState {
         self.pull_over_run_s = 0.0;
         ctx.audio.play("events/spike_strip");
         self.push_felony_stop_state(ctx);
+    }
+
+    /// End safe-parking grace when the driver passes an accessible sleep-capable
+    /// stop past `stop.at_mi + 0.5` without stopping for rest.
+    pub fn check_safe_parking_grace_passed(&mut self, ctx: &mut GameContext) {
+        if ctx.profile.is_none() || hos_of(ctx).safe_parking_grace != hos::SafeParkingGrace::Active
+        {
+            return;
+        }
+        if self.departure_chain || self.surface_chain || self.stop_chain.is_some() {
+            return;
+        }
+        let pos = self.trip.position_mi;
+        let bobtail = self.trip.bobtail;
+        let passed = self.trip.stops.iter().any(|stop| {
+            // A lot full tonight is not safe parking: the driver who pulls
+            // in finds no space, and driving on from it is all they can do.
+            let has_sleep = stop.actions.iter().any(|action| action == "sleep")
+                && stop.parking != "none"
+                && stop.accessible_to(bobtail)
+                && !self.lot_at(stop).is_full();
+            if !has_sleep || pos <= stop.at_mi + 0.5 {
+                return false;
+            }
+            let key = stop.key();
+            let taking_exit = self.ramp_stop.as_ref().is_some_and(|s| s.key() == key)
+                || self.exit_stop.as_ref().is_some_and(|s| s.key() == key);
+            !taking_exit
+        });
+        if !passed {
+            return;
+        }
+        if let Some(notice) =
+            hos_mut_of(ctx).apply_safe_parking_event(hos::SafeParkingEvent::PassedSafeParkingStop)
+        {
+            let mode = &ctx.settings.hos_mode;
+            self.trip.hos_violation = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+                && hos_of(ctx).in_violation(mode);
+            ctx.say_event_with(
+                notice.text(),
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Safety),
+            );
+        }
     }
 }

@@ -22,7 +22,7 @@ use ff_core::sim::traffic_manager::TrafficVehicle;
 use ff_core::sim::trip_models::{NavigationCue, Zone};
 use ff_core::sim::weather::WeatherKind;
 
-use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{key_event, PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{Key, Menu, State};
 use freight_fate::states::driving_menu_states::{
     DriveRef, DriverAppScreenState, DriverAppsState, DrivingStatusScreenState, DrivingStatusState,
@@ -407,7 +407,11 @@ fn test_route_and_driver_traffic_name_box_truck_with_cruise_set() {
 #[test]
 fn test_metric_status_lines_do_not_mix_mph_and_miles() {
     let mut harness = PlaytestHarness::new();
-    harness.app.ctx.settings.imperial_units = false;
+    harness
+        .app
+        .ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Metric);
     harness.start_delivery(StartDelivery::named("Metric Status"));
     harness.with_drive(|drive, _| {
         drive.tutorial = None;
@@ -453,7 +457,12 @@ fn test_metric_status_lines_do_not_mix_mph_and_miles() {
 
 #[test]
 fn test_status_map_screen_describes_source_backed_poi_services() {
-    let mut harness = a_drive("Map Services");
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "Chicago",
+        "Indianapolis",
+        RouteSetup::seeded(7).named("Map Services"),
+    );
 
     let text = screen_lines(&mut harness, "map").join(" ");
 
@@ -577,4 +586,54 @@ fn test_the_speed_readout_names_the_slow_car_setting_the_keepers_number() {
     let said = last_main(&harness);
     assert!(said.contains("Cruise holding 58."), "{said}");
     assert!(!said.contains("for the traffic"), "{said}");
+}
+
+#[test]
+fn test_status_and_driver_screens_show_windshield_only_when_not_clear() {
+    use ff_core::sim::cab::{Glass, GlassIssue};
+
+    let mut harness = a_drive("fargo_minneapolis");
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: frosted"),
+            "{screen} should name cold-start frosted windshield in Fargo: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Clear));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            !lines.iter().any(|l| l.contains("Windshield")),
+            "{screen} should omit clear windshield: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Hazy));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: hazy"),
+            "{screen} missing hazy line: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Blocked));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: blocked"),
+            "{screen} missing blocked line: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_issue(GlassIssue::Fogging));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: fogged"),
+            "{screen} missing fogged line: {lines:#?}"
+        );
+    }
 }

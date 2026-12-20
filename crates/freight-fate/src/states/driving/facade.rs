@@ -9,6 +9,7 @@ use ff_core::sim::weather::WeatherSystem;
 use crate::app::GameContext;
 use crate::discord_presence::PresenceState;
 use crate::states::base::{InputEvent, State};
+use crate::states::driving_core::MAX_DRIVE_FRAME_S;
 use crate::touch::Gesture;
 
 use super::DrivingState;
@@ -102,6 +103,22 @@ impl State for DrivingState {
         self.handle_touch_gesture(ctx, gesture)
     }
 
+    fn handle_ios_custom_action(
+        &mut self,
+        ctx: &mut GameContext,
+        action: crate::app::ios_actions::CustomAction,
+    ) {
+        self.run_ios_wheel_action(ctx, action);
+    }
+
+    fn touch_controls_released(
+        &mut self,
+        ctx: &mut GameContext,
+        released: &[ff_core::touch_holds::HeldControl],
+    ) {
+        self.touch_controls_let_go(ctx, released);
+    }
+
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         self.handle_controller_event(ctx, event);
     }
@@ -115,7 +132,9 @@ impl State for DrivingState {
     }
 
     fn update(&mut self, ctx: &mut GameContext, dt: f64) {
-        self.update_frame(ctx, dt);
+        // A stalled frame steps the drive a bounded amount, so nothing timed
+        // in seconds -- a hazard, a lane change, a brake -- is jumped over.
+        self.update_frame(ctx, dt.min(MAX_DRIVE_FRAME_S));
     }
 
     fn lines(&self, ctx: &GameContext) -> Vec<String> {
@@ -126,8 +145,13 @@ impl State for DrivingState {
         self.presence_state(ctx)
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
-        self.online_presence_state(ctx)
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        // The run position rides beside the line: the truck covering ground
+        // is a sign of life that keeps a real-time haul on the board.
+        self.online_presence_state(ctx).map(|line| {
+            crate::online_presence::OnlineReport::hauling(line)
+                .with_progress(self.journey_position_mi())
+        })
     }
 
     fn ticks_covered_music(&self) -> bool {

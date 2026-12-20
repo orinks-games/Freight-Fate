@@ -3,6 +3,7 @@
 
 use ff_core::sim::hos;
 use ff_core::sim::trip_models::RoadStop;
+use ff_core::sim::weather_report;
 
 use crate::app::{GameContext, Say};
 use crate::bindings::Action;
@@ -171,7 +172,7 @@ impl DriverAppScreenState {
     fn navigation_lines(&mut self, ctx: &mut GameContext) -> Vec<String> {
         self.driving
             .with(ctx, |d, ctx| {
-                let imperial = ctx.settings.imperial_units;
+                let imperial = ctx.settings.imperial();
                 vec![
                     format!("Navigation: {}", d.trip.next_navigation_context(imperial)),
                     format!("Route progress: {}", d.trip.progress_summary(imperial)),
@@ -184,7 +185,7 @@ impl DriverAppScreenState {
     fn weather_lines(&mut self, ctx: &mut GameContext) -> Vec<String> {
         self.driving
             .with(ctx, |d, ctx| {
-                let imperial = ctx.settings.imperial_units;
+                let imperial = ctx.settings.imperial();
                 let mut source = d.trip.weather.source_label().to_string();
                 if d.trip.weather.live_weather_refreshing() {
                     source += ". Live weather is updating for your current location";
@@ -194,17 +195,29 @@ impl DriverAppScreenState {
                 let mut lines = vec![
                     format!("Weather source: {source}."),
                     format!("Report age: {}.", d.trip.weather.observation_age_value()),
-                    format!(
-                        "Conditions: {}.",
-                        d.trip.weather.source_conditions(imperial)
-                    ),
-                    format!(
-                        "Safe speed guidance: about {}.",
-                        ctx.settings
-                            .speed_text(d.trip.weather.effects().safe_speed_mph)
-                    ),
                 ];
-                if d.trip.weather.has_simulated_forecast() {
+                // What the station measured, live weather only.
+                let details = d.trip.weather.live_details();
+                if let Some(details) = &details {
+                    let wind_kmh = d.trip.weather.live_wind_kmh().unwrap_or(0.0);
+                    lines.extend(weather_report::station_lines(details, wind_kmh, imperial));
+                }
+                lines.push(format!(
+                    "Conditions: {}.",
+                    d.trip.weather.source_conditions(imperial)
+                ));
+                lines.push(format!(
+                    "Safe speed guidance: about {}.",
+                    ctx.settings
+                        .speed_text(d.trip.weather.effects().safe_speed_mph)
+                ));
+                let live_forecast = details.as_ref().and_then(|details| {
+                    let current = d.trip.weather.live_observed_kind()?;
+                    weather_report::forecast_line(details, current)
+                });
+                if let Some(line) = live_forecast {
+                    lines.push(line);
+                } else if d.trip.weather.has_simulated_forecast() {
                     let forecast: Vec<String> = d
                         .trip
                         .weather
@@ -286,7 +299,17 @@ impl DriverAppScreenState {
     fn eld_lines(&mut self, ctx: &mut GameContext) -> Vec<String> {
         self.driving
             .with(ctx, |d, ctx| {
-                let summary = d.player_hos_now(ctx).summary(&ctx.settings.hos_mode);
+                if d.road_trip_off_duty(ctx) {
+                    return vec![
+                        "ELD: personal road trip, hours of service paused.".to_string(),
+                        "ELD route note: rest in town before opening the dispatch board."
+                            .to_string(),
+                    ];
+                }
+                let stays = d.trip.road_ahead_stays_in_canada();
+                let summary = d
+                    .player_hos_now(ctx)
+                    .summary_ahead(&ctx.settings.hos_mode, stays);
                 let summary = summary.trim_end_matches('.');
                 let mut lines = vec![format!("ELD: {summary}")];
                 lines.extend(d.team_eld_line(ctx));
@@ -297,10 +320,13 @@ impl DriverAppScreenState {
                     lines.push(format!("ELD route note: {context}"));
                 }
                 if ctx.touch_hints() {
-                    lines.push(
-                        "ELD commands: tap with three fingers and open Hours and clock."
-                            .to_string(),
+                    let list = ctx.touch_line(
+                        crate::bindings::TouchCommand::CommandList,
+                        crate::bindings::TouchForm::Mid,
+                        "ELD commands: tap with three fingers and open Hours and clock.",
+                        |list| format!("ELD commands: {list} and open Hours and clock."),
                     );
+                    lines.extend(list);
                 } else {
                     lines.push(format!(
                         "ELD keys: {} time at the wheel, {} when the break is due, \
@@ -462,7 +488,7 @@ impl Menu for DriverAppScreenState {
             let lead = self
                 .driving
                 .with(ctx, |d, ctx| {
-                    d.trip.weather.report_lead(ctx.settings.imperial_units)
+                    d.trip.weather.report_lead(ctx.settings.imperial())
                 })
                 .unwrap_or_default();
             ctx.say_with(format!("{prefix}. {lead}."), Say::queued());

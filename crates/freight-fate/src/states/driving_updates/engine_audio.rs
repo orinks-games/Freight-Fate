@@ -3,19 +3,20 @@
 //! weather bed, and automatic retarder management.
 
 use ff_core::engine_audio::{classify, EngineReading};
+use ff_core::sim::turbo::{TurboInput, TURBO_BLOWOFF_KEY, TURBO_FADE_MS, TURBO_SPOOL_KEY};
 use ff_core::sim::vehicle::{
     TruckState, DRIVE_AXLE_LOAD_FRACTION, JAKE_LOCK_MARGIN, JAKE_RPM_FLOOR,
 };
 
 use crate::app::GameContext;
-use crate::audio::{CH_AIR, CH_JAKE};
+use crate::audio::{CH_AIR, CH_DIFF, CH_JAKE, CH_TURBO};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::{
-    shift_recovery_curve, AIR_FILL_REARM_PSI, AIR_FILL_VOLUME, AUTO_JAKE_OVER_MPH,
-    AUTO_JAKE_RELEASE_MPH, AUTO_JAKE_REVERSE_S, AUTO_JAKE_STEP_S, AUTO_JAKE_UNDER_MPH,
-    ENGINE_LOAD_SMOOTH_S, JAKE_CUE_HOLD_S, JAKE_LOOP_RPMS, JAKE_MIN_RPM, JAKE_RATE_MAX,
-    JAKE_RATE_MIN, JAKE_STAGE_GAIN, JAKE_VOICE_NATIVE_RPM, SHIFT_DISENGAGE_DUCK,
+    shift_recovery_curve, AIR_FILL_REARM_PSI, AIR_FILL_VOLUME, AUTO_BRAKE_DOWNSHIFT_VOLUME,
+    AUTO_JAKE_OVER_MPH, AUTO_JAKE_RELEASE_MPH, AUTO_JAKE_REVERSE_S, AUTO_JAKE_STEP_S,
+    AUTO_JAKE_UNDER_MPH, ENGINE_LOAD_SMOOTH_S, JAKE_CUE_HOLD_S, JAKE_LOOP_RPMS, JAKE_MIN_RPM,
+    JAKE_RATE_MAX, JAKE_RATE_MIN, JAKE_STAGE_GAIN, JAKE_VOICE_NATIVE_RPM, SHIFT_DISENGAGE_DUCK,
     SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP, SHIFT_LOAD_RECOVERY_S,
 };
 
@@ -155,8 +156,19 @@ impl DrivingState {
             // whole hill onto the drums.
             desired = 0;
             at_once = true;
+        } else if err < -AUTO_JAKE_UNDER_MPH && self.held_gear_short_of_number() {
+            // Well under the number in a gear that tops out short of it: a
+            // stage comes off whatever hill is in sight, because a stage on
+            // holds the gear and the truck can only reach its number in a
+            // taller one. Holding full stage there walked a loaded truck from
+            // 33 to 0 km/h where the Coquihalla eases from 7.3 to 5 percent,
+            // each downshift biting harder, until it sat in first gear with
+            // cruise set (map roadmap drive, 2026-12-10). In a gear that can
+            // reach the number, the stage is still held between two pitches.
+            desired = stage - 1;
         } else if self.descent_safe_mph.is_some()
-            && (self.retarder_warranted() || (err > AUTO_JAKE_OVER_MPH && self.on_downgrade()))
+            && ((self.retarder_warranted() && err >= -AUTO_JAKE_UNDER_MPH)
+                || (err > AUTO_JAKE_OVER_MPH && self.on_downgrade()))
         {
             // A hill steep enough to have a safe descent speed: full retard,
             // set once at the top the way a driver sets it, and the drums
@@ -219,6 +231,9 @@ impl DrivingState {
             // off -- inaudible under the old RPM-weighted band volumes, but
             // plainly audible with the constant-volume BASS engine loop.
             ctx.audio.engine_stop_with(false);
+            self.shift_hold_rpm = None;
+            self.braking_downshift = false;
+            self.manual_engage_clunk_pending = false;
         }
         // A shift briefly unloads the engine, but the old 0.08 clamp cut loop
         // gain by roughly forty percent and made repeated shifts sound like the
@@ -231,10 +246,10 @@ impl DrivingState {
         // glissando sliding through the change (the meow), but never a
         // frozen hang either (the owner's 2026-07-24 catch: the voice used
         // to hold the pre-shift rpm for the whole interrupt, then cliff).
-        // Automatic: the voice follows the live physics rpm, which eases
-        // unloaded toward the new gear's road speed -- ducked to 0.35 the
-        // whole way, it reads as the real between-gears fall -- and the
-        // engagement plays its own soft clunk as the load swells back.
+        // Automatic: the unloaded voice follows the live physics rpm
+        // toward the new gear's road speed. On a powered upshift the RPM
+        // drop marks release, and a soft clunk marks engagement as the
+        // load swells back.
         // Manual: the player owns the revs while the clutch is out (blips
         // and rev-matching stay audible, and the physics already sinks
         // toward idle), so only the load ducks -- the engine falls back
@@ -247,8 +262,15 @@ impl DrivingState {
         if (automatic && shifting) || manual_clutch_out {
             self.shift_recover_t = 0.0;
             cap = SHIFT_LOAD_CAP;
-            duck = SHIFT_DISENGAGE_DUCK;
-            if automatic {
+            // Manual drivers rely on hearing revs spool and throttle blips
+            // while the clutch is pressed, so keep full volume in manual mode
+            // and only duck automated shift interrupts.
+            duck = if manual_clutch_out {
+                1.0
+            } else {
+                SHIFT_DISENGAGE_DUCK
+            };
+            if automatic && self.trip.truck.engine_on {
                 // Marker only: an auto shift is in flight. The voice follows
                 // the live physics rpm, which already sighs down toward the
                 // new gear's road speed through the interrupt (vehicle
@@ -266,17 +288,27 @@ impl DrivingState {
             self.shift_recover_t = 1.0f64.min(self.shift_recover_t + step);
             let recovered = shift_recovery_curve(self.shift_recover_t);
             cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
-            duck = SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered;
+            duck = if automatic {
+                SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered
+            } else {
+                1.0
+            };
             if self.shift_hold_rpm.is_some() {
-                // Engagement: the gear takes. The interrupt's clunk played a
-                // second ago at shift START, so without this the actual
-                // moment the truck picks the load back up was silent.
-                ctx.audio.play_bank_with(
-                    "vehicle/shift_auto",
-                    "vehicle/gear_shift",
-                    SHIFT_END_CLUNK_VOLUME,
-                    0.0,
-                );
+                if self.trip.truck.engine_on {
+                    // Engagement: the gear takes. Keep unloaded braking
+                    // downshifts subtle so stopping from speed does not clatter.
+                    let braking = self.braking_downshift
+                        || self.trip.truck.brake > 0.01
+                        || (self.trip.truck.air_brakes_holding()
+                            && self.trip.truck.velocity_mps.abs() > 0.1);
+                    let vol = if braking {
+                        AUTO_BRAKE_DOWNSHIFT_VOLUME
+                    } else {
+                        SHIFT_END_CLUNK_VOLUME
+                    };
+                    ctx.audio
+                        .play_bank_with("vehicle/shift_auto", "vehicle/gear_shift", vol, 0.0);
+                }
                 self.shift_hold_rpm = None;
             }
         } else {
@@ -284,7 +316,12 @@ impl DrivingState {
             duck = 1.0;
             self.shift_hold_rpm = None;
         }
-        ctx.audio.set_engine_duck(duck);
+        if !automatic || (!shifting && self.shift_recover_t >= 1.0) {
+            self.braking_downshift = false;
+        }
+        // The coast recording is already unloaded through a braking shift.
+        ctx.audio
+            .set_engine_duck(if self.braking_downshift { 1.0 } else { duck });
         // A manual shift is kachunk -- sigh -- kachunk too. The lever played
         // at the request; this is the gear taking, the moment the clutch is
         // back in and the lever time is up. Owed only while a gear is still
@@ -295,7 +332,7 @@ impl DrivingState {
                 self.manual_engage_clunk_pending = false;
             } else if !tr.shifting() && tr.clutch <= 0.5 {
                 ctx.audio.play_bank_with(
-                    "vehicle/shift_auto",
+                    "vehicle/shift_manual",
                     "vehicle/gear_shift",
                     SHIFT_END_CLUNK_VOLUME,
                     0.0,
@@ -312,9 +349,16 @@ impl DrivingState {
             let blend = 1.0f64.min(dt / ENGINE_LOAD_SMOOTH_S);
             self.engine_audio_throttle += (target_load - self.engine_audio_throttle) * blend;
         }
-        let engine_load = self.engine_audio_throttle.min(cap);
-        ctx.audio
-            .set_engine_rpm_with(self.trip.truck.rpm, engine_load);
+        // At rest on the parking brake the simulation lets the engine
+        // free-rev, even in gear. Keep the live pitch without a loaded
+        // exhaust note or boost when the wheels are disconnected.
+        let truck = &self.trip.truck;
+        let free_rev = truck.transmission.in_neutral() || truck.stationary_on_parking_brake();
+        let load_cap = if free_rev { SHIFT_LOAD_CAP } else { cap };
+        let engine_load = self.engine_audio_throttle.min(load_cap);
+        ctx.audio.set_engine_rpm_with(truck.rpm, engine_load);
+        self.update_turbo_audio(ctx, dt, shifting, manual_clutch_out || free_rev);
+        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out);
         ctx.audio.set_road_noise(self.trip.truck.velocity_mps);
 
         self.update_road_texture(ctx, dt);
@@ -448,7 +492,7 @@ impl DrivingState {
         // this cab is listening, which is what lets a re-tune pick a station
         // up where it got to.
         self.advance_radio_airtime(dt);
-        if self.radio.enabled && self.trip.truck.engine_on {
+        if !ctx.co_driver_fast_forward && self.radio.enabled && self.trip.truck.engine_on {
             // The dial has left what the cab plays: check reception now,
             // before playback retunes to the fallback and hides the loss. In
             // Synthesized mode the fallback is the Roadhouse, which playback
@@ -465,6 +509,70 @@ impl DrivingState {
         }
         if self.trip.weather.should_thunder() {
             ctx.audio.play("weather/thunder");
+        }
+    }
+
+    /// In-cab diesel turbocharger spool loop and lift-off / shift release cue.
+    fn update_turbo_audio(
+        &mut self,
+        ctx: &mut GameContext,
+        dt: f64,
+        shifting: bool,
+        clutch_out: bool,
+    ) {
+        let t = &self.trip.truck;
+        let out = self.turbo.step(TurboInput {
+            engine_on: t.engine_on && !ctx.audio.engine_starting(),
+            rpm: t.rpm,
+            idle_rpm: t.specs.idle_rpm,
+            max_rpm: t.specs.max_rpm,
+            throttle: t.throttle,
+            hold_throttle: t.hold_throttle(),
+            shifting,
+            clutch_out,
+            turbo_level: t.specs.turbo_level,
+            window_open: self.cab.glass(),
+            dt,
+        });
+        if out.spool_level > 0.0 {
+            ctx.audio
+                .start_loop_with(CH_TURBO, TURBO_SPOOL_KEY, out.spool_level, TURBO_FADE_MS);
+            ctx.audio.set_loop_rate(CH_TURBO, out.spool_rate);
+        } else {
+            ctx.audio.stop_loop_with(CH_TURBO, TURBO_FADE_MS);
+        }
+        if let Some(vol) = out.blowoff_volume {
+            ctx.audio.play_with(TURBO_BLOWOFF_KEY, vol, 0.0);
+        }
+    }
+
+    /// The rear axle whine: pitch by driveshaft speed, level by how the
+    /// gears are loaded.
+    fn update_driveline_audio(
+        &mut self,
+        ctx: &mut GameContext,
+        dt: f64,
+        shifting: bool,
+        clutch_out: bool,
+    ) {
+        use ff_core::sim::driveline_whine::{
+            DrivelineInput, DRIVELINE_FADE_MS, DRIVELINE_WHINE_KEY,
+        };
+        let t = &self.trip.truck;
+        let out = self.driveline.step(DrivelineInput {
+            speed_mps: t.velocity_mps,
+            wheel_radius_m: t.specs.wheel_radius_m,
+            in_gear: !shifting && !clutch_out && !t.transmission.in_neutral(),
+            throttle: if t.engine_on { t.throttle } else { 0.0 },
+            engine_brake: t.jake_retard_torque_nm() > 0.0,
+            dt,
+        });
+        if out.level > 0.0 {
+            ctx.audio
+                .start_loop_with(CH_DIFF, DRIVELINE_WHINE_KEY, out.level, DRIVELINE_FADE_MS);
+            ctx.audio.set_loop_rate(CH_DIFF, out.rate);
+        } else {
+            ctx.audio.stop_loop_with(CH_DIFF, DRIVELINE_FADE_MS);
         }
     }
 

@@ -520,7 +520,7 @@ fn test_help_pages_follow_the_controller_when_it_is_in_use() {
     assert!(
         lines
             .iter()
-            .any(|l| l.starts_with("Alt A speaks time at the wheel")),
+            .any(|l| l.starts_with("Alt A reads how long you have driven")),
         "{lines:?}"
     );
     // The How to play screen itself reads the rendered line.

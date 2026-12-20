@@ -5,13 +5,15 @@
 use ff_core::l10n;
 use ff_core::pyfmt::{py_str_float, round_py_n};
 use ff_core::settings::{
-    acc_gap_seconds, ScoreDisplay, Settings, ACC_GAP_CHOICES, ACC_GAP_DEFAULT,
-    BACKUP_ANNOUNCEMENT_MODES, DRIVING_ASSIST_FIELDS, DRIVING_ASSIST_PRESETS, LANE_KEEPING_MODES,
-    PLACE_CALLOUT_MODES, TIME_SCALES,
+    acc_gap_seconds, DrivingPhysicsMode, ScoreDisplay, Settings, SpeedAssistMode,
+    SteeringAssistMode, ACC_GAP_CHOICES, ACC_GAP_DEFAULT, BACKUP_ANNOUNCEMENT_MODES,
+    DRIVING_ASSIST_FIELDS, DRIVING_ASSIST_PRESETS, LANE_KEEPING_MODES, PLACE_CALLOUT_MODES,
+    ROAD_HAZARD_MODES, TIME_SCALES,
 };
 use ff_core::sim::hos::clock_text;
 use ff_core::sim::season::{date_text, real_clock_game_hours};
 use ff_core::speech_pacing::DRIVING_SPEECH_MODES;
+use ff_core::units::UnitsMode;
 
 use super::settings::{save_settings, SettingsCategoryState};
 use super::settings_items::assist_flag;
@@ -72,6 +74,25 @@ pub(super) fn assist_preset_label(s: &Settings) -> &'static str {
     }
 }
 
+pub(super) fn steering_assist_label(s: &Settings) -> &'static str {
+    match s.steering_assist_mode.as_str() {
+        "manual" => "Manual",
+        "partial" => "Partial",
+        "full" => "Full",
+        _ => "Custom",
+    }
+}
+
+pub(super) fn speed_assist_label(s: &Settings) -> &'static str {
+    match s.speed_assist_mode.as_str() {
+        "manual" => "Manual",
+        "light" => "Light",
+        "standard" => "Standard",
+        "strong" => "Strong",
+        _ => "Custom",
+    }
+}
+
 /// The saved keys stay "realistic", "balanced" and "interactive"; the
 /// spoken names say how strong the help is.
 pub(super) fn descent_level_label(s: &Settings) -> String {
@@ -101,6 +122,21 @@ pub(super) fn hos_label(s: &Settings) -> &'static str {
         "relaxed" => "relaxed",
         "debug_off" => "off (developer)",
         _ => "realistic",
+    }
+}
+
+pub(super) fn road_hazards_label(s: &Settings) -> &'static str {
+    if s.road_hazards == "rare" {
+        "Rare"
+    } else {
+        "Normal"
+    }
+}
+
+pub(super) fn driving_physics_label(s: &Settings) -> &'static str {
+    match s.physics_mode() {
+        DrivingPhysicsMode::Chill => "Chill",
+        DrivingPhysicsMode::Realistic => "Realistic",
     }
 }
 
@@ -178,6 +214,24 @@ pub(super) fn update_channel(s: &Settings) -> String {
 }
 
 impl SettingsCategoryState {
+    pub(super) fn cycle_steering_assist(&mut self, ctx: &mut GameContext, direction: i64) {
+        let current = SteeringAssistMode::from_tag(&ctx.settings.steering_assist_mode)
+            .unwrap_or(SteeringAssistMode::Custom);
+        let next = current.next(direction);
+        ctx.settings.apply_steering_assist_mode(next.as_str());
+        self.announce(ctx);
+        save_settings(&ctx.settings);
+    }
+
+    pub(super) fn cycle_speed_assist(&mut self, ctx: &mut GameContext, direction: i64) {
+        let current = SpeedAssistMode::from_tag(&ctx.settings.speed_assist_mode)
+            .unwrap_or(SpeedAssistMode::Custom);
+        let next = current.next(direction);
+        ctx.settings.apply_speed_assist_mode(next.as_str());
+        self.announce(ctx);
+        save_settings(&ctx.settings);
+    }
+
     pub(super) fn cycle_assist_preset(&mut self, ctx: &mut GameContext, direction: i64) {
         let presets: Vec<&str> = DRIVING_ASSIST_PRESETS
             .iter()
@@ -197,8 +251,18 @@ impl SettingsCategoryState {
             let note = if ctx.settings.lane_is_automated()
                 && ctx.controller.device() == ff_core::input_hints::TOUCH
             {
-                "Lane keeping full: the truck holds the lane, flick left or right to change lanes."
-                    .to_string()
+                use crate::bindings::{PairWords, TouchForm};
+                match ctx.bindings.lane_change_words(TouchForm::Mid) {
+                    PairWords::Default => "Lane keeping full: the truck holds the lane, flick \
+                                           left or right to change lanes."
+                        .to_string(),
+                    PairWords::Moved(lanes) => {
+                        format!("Lane keeping full: the truck holds the lane, {lanes}.")
+                    }
+                    PairWords::Missing => {
+                        "Lane keeping full: the truck holds the lane.".to_string()
+                    }
+                }
             } else if ctx.settings.lane_is_automated() {
                 format!(
                     "Lane keeping full: the truck holds the lane, tap {} or {} to change lanes.",
@@ -230,7 +294,7 @@ impl SettingsCategoryState {
         }
         if matches!(
             field,
-            "curve_callouts" | "predictive_cruise" | "speed_keeper"
+            "curve_callouts" | "predictive_cruise" | "speed_keeper" | "toggle_pedals"
         ) {
             // Input-accessibility aids and information layers, not realism
             // choices: they live outside the presets, so toggling one never
@@ -239,6 +303,7 @@ impl SettingsCategoryState {
             match field {
                 "curve_callouts" => s.curve_callouts = !s.curve_callouts,
                 "predictive_cruise" => s.predictive_cruise = !s.predictive_cruise,
+                "toggle_pedals" => s.toggle_pedals = !s.toggle_pedals,
                 _ => s.speed_keeper = !s.speed_keeper,
             }
             self.announce(ctx);
@@ -279,8 +344,10 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
-    pub(super) fn toggle_units(&mut self, ctx: &mut GameContext, _d: i64) {
-        ctx.settings.imperial_units = !ctx.settings.imperial_units;
+    pub(super) fn cycle_units(&mut self, ctx: &mut GameContext, d: i64) {
+        let order: Vec<&str> = UnitsMode::ALL.iter().map(|mode| mode.key()).collect();
+        let i = cycle_index(&order, &ctx.settings.units, d, 0);
+        ctx.settings.set_units_mode(UnitsMode::ALL[i]);
         self.announce(ctx);
     }
 
@@ -369,6 +436,19 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
+    pub(super) fn cycle_road_hazards(&mut self, ctx: &mut GameContext, d: i64) {
+        let i = cycle_index(&ROAD_HAZARD_MODES, &ctx.settings.road_hazards, d, 0);
+        ctx.settings.road_hazards = ROAD_HAZARD_MODES[i].to_string();
+        self.announce(ctx);
+    }
+
+    pub(super) fn cycle_driving_physics(&mut self, ctx: &mut GameContext, d: i64) {
+        let next = ctx.settings.physics_mode().next(d);
+        ctx.settings.set_physics_mode(next);
+        save_settings(&ctx.settings);
+        self.announce(ctx);
+    }
+
     pub(super) fn cycle_score_display(&mut self, ctx: &mut GameContext, d: i64) {
         let modes = [
             ScoreDisplay::Both,
@@ -430,18 +510,6 @@ impl SettingsCategoryState {
             "real".to_string()
         };
         ctx.apply_volumes(); // re-voices a running engine in place
-        self.announce(ctx);
-    }
-
-    /// Flip between the recorded jake and the classic synth, live.
-    pub(super) fn toggle_jake_voice(&mut self, ctx: &mut GameContext, _d: i64) {
-        let s = &mut ctx.settings;
-        s.jake_voice = if s.jake_voice == "real" {
-            "classic".to_string()
-        } else {
-            "real".to_string()
-        };
-        ctx.apply_volumes(); // re-voices a sounding jake growl in place
         self.announce(ctx);
     }
 
@@ -669,6 +737,14 @@ impl SettingsCategoryState {
         save_settings(&ctx.settings);
         ctx.apply_speech();
         self.announce_speech_preview(ctx, attr);
+    }
+
+    pub(super) fn adjust_event_pan(&mut self, ctx: &mut GameContext, delta: f64) {
+        let next = round_py_n(ctx.settings.event_speech_pan + delta, 2).clamp(-1.0, 1.0);
+        ctx.settings.event_speech_pan = if next.abs() < 1e-6 { 0.0 } else { next };
+        save_settings(&ctx.settings);
+        ctx.apply_speech();
+        self.announce_event_pan_preview(ctx);
     }
 
     pub(super) fn cycle_language(&mut self, ctx: &mut GameContext, d: i64) {

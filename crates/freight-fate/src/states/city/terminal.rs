@@ -2,13 +2,16 @@
 //! (`CityMenuState`).
 
 use ff_core::ambient_bed::BedClaim;
-use ff_core::models::business::{is_owner_operator, COMPANY_DRIVER};
+use ff_core::models::business::{display_rank_for, is_owner_operator, COMPANY_DRIVER};
 use ff_core::models::career_objectives::career_objective;
 use ff_core::models::career_training::{
     is_company_training_profile, training_guidance, TrainingStage,
 };
 use ff_core::models::carrier_fleet::fleet_assignment_text;
-use ff_core::models::economy::{pay_advance_grant, pay_advance_unavailable_reason};
+use ff_core::models::carrier_home_time::CarrierHomeTime;
+use ff_core::models::economy::{
+    cad_per_litre, canada_diesel_usd_per_gal, pay_advance_grant, pay_advance_unavailable_reason,
+};
 use ff_core::models::enforcement;
 use ff_core::models::solvency;
 use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
@@ -27,11 +30,10 @@ use crate::states::career_setback::CareerSetbackNoticeState;
 use crate::states::career_stats::{fully_rested, CareerStatsState};
 use crate::states::city::weather::time_and_weather_lines;
 use crate::states::city::{
-    base_menu_enter, board_candidates, first_day_guidance_active, first_day_orientation_lines,
-    home_terminal, open_freight_market, profile, profile_mut, record_city_duty,
-    warm_dispatch_board, BobtailDestState, BusinessStatusState, EndorsementCourseState,
-    GarageState, PayDebtState, TruckShopState, BACKUP_RESULT_WAIT_S, BOBTAIL_RANGE_MI,
-    DRIVING_SCHOOL_ENABLED,
+    base_menu_enter, first_day_guidance_active, first_day_orientation_lines, open_freight_market,
+    parked_at, profile, profile_mut, record_city_duty, warm_dispatch_board, ApplyToCarrierState,
+    BobtailDestState, BusinessStatusState, EndorsementCourseState, GarageState, PayDebtState,
+    TruckShopState, BACKUP_RESULT_WAIT_S, BOBTAIL_RANGE_MI, DRIVING_SCHOOL_ENABLED,
 };
 use crate::states::driving_core::{town_hand_work_min, WALK_AROUND_MIN};
 use crate::states::driving_school::DrivingSchoolState;
@@ -44,6 +46,10 @@ use super::close_out::CloseOutCareerState;
 use super::truck_status::TruckStatusState;
 
 mod backup;
+mod home_time;
+mod restart;
+
+pub(crate) use restart::at_home_terminal;
 
 const BRIEFING_BACK_CUE: &str = "Choose Back or use a two-finger scrub to return to the terminal.";
 const TERMINAL_QUIT_CUE: &str =
@@ -71,6 +77,19 @@ pub struct CityMenuState {
     briefing_navigation: BriefingNavigation,
     /// This screen's hold on the gate bed, while it is the holder's.
     ambience: Option<BedClaim>,
+    /// The garage has said its home terminal discount on this stay: the
+    /// line plays on the first garage visit after arriving, not every one.
+    garage_discount_said: bool,
+}
+
+/// Where a driver with no carrier is: the city, with no truck parked
+/// anywhere.
+pub fn no_truck_location_line(city_name: &str, city_state: &str) -> String {
+    if city_state.is_empty() {
+        format!("You are in {city_name}.")
+    } else {
+        format!("You are in {city_name}, {city_state}.")
+    }
 }
 
 #[derive(Default, PartialEq, Eq)]
@@ -84,7 +103,7 @@ enum BriefingNavigation {
 /// The wall-clock zone of the city the driver is standing in.
 pub(crate) fn local_zone(ctx: &GameContext) -> TimeZone {
     ctx.world
-        .city(&profile(ctx).current_city)
+        .city(profile(ctx).driver_city())
         .map(|city| city_zone(city))
         .unwrap_or(EASTERN)
 }
@@ -100,6 +119,7 @@ impl CityMenuState {
             after_briefing: false,
             briefing_navigation: BriefingNavigation::default(),
             ambience: None,
+            garage_discount_said: false,
         }
     }
 
@@ -114,10 +134,17 @@ impl CityMenuState {
     /// The Python `title` property: the terminal's name, or "Terminal"
     /// with no career loaded.
     pub fn title_for(ctx: &GameContext) -> String {
-        if ctx.profile.is_none() {
+        let Some(p) = ctx.profile.as_ref() else {
             return "Terminal".to_string();
+        };
+        if p.carrier_home_time() != CarrierHomeTime::Working {
+            return format!("Home in {}", ctx.world.spoken_city(p.driver_city(), None));
         }
-        home_terminal(ctx).name
+        if p.is_unassigned_company_driver() {
+            // No truck to be parked anywhere: the title is just the city.
+            return ctx.world.spoken_city(&p.current_city, None);
+        }
+        parked_at(ctx).name
     }
 
     pub fn title(&self) -> &str {
@@ -137,7 +164,7 @@ impl CityMenuState {
 
     fn first_day_briefing(&mut self, ctx: &mut GameContext) {
         let lines = first_day_orientation_lines(ctx, "");
-        if !crate::device::iphone() {
+        if !crate::device::phone() {
             ctx.push_state(SimpleMenuState::readout("First-day briefing", lines));
             return;
         }
@@ -166,6 +193,42 @@ impl CityMenuState {
         open_freight_market(ctx);
     }
 
+    /// A carried 1.9 career whose carrier changed shape, with no load in
+    /// hand: the terminal offers the one-time carrier choice.
+    pub fn carrier_choice_open(ctx: &GameContext) -> bool {
+        let p = profile(ctx);
+        p.carrier_choice_due()
+            && p.active_trip.is_none()
+            && super::held_load::held_load(p, ctx.world).is_none()
+    }
+
+    fn choose_carrier(&mut self, ctx: &mut GameContext) {
+        let state = super::ChooseCarrierState::new(ctx);
+        ctx.push_state(state);
+    }
+
+    fn choose_carrier_help(ctx: &GameContext) -> String {
+        let p = profile(ctx);
+        let carrier = p
+            .hiring_carrier()
+            .map(|c| c.name.clone())
+            .unwrap_or_default();
+        if p.carrier_still_serves_home() {
+            format!("{carrier} changed where it runs. Stay, or pick who you drive for next.")
+        } else {
+            format!(
+                "{carrier} no longer dispatches from {}. Pick who you drive for next.",
+                ctx.world.spoken_city(&p.carryover_home(), None)
+            )
+        }
+    }
+
+    /// A company driver with no carrier looks for a seat.
+    fn apply_to_carrier(&mut self, ctx: &mut GameContext) {
+        let state = ApplyToCarrierState::new(ctx);
+        ctx.push_state(state);
+    }
+
     fn bobtail(&mut self, ctx: &mut GameContext) {
         // Driving empty is still driving: the same pulled CDL that stops the
         // board stops a bobtail (ported from 2.0, PR #259).
@@ -174,7 +237,12 @@ impl CityMenuState {
             ctx.say(&line);
             return;
         }
-        let mut cands = board_candidates(ctx.world, &profile(ctx).current_city);
+        let p = profile(ctx);
+        let mut cands = ff_core::models::jobs::reachable_cities_with(
+            ctx.world,
+            &p.current_city,
+            p.lane_authority(),
+        );
         cands.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
         let mut nearby: Vec<String> = cands
             .iter()
@@ -195,22 +263,38 @@ impl CityMenuState {
     }
 
     fn garage_label(ctx: &GameContext) -> String {
-        let region = ctx
+        let (region, state_code) = ctx
             .world
             .city(&profile(ctx).current_city)
-            .map(|c| c.region.clone())
+            .map(|c| (c.region.clone(), c.state_code.clone()))
             .unwrap_or_default();
-        let price = ctx.economy.fuel_price(&region);
+        let price = ctx.economy.fuel_price_at(&region, &state_code);
         let live = if ctx.economy.live_national_price().is_some() {
             ", this week's price"
         } else {
             ""
         };
+        let canadian = canada_diesel_usd_per_gal(&state_code).is_some();
+        if !ctx.settings.imperial() {
+            return format!(
+                "Garage: fuel {}{live}",
+                ctx.settings.diesel_price_text(price, canadian)
+            );
+        }
+        if canadian {
+            return format!(
+                "Garage: fuel {} per gallon, {} Canadian dollars a liter{live}",
+                fmt_f(price, 2),
+                fmt_f(cad_per_litre(price), 2)
+            );
+        }
         format!("Garage: fuel {} per gallon{live}", fmt_f(price, 2))
     }
 
     fn garage(&mut self, ctx: &mut GameContext) {
-        ctx.push_state(GarageState::new());
+        let said = self.garage_discount_said;
+        self.garage_discount_said |= GarageState::home_discount_applies(ctx);
+        ctx.push_state(GarageState::new().with_discount_said(said));
     }
 
     fn business_status(&mut self, ctx: &mut GameContext) {
@@ -231,7 +315,8 @@ impl CityMenuState {
     }
 
     fn endorsement_courses(&mut self, ctx: &mut GameContext) {
-        ctx.push_state(EndorsementCourseState::new());
+        let words = profile(ctx).home_words();
+        ctx.push_state(EndorsementCourseState::new_in(words));
     }
 
     fn pay_advance_label(ctx: &GameContext) -> String {
@@ -246,6 +331,9 @@ impl CityMenuState {
     /// `_pay_advance_available`.
     pub fn pay_advance_available(ctx: &GameContext) -> bool {
         let p = profile(ctx);
+        if p.is_unassigned_company_driver() {
+            return false; // an advance comes from a dispatcher, and there is none
+        }
         // An advance is only ever offered below ten dollars of cash, so a
         // driver already having a balance collected would be offered one after
         // every single run, forever, borrowing against money that is already
@@ -357,11 +445,14 @@ impl CityMenuState {
 
     /// `_sleep`: a full night in the terminal bunk room.
     pub fn sleep(&mut self, ctx: &mut GameContext) {
-        if fully_rested(profile(ctx)) && !self.confirm_sleep_rested {
+        let at_home = profile(ctx).carrier_home_time() != CarrierHomeTime::Working;
+        let was_blocked = profile(ctx).hos.personal_travel.blocks_dispatch();
+        if !was_blocked && fully_rested(profile(ctx)) && !self.confirm_sleep_rested {
             self.confirm_sleep_rested = true;
             ctx.audio.play("ui/warning");
             if ctx.touch_hints() {
-                ctx.say("Already rested. Double tap again to sleep anyway.");
+                let line = "Already rested. Double tap again to sleep anyway.";
+                ctx.say(&ctx.bindings.menu_line(line));
             } else {
                 ctx.say("Already rested. Enter again to sleep anyway.");
             }
@@ -375,28 +466,62 @@ impl CityMenuState {
             p.game_hours += 10.0;
             (before_fatigue, start, p.game_hours)
         };
-        record_city_duty(ctx, "sleeper_berth", start, end, "terminal sleep");
-        {
+        if at_home {
+            record_city_duty(ctx, "off_duty", start, end, "sleep at home");
+        } else {
+            record_city_duty(ctx, "sleeper_berth", start, end, "terminal sleep");
+        }
+        let mode = ctx.settings.hos_mode.clone();
+        let (cycle_restarted, used_up) = {
             let p = profile_mut(ctx);
-            p.hos.sleep();
+            let cycle_before = p.hos.cycle_used_min();
+            if at_home {
+                p.hos.off_duty(hos::SLEEP_MIN);
+            } else {
+                p.hos.sleep();
+            }
             p.fatigue = hos::rest_sleep(p.fatigue, hos::SLEEP_MIN);
             let day = p.market_day();
             p.market.advance_to(day);
-        }
+            (
+                p.hos.cycle_restarted_since(cycle_before),
+                p.hos.cycle_still_used_up_text(&mode),
+            )
+        };
         ctx.save_profile();
         ctx.audio.play("ui/notify");
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
-        ctx.say(&format!(
-            "Slept 10 hours. It is {}, {}.",
+        // The week starting over is news; every other night is not.
+        let cycle = if cycle_restarted && hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
+            " Weekly hours reset."
+        } else {
+            ""
+        };
+        let board_note = if was_blocked && !at_home {
+            " Dispatch board open."
+        } else {
+            ""
+        };
+        // A night that leaves the cycle used up says how much more rest
+        // restarts it, so the restart row is not the only place to learn it.
+        let slept = format!(
+            "Slept 10 hours. It is {}, {}.{cycle}{board_note}",
             clock_text(hour),
             time_of_day(hour)
-        ));
+        );
+        match used_up {
+            Some(used_up) => ctx.say(&format!("{slept} {used_up}")),
+            None => ctx.say(&slept),
+        }
         // The same judgement as a rest stop's: asleep before the band
         // where the nods begin.
         if Alertness::from_fatigue(before_fatigue) < Alertness::Severe {
             ctx.award_achievement("sleep_before_exhaustion");
         }
+        ctx.award_restart_badges(at_home || at_home_terminal(ctx));
+        // The restart row reads the rest so far, or goes once it is done.
+        self.refresh(ctx, true);
     }
 
     /// Sit out the rest of a CDL suspension in one go.
@@ -405,12 +530,20 @@ impl CityMenuState {
     /// accessibility problem dressed up as realism, so the terminal lets the
     /// driver wait it out and says exactly what that costs in game time.
     pub fn wait_out_suspension(&mut self, ctx: &mut GameContext) {
-        let hours = {
+        let (hours, noun) = {
             let p = profile(ctx);
-            p.driving_record.hours_left(p.game_hours)
+            let record = &p.driving_record;
+            (
+                record.hours_left(p.game_hours),
+                enforcement::status_noun(record),
+            )
         };
+        let licence = profile(ctx).home_words().licence();
         if hours <= 0.0 {
-            ctx.say("Your CDL is clear. Nothing to wait out.");
+            match licence {
+                Some(licence) => ctx.say(&format!("Your {licence} is clear. Nothing to wait out.")),
+                None => ctx.say("Your CDL is clear. Nothing to wait out."),
+            }
             return;
         }
         let (start, end) = {
@@ -419,12 +552,18 @@ impl CityMenuState {
             p.game_hours += hours;
             (start, p.game_hours)
         };
-        record_city_duty(ctx, "off_duty", start, end, "CDL suspension");
+        record_city_duty(ctx, "off_duty", start, end, &format!("CDL {noun}"));
         {
             let p = profile_mut(ctx);
             let now = p.game_hours;
             p.driving_record.serve_until(now);
-            p.hos.sleep();
+            // The whole wait is off duty on the hours clock, so a long
+            // suspension ages the cycle out and restarts it.
+            if hours * 60.0 >= hos::SLEEP_MIN {
+                p.hos.off_duty(hours * 60.0);
+            } else {
+                p.hos.sleep();
+            }
             p.fatigue = hos::rest_sleep(p.fatigue, hours * 60.0);
             let day = p.market_day();
             p.market.advance_to(day);
@@ -433,11 +572,52 @@ impl CityMenuState {
         ctx.audio.play("ui/notify");
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
-        ctx.say(&format!(
-            "Suspension served, CDL clear. It is {}, {}.",
-            clock_text(hour),
-            time_of_day(hour)
-        ));
+        let py_capitalize = crate::states::city::py_capitalize(noun);
+        let clock_text = clock_text(hour);
+        let time_of_day = time_of_day(hour);
+        ctx.say(&match licence {
+            Some(licence) => format!(
+                "{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+            ),
+            None => {
+                format!("{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}.")
+            }
+        });
+        self.refresh(ctx, true);
+    }
+
+    /// The "Take time off here" row, at the terminal or on the home menu.
+    /// At home the screen names the home city and goes back to home.
+    fn time_off_item(ctx: &GameContext) -> MenuItem<Self> {
+        MenuItem::new("Take time off here", |_s: &mut Self, ctx| {
+            let state = if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+                crate::states::city::TimeOffState::at_home()
+            } else {
+                crate::states::city::TimeOffState::new()
+            };
+            ctx.push_state(state);
+        })
+        .help(if hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
+            "Take one to three days off. Two or more days reset your weekly hours."
+        } else {
+            "Take one to three days off."
+        })
+    }
+
+    fn wait_out_suspension_item(ctx: &GameContext) -> Option<MenuItem<Self>> {
+        let p = profile(ctx);
+        let record = &p.driving_record;
+        (record.suspended(p.game_hours) && !record.lifetime_disqualified).then(|| {
+            MenuItem::new(
+                enforcement::wait_out_label(record, p.home_words()),
+                |s: &mut Self, ctx| s.wait_out_suspension(ctx),
+            )
+            .help(format!(
+                "Waits out the {} in one go. The clock jumps to the day it ends. Your \
+                 money, truck and record stay as they are.",
+                enforcement::status_noun(record)
+            ))
+        })
     }
 
     /// Background checks that cleared, and grants worth hearing twice.
@@ -451,8 +631,10 @@ impl CityMenuState {
         let (activated, reminders) = {
             let p = profile_mut(ctx);
             let now = p.game_hours;
-            let activated = p.career.activate_pending(now, false);
-            let reminders = p.career.take_unacknowledged_grants();
+            let words = p.home_words();
+            let mut activated = p.career.activate_pending_in(now, false, words);
+            activated.extend(p.approve_border_authority_if_due(false));
+            let reminders = p.career.take_unacknowledged_grants_in(words);
             if !activated.is_empty() {
                 p.dispatch_board_cache = None;
             }
@@ -469,6 +651,21 @@ impl CityMenuState {
         }
     }
 
+    /// The one-time line for experience earned past level 30 before the
+    /// ladder went to 40. Said here and never at the wheel, saved at once so
+    /// it is never said twice, and left owed by a quit before a terminal.
+    fn check_banked_levels(&mut self, ctx: &mut GameContext) {
+        let line = {
+            let p = profile_mut(ctx);
+            let title = display_rank_for(&*p).title;
+            p.career.take_banked_levels_line(title)
+        };
+        if let Some(line) = line {
+            ctx.save_profile();
+            ctx.say_with(line, Say::queued());
+        }
+    }
+
     /// Speak a trust-band change, once, when it changes -- never on a timer.
     ///
     /// The band now answers to the license and to what the driver owes as
@@ -477,6 +674,9 @@ impl CityMenuState {
     /// whether the career has slowed. All of it is available on demand from
     /// Career stats; none of it is ever repeated on a timer.
     fn check_standing(&mut self, ctx: &mut GameContext) {
+        if profile(ctx).is_unassigned_company_driver() {
+            return; // no carrier, so no dispatcher and no trust band to speak
+        }
         let score_display = ctx.settings.score_display;
         let line = {
             let p = profile_mut(ctx);
@@ -532,27 +732,57 @@ impl CityMenuState {
     }
 
     /// A company driver the carrier will no longer keep on the insurance.
+    /// The fallback rule (plan section 5) picks who takes them on from their
+    /// home city (derived on saves without one); when nobody hires there
+    /// they have no carrier.
     pub fn check_carrier_termination(&mut self, ctx: &mut GameContext) {
-        if !enforcement::carrier_termination_due(profile(ctx)) {
-            return;
+        if let Some(line) = self.take_carrier_termination(ctx) {
+            ctx.audio.play("ui/error");
+            ctx.say(&line);
         }
-        let former = {
+    }
+
+    /// Apply a due carrier termination and return what to say about it, or
+    /// `None` when none is due. The rows and title are rebuilt for the new
+    /// state (a driver left with no carrier has no truck rows), so the hub
+    /// line spoken after it describes the terminal as it now is.
+    fn take_carrier_termination(&mut self, ctx: &mut GameContext) -> Option<String> {
+        if !enforcement::carrier_termination_due(profile(ctx)) {
+            return None;
+        }
+        let (former, taken_on, near) = {
             let p = profile_mut(ctx);
             let former = p.carrier_name.clone();
+            let firing_key = p.carrier_key.clone();
+            let near = p.let_go_near_phrase();
             p.driving_record.carrier_terminations += 1;
-            p.carrier_key = enforcement::LAST_CHANCE_CARRIER_KEY.to_string();
-            p.carrier_name = enforcement::LAST_CHANCE_CARRIER_NAME.to_string();
-            p.dispatch_board_cache = None;
-            former
+            let taken_on = p
+                .take_fallback_after_let_go(&firing_key)
+                .map(|c| c.name.clone());
+            (former, taken_on, near)
         };
         ctx.mark_meaningful_play(MeaningfulPlayReason::BusinessChanged);
         ctx.save_profile();
-        ctx.audio.play("ui/error");
-        ctx.say(&format!(
-            "{former} ended your employment over your safety record. You now drive for {}: \
-             lower pay, shorter freight. Your money, levels and belongings stay.",
-            enforcement::LAST_CHANCE_CARRIER_NAME
-        ));
+        // A driver left with no carrier trades the dispatch board for
+        // "Apply to a carrier", so the rows are rebuilt.
+        self.menu.title = Self::title_for(ctx);
+        self.refresh(ctx, true);
+        let opening = format!("{former} ended your employment over your safety record.");
+        let kept = "Your money, levels and belongings stay.";
+        let line = match taken_on {
+            Some(name) if name == enforcement::LAST_CHANCE_CARRIER_NAME => {
+                format!("{opening} You now drive for {name}: lower pay, shorter freight. {kept}")
+            }
+            Some(name) => format!(
+                "{opening} {name}, which hires near {near}, took you on knowing your record. \
+                 {kept}"
+            ),
+            None => format!(
+                "{opening} No carrier that hires near {near} can take you on right now. \
+                 {kept} Choose Apply to a carrier when you are ready."
+            ),
+        };
+        Some(line)
     }
 
     fn logbook(&mut self, ctx: &mut GameContext) {
@@ -592,6 +822,14 @@ impl Menu for CityMenuState {
 
     fn enter(&mut self, ctx: &mut GameContext) {
         self.confirm_sleep_rested = false;
+        // Every screen in town speaks in the city's own units (Automatic).
+        let country = ctx
+            .world
+            .city(profile(ctx).driver_city())
+            .map(|city| city.country.clone())
+            .unwrap_or_default();
+        ctx.settings
+            .move_units(ff_core::units::UnitsEvent::ScreenAt(country));
         // Entering -- first arrival or coming back from a submenu -- drops any
         // backup announcement still owed to an earlier save: spoken text is
         // the interface, and a stale "Backed up to the cloud" landing minutes
@@ -602,6 +840,10 @@ impl Menu for CityMenuState {
             select_menu_music_sequence(ctx.profile.as_ref().map(|p| p as &dyn MenuMusicProfile));
         let refs: Vec<&str> = sequence.iter().map(String::as_str).collect();
         ctx.play_music_sequence("menu", &refs);
+        if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+            base_menu_enter(self, ctx);
+            return;
+        }
         self.ambience = Some(ctx.claim_ambient("poi/facility_gate"));
         // Parked at the terminal the truck's location is known: warm the live
         // weather now so the next drive starts on real conditions, not
@@ -658,18 +900,62 @@ impl Menu for CityMenuState {
         Some(PresenceState::new("At the terminal", &detail))
     }
 
+    /// Between loads the driver stays on the drivers list as at the
+    /// terminal, once they have driven this session; quitting to the main
+    /// menu or half an hour here takes them off (`ff_core::online_duty`).
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::terminal)
+    }
+
     fn announce_entry(&mut self, ctx: &mut GameContext) {
         let interrupt = !self.queue_entry_announcement;
         self.queue_entry_announcement = false;
         let after_briefing = std::mem::take(&mut self.after_briefing);
+        if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+            self.announce_home_time(ctx, interrupt);
+            return;
+        }
+        // A career-changing setback goes first and takes the screen: nothing
+        // else the terminal has to say survives being read over the top of
+        // it, and the hub line and the current row would describe the seat
+        // or the truck that just went. The notice speaks alone; leaving it
+        // re-enters this menu, which then speaks the rebuilt hub.
+        if self.check_career_setback(ctx) {
+            return;
+        }
+        // A carrier letting the driver go is applied and said first, so the
+        // hub line and the current row that follow describe the terminal as
+        // it now is, not the seat that just ended. A money setback owed at
+        // the same visit has already taken the screen (above), so the
+        // record review waits for the next visit then, as before.
+        let fired = if solvency::career_setback_owed(profile(ctx)) {
+            None
+        } else {
+            self.take_carrier_termination(ctx)
+        };
+        // A choice whose carrier is already gone (a termination just now,
+        // or own authority) is settled and never said.
+        if profile_mut(ctx).settle_stale_carrier_choice() {
+            ctx.save_profile();
+            self.refresh(ctx, true);
+        }
+        let interrupt = match fired {
+            Some(firing) => {
+                ctx.audio.play("ui/error");
+                ctx.say_with(firing, Say::new().interrupt(interrupt));
+                false
+            }
+            None => interrupt,
+        };
         let line = {
             let p = profile(ctx);
             let world = ctx.world;
-            let city_name = world
+            let (city_name, city_state) = world
                 .city(&p.current_city)
-                .map(|c| c.name.clone())
-                .unwrap_or_else(|_| p.current_city.clone());
-            let terminal = home_terminal(ctx);
+                .map(|c| (c.name.clone(), c.state.clone()))
+                .unwrap_or_else(|_| (p.current_city.clone(), String::new()));
+            let parked = parked_at(ctx);
             // Level, title and business status live in Career stats, and the
             // objective in Career plan (or the first-day briefing): the entry
             // line is where you are and what you have.
@@ -678,7 +964,7 @@ impl Menu for CityMenuState {
             // over says so in full: what stopped, what stays, and the one
             // way to remove it.
             let cdl = if enforcement::career_ended(p) {
-                format!(" {}", enforcement::career_ended_text())
+                format!(" {}", enforcement::career_ended_text(p.home_words()))
             } else if p.driving_record.suspended(p.game_hours) {
                 format!(" {}.", enforcement::career_menu_status(p))
             } else {
@@ -702,33 +988,69 @@ impl Menu for CityMenuState {
                 } else {
                     format!("{} dollars.", fmt_grouped(p.money(), 0))
                 }
-            } else {
-                // "Sheboygan Company Yard in Sheboygan" says the city twice.
-                let short_city = city_name.split(',').next().unwrap_or(&city_name).trim();
-                let place = if terminal.name.contains(short_city) {
-                    terminal.spoken_name()
-                } else {
-                    format!("{} in {city_name}", terminal.spoken_name())
-                };
+            } else if p.is_unassigned_company_driver() {
+                // With no carrier there is no truck to be parked: say where the
+                // driver is and that the seat and truck are gone. That wins
+                // over an impound lot too -- a company driver fired after a
+                // felony tow has no truck in the lot to be parked with.
                 format!(
-                    "{place}. {} dollars.{cdl}{record}",
+                    "{} No carrier and no truck until a carrier assigns you one. \
+                     {} dollars.{cdl}{record}",
+                    no_truck_location_line(&city_name, &city_state),
                     fmt_grouped(p.money(), 0)
                 )
+            } else {
+                // One sentence per shape rather than a place clause pasted
+                // into a shared one, so each reads whole to the translator.
+                match parked.kind {
+                    // An impound lot is in the city, not a "service area"
+                    // (which reads as a turnpike travel plaza).
+                    ff_core::models::home_base::ParkedKind::Impound => format!(
+                        "{}. {} dollars.{cdl}{record}",
+                        crate::states::city::upper_first(
+                            &ff_core::models::home_base::impound_lot_text(world, &p.current_city),
+                        ),
+                        fmt_grouped(p.money(), 0)
+                    ),
+                    // Nothing honest names a place: the city is where the
+                    // truck is.
+                    ff_core::models::home_base::ParkedKind::City => format!(
+                        "{city_name}. {} dollars.{cdl}{record}",
+                        fmt_grouped(p.money(), 0)
+                    ),
+                    _ => {
+                        // "Sheboygan Company Yard in Sheboygan" says the city twice.
+                        let short_city = city_name.split(',').next().unwrap_or(&city_name).trim();
+                        let place = if parked.name.contains(short_city) {
+                            parked.name.clone()
+                        } else {
+                            format!("{} in {city_name}", parked.name)
+                        };
+                        format!(
+                            "{place}. {} dollars.{cdl}{record}",
+                            fmt_grouped(p.money(), 0)
+                        )
+                    }
+                }
             }
         };
         if !line.is_empty() {
             ctx.say_with(line, Say::new().interrupt(interrupt));
         }
+        if Self::carrier_choice_open(ctx) {
+            if let Some(notice) = profile(ctx).carrier_choice_notice() {
+                ctx.audio.play("ui/notify");
+                ctx.say_with(notice, Say::queued());
+            }
+        }
         let current = self.current_text(ctx);
         ctx.say_with(current, Say::queued().review(false));
-        // A career-changing setback goes first and takes the screen: nothing
-        // else the terminal has to say survives being read over the top of it.
-        if self.check_career_setback(ctx) {
-            return;
-        }
-        self.check_carrier_termination(ctx);
         self.check_standing(ctx);
         self.check_credentials(ctx);
+        self.check_banked_levels(ctx);
+        // After a let-go line, or on a career that was let go and taken on
+        // before the badge existed.
+        ctx.award_rehire_badge();
         if self.briefing_navigation == BriefingNavigation::Returning {
             self.briefing_navigation = BriefingNavigation::Complete;
             ctx.say_with(TERMINAL_QUIT_CUE, Say::queued());
@@ -737,18 +1059,43 @@ impl Menu for CityMenuState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let p = profile(ctx);
+        let canadian = p.home_words().is_canadian();
+        if p.carrier_home_time() != CarrierHomeTime::Working {
+            return Self::home_time_items(ctx);
+        }
         let status = if p.business_status.is_empty() {
             COMPANY_DRIVER
         } else {
             p.business_status.as_str()
         };
-        let mut items: Vec<MenuItem<Self>> =
+        // No carrier means no assigned truck: it went back to the yard (or,
+        // after a repossession, to the lender), so the truck rows go too.
+        let no_carrier = p.is_unassigned_company_driver();
+        let mut items: Vec<MenuItem<Self>> = if no_carrier {
+            // No carrier, so no dispatch: the one way back to freight is a
+            // seat, and it sits where the dispatch board would.
+            vec![MenuItem::new("Apply to a carrier", |s: &mut Self, ctx| {
+                s.apply_to_carrier(ctx)
+            })
+            .help(
+                "Carriers that would take you on from your home. There is no dispatch \
+                 board until one does.",
+            )]
+        } else if Self::carrier_choice_open(ctx) {
+            // The carried career's one choice sits where the board would;
+            // the board opens again once it is made.
+            vec![MenuItem::new("Choose a carrier", |s: &mut Self, ctx| {
+                s.choose_carrier(ctx)
+            })
+            .help(Self::choose_carrier_help(ctx))]
+        } else {
             vec![
                 MenuItem::new("Dispatch board", |s: &mut Self, ctx| s.job_board(ctx)).help(
                     "Loads from local freight facilities. New company hires get an assigned \
                      load, load choice opens with seniority.",
                 ),
-            ];
+            ]
+        };
         // Owner-operator business stays off a company driver's menus (owner,
         // 2026-09-28): the carrier assigns the tractor, and the buy-in lives
         // under Business status.
@@ -764,27 +1111,101 @@ impl Menu for CityMenuState {
         // fuel. Company drivers will get ASSIGNED repositions from
         // dispatch instead (ROADMAP).
         if is_owner_operator(status) {
+            // In Alaska the help also names the ferry, where an
+            // owner-operator who wants out without a load already looks
+            // (director, 2026-11-30). Whole lines, so each is translated.
+            let bobtail_help = if crate::states::city::in_alaska(ctx) {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay. The ferry to Bellingham sails from Haines and Skagway."
+            } else {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay."
+            };
+            // No road leaves a town only the ferry reaches, so the row
+            // would lead nowhere there.
+            if !crate::states::city::ferry::no_road_here(ctx) {
+                items.push(
+                    MenuItem::new(
+                        "Drive to a nearby city without a trailer",
+                        |s: &mut Self, ctx| s.bobtail(ctx),
+                    )
+                    .help(bobtail_help),
+                );
+            }
+            // The same owner-operator test as the bobtail (the director's
+            // decision of 2026-11-30, following the owner's 2026-08-20
+            // bobtail ruling): the truck is the driver's to put on a ship.
+            if crate::states::city::has_sailings(ctx) {
+                items.push(
+                    MenuItem::new("Ferry sailings", |_s: &mut Self, ctx| {
+                        let state = crate::states::city::FerrySailingsState::new(ctx);
+                        ctx.push_state(state);
+                    })
+                    .help(crate::states::city::ferry_row_help(ctx)),
+                );
+            }
+        }
+        if !no_carrier {
+            let here_key = ctx.world.resolve_city_key(&p.current_city);
+            // An owner-operator has no home menu, so a truck parked at home
+            // offers the days off here (owner, 2026-12-12).
+            let owner_at_home = is_owner_operator(status)
+                && ff_core::models::home_base::is_at_home_for_restart(
+                    ctx.world,
+                    &p.current_city,
+                    &p.home_city,
+                    &p.home_terminal_city,
+                );
+            if p.hos.destination_goal.arrived_city() == Some(here_key.as_str())
+                || p.hos.personal_travel.blocks_dispatch()
+                || owner_at_home
+            {
+                items.push(Self::time_off_item(ctx));
+            }
+            let goal_label = match &p.hos.destination_goal {
+                ff_core::models::destination_goal::DestinationGoalState::None => {
+                    "Destination request: none".to_string()
+                }
+                ff_core::models::destination_goal::DestinationGoalState::WorkingToward { city } => {
+                    format!("Destination request: {}", ctx.world.spoken_city(city, None))
+                }
+                ff_core::models::destination_goal::DestinationGoalState::Arrived { city } => {
+                    format!(
+                        "Destination request: arrived in {}",
+                        ctx.world.spoken_city(city, None)
+                    )
+                }
+            };
+            let has_goal = !matches!(
+                p.hos.destination_goal,
+                ff_core::models::destination_goal::DestinationGoalState::None
+            );
             items.push(
-                MenuItem::new(
-                    "Drive to a nearby city without a trailer",
-                    |s: &mut Self, ctx| s.bobtail(ctx),
-                )
+                MenuItem::new(goal_label, move |_s: &mut Self, ctx| {
+                    if has_goal {
+                        ctx.push_state(crate::states::city::DestinationGoalMenuState::new());
+                    } else {
+                        ctx.push_state(crate::states::city::DestinationRegionPickerState::new(1));
+                    }
+                })
                 .help(
-                    "Drive empty to a nearby city for its dispatch board. Costs fuel and hours \
-                     of service, no load, no pay.",
+                    "Ask dispatch to favor paid loads heading toward any city on the map, or \
+                     clear your current request.",
                 ),
             );
         }
-        items.push(
-            MenuItem::new(
-                Label::dynamic(|_s: &Self, ctx| Self::garage_label(ctx)),
-                |s: &mut Self, ctx| s.garage(ctx),
-            )
-            .help(
-                "Fuel and repairs. Company drivers bill the carrier account, owner-operators \
-                 pay their own.",
-            ),
-        );
+        if !no_carrier {
+            items.push(
+                MenuItem::new(
+                    Label::dynamic(|_s: &Self, ctx| Self::garage_label(ctx)),
+                    |s: &mut Self, ctx| s.garage(ctx),
+                )
+                .help(
+                    "Fuel and repairs. Company drivers bill the carrier account, \
+                     owner-operators pay their own.",
+                ),
+            );
+        }
         items.push(
             MenuItem::new("Business status", |s: &mut Self, ctx| {
                 s.business_status(ctx)
@@ -795,10 +1216,13 @@ impl Menu for CityMenuState {
             ),
         );
         items.push(
-            MenuItem::new("Career stats", |s: &mut Self, ctx| s.stats(ctx)).help(
+            MenuItem::new("Career stats", |s: &mut Self, ctx| s.stats(ctx)).help(if canadian {
+                "Level, reputation, dispatch trust, driving record and licence, balance and debt, \
+                 training and certificates, lifetime numbers, and rest."
+            } else {
                 "Level, reputation, dispatch trust, driving record and CDL, balance and debt, \
-                 endorsements, lifetime numbers, and rest.",
-            ),
+                 endorsements, lifetime numbers, and rest."
+            }),
         );
         items.push(
             MenuItem::new("Achievements", |_s: &mut Self, ctx| {
@@ -810,11 +1234,14 @@ impl Menu for CityMenuState {
             MenuItem::new("Licenses and training", |s: &mut Self, ctx| {
                 s.endorsement_courses(ctx)
             })
-            .help(
+            .help(if canadian {
+                "Carrier certificates, licence training, the dangerous goods certificate and the \
+                 port pass. Courses cost money and game time, and some add a wait."
+            } else {
                 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV \
                  certificate. Courses cost money and game time, some add a background check \
-                 wait.",
-            ),
+                 wait."
+            }),
         );
         if DRIVING_SCHOOL_ENABLED {
             items.push(
@@ -824,27 +1251,33 @@ impl Menu for CityMenuState {
                 ),
             );
         }
-        items.push(
-            MenuItem::new("Truck status", |s: &mut Self, ctx| s.truck_status(ctx))
-                .help("Assignment, eligibility, fuel, condition, wear, grime, and snow chains."),
-        );
-        items.push(
-            MenuItem::new("Walk around the truck", |s: &mut Self, ctx| {
-                s.walk_around(ctx)
-            })
-            .help(format!(
-                "A pre-trip walk-around: what a roadside inspector would find on the tractor. \
-                 {} minutes on duty.",
-                ff_core::pyfmt::fmt_f(town_hand_work_min(ctx, WALK_AROUND_MIN), 0)
-            )),
-        );
+        if !no_carrier {
+            items.push(
+                MenuItem::new("Truck status", |s: &mut Self, ctx| s.truck_status(ctx)).help(
+                    "Assignment, eligibility, fuel, condition, wear, grime, and snow chains.",
+                ),
+            );
+            items.push(
+                MenuItem::new("Walk around the truck", |s: &mut Self, ctx| {
+                    s.walk_around(ctx)
+                })
+                .help(format!(
+                    "A pre-trip walk-around: what a roadside inspector would find on the \
+                     tractor. {}",
+                    hos::work_minutes_sentence(
+                        &ctx.settings.hos_mode,
+                        town_hand_work_min(ctx, WALK_AROUND_MIN)
+                    )
+                )),
+            );
+        }
         items.push(
             MenuItem::new("Time and weather", |s: &mut Self, ctx| s.time_weather(ctx))
                 .help("Clock, career day, and the conditions outside."),
         );
         items.push(
             MenuItem::new("Logbook", |s: &mut Self, ctx| s.logbook(ctx))
-                .help("Recent logbook entries."),
+                .help("Your hours left to drive, then recent logbook entries."),
         );
         items.push(
             MenuItem::new("Sleep 10 hours", |s: &mut Self, ctx| s.sleep(ctx)).help(
@@ -852,6 +1285,8 @@ impl Menu for CityMenuState {
                  advances 10 hours.",
             ),
         );
+        items.extend(Self::restart_items(ctx));
+        items.extend(Self::park_for_home_time_items(ctx));
         items.push(
             MenuItem::new("Save game", |s: &mut Self, ctx| s.save(ctx)).help("Saves the career."),
         );
@@ -863,7 +1298,7 @@ impl Menu for CityMenuState {
             MenuItem::new("Quit to main menu", |s: &mut Self, ctx| {
                 s.quit_to_main_menu(ctx)
             })
-            .help(if crate::device::iphone() {
+            .help(if crate::device::phone() {
                 TERMINAL_QUIT_CUE
             } else {
                 "Save your career and return to the title menu."
@@ -884,20 +1319,10 @@ impl Menu for CityMenuState {
                     .help("The next career objective and the dispatch it suggests."),
             );
         }
-        let record = &p.driving_record;
-        if record.suspended(p.game_hours) && !record.lifetime_disqualified {
-            items.insert(
-                1,
-                MenuItem::new("Wait out the CDL suspension", |s: &mut Self, ctx| {
-                    s.wait_out_suspension(ctx)
-                })
-                .help(
-                    "Sits out the suspension in one go. The clock jumps to the day it clears, \
-                     money, truck, and record untouched.",
-                ),
-            );
+        if let Some(item) = Self::wait_out_suspension_item(ctx) {
+            items.insert(1, item);
         }
-        if record.lifetime_disqualified {
+        if p.driving_record.lifetime_disqualified {
             // Last on the list, after Quit: the one destructive act on this
             // screen, never where a driver arrowing for the board lands on it.
             items.push(

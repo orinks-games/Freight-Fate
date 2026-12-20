@@ -1,5 +1,6 @@
 //! The cargo catalog and the facility / market tables (the top of `jobs.py`).
 
+use crate::models::country_words::CountryWords;
 use indexmap::IndexMap;
 use once_cell::sync::Lazy;
 
@@ -34,6 +35,10 @@ pub struct CargoType {
     /// Longer-combination-vehicle freight: only offered when both endpoint
     /// states are on the frozen LCV network (23 CFR 658 Appendix C).
     pub lcv_lanes: bool,
+    /// STAA twin 28s (`parcel_doubles`): only offered / routed on the
+    /// National Network approximation plus reasonable access (see
+    /// `data::national_network`).
+    pub national_network: bool,
 }
 
 impl CargoType {
@@ -56,6 +61,7 @@ impl CargoType {
             tank: false,
             baffled: false,
             lcv_lanes: false,
+            national_network: false,
         }
     }
 
@@ -85,6 +91,13 @@ impl CargoType {
         }
     }
 
+    const fn national_network(self) -> Self {
+        CargoType {
+            national_network: true,
+            ..self
+        }
+    }
+
     const fn equipment(self, equipment: &'static str) -> Self {
         CargoType { equipment, ..self }
     }
@@ -93,6 +106,13 @@ impl CargoType {
     /// one-credential view the XP and badge layers read.
     pub fn primary_credential(&self) -> Option<&'static str> {
         self.credentials.first().copied()
+    }
+
+    /// Fresh food and refrigerated goods need the trailer TRU.
+    pub fn needs_reefer(&self) -> bool {
+        self.key == "food"
+            || self.key == "refrigerated"
+            || self.credentials.contains(&"refrigerated")
     }
 
     /// The credentials in `held` still missing for this cargo, in catalog
@@ -228,9 +248,10 @@ pub static CARGO_CATALOG: Lazy<IndexMap<&'static str, CargoType>> = Lazy::new(||
         )
         .fragile(),
         // Twin 28-foot trailers: the parcel networks' linehaul workhorse.
-        // STAA doubles are legal on the National Network in every state --
-        // the freeze only bites the longer combinations -- so the T
-        // endorsement alone opens this freight coast to coast.
+        // STAA doubles are federally guaranteed on the National Network
+        // (and reasonable access off it); the freeze only bites longer
+        // combinations. The T endorsement opens the freight, and the
+        // National Network route gate keeps it on legal lanes.
         //
         // Parcel fills a pup's space long before its weight: two pups of
         // boxes run about 6 to 15 tonnes. The set is also some 4 tonnes
@@ -244,7 +265,24 @@ pub static CARGO_CATALOG: Lazy<IndexMap<&'static str, CargoType>> = Lazy::new(||
             (6.0, 15.0),
             &["doubles_triples"],
         )
-        .min_level(8),
+        .min_level(8)
+        .national_network(),
+        // Live cattle, in a livestock trailer. No CDL endorsement covers
+        // animals (49 CFR 383.93); what the packers ask for is the free Beef
+        // Quality Assurance Transportation certificate, so the credential is
+        // a carrier certificate. The weight is what a pot carries under
+        // 80,000 pounds: about 49,000 pounds of cattle, 22.2 tonnes. The
+        // rate is assumed (no current per-mile figure was found), set
+        // between refrigerated goods and electronics. Fragility comes from
+        // `CARGO_FRAGILITY`; the cattle's own footing is `sim::livestock`.
+        CargoType::plain(
+            "livestock",
+            "live cattle",
+            3.10,
+            (18.0, 22.2),
+            &["livestock_handling"],
+        )
+        .min_level(5),
         // Placarded loads: the freight the H endorsement exists for. The
         // catalog's plain "chemicals" class stays non-placarded packaged
         // goods; this is the tanker-adjacent dry side -- drums, cylinders,
@@ -298,18 +336,19 @@ pub static CARGO_CATALOG: Lazy<IndexMap<&'static str, CargoType>> = Lazy::new(||
             (12.0, 24.0),
             &["twic"],
         )
-        .min_level(18)
-        .equipment("intermodal container chassis"),
-        // Turnpike doubles: two long trailers on the corridors whose networks
-        // were frozen into law in 1991. The game keeps the combination at
-        // legal GVW -- raising the weight ceiling on the frozen network is
-        // the oversize-permit economy's job, on the roadmap.
+        .min_level(18),
+        // 48-foot turnpike doubles on the classic LCV turnpike corridors
+        // (see `data::lcv_turnpikes`). Distinct from STAA 28-foot pups. Needs
+        // the doubles endorsement and the LCV certificate. Never placarded /
+        // hazmat -- hazmat in doubles is not modeled. The board keeps the
+        // combination under the route's LCV cap (`models::doubles`), with
+        // both trailers and the dolly in the tare.
         CargoType::plain(
             "turnpike_doubles",
-            "turnpike doubles freight",
+            "48-foot turnpike doubles freight",
             3.95,
             (14.0, 25.0),
-            &["lcv"],
+            &["doubles_triples", "lcv"],
         )
         .min_level(20)
         .lcv_lanes()
@@ -341,9 +380,18 @@ pub fn endorsement_label(endorsement: Option<&str>) -> &'static str {
 /// "the tank vehicle endorsement and the hazmat endorsement": the missing
 /// credentials as one spoken clause, in catalog order.
 pub fn credentials_clause(keys: &[&str]) -> String {
+    credentials_clause_in(keys, CountryWords::Us)
+}
+
+/// [`credentials_clause`] in the career's words: "tank training and the
+/// dangerous goods certificate" for a Canadian career.
+pub fn credentials_clause_in(keys: &[&str], words: CountryWords) -> String {
     let phrases: Vec<String> = keys
         .iter()
-        .map(|key| format!("the {}", endorsement_label(Some(key))))
+        .map(|key| match crate::models::credentials::credential(key) {
+            Some(cred) if words.is_canadian() => cred.gate_noun_in(words),
+            _ => format!("the {}", endorsement_label(Some(key))),
+        })
         .collect();
     match phrases.as_slice() {
         [] => String::new(),
@@ -386,6 +434,10 @@ pub const MARKET_TAG_CARGO_BONUS: &[(&str, &[&str])] = &[
         &["automotive", "steel", "machinery", "electronics"],
     ),
     ("border", &["retail", "container", "general", "parcel"]),
+    (
+        "cattle",
+        &["livestock", "grain", "farm_inputs", "refrigerated"],
+    ),
     ("chemical", &["chemicals", "bulk", "fuel_bulk", "hazardous"]),
     ("cold_chain", &["food", "refrigerated"]),
     (
@@ -444,6 +496,9 @@ pub const FACILITY_SELECTION_WEIGHTS: &[(&str, f64)] = &[
     ("farm_elevator", 1.15),
     ("food_processor", 1.0),
     ("cold_storage", 1.0),
+    ("sale_barn", 1.1),
+    ("feed_yard", 1.1),
+    ("beef_plant", 1.0),
     ("automotive_plant", 0.95),
     ("chemical_petroleum_terminal", 0.85),
     ("steel_industrial", 0.95),

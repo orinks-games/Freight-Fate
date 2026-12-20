@@ -776,7 +776,7 @@ fn checking_in_at_a_closed_scale_says_closed_and_names_the_open_one_still_ahead(
     // Back on the road, the open one is named once, after the stop.
     rig.step(2, DT, None);
     let expected =
-        format!("[event] That was {CLOSED_NAME}. {OPEN_NAME} is still ahead, open, 6.0 miles.");
+        format!("[event] That was {CLOSED_NAME}. {OPEN_NAME} is still ahead, open, 6 miles.");
     let heard: Vec<String> = rig
         .transcript()
         .into_iter()
@@ -939,4 +939,141 @@ fn a_held_brake_key_does_not_read_the_stop_screen_row_over_and_over() {
     // A fresh press is the player asking: it still reads the row.
     app.dispatch_to_state(&InputEvent::key(Key::Down));
     assert_eq!(count(&app, "Pull back onto the highway."), 2);
+}
+
+#[test]
+fn assisted_weigh_station_ramp_does_not_pump_air_or_apply_spring_brakes() {
+    let mut rig = Rig::new(RigOptions {
+        seed: 1,
+        ..RigOptions::default()
+    });
+    rig.app.ctx.settings.lane_keeping = "full".to_string();
+    rig.app.ctx.settings.destination_approach_assist = true;
+    rig.app.ctx.settings.selected_stop_assist = false;
+
+    let open = a_scale(OPEN_NAME, OPEN_MI);
+    rig.drive.trip.stops = vec![open.clone()];
+    rig.drive.trip.posts = vec![open_post(&open)];
+    rig.prepare(40.0, None);
+    rig.drive.trip.position_mi = OPEN_MI;
+    rig.drive.ramp_mi = Some(0.25);
+    rig.drive.ramp_stop = Some(open.clone());
+    rig.drive.ramp_control = "none".to_string();
+    rig.drive.ramp_terminal_done = true;
+    rig.drive.trip.truck.set_air_pressure_psi(120.0);
+
+    let mut min_psi = 120.0f64;
+    let mut stop_opened = false;
+    for _ in 0..3600 {
+        rig.step(1, DT, None);
+        min_psi = min_psi.min(rig.drive.trip.truck.air_pressure_psi());
+        assert!(
+            !rig.drive.trip.truck.spring_brakes_active(),
+            "spring brakes applied on weigh station ramp at {:.1} psi, ramp_mi={:?}",
+            rig.drive.trip.truck.air_pressure_psi(),
+            rig.drive.ramp_mi
+        );
+        if rig.app.ctx.stack_len() > 0 {
+            stop_opened = true;
+            break;
+        }
+    }
+    assert!(
+        stop_opened,
+        "assisted weigh station ramp never opened stop menu (ramp_mi={:?}, speed={:.2}, psi={:.1})",
+        rig.drive.ramp_mi,
+        rig.drive.trip.truck.speed_mph(),
+        rig.drive.trip.truck.air_pressure_psi()
+    );
+    assert!(
+        min_psi > 70.0,
+        "weigh station ramp drained air to {min_psi:.1} psi"
+    );
+    assert!(rig.drive.ramp_mi.is_none());
+    assert_eq!(rig.drive.selected_stop_assist_brake, 0.0);
+}
+
+#[test]
+fn manual_weigh_station_checkin_on_ramp_clears_ramp_and_brake_state() {
+    let mut rig = Rig::new(RigOptions {
+        seed: 1,
+        ..RigOptions::default()
+    });
+    rig.app.ctx.settings.lane_keeping = "full".to_string();
+    rig.app.ctx.settings.destination_approach_assist = true;
+    rig.app.ctx.settings.selected_stop_assist = false;
+
+    let open = a_scale(OPEN_NAME, OPEN_MI);
+    rig.drive.trip.stops = vec![open.clone()];
+    rig.drive.trip.posts = vec![open_post(&open)];
+    rig.prepare(0.0, None);
+    rig.drive.trip.position_mi = OPEN_MI;
+    rig.drive.trip.truck.velocity_mps = 0.0;
+    rig.drive.trip.truck.set_parking_brake();
+    rig.drive.trip.truck.set_air_pressure_psi(120.0);
+    rig.drive.ramp_mi = Some(0.15);
+    rig.drive.ramp_stop = Some(open.clone());
+    rig.drive.ramp_control = "none".to_string();
+    rig.drive.ramp_terminal_done = true;
+    rig.drive.destination_arrival_active = true;
+    rig.drive.selected_stop_assist_brake = 0.35;
+
+    // Player presses the stop/rest key while stopped on the weigh station ramp,
+    // checks in, and selects "Back to the road".
+    rig.with_drive_on_stack(|rig, _drive: DriveRef| {
+        let shared = rig.app.ctx.state().expect("the drive is on the stack");
+        {
+            let mut borrowed = shared.borrow_mut();
+            let driving = borrowed
+                .as_any_mut()
+                .downcast_mut::<DrivingState>()
+                .expect("the rig's drive");
+            driving.try_rest_stop(&mut rig.app.ctx);
+        }
+        rig.app.ctx.run_deferred();
+        assert!(
+            rig.app
+                .ctx
+                .state()
+                .is_some_and(|s| s.borrow().as_any().is::<RestStopState>()),
+            "expected weigh station menu to open"
+        );
+        assert!(rig.select_menu_containing("Back to the road"));
+    });
+
+    assert!(rig.drive.ramp_mi.is_none());
+    assert!(rig.drive.ramp_stop.is_none());
+    assert!(!rig.drive.destination_arrival_active);
+    assert_eq!(rig.drive.selected_stop_assist_brake, 0.0);
+
+    // Release parking brake and drive off: air must stay ready, spring brakes
+    // must not apply, and "Slowing for the entrance." must not re-fire.
+    rig.app.clear_speech();
+    rig.drive.trip.truck.release_parking_brake();
+    assert!(!rig.drive.trip.truck.parking_brake);
+
+    let mut min_psi = rig.drive.trip.truck.air_pressure_psi();
+    rig.app.ctx.input.press(Key::Up, Mods::NONE);
+    for _ in 0..900 {
+        rig.step(1, DT, None);
+        min_psi = min_psi.min(rig.drive.trip.truck.air_pressure_psi());
+    }
+    rig.app.ctx.input.release(Key::Up, Mods::NONE);
+    assert!(
+        min_psi > 100.0,
+        "air pressure drained after leaving weigh station: min {min_psi:.1} psi"
+    );
+    assert!(!rig.drive.trip.truck.spring_brakes_active());
+    assert!(!rig.drive.trip.truck.parking_brake);
+    assert!(
+        rig.drive.trip.truck.speed_mph() > 10.0,
+        "truck failed to accelerate after leaving weigh station: {:.2} mph",
+        rig.drive.trip.truck.speed_mph()
+    );
+    assert_eq!(
+        rig.said("Slowing for the entrance."),
+        0,
+        "{:?}",
+        rig.transcript()
+    );
 }

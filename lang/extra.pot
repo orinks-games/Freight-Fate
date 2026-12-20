@@ -22,6 +22,30 @@ msgstr ""
 msgid "{count} meters"
 msgstr ""
 
+msgid "{count} gallons"
+msgstr ""
+
+msgid "{count} gallon"
+msgstr ""
+
+msgid "{count} liters"
+msgstr ""
+
+msgid "{count} liter"
+msgstr ""
+
+msgid "{count} pounds"
+msgstr ""
+
+msgid "{count} kilograms"
+msgstr ""
+
+msgid "{count} tons"
+msgstr ""
+
+msgid "{count} tonnes"
+msgstr ""
+
 msgid "{count} hours"
 msgstr ""
 
@@ -137,6 +161,14 @@ msgstr ""
 msgid "Passing {city}."
 msgstr ""
 
+#. A landmark beside the road. {name} is the landmark's own name; the
+#. second form is a museum whose name does not say museum.
+msgid "Passing {name}"
+msgstr ""
+
+msgid "Passing {name}, a museum"
+msgstr ""
+
 msgid "Entering {place}."
 msgstr ""
 
@@ -186,6 +218,12 @@ msgid "{clock} Alaska Time"
 msgstr ""
 
 msgid "{clock} Hawaii Time"
+msgstr ""
+
+msgid "{clock} Atlantic Time"
+msgstr ""
+
+msgid "{clock} Newfoundland Time"
 msgstr ""
 
 msgid "{clock} local game time"
@@ -365,6 +403,24 @@ msgstr ""
 msgid "port terminal {place_name} near {town} in {city}"
 msgstr ""
 
+msgid "beef plant {place_name} in {city}"
+msgstr ""
+
+msgid "beef plant {place_name} near {town} in {city}"
+msgstr ""
+
+msgid "feed yard {place_name} in {city}"
+msgstr ""
+
+msgid "feed yard {place_name} near {town} in {city}"
+msgstr ""
+
+msgid "sale barn {place_name} in {city}"
+msgstr ""
+
+msgid "sale barn {place_name} near {town} in {city}"
+msgstr ""
+
 msgid "rail yard {place_name} in {city}"
 msgstr ""
 
@@ -393,6 +449,18 @@ msgid "freight terminal {place_name} in {city}"
 msgstr ""
 
 msgid "freight terminal {place_name} near {town} in {city}"
+msgstr ""
+
+msgid "travel center {place_name} in {city}"
+msgstr ""
+
+msgid "travel center {place_name} near {town} in {city}"
+msgstr ""
+
+msgid "truck parking {place_name} in {city}"
+msgstr ""
+
+msgid "truck parking {place_name} near {town} in {city}"
 msgstr ""
 
 msgid "warehouse {place_name} in {city}"
@@ -835,6 +903,21 @@ msgstr ""
 msgid "Closed."
 msgstr ""
 
+#. An unnumbered exit for a weigh station named after the highway it is on.
+msgid "the {highway} Weigh Station exit"
+msgstr ""
+
+#. The safe-speed readout when a downgrade sets the speed.
+msgid "Safe speed {spoken} for the grade."
+msgstr ""
+
+#. An unnumbered exit on the navigation sign.
+msgid "Exit toward {dest}"
+msgstr ""
+
+msgid "Exit toward Weigh Station"
+msgstr ""
+
 #. The small-debris call, built from the catalog noun with "the" dropped.
 msgid "Tire debris."
 msgstr ""
@@ -902,4 +985,461 @@ msgstr ""
 msgid ""
 "Hold the left bumper for a second layer of buttons. {pad_engine} controls "
 "the engine, {pad_fuel} reads fuel, and {pad_speed_limit} reads the limit."
+msgstr ""
+
+#. The Weather app's station lines: a wind speed, and snow on the ground.
+msgid "{count} mile per hour"
+msgstr ""
+
+msgid "{count} kilometer per hour"
+msgstr ""
+
+msgid "{count} inches"
+msgstr ""
+
+msgid "{count} centimeters"
+msgstr ""
+
+msgid "{count} centimeter"
+msgstr ""
+
+#. Cruise set or resuming with the reason it holds a lower speed; the
+#. pieces in code are "Cruise set at {speed}" and the reason after it.
+msgid "Cruise set at {speed} for the lower limit ahead."
+msgstr ""
+
+msgid "Cruise resuming, {speed} for the lower limit ahead."
+msgstr ""
+
+msgid "Cruise set at {speed} for the {limit} limit ahead."
+msgstr ""
+
+msgid "Cruise resuming, {speed} for the {limit} limit ahead."
+msgstr ""
+
+msgid "Cruise set at {speed} for the {limit} limit."
+msgstr ""
+
+msgid "Cruise resuming, {speed} for the {limit} limit."
+msgstr ""
+
+msgid "Cruise set at {speed} through the construction zone."
+msgstr ""
+
+msgid "Cruise resuming, {speed} through the construction zone."
+msgstr ""
+
+msgid "Cruise set at {speed} through the heavy traffic."
+msgstr ""
+
+msgid "Cruise resuming, {speed} through the heavy traffic."
+msgstr ""
+
+msgid "Cruise set at {speed} in the rain."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the rain."
+msgstr ""
+
+msgid "Cruise set at {speed} in the heavy rain."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the heavy rain."
+msgstr ""
+
+msgid "Cruise set at {speed} in the thunderstorm."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the thunderstorm."
+msgstr ""
+
+msgid "Cruise set at {speed} in the snow."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the snow."
+msgstr ""
+
+msgid "Cruise set at {speed} in the freezing rain."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the freezing rain."
+msgstr ""
+
+msgid "Cruise set at {speed} in the fog."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the fog."
+msgstr ""
+
+msgid "Cruise set at {speed} in the high winds."
+msgstr ""
+
+msgid "Cruise resuming, {speed} in the high winds."
+msgstr ""
+
+#. A departure without a local override still joins the highway by an on-ramp.
+#. The landmark and ramp instruction are now built separately from the distances.
+msgid "{street}. {distance} to the {merge_highway} on-ramp."
+msgstr ""
+
+msgid "Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."
+msgstr ""
+
+#. Local location readout at the end of a departure chain with a local override.
+msgid "At the junction for {target}."
+msgstr ""
+
+#. Locked dispatch-board row prefix (replaces "Job " on locked loads).
+msgid "Locked job {index} of {count}"
+msgstr ""
+
+#. Career summary carrier and business status clauses.
+msgid "{carrier} company driver"
+msgstr ""
+
+msgid "{carrier} leased-on owner-operator"
+msgstr ""
+
+msgid "{carrier} own authority"
+msgstr ""
+
+#. Closing distance to a facility gate on local street approaches.
+msgid "{distance} to the gate at {facility}."
+msgstr ""
+
+#. Highway exit announcements assembled from exit ref, route, and destination.
+msgid "Exit {exit} for {route} toward {dest} now."
+msgstr ""
+
+msgid "Exit {exit} for {route} now."
+msgstr ""
+
+msgid "Exit {exit} toward {dest} now."
+msgstr ""
+
+msgid "Exit {exit} for {route} toward {dest}"
+msgstr ""
+
+msgid "Exit {exit} for {route}"
+msgstr ""
+
+msgid "Exit {exit} toward {dest}"
+msgstr ""
+
+#. Route summary with lane description appended.
+msgid "{distance} via {highway}, {legs} legs, terrain {terrain}, {lanes}"
+msgstr ""
+
+msgid "{distance} via {highway}, {legs} leg, terrain {terrain}, {lanes}"
+msgstr ""
+
+#. Owner-operator and settlement charge items.
+msgid "maintenance reserve {amount} dollars"
+msgstr ""
+
+msgid "trailer program {amount} dollars"
+msgstr ""
+
+msgid "owned trailer reserve {amount} dollars"
+msgstr ""
+
+msgid "truck payment reserve {amount} dollars"
+msgstr ""
+
+msgid "settlement service fee {amount} dollars"
+msgstr ""
+
+msgid "weigh station transponder subscription {amount} dollars"
+msgstr ""
+
+msgid "authority compliance reserve {amount} dollars"
+msgstr ""
+
+msgid "billing fee {amount} dollars"
+msgstr ""
+
+msgid "insurance reserve {amount} dollars"
+msgstr ""
+
+msgid "insurance reserve, surcharged for your driving record {amount} dollars"
+msgstr ""
+
+msgid "carrier-authorized unloading service {amount} dollars"
+msgstr ""
+
+msgid "required trailer washout {amount} dollars"
+msgstr ""
+
+msgid "ferry fare {amount} dollars"
+msgstr ""
+
+#. Trailer program requirement with two or three alternatives joined by "or".
+msgid "Requires {first}, or {second} trailer program."
+msgstr ""
+
+msgid "Requires {first}, {second}, or {third} trailer program."
+msgstr ""
+
+#. Truck-stop brand specialty line.
+msgid "{brand} specialty: {items}"
+msgstr ""
+
+msgid "game room"
+msgstr ""
+
+#. Radio selection and format/signal terms.
+msgid "Selected {station}, {format}, {signal}."
+msgstr ""
+
+msgid "news"
+msgstr ""
+
+msgid "weak signal"
+msgstr ""
+
+#. Driving record and online profile safety counts.
+msgid "{count} citations"
+msgstr ""
+
+msgid "{count} citation"
+msgstr ""
+
+msgid "{count} serious violations"
+msgstr ""
+
+msgid "{count} serious violation"
+msgstr ""
+
+msgid "{count} major offenses"
+msgstr ""
+
+msgid "{count} major offense"
+msgstr ""
+
+msgid "{count} safety incidents"
+msgstr ""
+
+msgid "{count} safety incident"
+msgstr ""
+
+msgid "{count} carrier terminations"
+msgstr ""
+
+msgid "{count} carrier termination"
+msgstr ""
+
+msgid "{count} repossessions"
+msgstr ""
+
+msgid "{count} repossession"
+msgstr ""
+
+msgid "{count} out-of-service orders"
+msgstr ""
+
+msgid "{count} out-of-service order"
+msgstr ""
+
+msgid "{count} crashes"
+msgstr ""
+
+msgid "{count} crash"
+msgstr ""
+
+msgid "{count} cargo claims"
+msgstr ""
+
+msgid "{count} cargo claim"
+msgstr ""
+
+msgid "{count} preventable equipment damage incidents"
+msgstr ""
+
+msgid "{count} preventable equipment damage incident"
+msgstr ""
+
+msgid "{first} and {second} in the last 30 days"
+msgstr ""
+
+#. Route origin to destination summary.
+msgid "Route: {origin_city} to {destination_city}"
+msgstr ""
+
+msgid "Route: {origin_city} to {destination_city}."
+msgstr ""
+
+#. Curve pacenotes and coming-up preview clauses.
+msgid "Hairpin left, {distance}."
+msgstr ""
+
+msgid "Hairpin right, {distance}."
+msgstr ""
+
+msgid "Sharp left, {distance}."
+msgstr ""
+
+msgid "Sharp right, {distance}."
+msgstr ""
+
+msgid "Curve left, {distance}."
+msgstr ""
+
+msgid "Curve right, {distance}."
+msgstr ""
+
+msgid "Gentle bend left, {distance}."
+msgstr ""
+
+msgid "Gentle bend right, {distance}."
+msgstr ""
+
+msgid "Hairpin left"
+msgstr ""
+
+msgid "Hairpin right"
+msgstr ""
+
+msgid "Sharp left"
+msgstr ""
+
+msgid "Sharp right"
+msgstr ""
+
+msgid "Curve left"
+msgstr ""
+
+msgid "Curve right"
+msgstr ""
+
+msgid "Gentle bend left"
+msgstr ""
+
+msgid "Gentle bend right"
+msgstr ""
+
+msgid "hairpin left in {distance}"
+msgstr ""
+
+msgid "hairpin right in {distance}"
+msgstr ""
+
+msgid "sharp left in {distance}"
+msgstr ""
+
+msgid "sharp right in {distance}"
+msgstr ""
+
+msgid "curve left in {distance}"
+msgstr ""
+
+msgid "curve right in {distance}"
+msgstr ""
+
+msgid "gentle bend left in {distance}"
+msgstr ""
+
+msgid "gentle bend right in {distance}"
+msgstr ""
+
+msgid "advise {speed}"
+msgstr ""
+
+#. Grade readout with remaining run length.
+msgid "Grade {grade} percent {direction} for another {distance}."
+msgstr ""
+
+#. Logbook duty status lines and highway spans.
+msgid "{status} since {clock} at {location}."
+msgstr ""
+
+msgid "{status} since {clock}."
+msgstr ""
+
+msgid "{highway} from {origin_city} to {destination_city}"
+msgstr ""
+
+msgid "On duty, not driving"
+msgstr ""
+
+msgid "not driving"
+msgstr ""
+
+#. Co-driver roadside outcome sentences.
+msgid "The trooper lets {driver} off with a warning."
+msgstr ""
+
+msgid "Police let {driver} off with a warning."
+msgstr ""
+
+#. Speech verbosity and following-gap setting phrases.
+msgid "urgent only"
+msgstr ""
+
+msgid "1 and a half seconds"
+msgstr ""
+
+msgid "2 and a half seconds"
+msgstr ""
+
+msgid "3 and a half seconds"
+msgstr ""
+
+msgid "4 and a half seconds"
+msgstr ""
+
+#. Compass headings and highway direction readouts.
+msgid "Northbound."
+msgstr ""
+
+msgid "Southbound."
+msgstr ""
+
+msgid "Eastbound."
+msgstr ""
+
+msgid "Westbound."
+msgstr ""
+
+msgid "On {highway} North."
+msgstr ""
+
+msgid "On {highway} South."
+msgstr ""
+
+msgid "On {highway} East."
+msgstr ""
+
+msgid "On {highway} West."
+msgstr ""
+
+#. Live weather observation age.
+msgid "{count} minutes old"
+msgstr ""
+
+msgid "1 minute old"
+msgstr ""
+
+msgid "less than a minute old"
+msgstr ""
+
+#. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
+msgid "Pickup {facility}, {remaining}."
+msgstr ""
+
+#. What a second finger does while a pedal is held, as the second-finger
+#. gesture's name fills it into "a second-finger {motion} while holding
+#. {pedal}".
+msgid "double tap"
+msgstr ""
+
+msgid "flick up"
+msgstr ""
+
+msgid "flick down"
+msgstr ""
+
+msgid "flick left"
+msgstr ""
+
+msgid "flick right"
 msgstr ""

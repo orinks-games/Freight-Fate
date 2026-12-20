@@ -307,3 +307,130 @@ fn test_empty_checkpoint_and_bobtail_arrival_do_not_log_unloading() {
         assert!(rows.iter().all(|row| row.note != "receiver unloading"));
     });
 }
+
+#[test]
+fn test_logbook_timestamps_and_day_rollover_follow_home_terminal_timezone() {
+    let mut app = TestApp::new();
+    let mut p = Profile::named_in("Cross Zone", "Denver");
+    p.home_terminal_city = "chicago_il_us".to_string();
+    // 25.5 Eastern = 1:30 AM Eastern, 12:30 AM Central (home terminal),
+    // and 11:30 PM Mountain (current city Denver).
+    p.game_hours = 25.5;
+    p.duty_log = DutyLog::new();
+    // Yesterday in Central Time (23.0..24.5 Eastern = 10 PM..11:30 PM Central).
+    // Use record_exact so DutyLog::record does not bridge the 24.5..25.0 gap.
+    p.duty_log
+        .record_exact("driving", 23.0, 24.5, "I-70", "before Central midnight");
+    // Today in Central Time (25.0..25.5 Eastern = 12 AM..12:30 AM Central).
+    p.duty_log
+        .record_exact("on_duty_not_driving", 25.0, 25.5, "Denver", "fuel");
+    app.ctx.profile = Some(p);
+
+    let lines = logbook_lines(&app.ctx, None);
+    assert_eq!(
+        lines[0],
+        "On duty, not driving since 12 AM at Denver. Times in Central Time."
+    );
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 0 minutes"), "{today}");
+    assert!(today.contains("on duty not driving 30 minutes"), "{today}");
+
+    let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
+    // Yesterday in Central Time, then the entries.
+    assert_eq!(lines[at + 1], "Yesterday: on duty 1.5 hours.");
+    assert_eq!(
+        lines[at + 2],
+        "On duty, not driving, 12 AM to 12:30 AM, 30 minutes, Denver, fuel."
+    );
+    assert_eq!(
+        lines[at + 3],
+        "Driving, 10 PM to 11:30 PM, 1.5 hours, I-70, before Central midnight."
+    );
+
+    // A segment spanning Central midnight (24.5..25.5 Eastern = 11:30 PM..12:30 AM Central)
+    // counts only the 30 minutes after Central midnight in Today's totals.
+    let p = app.ctx.profile.as_mut().unwrap();
+    p.duty_log = DutyLog::new();
+    p.duty_log
+        .record_exact("driving", 24.5, 25.5, "I-70", "across Central midnight");
+    let lines = logbook_lines(&app.ctx, None);
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 30 minutes"), "{today}");
+    let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
+    assert_eq!(lines[at + 1], "Yesterday: on duty 30 minutes.");
+    assert_eq!(
+        lines[at + 2],
+        "Driving, 11:30 PM to 12:30 AM, 1 hour, I-70, across Central midnight."
+    );
+
+    // When home_terminal_city is blank, eld_time_zone falls back to home_city.
+    let p = app.ctx.profile.as_mut().unwrap();
+    p.home_terminal_city.clear();
+    p.home_city = "los_angeles_ca_us".to_string();
+    let lines = logbook_lines(&app.ctx, None);
+    assert_eq!(
+        lines[0],
+        "Driving since 9:30 PM at I-70. Times in Pacific Time."
+    );
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 1 hour"), "{today}");
+}
+
+#[test]
+fn test_logbook_reads_each_earlier_day_of_the_cycle() {
+    let mut app = TestApp::new();
+    let mut p = Profile::named_in("Cycle Days", "Chicago");
+    p.home_terminal_city = "chicago_il_us".to_string();
+    // Day 5, 2 PM Central.
+    p.game_hours = 5.0 * 24.0 + 15.0;
+    p.duty_log = DutyLog::new();
+    // Two days back: 9.5 hours on duty. Yesterday: nothing logged.
+    p.duty_log
+        .record_exact("driving", 3.0 * 24.0 + 6.0, 3.0 * 24.0 + 14.0, "I-80", "");
+    p.duty_log.record_exact(
+        "on_duty_not_driving",
+        3.0 * 24.0 + 14.0,
+        3.0 * 24.0 + 15.5,
+        "Joliet",
+        "",
+    );
+    p.duty_log.record_exact(
+        "off_duty",
+        3.0 * 24.0 + 15.5,
+        5.0 * 24.0 + 14.0,
+        "Joliet",
+        "",
+    );
+    app.ctx.settings.hos_mode = "realistic".to_string();
+    app.ctx.profile = Some(p);
+
+    let lines = logbook_lines(&app.ctx, None);
+    let yesterday = lines.iter().position(|l| l == "Yesterday: off duty.");
+    let two_back = lines
+        .iter()
+        .position(|l| l == "2 days ago: on duty 9.5 hours.");
+    assert!(yesterday.is_some() && two_back.is_some(), "{lines:#?}");
+    assert!(yesterday < two_back, "newest first: {lines:#?}");
+    // Nothing is said for days before the first entry.
+    assert!(
+        !lines.iter().any(|l| l.starts_with("3 days ago")),
+        "{lines:#?}"
+    );
+
+    // Relaxed hours keep no weekly cycle, so there are no day lines.
+    app.ctx.settings.hos_mode = "relaxed".to_string();
+    let lines = logbook_lines(&app.ctx, None);
+    assert!(
+        !lines.iter().any(|l| l.starts_with("Yesterday")),
+        "{lines:#?}"
+    );
+}

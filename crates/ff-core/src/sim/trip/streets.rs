@@ -78,9 +78,17 @@ impl Trip {
     /// The posted limit of the facility street under a route mile, with its
     /// kind (`read`, `statutory` or `assumed`); None off a facility chain, or
     /// on a chain baked before the street detail was.
-    pub fn street_limit_at(&self, route_mile: f64) -> Option<&StreetLimit> {
-        let (i, _) = self.leg_at_mile(route_mile);
-        self.route.legs.get(i)?.local_limit.as_ref()
+    pub fn street_limit_at(&self, route_mile: f64) -> Option<StreetLimit> {
+        let (i, start) = self.leg_at_mile(route_mile);
+        let offset = route_mile - start;
+        self.route
+            .legs
+            .get(i)?
+            .street_limit_spans()
+            .into_iter()
+            .rev()
+            .find(|(at, _)| *at <= offset)
+            .map(|(_, limit)| limit)
     }
 
     /// The READ traffic controls from `from_mi` to `to_mi` inclusive, as
@@ -100,15 +108,15 @@ impl Trip {
         out
     }
 
-    /// Whether this route is a facility chain that carries the street detail
+    /// Whether this route has a facility chain that carries the street detail
     /// (a posted limit per street, or a driveway).
     pub fn has_street_detail(&self) -> bool {
-        self.is_facility_approach_route()
-            && self
-                .route
-                .legs
-                .iter()
-                .any(|leg| leg.local_limit.is_some() || leg.local_yard)
+        let Some(start) = self.facility_approach_start_leg() else {
+            return false;
+        };
+        self.route.legs[start..]
+            .iter()
+            .any(|leg| leg.local_limit.is_some() || leg.local_yard)
     }
 
     /// The route mile the yard begins at, inbound: where the chain leaves the
@@ -137,11 +145,15 @@ impl Trip {
     /// stop is at the end of the yard. A chain that ends on the public street
     /// has its gate there and no yard.
     pub fn street_zones(&self) -> Vec<Zone> {
+        let start_leg = self.facility_approach_start_leg().unwrap_or(0);
         let fallback = self
             .statutory_street_mph()
             .unwrap_or(FACILITY_ACCESS_LIMIT_MPH);
         let mut zones: Vec<Zone> = Vec::new();
-        for (leg, start) in self.route.legs.iter().zip(&self.leg_starts) {
+        for (leg, start) in self.route.legs[start_leg..]
+            .iter()
+            .zip(&self.leg_starts[start_leg..])
+        {
             let end = start + leg.miles;
             if end <= *start {
                 continue;
@@ -153,20 +165,38 @@ impl Trip {
             } else {
                 (STREET_ZONE, YARD_ZONE)
             };
-            let (reason, limit) = if leg.local_yard {
-                (yard, YARD_LIMIT_MPH)
+            // Each stretch of one limit is its own zone, so a change inside a
+            // street is posted, warned and eased exactly as a change between
+            // two streets is (director ruling 2026-12-11, brief C).
+            let spans: Vec<(f64, &str, f64)> = if leg.local_yard {
+                vec![(0.0, yard, YARD_LIMIT_MPH)]
             } else {
-                (street, leg.street_limit_mph().unwrap_or(fallback))
-            };
-            match zones.last_mut() {
-                Some(last)
-                    if last.reason == reason
-                        && last.limit_mph == limit
-                        && (last.end_mi - start).abs() < 1e-9 =>
-                {
-                    last.end_mi = end;
+                let spans = leg.street_limit_spans();
+                if spans.is_empty() {
+                    vec![(0.0, street, fallback)]
+                } else {
+                    spans
+                        .into_iter()
+                        .map(|(at, limit)| (at.min(leg.miles), street, limit.mph))
+                        .collect()
                 }
-                _ => zones.push(Zone::new(*start, end, limit, reason)),
+            };
+            for (k, &(at, reason, limit)) in spans.iter().enumerate() {
+                let from = start + at;
+                let to = spans.get(k + 1).map_or(end, |next| start + next.0);
+                if to <= from {
+                    continue;
+                }
+                match zones.last_mut() {
+                    Some(last)
+                        if last.reason == reason
+                            && last.limit_mph == limit
+                            && (last.end_mi - from).abs() < 1e-9 =>
+                    {
+                        last.end_mi = to;
+                    }
+                    _ => zones.push(Zone::new(from, to, limit, reason)),
+                }
             }
         }
         zones

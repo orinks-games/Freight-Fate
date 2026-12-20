@@ -10,7 +10,7 @@
 //! that gap, so a queue forms where the road has one lane and a pass is
 //! heard where it has two. The truck is a vehicle on this road like any
 //! other: traffic behind it passes it or waits behind it, and nothing moves
-//! into its lane inside the window the sideswipe test reads.
+//! into its lane inside the window the mirror check reads.
 //!
 //! Everything here reads the road as the frame FOUND it, so the order the
 //! vehicles are stepped in cannot change what any of them decides.
@@ -144,7 +144,7 @@ impl TrafficManager {
     /// clearance the truck would need: an occupant behind keeps the room
     /// ahead of it, an occupant ahead the room behind it, both swept forward
     /// through the relative motion the way the truck's own read is. So a
-    /// vehicle never arrives in the truck's lane inside the sideswipe test.
+    /// vehicle never arrives in the truck's lane inside the mirror check.
     pub(super) fn lane_has_room(
         &self,
         road: &Road,
@@ -189,16 +189,35 @@ impl TrafficManager {
         index: usize,
         vehicle: &mut TrafficVehicle,
         lanes_here: i64,
+        position_mi: f64,
     ) -> Option<Follow<'a>> {
         vehicle.holding_behind = None;
         if vehicle.lane < 0 {
             return None;
         }
+        // Courteous driver in the lane the player is signaling into: if there
+        // is an open lane further left, glide over to open the merge lane.
+        let player_gap = vehicle.position_mi - position_mi;
+        if self.player_signal_lane == Some(vehicle.lane)
+            && (-super::SIGNAL_COURTESY_BEHIND_MI..=-0.015).contains(&player_gap)
+            && super::courteous_to_signal(&vehicle.key)
+        {
+            let left = vehicle.lane + 1;
+            if left < lanes_here && self.lane_has_room(road, index, vehicle, left) {
+                if vehicle.home_lane.is_none() {
+                    vehicle.home_lane = Some(vehicle.lane);
+                }
+                vehicle.lane = left;
+                return None;
+            }
+        }
         if let Some(home) = vehicle.home_lane {
             if home >= vehicle.lane {
                 // The road folded the lanes back under it; nothing to return to.
                 vehicle.home_lane = None;
-            } else if self.lane_has_room(road, index, vehicle, home) {
+            } else if self.player_signal_lane != Some(home)
+                && self.lane_has_room(road, index, vehicle, home)
+            {
                 vehicle.lane = home;
                 vehicle.home_lane = None;
             }

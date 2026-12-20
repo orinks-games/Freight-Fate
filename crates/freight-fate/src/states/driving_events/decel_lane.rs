@@ -49,13 +49,23 @@ impl DrivingState {
     /// Cleveland's exit 170A, a minute and a half on a ramp whose bend is a
     /// few truck lengths (owner, 2026-10-24). Off a laid-out ramp there are
     /// no pieces to tell apart, so the exit speed holds throughout.
+    ///
+    /// Off the destination exit the ramp leads to the facility, and the
+    /// limit S gives there caps it too: the destination approach's 45 (never
+    /// above the corridor's) to the ramp's end, where the assists had held
+    /// the ramp's design speed. The gate's 15 is on the map only once the
+    /// ramp ends (R1 follow-up, 2026-11-22).
     pub fn ramp_cap_here_mph(&self) -> f64 {
         let exit = self.armed_ramp_mph(None);
-        match self.ramp_layout {
+        let cap = match self.ramp_layout {
             Some(layout) if self.on_laid_out_ramp() && !self.short_of_ramp_curve_end() => {
                 exit.max(layout.tangent_mph)
             }
             _ => exit,
+        };
+        match self.after_exit_limit_mph {
+            Some(limit) => cap.min(limit),
+            None => cap,
         }
     }
 
@@ -123,8 +133,12 @@ impl DrivingState {
     /// The driver's own foot on the throttle, key or pad.
     pub fn driver_accelerating(ctx: &GameContext) -> bool {
         !ctx.co_driver_away
-            && (ctx.bindings.pressed(&ctx.input, Action::Accelerate)
-                || (ctx.controller.active() && ctx.controller.throttle() > 0.05))
+            && if ctx.settings.toggle_pedals {
+                ctx.toggle_pedal == ff_core::sim::pedal_latch::TogglePedal::Gas
+            } else {
+                ctx.control_held(Action::Accelerate)
+                    || (ctx.controller.active() && ctx.controller.throttle() > 0.05)
+            }
     }
 
     /// Work the deceleration lane: publish the ramp's grade, and let the
@@ -137,6 +151,32 @@ impl DrivingState {
     /// servos on one lane would fight and speak three times. Runs ahead of
     /// the physics step, and its press is a pedal floor in the frame
     /// (`decel_lane_brake`), like the terminal's.
+    /// Keep a truck rolling up a slick deceleration lane it came into under
+    /// the exit speed.
+    ///
+    /// The lane is built for shedding, so nothing held a throttle in it.
+    /// Cruise held 20 in freezing rain, under exit 135's 42, and Tacoma's
+    /// lane climbs at I-5's 4.1 percent: the truck coasted to a stand in it
+    /// and could not start again (icy ramp drives, 2026-12-11). Only on a
+    /// road where a press spins the wheels, where stopping on a grade can
+    /// strand the truck; the frame caps the pedal at what the tires hold.
+    fn hold_slick_lane_speed(&mut self, target_mps: f64) {
+        let t = &mut self.trip.truck;
+        if t.effective_grip() >= t.physics_tuning().wheelspin_grip_ceiling
+            || t.brake > 0.01
+            || t.emergency_brake
+            || t.transmission.in_reverse()
+        {
+            return;
+        }
+        let short_by_mph = (target_mps - t.velocity_mps) * MPH_PER_MPS;
+        if short_by_mph <= 0.0 {
+            return;
+        }
+        let pedal = (t.hold_throttle() + short_by_mph / 30.0).min(1.0);
+        t.throttle = t.throttle.max(pedal);
+    }
+
     pub fn update_deceleration_lane(&mut self, ctx: &mut GameContext) {
         // The lane runs beside the mainline and shares its grade; the ramp
         // proper has its own, ASSUMED level (see `ExitRampLayout::grade`).
@@ -177,6 +217,7 @@ impl DrivingState {
             || (idle && needed < RAMP_ASSIST_DECEL_START_MPS2)
         {
             self.decel_lane_brake = 0.0;
+            self.hold_slick_lane_speed(target_mps);
             return;
         }
         self.decel_lane_brake = assist_servo_brake(self.decel_lane_brake, needed, &self.trip.truck);

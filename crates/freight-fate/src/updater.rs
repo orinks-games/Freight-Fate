@@ -10,7 +10,7 @@
 //!   into `hearken-update` (the `HEARKEN_UPDATE_*` variables). A build
 //!   without a key, such as `cargo run`, never updates itself.
 //! - **Channels**: `stable` follows tagged releases, `beta` the tester
-//!   snapshots (`1.9-tester-YYYYMMDD`), and `alpha` early branch builds.
+//!   snapshots (`2.0-tester-YYYYMMDD`), and `alpha` early branch builds.
 //!   Existing `dev` subscriptions migrate to beta. A snapshot's update version is the
 //!   next patch after the Cargo version, as a pre-release stamped with its
 //!   commit's time (`1.9.6-dev.202610300537`), so each newer snapshot sorts
@@ -261,11 +261,11 @@ fn stamp_str(value: Option<&Value>) -> String {
     }
 }
 
-/// Whether `tag` names a snapshot: a 1.8 `nightly-YYYYMMDD` or a 1.9
-/// `1.9-tester-YYYYMMDD`.
+/// Recognize current and legacy tester stamps when channel metadata is missing.
 fn is_snapshot_tag(tag: &str) -> bool {
     let date = tag
-        .strip_prefix("1.9-tester-")
+        .strip_prefix("2.0-tester-")
+        .or_else(|| tag.strip_prefix("1.9-tester-"))
         .or_else(|| tag.strip_prefix("nightly-"));
     date.is_some_and(|d| d.len() == 8 && d.bytes().all(|b| b.is_ascii_digit()))
 }

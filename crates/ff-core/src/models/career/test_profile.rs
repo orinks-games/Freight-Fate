@@ -8,6 +8,7 @@
 use std::collections::HashMap;
 
 use crate::models::business_constants::{is_owner_operator, COMPANY_DRIVER, INDEPENDENT_AUTHORITY};
+use crate::models::business_stage::BusinessStage;
 use crate::models::career::{Career, CareerProfile, JobView};
 use crate::models::career_ladder::STARTER_CARRIER_NAME;
 use crate::models::carrier_fleet::{assigned_truck_key, slip_seat_pool, slip_seats};
@@ -23,9 +24,8 @@ use crate::models::business::{
     AUTHORITY_ACTIVATION_COST, AUTHORITY_ACTIVATION_DELIVERIES, AUTHORITY_ACTIVATION_LEVEL,
     AUTHORITY_ACTIVATION_REPUTATION, AUTHORITY_ACTIVATION_WORKING_CAPITAL,
     AUTHORITY_READY_DELIVERIES, AUTHORITY_READY_LEVEL, AUTHORITY_READY_REPUTATION,
-    AUTHORITY_READY_RESERVE, AUTHORITY_READY_WORKING_CAPITAL, OWNER_OPERATOR_BUY_IN,
-    OWNER_OPERATOR_DELIVERIES, OWNER_OPERATOR_LEVEL, OWNER_OPERATOR_REPUTATION,
-    OWNER_OPERATOR_WORKING_CAPITAL,
+    AUTHORITY_READY_RESERVE, AUTHORITY_READY_WORKING_CAPITAL, OWNER_OPERATOR_DELIVERIES,
+    OWNER_OPERATOR_LEVEL, OWNER_OPERATOR_REPUTATION,
 };
 
 #[derive(Debug, Clone, PartialEq)]
@@ -35,6 +35,13 @@ pub(crate) struct FakeProfile {
     pub business_status: String,
     pub start_mode: String,
     pub carrier_key: String,
+    pub home_terminal_city: String,
+    /// Where the truck is; the picked home base on a fresh career, as on
+    /// the real `Profile`.
+    pub current_city: String,
+    /// The facility the truck is parked at (the carrier terminal on a start).
+    pub parked_facility: String,
+    pub home_city: String,
     pub carrier_name: String,
     pub money: f64,
     pub fines_owed: f64,
@@ -64,6 +71,10 @@ impl Default for FakeProfile {
             business_status: COMPANY_DRIVER.to_string(),
             start_mode: "company_driver".to_string(),
             carrier_key: DEFAULT_START_KEY.to_string(),
+            home_terminal_city: "Chicago".to_string(),
+            current_city: "Chicago".to_string(),
+            parked_facility: String::new(),
+            home_city: String::new(),
             carrier_name: STARTER_CARRIER_NAME.to_string(),
             money: 5000.0,
             fines_owed: 0.0,
@@ -181,7 +192,10 @@ impl FakeProfile {
         self.career.level() >= OWNER_OPERATOR_LEVEL
             && self.career.deliveries >= OWNER_OPERATOR_DELIVERIES
             && self.career.reputation >= OWNER_OPERATOR_REPUTATION
-            && self.money >= OWNER_OPERATOR_BUY_IN + OWNER_OPERATOR_WORKING_CAPITAL
+            && self.money
+                >= crate::models::buy_in::buy_in_cash_needed(
+                    crate::models::buy_in::cheapest_buy_in_price(),
+                )
             && self.pay_advance < 1.0
     }
 
@@ -314,6 +328,21 @@ impl StartProfile for FakeProfile {
     fn set_carrier_key(&mut self, key: &str) {
         self.carrier_key = key.to_string();
     }
+    fn set_home_terminal_city(&mut self, city: &str) {
+        self.home_terminal_city = city.to_string();
+    }
+    fn home_base_city(&self) -> String {
+        self.current_city.clone()
+    }
+    fn set_current_city(&mut self, city: &str) {
+        self.current_city = city.to_string();
+    }
+    fn set_parked_facility(&mut self, facility: &str) {
+        self.parked_facility = facility.to_string();
+    }
+    fn set_home_city(&mut self, city: &str) {
+        self.home_city = city.to_string();
+    }
     fn set_start_mode(&mut self, mode: &str) {
         self.start_mode = mode.to_string();
     }
@@ -323,8 +352,13 @@ impl StartProfile for FakeProfile {
     fn set_money(&mut self, money: f64) {
         self.money = money;
     }
-    fn set_business_status(&mut self, status: &str) {
-        self.business_status = status.to_string();
+    fn set_business_stage(&mut self, stage: BusinessStage) {
+        crate::models::business_stage::write_stage_to_fields(
+            &mut self.business_status,
+            &mut self.authority_readiness,
+            &mut self.owner_operator_declined,
+            stage,
+        );
     }
     fn set_truck(&mut self, key: &str) {
         self.truck = key.to_string();

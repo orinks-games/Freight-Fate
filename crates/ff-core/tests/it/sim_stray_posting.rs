@@ -436,20 +436,28 @@ fn traffic_runs_the_held_limit_inside_a_held_run() {
 
 #[test]
 fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
-    // From leg mile 55.75 the leg leaves I-70 on a ramp and runs 11 miles of
-    // streets at 30 into Denver. A trip that ends in Denver ends in town and
-    // drives them: an in-town arrival keeps its town limits, and the run
-    // reaches its town miles, so it has no neighbour on that side.
+    // From leg mile 55.75 the leg leaves I-70 on a ramp onto US 6, the 6th
+    // Avenue Freeway, into Denver. The map read Denver's 30 for those 11
+    // miles; CDOT's layer reads 65, then 55 and 45 coming into town, and
+    // the stage 3 ledger (2026-12-10) carries it. Denver's 30 is the last
+    // 2.25 miles. A trip that ends in Denver reads the freeway's 65 past
+    // the ramp, and nothing there is a stray run.
     let trip = loaded("silverthorne_co_us", "denver_co_us");
     assert_eq!(trip.route.cities.len(), 2);
-    assert_eq!(trip.corridor_limit_at(56.0), 30.0);
-    let run = stray_runs(&trip)
-        .into_iter()
-        .find(|s| s.run.from_mi <= 56.0 && 56.0 <= s.run.to_mi)
-        .expect("the run");
-    assert_eq!(run.left, Some(LeftFor::Neighbour), "{run:?}");
-    // A trip that passes Denver on the Interstate holds the leg's 55 there.
-    // The ramp's bend stays on the road; a loaded truck takes it at 55.
+    assert_eq!(trip.raw_corridor_limit_at(56.0), 65.0);
+    assert_eq!(trip.corridor_limit_at(56.0), 65.0);
+    assert_eq!(trip.corridor_limit_at(trip.total_miles() - 1.0), 30.0);
+    let runs = stray_runs(&trip);
+    assert!(
+        !runs
+            .iter()
+            .any(|s| s.run.from_mi <= 56.0 && 56.0 <= s.run.to_mi),
+        "{runs:?}"
+    );
+    // A trip that passes Denver on the Interstate reads the leg's own
+    // posting at the ramp onto US 6, 65 (CDOT reads 65 on both roads it
+    // joins). Nothing is held there; the ramp's bend stays on the road, and
+    // its advisory and curve assistance slow the truck for it.
     let route = route_from_cities(
         world(),
         &["silverthorne_co_us", "denver_co_us", "fort_collins_co_us"],
@@ -470,7 +478,18 @@ fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
         .iter()
         .find(|c| c.connector && c.start_mi > 55.4 && c.start_mi < 55.8)
         .expect("the ramp's bend stays");
-    assert!(trip.stray_bend_safe_mph(ramp) >= trip.corridor_limit_at(55.6));
+    assert!(
+        !trip
+            .through_towns
+            .iter()
+            .any(|w| w.overlaps(ramp.start_mi, ramp.end_mi) || w.contains(55.6)),
+        "{:?}",
+        trip.through_towns
+    );
+    assert_eq!(
+        trip.corridor_limit_at(55.6),
+        trip.raw_corridor_limit_at(55.6)
+    );
 }
 
 #[test]
@@ -506,30 +525,25 @@ fn past_grand_junction_the_business_route_reads_the_interstates_50() {
 }
 
 #[test]
-fn new_orleans_to_houston_holds_its_long_45_up_to_the_ramp() {
-    // I-10 reads 45 from leg mile 268.1 to 281.4, and a ramp (466 ft) starts
-    // at 281.44, just past the run. The run was left whole for it; now it
-    // reads the leg's 55 from 268.1 to 281.26 and keeps the 45 over the last
-    // 0.14 mile, the road a truck needs to come down from 55 for the ramp.
+fn new_orleans_to_houston_stays_on_i10_past_beaumont_with_no_stray_run() {
+    // Until 2026-12-09 the leg left I-10 near Beaumont for US 90 through
+    // China, where a stray 45 ran from mile 268.1 to 281.4 and TxDOT's
+    // readings for US 90 replaced it. The leg now stays on I-10. Read
+    // along the road (2026-12-10), Beaumont's 55 is at mile 262 and the 75
+    // starts at 267.1, through mile 281. Neither is held as a stray run.
     let trip = loaded("new_orleans_la_us", "houston_tx_us");
     assert_eq!(trip.route.cities.len(), 2);
-    let run = stray_runs(&trip)
-        .into_iter()
-        .find(|s| s.run.from_mi < 270.0 && s.run.to_mi > 280.0)
-        .expect("the run");
-    assert!(near(run.run.from_mi, 268.1) && (run.run.to_mi - 281.4).abs() < 0.06);
-    assert_eq!(run.left, None, "{run:?}");
-    assert_eq!(run.kept.len(), 1, "{run:?}");
-    let (kept_from, kept_to, ramp) = run.kept[0];
-    assert!(ramp.connector && ramp.start_mi > 281.4, "{ramp:?}");
-    assert!((kept_from - 281.26).abs() < 0.02, "{kept_from}");
-    assert_eq!(kept_to, run.run.to_mi);
-    for mile in [268.2, 272.0, 276.0, 280.0, 281.2] {
-        assert_eq!(trip.corridor_limit_at(mile), 55.0, "{mile}");
+    for (mile, mph) in [(262.0, 55.0), (270.5, 75.0), (278.5, 75.0), (281.35, 75.0)] {
+        assert_eq!(trip.raw_corridor_limit_at(mile), mph, "raw {mile}");
+        assert_eq!(trip.corridor_limit_at(mile), mph, "{mile}");
     }
-    assert_eq!(trip.corridor_limit_at(281.35), 45.0);
-    // The ramp stays on the road.
-    assert!(trip.curves.contains(&ramp));
+    let runs = stray_runs(&trip);
+    assert!(
+        !runs
+            .iter()
+            .any(|s| s.run.to_mi > 269.0 && s.run.from_mi < 281.5),
+        "{runs:?}"
+    );
 }
 
 // -- The sweep ---------------------------------------------------------------

@@ -48,6 +48,7 @@ use crate::sim::hos::{DutyLog, HosClock};
 use crate::sim::stimulant::Loan;
 use crate::sim::vehicle::{TruckSpecs, TruckState};
 
+mod border_authority;
 pub mod condition;
 pub mod origin;
 pub mod paths;
@@ -56,11 +57,20 @@ pub mod plausibility;
 pub mod sealed;
 pub mod serialize;
 pub mod signing;
+pub use border_authority::border_authority_eligibility;
+mod stage;
 mod stimulant;
 mod traits;
 
+mod carryover;
+mod copy_forward;
+pub use carryover::{carry_over_1_9_dict, CarrierChoiceRow};
 #[cfg(test)]
 pub(crate) mod tests;
+#[cfg(test)]
+mod tests_border_authority;
+#[cfg(test)]
+mod tests_carryover;
 #[cfg(test)]
 mod tests_compat;
 #[cfg(test)]
@@ -73,8 +83,10 @@ mod tests_portable;
 mod tests_python_fixture;
 
 pub use condition::{fresh_condition, truck_tank_gal, CONDITION_FIELDS};
+pub use copy_forward::copy_forward_1_9_careers;
 pub use paths::{
-    data_dir, data_dir_if_allowed, game_root, profiles_dir, save_root, SaveRoots, DATA_DIR_ENV,
+    career_data_dir, data_dir, data_dir_if_allowed, game_root, profiles_dir, save_root, SaveRoots,
+    DATA_DIR_ENV,
 };
 pub use signing::{
     decode_save_bytes, encode_save_bytes, is_signature_valid, signature_for,
@@ -96,7 +108,7 @@ pub const SAVE_VERSION: i64 = 11;
 // careers from earlier lines do not carry over (owner ruling, 2026-08-08):
 // the load gate turns them away without touching the file, which stays
 // playable by the 1.8 builds that wrote it.
-pub const CREATED_LINE: &str = "1.9";
+pub const CREATED_LINE: &str = "2.0";
 
 // The first save version only 1.9 builds ever wrote. The 1.8 line (dev and
 // every stable release) stops at SAVE_VERSION 5; versions 6 and up were
@@ -141,6 +153,10 @@ pub const PROFILE_FIELDS: &[&str] = &[
     "name",
     "money",
     "current_city",
+    "home_terminal_city",
+    "parked_facility",
+    "home_city",
+    "carrier_home_time",
     "created_line",
     "migration_notice_pending",
     "integrity_modified",
@@ -168,7 +184,12 @@ pub const PROFILE_FIELDS: &[&str] = &[
     "weigh_station_transponder",
     "trailer_programs",
     "owned_trailers",
+    "turnpike_program_notice_seen",
     "owner_operator_declined",
+    "buy_in_paid",
+    "carryover",
+    "border_authority",
+    "border_authority_ready_h",
     "career",
     "driving_record",
     "selection_score",
@@ -336,19 +357,26 @@ pub fn is_pre_1_9_save(data: &Map<String, Value>) -> bool {
 }
 
 pub fn newer_career_line(data: &Map<String, Value>) -> Option<&str> {
-    fn release_line(line: &str) -> Option<(u64, u64)> {
-        let (major, minor) = line.split_once('.')?;
-        if major.is_empty()
-            || minor.is_empty()
-            || !major.bytes().all(|c| c.is_ascii_digit())
-            || !minor.bytes().all(|c| c.is_ascii_digit())
-        {
-            return None;
-        }
-        Some((major.parse().ok()?, minor.parse().ok()?))
-    }
     let line = data.get("created_line")?.as_str()?;
     (release_line(line)? > release_line(CREATED_LINE)?).then_some(line)
+}
+
+/// The explicit release line when it predates this build's line.
+pub fn older_career_line(data: &Map<String, Value>) -> Option<&str> {
+    let line = data.get("created_line")?.as_str()?;
+    (release_line(line)? < release_line(CREATED_LINE)?).then_some(line)
+}
+
+fn release_line(line: &str) -> Option<(u64, u64)> {
+    let (major, minor) = line.split_once('.')?;
+    if major.is_empty()
+        || minor.is_empty()
+        || !major.bytes().all(|c| c.is_ascii_digit())
+        || !minor.bytes().all(|c| c.is_ascii_digit())
+    {
+        return None;
+    }
+    Some((major.parse().ok()?, minor.parse().ok()?))
 }
 
 /// `path` with the file name as it is spelled on disk. A sealed save is bound
@@ -430,6 +458,19 @@ pub struct Profile {
     /// honest career as modified. Read it with [`Profile::money`].
     money: f64,
     pub current_city: String,
+    /// Career 2.0 home terminal city key: the hiring carrier's terminal city
+    /// nearest the driver's home base (`data/carriers.json`). Home logic reads
+    /// this, never `current_city`. Old saves migrate to the hiring carrier's
+    /// nearest terminal city; the truck itself stays in `current_city`.
+    pub home_terminal_city: String,
+    /// Facility (name) in `current_city` the truck last delivered or dropped
+    /// at; "" when none. Feeds the hub's "parked at" line off the home city.
+    pub parked_facility: String,
+    /// The home city the driver picked at career start (resolved key), or ""
+    /// on careers from before it was recorded. The driver's home, which the
+    /// carrier terminal city never silently replaces.
+    pub home_city: String,
+    pub(super) carrier_home_time: crate::models::carrier_home_time::CarrierHomeTime,
     // The release line this career was created on. New careers stamp the
     // current line; a save without the field is judged by its save version
     // instead (see is_pre_1_9_save), and pre-1.9 saves never get this far --
@@ -502,11 +543,29 @@ pub struct Profile {
     pub weigh_station_transponder: bool,
     pub trailer_programs: Vec<String>,
     pub owned_trailers: Vec<String>,
+    /// The one-time notice that turnpike doubles loads moved off the
+    /// `double_van` program onto `turnpike_double` has been heard (or was
+    /// never owed). Old saves load it as false; new careers start true, since
+    /// they never ran turnpike doubles on the pups.
+    pub turnpike_program_notice_seen: bool,
     /// The driver chose to stay a company driver with the buy-in open
     /// (Business status, "Stay a company driver"): the buy-in row stays,
     /// the nudges toward it stop. Cleared by buying in or by reopening the
     /// plan from the same screen.
     pub owner_operator_declined: bool,
+    /// What the owner-operator buy-in paid for the first owned tractor: its
+    /// catalog price. 0 for a tractor from a 1.9 or earlier buy-in, the
+    /// owner-operator start, or a driver who owns nothing; going back to
+    /// company driving and repossession set it back to 0.
+    pub buy_in_paid: f64,
+    /// Where a career copied from 1.9 stands (see `models::carryover`):
+    /// native for a 2.0 start, settled, or a carrier choice still owed.
+    pub carryover: crate::models::carryover::Carryover,
+    /// An independent's authority to haul loads that leave the country (see
+    /// `models::border_authority`). Saved as `border_authority` and
+    /// `border_authority_ready_h`; written only by
+    /// `Profile::apply_border_authority_event`.
+    pub border_authority: crate::models::border_authority::BorderAuthority,
     pub career: Career,
     // Citations, serious violations, and CDL standing. Enforcement outlives a
     // trip: the old build kept the felony count on the trip snapshot and then
@@ -559,6 +618,10 @@ impl Default for Profile {
             name: "Driver".to_string(),
             money: STARTING_MONEY,
             current_city: DEFAULT_CITY.to_string(),
+            home_terminal_city: DEFAULT_CITY.to_string(),
+            parked_facility: String::new(),
+            home_city: String::new(),
+            carrier_home_time: Default::default(),
             created_line: CREATED_LINE.to_string(),
             migration_notice_pending: false,
             integrity_modified: false,
@@ -588,7 +651,11 @@ impl Default for Profile {
             weigh_station_transponder: false,
             trailer_programs: Vec::new(),
             owned_trailers: Vec::new(),
+            turnpike_program_notice_seen: true,
             owner_operator_declined: false,
+            buy_in_paid: 0.0,
+            carryover: crate::models::carryover::Carryover::Native,
+            border_authority: crate::models::border_authority::BorderAuthority::NotHeld,
             career: Career::new(),
             driving_record: DrivingRecord::new(),
             selection_score: SAFETY_RECORD_BASELINE,
@@ -639,11 +706,225 @@ impl Profile {
 
     /// `Profile(name=name, current_city=city)`.
     pub fn named_in(name: &str, current_city: &str) -> Self {
-        Profile {
+        let mut profile = Profile {
             name: name.to_string(),
             current_city: current_city.to_string(),
             ..Self::default()
+        };
+        // The same key a reload resolves to, so saving never reads as a
+        // change the player made.
+        profile.rehome_to_carrier();
+        profile
+    }
+
+    /// The carrier this career works for (`None` under its own authority).
+    pub fn hiring_carrier(&self) -> Option<&'static crate::models::carriers::Carrier> {
+        crate::models::carriers::hiring_carrier(
+            &self.carrier_key,
+            &self.carrier_name,
+            &self.business_status,
+        )
+    }
+
+    /// The country this career is based in: the lane table's answer for
+    /// its carrier key ([`cross_border::carrier_base`]), so the course rows,
+    /// the move-up line and the board agree on it.
+    pub fn base_country(&self) -> &'static str {
+        crate::models::jobs::cross_border::carrier_base(&self.carrier_key).code()
+    }
+
+    /// The licence, training and port words this career hears: its base
+    /// country, with the home terminal city's province (else the home
+    /// city's) picking Ontario's licence name. An own-authority driver has
+    /// no terminal, so the home city answers.
+    pub fn home_words(&self) -> crate::models::country_words::CountryWords {
+        let own_authority =
+            self.business_stage() == crate::models::business_stage::BusinessStage::OwnAuthority;
+        let city = if own_authority || self.home_terminal_city.trim().is_empty() {
+            &self.home_city
+        } else {
+            &self.home_terminal_city
+        };
+        crate::models::country_words::CountryWords::home(self.base_country(), city)
+    }
+
+    /// Re-derive `home_terminal_city` for the current hiring carrier: kept
+    /// when it is already one of that carrier's terminal cities, otherwise
+    /// the carrier's nearest terminal city to it (or to `current_city` when
+    /// empty). Never moves the truck. A carrier change also clears
+    /// `parked_facility` (see [`Profile::change_carrier`]).
+    pub fn rehome_to_carrier(&mut self) {
+        self.home_terminal_city = serialize::migrate_home_terminal_city(
+            self.hiring_carrier(),
+            &self.home_terminal_city,
+            &self.current_city,
+        );
+    }
+
+    /// Switch to another carrier: its terminal for where the driver lives
+    /// becomes home (the truck stays put) and the last delivered/dropped
+    /// facility no longer applies. Picked from the home city (else where
+    /// the truck is), never from the old terminal: a Fairbanks driver moved
+    /// to Chatanika Freight Lines kept the Milwaukee fallback terminal,
+    /// which is out of a regional's radius (2.0 review, 2026-11-21).
+    pub fn change_carrier(&mut self, key: &str, name: &str) {
+        self.carrier_key = key.to_string();
+        self.carrier_name = name.to_string();
+        self.parked_facility.clear();
+        let lives = if self.home_city.trim().is_empty() {
+            self.current_city.clone()
+        } else {
+            self.home_city.clone()
+        };
+        self.home_terminal_city =
+            serialize::migrate_home_terminal_city(self.hiring_carrier(), "", &lives);
+        self.note_carrier_changed();
+    }
+
+    /// Where this driver lives: `home_city`, else the home terminal city,
+    /// else wherever the truck is.
+    pub fn driver_home_city(&self) -> String {
+        [
+            &self.home_city,
+            &self.home_terminal_city,
+            &self.current_city,
+        ]
+        .into_iter()
+        .find(|c| !c.trim().is_empty())
+        .cloned()
+        .unwrap_or_default()
+    }
+
+    /// A company driver with no carrier (see
+    /// [`crate::models::carriers::is_unassigned_company_driver`]).
+    pub fn is_unassigned_company_driver(&self) -> bool {
+        crate::models::carriers::is_unassigned_company_driver(
+            &self.carrier_key,
+            &self.carrier_name,
+            &self.business_status,
+        )
+    }
+
+    /// What "near ..." names in a let-go line, read before the let-go moves
+    /// anything: "your home in Fairbanks" only when a home city is saved;
+    /// on saves without one (#255 keeps it blank), the city the fallback
+    /// picks from is derived, so it is "your terminal in Chicago" or just
+    /// the city, never "your home".
+    pub fn let_go_near_phrase(&self) -> String {
+        let world = crate::data::world::get_world();
+        if !self.home_city.trim().is_empty() {
+            return format!("your home in {}", world.spoken_city(&self.home_city, None));
         }
+        if !self.home_terminal_city.trim().is_empty() {
+            return format!(
+                "your terminal in {}",
+                world.spoken_city(&self.home_terminal_city, None)
+            );
+        }
+        world.spoken_city(&self.current_city, None)
+    }
+
+    /// `firing_key` has let this driver go: hand them to the carrier the
+    /// fallback rule picks from [`Profile::driver_home_city`] (plan section
+    /// 5), homed at that carrier's terminal that hires there and kept on
+    /// sufferance, or, when nobody hires there, leave them with no carrier.
+    /// Returns the new carrier, `None` when unassigned.
+    ///
+    /// The derived city only picks the carrier: `home_city` is never
+    /// written here, so a save without one keeps it blank. With no carrier,
+    /// a driver with a saved home goes home; one without stays where they
+    /// are, and the old terminal city is not written anywhere.
+    pub fn take_fallback_after_let_go(
+        &mut self,
+        firing_key: &str,
+    ) -> Option<&'static crate::models::carriers::Carrier> {
+        let world = crate::data::world::get_world();
+        let pick_from = world.resolve_city_key(&self.driver_home_city());
+        self.driving_record.let_go_by = firing_key.to_string();
+        self.parked_facility.clear();
+        self.dispatch_board_cache = None;
+        self.note_carrier_changed();
+        match crate::models::carriers::fallback_carrier_for(world, &pick_from, firing_key) {
+            Some(carrier) => {
+                self.carrier_key = carrier.key.clone();
+                self.carrier_name = carrier.name.clone();
+                self.home_terminal_city = carrier
+                    .hiring_terminal_city(world, &pick_from)
+                    .unwrap_or_else(|| pick_from.clone());
+                self.driving_record.sufferance_carrier_key = carrier.key.clone();
+                Some(carrier)
+            }
+            None => {
+                self.carrier_key.clear();
+                self.carrier_name.clear();
+                self.driving_record.sufferance_carrier_key.clear();
+                let saved_home = self.home_city.trim().to_string();
+                if !saved_home.is_empty() {
+                    let home = world.resolve_city_key(&saved_home);
+                    self.home_terminal_city = home.clone();
+                    if self.active_trip.is_none() {
+                        self.current_city = home;
+                    }
+                }
+                None
+            }
+        }
+    }
+
+    /// An unassigned driver takes a seat from
+    /// [`crate::models::carriers::openings_for_unassigned`]: the carrier,
+    /// its terminal as home terminal and where the truck is, the home city
+    /// (moved when the opening says so). A carrier that takes on a driver
+    /// whose record would otherwise end the seat keeps them on sufferance.
+    pub fn join_carrier_opening(&mut self, opening: &crate::models::carriers::CarrierOpening) {
+        self.carrier_key = opening.carrier.key.clone();
+        self.carrier_name = opening.carrier.name.clone();
+        // Moving is the driver's own choice, so it sets the home; otherwise
+        // a blank home city stays blank.
+        if opening.moves_home || !self.home_city.trim().is_empty() {
+            self.home_city = opening.home_city.clone();
+        }
+        self.home_terminal_city = opening.terminal_city.clone();
+        self.current_city = opening.terminal_city.clone();
+        self.parked_facility.clear();
+        self.dispatch_board_cache = None;
+        self.driving_record.sufferance_carrier_key.clear();
+        if crate::models::enforcement::carrier_termination_due(self) {
+            self.driving_record.sufferance_carrier_key = opening.carrier.key.clone();
+        }
+        self.note_carrier_changed();
+    }
+
+    /// The carrier's home terminal ("{Carrier} {City} terminal"), if any.
+    pub fn carrier_home_terminal(
+        &self,
+        world: &crate::data::world::World,
+    ) -> Option<crate::data::world_models::HomeTerminal> {
+        crate::models::home_base::carrier_home_terminal(
+            world,
+            &self.carrier_key,
+            &self.carrier_name,
+            &self.business_status,
+            &self.home_terminal_city,
+        )
+    }
+
+    /// Where the truck is parked right now (see `models::home_base`).
+    pub fn parked_at(
+        &self,
+        world: &crate::data::world::World,
+    ) -> crate::models::home_base::ParkedAt {
+        crate::models::home_base::parked_at(
+            world,
+            crate::models::home_base::ParkedInputs {
+                carrier_key: &self.carrier_key,
+                carrier_name: &self.carrier_name,
+                business_status: &self.business_status,
+                home_terminal_city: &self.home_terminal_city,
+                current_city: &self.current_city,
+                parked_facility: &self.parked_facility,
+            },
+        )
     }
 
     // -- money -----------------------------------------------------------------
@@ -783,6 +1064,18 @@ impl Profile {
             .collect()
     }
 
+    /// An old save that leases the `double_van` program but not
+    /// `turnpike_double` has not yet heard that turnpike doubles loads now need
+    /// their own program. Owed once per save.
+    pub fn turnpike_program_notice_due(&self) -> bool {
+        if self.turnpike_program_notice_seen {
+            return false;
+        }
+        let programs = self.active_trailer_programs();
+        programs.iter().any(|k| k == "double_van")
+            && !programs.iter().any(|k| k == "turnpike_double")
+    }
+
     /// Player-owned trailers to show in menus.
     pub fn visible_owned_trailers(&self) -> Vec<String> {
         if self.business_status != INDEPENDENT_AUTHORITY {
@@ -902,6 +1195,17 @@ impl Profile {
         self.set_condition("chains_owned", Value::from(value));
     }
 
+    /// Whether the active tractor's engine was left running. Defaults false
+    /// on older saves so the terminal garage fuel gate stays open.
+    pub fn truck_engine_on(&self) -> bool {
+        self.condition()
+            .and_then(|rec| rec.get("engine_on"))
+            .is_some_and(py_truthy)
+    }
+    pub fn set_truck_engine_on(&mut self, value: bool) {
+        self.set_condition("engine_on", Value::from(value));
+    }
+
     pub fn chain_wear_pct(&self) -> f64 {
         self.condition_f64("chain_wear_pct", 0.0)
     }
@@ -941,6 +1245,9 @@ impl Profile {
         truck.engine_wear_pct = self.engine_wear_pct();
         truck.tire_type = self.tire_type();
         truck.chain_wear_pct = self.chain_wear_pct();
+        if self.truck_engine_on() {
+            let _ = truck.start_engine();
+        }
     }
 
     /// Record a delivered from:to lane for dispatch-variety preference.
@@ -964,6 +1271,7 @@ impl Profile {
         // Tire type is chosen at the garage, never behind the wheel, so it only
         // flows profile-to-truck. Chain wear accrues while driving chained.
         self.set_chain_wear_pct(truck.chain_wear_pct);
+        self.set_truck_engine_on(truck.engine_on);
     }
 
     /// Fatigue accrual multiplier from the active food or drink buff.

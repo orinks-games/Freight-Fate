@@ -4,7 +4,7 @@
 //! brand's location page or from OpenStreetMap (`tools/cat_scales.py`). The
 //! ticket reads the truck's axle groups from `TruckState::axle_loads`.
 
-use ff_core::pyfmt::{fmt_f, fmt_grouped};
+use ff_core::pyfmt::fmt_grouped;
 
 use super::RestStopState;
 use crate::app::GameContext;
@@ -70,9 +70,9 @@ impl RestStopState {
         };
         MenuItem::new(label, |s: &mut Self, ctx| s.weigh(ctx)).help(format!(
             "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale. \
-             Reweigh within 24 hours is {}. {} minutes on duty.",
+             Reweigh within 24 hours is {}. {}",
             dollars_and_cents(REWEIGH_DOLLARS),
-            fmt_f(WEIGH_MIN, 0)
+            ff_core::sim::hos::work_minutes_sentence(&ctx.settings.hos_mode, WEIGH_MIN)
         ))
     }
 
@@ -99,7 +99,7 @@ impl RestStopState {
                 let now = d.absolute_game_hour(ctx, None);
                 d.stop_visit(&stop).full_weigh_h = Some(now);
             }
-            let ticket = d.trip.truck.axle_loads().ticket_text();
+            let ticket = d.trip.truck.scale_ticket_text_in(ctx.settings.imperial());
             advance_on_duty_clock(
                 d,
                 ctx,

@@ -210,6 +210,199 @@ carrier and broker marketing pages, no survey or index to cite. The
 shares are set so average pay does not move. The code is
 `crates/ff-core/src/models/jobs/urgency.rs`.
 
+## Lane kinds and Alaska freight (2026-11-25)
+
+Every board asks one table (`jobs::cross_border`) what a lane is for the
+carrier offering it, and whether that carrier may haul it:
+
+| Lane | What it is | May haul |
+|---|---|---|
+| Home | both ends in the carrier's country, road stays there | yes |
+| Border | the ends are in different countries | with `cross_border` authority |
+| Home transit | both ends at home, road through the other country | with authority; the load is in bond |
+| Cabotage | both ends in the other country | never |
+| Foreign transit | both ends in the other country, road through home | never |
+
+The cache of reachable cities is shared by every carrier, so it holds only
+the end cities and whether each road leaves the country; the kind is worked
+out per carrier when a board filters.
+
+Alaska follows how its freight really moves. The Port of Alaska handles
+half of Alaska's inbound freight, and TOTE and Matson each run two container
+ships a week from Tacoma; Alaska carriers take it on from Anchorage. So the
+port and the Alaska distribution yards carry the `ships_in_state` trait, and
+a load from them ends in Alaska. Tacoma and Seattle have the ship and barge
+terminals, which receive freight from across the West. Trucks do run the
+Alaska Highway (Lynden schedules runs from Tacoma, California, Texas and
+Alberta), mostly flatbed, heavy and rush freight, in bond through Canada, so
+a road load between Alaska and the lower 48 is road freight only
+(`cross_border::ROAD_FREIGHT`). Freight that is not road freight, drawn for
+such a slot, takes the next destination in the spread instead, so no board
+thins. No frequency weight and no distance cap changed. The rule is about
+the sea lane, not the border: every other home transit lane (Anchorage to
+Skagway or Haines through the Yukon, a Canadian load through the United
+States) takes any freight that may cross (`cross_border::LaneSea`, director
+ruling 2026-11-25). No lower 48 pair routes through Canada today, so a
+carrier without authority loses only the Alaska towns.
+
+Every site in Alaska that ships, authored or stand-in, ships inside Alaska
+(director ruling 2026-11-25): the port, the barge and carrier terminals, the
+Mat-Su yards, Port MacKenzie, the Homer dock, the Seward and Valdez docks and
+the refineries carry `ships_in_state`, derived from the site's kind and said
+so in each source note. The exceptions are the seafood plants at Kenai,
+Seward and Valdez (assumed: frozen and canned fish leaves by road as well as
+by sea) and the Skagway and Haines sites, whose road is the Klondike or
+Haines Highway into the Yukon. A board slot that would ship in state steps
+past any town with no site that receives that cargo, so no board thins.
+
+Which Alaska towns post loads out of Alaska (level 20, 150 boards of 8, every
+board full): Anchorage, Fairbanks, Deadhorse, Homer, Nenana, Palmer, Wasilla
+and Port MacKenzie none, for any carrier. Kenai about 29 percent of loads,
+Valdez 28 to 30 and Seward about 14, all seafood (food and refrigerated) to
+Canada and the lower 48, for Northstar and an owner-operator. Skagway 85,
+general freight to Whitehorse. Tok has no freight site and posts nothing.
+
+Loads out of Alaska (brief B, 2026-11-30; this amends the paragraphs above).
+Three sites ship south by road and carry no `ships_in_state`: Copper River
+Seafoods in Anchorage (seafood, the way the Kenai, Seward and Valdez plants
+ship), and Alaska West Express in Anchorage and Fairbanks (machinery, steel
+and construction; Lynden's page says the company trucks between Alaska,
+Canada and the lower 48). Haines gains Haines Packing Company (seafood) and
+the Alaska Marine Lines service center (general freight), unmarked like
+Skagway's sites. Every other port, terminal and yard keeps the trait.
+
+Chatanika Freight Lines carries `highway_home_state: "AK"`
+(`Carrier::lane_cap_mi`, director decision 2026-11-30): a lane with exactly
+one end in Alaska is capped by the level alone, not the 600-mile run band; a
+lane inside Alaska keeps the band; and at an origin outside Alaska its board
+posts only loads to Alaska. A run out is posted only to a town that ships
+freight the driver may haul back to the town the load left from
+(`JobBoard::run_out_has_load_home`), so the driver is never set down at an
+empty board. Its board steps past a town with no receiver for the cargo,
+and looks past the spread to the nearest town that takes it, so its boards
+outside Alaska stay full. Knik Arm Cartage keeps its band and its lanes.
+The lane law does not move: what leaves Alaska for Chatanika is the freight
+of the unmarked sites, on lanes `lane_permitted` allows, with the road
+freight list between Alaska and the lower 48.
+
+Sources for this section:
+
+- Port of Alaska fact sheet, April 2025,
+  https://www.portofalaska.com/wp-content/uploads/port_fact_sheet_April_2025.pdf
+- TOTE Maritime, Alaska cargo, https://www.totemaritime.com/alaska/alaska-cargo/
+- Matson, Alaska service, https://www.matson.com/matnav/services/alaska.html
+- Lynden Transport service schedules,
+  https://www.lynden.com/ltia/resources/service-schedules/departing-from-seattle-tacoma-wa/
+  and https://www.lynden.com/ltia/resources/service-schedules/departing-from-texas-and-oklahoma/
+- Mercer Transportation, shipping freight to Alaska,
+  https://mercer-trans.com/2026/02/09/shipping-freight-to-alaska
+- CBSA Memorandum D3-1-5,
+  https://www.cbsa-asfc.gc.ca/publications/dm-md/d3/d3-1-5-eng.html , and
+  J. J. Keller on cabotage for US and Canadian drivers (links in
+  `cross_border.rs`).
+- ASSUMED: a Canadian carrier may run a Canadian load through the United
+  States in bond. No page read says either way.
+
+## Dispatch steers a truck back to its carrier's roads (2026-12-03)
+
+No national carrier has a terminal in Alaska, and dispatch's order did not
+know that. A Northstar driver at level 5 who took dispatch's first pick
+every time never reached the lower 48 in 20 loads on about half of the
+walks from Anchorage, Fairbanks, Haines and Skagway. The walks circled
+Fairbanks, Nenana, Anchorage and Valdez. The owner chose to have dispatch
+steer such a driver out. The rule adds no loads; it only changes which
+load dispatch offers first.
+
+### The rule as built
+
+A carrier's home states are derived from the road map
+(`models::carrier_home`). Take the graph of legs whose two ends are in the
+carrier's base country. Every city in a connected part of that graph that
+holds one of the carrier's terminals is home, and so is each terminal's own
+state. The result is kept per world and carrier. A driver on their own
+authority has no carrier, so the rule never applies to them.
+
+On today's map the United States graph has one part of 664 cities in the
+48 states and DC, one of 22 cities in Alaska, and five towns no road joins
+(Haines, Skagway, Juneau, Ketchikan and Hyder). Canada is one part. So
+every lower 48 carrier's home is the 48 states and DC. Chatanika's and Knik
+Arm's home is Alaska alone, and a Canadian carrier's home is all of Canada.
+
+A truck is away when it stands in its carrier's base country, in a state
+that is not home. Today that is a lower 48 carrier's truck in Alaska, and
+an Alaska carrier's truck in the lower 48. A unit test walks every carrier
+and city and checks that nothing else is away. A truck in the other
+country is not away: the lane law already decides that board.
+
+For a truck that is away, a load back is one whose receiver is in a home
+state. `LoadFacts::load_back` carries it into `dispatch_fit`:
+
+- The assignment order (levels 1 to 7) puts loads back ahead of the other
+  loads not yet declined, in score order. A load back is not held behind
+  for being on a recent lane. Declined loads stay last, so declining a load
+  back brings up the next load. The relayed load, the held load and the
+  playtest lever stay in front.
+- The recommendation (level 8 and up, and leased owner-operators) is the
+  best-scoring unlocked load back, under every goal, with the reason
+  `load_back`: "Recommended dispatch, a load out of Alaska". The 5 percent
+  lead rule does not apply. A board with one unlocked load still recommends
+  nothing. When every unlocked load is a load back, there is nothing to
+  steer, and the usual recommendation stands.
+
+Not changed: which loads the board posts, their weights, the return-lane
+gate, pay, the ferry relay's choice of crossing, and every board where the
+truck is not away. Chatanika in the lower 48 is away, but its board there
+posts only loads home, so every load is a load back and nothing moves.
+
+### Measured (2026-12-03)
+
+Walks of up to 20 loads, 100 per row, dispatch's first pick every time.
+Each cell gives the walks that reached the lower 48, before and after.
+
+| Driver | From | Before | After |
+|---|---|---|---|
+| Northstar, level 3 | Anchorage | 6 | 18 |
+| Northstar, level 3 | Fairbanks | 5 | 18 |
+| Northstar, level 3 | Haines | 27 | 88 |
+| Northstar, level 3 | Skagway | 15 | 47 |
+| Northstar, level 3 | Juneau | 74 | 97 |
+| Northstar, level 3 | Ketchikan | 84 | 99 |
+| Northstar, level 5 | Anchorage | 53 | 89 |
+| Northstar, level 5 | Fairbanks | 52 | 94 |
+| Northstar, level 5 | Haines | 54 | 98 |
+| Northstar, level 5 | Skagway | 56 | 95 |
+| Northstar, level 5 | Juneau | 76 | 100 |
+| Northstar, level 5 | Ketchikan | 82 | 100 |
+| Northstar, level 7 | Anchorage | 73 | 100 |
+| Northstar, level 7 | Fairbanks | 63 | 98 |
+| Northstar, level 7 | Haines | 68 | 98 |
+| Northstar, level 7 | Skagway | 58 | 94 |
+| Northstar, level 7 | Juneau | 83 | 100 |
+| Northstar, level 7 | Ketchikan | 91 | 100 |
+| Great Lakes Training, level 5 | Haines, Skagway, Juneau, Ketchikan | 100 each | 100 each |
+
+The walks that still never leave are short of loads back, not of order. At
+level 3 out of Anchorage and Fairbanks, a load back was on 18 boards of
+about 1,850, and dispatch took it every time. At level 5 and 7 the walks
+that never leave are 0 to 11 in 100. Level 3 is left as it is (director's
+ruling): its runs do not reach the lower 48 from Anchorage or Fairbanks,
+and working a driver toward a port over several loads belongs to the
+dispatcher that plans ahead.
+
+On the free board (Northstar, 200 boards each at levels 8, 12 and 20), the
+recommended row is now a load back on every board that holds an unlocked
+one beside other loads: 44 to 82 boards in Anchorage and Fairbanks, and 118
+to 179 in Haines. Before, it was 0 to 19.
+
+The assignment order and the recommendation are identical, before and
+after, on 200 boards each for Chatanika in Anchorage, Fairbanks and Haines
+(levels 5 and 12), and for Northstar, Great Lakes Training, Chehalis and
+Chatanika in Seattle, Tacoma, Bellingham, Chicago and Dallas (levels 5 and
+12). The only away boards among those were Chatanika's in the lower 48.
+
+The probe, rows and report are in the project files under
+`alaska-way-out/brief-e-*`.
+
 ## Sources
 
 - [PCS Software, Truck backhaul optimization](https://pcssoft.com/blog/truck-backhaul-optimization/):

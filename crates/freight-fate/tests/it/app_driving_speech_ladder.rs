@@ -480,7 +480,7 @@ fn test_standard_says_the_same_lane_gap_line_about_a_later_car() {
     app.ctx.event_pacer =
         EventSpeechPacer::with_clock(freight_fate::app::FF_PACER, stepping_clock(60.0));
 
-    let line = "Clear of the car. Right lane open.";
+    let line = "Clear of the car. Open on your right.";
     for _ in 0..3 {
         app.ctx
             .say_event_with(line, SayEvent::queued().category(SpeechCategory::Status));

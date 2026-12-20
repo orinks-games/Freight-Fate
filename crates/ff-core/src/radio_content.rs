@@ -24,11 +24,12 @@ type IdRow = (
 );
 
 // Keyed by catalog station id (not the host voice key -- an ID speaks a
-// call sign, and several stations can share a host). Sung jingles (_01, _02
-// and the second-wave _04), a spoken legal ID (_03) and spoken liners (_05,
-// _06) per station, matching tools/radio_content_plan.py STATIONS'
-// jingle_prompts and id_lines; the Roadhouse, Desert Rock and Neon Drive
-// carry extra IDs (_04 to _07) added straight to the pack on 2026-09-25.
+// call sign, and several stations can share a host). Each station has two
+// sung jingles (_01, _02) and a spoken legal ID (_03); the Roadhouse, Desert
+// Rock and Neon Drive carry extra sung IDs (_04 and up). _04 to _07 (and
+// Desert Rock _04 and _05) were added to the pack on 2026-09-25. Roadhouse
+// _08 is the sung Coast to Coast ID, and _09 and _10 are spoken liners in
+// the host's voice.
 // A row only exists once its clip ships: a key
 // with no file behind it would play as dead air.
 const STATION_ID_ROWS: &[IdRow] = &[
@@ -51,7 +52,7 @@ const STATION_ID_ROWS: &[IdRow] = &[
                 "id_roadhouse_03",
                 "Freight Fate Roadhouse legal ID",
                 "Spoken call-sign ID",
-                4.4,
+                4.5,
             ),
             (
                 "id_roadhouse_04",
@@ -76,6 +77,24 @@ const STATION_ID_ROWS: &[IdRow] = &[
                 "Freight Fate Roadhouse ID 7",
                 "Station ID",
                 8.8,
+            ),
+            (
+                "id_roadhouse_08",
+                "Freight Fate Roadhouse Coast to Coast ID",
+                "Sung station jingle",
+                10.6,
+            ),
+            (
+                "id_roadhouse_09",
+                "Freight Fate Roadhouse liner 1",
+                "Spoken liner",
+                4.2,
+            ),
+            (
+                "id_roadhouse_10",
+                "Freight Fate Roadhouse liner 2",
+                "Spoken liner",
+                3.4,
             ),
         ],
     ),
@@ -545,18 +564,59 @@ const AD_ROWS: &[(&str, &str, f64)] = &[
     ("ad_quietcab_headsets", "QuietCab Headsets", 20.4),
     ("ad_truelane_navigation", "TrueLane Navigation", 21.5),
     ("ad_smokestack_jerky", "Smokestack Jerky Company", 24.4),
+];
+
+/// The 2.0 carrier hiring spots, `(key, carrier name, duration_s)`. This is
+/// the one list of them: they join the shared rotation in [`ContentTables`],
+/// air on every [`HIRING_AD_FORMATS`] pool, and are the whole of the
+/// Roadhouse's ad pool (see [`ContentTables::station_ads`]). The title is the
+/// carrier's name; nothing reads it aloud yet, since built-in stations send
+/// no song information.
+const CARRIER_HIRING_ADS: &[(&str, &str, f64)] = &[
     (
         "ad_northstar_freight_hiring",
         "Northstar Freight Lines",
-        22.4,
+        24.6,
     ),
-    ("ad_prairie_link_hiring", "Prairie Link Regional", 28.0),
-    ("ad_summit_value_hiring", "Summit Value Logistics", 24.2),
+    ("ad_prairie_link_hiring", "Prairie Link Regional", 21.7),
+    ("ad_summit_value_hiring", "Summit Value Logistics", 20.2),
+    (
+        "ad_great_lakes_training_hiring",
+        "Great Lakes Training Transport",
+        20.0,
+    ),
+    (
+        "ad_winterset_refrigerated_hiring",
+        "Winterset Refrigerated Lines",
+        23.0,
+    ),
+    ("ad_double_springs_hiring", "Double Springs Linehaul", 19.9),
+    ("ad_open_hearth_hiring", "Open Hearth Flatbed Lines", 23.6),
+    ("ad_longspur_hiring", "Longspur Transport", 20.5),
+    ("ad_great_shield_hiring", "Great Shield Transport", 21.6),
+    ("ad_chehalis_freight_hiring", "Chehalis Freight Lines", 19.3),
+    ("ad_tehachapi_hiring", "Tehachapi Motor Lines", 21.2),
+    ("ad_lone_mesa_hiring", "Lone Mesa Freight", 18.4),
+    ("ad_androscoggin_hiring", "Androscoggin Freight", 20.0),
+    (
+        "ad_chatanika_freight_hiring",
+        "Chatanika Freight Lines",
+        19.2,
+    ),
+    (
+        "ad_olentangy_valley_hiring",
+        "Olentangy Valley Freight",
+        22.2,
+    ),
 ];
 
 // Which STATION_PLAYLISTS pools each spot may air on, from
-// tools/radio_content_ads.py AD_PLAN.formats ("route" never appears: the
-// Roadhouse draws no ads).
+// tools/radio_content_ads.py AD_PLAN.formats. The Roadhouse playlist
+// "route" is not a format pool, so the Roadhouse's carrier hiring spots
+// are selected for it in station_ads rather than tagged "route". The
+// CARRIER_HIRING_ADS rows are tagged with HIRING_AD_FORMATS when the tables
+// are built, so other format stations keep their existing rotation and
+// also carry the hiring spots.
 const AD_FORMAT_ROWS: &[(&str, &[&str])] = &[
     (
         "ad_red_hawk_travel_centers",
@@ -656,40 +716,18 @@ const AD_FORMAT_ROWS: &[(&str, &[&str])] = &[
             "night",
         ],
     ),
-    // The three starting carriers' hiring spots air where Meridian's does.
-    (
-        "ad_northstar_freight_hiring",
-        &[
-            "country",
-            "classic_rock",
-            "gospel",
-            "tejano",
-            "blues",
-            "jazz",
-        ],
-    ),
-    (
-        "ad_prairie_link_hiring",
-        &[
-            "country",
-            "classic_rock",
-            "gospel",
-            "tejano",
-            "blues",
-            "jazz",
-        ],
-    ),
-    (
-        "ad_summit_value_hiring",
-        &[
-            "country",
-            "classic_rock",
-            "gospel",
-            "tejano",
-            "blues",
-            "jazz",
-        ],
-    ),
+];
+
+/// Formats the 2.0 carrier hiring spots may air on: the same pools as the
+/// earlier Meridian / starting-carrier hiring ads. The Roadhouse is not
+/// listed here; its playlist key "route" is not a STATION_PLAYLISTS pool.
+const HIRING_AD_FORMATS: &[&str] = &[
+    "country",
+    "classic_rock",
+    "gospel",
+    "tejano",
+    "blues",
+    "jazz",
 ];
 
 /// One break after every 2 songs; break content cycles this pattern. A
@@ -739,9 +777,16 @@ static SHIPPED: Lazy<ContentTables> = Lazy::new(|| ContentTables {
                 .collect();
             (station.to_string(), pool)
         })
+        // The Sticky's IDs are the `id` clips of its pack's manifest, so a
+        // row exists exactly when its clip ships.
+        .chain(std::iter::once((
+            crate::radio_rap::RAP_STATION_ID.to_string(),
+            crate::radio_rap::RAP_STATION_IDS.clone(),
+        )))
         .collect(),
     ad_spots: AD_ROWS
         .iter()
+        .chain(CARRIER_HIRING_ADS)
         .map(|(key, title, duration)| MusicTrack {
             key: key.to_string(),
             title: title.to_string(),
@@ -751,6 +796,12 @@ static SHIPPED: Lazy<ContentTables> = Lazy::new(|| ContentTables {
         .collect(),
     ad_format_tags: AD_FORMAT_ROWS
         .iter()
+        .copied()
+        .chain(
+            CARRIER_HIRING_ADS
+                .iter()
+                .map(|(key, _, _)| (*key, HIRING_AD_FORMATS)),
+        )
         .map(|(key, tags)| {
             (
                 key.to_string(),
@@ -798,6 +849,14 @@ impl ContentTables {
     }
 
     pub fn station_ads(&self, playlist: &str) -> Vec<MusicTrack> {
+        if playlist == "route" {
+            return CARRIER_HIRING_ADS
+                .iter()
+                .filter_map(|(key, _, _)| {
+                    self.ad_spots.iter().find(|spot| spot.key == *key).cloned()
+                })
+                .collect();
+        }
         self.ad_spots
             .iter()
             .filter(|spot| {
@@ -835,22 +894,34 @@ impl ContentTables {
         if hosts.is_empty() {
             return Vec::new();
         }
-        let cycle = break_index / BREAK_PATTERN.len();
-        let pattern_pos = break_index % BREAK_PATTERN.len();
         let ids = Self::lookup(&self.station_ids, station_id);
         let ads = self.station_ads(playlist);
-        let slots: Vec<&str> = BREAK_PATTERN[pattern_pos].split('_').collect();
-        let position = |token: &str, within: usize| {
-            cycle * pool_uses(BREAK_PATTERN, token)
-                + pool_uses(&BREAK_PATTERN[..pattern_pos], token)
-                + within
-        };
         let pool_of = |token: &str| -> &[MusicTrack] {
             match token {
                 "host" => hosts,
                 "id" => ids,
                 _ => ads.as_slice(),
             }
+        };
+        // The pattern as this station plays it: a kind with an empty pool is
+        // a host break. Positions count over this, so a fallback host break
+        // is a host draw like any other and the next one moves on to another
+        // read instead of repeating it.
+        let pattern: Vec<&str> = BREAK_PATTERN
+            .iter()
+            .map(|kind| {
+                if kind.split('_').any(|token| pool_of(token).is_empty()) {
+                    "host"
+                } else {
+                    *kind
+                }
+            })
+            .collect();
+        let cycle = break_index / pattern.len();
+        let pattern_pos = break_index % pattern.len();
+        let slots: Vec<&str> = pattern[pattern_pos].split('_').collect();
+        let position = |token: &str, within: usize| {
+            cycle * pool_uses(&pattern, token) + pool_uses(&pattern[..pattern_pos], token) + within
         };
         if slots.iter().any(|token| pool_of(token).is_empty()) {
             return vec![pick(
@@ -1006,6 +1077,102 @@ mod tests {
     }
 
     #[test]
+    fn test_the_sticky_ids_are_its_pack_clips() {
+        let shipped = station_ids(crate::radio_rap::RAP_STATION_ID);
+        assert_eq!(shipped, crate::radio_rap::RAP_STATION_IDS.as_slice());
+        assert_eq!(shipped.len(), 7);
+        for id in shipped {
+            assert!(id.key.starts_with("rap/id_sticky_"), "{}", id.key);
+        }
+    }
+
+    /// With no ads in its format, The Sticky's ad slots fall back to a host
+    /// break: host, ID, host, host, ID, host, every item from its pack.
+    #[test]
+    fn test_the_sticky_breaks_are_host_and_id_with_no_ad_slots() {
+        use crate::radio_rap::{RAP_HOST, RAP_PLAYLIST, RAP_STATION_ID};
+        let tables = ContentTables::shipped();
+        assert!(tables.station_ads(RAP_PLAYLIST).is_empty());
+        let kinds: Vec<Vec<&str>> = (0..2 * BREAK_PATTERN.len())
+            .map(|i| {
+                tables
+                    .plan_break(RAP_STATION_ID, RAP_HOST, RAP_PLAYLIST, "seed", i)
+                    .iter()
+                    .map(|key| {
+                        if key.starts_with("rap/host_sticky_") {
+                            "host"
+                        } else if key.starts_with("rap/id_sticky_") {
+                            "id"
+                        } else {
+                            panic!("{key} is not a Sticky clip")
+                        }
+                    })
+                    .collect()
+            })
+            .collect();
+        let cycle = [
+            vec!["host"],
+            vec!["id"],
+            vec!["host"],
+            vec!["host"],
+            vec!["id"],
+            vec!["host"],
+        ];
+        assert_eq!(kinds[..6], cycle);
+        assert_eq!(kinds[6..], cycle);
+        // A fallback host break is a host draw: two host breaks in a row
+        // never repeat a read, and a cycle's four host breaks are four reads.
+        let hosts: Vec<String> = (0..BREAK_PATTERN.len())
+            .flat_map(|i| tables.plan_break(RAP_STATION_ID, RAP_HOST, RAP_PLAYLIST, "seed", i))
+            .filter(|key| key.starts_with("rap/host_"))
+            .collect();
+        let mut distinct = hosts.clone();
+        distinct.sort();
+        distinct.dedup();
+        assert_eq!(distinct.len(), hosts.len(), "{hosts:?}");
+    }
+
+    /// The Sticky's host breaks and IDs live in an optional pack, so no
+    /// other station may ever ask for one.
+    #[test]
+    fn test_no_other_station_reaches_the_sticky_clips() {
+        let tables = ContentTables::shipped();
+        for station in crate::radio::default_radio_catalog() {
+            if station.id == crate::radio_rap::RAP_STATION_ID {
+                continue;
+            }
+            for i in 0..2 * BREAK_PATTERN.len() {
+                for key in tables.plan_break(&station.id, &station.host, &station.playlist, "s", i)
+                {
+                    assert!(!key.starts_with("rap/"), "{} plans {key}", station.id);
+                }
+            }
+        }
+    }
+
+    /// No hosted station repeats a host read within a cycle of breaks,
+    /// whichever of its pools are empty.
+    #[test]
+    fn test_no_hosted_station_repeats_a_host_read_within_a_cycle() {
+        let tables = ContentTables::shipped();
+        for station in crate::radio::default_radio_catalog() {
+            if station.host.is_empty() {
+                continue;
+            }
+            let hosts: Vec<String> = (0..BREAK_PATTERN.len())
+                .flat_map(|i| {
+                    tables.plan_break(&station.id, &station.host, &station.playlist, "s", i)
+                })
+                .filter(|key| key.contains("host_"))
+                .collect();
+            let mut distinct = hosts.clone();
+            distinct.sort();
+            distinct.dedup();
+            assert_eq!(distinct.len(), hosts.len(), "{}: {hosts:?}", station.id);
+        }
+    }
+
+    #[test]
     fn test_break_pattern_cycles_and_is_deterministic() {
         let tables = patched_pools();
         let kinds = breaks(&tables, 12);
@@ -1142,12 +1309,83 @@ mod tests {
                 );
             }
         }
-        assert_eq!(station_ids("route_playlist").len(), 7);
-        assert_eq!(ad_spots().len(), 21);
+        assert_eq!(station_ids("route_playlist").len(), 10);
+        assert_eq!(ad_spots().len(), 33);
         assert!(ad_format_tags("ad_wagon_wheel_inn").contains(&"night".to_string()));
+        let roadhouse = station_ads("route");
+        assert_eq!(roadhouse.len(), CARRIER_HIRING_ADS.len());
+        assert_eq!(CARRIER_HIRING_ADS.len(), 15);
         assert!(
-            station_ads("route").is_empty(),
-            "the Roadhouse draws no ads"
+            roadhouse
+                .iter()
+                .all(|t| t.key.ends_with("_hiring") && t.key != "ad_meridian_freight_hiring"),
+            "the Roadhouse airs only the 2.0 carrier hiring spots"
         );
+        assert!(station_ads("country")
+            .iter()
+            .any(|t| t.key == "ad_longspur_hiring"));
+        assert!(!station_ads("route")
+            .iter()
+            .any(|t| t.key == "ad_meridian_freight_hiring" || t.key == "ad_wagon_wheel_inn"));
+    }
+
+    #[test]
+    fn test_hiring_ad_titles_are_the_carrier_names() {
+        let shipped = ContentTables::shipped();
+        let catalog = crate::models::carriers::carrier_catalog();
+        for (key, _, _) in CARRIER_HIRING_ADS {
+            let spot = shipped
+                .ad_spots
+                .iter()
+                .find(|t| t.key == *key)
+                .unwrap_or_else(|| panic!("missing hiring ad {key}"));
+            assert!(
+                catalog.values().any(|c| c.name == spot.title),
+                "{key}: {:?} is not a carrier in the catalog",
+                spot.title
+            );
+            let tags = ad_format_tags(key);
+            assert!(
+                !tags.contains(&"route".to_string()),
+                "{key} must not use a route format tag"
+            );
+            assert!(
+                station_ads("route").iter().any(|t| t.key == *key),
+                "{key} missing from the Roadhouse pool"
+            );
+            // The six formats that carried the earlier hiring ads.
+            for fmt in ad_format_tags("ad_meridian_freight_hiring") {
+                assert!(tags.contains(fmt), "{key} {fmt}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_the_roadhouse_break_pattern_airs_carrier_ads() {
+        // Slot 2 is ad_ad_id; with a hiring pool on "route" this is a stopset,
+        // not the host-only fallback used when the Roadhouse had no ads.
+        let planned = plan_break("route_playlist", "roadhouse", "route", "seed", 2);
+        assert!(
+            planned
+                .iter()
+                .any(|k| k.starts_with("ad_") && k.ends_with("_hiring")),
+            "{planned:?}"
+        );
+        assert!(
+            planned.iter().any(|k| k.starts_with("id_roadhouse_")),
+            "{planned:?}"
+        );
+        let later = plan_break("route_playlist", "roadhouse", "route", "seed", 5);
+        assert!(later.iter().any(|k| k.starts_with("ad_")), "{later:?}");
+        // The same seed is deterministic, and a two-spot stopset does not
+        // repeat the same read.
+        assert_eq!(
+            plan_break("route_playlist", "roadhouse", "route", "seed", 2),
+            planned
+        );
+        let ads: Vec<_> = planned.iter().filter(|k| k.starts_with("ad_")).collect();
+        if ads.len() == 2 {
+            assert_ne!(ads[0], ads[1], "{planned:?}");
+        }
     }
 }

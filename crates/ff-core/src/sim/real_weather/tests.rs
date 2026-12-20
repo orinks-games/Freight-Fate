@@ -687,6 +687,34 @@ fn test_weather_system_reports_real_observed_temperature() {
 }
 
 #[test]
+fn test_live_reading_wins_over_the_northern_climate_table() {
+    use crate::sim::weather::WeatherSystem;
+
+    // The climate table is for simulated weather. A live -30 C at Fairbanks
+    // is the temperature, on either calendar and in any season: the table
+    // would say about -22 in mid-January and about +22 on a July afternoon.
+    for live_calendar in [true, false] {
+        for clock in [Some(300.0 * 24.0 + 4.0), Some(116.0 * 24.0 + 15.0), None] {
+            let provider = sync_provider(Arc::new(|_, _| {
+                Ok(obs("Clear", 0.0, Some(-30.0), Some(10.0)))
+            }));
+            let mut ws = WeatherSystem::with_climate(
+                "pacific_northwest",
+                "alaska_interior",
+                Some(1),
+                Some(Box::new(provider)),
+                clock,
+                live_calendar,
+            );
+            ws.set_city("Fairbanks", 64.84, -147.72);
+            ws.update(1.0);
+            assert!(ws.live);
+            assert_eq!(ws.temperature_c(), Some(-30.0), "{live_calendar} {clock:?}");
+        }
+    }
+}
+
+#[test]
 fn test_live_report_omits_modeled_temperature_when_observation_has_none() {
     use crate::sim::weather::{WeatherProvider, WeatherSystem};
 
@@ -895,8 +923,14 @@ fn test_world_cities_have_coordinates() {
     for city in world.cities.values() {
         assert!(city.lat != 0.0, "{} missing latitude", city.name);
         assert!(city.lon != 0.0, "{} missing longitude", city.name);
-        assert!(city.lat > 24.0 && city.lat < 50.0);
-        assert!(city.lon > -125.0 && city.lon < -66.0);
+        // ALCAN Phase A Fairbanks terminus (~64.8°N / ~-147.7°W) to Cape
+        // Breton (Sydney, ~-60.2°W), with room for Newfoundland.
+        assert!(city.lat > 24.0 && city.lat < 72.0);
+        assert!(
+            city.lon > -170.0 && city.lon < -52.0,
+            "{} longitude",
+            city.name
+        );
     }
 }
 

@@ -1,0 +1,110 @@
+{
+  "about": "Curated stops for the border crossings pass (brief 3, 2026-12-09), placed by cargo tools osm-stops --stops on Madawaska to Bangor and back. Irving Bangor, Hogan Road is copied from atlantic.json.",
+  "truck_access": {
+    "read": 1,
+    "assumed": 3,
+    "about": "Irving Houlton reads truck access from its services area's hgv=yes; Hogan Road (as in atlantic.json) and the two Medway rest areas assume it."
+  },
+  "stops": [
+    {
+      "name": "Irving Bangor, Hogan Road",
+      "type": "fuel_station",
+      "lat": 44.83609,
+      "lon": -68.74213,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM way 473275645 (diesel=yes) near I-95 exit 187, OpenStreetMap planet extract 2026-11-16. Diesel read from OSM. Tractor-trailer access is assumed, not read: no source says either way; it is the diesel on the leg's road at the city end. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Irving Houlton",
+      "type": "fuel_station",
+      "lat": 46.14333,
+      "lon": -67.83955,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position and diesel read from OSM way 1493783004 (brand Irving, fuel:diesel=yes) on US 1 at I-95 exit 302, Houlton, OpenStreetMap planet file of 2026-11-30. Truck access read from the adjoining services area, OSM way 1329497146 (hgv=yes). Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Medway Rest Area",
+      "type": "public_rest_area",
+      "lat": 45.59666,
+      "lon": -68.53772,
+      "reach_mi": 0.3,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "season": "year round",
+      "source": "Position read from OSM way 1072066506 (\"Rest Area I-95 (South Bound)\"), Interstate 95 southbound at Medway, OpenStreetMap planet file of 2026-11-30. Tractor-trailer access and overnight parking assumed, not read: an Interstate rest area with no hgv tag. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Medway Rest Area",
+      "type": "public_rest_area",
+      "lat": 45.59584,
+      "lon": -68.5357,
+      "reach_mi": 0.3,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "season": "year round",
+      "source": "Position read from OSM way 1072066503 (\"Rest Area I-95 (North Bound)\"), Interstate 95 northbound at Medway, OpenStreetMap planet file of 2026-11-30. Tractor-trailer access and overnight parking assumed, not read: an Interstate rest area with no hgv tag. Open year round assumed. Leg mile projected onto the leg's archived road."
+    }
+  ]
+}

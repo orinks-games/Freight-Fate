@@ -23,14 +23,88 @@ pub fn stop_offset_for_direction(at_mi: f64, leg_miles: f64, forward: bool) -> f
     }
 }
 
+/// Legs whose road is signed against what its two ends say: `(highway,
+/// from, to, heading driven from -> to, heading driven back)`. I-295 is a
+/// north-south route, and Wilmington lies north of Carneys Point, but the
+/// leg between them runs I-295 South over the Delaware Memorial Bridge to
+/// its end at I-95 (read from OpenStreetMap's I-295 route relation and the
+/// bridge's signs, 2026-11-22).
+const SIGNED_AGAINST_ITS_ENDS: &[(&str, &str, &str, &str, &str)] = &[(
+    "I-295",
+    "carneys_point_nj_us",
+    "wilmington_de_us",
+    "South",
+    "North",
+)];
+
+/// Three-digit Interstates signed on the other axis from their number's
+/// parity: `(route, state, signed north and south)`. A three-digit route's
+/// first digit says spur or loop, not the axis, so each was read from
+/// OpenStreetMap's route relation (named above its row) for that route in that state (the member
+/// ways' north/south or east/west roles, or the relation's `direction`),
+/// planet file of 2026-12-07, for every leg that rides one. I-195 is also
+/// signed east and west in Rhode Island and Massachusetts (FHWA Route Log,
+/// Table 2). The route matches anywhere in a leg's label ("QEW / I-190"),
+/// and the state is either end's.
+const SIGNED_AXIS: &[(&str, &str, bool)] = &[
+    // OSM route relation 128214
+    ("I-190", "NY", true),
+    // OSM route relation 1694950; FHWA Route Log, Table 2
+    ("I-195", "MA", false),
+    // OSM route relation 414743
+    ("I-195", "NJ", false),
+    // OSM route relations 22449558 and 22449559; FHWA Route Log, Table 2
+    ("I-195", "RI", false),
+    // OSM route relation 1603596
+    ("I-270", "MD", true),
+    // OSM route relation 1260412
+    ("I-380", "IA", true),
+    // OSM route relations 318795 and 318796
+    ("I-390", "NY", true),
+    // OSM route relation 932202
+    ("I-476", "PA", true),
+    // OSM route relation 1676445
+    ("I-495", "NY", false),
+    // OSM route relation 1695586
+    ("I-530", "AR", true),
+    // OSM route relations 156070 and 156071
+    ("I-680", "CA", true),
+    // OSM route relations 156348 and 74660
+    ("I-880", "CA", true),
+];
+
+/// Whether `highway` between two cities is signed north and south (`Some(true)`)
+/// or east and west (`Some(false)`) against its number's parity, from
+/// [`SIGNED_AXIS`]; `None` follows the parity rule.
+fn signed_axis(highway: &str, a_state: &str, b_state: &str) -> Option<bool> {
+    SIGNED_AXIS
+        .iter()
+        .find(|(route, state, _)| {
+            (a_state == *state || b_state == *state)
+                && highway
+                    .split(|c: char| c == '/' || c.is_whitespace())
+                    .any(|token| token == *route)
+        })
+        .map(|(_, _, north_south)| *north_south)
+}
+
 /// Signed heading for onramp/merge framing ("Merge onto I-95 South...").
 ///
 /// Uses the US route-numbering convention -- odd routes are signed
 /// north/south, even routes east/west -- so the spoken direction matches
 /// real signage even where a leg runs diagonally. The sign comes from the
-/// endpoints' coordinates on the route's primary axis. Empty when the
+/// endpoints' coordinates on the route's primary axis. A leg wholly in
+/// Canada is signed by the axis it runs along instead. Empty when the
 /// highway has no number or a city lacks coordinates.
 pub fn leg_heading(world: &World, highway: &str, from_city: &str, to_city: &str) -> &'static str {
+    for &(road, a, b, forward, backward) in SIGNED_AGAINST_ITS_ENDS {
+        if road == highway && a == from_city && b == to_city {
+            return forward;
+        }
+        if road == highway && a == to_city && b == from_city {
+            return backward;
+        }
+    }
     let digits = Regex::new(r"\d+").expect("static regex");
     let Some(m) = digits.find(highway) else {
         return "";
@@ -41,10 +115,31 @@ pub fn leg_heading(world: &World, highway: &str, from_city: &str, to_city: &str)
     if a.lat == 0.0 && a.lon == 0.0 {
         return "";
     }
+    // Canada signs the way the road runs, not by the number's parity:
+    // Highway 400 is north and south, the 401 east and west, and the
+    // Trans-Canada's Highway 1 east and west through BC. A leg wholly in
+    // Canada takes the axis its ends lie along. (Quebec's autoroutes keep
+    // parity, A-20 east and A-55 north, and the axis agrees with them.)
+    if a.country == "CA" && b.country == "CA" {
+        let north = b.lat - a.lat;
+        let east = (b.lon - a.lon) * ((a.lat + b.lat) / 2.0).to_radians().cos();
+        return if north.abs() >= east.abs() {
+            if north >= 0.0 {
+                "North"
+            } else {
+                "South"
+            }
+        } else if east >= 0.0 {
+            "East"
+        } else {
+            "West"
+        };
+    }
     // Python `int(match.group()) % 2`: a very long digit run still parses
     // there; here a parse failure reads as even, which no real shield hits.
     let number: u128 = m.as_str().parse().unwrap_or(0);
-    if number % 2 == 1 {
+    let north_south = signed_axis(highway, &a.state_code, &b.state_code).unwrap_or(number % 2 == 1);
+    if north_south {
         // odd -> north/south route
         return if b.lat >= a.lat { "North" } else { "South" };
     }

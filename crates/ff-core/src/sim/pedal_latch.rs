@@ -173,6 +173,56 @@ impl PedalLatch {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TogglePedal {
+    #[default]
+    Released,
+    Gas,
+    Brake,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum TogglePedalEvent {
+    PressGas,
+    PressBrake,
+    Release,
+}
+
+impl TogglePedal {
+    pub fn next(self, event: TogglePedalEvent) -> Self {
+        use TogglePedalEvent::*;
+        match (self, event) {
+            (_, Release) | (Self::Gas, PressGas) | (Self::Brake, PressBrake) => Self::Released,
+            (_, PressGas) => Self::Gas,
+            (_, PressBrake) => Self::Brake,
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Released => "released",
+            Self::Gas => "gas",
+            Self::Brake => "brake",
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn toggle_pedal_transition_table() {
+    use TogglePedal::*;
+    use TogglePedalEvent::*;
+    for (state, results) in [
+        (Released, [Gas, Brake, Released]),
+        (Gas, [Released, Brake, Released]),
+        (Brake, [Gas, Released, Released]),
+    ] {
+        for (event, expected) in [PressGas, PressBrake, Release].into_iter().zip(results) {
+            assert_eq!(state.next(event), expected, "{state:?}, {event:?}");
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     //! Ported from the pure parts of `tests/test_pedal_latch.py`. The

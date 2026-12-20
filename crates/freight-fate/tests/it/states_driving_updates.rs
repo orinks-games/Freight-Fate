@@ -18,6 +18,7 @@ use ff_core::data::curves::RouteCurve;
 use ff_core::data::world::get_world;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
+use ff_core::settings::DrivingPhysicsMode;
 use ff_core::sim::alertness::Nod;
 use ff_core::sim::enforcement_observe::OBSERVE_HOLD_MI;
 use ff_core::sim::hos;
@@ -226,7 +227,6 @@ impl Audio for CueAudio {
     fn set_engine_duck(&mut self, _duck: f64) {}
     fn set_speech_duck(&mut self, _duck: f64) {}
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn set_jake_voice(&mut self, _classic: bool) {}
     fn has_asset(&mut self, _key: &str) -> bool {
         true
     }
@@ -337,6 +337,9 @@ fn test_microsleep_interval_shrinks_with_exhaustion() {
 #[test]
 fn test_microsleeps_only_strike_when_severely_fatigued_and_moving() {
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
     let mut d = a_drive(&mut app);
     // Fresh driver, or stopped: no nods however long you go.
     for _ in 0..200 {
@@ -375,8 +378,55 @@ fn test_reacting_to_a_microsleep_avoids_damage() {
 }
 
 #[test]
+fn ios_custom_actions_steering_catches_a_microsleep() {
+    use freight_fate::app::ios_actions::CustomAction::{SteerLeft, SteerRight};
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    for action in [SteerLeft, SteerRight] {
+        let mut drive = a_drive(&mut app);
+        drive.trip.truck.velocity_mps = 30.0;
+        drive.begin_microsleep(&mut app.ctx);
+        assert!(drive.nod.demands_driver());
+
+        drive.handle_ios_custom_action(&mut app.ctx, action);
+        assert!(matches!(drive.nod.nod, Nod::Recovering { .. }));
+        assert!(drive.lane_change_target.is_none());
+    }
+}
+
+#[test]
+fn toggle_pedals_brake_tap_brakes_and_recovers_from_microsleep() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    let mut app = TestApp::new();
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.velocity_mps = 30.0;
+    drive.trip.truck.brake = 0.0;
+    app.ctx.settings.toggle_pedals = true;
+    let tap = |app: &mut TestApp, drive: &mut DrivingState, key| {
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(key));
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key_up(key));
+    };
+    tap(&mut app, &mut drive, Key::Up);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    drive.begin_microsleep(&mut app.ctx);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    tap(&mut app, &mut drive, Key::Up);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    tap(&mut app, &mut drive, Key::Down);
+    drive.update_frame(&mut app.ctx, 0.1);
+    assert!(drive.trip.truck.brake > 0.0, "the service brake applies");
+    assert!(!drive.nod.demands_driver(), "a brake tap wakes the driver");
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+}
+
+#[test]
 fn test_ignoring_a_microsleep_drifts_off_the_road() {
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
     let mut d = a_drive(&mut app);
     d.trip.truck.velocity_mps = 30.0;
     let before = d.trip.truck.damage_pct;
@@ -397,6 +447,9 @@ fn test_ignoring_a_microsleep_drifts_off_the_road() {
 #[test]
 fn test_three_missed_microsleeps_force_a_stop() {
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
     let mut d = a_drive(&mut app);
     for _ in 0..3 {
         d.trip.truck.velocity_mps = 30.0;
@@ -412,6 +465,40 @@ fn test_three_missed_microsleeps_force_a_stop() {
     // The third drift slams the brakes and cuts throttle to force a stop.
     assert_eq!(d.trip.truck.brake, 1.0);
     assert_eq!(d.trip.truck.throttle, 0.0);
+}
+
+#[test]
+fn test_chill_severe_fatigue_warns_without_microsleep_or_forced_stop() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    assert_eq!(d.trip.truck.physics_mode, DrivingPhysicsMode::Chill);
+    d.trip.truck.parking_brake = false;
+    d.trip.truck.velocity_mps = 30.0;
+    if let Some(p) = app.ctx.profile.as_mut() {
+        p.fatigue = 92.0;
+    }
+    app.clear_speech();
+    for _ in 0..20 {
+        d.update_hours_and_fatigue_with_minutes(&mut app.ctx, 1.0);
+        assert!(!d.nod.demands_driver());
+    }
+    assert_eq!(d.trip.truck.damage_pct, 0.0);
+    assert!(!d.trip.truck.parking_brake);
+    assert!(
+        app.event_lines()
+            .iter()
+            .any(|line| line.contains("Severely drowsy. Pull over and rest soon.")),
+        "{:?}",
+        app.event_lines()
+    );
+    // Nothing drifts in Chill, so the severe band never says it does.
+    assert!(
+        !app.event_lines()
+            .iter()
+            .any(|line| line.contains("drifting")),
+        "{:?}",
+        app.event_lines()
+    );
 }
 
 /// `_FakePad`: enough of the manager for the microsleep reaction check.

@@ -149,10 +149,17 @@ fn real_sharp_corners_survive_the_road_turn_screen() {
 #[test]
 fn the_road_turn_screen_share_in_the_meta_is_current() {
     let read = |rel: &str| std::fs::read_to_string(data_dir().join(rel)).unwrap_or_default();
-    let curves = read("world_data/us/gameplay/curves.jsonl");
-    let artifacts = read("world_data/us/gameplay/curve_artifacts.jsonl");
+    let us_curves = read("world_data/us/gameplay/curves.jsonl");
     let meta: serde_json::Value =
-        serde_json::from_str(curves.lines().next().unwrap_or("{}")).expect("meta line");
+        serde_json::from_str(us_curves.lines().next().unwrap_or("{}")).expect("meta line");
+    // Every country's rows, joined as the loader joins them, so the build
+    // below and `load()` judge the same records.
+    let gameplay = |file| {
+        ff_core::data::data_resources::country_gameplay_text_at(&data_dir(), file)
+            .unwrap_or_default()
+    };
+    let curves = gameplay("curves.jsonl");
+    let artifacts = gameplay("curve_artifacts.jsonl");
     let entry = &meta["meta"]["screens"]["road_turn"];
     let recorded = entry["rejected_share"]
         .as_f64()

@@ -250,18 +250,45 @@ impl LoyaltyAccount {
 
     /// Generate a spoken summary of loyalty status.
     pub fn summary(&self) -> String {
-        format!(
-            "Loyalty points: {}. Total gallons fueled: {}. Shower credits available: {}.",
-            fmt_f(self.total_points, 0),
-            fmt_f(self.total_gallons_fueled, 0),
-            self.shower_credits
-        )
+        self.summary_in(None)
+    }
+
+    /// [`Self::summary`] with the fuel in the player's units: `volume` is
+    /// the total as spoken ("341 liters"); `None` keeps gallons.
+    pub fn summary_in(&self, volume: Option<&str>) -> String {
+        match volume {
+            Some(volume) => format!(
+                "Loyalty points: {}. Total fueled: {volume}. Shower credits available: {}.",
+                fmt_f(self.total_points, 0),
+                self.shower_credits
+            ),
+            None => format!(
+                "Loyalty points: {}. Total gallons fueled: {}. Shower credits available: {}.",
+                fmt_f(self.total_points, 0),
+                fmt_f(self.total_gallons_fueled, 0),
+                self.shower_credits
+            ),
+        }
     }
 }
 
 /// Generate spoken text for loyalty earnings after fueling.
 pub fn loyalty_earnings_text(gallons: f64, points_earned: f64, rewards: &[String]) -> String {
-    let mut parts = vec![format!("{} gallons fueled", fmt_f(gallons, 0))];
+    loyalty_earnings_text_in(gallons, points_earned, rewards, None)
+}
+
+/// [`loyalty_earnings_text`] with the fuel in the player's units:
+/// `volume` is the amount as spoken ("341 liters"); `None` keeps gallons.
+pub fn loyalty_earnings_text_in(
+    gallons: f64,
+    points_earned: f64,
+    rewards: &[String],
+    volume: Option<&str>,
+) -> String {
+    let mut parts = vec![match volume {
+        Some(volume) => format!("{volume} fueled"),
+        None => format!("{} gallons fueled", fmt_f(gallons, 0)),
+    }];
     if points_earned > 0.0 {
         parts.push(format!("{} loyalty points earned", fmt_f(points_earned, 0)));
     }
@@ -430,6 +457,16 @@ mod tests {
     }
 
     #[test]
+    fn loyalty_summary_names_the_fuel_in_liters_when_asked() {
+        let mut account = LoyaltyAccount::new();
+        fuel(&mut account, 50.0, "Pilot Travel Center");
+        assert_eq!(
+            account.summary_in(Some("189 liters")),
+            "Loyalty points: 50. Total fueled: 189 liters. Shower credits available: 1."
+        );
+    }
+
+    #[test]
     fn test_loyalty_earnings_text() {
         let text = loyalty_earnings_text(50.0, 50.0, &["shower_credit".to_string()]);
         assert!(text.contains("50 gallons fueled"));
@@ -567,4 +604,11 @@ mod tests {
 
     // The five `tests/test_loyalty_integration.py` cases run against the real
     // `Profile` in `models::profile::tests` (same names).
+
+    #[test]
+    fn metric_earnings_name_the_fuel_in_the_players_units() {
+        let text = loyalty_earnings_text_in(50.0, 50.0, &[], Some("189 liters"));
+        assert!(text.starts_with("189 liters fueled"), "{text}");
+        assert!(!text.contains("gallon"), "{text}");
+    }
 }

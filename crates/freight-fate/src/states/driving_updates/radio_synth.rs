@@ -11,11 +11,22 @@ use ff_core::radio_content::content_duration_s;
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;
 
+/// Whether the Roadhouse plays synthesized music: the Music source says
+/// so, or its station pack is not installed.
+fn roadhouse_synthesized(ctx: &GameContext) -> bool {
+    ctx.settings.synth_music
+        || !ctx
+            .services
+            .radio_packs
+            .installed(ff_core::radio_packs::RadioPack::Roadhouse)
+}
+
 impl DrivingState {
     /// The Roadhouse plays synthesized music, with no voiced breaks, when the
-    /// Music source is Synthesized. No other station changes.
+    /// Music source is Synthesized or its station pack is not installed. No
+    /// other station changes.
     pub fn synth_roadhouse(&self, ctx: &GameContext, station: &RadioStation) -> bool {
-        ctx.settings.synth_music && station.playlist == "route"
+        station.playlist == "route" && roadhouse_synthesized(ctx)
     }
 
     /// The synthesized rotation for `station`, or `None` when it plays its
@@ -128,7 +139,7 @@ impl DrivingState {
     /// and never restarted it (agent drive, 2026-09-23). The Roadhouse is the
     /// one route-playlist station, so the setting is the whole answer.
     pub(crate) fn roadhouse_synth_state(&self, ctx: &GameContext) -> (bool, i64) {
-        let synth = ctx.settings.synth_music;
+        let synth = roadhouse_synthesized(ctx);
         (synth, if synth { ctx.settings.music_seed } else { 0 })
     }
 

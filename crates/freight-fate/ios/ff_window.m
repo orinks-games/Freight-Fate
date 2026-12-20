@@ -38,13 +38,24 @@ void ff_no_editing_gestures(UIViewController *controller) {
     }
 }
 
-double ff_phone_safe_top_fraction(void *window) {
+void ff_phone_safe_insets_fraction(
+    void *window, double *top, double *bottom, double *left, double *right) {
+    *top = 0;
+    *bottom = 0;
+    *left = 0;
+    *right = 0;
     UIWindow *ui_window = (__bridge UIWindow *)window;
+    CGFloat width = CGRectGetWidth(ui_window.bounds);
     CGFloat height = CGRectGetHeight(ui_window.bounds);
-    if (ui_window.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone || height <= 0) {
-        return 0;
+    if (ui_window.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone
+        || width <= 0 || height <= 0) {
+        return;
     }
-    return ui_window.safeAreaInsets.top / height;
+    UIEdgeInsets insets = ui_window.safeAreaInsets;
+    *top = insets.top / height;
+    *bottom = insets.bottom / height;
+    *left = insets.left / width;
+    *right = insets.right / width;
 }
 
 // The scene lifecycle. iOS 27 refuses to launch an app built against its SDK
@@ -60,6 +71,9 @@ double ff_phone_safe_top_fraction(void *window) {
 
 static UIWindowScene *ff_scene;
 static NSPointerArray *ff_unplaced_windows;
+
+// ff_touch.m.
+void ff_touch_scene_connected(void);
 
 static void ff_place_window(UIWindow *window) {
     if (window.windowScene) {
@@ -96,6 +110,7 @@ static void ff_place_window(UIWindow *window) {
     }
     ff_unplaced_windows = nil;
     [shown makeKeyAndVisible];
+    ff_touch_scene_connected();
 }
 
 - (void)sceneDidDisconnect:(UIScene *)scene {

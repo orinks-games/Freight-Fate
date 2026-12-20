@@ -29,7 +29,7 @@ use ff_core::data::curves::{
 use ff_core::models::cargo_condition::{cargo_condition_text, CARGO_REJECT_PCT};
 use ff_core::models::enforcement::RECORD_CRASH;
 use ff_core::sim::trip_models::ExitRampLayout;
-use ff_core::sim::vehicle::{BrakeApplication, G, MPS_TO_MPH, ROLL_WARN_SHARE};
+use ff_core::sim::vehicle::{BrakeApplication, G, MPS_TO_MPH};
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -128,7 +128,8 @@ impl DrivingState {
     /// "shall be a multiple of 5 mph" (MUTCD 11th ed. 2C.59, read). Floored at
     /// 5: a bend no plaque holds is still called with the slowest number.
     fn load_holds_mph(&self, posted: i64, radius_ft: f64, bank: f64) -> i64 {
-        let takes = ROLL_WARN_SHARE * self.trip.truck.planning_roll_threshold_g();
+        let takes = self.trip.truck.physics_tuning().cargo_corner_warn_share
+            * self.trip.truck.planning_roll_threshold_g();
         let asks = |mph: i64| (mph * mph) as f64 / (15.0 * radius_ft.max(1.0)) - bank.max(0.0);
         if asks(posted) <= takes + 1e-9 {
             return posted;
@@ -435,8 +436,10 @@ impl DrivingState {
         self.cargo_cue_at = self.cargo_cue_at.max(CARGO_REJECT_PCT);
         // A deadhead or a bobtail has no load and no receiver to name.
         let loaded = self.trip.truck.trailer_attached && self.trip.truck.cargo_kg > 0.0;
-        let liquid = self.trip.truck.liquid.is_some();
-        let words = cargo_condition_text(self.trip.truck.cargo_damage_pct, liquid);
+        let words = cargo_condition_text(
+            self.trip.truck.cargo_damage_pct,
+            self.trip.truck.cargo_vocabulary(),
+        );
         let place = if on_ramp { "ramp curve" } else { "bend" };
         let recorded = self.record_crash(ctx, place);
         let message = if self.terse_speech(ctx) {

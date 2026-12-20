@@ -12,14 +12,15 @@ use serde_json::{Map, Value};
 
 use super::legacy_aliases::legacy_city_slug;
 use super::world_constants::{
-    facility_cargo_roles, is_stand_in_market, lookup, set_contains, template_facility_city_gate,
-    BASE_MARKET_FACILITY_TYPES, CITY_MARKET_TAGS, DEFAULT_POI_ACTIONS, DEFAULT_VEHICLE_ACCESS,
-    FACILITY_LEVEL_UNLOCKS, FACILITY_NAME_TEMPLATES, FACILITY_SOURCE_NOTES, FREIGHT_LOCATION_TYPES,
+    cattle_facility_types, facility_cargo_roles, is_curated_complete_market, is_stand_in_market,
+    lookup, set_contains, template_facility_city_gate, BASE_MARKET_FACILITY_TYPES,
+    CITY_MARKET_TAGS, DEFAULT_POI_ACTIONS, DEFAULT_VEHICLE_ACCESS, FACILITY_LEVEL_UNLOCKS,
+    FACILITY_NAME_TEMPLATES, FACILITY_SOURCE_NOTES, FREIGHT_LOCATION_TYPES,
     MARKET_TAG_FACILITY_TYPES, PARKING_CERTAINTY_LABELS, POI_ACTIONS, POI_DENSITY_MEDIUM_LEG_MILES,
     POI_DENSITY_SHORT_LEG_MILES, RAW_FACILITY_TEXT_MARKERS, RAW_POI_TEXT_MARKERS,
     REGION_MARKET_TAGS, SOURCE_BACKED_POI_ACTIONS, STAND_IN_MARKET_FACILITY_TYPE,
     STATE_MARKET_TAGS, STOP_CURATION_LEVELS, STOP_DIRECTIONS, STOP_TYPE_LABELS,
-    VEHICLE_ACCESS_LEVELS,
+    VEHICLE_ACCESS_BASES, VEHICLE_ACCESS_LEVELS,
 };
 use super::world_loader::{RawCity, RawLeg, WorldData};
 use super::world_models::{DataError, Location, Stop};
@@ -29,9 +30,11 @@ mod advisory;
 mod limits;
 mod pyval;
 mod records;
+mod volume_screen;
 pub use limits::*;
 pub use pyval::*;
 pub use records::*;
+pub use volume_screen::{screen_lone_dips, LONE_DIP_RATIO, NEIGHBOURS_AGREE};
 
 fn contains_marker(lowered: &str, markers: &[&str]) -> bool {
     markers.iter().any(|marker| lowered.contains(marker))
@@ -197,6 +200,46 @@ pub fn expand_market_locations(
     explicit_locations: &[Location],
     market_tags: &[String],
 ) -> Vec<Location> {
+    let mut locations = expand_market_templates(
+        city_key,
+        spoken_city,
+        lat,
+        lon,
+        explicit_locations,
+        market_tags,
+    );
+    // Cattle towns get their sale barn, feed yard or beef plant whatever
+    // else the market holds, stand-in or not: the auction, the yards or the
+    // plant is what the town is known for. A curated-complete market keeps
+    // only its authored freight.
+    if is_curated_complete_market(city_key) && !explicit_locations.is_empty() {
+        return locations;
+    }
+    for facility_type in cattle_facility_types(city_key) {
+        if locations.iter().any(|l| l.facility_type == *facility_type) {
+            continue;
+        }
+        locations.push(template_location(
+            city_key,
+            spoken_city,
+            lat,
+            lon,
+            facility_type,
+            market_tags,
+            "",
+        ));
+    }
+    locations
+}
+
+fn expand_market_templates(
+    city_key: &str,
+    spoken_city: &str,
+    lat: f64,
+    lon: f64,
+    explicit_locations: &[Location],
+    market_tags: &[String],
+) -> Vec<Location> {
     let mut locations: Vec<Location> = explicit_locations.to_vec();
     let mut existing_types: Vec<String> =
         locations.iter().map(|l| l.facility_type.clone()).collect();
@@ -215,7 +258,34 @@ pub fn expand_market_locations(
     // A city that curates its own freight is never a stand-in, whatever the
     // endpoint sweep found: those locations were authored by hand, and the
     // market types that go with them are owed too.
-    let stand_in = is_stand_in_market(city_key) && explicit_locations.is_empty();
+    //
+    // Exception (ALCAN Phase A FIX 3 / Phase B retype): a stand-in market may
+    // curate real truck lots (company_yard, travel_center, truck_parking, or
+    // terminal) without unlocking the four-template skyline.
+    // Stand-ins that already curate ordinary freight (Winona, Port Huron, …)
+    // still expand like any other curated city. Empty stand-ins still get the
+    // single company_yard stamp.
+    //
+    // A curated-complete market (Fairbanks job-board pins; the Kenai, Seward
+    // and Valdez freight endpoints) keeps only its authored freight, stand-in
+    // or not: stamping BASE or market-tag templates there would invent a
+    // grain elevator, rail ramp or warehouse skyline the map cannot back.
+    if is_curated_complete_market(city_key) && !explicit_locations.is_empty() {
+        return explicit_locations.to_vec();
+    }
+    let listed_stand_in = is_stand_in_market(city_key);
+    if listed_stand_in && !explicit_locations.is_empty() {
+        let parking_only = explicit_locations.iter().all(|loc| {
+            matches!(
+                loc.facility_type.as_str(),
+                "company_yard" | "terminal" | "travel_center" | "truck_parking"
+            )
+        });
+        if parking_only {
+            return explicit_locations.to_vec();
+        }
+    }
+    let stand_in = listed_stand_in && explicit_locations.is_empty();
     let mut desired_types: Vec<String> = if stand_in {
         vec![STAND_IN_MARKET_FACILITY_TYPE.to_string()]
     } else {
@@ -368,9 +438,10 @@ fn role_cargo(
     cargo: &[String],
     defaults: &[&str],
 ) -> Vec<String> {
-    let values = get_str_list(raw, key);
-    if !values.is_empty() {
-        return values;
+    // Explicit override (including an empty list) wins: receive-only and
+    // ship-only pins must be able to clear the type's default roles.
+    if raw.contains_key(key) {
+        return get_str_list(raw, key);
     }
     // A type with no cargo for this role never takes it: a mall receives
     // freight and ships none, whatever its cargo list says.
@@ -634,6 +705,13 @@ pub fn parse_stop(
             py_repr_str(&vehicle_access)
         )));
     }
+    let vehicle_access_basis = get_str(raw, "vehicle_access_basis");
+    if !set_contains(VEHICLE_ACCESS_BASES, &vehicle_access_basis) {
+        return Err(err(format!(
+            "stop {rname} has unknown vehicle_access_basis {}",
+            py_repr_str(&vehicle_access_basis)
+        )));
+    }
     let mut curation = get_str(raw, "curation");
     if curation.is_empty() {
         curation = infer_stop_curation(&name, &source).to_string();
@@ -713,6 +791,7 @@ pub fn parse_stop(
         curation,
         parking_spaces,
         vehicle_access,
+        vehicle_access_basis,
         exit_ref: get_str(raw, "exit_ref"),
         interchange_mi,
         approach_chains,
@@ -849,5 +928,61 @@ mod tests {
         assert_eq!(minimum_curated_pois(400.0), 3);
         assert_eq!(minimum_fuel_capable_pois(100.0), 0);
         assert_eq!(minimum_fuel_capable_pois(160.0), 1);
+    }
+
+    #[test]
+    fn explicit_empty_ships_is_receive_only() {
+        let raw = serde_json::json!({
+            "name": "Test Big Box",
+            "type": "retail_distribution",
+            "ships": [],
+            "receives": ["food", "retail", "refrigerated", "general"],
+            "cargo": ["food", "retail", "refrigerated", "general"],
+            "lat": 1.0,
+            "lon": 2.0,
+            "source_note": "unit test receive-only override",
+        });
+        let loc = parse_location(&raw, "test_city_us", "Test City", 1.0, 2.0)
+            .expect("parse receive-only");
+        assert!(
+            loc.ships.is_empty(),
+            "explicit empty ships must clear defaults"
+        );
+        assert_eq!(
+            loc.receives,
+            vec![
+                "food".to_string(),
+                "retail".to_string(),
+                "refrigerated".to_string(),
+                "general".to_string(),
+            ]
+        );
+        assert_eq!(loc.roles, vec!["receiver".to_string()]);
+    }
+
+    #[test]
+    fn missing_ships_key_keeps_type_default_roles() {
+        let raw = serde_json::json!({
+            "name": "Test Cross-Dock",
+            "type": "cross_dock",
+            "lat": 1.0,
+            "lon": 2.0,
+            "source_note": "unit test default roles",
+        });
+        let loc =
+            parse_location(&raw, "test_city_us", "Test City", 1.0, 2.0).expect("parse defaults");
+        let (ships, receives) = facility_cargo_roles("cross_dock").expect("roles");
+        assert!(!ships.is_empty());
+        assert!(!receives.is_empty());
+        assert_eq!(
+            loc.ships,
+            ships.iter().map(|s| s.to_string()).collect::<Vec<_>>()
+        );
+        assert_eq!(
+            loc.receives,
+            receives.iter().map(|s| s.to_string()).collect::<Vec<_>>()
+        );
+        assert!(loc.roles.iter().any(|r| r == "shipper"));
+        assert!(loc.roles.iter().any(|r| r == "receiver"));
     }
 }

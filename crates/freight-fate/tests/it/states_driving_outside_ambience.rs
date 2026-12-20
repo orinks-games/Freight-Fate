@@ -69,6 +69,9 @@ fn a_drive(app: &mut TestApp, local_hour: f64) -> (DrivingState, AudioLog) {
 fn run(drive: &mut DrivingState, app: &mut TestApp, seconds: f64) {
     let frames = (seconds / FRAME).round() as usize;
     for _ in 0..frames {
+        // The water moves with the trip's river state, as `Trip::update`
+        // ticks it each frame.
+        drive.trip.check_rivers(FRAME);
         drive.update_cab_audio(&mut app.ctx, FRAME);
         drive.update_outside_audio(&mut app.ctx, FRAME);
     }
@@ -92,14 +95,18 @@ fn test_a_warm_night_with_the_window_up_plays_the_muffled_insects_only() {
     assert_eq!(open.volume, 0.0, "nothing clear through a closed window");
     assert_eq!(sealed.pan, 0.0);
 
-    // Rolling at highway speed, the tires cover some of it.
+    // Rolling at highway speed, the tires cover most of it through closed glass,
+    // while keeping a faint bed underneath.
     drive.trip.truck.velocity_mps = 29.0;
     run(&mut drive, &mut app, 0.1);
     let rolling = on(&log, CH_NATURE_SEALED).unwrap();
-    assert!(rolling.volume < sealed.volume, "{rolling:?} vs {sealed:?}");
     assert!(
-        rolling.volume > sealed.volume * 0.75,
-        "the closed window keeps the insects over the road"
+        rolling.volume < sealed.volume * 0.5,
+        "{rolling:?} vs {sealed:?}"
+    );
+    assert!(
+        rolling.volume > sealed.volume * 0.25,
+        "closed-window insects stay faintly audible under the road bed"
     );
 }
 
@@ -133,6 +140,26 @@ fn test_z_moves_the_insects_to_the_clear_copy_on_the_drivers_side() {
     run(&mut drive, &mut app, GLASS_TRAVEL_S + 0.1);
     assert_eq!(on(&log, CH_NATURE_OPEN).unwrap().volume, 0.0);
     assert!((on(&log, CH_NATURE_SEALED).unwrap().volume - before).abs() < 1e-9);
+}
+
+#[test]
+fn highway_birds_recede_through_both_window_positions_and_return_at_a_stop() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_drive(&mut app, 12.0);
+    run(&mut drive, &mut app, 4.0);
+    let parked = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    assert!(parked > 0.5);
+    drive.trip.truck.velocity_mps = 25.0;
+    run(&mut drive, &mut app, 0.1);
+    let closed = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    assert!(closed > 0.0 && closed < parked * 0.1);
+    drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Z));
+    run(&mut drive, &mut app, GLASS_TRAVEL_S + 0.1);
+    let open = on(&log, CH_NATURE_OPEN).unwrap().volume;
+    assert!(open > closed && open < parked * 0.15);
+    drive.trip.truck.velocity_mps = 0.0;
+    run(&mut drive, &mut app, 0.1);
+    assert_eq!(on(&log, CH_NATURE_OPEN).unwrap().volume, parked);
 }
 
 #[test]
@@ -186,15 +213,15 @@ fn test_a_river_plays_while_over_it_and_ends_after_the_hold() {
     let (mut drive, log) = a_drive(&mut app, 12.0);
     run(&mut drive, &mut app, 0.1);
     let river = *drive
-        .outside
-        .river_miles()
+        .trip
+        .river_crossing_miles()
         .first()
         .expect("the Genesee is on this route");
     assert!(on(&log, CH_WATER_SEALED).is_none());
 
     drive.trip.position_mi = river;
     run(&mut drive, &mut app, 1.0);
-    assert!(matches!(drive.outside.water, Water::Over { .. }));
+    assert!(matches!(drive.trip.river.water, Water::Over { .. }));
     let sealed = on(&log, CH_WATER_SEALED).expect("the river plays");
     let open = on(&log, CH_WATER_OPEN).expect("its clear copy runs beside it");
     assert_eq!(sealed.key, "ambient/river_sealed");
@@ -206,7 +233,7 @@ fn test_a_river_plays_while_over_it_and_ends_after_the_hold() {
     run(&mut drive, &mut app, RIVER_HOLD_S - 0.5);
     assert!(on(&log, CH_WATER_SEALED).is_some(), "still held");
     run(&mut drive, &mut app, 0.5 + WATER_FADE_OUT_S + 0.2);
-    assert_eq!(drive.outside.water, Water::Away);
+    assert_eq!(drive.trip.river.water, Water::Away);
     assert!(on(&log, CH_WATER_SEALED).is_none() && on(&log, CH_WATER_OPEN).is_none());
 }
 
@@ -267,11 +294,12 @@ fn test_no_outside_loop_is_asked_for_more_than_full_volume() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_drive(&mut app, 23.0);
     run(&mut drive, &mut app, 0.1);
-    let river = *drive.outside.river_miles().first().expect("a river");
+    let river = *drive.trip.river_crossing_miles().first().expect("a river");
     drive.trip.position_mi = river;
     let mut loudest: f64 = 0.0;
     let mut step = |drive: &mut DrivingState, app: &mut TestApp, seconds: f64| {
         for _ in 0..(seconds / FRAME).round() as usize {
+            drive.trip.check_rivers(FRAME);
             drive.update_cab_audio(&mut app.ctx, FRAME);
             drive.update_outside_audio(&mut app.ctx, FRAME);
             for ch in CH_OUTSIDE {

@@ -3,7 +3,7 @@
 //! set, so a driver whose chains snapped mid-trip could only wait out the
 //! law or turn back (player report, 2026-10-17).
 
-use ff_core::pyfmt::{fmt_f, fmt_grouped};
+use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::trip_models::CHAIN_CONTROL_STATES;
 
 use super::RestStopState;
@@ -38,8 +38,8 @@ impl RestStopState {
             "Buy snow chains, carrier billed".to_string()
         };
         MenuItem::new(label, |s: &mut Self, ctx| s.buy_chains(ctx)).help(format!(
-            "A new set with two spare repair links. {} minutes on duty.",
-            fmt_f(ROAD_CHAIN_BUY_MIN, 0)
+            "A new set with two spare repair links. {}",
+            ff_core::sim::hos::work_minutes_sentence(&ctx.settings.hos_mode, ROAD_CHAIN_BUY_MIN)
         ))
     }
 

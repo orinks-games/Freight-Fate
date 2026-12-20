@@ -11,9 +11,54 @@ use crate::sim::transmission::{
 /// near 780), so an empty truck still rattled up through every single gear a
 /// second apart. Dropping it further for a bobtail just lands the skip in the
 /// weak end of the torque curve and bogs away the weight advantage.
-const SKIP_LANDING_EMPTY_RPM: f64 = 780.0;
+pub(super) const SKIP_LANDING_EMPTY_RPM: f64 = 780.0;
+
+/// Full-throttle upshift point through the low box (gears 1 to 5): the top
+/// of the power band, where gears 6 and up already shift. The low gears used
+/// to rev on toward 1,980 and, with the comfort hold, wait on the 2,200
+/// limiter for half a second a gear -- "the engine is revving but isn't
+/// moving" (Orinks, 2026-11-30). Light throttle keeps the economy points.
+pub(crate) const LOW_BOX_POWER_SHIFT_RPM: f64 = 1775.0;
+
+/// Highest gear the launch rules (the power shift point above and the skip
+/// test below) apply to: the low box, where each gear covers a few mph.
+pub(crate) const LOW_BOX_TOP_GEAR: i32 = 5;
+
+/// A skip out of the low box is taken only if the gear it lands in can still
+/// accelerate the whole rig at this rate on the road it is on. Set so that
+/// the grade rule, not this figure, is what turns skips off for a loaded
+/// truck (Orinks, 2026-11-30: gear skips at full weight). On the flat a
+/// heavy hauler at its legal gross keeps 1.59 m/s^2 in third at the 1-to-3
+/// decision and 1.60 in fifth at the 3-to-5 one. Skips are already off
+/// above a 1 percent grade, which costs 9.81 x 0.01 = 0.098 m/s^2, so at
+/// the steepest grade that allows them it keeps 1.49. Less 0.14 for room:
+/// 1.35. That room is about a third of the engine's wear loss at 100
+/// percent wear (a quarter of its power) where the decision is not already
+/// held at the traction cap. Weaker trucks at their gross may fall short in
+/// fifth and take every gear from third, which is right for them.
+pub(crate) const SKIP_LAUNCH_MIN_ACCEL_MPS2: f64 = 1.35;
 
 impl TruckState {
+    /// Wheel force the engine would make in `gear` at the current road speed
+    /// and pedal, capped by what the drive axles can put down.
+    fn skip_landing_force(&self, gear: i32) -> f64 {
+        let rpm = self.coupled_rpm(Some(gear));
+        (self.torque_at(rpm)
+            * self.throttle
+            * self.health_factor()
+            * self.engine_wear_factor()
+            * self.transmission.ratio_for(gear).abs()
+            * self.specs.driveline_efficiency
+            / self.specs.wheel_radius_m)
+            .min(self.drive_traction_limit())
+    }
+
+    /// Acceleration the whole rig would keep in `gear` on the road it is on:
+    /// the low-box skip test against `SKIP_LAUNCH_MIN_ACCEL_MPS2`.
+    pub(crate) fn skip_landing_accel(&self, gear: i32) -> f64 {
+        (self.skip_landing_force(gear) - self.resistance_force()) / self.gross_mass_kg()
+    }
+
     /// Run automatic shifting from road-speed-coupled RPM (immune to the
     /// free-revving RPM spike during a shift's torque interruption).
     pub fn auto_shift(&mut self) -> Option<i32> {
@@ -40,10 +85,14 @@ impl TruckState {
         // percent, into a gear the truck then rode at the rev ceiling (bend
         // sweep, 2026-09-25). The engine still upshifts past the ceiling.
         let descent_hold = self.descent_gear_hold && self.engine_on && self.throttle <= 0.05;
+        let sustained_grade_hold =
+            self.engine_on && self.grade <= -0.025 && (jaking || descent_hold);
         let bobtail = !self.trailer_attached;
         let load_fraction = self.load_fraction();
         let base_interval = if bobtail { 1.1 } else { 1.25 };
-        let minimum_shift_interval_s = if braking {
+        let minimum_shift_interval_s = if sustained_grade_hold {
+            2.25
+        } else if braking {
             1.75
         } else {
             base_interval + 0.55 * load_fraction
@@ -69,9 +118,18 @@ impl TruckState {
         // the low, economy-minded progression, so gentle driving still upshifts
         // early and quietly.
         let launch_taper = (1.0 - (current_gear - 1) as f64 / 7.0).max(0.0);
-        let throttle_raise = 600.0 * (self.throttle - 0.15).max(0.0) * launch_taper;
-        let upshift_rpm =
-            (self.specs.max_rpm * 0.9).min(progressive + load_raise + grade_raise + throttle_raise);
+        let economy_rpm = progressive + load_raise + grade_raise;
+        let upshift_rpm = if current_gear <= LOW_BOX_TOP_GEAR {
+            // Through the low box full throttle shifts at the top of the power
+            // band (plus the grade's raise), blending from the economy point
+            // as the pedal goes down.
+            let pedal = ((self.throttle - 0.15) / 0.85).clamp(0.0, 1.0);
+            let power_rpm = (LOW_BOX_POWER_SHIFT_RPM + grade_raise).max(economy_rpm);
+            economy_rpm + (power_rpm - economy_rpm) * pedal
+        } else {
+            economy_rpm + 600.0 * (self.throttle - 0.15).max(0.0) * launch_taper
+        };
+        let upshift_rpm = (self.specs.max_rpm * 0.9).min(upshift_rpm);
         let mut upshift_steps = 1;
         if 0 < tr.gear && tr.gear < tr.num_gears() && self.grade <= 0.01 {
             // Real drivers skip gears when the load allows instead of
@@ -83,20 +141,28 @@ impl TruckState {
             // with the load to the torque peak, which a full load never
             // reaches from the gear below, so a grossed-out truck still takes
             // every gear. The skip gear must also out-pull the road.
+            //
+            // Out of the low box the deciding test is the acceleration the
+            // landing gear leaves (`SKIP_LAUNCH_MIN_ACCEL_MPS2`), with the
+            // landing floor held at the empty truck's lug floor: there a
+            // skip from the power shift point lands near 950 rpm, which a
+            // load-scaled floor rising to the torque peak would never allow.
             let skip_gear = tr.num_gears().min(tr.gear + 2);
             let landing_rpm = self.coupled_rpm(Some(skip_gear));
-            let landing_floor = SKIP_LANDING_EMPTY_RPM
-                + (self.specs.peak_torque_rpm - SKIP_LANDING_EMPTY_RPM) * load_fraction;
+            let low_box = tr.gear < LOW_BOX_TOP_GEAR;
+            let landing_floor = if low_box {
+                SKIP_LANDING_EMPTY_RPM
+            } else {
+                SKIP_LANDING_EMPTY_RPM
+                    + (self.specs.peak_torque_rpm - SKIP_LANDING_EMPTY_RPM) * load_fraction
+            };
             if skip_gear > tr.gear + 1 && landing_rpm >= landing_floor {
-                let skip_force = (self.torque_at(landing_rpm)
-                    * self.throttle
-                    * self.health_factor()
-                    * self.engine_wear_factor()
-                    * tr.ratio_for(skip_gear).abs()
-                    * self.specs.driveline_efficiency
-                    / self.specs.wheel_radius_m)
-                    .min(self.drive_traction_limit());
-                if skip_force >= self.resistance_force() * 1.05 {
+                let pulls = if low_box {
+                    self.skip_landing_accel(skip_gear) >= SKIP_LAUNCH_MIN_ACCEL_MPS2
+                } else {
+                    self.skip_landing_force(skip_gear) >= self.resistance_force() * 1.05
+                };
+                if pulls {
                     upshift_steps = 2;
                 }
             }
@@ -154,7 +220,15 @@ impl TruckState {
         let launching = tr.gear <= start_gear
             && self.throttle > 0.05
             && self.drive_force() > self.resistance_force();
-        if launching {
+        // At a crawl, don't walk the box through ratios that cannot
+        // even turn the engine at idle. The stopped selector still
+        // chooses the launch gear, and releasing the brake restores kickdown.
+        let below_idle = braking
+            && !jaking
+            && self.throttle <= 0.05
+            && tr.gear > 1
+            && self.coupled_rpm(Some(1)) <= self.specs.idle_rpm;
+        if launching || below_idle {
             downshift_rpm = 0.0;
         }
         // The pull downshift. A real automated box does not sit at full
@@ -177,6 +251,10 @@ impl TruckState {
             let lower_gear = tr.gear - 1;
             let lower_gear_rpm = self.coupled_rpm(Some(lower_gear));
             if lower_gear_rpm <= self.specs.max_rpm * 0.95 {
+                let traction_cap = self.drive_traction_limit()
+                    * self
+                        .drive_traction_state
+                        .traction_factor_tuned(self.physics_tuning());
                 let lower_gear_force = (self.torque_at(lower_gear_rpm)
                     * self.throttle
                     * self.health_factor()
@@ -184,7 +262,7 @@ impl TruckState {
                     * tr.ratio_for(lower_gear).abs()
                     * self.specs.driveline_efficiency
                     / self.specs.wheel_radius_m)
-                    .min(self.drive_traction_limit());
+                    .min(traction_cap);
                 if lower_gear_force > self.drive_force() * 1.02 {
                     downshift_rpm = downshift_rpm.max(rpm_est + 1.0);
                 }
@@ -228,5 +306,28 @@ impl TruckState {
             retarder_slipping,
         };
         self.transmission.auto_update(args)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::sim::vehicle::{TruckSpecs, TruckState};
+
+    #[test]
+    fn sustained_descent_holds_gear_longer_to_prevent_hunting() {
+        let mut truck = TruckState::new(TruckSpecs::default());
+        truck.engine_on = true;
+        truck.parking_brake = false;
+        truck.transmission.gear = 9;
+        truck.velocity_mps = 24.0;
+        truck.rpm = 1750.0;
+        truck.grade = -0.05;
+        truck.throttle = 0.0;
+        truck.engine_brake_stage = 3;
+        truck.transmission.gear_hold_timer = 1.9;
+
+        // Under sustained downhill jake braking, minimum shift interval is 2.25 s,
+        // so at 1.9 s since the last shift it holds the gear instead of hunting.
+        assert_eq!(truck.auto_shift(), None);
     }
 }

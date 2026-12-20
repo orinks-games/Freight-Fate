@@ -122,6 +122,9 @@ fn test_20x_does_not_multiply_ambient_or_cb_over_the_same_sitting_time() {
             })
             .collect();
         trip.landmarks = Vec::new();
+        // A river's name comes with its water and never waits on the
+        // budget, so the route's own rivers would count here.
+        trip.rivers = Vec::new();
         trip.announced_billboards.clear();
         trip.announced_landmarks.clear();
         trip.last_chatter_s = None;
@@ -165,6 +168,148 @@ fn test_20x_does_not_multiply_ambient_or_cb_over_the_same_sitting_time() {
     assert!(
         compressed_chatter * 4 < uncompressed_would_be,
         "sitting budget did not skip extras: spoke {compressed_chatter} of {uncompressed_would_be} places"
+    );
+}
+
+#[test]
+fn a_placed_attraction_sign_is_read_even_right_after_a_joke_board() {
+    // Kingston Penitentiary, 2026-11-22: a pool board a mile before the
+    // placed sign spent the chatter budget and the approved board was lost.
+    let mut trip = highway_trip(4.0);
+    trip.billboards = vec![RoadsideCallout::new(
+        "billboard:2.0",
+        2.0,
+        "billboard",
+        "Billboard: planted joke.",
+    )];
+    trip.landmarks = vec![RoadsideCallout::new(
+        "landmark:0:3.0:Planted Museum",
+        3.0,
+        "billboard_sign",
+        "Billboard: The Planted Museum, ahead.",
+    )];
+    trip.announced_billboards.clear();
+    trip.announced_landmarks.clear();
+    trip.last_chatter_s = None;
+    trip.posts = Vec::new();
+    // Only the two planted signs: a river's name spends the budget too.
+    trip.rivers = Vec::new();
+    let events = drive_miles(&mut trip, 5.0, 0.25);
+    let spoken: Vec<String> = events
+        .iter()
+        .filter(|e| matches!(e.kind, TripEventKind::Billboard | TripEventKind::Landmark))
+        .map(|e| e.text().to_string())
+        .collect();
+    assert!(
+        spoken.iter().any(|t| t.contains("planted joke")),
+        "the joke board should play first: {spoken:?}"
+    );
+    assert!(
+        spoken.iter().any(|t| t.contains("Planted Museum")),
+        "the placed sign was silenced by the joke board's budget: {spoken:?}"
+    );
+}
+
+#[test]
+fn kerrville_rivers_survive_nearby_towns_and_a_spent_chatter_budget() {
+    // A river's name comes with its water (`Trip::check_rivers`): never
+    // spaced away by a town, never waiting on the chatter budget.
+    let world = world();
+    let mut trip = make_trip_with(world, "Kerrville", "Uvalde", TripOptions::default());
+    assert!(
+        !trip.landmarks.iter().any(|c| c.category == "river"),
+        "rivers are not scenery callouts"
+    );
+    let crossings: Vec<_> = trip
+        .rivers
+        .iter()
+        .map(|r| (r.at_mi, r.name.clone()))
+        .collect();
+    for name in ["Medina River", "Frio River", "Dry Frio River"] {
+        let (at_mi, _) = crossings
+            .iter()
+            .find(|(_, river)| river == name)
+            .unwrap_or_else(|| panic!("missing {name} from the route: {crossings:?}"));
+        // Clear of the last river's water, then onto this one.
+        trip.river = Default::default();
+        trip.position_mi = *at_mi;
+        trip.note_chatter_spoke();
+        trip.check_rivers(0.1);
+        assert!(
+            std::mem::take(&mut trip.events).iter().any(|e| {
+                e.kind == TripEventKind::Landmark
+                    && e.data.category.as_deref() == Some("river")
+                    && e.text() == format!("Crossing the {name}.")
+            }),
+            "{name} was not emitted with a spent chatter budget"
+        );
+        trip.check_rivers(0.1);
+        assert!(trip.events.is_empty(), "{name} was emitted again");
+    }
+}
+
+#[test]
+fn a_landmark_line_that_names_a_town_takes_the_town_slot() {
+    fn at(key: &str, mi: f64, category: &str, place: &str, spoken: &str) -> RoadsideCallout {
+        let mut c = RoadsideCallout::new(key, mi, category, spoken);
+        c.place = place.to_string();
+        c
+    }
+    // Gravenhurst explains no limit, so its town name is heard only at the
+    // loudest place tier; the Bethune line must replace it as a landmark,
+    // not be spaced away two miles behind it.
+    let towns = vec![
+        at("g", 109.9, "village", "Gravenhurst", "Passing Gravenhurst."),
+        {
+            let mut grimshaw = at("s", 150.0, "village", "Grimshaw", "Entering Grimshaw.");
+            grimshaw.explains_limit = true;
+            grimshaw
+        },
+    ];
+    let lines = vec![
+        at(
+            "b",
+            109.9,
+            "highway_marker",
+            "Gravenhurst",
+            "Passing Bethune Memorial House, in Gravenhurst.",
+        ),
+        at(
+            "m",
+            150.0,
+            "highway_marker",
+            "Grimshaw",
+            "Entering Grimshaw, mile zero of the Mackenzie Highway.",
+        ),
+        // Same name, another mile: not the town's line.
+        at(
+            "x",
+            105.0,
+            "highway_marker",
+            "Gravenhurst",
+            "Gravenhurst Wharf.",
+        ),
+    ];
+    let placed = Trip::space_landmarks(towns, lines);
+    let said: Vec<(&str, &str, bool)> = placed
+        .iter()
+        .map(|c| (c.spoken.as_str(), c.category.as_str(), c.explains_limit))
+        .collect();
+    assert_eq!(
+        said,
+        vec![
+            ("Gravenhurst Wharf.", "highway_marker", false),
+            (
+                "Passing Bethune Memorial House, in Gravenhurst.",
+                "highway_marker",
+                false
+            ),
+            (
+                "Entering Grimshaw, mile zero of the Mackenzie Highway.",
+                "village",
+                true
+            ),
+        ]
     );
 }
 

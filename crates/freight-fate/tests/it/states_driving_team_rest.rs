@@ -6,12 +6,14 @@
 use ff_core::models::co_driver;
 use ff_core::sim::team_shift::{TeamShift, TeamShiftEvent};
 use ff_core::sim::weather::WeatherKind;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving_rest_states::{ParkingFullState, RestFocus, RestStopState};
 use freight_fate::states::driving_team::overlay::{overlay_move, OverlayMove};
 use freight_fate::states::driving_team::pilot::StopPurpose;
 use freight_fate::states::driving_team::TeamMode;
+
+use crate::states_driving_team_sleep_jump::a_scale_wanting_the_truck_in;
 
 const DT: f64 = 1.0 / 60.0;
 
@@ -19,7 +21,9 @@ const INTRO: &str = "This load is long enough to share with a co-driver.";
 
 fn quiet_drive(name: &str) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery::named(name));
+    // Pinned to the 148-mile Madison corridor directly rather than burning
+    // level-1 declines on Chicago's dispatch board.
+    harness.start_route("Chicago", "Madison", RouteSetup::seeded(7).named(name));
     harness.app.ctx.settings.hos_mode = "realistic".to_string();
     harness.with_drive(|d, _| {
         d.tutorial = None;
@@ -337,6 +341,52 @@ fn woken_from_a_slept_shift_the_player_hears_the_rest_still_to_go() {
 }
 
 #[test]
+fn taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary() {
+    // Waking yourself (pause, Take the wheel back) used to say only "You
+    // have the wheel.", leaving the shift's miles, fuel and customs unsaid.
+    let mut harness = quiet_drive("Team Wake Self");
+    hand_over_after(&mut harness, 600.0, TeamMode::SleepThrough);
+    harness.with_drive(|d, ctx| {
+        // Short of the receiver's gate, where the shift would end.
+        let exit = d.destination_exit_stop(ctx).expect("a receiver's exit");
+        a_scale_wanting_the_truck_in(d, exit.at_mi - 15.0);
+        d.truck_mut().start_engine();
+        d.truck_mut().set_air_ready(false);
+        d.truck_mut().parking_brake = false;
+        d.truck_mut().velocity_mps = 60.0 / 2.236_936;
+        d.cruise_mph = Some(60.0);
+    });
+    let driven = run_until(&mut harness, 60 * 60, |h| {
+        h.read_drive(|d| {
+            d.team
+                .as_ref()
+                .and_then(|team| team.wheel.as_ref())
+                .is_some_and(|wheel| wheel.log.miles > 5.0)
+        })
+    });
+    assert!(driven, "{}", tail(&harness));
+    let lines = harness.with_drive(|d, ctx| d.wake_and_take_wheel_back(ctx));
+    let said = lines.join(" ");
+    assert!(said.starts_with("You slept"), "{said}");
+    assert!(said.contains("Dan drove"), "{said}");
+    assert!(said.contains("You have the wheel."), "{said}");
+    assert!(
+        harness.read_drive(|d| d.team.as_ref().is_some_and(|team| team.wheel.is_none())),
+        "the wheel is the player's"
+    );
+
+    // Riding along, there is nothing to sum up.
+    drop(harness);
+    let mut harness = quiet_drive("Team Wake Ride");
+    hand_over_after(&mut harness, 300.0, TeamMode::RideAlong);
+    let lines = harness.with_drive(|d, ctx| d.wake_and_take_wheel_back(ctx));
+    assert_eq!(
+        lines.first().map(String::as_str),
+        Some("You have the wheel.")
+    );
+}
+
+#[test]
 fn with_no_lot_in_reach_the_rest_is_slept_out_on_the_shoulder() {
     // An agent drive on I-5, 2026-10-22: no truck lot between Corning and
     // Ripon, and Dan handed back on the road with 8.7 hours of the rest
@@ -648,4 +698,83 @@ fn with_the_rest_in_a_break_due_short_of_a_stop_hands_back() {
     );
     let speed = harness.read_drive(|d| d.truck().speed_mph());
     assert!(speed < 1.0, "handed back stopped: {speed}");
+}
+
+#[test]
+fn sleeping_through_co_driver_shift_loops_sleeper_berth_and_ride_along_does_not() {
+    use freight_fate::app::testing::RecordingAudio;
+
+    // RideAlong must not play Sleeper Berth.
+    let mut ride = quiet_drive("Team RideAlong Audio");
+    let ride_audio = RecordingAudio::new();
+    let ride_log = ride_audio.log();
+    ride.app.ctx.audio = Box::new(ride_audio);
+    hand_over_after(&mut ride, 300.0, TeamMode::RideAlong);
+    assert!(
+        ride_log.borrow().music_loops.is_empty(),
+        "RideAlong should not loop Sleeper Berth"
+    );
+    drop(ride);
+
+    // SleepThrough loops Sleeper Berth, mutes non-music buses while keeping
+    // master and music up, clears radio voicing, and restores on take_wheel_back.
+    let mut sleep = quiet_drive("Team SleepThrough Audio");
+    sleep.app.ctx.settings.master_volume = 0.85;
+    sleep.app.ctx.settings.music_volume = 0.55;
+    sleep.app.ctx.settings.engine_volume = 0.6;
+    let sleep_audio = RecordingAudio::new();
+    let sleep_log = sleep_audio.log();
+    sleep.app.ctx.audio = Box::new(sleep_audio);
+    hand_over_after(&mut sleep, 300.0, TeamMode::SleepThrough);
+
+    {
+        let log = sleep_log.borrow();
+        assert_eq!(
+            log.music_loops,
+            vec![(ff_core::music::SLEEPER_BERTH_TRACK_KEY.to_string(), 600)]
+        );
+        assert_eq!(log.radio_voicing.last(), Some(&None));
+        let vol = log.volumes.last().expect("volumes applied on sleep");
+        assert_eq!(vol.master, Some(0.85));
+        assert_eq!(vol.music, Some(0.55));
+        assert_eq!(vol.engine, Some(0.0));
+        assert_eq!(vol.sfx, Some(0.0));
+        assert_eq!(vol.road, Some(0.0));
+        assert_eq!(vol.siren, Some(0.0));
+    }
+
+    // Radio controls pressed while asleep must not stop or replace Sleeper Berth.
+    let stops_before = sleep_log.borrow().music_stops.len();
+    let music_before = sleep_log.borrow().music.len();
+    sleep.with_drive(|d, ctx| {
+        d.tune_radio(ctx, 1);
+        d.toggle_radio(ctx);
+        d.toggle_radio(ctx);
+    });
+    assert_eq!(
+        sleep_log.borrow().music_stops.len(),
+        stops_before,
+        "radio controls during sleep must not stop Sleeper Berth"
+    );
+    assert_eq!(
+        sleep_log.borrow().music.len(),
+        music_before,
+        "radio controls during sleep must not start cab radio over Sleeper Berth"
+    );
+
+    sleep.with_drive(|d, ctx| {
+        d.take_wheel_back(ctx);
+    });
+    {
+        let log = sleep_log.borrow();
+        assert!(
+            log.music_stops.contains(&400),
+            "take_wheel_back should fade out Sleeper Berth: {:?}",
+            log.music_stops
+        );
+        let vol = log.volumes.last().expect("volumes restored on wake");
+        assert_eq!(vol.master, Some(0.85));
+        assert_eq!(vol.engine, Some(0.6));
+        assert_eq!(vol.siren, Some(1.0));
+    }
 }

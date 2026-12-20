@@ -113,7 +113,7 @@ impl CloudSaves {
             .collect();
         careers.sort_by_key(|(_, profile)| {
             latest
-                .get(save_slot_name(&profile.name).as_str())
+                .get(cloud_slot_name(&profile.name).as_str())
                 .and_then(|entry| json_int(entry.get("createdAt")))
                 .unwrap_or(0)
         });
@@ -122,7 +122,7 @@ impl CloudSaves {
                 break;
             }
             let result = (|| -> Result<(), String> {
-                let name = save_slot_name(&profile.name);
+                let name = cloud_slot_name(&profile.name);
                 if path != profile.path() {
                     log::debug!("Cloud resume skipped renamed local file {}", path.display());
                     return Ok(());

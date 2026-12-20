@@ -11,7 +11,7 @@ use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving_core::{
     clock_text, deadline_appointment, join_phrase, poi_offers_text, profile_of, unique_consecutive,
-    KG_PER_TON,
+    DRIVE_PHASE_PICKUP, KG_PER_TON,
 };
 use crate::states::driving_menu_states::apps::DriverAppsState;
 use crate::states::driving_menu_states::commands::DrivingCommandsState;
@@ -119,13 +119,9 @@ pub struct DrivingStatusScreenState {
     pub screen: String,
 }
 
-/// The static `intro_help` the Python class carried became a property so the
-/// Map screen can mention opening a stop's details.
-fn screen_intro_help(screen: &str) -> &'static str {
-    if screen == "map" {
-        return "Up and down review the lines. Enter repeats a line, or opens details on a \
-                stop line. Escape goes back.";
-    }
+/// Every status screen's intro. The Map screen's stop lines say on their
+/// own help that Enter opens details.
+fn screen_intro_help(_screen: &str) -> &'static str {
     "Up and down review the lines. Enter repeats a line. Escape goes back."
 }
 
@@ -164,31 +160,54 @@ impl DrivingStatusScreenState {
             .clone()
             .call(self, ctx, |_s, ctx, d| {
                 let hours_used = d.trip.game_minutes / 60.0;
-                let deadline = d.job.deadline_game_h - hours_used;
-                let deadline_text = if deadline >= 0.0 {
+                let deadline_text = if d.job.personal_road_trip {
+                    "personal road trip, no deadline".to_string()
+                } else if d.phase == DRIVE_PHASE_PICKUP {
                     format!(
-                        "{} hours before the deadline, due {}",
-                        fmt_f(deadline, 1),
-                        deadline_appointment(d, ctx)
+                        "delivery deadline starts after loading, {} hours to deliver",
+                        fmt_f(d.job.deadline_game_h, 1)
                     )
                 } else {
-                    format!("{} hours past the deadline", fmt_f(-deadline, 1))
+                    let deadline = d.job.deadline_game_h - hours_used;
+                    if deadline >= 0.0 {
+                        format!(
+                            "{} hours before the deadline, due {}",
+                            fmt_f(deadline, 1),
+                            deadline_appointment(d, ctx)
+                        )
+                    } else {
+                        format!("{} hours past the deadline", fmt_f(-deadline, 1))
+                    }
                 };
-                let load_line = format!(
-                    "Load: {} tons of {}, gross {} tons, freight {}",
-                    fmt_f(d.job.weight_tons, 0),
-                    d.job.cargo.label,
-                    fmt_f(d.trip.truck.gross_mass_kg() / KG_PER_TON, 0),
-                    // The player cannot see the trailer; the dock's verdict
-                    // must not be the first they hear of what the freight is
-                    // in.
-                    crate::states::driving_damage::cargo_status_clause(&d.trip.truck)
-                );
+                // The player cannot see the trailer; the dock's verdict must
+                // not be the first they hear of what the freight is in. Live
+                // cattle are told in the words their events use.
+                let tons = ctx.settings.tons_text(d.job.weight_tons);
+                let gross = ctx
+                    .settings
+                    .tons_text(d.trip.truck.gross_mass_kg() / KG_PER_TON);
+                let load_line = if d.job.personal_road_trip {
+                    "Load: personal road trip, no trailer".to_string()
+                } else {
+                    match d.livestock_condition_clause() {
+                        Some(cattle) => format!(
+                            "Load: {tons} of {}, gross {gross}. {cattle}",
+                            d.job.spoken_cargo_label(),
+                        ),
+                        None => format!(
+                            "Load: {tons} of {}, gross {gross}, freight {}",
+                            d.job.spoken_cargo_label(),
+                            crate::states::driving_damage::cargo_status_clause(&d.trip.truck)
+                        ),
+                    }
+                };
                 // A tank load behaves unlike anything else on the roster, and
                 // the driver cannot see the trailer -- so how it will behave
                 // is answerable here, on demand, rather than only at pickup.
                 // Empty for other freight.
                 let tank_line = d.liquid_status_clause();
+                // Live cattle: the head count and the limit.
+                let cattle_line = d.livestock_status_clause();
                 // The clock and its zone are one reading ("8:02 AM Central
                 // Time"), so a translation finds the zone as a whole.
                 let clock = format!(
@@ -206,7 +225,11 @@ impl DrivingStatusScreenState {
                 };
                 let objective = d.objective_text(ctx);
                 let gear = d.gear_text();
-                let hours = d.player_hos_now(ctx).summary(&ctx.settings.hos_mode);
+                let hours = if d.road_trip_off_duty(ctx) {
+                    "Hours of service paused for the personal road trip.".to_string()
+                } else {
+                    d.player_hos_now(ctx).summary(&ctx.settings.hos_mode)
+                };
                 let profile = profile_of(ctx);
                 // What is owed sits next to what is held, so a driver can ask
                 // the same question mid-run that the terminal answers between
@@ -243,6 +266,9 @@ impl DrivingStatusScreenState {
                 if !tank_line.is_empty() {
                     lines.push(format!("Tank: {tank_line}"));
                 }
+                if !cattle_line.is_empty() {
+                    lines.push(cattle_line);
+                }
                 lines.push(format!("Objective: {objective}"));
                 // The band rides with the number: hearing "78 percent"
                 // without "limp mode" leaves the player to work out why the
@@ -264,6 +290,9 @@ impl DrivingStatusScreenState {
                 // cab is the default and not news.
                 if let Some(cab) = d.cab.status_line() {
                     lines.push(cab.to_string());
+                }
+                if let Some(windshield) = d.cab.windshield_status_line() {
+                    lines.push(windshield.to_string());
                 }
                 // From Worn up the band rides with the number.
                 lines.push(match d.alertness.readout_word() {
@@ -313,7 +342,7 @@ impl DrivingStatusScreenState {
                 )));
                 rows.push(MapRow::Say(format!(
                     "Guidance: {}",
-                    d.trip.next_navigation_context(settings.imperial_units)
+                    d.trip.next_navigation_context(settings.imperial())
                 )));
                 let upcoming: Vec<RoadStop> = d
                     .trip

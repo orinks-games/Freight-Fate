@@ -12,7 +12,7 @@
 use ff_core::sim::hos::{self, HosClock};
 use ff_core::sim::team_shift::{TeamShift, TeamShiftEvent};
 use ff_core::sim::weather::WeatherKind;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup};
 use freight_fate::states::base::{Key, Menu};
 use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::driving_team::shift::CO_DRIVER_STOP_MARGIN_MIN;
@@ -28,7 +28,9 @@ const TRIP_LEFT_MI: f64 = 230.0;
 
 fn quiet_drive(name: &str) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery::named(name));
+    // Pinned to the 148-mile Madison corridor directly rather than burning
+    // level-1 declines on Chicago's dispatch board.
+    harness.start_route("Chicago", "Madison", RouteSetup::seeded(7).named(name));
     harness.app.ctx.settings.hos_mode = MODE.to_string();
     harness.app.ctx.settings.time_scale = 20.0;
     harness.with_drive(|d, _| {

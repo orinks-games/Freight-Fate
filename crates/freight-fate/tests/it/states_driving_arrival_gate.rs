@@ -18,7 +18,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::app::testing::TestApp;
 use freight_fate::controller::ControllerButton;
-use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{key_event, PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key, Menu, State};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::{
@@ -225,7 +225,7 @@ fn test_arrival_gate_repeats_after_overshoot() {
 fn stopped_at_gate(name: &str, pickup: bool) -> PlaytestHarness {
     let mut harness = a_drive(name);
     harness.app.ctx.settings.destination_approach_assist = false;
-    harness.with_drive(|drive, _| {
+    harness.with_drive(|drive, ctx| {
         if pickup {
             drive.phase = DRIVE_PHASE_PICKUP;
         }
@@ -233,6 +233,10 @@ fn stopped_at_gate(name: &str, pickup: bool) -> PlaytestHarness {
         drive.truck_mut().engine_on = true;
         drive.truck_mut().set_air_ready(false);
         drive.truck_mut().velocity_mps = 0.0;
+        // A truck that drove here idled the whole way: its glass is clear.
+        // Without this the parked cold start's frost clears at the gate and
+        // its "Windshield clear." restarts the quiet the brake line waits on.
+        drive.reset_cab_for_outside(ctx);
     });
     harness.clear_speech();
     harness
@@ -375,6 +379,36 @@ fn test_brake_or_enter_inside_the_delay_never_hears_the_brake_line() {
         harness.finish_timed_state();
         assert!(harness.state_is::<FacilityArrivalState>(), "enter {enter}");
         assert_eq!(said_count(&harness, "Set the parking brake to"), 0);
+    }
+}
+
+#[test]
+fn test_setting_the_brake_after_the_brake_line_does_not_hear_it_again() {
+    // 2.0 sync drive, 2026-11-21: "Set the parking brake to check in. Press
+    // P." was cut by the driver's own P press and handed back right after
+    // "Parking brake set."
+    for pickup in [false, true] {
+        let mut harness = stopped_at_gate("Brake After The Line", pickup);
+        frame(&mut harness);
+        hold_until_quiet(&mut harness);
+        while said_count(&harness, "Set the parking brake to") == 0 {
+            hold_at(&mut harness, 0.0, DT);
+        }
+        // The line has just started; the driver presses P under it.
+        harness.with_drive(|drive, ctx| drive.toggle_parking_brake(ctx));
+        assert!(harness.read_drive(|d| d.truck().parking_brake));
+        for _ in 0..(10.0 / DT) as usize {
+            if !harness.has_drive() {
+                break;
+            }
+            frame(&mut harness);
+        }
+        assert_eq!(
+            said_count(&harness, "Set the parking brake to"),
+            1,
+            "pickup {pickup}: {:#?}",
+            harness.app.event_lines()
+        );
     }
 }
 
@@ -549,11 +583,11 @@ fn test_toll_route_delivery_settlement_records_expense() {
         DRIVE_PHASE_DELIVERY,
         None,
     );
-    // Both I-95 tolls sit at mi 8.9 (NJ Turnpike) and 86.1 (Delaware River)
-    // after the node moved to Hunts Point; drive past both.
+    // Southbound the truck pays the NJ Turnpike where it leaves it (mi 76.4)
+    // and the Delaware River bridge (mi 86.1); drive past both.
     driving.trip.position_mi = 90.0;
     driving.trip.update(0.0);
-    assert_eq!(driving.trip.toll_expense(), 30.0);
+    assert!((driving.trip.toll_expense() - 74.51).abs() < 1e-9);
 
     app.ctx
         .profile
@@ -593,6 +627,7 @@ fn test_toll_route_delivery_settlement_records_expense() {
             reputation: None,
             transponder: false,
             record_surcharge: 1.0,
+            level: None,
         },
     );
 
@@ -615,8 +650,8 @@ fn test_toll_route_delivery_settlement_records_expense() {
     );
     let text = arrival.summary_parts.join(" ");
     for phrase in [
-        "Charges 215: ",
-        "tolls 30",
+        "Charges 260: ",
+        "tolls 75",
         "extra charges carrier-authorized unloading service 185 dollars",
         "not deducted from driver pay",
         "Fines 0.",
@@ -733,4 +768,86 @@ fn test_moving_in_automatic_marks_the_run_and_a_save_keeps_it() {
             .drove_automatic
     });
     assert!(resumed);
+}
+
+fn joliet_approach_drive(name: &str) -> PlaytestHarness {
+    let mut harness = PlaytestHarness::new();
+    harness.start_route("Chicago", "Joliet", RouteSetup::seeded(7).named(name));
+    harness.with_drive(|drive, _| {
+        drive.tutorial = None;
+        drive.departure_checked = true;
+        drive.trip.hazard_check_mi = 1e9;
+        drive.trip.inspection_check_mi = 1e9;
+        drive.trip.traffic_manager.rolling_bubble = false;
+        drive.trip.set_npc_vehicles(Vec::new());
+        drive.trip.traffic_pressures.clear();
+        drive.trip.zones.retain(|z| z.aadt.is_none());
+        drive.trip.weather.current = WeatherKind::Clear;
+        drive.trip.set_patrols(Vec::new());
+        drive.trip.posts.clear();
+    });
+    harness.clear_speech();
+    harness
+}
+
+#[test]
+fn test_s_off_the_destination_exit_reads_the_approach_not_the_interstate() {
+    // R1 review drive, Chicago to Gary, 2026-11-22: off exit 14A, S said
+    // "Truck limit 65 miles per hour." with the gate 0.1 miles ahead at 15.
+    // Since the town limits at leg ends (dev PR 811) the approach reads
+    // the destination town's figure, not the 45 the last highway posting
+    // ran on with. Joliet's end of the leg posts a read 40 on the street the
+    // route leaves on (OpenStreetMap, 2026-11-16), so the town stretch ends
+    // there rather than taking the state's assumed 30.
+    let mut harness = joliet_approach_drive("Approach Limit");
+    harness.with_drive(|drive, _| {
+        mark_destination_exit_taken(drive);
+        drive.ramp_mi = Some(1.5);
+        drive.truck_mut().velocity_mps = 30.0 / freight_fate::states::driving_core::MPH_PER_MPS;
+    });
+    harness.clear_speech();
+    harness.with_drive(|drive, ctx| drive.speak_speed_limit(ctx));
+    assert_eq!(last_main(&harness), "Speed limit 40 miles per hour.");
+
+    // Close to the ramp's end the number is still the ramp's: the stop at
+    // the end is the ramp's own rule, and the gate's half mile would reach
+    // back over the bar a plain ramp ends with.
+    harness.with_drive(|drive, _| drive.ramp_mi = Some(0.1));
+    harness.clear_speech();
+    harness.with_drive(|drive, ctx| drive.speak_speed_limit(ctx));
+    assert_eq!(last_main(&harness), "Speed limit 40 miles per hour.");
+}
+
+#[test]
+fn test_off_the_destination_exit_the_dash_and_ramp_cap_go_by_the_number_s_speaks() {
+    // R1 follow-up, 2026-11-22: past the destination exit S gave the
+    // approach's 45, while the ramp cap held the ramp's design speed and the
+    // dash, off for every ramp, said nothing at any speed.
+    let mut harness = joliet_approach_drive("Approach Enforced");
+    harness.with_drive(|drive, _| {
+        mark_destination_exit_taken(drive);
+        drive.ramp_mi = Some(0.6);
+        drive.truck_mut().velocity_mps = 29.0 / freight_fate::states::driving_core::MPH_PER_MPS;
+        drive.after_exit_limit_mph = drive.approach_limit_after_exit();
+        assert_eq!(drive.after_exit_limit_mph, Some(40.0));
+        assert!(drive.ramp_cap_here_mph() <= 40.0);
+    });
+    harness.clear_speech();
+    // At 29 on the approach: under the 40, and the dash stays quiet.
+    harness.with_drive(|drive, ctx| drive.update_speeding(ctx, DT, false));
+    harness.with_drive(|drive, _| assert!(!drive.overspeed_active));
+
+    harness.with_drive(|drive, ctx| {
+        drive.truck_mut().velocity_mps = 60.0 / freight_fate::states::driving_core::MPH_PER_MPS;
+        drive.update_speeding(ctx, DT, false);
+        assert!(drive.overspeed_active);
+    });
+    an_event_containing(&harness, "Over the limit of 40 miles per hour.");
+
+    // Off the ramp there is no approach number: the gate's 15 is back on
+    // the map, and the trip's own limit answers.
+    harness.with_drive(|drive, _| {
+        drive.ramp_mi = None;
+        assert_eq!(drive.approach_limit_after_exit(), None);
+    });
 }

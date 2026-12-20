@@ -276,7 +276,11 @@ fn test_an_ignored_dodgeable_hazard_still_ends_cruise_at_the_deadline() {
 #[test]
 fn test_metric_cruise_minimum_refusal_uses_metric_units() {
     let mut harness = PlaytestHarness::new();
-    harness.app.ctx.settings.imperial_units = false;
+    harness
+        .app
+        .ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Metric);
     harness.start_delivery(freight_fate::playtest::harness::StartDelivery::named(
         "Metric",
     ));
@@ -472,7 +476,7 @@ fn test_adaptive_cruise_follows_the_lane_being_entered_mid_change() {
     // the change itself to read the lead mid-change.
     harness.with_drive(|d, ctx| d.tap_lane_change(ctx, 1));
     assert_eq!(harness.read_drive(|d| d.lane_change_target), None);
-    assert!(said_any(&harness, "Left lane blocked by a"));
+    assert!(said_any(&harness, "Blocked on your left by a"));
     harness.with_drive(|d, _| {
         d.lane_change_target = Some(1);
         d.lane_change_timer = 3.0;
@@ -676,7 +680,7 @@ fn test_adaptive_cruise_caps_at_posted_limit() {
 
 #[test]
 fn test_adaptive_cruise_slows_before_large_limit_drop() {
-    let (mut harness, _drop_at) = a_limit_drop("ACC Drop", 0.4, 65.0, 40.0);
+    let (mut harness, _drop_at) = a_limit_drop("ACC Drop", 0.15, 65.0, 40.0);
     press(&mut harness, Key::E, None);
     harness.with_drive(|d, _| {
         d.truck_mut().transmission.gear = 10;
@@ -714,7 +718,7 @@ fn test_adaptive_cruise_easing_preannounces_the_capped_target() {
     // here, since this is a plain drop, not a restricted zone), not the raw
     // posted number -- pre-announcing that raw number instead would silence an
     // arrival confirmation cruise never actually spoke.
-    let (mut harness, _drop_at) = a_limit_drop("ACC Preannounce", 0.4, 65.0, 40.0);
+    let (mut harness, _drop_at) = a_limit_drop("ACC Preannounce", 0.15, 65.0, 40.0);
     press(&mut harness, Key::E, None);
     harness.with_drive(|d, _| {
         d.truck_mut().transmission.gear = 10;
@@ -1037,7 +1041,7 @@ fn test_cruise_eases_to_the_taper_speed_first_then_the_work_zone_at_the_barrels(
     // Down to 55 and inside braking distance of the barrels: the zone's.
     harness.with_drive(move |d, _| {
         d.truck_mut().velocity_mps = 24.6; // ~55 mph
-        d.trip.position_mi = barrels - 0.2;
+        d.trip.position_mi = barrels - 0.1;
     });
     assert_eq!(
         harness.with_drive(|d, ctx| d.restricted_zone_limit_ahead(ctx)),
@@ -1237,14 +1241,24 @@ fn test_a_hazard_that_leaves_the_truck_below_cruise_speed_still_resumes() {
         spoken(&harness)
     );
     assert!(
-        said_any(&harness, "Cruise resuming."),
+        said_any(&harness, "Cruise resuming, 60."),
         "{:?}",
         spoken(&harness)
     );
 
-    // Back at road speed, the keeper hands to adaptive cruise on its own.
+    // Back at road speed, the keeper hands to adaptive cruise on its own,
+    // and the resume already said is not said again (R1 review drive,
+    // 2026-11-22: "Cruise resuming." then "Cruise resuming, 45.").
+    harness.clear_speech();
     harness.with_drive(|d, _| d.truck_mut().velocity_mps = 24.0 / MPH_PER_MPS);
     harness.with_drive(|d, ctx| d.update_keeper(ctx, 0.1, false, false, false));
     assert!(harness.read_drive(|d| d.cruise_mph).is_some());
     assert!(harness.read_drive(|d| d.keeper_mph).is_none());
+    assert!(
+        !spoken(&harness)
+            .iter()
+            .any(|l| l.contains("Cruise resuming")),
+        "{:?}",
+        spoken(&harness)
+    );
 }

@@ -64,6 +64,10 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::set_loop_pan(self, channel, pan);
     }
 
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, azimuth: Option<f64>) {
+        self.position_traffic(channel, pan, azimuth);
+    }
+
     fn set_loop_rate(&mut self, channel: u32, rate: f64) {
         HearkenBackend::set_loop_rate(self, channel, rate);
     }
@@ -135,7 +139,7 @@ impl AudioBackend for HearkenBackend {
     }
 
     fn engine_starting(&self) -> bool {
-        self.engine_starting.get()
+        self.engine_ignition.starter().is_some()
     }
 
     fn engine_voice_classic(&self) -> Option<bool> {
@@ -164,6 +168,10 @@ impl AudioBackend for HearkenBackend {
         transition: ff_core::music_playback::MusicTransition,
     ) {
         HearkenBackend::play_music_transition(self, track, transition);
+    }
+
+    fn play_music_loop(&mut self, track: &str, fade_ms: u32) {
+        HearkenBackend::play_music_loop(self, track, fade_ms);
     }
 
     fn play_music_file(&mut self, path: &str, fade_ms: u32) -> Result<(), AudioError> {

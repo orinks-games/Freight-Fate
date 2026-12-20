@@ -6,10 +6,10 @@ use crate::sim_support::*;
 use ff_core::data::world_models::{Leg, Route};
 use ff_core::pyrandom::PyRandom;
 use ff_core::sim::traffic_manager::{
-    climb_speed_mph, governed_band, BrakingZone, TrafficManager, TrafficVehicle,
-    CLIMB_MIN_GRADE_PCT, GOVERNED_BOX_TRUCK_BAND_MPH, GOVERNED_CLASSES, GOVERNED_TRUCK_BAND_MPH,
-    MAX_BUBBLE_VEHICLES, MERGE_FREE_START_MI, MERGE_WINDOW_MI, NO_SPAWN_AHEAD_MI,
-    NO_SPAWN_BEHIND_MI, SPAWN_CELL_MI, TRUCK_LENGTH_MI,
+    body_length_ft, climb_speed_mph, governed_band, BrakingZone, TrafficManager, TrafficVehicle,
+    CLIMB_MIN_GRADE_PCT, FREEWAY_CLASSES, GOVERNED_BOX_TRUCK_BAND_MPH, GOVERNED_CLASSES,
+    GOVERNED_TRUCK_BAND_MPH, MAX_BUBBLE_VEHICLES, MERGE_FREE_START_MI, MERGE_WINDOW_MI,
+    NO_SPAWN_AHEAD_MI, NO_SPAWN_BEHIND_MI, SPAWN_CELL_MI, TRUCK_LENGTH_MI,
 };
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::{hourly_volume_fraction, leg_lane_count, DIRECTIONAL_SPLIT};
@@ -154,7 +154,16 @@ fn test_lead_vehicle_reverts_to_origin_lane_once_the_change_target_clears() {
 #[test]
 fn test_lead_vehicle_keeps_overlapping_vehicle_in_player_lane() {
     let mut manager = manager(1);
-    manager.vehicles = vec![v("overlap", 4.9, 20.0, 0, "braking", "semi")];
+    // A semi whose rear is 40 feet behind the truck's front: its body runs
+    // alongside the cab and past it.
+    manager.vehicles = vec![v(
+        "overlap",
+        5.0 - 40.0 / 5280.0,
+        20.0,
+        0,
+        "braking",
+        "semi",
+    )];
     let context = manager.lead_vehicle(5.0, 10.0).expect("a lead");
     assert_eq!(context.lead.key, "overlap");
     assert_eq!(context.gap_mi, 0.0);
@@ -515,9 +524,12 @@ fn test_the_bubble_fills_as_the_truck_drives() {
 #[test]
 fn test_the_bubble_does_not_drain_over_a_long_run() {
     // Vehicles are retired behind the truck, so something must replace them.
+    // Compared per lane: the bubble fills every lane, and out of Chicago the
+    // road is five lanes a side where mile 70 is two (2026-12-09).
     let mut manager = manager(1);
     manager.update(0.0, 10.0, 1.0, None, None);
     let early = manager.vehicles.len();
+    let early_lanes = manager.lane_count_at(10.0);
 
     let mut position = 10.0;
     while position < 70.0 {
@@ -525,7 +537,12 @@ fn test_the_bubble_does_not_drain_over_a_long_run() {
         manager.update(1.0, position, 1.0, None, None);
     }
     assert!(early >= 1);
-    assert!(manager.vehicles.len() >= early);
+    let late = manager.vehicles.len();
+    let late_lanes = manager.lane_count_at(70.0);
+    assert!(
+        late as i64 * early_lanes >= early as i64 * late_lanes,
+        "{early} vehicles on {early_lanes} lanes, then {late} on {late_lanes}"
+    );
 }
 
 #[test]
@@ -1576,4 +1593,283 @@ fn a_platoon_forms_behind_a_slow_truck_on_a_two_lane_road() {
             pair[0].0
         );
     }
+}
+
+#[test]
+fn lane_change_slews_visual_lane_gradually_while_logical_lane_switches() {
+    let mut manager = open_road(2);
+    manager.truck_speed_mph = 50.0;
+    manager.vehicles.push(placed("fast", 19.8, 70.0, 0));
+    let mut truck_mi = 20.0;
+    let mut saw_mid_glide = false;
+    for _ in 0..80 {
+        truck_mi += 50.0 / 3600.0 * 0.25;
+        manager.update(0.25, truck_mi, 1.0, Some(12.0), Some(false));
+        let fast = &manager.vehicles[0];
+        if fast.lane == 1 && fast.visual_lane > 0.05 && fast.visual_lane < 0.95 {
+            saw_mid_glide = true;
+            break;
+        }
+    }
+    assert!(
+        saw_mid_glide,
+        "expected visual_lane to glide smoothly between 0.0 and 1.0 during lane change"
+    );
+}
+
+#[test]
+fn oncoming_traffic_spawns_on_undivided_two_lane_and_moves_opposite() {
+    let mut leg = Leg::new("A", "B", 80.0, "US-20", "flat", Vec::new());
+    leg.lanes = 1;
+    leg.divided = Some(false);
+    let two_lane_route = Route::from_legs(vec!["A".to_string(), "B".to_string()], vec![leg]);
+    let mut two_lane = manager_for_route(&two_lane_route, 42);
+    two_lane.truck_speed_mph = 55.0;
+    let mut position_mi = 5.0;
+    let mut seen_oncoming = false;
+    let mut tracked: Option<(String, f64)> = None;
+    let mut moved_opposite = false;
+    for _ in 0..400 {
+        position_mi += 55.0 / 3600.0 * 1.0;
+        two_lane.update(1.0, position_mi, 1.0, Some(12.0), Some(false));
+        for v in &two_lane.vehicles {
+            if v.oncoming {
+                seen_oncoming = true;
+                assert_eq!(v.lane, -1);
+                assert_eq!(v.visual_lane, 1.0);
+                if let Some((ref key, prev_mi)) = tracked {
+                    if key == &v.key && v.position_mi < prev_mi {
+                        moved_opposite = true;
+                    }
+                } else {
+                    tracked = Some((v.key.clone(), v.position_mi));
+                }
+            }
+        }
+        if let Some(ctx) = two_lane.lead_vehicle(position_mi, 55.0) {
+            assert!(!ctx.lead.oncoming, "oncoming vehicle must never be a lead");
+        }
+    }
+    assert!(
+        seen_oncoming,
+        "expected oncoming traffic on 1-lane US highway"
+    );
+    assert!(
+        moved_opposite,
+        "expected oncoming vehicle to travel toward decreasing route miles"
+    );
+
+    let mut fwy_leg = Leg::new("A", "B", 80.0, "I-80", "flat", Vec::new());
+    fwy_leg.lanes = 2;
+    let fwy_route = Route::from_legs(vec!["A".to_string(), "B".to_string()], vec![fwy_leg]);
+    let mut freeway = manager_for_route(&fwy_route, 42);
+    freeway.truck_speed_mph = 65.0;
+    let mut fwy_mi = 5.0;
+    for _ in 0..60 {
+        fwy_mi += 65.0 / 3600.0 * 1.0;
+        freeway.update(1.0, fwy_mi, 1.0, Some(12.0), Some(false));
+        assert!(
+            freeway.vehicles.iter().all(|v| !v.oncoming),
+            "oncoming traffic must not spawn on a divided freeway"
+        );
+    }
+}
+
+#[test]
+fn courteous_driver_yields_or_changes_lanes_for_player_signal() {
+    use ff_core::sim::traffic_manager::courteous_to_signal;
+
+    let courteous_key = (0..100)
+        .map(|i| format!("courteous-{i}"))
+        .find(|k| courteous_to_signal(k))
+        .expect("courteous key");
+    let stubborn_key = (0..100)
+        .map(|i| format!("stubborn-{i}"))
+        .find(|k| !courteous_to_signal(k))
+        .expect("stubborn key");
+
+    // On a 2-lane road, a courteous driver in lane 1 behind the player slows
+    // to open a merge gap when there is no further left lane.
+    let mut yield_mgr = open_road(2);
+    yield_mgr.truck_speed_mph = 60.0;
+    yield_mgr.player_lane = 0;
+    yield_mgr.player_signal_lane = Some(1);
+    yield_mgr
+        .vehicles
+        .push(placed(&courteous_key, 19.92, 68.0, 1));
+    let mut stubborn_mgr = open_road(2);
+    stubborn_mgr.truck_speed_mph = 60.0;
+    stubborn_mgr.player_lane = 0;
+    stubborn_mgr.player_signal_lane = Some(1);
+    stubborn_mgr
+        .vehicles
+        .push(placed(&stubborn_key, 19.92, 68.0, 1));
+
+    for _ in 0..12 {
+        yield_mgr.update(0.25, 20.0, 1.0, Some(12.0), Some(false));
+        stubborn_mgr.update(0.25, 20.0, 1.0, Some(12.0), Some(false));
+    }
+    assert!(
+        yield_mgr.vehicles[0].speed_mph < 56.0,
+        "courteous driver should slow to open a gap, got {:.1}",
+        yield_mgr.vehicles[0].speed_mph
+    );
+    assert!(
+        stubborn_mgr.vehicles[0].speed_mph > 66.0,
+        "stubborn driver should hold speed, got {:.1}",
+        stubborn_mgr.vehicles[0].speed_mph
+    );
+
+    // On a 3-lane road, a courteous driver in lane 1 glides left to lane 2.
+    let mut glide_mgr = open_road(3);
+    glide_mgr.truck_speed_mph = 60.0;
+    glide_mgr.player_lane = 0;
+    glide_mgr.player_signal_lane = Some(1);
+    glide_mgr
+        .vehicles
+        .push(placed(&courteous_key, 19.92, 65.0, 1));
+    glide_mgr.update(0.25, 20.0, 1.0, Some(12.0), Some(false));
+    assert_eq!(
+        glide_mgr.vehicles[0].lane, 2,
+        "courteous driver should move one lane further left when open"
+    );
+}
+
+/// A lane change is a sideswipe only with a vehicle alongside: one whose body
+/// overlaps the truck's own length, 19 feet of slack at each end. The mirror
+/// check's third of a mile ahead and sixth behind is for whether the lane is
+/// open, not for whether the truck touched anything (owner, 2026-12-09).
+#[test]
+fn contact_needs_a_vehicle_alongside_the_truck() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    let rig_ft = 73.5;
+    let car_ft = body_length_ft("car");
+    // (case, where the car's rear bumper is, contact)
+    let cases = [
+        ("0.30 miles ahead", front + 0.30, false),
+        ("300 feet ahead", front + 300.0 * FT, false),
+        ("30 feet ahead", front + 30.0 * FT, false),
+        ("15 feet ahead, inside the margin", front + 15.0 * FT, true),
+        ("overlapping the tractor", front - 10.0 * FT, true),
+        ("overlapping the trailer", front - 60.0 * FT, true),
+        (
+            "30 feet behind the trailer",
+            front - (rig_ft + 30.0 + car_ft) * FT,
+            false,
+        ),
+        (
+            "300 feet behind",
+            front - (rig_ft + 300.0 + car_ft) * FT,
+            false,
+        ),
+        (
+            "0.14 miles behind",
+            front - rig_ft * FT - 0.14 - car_ft * FT,
+            false,
+        ),
+    ];
+    for (case, rear_mi, contact) in cases {
+        let mut m = manager(1);
+        m.vehicles = vec![v("car:1", rear_mi, 60.0, -1, "cruising", "car").with_lane(1)];
+        assert_eq!(
+            m.vehicle_alongside(front, 1, rig_ft * FT).is_some(),
+            contact,
+            "{case}"
+        );
+        // The other lane, and oncoming traffic, are never contact.
+        assert!(
+            m.vehicle_alongside(front, 0, rig_ft * FT).is_none(),
+            "{case}"
+        );
+    }
+}
+
+/// A semi's body is a whole combination: one whose rear is 60 feet behind the
+/// truck's rear is still alongside, where a car there would not be.
+#[test]
+fn contact_reads_the_other_vehicles_own_length() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    let rear_mi = front - (73.5 + 60.0) * FT;
+    for (class, contact) in [("car", false), ("semi", true), ("tanker", true)] {
+        let mut m = manager(1);
+        m.vehicles = vec![v("v:1", rear_mi, 60.0, -1, "cruising", class).with_lane(1)];
+        assert_eq!(
+            m.vehicle_alongside(front, 1, 73.5 * FT).is_some(),
+            contact,
+            "{class}"
+        );
+    }
+}
+
+/// Every freeway class has a body length for the sideswipe test, from its
+/// AASHTO design vehicle; a class the table does not know is a car.
+#[test]
+fn every_traffic_class_has_a_body_length() {
+    let expected = [
+        ("car", 19.0),
+        ("SUV", 19.0),
+        ("pickup", 19.0),
+        ("minivan", 19.0),
+        ("sports car", 19.0),
+        ("motorcycle", 7.0),
+        ("RV", 30.0),
+        ("bus", 40.5),
+        ("box truck", 30.0),
+        ("semi", 73.5),
+        ("tanker", 73.5),
+        ("car hauler", 73.5),
+        ("service vehicle", 30.0),
+        ("state trooper", 19.0),
+        ("no such class", 19.0),
+    ];
+    for (class, ft) in expected {
+        assert_eq!(body_length_ft(class), ft, "{class}");
+    }
+    for (class, _) in FREEWAY_CLASSES {
+        assert!(
+            expected.iter().any(|(named, _)| *named == class),
+            "{class} has no row"
+        );
+    }
+}
+
+/// The lead vehicle is one whose body reaches past the truck's front. Its
+/// quarter-mile spacing length made a car behind the truck the lead, and
+/// cruise slowed for it (2026-12-09).
+#[test]
+fn the_lead_vehicle_is_one_whose_body_reaches_past_the_trucks_front() {
+    const FT: f64 = 1.0 / 5280.0;
+    let front = 10.0;
+    // (case, the car's rear bumper against the truck's front, lead)
+    let cases = [
+        ("wholly behind the trailer", -(73.5 + 40.0) * FT, false),
+        ("overlapping the trailer", -60.0 * FT, false),
+        ("overlapping the tractor", -10.0 * FT, true),
+        ("nose just past the front", -15.0 * FT, true),
+        ("well ahead", 0.2, true),
+    ];
+    for (case, rear, lead) in cases {
+        let mut m = manager(1);
+        m.player_lane = 0;
+        m.player_lane_target = None;
+        m.vehicles = vec![v("car:1", front + rear, 60.0, 0, "cruising", "car").with_lane(0)];
+        let found = m.lead_vehicle(front, 60.0);
+        assert_eq!(found.is_some(), lead, "{case}");
+        if let Some(context) = found {
+            assert!((context.gap_mi - rear.max(0.0)).abs() < 1e-9, "{case}");
+        }
+    }
+}
+
+/// Alpha 14 sweep (2026-12-11): one decimal read a car close in front as
+/// "0.0 miles ahead". Under a tenth the gap is feet or meters.
+#[test]
+fn test_close_gap_is_feet_never_zero_miles() {
+    let mut manager = manager(1);
+    assert_eq!(manager.gap_text(0.5), "0.5 miles");
+    assert_eq!(manager.gap_text(0.02), "100 feet");
+    manager.imperial = false;
+    assert_eq!(manager.gap_text(0.02), "40 meters");
 }

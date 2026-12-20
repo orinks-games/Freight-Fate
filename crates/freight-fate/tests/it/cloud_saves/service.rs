@@ -3,6 +3,25 @@ use super::*;
 // -- content form ---------------------------------------------------------------
 
 #[test]
+fn test_new_2_0_career_upload_carries_its_release_line() {
+    let _app = TestApp::new();
+    let transport = FakeTransport::revisions();
+    let clock = ManualClock::new();
+    let service = make_service(&transport, &clock);
+    let p = Profile::named("New Driver");
+    assert_eq!(p.created_line, "2.0");
+    service.queue_backup(&p.name, Value::Object(p.to_dict()));
+    drain(&service, &clock);
+    assert_eq!(transport.posts().len(), 1);
+    assert_eq!(transport.posts()[0]["saveName"], "New Driver (Career 2)");
+    let bytes = base64::engine::general_purpose::STANDARD
+        .decode(transport.posts()[0]["content"].as_str().unwrap())
+        .unwrap();
+    let uploaded = profile_dict_from_content(&bytes).unwrap();
+    assert_eq!(uploaded["created_line"], "2.0");
+}
+
+#[test]
 fn test_cloud_content_is_portable_and_round_trips() {
     let d = profile("Road Star", 12_345.0);
     assert!(d.get("_signature").is_some());
@@ -31,6 +50,79 @@ fn test_slot_name_matches_local_file_stem() {
     assert_eq!(save_slot_name("Road * Star?"), "Road _ Star_");
     assert_eq!(save_slot_name("  "), "Driver");
     assert_eq!(save_slot_name("Night-Owl_2"), "Night-Owl_2");
+}
+
+#[test]
+fn test_cloud_slot_name_and_local_name() {
+    for name in ["Road Star", "Road * Star?", "  ", "Night-Owl_2", "Café"] {
+        let slot = cloud_slot_name(name);
+        assert_eq!(slot, format!("{} (Career 2)", save_slot_name(name)));
+        assert_ne!(save_slot_name(&slot), slot);
+        assert_eq!(local_name_for_slot(&slot), save_slot_name(name));
+    }
+    assert_eq!(local_name_for_slot("Road Star"), "Road Star");
+    assert_eq!(local_name_for_slot(""), "");
+    assert_eq!(
+        local_name_for_slot("Road Star (Career 3)"),
+        "Road Star (Career 3)"
+    );
+    assert_eq!(
+        local_name_for_slot("Road Star (Career 2) extra"),
+        "Road Star (Career 2) extra"
+    );
+    assert_eq!(
+        local_name_for_slot("Road Star - Career 2"),
+        "Road Star - Career 2"
+    );
+    assert_ne!(
+        cloud_slot_name("Road Star"),
+        save_slot_name("Road Star - Career 2")
+    );
+}
+
+#[test]
+fn test_same_name_1_9_conflict_and_revision_do_not_cross_into_2_0() {
+    let posts = Arc::new(Mutex::new(Vec::new()));
+    let recorded = Arc::clone(&posts);
+    let transport: SharedTransport = Arc::new(ClosureTransport(
+        move |_url: &str,
+              payload: Option<&Value>,
+              _headers: &[(String, String)],
+              _method: Option<&str>| {
+            let payload = payload.expect("only uploads should reach this transport");
+            if payload["saveName"] == "Road Star" {
+                return Err(conflict_error(Some(74)));
+            }
+            let mut posts = recorded.lock().unwrap();
+            posts.push(payload.clone());
+            Ok(json!({"ok": true, "revision": posts.len()}))
+        },
+    ));
+    let clock = ManualClock::new();
+    let service = make_service_with(transport, &clock, true, Some(identity()));
+    let legacy = "Road Star";
+    let current = cloud_slot_name(legacy);
+    service.sync_state().record_synced(legacy, 73, "1.9-hash");
+    service
+        .sync_state()
+        .record_conflict(legacy, &conflict_map(Some(74)));
+    let legacy_before = service.sync_state().slot(legacy);
+
+    service.queue_backup(legacy, profile(legacy, 5000.0));
+    drain(&service, &clock);
+    service.queue_backup(legacy, profile(legacy, 6000.0));
+    drain(&service, &clock);
+
+    let posts = posts.lock().unwrap();
+    assert_eq!(posts.len(), 2);
+    assert_eq!(posts[0]["saveName"], current);
+    assert_eq!(posts[0]["parentRevision"], Value::Null);
+    assert_eq!(posts[1]["saveName"], current);
+    assert_eq!(posts[1]["parentRevision"], 1);
+    assert_eq!(service.sync_state().slot(legacy), legacy_before);
+    assert_eq!(service.sync_state().slot(&current)["revision"], 2);
+    assert!(service.conflicts().contains_key(legacy));
+    assert!(!service.conflicts().contains_key(&current));
 }
 
 #[test]
@@ -101,6 +193,56 @@ fn test_status_says_off_while_backups_are_disabled() {
 // -- upload scheduling ------------------------------------------------------------
 
 #[test]
+fn test_accepted_revision_survives_token_rotation_only_for_the_same_driver() {
+    struct RotateOnUpload {
+        replace: Mutex<Option<(CloudSaves, OnlineIdentity)>>,
+        server: Arc<FakeTransport>,
+    }
+
+    impl Transport for RotateOnUpload {
+        fn call(
+            &self,
+            url: &str,
+            payload: Option<&Value>,
+            headers: &[(String, String)],
+            method: Option<&str>,
+        ) -> Result<Value, NetError> {
+            let reply = self.server.call(url, payload, headers, method);
+            if let Some((service, identity)) = self.replace.lock().unwrap().take() {
+                service.set_identity(Some(identity));
+            }
+            reply
+        }
+    }
+
+    for same_driver in [true, false] {
+        let account = identity();
+        let driver_id = if same_driver {
+            &account.driver_id
+        } else {
+            "different-driver"
+        };
+        let replacement = OnlineIdentity::new(driver_id, &"r".repeat(48));
+        let transport = Arc::new(RotateOnUpload {
+            replace: Mutex::new(None),
+            server: FakeTransport::revisions(),
+        });
+        let clock = ManualClock::new();
+        let service = make_service_with(transport.clone(), &clock, true, Some(account));
+        *transport.replace.lock().unwrap() = Some((service.service.clone(), replacement));
+
+        service.queue_backup("Road Star", profile("Road Star", 5000.0));
+        drain(&service, &clock);
+        assert_eq!(revision_of(&service, "Road Star"), same_driver.then_some(1));
+        if same_driver {
+            service.queue_backup("Road Star", profile("Road Star", 5100.0));
+            drain(&service, &clock);
+            assert_eq!(transport.server.posts()[1]["parentRevision"], 1);
+        }
+    }
+}
+
+#[test]
 fn test_debounce_holds_then_uploads_once() {
     let transport = FakeTransport::revisions();
     let clock = ManualClock::new();
@@ -120,7 +262,7 @@ fn test_debounce_holds_then_uploads_once() {
         format!("{}/api/freight-fate/saves", base_url())
     );
     assert_eq!(payload["driverId"], identity().driver_id);
-    assert_eq!(payload["saveName"], "Road Star");
+    assert_eq!(payload["saveName"], "Road Star (Career 2)");
     assert_eq!(payload["parentRevision"], Value::Null);
     assert_eq!(payload["saveVersion"], 7);
     assert_eq!(
@@ -196,9 +338,10 @@ fn test_meaningful_play_stamp_is_identical_across_network_retry_then_clears() {
     transport.set_error(Some(NetError::other("OSError", "no network")));
     let clock = ManualClock::new();
     let service = make_service(&transport, &clock);
-    service
-        .meaningful_play_tracker()
-        .mark("Road Star", MeaningfulPlayReason::JobAccepted);
+    service.meaningful_play_tracker().mark(
+        &cloud_slot_name("Road Star"),
+        MeaningfulPlayReason::JobAccepted,
+    );
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
@@ -210,7 +353,7 @@ fn test_meaningful_play_stamp_is_identical_across_network_retry_then_clears() {
     assert!(first["occurredAt"].as_i64().is_some());
     assert!(service
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .is_some());
 
     transport.set_error(None);
@@ -220,7 +363,7 @@ fn test_meaningful_play_stamp_is_identical_across_network_retry_then_clears() {
     assert_eq!(transport.posts()[1]["meaningfulPlay"], first);
     assert!(service
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .is_none());
 }
 
@@ -255,9 +398,10 @@ fn test_accepted_older_upload_cannot_clear_newer_meaningful_save() {
                 if *count == 1 {
                     let service = service_slot.lock().unwrap().clone().unwrap();
                     drop(count);
-                    service
-                        .meaningful_play_tracker()
-                        .mark("Road Star", MeaningfulPlayReason::BusinessChanged);
+                    service.meaningful_play_tracker().mark(
+                        &cloud_slot_name("Road Star"),
+                        MeaningfulPlayReason::BusinessChanged,
+                    );
                     service.queue_backup("Road Star", profile("Road Star", 6000.0));
                 }
                 Ok(json!({"ok": true, "revision": revision}))
@@ -266,16 +410,17 @@ fn test_accepted_older_upload_cannot_clear_newer_meaningful_save() {
     };
     let service = make_service_with(transport, &clock, true, Some(identity()));
     *service_slot.lock().unwrap() = Some(service.service.clone());
-    service
-        .meaningful_play_tracker()
-        .mark("Road Star", MeaningfulPlayReason::JobAccepted);
+    service.meaningful_play_tracker().mark(
+        &cloud_slot_name("Road Star"),
+        MeaningfulPlayReason::JobAccepted,
+    );
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
 
     let newer = service
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .expect("the newer event must survive the older acceptance");
     assert_eq!(newer.reason, MeaningfulPlayReason::BusinessChanged);
 
@@ -283,7 +428,7 @@ fn test_accepted_older_upload_cannot_clear_newer_meaningful_save() {
     service.pump(false);
     assert!(service
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .is_none());
 }
 
@@ -296,9 +441,10 @@ fn test_conflict_and_auth_refusal_keep_meaningful_intent() {
         let transport = FakeTransport::failing(error);
         let clock = ManualClock::new();
         let service = make_service_with(transport, &clock, true, Some(identity()));
-        service
-            .meaningful_play_tracker()
-            .mark("Road Star", MeaningfulPlayReason::DeliveryCompleted);
+        service.meaningful_play_tracker().mark(
+            &cloud_slot_name("Road Star"),
+            MeaningfulPlayReason::DeliveryCompleted,
+        );
 
         service.queue_backup("Road Star", profile("Road Star", 5000.0));
         drain(&service, &clock);
@@ -306,7 +452,7 @@ fn test_conflict_and_auth_refusal_keep_meaningful_intent() {
         assert_eq!(
             service
                 .meaningful_play_tracker()
-                .for_upload("Road Star")
+                .for_upload(&cloud_slot_name("Road Star"))
                 .map(|stamp| stamp.reason),
             Some(MeaningfulPlayReason::DeliveryCompleted)
         );
@@ -327,7 +473,7 @@ fn test_conflict_marks_the_slot_and_stops_backups() {
     assert_eq!(transport.posts().len(), 1);
 
     let conflicts = service.conflicts();
-    let conflict = &conflicts["Road Star"];
+    let conflict = &conflicts[&cloud_slot_name("Road Star")];
     assert_eq!(conflict["latestRevision"], 5);
     assert!(conflict["latestSummary"]
         .as_str()
@@ -355,7 +501,7 @@ fn test_empty_cloud_conflict_restarts_the_slot_instead_of_sticking() {
     // This machine remembers a revision the server no longer has.
     service
         .sync_state()
-        .record_synced("Road Star", 7, "stale-hash");
+        .record_synced(&cloud_slot_name("Road Star"), 7, "stale-hash");
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
@@ -382,10 +528,10 @@ fn test_recorded_empty_cloud_conflict_heals_on_the_next_backup() {
     let service = make_service(&transport, &clock);
     service
         .sync_state()
-        .record_synced("Road Star", 7, "stale-hash");
+        .record_synced(&cloud_slot_name("Road Star"), 7, "stale-hash");
     service
         .sync_state()
-        .record_conflict("Road Star", &conflict_map(None));
+        .record_conflict(&cloud_slot_name("Road Star"), &conflict_map(None));
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
@@ -405,11 +551,13 @@ fn test_stale_recorded_conflict_heals_when_the_cloud_slot_is_gone() {
     let service = make_service_with(transport.clone(), &clock, true, Some(identity()));
     service
         .sync_state()
-        .record_synced("Road Star", 7, "stale-hash");
+        .record_synced(&cloud_slot_name("Road Star"), 7, "stale-hash");
     let mut latest = conflict_map(Some(40));
     latest.insert("latestCreatedAt".to_string(), json!(1_700_000_000_000i64));
     latest.insert("latestSummary".to_string(), json!("level 18"));
-    service.sync_state().record_conflict("Road Star", &latest);
+    service
+        .sync_state()
+        .record_conflict(&cloud_slot_name("Road Star"), &latest);
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
@@ -422,24 +570,26 @@ fn test_stale_recorded_conflict_heals_when_the_cloud_slot_is_gone() {
 #[test]
 fn test_recorded_conflict_with_a_live_cloud_copy_still_blocks() {
     let transport = RoutedTransport::new(
-        json!({"ok": true, "saves": [{"saveName": "Road Star", "revision": 40}]}),
+        json!({"ok": true, "saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 40}]}),
         None,
     );
     let clock = ManualClock::new();
     let service = make_service_with(transport.clone(), &clock, true, Some(identity()));
     service
         .sync_state()
-        .record_synced("Road Star", 7, "stale-hash");
+        .record_synced(&cloud_slot_name("Road Star"), 7, "stale-hash");
     service
         .sync_state()
-        .record_conflict("Road Star", &conflict_map(Some(40)));
+        .record_conflict(&cloud_slot_name("Road Star"), &conflict_map(Some(40)));
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
     // The other machine's newer save is still at stake: nothing uploads and
     // the conflict stays for the player to resolve.
     assert!(transport.posts().is_empty());
-    assert!(service.conflicts().contains_key("Road Star"));
+    assert!(service
+        .conflicts()
+        .contains_key(&cloud_slot_name("Road Star")));
 }
 
 #[test]
@@ -449,12 +599,14 @@ fn test_conflict_recheck_that_cannot_reach_the_cloud_keeps_the_guard() {
     let service = make_service_with(transport.clone(), &clock, true, Some(identity()));
     service
         .sync_state()
-        .record_conflict("Road Star", &conflict_map(Some(40)));
+        .record_conflict(&cloud_slot_name("Road Star"), &conflict_map(Some(40)));
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
     assert!(transport.posts().is_empty());
-    assert!(service.conflicts().contains_key("Road Star"));
+    assert!(service
+        .conflicts()
+        .contains_key(&cloud_slot_name("Road Star")));
 }
 
 #[test]
@@ -474,12 +626,14 @@ fn test_keep_mine_overwrites_the_cloud_and_clears_the_conflict() {
 
     service.queue_backup("Road Star", profile("Road Star", 5000.0));
     drain(&service, &clock);
-    assert!(service.conflicts().contains_key("Road Star"));
+    assert!(service
+        .conflicts()
+        .contains_key(&cloud_slot_name("Road Star")));
 
     transport.set_error(None);
     transport.set_reply(Some(json!({"ok": true, "revision": 6})));
     assert_eq!(
-        service.resolve_keep_mine("Road Star", &profile("Road Star", 5000.0)),
+        service.resolve_keep_mine(&cloud_slot_name("Road Star"), &profile("Road Star", 5000.0)),
         "ok"
     );
     // The upload named the server's latest revision as parent: a plain
@@ -629,7 +783,7 @@ fn test_every_profile_save_queues_a_backup() {
 
     let posts = transport.posts();
     assert_eq!(posts.len(), 1, "{posts:?}");
-    assert_eq!(posts[0]["saveName"], json!("Road Star"));
+    assert_eq!(posts[0]["saveName"], json!("Road Star (Career 2)"));
 }
 
 #[test]
@@ -693,10 +847,13 @@ fn test_a_conflict_for_a_deleted_career_is_forgotten_at_startup() {
     let transport = Arc::new(FakeTransport::new());
     let clock = ManualClock::new();
     let service = make_service(&transport, &clock);
-    service
-        .sync_state()
-        .record_conflict("testing the limit", &conflict_map(Some(40)));
-    assert!(service.conflicts().contains_key("testing the limit"));
+    service.sync_state().record_conflict(
+        &cloud_slot_name("testing the limit"),
+        &conflict_map(Some(40)),
+    );
+    assert!(service
+        .conflicts()
+        .contains_key(&cloud_slot_name("testing the limit")));
 
     service.start();
 
@@ -706,7 +863,10 @@ fn test_a_conflict_for_a_deleted_career_is_forgotten_at_startup() {
     );
     // Forgotten, not merely hidden: a row left behind would attach itself to
     // the next career started under the same name.
-    assert!(service.sync_state().slot("testing the limit").is_empty());
+    assert!(service
+        .sync_state()
+        .slot(&cloud_slot_name("testing the limit"))
+        .is_empty());
     service.shutdown();
 }
 
@@ -725,12 +885,14 @@ fn test_a_conflict_for_a_career_still_on_disk_survives_startup() {
     let service = make_service(&transport, &clock);
     service
         .sync_state()
-        .record_conflict("Road Star", &conflict_map(Some(40)));
+        .record_conflict(&cloud_slot_name("Road Star"), &conflict_map(Some(40)));
 
     service.start();
 
     assert!(
-        service.conflicts().contains_key("Road Star"),
+        service
+            .conflicts()
+            .contains_key(&cloud_slot_name("Road Star")),
         "the player still has this career; the choice is real and must stay"
     );
     service.shutdown();

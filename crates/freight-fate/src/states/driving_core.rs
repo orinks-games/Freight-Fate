@@ -19,6 +19,7 @@
 //! `DriveMusicRoute` / `RadioRoute`) are newtypes here, because the orphan
 //! rule forbids implementing a foreign trait for a foreign type.
 
+pub mod assist_cues;
 pub mod constants;
 pub mod siren;
 mod state_helpers;
@@ -44,10 +45,11 @@ use ff_core::radio::{
 };
 use ff_core::settings::Settings;
 use ff_core::sim::enforcement_posts::EnforcementPost;
-use ff_core::sim::hos::HosClock;
+use ff_core::sim::hos::{FullNight, HosClock};
 use ff_core::sim::trip_models::{RoadStop, TripEvent, TripEventKind};
 use ff_core::sim::vehicle::TruckState;
 use ff_core::speech_pacing::SpeechCategory;
+use ff_core::units::MILES_TO_KM;
 
 use crate::app::GameContext;
 use crate::audio::{youtube, RADIO_TUNE_FADE_MS};
@@ -153,6 +155,20 @@ pub fn hos_mut_of(ctx: &mut GameContext) -> &mut HosClock {
     &mut profile_mut_of(ctx).hos
 }
 
+/// The full night this drive's rest offers: 8 hours only under Canadian
+/// rules on a road that stays in Canada ([`FullNight::choose`]).
+///
+/// While on a local departure street chain, `d.trip` only holds the shipper's
+/// city streets and has no border crossing; check `d.highway_trip` as well so
+/// a US-bound load leaving a Canadian shipper still offers a 10-hour rest.
+pub fn full_night_of(ctx: &GameContext, d: &DrivingState) -> FullNight {
+    let stays_in_canada = d.trip.road_ahead_stays_in_canada()
+        && d.highway_trip
+            .as_ref()
+            .is_none_or(|h| h.road_ahead_stays_in_canada());
+    hos_of(ctx).full_night(stays_in_canada)
+}
+
 // -- pure helpers ---------------------------------------------------------------------
 
 /// The next cruise set point from a +/- tap.
@@ -165,16 +181,26 @@ pub fn hos_mut_of(ctx: &mut GameContext) -> &mut HosClock {
 /// a precise number and cannot feather K onto it. The epsilon keeps a
 /// float a hair off the grid from turning a tap into a no-op snap.
 pub fn cruise_step_target(target_mph: f64, direction: i32, fine: bool) -> f64 {
+    cruise_step_target_in(target_mph, direction, fine, true)
+}
+
+/// `cruise_step_target` on the grid of the units the driver hears: fives
+/// and ones of kilometers per hour when the readouts are in kilometers, so
+/// the dial says "Cruise 100." and not 97 or 105. The set point stays in
+/// miles per hour inside; only the grid moves.
+pub fn cruise_step_target_in(target_mph: f64, direction: i32, fine: bool, imperial: bool) -> f64 {
+    let per_mph = if imperial { 1.0 } else { MILES_TO_KM };
+    let value = target_mph * per_mph;
     let stepped = if fine {
-        target_mph + direction as f64
+        value + direction as f64
     } else if direction > 0 {
-        let notches = (target_mph / CRUISE_STEP_MPH + 1e-9).floor();
+        let notches = (value / CRUISE_STEP_MPH + 1e-9).floor();
         (notches + 1.0) * CRUISE_STEP_MPH
     } else {
-        let notches = (target_mph / CRUISE_STEP_MPH - 1e-9).ceil();
+        let notches = (value / CRUISE_STEP_MPH - 1e-9).ceil();
         (notches - 1.0) * CRUISE_STEP_MPH
     };
-    stepped.clamp(CRUISE_MIN_MPH, CRUISE_MAX_MPH)
+    (stepped / per_mph).clamp(CRUISE_MIN_MPH, CRUISE_MAX_MPH)
 }
 
 /// Conservatively cover the spoken cue plus a real response window.
@@ -186,10 +212,16 @@ pub fn cruise_step_target(target_mph: f64, direction: i32, fine: bool) -> f64 {
 /// remains accepted while the truck finishes decelerating.
 /// (`speech_rate` defaulted to 0.5 in Python.)
 pub fn ramp_arrival_grace_seconds(message: &str, speech_rate: f64) -> f64 {
+    RAMP_ARRIVAL_GRACE_MIN_S
+        .max(modeled_speech_seconds(message, speech_rate) + RAMP_ARRIVAL_REACTION_S)
+}
+
+/// How long `message` takes to say in the deliberately slow voice the ramp
+/// grace models, at the player's event-voice rate.
+pub fn modeled_speech_seconds(message: &str, speech_rate: f64) -> f64 {
     let rate = speech_rate.clamp(0.0, 1.0);
     let modeled_wpm = RAMP_SPEECH_WPM_MIN + (RAMP_SPEECH_WPM_MAX - RAMP_SPEECH_WPM_MIN) * rate;
-    let spoken_seconds = message.split_whitespace().count() as f64 * 60.0 / modeled_wpm;
-    RAMP_ARRIVAL_GRACE_MIN_S.max(spoken_seconds + RAMP_ARRIVAL_REACTION_S)
+    message.split_whitespace().count() as f64 * 60.0 / modeled_wpm
 }
 
 /// The spoken zone crossing: terse mode says only the zone itself.
@@ -199,6 +231,13 @@ pub fn timezone_crossing_message(event: &TripEvent, terse: bool) -> String {
     }
     event.text().to_string()
 }
+
+/// The earcon for traffic coming down in speed ahead.
+pub const TRAFFIC_SLOWING_SOUND: &str = "events/traffic_slowing";
+/// After the traffic-slowing earcon plays, how long (real seconds) another
+/// route event in the same moment stays without it: a jam's entry and the
+/// brake lights inside it arrive in the same tick.
+pub const TRAFFIC_SLOWING_REPEAT_S: f64 = 1.5;
 
 /// `_route_event_sound`: the earcon a route event plays, if any.
 pub fn route_event_sound(event: &TripEvent) -> Option<&'static str> {
@@ -696,10 +735,16 @@ impl DrivingState {
         let mut radio = std::mem::replace(&mut self.radio, RadioState::new(Vec::new()));
         let position = radio.position;
         let elevation_ft = radio.elevation_ft;
+        let tuned = radio.station_id.clone();
         let result = {
             let mut backend = DrivingRadioBackend::new(self, ctx, position, elevation_ft);
             call(&mut radio, &mut backend)
         };
+        if radio.station_id != tuned {
+            // The last song heard belongs to the station just left: a new
+            // station that sends no title must not be read as playing it.
+            self.radio_now_playing = None;
+        }
         self.radio = radio;
         result
     }

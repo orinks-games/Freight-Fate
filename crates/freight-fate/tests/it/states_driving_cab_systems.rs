@@ -75,7 +75,11 @@ fn test_engine_shutdown_is_blocked_at_highway_speed() {
 #[test]
 fn test_engine_shutdown_block_speaks_its_limit_in_metric() {
     let mut harness = a_drive("Shutdown Blocked Metric");
-    harness.app.ctx.settings.imperial_units = false;
+    harness
+        .app
+        .ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Metric);
     press(&mut harness, Key::E);
     harness.app.ctx.audio.update(5.0);
     harness.with_drive(|drive, _| drive.truck_mut().velocity_mps = 11.2);
@@ -141,9 +145,14 @@ fn test_drive_music_advances_to_next_track_while_paused() {
 
     press(&mut harness, Key::Escape);
     assert!(harness.state_is::<PauseMenuState>(), "Escape did not pause");
-    let (current, index_before, break_before) = harness.read_drive(|d| {
+    let (current, before) = harness.read_drive(|d| {
         let track = d.radio_playlist[d.radio_track_index % d.radio_playlist.len()].clone();
-        (track, d.radio_track_index, !d.radio_break_queue.is_empty())
+        let at = (
+            d.radio_track_index,
+            d.radio_break_queue.clone(),
+            d.radio_break_pos,
+        );
+        (track, at)
     });
     let log = harness.app.record_audio();
     log.borrow_mut().music.clear();
@@ -157,12 +166,16 @@ fn test_drive_music_advances_to_next_track_while_paused() {
         !log.borrow().music.is_empty(),
         "the radio went silent under the pause menu"
     );
-    let (index_after, break_after) =
-        harness.read_drive(|d| (d.radio_track_index, !d.radio_break_queue.is_empty()));
-    assert!(
-        index_after != index_before || break_after != break_before,
-        "the rotation never moved on"
-    );
+    // A break with several items (the Roadhouse's ad breaks) moves on one
+    // item at a time, so a step inside the break counts as moving on.
+    let after = harness.read_drive(|d| {
+        (
+            d.radio_track_index,
+            d.radio_break_queue.clone(),
+            d.radio_break_pos,
+        )
+    });
+    assert!(after != before, "the rotation never moved on");
 }
 
 // -- the drivers board -------------------------------------------------------------------
@@ -186,8 +199,10 @@ fn test_pause_menu_stays_on_the_drivers_board_as_paused() {
         (state.online_presence(ctx), state.presence(ctx))
     });
     let board = board.expect("a paused drive stays on the public board");
-    assert_eq!(board.activity, PAUSED_ACTIVITY);
-    assert_eq!(board.detail, drive_detail);
+    // It reports as a pause, which the duty machine keeps on duty.
+    assert_eq!(board.kind, ff_core::online_duty::Report::PauseMenu);
+    assert_eq!(board.line.activity, PAUSED_ACTIVITY);
+    assert_eq!(board.line.detail, drive_detail);
     // ...and Discord presence tells friends the game is paused too.
     assert_eq!(
         discord.expect("Discord presence stays on").activity,

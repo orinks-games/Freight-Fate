@@ -22,17 +22,21 @@
 //! | `park_away_from_stops(driving, ...)` | the road is left with the one stop BEHIND the truck, which is the condition that helper hunts for |
 
 use ff_core::models::enforcement;
-use ff_core::sim::hos;
+use ff_core::sim::driving_modes::tuning_for_time_scale;
+use ff_core::sim::hos::{self, HosRules, SafeParkingGrace};
+use ff_core::sim::roadside_inspection::InspectionLevel;
 use ff_core::sim::trip_models::{RoadStop, TripEvent, TripEventData, TripEventKind};
 use ff_core::sim::weather::WeatherKind;
+use ff_core::speech_pacing::SpeechCategory;
 use freight_fate::controller::ControllerButton;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key, Menu};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::HAZARD_MIN_REACTION_S;
+use freight_fate::states::driving_menu_states::{ArrivalState, DriveRef, FacilityArrivalState};
 use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::driving_rest_states::{
-    ParkingFullState, RestStopState, ShoulderSleepConfirmationState,
+    ParkingFullState, RestStopState, RoadsideSleepKind, ShoulderSleepConfirmationState,
 };
 
 const MPS_PER_MPH: f64 = 1.0 / 2.23694;
@@ -187,7 +191,381 @@ fn press_t(harness: &mut PlaytestHarness) {
 /// `driving._update_hours_and_fatigue(dt)`.
 fn hours_frame(harness: &mut PlaytestHarness, dt: f64) {
     harness.advance_clock(dt);
-    harness.with_drive(move |d, ctx| d.update_hours_and_fatigue(ctx, dt));
+    harness.with_drive(move |d, ctx| {
+        d.update_hours_and_fatigue(ctx, dt);
+        d.update_after_crossing(ctx, dt);
+    });
+}
+
+fn whitehorse_tok_drive() -> PlaytestHarness {
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "whitehorse_yt_ca",
+        "tok_ak_us",
+        RouteSetup::seeded(2202).cities(&[
+            "whitehorse_yt_ca",
+            "haines_junction_yt_ca",
+            "tok_ak_us",
+        ]),
+    );
+    harness.with_drive(|drive, _| {
+        drive.departure_checked = true;
+        // Just short of the Yukon-Alaska line at mile 297.0; the Alcan port
+        // sits 0.4 mi past it, inside Alaska.
+        drive.trip.position_mi = 296.9;
+    });
+    harness.clear_speech();
+    harness
+}
+
+#[test]
+fn hos_jurisdiction_switches_at_alcan_checkpoint_and_announces_once() {
+    let mut harness = whitehorse_tok_drive();
+    harness.with_drive(|drive, ctx| drive.update_hours_and_fatigue(ctx, 0.0));
+    assert_eq!(
+        harness.app.ctx.profile.as_ref().unwrap().hos.rules,
+        HosRules::CanadaNorth60
+    );
+    assert!(harness
+        .app
+        .event_calls()
+        .iter()
+        .all(|(text, _)| !text.contains("hours rules")));
+
+    harness.with_drive(|drive, ctx| {
+        drive.trip.position_mi = 297.6;
+        drive.update_hours_and_fatigue(ctx, 0.0);
+        drive.update_after_crossing(ctx, 0.0);
+        drive.update_hours_and_fatigue(ctx, 0.0);
+        drive.update_after_crossing(ctx, 0.0);
+    });
+    assert_eq!(
+        harness.app.ctx.profile.as_ref().unwrap().hos.rules,
+        HosRules::Alaska
+    );
+    let announcements: Vec<_> = harness
+        .app
+        .event_calls()
+        .into_iter()
+        .filter(|(text, _)| {
+            text == "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute break."
+        })
+        .collect();
+    assert_eq!(
+        announcements,
+        vec![(
+            "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute break."
+                .to_string(),
+            false,
+        )]
+    );
+}
+
+/// Enter a jurisdiction from a different rule set and return the one
+/// announcement the switch speaks.
+fn switch_announcement(mut harness: PlaytestHarness, from: HosRules, to: HosRules) -> String {
+    harness.with_drive(|drive, ctx| drive.update_hours_and_fatigue(ctx, 0.0));
+    assert_eq!(harness.app.ctx.profile.as_ref().unwrap().hos.rules, to);
+    harness
+        .app
+        .ctx
+        .profile
+        .as_mut()
+        .unwrap()
+        .hos
+        .set_rules(from);
+    harness.clear_speech();
+    harness.with_drive(|drive, ctx| {
+        drive.update_hours_and_fatigue(ctx, 0.0);
+        drive.update_after_crossing(ctx, 0.0);
+    });
+    assert_eq!(harness.app.ctx.profile.as_ref().unwrap().hos.rules, to);
+    let spoken: Vec<_> = harness
+        .app
+        .event_calls()
+        .into_iter()
+        .map(|(text, _)| text)
+        .filter(|text| text.contains("hours rules"))
+        .collect();
+    assert_eq!(spoken.len(), 1, "{spoken:?}");
+    spoken[0].clone()
+}
+
+/// The order at a line is a rule: the crossing call is spoken and finishes,
+/// then the time zone, then the units (Automatic), then the hours line. Spoken the moment the rules
+/// changed, the hours line flushed the crossing call mid-sentence at the
+/// Yukon line, and the time zone line was dropped as stale behind it.
+#[test]
+fn hours_line_follows_the_crossing_call_once_it_finishes() {
+    let mut harness = whitehorse_tok_drive();
+    hours_frame(&mut harness, 0.0);
+    harness.with_drive(|drive, _| drive.trip.truck.velocity_mps = 45.0 * 0.44704);
+    harness.clear_speech();
+    let hours_line =
+        "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute break.";
+    // When each line was handed to the voice, on the harness clock. The
+    // harness frame drains the queue, as the real frame does.
+    let mut handed_at: Vec<(String, f64)> = Vec::new();
+    for _ in 0..60 * 60 {
+        let before = harness.app.event_calls().len();
+        harness.drive_frames(1);
+        harness.with_drive(|drive, ctx| drive.update_hours_and_fatigue(ctx, 1.0 / 60.0));
+        let now = harness.clock_now();
+        let calls = harness.app.event_calls();
+        handed_at.extend(calls[before..].iter().map(|(text, _)| (text.clone(), now)));
+        if calls[before..].iter().any(|(text, _)| text == hours_line) {
+            break;
+        }
+    }
+    let at = |prefix: &str| {
+        handed_at
+            .iter()
+            .find(|(text, _)| text.starts_with(prefix))
+            .map(|(_, at)| *at)
+            .unwrap_or_else(|| panic!("no {prefix:?}: {handed_at:?}"))
+    };
+    // A line of a dozen words takes seconds to say; handed over in the
+    // same frame, the next one cut it.
+    assert!(
+        at("Crossing into Alaska Time") - at("Crossing into Alaska near") >= 1.0,
+        "{handed_at:?}"
+    );
+    assert!(
+        at(hours_line) - at("Crossing into Alaska Time") >= 1.0,
+        "{handed_at:?}"
+    );
+    let calls = harness.app.event_calls();
+    let crossing = calls
+        .iter()
+        .position(|(text, _)| text.starts_with("Crossing into Alaska near"))
+        .unwrap_or_else(|| panic!("no crossing call: {calls:?}"));
+    let hours = calls
+        .iter()
+        .position(|(text, _)| text == hours_line)
+        .unwrap_or_else(|| panic!("no hours line: {calls:?}"));
+    let time_zone = calls
+        .iter()
+        .position(|(text, _)| text.starts_with("Crossing into Alaska Time"))
+        .unwrap_or_else(|| panic!("no time zone line: {calls:?}"));
+    // Automatic units leave kilometers at the Alaska line: that line comes
+    // after the time zone and before the hours rules, and cuts neither.
+    let units = calls
+        .iter()
+        .position(|(text, _)| text == "Speeds and distances are in miles now.")
+        .unwrap_or_else(|| panic!("no units line: {calls:?}"));
+    assert!(
+        crossing < time_zone && time_zone < units && units < hours,
+        "{calls:?}"
+    );
+    assert!(!calls[units].1, "the units line must not cut in: {calls:?}");
+    assert!(
+        at("Speeds and distances") - at("Crossing into Alaska Time") >= 1.0,
+        "{handed_at:?}"
+    );
+    assert!(!calls[hours].1, "the hours line must not cut in: {calls:?}");
+    assert_eq!(
+        calls
+            .iter()
+            .filter(|(text, _)| text.starts_with("Crossing into Alaska near"))
+            .count(),
+        1,
+        "{calls:?}"
+    );
+}
+
+/// A time zone line keeps the default priority it had before the queue,
+/// and nothing leaves the queue while the voice is speaking, so it waits
+/// behind a navigation call rather than cut it. It is spoken at every zone
+/// change in the lower 48, where an exit call can be on the voice.
+#[test]
+fn a_queued_time_zone_line_does_not_cut_a_navigation_call() {
+    use freight_fate::app::SayEvent;
+    use freight_fate::speech::EventPriority;
+    use freight_fate::states::driving_updates::after_crossing::AfterCrossing;
+    let mut harness = whitehorse_tok_drive();
+    let exit_call = "In half a mile, take exit 12 on the right for Route 9 toward \
+                     Fairbanks, then keep left at the fork and merge onto the \
+                     highway heading north toward the city.";
+    let time_zone = "Crossing into Alaska Time. It is now 2 AM.";
+    harness.with_drive(|drive, ctx| {
+        ctx.say_event_with(
+            exit_call,
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Navigation),
+        );
+        // A second line behind it, so the voice holds a backlog that a line
+        // pushed in early would flush, exit call and all.
+        ctx.say_event_with(
+            "Speed limit 45 in one mile.",
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Navigation),
+        );
+        drive.queue_after_crossing(AfterCrossing::TimeZone, time_zone, None);
+    });
+    let mut spoke_while_busy = false;
+    for _ in 0..60 * 30 {
+        harness.advance_clock(1.0 / 60.0);
+        let before = harness.app.event_calls().len();
+        harness.with_drive(|drive, ctx| {
+            let busy = ctx.event_voice_busy();
+            drive.update_after_crossing(ctx, 1.0 / 60.0);
+            spoke_while_busy |= busy && drive.after_crossing.is_empty();
+        });
+        if harness.app.event_calls().len() > before {
+            break;
+        }
+    }
+    let calls = harness.app.event_calls();
+    assert!(!spoke_while_busy, "{calls:?}");
+    assert_eq!(
+        calls.last(),
+        Some(&(time_zone.to_string(), false)),
+        "{calls:?}"
+    );
+    assert!(
+        calls.iter().all(|(_, interrupting)| !interrupting),
+        "the time zone line cut the exit call: {calls:?}"
+    );
+    assert_eq!(
+        calls.iter().filter(|(text, _)| text == exit_call).count(),
+        1,
+        "the exit call was cut and handed back: {calls:?}"
+    );
+    // Every line at a crossing is released at Important since the Blaine
+    // playtest (2026-12-11); the queue still waits for a quiet voice.
+    assert_eq!(
+        AfterCrossing::TimeZone.priority(),
+        Some(EventPriority::Important)
+    );
+    assert_eq!(
+        AfterCrossing::Units.priority(),
+        Some(EventPriority::Important)
+    );
+    assert_eq!(
+        AfterCrossing::Crossing.priority(),
+        Some(EventPriority::Important)
+    );
+    assert_eq!(
+        AfterCrossing::HoursRules.priority(),
+        Some(EventPriority::Important)
+    );
+}
+
+/// A line is never dropped, however long the channel is held. An ice
+/// hazard held the ambient queue past its 12-second age limit and "Crossing
+/// into Yukon" was never said (brief 5 drives, 2026-11-22). Held for 30
+/// seconds across the Yukon-Alaska line, the crossing call, the time zone
+/// and the hours rules all wait, then play once each, in order.
+#[test]
+fn a_crossing_held_thirty_seconds_still_plays_in_order() {
+    let mut harness = whitehorse_tok_drive();
+    hours_frame(&mut harness, 0.0);
+    harness.with_drive(|drive, _| drive.trip.position_mi = 296.99);
+    harness.clear_speech();
+    let dt = 1.0 / 60.0;
+    let frame = |harness: &mut PlaytestHarness, hold: bool| {
+        harness.advance_clock(dt);
+        harness.with_drive(|drive, ctx| {
+            drive.hazard_deadline = hold.then_some(60.0);
+            drive.trip.truck.velocity_mps = 45.0 * 0.44704;
+            let events = drive.trip.update(dt);
+            for event in &events {
+                drive.handle_trip_event(ctx, event);
+            }
+            drive.update_hours_and_fatigue(ctx, dt);
+            drive.update_after_crossing(ctx, dt);
+            drive.update_ambient_events(ctx, dt);
+        });
+    };
+    for _ in 0..60 * 30 {
+        frame(&mut harness, true);
+    }
+    let position = harness.read_drive(|drive| drive.trip.position_mi);
+    assert!(position > 297.1, "the truck crossed the line: {position}");
+    let held = harness.app.event_calls();
+    assert!(
+        held.iter()
+            .all(|(text, _)| !text.starts_with("Crossing into Alaska")
+                && !text.contains("hours rules")),
+        "spoken during the hold: {held:?}"
+    );
+    for _ in 0..60 * 60 {
+        frame(&mut harness, false);
+    }
+    let calls = harness.app.event_calls();
+    let position_of = |prefix: &str| {
+        let found: Vec<_> = calls
+            .iter()
+            .enumerate()
+            .filter(|(_, (text, _))| text.starts_with(prefix))
+            .map(|(i, _)| i)
+            .collect();
+        assert_eq!(found.len(), 1, "{prefix:?} once: {calls:?}");
+        found[0]
+    };
+    let crossing = position_of("Crossing into Alaska near");
+    let time_zone = position_of("Crossing into Alaska Time");
+    let hours = position_of("Alaska hours rules");
+    assert!(crossing < time_zone && time_zone < hours, "{calls:?}");
+}
+
+#[test]
+fn hos_north_of_60_notice_names_the_federal_canadian_rules() {
+    let spoken = switch_announcement(
+        whitehorse_tok_drive(),
+        HosRules::Alaska,
+        HosRules::CanadaNorth60,
+    );
+    assert_eq!(
+        spoken,
+        "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour work day."
+    );
+    assert!(!spoken.contains("Yukon"), "{spoken}");
+}
+
+#[test]
+fn hos_south_of_60_notice_counts_sixteen_hours_from_the_break() {
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "dawson_creek_bc_ca",
+        "fort_st_john_bc_ca",
+        RouteSetup::seeded(2203).cities(&["dawson_creek_bc_ca", "fort_st_john_bc_ca"]),
+    );
+    harness.with_drive(|drive, _| {
+        drive.departure_checked = true;
+        drive.trip.position_mi = 10.0;
+    });
+    let spoken = switch_announcement(harness, HosRules::Us, HosRules::CanadaSouth60);
+    assert_eq!(
+        spoken,
+        "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day."
+    );
+}
+
+#[test]
+fn hos_jurisdiction_switches_silently_when_not_enforced() {
+    let mut harness = whitehorse_tok_drive();
+    harness.app.ctx.settings.hos_mode = "off".to_string();
+    harness.with_drive(|drive, ctx| drive.update_hours_and_fatigue(ctx, 0.0));
+    assert_eq!(
+        harness.app.ctx.profile.as_ref().unwrap().hos.rules,
+        HosRules::CanadaNorth60
+    );
+    harness.with_drive(|drive, ctx| {
+        drive.trip.position_mi = 297.6;
+        drive.update_hours_and_fatigue(ctx, 0.0);
+    });
+    assert_eq!(
+        harness.app.ctx.profile.as_ref().unwrap().hos.rules,
+        HosRules::Alaska
+    );
+    assert!(harness
+        .app
+        .event_calls()
+        .iter()
+        .all(|(text, _)| !text.contains("hours rules")));
 }
 
 // -- the warnings the drive speaks ---------------------------------------------------
@@ -218,11 +596,15 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
     let calls = harness.app.event_calls();
     let warning = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service: 30 minutes"))
+        .find(|(text, _)| text.starts_with("30 minutes of driving left."))
         .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
     assert!(!warning.1, "the countdown must not cut the driver off");
-    assert!(played("ui/notify"), "the countdown plays its chime");
-    assert!(!played("ui/warning"), "the alarm is for a violation only");
+    assert!(
+        played("ui/warning"),
+        "the countdown sounds the warning tone, as it did through 1.9.4"
+    );
+    assert!(!played("ui/notify"), "not the menu notice chime");
+    audio.borrow_mut().played.clear();
 
     {
         let p = harness.app.ctx.profile.as_mut().expect("a career");
@@ -241,7 +623,7 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
     let calls = harness.app.event_calls();
     let violation = calls
         .iter()
-        .find(|(text, _)| text.starts_with("Hours of service violation:"))
+        .find(|(text, _)| text.ends_with("Driving on risks fines at inspections."))
         .unwrap_or_else(|| panic!("the violation was never spoken: {calls:?}"));
     assert!(violation.1, "a violation interrupts");
     assert!(played("ui/warning"), "a violation sounds the alarm");
@@ -250,6 +632,15 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
 #[test]
 fn test_severe_fatigue_drift_warning_is_urgent() {
     let mut harness = a_drive("Drowsy");
+    // The drift line belongs to Realistic: Chill has no nod-offs to drift.
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic
+    });
     harness.app.ctx.profile.as_mut().expect("a career").fatigue = hos::FATIGUE_SEVERE;
     harness.with_drive(|d, _| d.truck_mut().velocity_mps = 20.0);
     harness.clear_speech();
@@ -510,7 +901,7 @@ fn test_split_sleeper_rest_action_advances_clock_and_speaks_status() {
             )
         });
     assert!(completed.contains("of driving left"), "{completed}");
-    assert!(completed.contains("duty window"), "{completed}");
+    assert!(completed.contains("Then a 10-hour rest."), "{completed}");
 }
 
 /// The long half of a split stops the duty window while it runs. A tester
@@ -570,10 +961,10 @@ fn test_long_sleeper_period_pauses_duty_window_and_says_so() {
         .into_iter()
         .find(|line| line.contains("You slept 8 hours"))
         .unwrap_or_else(|| panic!("no wake-up line: {:#?}", spoken(&harness)));
-    let left = ff_core::pyfmt::fmt_f((14.0 * 60.0 - before.duty_min) / 60.0, 1);
+    let left = ff_core::sim::hos::hours_text(14.0 * 60.0 - before.duty_min);
     assert!(
         woke.contains(&format!(
-            "your duty window paused while you slept. It closes in {left} hours"
+            "your work day paused while you slept. It ends in {left}, at "
         )),
         "{woke}"
     );
@@ -641,6 +1032,27 @@ fn test_sleeping_shuts_down_a_running_engine() {
     assert!(harness.read_drive(|d| d.trip.truck.air_ready()));
     harness.press_key(Key::P, Some('p'));
     assert!(!harness.read_drive(|d| d.trip.truck.parking_brake));
+}
+
+#[test]
+fn a_fuel_only_stop_offers_no_lot_sleep_and_no_motel() {
+    let mut harness = a_drive("Cardlock");
+    let at_mi = here(&harness);
+    // A cardlock is pumps and nothing else: no lot to sleep in, no motel.
+    let mut cardlock = RoadStop::new("AFD Wonowon cardlock", at_mi, "fuel_station");
+    cardlock.actions = vec!["fuel".to_string()];
+    let rows = rest_rows(&mut harness, cardlock);
+    assert!(
+        rows.iter()
+            .any(|row| row.starts_with("Refuel") || row.starts_with("Fuel")),
+        "{rows:?}"
+    );
+    assert!(
+        !rows
+            .iter()
+            .any(|row| row.contains("Sleep") || row.starts_with("Motel room")),
+        "{rows:?}"
+    );
 }
 
 #[test]
@@ -1142,6 +1554,403 @@ fn test_hos_off_still_allows_fatigue_emergency_shoulder_sleep() {
     assert_eq!(harness.read_drive(|d| d.trip.game_minutes), minutes_before);
 }
 
+#[test]
+fn test_departure_yard_offers_full_ten_hour_sleep_before_moving() {
+    let mut harness = a_drive("Yard Sleep");
+    let (money_before, damage_before, minutes_before) = {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.drive(640.0);
+        p.fatigue = 95.0;
+        let money = p.money();
+        let damage = harness_damage(&harness);
+        let minutes = harness.read_drive(|d| d.trip.game_minutes);
+        (money, damage, minutes)
+    };
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+    assert!(
+        harness
+            .with_drive(|d, ctx| d.emergency_shoulder_sleep_reason(ctx))
+            .is_none(),
+        "still in the yard, never emergency shoulder sleep"
+    );
+
+    // Pressing T before moving opens full yard sleep confirmation, not shoulder sleep.
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    assert_eq!(
+        harness.with_state::<ShoulderSleepConfirmationState, _>(|s, _| s.kind),
+        RoadsideSleepKind::DepartureYard
+    );
+    let said = last(&harness);
+    assert!(said.contains("Sleep in the yard"), "{said}");
+    assert!(said.contains("Full 10-hour rest"), "{said}");
+    assert!(!said.contains("poor rest"), "{said}");
+    assert_eq!(harness.focused_label().as_deref(), Some("Cancel"));
+
+    // Canceling returns to the drive with yard-sleep wording.
+    harness.clear_speech();
+    harness.key(InputEvent::key(Key::Escape));
+    assert!(harness.state_is::<DrivingState>());
+    let cancel_line = last(&harness);
+    assert!(
+        cancel_line.starts_with("Yard sleep canceled."),
+        "{cancel_line}"
+    );
+
+    // Pause menu offers yard sleep and omits emergency shoulder sleep.
+    harness.press_key(Key::Escape, None);
+    assert!(harness.state_is::<PauseMenuState>());
+    let rows = harness.menu_labels();
+    assert!(
+        rows.iter().any(|row| row == "Sleep 10 hours in the yard"),
+        "{rows:?}"
+    );
+    assert!(
+        !rows.iter().any(|row| row == "Emergency shoulder sleep"),
+        "{rows:?}"
+    );
+
+    // Confirming yard sleep gives a full 10-hour rest with no ticket or damage.
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    assert!(harness.state_is::<DrivingState>());
+    assert!(approx(
+        harness.read_drive(|d| d.trip.game_minutes),
+        minutes_before + hos::SLEEP_MIN
+    ));
+    {
+        let p = harness.app.ctx.profile.as_ref().expect("a career");
+        assert_eq!(p.hos.driving_min, 0.0);
+        assert_eq!(p.hos.duty_min, 0.0);
+        assert_eq!(p.fatigue, hos::rest_sleep(95.0, hos::SLEEP_MIN));
+        assert!(approx(p.money(), money_before), "{}", p.money());
+    }
+    assert!(approx(harness_damage(&harness), damage_before));
+    let wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You slept 10 hours in the yard"))
+        .unwrap_or_else(|| panic!("no yard wake line: {:#?}", spoken(&harness)));
+    assert!(wake.contains("woke rested"), "{wake}");
+    assert!(!wake.contains("shoulder"), "{wake}");
+}
+
+#[test]
+fn test_moving_out_of_yard_switches_to_emergency_shoulder_sleep() {
+    let mut harness = a_drive("Left Yard");
+    let stop = sleep_stop_here(&mut harness);
+    // Still at mile 0.0 -> in yard.
+    harness.with_drive(|d, _| {
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+
+    // Once the truck has moved out of the yard and stopped away from stops,
+    // yard sleep is gone and emergency shoulder sleep takes over.
+    park_away_from_stops(&mut harness, &stop);
+    harness.with_drive(|d, _| d.truck_mut().velocity_mps = 0.0);
+    assert!(!harness.read_drive(|d| d.in_departure_yard()));
+    assert!(harness
+        .with_drive(|d, ctx| d.emergency_shoulder_sleep_reason(ctx))
+        .is_some());
+
+    harness.press_key(Key::Escape, None);
+    assert!(harness.state_is::<PauseMenuState>());
+    let rows = harness.menu_labels();
+    assert!(
+        rows.iter().any(|row| row == "Emergency shoulder sleep"),
+        "{rows:?}"
+    );
+    assert!(
+        !rows.iter().any(|row| row.contains("in the yard")),
+        "{rows:?}"
+    );
+}
+
+#[test]
+fn test_pre_pickup_rest_never_announces_past_delivery_deadline() {
+    use freight_fate::states::driving_core::{DRIVE_PHASE_DELIVERY, DRIVE_PHASE_PICKUP};
+    use freight_fate::states::driving_dispatch_call::{
+        dispatch_request, local_dispatch_response, CALL_DELAY,
+    };
+    use freight_fate::states::driving_menu_states::{DriveRef, DrivingStatusScreenState};
+
+    let mut harness = a_drive("Pre-Pickup Rest");
+    let stop = sleep_stop_here(&mut harness);
+    harness.with_drive(|d, _| {
+        d.phase = DRIVE_PHASE_PICKUP;
+        d.job.deadline_game_h = 3.0;
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.trip.game_minutes = 12.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+
+    // 1. Yard sleep confirmation and wake-up before pickup never say the
+    // delivery deadline is running or past due.
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let confirm = last(&harness);
+    assert!(
+        !confirm.contains("The deadline keeps running"),
+        "pre-pickup yard sleep confirmation should not say deadline is running: {confirm}"
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    assert!(harness.state_is::<DrivingState>());
+    let yard_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You slept 10 hours in the yard"))
+        .unwrap_or_else(|| panic!("no yard wake line: {:#?}", spoken(&harness)));
+    assert!(
+        !yard_wake.contains("past the deadline"),
+        "pre-pickup yard sleep should not announce past deadline: {yard_wake}"
+    );
+    assert!(
+        yard_wake.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{yard_wake}"
+    );
+
+    // 2. Moving out of the yard and taking shoulder sleep before pickup also
+    // reports that the delivery deadline starts after loading.
+    park_away_from_stops(&mut harness, &stop);
+    harness.with_drive(|d, _| d.truck_mut().velocity_mps = 0.0);
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let shoulder_confirm = last(&harness);
+    assert!(
+        !shoulder_confirm.contains("The deadline keeps running"),
+        "pre-pickup shoulder sleep confirmation should not say deadline is running: {shoulder_confirm}"
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep on the shoulder anyway");
+    assert!(harness.state_is::<DrivingState>());
+    let shoulder_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You sleep poorly on the shoulder"))
+        .unwrap_or_else(|| panic!("no shoulder wake line: {:#?}", spoken(&harness)));
+    assert!(
+        !shoulder_wake.contains("past the deadline"),
+        "pre-pickup shoulder sleep should not announce past deadline: {shoulder_wake}"
+    );
+    assert!(
+        shoulder_wake.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{shoulder_wake}"
+    );
+
+    // 3. Driver status screen and dispatch delay call during pickup agree.
+    let drive_ref = DriveRef::active(&harness.app.ctx);
+    harness
+        .app
+        .push_state(DrivingStatusScreenState::new(drive_ref, "driver"));
+    let driver_rows = harness.menu_labels();
+    let time_row = driver_rows
+        .iter()
+        .find(|row| row.starts_with("Time:"))
+        .unwrap_or_else(|| panic!("no Time row: {driver_rows:#?}"));
+    assert!(
+        !time_row.contains("past the deadline"),
+        "driver status during pickup should not say past deadline: {time_row}"
+    );
+    assert!(
+        time_row.contains("delivery deadline starts after loading, 3.0 hours to deliver"),
+        "{time_row}"
+    );
+    harness.key(InputEvent::key(Key::Escape));
+    assert!(harness.state_is::<DrivingState>());
+
+    let reply = harness.with_drive(|d, ctx| {
+        let req = dispatch_request(d, ctx, CALL_DELAY);
+        local_dispatch_response(&req, d, ctx).message
+    });
+    assert!(
+        !reply.contains("already late"),
+        "dispatch delay call during pickup should not say already late: {reply}"
+    );
+    assert!(reply.contains("You have not loaded yet."), "{reply}");
+
+    // 4. Rest-stop sleep preview during pickup does not forecast being past
+    // the delivery deadline.
+    let rest_stop = sleep_stop_here(&mut harness);
+    harness.with_drive(|d, _| {
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    let drive_ref = DriveRef::active(&harness.app.ctx);
+    harness.clear_speech();
+    harness
+        .app
+        .push_state(RestStopState::with_drive(drive_ref, rest_stop, false));
+    assert!(harness.state_is::<RestStopState>());
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours");
+    let preview = last(&harness);
+    assert!(
+        !preview.contains("past the delivery deadline"),
+        "pre-pickup sleep preview should not forecast past deadline: {preview}"
+    );
+    assert!(
+        preview.contains("Delivery deadline starts after loading, 3.0 hours to deliver."),
+        "{preview}"
+    );
+    harness.key(InputEvent::key(Key::Escape));
+    assert!(harness.state_is::<DrivingState>());
+
+    // 5. Once in the delivery phase, sleeping past the 3-hour deadline still
+    // announces how many hours past the deadline the driver is.
+    harness.with_drive(|d, _| {
+        d.phase = DRIVE_PHASE_DELIVERY;
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.trip.game_minutes = 12.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    assert!(
+        last(&harness).contains("The deadline keeps running."),
+        "loaded yard sleep confirmation should still note the deadline: {}",
+        last(&harness)
+    );
+    harness.clear_speech();
+    harness.select_menu_item("Sleep 10 hours in the yard");
+    let loaded_wake = spoken(&harness)
+        .into_iter()
+        .find(|line| line.contains("You slept 10 hours in the yard"))
+        .unwrap_or_else(|| panic!("no loaded yard wake line: {:#?}", spoken(&harness)));
+    assert!(
+        loaded_wake.contains("You are now 7.2 hours past the deadline."),
+        "{loaded_wake}"
+    );
+}
+
+#[test]
+fn test_canadian_departure_chain_on_us_bound_load_offers_ten_hour_yard_sleep() {
+    let mut harness = PlaytestHarness::new();
+    let setup = RouteSetup::seeded(4242)
+        .named("Canada Departure US Bound")
+        .origin_location("Carlisle Dry Warehouse");
+    harness.start_route("Carlisle", "Pittsburgh", setup);
+    let ca_city = harness
+        .app
+        .ctx
+        .world
+        .cities
+        .iter()
+        .find(|(_, c)| c.country.eq_ignore_ascii_case("CA"))
+        .map(|(k, _)| k.clone())
+        .expect("world has a Canadian city");
+    let us_city = harness
+        .app
+        .ctx
+        .world
+        .cities
+        .iter()
+        .find(|(_, c)| c.country.eq_ignore_ascii_case("US"))
+        .map(|(k, _)| k.clone())
+        .expect("world has a US city");
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.rules = HosRules::CanadaSouth60;
+        p.hos.drive(640.0);
+        p.fatigue = 95.0;
+    }
+    let began = harness.with_drive(|d, ctx| {
+        d.departure_checked = true;
+        d.begin_departure_chain(ctx, false)
+    });
+    assert!(began, "test drive should have a departure chain");
+    harness.with_drive(|d, _| {
+        let highway = d
+            .highway_trip
+            .as_mut()
+            .expect("departure chain stashed highway");
+        highway.route.cities = vec![ca_city.clone(), us_city.clone()];
+        d.trip.route.cities = vec![ca_city.clone()];
+        d.trip.border_booths.clear();
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.trip.road_ahead_stays_in_canada()));
+    assert_eq!(
+        harness.with_drive(|d, ctx| freight_fate::states::driving_core::full_night_of(ctx, d)),
+        ff_core::sim::hos::FullNight::TenHours
+    );
+
+    harness.clear_speech();
+    press_t(&mut harness);
+    assert!(harness.state_is::<ShoulderSleepConfirmationState>());
+    let said = last(&harness);
+    assert!(said.contains("Full 10-hour rest"), "{said}");
+    assert!(!said.contains("8-hour"), "{said}");
+}
+
+#[test]
+fn test_departure_yard_t_opens_nearby_stop_menu_when_in_range() {
+    let mut harness = a_drive("Yard Near Stop");
+    let mut stop = RoadStop::new("Yard Gate Travel Center", 0.5, "travel_center");
+    stop.actions = ["park", "save", "fuel", "food", "break", "sleep"]
+        .iter()
+        .map(|a| a.to_string())
+        .collect();
+    stop.services = ["diesel", "food", "parking"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    stop.parking = "confirmed".to_string();
+    harness.with_drive(move |d, _| {
+        d.trip.stops = vec![stop];
+        d.trip.position_mi = 0.0;
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+
+    press_t(&mut harness);
+    assert!(
+        harness.state_is::<RestStopState>(),
+        "nearby route stop services must not be hidden by yard sleep"
+    );
+}
+
+#[test]
+fn test_departure_yard_t_wins_over_gate_short_hint_on_short_route() {
+    let mut harness = a_drive("Short Yard Pickup");
+    harness.with_drive(|d, _| {
+        d.phase = "pickup";
+        d.trip.stops.clear();
+        d.trip.position_mi = 0.0;
+        if let Some(leg) = d.trip.route.legs.first_mut() {
+            std::sync::Arc::make_mut(leg).miles = 0.4;
+        }
+        d.trip.route.legs.truncate(1);
+        d.truck_mut().velocity_mps = 0.0;
+    });
+    assert!(harness.read_drive(|d| d.in_departure_yard()));
+    assert!(
+        harness
+            .with_drive(|d, ctx| d.gate_short_hint(ctx))
+            .is_some(),
+        "short pickup route triggers gate_short_hint"
+    );
+
+    press_t(&mut harness);
+    assert!(
+        harness.state_is::<ShoulderSleepConfirmationState>(),
+        "yard sleep should open before gate_short_hint while still at mile 0.0"
+    );
+    assert_eq!(
+        harness.with_state::<ShoulderSleepConfirmationState, _>(|s, _| s.kind),
+        RoadsideSleepKind::DepartureYard
+    );
+}
+
 // -- the snapshot the drive carries ---------------------------------------------------
 
 #[test]
@@ -1489,6 +2298,651 @@ fn test_players_own_parking_brake_press_arms_waiting() {
     assert!(!harness.read_drive(|d| d.trip.waiting));
 }
 
+/// A drive at Standard pacing with the duty window 31 minutes short of
+/// its limit, the truck `parked` with the driver's own brake or rolling.
+fn a_window_near_its_mark(name: &str, parked: bool) -> PlaytestHarness {
+    let mut harness = a_drive(name);
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    harness.app.ctx.settings.time_scale = 60.0;
+    let duty_limit = hos::limits("realistic").expect("realistic has limits").1;
+    harness.with_drive(|d, _| {
+        d.trip.time_scale = 60.0;
+        d.truck_mut().velocity_mps = if parked { 0.0 } else { 25.0 };
+        d.truck_mut().parking_brake = false;
+    });
+    if parked {
+        harness.with_drive(|d, ctx| d.toggle_parking_brake(ctx));
+        assert!(harness.read_drive(|d| d.trip.waiting));
+    }
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.duty_min = duty_limit - 31.0;
+        p.hos.driving_min = 60.0;
+        p.hos.since_break_min = 0.0;
+        p.hos.warned.clear();
+    }
+    harness
+}
+
+#[test]
+fn test_an_hours_notice_in_a_parked_wait_drops_the_clock_to_normal_speed() {
+    // Owner ruling, 2026-11-26: the double-pace wait could spend a limit
+    // before the driver looked up, so the notice ends the fast wait.
+    let mut harness = a_window_near_its_mark("Parked Notice", true);
+    harness.clear_speech();
+    hours_frame(&mut harness, 2.0);
+    let calls = harness.app.event_calls();
+    let notice = calls
+        .iter()
+        .find(|(text, _)| text.starts_with("30 minutes left in your work day."))
+        .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
+    assert!(
+        notice.0.ends_with(" The clock is back to normal speed."),
+        "{}",
+        notice.0
+    );
+    harness.with_drive(|d, _| {
+        assert!(!d.trip.waiting);
+        assert!(d.trip.truck.parking_brake, "the brake stays set");
+        // Ordinary parked pace: never past the configured pacing.
+        assert!(d.trip.effective_time_scale() <= d.trip.time_scale);
+    });
+
+    drop(harness);
+
+    // Rolling, the same notice has nothing to add.
+    let mut harness = a_window_near_its_mark("Rolling Notice", false);
+    harness.clear_speech();
+    hours_frame(&mut harness, 2.0);
+    let calls = harness.app.event_calls();
+    let notice = calls
+        .iter()
+        .find(|(text, _)| text.starts_with("30 minutes left in your work day."))
+        .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
+    assert!(!notice.0.contains("normal speed"), "{}", notice.0);
+}
+
 // `test_pre_1_5_snapshot_resumes_with_fresh_clock` runs in
 // `crates/freight-fate/tests/states_driving_trip_resume.rs`, beside the other
 // old-snapshot resume cases it shares its fixture with.
+
+/// A drive from Anchorage into the Whittier tunnel's gate at 6:20 AM
+/// Alaska time on May 1: open for the season, with a wait for the next
+/// opening toward Whittier. The truck starts `short_mi` before the gate.
+fn a_whittier_approach(short_mi: f64) -> PlaytestHarness {
+    use chrono::NaiveDate;
+    use ff_core::data::world::get_world;
+    use ff_core::data::world_models::Route;
+    use ff_core::sim::trip::{Trip, TripOptions};
+    use ff_core::sim::weather::WeatherSystem;
+
+    let mut harness = a_drive("Whittier Gate");
+    harness.app.ctx.settings.sapi_events = true;
+    let world = get_world();
+    let leg = |a: &str, b: &str| {
+        world
+            .legs
+            .iter()
+            .find(|leg| leg.a == a && leg.b == b)
+            .unwrap_or_else(|| panic!("{a} to {b} leg"))
+            .as_ref()
+            .clone()
+    };
+    let route = Route::from_legs(
+        vec![
+            "anchorage_ak_us".into(),
+            "bear_valley_ak_us".into(),
+            "whittier_ak_us".into(),
+        ],
+        vec![
+            leg("anchorage_ak_us", "bear_valley_ak_us"),
+            leg("bear_valley_ak_us", "whittier_ak_us"),
+        ],
+    );
+    let mut truck = harness.read_drive(|d| d.trip.truck.clone());
+    truck.trailer_attached = false;
+    truck.cargo_key = String::new();
+    truck.cargo_kg = 0.0;
+    truck.placarded_hazmat = false;
+    truck.velocity_mps = 25.0 * MPS_PER_MPH;
+    // 10:20 AM Eastern is 6:20 AM at the tunnel.
+    let may = ff_core::sim::season::real_clock_game_hours(Some(
+        NaiveDate::from_ymd_opt(2026, 5, 1)
+            .unwrap()
+            .and_hms_opt(10, 20, 0)
+            .unwrap(),
+    ));
+    let mut weather = WeatherSystem::new("alaska", Some(3), None, None, true);
+    weather.current = WeatherKind::Clear;
+    let mut trip = Trip::new(
+        route,
+        truck,
+        weather,
+        TripOptions {
+            world: Some(world),
+            career_hours: Some(may),
+            start_hour: 10.0 + 20.0 / 60.0,
+            ..TripOptions::seeded(91)
+        },
+    );
+    trip.set_npc_vehicles(Vec::new());
+    trip.position_mi = trip.leg_starts[1] - short_mi;
+    harness.with_drive(move |d, _| {
+        d.trip = trip;
+        d.reset_turn_state_for_trip();
+    });
+    harness.clear_speech();
+    harness
+}
+
+fn event_lines(harness: &PlaytestHarness) -> Vec<String> {
+    harness
+        .app
+        .event_calls()
+        .into_iter()
+        .map(|(text, _)| text)
+        .collect()
+}
+
+#[test]
+fn test_whittier_gate_speaks_the_tunnel_and_its_wait_once() {
+    // In-game tests, 2026-10-11. First the gate's "Next opening ... You wait
+    // about ..." line never reached the voice: chatter queued behind the
+    // tunnel's name, dropped as stale while the truck sat out the wait. Then,
+    // as two route lines in one tick, the name was flushed and handed back
+    // in front of the wait. Now one line: the name, then the verdict.
+    //
+    // The road's next route line ("Speed limit reduced to 25") can still
+    // flush the voice while the gate line waits its turn, unheard; the
+    // pacer then reissues it, interrupting, which purges the waiting copy.
+    // That is one hearing, so a reissue is counted out (`handed_back_count`).
+    let mut harness = a_whittier_approach(0.3);
+    harness.drive_frames(60 * 40);
+    let calls = harness.app.event_calls();
+    let spoken = event_lines(&harness);
+    let heard = |phrase: &str| {
+        let delivered = spoken.iter().filter(|line| line.contains(phrase)).count();
+        delivered - harness.app.ctx.handed_back_count(phrase)
+    };
+    let gate = "Anton Anderson Memorial Tunnel. One lane shared with the railroad. Gates run on a published schedule. Next opening toward Whittier at 6:30 AM. You wait about";
+    assert_eq!(heard(gate), 1, "the gate line, heard once: {calls:?}");
+    assert!(
+        !spoken
+            .iter()
+            .any(|line| line == "Anton Anderson Memorial Tunnel. One lane shared with the railroad. Gates run on a published schedule."),
+        "the name is not a line of its own: {calls:?}"
+    );
+    assert!(
+        calls
+            .iter()
+            .filter(|(line, _)| line.contains(gate))
+            .skip(1)
+            .all(|(_, interrupt)| *interrupt),
+        "a reissue purges the waiting copy: {calls:?}"
+    );
+    assert_eq!(
+        heard("Tunnel toll, 137 dollars"),
+        1,
+        "the toll, once: {calls:?}"
+    );
+    harness.read_drive(|d| {
+        assert!(
+            d.trip.position_mi > d.trip.leg_starts[1],
+            "the truck drove through the gate"
+        );
+    });
+}
+
+#[test]
+fn test_relaxed_hos_allows_14h_duty_enforces_11h_drive_and_separates_road_hazards() {
+    let mut harness = a_drive("Relaxed Split");
+    harness.app.ctx.settings.hos_mode = "relaxed".to_string();
+    harness.app.ctx.settings.road_hazards = "normal".to_string();
+    harness.with_drive(|d, ctx| d.update_frame(ctx, 1.0 / 60.0));
+    let tuning = tuning_for_time_scale(harness.read_drive(|d| d.trip.time_scale));
+    assert!(approx(
+        harness.read_drive(|d| d.trip.hazard_scale),
+        tuning.hazard_frequency
+    ));
+
+    harness.app.ctx.settings.road_hazards = "rare".to_string();
+    harness.with_drive(|d, ctx| d.update_frame(ctx, 1.0 / 60.0));
+    assert!(approx(
+        harness.read_drive(|d| d.trip.hazard_scale),
+        hos::RELAXED_HAZARD_SCALE * tuning.hazard_frequency
+    ));
+
+    // Past 14h duty window and 70h weekly cycle, but driving and break are legal.
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.cycle_entries = vec![hos::CycleEntry {
+            end_min: p.hos.cycle_clock_min,
+            on_duty_min: 72.0 * 60.0,
+        }];
+        p.hos.on_duty(15.0 * 60.0);
+        p.hos.drive(60.0);
+    }
+    harness.clear_speech();
+    hours_frame(&mut harness, 1.0);
+    assert!(!harness.read_drive(|d| d.trip.hos_violation));
+    assert!(!harness
+        .app
+        .ctx
+        .profile
+        .as_ref()
+        .unwrap()
+        .hos
+        .in_violation("relaxed"));
+    assert!(harness
+        .app
+        .event_calls()
+        .iter()
+        .all(|(text, _)| !text.ends_with("Driving on risks fines at inspections.")));
+
+    // 11h driving limit IS enforced in relaxed mode.
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.take_break(30.0);
+        p.hos.drive(10.0 * 60.0 + 5.0);
+    }
+    harness.clear_speech();
+    hours_frame(&mut harness, 1.0);
+    assert!(harness.read_drive(|d| d.trip.hos_violation));
+    assert!(harness
+        .app
+        .event_calls()
+        .iter()
+        .any(|(text, _)| text.ends_with("Driving on risks fines at inspections.")));
+
+    // 10h sleep resets driving hours in relaxed mode.
+    harness.app.ctx.profile.as_mut().unwrap().hos.sleep();
+    hours_frame(&mut harness, 1.0);
+    assert!(!harness.read_drive(|d| d.trip.hos_violation));
+}
+
+#[test]
+fn test_rest_preview_in_relaxed_mode_omits_window_and_never_speaks_nan() {
+    let mut harness = a_drive("Relaxed Preview");
+    harness.app.ctx.settings.hos_mode = "relaxed".to_string();
+    sleep_stop_here(&mut harness);
+    harness.app.ctx.profile.as_mut().unwrap().hos.drive(120.0);
+    press_t(&mut harness);
+    assert!(harness.state_is::<RestStopState>());
+    harness.clear_speech();
+
+    // First selection opens the spoken forecast (sleep_preview).
+    harness.select_menu_item("Sleep 10 hours");
+    let preview = last(&harness);
+    assert!(
+        preview.contains("A full 10-hour sleep resets your driving hours."),
+        "{preview}"
+    );
+    assert!(
+        preview.contains("Afterward, 11 hours of driving left."),
+        "{preview}"
+    );
+    assert!(!preview.contains("legal driving window"), "{preview}");
+    assert!(!preview.contains("NaN"), "{preview}");
+    assert!(!preview.contains("inf"), "{preview}");
+}
+
+#[test]
+fn test_safe_parking_grace_after_unload_protects_empty_return_until_passed_stop_or_rest() {
+    let mut harness = a_drive("Safe Grace");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    let drive = harness.shared_driving().expect("active drive");
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        // The grace covers an empty drive, which only an owner-operator makes.
+        p.business_status = ff_core::models::business::LEASED_OWNER_OPERATOR.to_string();
+        // Leave 5 minutes in the 14-hour window so receiver unloading runs
+        // past the limit on duty.
+        p.hos.on_duty(14.0 * 60.0 - 5.0);
+    }
+    harness.with_drive(|d, _| {
+        d.trip.truck.velocity_mps = 0.0;
+    });
+    harness
+        .app
+        .replace_state(FacilityArrivalState::with_drive(DriveRef::of(&drive)));
+    harness.clear_speech();
+    let primary = harness.menu_labels()[0].clone();
+    harness.select_menu_item(&primary);
+    harness.finish_timed_state();
+
+    assert!(harness.state_is::<ArrivalState>());
+    {
+        let p = harness.app.ctx.profile.as_ref().expect("a career");
+        assert_eq!(p.hos.safe_parking_grace, SafeParkingGrace::Active);
+        assert!(p.hos.raw_in_violation("realistic"));
+        assert!(!p.hos.in_violation("realistic"));
+    }
+    assert!(
+        spoken(&harness)
+            .iter()
+            .any(|line| line.contains("Safe-parking grace active to the nearest rest stop.")),
+        "{:?}",
+        spoken(&harness)
+    );
+
+    // Pop ArrivalState back to city.
+    harness.key(InputEvent::key(Key::Escape));
+
+    // Start an empty self-serve bobtail run: grace stays Active!
+    let mut bobtail_job = ff_core::models::jobs::Job::new(
+        ff_core::models::jobs::cargo_type("food").expect("food"),
+        0.0,
+        "chicago_il_us",
+        "company yard",
+        "milwaukee_wi_us",
+        90.0,
+        0.0,
+        10.0,
+    );
+    bobtail_job.bobtail = true;
+    bobtail_job.assigned = false;
+    let route = harness
+        .app
+        .ctx
+        .world
+        .supported_route("chicago_il_us", "milwaukee_wi_us", None)
+        .unwrap()
+        .unwrap();
+    let mut bobtail = DrivingState::new(
+        &mut harness.app.ctx,
+        bobtail_job.clone(),
+        route.clone(),
+        Some(77),
+        freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY,
+        None,
+    );
+    bobtail.departure_checked = true;
+    let mut sleep_stop = RoadStop::new("Grace Truck Stop", 10.0, "travel_center");
+    sleep_stop.actions = vec!["park".into(), "sleep".into()];
+    sleep_stop.parking = "confirmed".into();
+    bobtail.trip.stops = vec![sleep_stop];
+    bobtail.trip.position_mi = 5.0;
+    bobtail.trip.truck.velocity_mps = 20.0;
+
+    assert_eq!(
+        harness
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .unwrap()
+            .hos
+            .safe_parking_grace,
+        SafeParkingGrace::Active
+    );
+
+    // Frame update while under grace suppresses violation alarms and keeps
+    // inspection clean of over_hours.
+    harness.clear_speech();
+    bobtail.update_hours_and_fatigue(&mut harness.app.ctx, 1.0);
+    assert!(!bobtail.trip.hos_violation);
+    assert!(harness
+        .app
+        .event_calls()
+        .iter()
+        .all(|(text, _)| !text.ends_with("Driving on risks fines at inspections.")));
+    let report = bobtail.inspection_report(&harness.app.ctx, InspectionLevel::Full);
+    assert!(
+        report
+            .findings
+            .iter()
+            .all(|f| !f.what.contains("hours-of-service")),
+        "{:?}",
+        report.findings
+    );
+
+    let money_before = harness.app.ctx.profile.as_ref().unwrap().money();
+    let scale_event = TripEvent {
+        kind: TripEventKind::Inspection,
+        message: "Weigh station open.".into(),
+        data: TripEventData {
+            key: Some("weigh:grace".into()),
+            evidence: Some(vec!["hours-of-service violation".into()]),
+            ..Default::default()
+        },
+    };
+    bobtail.handle_inspection(&mut harness.app.ctx, &scale_event);
+    assert!(bobtail.pull_over.is_none());
+    assert!(approx(
+        harness.app.ctx.profile.as_ref().unwrap().money(),
+        money_before
+    ));
+
+    // Driving past stop.at_mi + 0.5 without stopping ends grace and speaks.
+    harness.clear_speech();
+    bobtail.trip.position_mi = 10.6;
+    bobtail.update_hours_and_fatigue(&mut harness.app.ctx, 1.0);
+    assert_eq!(
+        harness
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .unwrap()
+            .hos
+            .safe_parking_grace,
+        SafeParkingGrace::Inactive
+    );
+    assert!(bobtail.trip.hos_violation);
+    assert!(
+        harness.app.event_calls().iter().any(|(text, _)| {
+            text == "Passed safe parking without stopping. Safe-parking grace ended."
+        }),
+        "{:?}",
+        harness.app.event_calls()
+    );
+
+    // Commercial dispatch clears active grace immediately.
+    harness
+        .app
+        .ctx
+        .profile
+        .as_mut()
+        .unwrap()
+        .hos
+        .safe_parking_grace = SafeParkingGrace::Active;
+    let mut loaded_job = bobtail_job;
+    loaded_job.bobtail = false;
+    let _commercial = DrivingState::new(
+        &mut harness.app.ctx,
+        loaded_job,
+        route,
+        Some(78),
+        freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY,
+        None,
+    );
+    assert_eq!(
+        harness
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .unwrap()
+            .hos
+            .safe_parking_grace,
+        SafeParkingGrace::Inactive
+    );
+}
+
+/// A lot full tonight is no safe parking. Driving on from one, or past one,
+/// keeps safe-parking grace; passing a lot with room ends it.
+#[test]
+fn test_a_company_driver_unloading_past_hours_gets_no_grace_line() {
+    // A company driver cannot drive empty from the terminal, so a grace to
+    // the nearest rest stop would offer a drive with no row to start it.
+    let mut harness = a_drive("Company Grace");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    let drive = harness.shared_driving().expect("active drive");
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.business_status = ff_core::models::business::COMPANY_DRIVER.to_string();
+        p.hos.on_duty(14.0 * 60.0 - 5.0);
+    }
+    harness.with_drive(|d, _| {
+        d.trip.truck.velocity_mps = 0.0;
+    });
+    harness
+        .app
+        .replace_state(FacilityArrivalState::with_drive(DriveRef::of(&drive)));
+    harness.clear_speech();
+    let primary = harness.menu_labels()[0].clone();
+    harness.select_menu_item(&primary);
+    harness.finish_timed_state();
+
+    assert!(harness.state_is::<ArrivalState>());
+    let p = harness.app.ctx.profile.as_ref().expect("a career");
+    assert!(p.hos.raw_in_violation("realistic"));
+    assert_eq!(p.hos.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(
+        !spoken(&harness)
+            .iter()
+            .any(|line| line.contains("Safe-parking grace")),
+        "{:?}",
+        spoken(&harness)
+    );
+}
+
+#[test]
+fn test_safe_parking_grace_survives_a_full_lot() {
+    let mut harness = a_drive("Grace Full Lot");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    let found = harness.with_drive(|d, _| {
+        d.departure_chain = false;
+        d.surface_chain = false;
+        d.stop_chain = None;
+        d.exit_stop = None;
+        d.ramp_stop = None;
+        let mut full = None;
+        let mut open = None;
+        // 2 AM local at a small lot is the busiest the lots get; walk the
+        // stop's mile marker until the draw comes up full, and one that has
+        // room at the same hour.
+        d.trip.game_minutes = 0.0;
+        d.trip.start_hour = (2.0 - d.trip.current_timezone().offset_h).rem_euclid(24.0);
+        for tenth in 0..400 {
+            let mut stop = RoadStop::new("Grace Lot", 10.0 + f64::from(tenth) / 10.0, "rest_area");
+            stop.actions = vec!["park".into(), "sleep".into()];
+            stop.parking = "confirmed".into();
+            stop.parking_spaces = 10;
+            if d.lot_at(&stop).is_full() {
+                full.get_or_insert(stop);
+            } else {
+                open.get_or_insert(stop);
+            }
+        }
+        (
+            full.expect("a full lot at 2 AM"),
+            open.expect("a lot with room"),
+        )
+    });
+    let (full, open) = found;
+    for (stop, keeps) in [(full, true), (open, false)] {
+        harness
+            .app
+            .ctx
+            .profile
+            .as_mut()
+            .expect("a career")
+            .hos
+            .safe_parking_grace = SafeParkingGrace::Active;
+        harness.with_drive(|d, ctx| {
+            d.trip.position_mi = stop.at_mi + 0.6;
+            d.trip.stops = vec![stop.clone()];
+            d.check_safe_parking_grace_passed(ctx);
+        });
+        let grace = harness
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .expect("a career")
+            .hos
+            .safe_parking_grace;
+        assert_eq!(
+            grace == SafeParkingGrace::Active,
+            keeps,
+            "lot full: {keeps}, grace {grace:?}"
+        );
+    }
+}
+
+/// Out of hours under safe-parking grace, the nearest sleep stop is where
+/// the driver is going. The legal-reach planner measured it against hours
+/// already spent, so planning a sleep stop said none was reachable and sent
+/// the driver to the shoulder (agent drive, 2026-12-07).
+#[test]
+fn test_safe_parking_grace_silences_the_legal_reach_planner() {
+    let mut harness = a_drive("Grace Planner");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    harness.app.ctx.settings.hos_planning_hints = true;
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.driving_min = 11.0 * 60.0 + 10.0;
+        p.hos.duty_min = 11.0 * 60.0 + 10.0;
+    }
+    let before = harness.with_drive(|d, ctx| d.hos_sleep_stop_advice(ctx).is_some());
+    assert!(before, "out of hours, the planner has advice to give");
+    harness
+        .app
+        .ctx
+        .profile
+        .as_mut()
+        .expect("a career")
+        .hos
+        .safe_parking_grace = SafeParkingGrace::Active;
+    let (sleep, any) = harness.with_drive(|d, ctx| {
+        (
+            d.hos_sleep_stop_advice(ctx).is_none(),
+            d.hos_stop_advice(ctx).is_none(),
+        )
+    });
+    assert!(sleep && any, "grace leaves the planner silent");
+}
+
+#[test]
+fn test_hours_state_and_scenario_report_safe_parking_grace() {
+    use freight_fate::app::testing::TestApp;
+    use freight_fate::playtest::scenario::{apply, Scenario};
+
+    let mut app = TestApp::new();
+    let args: serde_json::Map<String, serde_json::Value> = serde_json::from_str(
+        r#"{"city": "Chicago", "hos_driving_min": 670, "safe_parking_grace": "active"}"#,
+    )
+    .unwrap();
+    let staged = Scenario::from_json(&args).unwrap();
+    let notes = apply(&mut app.ctx, &staged).unwrap();
+    assert!(
+        notes.iter().any(|n| n == "Safe-parking grace active."),
+        "{notes:?}"
+    );
+    let mut active_state = String::new();
+    app.run_with_player_input(Some(1), |input, _| {
+        active_state = input.hours_state();
+        false
+    });
+    assert!(
+        active_state.contains("safe_parking_grace=active"),
+        "{active_state}"
+    );
+    drop(app);
+
+    let mut app = TestApp::new();
+    let args: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(r#"{"city": "Chicago", "safe_parking_grace": "inactive"}"#).unwrap();
+    let staged = Scenario::from_json(&args).unwrap();
+    apply(&mut app.ctx, &staged).unwrap();
+    let mut inactive_state = String::new();
+    app.run_with_player_input(Some(1), |input, _| {
+        inactive_state = input.hours_state();
+        false
+    });
+    assert!(
+        inactive_state.contains("safe_parking_grace=inactive"),
+        "{inactive_state}"
+    );
+}

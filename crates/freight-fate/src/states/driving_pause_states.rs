@@ -5,34 +5,35 @@ use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::hos::{duration_text, HosClock};
 
 use crate::app::{GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::controller::{ControllerAction, ControllerButton};
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::online_presence::PAUSED_ACTIVITY;
 use crate::states::base::{
-    default_handle_gesture, end_sentence, InputEvent, Label, Menu, MenuCore, MenuItem,
+    default_handle_menu_command, end_sentence, InputEvent, Label, Menu, MenuCore, MenuItem,
     SimpleMenuState,
 };
 use crate::states::city::CityMenuState;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_on_duty_clock, clock_text, deadline_text, is_night, player_pays_operating_costs,
-    profile_mut_of, profile_of, road_repair_cost, secure_truck_for_stopped_menu, CHAIN_REMOVE_MIN,
-    CHAIN_REPAIR_MIN, CHAIN_SAFE_MPH, CHAIN_SLAP_WARN_PCT, CHAIN_TIGHTEN_MIN, DRIVE_PHASE_PICKUP,
-    FIELD_REPAIR_DAMAGE_PCT, MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN,
+    advance_on_duty_clock, clock_text, deadline_text, full_night_of, is_night,
+    player_pays_operating_costs, profile_mut_of, profile_of, road_repair_cost,
+    secure_truck_for_stopped_menu, CHAIN_REMOVE_MIN, CHAIN_REPAIR_MIN, CHAIN_SAFE_MPH,
+    CHAIN_SLAP_WARN_PCT, CHAIN_TIGHTEN_MIN, DRIVE_PHASE_PICKUP, FIELD_REPAIR_DAMAGE_PCT,
+    MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN,
 };
 use crate::states::driving_dispatch_call::DispatchCallState;
 use crate::states::driving_menu_states::{
     keep_rows, push_over_drive, DriveRef, DrivingCommandsState,
 };
-use crate::states::driving_rest_states::ShoulderSleepConfirmationState;
+use crate::states::driving_rest_states::{yard_sleep_row_text, ShoulderSleepConfirmationState};
 use crate::states::learn_sounds::LearnSoundsState;
 use crate::states::main_menu::{
     controls_help_page, open_career_achievements, practice_row, HelpState, InputPracticeState,
     MainMenuState, SettingsState, CAREER_ACHIEVEMENTS_HELP,
 };
 use crate::states::online_states::DriversOnlineState;
-use crate::touch::Gesture;
 
 /// Discard unsaved driver state before returning to the title.
 ///
@@ -257,8 +258,12 @@ impl PauseMenuState {
                     s.wait_for_chain_law(ctx)
                 })
                 .help(
-                    "Waits on duty, not driving, half an hour at a time, up to 8 hours or until \
-                     your duty window runs out.",
+                    if ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode) {
+                        "Waits on duty, half an hour at a time, up to 8 hours or until your work \
+                     day ends."
+                    } else {
+                        "Waits half an hour at a time, up to 8 hours."
+                    },
                 ),
             );
             items.insert(
@@ -316,25 +321,44 @@ impl PauseMenuState {
                     |s: &mut Self, ctx| s.sleep_at_chain_checkpoint(ctx),
                 )
                 .help(
-                    "Poor sleep at the chain control. Resets hours of service. Fatigue \
-                     remains, and the deadline keeps running.",
+                    if !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP {
+                        "Poor sleep at the chain control. Resets hours of service. Fatigue \
+                         remains, and the deadline keeps running."
+                    } else {
+                        "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
+                    },
                 ),
+            );
+        } else if d.in_departure_yard() {
+            let settings_index = items
+                .iter()
+                .position(|item| item.text(self, ctx) == "Settings")
+                .unwrap_or(items.len());
+            let deadline_running = !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP;
+            let (label, help) = yard_sleep_row_text(ctx, full_night_of(ctx, d), deadline_running);
+            items.insert(
+                settings_index,
+                MenuItem::new(label, |s: &mut Self, ctx| s.sleep_in_yard(ctx)).help(help),
             );
         } else if d.emergency_shoulder_sleep_reason(ctx).is_some() {
             let settings_index = items
                 .iter()
                 .position(|item| item.text(self, ctx) == "Settings")
                 .unwrap_or(items.len());
+            let deadline_running = !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP;
             items.insert(
                 settings_index,
                 MenuItem::new("Emergency shoulder sleep", |s: &mut Self, ctx| {
                     s.emergency_shoulder_sleep(ctx)
                 })
-                .help(
+                .help(if deadline_running {
                     "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, \
                      possible ticket, possible minor truck damage, and the deadline keeps \
-                     running.",
-                ),
+                     running."
+                } else {
+                    "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, \
+                     possible ticket, and possible minor truck damage."
+                }),
             );
         }
         // A three-finger tap can land as one finger; the list is also here.
@@ -353,6 +377,9 @@ impl PauseMenuState {
     /// The command list over the drive, as the three-finger tap opens it: a
     /// command chosen there runs on the resumed drive.
     fn driving_commands(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         self.leave_pause();
         ctx.resume_event_speech();
         ctx.pop_state();
@@ -470,9 +497,54 @@ impl PauseMenuState {
             self.refresh(ctx, true);
             return;
         }
-        let anchor = self.driving.read(|d| d.trip.position_mi).unwrap_or(0.0);
+        let (anchor, deadline_running) = self
+            .driving
+            .read(|d| {
+                (
+                    d.trip.position_mi,
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((0.0, true));
         let state =
-            ShoulderSleepConfirmationState::at_chain_checkpoint(self.driving.clone(), anchor);
+            ShoulderSleepConfirmationState::at_chain_checkpoint(self.driving.clone(), anchor)
+                .with_deadline_running(deadline_running);
+        ctx.push_state(state);
+    }
+
+    fn sleep_in_yard(&mut self, ctx: &mut GameContext) {
+        let in_yard = self
+            .driving
+            .read(|d| d.in_departure_yard())
+            .unwrap_or(false);
+        if !in_yard {
+            self.refresh(ctx, true);
+            return;
+        }
+        let secured = self
+            .driving
+            .with(ctx, secure_truck_for_stopped_menu)
+            .unwrap_or(false);
+        if !secured {
+            ctx.say("Come to a complete stop first.");
+            self.refresh(ctx, true);
+            return;
+        }
+        let (night, deadline_running) = self
+            .driving
+            .read(|d| {
+                (
+                    full_night_of(ctx, d),
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((ff_core::sim::hos::FullNight::TenHours, true));
+        let state = ShoulderSleepConfirmationState::in_yard(
+            self.driving.clone(),
+            night,
+            deadline_running,
+            false,
+        );
         ctx.push_state(state);
     }
 
@@ -495,13 +567,25 @@ impl PauseMenuState {
             self.refresh(ctx, true);
             return;
         }
-        let anchor = self.driving.read(|d| d.trip.position_mi).unwrap_or(0.0);
+        let (anchor, deadline_running) = self
+            .driving
+            .read(|d| {
+                (
+                    d.trip.position_mi,
+                    !d.job.personal_road_trip && d.phase != DRIVE_PHASE_PICKUP,
+                )
+            })
+            .unwrap_or((0.0, true));
         let state =
-            ShoulderSleepConfirmationState::from_menu(self.driving.clone(), &reason, Some(anchor));
+            ShoulderSleepConfirmationState::from_menu(self.driving.clone(), &reason, Some(anchor))
+                .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 
     fn resume(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         ctx.audio.play("ui/unpause");
         // Anything that reached the voice while the menu was up describes a
         // road the player was not on. They come back to the road as it is
@@ -729,9 +813,9 @@ pub fn trip_status_lines(d: &DrivingState, ctx: &GameContext) -> Vec<String> {
         return vec![
             format!("Driving to pickup at {}.", d.pickup_facility_text(ctx)),
             format!(
-                "{} tons of {} are assigned for {}.",
-                fmt_f(d.job.weight_tons, 0),
-                d.job.cargo.label,
+                "{} of {} are assigned for {}.",
+                ctx.settings.tons_text(d.job.weight_tons),
+                d.job.spoken_cargo_label(),
                 d.job.spoken_destination()
             ),
             arrived.unwrap_or_else(|| d.pickup_progress_summary(ctx)),
@@ -741,12 +825,12 @@ pub fn trip_status_lines(d: &DrivingState, ctx: &GameContext) -> Vec<String> {
     }
     vec![
         format!(
-            "Hauling {} tons of {} to {}.",
-            fmt_f(d.job.weight_tons, 0),
-            d.job.cargo.label,
+            "Hauling {} of {} to {}.",
+            ctx.settings.tons_text(d.job.weight_tons),
+            d.job.spoken_cargo_label(),
             d.job.spoken_destination()
         ),
-        arrived.unwrap_or_else(|| d.trip.progress_summary(ctx.settings.imperial_units)),
+        arrived.unwrap_or_else(|| d.trip.progress_summary(ctx.settings.imperial())),
         format!(
             "{} used of {}.",
             duration_text(hours_used),
@@ -819,13 +903,13 @@ impl Menu for PauseMenuState {
         Some(PresenceState::new(PAUSED_ACTIVITY, &detail))
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         // A pause is not the end of a shift: the player stays on the public
-        // drivers list, shown as paused over the drive's own detail, and
-        // nobody's duty watch calls them off duty for a bathroom break. The
-        // service posts this once and then stops heartbeating (see
-        // PAUSED_ACTIVITY); a pause left for half an hour ages off the list
-        // like a parked truck.
+        // drivers list, and nobody's duty watch calls them off duty for a
+        // bathroom break. A pause under a minute shows nothing; a longer one
+        // shows as paused over the drive's own detail, posted once with no
+        // heartbeats (see PAUSED_ACTIVITY), and a pause left for half an
+        // hour ages off the list.
         let detail = self
             .driving
             .read(|d| {
@@ -834,7 +918,9 @@ impl Menu for PauseMenuState {
                     .unwrap_or_default()
             })
             .unwrap_or_default();
-        Some(PresenceState::new(PAUSED_ACTIVITY, &detail))
+        Some(crate::online_presence::OnlineReport::pause_menu(
+            PresenceState::new(PAUSED_ACTIVITY, &detail),
+        ))
     }
 
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
@@ -866,13 +952,13 @@ impl Menu for PauseMenuState {
         self.resume(ctx);
     }
 
-    /// The two-finger double tap pauses and resumes, as Start does.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture == Gesture::MagicTap {
+    /// Resume from pause resumes, as Start does.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command == MenuCommand::Resume {
             self.resume(ctx);
             return true;
         }
-        default_handle_gesture(self, ctx, gesture)
+        default_handle_menu_command(self, ctx, command)
     }
 }
 
@@ -914,11 +1000,20 @@ impl AbandonJobConfirmationState {
     /// self-serve bobtail the driver chose from the menu. There is still no
     /// freight and no pay to lose, but walking away from an ASSIGNMENT is
     /// walking away from dispatch, not just from a drive.
+    pub fn is_personal_road_trip(&self) -> bool {
+        self.driving
+            .read(|d| d.job.personal_road_trip)
+            .unwrap_or(false)
+    }
+
     pub fn is_assigned_reposition(&self) -> bool {
         self.is_bobtail() && self.driving.read(|d| d.job.assigned).unwrap_or(false)
     }
 
     fn abandon_help_text(&self) -> &'static str {
+        if self.is_personal_road_trip() {
+            return "Personal road trip, no penalty, returns you to the origin city.";
+        }
         if self.is_assigned_reposition() {
             return "Costs reputation, no money, and returns you to the origin city.";
         }
@@ -930,6 +1025,7 @@ impl AbandonJobConfirmationState {
 
     fn confirm(&mut self, ctx: &mut GameContext) {
         let bobtail = self.is_bobtail();
+        let personal_road_trip = self.is_personal_road_trip();
         let assigned_reposition = self.is_assigned_reposition();
         if assigned_reposition {
             let p = profile_mut_of(ctx);
@@ -954,6 +1050,12 @@ impl AbandonJobConfirmationState {
             p.market.advance_to(market_day);
             p.active_trip = None;
             p.pay_advance_used_for_load = false;
+            if personal_road_trip {
+                p.hos.apply_personal_travel_event(
+                    ff_core::sim::hos::PersonalTravelEvent::AbandonRoadTrip,
+                );
+            }
+            crate::states::city::held_load::clear_tour_continuation(p);
         });
         ctx.save_profile();
         ctx.pop_state(); // close this confirmation
@@ -964,7 +1066,11 @@ impl AbandonJobConfirmationState {
             .world
             .spoken_city(&profile_of(ctx).current_city.clone(), None);
         // interrupt so this overrides any menu re-announcement during unwind
-        if assigned_reposition {
+        if personal_road_trip {
+            ctx.say(&format!(
+                "Personal road trip ended. No freight, no penalty. Back in {where_}."
+            ));
+        } else if assigned_reposition {
             ctx.say(&format!(
                 "Dispatch assignment abandoned. Reputation down, no fine. Back in {where_}."
             ));

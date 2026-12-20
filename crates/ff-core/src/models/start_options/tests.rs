@@ -27,7 +27,7 @@ fn test_start_options_are_grounded_and_player_facing() {
         assert!(!option.menu_summary.is_empty());
         assert!(!option.help_text.is_empty());
         if option.mode == START_MODE_COMPANY {
-            assert!(option.company_pay.is_some());
+            assert!(option.pay_plan().is_some());
             assert!(option.owned_trucks.is_empty());
             assert!(option.help_text.to_lowercase().contains("carrier"));
         } else {
@@ -66,12 +66,14 @@ fn test_company_carrier_pay_plans_have_distinct_benefits() {
         true,
         Some(DEFAULT_START_KEY),
         None,
+        None,
     );
     let training = company_driver_pay(
         &short_job,
         short_job.pay,
         true,
         Some("great_lakes_training"),
+        None,
         None,
     );
     assert!(training > northstar);
@@ -82,12 +84,14 @@ fn test_company_carrier_pay_plans_have_distinct_benefits() {
         true,
         Some(DEFAULT_START_KEY),
         None,
+        None,
     );
     let prairie = company_driver_pay(
         &long_floor_job,
         long_floor_job.pay,
         true,
         Some("prairie_link"),
+        None,
         None,
     );
     assert!(prairie > northstar_long);
@@ -98,12 +102,14 @@ fn test_company_carrier_pay_plans_have_distinct_benefits() {
         true,
         Some(DEFAULT_START_KEY),
         None,
+        None,
     );
     let summit = company_driver_pay(
         &high_gross_job,
         high_gross_job.pay,
         true,
         Some("summit_value"),
+        None,
         None,
     );
     assert!(summit > northstar_bonus);
@@ -372,7 +378,8 @@ fn test_start_option_lookup_falls_back_to_northstar() {
             "great_lakes_training",
             "prairie_link",
             "summit_value",
-            OWNER_OPERATOR_START_KEY
+            OWNER_OPERATOR_START_KEY,
+            CANADIAN_OWNER_OPERATOR_START_KEY
         ]
     );
     assert_eq!(
@@ -389,11 +396,14 @@ fn test_pay_plan_and_dispatch_summaries_are_spoken_plainly() {
     );
     assert_eq!(
         start_option(Some("great_lakes_training"))
-            .dispatch
+            .dispatch_profile()
             .summary(),
         "more short training loads, more appointment slack"
     );
-    assert_eq!(start_option(None).dispatch.summary(), "balanced dispatch");
+    assert_eq!(
+        start_option(None).dispatch_profile().summary(),
+        "balanced dispatch"
+    );
     assert_eq!(DispatchProfile::default(), DispatchProfile::BALANCED);
 }
 
@@ -417,4 +427,180 @@ fn test_option_for_profile_recovers_an_old_save_from_its_carrier_name() {
     p.carrier_key = String::new();
     p.carrier_name = "Great Lakes Training Transport".to_string();
     assert_eq!(option_for_profile(&p).key, "great_lakes_training");
+}
+
+#[test]
+fn test_a_start_puts_the_truck_at_the_hiring_carriers_terminal() {
+    let mut p = FakeProfile::named("Milwaukee Hire");
+    p.current_city = "milwaukee_wi_us".to_string();
+    apply_start_option(&mut p, start_option(None)); // Northstar
+    assert_eq!(p.home_terminal_city, "chicago_il_us");
+    assert_eq!(p.current_city, "chicago_il_us");
+    assert_eq!(
+        p.parked_facility,
+        "Northstar Freight Lines Chicago terminal"
+    );
+}
+
+#[test]
+fn test_a_regional_start_out_of_range_never_takes_a_far_away_home() {
+    // The picker never offers this; if it happens anyway the truck stays in
+    // the picked city rather than jumping to the fallback carrier's yard.
+    let mut p = FakeProfile::named("Seattle Plains");
+    p.current_city = "seattle_wa_us".to_string();
+    apply_start_option(&mut p, start_option(Some("prairie_link")));
+    assert_eq!(p.home_terminal_city, "seattle_wa_us");
+    assert_eq!(p.current_city, "seattle_wa_us");
+    assert!(p.parked_facility.is_empty());
+}
+
+#[test]
+fn test_start_options_for_a_city_are_only_carriers_that_hire_there() {
+    let world = crate::data::world::get_world();
+    let keys = |city: &str| -> Vec<&str> {
+        start_options_for_home_city(world, city)
+            .iter()
+            .map(|o| o.key)
+            .collect()
+    };
+    assert!(keys("hutchinson_ks_us").contains(&"prairie_link"));
+    assert!(!keys("boston_ma_us").contains(&"prairie_link"));
+    assert!(!keys("seattle_wa_us").contains(&"prairie_link"));
+    // Canada lists Canadian carriers only.
+    assert_eq!(keys("whitehorse_yt_ca"), ["liard_river_freight"]);
+    assert!(keys("surrey_bc_ca")
+        .iter()
+        .all(|k| { crate::models::carriers::carrier(k).is_none_or(|c| c.home_country() == "CA") }));
+    // Alaska homes see only the Alaska carriers, never a lower-48 one.
+    // The local first, then the regional (the picker's tier order).
+    assert_eq!(
+        keys("anchorage_ak_us"),
+        ["knik_arm_cartage", "chatanika_freight"]
+    );
+    assert_eq!(keys("healy_ak_us"), ["chatanika_freight"]);
+}
+
+#[test]
+fn a_generated_carrier_names_its_longest_load_in_the_players_units() {
+    let Some(option) = all_start_options()
+        .into_iter()
+        .find(|option| option.run_max_mi > 0.0)
+    else {
+        return;
+    };
+    let mut settings = crate::settings::Settings::default();
+    let miles = option.summary_in(&settings);
+    assert!(miles.contains(" miles"), "{miles}");
+    settings.set_units_mode(crate::units::UnitsMode::Metric);
+    let km = option.summary_in(&settings);
+    assert!(km.contains(" kilometers") && !km.contains(" miles"), "{km}");
+    assert!(!option.help_in(&settings).contains(" miles"));
+    // A national's generated row converts the same way.
+    let reefer = start_option(Some("winterset_refrigerated"));
+    assert_eq!(
+        reefer.summary_in(&settings),
+        "Mostly refrigerated freight, with loads of up to 4828 kilometers."
+    );
+    // A hand-written row has no run band to convert, so it names no distance.
+    for option in all_start_options() {
+        if option.run_max_mi <= 0.0 {
+            assert!(
+                !option.menu_summary.contains(" miles"),
+                "{}: {}",
+                option.key,
+                option.menu_summary
+            );
+        }
+    }
+}
+
+#[test]
+fn test_the_start_picker_lists_locals_then_regionals_then_nationals_nearest_first() {
+    let world = crate::data::world::get_world();
+    for city in [
+        "new_york_ny_us",
+        "chicago_il_us",
+        "dallas_tx_us",
+        "billings_mt_us",
+        "seattle_wa_us",
+        "miami_fl_us",
+        "hutchinson_ks_us",
+    ] {
+        let options = start_options_for_home_city(world, city);
+        let owner_at = options.iter().position(|o| o.is_owner_operator());
+        assert_eq!(
+            owner_at,
+            Some(options.len() - 1),
+            "{city}: owner-operator last"
+        );
+        let rows: Vec<(usize, f64)> = options
+            .iter()
+            .filter(|o| o.is_company_driver())
+            .map(|o| {
+                let c = hiring_carrier_for_option(o).expect("company start has a carrier");
+                (c.tier_rank(), c.hiring_distance_mi(world, city).unwrap())
+            })
+            .collect();
+        for pair in rows.windows(2) {
+            assert!(
+                pair[0].0 < pair[1].0 || (pair[0].0 == pair[1].0 && pair[0].1 <= pair[1].1),
+                "{city}: {rows:?}"
+            );
+        }
+    }
+    // Chicago: the Chicagoland local leads, a national with its terminal in
+    // the city leads the nationals.
+    let chicago = start_options_for_home_city(world, "chicago_il_us");
+    assert_eq!(chicago[0].key, "des_plaines_cartage");
+    let first_national = chicago
+        .iter()
+        .find(|o| hiring_carrier_for_option(o).is_some_and(|c| c.is_national()))
+        .unwrap();
+    assert_eq!(first_national.key, DEFAULT_START_KEY);
+}
+
+#[test]
+fn test_a_generated_national_start_says_national_and_names_its_freight() {
+    let reefer = start_option(Some("winterset_refrigerated"));
+    assert_eq!(reefer.key, "winterset_refrigerated");
+    assert_eq!(
+        reefer.label,
+        "Winterset Refrigerated Lines: national company driver"
+    );
+    assert_eq!(
+        reefer.menu_summary,
+        "Mostly refrigerated freight, with loads of up to 3000 miles."
+    );
+    assert_eq!(
+        reefer.help_text,
+        "A national company-driver start. Dispatch leans toward refrigerated freight and offers \
+         loads of up to 3000 miles. Those loads need the refrigerated certificate. The carrier \
+         assigns and maintains the tractor and pays fuel and routine repairs."
+    );
+    let doubles = start_option(Some("double_springs_linehaul"));
+    assert!(
+        doubles
+            .help_text
+            .contains("Those loads need the doubles endorsement."),
+        "{}",
+        doubles.help_text
+    );
+    let flatbed = start_option(Some("open_hearth_flatbed"));
+    assert!(
+        flatbed
+            .help_text
+            .contains("Those loads need the flatbed securement certificate."),
+        "{}",
+        flatbed.help_text
+    );
+    // A regional's generated row keeps the area in its summary.
+    let regional = start_option(Some("chehalis_freight"));
+    assert_eq!(
+        regional.label,
+        "Chehalis Freight Lines: regional company driver"
+    );
+    assert_eq!(
+        regional.menu_summary,
+        "Loads of up to 600 miles in the Pacific Northwest."
+    );
 }

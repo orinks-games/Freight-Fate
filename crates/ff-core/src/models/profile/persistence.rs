@@ -12,6 +12,13 @@ impl Profile {
 
     /// Write the signed, packed save atomically; returns its path.
     pub fn save(&self) -> std::io::Result<PathBuf> {
+        let path = self.save_local()?;
+        notify_save_listener(self);
+        Ok(path)
+    }
+
+    /// Write the same save without notifying the cloud backup listener.
+    pub fn save_local(&self) -> std::io::Result<PathBuf> {
         let path = self.path();
         if !self.money_guard.matches(self.money) {
             origin::forget_origin(&self.name);
@@ -23,7 +30,6 @@ impl Profile {
         if legacy.exists() {
             let _ = std::fs::rename(&legacy, legacy.with_extension("json.bak"));
         }
-        notify_save_listener(self);
         Ok(path)
     }
 
@@ -35,13 +41,23 @@ impl Profile {
     /// `Profile.load(path)` with `is_frozen()` pinned (the skip-signing flag
     /// is honored only from source).
     pub fn load_with(path: &Path, frozen: bool) -> Result<Profile, LoadError> {
+        Self::load_with_persistence(path, frozen, true)
+    }
+
+    pub(super) fn load_with_persistence(
+        path: &Path,
+        frozen: bool,
+        persist: bool,
+    ) -> Result<Profile, LoadError> {
         let (raw, needs_sealing) = sealed::read(path)?;
         let (data, packed) = match decode_save_bytes(&raw) {
             Ok(decoded) => decoded,
             Err(err) => {
                 // Unreadable beyond repair: move it aside so the picker's spoken
                 // warning stays truthful and the file is not re-tried every visit.
-                let _ = signing::quarantine(path);
+                if persist {
+                    let _ = signing::quarantine(path);
+                }
                 return Err(err.into());
             }
         };
@@ -114,7 +130,13 @@ impl Profile {
             );
             tampered = true;
         }
-        if tampered || resign {
+        if !persist && (tampered || resign || !signed) {
+            return Err(ProfileIntegrityError(
+                "The source career's integrity could not be verified.".into(),
+            )
+            .into());
+        }
+        if persist && (tampered || resign) {
             // Only a copy from another computer (a good file whose signature
             // this data directory cannot check) records where it came from:
             // the raw dict, before migration or marking, is what the other
@@ -130,16 +152,36 @@ impl Profile {
                 origin::forget_origin(&profile.name);
             }
         }
+        // A 1.9 career an earlier 2.0 build copied, before the carry-over
+        // existed: the same home fix and choice, once (the resave writes the
+        // field).
+        if persist
+            && !data.contains_key("carryover")
+            && profile.created_line == CREATED_LINE
+            && profile.home_city.trim().is_empty()
+            && super::copy_forward::copied_by_an_earlier_build(&profile.name)
+        {
+            profile.carry_over_from_1_9();
+            profile.needs_migration_resave = true;
+        }
+        // A 1.9 file that reached the 2.0 folder another way (copied in by
+        // hand): the copy-forward's stamp and carry-over, once.
+        if persist && older_career_line(&data).is_some() {
+            profile.created_line = CREATED_LINE.to_string();
+            profile.carry_over_from_1_9();
+            profile.needs_migration_resave = true;
+        }
         if tampered && !profile.integrity_modified {
             profile.integrity_modified = true;
             profile.integrity_notice_pending = true;
         }
-        if profile.needs_migration_resave
-            || resign
-            || !signed
-            || tampered
-            || !packed
-            || needs_sealing
+        if persist
+            && (profile.needs_migration_resave
+                || resign
+                || !signed
+                || tampered
+                || !packed
+                || needs_sealing)
         {
             profile.save()?;
         }

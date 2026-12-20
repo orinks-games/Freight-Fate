@@ -37,6 +37,74 @@ fn status_reports_cloud_resume_without_a_career() {
     assert!(text.contains("CLOUD RESUME: Off."), "{text}");
 }
 
+#[test]
+fn scenario_stages_home_time_and_status_reports_both_locations() {
+    let mut app = TestApp::new();
+    let args = serde_json::json!({
+        "city": "Chicago",
+        "carrier": "northstar",
+        "home_city": "Rockford",
+        "carrier_home_time": "at_home_truck_at_terminal"
+    });
+    let scenario = build_command("scenario", args.as_object().unwrap()).unwrap();
+    let (tx, rx) = mpsc::channel();
+    let (staged, stage_result) = mpsc::channel();
+    let (status, status_result) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        scenario, staged,
+    ))
+    .unwrap();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        status,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    app.run_with_player_input(Some(240), |input, _dt| agent.step(input, FRAME));
+    assert!(stage_result
+        .try_recv()
+        .unwrap()
+        .unwrap()
+        .contains("at home in Rockford"));
+    let text = status_result.try_recv().unwrap().unwrap();
+    assert!(
+        text.contains("HOME TIME: at_home_truck_at_terminal; driver_city rockford_il_us; truck_city chicago_il_us; terminal_city chicago_il_us."),
+        "{text}"
+    );
+}
+
+#[test]
+fn status_reports_the_units_mode_and_what_the_readouts_use() {
+    for (mode, effective) in [
+        ("automatic", "miles"),
+        ("imperial", "miles"),
+        ("metric", "kilometers"),
+    ] {
+        let mut app = TestApp::new();
+        assert!(app
+            .app
+            .ctx
+            .settings
+            .set_field("units", &serde_json::json!(mode)));
+        let (tx, rx) = mpsc::channel();
+        let (reply, answer) = mpsc::channel();
+        tx.send(freight_fate::agent_server::Request::for_test(
+            Command::Status,
+            reply,
+        ))
+        .unwrap();
+        let mut agent = policy(Ears::shared(), rx, None);
+        app.run_with_player_input(Some(240), |input, _dt| agent.step(input, FRAME));
+        let text = answer.try_recv().unwrap().unwrap();
+        assert!(
+            text.contains(&format!(
+                "UNITS: mode {mode}; country US; effective {effective}."
+            )),
+            "{text}"
+        );
+    }
+}
+
 fn rpc(id: u64, method: &str, params: &str) -> String {
     format!(r#"{{"jsonrpc":"2.0","id":{id},"method":"{method}","params":{params}}}"#)
 }
@@ -623,7 +691,86 @@ fn the_tool_list_carries_the_driving_tools() {
         "lockstep",
         "key_probe",
         "app_event",
+        "ios_action",
     ] {
         assert!(names.iter().any(|n| n == name), "{name} in {names:?}");
     }
+    let scenario = answered[0]["result"]["tools"]
+        .as_array()
+        .expect("tools")
+        .iter()
+        .find(|t| t["name"] == "scenario")
+        .expect("scenario tool");
+    let props = &scenario["inputSchema"]["properties"];
+    for key in [
+        "abs",
+        "drive_traction",
+        "trailer_sway",
+        "mirror_glance",
+        "destination_goal",
+        "personal_travel",
+    ] {
+        assert!(props.get(key).is_some(), "scenario missing {key}");
+    }
+}
+
+#[test]
+fn status_on_a_menu_presses_nothing() {
+    // The readout keys are driving keys: on a menu Space activates the row
+    // (it boarded the ship at a ferry terminal) and a letter jumps rows.
+    let mut app = TestApp::new();
+    let (tx, rx) = mpsc::channel();
+    let (reply, answer) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        reply,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    let keys = [Key::Space, Key::S, Key::G, Key::U, Key::R, Key::C, Key::F];
+    let mut pressed = Vec::new();
+    app.run_with_player_input(Some(240), |input, _dt| {
+        for key in keys {
+            if input.key_reads_pressed(key) {
+                pressed.push(key);
+            }
+        }
+        agent.step(input, FRAME)
+    });
+    let text = answer.try_recv().unwrap().unwrap();
+    assert!(text.contains("UNITS: "), "{text}");
+    assert!(pressed.is_empty(), "status pressed {pressed:?} on a menu");
+}
+
+#[test]
+fn status_reports_destination_goal_and_personal_travel_with_a_career() {
+    let mut app = TestApp::new();
+    let mut profile = ff_core::models::profile::Profile::named_in("Goal Status", "Chicago");
+    profile.hos.apply_destination_goal_event(
+        ff_core::models::destination_goal::DestinationGoalEvent::SetGoal {
+            city: "phoenix_az_us".into(),
+            current_city: "chicago_il_us".into(),
+        },
+    );
+    profile
+        .hos
+        .apply_personal_travel_event(ff_core::sim::hos::PersonalTravelEvent::StartRoadTrip);
+    app.app.ctx.profile = Some(profile);
+
+    let (tx, rx) = mpsc::channel();
+    let (reply, answer) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        reply,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    app.run_with_player_input(Some(240), |input, _dt| agent.step(input, FRAME));
+    let text = answer.try_recv().unwrap().unwrap();
+    assert!(
+        text.contains(
+            "destination_goal=working_toward:phoenix_az_us; personal_travel=road_trip_active."
+        ),
+        "{text}"
+    );
 }

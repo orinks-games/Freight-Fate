@@ -295,6 +295,9 @@ fn by_sight_alone_a_driver_passes_a_slow_car_and_keeps_right() {
         s.automatic_emergency_braking = false;
         s.stop_and_go_assist = false;
     }
+    // One drive on every run. Unseeded, each run rolled its own gusts and
+    // wander, and the drive came out different each time.
+    h.app.ctx.drive_seed = Some(7);
     h.start_delivery(StartDelivery::named("Visual Display"));
     h.with_drive(|d, _| {
         d.departure_checked = true;

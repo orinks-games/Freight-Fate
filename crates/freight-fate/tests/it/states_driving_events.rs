@@ -16,6 +16,7 @@ use ff_core::data::world::get_world;
 use ff_core::models::jobs::make_reposition_job;
 use ff_core::models::profile::Profile;
 use ff_core::models::trucks::truck_model_or_panic;
+use ff_core::sim::limit_ease::real_seconds_mi;
 use ff_core::sim::trip::LIMIT_WARNING_MAX_LEAD_MI;
 use ff_core::sim::trip_models::{
     NavigationCue, RoadStop, TrafficPressure, TripEvent, TripEventData, TripEventKind, Zone,
@@ -27,6 +28,7 @@ use ff_core::speech_text::SpokenMessage;
 use hearken::speech::EventPriority;
 
 use freight_fate::app::testing::TestApp;
+use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_events::ambient::Ambient;
@@ -455,7 +457,9 @@ fn test_the_bar_tone_lapses_the_moment_the_terminal_is_done() {
 fn test_the_bar_milestones_stay_outside_the_tick_range() {
     let mut app = TestApp::new();
     let d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
 
     let standard = d.ramp_bar_milestones(&app.ctx);
     assert!(!standard.is_empty());
@@ -469,7 +473,9 @@ fn test_quiet_keeps_the_far_call_and_the_handoff_to_the_tick() {
     // the stop bar beeps come in, so the sound will do the guiding".
     let mut app = TestApp::new();
     let d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
     app.ctx.settings.driving_speech = "quiet".to_string();
 
     let quiet = d.ramp_bar_milestones(&app.ctx);
@@ -1020,6 +1026,82 @@ fn test_a_landmark_keeps_its_place_in_the_queue() {
 }
 
 #[test]
+fn test_bridge_and_river_calls_do_not_wait_in_the_scenery_queue() {
+    let mut app = TestApp::new();
+    let mut d = a_real_drive(&mut app);
+    app.ctx.settings.chatter_rivers = true;
+    d.ambient_event_cooldown_s = 5.0;
+    app.clear_speech();
+
+    for (category, name) in [("bridge", "Test Bridge"), ("river", "Test River")] {
+        d.handle_trip_event(
+            &mut app.ctx,
+            &an_event(
+                TripEventKind::Landmark,
+                &format!("Crossing the {name}."),
+                TripEventData {
+                    category: Some(category.to_string()),
+                    ..Default::default()
+                },
+            ),
+        );
+    }
+    let spoken = app.event_lines().join(" ");
+    assert!(spoken.contains("Test Bridge."), "{spoken}");
+    assert!(spoken.contains("Test River."), "{spoken}");
+    assert!(d.pending_ambient_events.is_empty());
+
+    app.ctx.settings.chatter_rivers = false;
+    app.clear_speech();
+    d.handle_trip_event(
+        &mut app.ctx,
+        &an_event(
+            TripEventKind::Landmark,
+            "Crossing the Muted Bridge.",
+            TripEventData {
+                category: Some("bridge".to_string()),
+                ..Default::default()
+            },
+        ),
+    );
+    assert!(app.event_lines().is_empty());
+    assert!(d.pending_ambient_events.is_empty());
+}
+
+#[test]
+fn test_a_crossing_name_is_said_inside_an_exit_approach() {
+    // Fort Frances to International Falls, 2026-12-09: the town's approach
+    // starts before the bridge, and the name was dropped with the scenery.
+    let mut app = TestApp::new();
+    let mut d = a_real_drive(&mut app);
+    app.ctx.settings.chatter_rivers = true;
+    d.ramp_mi = Some(0.3);
+    app.clear_speech();
+
+    for (category, text) in [
+        ("bridge", "Crossing the Test Bridge."),
+        ("river", "Crossing the Test River."),
+        ("billboard", "Big Buck's."),
+    ] {
+        d.handle_trip_event(
+            &mut app.ctx,
+            &an_event(
+                TripEventKind::Landmark,
+                text,
+                TripEventData {
+                    category: Some(category.to_string()),
+                    ..Default::default()
+                },
+            ),
+        );
+    }
+    let spoken = app.event_lines().join(" ");
+    assert!(spoken.contains("Test Bridge."), "{spoken}");
+    assert!(spoken.contains("Test River."), "{spoken}");
+    assert!(!spoken.contains("Big Buck's"), "{spoken}");
+}
+
+#[test]
 fn test_a_planned_stop_never_rides_the_ambient_channel() {
     // Tester Darren, 2026-08-11: the stop the player PLANNED is the drive,
     // not a notice.
@@ -1272,7 +1354,9 @@ fn test_exit_traffic_is_news_only_to_a_driver_taking_that_exit() {
 fn test_the_dial_answers_with_the_figure_alone_at_quiet() {
     let mut app = TestApp::new();
     let d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
     assert_eq!(d.speed_number(&app.ctx, 62.0), "62");
 }
 
@@ -1454,10 +1538,14 @@ fn test_the_limit_lookahead_grows_with_the_speed_to_shed() {
     let long = d.acc_limit_lookahead_mi(70.0, 25.0);
     assert!(long > short);
     assert!(long <= d.acc_limit_lookahead_max_mi());
-    // Nothing to shed: the floor.
+    // Nothing to shed: the margin's seconds at the speed already held.
     assert_eq!(
         d.acc_limit_lookahead_mi(30.0, 45.0),
-        ACC_LIMIT_LOOKAHEAD_MIN_MI
+        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(
+            ACC_LIMIT_MARGIN_REAL_S,
+            30.0,
+            d.acc_limit_clock()
+        ))
     );
 }
 
@@ -1481,10 +1569,14 @@ fn test_the_limit_lookahead_opens_up_with_time_compression() {
     assert!(compressed <= d.acc_limit_lookahead_max_mi());
     // The scan never reaches past the spoken warning's own ceiling.
     assert_eq!(d.acc_limit_lookahead_max_mi(), LIMIT_WARNING_MAX_LEAD_MI);
-    // Nothing to shed: still the floor.
+    // Nothing to shed: still only the margin.
     assert_eq!(
         d.acc_limit_lookahead_mi(30.0, 45.0),
-        ACC_LIMIT_LOOKAHEAD_MIN_MI
+        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(
+            ACC_LIMIT_MARGIN_REAL_S,
+            30.0,
+            d.acc_limit_clock()
+        ))
     );
 }
 
@@ -1494,8 +1586,8 @@ fn test_descent_control_holds_the_set_speed_under_the_safe_ceiling() {
     let mut d = a_real_drive(&mut app);
     d.cruise_mph = Some(65.0);
     assert_eq!(d.descent_hold_mph(), 65.0);
-    d.cruise_descent_mph = Some(DESCENT_SAFE_MAX_MPH);
-    assert_eq!(d.descent_hold_mph(), DESCENT_SAFE_MAX_MPH);
+    d.cruise_descent_mph = Some(55.0);
+    assert_eq!(d.descent_hold_mph(), 55.0);
 }
 
 #[test]
@@ -1702,6 +1794,25 @@ fn test_running_out_of_fuel_brings_a_bill_and_an_instruction() {
 }
 
 #[test]
+fn fuel_rescue_clears_toggle_pedals_before_restart() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    let mut app = TestApp::new();
+    let mut drive = a_real_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    drive.trip.truck.fuel_gal = 0.0;
+    drive.handle_out_of_fuel(&mut app.ctx);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+
+    drive.trip.truck.start_engine();
+    drive.trip.truck.parking_brake = false;
+    drive.update_frame(&mut app.ctx, 0.1);
+    assert_eq!(drive.trip.truck.throttle, 0.0);
+}
+
+#[test]
 fn test_the_status_line_is_what_the_window_shows() {
     let mut app = TestApp::new();
     let mut d = a_real_drive(&mut app);
@@ -1711,6 +1822,61 @@ fn test_the_status_line_is_what_the_window_shows() {
     assert!(lines[0].contains("Driving loaded to"));
     assert!(lines.iter().any(|line| line.starts_with("Speed:")));
     assert!(lines.iter().any(|line| line.starts_with("Remaining:")));
+}
+
+#[test]
+fn test_hud_speed_limit_matches_spoken_limit_for_congestion_zones() {
+    use ff_core::sim::trip_models::Zone;
+    use freight_fate::visuals::scene_drive::DriveView;
+
+    let mut app = TestApp::new();
+    let mut d = a_real_drive(&mut app);
+    let pos = 10.0_f64.min(d.trip.total_miles() / 2.0);
+    d.trip.position_mi = pos;
+    let tz_offset = d.trip.current_timezone().offset_h;
+    let corridor = d.trip.corridor_limit_at(pos);
+    // Congestion zone initialized with the 50 mph placeholder used by place_congestion_zones.
+    d.trip.zones = vec![Zone::new(pos - 2.0, pos + 2.0, 50.0, "heavy traffic")
+        .with_congestion(Some(140_000.0), 2)
+        .with_day_factor(1.0)];
+
+    // 3:58 AM: traffic flows free, so the heavy-traffic zone is inactive.
+    d.trip.start_hour = (3.0 + 58.0 / 60.0) - tz_offset;
+    d.trip.game_minutes = 0.0;
+    let spoken_inactive = d.trip.speed_limit_at(pos);
+    assert_eq!(spoken_inactive, (corridor, None));
+
+    let view_inactive = DriveView::capture(&d, &app.ctx);
+    assert_eq!(view_inactive.hud.limit_mph, Some(corridor));
+    assert_eq!(view_inactive.hud.limit_reason, None);
+
+    let speed_line_inactive = d
+        .visible_lines(&app.ctx)
+        .into_iter()
+        .find(|line| line.starts_with("Speed:"))
+        .expect("Speed line");
+    assert!(
+        !speed_line_inactive.contains("heavy traffic"),
+        "{speed_line_inactive}"
+    );
+    assert!(
+        speed_line_inactive.contains(&format!("limit {:.0}", corridor)),
+        "{speed_line_inactive}"
+    );
+
+    // 5:00 PM: rush-hour congestion is active and overrides the placeholder 50 mph.
+    d.trip.start_hour = 17.0 - tz_offset;
+    d.trip.game_minutes = 0.0;
+    // Reset the stored zone limit to verify HUD computes the live limit without mutating first.
+    d.trip.zones[0].limit_mph = 50.0;
+    let view_active = DriveView::capture(&d, &app.ctx);
+    let spoken_active = d.trip.speed_limit_at(pos);
+    assert_eq!(spoken_active.1.as_deref(), Some("heavy traffic"));
+    assert_eq!(view_active.hud.limit_mph, Some(spoken_active.0));
+    assert_eq!(
+        view_active.hud.limit_reason.as_deref(),
+        Some("heavy traffic")
+    );
 }
 
 #[test]
@@ -1766,7 +1932,9 @@ fn test_a_ramp_terminal_call_never_speaks_a_limit_it_does_not_have() {
     for control in ["signal", "stop", "yield", "roundabout"] {
         let mut app = TestApp::new();
         let mut d = a_real_drive(&mut app);
-        app.ctx.settings.imperial_units = true;
+        app.ctx
+            .settings
+            .set_units_mode(ff_core::units::UnitsMode::Imperial);
         app.ctx.settings.driving_speech = "quiet".to_string();
         d.trip.position_mi = 50.0;
         d.trip.zones.clear();
@@ -1843,7 +2011,9 @@ fn test_the_upcoming_readout_never_says_zero_miles() {
     // did not.
     let mut app = TestApp::new();
     let mut d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
     d.trip.position_mi = 50.0;
     d.trip.zones.clear();
     d.trip.curves.clear();
@@ -1871,7 +2041,9 @@ fn test_the_upcoming_readout_leaves_highway_stops_on_the_highway() {
     // truck had left the road for, and a ramp end it was already at.
     let mut app = TestApp::new();
     let mut d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
     d.trip.position_mi = 50.0;
     d.trip.zones.clear();
     d.trip.curves.clear();
@@ -1898,7 +2070,9 @@ fn test_the_upcoming_readout_moves_as_the_truck_closes() {
     // minutes at a time, which reads as a readout that has stopped working.
     let mut app = TestApp::new();
     let mut d = a_real_drive(&mut app);
-    app.ctx.settings.imperial_units = true;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Imperial);
     d.trip.position_mi = 50.0;
     d.trip.zones.clear();
     d.trip.curves.clear();

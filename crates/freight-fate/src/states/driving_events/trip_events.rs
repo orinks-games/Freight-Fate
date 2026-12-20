@@ -18,7 +18,10 @@ use ff_core::speech_text::{
 use crate::app::{GameContext, Say, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_turns::{is_judged_turn, ADVICE_IN_CALL, TURN_COMMIT_TAIL_MI};
+use crate::states::driving_turns::{
+    is_judged_turn, ADVICE_DEFERRED, ADVICE_IN_CALL, TURN_COMMIT_TAIL_MI,
+};
+use crate::states::driving_updates::after_crossing::AfterCrossing;
 use crate::states::driving_updates::live;
 
 use super::ambient::Ambient;
@@ -37,9 +40,30 @@ fn hazard_lead_speed(event: &TripEvent) -> Option<f64> {
     Some(0.0f64.max(speed))
 }
 
+/// A named bridge or a water crossing's name: said once, where the truck
+/// reaches it, so it has no later moment to wait for.
+fn is_crossing_name(event: &TripEvent) -> bool {
+    event.kind == TripEventKind::Landmark
+        && matches!(event.data.category.as_deref(), Some("bridge" | "river"))
+}
+
 impl DrivingState {
     /// `_handle_trip_event(event)`: everything the road just said, delivered.
     pub fn handle_trip_event(&mut self, ctx: &mut GameContext, event: &TripEvent) {
+        // A scheduled tunnel hold is work time, not rest.  The trip model
+        // advances the shared game clock at the physical gate; this is where
+        // the career-owned hours-of-service ledger receives the same minutes.
+        // A closure for the night is logged as sleeper time instead.
+        let tunnel_closed = event.data.context.as_deref() == Some("tunnel_closed");
+        if tunnel_closed || event.data.context.as_deref() == Some("tunnel_wait") {
+            if let Some(minutes) = event.data.amount {
+                ff_core::sim::tunnel::log_wait_to_hos(
+                    hos_mut_of(ctx),
+                    minutes.round() as i64,
+                    tunnel_closed,
+                );
+            }
+        }
         if self.should_ignore_destination_exit_gps_cue(ctx, event) {
             return;
         }
@@ -52,7 +76,7 @@ impl DrivingState {
         if self.should_ignore_unsignalled_exit_pressure(ctx, event) {
             return;
         }
-        if self.corner_already_called(event) {
+        if self.corner_already_called(event) || self.turn_lead_lands_on_call(ctx, event) {
             return;
         }
         if self.scale_notice_covers(ctx, event) {
@@ -70,10 +94,17 @@ impl DrivingState {
             event.kind,
             TripEventKind::Billboard | TripEventKind::Landmark
         ) && self.in_exit_approach()
+            && !is_crossing_name(event)
         {
             // Roadside colour waits out the last mile to an exit being taken:
             // a billboard read 0.3 miles before the gore talked over the
             // countdown and the take line (agent drive B, 2026-09-24).
+            //
+            // Not a bridge or water name: it is said once, where the truck
+            // reaches it, and queues behind the countdown rather than cutting
+            // it. Dropped here, a border bridge whose town's approach starts
+            // before the span was never named (Fort Frances to International
+            // Falls, 2026-12-09).
             return;
         }
         let kind = event.kind;
@@ -120,6 +151,13 @@ impl DrivingState {
             // mode, in terse as its short form.
             let category = event.data.category.clone().unwrap_or_default();
             if !ctx.settings.chatter_enabled(&category) {
+                if category == "river" {
+                    log::info!(
+                        target: crate::app::TRANSCRIPT_TARGET,
+                        "[river] withheld: {} (rivers switch off)",
+                        message.normal
+                    );
+                }
                 return;
             }
             // Town and village names answer to the place-callouts ladder, not
@@ -158,7 +196,10 @@ impl DrivingState {
         }
         if kind == TripEventKind::GpsCue && event.data.advance != Some(true) {
             if let Some(cue) = event.data.cue.as_ref() {
-                if is_judged_turn(cue) && !self.turn_advised.contains(&cue.key) {
+                let nav = &self.trip.announced_navigation;
+                let deferred = nav.contains(&format!("{}:{ADVICE_DEFERRED}", cue.key))
+                    && !nav.contains(&format!("{}:{ADVICE_IN_CALL}", cue.key));
+                if is_judged_turn(cue) && (!self.turn_advised.contains(&cue.key) || deferred) {
                     // A corner's act-now call carries its advise speed. Said
                     // as a line of its own in the same tick, the advise
                     // flushed the voice and the call was said twice ("Turn
@@ -193,6 +234,17 @@ impl DrivingState {
         // whoosh is the road itself and keeps playing.
         let silenced = !ctx.event_speaks(category);
         let sound = sound.filter(|key| !(silenced && key.starts_with("events/")));
+        // One jam, one slowing cue. Entering heavy traffic and the brake
+        // lights of the car ahead land in the same instant, and each played
+        // the cue: two onsets 20 ms apart, heard as one doubled sound (agent
+        // drive, Houston to Dallas, 2026-12-01). The second event keeps its
+        // words and loses only the repeat.
+        let repeat_slowing =
+            sound == Some(TRAFFIC_SLOWING_SOUND) && self.traffic_slowing_quiet_s > 0.0;
+        let sound = sound.filter(|_| !repeat_slowing);
+        if sound == Some(TRAFFIC_SLOWING_SOUND) {
+            self.traffic_slowing_quiet_s = TRAFFIC_SLOWING_REPEAT_S;
+        }
         match kind {
             TripEventKind::Hazard => self.handle_hazard_event(ctx, event, sound, message),
             TripEventKind::Inspection => self.handle_inspection(ctx, event),
@@ -221,16 +273,29 @@ impl DrivingState {
                 if let Some(sound) = sound {
                     ctx.audio.play(sound);
                 }
+                // After the crossing call, not on top of it: spoken as
+                // ambient chatter it was dropped as stale behind a long
+                // state-line call, and the player lost the clock change.
                 let terse = self.terse_speech(ctx);
-                let mut opts = SayEvent::queued();
-                opts.category = category;
-                ctx.say_event_with(timezone_crossing_message(event, terse), opts);
+                self.queue_after_crossing(
+                    AfterCrossing::TimeZone,
+                    timezone_crossing_message(event, terse),
+                    category,
+                );
             }
             TripEventKind::Curve => self.handle_curve_event(ctx, event, message, category),
             TripEventKind::Landmark | TripEventKind::Billboard => {
                 let sign = event.data.category.as_deref().unwrap_or_default();
-                let message = self.billboard_message(ctx, sign, message);
-                self.speak_ambient_event(ctx, message, Ambient::new().category(category));
+                if kind == TripEventKind::Landmark && matches!(sign, "bridge" | "river") {
+                    self.log_ambient_event(ctx, &message, category);
+                    let mut opts = SayEvent::queued().priority(EventPriority::Important).keep();
+                    opts.review = false;
+                    opts.category = category;
+                    ctx.say_event_with(message, opts);
+                } else {
+                    let message = self.billboard_message(ctx, sign, message);
+                    self.speak_ambient_event(ctx, message, Ambient::new().category(category));
+                }
             }
             TripEventKind::Lane => {
                 // Road-status color: how many lanes the road just became. Ambient,
@@ -248,7 +313,7 @@ impl DrivingState {
             }
         }
         if kind == TripEventKind::ZoneEnter {
-            if !silenced {
+            if !silenced && !repeat_slowing {
                 ctx.audio.play(sound.unwrap_or("ui/notify"));
             }
             let reason = event
@@ -613,14 +678,33 @@ impl DrivingState {
                 }
             }
         }
-        self.speak_ambient_event(
-            ctx,
-            message,
-            Ambient::new()
-                .sound(sound)
-                .category(category)
-                .priority(EventPriority::Important),
-        );
+        // Never dropped: the line carries the rule changes that follow it,
+        // so it waits for the road to go quiet however long a hazard holds
+        // it (an ice hazard aged it out of the ambient queue, 2026-11-22),
+        // and the lines after it wait behind it.
+        self.log_ambient_event(ctx, &message, category);
+        let text = message.render(self.terse_speech(ctx)).to_string();
+        if text.is_empty() {
+            if let Some(sound) = sound {
+                ctx.play_event_cue(category, sound, 1.0, 0.0);
+            }
+        } else {
+            self.queue_crossing_call(text, category, sound);
+            // On a quiet road it goes now, ahead of the badge below: where
+            // the truck is comes first.
+            self.update_after_crossing(ctx, 0.0);
+        }
+        // Automatic units changing at this line say so once the call is done.
+        if let Some(cue) = event.data.cue.as_ref() {
+            let into_state = cue.key.rsplit(':').next().unwrap_or("").to_string();
+            if let Some(line) = self.units_line_for_crossing(ctx, &into_state) {
+                self.queue_after_crossing(
+                    AfterCrossing::Units,
+                    line,
+                    Some(SpeechCategory::Navigation),
+                );
+            }
+        }
         ctx.award_driving_achievement("state_crossing");
     }
 
@@ -984,6 +1068,17 @@ impl DrivingState {
             self.refresh_live_facts();
             let named = event.data.limit_mph;
             opts = opts.valid(move || live::limit_line_holds(named));
+            if named.is_none() && event.data.ahead_mi.is_some() {
+                // The advance "drops to 70" is never dropped for age. Behind
+                // Whitbourne's 23-word fuel station callout it waited past
+                // the eight seconds a held route line gets and was dropped,
+                // and since it marks the 70 as announced, the sign said
+                // nothing either (real-speech playtest, St. John's to
+                // Clarenville, 2026-12-11). Still waiting at the sign, it is
+                // said late: "in a quarter mile" a moment past the sign
+                // still tells a driver without cruise to slow.
+                opts = opts.keep();
+            }
         }
         if kind == TripEventKind::StopAhead {
             // A planned stop's call cut mid-sentence comes back only while
@@ -1037,7 +1132,7 @@ impl DrivingState {
         ctx: &mut GameContext,
         event: &TripEvent,
     ) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || event.kind != TripEventKind::GpsCue {
+        if !self.arrives_by_town_exit() || event.kind != TripEventKind::GpsCue {
             return false;
         }
         let Some(cue) = event.data.cue.as_ref() else {
@@ -1058,14 +1153,15 @@ impl DrivingState {
     /// delivery leaves the highway at the destination exit at least a mile
     /// before that, so its 15 mile per hour limit was announced two miles out
     /// and then never took effect -- the driver slowed for a sign that never
-    /// came (playtest transcript, 2026-07-20). Pickup legs and facility
-    /// approach chains do drive to the gate, and keep their warning.
+    /// came (playtest transcript, 2026-07-20). A drive that runs its route to
+    /// the gate (a same-town pickup, a pickup on the shipper's streets) does
+    /// drive into it, and keeps its warning.
     pub fn should_ignore_unreachable_zone_cue(
         &mut self,
         ctx: &mut GameContext,
         event: &TripEvent,
     ) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || event.kind != TripEventKind::GpsCue {
+        if !self.arrives_by_town_exit() || event.kind != TripEventKind::GpsCue {
             return false;
         }
         let Some(zone) = event.data.zone.as_ref() else {
@@ -1286,8 +1382,23 @@ impl DrivingState {
         ) {
             return EventPriority::Important;
         }
+        // A city the route reaches is where the driver is, said once per
+        // leg end. At highway speed it lands on the same node as the change
+        // of highway, behind the turn cue, and as chatter it aged out: past
+        // Joplin onto US-69 the truck kept 70 and "Passing Joplin, Missouri."
+        // was dropped as stale (agent drive, 2026-12-09).
+        if event.kind == TripEventKind::CityReached {
+            return EventPriority::Important;
+        }
         if event.kind == TripEventKind::GpsCue {
             if event.data.zone.is_some() {
+                return EventPriority::Important;
+            }
+            // A tunnel gate speaks its name and then its verdict in one
+            // moment. As chatter the verdict waited behind the name past the
+            // stale budget and was dropped: the truck sat out the wait with
+            // nothing said about why or for how long.
+            if Self::is_tunnel_gate_event(event) {
                 return EventPriority::Important;
             }
             // A limit change is what enforcement reads, and each one is said
@@ -1331,9 +1442,18 @@ impl DrivingState {
         EventPriority::Ambient
     }
 
+    /// A line from a tunnel's or bridge's gate: its name, a refusal, a
+    /// reroute, or the wait.
+    pub fn is_tunnel_gate_event(event: &TripEvent) -> bool {
+        event.kind == TripEventKind::GpsCue
+            && event.data.context.as_deref().is_some_and(|context| {
+                context.starts_with("tunnel_") || context.starts_with("crossing_")
+            })
+    }
+
     /// `_should_ignore_untaken_destination_facility_event(event)`.
     pub fn should_ignore_untaken_destination_facility_event(&self, event: &TripEvent) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY || self.destination_exit_taken {
+        if !self.arrives_by_town_exit() || self.destination_exit_taken {
             return false;
         }
         let Some(zone) = event.data.zone.as_ref() else {
@@ -1482,9 +1602,11 @@ impl DrivingState {
             _ => {}
         }
         let mode = ctx.settings.hos_mode.clone();
-        let fine = hos::hos_fine(&mode, self.hos_fine_count);
-        self.hos_fine_count += 1;
+        let grace_active = hos_of(ctx).safe_parking_grace == hos::SafeParkingGrace::Active;
         let mut evidence: Vec<String> = event.data.evidence.clone().unwrap_or_default();
+        if grace_active {
+            evidence.retain(|item| item != "hours-of-service violation");
+        }
         // A trailer hooked out of a drop yard came with whatever the last
         // driver left on it, and an inspector finds what a walk-around would
         // have. This is drop-and-hook's real cost, arriving at the worst moment.
@@ -1494,13 +1616,22 @@ impl DrivingState {
                 evidence.push(defect);
             }
         }
+        if grace_active && evidence.is_empty() {
+            // Safe-parking grace shields the driver from hours-of-service
+            // citations while heading straight to the nearest rest stop.
+            return;
+        }
+        let fine = hos::hos_fine(&mode, self.hos_fine_count);
+        self.hos_fine_count += 1;
         if evidence.is_empty() {
             evidence = vec!["hours-of-service violation".to_string()];
         }
         let evidence_text = evidence.join(", ");
         ctx.audio.play("ui/error");
         ctx.controller.rumble.alert();
-        let serious_hos = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        let serious_hos = !self.road_trip_off_duty(ctx)
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && !grace_active
             && hos_of(ctx).in_violation(&mode);
         if serious_hos {
             // A serious violation is a REAL roadside stop: lights, signal,
@@ -1510,13 +1641,18 @@ impl DrivingState {
             // or duty still takes the ten hours. Fine and reputation are
             // applied by the stop itself, not here.
             let break_only = hos_of(ctx).is_break_only_violation(&mode);
+            let oos_minutes = hos_of(ctx).out_of_service_minutes(&mode);
             let oos_phrase = if break_only {
                 "thirty minutes"
+            } else if oos_minutes >= hos::RESTART_MIN {
+                "thirty-four hours"
             } else {
                 "ten hours"
             };
             let return_message = if break_only {
                 "Back on the highway after the 30-minute break."
+            } else if oos_minutes >= hos::RESTART_MIN {
+                "Back on the highway with fresh weekly hours."
             } else {
                 "Back on the highway with a reset clock."
             };
@@ -1524,11 +1660,25 @@ impl DrivingState {
             // was is the lights line's, and the scale's "wave you in" said
             // shoulder and weigh station in one breath (owner, 2026-11-04).
             let summary = format!("Out of service {oos_phrase}. Citation: {evidence_text}.");
-            let lights = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Lights and siren behind you for a log check. Double tap to signal, then stop on \
-                 the shoulder."
-                    .to_string()
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_action_line(
+                        crate::bindings::Action::TakeExit,
+                        crate::bindings::TouchForm::Opening,
+                        "Lights and siren behind you for a log check. Double tap to signal, then \
+                         stop on the shoulder.",
+                        |touch_signal| {
+                            format!(
+                                "Lights and siren behind you for a log check. {touch_signal} to \
+                                 signal, then stop on the shoulder."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let lights = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "Lights and siren behind you for a log check. Signal with {} and stop on \
                      the shoulder.",
@@ -1586,7 +1736,12 @@ impl DrivingState {
         // 383.51 Table 4) has no path in the game.
         let written_h = crate::states::driving_rest_states::record_hours(ctx, self);
         advance_rest_clock(self, ctx, minutes, None, "");
-        if minutes >= hos::SLEEP_MIN {
+        if minutes >= hos::RESTART_MIN {
+            settle_lift_before_sleep(self, ctx);
+            hos_mut_of(ctx).restart();
+            let profile = profile_mut_of(ctx);
+            profile.fatigue = hos::rest_sleep(profile.fatigue, minutes);
+        } else if minutes >= hos::SLEEP_MIN {
             settle_lift_before_sleep(self, ctx);
             hos_mut_of(ctx).sleep();
             let profile = profile_mut_of(ctx);

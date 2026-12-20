@@ -340,10 +340,10 @@ impl DrivingState {
             };
         }
         if ctx.touch_hints() {
-            return format!(
-                "Set the jake. {}.",
-                ctx.touch_instruction(crate::bindings::Action::EngineBrake)
-            );
+            return match ctx.touch_instruction(crate::bindings::Action::EngineBrake) {
+                Some(touch_instruction) => format!("Set the jake. {touch_instruction}."),
+                None => "Set the jake.".to_string(),
+            };
         }
         format!("Set the jake with {}.", ctx.control_hint("engine_brake"))
     }
@@ -454,12 +454,12 @@ impl DrivingState {
         self.grade_warned_sign = sign;
         // The scan gives up at its horizon, so say so rather than claiming the
         // grade ends exactly there.
-        let about = if run_mi >= GRADE_WARN_SCAN_MI {
-            "at least "
+        let distance_text = self.trip.distance_text(run_mi);
+        let distance_text = if run_mi >= GRADE_WARN_SCAN_MI {
+            format!("at least {distance_text}")
         } else {
-            ""
+            distance_text
         };
-        let length = format!(" for {about}{}", self.trip.distance_text(run_mi));
         let direction = if sign > 0 {
             "uphill grade"
         } else {
@@ -473,10 +473,10 @@ impl DrivingState {
         } else {
             String::new()
         };
+        let pct = pct.abs();
+        let grade = format!("{pct:.1} percent {direction} for {distance_text}.");
         ctx.say_event_with(
-            format!("{:.1} percent {direction}{length}. {advice}", pct.abs())
-                .trim_end()
-                .to_string(),
+            format!("{grade} {advice}").trim_end().to_string(),
             SayEvent::queued()
                 .priority(EventPriority::Important)
                 .category(SpeechCategory::Navigation),
@@ -826,6 +826,9 @@ impl DrivingState {
             // And the emergency application stays a genuine last resort, judged
             // on the deceleration the truck is actually making rather than on
             // the one a full application ought to deliver.
+            // The same in Chill as in Realistic: holding the emergency
+            // application back would trade a load shift for a collision,
+            // which costs the freight more and the truck besides.
             if self.service_braking_is_losing(dt) && !self.hazard_animal {
                 self.aeb_emergency = true;
             }

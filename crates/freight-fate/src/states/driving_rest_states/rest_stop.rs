@@ -6,10 +6,11 @@ use ff_core::data::buffs::{buffs_for_stop, Buff};
 use ff_core::models::solvency;
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_int, round_py_n};
 use ff_core::sim::alertness::Alertness;
-use ff_core::sim::hos;
+use ff_core::sim::hos::{self, FullNight, RestartPlace};
 use ff_core::sim::roadside_inspection::InspectionLevel;
 use ff_core::sim::trip_models::RoadStop;
 use ff_core::sim::vehicle::TruckState;
+use ff_core::speech_text::sentence_start;
 use serde_json::json;
 
 use crate::app::{GameContext, Say};
@@ -19,12 +20,12 @@ use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::city::PayDebtState;
 use crate::states::driving::{DrivingState, StopVisit};
 use crate::states::driving_core::{
-    advance_on_duty_clock, advance_rest_clock, clock_text, deadline_text, hos_mut_of, hos_of,
-    pay_advance_grant, pay_advance_unavailable_reason, player_pays_operating_costs,
-    poi_ambient_key, profile_mut_of, profile_of, record_inspection, road_repair_cost,
-    settle_lift_before_sleep, shut_down_engine, wake_air_instruction, FacilityEngine, RigBuff,
-    FIELD_REPAIR_DAMAGE_PCT, MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN, MOTEL_COST,
-    ROAD_BRAKE_COST_PER_PCT, ROAD_BRAKE_MIN, ROAD_TIRE_COST_PER_PCT, ROAD_TIRE_MIN,
+    advance_on_duty_clock, advance_rest_clock, clock_text, deadline_text, full_night_of,
+    hos_mut_of, hos_of, pay_advance_grant, pay_advance_unavailable_reason,
+    player_pays_operating_costs, poi_ambient_key, profile_mut_of, profile_of, record_inspection,
+    road_repair_cost, settle_lift_before_sleep, shut_down_engine, wake_air_instruction,
+    FacilityEngine, RigBuff, FIELD_REPAIR_DAMAGE_PCT, MECHANIC_CALLOUT_FEE, MECHANIC_WAIT_MIN,
+    MOTEL_COST, ROAD_BRAKE_COST_PER_PCT, ROAD_BRAKE_MIN, ROAD_TIRE_COST_PER_PCT, ROAD_TIRE_MIN,
     ROAD_TIRE_SPECIALIST_COST_PER_PCT, ROAD_TIRE_SPECIALIST_MIN, WALK_AROUND_MIN, WAVE_THROUGH_MIN,
 };
 use crate::states::driving_menu_states::{keep_rows, DriveRef};
@@ -35,11 +36,12 @@ use crate::states::driving_rest_states::rest_preview::{sleep_preview, SleepChoic
 use crate::states::driving_rest_states::short_stay::{ShortStay, BREAK_ROW, FOOD_ROW};
 
 mod cat_scale;
+mod cattle;
 mod chains;
+pub(super) mod restart;
 mod services;
 
-const REST_STOP_INTRO_HELP: &str =
-    "Select a choice. Sleep reads a preview. Select again to sleep. Breaks and sleep move the clock and the deadline.";
+const REST_STOP_INTRO_HELP: &str = "Select a choice.";
 
 /// One-time menu focus when the driver arrives at a selected rest stop.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -74,7 +76,7 @@ pub struct RestStopState {
 impl RestStopState {
     pub fn new(ctx: &GameContext, stop: RoadStop, preferred_rest: RestFocus) -> Self {
         RestStopState {
-            menu: MenuCore::new(&stop.spoken_name()).with_intro_help(REST_STOP_INTRO_HELP),
+            menu: MenuCore::new(&stop.spoken_name_opening()).with_intro_help(REST_STOP_INTRO_HELP),
             driving: DriveRef::active(ctx),
             stop,
             preferred_rest,
@@ -86,7 +88,7 @@ impl RestStopState {
     /// The same screen over a drive the caller already shares (tests).
     pub fn with_drive(driving: DriveRef, stop: RoadStop, prefer_sleep: bool) -> Self {
         RestStopState {
-            menu: MenuCore::new(&stop.spoken_name()).with_intro_help(REST_STOP_INTRO_HELP),
+            menu: MenuCore::new(&stop.spoken_name_opening()).with_intro_help(REST_STOP_INTRO_HELP),
             driving,
             stop,
             preferred_rest: if prefer_sleep {
@@ -119,7 +121,9 @@ impl RestStopState {
                 // The fuel row's label carries the gallons and the price.
                 RestFocus::Fuel => text.starts_with("Refuel ") || text.starts_with("Fuel: "),
                 RestFocus::Food => text == FOOD_ROW,
-                RestFocus::Sleep | RestFocus::Default => text == "Sleep 10 hours",
+                RestFocus::Sleep | RestFocus::Default => {
+                    text == "Sleep 10 hours" || text == "Sleep 8 hours"
+                }
             };
             let index = self
                 .menu
@@ -169,7 +173,7 @@ impl RestStopState {
 
     fn announce_over_drive(&mut self, ctx: &mut GameContext, d: &mut DrivingState) {
         ctx.set_ambient(Some(poi_ambient_key(&self.stop, d.trip.local_hour())));
-        let mut parts = vec![format!("{}.", self.stop.spoken_name())];
+        let mut parts = vec![format!("{}.", self.stop.spoken_name_opening())];
         if self.stop.stop_type == "weigh_station" {
             // An inspection, not hospitality: no parking chatter, no live lot
             // lookup, no brand amenities. The one-template announce read a
@@ -194,7 +198,9 @@ impl RestStopState {
         }
         let parking_text = self.stop.parking_text();
         if !parking_text.is_empty() {
-            parts.push(format!("{parking_text}."));
+            // Its own sentence here, so it opens with a capital: "Cenex
+            // C-Store. Limited truck parking." (agent drive, 2026-11-28).
+            parts.push(format!("{}.", sentence_start(&parking_text)));
         }
         if self.stop.fuel_callout() == Some(false) {
             // Said on arrival too: a driver who pulled in low needs to know
@@ -227,7 +233,12 @@ impl RestStopState {
         // Loyalty program status -- at hospitality stops. A scale hands out
         // citations, not points.
         if !is_scale {
-            let summary = profile_of(ctx).loyalty.summary();
+            let summary = {
+                let loyalty = &profile_of(ctx).loyalty;
+                let volume = (!ctx.settings.imperial())
+                    .then(|| ctx.settings.volume_text(loyalty.total_gallons_fueled));
+                loyalty.summary_in(volume.as_deref())
+            };
             items.push(
                 MenuItem::new(
                     format!("Loyalty program: {summary}"),
@@ -260,7 +271,16 @@ impl RestStopState {
             items.push(Self::break_item());
         }
         if has("sleep") {
-            for hours in [2, 3, 7, 8] {
+            // Under Canadian rules 8 hours in the berth is the whole reset,
+            // so the 8-hour split row would be the reset row twice.
+            let night = full_night_of(ctx, d);
+            let canadian_reset = night == FullNight::EightHours;
+            let split_hours: &[i64] = if canadian_reset {
+                &[2, 3, 7]
+            } else {
+                &[2, 3, 7, 8]
+            };
+            for &hours in split_hours {
                 items.push(
                     MenuItem::new(
                         format!("Sleep {hours} hours in sleeper berth"),
@@ -271,8 +291,8 @@ impl RestStopState {
             }
             // A rest already under way counts toward the ten hours, so the
             // reset row only asks for what is left of it.
-            let (label, help) = match hos_of(ctx).reset_minutes_left() {
-                Some(left) => (
+            let (label, help) = match (hos_of(ctx).reset_minutes_left(night), canadian_reset) {
+                (Some(left), false) => (
                     format!(
                         "Sleep {} more to finish a 10-hour reset",
                         hos::duration_text(left / 60.0)
@@ -280,42 +300,80 @@ impl RestStopState {
                     "Your rest since you parked counts. Full reset and fresh hours of service. \
                      Sleep takes off 8 points of fatigue an hour.",
                 ),
-                None => (
+                (Some(left), true) => (
+                    format!(
+                        "Sleep {} more to finish an 8-hour reset",
+                        hos::duration_text(left / 60.0)
+                    ),
+                    "Your rest since you parked counts. Full reset and fresh hours of service. \
+                     Sleep takes off 8 points of fatigue an hour.",
+                ),
+                (None, false) => (
                     "Sleep 10 hours".to_string(),
                     "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue \
                      an hour. Clock and deadline advance 10 hours.",
                 ),
+                (None, true) => (
+                    "Sleep 8 hours".to_string(),
+                    "Full reset and fresh hours of service. Sleep takes off 8 points of fatigue \
+                     an hour. Clock and deadline advance 8 hours.",
+                ),
             };
             items.push(MenuItem::new(label, |s: &mut Self, ctx| s.sleep(ctx)).help(help));
-        } else if !is_scale {
+            items.extend(Self::restart_item(ctx, RestartPlace::Sleeper));
+        } else if !is_scale && (has("park") || has("break")) {
             // No proper sleeper facility here, but you can always bed down in
             // the lot -- a legal reset, just cramped and poor rest. Except at
             // a scale: nobody sleeps in an active inspection facility, and
             // there is no motel on the far side of the platform (the scale
             // was offering both, plus a loyalty program -- owner playtest,
-            // 2026-08-20).
-            items.push(
-                MenuItem::new("Sleep 10 hours in the lot", |s: &mut Self, ctx| {
-                    s.emergency_lot_sleep(ctx)
-                })
-                .help(
+            // 2026-08-20). And only where the stop has a lot to stand in (it
+            // parks or takes a break): a fuel-only stop, a cardlock or a lone
+            // pump, has neither a lot to sleep in nor a motel, so both rows
+            // are absent and nothing is said.
+            let night = full_night_of(ctx, d);
+            let canadian_reset = night == FullNight::EightHours;
+            let (lot_label, lot_help) = if canadian_reset {
+                (
+                    "Sleep 8 hours in the lot",
+                    "A legal 8-hour reset with poor rest: 5 points of fatigue off an hour, \
+                     never below 30. Clock and deadline advance 8 hours.",
+                )
+            } else {
+                (
+                    "Sleep 10 hours in the lot",
                     "A legal 10-hour reset with poor rest: 5 points of fatigue off an hour, \
                      never below 30. Clock and deadline advance 10 hours.",
-                ),
-            );
+                )
+            };
             items.push(
-                MenuItem::new(
+                MenuItem::new(lot_label, |s: &mut Self, ctx| s.emergency_lot_sleep(ctx))
+                    .help(lot_help),
+            );
+            items.extend(Self::restart_item(ctx, RestartPlace::Lot));
+            let (motel_label, motel_help) = if canadian_reset {
+                (
+                    format!(
+                        "Motel room: sleep 8 hours for {} dollars",
+                        fmt_f(MOTEL_COST, 0)
+                    ),
+                    "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 \
+                     points of fatigue an hour. Clock and deadline advance 8 hours.",
+                )
+            } else {
+                (
                     format!(
                         "Motel room: sleep 10 hours for {} dollars",
                         fmt_f(MOTEL_COST, 0)
                     ),
-                    |s: &mut Self, ctx| s.motel_sleep(ctx),
-                )
-                .help(
                     "A real bed, paid from your own pocket. Legal reset, and sleep takes off 8 \
                      points of fatigue an hour. Clock and deadline advance 10 hours.",
-                ),
+                )
+            };
+            items.push(
+                MenuItem::new(motel_label, |s: &mut Self, ctx| s.motel_sleep(ctx)).help(motel_help),
             );
+            items.extend(Self::restart_item(ctx, RestartPlace::Motel));
         }
         if has("repair") {
             items.push(
@@ -424,16 +482,40 @@ impl RestStopState {
             };
             items.push(item);
         }
-        items.push(
-            MenuItem::new("Walk around the truck", |s: &mut Self, ctx| {
-                s.walk_around(ctx)
-            })
-            .help(format!(
-                "A pre-trip walk-around: what an inspector would find on the tractor and the \
-                 trailer. {} minutes on duty.",
-                fmt_f(d.hand_work_min(ctx, WALK_AROUND_MIN), 0)
-            )),
-        );
+        if d.livestock().is_some_and(|load| load.aboard()) {
+            items.push(self.check_cattle_item(ctx));
+        }
+        let walk_min = fmt_f(d.hand_work_min(ctx, walk_around_minutes(d)), 0);
+        if d.trip.truck.doubles_hooked() {
+            // A set of doubles is two trailers and a dolly to walk: the row
+            // shows the longer time so it is on screen as well as spoken.
+            items.push(
+                MenuItem::new(
+                    format!(
+                        "Walk around the truck, both trailers and the dolly, {walk_min} minutes"
+                    ),
+                    |s: &mut Self, ctx| s.walk_around(ctx),
+                )
+                .help(
+                    "A pre-trip walk-around: what an inspector would find on the tractor, both \
+                     trailers and the converter dolly. Longer than a single trailer's.",
+                ),
+            );
+        } else {
+            items.push(
+                MenuItem::new("Walk around the truck", |s: &mut Self, ctx| {
+                    s.walk_around(ctx)
+                })
+                .help(format!(
+                    "A pre-trip walk-around: what an inspector would find on the tractor and the \
+                     trailer. {}",
+                    hos::work_minutes_sentence(
+                        &ctx.settings.hos_mode,
+                        d.hand_work_min(ctx, walk_around_minutes(d))
+                    )
+                )),
+            );
+        }
         if has("save") {
             items.push(Self::save_item());
         }
@@ -536,7 +618,7 @@ impl RestStopState {
             }
             let mode = ctx.settings.hos_mode.clone();
             let status = if full_reset {
-                "Driving and duty clocks reset. ".to_string()
+                format!("{} ", hos::hours_reset_text(&mode, false))
             } else if completed {
                 format!("Sleeper split credited. {} ", hos_of(ctx).summary(&mode))
             } else {
@@ -548,25 +630,35 @@ impl RestStopState {
                 // speak again after waking.
                 hos_mut_of(ctx).re_arm_warnings();
                 let pending = hos_of(ctx)
-                    .split_pending_summary()
+                    .split_pending_spoken()
                     .unwrap_or("Sleeper berth rest recorded.")
                     .to_string();
                 if hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
                     format!("{pending} ")
+                } else if !hos::says_on_duty(&mode) {
+                    // Relaxed has no work day to report (Orinks, 2026-12-09).
+                    format!("This sleep did not reset your hours. {pending} ")
                 } else {
                     let duty_limit = hos::limits(&mode).map(|(_, duty, _)| duty).unwrap_or(0.0);
                     let duty_left_h = (duty_limit - hos_of(ctx).duty_min).max(0.0) / 60.0;
                     let window = if duty_left_h <= 0.0 {
-                        let reset = match hos_of(ctx).reset_minutes_left() {
-                            Some(left) => format!(
+                        let night = full_night_of(ctx, d);
+                        let canadian_reset = night == FullNight::EightHours;
+                        let reset = match (hos_of(ctx).reset_minutes_left(night), canadian_reset) {
+                            (Some(left), false) => format!(
                                 "sleep {} more here to finish a 10-hour reset",
                                 hos::duration_text(left / 60.0)
                             ),
-                            None => "take a full 10-hour reset".to_string(),
+                            (Some(left), true) => format!(
+                                "sleep {} more here to finish an 8-hour reset",
+                                hos::duration_text(left / 60.0)
+                            ),
+                            (None, false) => "take a full 10-hour reset".to_string(),
+                            (None, true) => "take a full 8-hour reset".to_string(),
                         };
                         format!(
-                            "Warning: this sleep did not reset your hours, and your duty window \
-                             has closed. Finish the split or {reset} before driving. "
+                            "Warning: this sleep did not reset your hours, and your work day \
+                             is over. Finish the split or {reset} before driving. "
                         )
                     } else {
                         let closes = clock_text((d.trip.local_hour() + duty_left_h) % 24.0);
@@ -576,15 +668,15 @@ impl RestStopState {
                             // the driver wakes with the hours they went to
                             // bed with, and is told so.
                             format!(
-                                "This sleep did not reset your hours, but your duty window \
-                                 paused while you slept. It closes in {} hours, at {closes}. ",
-                                fmt_f(duty_left_h, 1)
+                                "This sleep did not reset your hours, but your work day paused \
+                                 while you slept. It ends in {}, at {closes}. ",
+                                hos::hours_text(duty_left_h * 60.0)
                             )
                         } else {
                             format!(
-                                "This sleep did not reset your hours. Your duty window closes \
-                                 in {} hours, at {closes}. ",
-                                fmt_f(duty_left_h, 1)
+                                "This sleep did not reset your hours. Your work day ends in {}, \
+                                 at {closes}. ",
+                                hos::hours_text(duty_left_h * 60.0)
                             )
                         }
                     };
@@ -605,6 +697,7 @@ impl RestStopState {
         ctx.say(&text);
         // No Five-by-Two here: the badge is a full ten hours asleep in the
         // lot, and a split rest is the night broken in two.
+        ctx.award_restart_badges(false);
         self.refresh(ctx, true);
     }
 
@@ -615,14 +708,25 @@ impl RestStopState {
         let before_fatigue = profile_of(ctx).fatigue;
         // Finishing a reset already under way sleeps only what is left of it,
         // which is not the full ten hours the badge asks for.
-        let full_night = hos_of(ctx).reset_minutes_left().is_none();
+        let stays = self
+            .driving
+            .read(|d| d.trip.road_ahead_stays_in_canada())
+            .unwrap_or(false);
+        let night = hos_of(ctx).full_night(stays);
+        let full_night = hos_of(ctx).reset_minutes_left(night).is_none();
         let Some(text) = self.driving.clone().with(ctx, |d, ctx| {
             let engine_off = shut_down_engine(d, ctx);
-            let owed = hos_of(ctx).reset_minutes_left();
-            let minutes = owed.unwrap_or(hos::SLEEP_MIN);
+            let owed = hos_of(ctx).reset_minutes_left(night);
+            let canadian_reset = night == FullNight::EightHours;
+            let minutes = owed.unwrap_or(night.minutes());
             advance_rest_clock(d, ctx, minutes, Some("sleeper_berth"), "");
             settle_lift_before_sleep(d, ctx);
-            hos_mut_of(ctx).sleep();
+            let cycle_before = hos_of(ctx).cycle_used_min();
+            hos_mut_of(ctx).rest_reset(night);
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             // Sleep takes fatigue off by the hour, so a driver who went to
             // bed exhausted can wake with some left.
             let rested = {
@@ -630,20 +734,32 @@ impl RestStopState {
                 p.fatigue = hos::rest_sleep(p.fatigue, minutes);
                 Alertness::from_fatigue(p.fatigue) == Alertness::Rested
             };
-            let slept = match (owed, rested) {
-                (Some(left), true) => format!(
+            let slept = match (owed, rested, canadian_reset) {
+                (Some(left), true, false) => format!(
                     "You slept {} more, 10 hours of rest in a row, and woke rested.",
                     hos::duration_text(left / 60.0)
                 ),
-                (Some(left), false) => format!(
+                (Some(left), false, false) => format!(
                     "You slept {} more, 10 hours of rest in a row, and woke still tired.",
                     hos::duration_text(left / 60.0)
                 ),
-                (None, true) => "You slept 10 hours and woke rested.".to_string(),
-                (None, false) => "You slept 10 hours and woke still tired.".to_string(),
+                (Some(left), true, true) => format!(
+                    "You slept {} more, 8 hours of rest in a row, and woke rested.",
+                    hos::duration_text(left / 60.0)
+                ),
+                (Some(left), false, true) => format!(
+                    "You slept {} more, 8 hours of rest in a row, and woke still tired.",
+                    hos::duration_text(left / 60.0)
+                ),
+                (None, true, false) => "You slept 10 hours and woke rested.".to_string(),
+                (None, false, false) => "You slept 10 hours and woke still tired.".to_string(),
+                (None, true, true) => "You slept 8 hours and woke rested.".to_string(),
+                (None, false, true) => "You slept 8 hours and woke still tired.".to_string(),
             };
+            // Said after the clocks when the night left the cycle used up.
+            let clocks = format!("{clocks}{}", restart::still_used_up(ctx));
             format!(
-                "{engine_off}{slept} It is {}. Driving and duty clocks reset. {}{}",
+                "{engine_off}{slept} It is {}. {clocks} {}{}",
                 clock_text(d.trip.local_hour()),
                 deadline_text(d, ctx),
                 wake_air_instruction(d)
@@ -654,12 +770,15 @@ impl RestStopState {
         self.save_here(ctx, true);
         ctx.audio.play("ui/notify");
         ctx.say(&text);
-        if full_night {
+        // Five-by-Two is ten hours in the bunk: the 8-hour Canadian night
+        // does not earn it (director, 2026-11-25).
+        if full_night && night == FullNight::TenHours {
             ctx.award_achievement("slept_on_route");
         }
         if Alertness::from_fatigue(before_fatigue) < Alertness::Severe {
             ctx.award_achievement("sleep_before_exhaustion");
         }
+        ctx.award_restart_badges(false);
         self.refresh(ctx, true);
     }
 
@@ -688,23 +807,44 @@ impl RestStopState {
             // shuts the engine down first; the motel room was the one path
             // that skipped it while still sending the driver off to bed.
             let engine_off = shut_down_engine(d, ctx);
-            advance_rest_clock(d, ctx, hos::SLEEP_MIN, None, "");
+            let night = full_night_of(ctx, d);
+            let reset_min = night.minutes();
+            let canadian_reset = night == FullNight::EightHours;
+            advance_rest_clock(d, ctx, reset_min, None, "");
             settle_lift_before_sleep(d, ctx);
-            hos_mut_of(ctx).sleep();
+            let cycle_before = hos_of(ctx).cycle_used_min();
+            hos_mut_of(ctx).rest_reset(night);
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             {
                 let p = profile_mut_of(ctx);
-                p.fatigue = hos::rest_sleep(p.fatigue, hos::SLEEP_MIN);
+                p.fatigue = hos::rest_sleep(p.fatigue, reset_min);
             }
             let money = profile_of(ctx).money();
-            format!(
-                "{engine_off}Motel, {} dollars, 10 hours. {}. Driving and duty clocks reset. \
-                 {} dollars. {}{}",
-                fmt_grouped(MOTEL_COST, 0),
-                clock_text(d.trip.local_hour()),
-                fmt_grouped(money, 0),
-                deadline_text(d, ctx),
-                wake_air_instruction(d)
-            )
+            let clocks = format!("{clocks}{}", restart::still_used_up(ctx));
+            if canadian_reset {
+                format!(
+                    "{engine_off}Motel, {} dollars, 8 hours. {}. {clocks} \
+                     {} dollars. {}{}",
+                    fmt_grouped(MOTEL_COST, 0),
+                    clock_text(d.trip.local_hour()),
+                    fmt_grouped(money, 0),
+                    deadline_text(d, ctx),
+                    wake_air_instruction(d)
+                )
+            } else {
+                format!(
+                    "{engine_off}Motel, {} dollars, 10 hours. {}. {clocks} \
+                     {} dollars. {}{}",
+                    fmt_grouped(MOTEL_COST, 0),
+                    clock_text(d.trip.local_hour()),
+                    fmt_grouped(money, 0),
+                    deadline_text(d, ctx),
+                    wake_air_instruction(d)
+                )
+            }
         }) else {
             return;
         };
@@ -715,6 +855,9 @@ impl RestStopState {
         // motel bed is the night you specifically did not spend in it (owner
         // report, 2026-08-20). The cramped-lot sleep keeps the award -- the
         // stop has no beds, so the lot night IS a bunk night.
+        ctx.award_restart_badges(false);
+        // The lot's restart row reads the rest so far, or goes once done.
+        self.refresh(ctx, true);
     }
 
     /// Bed down in a break/fuel stop's lot when out of hours: a legal HOS
@@ -724,29 +867,57 @@ impl RestStopState {
         if self.confirm_sleep(ctx, SleepChoice::Lot, hos::FATIGUE_SHOULDER_FLOOR) {
             return;
         }
+        let ten_hours = self
+            .driving
+            .read(|d| d.trip.road_ahead_stays_in_canada())
+            .is_some_and(|stays| hos_of(ctx).full_night(stays) == FullNight::TenHours);
         let Some(text) = self.driving.clone().with(ctx, |d, ctx| {
             let engine_off = shut_down_engine(d, ctx);
-            advance_rest_clock(d, ctx, hos::SLEEP_MIN, None, "");
+            let night = full_night_of(ctx, d);
+            let reset_min = night.minutes();
+            let canadian_reset = night == FullNight::EightHours;
+            advance_rest_clock(d, ctx, reset_min, None, "");
             settle_lift_before_sleep(d, ctx);
-            hos_mut_of(ctx).sleep();
+            let cycle_before = hos_of(ctx).cycle_used_min();
+            hos_mut_of(ctx).rest_reset(night);
+            let clocks = clocks_reset_text(
+                &ctx.settings.hos_mode,
+                hos_of(ctx).cycle_restarted_since(cycle_before),
+            );
             {
                 let p = profile_mut_of(ctx);
-                p.fatigue = hos::rest_poor_sleep(p.fatigue, hos::SLEEP_MIN);
+                p.fatigue = hos::rest_poor_sleep(p.fatigue, reset_min);
             }
-            format!(
-                "{engine_off}Slept 10 hours in the lot. {}. Driving and duty clocks reset. Rest was poor. \
-                 {}{}",
-                clock_text(d.trip.local_hour()),
-                deadline_text(d, ctx),
-                wake_air_instruction(d)
-            )
+            let clocks = format!("{clocks}{}", restart::still_used_up(ctx));
+            if canadian_reset {
+                format!(
+                    "{engine_off}Slept 8 hours in the lot. {}. {clocks} Rest was poor. \
+                     {}{}",
+                    clock_text(d.trip.local_hour()),
+                    deadline_text(d, ctx),
+                    wake_air_instruction(d)
+                )
+            } else {
+                format!(
+                    "{engine_off}Slept 10 hours in the lot. {}. {clocks} Rest was poor. \
+                     {}{}",
+                    clock_text(d.trip.local_hour()),
+                    deadline_text(d, ctx),
+                    wake_air_instruction(d)
+                )
+            }
         }) else {
             return;
         };
         self.save_here(ctx, true);
         ctx.audio.play("ui/notify");
         ctx.say(&text);
-        ctx.award_achievement("slept_on_route");
+        if ten_hours {
+            ctx.award_achievement("slept_on_route");
+        }
+        ctx.award_restart_badges(false);
+        // The restart row reads the rest so far, or goes once it is done.
+        self.refresh(ctx, true);
     }
 
     /// [`FacilityEngine::facility_engine_item`] with engine state already in hand
@@ -948,8 +1119,9 @@ impl Menu for RestStopState {
         Some(PresenceState::new("Resting at a stop", &detail))
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::hauling)
     }
 
     fn go_back(&mut self, ctx: &mut GameContext) {
@@ -989,3 +1161,22 @@ impl Menu for RestStopState {
 }
 
 impl_state_for_menu!(RestStopState);
+
+/// How long the driver's own walk-around takes with what is hooked now: the
+/// stock walk-around, and more for a set of doubles
+/// (`models::doubles::walk_around_extra_min`).
+pub fn walk_around_minutes(d: &DrivingState) -> f64 {
+    let units = if d.trip.truck.doubles_hooked() {
+        d.trip.truck.trailer_set.units
+    } else {
+        1
+    };
+    WALK_AROUND_MIN + ff_core::models::doubles::walk_around_extra_min(units)
+}
+
+/// What a full night resets. A sleep that finished a cycle restart says so
+/// (R1 review, 2026-11-22): before, the cycle cleared without a word, and
+/// the logbook was the only place to learn the week had started over.
+fn clocks_reset_text(mode: &str, cycle_restarted: bool) -> &'static str {
+    hos::hours_reset_text(mode, cycle_restarted && hos::cycle_limit(mode).is_some())
+}

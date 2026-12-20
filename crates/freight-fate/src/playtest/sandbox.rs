@@ -28,6 +28,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
+use ff_core::models::profile::CREATED_LINE;
 use ff_core::settings::{game_root, DATA_DIR_ENV};
 
 /// `saves-playtest` beside the game.
@@ -130,6 +131,10 @@ pub const LIVE_SETTINGS: [&str; 4] = [
     "real_fuel_prices",
 ];
 
+/// Settings a sandbox starts with spent, so a drive does not open on a
+/// one-time message it is not testing. A scenario can owe one again.
+pub const SPENT_IN_SANDBOX: [&str; 1] = ["radio_packs_notice_seen"];
+
 /// Copy the real settings in, with everything that publishes turned off
 /// and every live-data feed turned on.
 ///
@@ -148,6 +153,9 @@ pub fn seed_settings(sandbox: &Path, source: &Path) -> bool {
         data.insert(key.to_string(), Value::Bool(false));
     }
     for key in LIVE_SETTINGS {
+        data.insert(key.to_string(), Value::Bool(true));
+    }
+    for key in SPENT_IN_SANDBOX {
         data.insert(key.to_string(), Value::Bool(true));
     }
     if copied.is_none() {
@@ -178,13 +186,21 @@ pub fn force_live_settings(sandbox: &Path) {
     let Ok(Value::Object(mut data)) = serde_json::from_str::<Value>(&text) else {
         return;
     };
-    if LIVE_SETTINGS
+    // A sandbox from before a one-time message existed has spent it too;
+    // one a scenario set owing keeps it owing.
+    let unset_spent: Vec<&str> = SPENT_IN_SANDBOX
         .iter()
-        .all(|key| data.get(*key) == Some(&Value::Bool(true)))
+        .copied()
+        .filter(|key| !data.contains_key(*key))
+        .collect();
+    if unset_spent.is_empty()
+        && LIVE_SETTINGS
+            .iter()
+            .all(|key| data.get(*key) == Some(&Value::Bool(true)))
     {
         return;
     }
-    for key in LIVE_SETTINGS {
+    for key in LIVE_SETTINGS.iter().chain(unset_spent.iter()) {
         data.insert(key.to_string(), Value::Bool(true));
     }
     let sorted: Map<String, Value> = data.into_iter().collect();
@@ -195,11 +211,11 @@ pub fn force_live_settings(sandbox: &Path) {
 
 /// Copy the real careers in as throwaways. Returns how many landed.
 pub fn seed_careers(sandbox: &Path, source: &Path) -> usize {
-    let src = source.join("profiles");
+    let src = source.join(CREATED_LINE).join("profiles");
     let Ok(entries) = std::fs::read_dir(&src) else {
         return 0;
     };
-    let dest = sandbox.join("profiles");
+    let dest = sandbox.join(CREATED_LINE).join("profiles");
     if std::fs::create_dir_all(&dest).is_err() {
         return 0;
     }
@@ -241,12 +257,57 @@ pub fn prepare(sandbox: &Path, reset: bool, careers: bool, source: &Path) -> std
         seed_settings(sandbox, source);
     }
     force_live_settings(sandbox);
-    if careers && !sandbox.join("profiles").exists() {
+    if careers && !sandbox.join(CREATED_LINE).join("profiles").exists() {
         seed_careers(sandbox, source);
     }
-    point_online_at(OFFLINE_URL);
+    point_online_at(local_test_site().as_deref().unwrap_or(OFFLINE_URL));
+    point_radio_packs_offline();
     std::env::set_var(DATA_DIR_ENV, sandbox);
     Ok(())
+}
+
+/// A stand-in site on this machine the operator named
+/// (`FREIGHT_FATE_ONLINE_URL` at `http://127.0.0.1:<port>`), which a plain
+/// sandbox may talk to instead of [`OFFLINE_URL`]: a drive can then read
+/// what the game sends and opens without any real Orinks site. Anything
+/// that is not this machine is still replaced.
+fn local_test_site() -> Option<String> {
+    let site = std::env::var(crate::online_presence::ONLINE_URL_ENV).ok()?;
+    is_this_machine(&site).then_some(site)
+}
+
+/// Whether `address` names this machine (loopback) and nothing else.
+fn is_this_machine(address: &str) -> bool {
+    url::Url::parse(address).is_ok_and(|url| {
+        matches!(
+            url.host_str(),
+            Some("127.0.0.1") | Some("localhost") | Some("[::1]")
+        )
+    })
+}
+
+/// The station packs download from the offline address too, unless the
+/// operator named a test server on this machine
+/// (`FREIGHT_FATE_RADIO_RAP_URL` or `FREIGHT_FATE_RADIO_PACK_URL_BASE` at
+/// `http://127.0.0.1:<port>/...`): a sandbox never fetches a published
+/// pack.
+fn point_radio_packs_offline() {
+    let local = |name: &str| std::env::var(name).is_ok_and(|url| is_this_machine(&url));
+    let base_is_local = local(crate::radio_pack::URL_BASE_ENV);
+    if !local(crate::radio_pack::URL_ENV) {
+        if base_is_local {
+            // The Sticky comes from the local folder like the rest.
+            std::env::remove_var(crate::radio_pack::URL_ENV);
+        } else {
+            std::env::set_var(
+                crate::radio_pack::URL_ENV,
+                format!("{OFFLINE_URL}/radio-rap.pak"),
+            );
+        }
+    }
+    if !base_is_local {
+        std::env::set_var(crate::radio_pack::URL_BASE_ENV, OFFLINE_URL);
+    }
 }
 
 /// Build the staging agent directory and point this process's game at it,
@@ -266,6 +327,7 @@ pub fn prepare_staging(dir: &Path, reset: bool, source: &Path) -> Result<(), Str
     }
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     point_online_at(STAGING_URL);
+    point_radio_packs_offline();
     if !dir.join("settings.json").exists() {
         seed_settings(dir, source);
     }
@@ -361,7 +423,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 
 /// What a prepared sandbox holds, in one block, for the session log.
 pub fn describe(sandbox: &Path) -> String {
-    let profiles = sandbox.join("profiles");
+    let profiles = sandbox.join(CREATED_LINE).join("profiles");
     let mut careers: Vec<String> = std::fs::read_dir(&profiles)
         .into_iter()
         .flatten()

@@ -18,10 +18,10 @@ use freight_fate::net::{header, NetError, SharedTransport};
 use freight_fate::online_presence::{
     base_url, client_version, client_version_for, fetch_board, presence_api_url, request_headers,
     set_profile_sharing, take_secret_store_timeout_notice, verify_identity, IdentityStore,
-    MemoryStore, OnlineIdentity, OnlinePresence, OnlinePresenceOptions, RefusingStore, SecretStore,
-    HEARTBEAT_INTERVAL_S, IDLE_SIGNOFF_S, MIN_CHANGE_INTERVAL_S, OFF_DUTY_GRACE_S,
-    ONLINE_API_URL_ENV, PACKAGE_VERSION, PAUSED_ACTIVITY, PRODUCTION_PRESENCE_API_URL,
-    RADIO_CLAUSE, TOKEN_SERVICE,
+    MemoryStore, OnlineIdentity, OnlinePresence, OnlinePresenceOptions, OnlineReport,
+    RefusingStore, SecretStore, HEARTBEAT_INTERVAL_S, IDLE_SIGNOFF_S, MIN_CHANGE_INTERVAL_S,
+    OFF_DUTY_GRACE_S, ONLINE_API_URL_ENV, PACKAGE_VERSION, PAUSED_ACTIVITY, PAUSE_HOLD_S,
+    PRODUCTION_PRESENCE_API_URL, RADIO_CLAUSE, TOKEN_SERVICE,
 };
 use freight_fate::updater::BuildInfo;
 
@@ -39,6 +39,16 @@ fn resting() -> PresenceState {
 
 fn paused() -> PresenceState {
     PresenceState::new(PAUSED_ACTIVITY, "steel coils, 45% there")
+}
+
+/// A hauling screen's report of `line`.
+fn haul(line: PresenceState) -> Option<OnlineReport> {
+    Some(OnlineReport::hauling(line))
+}
+
+/// The pause menu's report.
+fn pause(line: PresenceState) -> Option<OnlineReport> {
+    Some(OnlineReport::pause_menu(line))
 }
 
 /// A synchronous (non-threaded) service wired to a fake transport.
@@ -119,7 +129,7 @@ fn test_disabled_never_posts() {
     let transport = FakeTransport::new();
     let service = make_service(&transport, &ManualClock::new(), false, Some(identity()));
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     service.shutdown();
     assert!(transport.requests().is_empty());
 }
@@ -130,7 +140,7 @@ fn test_enabled_without_identity_stays_dormant() {
     let service = make_service(&transport, &ManualClock::new(), true, None);
     assert!(!service.enabled());
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     service.shutdown();
     assert!(transport.requests().is_empty());
 }
@@ -142,7 +152,7 @@ fn test_first_update_posts_immediately_with_credentials() {
     let transport = FakeTransport::new();
     let service = service(&transport, &ManualClock::new());
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     let request = &transport.requests()[0];
     // Production's backend or, under an override, a site's own route; both
@@ -175,7 +185,7 @@ fn test_identical_state_reposts_only_on_the_heartbeat() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     assert_eq!(transport.posts().len(), 1);
 
     // The same snapshot again, before the heartbeat: nothing new goes out.
@@ -196,11 +206,11 @@ fn test_changes_are_throttled_then_flushed() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     // A change right away is throttled...
     clock.advance(MIN_CHANGE_INTERVAL_S / 2.0);
-    service.update(Some(resting()));
+    service.update(haul(resting()));
     assert_eq!(transport.posts().len(), 1);
 
     // ...and flushes once the change window has passed.
@@ -216,7 +226,7 @@ fn test_failed_post_is_retried_on_the_heartbeat_schedule() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     assert_eq!(transport.request_count(), 1);
 
     // Not hammered while the site is down, not even on the change throttle:
@@ -242,7 +252,7 @@ fn test_a_refused_post_waits_for_the_heartbeat_but_a_new_change_does_not() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     for _ in 0..4 {
         clock.advance(MIN_CHANGE_INTERVAL_S);
         service.pump();
@@ -250,7 +260,7 @@ fn test_a_refused_post_waits_for_the_heartbeat_but_a_new_change_does_not() {
     assert_eq!(transport.request_count(), 1);
 
     // Something new to say still goes out on the change throttle.
-    service.update(Some(resting()));
+    service.update(haul(resting()));
     assert_eq!(transport.request_count(), 2);
 }
 
@@ -260,7 +270,7 @@ fn test_a_failed_sign_off_is_retried_on_the_heartbeat() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     transport.set_error(Some(NetError::http(503)));
     service.update(None);
@@ -290,7 +300,7 @@ fn test_off_duty_signs_off_after_the_grace() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     service.update(None);
     assert_eq!(transport.posts().len(), 1); // grace running; still on the board
@@ -313,12 +323,12 @@ fn test_brief_menu_detour_does_not_bounce_the_driver() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     // A two-second status-screen visit reports None, then driving again.
     service.update(None);
     clock.advance(2.0);
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(OFF_DUTY_GRACE_S);
     service.pump();
 
@@ -349,7 +359,7 @@ fn test_idle_snapshot_signs_off_and_goes_quiet() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     assert_eq!(transport.posts().len(), 1);
 
     // Half the window in: still a live driver, heartbeats keep the TTL alive.
@@ -373,14 +383,14 @@ fn test_snapshot_change_relists_an_idle_driver() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(IDLE_SIGNOFF_S);
     service.pump();
     assert_eq!(last_activity(&transport), "");
 
     // Rolling again changes the snapshot, which restarts the idle clock and
     // puts the driver back on the board within the change throttle.
-    service.update(Some(resting()));
+    service.update(haul(resting()));
     clock.advance(MIN_CHANGE_INTERVAL_S);
     service.pump();
     assert_eq!(last_activity(&transport), resting().activity);
@@ -409,14 +419,14 @@ fn test_a_new_song_does_not_keep_a_parked_truck_on_the_board() {
     let service = service(&transport, &clock);
     service.start();
     let mut song = 0;
-    service.update(Some(driving_to("song 0")));
+    service.update(haul(driving_to("song 0")));
     let step = 200.0;
     let mut t = 0.0;
     while t < IDLE_SIGNOFF_S {
         clock.advance(step);
         t += step;
         song += 1;
-        service.update(Some(driving_to(&format!("song {song}"))));
+        service.update(haul(driving_to(&format!("song {song}"))));
         service.pump();
     }
     assert_eq!(
@@ -430,13 +440,13 @@ fn test_a_new_song_does_not_keep_a_parked_truck_on_the_board() {
     for _ in 0..6 {
         clock.advance(step);
         song += 1;
-        service.update(Some(driving_to(&format!("song {song}"))));
+        service.update(haul(driving_to(&format!("song {song}"))));
         service.pump();
     }
     assert_eq!(transport.posts().len(), sent);
 
     // Pulling out is a real change and re-lists the driver.
-    service.update(Some(PresenceState::new(
+    service.update(haul(PresenceState::new(
         "Driving: Chicago to Dallas",
         &format!("steel coils, 50% there, {RADIO_CLAUSE}KVSC 88.1: song {song}"),
     )));
@@ -455,10 +465,15 @@ fn test_pause_posts_once_then_sends_no_heartbeats() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(MIN_CHANGE_INTERVAL_S);
 
-    service.update(Some(paused()));
+    // The board hears of a pause only once it outlasts the hold.
+    service.update(pause(paused()));
+    service.pump();
+    assert_eq!(transport.posts().len(), 1);
+    clock.advance(PAUSE_HOLD_S);
+    service.update(pause(paused()));
     service.pump();
     assert_eq!(last_activity(&transport), PAUSED_ACTIVITY);
     let sent = transport.posts().len();
@@ -474,7 +489,7 @@ fn test_pause_posts_once_then_sends_no_heartbeats() {
 
     // Resuming is a change like any other: the driver never left, and the
     // heartbeats pick up again from there.
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(MIN_CHANGE_INTERVAL_S);
     service.pump();
     assert_eq!(last_activity(&transport), driving().activity);
@@ -493,14 +508,16 @@ fn test_pause_left_for_the_idle_window_signs_off_once() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(MIN_CHANGE_INTERVAL_S);
-    service.update(Some(paused()));
+    service.update(pause(paused()));
+    clock.advance(PAUSE_HOLD_S);
     service.pump();
     assert_eq!(last_activity(&transport), PAUSED_ACTIVITY);
     let sent = transport.posts().len();
 
-    clock.advance(IDLE_SIGNOFF_S);
+    // Half an hour from when the pause began.
+    clock.advance(IDLE_SIGNOFF_S - PAUSE_HOLD_S);
     service.pump();
     assert_eq!(last_activity(&transport), "");
     assert_eq!(transport.posts().len(), sent + 1);
@@ -517,14 +534,15 @@ fn test_a_failed_idle_sign_off_from_a_pause_waits_for_the_heartbeat() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     clock.advance(MIN_CHANGE_INTERVAL_S);
-    service.update(Some(paused()));
+    service.update(pause(paused()));
+    clock.advance(PAUSE_HOLD_S);
     service.pump();
     let sent = transport.request_count();
 
     transport.set_error(Some(NetError::http(503)));
-    clock.advance(IDLE_SIGNOFF_S);
+    clock.advance(IDLE_SIGNOFF_S - PAUSE_HOLD_S);
     service.pump();
     assert_eq!(transport.request_count(), sent + 1);
     clock.advance(1.0);
@@ -543,7 +561,7 @@ fn test_shutdown_signs_off() {
     let transport = FakeTransport::new();
     let service = service(&transport, &ManualClock::new());
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     service.shutdown();
     assert_eq!(last_activity(&transport), "");
 }
@@ -554,15 +572,172 @@ fn test_disable_signs_off_and_reenable_resumes() {
     let clock = ManualClock::new();
     let service = service(&transport, &clock);
     service.start();
-    service.update(Some(driving()));
+    service.update(haul(driving()));
 
     service.set_enabled(false);
     assert_eq!(last_activity(&transport), "");
     assert!(!service.enabled());
 
     service.set_enabled(true);
-    service.update(Some(driving()));
+    service.update(haul(driving()));
     assert_eq!(last_activity(&transport), driving().activity);
+}
+
+// -- the duty machine through the service ---------------------------------------
+
+/// The drive's report with the truck at `mi` along the run.
+fn rolling(mi: f64) -> Option<OnlineReport> {
+    Some(OnlineReport::hauling(driving()).with_progress(mi))
+}
+
+fn terminal() -> Option<OnlineReport> {
+    Some(OnlineReport::terminal(PresenceState::new(
+        "At the terminal",
+        "Dallas service area",
+    )))
+}
+
+#[test]
+fn test_a_rolling_truck_with_an_unchanged_line_stays_on_the_board() {
+    // At real-time pacing five percent of a long run is over an hour, and
+    // the half-hour rule used to sign a moving truck off mid-run.
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    let mut mi = 0.0;
+    service.update(rolling(mi));
+    let mut t = 0.0;
+    while t < 2.0 * 3600.0 {
+        clock.advance(10.0);
+        t += 10.0;
+        mi += 0.2;
+        service.update(rolling(mi));
+        service.pump();
+    }
+    let posts = transport.posts();
+    assert!(
+        posts.iter().all(|p| p["activity"] == driving().activity),
+        "never signed off"
+    );
+    assert!(posts.len() > 40, "kept beating: {}", posts.len());
+    // Every beat after the first carries the sign of life for the site's
+    // own idle filter.
+    assert!(posts[1..].iter().all(|p| p["alive"] == json!(true)));
+    assert_eq!(service.duty_status().state.key(), "on");
+}
+
+#[test]
+fn test_alive_is_left_out_when_nothing_happened() {
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    service.update(rolling(5.0));
+    clock.advance(HEARTBEAT_INTERVAL_S);
+    service.update(rolling(5.0));
+    service.pump();
+    let posts = transport.posts();
+    assert_eq!(posts.len(), 2);
+    assert!(posts.iter().all(|p| p.get("alive").is_none()), "{posts:?}");
+}
+
+#[test]
+fn test_five_quick_pauses_inside_a_minute_post_nothing() {
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    service.update(haul(driving()));
+    for _ in 0..5 {
+        clock.advance(5.0);
+        service.update(pause(paused()));
+        service.pump();
+        clock.advance(5.0);
+        service.update(haul(driving()));
+        service.pump();
+    }
+    clock.advance(MIN_CHANGE_INTERVAL_S);
+    service.pump();
+    assert_eq!(transport.posts().len(), 1, "{:?}", transport.posts());
+}
+
+#[test]
+fn test_leaving_the_app_paused_posts_at_once() {
+    // A phone call: the pause menu opens and the system suspends the app
+    // about five seconds later. The change throttle used to hold the post
+    // past that, and the driver went off duty a few minutes into the call.
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    service.update(haul(driving()));
+    clock.advance(1.0);
+    service.update(pause(paused()));
+    clock.advance(1.0);
+    service.app_backgrounded();
+    assert_eq!(last_activity(&transport), PAUSED_ACTIVITY);
+    assert_eq!(transport.posts().len(), 2);
+    assert_eq!(service.duty_status().state.key(), "paused");
+}
+
+#[test]
+fn test_the_terminal_between_loads_keeps_the_driver_on() {
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    service.update(haul(driving()));
+    clock.advance(60.0);
+    service.update(terminal());
+    clock.advance(MIN_CHANGE_INTERVAL_S);
+    service.pump();
+    assert_eq!(last_activity(&transport), "At the terminal");
+    for _ in 0..16 {
+        clock.advance(15.0);
+        service.update(terminal());
+        service.pump();
+    }
+    service.update(haul(resting()));
+    clock.advance(MIN_CHANGE_INTERVAL_S);
+    service.pump();
+    assert_eq!(last_activity(&transport), resting().activity);
+    assert!(
+        transport
+            .posts()
+            .iter()
+            .all(|p| !p["activity"].as_str().unwrap().is_empty()),
+        "no sign-off between loads"
+    );
+}
+
+#[test]
+fn test_a_career_loaded_straight_to_the_terminal_posts_nothing() {
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = service(&transport, &clock);
+    service.start();
+    for _ in 0..10 {
+        service.update(terminal());
+        clock.advance(60.0);
+        service.pump();
+    }
+    assert!(transport.requests().is_empty());
+    assert_eq!(service.duty_status().state.key(), "off");
+}
+
+#[test]
+fn test_the_duty_machine_runs_with_presence_off() {
+    // The agent sandbox forces online services off and still reads a state.
+    let transport = FakeTransport::new();
+    let clock = ManualClock::new();
+    let service = make_service(&transport, &clock, false, Some(identity()));
+    service.update(haul(driving()));
+    assert_eq!(service.duty_status().state.key(), "on");
+    service.set_duty_clocks(Some(IDLE_SIGNOFF_S), None, None);
+    service.update(haul(driving()));
+    assert_eq!(service.duty_status().state.key(), "away");
+    assert!(transport.requests().is_empty());
 }
 
 // -- identity storage ------------------------------------------------------------

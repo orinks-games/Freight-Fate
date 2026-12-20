@@ -69,6 +69,15 @@ pub const PREVENTABLE_REPUTATION_PER_BAND: f64 = 1.5; // standing lost per band 
                                                       // second of comfortable braking" the dropped-speed-limit grace is built on, so
                                                       // the cap never snaps a speed out from under the driver.
 pub const LIMP_CAP_RAMP_MPH_PER_S: f64 = 2.0;
+/// British Columbia requires heavy commercial vehicles built after 1994,
+/// over 11,793 kg GVWR, to be limited to this speed from 2024-04-05.
+/// Sources: https://archive.news.gov.bc.ca/releases/news_releases_2020-2024/2024MOTI0044-000468.htm
+/// and https://www2.gov.bc.ca/assets/gov/driving-and-transportation/cvse/bulletins-notices-circulars/ctpm/bulletins/cvse-bulletin-05-2024-speed-limiters.pdf
+pub const BC_LIMITER_KMH: f64 = 105.0;
+/// The British Columbia limiter in miles per hour.
+pub const BC_LIMITER_MPH: f64 = BC_LIMITER_KMH / 1.609344;
+/// Full jurisdiction name returned by `Trip::state_at` for British Columbia.
+pub const BC_STATE_NAME: &str = "British Columbia";
 // Chaining up is done kneeling on the shoulder in the weather that made it
 // necessary. Real crews quote twenty to thirty minutes for a drive-axle set;
 // doing it in the dark by headlamp costs more time and much more out of the
@@ -215,6 +224,16 @@ pub const AEB_ESCALATE_CONFIRM_S: f64 = 0.5;
 // window at all. A dodgeable hazard adds LANE_TAP_CHANGE_S on top, because
 // "or change lanes" names a maneuver that takes that long to finish.
 pub const HAZARD_MIN_REACTION_S: f64 = 3.0;
+// The longest step one game frame may move the drive. A machine under load
+// can hand the game a frame several seconds long (sweep for the twelfth 2.0
+// alpha: three games and a full test run on four cores), and a hazard's
+// whole countdown fit inside it, so the automatic brake that acts a few
+// seconds before the lumber never got a frame to act in and the truck took
+// it at 59. A longer stall slows the road instead: the time past this step
+// is not simulated, the way a pause is not. A quarter second is half of
+// AEB_LEAD_S, so the brake acts at most that late; at 4 frames a second
+// and up nothing changes.
+pub const MAX_DRIVE_FRAME_S: f64 = 0.25;
 // How far a truck stopped short of the bar has to close before stopping again
 // earns another "Stopped N feet short" line. Assumed, not measured: about a
 // car length, so a crawl bobbing across the stopped line is one stop, and a
@@ -491,13 +510,18 @@ pub const KEEP_RIGHT_MIN_MPH: f64 = 45.0; // lane discipline only matters at hig
 pub const PASSING_LOOKAHEAD_MI: f64 = 0.6; // slower right-lane traffic inside this justifies the left lane
 
 pub const KEEPER_MIN_MPH: f64 = 2.0; // the speed keeper just needs the truck rolling
-                                     // How far the keeper's own trim may pull away from the feed-forward. On the
-                                     // flat at a zone speed the road itself asks for a tenth to a third of the
-                                     // pedal, so half a pedal of trim on top is a generous authority and the
-                                     // assist still reads unhurried -- which is what the number was chosen for.
-                                     // It is NOT a ceiling on the whole pedal: read that way (as it was until
-                                     // 2026-08-24) the keeper simply settled wherever half throttle balanced the
-                                     // hill and never said so.
+/// The same pick-up where the drive wheels spin on a press: a loaded truck's
+/// tap on ice spins them and leaves it at about 1 mph, under
+/// `KEEPER_MIN_MPH`, so nothing ever took over and it stood in the Seattle
+/// yard for six minutes (icy ramp drives, 2026-12-11).
+pub const KEEPER_SLICK_MIN_MPH: f64 = 0.3;
+// How far the keeper's own trim may pull away from the feed-forward. On the
+// flat at a zone speed the road itself asks for a tenth to a third of the
+// pedal, so half a pedal of trim on top is a generous authority and the
+// assist still reads unhurried -- which is what the number was chosen for.
+// It is NOT a ceiling on the whole pedal: read that way (as it was until
+// 2026-08-24) the keeper simply settled wherever half throttle balanced the
+// hill and never said so.
 pub const KEEPER_MAX_THROTTLE: f64 = 0.5;
 // How far under its number the keeper has to be falling before it owns up.
 // The same fraction of a zone speed that CRUISE_DROOP_MPH is of a highway
@@ -602,9 +626,12 @@ pub const CRUISE_BRAKE_OVER_MPH: f64 = 2.5; // retarder maxed and still this far
 pub const CRUISE_CHAIN_BRAKE_OVER_MPH: f64 = 1.0;
 pub const CRUISE_SNUB_UNDER_MPH: f64 = 0.5; // snub runs until this far back under the target
 pub const CRUISE_SNUB_BRAKE: f64 = 0.3; // a real application, not a drag
-                                        // Interactive descent control's ceiling while a grade lasts. A cap on the
-                                        // working target only -- it must never be written into the set speed.
-pub const DESCENT_SAFE_MAX_MPH: f64 = 55.0;
+/// The most service trim cruise uses closing on a lower target, as a
+/// dry-road pedal (`TruckState::assist_brake_pedal` carries it to the road).
+pub const CRUISE_CLOSE_MAX_BRAKE: f64 = 0.65;
+/// Closing on a lower target, the service trim is a dry pedal of the
+/// overspeed over this many mph, capped at `CRUISE_CLOSE_MAX_BRAKE`.
+pub const CRUISE_CLOSE_FULL_TRIM_MPH: f64 = 30.0;
 
 /// Closing on a lower target, cruise's service trim fades in from this far
 /// over and reaches its full over/30 a mile an hour later. A switched edge
@@ -698,9 +725,22 @@ pub const ACC_LIMIT_OFFSET_MPH: f64 = 5.0; // predictive ACC holds this far over
                                            // construction merge taper is deliberately absent: it posts a higher limit
                                            // ahead of the work zone, and aiming at it reached the barrels too fast.
 pub const RESTRICTED_ZONE_REASONS: [&str; 2] = ["construction", "heavy traffic"];
+/// The least road the lookahead reads for a lower limit the truck is
+/// already under: it does not build toward a number close ahead.
 pub const ACC_LIMIT_LOOKAHEAD_MIN_MI: f64 = 0.25;
+/// Real seconds adaptive cruise plans to be on a lower limit's number before
+/// its sign: the time the brake trim takes to taper onto the number, on top
+/// of the slowdown itself (`DrivingState::acc_limit_lookahead_mi`).
+/// Calibrated on the ease bench (`cruise_ease_bench`): the smallest whole
+/// number of seconds at which no case arrives more than 1 mph over.
+pub const ACC_LIMIT_MARGIN_REAL_S: f64 = 7.0;
+/// A second, lower posting that would start its own ease within this many
+/// real seconds of the first is eased for at once, as one slowdown.
+pub const ACC_LIMIT_STAIR_MERGE_REAL_S: f64 = 4.0;
 pub const ACC_LIMIT_LOOKAHEAD_MAX_MI: f64 = 1.5;
 pub const ACC_LIMIT_LOOKAHEAD_STEP_MI: f64 = 0.1;
+/// The resolution the lookahead finds a sign to, once a probe has found it.
+pub const ACC_LIMIT_SIGN_STEP_MI: f64 = 0.01;
 pub const ACC_LIMIT_COMFORT_DECEL_MPS2: f64 = 1.0;
 pub const ACC_FOLLOW_DECEL_MPS2: f64 = 0.35; // gentle planned deceleration while closing on a lead
 pub const ACC_FOLLOW_CUE_COOLDOWN_S: f64 = 30.0; // minimum quiet time between "Traffic ahead" cues
@@ -804,11 +844,18 @@ pub const PULL_OVER_FORCED_STOP_S: f64 = 10.0;
 pub const PURSUIT_RUN_S: f64 = 12.0;
 pub const PURSUIT_RUN_MIN_MPH: f64 = 30.0;
 pub const FAILURE_TO_STOP_DAMAGE_PCT: f64 = 12.0;
-pub const FAILURE_TO_STOP_PROCESSING_MIN: f64 = 180.0;
+pub const FAILURE_TO_STOP_PROCESSING_MIN: f64 = 720.0;
 pub const WEIGH_STATION_NOTICE_MI: f64 = 2.0;
 // The sim layer owns the number: the scale reminder's real-time hold lets go
 // at the same speed a crossing stops counting as a bypass.
 pub const WEIGH_STATION_BYPASS_MPH: f64 = SCALE_BYPASS_MPH;
+// Customs times live with the deadline that books them; their provenance
+// is there (`ff_core::models::jobs::cross_border`).
+pub const BORDER_PRIMARY_MIN: f64 = ff_core::models::jobs::cross_border::CUSTOMS_PRIMARY_MIN;
+pub const BORDER_SECONDARY_EXTRA_MIN: f64 =
+    ff_core::models::jobs::cross_border::CUSTOMS_SECONDARY_EXTRA_MIN;
+pub const BORDER_SECONDARY_REFERRAL_CHANCE: f64 =
+    ff_core::models::jobs::cross_border::CUSTOMS_SECONDARY_REFERRAL_CHANCE;
 // A bypass is caught, not certain. The scale house has plate readers and
 // weigh-in-motion sensors watching the bypass lane, and dispatches a unit up
 // the corridor after a truck that ran it -- but a unit still has to catch up,

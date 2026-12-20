@@ -135,11 +135,14 @@ const SAMPLE_RAMPS: &[(&str, f64, f64)] = &[
     ("reno_nv_us:fernley_nv_us", 5.4, 45.0),
 ];
 /// Real town zones from the same sample that must stay: Goldfield and Beatty
-/// on US-95, and Plummer on US-95 in Idaho (35 in the October read), which
-/// the screen names (the map tags the highway there with a different limit)
-/// and the town beside it keeps.
+/// on US-95, and Plummer on US-95 in Idaho, which the screen names (the map
+/// tags the highway there with a different limit) and the town beside it
+/// keeps. Plummer was a 35 from mile 81.9 in the October read; the
+/// 2026-11-30 read, sampled along the road, finds the 25 OpenStreetMap tags
+/// on 10th Street (US 95) from mile 82.1, and the 45 and 35 steps before it
+/// are too short to be played.
 const KNOWN_REAL: &[(&str, f64, f64)] = &[
     ("reno_nv_us:las_vegas_nv_us", 259.6, 25.0),
     ("reno_nv_us:las_vegas_nv_us", 325.9, 25.0),
-    ("lewiston_id_us:coeur_d_alene_id_us", 81.9, 35.0),
+    ("lewiston_id_us:coeur_d_alene_id_us", 82.1, 25.0),
 ];

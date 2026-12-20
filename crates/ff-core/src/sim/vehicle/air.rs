@@ -242,30 +242,24 @@ impl TruckState {
         self.sync_air_compressor();
     }
 
-    // The air horn draws off the same tanks as the service brakes -- one
-    // small valve against four brake chambers, so it is charged at half the
-    // hold rate of a full brake application (an in-model ratio, stated as
-    // such). Leaning on the horn for a minute costs real air; a blast costs
-    // almost nothing; the existing low-air machinery does any warning
-    // (Brandon, 2026-08-20: same air for brakes and horn, like a real truck).
+    // Model the horn as a protected accessory on the tractor. A short tap
+    // barely moves the gauge. With the engine off, a minute costs 7.5 psi
+    // on the primary side. Both the ratio and cutoff are game tuning.
     pub const HORN_AIR_PSI_PER_S: f64 = 0.125;
-    // FMVSS 121 requires accessories to be pressure-protected so they can
-    // never deplete the brake circuits: a pressure protection valve closes
-    // and the HORN goes silent, the brakes keep their air. Typical closing
-    // pressures sit around 70 psi. So the honk-to-zero spring-brake lockout
-    // is mechanically impossible on a compliant tractor -- the first version
-    // of this feature got that wrong and a realism audit caught it
-    // (2026-08-20; 49 CFR 571.121 and NHTSA interpretation nht95-2.25).
     pub const HORN_PROTECTION_PSI: f64 = 70.0;
 
     /// Whether the pressure protection valve is still feeding the horn.
     pub fn horn_available(&self) -> bool {
-        self.air_pressure_psi() > Self::HORN_PROTECTION_PSI
+        self.primary_air_psi.min(self.secondary_air_psi) > Self::HORN_PROTECTION_PSI
     }
 
     pub(crate) fn consume_brake_air(&mut self, dt: f64) {
         if self.horn_on && self.horn_available() {
-            let draw = Self::HORN_AIR_PSI_PER_S * dt;
+            // Stop *both* draws at the instant either side closes the valve,
+            // even on a long step. The service brakes still have full access.
+            let draw = (Self::HORN_AIR_PSI_PER_S * dt.max(0.0))
+                .min(self.primary_air_psi - Self::HORN_PROTECTION_PSI)
+                .min(2.0 * (self.secondary_air_psi - Self::HORN_PROTECTION_PSI));
             self.primary_air_psi -= draw;
             self.secondary_air_psi -= draw * 0.5;
         }
@@ -292,5 +286,49 @@ impl TruckState {
         self.secondary_air_psi = self.clamp_air_psi(self.secondary_air_psi);
         self.trailer_air_psi = self.clamp_air_psi(self.trailer_air_psi);
         self.last_service_air_application = application;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn horn_protects_both_tractor_tanks_even_across_a_long_step() {
+        for (primary, secondary, after) in [(70.5, 90.0, (70.0, 89.75)), (90.0, 70.5, (89.0, 70.0))]
+        {
+            let mut truck = TruckState {
+                primary_air_psi: primary,
+                secondary_air_psi: secondary,
+                trailer_air_psi: 48.0,
+                horn_on: true,
+                ..TruckState::default()
+            };
+            assert!(truck.horn_available());
+            truck.consume_brake_air(90.0);
+            assert_eq!((truck.primary_air_psi, truck.secondary_air_psi), after);
+            assert_eq!(truck.trailer_air_psi, 48.0);
+            assert!(!truck.horn_available());
+            truck.consume_brake_air(5.0);
+            assert_eq!((truck.primary_air_psi, truck.secondary_air_psi), after);
+        }
+    }
+
+    #[test]
+    fn horn_protection_leaves_the_brakes_and_compressor_working() {
+        let mut truck = TruckState::default();
+        truck.set_air_pressure_psi(TruckState::HORN_PROTECTION_PSI);
+        truck.horn_on = true;
+        truck.brake = 1.0;
+        truck.consume_brake_air(0.1);
+        assert!(truck.primary_air_psi < TruckState::HORN_PROTECTION_PSI);
+        assert!(!truck.horn_available());
+        truck.brake = 0.0;
+        truck.horn_on = false;
+        truck.start_engine();
+        for _ in 0..100 {
+            truck.update_air_system(0.1);
+        }
+        assert!(truck.horn_available());
     }
 }

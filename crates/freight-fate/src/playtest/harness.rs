@@ -272,6 +272,10 @@ pub struct StartDelivery {
     pub arm_speed_control_on_deadhead: bool,
     pub walk_around_trailer: bool,
     pub refuse_bad_trailer: bool,
+    /// Spend declines until dispatch assigns a load at least this long, for
+    /// a scenario that needs more road than the nearest neighbour gives
+    /// (a co-driver, a second shift).
+    pub min_load_mi: Option<f64>,
 }
 
 impl Default for StartDelivery {
@@ -285,6 +289,7 @@ impl Default for StartDelivery {
             arm_speed_control_on_deadhead: false,
             walk_around_trailer: false,
             refuse_bad_trailer: false,
+            min_load_mi: None,
         }
     }
 }
@@ -594,6 +599,14 @@ impl PlaytestHarness {
         start_mi
     }
 
+    /// Put a drive the caller built at the wheel, skipping the menus: a
+    /// pickup, or any phase the board seams below do not build.
+    pub fn start_drive_state(&mut self, drive: DrivingState) {
+        self.app.push_state(drive);
+        self.driving = self.app.state();
+        self.neutralize_random_trip_friction();
+    }
+
     /// Set up a delivery on a specific supported route, skipping the menus.
     ///
     /// Useful for exercising one corridor's routing/data (e.g. a leg whose
@@ -694,10 +707,11 @@ impl PlaytestHarness {
             self.key(key_event(key, Some(ch)));
         }
         self.key(key_event(Key::Return, None));
-        // Career start, home terminal, home city: three confirmations.
+        // Home region and home city take their defaults; the career start
+        // is Northstar, the default start, wherever the picker sorts it.
         self.key(key_event(Key::Return, None));
         self.key(key_event(Key::Return, None));
-        self.key(key_event(Key::Return, None));
+        self.select_menu_item_starting("Northstar");
         assert!(
             self.state_is::<CityMenuState>(),
             "the new-career flow did not land at the terminal"
@@ -718,9 +732,18 @@ impl PlaytestHarness {
         if assigned {
             // New company hires are assigned a load: job_rank spends declines
             // to reach an alternative instead of browsing the board.
-            self.accept_assigned_job(setup.job_rank, setup.arm_speed_control_on_deadhead);
+            self.accept_assigned_job(
+                setup.job_rank,
+                setup.arm_speed_control_on_deadhead,
+                setup.min_load_mi,
+            );
         } else {
             self.choose_unlocked_job(setup.job_rank);
+        }
+        if self.state_is::<crate::states::city::TourOfferState>() {
+            // From level 3 a board can offer its load as leg 1 of a two-load
+            // tour. The harness stages one delivery, so it takes that leg alone.
+            self.select_menu_item_starting("Take first leg only");
         }
         if self.state_is::<PickupFacilityState>() {
             // A load staged at the home yard opens the shipping office in
@@ -728,10 +751,15 @@ impl PlaytestHarness {
             // where the drive below would have taken it.
             assert!(
                 !setup.arm_speed_control_on_deadhead,
-                "this career's assigned load is staged at the yard; there is no                  deadhead to arm speed control on"
+                "this career's assigned load is staged at the yard; there is no deadhead \
+                 to arm speed control on"
             );
         } else {
-            assert!(self.state_is::<DrivingState>(), "the board did not drive");
+            assert!(
+                self.state_is::<DrivingState>(),
+                "the board did not drive: {:?}",
+                self.menu_labels()
+            );
             self.driving = self.app.state();
             assert_eq!(self.read_drive(|d| d.phase), "pickup");
 
@@ -1412,7 +1440,7 @@ impl PlaytestHarness {
         panic!("Job index {target_index} not keyboard reachable");
     }
 
-    fn accept_assigned_job(&mut self, rank: usize, need_deadhead: bool) {
+    fn accept_assigned_job(&mut self, rank: usize, need_deadhead: bool, min_mi: Option<f64>) {
         use crate::states::city::JobBoardState;
 
         // The harness stages FREIGHT runs: if dispatch's assignment is a
@@ -1424,6 +1452,7 @@ impl PlaytestHarness {
             let skip = self.with_state::<JobBoardState, _>(|board, ctx| {
                 !board.jobs.is_empty()
                     && (board.assigned_job().bobtail
+                        || min_mi.is_some_and(|mi| board.assigned_job().distance_mi < mi)
                         || (need_deadhead && board.assigned_load_is_staged_here(ctx)))
             });
             if !skip || !self.move_to_decline() {
@@ -1531,6 +1560,9 @@ impl PlaytestHarness {
         // unreachable and got written up as a strict xfail against the game
         // rather than against this loop.
         self.with_drive(|drive, ctx| {
+            // The lines that follow a crossing call (time zone, units,
+            // hours) wait in their own queue, which the real frame drains.
+            drive.update_after_crossing(ctx, DT);
             drive.update_ambient_events(ctx, DT);
             drive.update_hazard(ctx, DT);
             if drive.hazard_deadline.is_some() {

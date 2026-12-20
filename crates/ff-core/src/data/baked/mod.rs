@@ -112,16 +112,52 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 8: a landmark carries the directions it is heard in (`directions`).
 ///
-/// 9: a corridor carries how many speed-limit postings the load-time artifact
-/// fold removed (`speed_limits_folded`).
+/// 9: a leg carries the truck rules at its real tunnels and bridges
+/// (`crossings`).
 ///
-/// 10: a corridor carries the county each stretch runs through (`counties`).
+/// 10: a corridor carries how many speed-limit postings the load-time
+/// artifact fold removed (`speed_limits_folded`).
 ///
-/// 11: a corridor carries its HPMS surface runs and structures (`pavement`).
+/// 11: a crossing carries its published wind levels (`wind`).
 ///
-/// 12: a pavement run carries its HPMS build and improvement years, and a
+/// 12: a crossing carries the loads it escorts in any weather (`escort`).
+///
+/// 13: a crossing names the hazard classes it bans (`banned_classes`,
+/// `bulk_banned_classes`), escorts by class, and keeps class hours
+/// (`hazmat_hours`).
+///
+/// 14: a crossing names the classes it allows only in small amounts
+/// (`limited_classes`, `limited_text`).
+///
+/// 15: a corridor carries the county each stretch runs through (`counties`).
+///
+/// 16: a corridor carries its HPMS surface runs and structures (`pavement`).
+///
+/// 17: a stop says how its vehicle access was decided
+/// (`vehicle_access_basis`).
+///
+/// 18: a pavement run carries its HPMS build and improvement years, and a
 /// structure its National Bridge Inventory deck, record and grating span.
-pub const FORMAT_VERSION: u32 = 12;
+///
+/// 19: a corridor carries its named bridges (`bridges`).
+///
+/// 20: a landmark carries a water crossing's far shore, kind and why it is
+/// not spoken (`to_mi`, `water`, `silent`).
+///
+/// 21: an exit carries the code of the state or province it is in
+/// (`state`), so its route refs are said as words.
+///
+/// 22: a facility approach carries its outbound chain (`departure`).
+///
+/// 23: a lane segment says whether its directional counts run with the leg
+/// (`sides_follow_leg`).
+///
+/// 24: a corridor's terrain class carries the class of each stretch
+/// (`stretches`).
+///
+/// 25: a facility street carries each change of limit along it
+/// (`limit_changes`).
+pub const FORMAT_VERSION: u32 = 25;
 
 const HEADER_LEN: usize = 32;
 
@@ -148,9 +184,14 @@ pub const SECTION_LOCAL_GEOMETRY: &str = "local_geometry";
 pub const TEXT_FILES: &[&str] = &[
     "street_limits.json",
     "buffs.json",
+    "carriers.json",
+    "border_yards.json",
+    "ferries.json",
+    "freight_geography.json",
     "channel3000.json",
     "radio_catalog.json",
     "radio_imported.json",
+    "radio_imported_canada.json",
     "radio_community.json",
 ];
 

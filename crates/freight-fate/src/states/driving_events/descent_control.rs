@@ -7,6 +7,7 @@
 //! Severity Rating System's rule run on the truck's own brake heat model
 //! (see `ff_core::sim::vehicle::descent` for the method and its sources).
 
+use ff_core::sim::slick_stretch::{is_slick, SlickEvent};
 use ff_core::sim::transmission::JAKE_MAX_RPM;
 use ff_core::sim::trip::is_highway_zone_reason;
 use ff_core::speech_pacing::SpeechCategory;
@@ -14,11 +15,12 @@ use ff_core::speech_pacing::SpeechCategory;
 use crate::app::{GameContext, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
+use crate::states::driving_updates::AUTO_JAKE_UNDER_MPH;
 
 impl DrivingState {
     /// The speed descent control is actually working to: the set speed
     /// under the posted cap cruise keeps, the grade's safe descent speed,
-    /// and any ceiling a brake or the interactive level put on this grade.
+    /// and any ceiling a brake put on this grade.
     ///
     /// The posted cap is here because it is what the truck holds. "Descent
     /// control holding 85 miles per hour" was said on a 5.8 percent grade
@@ -59,6 +61,36 @@ impl DrivingState {
             let top_rpm = JAKE_MAX_RPM - 2.0 * DESCENT_RPM_GUARD;
             truck.speed_mph() * (1.0 - top_rpm / rpm)
         })
+    }
+
+    /// Is the truck in a gear too low for the number descent control holds?
+    ///
+    /// True when the top speed of the gear (the revs a guard band under the
+    /// retarder's ceiling, as `held_gear_overspeed_mph` reads it) falls more
+    /// than the retarder's under band short of that number. Off a 7.3
+    /// percent pitch held at 20 mph onto a 5 percent one held at 45, sixth
+    /// gear tops out at 23: holding it there pinned the truck at 23 on the
+    /// retarder while the box waited for revs it was never allowed to reach
+    /// (Coquihalla, map roadmap drive, 2026-12-10). A driver takes a taller
+    /// gear there, and so does the box once descent control lets it.
+    ///
+    /// Read off the gear's ratio rather than the revs, so a truck dragged
+    /// to a stop in first still reads first gear as short of the number.
+    pub fn held_gear_short_of_number(&self) -> bool {
+        let truck = &self.trip.truck;
+        let tr = &truck.transmission;
+        let ratio = if tr.gear >= 1 {
+            tr.ratio_for(tr.gear).abs()
+        } else {
+            0.0
+        };
+        if !tr.automatic || ratio <= 0.0 || tr.gear >= tr.num_gears() {
+            return false;
+        }
+        let top_rpm = JAKE_MAX_RPM - 2.0 * DESCENT_RPM_GUARD;
+        let top_mps = top_rpm / 60.0 / ratio * std::f64::consts::TAU * truck.specs.wheel_radius_m;
+        let top_mph = top_mps * 2.23694;
+        top_mph < self.descent_hold_mph() - AUTO_JAKE_UNDER_MPH
     }
 
     /// The safe descent speed for the hill under and just ahead of the
@@ -103,13 +135,28 @@ impl DrivingState {
 
     /// The steepest grade (a fraction, negative) under the truck and inside
     /// the grade advisory's look-ahead, when it is a descent-control grade.
+    ///
+    /// Only a stretch that starts a descent lasting `GRADE_WARN_MIN_RUN_MI`
+    /// counts, the run the grade advisory and `retarder_warranted` already
+    /// ask for. A quarter-mile pitch that is steep for a moment between two
+    /// level stretches is not a hill to set a speed for: read as one, it
+    /// gave the steepest number a safe descent speed and cruise set the
+    /// retarder at full stage over nearly level road (player report and its
+    /// log, 2026-12-09: stage three at 6.5 percent, released a third of a
+    /// mile later on a 1.2 percent rise). A short pitch inside a long
+    /// descent still counts, because the descent around it carries the run,
+    /// and so does the bottom of a long one: the run is the whole descent a
+    /// stretch sits in, behind it as well as past it.
     pub fn steep_descent_ahead(&self) -> Option<f64> {
         let here = self.trip.position_mi;
         let end = self.trip.total_miles().min(here + GRADE_WARN_LOOKAHEAD_MI);
-        let mut steepest = self.trip.grade_at(here);
-        let mut probe = here + GRADE_WARN_STEP_MI / 2.0;
+        let mut steepest = 0.0f64;
+        let mut probe = here;
         while probe <= end {
-            steepest = steepest.min(self.trip.grade_at(probe));
+            let grade = self.trip.grade_at(probe);
+            if grade < steepest && self.descent_spans(probe, GRADE_WARN_MIN_RUN_MI) {
+                steepest = grade;
+            }
             probe += GRADE_WARN_STEP_MI / 2.0;
         }
         // The same entry line the control itself engages at: shallower than
@@ -131,8 +178,8 @@ impl DrivingState {
     /// "Descent control can't hold this grade. Brake." is the
     /// loudest thing the assist says, and it used to be a single frame's
     /// arithmetic: speed over the ceiling by ten. On the interactive level
-    /// that ceiling is [`DESCENT_SAFE_MAX_MPH`], imposed the moment a
-    /// downgrade starts, so on a 75 mph road with cruise set at 80 the sum was
+    /// that ceiling was a flat 55, imposed the moment a
+    /// downgrade started, so on a 75 mph road with cruise set at 80 the sum was
     /// already true on the first frame of every dip -- before the control had
     /// done anything, and while it was about to do it. The owner heard it
     /// three times in a minute on I-70 west of Vail (2026-08-24) and the G key
@@ -173,8 +220,8 @@ impl DrivingState {
     /// dip. A number already said is not news; a new one is, whenever it
     /// comes, which is why this has no cooldown of its own.
     ///
-    /// And only descent control's OWN number: the hill's safe descent speed,
-    /// interactive's ceiling, or a brake's capture. Where none of them binds,
+    /// And only descent control's OWN number: the hill's safe descent speed
+    /// or a brake's capture. Where none of them binds,
     /// cruise is holding its own target down the grade, and "holding 70" on
     /// a 65 road named the limit plus five -- a number cruise already had
     /// and the hill never asked for (descent bench, 2026-09-24).
@@ -213,7 +260,8 @@ impl DrivingState {
         let descending = descent_level != "off"
             && (self.trip.truck.grade <= -DESCENT_CONTROL_GRADE
                 || (self.descent_control_active && self.on_downgrade()));
-        self.trip.truck.descent_gear_hold = descending && self.cruise_mph.is_some();
+        self.trip.truck.descent_gear_hold =
+            descending && self.cruise_mph.is_some() && !self.held_gear_short_of_number();
         if descending && self.cruise_mph.is_some() {
             if braking && matches!(descent_level.as_str(), "balanced" | "interactive") {
                 self.descent_control_active = true;
@@ -221,8 +269,7 @@ impl DrivingState {
                 let previous = self.cruise_descent_mph;
                 self.descent_capture_active = true;
                 // A CAP FOR THIS GRADE, never a rewrite of the driver's set
-                // speed -- the same correction the interactive branch below
-                // already carries, which this one was missed out of. Assigning
+                // speed. Assigning
                 // into cruise_mph made every brake on a downgrade permanent
                 // and cumulative: 65 becomes 55 on one hill, 49 on the next,
                 // and cruise never climbs back on the flat because 49 IS the
@@ -257,21 +304,13 @@ impl DrivingState {
                 return true;
             }
             self.descent_capture_active = false;
-            if descent_level == "interactive" {
-                // A cap that lives as long as the grade does, not a rewrite
-                // of the driver's set speed. It used to assign straight into
-                // _cruise_mph, so one 3 percent dip on a 65 road knocked
-                // cruise down to 55 permanently -- on the flat, uphill, the
-                // rest of the run (bench trace, 2026-07-25: 62 set, 55 held
-                // ever after). The driver's number now survives the hill.
-                // Never above a cap the driver's own brake already set on
-                // this grade: capture is an instruction, not a suggestion.
-                // Set before the number is spoken, so the first line names it.
-                self.cruise_descent_mph = Some(
-                    DESCENT_SAFE_MAX_MPH
-                        .min(self.cruise_descent_mph.unwrap_or(DESCENT_SAFE_MAX_MPH)),
-                );
-            }
+            // No flat ceiling on Strong. It used to cap every grade of 2.5
+            // percent or more at 55, whatever the truck weighed, so an empty
+            // pickup on I-90's 4 percent dips into Sheridan braked from 62
+            // to 55 again and again with nothing on the road to slow for
+            // (owner's log, 2026-12-10). The hill's own safe descent speed,
+            // worked from the truck's weight and brakes, is the number to
+            // hold; Strong's difference is that it brakes for it sooner.
             if !self.descent_control_active {
                 self.descent_control_active = true;
                 self.say_descent_hold(ctx);
@@ -294,7 +333,7 @@ impl DrivingState {
                 limit_state = "gear".to_string();
                 limit_message = "Descent control needs a lower gear.".to_string();
                 self.descent_beaten_s = 0.0; // a different limit; not this count
-            } else if self.trip.truck.grip < 0.55 {
+            } else if is_slick(self.trip.truck.grip) {
                 limit_state = "traction".to_string();
                 limit_message = "Low traction limits descent control.".to_string();
                 self.descent_beaten_s = 0.0;
@@ -315,7 +354,8 @@ impl DrivingState {
                         // the pedal and pumped it on a grade the retarder
                         // could not hold: air is charged per application.
                         let feather = (speed - safe_target - 7.0).min(1.0);
-                        let brake = feather * 0.7f64.min((speed - safe_target) / 25.0);
+                        let dry = 0.7f64.min((speed - safe_target) / 25.0);
+                        let brake = feather * self.trip.truck.assist_brake_pedal(dry);
                         self.trip.truck.brake = self.trip.truck.brake.max(brake);
                     }
                 }
@@ -325,9 +365,19 @@ impl DrivingState {
                 }
             }
             if limit_state != self.descent_limit_state {
+                // Traction is the road's fact, not the grade's: said once a
+                // slick stretch, though descent control lets go between
+                // grades and clears its state (alpha 14 sweep, 2026-12-11:
+                // the line every 40 seconds down one icy road). The other
+                // two speak on every change, as before.
+                let traction = limit_state == "traction";
+                let told = traction && self.slick_stretch.told();
                 self.descent_limit_state = limit_state;
-                if !limit_message.is_empty() {
+                if !limit_message.is_empty() && !told {
                     self.say_safety_interrupt(ctx, &limit_message);
+                    if traction {
+                        self.slick_stretch = self.slick_stretch.next(SlickEvent::Told);
+                    }
                 }
             }
         } else if self.descent_control_active {

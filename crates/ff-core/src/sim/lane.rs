@@ -125,6 +125,49 @@ pub const ASSIST_OFFSET_GAIN: f64 = 0.7;
 pub const ASSIST_YAW_GAIN: f64 = 3.0;
 pub const FPS_PER_MPH: f64 = 1.466_667;
 pub const G_FPS2: f64 = 32.174;
+/// How slowly the "steady" part of the tractor's lateral acceleration
+/// follows the real one, seconds. What a bend holds for many seconds is
+/// steady and a set of doubles tracks it; what changes faster than this -- a
+/// lane change, a swerve, a sudden correction -- is the transient that swings
+/// the rear trailer of a set (rearward amplification). ASSUMED: a lane change
+/// takes a few seconds, and the SAE J2179 test FHWA cites runs one in 200 ft
+/// at 55 mph, about 2.5 seconds.
+pub const LATERAL_STEADY_TAU_S: f64 = 3.0;
+/// How fast the steer the rear trailer of a set of doubles feels can build,
+/// g per second. A steering key is a switch: it puts the tractor at the
+/// driver's lateral cap on the first frame, a step no real hand on a wheel
+/// makes, and a step read straight into rearward amplification whipped a
+/// loaded set of pups on every keyboard lane change. The rear trailer
+/// instead feels the tractor's lateral acceleration rate-limited to this
+/// slew, so a tap of a tenth or two of a second stays small while a held
+/// full-lock swerve, an S-swerve or a partial-assist snap-back still builds
+/// past the whip threshold. ASSUMED; not calibrated against a measurement.
+pub const REAR_WHIP_STEER_SLEW_G_PER_S: f64 = 0.3;
+
+/// How much quick steer the rear trailer of a set of doubles can take at the
+/// tractor, for partial lane keeping to ease the driver's steer to
+/// (`TruckState::rear_trailer_steer_limit` works it out from the set).
+///
+/// The rear trailer whips when `(steer + gust * gust_gain) * amplification`
+/// passes its threshold, so the room the steer has left this frame is
+/// `steer_g` less the gust's share ([`Self::allowance`]).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct RearSteerLimit {
+    /// The quick steer at the tractor, g, that leaves the rear trailer its
+    /// stated share under the whip threshold in still air.
+    pub steer_g: f64,
+    /// What the gust counts for against the same threshold, relative to the
+    /// steer: the light-set multiplier.
+    pub gust_gain: f64,
+}
+
+impl RearSteerLimit {
+    /// The quick steer left to the driver with the gust shoving
+    /// `wind_lateral_g` this frame, g, never below zero.
+    pub fn allowance(&self, wind_lateral_g: f64) -> f64 {
+        (self.steer_g - wind_lateral_g.abs() * self.gust_gain).max(0.0)
+    }
+}
 
 /// Only the modes where the driver does the lane work have a drift model.
 /// "full" is absent on purpose: it pins the offset to lane centre. The
@@ -183,7 +226,13 @@ pub fn tracking_steer_rad(road_curvature: f64) -> f64 {
 
 pub const DEFAULT_LANE_COUNT: i64 = 2;
 
-/// Spoken name for a lane index: right, left, or middle.
+/// Spoken name for a lane index on a road `count` lanes wide.
+///
+/// Two lanes are right and left; three are right, middle and left. Four or
+/// more keep right and left for the edge lanes and count the inner lanes from
+/// the right: five lanes are right, second, third, fourth, left (owner
+/// approved, 2026-12-09). "Middle" stops meaning one lane once there are
+/// two between the edges.
 ///
 /// A single-lane road has no sides to name. Calling it "the right lane"
 /// invites the driver to wonder what is in the left one when there is no
@@ -200,7 +249,22 @@ pub fn lane_label(index: i64, count: i64) -> &'static str {
     if index >= count - 1 {
         return "left";
     }
-    "middle"
+    if count == 3 {
+        return "middle";
+    }
+    // Inner lanes counted from the right lane. The map carries at most nine
+    // lanes a side ([`crate::sim::trip_models::MAX_MAPPED_LANES`]), so the
+    // eighth is the last inner lane there is. Each word is its own literal so
+    // the translation catalog finds it.
+    match index {
+        1 => "second",
+        2 => "third",
+        3 => "fourth",
+        4 => "fifth",
+        5 => "sixth",
+        6 => "seventh",
+        _ => "eighth",
+    }
 }
 
 /// How a readout names the lane the truck is in, article included.
@@ -224,8 +288,50 @@ pub fn in_lane_phrase(index: i64, count: i64) -> &'static str {
     match lane_label(index, count) {
         "right" => "In the right lane",
         "left" => "In the left lane",
-        _ => "In the middle lane",
+        "middle" => "In the middle lane",
+        "second" => "In the second lane",
+        "third" => "In the third lane",
+        "fourth" => "In the fourth lane",
+        "fifth" => "In the fifth lane",
+        "sixth" => "In the sixth lane",
+        "seventh" => "In the seventh lane",
+        _ => "In the eighth lane",
     }
+}
+
+/// "Staying in the right lane.", whole for each lane like
+/// [`in_lane_phrase`]: the line when a pass is called off and the truck
+/// keeps the lane it is in.
+pub fn staying_in_lane_line(index: i64, count: i64) -> &'static str {
+    if count <= 1 {
+        return "Staying in the lane.";
+    }
+    match lane_label(index, count) {
+        "right" => "Staying in the right lane.",
+        "left" => "Staying in the left lane.",
+        "middle" => "Staying in the middle lane.",
+        "second" => "Staying in the second lane.",
+        "third" => "Staying in the third lane.",
+        "fourth" => "Staying in the fourth lane.",
+        "fifth" => "Staying in the fifth lane.",
+        "sixth" => "Staying in the sixth lane.",
+        "seventh" => "Staying in the seventh lane.",
+        _ => "Staying in the eighth lane.",
+    }
+}
+
+/// The lane for a status readout: "right lane of two", "second lane of
+/// five", "the lane" on a one-lane road. The agent server's `status` reports
+/// it, so a script can tell the five lanes apart.
+pub fn lane_of_count(index: i64, count: i64) -> String {
+    if count <= 1 {
+        return "the lane".to_string();
+    }
+    format!(
+        "{} lane of {}",
+        lane_label(index, count),
+        crate::data::world_models::lane_word(count)
+    )
 }
 
 /// Small deterministic lane simulation for audio-only steering cues.
@@ -275,6 +381,36 @@ pub struct LaneKeeping {
     gust_timer: f64,
     off_road_timer: f64,
     event_cooldown: f64,
+    /// The tractor's lateral acceleration last update, g, signed like the
+    /// heading (positive to the right). Zero when no drift model runs.
+    pub lateral_g: f64,
+    /// The driver's share of [`Self::lateral_g`] (no bend-tracking steer),
+    /// rate-limited to [`REAR_WHIP_STEER_SLEW_G_PER_S`]: the steer the rear
+    /// trailer of a set of doubles feels, g, signed.
+    pub rear_steer_g: f64,
+    /// Set by the driving state every frame, before `update`: what the rear
+    /// trailer of a set of doubles can take from a steer, while partial
+    /// lane keeping is steering for the driver. None otherwise, and the
+    /// driver's steer is not eased.
+    ///
+    /// When present, the driver's share of the yaw is held so the driver's
+    /// lateral acceleration stays within the steady part
+    /// ([`LATERAL_STEADY_TAU_S`]) plus or minus the allowance
+    /// ([`RearSteerLimit::allowance`]). [`Self::rear_steer_g`] slews toward
+    /// the driver's lateral acceleration and never passes it, and the steady
+    /// part follows it, so [`Self::transient_lateral_g`] stays at or under
+    /// the allowance -- exactly while the allowance holds still, and closing
+    /// back in at the slew when a gust shrinks it from one frame to the next.
+    /// The bend's own steer is never eased: it is not the driver's.
+    pub rear_steer_limit: Option<RearSteerLimit>,
+    steady_lateral_g: f64,
+    /// How hard the crosswind gust is shoving sideways this update, g,
+    /// unsigned: the rate the gust's sideways speed is changing. The tractor
+    /// already drifts with the gust through `drift_rate`; this is the same
+    /// push read as an acceleration, for the rear trailer of a set of
+    /// doubles, which the lane model does not steer.
+    pub wind_lateral_g: f64,
+    wind_lateral_fps: Option<f64>,
 }
 
 impl Default for LaneKeeping {
@@ -311,7 +447,28 @@ impl LaneKeeping {
             gust_timer: 0.0,
             off_road_timer: 0.0,
             event_cooldown: 0.0,
+            lateral_g: 0.0,
+            rear_steer_g: 0.0,
+            rear_steer_limit: None,
+            steady_lateral_g: 0.0,
+            wind_lateral_g: 0.0,
+            wind_lateral_fps: None,
         }
+    }
+
+    /// The part of the steer the rear trailer feels ([`Self::rear_steer_g`])
+    /// that is a quick steer rather than a bend held steady, g, unsigned.
+    /// See [`LATERAL_STEADY_TAU_S`] and [`REAR_WHIP_STEER_SLEW_G_PER_S`].
+    pub fn transient_lateral_g(&self) -> f64 {
+        (self.rear_steer_g - self.steady_lateral_g).abs()
+    }
+
+    fn clear_lateral(&mut self) {
+        self.lateral_g = 0.0;
+        self.rear_steer_g = 0.0;
+        self.steady_lateral_g = 0.0;
+        self.wind_lateral_g = 0.0;
+        self.wind_lateral_fps = None;
     }
 
     /// Whether a hold is following the road through a turn (see
@@ -402,12 +559,14 @@ impl LaneKeeping {
             self.offset = 0.0;
             self.yaw_rad = 0.0;
             self.off_road_timer = 0.0;
+            self.clear_lateral();
             return false;
         };
 
         let mph = speed_mps * MPH_PER_MPS;
         if mph < 2.0 {
             self.off_road_timer = 0.0;
+            self.clear_lateral();
             return false;
         }
         let fps = mph * FPS_PER_MPH;
@@ -425,6 +584,15 @@ impl LaneKeeping {
             self.gust_target = self.rng.uniform(-1.0, 1.0);
         }
         self.gust += (self.gust_target - self.gust) * (dt / 1.5).min(1.0);
+        // The gust's sideways speed on the truck before any assist damps the
+        // drift it causes (the assist steers the tractor; it does not stop
+        // the air). Its rate of change is the shove, in g.
+        let wind_fps = wind * self.gust * WIND_RATE * HALF_LANE_FT;
+        self.wind_lateral_g = match self.wind_lateral_fps {
+            Some(before) if dt > 0.0 => ((wind_fps - before) / dt).abs() / G_FPS2,
+            _ => 0.0,
+        };
+        self.wind_lateral_fps = Some(wind_fps);
 
         // What the driver asked the front axle for, plus whatever partial
         // lane keeping is contributing, capped so a held key is a steering
@@ -494,8 +662,26 @@ impl LaneKeeping {
         // is not, or a bend could not be held at the speed its own advisory
         // names. Both together still stop at the rollover ceiling.
         let driver_cap = rate_at(MAX_STEER_LATERAL_G);
-        let mut yaw_rate =
-            (fps * commanded.tan() / WHEELBASE_FT).clamp(-driver_cap, driver_cap) + tracking_yaw;
+        let mut driver_yaw = (fps * commanded.tan() / WHEELBASE_FT).clamp(-driver_cap, driver_cap);
+        // Partial lane keeping with a set of doubles: ease the driver's steer
+        // to what the rear trailer can take (see `rear_steer_limit`): a steer
+        // builds in and lets go gradually instead of in one frame. The band
+        // always holds the steady part, which is inside the driver's cap
+        // (the cap is applied again for a frame whose grip just fell).
+        let grip_share = grip.clamp(0.0, 1.0);
+        if let Some(limit) = self.rear_steer_limit {
+            if grip_share > 0.0 && fps > 1.0 {
+                let allowance = limit.allowance(self.wind_lateral_g);
+                let yaw_per_g = G_FPS2 / (fps * grip_share);
+                driver_yaw = driver_yaw
+                    .clamp(
+                        (self.steady_lateral_g - allowance) * yaw_per_g,
+                        (self.steady_lateral_g + allowance) * yaw_per_g,
+                    )
+                    .clamp(-driver_cap, driver_cap);
+            }
+        }
+        let mut yaw_rate = driver_yaw + tracking_yaw;
         // The tire limit plus whatever the road's bank carries for the truck.
         let road_cap = rate_at(MAX_ROAD_LATERAL_G + bank.clamp(0.0, MAX_CREDITED_BANK));
         yaw_rate = yaw_rate.clamp(-road_cap, road_cap);
@@ -503,6 +689,20 @@ impl LaneKeeping {
         // far as the wheel asked, so a bend taken on ice runs wide even with
         // the wheel into it. This is where load and grip live now.
         yaw_rate *= grip.clamp(0.0, 1.0);
+        self.lateral_g = yaw_rate * fps / G_FPS2;
+        // The rear trailer of a set of doubles is whipped by the DRIVER's
+        // steer (keys, stick, and the lane-keeping helper riding on them),
+        // not by the road. A bend's tracking steer arrives in one frame
+        // where a baked curve starts, which the slew and the steady filter
+        // would read as a quick steer, and loaded pups whipped on ordinary
+        // curves at advisory speed. Curves are the rollover and curve
+        // warnings' job.
+        let driver_lateral_g =
+            driver_yaw.clamp(-road_cap, road_cap) * grip.clamp(0.0, 1.0) * fps / G_FPS2;
+        let slew = REAR_WHIP_STEER_SLEW_G_PER_S * dt;
+        self.rear_steer_g += (driver_lateral_g - self.rear_steer_g).clamp(-slew, slew);
+        self.steady_lateral_g +=
+            (self.rear_steer_g - self.steady_lateral_g) * (dt / LATERAL_STEADY_TAU_S).min(1.0);
 
         // The road turns underneath. Holding the wheel still in a bend leaves
         // the truck pointing where it was, so the RELATIVE heading opens up
@@ -596,6 +796,66 @@ mod tests {
     //! `tests/test_lane_discrete.py` (the DrivingState cases belong to the
     //! app-shell bucket).
     use super::*;
+
+    #[test]
+    fn a_held_bend_is_steady_and_a_quick_steer_is_transient() {
+        let mut lane = LaneKeeping::new(Some(7));
+        let speed = 60.0 / MPH_PER_MPS;
+        let bend = RoadConditions {
+            curvature: 1.0 / 3000.0,
+            ..RoadConditions::default()
+        };
+        // Curve assistance holds the bend: after a while it is all steady.
+        for _ in 0..600 {
+            lane.update(0.05, speed, bend, "partial", true);
+        }
+        assert!(lane.lateral_g > 0.05, "{}", lane.lateral_g);
+        assert!(
+            lane.transient_lateral_g() < 0.01,
+            "{}",
+            lane.transient_lateral_g()
+        );
+        // The key puts the tractor at its cap on the first frame, but the
+        // rear trailer's steer builds at the slew: a tenth-second tap stays
+        // small, a held full-lock swerve is a large transient.
+        let mut swerve = LaneKeeping::new(Some(7));
+        swerve.steering = 1.0;
+        swerve.update(0.05, speed, RoadConditions::default(), "off", false);
+        assert!(swerve.lateral_g > 0.15, "{}", swerve.lateral_g);
+        swerve.update(0.05, speed, RoadConditions::default(), "off", false);
+        let tap = swerve.transient_lateral_g();
+        assert!(tap <= REAR_WHIP_STEER_SLEW_G_PER_S * 0.1 + 1e-9, "{tap}");
+        for _ in 0..12 {
+            swerve.update(0.05, speed, RoadConditions::default(), "off", false);
+        }
+        assert!(
+            swerve.transient_lateral_g() > 0.15,
+            "{}",
+            swerve.transient_lateral_g()
+        );
+        // A baked bend starts in one frame, and curve assistance hands over
+        // its whole tracking steer at once: that is the road, not a quick
+        // steer, and the rear trailer's steer does not move.
+        let mut entry = LaneKeeping::new(Some(7));
+        let sharp = RoadConditions {
+            curvature: 1.0 / 883.0,
+            ..RoadConditions::default()
+        };
+        for _ in 0..100 {
+            entry.update(0.05, 65.0 / MPH_PER_MPS, sharp, "off", true);
+            assert!(
+                entry.transient_lateral_g() < 0.01,
+                "{}",
+                entry.transient_lateral_g()
+            );
+        }
+        assert!(entry.lateral_g > 0.3, "{}", entry.lateral_g);
+        // Full lane keeping runs no drift model and reports nothing.
+        let mut full = LaneKeeping::new(Some(7));
+        full.steering = 1.0;
+        full.update(0.05, speed, RoadConditions::default(), "full", false);
+        assert_eq!(full.transient_lateral_g(), 0.0);
+    }
 
     /// A left-hand bend of `radius_ft`, as the model now takes it.
     fn left_bend(radius_ft: f64) -> f64 {
@@ -1124,6 +1384,63 @@ mod tests {
         assert_eq!(lane_label(2, 3), "left");
     }
 
+    /// Every lane's name at every count the map carries (owner approved,
+    /// 2026-12-09): right and left at the edges, middle on three, and inner
+    /// lanes counted from the right on four or more.
+    #[test]
+    fn lane_names_at_every_count_from_one_to_nine() {
+        let table: [(i64, &[&str]); 9] = [
+            (1, &["single"]),
+            (2, &["right", "left"]),
+            (3, &["right", "middle", "left"]),
+            (4, &["right", "second", "third", "left"]),
+            (5, &["right", "second", "third", "fourth", "left"]),
+            (6, &["right", "second", "third", "fourth", "fifth", "left"]),
+            (
+                7,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "left",
+                ],
+            ),
+            (
+                8,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "seventh", "left",
+                ],
+            ),
+            (
+                9,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
+                    "left",
+                ],
+            ),
+        ];
+        for (count, names) in table {
+            for (index, name) in names.iter().enumerate() {
+                let index = index as i64;
+                assert_eq!(lane_label(index, count), *name, "lane {index} of {count}");
+                if count > 1 {
+                    assert_eq!(
+                        in_lane_phrase(index, count),
+                        format!("In the {name} lane"),
+                        "lane {index} of {count}"
+                    );
+                    assert_eq!(
+                        staying_in_lane_line(index, count),
+                        format!("Staying in the {name} lane."),
+                        "lane {index} of {count}"
+                    );
+                }
+            }
+        }
+        assert_eq!(in_lane_phrase(0, 1), "In the lane");
+        assert_eq!(staying_in_lane_line(0, 1), "Staying in the lane.");
+        assert_eq!(lane_of_count(1, 5), "second lane of five");
+        assert_eq!(lane_of_count(1, 2), "left lane of two");
+        assert_eq!(lane_of_count(0, 1), "the lane");
+    }
+
     #[test]
     fn test_steering_across_the_line_changes_lanes() {
         let mut lane = LaneKeeping::new(Some(3));
@@ -1247,3 +1564,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "lane_rear_steer_tests.rs"]
+mod rear_steer_tests;

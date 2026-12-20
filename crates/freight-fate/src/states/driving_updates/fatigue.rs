@@ -8,32 +8,149 @@ use ff_core::sim::fatigue_costs::{
     fatigue_stop_outcome, mark_officer_warned, officer_warned, FatigueStopOutcome,
     OFFICER_FATIGUE_WARNING,
 };
+use ff_core::sim::hos::HosRules;
+use ff_core::sim::pedal_latch::TogglePedal;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
 use crate::bindings::Action;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
+use crate::states::driving_updates::after_crossing::AfterCrossing;
+
+/// The line spoken when a jurisdiction's hours rules take over, after the
+/// crossing call. One shape for all four (director, 2026-11-22).
+/// Under Relaxed the line names driving and the rest only: the work day is
+/// a full-rules limit (Orinks, 2026-12-09).
+pub fn hours_rules_line(rules: HosRules, mode: &str) -> &'static str {
+    let full = hos::says_on_duty(mode);
+    match (rules, full) {
+        (HosRules::Us, true) => {
+            "US hours rules: 11 hours of driving in a 14-hour work day, and a 30-minute break \
+             after 8 hours of driving."
+        }
+        (HosRules::Us, false) => {
+            "US hours rules: 11 hours of driving, then a 10-hour rest, and a 30-minute break \
+             after 8 hours of driving."
+        }
+        (HosRules::Alaska, true) => {
+            "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute break."
+        }
+        (HosRules::Alaska, false) => {
+            "Alaska hours rules: 15 hours of driving, then a 10-hour rest, with no 30-minute \
+             break."
+        }
+        (HosRules::CanadaSouth60, true) => {
+            "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day."
+        }
+        (HosRules::CanadaSouth60, false) => {
+            "Canadian hours rules: 13 hours of driving, then an 8-hour rest."
+        }
+        (HosRules::CanadaNorth60, true) => {
+            "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour work day."
+        }
+        (HosRules::CanadaNorth60, false) => {
+            "North of 60 hours rules: 15 hours of driving, then an 8-hour rest."
+        }
+    }
+}
+
+const KM_PER_MILE: f64 = 1.609344;
 
 impl DrivingState {
+    /// On a personal road trip whose driving spends no hours: every road
+    /// trip in the US, and one in Canada until its 75 km of personal use
+    /// are spent ([`ff_core::sim::hos::PersonalTravelState::on_hours`]).
+    pub fn road_trip_off_duty(&self, ctx: &GameContext) -> bool {
+        self.job.personal_road_trip && !hos_of(ctx).personal_travel.on_hours()
+    }
+
     /// Advance the HOS shift clock and fatigue on game time, not wall time.
     pub fn update_hours_and_fatigue(&mut self, ctx: &mut GameContext, dt: f64) {
         let gm = dt * self.trip.effective_time_scale() / 60.0;
         self.update_hours_and_fatigue_with_minutes(ctx, gm);
     }
 
-    pub(super) fn update_hours_and_fatigue_with_minutes(&mut self, ctx: &mut GameContext, gm: f64) {
+    /// Advance the HOS shift clock and fatigue using the exact elapsed game
+    /// minutes (`gm`) that `Trip::update` charged for this frame, so mid-frame
+    /// turn-pacing changes cannot make HOS sample a different duration.
+    pub fn update_hours_and_fatigue_with_minutes(&mut self, ctx: &mut GameContext, gm: f64) {
         let moving = self.trip.truck.speed_mph() > 5.0;
         let mode = ctx.settings.hos_mode.clone();
+        hos_mut_of(ctx).observe_mode(&mode);
+        if let Some(team) = self.team.as_mut() {
+            team.off_wheel_hos.observe_mode(&mode);
+        }
+        let first_jurisdiction_frame = !self.hos_jurisdiction_initialized;
+        let jurisdiction = self.current_jurisdiction(ctx);
+        let rules = HosRules::for_jurisdiction(&jurisdiction);
+        let rules_changed = hos_mut_of(ctx).set_rules(rules);
+        // The logbook off the wheel is under the same rules: a driver
+        // asleep while the co-driver crosses the line rests toward the new
+        // country's restart. Only the driver's own clock speaks the change.
+        if let Some(team) = self.team.as_mut() {
+            team.off_wheel_hos.set_rules(rules);
+        }
+        self.hos_jurisdiction_initialized = true;
+        if rules_changed
+            && !first_jurisdiction_frame
+            && !self.job.personal_road_trip
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        {
+            // Spoken after the crossing call has finished, never over it.
+            self.queue_after_crossing(
+                AfterCrossing::HoursRules,
+                hours_rules_line(rules, &mode),
+                Some(SpeechCategory::Status),
+            );
+        }
 
         // Traveling to find work is commercial repositioning, including
-        // self-serve bobtail runs. Stopped time remains on duty.
-        if moving {
+        // self-serve bobtail runs. Off-duty personal road trips burn zero
+        // hours-of-service clock (calendar still advances via hos.exempt).
+        // Live cattle bend two rules: inside 150 air miles of the shipper or
+        // the receiver the hours do not count at all, and the 30-minute
+        // break never applies while the cattle are aboard.
+        let (cattle_exempt, cattle_aboard) = self
+            .livestock()
+            .map_or((false, false), |load| (load.hours_exempt(), load.aboard()));
+        // In Canada a road trip is personal use for its first 75 km; past
+        // that it is driving time on the driver's hours (SOR/2005-313 s.2).
+        if self.job.personal_road_trip && moving {
+            let km = self.trip.truck.speed_mph() * gm / 60.0 * KM_PER_MILE;
+            if hos_mut_of(ctx).record_road_trip_km(km) {
+                ctx.audio.play_with("ui/notify", 0.7, 0.0);
+                ctx.say_event_with(
+                    "Past 75 kilometers of personal use in Canada. The rest of this road trip \
+                     counts as driving time on your hours."
+                        .to_string(),
+                    SayEvent::new()
+                        .priority(EventPriority::Important)
+                        .category(SpeechCategory::Status),
+                );
+            }
+        }
+        let road_trip_off_duty = self.road_trip_off_duty(ctx);
+        if !road_trip_off_duty && !cattle_exempt {
+            self.track_parked_rest(ctx, gm);
+        }
+        if road_trip_off_duty || cattle_exempt {
+            hos_mut_of(ctx).exempt(gm);
+        } else if moving {
             hos_mut_of(ctx).drive(gm);
         } else {
             hos_mut_of(ctx).on_duty(gm); // the 14-hour window runs even while parked
         }
-        if !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) && self.hazard_deadline.is_none() {
+        if cattle_aboard {
+            hos_mut_of(ctx).waive_break();
+        } else if hos_of(ctx).break_waived {
+            hos_mut_of(ctx).restore_break();
+        }
+        self.check_safe_parking_grace_passed(ctx);
+        if !road_trip_off_duty
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && self.hazard_deadline.is_none()
+        {
             let marks = tuning_for_time_scale(self.trip.time_scale).hos_warning_marks_min;
             // A countdown to a limit the drive ends inside is no use to the
             // driver: worked out only when a mark comes due.
@@ -47,21 +164,27 @@ impl DrivingState {
                 destination_min
                     .is_some_and(|minutes| minutes + HOS_STOP_MARGIN_MIN <= limit.remaining_min)
             });
-            for message in warnings {
+            for notice in warnings {
+                let mut message = notice.text;
+                // A wait with the parking brake set runs the clock at double
+                // pace, fast enough to spend an hours limit before the driver
+                // looks up (owner ruling, 2026-11-26). The notice drops it to
+                // ordinary parked pace and says so; setting the brake again
+                // resumes the wait, and each notice fires once per limit.
+                if self.trip.waiting {
+                    self.trip.waiting = false;
+                    message.push_str(" The clock is back to normal speed.");
+                }
                 // The clock running down is the drive, not colour: even the
                 // non-urgent countdown must not queue behind chatter, and if
-                // something cuts it off it comes back. The alarm and the
-                // rumble are for a violation only; a notice gets the soft
-                // chime, so a countdown spoken under other speech is still
-                // noticed (player report, 2026-11-22: the countdown had no
-                // tone at all after the alarm was kept for violations).
-                let urgent = hos::warning_is_urgent(&message);
-                if urgent {
-                    ctx.audio.play("ui/warning");
-                    ctx.controller.rumble.alert();
-                } else {
-                    ctx.audio.play_with("ui/notify", 0.7, 0.0);
-                }
+                // something cuts it off it comes back. Every hours notice,
+                // countdown or violation, sounds the warning tone and rumbles,
+                // as it did from 1.5 to 1.9.4 (owner ruling, 2026-12-09: the
+                // soft notify chime given to the countdown in 1.9.8 sounded
+                // like any menu notice). Only a violation cuts in.
+                ctx.audio.play("ui/warning");
+                ctx.controller.rumble.alert();
+                let urgent = notice.urgent;
                 let opts = SayEvent::new()
                     .interrupt(urgent)
                     .priority(if urgent {
@@ -77,9 +200,14 @@ impl DrivingState {
                 ctx.say_event_with(message, opts);
             }
         }
-        self.trip.hos_violation = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        self.trip.full_hours_rules = hos::enforces_shift_window(&mode);
+        if let Some(highway) = self.highway_trip.as_mut() {
+            highway.full_hours_rules = self.trip.full_hours_rules;
+        }
+        self.trip.hos_violation = !road_trip_off_duty
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
             && hos_of(ctx).in_violation(&mode);
-        if moving && self.hazard_deadline.is_none() {
+        if moving && self.hazard_deadline.is_none() && !road_trip_off_duty {
             self.warn_last_hos_stop(ctx);
             self.maybe_hos_planning_hint(ctx);
         }
@@ -180,6 +308,14 @@ impl DrivingState {
                 self.fatigue_cue_gm = 0.0;
                 if fatigue >= hos::FATIGUE_SEVERE {
                     ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
+                    if self.trip.truck.physics_mode.is_chill() {
+                        ctx.say_event_with(
+                            "Severely drowsy. Pull over and rest soon.",
+                            SayEvent::queued()
+                                .priority(EventPriority::Important)
+                                .category(SpeechCategory::Safety),
+                        );
+                    }
                 } else {
                     ctx.audio.play_with("driver/yawn", 0.8, 0.0);
                 }
@@ -212,10 +348,14 @@ impl DrivingState {
             BandCue::Severe => {
                 self.fatigue_cue_gm = 0.0;
                 ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
-                ctx.say_event_with(
-                    "Dangerously drowsy and drifting out of your lane.",
-                    SayEvent::new().category(SpeechCategory::Safety),
-                );
+                // Chill has no nod-offs, so nothing drifts: the line says
+                // what the driver should do instead.
+                let line = if self.trip.truck.physics_mode.is_chill() {
+                    "Severely drowsy. Pull over and rest soon."
+                } else {
+                    "Dangerously drowsy and drifting out of your lane."
+                };
+                ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
             }
         }
     }
@@ -236,6 +376,13 @@ impl DrivingState {
         moving: bool,
         fatigue: f64,
     ) {
+        if self.trip.truck.physics_mode.is_chill() {
+            self.nod_staged = false;
+            if self.nod.demands_driver() {
+                self.nod = NodState::default();
+            }
+            return;
+        }
         // A staged nod (the agent server, or a trip saved mid-nod) opens on
         // the first rolling frame, with its warning.
         if self.nod_staged && moving && self.hazard_deadline.is_none() {
@@ -260,6 +407,14 @@ impl DrivingState {
     }
 
     pub fn update_microsleep(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.advance_microsleep(ctx, dt, false);
+    }
+
+    pub(crate) fn catch_microsleep_with_steering(&mut self, ctx: &mut GameContext) {
+        self.advance_microsleep(ctx, 0.0, true);
+    }
+
+    fn advance_microsleep(&mut self, ctx: &mut GameContext, dt: f64, steering_tap: bool) {
         if !self.nod.demands_driver() {
             return;
         }
@@ -274,10 +429,13 @@ impl DrivingState {
         let reacted = !crawling && {
             let pad_reacted = ctx.controller.active()
                 && (ctx.controller.steering().abs() > 0.0 || ctx.controller.brake() > 0.05);
-            ctx.bindings.pressed(&ctx.input, Action::SteerLeft)
-                || ctx.bindings.pressed(&ctx.input, Action::SteerRight)
-                || ctx.bindings.pressed(&ctx.input, Action::Brake)
-                || ctx.bindings.pressed(&ctx.input, Action::EmergencyBrake)
+            let tapped_brake = ctx.settings.toggle_pedals && ctx.toggle_pedal == TogglePedal::Brake;
+            steering_tap
+                || ctx.control_held(Action::SteerLeft)
+                || ctx.control_held(Action::SteerRight)
+                || ctx.control_held(Action::Brake)
+                || ctx.control_held(Action::EmergencyBrake)
+                || tapped_brake
                 || pad_reacted
         };
         let outcome = if reacted {
@@ -293,6 +451,7 @@ impl DrivingState {
         match outcome {
             NodOutcome::None | NodOutcome::CaughtSilent => {}
             NodOutcome::Began => {
+                ctx.release_toggle_pedal();
                 self.cancel_cruise(ctx, false); // the nod takes your hands off the wheel
                 ctx.audio.play_with("vehicle/rumble_strip", 1.0, 0.0);
                 ctx.controller.rumble.alert();
@@ -311,6 +470,17 @@ impl DrivingState {
                     SayEvent::queued()
                         .priority(EventPriority::Important)
                         .category(SpeechCategory::Confirmation),
+                );
+            }
+            NodOutcome::DriftedOff | NodOutcome::ForcedStop
+                if self.trip.truck.physics_mode.is_chill() =>
+            {
+                ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
+                ctx.say_event_with(
+                    "Severely drowsy. Pull over and rest soon.",
+                    SayEvent::queued()
+                        .priority(EventPriority::Important)
+                        .category(SpeechCategory::Safety),
                 );
             }
             NodOutcome::DriftedOff => self.microsleep_drift_off_road(ctx, false),

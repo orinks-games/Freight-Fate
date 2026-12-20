@@ -19,8 +19,10 @@ use serde_json::{json, Value};
 use freight_fate::net::testing::ClosureTransport;
 use freight_fate::net::{NetError, Transport};
 use freight_fate::online_activation::{
-    self, base_url, machine_key, poll_activation, spell_code, start_activation, Activation,
+    self, base_url, machine_key, poll_activation, spell_code, start_activation,
+    start_activation_as, Activation,
 };
+use freight_fate::online_presence;
 
 fn an_activation() -> Activation {
     Activation {
@@ -174,6 +176,30 @@ fn test_start_names_this_computer_so_the_list_does_not_fill_up() {
     // The same computer must answer the same, or the row it replaces is never
     // found and the list fills up exactly as before.
     assert_eq!(key, machine_key(dir.path()));
+}
+
+#[test]
+fn test_start_asks_for_the_page_in_the_game_language() {
+    // The site answers with its Polish activation page when the game plays
+    // in Polish; in English the request says nothing, exactly as before.
+    let sent = Mutex::new(Vec::new());
+    let transport = ClosureTransport(
+        |_url: &str, payload: Option<&Value>, _h: &[(String, String)], _m: Option<&str>| {
+            sent.lock()
+                .unwrap()
+                .push(payload.cloned().unwrap_or(Value::Null));
+            Ok(start_reply())
+        },
+    );
+    let dir = data_dir();
+    for language in ["pl", "en", "pt_BR"] {
+        let field = online_presence::site_language(language);
+        assert!(start_activation_as(&transport, dir.path(), None, field).is_some());
+    }
+    let sent = sent.lock().unwrap();
+    assert_eq!(sent[0]["language"], "pl");
+    assert!(sent[1].get("language").is_none(), "{}", sent[1]);
+    assert_eq!(sent[2]["language"], "pt_BR");
 }
 
 #[test]

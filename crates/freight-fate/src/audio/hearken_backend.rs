@@ -20,7 +20,7 @@
 //!
 //! Split over four files: this one (construction, one-shots, loops, the
 //! sustain loop, volumes, shutdown, inspection), `hearken_engine` (the
-//! engine ring, the ignition crossfade, `update`), `hearken_music` (music
+//! engine ring, ignition, `update`), `hearken_music` (music
 //! tracks and playlist files) and `hearken_radio` (live stations).
 
 use std::cell::Cell;
@@ -31,7 +31,6 @@ use std::time::Instant;
 
 use ff_core::audio_fades::FadeScheduler;
 use ff_core::audio_loops::SustainLoopSpec;
-use ff_core::pyrandom::PyRandom;
 use hearken::audio::{
     Audio as Pool, Backend, Bus, CabSpeakers, CabSpeakersParams, GainCurve, Insert, KiraBackend,
     LoopRegion, PanLaw, SilentBackend, Sound, Start,
@@ -39,8 +38,12 @@ use hearken::audio::{
 
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
+use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
-use super::{KeyProbe, RadioVoicing, CH_RADIO_FX, CH_REVERSE, CH_ROAD, ENGINE_RPM_IDLE};
+use super::{
+    KeyProbe, RadioVoicing, CH_RADIO_FX, CH_REVERSE, CH_ROAD, CH_TRAFFIC_BED, CH_WEATHER,
+    CH_WEATHER_B, ENGINE_RPM_IDLE,
+};
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
 /// so the cab-speaker voicing reaches them along with the station. Like
@@ -89,11 +92,32 @@ pub(super) const RADIO_VOICING_SWITCH_MS: u32 = 300;
 /// position to the next: a little over a frame, so the 2 s travel glides.
 pub(super) const RADIO_WINDOW_FOLLOW_MS: u32 = 50;
 
-/// The bus a one-shot rides: the radio's own sounds on [`RADIO_BUS`],
-/// everything else on its category's.
+/// The bus a non-traffic loop rides: radio, turbo spool, and exterior
+/// weather/road/traffic beds carry their own cab-glass inserts.
+pub(super) fn loop_bus(channel: u32) -> Bus {
+    if channel == CH_RADIO_FX {
+        RADIO_BUS
+    } else if channel == super::CH_TURBO {
+        SPOOL_BUS
+    } else if matches!(
+        channel,
+        CH_ROAD | CH_TRAFFIC_BED | CH_WEATHER | CH_WEATHER_B
+    ) {
+        EXTERIOR_BUS
+    } else {
+        bus_of(loop_category(channel))
+    }
+}
+
+/// Radio, turbo releases, and exterior weather/traffic cues carry their own
+/// filters on dedicated buses.
 pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
     if key.starts_with("radio/") {
         RADIO_BUS
+    } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
+        RELEASE_BUS
+    } else if key.starts_with("weather/") || key.starts_with("traffic/") {
+        EXTERIOR_BUS
     } else {
         bus_of(category)
     }
@@ -128,25 +152,40 @@ pub(super) struct LoopEntry {
     pub rate: Option<f64>,
 }
 
-/// One band of the multisample ring, as BASS kept it, with the playback
+/// What one engine loop plays within its RPM band.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BandRole {
+    /// The band's only loop, at the band's whole weight.
+    Solo,
+    /// The on-throttle half of a pair, weighted by the square root of throttle.
+    Pull,
+    /// The off-throttle half, weighted by the square root of what is left.
+    Coast,
+}
+
+/// One loop of the multisample ring, as BASS kept it, with the playback
 /// rate in place of BASS's frequency.
 pub(super) struct EngineBand {
     pub native: f64,
     pub sound: Sound,
     pub last_rate: f64,
     pub last_volume: f64,
+    /// The RPM band this loop belongs to, from idle (0) up.
+    pub band: usize,
+    pub role: BandRole,
 }
 
-/// A read-only view of one engine band, for tests and diagnostics.
+/// A read-only view of one engine loop, for tests and diagnostics.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct HearkenEngineBand {
     pub native: f64,
     pub sound: Sound,
-    /// The playback-rate target of the last slide (`rate` x the wobble):
-    /// BASS's `last_rate_target` over the cut's own frequency.
+    /// The playback rate last applied to the recording.
     pub last_rate: f64,
     /// The last volume applied to the band.
     pub last_volume: f64,
+    pub band: usize,
+    pub role: BandRole,
 }
 
 /// A previous music sound still fading out during a crossfade, along with
@@ -165,6 +204,10 @@ pub(super) enum MusicReplay {
     Track {
         track: String,
         transition: ff_core::music_playback::MusicTransition,
+    },
+    Loop {
+        track: String,
+        fade_ms: u32,
     },
     File {
         path: String,
@@ -200,7 +243,7 @@ pub struct HearkenBackend {
     pub(super) loops: HashMap<u32, LoopEntry>,
     pub(super) sustains: HashSet<u32>,
     /// slot -> (key, sound) still ringing out its release tail after a
-    /// release, so a repeat press cannot stack a second sound on the tail.
+    /// release. A fresh press fades it out before the next attack.
     pub(super) releasing: HashMap<u32, (String, Sound)>,
     pub(super) exclusive_cues: HashMap<String, Sound>,
     pub(super) music_track: Option<String>,
@@ -228,33 +271,28 @@ pub struct HearkenBackend {
     pub(super) device_notice: bool,
     pub(super) engine_pan: f64,
     pub(super) engine_running: bool,
-    /// The legacy single pitched loop, when that model is running.
+    /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) engine_bands: Vec<EngineBand>,
+    /// The stepped engine's loops, one per band; empty for five bands.
+    pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
+    pub(super) engine_stereo_ring: bool,
     pub(super) engine_voice_classic: bool,
-    /// The ignition one-shot, its level before the crossfade, and the
-    /// crossfade multiplier the fade writes.
-    pub(super) engine_intro_sound: Option<Sound>,
-    pub(super) crank_base: f32,
-    pub(super) crank_gain: Rc<Cell<f64>>,
-    pub(super) crank_applied: f64,
+    pub(super) engine_ignition: ff_core::engine_audio::IgnitionPlayback<Sound>,
     pub(super) engine_intro_gain: Rc<Cell<f64>>,
-    pub(super) engine_intro_load: Rc<Cell<f64>>,
-    pub(super) engine_starting: Rc<Cell<bool>>,
-    pub(super) intro_applied: (f64, f64),
+    pub(super) intro_applied: f64,
     pub(super) engine_last_rpm: f64,
     pub(super) engine_last_throttle: f64,
     /// The driver window's lift on the tire loop, 1.0 with it up.
     pub(super) road_lift: f64,
     pub(super) engine_duck: f64,
     pub(super) fades: FadeScheduler,
-    pub(super) engine_wobble: Vec<[f64; 2]>,
-    pub(super) wobble_rng: PyRandom,
     pub(super) key_filter: Option<KeyProbe>,
     pub(super) requested_keys: Option<Vec<String>>,
     /// The cab-speaker voicing the radio plays through while driving,
     /// shared by every radio sound that carries it.
     pub(super) radio_cab: CabSpeakers,
+    pub(super) powertrain: Powertrain,
     /// The voicing last asked for; `None` off the road.
     pub(super) radio_voicing: Option<RadioVoicing>,
 }
@@ -287,7 +325,7 @@ impl HearkenBackend {
         if headless_requested() {
             return Self::new();
         }
-        Self::deferred_with(open_kira)
+        Self::deferred_with(crate::app::lifecycle::open_on_screen(open_kira))
     }
 
     /// [`deferred`](Self::deferred) over any opener: a test's gated
@@ -314,6 +352,7 @@ impl HearkenBackend {
         // channel only while driving (`set_radio_voicing`), so menu music
         // never does.
         let radio_cab = CabSpeakers::new(radio_cab_params());
+        let powertrain = Powertrain::new(&mut audio);
         audio.set_bus_insert(RADIO_BUS, Some(Insert::CabSpeakers(radio_cab.clone())));
         log::info!("Hearken audio over {}", audio.backend_name());
         Self {
@@ -341,25 +380,21 @@ impl HearkenBackend {
             engine_running: false,
             engine_sound: None,
             engine_bands: Vec::new(),
+            engine_ladder: Vec::new(),
+            engine_stereo_ring: false,
             engine_voice_classic: false,
-            engine_intro_sound: None,
-            crank_base: 0.0,
-            crank_gain: Rc::new(Cell::new(1.0)),
-            crank_applied: 1.0,
+            engine_ignition: ff_core::engine_audio::IgnitionPlayback::Inactive,
             engine_intro_gain: Rc::new(Cell::new(1.0)),
-            engine_intro_load: Rc::new(Cell::new(0.0)),
-            engine_starting: Rc::new(Cell::new(false)),
-            intro_applied: (1.0, 0.0),
+            intro_applied: 1.0,
             engine_last_rpm: ENGINE_RPM_IDLE,
             engine_last_throttle: 0.0,
             road_lift: 1.0,
             engine_duck: 1.0,
             fades: FadeScheduler::new(),
-            engine_wobble: Vec::new(),
-            wobble_rng: PyRandom::new_unseeded(),
             key_filter: None,
             requested_keys: None,
             radio_cab,
+            powertrain,
             radio_voicing: None,
         }
     }
@@ -376,6 +411,7 @@ impl HearkenBackend {
         self.radio_voicing = voicing;
         let Some(now) = voicing else {
             self.audio.set_bus_insert(Bus::MUSIC, None);
+            self.powertrain.set_window(0.0, 0);
             return;
         };
         if was.is_none() {
@@ -399,8 +435,11 @@ impl HearkenBackend {
             } else {
                 RADIO_WINDOW_FOLLOW_MS
             };
-            self.radio_cab
-                .set_window(now.window.clamp(0.0, 1.0) as f32, ramp);
+            // The drive sends the glass position even with the radio off.
+            // Only the radio follows the player's speaker preference.
+            let glass = now.window.clamp(0.0, 1.0) as f32;
+            self.radio_cab.set_window(glass, ramp);
+            self.powertrain.set_window(glass, ramp);
         }
     }
 
@@ -446,19 +485,23 @@ impl HearkenBackend {
     /// The bytes for one playback of `key`, through the recorder and the
     /// key filter, as BASS's `sfx_stream` asked for them.
     pub(super) fn sfx_bytes(&mut self, key: &str) -> Option<Arc<[u8]>> {
-        if let Some(recorder) = self.requested_keys.as_mut() {
-            recorder.push(key.to_string());
-        }
-        if let Some(filter) = &self.key_filter {
-            if !filter(key) {
-                return None;
-            }
+        if !self.sfx_allowed(key) {
+            return None;
         }
         let Some((data, _ext)) = FfClips::sfx(key) else {
             log::warn!("Missing sound: {key}");
             return None;
         };
         Some(data)
+    }
+
+    /// Notes `key` as requested and says whether the key filter lets it
+    /// play; every sound start passes through here.
+    pub(super) fn sfx_allowed(&mut self, key: &str) -> bool {
+        if let Some(recorder) = self.requested_keys.as_mut() {
+            recorder.push(key.to_string());
+        }
+        self.key_filter.as_ref().is_none_or(|filter| filter(key))
     }
 
     /// Start `key` as `start` says, on `bus`; `None` when there is nothing
@@ -527,11 +570,9 @@ impl HearkenBackend {
             }
             self.stop_loop(channel, fade_ms.min(300));
         }
-        let bus = if channel == CH_RADIO_FX {
-            RADIO_BUS
-        } else {
-            bus_of(loop_category(channel))
-        };
+        let bus = self
+            .new_traffic_bus(channel)
+            .unwrap_or_else(|| loop_bus(channel));
         let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0)) else {
             return;
         };
@@ -584,22 +625,10 @@ impl HearkenBackend {
         }
     }
 
-    /// True while `channel` is still ringing out a release tail of `key`.
-    fn release_tail_playing(&mut self, channel: u32, key: &str) -> bool {
-        let Some((tail_key, sound)) = self.releasing.get(&channel) else {
-            return false;
-        };
-        if !self.audio.is_playing(*sound) {
-            self.releasing.remove(&channel);
-            return false;
-        }
-        tail_key == key
-    }
-
     /// Play `key` and loop only the interior region `spec` describes; the
     /// attack plays once, the region repeats until
     /// [`Self::release_sustain_loop`]. A repeat call while the same key is
-    /// already sounding on `channel` -- held or ringing out -- is ignored.
+    /// already held on `channel` is ignored. A new press can interrupt a tail.
     pub(super) fn start_sustain_loop(
         &mut self,
         channel: u32,
@@ -610,9 +639,6 @@ impl HearkenBackend {
         let current_key = self.loops.get(&channel).map(|entry| entry.key.clone());
         if current_key.as_deref() == Some(key) && self.sustains.contains(&channel) {
             self.set_loop_volume(channel, volume);
-            return;
-        }
-        if self.release_tail_playing(channel, key) {
             return;
         }
         if current_key.is_some() {
@@ -635,7 +661,10 @@ impl HearkenBackend {
             log::warn!("Could not play {key}");
             return;
         }
-        self.releasing.remove(&channel);
+        if let Some((_, tail)) = self.releasing.remove(&channel) {
+            // Keep a double tap responsive without layering two full horns.
+            self.audio.stop(tail, 12);
+        }
         self.loops.insert(
             channel,
             LoopEntry {
@@ -803,7 +832,7 @@ impl HearkenBackend {
         self.exclusive_cues.get(key).copied()
     }
 
-    /// Fades still running (the ignition crossfade schedules three).
+    /// Fades still running on the game thread.
     pub fn fade_count(&self) -> usize {
         self.fades.len()
     }
@@ -816,31 +845,19 @@ impl HearkenBackend {
                 sound: band.sound,
                 last_rate: band.last_rate,
                 last_volume: band.last_volume,
+                band: band.band,
+                role: band.role,
             })
             .collect()
     }
 
-    /// The legacy single pitched loop, when that model is running.
+    /// The recorded classic loop, when that voice is selected.
     pub fn engine_sound(&self) -> Option<Sound> {
         self.engine_sound
     }
 
     pub fn engine_intro_gain(&self) -> f64 {
         self.engine_intro_gain.get()
-    }
-
-    pub fn engine_intro_load(&self) -> f64 {
-        self.engine_intro_load.get()
-    }
-
-    /// The per-band `[rate walk, gain walk]` pairs.
-    pub fn engine_wobble(&self) -> Vec<[f64; 2]> {
-        self.engine_wobble.clone()
-    }
-
-    /// Seed the anti-repetition walk.
-    pub fn set_wobble_rng(&mut self, rng: PyRandom) {
-        self.wobble_rng = rng;
     }
 
     /// The road loop's last playback-rate target: BASS's slide target over

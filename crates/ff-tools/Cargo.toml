@@ -22,7 +22,7 @@ workspace = true
 # text files (the changelog check, release notes, test targets) build with
 # `--no-default-features` so they finish in seconds.
 default = ["world"]
-world = ["dep:ff-core", "dep:osmpbf", "dep:rayon"]
+world = ["dep:ff-core", "dep:osmpbf", "dep:rayon", "dep:weezl"]
 
 [dependencies]
 ff-core = { path = "../ff-core", optional = true }
@@ -30,6 +30,8 @@ ff-core = { path = "../ff-core", optional = true }
 # (`osm-speed-limits`); only the `world` commands need them.
 osmpbf = { version = "0.3", optional = true }
 rayon = { version = "1", optional = true }
+# LZW tiles of the elevation models (`dem-profile`).
+weezl = { version = "0.1", optional = true }
 serde.workspace = true
 serde_json.workspace = true
 regex.workspace = true

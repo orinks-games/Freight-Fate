@@ -9,8 +9,8 @@ use std::fmt;
 use ff_core::audio_loops::SustainLoopSpec;
 
 use super::{
-    AudioError, CH_ENGINE, CH_OUTSIDE, CH_ROAD_SONG, CH_SIREN, CH_WEATHER, CH_WEATHER_B,
-    ENGINE_RPM_IDLE,
+    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_RAIN_GLASS, CH_ROAD_SONG,
+    CH_SIREN, CH_TURBO, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The mix bus a sound rides: one of the volume settings.
@@ -64,7 +64,7 @@ pub fn one_shot_category(key: &str) -> Category {
         Category::Ui
     } else if key.starts_with("weather/") {
         Category::Weather
-    } else if key.starts_with("engine/") {
+    } else if key.starts_with("engine/") || key == "vehicle/turbo_blowoff" {
         Category::Engine
     } else if is_road_surface(key) {
         Category::Road
@@ -81,13 +81,13 @@ fn is_road_surface(key: &str) -> bool {
 
 /// The bus a loop rides, by reserved slot.
 pub fn loop_category(channel: u32) -> Category {
-    if CH_ENGINE.contains(&channel) {
+    if CH_ENGINE.contains(&channel) || channel == CH_TURBO || channel == CH_DIFF {
         Category::Engine
-    } else if channel == CH_WEATHER || channel == CH_WEATHER_B {
+    } else if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
         Category::Weather
     } else if CH_OUTSIDE.contains(&channel) {
         Category::Outside
-    } else if channel == CH_ROAD_SONG {
+    } else if channel == CH_ROAD_SONG || channel == CH_BRIDGE_DECK {
         // With the seams and joints: the Road surface volume, never ducked.
         Category::Road
     } else if channel == CH_SIREN {
@@ -316,6 +316,11 @@ pub trait AudioBackend {
     fn start_loop(&mut self, _channel: u32, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn set_loop_volume(&mut self, _channel: u32, _volume: f64) {}
     fn set_loop_pan(&mut self, _channel: u32, _pan: f64) {}
+    /// One moving vehicle. Backends without headphone processing keep the
+    /// ordinary pan, even when the caller has supplied an azimuth.
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, _azimuth: Option<f64>) {
+        self.set_loop_pan(channel, pan);
+    }
     fn set_loop_rate(&mut self, _channel: u32, _rate: f64) {}
     fn stop_loop(&mut self, _channel: u32, _fade_ms: u32) {}
     /// The `(key, gain)` sounding on a loop slot, for the facade's live
@@ -378,6 +383,9 @@ pub trait AudioBackend {
     ) {
         self.play_music_at(track, transition.fade_in_ms, transition.start_s);
     }
+    fn play_music_loop(&mut self, track: &str, fade_ms: u32) {
+        self.play_music(track, fade_ms);
+    }
     fn play_radio_stream(&mut self, _url: &str, _fade_ms: u32) -> Result<(), AudioError> {
         Err(AudioError::new("radio stream unavailable"))
     }
@@ -435,6 +443,7 @@ mod tests {
         assert_eq!(loop_category(CH_ENGINE[2]), Category::Engine);
         assert_eq!(loop_category(CH_WEATHER), Category::Weather);
         assert_eq!(loop_category(CH_WEATHER_B), Category::Weather);
+        assert_eq!(loop_category(CH_RAIN_GLASS), Category::Weather);
         assert_eq!(loop_category(CH_SIREN), Category::Siren);
         assert_eq!(loop_category(CH_JAKE), Category::Sfx);
         assert_eq!(loop_category(CH_ALERT), Category::Sfx);

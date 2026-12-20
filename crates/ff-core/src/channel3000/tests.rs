@@ -69,6 +69,7 @@ fn fixture() -> &'static Manifest {
             overnight: [2, 5],
         },
         clips,
+        holiday_clips: Vec::new(),
     }))
 }
 
@@ -440,4 +441,73 @@ fn a_broken_manifest_says_what_is_wrong() {
     assert!(problems
         .iter()
         .any(|p| p.contains("day_soap_01 has no duration")));
+}
+
+#[test]
+fn one_pack_covers_both_sides_of_the_holiday_takeover() {
+    let regular = committed();
+    let date = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
+    let holiday = lineup_on(date(2026, 12, 1)).unwrap();
+    assert_eq!(holiday.clips.len(), 43);
+    for clip in &holiday.clips {
+        assert!(!clip.title.contains("\u{e2}\u{20ac}"), "{}", clip.title);
+        if matches!(clip.kind, ClipKind::Ident | ClipKind::Continuity) {
+            assert_eq!(clip.title, "Channel 3000");
+        }
+    }
+    assert_eq!(regular.all_clips().count(), regular.clips.len() + 43);
+    assert!(std::ptr::eq(
+        lineup_on(date(2026, 11, 30)).unwrap(),
+        regular
+    ));
+    assert!(std::ptr::eq(lineup_on(date(2027, 1, 1)).unwrap(), holiday));
+    assert!(std::ptr::eq(lineup_on(date(2027, 1, 2)).unwrap(), regular));
+    assert!(std::ptr::eq(
+        lineup_on(date(2027, 12, 31)).unwrap(),
+        holiday
+    ));
+    for hour in [3.0, 12.0, 20.0, 23.0] {
+        let mut station = Schedule::new(holiday, "winter");
+        let clips = run(&mut station, hour, 1500);
+        assert!(clips.windows(2).all(|pair| pair[0].key != pair[1].key));
+        let part = holiday.daypart_at(hour);
+        assert!(clips.iter().all(|clip| clip.airs_in(part)));
+        for clip in holiday.clips.iter().filter(|clip| clip.airs_in(part)) {
+            assert!(clips.contains(&clip), "missing {}", clip.key);
+        }
+    }
+}
+
+#[test]
+fn changing_lineups_discards_old_indices_but_keeps_the_airtime_clock() {
+    let mut station = Schedule::new(committed(), "winter");
+    station.advance(1234.5, 20.0);
+    let serial = station.serial();
+    let elapsed = station.elapsed_s();
+    station.select_lineup(NaiveDate::from_ymd_opt(2026, 12, 1).unwrap());
+    assert_eq!(station.elapsed_s(), elapsed);
+    assert_eq!(station.serial(), serial);
+    assert!(station.slots.is_empty() && station.recent_glue.is_empty());
+    assert!(station.bags.iter().all(|bag| bag.remaining.is_empty()));
+    assert!(station
+        .manifest()
+        .clips
+        .iter()
+        .any(|c| c.key == "holiday_carol_trooper"));
+    station.select_lineup(NaiveDate::from_ymd_opt(2027, 1, 2).unwrap());
+    assert!(std::ptr::eq(station.manifest(), committed()));
+}
+
+#[test]
+fn an_older_pack_plays_regular_shows_until_its_update_arrives() {
+    let mut station = Schedule::broadcast("update").unwrap();
+    let date = NaiveDate::from_ymd_opt(2026, 12, 25).unwrap();
+    station.select_lineup(date);
+    station.set_holiday_available(false);
+    assert!(std::ptr::eq(station.manifest(), committed()));
+    station.select_lineup(date);
+    assert!(std::ptr::eq(station.manifest(), committed()));
+    station.set_holiday_available(true);
+    station.select_lineup(date);
+    assert!(std::ptr::eq(station.manifest(), lineup_on(date).unwrap()));
 }

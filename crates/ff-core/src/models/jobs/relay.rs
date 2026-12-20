@@ -12,15 +12,20 @@
 //! Everything here is deterministic from the board's own seed, so the same
 //! board relays the same load every time it is reopened.
 
+use crate::data::ferries::{FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::market::Market;
-use crate::models::start_options::pay_plan_for_key;
 use crate::music::crc32;
 use crate::pyfmt::round_py_n;
+use crate::sim::ferry::{
+    fare_for, next_sailing, port_zone, truck_length_ft, FerryClock, FerryPassage,
+};
 
 use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
+use super::cargo_type;
 use super::deadline::{required_hours, route_drive_hours};
-use super::{Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
+use super::ferry_lane::FerryLoad;
+use super::{assigned_reposition_pay, make_reposition_job, Job, MIN_JOB_DISTANCE_MI};
 
 /// Fewer loads than this that the driver can actually take, and the board
 /// is thin. Three is the smallest board that still reads as a choice.
@@ -82,6 +87,24 @@ pub struct RelayRequest<'a> {
     pub direct_freight: bool,
     /// The board's own seed; the candidate boards draw from it.
     pub seed: i64,
+    /// The driver's own answer to the lane law (`Profile::lane_authority`);
+    /// `None` asks the carrier key.
+    pub lane_authority: Option<crate::models::jobs::cross_border::LaneAuthority>,
+}
+
+impl RelayRequest<'_> {
+    /// Whether the carrier may send the truck from `here` to `town`: the
+    /// lane table, empty or loaded, so a carrier without the authority
+    /// never deadheads through the other country for a relay.
+    fn may_run(&self, world: &World, here: &str, town: &str) -> bool {
+        let carrier = match self.carrier_key {
+            Some(key) if !key.is_empty() => key,
+            _ => crate::models::start_options::DEFAULT_START_KEY,
+        };
+        JobBoard::new(world, Some(0), None)
+            .with_lane_authority(self.lane_authority)
+            .carrier_may_haul(carrier, here, town)
+    }
 }
 
 /// A load relayed from a nearby city, its deadhead priced and timed.
@@ -172,9 +195,11 @@ pub fn best_relay(
     nearby: &[Candidate],
 ) -> Option<RelayLoad> {
     let here = world.resolve_city_key(request.here);
-    let plan = pay_plan_for_key(request.carrier_key);
     let mut best: Option<RelayLoad> = None;
     for (city, _, _) in relay_towns(world, &here, nearby, request.level) {
+        if !request.may_run(world, &here, city) {
+            continue;
+        }
         let Some(deadhead) = world.supported_route(&here, city, None).ok().flatten() else {
             continue;
         };
@@ -184,10 +209,7 @@ pub fn best_relay(
             continue;
         }
         let deadhead_h = route_drive_hours(Some(&deadhead), 0.0, Some(world));
-        let deadhead_pay = round_py_n(
-            deadhead_mi * plan.min_per_mile * ASSIGNED_REPOSITION_PAY_FRACTION,
-            2,
-        );
+        let deadhead_pay = assigned_reposition_pay(deadhead_mi, request.carrier_key);
         let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
         let mut board = JobBoard::new(world, Some(seed), None);
         board.standard_only = true;
@@ -201,6 +223,8 @@ pub fn best_relay(
                 carrier_key: request.carrier_key,
                 direct_freight: request.direct_freight,
                 came_from: None,
+                lane_authority: request.lane_authority,
+                ..OfferOptions::default()
             },
         );
         for job in offers {
@@ -269,7 +293,177 @@ pub fn relay_load(
     // (2026-09-28). The board's hours fit and the departure check already
     // count the deadhead.
     relay.job.pay = round_py_n(relay.job.pay + relay.deadhead_pay, 2);
+    relay.job.relay_deadhead_pay = relay.deadhead_pay;
     Some(relay)
+}
+
+/// The carrier's answer to a board with nothing on it: when the driver's
+/// city has no load and no relay, dispatch sends the truck empty to the
+/// nearest city whose own board has a load this driver can take, as a
+/// carrier-assigned reposition paid at the empty-mile rate. A town that
+/// receives freight but ships none (the Alaska Highway towns before a
+/// shipper is surveyed) would otherwise leave a company driver parked for
+/// good. Nearest by road; the destination's board is drawn the way a relay
+/// town's is, so it respects the carrier's lanes and cabotage. None only
+/// when no reachable city has a load for the driver.
+pub fn fallback_reposition(
+    world: &World,
+    request: &RelayRequest<'_>,
+    nearby: &[Candidate],
+) -> Option<Job> {
+    let here = world.resolve_city_key(request.here);
+    let ships = |key: &str| {
+        world.city(key).is_ok_and(|city| {
+            city.locations
+                .iter()
+                .any(|loc| !JobBoard::cargo_for_location(loc, "ships", None).is_empty())
+        })
+    };
+    let mut towns: Vec<&Candidate> = nearby
+        .iter()
+        .filter(|(city, miles, _)| *city != here && *miles > 0.0)
+        .collect();
+    towns.sort_by(|a, b| a.1.total_cmp(&b.1));
+    for (city, _, _) in towns {
+        if !ships(city) || !request.may_run(world, &here, city) {
+            continue;
+        }
+        if has_load(world, request, city) {
+            return make_reposition_job(world, &here, city, true, request.carrier_key);
+        }
+    }
+    None
+}
+
+/// Whether the board a driver would find in `city` has a load they can
+/// take: drawn the way a relay town's board is.
+fn has_load(world: &World, request: &RelayRequest<'_>, city: &str) -> bool {
+    let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
+    let mut board = JobBoard::new(world, Some(seed), None);
+    board.standard_only = true;
+    board
+        .offers(
+            city,
+            request.endorsements,
+            OfferOptions {
+                count: THIN_BOARD_LOADS,
+                level: request.level,
+                market: request.market,
+                carrier_key: request.carrier_key,
+                direct_freight: request.direct_freight,
+                came_from: None,
+                lane_authority: request.lane_authority,
+                ..OfferOptions::default()
+            },
+        )
+        .iter()
+        .any(|job| usable(job, request.endorsements))
+}
+
+/// [`fallback_reposition`] across the water: when no town by road has a
+/// load for the driver and their city is a ferry port, the carrier sends
+/// the truck empty on the ship to a far port whose board has a load for
+/// them. Only routes whose ships take a loaded truck count
+/// (`ferry_lane::route_carries_loads`), read from `data/ferries.json`. With
+/// more than one, the shortest crossing wins and the soonest sailing (at
+/// `when`, career hours and the calendar the timetable is read on) breaks a
+/// tie. The carrier pays the fare; the driver drives no miles, so the
+/// assigned reposition pays nothing. The sailing is booked where the board
+/// knows the clock (`FerryLoad::rebook_from`).
+pub fn ferry_reposition(
+    world: &World,
+    request: &RelayRequest<'_>,
+    data: &FerryData,
+    when: (f64, FerryClock),
+) -> Option<Job> {
+    let here = world.resolve_city_key(request.here);
+    let loaded = data.loaded_length_ft();
+    // The truck crosses empty, so the soonest sailing is the first that
+    // takes the tractor alone.
+    let empty_ft = truck_length_ft(data, "", false);
+    let mut choices: Vec<(u32, f64, &FerryRoute)> = data
+        .routes_from(&here)
+        .into_iter()
+        .filter(|route| super::ferry_lane::route_carries_loads(data, route))
+        .filter_map(|route| {
+            let crossing = FerryData::shortest_crossing_minutes(route, loaded)?;
+            let zone = port_zone(world, data, &route.from);
+            let soonest = next_sailing(route, zone, when.0, when.1, empty_ft)
+                .map_or(f64::INFINITY, |s| s.departs_h);
+            Some((crossing, soonest, route))
+        })
+        .collect();
+    choices.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    for (_, _, route) in choices {
+        let (Some(from), Some(to)) = (data.port(&route.from), data.port(&route.to)) else {
+            continue;
+        };
+        if to.city == here || !has_load(world, request, &to.city) {
+            continue;
+        }
+        let fare = fare_for(route, empty_ft).unwrap_or(0.0);
+        let mut job = Job::new(
+            cargo_type("general").expect("general freight is on the catalog"),
+            0.0,
+            &here,
+            "company yard",
+            &to.city,
+            0.0,
+            0.0,
+            24.0,
+        );
+        job.origin_type = "company_yard".to_string();
+        job.destination_location = to.terminal.clone();
+        job.destination_type = super::ferry_lane::FERRY_TERMINAL_TYPE.to_string();
+        job.bobtail = true;
+        job.assigned = true;
+        job.origin_spoken = world.spoken_city(&here, Some(true));
+        job.destination_spoken = world.spoken_city(&to.city, Some(true));
+        job.ferry = Some(FerryLoad {
+            from: route.from.clone(),
+            to: route.to.clone(),
+            depart_city: from.city.clone(),
+            arrive_city: to.city.clone(),
+            to_port_mi: 0.0,
+            from_port_mi: 0.0,
+            fare_usd: fare,
+            after_road_h: 0.0,
+            to_port_h: 0.0,
+            passage: FerryPassage::None,
+            final_stop: None,
+            empty: true,
+            to_port_cities: Vec::new(),
+        });
+        return Some(job);
+    }
+    None
+}
+
+/// Whether an owner-operator in a ferry port may board for the far port
+/// with less cash than the fare (director's ruling 3): their board holds no
+/// load they can take, the bobtail row has no town, and the ship goes to a
+/// town whose board has a load for them, the same test the ferry relay
+/// makes. The fare then runs the balance below zero, as a toll does.
+pub fn may_board_on_debt(
+    world: &World,
+    request: &RelayRequest<'_>,
+    data: &FerryData,
+    board: &[Job],
+    bobtail_towns: usize,
+    to_code: &str,
+) -> bool {
+    if bobtail_towns > 0 || board.iter().any(|job| usable(job, request.endorsements)) {
+        return false;
+    }
+    let here = world.resolve_city_key(request.here);
+    let Some(to) = data.port(to_code) else {
+        return false;
+    };
+    data.routes_from(&here)
+        .iter()
+        .any(|route| route.to == to_code)
+        && to.city != here
+        && has_load(world, request, &to.city)
 }
 
 #[cfg(test)]
@@ -300,6 +494,7 @@ mod tests {
             carrier_key: None,
             direct_freight: false,
             seed: 7,
+            lane_authority: None,
         }
     }
 
@@ -323,6 +518,23 @@ mod tests {
         assert_eq!(again.job.origin, relay.job.origin);
         assert_eq!(again.job.destination, relay.job.destination);
         assert_eq!(again.job.pay, relay.job.pay);
+    }
+
+    #[test]
+    fn local_relay_pays_for_the_empty_move_after_reload() {
+        use crate::models::business::company_driver_pay;
+        use crate::models::jobs::{job_from_payload, job_payload};
+        let world = get_world();
+        let mut request = request("Joliet", &[]);
+        request.carrier_key = Some("des_plaines_cartage");
+        let relay = relay_load(world, &request, &[], &nearby(world, "Joliet"))
+            .expect("local relay available");
+        let job = job_from_payload(&job_payload(&relay.job)).unwrap();
+        assert_eq!(relay.deadhead_pay, 126.0);
+        assert_eq!(
+            company_driver_pay(&job, job.pay, true, request.carrier_key, None, None),
+            342.30
+        );
     }
 
     #[test]
@@ -364,9 +576,12 @@ mod tests {
 
     #[test]
     fn test_a_small_town_beside_a_big_market_relays_even_off_a_full_board() {
-        // Tonopah, Nevada: five shippers on the map, with Reno's and Las
-        // Vegas's markets of twice that within a day's deadhead. A full,
-        // well-paid local board does not keep a carrier's truck there.
+        // Tonopah, Nevada: a thin town with Reno's and Las Vegas's markets
+        // within a day's deadhead. A full, well-paid local board does not
+        // keep a carrier's truck there. The load comes from the nearest
+        // towns, nearest first: since the roads to Bishop and Austin were
+        // built (2026-11-22) those are Bishop, Austin and Mammoth Lakes,
+        // not the market that made the board thin.
         let world = get_world();
         let endorsements: [&str; 0] = [];
         // A seasoned driver: Reno and Las Vegas are over 200 miles out.
@@ -380,8 +595,10 @@ mod tests {
         let local = vec![rich.clone(), rich.clone(), rich.clone(), rich];
         let chosen = relay_load(world, &request, &local, &nearby).expect("Tonopah relays");
         assert!(
-            freight_density(world, &chosen.job.origin)
-                >= freight_density(world, &world.resolve_city_key("Tonopah")) * THIN_MARKET_RATIO
+            ["bishop_ca_us", "austin_nv_us", "mammoth_lakes_ca_us"]
+                .contains(&chosen.job.origin.as_str()),
+            "relayed from {}",
+            chosen.job.origin
         );
         // Chicago is nobody's thin market: the same full board stays put.
         let chicago = self::request("Chicago", &endorsements);

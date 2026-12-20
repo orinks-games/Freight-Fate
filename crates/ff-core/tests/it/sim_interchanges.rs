@@ -421,11 +421,48 @@ fn test_leg_heading_follows_route_numbering() {
         leg_heading(w, "I-80", "cleveland_oh_us", "chicago_il_us"),
         "West"
     );
+    // I-295 runs south over the Delaware Memorial Bridge, though
+    // Wilmington lies north of Carneys Point.
+    assert_eq!(
+        leg_heading(w, "I-295", "carneys_point_nj_us", "wilmington_de_us"),
+        "South"
+    );
+    assert_eq!(
+        leg_heading(w, "I-295", "wilmington_de_us", "carneys_point_nj_us"),
+        "North"
+    );
+    // I-195 is odd but signed east and west.
+    assert_eq!(
+        leg_heading(w, "I-195", "toms_river_nj_us", "trenton_nj_us"),
+        "West"
+    );
     // No route number -> no heading.
     assert_eq!(
         leg_heading(w, "Local Road", "chicago_il_us", "cleveland_oh_us"),
         ""
     );
+}
+
+#[test]
+fn test_canadian_legs_are_signed_the_way_the_road_runs() {
+    // Ontario's 400 runs north to Barrie and the 401 east to Kingston,
+    // whatever their numbers' parity; BC's Highway 1 runs east to Hope.
+    let w = world();
+    for (highway, from, to, heading) in [
+        ("Hwy 400", "toronto_on_ca", "barrie_on_ca", "North"),
+        ("Hwy 400", "barrie_on_ca", "toronto_on_ca", "South"),
+        ("Hwy 401", "toronto_on_ca", "kingston_on_ca", "East"),
+        ("Hwy 401", "london_on_ca", "windsor_on_ca", "West"),
+        ("A-20", "montreal_qc_ca", "quebec_city_qc_ca", "East"),
+        (
+            "A-55",
+            "trois_rivieres_qc_ca",
+            "drummondville_qc_ca",
+            "South",
+        ),
+    ] {
+        assert_eq!(leg_heading(w, highway, from, to), heading, "{from} to {to}");
+    }
 }
 
 #[test]

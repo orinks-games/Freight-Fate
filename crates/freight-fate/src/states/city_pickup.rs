@@ -9,11 +9,23 @@ use serde_json::{json, Map, Value};
 use std::collections::HashSet;
 
 use ff_core::ambient_bed::BedClaim;
+use ff_core::data::lcv_turnpikes::{
+    cargo_requires_lcv_turnpike, filter_lcv_turnpike_routes, LCV_TURNPIKE_REROUTE_NOTE,
+    LCV_TURNPIKE_ROUTE_REFUSAL,
+};
+use ff_core::data::national_network::{
+    cargo_requires_national_network, city_key_outside_lower_48, city_outside_lower_48,
+    filter_staa_doubles_routes, route_outside_lower_48, STAA_DOUBLES_CORRIDOR_REFUSAL,
+    STAA_DOUBLES_REROUTE_NOTE, STAA_DOUBLES_ROUTE_REFUSAL,
+};
+use ff_core::data::seasonal_weight::{seasonal_gvw_cap_kg, strictest_on_route};
 use ff_core::data::world::World;
 use ff_core::data::world_models::Route;
+use ff_core::models::border_freight::paperwork_wait_line;
 use ff_core::models::business_constants::is_owner_operator;
 use ff_core::models::dispatch_policy::dispatch_policy;
-use ff_core::models::jobs::{job_from_payload, job_payload, plan_hos, Job};
+use ff_core::models::doubles::{doubles_hook_extra_min, doubles_hook_text, is_doubles_cargo};
+use ff_core::models::jobs::{job_from_payload, job_payload, plan_hos, route_drive_hours, Job};
 use ff_core::models::trailer_yard::{
     pickup_plan, replacement_trailer, PickupPlan, TrailerUnit, TRAILER_SWAP_MIN,
 };
@@ -21,7 +33,9 @@ use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
 use ff_core::settings::Settings;
 use ff_core::sim::hos::{limits, HosClock};
+use ff_core::sim::livestock::LIVESTOCK_CARGO_KEY;
 use ff_core::sim::real_weather_alerts::{route_option_weather_note, warm_route_alerts};
+use ff_core::sim::route_forecast::{forecast_line, StateStretch};
 use ff_core::sim::route_roadwork::{
     choose_dispatch_route, dispatch_route_line, route_option_note, route_planning_note,
     route_state_keys, DispatchRouting,
@@ -29,24 +43,28 @@ use ff_core::sim::route_roadwork::{
 use ff_core::sim::season::{adjust_for_calendar, real_clock_game_hours, temperature_c};
 use ff_core::sim::surge::{liquid_load_for, LiquidCargo};
 use ff_core::sim::trip_traffic::TrafficProvider;
-use ff_core::sim::vehicle::TruckState;
+use ff_core::sim::vehicle::{TrailerSet, TruckState, KG_PER_TON};
 use ff_core::sim::weather::WeatherSystem;
+use ff_core::sim::weather_service::WeatherService;
 
 use crate::app::GameContext;
 use crate::audio::facility_ambient_key;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem, TimedMessageState};
 use crate::states::city::{
-    base_menu_enter, launch_driving, profile, profile_mut, CityMenuState, DrivingLaunch,
-    LaunchAnnouncement, LoadedDepartureResume, DRIVE_PHASE_DELIVERY,
+    base_menu_enter, dispatch_calendar_hours, launch_driving, profile, profile_mut, CityMenuState,
+    DrivingLaunch, LaunchAnnouncement, LoadedDepartureResume, DRIVE_PHASE_DELIVERY,
 };
 use crate::states::driving_team::TeamMode;
 use crate::states::main_menu::MainMenuState;
 
 pub const PICKUP_CHECK_IN_MIN: f64 = 15.0;
 pub const PICKUP_LOADING_MIN: f64 = 60.0;
+pub const SEASONAL_WEIGHT_REROUTE_NOTE: &str =
+    "Routes where spring weight limits would make this load overweight are not offered.";
 pub const PICKUP_LOADING_WAIT_S: f64 = 1.5;
 
 /// Whether this job's pickup facility is still in the world data.
@@ -68,6 +86,10 @@ pub fn job_origin_exists(job: &Job, world: &World) -> bool {
         .facility_location(&job.origin, &job.origin_location)
         .is_ok()
 }
+
+/// What Escape does on the pickup screen, on the help of the row focus
+/// opens on.
+const PICKUP_ESCAPE_HELP: &str = "Escape repeats the pickup status.";
 
 /// The keyword arguments of `pickup_snapshot`, each with its Python default.
 #[derive(Debug, Clone, Default)]
@@ -193,10 +215,17 @@ pub fn route_departure_summary(route: &Route, settings: &Settings) -> String {
     } else {
         String::new()
     };
+    // Under a mile (a ferry town's shipper beside the terminal) the whole
+    // number read "0 miles".
+    let distance_text = if route.miles() < 1.0 {
+        settings.short_distance_text(route.miles())
+    } else {
+        settings.distance_text(route.miles(), false)
+    };
     format!(
         "Loaded trip is {} \
          via {}.{toll_text}",
-        settings.distance_text(route.miles(), false),
+        distance_text,
         route.highways().join(", then ")
     )
 }
@@ -220,6 +249,14 @@ pub struct LoadedDriveOptions {
 /// dispatch-assigned route path so air-brake, engine, and speed-control
 /// snapshots carry over identically on both.
 pub fn start_loaded_drive(ctx: &mut GameContext, job: Job, route: Route, opts: LoadedDriveOptions) {
+    // Backstop: a CDL pulled since the load was accepted keeps the truck at
+    // the dock. The drive that pulled it already ends on the shoulder, so
+    // this only catches a career that reached the dock some other way.
+    if let Some(line) = crate::states::city::cdl_drive_refusal(ctx) {
+        ctx.audio.play("ui/error");
+        ctx.say(&line);
+        return;
+    }
     let mut launch = DrivingLaunch::new(
         job,
         route,
@@ -434,11 +471,21 @@ impl PickupFacilityState {
         }
         let Some(defect) = trailer.defect() else {
             ctx.audio.play("ui/notify");
-            ctx.say(&format!(
-                "{} checks out.{}",
-                crate::states::city::py_capitalize(&trailer.spoken_name()),
-                self.tank_walk_around_clause()
-            ));
+            // One whole sentence per case: a line assembled from a verb
+            // fragment cannot be translated.
+            ctx.say(&if is_doubles_cargo(self.job.cargo.key) {
+                format!(
+                    "{}, both trailers and the converter dolly, check out.{}",
+                    crate::states::city::py_capitalize(&trailer.spoken_name()),
+                    self.tank_walk_around_clause()
+                )
+            } else {
+                format!(
+                    "{} checks out.{}",
+                    crate::states::city::py_capitalize(&trailer.spoken_name()),
+                    self.tank_walk_around_clause()
+                )
+            });
             return;
         };
         ctx.audio.play("ui/warning");
@@ -544,7 +591,72 @@ impl PickupFacilityState {
         ctx.save_profile();
     }
 
+    fn pickup_wait_h(&self, ctx: &GameContext) -> Option<f64> {
+        if self.checked_in || self.loaded {
+            return None;
+        }
+        let wait_h = self.job.pickup_wait_h(profile(ctx).game_hours);
+        (wait_h >= 0.1).then_some(wait_h)
+    }
+
+    fn wait_for_pickup(&mut self, ctx: &mut GameContext) {
+        let Some(wait_h) = self.pickup_wait_h(ctx) else {
+            return;
+        };
+        let Some(ready_at) = self.job.ready_at_game_h else {
+            return;
+        };
+        let facility = self.facility();
+        let zone = ctx
+            .world
+            .city(&self.job.origin)
+            .map(|c| ff_core::sim::timezones::city_zone(c))
+            .unwrap_or(ff_core::sim::timezones::EASTERN);
+        {
+            let p = profile_mut(ctx);
+            let start = p.game_hours;
+            p.game_hours = ready_at;
+            p.duty_log.record(
+                "sleeper_berth",
+                start,
+                ready_at,
+                &facility,
+                "waiting for pickup opening",
+            );
+            p.hos.sleeper(wait_h * 60.0);
+            p.fatigue = ff_core::sim::hos::rest_sleep(p.fatigue, wait_h * 60.0);
+            p.repay_stimulant_loan(ready_at);
+            let day = p.market_day();
+            p.market.advance_to(day);
+        }
+        self.job.ready_at_game_h = None;
+        self.save_state(ctx);
+        self.refresh(ctx, false);
+        ctx.audio.play("ui/notify");
+        let clock = ff_core::sim::timezones::local_clock_text(profile(ctx).game_hours, zone, true);
+        ctx.say(&format!(
+            "Waited {} hours until pickup opening. It is {clock}. Ready to check in.",
+            fmt_f(wait_h, 0)
+        ));
+    }
+
     pub fn check_in(&mut self, ctx: &mut GameContext) {
+        if let Some(wait_h) = self.pickup_wait_h(ctx) {
+            let zone = ctx
+                .world
+                .city(&self.job.origin)
+                .map(|c| ff_core::sim::timezones::city_zone(c))
+                .unwrap_or(ff_core::sim::timezones::EASTERN);
+            let when =
+                ff_core::sim::timezones::appointment_text(profile(ctx).game_hours, wait_h, zone);
+            ctx.audio.play("ui/warning");
+            ctx.say(&format!(
+                "The freight is not ready until {when}, about {} hours from now. Choose Wait for \
+                 pickup to rest until opening.",
+                fmt_f(wait_h, 0)
+            ));
+            return;
+        }
         let facility = self.facility();
         let (start, end) = {
             let p = profile_mut(ctx);
@@ -563,21 +675,56 @@ impl PickupFacilityState {
         };
         crate::states::city::city_on_duty_fatigue(ctx, start, end);
         self.charge_facility_idle(PICKUP_CHECK_IN_MIN);
+        // A northbound trailer at a border transfer yard waits on its
+        // paperwork before it is released: on duty, not driving.
+        let plan = self.pickup_plan(ctx);
+        let paperwork = if plan.paperwork_minutes > 0.0 {
+            let line = paperwork_wait_line(&self.job, profile(ctx).game_hours);
+            let p = profile_mut(ctx);
+            let start = p.game_hours;
+            p.game_hours += plan.paperwork_minutes / 60.0;
+            let end = p.game_hours;
+            p.duty_log.record(
+                "on_duty_not_driving",
+                start,
+                end,
+                &facility,
+                "waiting on trailer paperwork",
+            );
+            p.hos.on_duty(plan.paperwork_minutes);
+            crate::states::city::city_on_duty_fatigue(ctx, start, end);
+            self.charge_facility_idle(plan.paperwork_minutes);
+            line.map(|l| format!(" {l}")).unwrap_or_default()
+        } else {
+            String::new()
+        };
         self.checked_in = true;
         self.save_state(ctx);
         self.refresh(ctx, false);
         ctx.audio.play("ui/notify");
-        let plan = self.pickup_plan(ctx);
+        let doubles = self.doubles_clause();
         if plan.is_drop_hook() {
             ctx.say(&format!(
-                "Checked in. Load on {} in the drop yard.",
+                "Checked in.{paperwork} Load on {} in the drop yard.{doubles}",
                 plan.trailer
                     .as_ref()
                     .map(|t| t.spoken_name())
                     .unwrap_or_default()
             ));
         } else {
-            ctx.say("Checked in. Dock assigned.");
+            ctx.say(&format!("Checked in.{paperwork} Dock assigned.{doubles}"));
+        }
+    }
+
+    /// The hook-up and walk-around a set of doubles adds, with a leading
+    /// space, or empty for a single trailer. Spoken at check-in and loading
+    /// and shown on the pickup screen.
+    fn doubles_clause(&self) -> String {
+        let text = doubles_hook_text(self.job.cargo.key);
+        if text.is_empty() {
+            text
+        } else {
+            format!(" {text}")
         }
     }
 
@@ -608,25 +755,40 @@ impl PickupFacilityState {
         let (title, message, status) = if plan.is_drop_hook() {
             (
                 "Hooking the loaded trailer",
-                format!(
-                    "Dropping your empty at {facility} and hooking {}, loaded with {} tons \
-                     of {}.",
-                    plan.trailer
-                        .as_ref()
-                        .map(|t| t.spoken_name())
-                        .unwrap_or_default(),
-                    fmt_f(self.job.weight_tons, 0),
-                    self.job.cargo.label
-                ),
+                // The doubles time was said at check-in and stays on the
+                // screen; the hook-up does not say it again.
+                if ctx.settings.imperial() {
+                    format!(
+                        "Dropping your empty at {facility} and hooking {}, loaded with {} tons \
+                         of {}.",
+                        plan.trailer
+                            .as_ref()
+                            .map(|t| t.spoken_name())
+                            .unwrap_or_default(),
+                        fmt_f(self.job.weight_tons, 0),
+                        self.job.spoken_cargo_label(),
+                    )
+                } else {
+                    format!(
+                        "Dropping your empty at {facility} and hooking {}, loaded with {} \
+                         of {}.",
+                        plan.trailer
+                            .as_ref()
+                            .map(|t| t.spoken_name())
+                            .unwrap_or_default(),
+                        ctx.settings.tons_text(self.job.weight_tons),
+                        self.job.spoken_cargo_label(),
+                    )
+                },
                 "Dropping and hooking.",
             )
         } else {
             (
                 "Loading cargo",
                 format!(
-                    "Loading {} tons of {} at {facility}.",
-                    fmt_f(self.job.weight_tons, 0),
-                    self.job.cargo.label
+                    "Loading {} of {} at {facility}.",
+                    ctx.settings.tons_text(self.job.weight_tons),
+                    self.job.spoken_cargo_label(),
                 ),
                 "Loading cargo.",
             )
@@ -659,10 +821,12 @@ impl PickupFacilityState {
             let start = p.game_hours;
             p.game_hours += plan.minutes / 60.0;
             let end = p.game_hours;
-            let activity = if plan.is_drop_hook() {
-                "dropping and hooking"
-            } else {
-                "loading"
+            let doubles = is_doubles_cargo(self.job.cargo.key);
+            let activity = match (plan.is_drop_hook(), doubles) {
+                (true, true) => "dropping and hooking a set of doubles",
+                (true, false) => "dropping and hooking",
+                (false, true) => "loading and hooking a set of doubles",
+                (false, false) => "loading",
             };
             p.duty_log
                 .record("on_duty_not_driving", start, end, &facility, activity);
@@ -686,19 +850,195 @@ impl PickupFacilityState {
         }
     }
 
+    fn start_ferry_leg(&mut self, ctx: &mut GameContext, route: Route, lead: String) {
+        start_loaded_drive(
+            ctx,
+            self.job.clone(),
+            route,
+            LoadedDriveOptions {
+                air_brake: Some(self.truck.air_brake_snapshot()),
+                engine_on: self.truck.engine_on,
+                speed_control_armed: self.speed_control_armed,
+                speed_control_target_mph: self.speed_control_target_mph,
+                trailer_refused: self.trailer_refused,
+                lead,
+                team: self.team_departure,
+            },
+        );
+    }
+
     pub fn depart_for_destination(&mut self, ctx: &mut GameContext) {
         if !self.loaded {
             ctx.say("Load the cargo before departing.");
             return;
         }
-        let routes = ctx
+        // A load that rides the ferry drives to the departure terminal
+        // first; the receiver waits in the booking until the crossing.
+        if self.job.ferry_ahead() {
+            if let Some(data) = ff_core::data::ferries::ferries() {
+                self.job = self.job.to_port_leg(ctx.world, data);
+            }
+            let world = ctx.world;
+            if world.resolve_city_key(&self.job.origin)
+                == world.resolve_city_key(&self.job.destination)
+            {
+                // The shipper is in the port town: the street to the
+                // terminal is the whole drive.
+                if let Ok(route) = world.facility_approach_route_with(
+                    &self.job.origin,
+                    &self.job.origin_location,
+                    false,
+                ) {
+                    let lead = crate::states::city::ferry::ferry_route_lead(ctx, &self.job)
+                        .unwrap_or_default();
+                    self.start_ferry_leg(ctx, route, lead);
+                    return;
+                }
+            }
+        }
+        let load = self.job.crossing_load();
+        let open = ctx
             .world
             .supported_route_options(&self.job.origin, &self.job.destination, 3)
             .unwrap_or_default();
+        // A tunnel or bridge whose rules turn this load away is planned
+        // around before the truck leaves; with no legal road the load stays.
+        let refused_on_open = open.first().and_then(|best| {
+            best.legs
+                .iter()
+                .flat_map(|leg| leg.crossings.iter())
+                .find_map(|c| {
+                    c.refusal_spoken(&load)
+                        .map(|reason| (c.name.clone(), reason))
+                })
+        });
+        let routes = if load.regulated() {
+            ctx.world
+                .legal_route_options(&self.job.origin, &self.job.destination, 3, &load)
+                .unwrap_or_default()
+        } else {
+            open
+        };
         if routes.is_empty() {
             ctx.audio.play("ui/error");
-            ctx.say("Dispatch cannot find a route for this load.");
+            match &refused_on_open {
+                Some((_, reason)) => ctx.say(&format!(
+                    "Dispatch cannot find a legal route for this load. {reason}"
+                )),
+                None => ctx.say("Dispatch cannot find a route for this load."),
+            }
             return;
+        }
+        let crossing_note = refused_on_open.map(|(name, _)| format!("Routed around the {name}."));
+        // STAA twin trailers: refuse ALCAN / Canada / Alaska by policy, then
+        // keep only National Network / reasonable-access lanes. Dropping some
+        // options is a reroute; dropping all refuses with the matching line.
+        let (routes, staa_note) = if cargo_requires_national_network(self.job.cargo.key) {
+            let origin_key = ctx.world.resolve_city_key(&self.job.origin);
+            let dest_key = ctx.world.resolve_city_key(&self.job.destination);
+            let city_blocked = |key: &str| {
+                ctx.world
+                    .cities
+                    .get(key)
+                    .map(city_outside_lower_48)
+                    .unwrap_or_else(|| city_key_outside_lower_48(key))
+            };
+            if city_blocked(&origin_key)
+                || city_blocked(&dest_key)
+                || routes.iter().all(route_outside_lower_48)
+            {
+                ctx.audio.play("ui/error");
+                ctx.say(STAA_DOUBLES_CORRIDOR_REFUSAL);
+                return;
+            }
+            let before = routes.len();
+            let filtered = filter_staa_doubles_routes(&routes);
+            if filtered.is_empty() {
+                ctx.audio.play("ui/error");
+                ctx.say(STAA_DOUBLES_ROUTE_REFUSAL);
+                return;
+            }
+            let note = if filtered.len() < before {
+                Some(STAA_DOUBLES_REROUTE_NOTE)
+            } else {
+                None
+            };
+            (filtered, note)
+        } else if cargo_requires_lcv_turnpike(self.job.cargo.key) {
+            let before = routes.len();
+            // The turnpike allowlist, and a recorded LCV cap in every state
+            // the lane touches: a state without one makes the lane illegal
+            // for this set at any weight, so it is dropped, never capped at
+            // 80,000 lb.
+            let filtered: Vec<_> = filter_lcv_turnpike_routes(&routes)
+                .into_iter()
+                .filter(|route| {
+                    TrailerSet::for_cargo_on_route(self.job.cargo.key, ctx.world, Some(route))
+                        .is_some()
+                })
+                .collect();
+            if filtered.is_empty() {
+                ctx.audio.play("ui/error");
+                ctx.say(LCV_TURNPIKE_ROUTE_REFUSAL);
+                return;
+            }
+            let note = if filtered.len() < before {
+                Some(LCV_TURNPIKE_REROUTE_NOTE)
+            } else {
+                None
+            };
+            (filtered, note)
+        } else {
+            (routes, None)
+        };
+        let mut seasonal_routes_removed = false;
+        let routes = if self.job.bobtail {
+            routes
+        } else {
+            let before = routes.len();
+            let hours = dispatch_calendar_hours(ctx);
+            let filtered: Vec<Route> = routes
+                .iter()
+                .filter(|route| {
+                    let Some(restriction) = strictest_on_route(route, hours) else {
+                        return true;
+                    };
+                    let mut truck = self.truck.clone();
+                    truck.trailer_set = TrailerSet::legacy_trip_on_route(
+                        self.job.cargo.key,
+                        ctx.world,
+                        Some(route),
+                    );
+                    truck.cargo_kg = self.job.weight_tons * KG_PER_TON;
+                    truck.gross_mass_kg() <= seasonal_gvw_cap_kg(&truck, restriction.percent)
+                })
+                .cloned()
+                .collect();
+            if filtered.is_empty() {
+                routes
+            } else {
+                seasonal_routes_removed = filtered.len() < before;
+                filtered
+            }
+        };
+        let mut reroute_note = staa_note.map(str::to_string);
+        if let Some(crossing) = crossing_note {
+            match &mut reroute_note {
+                Some(note) => {
+                    note.push(' ');
+                    note.push_str(&crossing);
+                }
+                None => reroute_note = Some(crossing),
+            }
+        }
+        if seasonal_routes_removed {
+            match &mut reroute_note {
+                Some(note) => {
+                    note.push(' ');
+                    note.push_str(SEASONAL_WEIGHT_REROUTE_NOTE);
+                }
+                None => reroute_note = Some(SEASONAL_WEIGHT_REROUTE_NOTE.to_string()),
+            }
         }
         // The world ranks the options by distance; dispatch re-ranks them by
         // the construction the state 511 feeds report on each, the way a
@@ -709,17 +1049,40 @@ impl PickupFacilityState {
             // is an owner-operator freedom.
             let construction = dispatch_route_line(&routes, &routing, ctx.world, &ctx.settings);
             let route = routes[routing.pick()].clone();
+            // The board posted the first lane; construction or weather can
+            // send the truck a longer one, and the carrier pays the miles
+            // it sends.
+            let rerated = routing.pick() != 0 && {
+                let extra_drive_h = route_drive_hours(Some(&route), 0.0, Some(ctx.world))
+                    - route_drive_hours(routes.first(), 0.0, Some(ctx.world));
+                self.job
+                    .rerate_for_dispatched_miles(route.miles(), extra_drive_h)
+            };
             let mut lead = String::new();
+            if let Some(note) = reroute_note.as_deref() {
+                lead.push_str(note);
+                lead.push(' ');
+            }
             if !construction.is_empty() {
                 lead.push_str(&construction);
                 lead.push(' ');
             }
             // The city only: the At the wheel line right after names the
             // facility (owner, 2026-11-04: only the essentials).
-            lead.push_str(&format!(
-                "Dispatch routed you to {}. ",
-                self.job.spoken_destination()
-            ));
+            match crate::states::city::ferry::ferry_route_lead(ctx, &self.job) {
+                Some(line) => lead.push_str(&line),
+                None => lead.push_str(&format!(
+                    "Dispatch routed you to {}. ",
+                    self.job.spoken_destination()
+                )),
+            }
+            if rerated {
+                lead.push_str(&format!(
+                    "The load now pays for {}, {} dollars. ",
+                    ctx.settings.distance_text(self.job.credited_mi(), false),
+                    fmt_grouped(self.job.pay, 0)
+                ));
+            }
             start_loaded_drive(
                 ctx,
                 self.job.clone(),
@@ -737,7 +1100,16 @@ impl PickupFacilityState {
             return;
         }
         // Dispatch's pick reads as route 1; each option says what 511 has on it.
-        let dispatch_note = route_planning_note(&routes, &routing, ctx.world);
+        let mut dispatch_note = route_planning_note(&routes, &routing, ctx.world);
+        // A load a tunnel or bridge turns away was planned around it: the
+        // note leads the route choice.
+        if let Some(note) = reroute_note.as_deref() {
+            dispatch_note = format!("{note} {dispatch_note}").trim_end().to_string();
+        }
+        // The routes run to the departure terminal; the crossing is named.
+        if let Some(line) = crate::states::city::ferry::ferry_route_lead(ctx, &self.job) {
+            dispatch_note = format!("{line}{dispatch_note}").trim_end().to_string();
+        }
         let notes: Vec<String> = routing
             .order
             .iter()
@@ -781,7 +1153,9 @@ impl PickupFacilityState {
 
     /// `_status`: the pickup status line.
     pub fn status(&mut self, ctx: &mut GameContext) {
-        let state = if self.loaded {
+        let state = if self.loaded && self.job.cargo.key == LIVESTOCK_CARGO_KEY {
+            "loaded"
+        } else if self.loaded {
             "loaded and sealed"
         } else if self.checked_in {
             "checked in, waiting to load"
@@ -798,26 +1172,47 @@ impl PickupFacilityState {
         } else {
             "Engine off"
         };
-        let text = format!(
-            "Pickup {}: {state}. {} tons of {} for {}. {}. {engine}. Air {} psi, \
-             {brake}.{}",
-            self.facility(),
-            fmt_f(self.job.weight_tons, 0),
-            self.job.cargo.label,
-            self.job.destination_facility_text(),
-            ctx.settings.speed_text(self.truck.speed_mph()),
-            fmt_f(self.truck.air_pressure_psi(), 0),
-            self.speed_control_pause_text(ctx)
-        );
+        let text = if ctx.settings.imperial() {
+            format!(
+                "Pickup {}: {state}. {} tons of {} for {}. {}. {engine}. Air {} psi, \
+                 {brake}.{}",
+                self.facility(),
+                fmt_f(self.job.weight_tons, 0),
+                self.job.spoken_cargo_label(),
+                self.job.destination_facility_text(),
+                ctx.settings.speed_text(self.truck.speed_mph()),
+                fmt_f(self.truck.air_pressure_psi(), 0),
+                self.speed_control_pause_text(ctx)
+            )
+        } else {
+            format!(
+                "Pickup {}: {state}. {} of {} for {}. {}. {engine}. Air {} psi, \
+                 {brake}.{}",
+                self.facility(),
+                ctx.settings.tons_text(self.job.weight_tons),
+                self.job.spoken_cargo_label(),
+                self.job.destination_facility_text(),
+                ctx.settings.speed_text(self.truck.speed_mph()),
+                fmt_f(self.truck.air_pressure_psi(), 0),
+                self.speed_control_pause_text(ctx)
+            )
+        };
         // The idling bill lives here rather than on the loaded line, where
         // it was trivia spoken over the next instruction (owner, 2026-11-04).
         // Rounded to a tenth, so the smallest number spoken is one worth
         // hearing rather than "0.0 gallons".
         let idle = if round_py_n(self.idle_gallons, 1) > 0.0 {
-            format!(
-                " Idling here burned {} gallons.",
-                fmt_f(self.idle_gallons, 1)
-            )
+            if ctx.settings.imperial() {
+                format!(
+                    " Idling here burned {} gallons.",
+                    fmt_f(self.idle_gallons, 1)
+                )
+            } else {
+                format!(
+                    " Idling here burned {} liters.",
+                    fmt_f(self.idle_gallons / ctx.settings.per_volume(1.0), 1)
+                )
+            }
         } else {
             String::new()
         };
@@ -832,16 +1227,25 @@ impl PickupFacilityState {
     }
 
     fn cancel(&mut self, ctx: &mut GameContext) {
+        let at_shipper = ctx.world.resolve_city_key(&self.job.origin)
+            == ctx.world.resolve_city_key(&profile(ctx).current_city);
         {
             let p = profile_mut(ctx);
             p.active_trip = None;
             p.dispatch_board_cache = None;
+            // The truck is at the shipper it was picking up from.
+            if at_shipper && !self.job.bobtail {
+                p.parked_facility = self.job.origin_location.clone();
+            }
             // Every other way a run ends frees the advance for the next load.
             p.pay_advance_used_for_load = false;
         }
         ctx.save_profile();
-        let terminal = crate::states::city::home_terminal(ctx);
-        ctx.say(&format!("Pickup canceled. Returned to {}.", terminal.name));
+        let parked = crate::states::city::parked_at(ctx);
+        ctx.say(&format!(
+            "Pickup canceled. Parked {}.",
+            parked.phrase(ctx.world)
+        ));
         let city = CityMenuState::new(ctx, false);
         ctx.reset_to(city);
     }
@@ -906,10 +1310,17 @@ impl Menu for PickupFacilityState {
             activity,
             &format!(
                 "{} for {}",
-                self.job.cargo.label,
+                self.job.spoken_cargo_label(),
                 self.job.spoken_destination()
             ),
         ))
+    }
+
+    /// The dock is part of the job: the driver stays on the drivers list
+    /// between the deadhead and the loaded leg, with the dock's own line.
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::hauling)
     }
 
     fn enter(&mut self, ctx: &mut GameContext) {
@@ -929,7 +1340,9 @@ impl Menu for PickupFacilityState {
         let facility = self.facility();
         let lead = if self.loaded {
             let destination = self.job.spoken_destination();
-            let mut lead = format!("Loaded and sealed for {destination}.");
+            let mut lead = self
+                .cattle_loaded_line(ctx.settings.imperial())
+                .unwrap_or_else(|| format!("Loaded and sealed for {destination}."));
             if self.just_loaded {
                 let minutes = fmt_f(plan.minutes, 0);
                 lead = if plan.is_drop_hook() {
@@ -1004,6 +1417,20 @@ impl Menu for PickupFacilityState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let plan = self.pickup_plan(ctx);
+        let wait_item = self.pickup_wait_h(ctx).map(|wait_h| {
+            let zone = ctx
+                .world
+                .city(&self.job.origin)
+                .map(|c| ff_core::sim::timezones::city_zone(c))
+                .unwrap_or(ff_core::sim::timezones::EASTERN);
+            let when =
+                ff_core::sim::timezones::appointment_text(profile(ctx).game_hours, wait_h, zone);
+            MenuItem::new(
+                format!("Wait for pickup at {when} ({} hours)", fmt_f(wait_h, 0)),
+                |s: &mut Self, ctx| s.wait_for_pickup(ctx),
+            )
+            .help("Rests in the berth until the shipping office opens.")
+        });
         let primary = if self.loaded {
             MenuItem::new("Depart for destination", |s: &mut Self, ctx| {
                 s.team_departure = None;
@@ -1029,7 +1456,24 @@ impl Menu for PickupFacilityState {
             })
             .help("Gets the dock assignment.")
         };
-        let mut items = vec![primary];
+        let mut items = Vec::new();
+        if let Some(wait) = wait_item {
+            items.push(wait);
+        }
+        items.push(primary);
+        // Escape here reads the status instead of leaving, and the row
+        // focus opens on is where F1 finds that out; the menu's intro is
+        // heard only when it has no rows (director, 2026-12-11). A touch
+        // screen keeps the plain help: it has no Escape.
+        if let Some(first) = items.first_mut() {
+            if let crate::states::base::Label::Text(plain) = &first.help {
+                let plain = plain.clone();
+                first.help =
+                    crate::states::base::Label::Text(format!("{plain} {PICKUP_ESCAPE_HELP}"));
+                first.touch_help = Some(crate::states::base::Label::Text(plain));
+            }
+        }
+        items.extend(self.evening_load_row(ctx));
         items.extend(self.team_departure_rows(ctx));
         if self.loaded && plan.trailer.is_some() {
             items.push(
@@ -1091,12 +1535,21 @@ impl Menu for PickupFacilityState {
             self.menu.title.clone(),
             format!("Facility: {}", self.facility()),
             format!(
-                "Cargo: {} tons of {}",
-                fmt_f(self.job.weight_tons, 0),
-                self.job.cargo.label
+                "Cargo: {} of {}",
+                ctx.settings.tons_text(self.job.weight_tons),
+                self.job.spoken_cargo_label()
             ),
             format!("Destination: {}", self.job.spoken_destination()),
             format!("Status: {state}"),
+        ];
+        if is_doubles_cargo(self.job.cargo.key) {
+            lines.push(format!(
+                "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {} \
+                 extra minutes of work",
+                fmt_f(doubles_hook_extra_min(self.job.cargo.key), 0)
+            ));
+        }
+        lines.extend([
             format!(
                 "Speed: {}",
                 ctx.settings.hud_speed_text(self.truck.speed_mph())
@@ -1119,7 +1572,7 @@ impl Menu for PickupFacilityState {
                     "parking released"
                 }
             ),
-        ];
+        ]);
         if self.speed_control_armed {
             let target = match self.speed_control_target_mph {
                 Some(mph) => ctx.settings.speed_text(mph),
@@ -1192,15 +1645,18 @@ impl RouteSelectState {
         if let Some(provider) = ctx.real_weather_provider() {
             for route in &routes {
                 for name in &route.cities {
-                    if let Some(city) = world.cities.get(name) {
-                        provider.request(&city.key, city.lat, city.lon);
+                    // The city's country picks the live service.
+                    let Some(city) = world.cities.get(name) else {
+                        continue;
+                    };
+                    if let Some(service) = WeatherService::for_country(&city.country) {
+                        provider.request_from(service, &city.key, city.lat, city.lon);
                     }
                 }
             }
         }
         RouteSelectState {
-            menu: MenuCore::new("Route planning")
-                .with_intro_help("W reads the weather along a route. Enter starts the drive."),
+            menu: MenuCore::new("Route planning").with_intro_help("Enter starts the drive."),
             job,
             routes,
             opts,
@@ -1274,9 +1730,21 @@ impl RouteSelectState {
                 } else {
                     None
                 };
+                // The career clock is Eastern; the curve reads the city's own.
+                let temperature_hours = if live_calendar {
+                    hours
+                } else {
+                    ff_core::sim::timezones::to_local(
+                        hours,
+                        ff_core::sim::timezones::city_zone(city),
+                    )
+                };
                 let kind = adjust_for_calendar(
                     kind,
-                    Some(observed.unwrap_or_else(|| temperature_c(&city.region, hours))),
+                    Some(
+                        observed
+                            .unwrap_or_else(|| temperature_c(city.climate(), temperature_hours)),
+                    ),
                     Some(hours),
                 );
                 parts.push(format!("{spoken_city}: {}", kind.value()));
@@ -1287,24 +1755,29 @@ impl RouteSelectState {
             ctx.say(&format!("Weather along the route. {}.", parts.join(". ")));
             return;
         }
-        let mut regions: Vec<String> = Vec::new();
-        for city_name in &self.routes[route_index].cities {
+        // One stretch per state, province or territory in route order, its
+        // weather drawn from the first route city in it; leg miles count
+        // toward the state the leg starts in.
+        let route = &self.routes[route_index];
+        let mut stretches: Vec<StateStretch> = Vec::new();
+        for (i, city_name) in route.cities.iter().enumerate() {
             let Some(city) = world.cities.get(city_name) else {
                 continue;
             };
-            if regions.last() != Some(&city.region) {
-                regions.push(city.region.clone());
+            let miles = route.legs.get(i).map_or(0.0, |leg| leg.miles);
+            match stretches.last_mut() {
+                Some(last) if last.name == city.state => last.miles += miles,
+                _ => {
+                    let ws = WeatherSystem::new(&city.region, None, None, None, true);
+                    stretches.push(StateStretch {
+                        name: city.state.clone(),
+                        miles,
+                        weather: ws.current.value().to_string(),
+                    });
+                }
             }
         }
-        let parts: Vec<String> = regions
-            .iter()
-            .take(4)
-            .map(|region| {
-                let ws = WeatherSystem::new(region, None, None, None, true);
-                format!("{}: {}", region.replace('_', " "), ws.current.value())
-            })
-            .collect();
-        ctx.say(&format!("Forecast along the route. {}.", parts.join(". ")));
+        ctx.say(&forecast_line(&stretches));
     }
 
     fn start(&mut self, ctx: &mut GameContext, route_index: usize) {
@@ -1384,10 +1857,19 @@ impl Menu for RouteSelectState {
             items.push(
                 MenuItem::new(label, move |s: &mut Self, ctx| s.start(ctx, i))
                     .help(format!("Via {}. W for weather.", vias.join(", ")))
-                    .touch_help(format!(
-                        "Via {}. Tap with three fingers for weather.",
-                        vias.join(", ")
-                    )),
+                    .touch_help(
+                        match ctx
+                            .bindings
+                            .menu_moved(MenuCommand::ScreenSummary, TouchForm::Opening)
+                        {
+                            None => format!(
+                                "Via {}. Tap with three fingers for weather.",
+                                vias.join(", ")
+                            ),
+                            Some(words) if words.is_empty() => format!("Via {}.", vias.join(", ")),
+                            Some(words) => format!("Via {}. {words} for weather.", vias.join(", ")),
+                        },
+                    ),
             );
         }
         let back_label = self.opts.back_label.clone();

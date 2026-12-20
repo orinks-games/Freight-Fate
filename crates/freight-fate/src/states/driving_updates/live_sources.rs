@@ -18,6 +18,7 @@ use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
 use crate::net::UreqTransport;
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
@@ -26,7 +27,7 @@ use crate::states::driving_core::*;
 const ALERT_ANSWER_MI: f64 = 2.0;
 
 impl DrivingState {
-    /// Read the Weather Service warnings for where the truck is, every
+    /// Read the weather warnings for where the truck is, every
     /// [`ALERT_POLL_MI`] of road, and say a new one once: "Weather alert:
     /// High Wind Warning, gusts to 60 miles per hour." The trip keeps the
     /// current set so the chain law can follow a winter warning. Off with
@@ -39,6 +40,7 @@ impl DrivingState {
                 self.trip.live_alerts.clear();
             }
             self.alerts_pending = None;
+            self.alerts_waiting.clear();
             return;
         }
         let Some(provider) = ctx.weather_alerts_provider_arc() else {
@@ -57,13 +59,22 @@ impl DrivingState {
                 // A synthetic route with no geometry has nowhere to ask about.
                 return;
             }
-            provider.request(lat, lon);
-            self.alerts_pending = Some((lat, lon, position));
+            let Some(service) = self.trip.live_weather_service(position) else {
+                // No service answers here; no alert is said, and nothing
+                // is asked.
+                if !self.trip.live_alerts.is_empty() {
+                    self.trip.live_alerts.clear();
+                    self.trip.refresh_chain_control();
+                }
+                return;
+            };
+            provider.request_from(service, lat, lon);
+            self.alerts_pending = Some((service, lat, lon, position));
         }
-        let Some((lat, lon, asked_at)) = self.alerts_pending else {
+        let Some((service, lat, lon, asked_at)) = self.alerts_pending else {
             return;
         };
-        let Some(alerts) = provider.get(lat, lon) else {
+        let Some(alerts) = provider.get_from(service, lat, lon) else {
             if position - asked_at > ALERT_ANSWER_MI {
                 // The feed did not answer for this point in time; the next
                 // point is asked a mile on rather than eight.
@@ -93,20 +104,42 @@ impl DrivingState {
             .filter(|alert| self.alerts_said.insert(alert.id.clone()))
             .map(|alert| alert.spoken())
             .collect();
-        if !fresh.is_empty() {
-            ctx.audio.play("ui/warning");
-            let line = if fresh.len() == 1 {
-                format!("Weather alert: {}.", fresh[0])
-            } else {
-                format!("Weather alerts: {}.", fresh.join("; "))
-            };
-            ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
-        }
+        self.alerts_waiting.extend(fresh);
         self.trip.live_alerts = alerts;
         self.trip.refresh_chain_control();
     }
 
-    /// Re-read the Weather Service warnings where the truck stands, for a
+    /// Read out the warnings found since the last line, once the road voice
+    /// is quiet: one line for all of them, so neither cuts the other off.
+    ///
+    /// Spoken the moment it was found, a warning cut whatever the voice was
+    /// saying. Found in the first frames of a drive it cut the leg's merge
+    /// line, or flushed it waiting, and the merge was said again (Prince
+    /// George to Vanderhoof, a fog advisory, 2026-12-11).
+    pub fn release_weather_alerts(&mut self, ctx: &mut GameContext) {
+        if self.alerts_waiting.is_empty()
+            || self.hazard_deadline.is_some()
+            || ctx.event_voice_busy()
+        {
+            return;
+        }
+        let fresh = std::mem::take(&mut self.alerts_waiting);
+        ctx.audio.play("ui/warning");
+        let line = if fresh.len() == 1 {
+            format!("Weather alert: {}.", fresh[0])
+        } else {
+            format!("Weather alerts: {}.", fresh.join("; "))
+        };
+        ctx.say_event_with(
+            line,
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Safety)
+                .keep(),
+        );
+    }
+
+    /// Re-read the weather warnings where the truck stands, for a
     /// truck that is not moving (a wait at a chain checkpoint):
     /// `sync_weather_alerts` only asks again after `ALERT_POLL_MI` of road,
     /// so a parked truck would keep a warning that has since expired. Asks
@@ -125,8 +158,11 @@ impl DrivingState {
         if lat == 0.0 && lon == 0.0 {
             return;
         }
-        provider.request(lat, lon);
-        let Some(alerts) = provider.get(lat, lon) else {
+        let Some(service) = self.trip.live_weather_service(self.trip.position_mi) else {
+            return;
+        };
+        provider.request_from(service, lat, lon);
+        let Some(alerts) = provider.get_from(service, lat, lon) else {
             return;
         };
         let winter_fits = self.trip.weather.winter_fits_calendar();
@@ -148,10 +184,8 @@ impl DrivingState {
         self.weather_source_real = real;
         self.live_weather_controls_calendar = controls_calendar;
         self.trip.weather.provider = if real {
-            Some(
-                Box::new(RealWeatherProvider::with_nws(Arc::new(UreqTransport)))
-                    as Box<dyn WeatherProvider>,
-            )
+            Some(Box::new(RealWeatherProvider::live(Arc::new(UreqTransport)))
+                as Box<dyn WeatherProvider>)
         } else {
             None
         };

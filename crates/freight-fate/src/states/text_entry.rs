@@ -15,6 +15,9 @@
 
 use crate::app::{GameContext, Say};
 use crate::states::base::{spoken_char, InputEvent, Key, State};
+use crate::touch::Gesture;
+use ff_core::touch::keyboard::{Action, Cap, FieldFlick, Layer, TalkingKeyboard};
+use ff_core::touch::FingerEvent;
 #[cfg(any(target_os = "ios", test))]
 use std::time::{Duration, Instant};
 
@@ -27,12 +30,67 @@ pub const TOUCH_FIELD_HELP: &str = "Type with the on-screen keyboard, then doubl
     Flick left or right to review the letters, flick up or down with three fingers to jump \
     to the start or end, and flick down with two fingers to cancel.";
 
+/// A field's controls on the talking keyboard, the game's own on-screen
+/// keyboard on a phone whose screen reader is suspended.
+pub const TALKING_KEYBOARD_HELP: &str = "The keyboard is at the bottom of the screen, in the same \
+    rows as the phone's own keyboard, with the numbers along the top. Slide a finger to find a \
+    key, and lift to type it. Delete is at the right end of the fourth row, and Done at the \
+    right end of the bottom row. Above the keyboard is the text field: touch it to hear what you \
+    typed. Flick up or down anywhere to move the cursor through it. Flick down with two fingers \
+    to cancel.";
+
+/// Whether the talking keyboard should type in a text field: on Android
+/// with TalkBack suspended, since the system keyboard is silent then, and
+/// no keyboard plugged in, which types for itself.
+pub fn talking_keyboard_wanted(ctx: &GameContext) -> bool {
+    if FORCED_TALKING_KEYBOARD.with(std::cell::Cell::get) {
+        return true;
+    }
+    #[cfg(target_os = "android")]
+    {
+        !ctx.controller.hardware_keyboard() && !crate::android::touch_exploration_enabled()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = ctx;
+        false
+    }
+}
+
+thread_local! {
+    static FORCED_TALKING_KEYBOARD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Put the talking keyboard up in this thread's text fields whatever the
+/// platform, so a test can drive it off a phone; or stop.
+pub fn force_talking_keyboard(on: bool) {
+    FORCED_TALKING_KEYBOARD.with(|forced| forced.set(on));
+}
+
+/// What a key is called as a finger reaches it.
+fn key_name(cap: Cap) -> String {
+    match cap {
+        Cap::Char(ch) => spoken_char(ch),
+        Cap::Space => spoken_char(' '),
+        Cap::Shift => "Shift".to_string(),
+        Cap::Symbols => "Symbols".to_string(),
+        Cap::Letters => "Letters".to_string(),
+        Cap::Delete => "Delete".to_string(),
+        Cap::Done => "Done".to_string(),
+        // The field reads itself (`TextEntry::keyboard_touch`).
+        Cap::Field => String::new(),
+    }
+}
+
 /// Whether a field prompt should name gestures rather than keys.
 pub fn touch_prompt(ctx: &GameContext) -> bool {
     ctx.controller.device() == ff_core::input_hints::TOUCH
 }
 
 pub(crate) fn touch_field_help(ctx: &GameContext) -> Option<&'static str> {
+    if talking_keyboard_wanted(ctx) {
+        return Some(TALKING_KEYBOARD_HELP);
+    }
     if !touch_prompt(ctx) {
         return None;
     }
@@ -223,6 +281,8 @@ pub struct TextEntryCore {
     /// caret works.
     pub cursor: usize,
     pub max_len: usize,
+    /// The talking keyboard's finger, layer and Shift.
+    pub keyboard: TalkingKeyboard,
     #[cfg(target_os = "ios")]
     voice_over_prompt: VoiceOverFieldPrompt,
 }
@@ -235,6 +295,7 @@ impl TextEntryCore {
             name: Vec::new(),
             cursor: 0,
             max_len: MAX_LEN,
+            keyboard: TalkingKeyboard::default(),
             #[cfg(target_os = "ios")]
             voice_over_prompt: VoiceOverFieldPrompt::default(),
         }
@@ -347,6 +408,18 @@ pub trait TextEntry: Sized + 'static {
         if self.input_paused() {
             return;
         }
+        match event {
+            InputEvent::Finger(finger) => {
+                self.keyboard_touch(ctx, *finger);
+                return;
+            }
+            // A finger down as the game left the screen never lifts here.
+            InputEvent::WindowFocusLost => {
+                self.entry_mut().keyboard.lift_all();
+                return;
+            }
+            _ => {}
+        }
         let Some((key, mods, text)) = event.key_down() else {
             return;
         };
@@ -391,6 +464,99 @@ pub trait TextEntry: Sized + 'static {
                     }
                 }
             }
+        }
+    }
+
+    /// With the talking keyboard up, a flick up or down anywhere on the
+    /// screen moves the cursor back or on one character, the way TalkBack
+    /// moves through a field; two fingers flicked left or right do the same.
+    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
+        if self.input_paused() || !talking_keyboard_wanted(ctx) {
+            return false;
+        }
+        match FieldFlick::of(gesture) {
+            Some(FieldFlick::Back) => self.step_cursor(ctx, -1),
+            Some(FieldFlick::On) => self.step_cursor(ctx, 1),
+            None => return false,
+        }
+        true
+    }
+
+    /// Move the cursor one character for a touch player and say the
+    /// character it passed, and which end of the field it reached, if it
+    /// reached one. Already at that end, it says so again.
+    fn step_cursor(&mut self, ctx: &mut GameContext, delta: i64) {
+        let field = self.entry_mut();
+        let len = field.name.len();
+        let target = field.cursor as i64 + delta;
+        if target < 0 {
+            ctx.say_with("Beginning of field", Say::new().review(false));
+            return;
+        }
+        if target > len as i64 {
+            ctx.say_with("End of field", Say::new().review(false));
+            return;
+        }
+        let target = target as usize;
+        let passed = spoken_char(field.name[field.cursor.min(target)]);
+        field.cursor = target;
+        let line = if target == 0 {
+            format!("{passed}, beginning of field")
+        } else if target == len {
+            format!("{passed}, end of field")
+        } else {
+            passed
+        };
+        ctx.say_with(line, Say::new().review(false));
+    }
+
+    /// What a touch on the text field reads: its name and what is typed.
+    fn read_field(&self, ctx: &mut GameContext) {
+        let field = self.entry();
+        let label = if field.field_label.is_empty() {
+            "Text field"
+        } else {
+            field.field_label.as_str()
+        };
+        let line = if field.name.is_empty() {
+            format!("{label}, empty")
+        } else {
+            format!("{label}, {}", field.text())
+        };
+        ctx.say_with(line, Say::new().review(false));
+    }
+
+    /// One finger over the talking keyboard: name the key it reaches, and
+    /// do what the key does when it lifts.
+    fn keyboard_touch(&mut self, ctx: &mut GameContext, finger: FingerEvent) {
+        let Some(action) = self.entry_mut().keyboard.touch(finger) else {
+            return;
+        };
+        match action {
+            Action::Name(Cap::Field) => {
+                touch_tick(ctx);
+                self.read_field(ctx);
+            }
+            Action::Name(cap) => {
+                touch_tick(ctx);
+                ctx.say_with(key_name(cap), Say::new().review(false));
+            }
+            Action::Type(ch) => {
+                let field = self.entry();
+                if is_printable(ch) && field.name.len() < field.max_len {
+                    self.insert(ctx, ch);
+                } else {
+                    ctx.audio.play("ui/error");
+                }
+            }
+            Action::Delete => self.backspace(ctx),
+            Action::Done => self.confirm(ctx),
+            Action::Shift(true) => ctx.say_with("Shift on", Say::new().review(false)),
+            Action::Shift(false) => ctx.say_with("Shift off", Say::new().review(false)),
+            Action::Layer(Layer::Symbols) => {
+                ctx.say_with("Numbers and symbols", Say::new().review(false))
+            }
+            Action::Layer(Layer::Letters) => ctx.say_with("Letters", Say::new().review(false)),
         }
     }
 
@@ -510,6 +676,16 @@ pub trait TextEntry: Sized + 'static {
     }
 }
 
+/// A haptic tick as a finger reaches a new key, when touch haptics are on.
+fn touch_tick(ctx: &GameContext) {
+    #[cfg(target_os = "android")]
+    if ctx.settings.touch_haptics {
+        crate::android::haptic(ff_core::touch::Haptic::Tick.code());
+    }
+    #[cfg(not(target_os = "android"))]
+    let _ = ctx;
+}
+
 /// `str.isprintable()` for one character, near enough: control characters
 /// and the non-space separators are not typed into a name.
 pub fn is_printable(ch: char) -> bool {
@@ -580,6 +756,13 @@ macro_rules! impl_state_for_text_entry {
             }
             fn lines(&self, ctx: &$crate::app::GameContext) -> Vec<String> {
                 <Self as $crate::states::text_entry::TextEntry>::lines(self, ctx)
+            }
+            fn handle_gesture(
+                &mut self,
+                ctx: &mut $crate::app::GameContext,
+                gesture: $crate::touch::Gesture,
+            ) -> bool {
+                <Self as $crate::states::text_entry::TextEntry>::handle_gesture(self, ctx, gesture)
             }
             fn captures_text_input(&self) -> bool {
                 <Self as $crate::states::text_entry::TextEntry>::captures_text_input(self)

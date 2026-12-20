@@ -15,7 +15,7 @@ use crate::util::{self, Result};
 /// at the Canadian border, so a cell and its eight neighbours always cover
 /// the widest search below (90 m).
 pub const CELL_DEG: f64 = 0.005;
-const EARTH_R_M: f64 = 6_371_000.0;
+pub const EARTH_R_M: f64 = 6_371_000.0;
 pub const M_PER_MI: f64 = 1609.344;
 
 pub type Cell = (i64, i64);
@@ -63,6 +63,19 @@ impl LegLine {
 
     pub fn length_m(&self) -> f64 {
         self.cum_m.last().copied().unwrap_or(0.0)
+    }
+
+    /// `(lat, lon)` at `m` metres along the line, on the segment that ends
+    /// at point `i` (so `cum_m[i - 1] <= m <= cum_m[i]`).
+    pub fn point_on_segment(&self, i: usize, m: f64) -> (f64, f64) {
+        let (m0, m1) = (self.cum_m[i - 1], self.cum_m[i]);
+        let t = if m1 <= m0 {
+            0.0
+        } else {
+            ((m - m0) / (m1 - m0)).clamp(0.0, 1.0)
+        };
+        let (a, b) = (self.points[i - 1], self.points[i]);
+        (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1))
     }
 
     /// `(lat, lon)` at `mile` on the leg's own mileage scale.
@@ -162,12 +175,44 @@ pub struct OsmWay {
     pub id: i64,
     /// The way's `ref` tag (`"US 19;GA 300"`), or empty.
     pub route_ref: String,
+    /// The way's `name` tag, or empty.
+    pub name: String,
     /// The posted limit in mph, `maxspeed:hgv` before `maxspeed`; `None`
     /// when the tag is there but carries no number ("signals", "none").
     pub mph: Option<f64>,
     /// Whether `mph` came from the truck tag.
     pub hgv: bool,
+    /// The same reading where a bare number is km/h: the limit to use when
+    /// the way lies in Canada (see [`super::region`]). Equal to `mph` and
+    /// `hgv` when the tags name the unit or the way's jurisdiction.
+    pub ca_mph: Option<f64>,
+    pub ca_hgv: bool,
+    /// The number on the sign when the Canadian reading was in km/h (a bare
+    /// number, or one marked km/h), kept as read beside `ca_mph`.
+    pub ca_kmh: Option<i64>,
     pub coords: Vec<(f64, f64)>,
+}
+
+impl OsmWay {
+    /// The limit and whether it is the truck tag's, read in Canada's unit
+    /// or the United States'.
+    pub fn limit(&self, in_canada: bool) -> Option<(f64, bool)> {
+        if in_canada {
+            self.ca_mph.map(|m| (m, self.ca_hgv))
+        } else {
+            self.mph.map(|m| (m, self.hgv))
+        }
+    }
+
+    /// The km/h on the sign, where the way is read in Canada and its limit
+    /// is in km/h. Alaska and the rest of the United States post mph.
+    pub fn sign_kmh(&self, in_canada: bool) -> Option<i64> {
+        if in_canada {
+            self.ca_kmh
+        } else {
+            None
+        }
+    }
 }
 
 /// Way segments bucketed by grid cell, kept only where a leg runs.
@@ -267,8 +312,12 @@ mod tests {
         let way = |id, lat: f64| OsmWay {
             id,
             route_ref: String::new(),
+            name: String::new(),
             mph: Some(55.0),
             hgv: false,
+            ca_mph: Some(55.0),
+            ca_hgv: false,
+            ca_kmh: None,
             coords: vec![(lat, -97.01), (lat, -96.99)],
         };
         let line = LegLine::new(vec![(30.0, -97.0), (30.01, -97.0)]);

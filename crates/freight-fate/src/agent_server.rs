@@ -77,6 +77,68 @@ const CRUISE_REPLY_FRAMES: u32 = 30;
 /// minus); no target is ever this far from what K captured.
 const MAX_CRUISE_TAPS: i64 = 60;
 
+/// The taps that walk the cruise dial from `set` to `wanted` the way a
+/// player would, `true` for a Ctrl (one mile per hour) tap: a plain tap
+/// whenever the fives grid does not overshoot, Ctrl taps for the rest.
+/// Off the grid, 61 to 55 used to be six Ctrl taps and six spoken lines in
+/// the transcript (Whitehorse to Tok drive, 2026-11-22); a player taps
+/// twice, 60 then 55.
+fn dial_taps(set: f64, wanted: f64, imperial: bool) -> Vec<bool> {
+    use crate::states::driving_core::cruise_step_target_in;
+    use ff_core::units::MILES_TO_KM;
+    // Walked in the unit the player hears: in kilometers the dial steps
+    // fives and ones of km/h, so a 100 sign is 100, not 62 mph read back
+    // as 99 (border drive, 2026-11-22).
+    let per_mph = if imperial { 1.0 } else { MILES_TO_KM };
+    let shown = |mph: f64| mph * per_mph;
+    let wanted = (wanted * per_mph).round();
+    let direction: i32 = if wanted > shown(set) { 1 } else { -1 };
+    let mut taps = Vec::new();
+    let mut at = set;
+    while (wanted - shown(at)).abs() >= 0.5 && taps.len() < MAX_CRUISE_TAPS as usize {
+        let coarse = cruise_step_target_in(at, direction, false, imperial);
+        let fits = if direction > 0 {
+            shown(coarse) <= wanted + 0.01
+        } else {
+            shown(coarse) >= wanted - 0.01
+        };
+        let (fine, next) = if fits && (shown(coarse) - shown(at)).abs() > 0.01 {
+            (false, coarse)
+        } else {
+            (true, cruise_step_target_in(at, direction, true, imperial))
+        };
+        if (shown(next) - shown(at)).abs() < 0.01 {
+            break; // pinned at the dial's floor or ceiling
+        }
+        taps.push(fine);
+        at = next;
+    }
+    taps
+}
+
+#[cfg(test)]
+mod dial_tests {
+    use super::dial_taps;
+
+    #[test]
+    fn the_dial_walks_the_fives_first_like_a_player() {
+        // 61 to 55: 60, then 55.
+        assert_eq!(dial_taps(61.0, 55.0, true), vec![false, false]);
+        // 30 to 55: five plain taps.
+        assert_eq!(dial_taps(30.0, 55.0, true), vec![false; 5]);
+        // 55 to 58: three Ctrl taps, no overshoot to 60.
+        assert_eq!(dial_taps(55.0, 58.0, true), vec![true; 3]);
+        // 62 to 70: 65, 70.
+        assert_eq!(dial_taps(62.0, 70.0, true), vec![false, false]);
+        assert!(dial_taps(55.0, 55.0, true).is_empty());
+        // In kilometers: 97 km/h to a 100 sign is one plain tap to 100.
+        let kmh = |v: f64| v / ff_core::units::MILES_TO_KM;
+        assert_eq!(dial_taps(kmh(97.0), kmh(100.0), false), vec![false]);
+        // 100 to 103 km/h: three Ctrl taps, no overshoot to 105.
+        assert_eq!(dial_taps(kmh(100.0), kmh(103.0), false), vec![true; 3]);
+    }
+}
+
 mod bed_levels;
 mod ears;
 mod fingers;
@@ -84,6 +146,7 @@ mod gestures;
 mod holder;
 mod lifeline;
 mod protocol;
+pub mod street_readout;
 mod tilt;
 
 pub use ears::{install_ears, Ears, SharedEars};
@@ -164,6 +227,7 @@ pub enum Command {
         /// way the phone does while Practice gestures is open.
         length: Option<u16>,
     },
+    IosCustomAction(crate::app::ios_actions::CustomAction),
     /// Raw finger events through the shared recognizer, each at its time
     /// from the call's start.
     Fingers {
@@ -226,6 +290,13 @@ pub enum Command {
     /// Open a nod-off's reaction window on the live drive
     /// (`PlayerInputFrame::stage_nod`).
     Nod,
+    /// Set the drivers-board duty clocks (`ff_core::online_duty`) where the
+    /// player stands, without restaging anything.
+    DutyClocks {
+        quiet_s: Option<f64>,
+        paused_s: Option<f64>,
+        terminal_s: Option<f64>,
+    },
     /// Force the simulated sky on the live drive and later ones
     /// (`PlayerInputFrame::force_weather`); `None` unlocks it.
     Weather {
@@ -276,6 +347,9 @@ struct Waiting {
     reports_timeout: bool,
     /// True for `status`: the reply ends with the fatigue machines' state.
     fatigue_state: bool,
+    /// Mirror glance active when `status` was called, before its 3 s readout
+    /// settle window ticks past `MIRROR_GLANCE_DURATION_S` (2.5 s).
+    initial_mirror_glance: Option<ff_core::sim::mirror_glance::MirrorGlance>,
     reply: Reply,
 }
 
@@ -308,15 +382,38 @@ fn fatigue_state_line(
     let gate = o
         .gate
         .map_or(String::new(), |gate| format!("; gate {}", gate.key()));
+    // Where the delivery leaves the road, while the highway still leads there.
+    let arrival = o.arrival.map_or(String::new(), |(kind, at_mi)| {
+        format!("; arrival {kind} at {at_mi:.1} mi")
+    });
     // On a load with a co-driver: their shift and their minutes left.
     let co_driver = o.co_driver.map_or(String::new(), |(shift, left)| {
         let left = left.map_or("hours off".to_string(), |min| format!("{min:.0} min"));
-        format!("; co_driver_shift {}; co_driver_left {left}", shift.key())
+        let rest = o.off_wheel_restart_rest_left.map_or(String::new(), |min| {
+            format!("; off_wheel_restart_rest_left {min:.0} min")
+        });
+        let rules = o.off_wheel_rules.map_or(String::new(), |rules| {
+            format!("; off_wheel_rules {}", rules.key())
+        });
+        let handback = o
+            .co_driver_handback
+            .as_deref()
+            .map_or(String::new(), |reason| {
+                format!("; co_driver_handback {reason}")
+            });
+        format!(
+            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}; parked_rest {}",
+            shift.key(),
+            o.parked_rest
+        )
     });
     format!(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
-         rest_call {rest_call}; runaway {}{gate}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
-         touch_clutch {}; lane {}; lane_push {}; window {}; outside {} ({}, {}); water {}; road_surface {}, {}; tire song {}; structure {}; chain_control {}; chains {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; air {:.1} psi; brake {:.2}{}; jake {}; app {}.",
+         rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
+         touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
+         tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
+         predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
+         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
         o.alertness.key(),
         o.nod.key(),
         o.nod.misses,
@@ -328,18 +425,44 @@ fn fatigue_state_line(
         o.lane,
         o.lane_push.key(),
         o.window.name(),
+        o.wipers.name(),
+        o.fan.name(),
+        o.climate_mode.name(),
+        o.glass.name(),
+        o.clarity,
+        o.glass_issue.name(),
+        o.frost_level,
+        o.fog_level,
         o.outside.name(),
         o.outside_bed,
         o.outside_temperature_c
             .map_or("seasons off".to_string(), |t| format!("{t:.1} C")),
         o.water.name(),
+        o.river_named.as_deref().unwrap_or("none"),
+        match &o.bridge {
+            (state, Some((from, to))) => format!("{} (mile {from:.1} to {to:.1})", state.key()),
+            (state, None) => state.key().to_string(),
+        },
         o.road_surface.name(),
         o.road_surface.origin(),
         o.tire_song.describe(),
         o.structure
             .map_or("none".to_string(), |(kind, mi)| format!("{} {mi:.2} mi", kind.name())),
         o.chain_control.key(),
+        o.bond.key(),
+        o.full_night.key(),
         o.chains.key(),
+        o.abs.label(),
+        o.drive_traction.label(),
+        o.climb.label(),
+        o.trailer_sway.label(),
+        o.mirror_glance.label(),
+        o.predictive_cruise.key(),
+        o.assisted_lane_change.key(),
+        o.lane_keep_availability.key(),
+        o.driving_physics.as_str(),
+        o.town_pass.as_str(),
+        o.in_passed_town,
         o.chain_worker.key(),
         o.chain_stop.map_or("none", |kind| kind.key()),
         o.chain_wear_pct,
@@ -348,6 +471,10 @@ fn fatigue_state_line(
         o.brake,
         if o.cruise_snubbing { ", cruise snubbing" } else { "" },
         o.jake_stage,
+        o.turbo.name(),
+        o.driveline.key(),
+        ff_core::sim::weather_service::service_key(o.weather_service),
+        o.weather_station,
         place.key()
     )
 }
@@ -442,8 +569,7 @@ pub struct AgentPolicy {
     timed_hold: Option<(Key, f64)>,
     /// A `cruise` call in progress across frames.
     cruise_plan: Option<CruisePlan>,
-    /// The touch screen's translator, holding whatever a gesture hold keeps
-    /// down, the way `ios/ff_touch.m` feeds it.
+    /// The touch screen's translator, the way `ios/ff_touch.m` feeds it.
     touch: crate::touch::TouchInput,
     /// A timed `gesture` hold: what lifts it, the real seconds left, and
     /// the length it reports as it lifts.
@@ -505,6 +631,7 @@ impl AgentPolicy {
             scanned: 0,
             reports_timeout,
             fatigue_state: false,
+            initial_mirror_glance: None,
             reply,
         });
     }
@@ -572,32 +699,20 @@ impl AgentPolicy {
                     )));
                     return;
                 };
-                let steps =
-                    ((wanted - set).round() as i64).clamp(-MAX_CRUISE_TAPS, MAX_CRUISE_TAPS);
-                let (key, text) = if steps > 0 {
-                    (Key::Plus, Some('+'))
-                } else {
-                    (Key::Minus, Some('-'))
-                };
-                // A plain tap walks the fives grid and a Ctrl tap one mile
-                // per hour, so a set point already on the grid takes the
-                // fives first: 30 to 55 was twenty-five spoken steps on the
-                // first live use, and is five this way.
+                // Walk the dial the way a player would: a plain tap whenever
+                // the fives grid does not overshoot, Ctrl taps for the rest.
+                // Off the grid, 61 to 55 used to be six Ctrl taps and six
+                // spoken lines in the transcript (Whitehorse to Tok drive,
+                // 2026-11-22); a player taps twice, 60 then 55.
+                let key = if wanted > set { Key::Plus } else { Key::Minus };
+                let text = Some(if wanted > set { '+' } else { '-' });
                 let fine = Mods {
                     ctrl: true,
                     ..Mods::NONE
                 };
                 let mut taps = 0u32;
-                let mut left = steps.unsigned_abs();
-                if set.rem_euclid(5.0) < 0.01 {
-                    while left >= 5 {
-                        self.tap(key, text, Mods::NONE);
-                        left -= 5;
-                        taps += 1;
-                    }
-                }
-                for _ in 0..left {
-                    self.tap(key, text, fine);
+                for fine_tap in dial_taps(set, wanted, observed.imperial) {
+                    self.tap(key, text, if fine_tap { fine } else { Mods::NONE });
                     taps += 1;
                 }
                 plan.stage = CruiseStage::Trim(taps * 2 + CRUISE_REPLY_FRAMES);
@@ -711,21 +826,47 @@ impl AgentPolicy {
                 let mode = input.touch_mode();
                 let place = input.app_lifecycle();
                 match input.driving_observation() {
-                    Some(o) => text.push_str(&fatigue_state_line(
-                        &o,
-                        mode,
-                        self.fingers.phase_key(),
-                        place,
-                    )),
+                    Some(mut o) => {
+                        if let Some(glance) = waiting.initial_mirror_glance {
+                            if matches!(
+                                o.mirror_glance,
+                                ff_core::sim::mirror_glance::MirrorGlance::Forward
+                            ) {
+                                o.mirror_glance = glance;
+                            }
+                        }
+                        let line = fatigue_state_line(&o, mode, self.fingers.phase_key(), place);
+                        let line = line.strip_suffix('.').unwrap_or(&line);
+                        text.push_str(&format!("{line}{}.", input.country_words_state()));
+                    }
                     None => text.push_str(&format!(
-                        "STATE: touch_mode {}; recognizer {}{}; app {}.",
+                        "STATE: touch_mode {}; recognizer {}{}; app {}{}.",
                         mode.key(),
                         self.fingers.phase_key(),
                         input.dispatch_board_state().unwrap_or_default(),
-                        place.key()
+                        place.key(),
+                        input.country_words_state()
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));
+                text.push_str(&format!(
+                    "\nTOGGLE PEDALS: {}.",
+                    input.toggle_pedal_status()
+                ));
+                let moved = input.bindings().touch_saved();
+                text.push_str(&format!(
+                    "\nTOUCH BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
+                let moved = input.bindings().menu_saved();
+                text.push_str(&format!(
+                    "\nTOUCH MENU BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
+                text.push_str(&format!(
+                    "\nTOUCH HOLDS: {}.",
+                    input.touch_holds().describe()
+                ));
                 let (choice, main, event) = input.speech_state();
                 text.push_str(&format!(
                     "\nCLOUD RESUME: {:?}.",
@@ -734,8 +875,26 @@ impl AgentPolicy {
                 text.push_str(&format!(
                     "\nSPEECH: main_backend {choice}; main {main}; event {event}."
                 ));
+                text.push_str(&format!("\nUNITS: {}.", input.units_state()));
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
+                text.push_str(&format!("\nRADIO PACKS: {}.", input.radio_packs_state()));
+                if let Some(landing) = input.radio_landing_state() {
+                    text.push_str(&format!("\nRADIO LANDING: {landing}."));
+                }
+                text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
+                text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
+                text.push_str(&format!("\nSLICK ROAD: {}.", input.slick_road_state()));
+                text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
+                if let Some(load) = input.ferry_load_state() {
+                    text.push_str(&format!("\nFERRY LOAD: {load}."));
+                }
+                text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
+                text.push_str(&format!(
+                    "\nHOME TIME: {}.",
+                    input.carrier_home_time_state()
+                ));
+                text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
             let _ = waiting.reply.send(Ok(text));
         }
@@ -859,6 +1018,11 @@ impl AgentPolicy {
                         break;
                     }
                 }
+                Command::IosCustomAction(action) => {
+                    input.queue_player_input(InputEvent::IosCustomAction(action));
+                    self.wait_until(PEDAL_SETTLE_SECONDS, Until::Elapsed, false, reply);
+                    break;
+                }
                 Command::Fingers { events } => {
                     if self.send_fingers(events, reply) {
                         break;
@@ -948,25 +1112,35 @@ impl AgentPolicy {
                     // On the dispatch board the readout keys are menu keys
                     // (Space accepts, letters jump), so nothing is pressed
                     // and the STATE line is the whole answer.
-                    let keys: &[(Key, Option<char>)] = if input.dispatch_board_state().is_some() {
-                        &[]
-                    } else {
-                        &[
-                            (Key::Space, None),
-                            (Key::S, Some('s')),
-                            (Key::G, Some('g')),
-                            (Key::U, Some('u')),
-                            (Key::R, Some('r')),
-                            (Key::C, Some('c')),
-                            (Key::F, Some('f')),
-                        ]
-                    };
+                    // Any other menu takes them as menu keys too: at the
+                    // ferry terminal Space boarded the ship.
+                    let keys: &[(Key, Option<char>)] =
+                        if input.dispatch_board_state().is_some() || input.menu_rows().is_some() {
+                            &[]
+                        } else {
+                            &[
+                                (Key::Space, None),
+                                (Key::S, Some('s')),
+                                (Key::G, Some('g')),
+                                (Key::U, Some('u')),
+                                (Key::R, Some('r')),
+                                (Key::C, Some('c')),
+                                (Key::F, Some('f')),
+                            ]
+                        };
                     for &(key, text) in keys {
                         self.tap(key, text, Mods::NONE);
                     }
+                    let initial_mirror_glance = input
+                        .driving_observation()
+                        .map(|o| o.mirror_glance)
+                        .filter(|g| {
+                            !matches!(g, ff_core::sim::mirror_glance::MirrorGlance::Forward)
+                        });
                     self.wait_until(STATUS_SETTLE_SECONDS, Until::Elapsed, false, reply);
                     if let Some(waiting) = self.waiting.as_mut() {
                         waiting.fatigue_state = true;
+                        waiting.initial_mirror_glance = initial_mirror_glance;
                     }
                     break;
                 }
@@ -991,41 +1165,83 @@ impl AgentPolicy {
                 }
                 Command::Observe => {
                     let _ = reply.send(Ok(match input.driving_observation() {
-                        Some(o) => format!(
-                            "INSPECTOR (ground truth, not ears): mile {:.2}. Speed {:.0} mph, \
+                        Some(o) => {
+                            let cattle = o.livestock.map_or(String::new(), |l| {
+                                format!(
+                                    " Cattle: {} head, phase {}, footing {}, limit {}, hours \
+                                     {}, heat {}, {:.1} hours aboard.",
+                                    l.head,
+                                    l.phase.key(),
+                                    l.footing.key(),
+                                    l.limit.key(),
+                                    l.exemption.key(),
+                                    l.heat.key(),
+                                    l.hours_aboard
+                                )
+                            });
+                            let street = o
+                                .street
+                                .as_ref()
+                                .map_or(String::new(), |line| format!(" {line}"));
+                            let rear =
+                                o.rear_trailer
+                                    .map_or(String::new(), |(swing, whip, eased)| {
+                                        format!(
+                                    "Rear trailer: swing {swing:.3} g, whips at {whip:.3} g, \
+                                     steer eased: {eased}. "
+                                )
+                                    });
+                            format!(
+                                "INSPECTOR (ground truth, not ears): mile {:.2}. Speed {:.0} mph, \
                              limit {}. Air ready: {}. Parking brake: {}. Speed control armed: \
-                             {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
-                             {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: {:.0}%. {}",
-                            o.position_mi,
-                            o.speed_mph,
-                            o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
-                                if o.town_limit_assumed {
-                                    format!("{mph:.0} (assumed town limit)")
-                                } else {
-                                    format!("{mph:.0}")
-                                }
-                            }),
-                            o.air_ready,
-                            o.parking_brake,
-                            o.speed_control_armed,
-                            o.keeper_mph.map_or("off".to_string(), |mph| format!(
-                                "holding {mph:.0}, following traffic: {}",
-                                o.keeper_following
-                            )),
-                            o.cruise_set_mph
-                                .map_or("off".to_string(), |mph| format!("set {mph:.0}")),
-                            o.hazard_active,
-                            o.pull_over_active,
-                            o.off_pavement,
-                            o.truck_damage_pct,
-                            o.cargo_damage_pct,
-                            fatigue_state_line(
-                                &o,
-                                input.touch_mode(),
-                                self.fingers.phase_key(),
-                                input.app_lifecycle()
-                            ),
-                        ),
+                             {}. Keeper: {}. Cruise: {}. Clock: x{:.1}, {}. Hazard active: {}. Pull-over active: \
+                             {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
+                             {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
+                             {:.2}. Wheels: {:.1} mph, grade {:+.2}%, grip {:.3}, drive {:.0} N \
+                             of {:.0} N, resisting {:.0} N. {rear}{}{cattle}{street}",
+                                o.position_mi,
+                                o.speed_mph,
+                                o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
+                                    if o.town_limit_assumed {
+                                        format!("{mph:.0} (assumed town limit)")
+                                    } else {
+                                        format!("{mph:.0}")
+                                    }
+                                }),
+                                o.air_ready,
+                                o.parking_brake,
+                                o.speed_control_armed,
+                                o.keeper_mph.map_or("off".to_string(), |mph| format!(
+                                    "holding {mph:.0}, following traffic: {}",
+                                    o.keeper_following
+                                )),
+                                o.cruise_set_mph
+                                    .map_or("off".to_string(), |mph| format!("set {mph:.0}")),
+                                o.time_scale,
+                                o.traffic_clock,
+                                o.hazard_active,
+                                o.pull_over_active,
+                                o.off_pavement,
+                                o.truck_damage_pct,
+                                o.cargo_damage_pct,
+                                o.engine.rpm,
+                                o.engine.gear,
+                                o.engine.throttle,
+                                o.engine.sound_load,
+                                o.engine.speed_mph,
+                                o.engine.grade * 100.0,
+                                o.engine.grip,
+                                o.engine.drive_force_n,
+                                o.engine.traction_limit_n,
+                                o.engine.resistance_n,
+                                fatigue_state_line(
+                                    &o,
+                                    input.touch_mode(),
+                                    self.fingers.phase_key(),
+                                    input.app_lifecycle()
+                                ),
+                            )
+                        }
                         None => {
                             "INSPECTOR: not at the wheel (a menu or stop screen is up).".to_string()
                         }
@@ -1033,6 +1249,14 @@ impl AgentPolicy {
                 }
                 Command::Hazard { name } => {
                     let _ = reply.send(input.stage_hazard(&name));
+                }
+                Command::DutyClocks {
+                    quiet_s,
+                    paused_s,
+                    terminal_s,
+                } => {
+                    let line = input.set_duty_clocks(quiet_s, paused_s, terminal_s);
+                    let _ = reply.send(Ok(format!("DUTY: {line}.")));
                 }
                 Command::Nod => {
                     let _ = reply.send(input.stage_nod());
@@ -1186,7 +1410,15 @@ pub fn run(reset: bool, launch: Option<LaunchAt>, operator_keys: bool, staging: 
     // search should refuse cleanly rather than boot a game.
     let staged = match launch {
         None => None,
-        Some(at) => match discover(&at.feature, at.origin, at.destination, at.seed, 1, None) {
+        Some(at) => match discover(
+            &at.feature,
+            at.origin,
+            at.destination,
+            at.seed,
+            1,
+            None,
+            None,
+        ) {
             Ok((hit, opts, found, _)) => {
                 eprintln!("Launching at ({found} match(es)): {}", hit.describe());
                 Some((hit, opts))

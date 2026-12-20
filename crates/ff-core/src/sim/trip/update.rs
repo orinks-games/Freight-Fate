@@ -57,6 +57,8 @@ impl Trip {
             }
         }
         self.latch_passed_roadside();
+        self.settle_bridge();
+        self.settle_rivers();
         for (i, (start, leg)) in self
             .leg_starts
             .iter()
@@ -196,16 +198,7 @@ impl Trip {
         let game_min = dt * scale / 60.0;
         self.last_frame_game_min = game_min;
         self.game_minutes += game_min;
-        let region = self.region_at(self.position_mi);
-        self.weather.set_region(&region);
-        if let Some((weather_key, lat, lon)) = self.weather_location() {
-            let previous_weather_key = self.weather.city.clone();
-            let location_changed = previous_weather_key.as_deref() != Some(weather_key.as_str());
-            if location_changed && previous_weather_key.is_some() {
-                self.weather_location_refreshing = true;
-            }
-            self.weather.set_city(&weather_key, lat, lon);
-        }
+        self.place_weather();
         let changed = self.weather.update_paced(game_min, dt / 60.0);
         let source_status = self.weather.source_status();
         let imperial = self.imperial();
@@ -301,9 +294,33 @@ impl Trip {
         if self.on_ramp {
             // Off the highway on the exit ramp: hand this movement to the
             // ramp and pause highway events until the truck rejoins the road.
+            // The water's hold still runs down on real time.
+            self.check_rivers(dt);
             return self.events.clone();
         }
-        self.position_mi += moved_mi;
+        // A crossing is judged where its leg starts, before any part of the
+        // truck is on it. A refused load is re-planned from that city and a
+        // scheduled wait advances game time, both in `process_tunnel_gate`.
+        let old_position = self.position_mi;
+        let proposed_position = self.position_mi + moved_mi;
+        let mut held_at_gate = false;
+        for i in 0..self.route.legs.len() {
+            let leg = &self.route.legs[i];
+            if leg.crossings.is_empty() && leg.corridor().tunnel.is_none() {
+                continue;
+            }
+            let start = self.leg_starts[i];
+            if old_position <= start && proposed_position >= start && self.process_tunnel_gate(i) {
+                self.position_mi = (start - 0.000_001).max(0.0);
+                self.last_moved_mi = (self.position_mi - old_position).max(0.0);
+                self.truck.velocity_mps = 0.0;
+                held_at_gate = true;
+                break;
+            }
+        }
+        if !held_at_gate {
+            self.position_mi = proposed_position;
+        }
         if self.position_mi < 0.0 {
             self.position_mi = 0.0;
         } else if self.position_mi > self.total_miles() {
@@ -350,6 +367,8 @@ impl Trip {
         self.check_lane_changes();
         self.check_stops();
         self.check_roadside_callouts();
+        self.check_bridges();
+        self.check_rivers(dt);
         self.check_tolls();
         self.check_cities();
         self.check_timezone();
@@ -518,6 +537,19 @@ impl Trip {
         }
     }
 
+    /// How far past a street corner the front has to be before the rear is
+    /// round it too: the combination's length, or the tractor's when it runs
+    /// bobtail.
+    pub fn corner_clear_mi(&self) -> f64 {
+        use crate::sim::cross_traffic::{COMBINATION_LENGTH_FT, TRACTOR_LENGTH_FT};
+        let length_ft = if self.truck.trailer_attached {
+            COMBINATION_LENGTH_FT
+        } else {
+            TRACTOR_LENGTH_FT
+        };
+        length_ft / 5280.0
+    }
+
     /// Whether the truck is still going round a street corner it has reached:
     /// the front is past the corner by less than the truck's own length.
     ///
@@ -527,13 +559,7 @@ impl Trip {
     /// taken, four turns out of four (agent drive, Tucson, 2026-09-24). The
     /// next call waits until the rear is round.
     pub fn turning_through_corner(&self) -> bool {
-        use crate::sim::cross_traffic::{COMBINATION_LENGTH_FT, TRACTOR_LENGTH_FT};
-        let length_ft = if self.truck.trailer_attached {
-            COMBINATION_LENGTH_FT
-        } else {
-            TRACTOR_LENGTH_FT
-        };
-        let clear_mi = length_ft / 5280.0;
+        let clear_mi = self.corner_clear_mi();
         self.navigation_cues.iter().any(|cue| {
             let past = self.position_mi - cue.at_mi;
             cue.kind == "local_turn"
@@ -947,7 +973,11 @@ impl Trip {
                 self.announced_enforcement.insert(key.clone());
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new("Trooper in the construction zone clocks your speed."),
+                    SpokenMessage::new(if self.police_words().is_canadian() {
+                        "Police in the construction zone clock your speed."
+                    } else {
+                        "Trooper in the construction zone clocks your speed."
+                    }),
                     TripEventData {
                         key: Some(key),
                         context: Some("construction_zone".to_string()),
@@ -972,10 +1002,13 @@ impl Trip {
                 self.announced_enforcement.insert("roadcheck".to_string());
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new(
+                    SpokenMessage::new(if self.police_words().is_canadian() {
                         "It is Roadcheck week. Inspectors are out in force for three days, \
-                         scales are open and troopers are checking paperwork.",
-                    ),
+                         scales are open and police are checking paperwork."
+                    } else {
+                        "It is Roadcheck week. Inspectors are out in force for three days, \
+                         scales are open and troopers are checking paperwork."
+                    }),
                     TripEventData {
                         key: Some("roadcheck".to_string()),
                         context: Some("roadcheck_notice".to_string()),
@@ -997,9 +1030,11 @@ impl Trip {
                 let key = format!("routine:{}", round_py_int(self.position_mi));
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new(
-                        "A trooper pulls in behind you for a routine roadside inspection.",
-                    ),
+                    SpokenMessage::new(if self.police_words().is_canadian() {
+                        "A police officer pulls in behind you for a routine roadside inspection."
+                    } else {
+                        "A trooper pulls in behind you for a routine roadside inspection."
+                    }),
                     TripEventData {
                         key: Some(key),
                         context: Some("routine_inspection".to_string()),
@@ -1022,9 +1057,14 @@ impl Trip {
             let key = format!("patrol:{leg_index}:{}", round_py_int(self.position_mi));
             self.emit(
                 TripEventKind::Inspection,
-                SpokenMessage::new(format!(
-                    "CB reports a patrol on this {context}. A trooper stops you for a log check."
-                )),
+                // The post's kind ("checkpoint corridor") read as no place
+                // at all after "on this" (director, 2026-12-11).
+                SpokenMessage::new(if self.police_words().is_canadian() {
+                    "CB reports a patrol on this highway. A police officer stops you for a log \
+                     check."
+                } else {
+                    "CB reports a patrol on this highway. A trooper stops you for a log check."
+                }),
                 TripEventData {
                     key: Some(key),
                     context: Some(context.to_string()),

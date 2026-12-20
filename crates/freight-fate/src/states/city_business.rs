@@ -6,38 +6,45 @@ use ff_core::models::business::{
     business_status_summary, has_authority_readiness, has_weigh_station_transponder,
     is_owner_operator, next_business_unlock, owner_operator_eligibility, status_label,
     weigh_station_transponder_eligibility, AUTHORITY_ACTIVATION_COST, AUTHORITY_READY_RESERVE,
-    INDEPENDENT_AUTHORITY, LEASED_OWNER_OPERATOR, OWNER_OPERATOR_BUY_IN,
-    WEIGH_STATION_TRANSPONDER_SIGNUP_FEE,
+    INDEPENDENT_AUTHORITY, WEIGH_STATION_TRANSPONDER_SIGNUP_FEE,
 };
+use ff_core::models::business_stage::{BusinessEvent, BusinessStage};
 use ff_core::models::career::PendingCredential;
 use ff_core::models::credentials::{
-    course_eligibility, course_help_text, course_offer_text, course_touch_help_text, credential,
-    Credential, CREDENTIALS,
+    course_eligibility, course_help_text, course_offer_text, course_offered_to,
+    course_touch_help_text, credential, Credential, CREDENTIALS,
 };
 use ff_core::models::enforcement::HOURS_PER_DAY;
 use ff_core::models::solvency::{apply_return_to_company_driving, company_return_buy_back};
 use ff_core::models::trailers::{TrailerType, DEFAULT_TRAILER_PROGRAMS, TRAILER_CATALOG};
-use ff_core::models::trucks::{TruckModel, Upgrade, TRUCK_CATALOG, UPGRADE_CATALOG};
-use ff_core::pyfmt::{fmt_f, fmt_grouped};
+use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::alertness::Alertness;
 use ff_core::sim::driving_modes::tuning_for_time_scale;
 use ff_core::sim::hos;
 use ff_core::sim::timezones::to_local;
 
 use crate::app::GameContext;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
-use crate::states::base::{Label, Menu, MenuCore, MenuItem};
+use crate::states::base::{default_enter, Label, Menu, MenuCore, MenuItem};
 use crate::states::city::{city_local_zone, profile, profile_mut, py_capitalize};
 
+mod border_authority;
+mod buy_in;
 mod carrier_move;
+mod equipment;
 
-fn save_business_change(ctx: &mut GameContext) {
+pub use buy_in::BuyInState;
+pub use carrier_move::CarrierMoveState;
+pub use equipment::{TruckShopState, UpgradeShopState, TRUCK_SHOP_NO_CARRIER};
+
+pub(super) fn save_business_change(ctx: &mut GameContext) {
     ctx.mark_meaningful_play(MeaningfulPlayReason::BusinessChanged);
     ctx.save_profile();
 }
 
-fn save_equipment_change(ctx: &mut GameContext) {
+pub(super) fn save_equipment_change(ctx: &mut GameContext) {
     ctx.mark_meaningful_play(MeaningfulPlayReason::EquipmentChanged);
     ctx.save_profile();
 }
@@ -49,9 +56,12 @@ pub struct BusinessStatusState {
     /// "Go back to company driving" was pressed once; the next press on it
     /// does it. Hands back every tractor, so it is never a single Enter.
     return_armed: bool,
-    /// The carrier a "Move to" row was pressed for once; the next press on
-    /// the same row moves. There is no moving back to the training fleet.
-    move_armed: Option<&'static str>,
+    /// "Move home base" was pressed once; the next press spends the fee and relocates.
+    relocate_armed: bool,
+    /// The ownership stage this screen was last opened on. Coming back to it
+    /// on another stage (the buy-in bought a tractor) rebuilds every row, so
+    /// focus goes to the top rather than onto whatever row now sits there.
+    entered_stage: Option<BusinessStage>,
 }
 
 impl Default for BusinessStatusState {
@@ -64,11 +74,12 @@ impl BusinessStatusState {
     pub fn new() -> Self {
         BusinessStatusState {
             menu: MenuCore::new("Business status").with_intro_help(
-                "Enter repeats a line, or buys in when qualified. Escape returns to the \
+                "Enter repeats a line, or opens the buy-in when qualified. Escape returns to the \
                  terminal.",
             ),
             return_armed: false,
-            move_armed: None,
+            relocate_armed: false,
+            entered_stage: None,
         }
     }
 
@@ -81,20 +92,56 @@ impl BusinessStatusState {
 
     fn summary(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = business_status_summary(profile(ctx));
         ctx.say(&text);
     }
 
     fn rank_status(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = business_path_label(profile(ctx));
         ctx.say(&text);
     }
 
     fn next_unlock(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = next_business_unlock(profile(ctx));
         ctx.say(&text);
+    }
+
+    fn relocate_home_base(&mut self, ctx: &mut GameContext) {
+        self.return_armed = false;
+        if !self.relocate_armed {
+            self.relocate_armed = true;
+            let here = ctx.world.spoken_city(&profile(ctx).current_city, None);
+            ctx.audio.play("ui/warning");
+            if ctx.touch_hints() {
+                ctx.say(&format!(
+                    "Move your home base to {here} for {} dollars? Double tap again to confirm.",
+                    fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0)
+                ));
+            } else {
+                ctx.say(&format!(
+                    "Move your home base to {here} for {} dollars? Press Enter again to confirm.",
+                    fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0)
+                ));
+            }
+            return;
+        }
+        self.relocate_armed = false;
+        match crate::states::city::relocate_home_base_here(ctx) {
+            Ok(msg) => {
+                ctx.audio.play("ui/notify");
+                self.refresh(ctx, true);
+                ctx.say(&msg);
+            }
+            Err(err) => {
+                ctx.audio.play("ui/error");
+                ctx.say(&err);
+            }
+        }
     }
 
     /// The driver says no to the buy-in and means it: the row stays, the
@@ -104,18 +151,24 @@ impl BusinessStatusState {
     fn stay_company_driver(&mut self, ctx: &mut GameContext) {
         {
             let p = profile_mut(ctx);
-            p.owner_operator_declined = true;
+            p.apply_business_event(BusinessEvent::DeclineBuyIn);
             p.dispatch_board_cache = None;
         }
         save_business_change(ctx);
-        ctx.say("Staying a company driver.");
+        // With no carrier there is no seat to stay in: what stays is the
+        // path, not the job.
+        if ff_core::models::career::carrier_name_of(profile(ctx)).is_empty() {
+            ctx.say("Staying on the company-driver path.");
+        } else {
+            ctx.say("Staying a company driver.");
+        }
         self.refresh(ctx, true);
     }
 
     fn reopen_owner_operator_plan(&mut self, ctx: &mut GameContext) {
         {
             let p = profile_mut(ctx);
-            p.owner_operator_declined = false;
+            p.apply_business_event(BusinessEvent::ReopenBuyIn);
             p.dispatch_board_cache = None;
         }
         save_business_change(ctx);
@@ -134,20 +187,32 @@ impl BusinessStatusState {
             self.return_armed = true;
             let carrier = ff_core::models::career::carrier_name_of(profile(ctx));
             let buy_back = company_return_buy_back(profile(ctx));
-            ctx.say(&format!(
-                "Going back to company driving hands every tractor and trailer you own back \
-                 to {carrier} for {} dollars, and puts you in a carrier tractor on company \
-                 wages. Press Enter again to do it.",
-                fmt_grouped(buy_back, 0)
-            ));
+            let grouped = fmt_grouped(buy_back, 0);
+            // Whole lines, so each is translated.
+            let line = match border_authority::ends_on_return(profile(ctx)) {
+                None => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Press Enter again to do it."
+                ),
+                Some(true) => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your US authority ends with it. Press Enter again to do it."
+                ),
+                Some(false) => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your Canadian authority ends with it. Press Enter again to \
+                     do it."
+                ),
+            };
+            ctx.say(&line);
             self.refresh(ctx, true);
             return;
         }
         self.return_armed = false;
         let lines = apply_return_to_company_driving(profile_mut(ctx));
-        // Same choice as Stay a company driver: titles and goals follow the
-        // company ladder; the buy-in stays open under Business status.
-        profile_mut(ctx).owner_operator_declined = true;
         save_business_change(ctx);
         ctx.audio.play("ui/cash");
         ctx.say(&lines.join(" "));
@@ -170,7 +235,7 @@ impl BusinessStatusState {
         ctx.say(&format!("Weigh station transponder. {body}"));
     }
 
-    fn become_owner_operator(&mut self, ctx: &mut GameContext) {
+    fn open_buy_in(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
         let (ok, reasons) = owner_operator_eligibility(profile(ctx));
         if !ok {
@@ -182,35 +247,7 @@ impl BusinessStatusState {
             self.refresh(ctx, true);
             return;
         }
-        let money = {
-            let p = profile_mut(ctx);
-            p.spend(OWNER_OPERATOR_BUY_IN);
-            let assigned = p.active_truck_key();
-            p.business_status = LEASED_OWNER_OPERATOR.to_string();
-            p.owner_operator_declined = false;
-            if !p.owned_trucks.contains(&assigned) {
-                p.owned_trucks.push(assigned.clone());
-            }
-            if p.trailer_programs.is_empty() {
-                p.trailer_programs = DEFAULT_TRAILER_PROGRAMS
-                    .iter()
-                    .map(|s| s.to_string())
-                    .collect();
-            }
-            p.truck = assigned;
-            p.dispatch_board_cache = None;
-            p.money()
-        };
-        save_business_change(ctx);
-        ctx.audio.play("ui/cash");
-        ctx.say(&format!(
-            "Leased-on owner-operator status unlocked. Paid {} dollars toward your first \
-             tractor, {} dollars working capital left.",
-            fmt_grouped(OWNER_OPERATOR_BUY_IN, 0),
-            fmt_grouped(money, 0)
-        ));
-        ctx.award_achievement("owner_operator_buyin");
-        self.refresh(ctx, true);
+        ctx.push_state(BuyInState::new());
     }
 
     fn set_authority_readiness(&mut self, ctx: &mut GameContext) {
@@ -224,7 +261,7 @@ impl BusinessStatusState {
         let money = {
             let p = profile_mut(ctx);
             p.spend(AUTHORITY_READY_RESERVE);
-            p.authority_readiness = true;
+            p.apply_business_event(BusinessEvent::SetAuthorityReserve);
             p.dispatch_board_cache = None;
             p.money()
         };
@@ -278,21 +315,33 @@ impl BusinessStatusState {
         let money = {
             let p = profile_mut(ctx);
             p.spend(AUTHORITY_ACTIVATION_COST);
-            p.business_status = INDEPENDENT_AUTHORITY.to_string();
+            p.apply_business_event(BusinessEvent::ActivateAuthority);
             p.dispatch_board_cache = None;
             p.money()
         };
         save_business_change(ctx);
         ctx.audio.play("ui/cash");
-        ctx.say(&format!(
-            "Own authority active. Startup cost \
-             {} dollars. You have \
-             {} dollars left. Dispatch now lists direct freight. \
-             Settlement includes insurance, compliance, trailer, truck and \
-             billing fees.",
+        let (cost, left) = (
             fmt_grouped(AUTHORITY_ACTIVATION_COST, 0),
-            fmt_grouped(money, 0)
-        ));
+            fmt_grouped(money, 0),
+        );
+        // Whole lines, so each is translated.
+        let line = if border_authority::canadian(profile(ctx)) {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. US authority is a separate \
+                 application on this screen."
+            )
+        } else {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. Canadian authority is a separate \
+                 application on this screen."
+            )
+        };
+        ctx.say(&line);
         ctx.award_achievement("authority_active");
         self.refresh(ctx, true);
     }
@@ -305,6 +354,42 @@ impl Menu for BusinessStatusState {
 
     fn menu_mut(&mut self) -> &mut MenuCore<Self> {
         &mut self.menu
+    }
+
+    fn enter(&mut self, ctx: &mut GameContext) {
+        let stage = profile(ctx).business_stage();
+        if self.entered_stage.is_some_and(|was| was != stage) {
+            self.menu.index = 0;
+            self.return_armed = false;
+            self.relocate_armed = false;
+        }
+        self.entered_stage = Some(stage);
+        default_enter(self, ctx);
+    }
+
+    fn move_by(&mut self, ctx: &mut GameContext, delta: i64) {
+        self.return_armed = false;
+        self.relocate_armed = false;
+        let core = self.menu_mut();
+        if core.items.is_empty() {
+            return;
+        }
+        let n = core.items.len() as i64;
+        core.index = ((core.index as i64 + delta).rem_euclid(n)) as usize;
+        ctx.audio.play("ui/menu_move");
+        self.speak_current(ctx);
+    }
+
+    fn jump(&mut self, ctx: &mut GameContext, index: usize) {
+        self.return_armed = false;
+        self.relocate_armed = false;
+        let core = self.menu_mut();
+        if core.items.is_empty() {
+            return;
+        }
+        core.index = index.min(core.items.len() - 1);
+        ctx.audio.play("ui/menu_move");
+        self.speak_current(ctx);
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
@@ -333,13 +418,13 @@ impl Menu for BusinessStatusState {
             if ok {
                 items.push(
                     MenuItem::new(
-                        format!(
-                            "Owner-operator buy-in: {} dollars",
-                            fmt_grouped(OWNER_OPERATOR_BUY_IN, 0)
-                        ),
-                        |s: &mut Self, ctx| s.become_owner_operator(ctx),
+                        "Owner-operator buy-in: choose a tractor",
+                        |s: &mut Self, ctx| s.open_buy_in(ctx),
                     )
-                    .help("Higher revenue, but your business pays operating costs."),
+                    .help(
+                        "You buy a tractor of your own. Loads pay more, and your business pays \
+                         the operating costs.",
+                    ),
                 );
                 if p.owner_operator_declined {
                     items.push(
@@ -373,7 +458,13 @@ impl Menu for BusinessStatusState {
                 MenuItem::new(
                     Label::dynamic(|s: &Self, ctx| {
                         if s.return_armed && ctx.touch_hints() {
-                            "Go back to company driving: double tap again to confirm".to_string()
+                            match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Mid) {
+                                None => "Go back to company driving: double tap again to confirm"
+                                    .to_string(),
+                                Some(choose) => {
+                                    format!("Go back to company driving: {choose} again to confirm")
+                                }
+                            }
                         } else if s.return_armed {
                             "Go back to company driving: press Enter again to confirm".to_string()
                         } else {
@@ -394,6 +485,39 @@ impl Menu for BusinessStatusState {
                              insurance, compliance and billing fees.",
                     ),
                 );
+                items.push(Self::border_authority_item(p));
+                if ff_core::models::home_base::can_relocate_home_base(
+                    ctx.world,
+                    &p.business_status,
+                    p.base_country(),
+                    &p.current_city,
+                    &p.home_city,
+                    &p.home_terminal_city,
+                ) {
+                    let here_name = ctx.world.spoken_city(&p.current_city, None);
+                    let fee = fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0);
+                    items.push(
+                        MenuItem::new(
+                            Label::dynamic(move |s: &Self, ctx| {
+                                if s.relocate_armed && ctx.touch_hints() {
+                                    format!(
+                                        "Move home base to {here_name}: double tap again to confirm"
+                                    )
+                                } else if s.relocate_armed {
+                                    format!(
+                                        "Move home base to {here_name}: press Enter again to confirm"
+                                    )
+                                } else {
+                                    format!("Move home base to {here_name}: {fee} dollars")
+                                }
+                            }),
+                            |s: &mut Self, ctx| s.relocate_home_base(ctx),
+                        )
+                        .help(
+                            "Relocate your own-authority home base and terminal to this city.",
+                        ),
+                    );
+                }
             } else if has_authority_readiness(p) {
                 items.push(
                     MenuItem::new("Authority prep reserve: set", |s: &mut Self, ctx| {
@@ -500,348 +624,6 @@ impl Menu for BusinessStatusState {
 
 impl_state_for_menu!(BusinessStatusState);
 
-// -- Upgrades ---------------------------------------------------------------------------------
-
-pub struct UpgradeShopState {
-    menu: MenuCore<Self>,
-}
-
-impl Default for UpgradeShopState {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-impl UpgradeShopState {
-    pub fn new() -> Self {
-        UpgradeShopState {
-            menu: MenuCore::new("Upgrades").with_intro_help(
-                "Upgrades apply to every tractor you own. Enter buys the next tier, F1 is \
-                 details. Escape returns to the garage.",
-            ),
-        }
-    }
-
-    fn locked(&mut self, ctx: &mut GameContext) {
-        ctx.audio.play("ui/error");
-        ctx.say(
-            "Upgrades unlock with the owner-operator buy-in, from level 18 under Business status.",
-        );
-    }
-
-    fn label(ctx: &GameContext, upgrade: &Upgrade) -> String {
-        let owned = profile(ctx).upgrades.get(upgrade.key).copied().unwrap_or(0);
-        let max_tier = upgrade.max_tier();
-        if owned >= max_tier {
-            let tiers = if max_tier > 1 {
-                format!(", tier {owned} of {max_tier}")
-            } else {
-                String::new()
-            };
-            return format!("{}: owned{tiers}", upgrade.label);
-        }
-        let price = upgrade.prices[owned.max(0) as usize];
-        if max_tier > 1 {
-            let owned_part = if owned > 0 {
-                format!(", tier {owned} owned")
-            } else {
-                String::new()
-            };
-            return format!(
-                "{}, tier {} of {max_tier}: \
-                 {} dollars{owned_part}",
-                upgrade.label,
-                owned + 1,
-                fmt_grouped(price, 0)
-            );
-        }
-        format!("{}: {} dollars", upgrade.label, fmt_grouped(price, 0))
-    }
-
-    fn buy(&mut self, ctx: &mut GameContext, upgrade: &'static Upgrade) {
-        if !is_owner_operator(&profile(ctx).business_status) {
-            ctx.audio.play("ui/error");
-            ctx.say("Upgrades unlock with the owner-operator buy-in, from level 18 under Business status.");
-            return;
-        }
-        let owned = profile(ctx).upgrades.get(upgrade.key).copied().unwrap_or(0);
-        if owned >= upgrade.max_tier() {
-            ctx.say(&format!("{} is already fully installed.", upgrade.label));
-            return;
-        }
-        let price = upgrade.prices[owned.max(0) as usize];
-        if profile(ctx).money() < price {
-            ctx.audio.play("ui/error");
-            ctx.say(&format!(
-                "Not enough money. {} costs {} dollars \
-                 and you have {}.",
-                upgrade.label,
-                fmt_grouped(price, 0),
-                fmt_grouped(profile(ctx).money(), 0)
-            ));
-            return;
-        }
-        let (money, all_owned) = {
-            let p = profile_mut(ctx);
-            p.spend(price);
-            p.upgrades.insert(upgrade.key.to_string(), owned + 1);
-            let all_owned = UPGRADE_CATALOG
-                .iter()
-                .all(|item| p.upgrades.get(item.key).copied().unwrap_or(0) >= item.max_tier());
-            (p.money(), all_owned)
-        };
-        save_equipment_change(ctx);
-        ctx.audio.play("ui/cash");
-        let tier_part = if upgrade.max_tier() > 1 {
-            format!(" tier {}", owned + 1)
-        } else {
-            String::new()
-        };
-        ctx.say(&format!(
-            "{}{tier_part} installed across your fleet for \
-             {} dollars. \
-             You have {} dollars left.",
-            upgrade.label,
-            fmt_grouped(price, 0),
-            fmt_grouped(money, 0)
-        ));
-        ctx.award_achievement("first_upgrade");
-        if all_owned {
-            ctx.award_achievement("all_upgrades");
-        }
-        self.refresh(ctx, true);
-    }
-}
-
-impl Menu for UpgradeShopState {
-    fn menu(&self) -> &MenuCore<Self> {
-        &self.menu
-    }
-
-    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
-        &mut self.menu
-    }
-
-    fn announce_entry(&mut self, ctx: &mut GameContext) {
-        let (money, owner) = {
-            let p = profile(ctx);
-            (p.money(), is_owner_operator(&p.business_status))
-        };
-        let current = self.current_text(ctx);
-        if owner {
-            ctx.say(&format!(
-                "Fleet upgrades, for every tractor you own. You have {} dollars. {current}",
-                fmt_grouped(money, 0)
-            ));
-        } else {
-            ctx.say(&format!(
-                "Upgrades. You have {} dollars. {current}",
-                fmt_grouped(money, 0)
-            ));
-        }
-    }
-
-    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
-        if !is_owner_operator(&profile(ctx).business_status) {
-            return vec![
-                MenuItem::new(
-                    "Upgrades locked: carrier-assigned tractor",
-                    |s: &mut Self, ctx| s.locked(ctx),
-                )
-                .help("Upgrades unlock with the owner-operator buy-in, from level 18 under Business status."),
-                MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
-            ];
-        }
-        let mut items: Vec<MenuItem<Self>> = UPGRADE_CATALOG
-            .iter()
-            .map(|u| {
-                MenuItem::new(
-                    Label::dynamic(move |_s: &Self, ctx| Self::label(ctx, u)),
-                    move |s: &mut Self, ctx| s.buy(ctx, u),
-                )
-                .help(u.description)
-            })
-            .collect();
-        items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
-        items
-    }
-}
-
-impl_state_for_menu!(UpgradeShopState);
-
-// -- Trucks ----------------------------------------------------------------------------------
-
-pub struct TruckShopState {
-    menu: MenuCore<Self>,
-    /// The dealer-name prefix is only true when the player actually
-    /// opened this from the terminal's "Truck dealer" row -- reaching it
-    /// from the garage's "Trucks" row would name a location the player
-    /// never went to, which is a contradicted navigation cue for a blind
-    /// or low-vision player.
-    pub at_dealer: bool,
-}
-
-impl TruckShopState {
-    pub fn new(at_dealer: bool) -> Self {
-        TruckShopState {
-            menu: MenuCore::new("Trucks").with_intro_help(
-                "Owner-operators buy tractors or switch among those they own. Upgrades follow \
-                 whichever tractor you drive.",
-            ),
-            at_dealer,
-        }
-    }
-
-    fn locked(&mut self, ctx: &mut GameContext) {
-        ctx.audio.play("ui/error");
-        ctx.say("Company drivers use the carrier's trucks. Buying trucks unlocks with the owner-operator buy-in, from level 18 under Business status.");
-    }
-
-    fn label(ctx: &GameContext, model: &TruckModel) -> String {
-        let p = profile(ctx);
-        let name = py_capitalize(model.label);
-        let specs = &model.specs;
-        let traits = format!(
-            "{} thousand newton meters torque, \
-             {} gallon tank",
-            fmt_f(specs.max_torque_nm / 1000.0, 1),
-            fmt_f(specs.fuel_tank_gal, 0)
-        );
-        if model.key == p.truck {
-            return format!("{name}: currently driving, {traits}");
-        }
-        if p.visible_owned_trucks().iter().any(|k| k == model.key) {
-            return format!("{name}: owned, {traits}, switch to it");
-        }
-        format!(
-            "{name}: {traits}, buy for {} dollars",
-            fmt_grouped(model.price, 0)
-        )
-    }
-
-    fn pick(&mut self, ctx: &mut GameContext, model: &'static TruckModel) {
-        if model.key == profile(ctx).truck {
-            ctx.say(&format!("You are already driving the {}.", model.label));
-            return;
-        }
-        if !is_owner_operator(&profile(ctx).business_status) {
-            ctx.audio.play("ui/error");
-            ctx.say("Company drivers use the carrier's trucks. Buying trucks unlocks with the owner-operator buy-in, from level 18 under Business status.");
-            return;
-        }
-        if !profile(ctx).owned_trucks.iter().any(|k| k == model.key) {
-            if profile(ctx).money() < model.price {
-                ctx.audio.play("ui/error");
-                ctx.say(&format!(
-                    "Not enough money. The {} costs \
-                     {} dollars and you have {}.",
-                    model.label,
-                    fmt_grouped(model.price, 0),
-                    fmt_grouped(profile(ctx).money(), 0)
-                ));
-                return;
-            }
-            let owned_count = {
-                let p = profile_mut(ctx);
-                p.spend(model.price);
-                p.owned_trucks.push(model.key.to_string());
-                // A truck off the dealer lot is its own rig: fresh wear, full tank.
-                p.provision_truck_condition(model.key, Some(model.specs.fuel_tank_gal));
-                p.owned_trucks.len()
-            };
-            ctx.audio.play("ui/cash");
-            self.switch_to(ctx, model);
-            let money = profile(ctx).money();
-            ctx.say(&format!(
-                "You bought the {} for {} dollars, now your tractor. You have {} dollars left.",
-                model.label,
-                fmt_grouped(model.price, 0),
-                fmt_grouped(money, 0)
-            ));
-            if model.key == "heavy_hauler" {
-                ctx.award_achievement("heavy_hauler");
-            }
-            if owned_count >= 3 {
-                ctx.award_achievement("three_trucks");
-            }
-            return;
-        }
-        ctx.audio.play("vehicle/truck_door");
-        self.switch_to(ctx, model);
-        ctx.say(&format!("You are now driving the {}.", model.label));
-    }
-
-    fn switch_to(&mut self, ctx: &mut GameContext, model: &TruckModel) {
-        {
-            let p = profile_mut(ctx);
-            p.truck = model.key.to_string();
-            let fuel = p.truck_fuel_gal().min(p.truck_specs().fuel_tank_gal);
-            p.set_truck_fuel_gal(fuel);
-        }
-        save_equipment_change(ctx);
-        self.refresh(ctx, true);
-    }
-}
-
-impl Menu for TruckShopState {
-    fn menu(&self) -> &MenuCore<Self> {
-        &self.menu
-    }
-
-    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
-        &mut self.menu
-    }
-
-    fn announce_entry(&mut self, ctx: &mut GameContext) {
-        let mut dealer = String::new();
-        if self.at_dealer {
-            if let Ok(service) = ctx
-                .world
-                .city_service(&profile(ctx).current_city, "truck_dealer")
-            {
-                if !service.fallback {
-                    dealer = format!("Inside {}. ", service.name);
-                }
-            }
-        }
-        let money = profile(ctx).money();
-        let current = self.current_text(ctx);
-        ctx.say(&format!(
-            "{dealer}Trucks. You have {} dollars. {current}",
-            fmt_grouped(money, 0)
-        ));
-    }
-
-    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
-        if !is_owner_operator(&profile(ctx).business_status) {
-            return vec![
-                MenuItem::new(
-                    "Truck ownership locked: carrier-assigned tractor",
-                    |s: &mut Self, ctx| s.locked(ctx),
-                )
-                .help(
-                    "Unlocks with the owner-operator buy-in, from level 18 under Business status.",
-                ),
-                MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
-            ];
-        }
-        let mut items: Vec<MenuItem<Self>> = TRUCK_CATALOG
-            .values()
-            .map(|m| {
-                MenuItem::new(
-                    Label::dynamic(move |_s: &Self, ctx| Self::label(ctx, m)),
-                    move |s: &mut Self, ctx| s.pick(ctx, m),
-                )
-                .help(m.description)
-            })
-            .collect();
-        items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
-        items
-    }
-}
-
-impl_state_for_menu!(TruckShopState);
-
 // -- Trailers --------------------------------------------------------------------------------
 
 pub struct TrailerProgramState {
@@ -857,10 +639,7 @@ impl Default for TrailerProgramState {
 impl TrailerProgramState {
     pub fn new() -> Self {
         TrailerProgramState {
-            menu: MenuCore::new("Trailers").with_intro_help(
-                "Owner-operators start with the dry van program and add specialty programs. \
-                 Own authority buys trailers outright. Escape returns to the garage.",
-            ),
+            menu: MenuCore::new("Trailers").with_intro_help("Escape returns to the garage."),
         }
     }
 
@@ -1035,20 +814,32 @@ impl Menu for TrailerProgramState {
                 MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
             ];
         }
+        // A leased owner-operator hears how own authority differs; under
+        // own authority each row's label already says "buy trailer"
+        // (director, 2026-12-11: the menu's intro is heard only when empty).
+        let leased = profile(ctx).business_status != INDEPENDENT_AUTHORITY;
         let mut items: Vec<MenuItem<Self>> = TRAILER_CATALOG
             .iter()
             .map(|t| {
+                let help = if leased {
+                    format!("{} {OWN_AUTHORITY_TRAILERS_HELP}", t.description)
+                } else {
+                    t.description.to_string()
+                };
                 MenuItem::new(
                     Label::dynamic(move |_s: &Self, ctx| Self::label(ctx, t)),
                     move |s: &mut Self, ctx| s.select(ctx, t),
                 )
-                .help(t.description)
+                .help(help)
             })
             .collect();
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
         items
     }
 }
+
+/// After each trailer program's description, for a leased owner-operator.
+const OWN_AUTHORITY_TRAILERS_HELP: &str = "With your own authority you buy trailers outright.";
 
 impl_state_for_menu!(TrailerProgramState);
 
@@ -1066,12 +857,15 @@ impl Default for EndorsementCourseState {
 
 impl EndorsementCourseState {
     pub fn new() -> Self {
+        Self::new_in(ff_core::models::country_words::CountryWords::Us)
+    }
+
+    /// The courses menu. Its intro no longer differs by country: what a
+    /// course takes is on each course's own help.
+    pub fn new_in(_words: ff_core::models::country_words::CountryWords) -> Self {
+        let help = "Enter books a course. Escape returns to the terminal.";
         EndorsementCourseState {
-            menu: MenuCore::new("Licenses and training").with_intro_help(
-                "Enter books a course. Courses take game \
-                 time, and a background check runs while you drive. Escape returns to the \
-                 terminal.",
-            ),
+            menu: MenuCore::new("Licenses and training").with_intro_help(help),
         }
     }
 
@@ -1098,6 +892,7 @@ impl EndorsementCourseState {
             &held,
             &pending,
             Self::clean_record(ctx),
+            p.home_words(),
         )
     }
 
@@ -1110,10 +905,10 @@ impl EndorsementCourseState {
             return;
         }
         if profile(ctx).money() < cred.course_cost {
+            let label = cred.label_in(profile(ctx).home_words());
             ctx.audio.play("ui/error");
             ctx.say(&format!(
-                "The {} course costs {} dollars and you have {}.",
-                cred.label,
+                "The {label} course costs {} dollars and you have {}.",
                 fmt_grouped(cred.course_cost, 0),
                 fmt_grouped(profile(ctx).money(), 0)
             ));
@@ -1134,6 +929,7 @@ impl EndorsementCourseState {
         // menu reads out, not the Eastern reference clock.
         let start_local = to_local(start, city_local_zone(ctx));
         let fatigue_mode_rate = tuning_for_time_scale(ctx.settings.time_scale).fatigue_rate;
+        let words = profile(ctx).home_words();
         let money = {
             let p = profile_mut(ctx);
             // Off duty on the hours clock: a stretch of 10+ hours still resets
@@ -1162,37 +958,32 @@ impl EndorsementCourseState {
             } else {
                 let before = p.career.endorsements();
                 p.career.purchased_endorsements.push(cred.key.to_string());
-                announcements.push(cred.announcement.to_string());
+                announcements.push(cred.announcement_in(words).to_string());
                 let after = p.career.endorsements();
                 if after.contains("tank")
                     && after.contains("hazmat")
                     && !(before.contains("tank") && before.contains("hazmat"))
                 {
-                    announcements
-                        .push(ff_core::models::career::X_COMBINATION_ANNOUNCEMENT.to_string());
+                    announcements.push(
+                        ff_core::models::career::x_combination_announcement(words).to_string(),
+                    );
                 }
             }
             p.dispatch_board_cache = None;
             p.money()
         };
         ctx.save_profile();
-        ctx.audio.play("ui/cash");
-        let mut complete = if cred.wait_days > 0.0 {
+        let free = cred.course_cost <= 0.0;
+        let gate_label = cred.gate_label_in(words);
+        ctx.audio.play(if free { "ui/notify" } else { "ui/cash" });
+        let mut complete = if free {
             format!(
-                "Course complete, application submitted: {} dollars. The background check \
-                 takes about {} days and clears while you drive. You have {} dollars left.",
-                fmt_grouped(cred.course_cost, 0),
-                cred.wait_days as i64,
-                fmt_grouped(money, 0)
+                "Course complete, and you earned the {gate_label}. Matching freight is unlocked."
             )
+        } else if cred.wait_days > 0.0 {
+            cred.booked_with_wait_in(words, money)
         } else {
-            format!(
-                "Course complete: {} dollars, and you earned the {}. Matching freight is \
-                 unlocked. You have {} dollars left.",
-                fmt_grouped(cred.course_cost, 0),
-                cred.gate_label,
-                fmt_grouped(money, 0)
-            )
+            cred.course_complete_line(words, money)
         };
         if let Some(cue) = course_fatigue_cue(profile(ctx).fatigue) {
             complete.push(' ');
@@ -1244,10 +1035,12 @@ impl Menu for EndorsementCourseState {
         let career = &p.career;
         let earned = career.endorsements();
         let now_h = p.game_hours;
+        let words = p.home_words();
         let mut items: Vec<MenuItem<Self>> = Vec::new();
         for cred in CREDENTIALS {
             let key: &'static str = cred.key;
             if earned.contains(key) {
+                let unlocks = cred.unlocks_in(words);
                 let how = if career.purchased_endorsements.iter().any(|k| k == key) {
                     "self-paid course"
                 } else {
@@ -1255,16 +1048,17 @@ impl Menu for EndorsementCourseState {
                 };
                 items.push(
                     MenuItem::new(
-                        format!("{}: earned, {how}", py_capitalize(cred.gate_label)),
+                        format!(
+                            "{}: earned, {how}",
+                            py_capitalize(cred.gate_label_in(words))
+                        ),
                         move |_s: &mut Self, ctx| {
                             let cred = credential(key).expect("a ladder credential key");
-                            ctx.say(&format!("You already hold the {}.", cred.gate_label))
+                            let words = profile(ctx).home_words();
+                            ctx.say(&cred.already_held_line(words))
                         },
                     )
-                    .help(format!(
-                        "Already on your license. It unlocks {}.",
-                        cred.unlocks
-                    )),
+                    .help(format!("Already on your license. It unlocks {unlocks}.")),
                 );
                 continue;
             }
@@ -1272,39 +1066,48 @@ impl Menu for EndorsementCourseState {
                 let days = ((pending.ready_at_h - now_h) / HOURS_PER_DAY)
                     .ceil()
                     .max(0.0) as i64;
-                items.push(
-                    MenuItem::new(
-                        format!(
-                            "{}: background check in progress, about {days} days left",
-                            py_capitalize(cred.gate_label)
-                        ),
-                        move |_s: &mut Self, ctx| {
-                            let cred = credential(key).expect("a ladder credential key");
-                            ctx.say(&format!(
-                                "Your {} background check clears while you drive.",
-                                cred.gate_label
-                            ))
-                        },
+                let help = if words.is_canadian() {
+                    let unlocks = cred.unlocks_in(words);
+                    format!(
+                        "Course done, paperwork filed. The credential activates when it comes \
+                         through, and unlocks {unlocks}."
                     )
-                    .help(format!(
+                } else {
+                    format!(
                         "Course done, paperwork filed. The credential activates when the \
                          check clears, and unlocks {}.",
                         cred.unlocks
-                    )),
+                    )
+                };
+                items.push(
+                    MenuItem::new(
+                        cred.pending_row_in(words, days),
+                        move |_s: &mut Self, ctx| {
+                            let cred = credential(key).expect("a ladder credential key");
+                            let words = profile(ctx).home_words();
+                            ctx.say(&cred.pending_select_in(words))
+                        },
+                    )
+                    .help(help),
                 );
+                continue;
+            }
+            if !course_offered_to(cred, p.base_country()) {
                 continue;
             }
             items.push(
                 MenuItem::new(
                     format!(
                         "{} course: {}",
-                        py_capitalize(cred.gate_label),
-                        course_offer_text(cred)
+                        py_capitalize(cred.gate_label_in(words)),
+                        course_offer_text(cred, words)
                     ),
                     move |s: &mut Self, ctx| s.buy(ctx, key),
                 )
-                .help(course_help_text(cred))
-                .touch_help(course_touch_help_text(cred)),
+                .help(course_help_text(cred, words))
+                .touch_help(Label::dynamic(move |_s: &Self, ctx| {
+                    course_touch_line(ctx, course_touch_help_text(cred, words))
+                })),
             );
         }
         items.push(
@@ -1316,3 +1119,17 @@ impl Menu for EndorsementCourseState {
 }
 
 impl_state_for_menu!(EndorsementCourseState);
+
+/// A course's touch help, its booking gesture following the menu layout.
+fn course_touch_line(ctx: &GameContext, text: String) -> String {
+    let Some(choose) = ctx
+        .bindings
+        .menu_moved(MenuCommand::Choose, TouchForm::Opening)
+    else {
+        return text;
+    };
+    match text.strip_suffix(" Double tap books it.") {
+        Some(rest) => format!("{rest} {choose} books it."),
+        None => text,
+    }
+}

@@ -39,8 +39,8 @@ mod menu;
 
 pub use menu::{
     default_announce_entry, default_enter, default_go_back, default_handle_controller,
-    default_handle_event, default_handle_gesture, DynamicLabel, Label, Menu, MenuAction, MenuCore,
-    MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
+    default_handle_event, default_handle_menu_command, DynamicLabel, Label, Menu, MenuAction,
+    MenuCore, MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
 };
 
 // -- spoken helpers ---------------------------------------------------------------
@@ -99,6 +99,12 @@ pub enum InputEvent {
     /// A touch gesture on iPhone or iPad. The state takes it with
     /// [`State::handle_gesture`], or the app presses the key it stands for.
     Gesture(Gesture),
+    IosCustomAction(crate::app::ios_actions::CustomAction),
+    /// A raw finger over the talking keyboard
+    /// ([`ff_core::touch::keyboard`]), its position in fractions of the
+    /// screen from the top left. Only a text field gets these, and only on
+    /// a phone whose screen reader is suspended.
+    Finger(ff_core::touch::FingerEvent),
     /// A phone app leaving or coming back, or its sound taken or lost
     /// (`ff_core::app_lifecycle`). The app takes it; no state sees it.
     App(ff_core::app_lifecycle::AppEvent),
@@ -249,6 +255,34 @@ pub trait State: AsAny {
         false
     }
 
+    fn handle_ios_custom_action(
+        &mut self,
+        _ctx: &mut GameContext,
+        _action: crate::app::ios_actions::CustomAction,
+    ) {
+    }
+
+    /// A menu command a touch gesture ran on this screen, which the screen
+    /// answers itself (reading the row again, resuming from pause). `false`
+    /// has the app press the command's key, if it has one.
+    fn handle_menu_command(
+        &mut self,
+        _ctx: &mut GameContext,
+        _command: crate::bindings::MenuCommand,
+    ) -> bool {
+        false
+    }
+
+    /// Touch holds let go of these controls (the fingers lifted, or the app
+    /// left). Gas, brake and steering are read each frame and need nothing
+    /// here; the drive stops the horn.
+    fn touch_controls_released(
+        &mut self,
+        _ctx: &mut GameContext,
+        _released: &[ff_core::touch_holds::HeldControl],
+    ) {
+    }
+
     /// Controller buttons a plain keyboard-driven state understands,
     /// translated into the key events it already handles. This keeps simple
     /// screens (update prompts, name entry, the help reader) usable from a
@@ -296,13 +330,17 @@ pub trait State: AsAny {
         None
     }
 
-    /// The on-duty snapshot for the live drivers board, or None.
+    /// What this screen tells the live drivers board, or None to leave it to
+    /// the screen under it.
     ///
-    /// Only the active hauling states (driving, pulled over, resting,
-    /// delivering, and the pause menu over any of them, which reports
-    /// `PAUSED_ACTIVITY`) report themselves; everything else returns None so
-    /// the player drops off the public board when they are not on a job.
-    fn online_presence(&self, _ctx: &GameContext) -> Option<PresenceState> {
+    /// The app reads down the stack to the first screen with a report. The
+    /// hauling screens (driving, pulled over, resting, delivering, the
+    /// pickup dock, the driving school) report their own line; the pause
+    /// menu over any of them reports as a pause, and the terminal as the
+    /// terminal, so a driver stays on duty through both. With no report at
+    /// all (the main menu, anything outside a career) the duty machine in
+    /// `ff_core::online_duty` takes the player off after a short grace.
+    fn online_presence(&self, _ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         None
     }
 
@@ -667,9 +705,13 @@ impl State for TimedMessageState {
         }
     }
 
-    /// A tap reads the status again, as Enter does.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the status again, as Enter does.
+    fn handle_menu_command(
+        &mut self,
+        ctx: &mut GameContext,
+        command: crate::bindings::MenuCommand,
+    ) -> bool {
+        if command != crate::bindings::MenuCommand::ReadAgain {
             return false;
         }
         ctx.say(&self.status);

@@ -3,11 +3,12 @@
 
 use crate::app::GameContext;
 use crate::bindings::Action;
+use crate::bindings::MenuCommand;
 use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
-use crate::touch::Gesture;
 
-use super::main_menu_help_phone::{touch_page, PHONE_LINES};
+use super::main_menu_help_moved::touch_line;
+use super::main_menu_help_phone::{render_phone_touch, touch_page, PHONE_LINES};
 
 /// Control names in the page text are `{{id}}` placeholders (`{{engine}}`,
 /// `{{pad:fuel}}`, `{{key:horn}}`) resolved at render time against the
@@ -92,7 +93,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "{{speed}} speaks your speed, gear, and speed-control mode. With a manual transmission it adds RPM. It also adds air or brakes when they need attention, and the distance to an exit you signaled for.",
             "{{speed_limit}} speaks the posted speed limit, zone, and how far over you are. {{safe_speed}} gives the current safe speed. {{grade}} reads the current and next relevant grade.",
             "{{fuel}} reads fuel and range. {{clock}} reads the clock, deadline, and nearest hours limit.",
-            "{{hos_wheel}} speaks time at the wheel and on duty. {{hos_break}} reads when the break is due. {{hos_drive}} reads what ends the shift and reachable legal rest.",
+            "{{hos_wheel}} reads how long you have driven since your last rest. {{hos_break}} reads when the break is due. {{hos_drive}} reads what ends your shift, what clears it, and the rest stops you can reach.",
             "{{route}} speaks how far along you are, distance remaining, and your location. A planned stop changes the distance to that stop.",
             "{{place_state}} reads the state, {{place_road}} the road, {{place_town}} the town or nearest town, {{place_direction}} the direction, and {{place_county}} the county. Keypad equivalents work too.",
             "{{weather}} reads weather. {{lane}} reads lane position and whether the lane beside you is open.",
@@ -140,7 +141,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "Nearby vehicles merge, slow, pass, and queue. {{lane}} tells you which neighboring lanes are available. Check before changing lanes or returning after a pass.",
             "A passing vehicle grows louder alongside you, then fades ahead. Listen for which side it is on, but use the lane check before moving over.",
             "Mainline traffic stays to your left on an on-ramp. The distant freeway sound follows traffic activity, so busy and quiet stretches sound different.",
-            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the open lane it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
+            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the side it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
             "Tire debris is called out and driven over. Nothing brakes for it. Full lane keeping moves over for debris and slow vehicles when a lane is open, and avoids starting a pass near an exit.",
             "Leave a coned lane when warned. Driving through barrels causes damage, a citation, and a serious violation.",
             "Weather changes grip, visibility, safe speed, following distance, and fuel use. {{weather}} reports conditions. Snow and ice need gentler braking and steering.",
@@ -155,13 +156,14 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
     (
         "Hours, fatigue, and rest stops",
         &[
-            "The hours clock permits eleven driving hours after ten hours off, inside a fourteen-hour duty window. A thirty-minute break is due after eight cumulative driving hours.",
-            "Any thirty minutes in a row without driving count as that break, including loading or inspection. They do not necessarily reset the duty window.",
-            "Realistic and Relaxed hours use the same limits. Relaxed brings lighter fines, fewer inspections, and rare road hazards. A warning comes before each limit: at one hour left on Relaxed pacing and two hours on Standard. Real time warns at two hours, one hour and thirty minutes. No warning comes for a limit you will not reach before the trip ends.",
-            "{{hos_wheel}} reads time used, {{hos_break}} the break, and {{hos_drive}} the shift limits and reachable rest. Check again as traffic or weather changes.",
-            "Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part pauses the duty window. The short part does not, until the pair is done.",
-            "A nap that is not part of a split leaves the duty window running.",
-            "Fatigue rises faster at night and reduces reaction time. On-duty time at a stop, such as fueling, a dock or an inspection, builds it at a third of the driving rate. Respond to nod-off warnings by steering or braking. Repeated misses can force you off the road.",
+            "Hours of service limit your driving. On Relaxed, the default, you may drive 11 hours after a 10-hour rest. A 30-minute break is due after 8 hours of driving. Canada and Alaska have their own numbers, and the game says them when you cross.",
+            "Any 30 minutes in a row away from the wheel count as that break, including loading or an inspection.",
+            "Realistic adds two limits. Your work day ends 14 hours after your last rest, however much of it you drove. Weekly hours allow 70 hours of work in 8 days, and a 34-hour restart resets them.",
+            "Relaxed also brings lighter fines, fewer inspections, and rare road hazards. A warning comes before each limit: at one hour left on Relaxed pacing and two hours on Standard. Real time warns at two hours, one hour and thirty minutes. No warning comes for a limit you will not reach before the trip ends.",
+            "{{hos_wheel}} reads time driven, {{hos_break}} the break, and {{hos_drive}} what ends your shift and the rest you can reach. Check again as traffic or weather changes.",
+            "A 10-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. Under Realistic the long part pauses your work day, and the short part does not until the pair is done.",
+            "A nap that is not part of a split does not reset your hours.",
+            "Fatigue rises faster at night and reduces reaction time. Work at a stop, such as fueling, a dock or an inspection, builds it at a third of the driving rate. Respond to nod-off warnings by steering or braking. Repeated misses can force you off the road.",
             "Job details and the departure line say how many hours of a run fall at night, between 9 PM and 5 AM.",
             "Fatigue slows work by hand. Fueling, the walk-around, chain work and pulling into a stop take longer from worn up, and the menus read the longer minutes.",
             "An inspection or traffic stop while you are severe ends in a ten-hour fatigue out-of-service order. On Relaxed pacing the first one is a warning.",
@@ -170,7 +172,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "A stop offers only its listed services. A full parking lot can still sell diesel. A motel may offer full rest at your expense.",
             "Sleeping 10 hours in the lot gives poor rest: 5 points an hour, never below 30. Ten hours in sleeper parking is proper sleep.",
             "Away from route points and fully stopped, {{rest}} or the pause menu offers emergency sleep on the shoulder. Ten hours pass with poor rest, and you may get a parking ticket or minor damage.",
-            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your duty time and limits.",
+            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your hours and limits.",
         ],
     ),
     (
@@ -208,7 +210,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
         &[
             "Winter tires improve snow and ice grip. Chains are carried in the truck. To put them on, stop and use the pause menu.",
             "Chain laws require chains on a truck at every chain-law level. Winter tires don't count for a semi. There are two exceptions at level one. Colorado and Oregon require chains only on single-drive-axle trucks, and Wyoming accepts snow tires. Signs announce the requirement before the chain-up area.",
-            "Chain work uses on-duty time and adds fatigue, especially at night. Keep under chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains on a bare road before they break.",
+            "Chain work takes time and adds fatigue, especially at night. Keep under chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains on a bare road before they break.",
             "Worn tires and strong engine braking make slippery roads harder to control. Stop for rest or safer conditions when necessary.",
         ],
     ),
@@ -239,7 +241,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "Personal playlists normally play in order and resume where you left them. Shuffle plays every track once in a random order, then chooses a new order. Unreadable entries are skipped.",
             "Original uses the licensed menu and Roadhouse tracks. Synthesized plays music the game composes plus the three original tracks, and takes Freight Fate's regional stations and voiced breaks off the dial. Real streams and personal playlists remain unless streamer-safe mode hides them.",
             "Streamer-safe mode keeps built-in safe stations. With Synthesized music, only the synthesized Roadhouse remains. Radio power, volume, and now playing still work; other station controls do nothing.",
-            "Suggest a station in the Radio app asks for its type, name, and stream address. AM and FM suggestions also need a call sign and state. City and frequency are optional. Connect an account and enable Online services first.",
+            "Suggest a station in the Radio app asks for its type, name, and stream address. AM and FM suggestions also need a call sign and state or province. City and frequency are optional. Connect an account and enable Online services first.",
             "Suggestions are checked for playback and duplicates before review. Accepted stations can appear at a later launch without a game update.",
         ],
     ),
@@ -316,6 +318,18 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
 /// player and device. A placeholder that names nothing the table knows is
 /// left as written, so a typo reads aloud in a test instead of vanishing.
 pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
+    // A touch player hears the gestures their layout has, or the pause menu
+    // path for driving commands and readouts that would otherwise be left out.
+    let touch;
+    let template = if ctx.touch_hints() {
+        // Menu gestures first, then the driving ones: a line's driving
+        // template can name a menu gesture too.
+        let menu = ctx.bindings.menu_line(template);
+        touch = render_phone_touch(&ctx.bindings, &menu).unwrap_or_default();
+        touch.as_str()
+    } else {
+        template
+    };
     // The page's own bumper words follow the Second layer bumper row before
     // any name is filled in; the swapped lines are in lang/extra.pot.
     let template = ctx.bumper_words(template);
@@ -337,16 +351,11 @@ pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
         // command, as a verb ("Tap", "Flick up with three fingers").
         let instruction = token.starts_with("do:");
         let name = match Action::from_id(id) {
-            Some(action) if instruction && ctx.touch_hints() => {
-                // A sentence start takes the capital: the line's start, or
-                // after a full stop or question mark.
-                let opens = out.trim_end().is_empty() || out.trim_end().ends_with(['.', '?', '!']);
-                if opens {
-                    ctx.touch_instruction(action)
-                } else {
-                    ctx.touch_instruction_mid(action)
-                }
-            }
+            // Touch lines were filled in above; this is a desktop line's
+            // instruction read off a touch screen, named by the command.
+            Some(action) if instruction && ctx.touch_hints() => ctx
+                .touch_instruction(action)
+                .unwrap_or_else(|| action.label().to_string()),
             Some(action) => match device {
                 Some(ShortcutDevice::Controller) => ctx.pad_name(action),
                 Some(ShortcutDevice::Keyboard) => ctx.bindings.spoken(action),
@@ -402,7 +411,10 @@ fn page_lines(
     let touch = ctx.touch_hints();
     if touch {
         if let Some((_, touch_lines)) = touch_page(title) {
-            return touch_lines.to_vec();
+            return touch_lines
+                .iter()
+                .map(|line| touch_line(&ctx.bindings, line))
+                .collect();
         }
     }
     lines
@@ -411,7 +423,7 @@ fn page_lines(
             |line| match PHONE_LINES.iter().find(|(desktop, ..)| desktop == line) {
                 Some((_, keyboard, by_touch)) => {
                     if touch {
-                        *by_touch
+                        by_touch.map(|line| touch_line(&ctx.bindings, line))
                     } else {
                         *keyboard
                     }
@@ -440,6 +452,7 @@ pub fn help_page(ctx: &GameContext, page: usize) -> (&'static str, Vec<String>) 
         page_lines(ctx, title, lines)
             .into_iter()
             .map(|line| render_help_line(ctx, line))
+            .filter(|line| !line.is_empty())
             .collect(),
     )
 }
@@ -523,8 +536,12 @@ impl Default for HelpState {
 
 impl State for HelpState {
     fn enter(&mut self, ctx: &mut GameContext) {
+        let menu_line;
         let controls = match ctx.controller.device() {
-            ff_core::input_hints::TOUCH => "Flick right or left to read one line at a time. Flick up for the next page and down for the previous one. Double tap reads the whole page, and a flick down with two fingers goes back.",
+            ff_core::input_hints::TOUCH => {
+                menu_line = ctx.bindings.menu_line("Flick right or left to read one line at a time. Flick up for the next page and down for the previous one. Double tap reads the whole page, and a flick down with two fingers goes back.");
+                &*menu_line
+            }
             ff_core::input_hints::CONTROLLER => "D-pad Left and Right change pages, Up and Down read one line at a time. A reads the whole page, Back stops speech, and B goes back.",
             _ => "Left and Right arrows or Page Up and Page Down change pages. Up and Down read one line at a time. Enter or Space reads the whole page, either Control or F1 stops speech, and Escape goes back.",
         };
@@ -567,9 +584,9 @@ impl State for HelpState {
         }
     }
 
-    /// A tap reads the current line again.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the current line again.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command != MenuCommand::ReadAgain {
             return false;
         }
         let (_, lines) = help_page(ctx, self.page);

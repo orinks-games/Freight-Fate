@@ -1,0 +1,2293 @@
+{
+  "legs": [
+    {
+      "from": "fort_providence_nt_ca",
+      "to": "hay_river_nt_ca",
+      "miles": 104,
+      "highway": "Hwy 2 / Hwy 1",
+      "terrain": "flat",
+      "divided": false,
+      "lanes": 1,
+      "stops": [
+        {
+          "name": "Kakisa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 314670624 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the Mackenzie Highway rest area near the Kakisa turnoff; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 19.7
+        },
+        {
+          "name": "Enterprise west rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 314670778 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the Mackenzie Highway rest area between Enterprise and Kakisa; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 58.6
+        },
+        {
+          "name": "Twin Falls Motel Enterprise",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position and name read from OSM way 1442258082 (amenity=fuel, Twin Falls Motel, 30 Northern Lights Road, Enterprise), OpenStreetMap planet extract 2026-11-16, where the Hay River Highway meets the Mackenzie Highway. Diesel, truck room and the motel's rooms are assumed from its name and its place at the junction, not read. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 83.2
+        }
+      ],
+      "corridor": {
+        "tollway_detected": false,
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 61.30815,
+            "lon": -117.59913
+          },
+          {
+            "at_mi": 25.53,
+            "lat": 61.03321,
+            "lon": -117.34186
+          },
+          {
+            "at_mi": 52.11,
+            "lat": 60.86214,
+            "lon": -116.69426
+          },
+          {
+            "at_mi": 77.18,
+            "lat": 60.60267,
+            "lon": -116.25981
+          },
+          {
+            "at_mi": 102.85,
+            "lat": 60.76235,
+            "lon": -115.85834
+          },
+          {
+            "at_mi": 104.0,
+            "lat": 60.77585,
+            "lon": -115.83852
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern corridor, west (Career 2.0, 2026-11-22): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 2 / Hwy 1.",
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 515.3,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 25.0,
+            "elevation_ft": 683.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 50.11,
+            "elevation_ft": 742.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 75.11,
+            "elevation_ft": 871.0,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 100.15,
+            "elevation_ft": 599.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 104.0,
+            "elevation_ft": 560.0,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          }
+        ],
+        "grade_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 31.2,
+            "avg_grade_pct": 0.11,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 31.2,
+            "end_mi": 31.5,
+            "avg_grade_pct": 2.13,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 31.5,
+            "end_mi": 43.3,
+            "avg_grade_pct": 0.12,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 43.3,
+            "end_mi": 43.6,
+            "avg_grade_pct": -1.97,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 43.6,
+            "end_mi": 50.5,
+            "avg_grade_pct": -0.1,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 50.5,
+            "end_mi": 50.8,
+            "avg_grade_pct": 1.83,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 50.8,
+            "end_mi": 53.9,
+            "avg_grade_pct": 0.28,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 53.9,
+            "end_mi": 54.6,
+            "avg_grade_pct": 2.07,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 54.6,
+            "end_mi": 57.3,
+            "avg_grade_pct": -0.11,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 57.3,
+            "end_mi": 57.6,
+            "avg_grade_pct": -1.74,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 57.6,
+            "end_mi": 57.9,
+            "avg_grade_pct": 2.68,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 57.9,
+            "end_mi": 58.9,
+            "avg_grade_pct": 0.24,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 58.9,
+            "end_mi": 59.2,
+            "avg_grade_pct": -1.52,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 59.2,
+            "end_mi": 59.5,
+            "avg_grade_pct": 0.81,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 59.5,
+            "end_mi": 59.7,
+            "avg_grade_pct": -2.13,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 59.7,
+            "end_mi": 69.3,
+            "avg_grade_pct": 0.0,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.3,
+            "end_mi": 69.7,
+            "avg_grade_pct": 2.07,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.7,
+            "end_mi": 83.5,
+            "avg_grade_pct": -0.04,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 83.5,
+            "end_mi": 83.9,
+            "avg_grade_pct": -1.79,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 83.9,
+            "end_mi": 104.0,
+            "avg_grade_pct": -0.23,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.3 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          }
+        ],
+        "state_miles": [
+          {
+            "state": "Northwest Territories",
+            "miles": 104.0,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "interchanges": [],
+        "speed_limits": [
+          {
+            "at_mi": 0.0,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 3.7,
+            "mph": 20,
+            "kmh": 30,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 4.0,
+            "mph": 45,
+            "kmh": 70,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 6.0,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 19.3,
+            "mph": 30,
+            "kmh": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 19.5,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 82.5,
+            "mph": 30,
+            "kmh": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 83.5,
+            "mph": 55,
+            "kmh": 90,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          }
+        ],
+        "lane_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 3.3,
+            "lanes": 2,
+            "osm_way": 192501761,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 4.8,
+            "end_mi": 104.0,
+            "lanes": 2,
+            "osm_way": 192501759,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          }
+        ],
+        "restrictions": [],
+        "landmarks": [
+          {
+            "name": "Mackenzie Bison Sanctuary",
+            "category": "protected_area",
+            "kind": "zone",
+            "at_mi": 0.1,
+            "lat": 61.30764,
+            "lon": -117.59783,
+            "spoken": "Entering Mackenzie Bison Sanctuary",
+            "source": "derived: name and category read from the OpenStreetMap tags of relation 12701151 (Mackenzie Bison Sanctuary); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mackenzie River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.96,
+            "lat": 61.26482,
+            "lon": -117.52551,
+            "spoken": "Crossing the Mackenzie River",
+            "water": "river",
+            "osm": "way 970461598",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 4.57
+          },
+          {
+            "name": "Kakisa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 30.26,
+            "lat": 60.98454,
+            "lon": -117.24445,
+            "spoken": "Crossing the Kakisa River",
+            "water": "river",
+            "osm": "way 254894213",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          }
+        ],
+        "hpms_terrain": {
+          "type": 1,
+          "name": "level",
+          "sections": 0,
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
+          "stretches": "0.0-11.43:1, 11.43-11.86:2, 11.86-17.27:1, 17.27-26.68:2, 26.68-30.04:1, 30.04-30.66:2, 30.66-31.21:3, 31.21-32.33:2, 32.33-35.87:1, 35.87-37.9:2, 37.9-41.28:1, 41.28-49.44:2, 49.44-50.16:1, 50.16-60.69:2, 60.69-65.94:1, 65.94-66.86:2, 66.86-67.78:1, 67.78-70.32:2, 70.32-79.31:1, 79.31-80.34:2, 80.34-81.38:1, 81.38-87.94:2, 87.94-104.0:1"
+        },
+        "bridges": [
+          {
+            "from_mi": 3.926,
+            "to_mi": 4.59,
+            "name": "Deh Cho Bridge",
+            "over": "Mackenzie River",
+            "water": true,
+            "curated": true,
+            "osm": "way/144053103",
+            "source": "Name read from the curated sheet (Government of the Northwest Territories, Infrastructure, Deh Cho Bridge (1,045 m)); span derived by projecting its ways (way/144053103) onto the leg's archived road, rescaled to leg miles (curated, 3494 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ]
+      },
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
+    },
+    {
+      "from": "fort_providence_nt_ca",
+      "to": "yellowknife_nt_ca",
+      "miles": 191,
+      "highway": "Hwy 3 / Yellowknife Highway",
+      "terrain": "flat",
+      "divided": false,
+      "lanes": 1,
+      "stops": [
+        {
+          "name": "Yellowknife Highway rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM node 4786889822 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the only rest area OpenStreetMap has on the 191 miles from Fort Providence to Yellowknife; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 172.2
+        }
+      ],
+      "corridor": {
+        "tollway_detected": false,
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 61.30815,
+            "lon": -117.59913
+          },
+          {
+            "at_mi": 26.32,
+            "lat": 61.61063,
+            "lon": -117.14311
+          },
+          {
+            "at_mi": 52.69,
+            "lat": 61.86303,
+            "lon": -116.60051
+          },
+          {
+            "at_mi": 78.54,
+            "lat": 62.1547,
+            "lon": -116.26742
+          },
+          {
+            "at_mi": 103.54,
+            "lat": 62.48831,
+            "lon": -116.48407
+          },
+          {
+            "at_mi": 129.44,
+            "lat": 62.78018,
+            "lon": -116.02262
+          },
+          {
+            "at_mi": 155.82,
+            "lat": 62.65379,
+            "lon": -115.27754
+          },
+          {
+            "at_mi": 182.19,
+            "lat": 62.46345,
+            "lon": -114.61861
+          },
+          {
+            "at_mi": 191.0,
+            "lat": 62.43047,
+            "lon": -114.41848
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern corridor, west (Career 2.0, 2026-11-22): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 3 / Yellowknife Highway.",
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 516.6,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 25.03,
+            "elevation_ft": 644.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 50.13,
+            "elevation_ft": 749.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 75.14,
+            "elevation_ft": 704.3,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 100.18,
+            "elevation_ft": 893.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 120.65,
+            "elevation_ft": 801.6,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is a high or low point more than 200 ft off the line between its neighbours."
+          },
+          {
+            "at_mi": 125.21,
+            "elevation_ft": 518.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 150.28,
+            "elevation_ft": 560.7,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 175.38,
+            "elevation_ft": 579.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 191.0,
+            "elevation_ft": 575.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          }
+        ],
+        "grade_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 48.3,
+            "avg_grade_pct": 0.09,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 48.3,
+            "end_mi": 48.5,
+            "avg_grade_pct": 1.58,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 48.5,
+            "end_mi": 69.2,
+            "avg_grade_pct": -0.09,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.2,
+            "end_mi": 69.5,
+            "avg_grade_pct": 2.14,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.5,
+            "end_mi": 69.8,
+            "avg_grade_pct": -2.23,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.8,
+            "end_mi": 76.5,
+            "avg_grade_pct": 0.15,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 76.5,
+            "end_mi": 76.8,
+            "avg_grade_pct": 1.58,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 76.8,
+            "end_mi": 88.9,
+            "avg_grade_pct": 0.17,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 88.9,
+            "end_mi": 89.2,
+            "avg_grade_pct": -1.68,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 89.2,
+            "end_mi": 92.2,
+            "avg_grade_pct": 0.01,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 92.2,
+            "end_mi": 92.5,
+            "avg_grade_pct": 1.68,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 92.5,
+            "end_mi": 115.2,
+            "avg_grade_pct": -0.05,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 115.2,
+            "end_mi": 115.5,
+            "avg_grade_pct": -1.87,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 115.5,
+            "end_mi": 119.2,
+            "avg_grade_pct": -0.17,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 119.2,
+            "end_mi": 119.5,
+            "avg_grade_pct": 1.83,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 119.5,
+            "end_mi": 119.8,
+            "avg_grade_pct": 0.41,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 119.8,
+            "end_mi": 120.1,
+            "avg_grade_pct": 1.64,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 120.1,
+            "end_mi": 120.8,
+            "avg_grade_pct": 0.25,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 120.8,
+            "end_mi": 121.7,
+            "avg_grade_pct": -3.25,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 121.7,
+            "end_mi": 129.1,
+            "avg_grade_pct": -0.14,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 129.1,
+            "end_mi": 129.4,
+            "avg_grade_pct": -2.25,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 129.4,
+            "end_mi": 151.2,
+            "avg_grade_pct": 0.01,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 151.2,
+            "end_mi": 151.5,
+            "avg_grade_pct": 1.99,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 151.5,
+            "end_mi": 156.0,
+            "avg_grade_pct": -0.14,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 156.0,
+            "end_mi": 156.4,
+            "avg_grade_pct": 1.54,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 156.4,
+            "end_mi": 191.0,
+            "avg_grade_pct": -0.0,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          }
+        ],
+        "state_miles": [
+          {
+            "state": "Northwest Territories",
+            "miles": 191.0,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "interchanges": [],
+        "speed_limits": [
+          {
+            "at_mi": 0.0,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 128.2,
+            "mph": 45,
+            "kmh": 70,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 130.5,
+            "mph": null
+          }
+        ],
+        "lane_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 186.7,
+            "lanes": 2,
+            "osm_way": 192501761,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 187.2,
+            "end_mi": 191.0,
+            "lanes": 2,
+            "osm_way": 104189318,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          }
+        ],
+        "restrictions": [],
+        "landmarks": [
+          {
+            "name": "Mackenzie Bison Sanctuary",
+            "category": "protected_area",
+            "kind": "zone",
+            "at_mi": 0.1,
+            "lat": 61.30883,
+            "lon": -117.59828,
+            "spoken": "Entering Mackenzie Bison Sanctuary",
+            "source": "derived: name and category read from the OpenStreetMap tags of relation 12701151 (Mackenzie Bison Sanctuary); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Bluefish River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 8.04,
+            "lat": 61.39833,
+            "lon": -117.44672,
+            "spoken": "Crossing the Bluefish River",
+            "water": "river",
+            "osm": "way 1287457741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Behchok\u01eb\u0300",
+            "at_mi": 130.9,
+            "off_mi": 0.34,
+            "category": "village",
+            "kind": "point",
+            "source": "OpenStreetMap place=town node 2903627587, projected onto the leg's checked-in route geometry",
+            "spoken": "Entering Behchok\u01eb\u0300"
+          },
+          {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 131.98,
+            "lat": 62.78387,
+            "lon": -115.94787,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 138.8 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 132.09,
+            "silent": "enclosing"
+          },
+          {
+            "name": "Frank Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 131.98,
+            "lat": 62.78387,
+            "lon": -115.94787,
+            "spoken": "Crossing the Frank Channel",
+            "water": "channel",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.1 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 132.09
+          },
+          {
+            "name": "Stagg River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 139.82,
+            "lat": 62.74356,
+            "lon": -115.72444,
+            "spoken": "Crossing the Stagg River",
+            "water": "river",
+            "osm": "way 106851977",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          }
+        ],
+        "hpms_terrain": {
+          "type": 1,
+          "name": "level",
+          "sections": 0,
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
+          "stretches": "0.0-27.06:1, 27.06-28.52:2, 28.52-33.26:1, 33.26-35.93:2, 35.93-37.96:1, 37.96-38.36:2, 38.36-38.56:1, 38.56-38.86:2, 38.86-54.79:1, 54.79-55.0:2, 55.0-56.28:1, 56.28-57.4:2, 57.4-59.63:1, 59.63-60.14:2, 60.14-68.76:1, 68.76-70.49:2, 70.49-75.71:1, 75.71-76.87:2, 76.87-87.75:1, 87.75-89.86:2, 89.86-91.56:1, 91.56-93.27:2, 93.27-103.59:1, 103.59-105.0:2, 105.0-111.39:1, 111.39-112.71:2, 112.71-114.78:1, 114.78-116.3:2, 116.3-117.21:1, 117.21-120.37:2, 120.37-122.27:3, 122.27-130.2:2, 130.2-140.81:1, 140.81-140.93:2, 140.93-169.88:1, 169.88-171.19:2, 171.19-188.39:1, 188.39-188.71:2, 188.71-189.14:1, 189.14-191.0:2"
+        }
+      },
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
+    },
+    {
+      "from": "hay_river_nt_ca",
+      "to": "fort_providence_nt_ca",
+      "miles": 104,
+      "highway": "Hwy 2 / Hwy 1",
+      "terrain": "flat",
+      "divided": false,
+      "lanes": 1,
+      "stops": [
+        {
+          "name": "Twin Falls Motel Enterprise",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position and name read from OSM way 1442258082 (amenity=fuel, Twin Falls Motel, 30 Northern Lights Road, Enterprise), OpenStreetMap planet extract 2026-11-16, where the Hay River Highway meets the Mackenzie Highway. Diesel, truck room and the motel's rooms are assumed from its name and its place at the junction, not read. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 20.8
+        },
+        {
+          "name": "Enterprise west rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 314670778 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the Mackenzie Highway rest area between Enterprise and Kakisa; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 45.5
+        },
+        {
+          "name": "Kakisa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 314670624 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the Mackenzie Highway rest area near the Kakisa turnoff; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 84.3
+        }
+      ],
+      "corridor": {
+        "tollway_detected": true,
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 60.77585,
+            "lon": -115.83852
+          },
+          {
+            "at_mi": 25.18,
+            "lat": 60.60813,
+            "lon": -116.21434
+          },
+          {
+            "at_mi": 51.93,
+            "lat": 60.86214,
+            "lon": -116.69426
+          },
+          {
+            "at_mi": 78.3,
+            "lat": 61.03155,
+            "lon": -117.33642
+          },
+          {
+            "at_mi": 103.9,
+            "lat": 61.307,
+            "lon": -117.59726
+          },
+          {
+            "at_mi": 104.0,
+            "lat": 61.30815,
+            "lon": -117.59913
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern corridor, west (Career 2.0, 2026-11-22): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 2 / Hwy 1.",
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 560.0,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 25.18,
+            "elevation_ft": 878.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 50.19,
+            "elevation_ft": 789.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 75.24,
+            "elevation_ft": 646.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 100.27,
+            "elevation_ft": 503.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 104.0,
+            "elevation_ft": 515.3,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          }
+        ],
+        "grade_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 20.3,
+            "avg_grade_pct": 0.24,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 20.3,
+            "end_mi": 20.5,
+            "avg_grade_pct": 2.18,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 20.5,
+            "end_mi": 23.7,
+            "avg_grade_pct": 0.02,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 23.7,
+            "end_mi": 24.0,
+            "avg_grade_pct": 1.83,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 24.0,
+            "end_mi": 34.4,
+            "avg_grade_pct": 0.0,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 34.4,
+            "end_mi": 34.7,
+            "avg_grade_pct": -2.06,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 34.7,
+            "end_mi": 44.2,
+            "avg_grade_pct": -0.03,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 44.2,
+            "end_mi": 44.5,
+            "avg_grade_pct": 1.86,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 44.5,
+            "end_mi": 46.1,
+            "avg_grade_pct": 0.14,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 46.1,
+            "end_mi": 46.4,
+            "avg_grade_pct": -2.84,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 46.4,
+            "end_mi": 46.8,
+            "avg_grade_pct": 1.6,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 46.8,
+            "end_mi": 49.7,
+            "avg_grade_pct": -0.07,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 49.7,
+            "end_mi": 50.0,
+            "avg_grade_pct": -2.78,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 50.0,
+            "end_mi": 60.5,
+            "avg_grade_pct": -0.08,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 60.5,
+            "end_mi": 60.8,
+            "avg_grade_pct": 1.97,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 60.8,
+            "end_mi": 72.5,
+            "avg_grade_pct": -0.12,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 72.5,
+            "end_mi": 72.8,
+            "avg_grade_pct": -2.17,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 72.8,
+            "end_mi": 104.0,
+            "avg_grade_pct": -0.1,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 17.6 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          }
+        ],
+        "state_miles": [
+          {
+            "state": "Northwest Territories",
+            "miles": 104.0,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "interchanges": [],
+        "speed_limits": [
+          {
+            "at_mi": 0.0,
+            "mph": 55,
+            "kmh": 90,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.7,
+            "mph": 30,
+            "kmh": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 21.8,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 98.1,
+            "mph": 45,
+            "kmh": 70,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 100.2,
+            "mph": 20,
+            "kmh": 30,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 100.5,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          }
+        ],
+        "lane_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 99.3,
+            "lanes": 2,
+            "osm_way": 744108885,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 100.5,
+            "end_mi": 104.0,
+            "lanes": 2,
+            "osm_way": 192501761,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          }
+        ],
+        "restrictions": [],
+        "landmarks": [
+          {
+            "name": "Kakisa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 73.78,
+            "lat": 60.98456,
+            "lon": -117.24444,
+            "spoken": "Crossing the Kakisa River",
+            "water": "river",
+            "osm": "way 254894213",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mackenzie River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 99.42,
+            "lat": 61.26482,
+            "lon": -117.52551,
+            "spoken": "Crossing the Mackenzie River",
+            "water": "river",
+            "osm": "way 970461598",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 100.04
+          },
+          {
+            "name": "Mackenzie Bison Sanctuary",
+            "category": "protected_area",
+            "kind": "zone",
+            "at_mi": 100.5,
+            "lat": 61.27489,
+            "lon": -117.5247,
+            "spoken": "Entering Mackenzie Bison Sanctuary",
+            "source": "derived: name and category read from the OpenStreetMap tags of relation 12701151 (Mackenzie Bison Sanctuary); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "hpms_terrain": {
+          "type": 1,
+          "name": "level",
+          "sections": 0,
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
+          "stretches": "0.0-14.96:1, 14.96-23.45:2, 23.45-33.7:1, 33.7-36.23:2, 36.23-37.13:1, 37.13-38.14:2, 38.14-43.22:1, 43.22-53.87:2, 53.87-54.59:1, 54.59-62.86:2, 62.86-63.89:1, 63.89-65.0:2, 65.0-66.13:1, 66.13-68.17:2, 68.17-71.71:1, 71.71-72.81:2, 72.81-73.45:3, 73.45-74.0:2, 74.0-77.33:1, 77.33-86.78:2, 86.78-92.14:1, 92.14-92.56:2, 92.56-104.0:1"
+        },
+        "toll_events": [
+          {
+            "name": "Deh Cho Bridge toll",
+            "road": "Deh Cho Bridge",
+            "authority": "Government of the Northwest Territories",
+            "method": "transponder",
+            "amount": 120.19,
+            "amount_plate": 133.07,
+            "estimated": false,
+            "amount_local": 168.0,
+            "currency": "CAD",
+            "source": "https://www.idmv.inf.gov.nt.ca/Commercial/Deh-Cho-Bridge-Tolls (read 2026-11-22; the page carries no effective date): commercial vehicles over 4,500 kg pay northbound only; 5 or 6 axles CAD 168 on the monthly remittance account (an approved transponder in each truck) and CAD 186 as a single-use permit bought before the crossing. The carrier rate is the remittance one: CAD 168 at 1.3978 CAD per USD (the rate the game uses for Canadian fines) is USD 120.19, the single-use permit CAD 186 is USD 133.07 (derived). Canadian price read: CAD 168. Position: the bridge's midpoint on OpenStreetMap way with bridge:name Deh Cho Bridge (toll:hgv=yes), NWT Highway 3, projected on the leg's archived road; there is no booth, the toll is charged on crossing (derived).",
+            "at_mi": 99.8
+          }
+        ],
+        "bridges": [
+          {
+            "from_mi": 99.408,
+            "to_mi": 100.072,
+            "name": "Deh Cho Bridge",
+            "over": "Mackenzie River",
+            "water": true,
+            "curated": true,
+            "osm": "way/144053103",
+            "source": "Name read from the curated sheet (Government of the Northwest Territories, Infrastructure, Deh Cho Bridge (1,045 m)); span derived by projecting its ways (way/144053103) onto the leg's archived road, rescaled to leg miles (curated, 3494 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ]
+      },
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
+    },
+    {
+      "from": "hay_river_nt_ca",
+      "to": "high_level_ab_ca",
+      "miles": 192,
+      "highway": "Hwy 35 / Mackenzie Highway",
+      "terrain": "flat",
+      "divided": false,
+      "lanes": 1,
+      "stops": [
+        {
+          "name": "Twin Falls Motel Enterprise",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position and name read from OSM way 1442258082 (amenity=fuel, Twin Falls Motel, 30 Northern Lights Road, Enterprise), OpenStreetMap planet extract 2026-11-16, where the Hay River Highway meets the Mackenzie Highway. Diesel, truck room and the motel's rooms are assumed from its name and its place at the junction, not read. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 20.7
+        },
+        {
+          "name": "Meander River north rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 315841345 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the Highway 35 rest area just north of Meander River; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 140.3
+        },
+        {
+          "name": "Esso Meander River",
+          "type": "fuel_station",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 1125111834 (amenity=fuel, brand Esso), OpenStreetMap planet extract 2026-11-16, on Highway 35 at Meander River. Diesel and truck access are assumed, not read: it is the only fuel between High Level and Enterprise. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 146.0
+        },
+        {
+          "name": "Hutch Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM way 315841346 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the first Highway 35 rest area north of High Level; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 168.8
+        }
+      ],
+      "corridor": {
+        "tollway_detected": false,
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 60.77585,
+            "lon": -115.83852
+          },
+          {
+            "at_mi": 26.35,
+            "lat": 60.50463,
+            "lon": -116.25499
+          },
+          {
+            "at_mi": 52.77,
+            "lat": 60.20454,
+            "lon": -116.66135
+          },
+          {
+            "at_mi": 79.15,
+            "lat": 59.90766,
+            "lon": -117.04072
+          },
+          {
+            "at_mi": 105.42,
+            "lat": 59.54192,
+            "lon": -117.1852
+          },
+          {
+            "at_mi": 132.5,
+            "lat": 59.20333,
+            "lon": -117.52365
+          },
+          {
+            "at_mi": 158.67,
+            "lat": 58.90813,
+            "lon": -117.48973
+          },
+          {
+            "at_mi": 185.5,
+            "lat": 58.58468,
+            "lon": -117.12675
+          },
+          {
+            "at_mi": 192.0,
+            "lat": 58.49991,
+            "lon": -117.13258
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern corridor, west (Career 2.0, 2026-11-22): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 35 / Mackenzie Highway.",
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 560.0,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 25.03,
+            "elevation_ft": 901.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 50.08,
+            "elevation_ft": 959.8,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 75.1,
+            "elevation_ft": 977.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 100.14,
+            "elevation_ft": 987.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 125.18,
+            "elevation_ft": 1075.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 150.27,
+            "elevation_ft": 1101.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 175.35,
+            "elevation_ft": 1087.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 192.0,
+            "elevation_ft": 1082.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          }
+        ],
+        "grade_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 20.2,
+            "avg_grade_pct": 0.24,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 20.2,
+            "end_mi": 20.5,
+            "avg_grade_pct": 2.17,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 20.5,
+            "end_mi": 102.7,
+            "avg_grade_pct": 0.04,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 102.7,
+            "end_mi": 103.1,
+            "avg_grade_pct": -1.69,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 103.1,
+            "end_mi": 103.4,
+            "avg_grade_pct": 1.62,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 103.4,
+            "end_mi": 115.6,
+            "avg_grade_pct": 0.07,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 115.6,
+            "end_mi": 115.9,
+            "avg_grade_pct": -2.82,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 115.9,
+            "end_mi": 116.2,
+            "avg_grade_pct": 1.95,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 116.2,
+            "end_mi": 132.6,
+            "avg_grade_pct": 0.03,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 132.6,
+            "end_mi": 132.9,
+            "avg_grade_pct": -1.96,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 132.9,
+            "end_mi": 137.8,
+            "avg_grade_pct": 0.12,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 137.8,
+            "end_mi": 138.4,
+            "avg_grade_pct": -2.27,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 138.4,
+            "end_mi": 138.9,
+            "avg_grade_pct": 2.23,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 138.9,
+            "end_mi": 142.0,
+            "avg_grade_pct": 0.27,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 142.0,
+            "end_mi": 142.3,
+            "avg_grade_pct": -1.75,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 142.3,
+            "end_mi": 150.6,
+            "avg_grade_pct": 0.02,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 150.6,
+            "end_mi": 150.9,
+            "avg_grade_pct": 3.28,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 150.9,
+            "end_mi": 159.3,
+            "avg_grade_pct": 0.09,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 159.3,
+            "end_mi": 159.6,
+            "avg_grade_pct": -2.03,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 159.6,
+            "end_mi": 161.7,
+            "avg_grade_pct": -0.25,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 161.7,
+            "end_mi": 162.0,
+            "avg_grade_pct": 1.88,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 162.0,
+            "end_mi": 171.4,
+            "avg_grade_pct": 0.05,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 171.4,
+            "end_mi": 171.7,
+            "avg_grade_pct": -1.68,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 171.7,
+            "end_mi": 178.1,
+            "avg_grade_pct": 0.03,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 178.1,
+            "end_mi": 178.4,
+            "avg_grade_pct": -1.89,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 178.4,
+            "end_mi": 180.5,
+            "avg_grade_pct": -0.2,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 180.5,
+            "end_mi": 180.8,
+            "avg_grade_pct": 1.72,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 180.8,
+            "end_mi": 192.0,
+            "avg_grade_pct": -0.05,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 16.9 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          }
+        ],
+        "state_miles": [
+          {
+            "state": "Northwest Territories",
+            "miles": 72.4,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "state": "Alberta",
+            "miles": 119.6,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "state_crossings": [
+          {
+            "at_mi": 72.4,
+            "from_state": "Northwest Territories",
+            "state": "Alberta",
+            "place": "",
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "interchanges": [],
+        "speed_limits": [
+          {
+            "at_mi": 0.0,
+            "mph": 55,
+            "kmh": 90,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.6,
+            "mph": 30,
+            "kmh": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 21.6,
+            "mph": 55,
+            "kmh": 90,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 72.5,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 189.3,
+            "mph": 45,
+            "kmh": 70,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 189.6,
+            "mph": 30,
+            "kmh": 50,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          }
+        ],
+        "lane_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 20.8,
+            "lanes": 2,
+            "osm_way": 744108885,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 20.8,
+            "end_mi": 21.3,
+            "lanes": 3,
+            "osm_way": 265152326,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 21.3,
+            "end_mi": 189.6,
+            "lanes": 2,
+            "osm_way": 744109583,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 189.6,
+            "end_mi": 190.6,
+            "lanes": 1,
+            "oneway": true,
+            "osm_way": 639470619,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 190.6,
+            "end_mi": 191.6,
+            "lanes": 2,
+            "osm_way": 639470614,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          }
+        ],
+        "restrictions": [],
+        "landmarks": [
+          {
+            "name": "Alexandra Falls (Hay River to High Level)",
+            "category": "highway_marker",
+            "kind": "point",
+            "at_mi": 27.2,
+            "spoken": "Passing Alexandra Falls.",
+            "directions": [
+              "forward"
+            ]
+          },
+          {
+            "name": "Steen River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 103.03,
+            "lat": 59.57611,
+            "lon": -117.19252,
+            "spoken": "Crossing the Steen River",
+            "water": "river",
+            "osm": "way 1269137174",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1269137174 (Steen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Hay River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 138.21,
+            "lat": 59.14895,
+            "lon": -117.63605,
+            "spoken": "Crossing the Hay River",
+            "water": "river",
+            "osm": "way 801706022",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 801706022 (Hay River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          }
+        ],
+        "hpms_terrain": {
+          "type": 1,
+          "name": "level",
+          "sections": 0,
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
+          "stretches": "0.0-14.95:1, 14.95-21.96:2, 21.96-21.98:1, 21.98-22.08:2, 22.08-22.27:1, 22.27-23.41:2, 23.41-102.15:1, 102.15-103.56:2, 103.56-104.06:1, 104.06-104.16:2, 104.16-111.86:1, 111.86-112.16:2, 112.16-114.8:1, 114.8-116.84:2, 116.84-131.84:1, 131.84-133.27:2, 133.27-137.09:1, 137.09-139.39:2, 139.39-139.59:3, 139.59-140.3:2, 140.3-141.51:1, 141.51-143.02:2, 143.02-143.42:1, 143.42-144.16:2, 144.16-147.84:1, 147.84-148.34:2, 148.34-149.75:1, 149.75-151.6:2, 151.6-158.89:1, 158.89-160.75:2, 160.75-160.95:1, 160.95-164.2:2, 164.2-164.81:1, 164.81-167.14:2, 167.14-168.61:1, 168.61-168.81:2, 168.81-169.42:1, 169.42-178.32:2, 178.32-178.92:1, 178.92-179.02:2, 179.02-179.22:1, 179.22-179.92:2, 179.92-192.0:1"
+        }
+      },
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
+    },
+    {
+      "from": "yellowknife_nt_ca",
+      "to": "fort_providence_nt_ca",
+      "miles": 191,
+      "highway": "Hwy 3 / Yellowknife Highway",
+      "terrain": "flat",
+      "divided": false,
+      "lanes": 1,
+      "stops": [
+        {
+          "name": "Yellowknife Highway rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position read from OSM node 4786889822 (highway=rest_area, unnamed), OpenStreetMap planet extract 2026-11-16. Truck parking and an overnight stay are assumed, not read: it is the only rest area OpenStreetMap has on the 191 miles from Fort Providence to Yellowknife; the name is descriptive. Open year round is assumed, not read. Leg mile projected onto the leg's road.",
+          "at_mi": 18.8
+        }
+      ],
+      "corridor": {
+        "tollway_detected": false,
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 62.43047,
+            "lon": -114.41848
+          },
+          {
+            "at_mi": 25.52,
+            "lat": 62.55875,
+            "lon": -115.0763
+          },
+          {
+            "at_mi": 50.54,
+            "lat": 62.74173,
+            "lon": -115.70525
+          },
+          {
+            "at_mi": 76.88,
+            "lat": 62.61128,
+            "lon": -116.31086
+          },
+          {
+            "at_mi": 104.11,
+            "lat": 62.26395,
+            "lon": -116.37806
+          },
+          {
+            "at_mi": 130.19,
+            "lat": 61.95962,
+            "lon": -116.48315
+          },
+          {
+            "at_mi": 158.34,
+            "lat": 61.67563,
+            "lon": -117.03918
+          },
+          {
+            "at_mi": 190.81,
+            "lat": 61.31059,
+            "lon": -117.59668
+          },
+          {
+            "at_mi": 191.0,
+            "lat": 61.30815,
+            "lon": -117.59913
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern corridor, west (Career 2.0, 2026-11-22): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 3 / Yellowknife Highway.",
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 575.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 25.0,
+            "elevation_ft": 560.7,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 50.01,
+            "elevation_ft": 532.7,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 75.06,
+            "elevation_ft": 748.8,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 100.09,
+            "elevation_ft": 803.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 125.19,
+            "elevation_ft": 693.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 150.27,
+            "elevation_ft": 750.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 175.33,
+            "elevation_ft": 538.7,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          },
+          {
+            "at_mi": 191.0,
+            "elevation_ft": 516.6,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
+          }
+        ],
+        "grade_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 34.6,
+            "avg_grade_pct": 0.01,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 34.6,
+            "end_mi": 34.9,
+            "avg_grade_pct": -1.75,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 34.9,
+            "end_mi": 39.6,
+            "avg_grade_pct": 0.1,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 39.6,
+            "end_mi": 39.9,
+            "avg_grade_pct": -1.89,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 39.9,
+            "end_mi": 61.5,
+            "avg_grade_pct": -0.02,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 61.5,
+            "end_mi": 61.8,
+            "avg_grade_pct": 2.54,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 61.8,
+            "end_mi": 69.3,
+            "avg_grade_pct": 0.18,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 69.3,
+            "end_mi": 70.0,
+            "avg_grade_pct": 3.85,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 70.0,
+            "end_mi": 86.9,
+            "avg_grade_pct": 0.11,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 86.9,
+            "end_mi": 87.2,
+            "avg_grade_pct": 1.51,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 87.2,
+            "end_mi": 98.4,
+            "avg_grade_pct": -0.06,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 98.4,
+            "end_mi": 98.7,
+            "avg_grade_pct": -2.3,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 98.7,
+            "end_mi": 121.4,
+            "avg_grade_pct": -0.14,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 121.4,
+            "end_mi": 121.7,
+            "avg_grade_pct": 2.1,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 121.7,
+            "end_mi": 130.5,
+            "avg_grade_pct": 0.04,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 130.5,
+            "end_mi": 130.8,
+            "avg_grade_pct": 1.88,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 130.8,
+            "end_mi": 142.5,
+            "avg_grade_pct": 0.01,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 142.5,
+            "end_mi": 142.7,
+            "avg_grade_pct": -1.64,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 142.7,
+            "end_mi": 155.5,
+            "avg_grade_pct": -0.09,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 155.5,
+            "end_mi": 155.8,
+            "avg_grade_pct": 1.61,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 155.8,
+            "end_mi": 156.1,
+            "avg_grade_pct": 0.81,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 156.1,
+            "end_mi": 156.4,
+            "avg_grade_pct": 2.14,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 156.4,
+            "end_mi": 162.9,
+            "avg_grade_pct": -0.17,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 162.9,
+            "end_mi": 163.2,
+            "avg_grade_pct": -1.7,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 163.2,
+            "end_mi": 191.0,
+            "avg_grade_pct": -0.11,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-11, at the nearest point of the leg's own road in OpenStreetMap (planet of 2026-11-30), every 0.1 mi; 4 percent of points found no such road and were read on the archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          }
+        ],
+        "state_miles": [
+          {
+            "state": "Northwest Territories",
+            "miles": 191.0,
+            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "interchanges": [],
+        "speed_limits": [
+          {
+            "at_mi": 61.5,
+            "mph": 45,
+            "kmh": 70,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 63.2,
+            "mph": 60,
+            "kmh": 100,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          }
+        ],
+        "lane_segments": [
+          {
+            "start_mi": 0.0,
+            "end_mi": 3.7,
+            "lanes": 2,
+            "osm_way": 104210482,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 4.2,
+            "end_mi": 191.0,
+            "lanes": 2,
+            "osm_way": 105937321,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          }
+        ],
+        "restrictions": [],
+        "landmarks": [
+          {
+            "name": "Stagg River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 51.18,
+            "lat": 62.74367,
+            "lon": -115.72453,
+            "spoken": "Crossing the Stagg River",
+            "water": "river",
+            "osm": "way 106851977",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.92,
+            "lat": 62.78441,
+            "lon": -115.94509,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 139.5 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 59.03,
+            "silent": "enclosing"
+          },
+          {
+            "name": "Frank Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.92,
+            "lat": 62.78441,
+            "lon": -115.94509,
+            "spoken": "Crossing the Frank Channel",
+            "water": "channel",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.0 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 59.03
+          },
+          {
+            "name": "Behchok\u01eb\u0300",
+            "at_mi": 61.3,
+            "off_mi": 0.34,
+            "category": "village",
+            "kind": "point",
+            "source": "OpenStreetMap place=town node 2903627587, projected onto the leg's checked-in route geometry, placed ahead of the speed zone it explains",
+            "spoken": "Entering Behchok\u01eb\u0300"
+          },
+          {
+            "name": "Mackenzie Bison Sanctuary",
+            "category": "protected_area",
+            "kind": "zone",
+            "at_mi": 123.7,
+            "lat": 62.00806,
+            "lon": -116.31409,
+            "spoken": "Entering Mackenzie Bison Sanctuary",
+            "source": "derived: name and category read from the OpenStreetMap tags of relation 12701151 (Mackenzie Bison Sanctuary); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Bluefish River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 182.96,
+            "lat": 61.39833,
+            "lon": -117.44672,
+            "spoken": "Crossing the Bluefish River",
+            "water": "river",
+            "osm": "way 1287457741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          }
+        ],
+        "hpms_terrain": {
+          "type": 1,
+          "name": "level",
+          "sections": 0,
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
+          "stretches": "0.0-1.86:2, 1.86-2.28:1, 2.28-2.69:2, 2.69-19.73:1, 19.73-21.13:2, 21.13-49.74:1, 49.74-50.19:2, 50.19-60.8:1, 60.8-64.13:2, 64.13-66.07:1, 66.07-68.65:2, 68.65-70.63:3, 70.63-73.79:2, 73.79-74.7:1, 74.7-76.22:2, 76.22-78.29:1, 78.29-79.51:2, 79.51-86.04:1, 86.04-87.38:2, 87.38-97.73:1, 97.73-99.44:2, 99.44-101.14:1, 101.14-103.25:2, 103.25-114.08:1, 114.08-115.2:2, 115.2-120.51:1, 120.51-122.24:2, 122.24-130.83:1, 130.83-131.46:2, 131.46-133.63:1, 133.63-134.63:2, 134.63-135.99:1, 135.99-136.21:2, 136.21-152.13:1, 152.13-152.43:2, 152.43-152.64:1, 152.64-153.04:2, 153.04-155.04:1, 155.04-157.79:2, 157.79-162.44:1, 162.44-163.92:2, 163.92-191.0:1"
+        }
+      },
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
+    }
+  ]
+}

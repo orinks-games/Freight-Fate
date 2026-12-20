@@ -13,6 +13,7 @@
 //! feature, so a CI job that runs one of them does not compile the game's
 //! core crate: `cargo run -p ff-tools --no-default-features -- <command>`.
 
+mod agent_script;
 mod check_test_targets;
 mod cli;
 mod http;
@@ -29,8 +30,12 @@ mod util;
 mod windows_runtime;
 
 #[cfg(feature = "world")]
+mod pack_radio_rap;
+#[cfg(feature = "world")]
 mod pack_sounds;
 mod playtest_watch;
+#[cfg(feature = "world")]
+mod radio_packs;
 #[cfg(feature = "world")]
 mod world;
 
@@ -90,7 +95,7 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     (
         "prune-snapshots",
-        "delete old 1.9 tester snapshot releases, keeping the newest few",
+        "delete old 2.0 tester snapshot releases, keeping the newest few",
         prune_snapshots::main,
     ),
     (
@@ -102,6 +107,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "version",
         "print the project version (--release-line drops a .devN suffix)",
         release::version_main,
+    ),
+    (
+        "agent-script",
+        "run a batched JSON script against `freightfate --agent-server` in one command",
+        agent_script::main,
     ),
     (
         "test-targets",
@@ -118,10 +128,22 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "check every language file for mistakes the game cannot fix (--stats)",
         l10n::check::main,
     ),
+    #[cfg(feature = "world")]
+    (
+        "l10n-diff",
+        "translate the tests' English lines with lang/ at --base and now, list what changed",
+        l10n::diff::main,
+    ),
     (
         "fold-community-stations",
         "copy the accepted community radio stations into data/radio_community.json",
         radio::fold_community::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "import-canada-stations",
+        "build data/radio_imported_canada.json from Radio Browser and ISED (--fetch, --check)",
+        radio::import_canada::main,
     ),
     (
         "check-radio-streams",
@@ -146,6 +168,30 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "pack-radio-rap",
+        "build radio-rap.pak from a folder of clips and assets/radio-rap/tracks.json",
+        pack_radio_rap::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "split-music-pack",
+        "cut the 2.0 music pack into music.pak and the station packs (build/radio-packs/)",
+        radio_packs::split_main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "fetch-radio-packs",
+        "download every pinned radio station pack into assets/",
+        radio_packs::fetch_main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "verify-radio-packs",
+        "download every pinned radio station pack and check its digest and clips (--published: sizes only)",
+        radio_packs::verify_main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "index-world",
         "regenerate data/world_data/ from data/world_source/ (--check: verify in sync)",
         world::index::main,
@@ -155,6 +201,24 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "osm-speed-limits",
         "re-read the map's posted speed limits from Geofabrik OpenStreetMap extracts",
         world::osm::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "speed-limit-corrections",
+        "apply the checked speed limit corrections ledger to the map (--write, --check)",
+        world::corrections::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "exit-sign-corrections",
+        "apply the checked exit sign corrections ledger to the map (--write, --check)",
+        world::layers::exit_signs::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "osm-refresh",
+        "re-read the monthly OpenStreetMap layers from one cut, keep the pins, and gate the result",
+        world::refresh::main,
     ),
     #[cfg(feature = "world")]
     (
@@ -176,6 +240,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "osm-lanes-audit",
+        "write every lane sample with the road ways beside it, to trace a lane reading to its way",
+        world::layers::lanes_audit::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-restrictions",
         "re-read the low bridges and weight limits along every leg from an OpenStreetMap extract",
         world::layers::restrictions::main,
@@ -183,8 +253,14 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     #[cfg(feature = "world")]
     (
         "osm-landmarks",
-        "re-place the parks, forests, rivers, passes and museums along every leg",
+        "re-place the parks, forests, passes and museums along every leg",
         world::layers::landmarks::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "osm-water",
+        "place every river, lake, reservoir and bay each leg crosses, named by its kind",
+        world::layers::water::main,
     ),
     #[cfg(feature = "world")]
     (
@@ -194,9 +270,87 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "osm-bridges",
+        "place the named bridges every leg drives over, with their real span, from OpenStreetMap",
+        world::layers::bridges::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "osm-exit-routes",
+        "name the Canadian roads exits sign by bare number (Route 255, Highway 8), from OpenStreetMap",
+        world::layers::exit_routes::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-endpoints",
+        "match each freight facility to a real OpenStreetMap site (dry run unless --write)",
+        world::facilities::endpoints::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-approaches",
+        "name the nearest road to each curated facility, or a generated context for stand-ins (dry run unless --write)",
+        world::facilities::local_approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-geometry",
+        "turn each facility approach into a local geometry row, no OpenStreetMap (dry run unless --write)",
+        world::facilities::local_geometry::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-approaches",
+        "write each facility's street chain or a labelled fallback row (dry run unless --write)",
+        world::facilities::approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-limit-merge",
+        "put re-annotated street limits on the stored facility chains, moving none (dry run unless --write)",
+        world::facilities::limit_merge::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-wheel-seconds",
+        "price each stored facility street chain in seconds at the wheel (read only)",
+        world::facilities::wheel_seconds::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "osm-stops",
+        "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
+        world::layers::stops::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "hpms-traffic",
         "re-read every leg's traffic volumes and lane count from FHWA HPMS",
         world::layers::hpms::traffic::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "dem-profile",
+        "read Canadian and Alaska ground profiles from NRCan MRDEM and USGS 3DEP and compare the stored grades",
+        world::dem::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "dem-terrain",
+        "class Canadian legs' terrain from elevation-model relief, calibrated on HPMS (dry run unless --write)",
+        world::dem::terrain::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "ca-traffic",
+        "read Canadian legs' traffic volumes from the provinces' count tables",
+        world::layers::ca_traffic::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "leg-lanes",
+        "derive Canadian and Alaska legs' lanes and divided from their lane record",
+        world::layers::leg_lanes::main,
     ),
     #[cfg(feature = "world")]
     (
@@ -212,9 +366,21 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "bake-billboards",
+        "place an approved sign sheet's billboards on the legs, checking sign law and spacing",
+        world::billboards::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "nbi-decks",
         "read every bridge's deck from the National Bridge Inventory (after hpms-pavement)",
         world::layers::nbi::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "audit-routes",
+        "list where legs leave the road they are named for, from an OpenStreetMap extract (dry run)",
+        world::reroute::audit::main,
     ),
     #[cfg(feature = "world")]
     (

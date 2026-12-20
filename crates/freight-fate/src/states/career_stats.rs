@@ -62,11 +62,12 @@ impl CareerStatsState {
         // haul). One line per ladder tier, in tier order, plus what is
         // still waiting on a background check.
         let held = career.endorsements();
+        let words = p.home_words();
         let tier_line = |tier: CredentialTier, noun: &str, empty: &str| {
             let mut labels: Vec<&str> = CREDENTIALS
                 .iter()
                 .filter(|c| c.tier == tier && held.contains(c.key))
-                .map(|c| c.label)
+                .map(|c| c.label_in(words))
                 .collect();
             labels.sort_unstable();
             if labels.is_empty() {
@@ -76,7 +77,13 @@ impl CareerStatsState {
             }
         };
         let certificates = tier_line(CredentialTier::Certificate, "Certificates", "none yet");
-        let endorsements = if held.contains("tank") && held.contains("hazmat") {
+        let endorsements = if words.is_canadian() {
+            tier_line(
+                CredentialTier::Endorsement,
+                "Training and certificates",
+                "none yet",
+            )
+        } else if held.contains("tank") && held.contains("hazmat") {
             let line = tier_line(CredentialTier::Endorsement, "Endorsements", "none yet");
             format!("{line}, the X combination")
         } else {
@@ -91,7 +98,7 @@ impl CareerStatsState {
                         CredentialTier::Specialist | CredentialTier::Training
                     )
             })
-            .map(|c| c.label)
+            .map(|c| c.label_in(words))
             .collect();
         specialist.sort_unstable();
         let mut pending: Vec<String> = career
@@ -100,6 +107,9 @@ impl CareerStatsState {
             .filter_map(|p| {
                 let cred = credential(&p.key)?;
                 let days = ((p.ready_at_h - hours_now) / 24.0).ceil().max(0.0);
+                if words.is_canadian() {
+                    return Some(cred.pending_row_in(words, days as i64));
+                }
                 Some(format!(
                     "{} background check in progress, about {} days left",
                     cred.gate_label,

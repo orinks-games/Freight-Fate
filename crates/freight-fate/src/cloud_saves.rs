@@ -69,13 +69,11 @@ const WORKER_TICK_S: f64 = 60.0;
 
 pub use ff_core::models::profile::origin::{cloud_content, SIGNATURE_FIELDS};
 
-/// Raw ed25519 public keys by key id (the shape
-/// `ff_core::cloud_save_integrity::public_keys()` returns); `None` in the
-/// calls below means the shipped table.
+/// Raw ed25519 public keys by key id (`ff_core::cloud_save_integrity::public_keys`).
+/// Passing `None` to the API calls below means the shipped table.
 pub type PublicKeys = BTreeMap<String, Vec<u8>>;
 
-/// The cloud slot for a profile: the same sanitized stem as its file name
-/// (Profile.path), so slot and local file always pair up.
+/// The sanitized local file stem for a profile.
 pub fn save_slot_name(profile_name: &str) -> String {
     let safe: String = profile_name
         .chars()
@@ -115,6 +113,7 @@ pub fn profile_dict_from_content(content: &[u8]) -> Result<Value, String> {
 
 mod api;
 mod manual;
+mod slot_name;
 mod sync_state;
 mod wording;
 mod worker;
@@ -123,6 +122,8 @@ pub use api::{
     backup_summary, delete_save, download_save, list_saves, restore_to_disk, set_public_save,
     upload_save, url_quote, DownloadError, RestoreError, RestoreHooks, SavesList,
 };
+pub(crate) use api::{check_account_connection, AccountConnection};
+pub use slot_name::{cloud_slot_name, local_name_for_slot};
 pub use sync_state::SyncState;
 pub use wording::*;
 
@@ -362,7 +363,7 @@ impl CloudSaves {
     pub fn mark_meaningful_play(&self, profile_name: &str, reason: MeaningfulPlayReason) {
         self.inner
             .meaningful_play
-            .mark(&save_slot_name(profile_name), reason);
+            .mark(&cloud_slot_name(profile_name), reason);
     }
 
     /// The transport this service uploads through (the menus' worker threads
@@ -371,12 +372,13 @@ impl CloudSaves {
         &self.inner.transport
     }
 
-    /// Adopt freshly confirmed credentials (from the setup flow).
+    /// Adopt credentials or park the worker when the server revokes them.
     pub fn set_identity(&self, identity: Option<OnlineIdentity>) {
         let none = identity.is_none();
         *self.inner.identity.lock().unwrap() = identity;
         if none {
-            self.set_enabled(false);
+            self.inner.enabled.store(false, Ordering::SeqCst);
+            self.inner.state.lock().unwrap().pending.clear();
         }
     }
 
@@ -389,6 +391,9 @@ impl CloudSaves {
         self.inner.enabled.store(enabled, Ordering::SeqCst);
         if enabled {
             self.start();
+            if self.inner.threaded {
+                self.inner.wake.set();
+            }
         } else {
             self.inner.stop_worker();
             self.inner.state.lock().unwrap().pending.clear();
@@ -429,7 +434,7 @@ impl CloudSaves {
         if !self.enabled() {
             return;
         }
-        let name = save_slot_name(profile_name);
+        let name = cloud_slot_name(profile_name);
         let meaningful_play = self.inner.meaningful_play.for_upload(&name);
         {
             let mut st = self.inner.state.lock().unwrap();
@@ -468,7 +473,7 @@ impl CloudSaves {
         if !self.enabled() {
             return None;
         }
-        let name = save_slot_name(profile_name);
+        let name = cloud_slot_name(profile_name);
         let meaningful_play = self.inner.meaningful_play.for_upload(&name);
         let token = {
             let mut st = self.inner.state.lock().unwrap();

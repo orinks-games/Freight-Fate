@@ -2,9 +2,11 @@
 //! menu column, `Menu::handle_gesture`), and their help names gestures on a
 //! touch screen and keys once a keyboard is back.
 
+use freight_fate::app::ios_actions::CustomAction;
 use freight_fate::app::testing::TestApp;
+use freight_fate::bindings::MenuCommand;
 use freight_fate::states::base::{
-    Key, MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
+    InputEvent, Key, MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
 };
 use freight_fate::states::main_menu::SettingsCategoryState;
 use freight_fate::states::main_menu_help::HelpState;
@@ -38,6 +40,138 @@ fn last_line(app: &TestApp) -> String {
 }
 
 #[test]
+fn ios_touch_surface_allows_direct_touch_without_exposing_a_slider() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    assert!(bridge.contains("traits | UIAccessibilityTraitAllowsDirectInteraction"));
+    assert!(bridge.contains("traits & ~UIAccessibilityTraitAllowsDirectInteraction"));
+    for symbol in [
+        "UIAccessibilityTraitAdjustable",
+        "accessibilityIncrement",
+        "accessibilityDecrement",
+    ] {
+        assert!(!bridge.contains(symbol), "{symbol} exposes a slider");
+    }
+}
+
+#[test]
+fn ios_touch_surface_requires_voiceover_activation_for_direct_touch() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    assert!(bridge.contains(
+        "self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;"
+    ));
+    assert!(!bridge.contains("UIAccessibilityDirectTouchOptionSilentOnTouch"));
+    let activate = bridge
+        .rsplit_once("- (BOOL)accessibilityActivate {")
+        .unwrap()
+        .1
+        .split_once("\n}")
+        .unwrap()
+        .0;
+    assert!(activate.contains("ff_touch_consumes_activate("));
+    assert!(activate.contains("return NO;"));
+}
+
+#[test]
+fn ios_touch_surface_focuses_voiceover_when_scene_activates() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    let window = include_str!("../../ios/ff_window.m");
+    let became_active = bridge
+        .split_once("- (void)becameActive:(NSNotification *)notification {")
+        .unwrap()
+        .1
+        .split_once("\n}")
+        .unwrap()
+        .0;
+    assert!(became_active.contains("[self updateDirectTouch];"));
+    assert!(became_active.contains(
+        "UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);"
+    ));
+    assert!(bridge.contains("void ff_touch_scene_connected(void)"));
+    assert!(window.contains("ff_touch_scene_connected();"));
+}
+
+#[test]
+fn ios_custom_actions_are_metadata_on_the_existing_touch_element() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    let publish = bridge
+        .split_once("void ff_touch_set_custom_actions(")
+        .unwrap()
+        .1
+        .split_once("// app/lifecycle/direct_touch.rs.")
+        .unwrap()
+        .0;
+    for expected in [
+        "FFTouchView *surface = ff_touch_surface",
+        "initWithName:name actionHandler:",
+        "weakSurface.accessibilityCustomActions",
+        "indexOfObjectIdenticalTo:invoked",
+        "ff_push(code)",
+        "[surface setGameCustomActions:actions]",
+    ] {
+        assert!(publish.contains(expected), "{expected}");
+    }
+    for unexpected in [
+        "addSubview",
+        "addGestureRecognizer",
+        "UIAccessibilityPostNotification",
+        "ff_emit(",
+    ] {
+        assert!(!publish.contains(unexpected), "{unexpected}");
+    }
+    assert!(bridge.contains(
+        "return [self allowsDirectTouch] && _gameCustomActions.count ? _gameCustomActions : nil;"
+    ));
+    for (signature, code) in [
+        ("- (BOOL)accessibilityActivate {", "FF_ACTIVATE"),
+        ("- (BOOL)accessibilityPerformMagicTap {", "FF_MAGIC_TAP"),
+        ("- (BOOL)accessibilityScroll:", "FF_THREE_FINGER_SWIPE_LEFT"),
+        ("- (BOOL)accessibilityPerformEscape {", "FF_ESCAPE"),
+    ] {
+        let handler = bridge.rsplit_once(signature).unwrap().1;
+        assert!(
+            handler.split_once("\n}").unwrap().0.contains(code),
+            "{signature}"
+        );
+    }
+}
+
+#[test]
+fn ios_custom_actions_navigate_without_replaying_rebound_gestures() {
+    use ff_core::app_lifecycle::AppEvent;
+    use freight_fate::device::force_phone;
+
+    let mut app = on_touch();
+    app.push_state(three_rows());
+    app.ctx
+        .bindings
+        .set_menu_command(Gesture::SwipeRight, MenuCommand::PreviousOption);
+    assert_eq!(
+        app.ctx.bindings.menu_command(Gesture::SwipeRight),
+        Some(MenuCommand::PreviousOption)
+    );
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::NextOption));
+    assert_eq!(current_label::<SimpleMenuState>(&app), "First");
+    force_phone(true);
+    app.handle_event(&InputEvent::App(AppEvent::DidBecomeActive));
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::NextOption));
+    assert_eq!(current_label::<SimpleMenuState>(&app), "Second");
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::PreviousOption));
+    assert_eq!(current_label::<SimpleMenuState>(&app), "First");
+    app.push_state(SettingsCategoryState::new("audio"));
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::Back));
+    assert!(is::<SimpleMenuState>(&app));
+    app.handle_event(&InputEvent::App(AppEvent::AudioInterruptionBegan));
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::NextOption));
+    assert_eq!(current_label::<SimpleMenuState>(&app), "First");
+    app.handle_event(&InputEvent::App(AppEvent::AudioInterruptionEnded));
+    app.push_state(TextEntryState::new("Name", "Name", |_, _| {}));
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::Choose));
+    app.handle_event(&InputEvent::IosCustomAction(CustomAction::Back));
+    assert!(is::<TextEntryState>(&app));
+    force_phone(false);
+}
+
+#[test]
 fn flick_right_and_left_walk_the_rows_and_up_and_down_do_not() {
     let mut app = on_touch();
     app.push_state(three_rows());
@@ -61,8 +195,7 @@ fn flick_right_and_left_walk_the_rows_and_up_and_down_do_not() {
     app.dispatch_gesture(Gesture::HoldLeftBegan);
     assert_eq!(current_label::<SimpleMenuState>(&app), "First");
 
-    // VoiceOver's swipes on the adjustable element, with direct touch off,
-    // are the only way through a list there, so they still move.
+    // Scripted legacy VoiceOver swipes keep their fixed routing.
     app.dispatch_gesture(Gesture::Decrement);
     assert_eq!(current_label::<SimpleMenuState>(&app), "Second");
     app.dispatch_gesture(Gesture::Increment);

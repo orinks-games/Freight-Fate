@@ -1,6 +1,7 @@
 //! The frame loop itself (`DrivingUpdateMixin.update`), the safety-call
 //! re-speak, and the retarder transcript trace.
 
+use ff_core::sim::slick_stretch::SlickEvent;
 use ff_core::sim::touch_clutch::TouchClutchEvent;
 use ff_core::speech_pacing::SpeechCategory;
 
@@ -8,12 +9,12 @@ use crate::speech::EventPriority;
 
 use crate::app::{GameContext, SayEvent, TRANSCRIPT_TARGET};
 use crate::audio::CH_BRAKE;
-use crate::bindings::Action;
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::base::Key;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_pacenotes::PACENOTE_MARGIN_MPH;
-use crate::states::driving_updates::{live, PAD_EMERGENCY_BRAKE};
+use crate::states::driving_updates::{live, AUTO_SHIFT_START_CLUNK_VOLUME, PAD_EMERGENCY_BRAKE};
 
 impl DrivingState {
     /// Re-speak a safety call the player silenced before it finished.
@@ -111,6 +112,9 @@ impl DrivingState {
         // music bed; a drive clears the rotation on entry, so the call is a
         // no-op here and stays only because every `State::update` owes it.
         ctx.update_music_rotation(dt);
+        // Before the live facts and every assist: the pacer's posted limit
+        // and the ramp cap both read it this frame.
+        self.after_exit_limit_mph = self.approach_limit_after_exit();
         self.refresh_live_facts();
         // A keyboard or controller picked up, or put down, mid-drive: the
         // exit prompts name the control in hand now.
@@ -139,8 +143,9 @@ impl DrivingState {
         self.update_pace_change(ctx, dt);
         let tuning = tuning_for_time_scale(self.trip.time_scale);
         self.trip.hazard_scale =
-            hos::hazard_scale(&ctx.settings.hos_mode) * tuning.hazard_frequency;
+            hos::road_hazard_scale(&ctx.settings.road_hazards) * tuning.hazard_frequency;
         self.trip.traffic_manager.hazard_scale = self.trip.hazard_scale;
+        self.trip.truck.physics_mode = ctx.settings.physics_mode();
         self.sync_radio_settings(ctx);
         // A new leg is a fresh road, so a once-per-leg tip earns one more
         // telling (Disposition.FIRST_OCCURRENCE).
@@ -160,6 +165,7 @@ impl DrivingState {
         }
         self.sync_weather_source(ctx);
         self.sync_weather_alerts(ctx);
+        self.release_weather_alerts(ctx);
         let ramp = dt * 2.2;
         self.brake_lockout_cue_timer = (self.brake_lockout_cue_timer - dt).max(0.0);
         // Controller triggers/clutch are analog held positions blended in below;
@@ -171,16 +177,31 @@ impl DrivingState {
             0.0
         };
         let pad_brake = if pad_on { ctx.controller.brake() } else { 0.0 };
-        let key_up = self.held(ctx, Action::Accelerate);
+        let mut key_up = self.held(ctx, Action::Accelerate);
         let mut key_down = self.held(ctx, Action::Brake);
         let b_held = self.held(ctx, Action::EmergencyBrake);
-        // A latched brake reads as held right here, so everything
-        // downstream -- the reverse gesture, cruise cancel, the hazard's
-        // brake answer -- sees one truth. Microsleeps stay on the raw
-        // keys: only a live reaction proves the driver awake.
-        // The throttle key never latches: holding it is only for moving
-        // and for the direction-change hold.
-        key_down = self.update_pedal_latches(ctx, key_up, key_down, pad_throttle, dt);
+        let toggle = ctx.settings.toggle_pedals && !self.co_driver_driving();
+        let trigger_emergency =
+            toggle && pad_on && ctx.controller.brake_target() >= PAD_EMERGENCY_BRAKE;
+        let (pad_throttle, pad_brake) = if toggle {
+            use ff_core::sim::pedal_latch::TogglePedal;
+            if b_held || trigger_emergency {
+                ctx.release_toggle_pedal();
+            }
+            self.brake_latch = Default::default();
+            key_up = ctx.toggle_pedal == TogglePedal::Gas;
+            key_down = ctx.toggle_pedal == TogglePedal::Brake;
+            (0.0, 0.0)
+        } else {
+            // A latched brake reads as held right here, so everything
+            // downstream -- the reverse gesture, cruise cancel, the hazard's
+            // brake answer -- sees one truth. Microsleeps stay on the raw
+            // keys: only a live reaction proves the driver awake.
+            // The throttle key never latches: holding it is only for moving
+            // and for the direction-change hold.
+            key_down = self.update_pedal_latches(ctx, key_up, key_down, pad_throttle, dt);
+            (pad_throttle, pad_brake)
+        };
         let accelerating = key_up || pad_throttle > 0.05;
         let hand_accelerating = accelerating;
         let braking_key = key_down || pad_brake > 0.05;
@@ -200,14 +221,13 @@ impl DrivingState {
             } else {
                 0.0
             }) > 0.05;
-        let backing = self.update_reverse_controls(
-            ctx,
-            accelerating,
-            braking_key,
-            accel_held,
-            brake_held,
-            dt,
-        );
+        let backing = if toggle {
+            self.direction_armed.clear();
+            self.direction_hold_s = 0.0;
+            self.trip.truck.transmission.in_reverse() && accelerating
+        } else {
+            self.update_reverse_controls(ctx, accelerating, braking_key, accel_held, brake_held, dt)
+        };
         if accelerating && !backing && self.trip.truck.air_brakes_holding() {
             self.maybe_say_air_brake_lockout(ctx);
         } else if !self.trip.truck.air_brakes_holding() {
@@ -267,8 +287,8 @@ impl DrivingState {
         }
         // Keyboard ramps the brake up and down; the analog trigger sets a direct
         // held floor on top of that.
-        let braking_ramp =
-            (key_down && !backing) || (accelerating && self.trip.truck.velocity_mps < -0.1);
+        let braking_ramp = (key_down && !backing)
+            || (!toggle && accelerating && self.trip.truck.velocity_mps < -0.1);
         // The floor an assist is holding right now. The ramp decays the
         // pedal toward zero every frame the driver is not braking, and the
         // assists re-press their application further down the frame, so the
@@ -299,6 +319,11 @@ impl DrivingState {
         } else {
             0.0
         };
+        let selected_stop_brake = if self.ramp_mi.is_some() || self.stop_chain.is_some() {
+            self.selected_stop_assist_brake
+        } else {
+            0.0
+        };
         let assist_floor = self
             .keeper_snub
             .max(self.aeb_brake)
@@ -308,8 +333,10 @@ impl DrivingState {
             } else {
                 0.0
             })
+            .max(self.booth_stop_brake)
             .max(ramp_terminal_brake)
             .max(decel_lane_brake)
+            .max(selected_stop_brake)
             .max(self.curve_servo.as_ref().map_or(0.0, |servo| servo.brake))
             .clamp(0.0, 1.0);
         {
@@ -328,7 +355,8 @@ impl DrivingState {
         // the left trigger from a stop is the gesture that shifts to reverse,
         // so without it every backing manoeuvre would slam the emergency
         // application on and flat-spot the tires for it.
-        let emergency = b_held || (pad_brake >= PAD_EMERGENCY_BRAKE && !backing);
+        let emergency =
+            b_held || trigger_emergency || (pad_brake >= PAD_EMERGENCY_BRAKE && !backing);
         // A real truck drops cruise at the first tap of the service brake.
         // Only the player's own pedal cancels here; the sim's automatic brake
         // ramps (reverse arrest, hazard events) go through their own cancels.
@@ -375,6 +403,10 @@ impl DrivingState {
             t.brake = 1.0;
         }
         self.trip.truck.emergency_brake = emergency;
+        self.driver_brake_down = (braking || emergency) && !backing;
+        // Backing, the driver's own held brake key IS the throttle (the
+        // automatic's reverse branch above), so it counts as their foot.
+        self.driver_throttle_down = accelerating || backing;
         // Hard braking (emergency or heavy service) shudders the pad while it
         // lasts; the engine's TTL lets it lapse a few frames after we stop. Only
         // while moving *forward*: rolling backward, the sim ramps the service
@@ -472,7 +504,7 @@ impl DrivingState {
         // out.
         let touch_clutch_event = if self.trip.truck.transmission.automatic
             || self.co_driver_driving()
-            || !ctx.touch_hints()
+            || (!ctx.touch_hints() && !toggle)
         {
             TouchClutchEvent::Cancel
         } else {
@@ -499,9 +531,29 @@ impl DrivingState {
         // retain their explicit destination intent below.
         self.trip.traffic_manager.player_lane = self.lane.lane;
         self.trip.traffic_manager.player_lane_target = self.lane_change_target;
+        self.trip.traffic_manager.player_signal_lane = if let Some(target) = self.lane_change_target
+        {
+            Some(target)
+        } else if let Some((target, _)) = self.assisted_lane_change.waiting_target() {
+            Some(target)
+        } else if self.exit_blinker_on() && self.lane.lane > 0 {
+            Some(self.lane.lane - 1)
+        } else if self.lane.steering < -0.25 && self.lane.lane + 1 < self.lane.lane_count {
+            Some(self.lane.lane + 1)
+        } else if self.lane.steering > 0.25 && self.lane.lane > 0 {
+            Some(self.lane.lane - 1)
+        } else {
+            None
+        };
         self.update_exit_preparation(ctx, dt);
         self.resume_speed_control_if_ready(ctx, braking);
         self.apply_chain_speed_cap(ctx);
+        // Every frame, cruise or not: a stretch's grip miles count whoever
+        // is driving them.
+        self.slick_stretch = self.slick_stretch.next(SlickEvent::Road {
+            grip: self.trip.truck.grip,
+            moved_mi: self.trip.last_moved_mi,
+        });
         self.update_cruise(ctx, dt, braking, hand_accelerating, clutch_disengaged);
         self.update_keeper(ctx, dt, braking, hand_accelerating, clutch_disengaged);
         // The keeper's held snub, for the same reason and by the same rule:
@@ -525,6 +577,8 @@ impl DrivingState {
         // Facility stopping assistance's roadside chain stops, for the same
         // reason: the brake it holds has to reach the physics.
         self.update_chain_stop_assist(ctx, braking_key || emergency || hand_accelerating);
+        // The customs booth's stop on All assists, for the same reason.
+        self.update_booth_stop_assist(ctx);
         // Curve assistance's approach servo, for the same reason: its
         // pedal has to be set where the physics will see it, and after cruise
         // and the keeper so the max it applies is the one that stands.
@@ -533,11 +587,28 @@ impl DrivingState {
 
         self.update_auto_jake(ctx, dt);
         self.track_driving_badges(ctx, dt);
-        if self.trip.truck.transmission.automatic && self.trip.truck.engine_on {
-            let new_gear = self.trip.truck.auto_shift();
-            if new_gear.is_some() {
-                ctx.audio
-                    .play_bank_with("vehicle/shift_auto", "vehicle/gear_shift", 0.65, 0.0);
+        let truck = &mut self.trip.truck;
+        let old_gear = truck.transmission.gear;
+        if let Some(new_gear) = truck.auto_shift() {
+            let powered_upshift = old_gear > 0
+                && new_gear > old_gear
+                && truck.throttle > 0.05
+                && truck.brake <= 0.01
+                && !truck.air_brakes_holding();
+            let braking_downshift = old_gear > 0
+                && new_gear < old_gear
+                && (truck.brake > 0.01
+                    || truck.emergency_brake
+                    || truck.air_brakes_holding()
+                    || truck.velocity_mps <= 0.5);
+            self.braking_downshift = braking_downshift;
+            if !powered_upshift && !braking_downshift {
+                ctx.audio.play_bank_with(
+                    "vehicle/shift_auto",
+                    "vehicle/gear_shift",
+                    AUTO_SHIFT_START_CLUNK_VOLUME,
+                    0.0,
+                );
             }
         }
 
@@ -546,6 +617,16 @@ impl DrivingState {
         let was_air_ready = self.trip.truck.air_ready();
         let was_low_air = self.trip.truck.air_low_warning();
         let was_spring_brake = self.trip.truck.spring_brakes_active();
+        // No assist puts down more than the drive wheels hold. Cruise and the
+        // keeper already capped themselves; the arrival creep, the exit hold
+        // and the terminal close-up wrote fixed pedals, and on ice the arrival
+        // creep's 0.8 spun the wheels the length of Tacoma's exit 135 lane
+        // (icy ramp drives, 2026-12-11). The driver's own foot is theirs.
+        if !self.driver_throttle_down {
+            let cap = self.trip.truck.assist_throttle_cap();
+            let t = &mut self.trip.truck;
+            t.throttle = t.throttle.min(cap);
+        }
         self.trip.truck.update(dt);
         self.answer_touch_neutral(ctx);
         self.update_air_brake_announcements(
@@ -559,6 +640,8 @@ impl DrivingState {
         self.check_fuel_range_warning(ctx);
         if was_on && !self.trip.truck.engine_on {
             ctx.audio.engine_stop();
+            self.shift_hold_rpm = None;
+            self.manual_engage_clunk_pending = false;
             if self.trip.truck.stalled {
                 let tr = &self.trip.truck.transmission;
                 // A manual only stalls in fourth or taller, and restarting it
@@ -587,16 +670,43 @@ impl DrivingState {
                             .to_string()
                     }
                 } else if (tr.automatic || tr.in_neutral()) && touch {
-                    "Engine stalled. Turn two fingers right to restart.".to_string()
+                    ctx.touch_line(
+                        TouchCommand::StartEngine,
+                        TouchForm::Opening,
+                        "Engine stalled. Turn two fingers right to restart.",
+                        |gesture| format!("Engine stalled. {gesture} to restart."),
+                    )
+                    .unwrap_or_else(|| "Engine stalled.".to_string())
                 } else if tr.automatic || tr.in_neutral() {
                     format!(
                         "Engine stalled. Press {} to restart.",
                         ctx.control_hint("engine")
                     )
                 } else if touch {
-                    "Engine stalled. Turn two fingers right to restart, then hold a pedal and \
-                     flick up with a second finger for first gear."
-                        .to_string()
+                    let commands = [
+                        TouchCommand::StartEngine,
+                        TouchCommand::Action(Action::ShiftUp),
+                    ];
+                    if ctx.bindings.touch_at_default(&commands) {
+                        "Engine stalled. Turn two fingers right to restart, then hold a pedal and \
+                         flick up with a second finger for first gear."
+                            .to_string()
+                    } else {
+                        let engine = ctx
+                            .bindings
+                            .touch_words(TouchCommand::StartEngine, TouchForm::Opening);
+                        let gear = ctx.touch_instruction_mid(Action::ShiftUp);
+                        match (engine, gear) {
+                            (Some(engine), Some(gear)) => format!(
+                                "Engine stalled. {engine} to restart, then {gear} for first gear."
+                            ),
+                            (Some(engine), None) => format!("Engine stalled. {engine} to restart."),
+                            (None, Some(gear)) => {
+                                format!("Engine stalled. Restart, then {gear} for first gear.")
+                            }
+                            (None, None) => "Engine stalled.".to_string(),
+                        }
+                    }
                 } else if pad {
                     format!(
                         "Engine stalled. Hold {}, press {} to restart, and shift down to first \
@@ -623,7 +733,10 @@ impl DrivingState {
 
         // Keep the trip's spoken-distance units in step with a live settings
         // change; the setter only re-renders cues when the choice actually flips.
-        self.trip.set_imperial(ctx.settings.imperial_units);
+        self.trip.set_imperial(ctx.settings.imperial());
+        self.trip.automatic_units =
+            ctx.settings.units_mode() == ff_core::units::UnitsMode::Automatic;
+        self.check_border_approach(ctx);
         let pos_before = self.trip.position_mi;
         let generation_before = self.trip_generation;
         // Tell the trip model which stop's exit is signaled or on the ramp so its
@@ -647,9 +760,11 @@ impl DrivingState {
         };
         let frame_start_hour = self.absolute_game_hour(ctx, None);
         let trip_already_finished = self.trip.finished;
+        self.trip.windshield_clarity = self.cab.windshield_clarity();
+        self.update_traffic_clock(ctx, dt);
         let mut events = self.trip.update(dt);
-        let frame_elapsed_min = self.trip.last_frame_game_min;
         let frame_end_hour = self.absolute_game_hour(ctx, None);
+        let frame_elapsed_min = self.trip.last_frame_game_min;
         record_driving_frame(self, ctx, frame_start_hour, frame_end_hour);
         // A chain law posted or lifted by the sky changing is said before
         // the weather line of the same frame: with the weather first, the
@@ -659,6 +774,10 @@ impl DrivingState {
         for event in events {
             self.handle_trip_event(ctx, &event);
         }
+        // Automatic units follow the country under the truck. Judged after
+        // this frame's trip events, so the crossing call is said first and
+        // the units line after it.
+        self.follow_units(ctx);
         if self.trip_generation == generation_before {
             self.note_road_tally(pos_before);
         }
@@ -685,6 +804,17 @@ impl DrivingState {
             // Past the gore even if a busy cab kept the scale check from
             // running this frame: the real-time hold ends at the scale.
             self.trip.scale_reminder_hold_mi = None;
+        }
+        if self
+            .trip
+            .border_reminder_hold_mi
+            .is_some_and(|mi| self.trip.position_mi >= mi)
+        {
+            // At the booth: the real-time hold for its reminder ends here.
+            self.trip.border_reminder_hold_mi = None;
+        }
+        if self.check_border_booth_crossing(ctx, pos_before) {
+            return;
         }
         self.check_weigh_station_enforcement(ctx, pos_before);
         self.lane_keeping_signal_for_scale(ctx);
@@ -730,6 +860,8 @@ impl DrivingState {
         } else {
             self.update_hours_and_fatigue_with_minutes(ctx, frame_elapsed_min);
         }
+        // After the hours, which can queue a line for after the crossing call.
+        self.update_after_crossing(ctx, dt);
         self.update_audio(ctx, dt);
         self.update_announcements(ctx, dt);
         self.update_ambient_events(ctx, dt);
@@ -744,6 +876,8 @@ impl DrivingState {
         // After the cargo pass, so the bend's advisory is already on the truck
         // for the lateral wave. Returns immediately on any non-tank load.
         self.update_liquid_cues(ctx, dt);
+        // The cattle feel the same forces; returns at once on any other load.
+        self.update_livestock(ctx, dt);
         self.update_overrev(ctx, dt);
         // The watch runs first on purpose. If an officer opens a pull-over
         // this frame, update_speeding returns early on the live stop, so one
@@ -776,13 +910,17 @@ impl DrivingState {
             } else if self.stop_chain.is_some() {
                 // At a road stop's lot, off its own streets.
                 self.handle_stop_chain_end(ctx);
-            } else if self.phase == DRIVE_PHASE_PICKUP {
+            } else if self.phase == DRIVE_PHASE_PICKUP && !self.arrives_by_town_exit() {
+                // A pickup that drove its route to the gate.
                 self.update_pickup_gate(ctx, dt);
             } else if self.ramp_mi.is_some() {
                 // The ramp watch owns the arrival, so a trip that finishes
                 // under the truck here is not the gate (Python `return`).
-            } else if !self.destination_exit_taken {
+            } else if !self.destination_exit_taken && !self.off_the_highway_from_the_start(ctx) {
                 self.handle_missed_destination_exit(ctx);
+            } else if self.phase == DRIVE_PHASE_PICKUP {
+                // Off the town's exit and through the shipper's streets.
+                self.update_pickup_gate(ctx, dt);
             } else {
                 self.update_arrival_gate(ctx, dt);
             }
@@ -816,13 +954,17 @@ impl DrivingState {
             0
         });
         live::set_arrival_menu_open(self.arrival_menu_open);
+        live::set_parking_brake_set(self.trip.truck.parking_brake);
         live::set_stop_menu_open(false);
         live::set_gate_stop_prompted(self.gate.stop_prompted());
         live::set_on_ramp(self.ramp_mi.is_some());
-        live::set_posted_limit_mph(match self.trip.entered_zone.as_ref() {
-            Some(zone) => zone.limit_mph,
-            None => self.trip.corridor_limit_at(self.trip.position_mi),
-        });
+        live::set_posted_limit_mph(
+            match (self.after_exit_limit_mph, self.trip.entered_zone.as_ref()) {
+                (Some(limit), _) => limit,
+                (None, Some(zone)) => zone.limit_mph,
+                (None, None) => self.trip.corridor_limit_at(self.trip.position_mi),
+            },
+        );
         live::set_ramp_holding(
             self.ramp_mi.is_some()
                 && !self.ramp_terminal_done

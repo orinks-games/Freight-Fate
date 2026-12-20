@@ -19,13 +19,16 @@
 
 use serde_json::{Map, Value};
 
+use super::bridges::parse_bridges;
 use super::counties::parse_county_runs;
-use super::grades::screen_grade_segments;
+use super::grades::screen_leg_grade_segments;
+use super::line_weave::{miles_from_crossings, screen_weave};
 use super::pavement::parse_pavement;
+use super::route_words::state_code;
 use super::world_constants::{LIMIT_ARTIFACT_PLACE_CHECKPOINTS, LIMIT_EXPLAINING_CATEGORIES};
-use super::world_models::{CorridorDetail, DataError};
+use super::world_models::{name_provincial_routes, CorridorDetail, DataError, TunnelData};
 use super::world_parsing::{
-    fold_limit_artifacts, list_field, parse_billboard_bans, parse_checkpoint,
+    fold_limit_artifacts, is_province, list_field, parse_billboard_bans, parse_checkpoint,
     parse_elevation_sample, parse_grade_segment, parse_hpms_terrain, parse_interchange,
     parse_landmarks, parse_lane_segments, parse_restrictions, parse_route_point,
     parse_speed_limits, parse_state_crossing, parse_state_mileage, parse_toll_event,
@@ -72,6 +75,22 @@ pub fn raw_metadata_complete(corridor: &Value, from_state: &str, to_state: &str)
     from_state == to_state || corridor.get("state_crossings").is_some_and(py_truthy)
 }
 
+/// Validate a controlled-tunnel record eagerly while leaving the heavy road
+/// corridor lazy. A bad gate must reject the world at load time.
+pub fn validate_tunnel_raw(
+    corridor: &Value,
+    leg_from: &str,
+    leg_to: &str,
+) -> Result<(), DataError> {
+    let corridor = corridor_map(corridor);
+    let Some(value) = corridor.get("tunnel") else {
+        return Ok(());
+    };
+    let tunnel: TunnelData = serde_json::from_value(value.clone())
+        .map_err(|_| DataError::value(format!("{leg_from} to {leg_to} has invalid tunnel data")))?;
+    tunnel.validate(&format!("{leg_from} to {leg_to} tunnel"))
+}
+
 /// Parse a leg's heavy per-mile corridor detail into model records.
 ///
 /// Split out of the world constructor so a lazy leg can defer this work
@@ -106,13 +125,15 @@ pub fn build_leg_corridor(
     // of their class can hold. See `grades` -- the bake itself is left
     // untouched and a capped segment says so in its own source string.
     let hpms_terrain = parse_hpms_terrain(corridor.get("hpms_terrain"), leg_from, leg_to)?;
-    let grade_segments = screen_grade_segments(
+    let grade_segments = screen_leg_grade_segments(
         &list_field(corridor, "grade_segments")
             .iter()
             .map(|s| parse_grade_segment(s, miles, leg_from, leg_to))
             .collect::<Result<Vec<_>, _>>()?,
         highway,
         hpms_terrain.as_ref().map(|t| t.terrain_type),
+        leg_from,
+        leg_to,
     );
     let lane_segments = parse_lane_segments(
         list_field(corridor, "lane_segments"),
@@ -132,14 +153,38 @@ pub fn build_leg_corridor(
         .iter()
         .map(|m| parse_state_mileage(m, leg_from, leg_to))
         .collect::<Result<Vec<_>, _>>()?;
+    // A road weaving along a line keeps only its real changes of
+    // jurisdiction (see `line_weave`); the stored crossings stay as read.
+    let read_crossings = state_crossings.len();
+    let start_state = state_crossings.first().map(|c| c.from_state.clone());
+    let state_crossings = screen_weave(state_crossings);
+    let state_miles = match start_state {
+        Some(start) if state_crossings.len() < read_crossings => {
+            miles_from_crossings(&state_crossings, &start, miles)
+        }
+        _ => state_miles,
+    };
     let toll_events = list_field(corridor, "toll_events")
         .iter()
         .map(|e| parse_toll_event(e, miles, leg_from, leg_to, highway))
         .collect::<Result<Vec<_>, _>>()?;
-    let interchanges = list_field(corridor, "interchanges")
+    let mut interchanges = list_field(corridor, "interchanges")
         .iter()
         .map(|x| parse_interchange(x, miles, leg_from, leg_to, highway))
         .collect::<Result<Vec<_>, _>>()?;
+    // A Canadian exit signed with a bare route number ("255") speaks the
+    // province's word for it ("Route 255"); the stored record stays as read.
+    // Every exit learns its state's code, so its lettered refs ("OR 99") are
+    // said as words when spoken (`Interchange::spoken_phrase`).
+    for exit in &mut interchanges {
+        let province = state_crossings
+            .iter()
+            .take_while(|c| c.at_mi <= exit.at_mi)
+            .last()
+            .map_or(from_state, |c| c.state.as_str());
+        exit.via = name_provincial_routes(province, &exit.via);
+        exit.state = state_code(province).unwrap_or_default().to_string();
+    }
     let traffic_volumes = parse_traffic_volumes(
         list_field(corridor, "traffic_aadt"),
         miles,
@@ -160,6 +205,11 @@ pub fn build_leg_corridor(
         leg_from,
         leg_to,
         &places,
+        &state_crossings
+            .iter()
+            .filter(|c| is_province(&c.from_state) != is_province(&c.state))
+            .map(|c| c.at_mi)
+            .collect::<Vec<_>>(),
     )?;
     // The fold's guard is wider than the dwell filter's: a town checkpoint is
     // as good a reason for a short posting as a village landmark.
@@ -183,6 +233,16 @@ pub fn build_leg_corridor(
         leg_from,
         leg_to,
     )?;
+    let tunnel = corridor
+        .get("tunnel")
+        .map(|value| {
+            let tunnel: TunnelData = serde_json::from_value(value.clone()).map_err(|_| {
+                DataError::value(format!("{leg_from} to {leg_to} has invalid tunnel data"))
+            })?;
+            tunnel.validate(&format!("{leg_from} to {leg_to} tunnel"))?;
+            Ok::<TunnelData, DataError>(tunnel)
+        })
+        .transpose()?;
     let billboard_bans = parse_billboard_bans(
         list_field(corridor, "billboard_bans"),
         miles,
@@ -191,6 +251,7 @@ pub fn build_leg_corridor(
     )?;
     let counties = parse_county_runs(list_field(corridor, "counties"), miles, leg_from, leg_to)?;
     let pavement = parse_pavement(corridor.get("pavement"), miles, leg_from, leg_to)?;
+    let bridges = parse_bridges(corridor.get("bridges"), miles, leg_from, leg_to)?;
     Ok(CorridorDetail {
         route_points,
         elevation_samples,
@@ -207,8 +268,10 @@ pub fn build_leg_corridor(
         landmarks,
         restrictions,
         lane_segments,
+        tunnel,
         billboard_bans,
         counties,
         pavement,
+        bridges,
     })
 }

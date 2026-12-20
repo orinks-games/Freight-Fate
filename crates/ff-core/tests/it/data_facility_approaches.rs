@@ -20,6 +20,19 @@ const RAW_MARKERS: [&str; 7] = [
     "source_ref",
 ];
 
+/// Alaska Phase B3 markets whose endpoints landed after the last approach
+/// bake; their chains wait on an Alaska re-route (ROADMAP).
+const APPROACH_BAKE_PENDING_CITIES: [&str; 8] = [
+    "coldfoot_ak_us",
+    "deadhorse_ak_us",
+    "delta_junction_ak_us",
+    "homer_ak_us",
+    "kenai_ak_us",
+    "seward_ak_us",
+    "soldotna_ak_us",
+    "valdez_ak_us",
+];
+
 #[test]
 fn test_facility_approach_data_covers_full_facility_set() {
     let w = world();
@@ -32,14 +45,37 @@ fn test_facility_approach_data_covers_full_facility_set() {
     let n = |v: &serde_json::Value| v.as_u64().unwrap();
     let endpoints = read_json("facility_endpoints.json");
     let endpoint_coverage = &endpoints["coverage"];
-    assert_eq!(coverage["facilities"], endpoint_coverage["facilities"]);
+    // Endpoints swept after the last approach bake have no chain yet. Only
+    // the Alaska Phase B3 markets may be waiting (ROADMAP debt); any other
+    // gap means the two layers drifted.
+    let approaches = data["approaches"].as_object().expect("approaches");
+    let (mut pending_sourced, mut pending_fallback) = (0u64, 0u64);
+    for (id, row) in endpoints["endpoints"].as_object().expect("endpoints") {
+        if approaches.contains_key(id) {
+            continue;
+        }
+        let city = row["city"].as_str().unwrap_or_default();
+        assert!(
+            APPROACH_BAKE_PENDING_CITIES.contains(&city),
+            "{id} has an endpoint but no approach record"
+        );
+        if row["source_backed"].as_bool().unwrap_or(false) {
+            pending_sourced += 1;
+        } else {
+            pending_fallback += 1;
+        }
+    }
     assert_eq!(
-        coverage["source_backed_endpoints"],
-        endpoint_coverage["source_backed"]
+        n(&coverage["facilities"]) + pending_sourced + pending_fallback,
+        n(&endpoint_coverage["facilities"])
     );
     assert_eq!(
-        coverage["representative_fallback"],
-        endpoint_coverage["fallback"]
+        n(&coverage["source_backed_endpoints"]) + pending_sourced,
+        n(&endpoint_coverage["source_backed"])
+    );
+    assert_eq!(
+        n(&coverage["representative_fallback"]) + pending_fallback,
+        n(&endpoint_coverage["fallback"])
     );
     // Every sourced endpoint snapped to a road or fell back to the nearest
     // one, and a turn-by-turn chain needs a snapped road.
@@ -256,6 +292,8 @@ fn test_facility_chains_never_say_unnamed_public_road() {
     // named street -- which is the better answer, and the pairing below is
     // what this test is actually for.
     assert_eq!(last.highway, "North Williams Street");
+    // A right again since the 2026-12-10 re-bake that prices every corner
+    // (a left after the first re-bake by time at the wheel).
     assert_eq!(last.local_cue, "Turn right onto North Williams Street.");
     let departure = w
         .facility_departure_route("amarillo_tx_us", "Route 66 Truck Terminal")
@@ -266,4 +304,44 @@ fn test_facility_chains_never_say_unnamed_public_road() {
         departure.legs[0].local_cue,
         "Start on North Williams Street."
     );
+}
+
+/// A chain from a ramp terminal is found by the node the exit's ramp ends
+/// at. A chain keyed to a node no interchange hands over at can never be
+/// driven, so every Canadian exit chain must start at a terminal some leg
+/// touching its city still carries.
+#[test]
+fn every_exit_chain_terminal_is_current() {
+    let w = world();
+    let mut terminals: std::collections::HashMap<&str, HashSet<i64>> =
+        std::collections::HashMap::new();
+    for leg in &w.legs {
+        for ix in leg.interchanges() {
+            if let Some(node) = ix.ramp_terminal_node_forward {
+                terminals.entry(leg.b.as_str()).or_default().insert(node);
+            }
+            if let Some(node) = ix.ramp_terminal_node_backward {
+                terminals.entry(leg.a.as_str()).or_default().insert(node);
+            }
+        }
+    }
+    let data = read_json("facility_approaches.json");
+    let mut chains = 0;
+    for (id, row) in data["approaches"].as_object().expect("approaches") {
+        let city = row["city"].as_str().unwrap_or_default();
+        if !city.ends_with("_ca") {
+            continue;
+        }
+        for chain in row["exit_chains"].as_array().into_iter().flatten() {
+            let node = chain["terminal_node"].as_i64().expect("terminal_node");
+            assert!(
+                terminals
+                    .get(city)
+                    .is_some_and(|nodes| nodes.contains(&node)),
+                "{id}: exit chain starts at node {node}, which no exit into {city} ends at"
+            );
+            chains += 1;
+        }
+    }
+    assert!(chains > 0, "no Canadian exit chains are baked");
 }

@@ -14,7 +14,7 @@ use crate::data::world_constants::{
 use crate::data::world_models::{
     BillboardBan, DataError, ElevationSample, GradeSegment, HpmsTerrain, Interchange, Landmark,
     LaneSegment, RouteCheckpoint, RoutePoint, RouteRestriction, StateCrossing, StateMileage,
-    TollEvent, TrafficVolumeSample,
+    TerrainStretch, TollEvent, TrafficVolumeSample,
 };
 use crate::pyfmt::{fmt_f, py_str_float};
 
@@ -205,6 +205,7 @@ pub fn parse_lane_segment(
         lanes_forward: opt_lanes("lanes_forward")?,
         lanes_backward: opt_lanes("lanes_backward")?,
         oneway: get_bool(raw, "oneway", false),
+        sides_follow_leg: get_str(raw, "lanes_sides") == "leg",
         source: get_str(raw, "source"),
     })
 }
@@ -447,12 +448,56 @@ pub fn parse_hpms_terrain(
         Some(v) if super::py_truthy(v) => py_int_of(v)?,
         _ => 0,
     };
+    let stretches = parse_terrain_stretches(raw.get("stretches"), from_city, to_city)?;
     Ok(Some(HpmsTerrain {
         terrain_type: code as i64,
         name: get_str_raw(raw, "name"),
         sections,
         source: get_str_raw(raw, "source"),
+        stretches,
     }))
+}
+
+/// A leg's terrain stretches, `"start-end:type, ..."` in order.
+fn parse_terrain_stretches(
+    raw: Option<&Value>,
+    from_city: &str,
+    to_city: &str,
+) -> Result<Vec<TerrainStretch>, DataError> {
+    let Some(text) = raw.and_then(Value::as_str) else {
+        return Ok(Vec::new());
+    };
+    let bad = |what: &str| {
+        DataError::value(format!(
+            "{from_city} to {to_city} hpms_terrain stretches: {what}"
+        ))
+    };
+    let mut out: Vec<TerrainStretch> = Vec::new();
+    for entry in text.split(',').map(str::trim).filter(|e| !e.is_empty()) {
+        let parsed = entry.split_once(':').and_then(|(span, kind)| {
+            let (start, end) = span.split_once('-')?;
+            Some((
+                start.parse::<f64>().ok()?,
+                end.parse::<f64>().ok()?,
+                kind.parse::<i64>().ok()?,
+            ))
+        });
+        let Some((start_mi, end_mi, terrain_type)) = parsed else {
+            return Err(bad(&format!("{entry:?} is not start-end:type")));
+        };
+        if !(1..=3).contains(&terrain_type) {
+            return Err(bad(&format!("type {terrain_type} is not 1, 2 or 3")));
+        }
+        if end_mi <= start_mi || out.last().is_some_and(|p| start_mi < p.end_mi) {
+            return Err(bad("stretches must run forward without overlapping"));
+        }
+        out.push(TerrainStretch {
+            start_mi,
+            end_mi,
+            terrain_type,
+        });
+    }
+    Ok(out)
 }
 
 /// Parse the baked HPMS AADT profile, ordered along the leg.
@@ -468,7 +513,7 @@ pub fn parse_traffic_volumes(
         .collect::<Result<_, _>>()?;
     let mut samples = screen_lane_contradictions(samples, from_city, to_city);
     samples.sort_by(|a, b| a.at_mi.partial_cmp(&b.at_mi).expect("finite at_mi"));
-    Ok(samples)
+    Ok(super::screen_lone_dips(samples, from_city, to_city))
 }
 
 /// Mirrors the bake-side filter in tools/enrich_routes_landmarks.py, plus the
@@ -482,12 +527,16 @@ pub const LANDMARK_CATEGORIES: &[&str] = &[
     "national_forest",
     "mountain_pass",
     "river",
+    "water",
     "museum",
     "protected_area",
     "highway_marker",
     "billboard_sign",
     "village",
 ];
+
+/// Why water keeps a record with no line: see `Landmark::silent`.
+pub const WATER_SILENT: &[&str] = &["unnamed", "named_before", "enclosing", "within", "open_sea"];
 
 pub fn parse_landmark(
     raw: &Value,
@@ -497,7 +546,7 @@ pub fn parse_landmark(
 ) -> Result<Landmark, DataError> {
     let raw = object(raw, from_city, to_city, "landmark")?;
     let name = get_str(raw, "name");
-    if name.is_empty() {
+    if name.is_empty() && get_str(raw, "silent") != "unnamed" {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} has a landmark without a name"
         )));
@@ -526,11 +575,43 @@ pub fn parse_landmark(
         )));
     }
     let spoken = get_str(raw, "spoken");
-    if spoken.is_empty() {
+    // Water whose name is not said (see `Landmark::silent`) still plays its
+    // sound, so it keeps its record with no line.
+    let silent = get_str(raw, "silent");
+    let is_water = matches!(category.as_str(), "river" | "water");
+    if !silent.is_empty() && !(is_water && WATER_SILENT.contains(&silent.as_str())) {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} landmark {rname} has unknown silent reason {}",
+            py_repr_str(&silent)
+        )));
+    }
+    if spoken.is_empty() && silent.is_empty() {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} landmark {rname} has no spoken line"
         )));
     }
+    let water = get_str(raw, "water");
+    if category == "water" && water.is_empty() {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} landmark {rname} is water of no kind"
+        )));
+    }
+    let to_mi = if raw.contains_key("to_mi") {
+        let to_mi = get_float(raw, "to_mi", at_mi).map_err(|_| {
+            DataError::value(format!(
+                "{from_city} to {to_city} landmark {rname} has a non-numeric to_mi"
+            ))
+        })?;
+        if !is_water || to_mi < at_mi || to_mi > leg_miles + 0.05 {
+            return Err(DataError::value(format!(
+                "{from_city} to {to_city} landmark {rname} has a to_mi of {to_mi} \
+                 outside {at_mi} to the leg's end"
+            )));
+        }
+        to_mi.min(leg_miles)
+    } else {
+        at_mi
+    };
     if exposes_raw(&format!("{name} {spoken}")) {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} landmark {rname} exposes raw OSM/source text"
@@ -571,6 +652,9 @@ pub fn parse_landmark(
         spoken,
         off_mi,
         directions,
+        to_mi,
+        water,
+        silent,
     })
 }
 
@@ -608,10 +692,9 @@ pub fn parse_state_crossing(
     if from_state.is_empty() {
         from_state = default_from_state.to_string();
     }
-    let mut place = get_str(raw, "place");
-    if place.is_empty() {
-        place = "state line".to_string();
-    }
+    // An empty place is a line with no cited name: the call is the short
+    // "Crossing into {state}." form.
+    let place = get_str(raw, "place");
     Ok(StateCrossing {
         at_mi,
         from_state,
@@ -777,6 +860,19 @@ pub fn parse_toll_event(
             "{from_city} to {to_city} toll event {rname} has no source"
         )));
     }
+    let currency = get_str(raw, "currency");
+    let amount_local = get_float(raw, "amount_local", 0.0)?;
+    if !matches!(currency.as_str(), "" | "CAD") {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} toll event {rname} has unknown currency {}",
+            py_repr_str(&currency)
+        )));
+    }
+    if currency.is_empty() != (amount_local == 0.0) || !(0.0..=1000.0).contains(&amount_local) {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} toll event {rname} needs both amount_local and currency"
+        )));
+    }
     Ok(TollEvent {
         name,
         at_mi,
@@ -788,6 +884,8 @@ pub fn parse_toll_event(
         source,
         amount_plate,
         directions,
+        amount_local,
+        currency,
     })
 }
 
@@ -869,8 +967,11 @@ pub fn parse_interchange(
             "{from_city} to {to_city} {label} has unknown ramp_far_end"
         )));
     }
-    let ramp_advisory_mph_forward = parse_advisory_field(raw, "ramp_advisory_forward");
-    let ramp_advisory_mph_backward = parse_advisory_field(raw, "ramp_advisory_backward");
+    // Canada signs advisories in km/h, so a whole km/h step converted is the
+    // sign there, not the US bare-number misread the screen corrects.
+    let metric = [from_city, to_city].iter().any(|c| c.ends_with("_ca"));
+    let ramp_advisory_mph_forward = parse_advisory_field(raw, "ramp_advisory_forward", metric);
+    let ramp_advisory_mph_backward = parse_advisory_field(raw, "ramp_advisory_backward", metric);
     let ramp_advisory_source = get_str(raw, "ramp_advisory_source");
     if (ramp_advisory_mph_forward.is_some() || ramp_advisory_mph_backward.is_some())
         && ramp_advisory_source.is_empty()
@@ -929,6 +1030,7 @@ pub fn parse_interchange(
         ramp_terminal_node_forward,
         ramp_terminal_node_backward,
         ramp_terminal_source,
+        state: String::new(),
     })
 }
 
@@ -972,13 +1074,21 @@ pub fn ramp_advisory_from_osm_tags(
         .find_map(|key| tags.get(key)?.as_str().and_then(parse_osm_advisory_speed))
 }
 
-fn parse_advisory_field(raw: &Map<String, Value>, key: &str) -> Option<f64> {
+/// A stored ramp advisory in mph. `metric` is a leg with a Canadian end
+/// (a city slug ending `_ca`), where the bare-km/h screen does not apply.
+fn parse_advisory_field(raw: &Map<String, Value>, key: &str, metric: bool) -> Option<f64> {
     raw.get(key).and_then(|value| match value {
         Value::String(text) => parse_osm_advisory_speed(text),
         Value::Number(number) => number
             .as_f64()
             .filter(|speed| speed.is_finite() && (5.0..=100.0).contains(speed))
-            .map(super::advisory::screen_bare_kmh_advisory),
+            .map(|mph| {
+                if metric {
+                    mph
+                } else {
+                    super::advisory::screen_bare_kmh_advisory(mph)
+                }
+            }),
         _ => None,
     })
 }
@@ -1013,6 +1123,24 @@ mod tests {
         let repaired = screen_lane_contradictions(samples, "a", "b");
         assert_eq!(repaired[0].lanes, 3);
         assert_eq!(repaired[0].aadt, 69000.0);
+    }
+
+    #[test]
+    fn hpms_terrain_stretches_parse_in_order() {
+        let t = parse_hpms_terrain(
+            Some(&json!({"type": 2, "stretches": "0.0-10.76:1, 10.76-191.0:3"})),
+            "a",
+            "b",
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(t.stretches.len(), 2);
+        assert_eq!(t.type_at(5.0), 1);
+        assert_eq!(t.type_at(100.0), 3);
+        for bad in ["0-5:4", "5-2:1", "0-5:1, 4-8:2", "0-5"] {
+            let raw = json!({"type": 2, "stretches": bad});
+            assert!(parse_hpms_terrain(Some(&raw), "a", "b").is_err(), "{bad}");
+        }
     }
 
     #[test]

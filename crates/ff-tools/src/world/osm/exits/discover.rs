@@ -17,6 +17,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::read::{Junction, Neighbours};
+use super::sign_text::{drop_repeated, fold_compass, one_language, plain_place, SignLanguage};
 use super::topo::Topo;
 use crate::world::osm::geo::{haversine_m, LegLine, M_PER_MI};
 
@@ -65,7 +66,44 @@ pub fn clean_place(value: &str) -> String {
     if !words.is_empty() && words.iter().all(|w| VEHICLE_CONTROL_WORDS.contains(w)) {
         return String::new();
     }
-    text
+    // "BUS ONLY Government Street" is a lane sign with a street on it, not a
+    // place a truck heads toward.
+    if words
+        .windows(2)
+        .any(|w| matches!(w[0], "bus" | "buses" | "hov" | "transit") && w[1] == "only")
+    {
+        return String::new();
+    }
+    unshout(&text)
+}
+
+/// Sign text in capitals spoken as a word reads ("Hwy 1 EAST" to "Hwy 1
+/// East"). Words of three letters or fewer stay as written, since those are
+/// codes and initials (YYC, USA).
+fn unshout(text: &str) -> String {
+    text.split(' ')
+        .map(|w| {
+            let letters = w.chars().filter(|c| c.is_alphabetic()).count();
+            if letters >= 4 && w.chars().all(|c| !c.is_lowercase()) {
+                let mut chars = w.chars();
+                chars
+                    .next()
+                    .map(|c| c.to_string() + &chars.as_str().to_lowercase())
+                    .unwrap_or_default()
+            } else {
+                w.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// A `destination:ref` that names the exit itself ("EXIT 171"), not a route.
+fn names_an_exit(reference: &str) -> bool {
+    reference
+        .split_whitespace()
+        .next()
+        .is_some_and(|w| w.eq_ignore_ascii_case("exit"))
 }
 
 /// The places in a `destination` tag, in order, once each.
@@ -340,11 +378,23 @@ pub fn gores_near(topo: &Topo, exit: &ExitNodes, radius_m: f64) -> Vec<(f64, i64
 }
 
 /// The exit's signs: places from the `destination` tags of the ramps its
-/// own gores lead onto, and the first `destination:ref`.
-pub fn signs(topo: &Topo, exit: &ExitNodes) -> (Vec<String>, String) {
+/// own gores lead onto, and the first `destination:ref`, each in `lang`
+/// where the sign is bilingual.
+pub fn signs(topo: &Topo, exit: &ExitNodes, lang: SignLanguage) -> (Vec<String>, String) {
     let mut dests: Vec<String> = Vec::new();
     let mut via = String::new();
     let mut seen_ways: HashSet<u32> = HashSet::new();
+    let pick = |en: &str, fr: &str, joined: &str| -> String {
+        let tagged = match lang {
+            SignLanguage::English => en,
+            SignLanguage::French => fr,
+        };
+        if tagged.is_empty() {
+            joined.to_string()
+        } else {
+            tagged.to_string()
+        }
+    };
     for (_, gore) in gores_near(topo, exit, SIGN_GORE_M) {
         let walk = topo.walk_far_ends(gore);
         for (way, _) in walk.ways {
@@ -352,18 +402,67 @@ pub fn signs(topo: &Topo, exit: &ExitNodes) -> (Vec<String>, String) {
                 continue;
             }
             let link = &topo.links[way as usize];
-            for place in split_destinations(&link.destination) {
-                if !dests.contains(&place) {
-                    dests.push(place);
-                }
+            let raw = pick(
+                &link.destination_en,
+                &link.destination_fr,
+                &link.destination,
+            );
+            for place in split_destinations(&raw) {
+                add_place(&mut dests, plain_place(&one_language(&place, lang)));
             }
-            if via.is_empty() && !link.destination_ref.is_empty() {
-                via = link.destination_ref.clone();
+            let reference = pick(
+                &link.destination_ref_en,
+                &link.destination_ref_fr,
+                &link.destination_ref,
+            );
+            if via.is_empty() && !reference.is_empty() && !names_an_exit(&reference) {
+                via = reference
+                    .split(';')
+                    .map(|chunk| one_language(chunk.trim(), lang))
+                    .collect::<Vec<_>>()
+                    .join(";");
             }
         }
     }
+    fold_compass(&mut dests, &mut via);
+    drop_repeated(&mut dests);
     dests.truncate(MAX_DESTINATIONS);
     (dests, via)
+}
+
+/// Add a sign's place once. One ramp's misspelling of a place another ramp
+/// at the same exit spells right ("Delware Memorial Bridge" beside
+/// "Delaware Memorial Bridge" at Delaware's I-95 exit 5C) is the same
+/// place: two names one letter apart keep the longer, since a slip on a
+/// sign tag drops a letter far more often than it adds one.
+fn add_place(dests: &mut Vec<String>, place: String) {
+    if let Some(i) = dests.iter().position(|d| one_letter_apart(d, &place)) {
+        if place.chars().count() > dests[i].chars().count() {
+            dests[i] = place;
+        }
+        return;
+    }
+    if !dests.contains(&place) {
+        dests.push(place);
+    }
+}
+
+/// Equal, or one letter added, dropped or changed, in names long enough
+/// (8 letters) that a one-letter difference is not two real places.
+fn one_letter_apart(a: &str, b: &str) -> bool {
+    let a: Vec<char> = a.to_lowercase().chars().collect();
+    let b: Vec<char> = b.to_lowercase().chars().collect();
+    if a.len().min(b.len()) < 8 || a.len().abs_diff(b.len()) > 1 {
+        return false;
+    }
+    let prefix = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    let suffix = a[prefix..]
+        .iter()
+        .rev()
+        .zip(b[prefix..].iter().rev())
+        .take_while(|(x, y)| x == y)
+        .count();
+    a.len().max(b.len()) - prefix - suffix <= 1
 }
 
 /// Greedily keep the richest exits (an exit number, then the most signs),
@@ -410,10 +509,33 @@ mod tests {
         assert_eq!(clean_place("Trucks - Buses"), "");
         assert_eq!(clean_place("Buses And Cars Only"), "");
         assert_eq!(clean_place("highway=primary"), "");
+        assert_eq!(clean_place("BUS ONLY Government Street"), "");
+        assert_eq!(clean_place("Hwy 1 EAST"), "Hwy 1 East");
+        assert_eq!(clean_place("Hope BUSINESS ROUTE"), "Hope Business Route");
+        assert_eq!(clean_place("Airport YYC"), "Airport YYC");
+        assert!(names_an_exit("EXIT 171"));
+        assert!(!names_an_exit("BC 5"));
         assert_eq!(
             split_destinations("Dallas;Fort Worth;Dallas;Cars Only"),
             vec!["Dallas", "Fort Worth"]
         );
+        let mut dests = Vec::new();
+        for place in [
+            "New Castle",
+            "Delaware Memorial Bridge",
+            "Delware Memorial Bridge",
+            "Newark",
+        ] {
+            add_place(&mut dests, place.to_string());
+        }
+        assert_eq!(dests, ["New Castle", "Delaware Memorial Bridge", "Newark"]);
+        // Short names one letter apart are different places.
+        assert!(!one_letter_apart("Salem", "Salen"));
+        assert!(one_letter_apart(
+            "Delware Memorial Bridge",
+            "Delaware Memorial Bridge"
+        ));
+        assert!(!one_letter_apart("Port Norris", "Port Morris Bay"));
     }
 
     fn junction(id: i64, lat: f64, exit_ref: &str) -> Junction {

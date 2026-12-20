@@ -325,8 +325,19 @@ impl State for InputPracticeState {
             return;
         }
         // The core rule first: every gesture below is an example of it.
+        let leave_line;
+        let moved_back = ctx.bindings.menu_moved(
+            crate::bindings::MenuCommand::Back,
+            crate::bindings::TouchForm::Opening,
+        );
         let leave = if touch {
-            "Flick down with two fingers twice to leave."
+            match &moved_back {
+                None => "Flick down with two fingers twice to leave.",
+                Some(back) => {
+                    leave_line = format!("{back} twice to leave.");
+                    leave_line.as_str()
+                }
+            }
         } else {
             "Escape twice within two seconds to leave."
         };

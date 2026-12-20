@@ -9,6 +9,7 @@
 use crate::states_online_support::*;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::{share, SharedState};
+use freight_fate::cloud_saves::cloud_slot_name;
 use freight_fate::net::testing::FakeTransport;
 use freight_fate::net::NetError;
 use freight_fate::states::base::{Key, State};
@@ -60,6 +61,72 @@ fn test_the_list_says_which_career_is_public() {
     assert!(!texts
         .iter()
         .any(|t| t.contains("Road Star") && t.contains("your public career")));
+}
+
+#[test]
+fn test_same_name_release_backups_have_distinct_labels_and_remote_keys() {
+    let mut app = TestApp::new();
+    let _guard = install_identity(&app, Some(&identity()));
+    let current = cloud_slot_name("Road Star");
+    let transport = FakeTransport::replying(json!({"saves": [
+        {"saveName": "Road Star", "revision": 73},
+        {"saveName": current, "revision": 2},
+        {"saveName": "Road Star - Career 2", "revision": 19}
+    ]}));
+    install_cloud(&mut app, transport, true);
+    let mut state = CloudBackupState::new(&mut app.ctx);
+    state.threaded = false;
+    let state = push(&mut app, state);
+    with_state::<CloudBackupState, _>(&state, |s| s.update(&mut app.ctx, 0.0));
+    let texts = labels::<CloudBackupState>(&state, &app.ctx);
+    let careers: Vec<_> = texts
+        .iter()
+        .filter(|t| t.starts_with("Road Star."))
+        .collect();
+    assert_eq!(careers.len(), 2, "{texts:?}");
+    assert!(texts
+        .iter()
+        .any(|t| t.starts_with("Road Star - Career 2.") && !t.contains("1.9 backup")));
+    let old_label = careers.iter().find(|t| t.contains("1.9 backup")).unwrap();
+    let new_label = careers.iter().find(|t| !t.contains("1.9 backup")).unwrap();
+    assert!(!new_label.contains("Career 2"), "{new_label}");
+    move_to::<CloudBackupState>(&mut app, &state, old_label);
+    press(&mut app, Key::Return);
+    let slot = app.state().unwrap();
+    assert_eq!(
+        with_state::<CloudSlotState, _>(&slot, |s| s.save_name.clone()),
+        "Road Star"
+    );
+    press(&mut app, Key::Escape);
+    move_to::<CloudBackupState>(&mut app, &state, new_label);
+    press(&mut app, Key::Return);
+    let slot = app.state().unwrap();
+    assert_eq!(
+        with_state::<CloudSlotState, _>(&slot, |s| s.save_name.clone()),
+        current
+    );
+}
+
+#[test]
+fn test_suffixed_slot_finds_and_uploads_the_plain_local_career() {
+    let mut app = TestApp::new();
+    let _guard = install_identity(&app, Some(&identity()));
+    let transport = FakeTransport::revisions();
+    install_cloud(&mut app, transport.clone(), true);
+    ff_core::models::profile::Profile::named("Road Star")
+        .save()
+        .unwrap();
+    let key = cloud_slot_name("Road Star");
+    let state = CloudSlotState::new(&mut app.ctx, &key, vec![a_revision()], None, None);
+    let slot = push(&mut app, state);
+
+    move_to::<CloudSlotState>(&mut app, &slot, "Back up this career now");
+    press(&mut app, Key::Return);
+    settle(&mut app, &slot);
+
+    assert_eq!(transport.posts().len(), 1);
+    assert_eq!(transport.posts()[0]["saveName"], key);
+    assert!(said(&app).contains("Backed up. The cloud copy now matches this computer's save."));
 }
 
 #[test]
@@ -148,7 +215,25 @@ fn slot_with_local_save(
 }
 
 fn stale_slot_under_parent(app: &mut TestApp) -> (SharedState, SharedState, IdentityGuard) {
-    let (parent, guard) = open_backup_menu(app, None);
+    let slot_name = cloud_slot_name("Road Star");
+    let guard = install_identity(app, Some(&identity()));
+    install_cloud(
+        app,
+        FakeTransport::replying(json!({
+            "saves": [
+                {"saveName": slot_name, "revision": 2, "createdAt": wall_time() * 1000.0},
+                {"saveName": cloud_slot_name("Night Runs"), "revision": 1, "createdAt": wall_time() * 1000.0},
+            ],
+            "publicSaveName": null,
+        })),
+        true,
+    );
+    let mut parent = CloudBackupState::new(&mut app.ctx);
+    parent.threaded = false;
+    let parent = push(app, parent);
+    assert!(with_state::<CloudBackupState, _>(&parent, |s| s.fetched()));
+    with_state::<CloudBackupState, _>(&parent, |s| s.update(&mut app.ctx, 0.0));
+
     let mut profile = ff_core::models::profile::Profile::named("Road Star");
     profile.set_money(4500.0);
     profile.save().unwrap();
@@ -158,13 +243,13 @@ fn stale_slot_under_parent(app: &mut TestApp) -> (SharedState, SharedState, Iden
     app.ctx
         .cloud_saves_service()
         .sync_state()
-        .record_synced_for_driver("Road Star", 1, &hash, &identity().driver_id);
+        .record_synced_for_driver(&slot_name, 1, &hash, &identity().driver_id);
 
     let mut slot = CloudSlotState::new(
         &mut app.ctx,
-        "Road Star",
+        &slot_name,
         vec![json!({
-            "saveName": "Road Star",
+            "saveName": slot_name,
             "revision": 2,
             "summary": "Road Star, level 1, 4,000 dollars"
         })],
@@ -495,7 +580,9 @@ fn test_restore_confirmation_describes_whether_a_local_save_is_replaced() {
             "createdAt": wall_time() * 1000.0,
             "summary": "level 7"
         });
-        let slot = CloudSlotState::new(&mut app.ctx, name, vec![entry], None, None);
+        let cloud_name = cloud_slot_name(name);
+        assert_ne!(cloud_name, name);
+        let slot = CloudSlotState::new(&mut app.ctx, &cloud_name, vec![entry], None, None);
         let slot = push(&mut app, slot);
         move_to::<CloudSlotState>(&mut app, &slot, "Restore the latest backup");
         app.clear_speech();

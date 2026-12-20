@@ -5,7 +5,9 @@
 use ff_core::sim::stop_lot::StopLot;
 use ff_core::sim::trip_models::RoadStop;
 use freight_fate::app::testing::TestApp;
-use freight_fate::states::base::Menu;
+use freight_fate::bindings::{Action, Chord, Rebind};
+use freight_fate::states::base::{InputEvent, Key, Menu, Mods};
+use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::DriveRef;
 use freight_fate::states::driving_rest_states::{ParkingFullState, RestFocus};
 
@@ -96,4 +98,63 @@ fn a_planned_break_lands_on_the_break_row_at_a_full_lot() {
             && spoken.ends_with("Take a 30-minute break. 1 of 5."),
         "{spoken}"
     );
+}
+
+#[test]
+fn a_full_lot_menu_takes_the_break_and_keeps_its_shortcut_out_of_the_cab() {
+    let mut app = TestApp::new();
+    let drive = a_drive_between(&mut app, "Denver", "Salt Lake City", "Full Lot");
+    let at = with_drive(&drive, |d| d.trip.position_mi);
+    assert_eq!(
+        app.ctx
+            .bindings
+            .set_chord(Action::SafeSpeed, Chord::shift(Key::D)),
+        Rebind::Done
+    );
+    assert_eq!(
+        app.ctx
+            .bindings
+            .set_chord(Action::Horn, Chord::plain(Key::D)),
+        Rebind::Done
+    );
+    app.ctx.settings.menu_accelerator_keys = true;
+    app.push_state(
+        ParkingFullState::with_drive(DriveRef::of(&drive), rest_area(at)).focused(RestFocus::Break),
+    );
+    app.handle_event(&InputEvent::key(Key::Return));
+    app.handle_event(&InputEvent::key_up(Key::Return));
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|line| line.starts_with("You took a 30-minute break.")));
+    assert!(app
+        .ctx
+        .state()
+        .unwrap()
+        .borrow()
+        .as_any()
+        .is::<ParkingFullState>());
+
+    // A fresh press must be able to sound the horn. With empty tanks a
+    // leaked menu repeat would be indistinguishable from a blocked blast.
+    with_drive(&drive, |d| d.trip.truck.set_air_ready(true));
+    app.handle_event(&InputEvent::key_text(Key::D, 'd'));
+    assert!(app
+        .ctx
+        .state()
+        .unwrap()
+        .borrow()
+        .as_any()
+        .is::<DrivingState>());
+    app.handle_event(&InputEvent::KeyDown {
+        key: Key::D,
+        mods: Mods::NONE,
+        text: Some('d'),
+        repeat: true,
+    });
+    assert!(!with_drive(&drive, |d| d.trip.truck.horn_on));
+
+    app.handle_event(&InputEvent::key_up(Key::D));
+    app.handle_event(&InputEvent::key(Key::D));
+    assert!(with_drive(&drive, |d| d.trip.truck.horn_on));
 }

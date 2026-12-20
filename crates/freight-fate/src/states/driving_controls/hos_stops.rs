@@ -5,7 +5,7 @@ use crate::speech::{DeliveryStatus, EventPriority};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{hos_mut_of, hos_of};
 use ff_core::models::jobs::hos_stops::{
-    nearest_sleep_stop_travel_min, plan_hos_stop, HosStopAdvice, StopPlanningRoute,
+    nearest_sleep_stop_travel_min, plan_hos_stop_ahead, HosStopAdvice, StopPlanningRoute,
 };
 use ff_core::models::jobs::route_drive_hours;
 use ff_core::speech_pacing::SpeechCategory;
@@ -171,10 +171,30 @@ impl DrivingState {
     }
 
     pub fn hos_stop_advice(&self, ctx: &GameContext) -> Option<HosStopAdvice> {
-        plan_hos_stop(
+        // Safe-parking grace already sends the driver to the nearest sleep
+        // stop; the legal-reach planner would call that stop out of reach
+        // and send them to the shoulder instead. Personal road trips burn zero
+        // hours of service, so the HOS reach planner stays silent.
+        if self.road_trip_off_duty(ctx) || hos_of(ctx).safe_parking_grace.is_active() {
+            return None;
+        }
+        plan_hos_stop_ahead(
             &self.stop_planning_route(ctx)?,
             hos_of(ctx),
             &ctx.settings.hos_mode,
+            self.trip.road_ahead_stays_in_canada(),
+        )
+    }
+
+    pub fn hos_sleep_stop_advice(&self, ctx: &GameContext) -> Option<HosStopAdvice> {
+        if self.road_trip_off_duty(ctx) || hos_of(ctx).safe_parking_grace.is_active() {
+            return None;
+        }
+        ff_core::models::jobs::hos_stops::plan_hos_sleep_stop_ahead(
+            &self.stop_planning_route(ctx)?,
+            hos_of(ctx),
+            &ctx.settings.hos_mode,
+            self.trip.road_ahead_stays_in_canada(),
         )
     }
 

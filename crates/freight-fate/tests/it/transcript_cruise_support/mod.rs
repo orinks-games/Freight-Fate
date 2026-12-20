@@ -81,6 +81,35 @@ pub fn bench_road_segments(
     time_scale: f64,
 ) {
     let city = drive.trip.route.cities[0].clone();
+    bench_road_segments_to(drive, limits, grades, time_scale, &city);
+}
+
+/// [`bench_road_segments`] as a highway between two different cities, so
+/// the road is a corridor rather than a facility approach: the posted-limit
+/// pacenote ("drops to") speaks only on a corridor.
+pub fn bench_corridor_segments(
+    drive: &mut DrivingState,
+    limits: &[(f64, f64)],
+    grades: &[(f64, f64, f64)],
+    time_scale: f64,
+) {
+    let origin = drive.trip.route.cities[0].clone();
+    let to = ["Indianapolis", "Nashville"]
+        .into_iter()
+        .find(|city| *city != origin)
+        .expect("two cities to choose from");
+    bench_road_segments_to(drive, limits, grades, time_scale, to);
+}
+
+fn bench_road_segments_to(
+    drive: &mut DrivingState,
+    limits: &[(f64, f64)],
+    grades: &[(f64, f64, f64)],
+    time_scale: f64,
+    to: &str,
+) {
+    let city = drive.trip.route.cities[0].clone();
+    let to = to.to_string();
     let miles = BENCH_MILES;
     let detail = CorridorDetail {
         speed_limits: limits
@@ -100,8 +129,8 @@ pub fn bench_road_segments(
             .collect(),
         ..Default::default()
     };
-    let leg = Leg::new(&city, &city, miles, "I 90", "flat", Vec::new()).with_detail(detail);
-    let route = Route::from_legs(vec![city.clone(), city], vec![leg]);
+    let leg = Leg::new(&city, &to, miles, "I 90", "flat", Vec::new()).with_detail(detail);
+    let route = Route::from_legs(vec![city, to], vec![leg]);
     let truck = drive.trip.truck.clone();
     let mut weather = WeatherSystem::new("heartland", Some(3), None, None, true);
     weather.current = WeatherKind::Clear;
@@ -146,11 +175,23 @@ pub fn start_drive(profile_name: &str) -> PlaytestHarness {
 /// built, which is where the Python cases that care about it set it: the trip
 /// takes its pacing at construction, so a later assignment lasts one tick.
 pub fn start_drive_scaled(profile_name: &str, time_scale: Option<f64>) -> PlaytestHarness {
+    start_drive_ranked(profile_name, time_scale, 0)
+}
+
+/// [`start_drive_scaled`] taking the first load from board row `job_rank`.
+pub fn start_drive_ranked(
+    profile_name: &str,
+    time_scale: Option<f64>,
+    job_rank: usize,
+) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
     if let Some(scale) = time_scale {
         harness.app.ctx.settings.time_scale = scale;
     }
-    harness.start_delivery(StartDelivery::named(profile_name));
+    harness.start_delivery(StartDelivery {
+        job_rank,
+        ..StartDelivery::named(profile_name)
+    });
     harness.with_drive(|d, _| {
         // The origin yard may carry a turn-level street chain; these feature
         // tests exercise highway machinery, so skip the departure chain.

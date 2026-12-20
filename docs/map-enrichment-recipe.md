@@ -427,6 +427,491 @@ building, so no corridor ships placeholder checkpoints or misses its
 endpoint truck stops. One PR per corridor, each a player-facing content drop
 with its own changelog line.
 
+## Building a Canadian corridor
+
+Proven on the 14 BC and Yukon legs of the Alaska Highway route and their two
+US-side mirrors (Blaine to Surrey, Tok to Whitehorse) on 2026-11-21. Every
+command below is a `cargo tools` command; nothing needs a server of our own.
+Cities and legs come first (one corridor PR adds them: slug, `spoken_city`,
+`state` as the two-letter province code, `country: "CA"`); this is what
+turns a new leg into a full one.
+
+### The cut (once per corridor batch)
+
+Geofabrik resets cloud connections, so stream the osm-pds planet. One bbox
+covers Canada and Alaska (`-170,41.6,-52,72`); the cut is about 10 GB and
+the download about 25 minutes. Fetch in 256 MB ranges in parallel (a single
+`curl` gets reset; the helper used for the pilot is `rangecat.py` in the
+project's `career-2.0-alpha` files, a 40-line ordered range fetcher) and
+pipe into osmium:
+
+```
+python3 rangecat.py https://osm-pds.s3.amazonaws.com/2026/planet-YYMMDD.osm.pbf <bytes> \
+  | osmium extract -s simple -b -170,41.6,-52,72 -F pbf - -o canada-alaska-raw.osm.pbf
+osmium tags-filter canada-alaska-raw.osm.pbf w/highway \
+  n/highway=motorway_junction,traffic_signals,stop,give_way n/barrier=toll_booth \
+  -o roads.osm.pbf                                       # about 1.8 GB
+osmium tags-filter canada-alaska-raw.osm.pbf r/boundary=administrative \
+  -o boundaries-all.osm.pbf                              # province and state lines
+```
+
+Check that every province and state relation you need is in the
+boundaries cut (`osmium tags-filter boundaries-all.osm.pbf r/admin_level=4`
+and list the names). The 2026-11-16 cut had no Ontario relation (r68841);
+fetch a missing one from the OSM API and merge it into the boundaries file
+before `reroute-enrich`, or that province's lines go missing.
+
+The planet date is the `YYMMDD` in the key; pass it as `--extract-date` on
+every tool, because the cut carries no header date. Keep the raw cut:
+`osm-landmarks` and `osm-villages` read tags the roads cut drops.
+
+### Per batch of legs, in order
+
+`L` is the legs as `from:to;from:to` slugs, both directions listed.
+
+```
+cargo tools reroute-leg --leg <from:to> --write          # once per leg
+cargo tools reroute-enrich --leg "$L" --pbf roads.osm.pbf --extract-date D \
+    --snapshot "OpenStreetMap planet file" \
+    --boundaries boundaries-all.osm.pbf --boundaries-read D --write
+cargo tools osm-lanes        --pbf roads.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-restrictions --pbf roads.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-landmarks    --pbf canada-alaska-raw.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-villages     --pbf canada-alaska-raw.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-speed-limits --pbf roads.osm.pbf --only "$L" --extract-date D \
+    --snapshot "OpenStreetMap planet file" --write
+cargo tools osm-exits        --pbf roads.osm.pbf --only "$L" --write
+cargo tools osm-exit-routes  --pbf canada-alaska-raw.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-stops        --pbf canada-alaska-raw.osm.pbf --only "$L"   # leads only
+cargo tools osm-stops        --stops docs/stops/canada-alaska.json --only "$L" --write
+cargo tools dem-profile      --only "$L" --pbf roads.osm.pbf --write
+cargo tools dem-terrain      --profiles .route-cache/dem/profiles --only "$L" --write  # Canadian legs
+cargo tools hpms-terrain     --only "$L" --write                                      # Alaska legs
+cargo tools hpms-traffic     --only "$L" --write
+cargo tools index-world --check
+cargo run -p ff-core --bin ff-bake -- --data-dir data --out dist/freight_fate/data/world.ffdata
+```
+
+`osm-exit-routes` runs after anything that rewrites exits (`osm-exits`,
+`reroute-enrich`): Ontario and Quebec sign a bare number ("255"), so it
+reads the raw cut's road route relations and names the road an exit
+signs (Route 255, A-20, Highway 8, County Road 31). Rerun it after either.
+
+`census-counties` is not run: Canada speaks province lines and no county
+lines for now. A leg with no `counties` is quiet, not broken.
+
+### What each step does north of the border
+
+- **Where it is filed.** A leg's road and gameplay layers go in the folder
+  of the country it starts in (`world_data/ca/geometry/bc.jsonl`,
+  `world_data/ca/gameplay/curves.jsonl`), from `world_data/index.json`. The
+  game and the bake read every country's folder.
+- **Route.** Valhalla truck costing, as in the US. Canadian labels match by
+  number ("Hwy 97" is BC 97, TCH 1, YH 16) or by name ("Alaska Highway").
+  A scaffold leg with no archived road carries from its route points.
+- **Border crossings need a pin.** The truck router avoids the Pacific
+  Highway crossing (513 miles for a 15-mile leg). `reroute-leg` refuses any
+  road more than 25 percent off the leg's miles; pin the port with
+  `route_via` on the approach road, one point per direction, and check the
+  maneuvers ride the port's road. Pass `--accept-miles` only for a real
+  change.
+- **Province lines.** Read from the admin_level 4 relations (English names,
+  so Quebec is "Quebec"). The international border is the same relations
+  meeting. A dip into the next province and back within half a mile is not
+  spoken (the Alaska Highway rides the 60th parallel past Lower Post).
+- **Cited names survive a reroute.** A checkpoint keeps its own source
+  (a port of entry's agency page, its OSM node) with a note on where it
+  now sits, and a line keeps the name the leg carried for it when the new
+  crossing is within 10 miles of the old one.
+- **Speed limits.** A bare number is km/h in Canada. The posting keeps
+  the sign's own number as `kmh` beside its `mph`, and the game drives the
+  sign exactly (kmh / 1.609344), so a 100 sign is "Speed limit 100." in
+  metric and 62 in imperial. A Canadian ramp advisory keeps its km/h too.
+  An untagged stretch stays an explicit gap (the
+  game's highway heuristic), not the province's statutory default: in the
+  pilot the untagged stretches were posted roads OpenStreetMap is silent on
+  (100 miles of the Hart Highway), where British Columbia's 80 km/h
+  default outside a municipality (Motor Vehicle Act s. 146(1)) would have
+  been wrong. A province goes in `UNPOSTED_DEFAULTS`
+  (`ff-tools/src/world/osm/region.rs`) only once its untagged ways are
+  shown to be unposted. Alaska's 55 mph is there already.
+- **Province lines speak short.** A line with no cited place says
+  "Crossing into Yukon."; the tool writes an empty place, never the line's
+  own name. A cited place is a plain phrase ("the Pacific Highway border
+  crossing", "Lower Post"). A leg that crosses one line more than twice has
+  its stays under 5 miles screened out at load, with their returns.
+- **Exits.** Every Canadian leg is read, whatever its label (there are no
+  Interstates); exits appear where the road is a freeway with
+  `motorway_junction` nodes, numbered as signed.
+- **Grades.** `dem-profile` reads the ground every 0.1 mile along the
+  archived road: Natural Resources Canada's MRDEM-30 terrain model in
+  Canada, USGS 3DEP 1/3 arc-second in Alaska and past the border. Both are
+  read over HTTP ranges and cached in `.route-cache/dem/tiles/`. Bridges
+  and tunnels tagged in `roads.osm.pbf` are bridged by a straight line, and
+  so is a lone reading more than 20 percent off both neighbours. It also
+  stores elevation samples: the 25-mile grid, the high point at each named
+  pass or summit, and each high or low point more than 200 ft off the line
+  (the storage tolerance). Without `--write` it prints how far the model
+  and the stored grades differ.
+- **Terrain.** No HPMS north of the border. `dem-terrain` derives the
+  class from relief, the median height range within a mile either side of
+  each tenth of a mile: rolling from 40 ft, mountainous from 100 ft. The
+  boundaries were fitted on 238 US legs against HPMS (67 percent mean
+  recall). Alaska legs keep HPMS; `dem-terrain` lists where relief
+  disagrees and writes nothing there.
+- **Published grades.** The model was checked against every agency grade
+  found. The load screen holds the two stretches marked "screen" to the
+  published figure (`POSTED_GRADE_MAX` in `ff-core/src/data/grades.rs`).
+
+  | Pass | Published | Model | Source |
+  |---|---|---|---|
+  | Rogers Pass, Hwy 1 | 6.0 | 6.0 | BC Ministry of Transportation grade profile `hwy_1_rogers_pass.pdf` |
+  | Kicking Horse, Hwy 1 (screen, Golden to the Alberta line) | 8 | 7.2 | BC Ministry of Transportation grade profile `hwy_1_kicking_horse.pdf` |
+  | Kootenay Pass, Hwy 3 | 7.4 | 7.3 | BC Ministry of Transportation grade profile `hwy_3_kootenay_pass.pdf` |
+  | Coquihalla, Hwy 5 (screen, Hope to Merritt) | 8.5 | 7.8 | BC Ministry of Transportation grade profile `hwy_5_coquihalla_pass.pdf`; TranBC, Snow Shed Hill 8 percent |
+  | Pennask Summit, Hwy 97C | 6.5 | 7.2 | BC Ministry of Transportation grade profile `hwy_97c_pennask_pass.pdf` |
+  | Summit Pass, Hwy 97 | 7.0 | 6.2 | BC Ministry of Transportation grade profile `hwy_97_summit_pass.pdf` |
+  | Atigun Pass, Dalton | 10 to 12 | 9.7 (IfSAR 5 m: 10.9 over a quarter mile) | BLM Dalton Highway Visitor Guide, 2024 |
+
+  The BC profiles are at
+  `https://www2.gov.bc.ca/assets/gov/driving-and-transportation/driving/elevations/`.
+  The model column is the steepest one-mile grade within 15 miles of the
+  pass. No Quebec or Maritime agency grade was found.
+- **Traffic.** No HPMS and no provincial table read yet: the leg keeps no
+  counts and the game assumes its road-class volume.
+- **Towns.** OpenStreetMap `place=town|village` and, on a leg touching
+  Canada, `place=city` (there is no GNIS checkpoint list north of the
+  border).
+- **Restrictions.** `maxheight` in metres and `maxweight` in tonnes are
+  read as they are in the US.
+
+### Stops (fuel, truck stops, rest areas)
+
+A stop is a promise the driver can pull in, so it comes from a curated
+list, never straight from OpenStreetMap. Two steps:
+
+1. **Leads.** `cargo tools osm-stops --pbf canada-alaska-raw.osm.pbf
+   --only "$L" [--near-mi 1.5]` prints every fuel station, rest area,
+   services area and truck parking near each leg's road, with its leg
+   mile, how far off it sits and the tags that matter (diesel, hgv,
+   opening hours, website). It writes nothing.
+2. **Curate, then place.** Add each stop to `docs/stops/canada-alaska.json`
+   (or a new list for another region) with `lat`, `lon`, the stop record
+   the game reads (`name`, `type`, `actions`, `services`, `parking`,
+   `vehicle_access`) and a `source` that says what was read, what was
+   derived and what was assumed. Then `cargo tools osm-stops --stops FILE
+   --only "$L" --write` puts each stop on every leg whose road passes
+   within its `reach_mi` (0.5 mile by default) and replaces that leg's
+   stops of the same name. A stop of a listed name on a leg the listed
+   stop is not within reach of is another stop and is kept, so a run
+   without `--only` touches only the legs the list covers; `--only` still
+   keeps a run to the corridor at hand. A stop on one side of a divided road carries
+   `heading` ("Northbound") and lands only on the legs headed that way.
+   Re-run it after a reroute; the miles follow the new road.
+
+Sources, in order:
+
+- **Provincial and territorial lists.** British Columbia publishes its
+  rest areas as open data (DataBC layer
+  `WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP` at
+  `openmaps.gov.bc.ca/geo/pub/wfs`), with fields for commercial trucks,
+  open year round, side and access. Take only rows that accommodate
+  commercial trucks. The ministry says drivers may sleep at any rest area
+  and asks for stays under eight hours (TranBC), so BC rest areas get
+  `sleep`. North of Fort Nelson the Alaska Highway is federal: Public
+  Services and Procurement Canada's Alaska Highway page lists the summer
+  and the winter fuel stops by kilometre, the best source for a season. Yukon's
+  511 rest-area feed needs a developer key; until one is set up, Yukon
+  rest areas come from OpenStreetMap (`operator=Government of Yukon`,
+  `opening_hours=24/7`). The Government of Yukon's monthly fuel price
+  survey (yukon.ca) prices diesel by community: a community priced in
+  February sells diesel in winter.
+- **Operator pages** for roadhouses and lodges, for diesel and season.
+- **OpenStreetMap** for position and for stations in towns, labelled as
+  read from OSM, with year round assumed and said so.
+
+**Seasons.** The game has no closed season for a stop, so a stop is placed
+only when it is open year round. Give a seasonal or unconfirmed stop a
+`season` ("May to September", "unconfirmed") and the tool leaves it out
+and prints it. Many Alaska Highway lodges close in winter or have closed
+for good; never place one on an old guidebook's word.
+
+**Truck access says how it was decided.** The game screens a fuel stop
+whose parking is not confirmed and whose name carries no truck word
+(truck, travel, plaza, cardlock and the like) to bobtail only, because a
+silent `tractor_trailer` is not a reading. A curated stop says which kind
+its access is with `vehicle_access_basis`: `read` when a source says
+trucks are served (an operator page, a provincial list, a truck stop
+directory), `assumed` when none says either way, with the reason in
+`source` (on a remote highway: its freight moves by tractor-trailer and
+these are its only diesel between the towns). The screen keeps a stated
+basis. `osm-stops` prints the read to assumed count and says so when most
+are assumed; the list keeps the count under `truck_access`. Look for the
+reading first.
+
+**A 10-hour break needs `sleep`.** Lodges and motels with fuel get
+`sleep` (`parking: "limited"`); a fuel-only station or a cardlock does
+not. A cardlock sells to account holders only; its `actions` are
+`fuel` alone, and its stop menu has no lot sleep and no motel.
+
+### What a Canadian city needs before a load can end there
+
+Dispatch offers a Canadian city to a US carrier's board (loads into Canada
+and back out; never Canada to Canada, see `models/jobs/cross_border.rs`),
+so every new city is a delivery the moment it lands. Fill each item for
+every city in the corridor PR; the seven BC and Yukon towns were checked
+against this list on 2026-11-22.
+
+- **A real freight site.** At least one `locations` entry that receives
+  freight, with `lat`/`lon`, explicit `ships` and `receives` and a
+  `source_note` naming the operator, the address and where the pin was
+  read (an OpenStreetMap way through Overpass is fine). A receive-only big
+  box (`retail_distribution`) or building centre
+  (`construction_materials_yard`) is enough for loads to end there; a
+  board in that city needs a site that ships (a port, a mill, a
+  cross-dock). A site that has closed is not a site: check the news.
+  Fuel and parking pins (`travel_center`, `truck_parking`) ship and
+  receive nothing, as before.
+- **Stamped warehouses, or none.** A city with no surveyed freight site
+  gets the template market a US city gets (a dry warehouse, a cross-dock
+  and what its market tags add), so it takes and ships loads from the day
+  it lands; the West corridor's 48 cities work this way. Once a city has
+  real freight sites, add its key to `CURATED_COMPLETE_MARKET_CITY_KEYS`
+  (`data/world_constants/template_gates.rs`) so the loader stops stamping
+  a template grain elevator or cross-dock nobody surveyed beside them; the
+  seven BC and Yukon towns are listed.
+- **Time zone.** `sim/timezones.rs` resolves the province by name. The
+  model has no daylight time, so Saskatchewan's year-round Central
+  Standard Time is plain Central and Yukon's year-round UTC-7 is plain
+  Mountain. A province split by a zone line (British Columbia's Peace
+  River and Northern Rockies districts keep Mountain Standard Time) gets a
+  split function with a test per side. Atlantic and Newfoundland time are
+  not in the table yet: the corridor that reaches them adds the zones.
+- **Diesel.** A row in `CANADA_DIESEL_CENTS_PER_L` (`models/economy.rs`)
+  for the province, from Statistics Canada table 18-10-0001-01 (the city
+  average the table names, labelled read or derived). The pump then says
+  the Canadian dollars a liter on its own.
+- **Weather.** Nothing to add. A Canadian city's country sends its live
+  weather and alerts to Environment Canada, never to the US Weather
+  Service, and Environment Canada's city page sites cover the country;
+  the nearest site is found by search at run time.
+- **Services, garage and parking.** The city's `travel_center` or
+  `truck_parking` pin with its spaces in the source note, as for the
+  Alaska Highway towns; `data/city_services.json` only if the city has a
+  source-backed service the pins do not cover.
+- **Customs, per crossing.** Every leg that crosses the border carries,
+  in both directions: a `border_crossing` record (`id`, `from_country`,
+  `to_country`, `ports`, `mode`, `cabotage`), and one `border` checkpoint
+  per side on the corridor (`name` as the port signs it, `at_mi`, `state`
+  of the side it stands on, `highway`, `lat`/`lon`, and a `source` with the
+  agency's office page and its commercial hours read). The booth is the
+  inbound country's checkpoint; the agency follows from the country. A
+  port whose commercial hours are not 24 hours goes in the source and on
+  the ROADMAP: the booth does not yet close.
+- **Region.** The table "Regions for Canadian cities" in the project's
+  `career-2.0-alpha/canada-network.md` is the one mapping; add your
+  provinces' rows to `classify_region` (`data/regions.rs`) exactly as
+  written there, with a test line per split. No new region key and no
+  spoken label: no picker reads a Canadian region until Canadian home
+  bases exist.
+- **Carriers.** Nothing per city: which carriers run to Canada is
+  `cross_border` in `data/carriers.json`. A new regional whose lanes reach
+  the new corridor's crossings gets the flag in the same PR.
+- **The save and the site.** A delivery records the city key; the public
+  profile reads city names from the game's export. Re-run
+  `cargo run -p ff-core --bin ff-invariants --
+  crates/ff-core/tests/profile_integrity_invariants.json` after adding
+  cities and say in the PR whether it changed, so orinks.net gets the
+  fresh file before testers back up.
+
+### Time
+
+For the 16 pilot legs together: routing 1 to 4 seconds a leg, enrich about
+4 minutes, lanes 41 s, restrictions 31 s, landmarks 270 s, villages 39 s
+(one read of each cut per tool). The cut, about 25 minutes, is the long
+pole.
+
+## Named bridges (`corridor.bridges`)
+
+The big bridges a leg drives over, by name, with their real span. The game
+puts a bridge joint at each end of the span (where the pavement layer has no
+structure there already), plays the river bed for the whole span when it is
+over water, and says "Crossing the Confederation Bridge." once as the truck
+drives onto it, under the rivers chatter switch.
+
+The cut needs the bridge tags a roads-only filter drops:
+
+```sh
+osmium tags-filter na.osm.pbf w/bridge w/man_made=bridge r/type=bridge \
+  w/waterway=river,canal,tidal_channel w/natural=coastline -o bridges.osm.pbf
+cargo tools osm-bridges --pbf bridges.osm.pbf --extract-date 2026-11-16          # dry run
+cargo tools osm-bridges --pbf bridges.osm.pbf --extract-date 2026-11-16 \
+  --scope all --only 'san_francisco_ca_us:santa_rosa_ca_us' --write  # one complete route
+```
+
+Every write requires a nonempty `--only` list of complete route identities.
+The list is an operator assertion that the extract covers each whole route;
+the tool does not infer coverage from PBF bounds or `--scope`. Scope intersects
+the selected routes, and a selected route with no placements removes its old
+bridge rows. Do not select a route the extract only partly covers. Dry runs
+and `--survey` discovery may omit `--only`.
+
+- A bridge is named by its own `bridge:name`, the `type=bridge` relation it
+  belongs to, or the `man_made=bridge` outline around it. A carrier way's
+  `name` is accepted only when it contains a recognized bridge word (`Bridge`,
+  `Skyway`, `Causeway`, `Viaduct` or `Pont`) and is not an excluded road or
+  ramp label; a road name alone is not treated as the bridge's name.
+- It is written when it is on the curated sheet, `docs/bridges/*.json`
+  (name, what it spans, its OpenStreetMap ways, relation or outline, the
+  legs expected to cross it, a citation), or when its real length reaches
+  the bar (`--bar-ft`, default in `world/layers/bridges/mod.rs`, with how it
+  was set). The dry run prints the counts by length band, how often the
+  game's five-mile spacing guard would silence one, and the sheet entries
+  no leg crosses. Add a bridge to the sheet rather than lowering the bar.
+- `--scope north` (the default) intersects `--only` with legs touching Canada
+  or Alaska; `--scope all` allows every selected leg. Scope does not establish
+  extract coverage.
+- The span is derived by projecting the bridge's ways onto the leg's
+  archived road (every vertex within 80 m, and running along it). After a
+  reroute, re-run it with `--only from:to`.
+- It removes the leg's hand-written `highway_marker` line that names a
+  bridge it writes, so one bridge has one line.
+- Re-bake and `ff-bake --check` afterwards.
+
+#### Targeted reroute verification (2026-11-23)
+
+Only the seven bridge-bearing legs whose archived routes changed were
+reprojected. OSM tags, names and coordinates were read for the known way and
+relation IDs through exact API requests, with bridge-local water queries; this
+was not a regional refresh. New spans are derived by the existing builder from
+those features and the current archived road, rescaled to the leg's source
+miles. The 80 m per-vertex rule was not changed. No span is carried for Murray
+Baker on Peoria–Springfield (its nearest OSM carrier vertex is 317.6 m from the
+current route) or Atchafalaya Basin on Lafayette–Baton Rouge (one vertex on
+each carrier is 80.2 m and 83.8 m away, so both fail the 80 m gate). Verified
+instances on other legs remain.
+
+Water associations not confirmed by the current bridge-local query remain
+inherited from the prior OSM planet source and are not newly verified; the
+affected source records say so. Do not change `over` or `water` by inference.
+On Tri-Cities–Seattle, unnamed `way/23615723` passes the geometry tests but has
+no current name, relation, outline or curated association, so the builder
+omits it before projection. The named Hadley span is still supported by its
+named carrier ways; this unnamed link adds no independent named span. The
+PR's earlier source listed it from the 2026-11-16 planet, but that extract is
+unavailable, so the prior association cannot be independently verified.
+
+## Building a new lower-48 leg or city
+
+Proven on the South Jersey roads (2 cities, 8 new legs, Newark to Trenton
+re-routed) on 2026-11-22. Lower-48 legs are stored ONE way, filed in the
+shard of the state they start in; the game drives the reverse. Every step
+below is a `cargo tools` command except the hand edits named.
+
+### The cut
+
+The same planet stream as the Canadian cut, with a bbox around the legs
+plus a margin (South Jersey: `-77.0,38.6,-73.8,41.1`). `osmium extract -s
+smart` cannot read standard input; use `-s simple`. Cut `roads.osm.pbf`
+and the boundaries from it as above, keep the raw cut, and fetch every state
+relation the legs touch from the OSM API if the cut lacks it (South Jersey
+merged r224951, r162110, r162109, r162112 and r61320). The planet date is
+`D` on every tool, because the cut carries no header date.
+
+### Cities and the leg scaffold (by hand)
+
+- A city: slug, `spoken_city`, two-letter `state`, `country: "US"`,
+  `region`, pin and its real freight sites, each with a source. A city whose
+  sites are all authored goes in `CURATED_COMPLETE_MARKET_CITY_KEYS`
+  (`crates/ff-core/src/data/world_constants/template_gates.rs`), or template
+  warehouses are stamped there.
+- A leg: `from`, `to`, the label it is known by, `miles` as a placeholder,
+  a two-point `route_points`, empty `stops` and `checkpoints`, and a
+  `source`. Do not write `divided` or `lanes` yet (see the hand step below).
+
+### Per batch of legs, in order
+
+`L` is the legs as `from:to;from:to`, one direction each, as stored.
+
+```
+cargo tools reroute-leg --leg <from:to> --write          # once per leg, about 20 s
+cargo tools reroute-enrich --leg "$L" --pbf roads.osm.pbf --extract-date D \
+    --snapshot "OpenStreetMap planet file" \
+    --boundaries boundaries.osm.pbf --boundaries-read D --write
+cargo tools osm-lanes        --pbf roads.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-restrictions --pbf roads.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-landmarks    --pbf raw.osm.pbf --only "$L" --extract-date D --write
+cargo tools osm-villages     --pbf raw.osm.pbf --only "$L" --extract-date D \
+    --boundaries boundaries.osm.pbf --write
+cargo tools osm-exits        --pbf roads.osm.pbf --only "$L" --extract-date D \
+    --snapshot "OpenStreetMap planet file" --any-label --write
+cargo tools osm-exit-routes  --pbf raw.osm.pbf --only "$L" --extract-date D --write
+cargo tools hpms-terrain     --only "$L" --write
+cargo tools hpms-traffic     --only "$L" --write
+cargo tools hpms-pavement    --only "$L" --write
+cargo tools osm-stops        --pbf raw.osm.pbf --only "$L"           # leads only
+cargo tools osm-stops        --stops docs/stops/<region>.json --only "$L" --write
+cargo tools census-counties  --shp tl_2021_us_county.shp --only "$L" --write
+cargo tools osm-speed-limits --pbf roads.osm.pbf --only "$L" --extract-date D \
+    --snapshot "OpenStreetMap planet file" --write          # LAST
+cargo tools index-world && cargo tools index-world --check
+cargo run -p ff-core --bin ff-bake -- --data-dir data --out /tmp/world.ffdata
+```
+
+What each of those needs to be told:
+
+- `osm-exits` needs `--extract-date` on an osmium cut, and `--any-label`
+  so a US or state highway that is a freeway for part of its length (NJ 55)
+  is read. Interstates and named freeways (Turnpike, Parkway, Expressway,
+  Thruway, Freeway) are read without it. It drops any exit within a mile of
+  a leg's end: when the road leaves the motorway there for the city, add
+  that exit by hand with a source that is not the tool's (the tool keeps a
+  hand-set record). Carneys Point to Wilmington's exit 6 is the example.
+- `osm-stops --stops`: a stop with a `heading` on a one-way stored leg is
+  placed for the drive that passes it, with `directions` forward or
+  reverse. Copy the readings from a record the stop already has elsewhere
+  (Jason's Law counts, "Confirmed a service plaza") into the stops list, or
+  the placed record replaces them and the stop tests fail.
+- `census-counties` without `--only` rewrites every leg it can, Canadian
+  crossings included.
+- `osm-speed-limits` writes a fold count the loader is tested against, so
+  run it after every other layer or the count goes stale.
+- `osm-speed-limits` reads the stored line about every quarter mile, on
+  straight road too: where two stored points lie far apart it reads between
+  them, so a change of limit lands where the way changes and not at the
+  next point miles on. A stored point reads the nearest posted way within
+  90 m, preferring the leg's own route number. A reading between points
+  reads only a way on the road both ends of its segment are on (a route
+  number or name in common, or the leg's own route number); finding none,
+  it is skipped and the last limit holds. A run over four miles with no
+  posted way at all becomes a gap.
+
+### By hand, after the tools
+
+- `divided`: no tool writes it. From `corridor.lane_segments`, the share of
+  miles that are one-way carriageways: 0.8 or more is `true`, 0.2 or less
+  `false`, anything between left out (the runtime infers from road class).
+- `crossings` (tunnel and bridge rules): copy the record from a leg whose
+  road runs through the same structure, and say so in its `basis`.
+- Toll events: price them from the authority's schedule; a booth that
+  collects one way carries `directions`. A ticket road is one event per
+  direction, at the exit booth that collects it.
+- The merge line's direction ("Merge onto I-295 South") comes from the
+  route number's parity and the two cities' latitudes. Where a leg's road
+  bends against that (I-295 over the Delaware Memorial Bridge), add the leg
+  to `SIGNED_AGAINST_ITS_ENDS` in `crates/ff-core/src/sim/trip_route_helpers.rs`.
+- Check each leg's label against the roads it rides (the label with the
+  most miles), and name its checkpoints' roads the same way.
+
+### What it costs a save
+
+A saved trip names its route by its city slugs (`route_cities`) and a
+position in miles; the legs are looked up again on load. Adding a city or a
+leg, or re-routing a leg with its miles kept, leaves every save valid.
+Removing or splitting a leg needs a `RETIRED_LEGS` entry
+(`crates/ff-core/src/data/retired_legs.rs`) so a save on the old leg still
+resolves.
+
 ## Spidering the network (finding new legs and cities)
 
 Distinct from enriching existing legs: this fills GAPS in the graph where a

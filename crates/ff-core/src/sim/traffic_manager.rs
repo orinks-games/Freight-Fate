@@ -13,21 +13,22 @@ use std::collections::HashSet;
 use sha2::{Digest, Sha256};
 
 use crate::data::world_models::{Leg, Route};
+use crate::models::country_words::CountryWords;
 use crate::pyfmt::fmt_f;
 use crate::pyrandom::PyRandom;
 use crate::sim::enforcement_posts::{seed_text, EnforcementPost};
 use crate::sim::hos::is_night;
-use crate::sim::through_town::held_road_mile;
+use crate::sim::through_town::{held_lane_mile, held_road_mile};
 use crate::sim::trip_models::{
-    corridor_speed_limit, hourly_volume_fraction, leg_aadt_at, leg_lane_count, leg_speed_limit_at,
-    TrafficContext, DEFAULT_LEG_LANES, DIRECTIONAL_SPLIT, MAX_DRIVABLE_LANES, RUSH_HOUR_WINDOWS,
-    TRAFFIC_LOOKAHEAD_MI,
+    hourly_volume_fraction, leg_aadt_at, leg_lane_count, leg_speed_limit_at, TrafficContext,
+    DEFAULT_LEG_LANES, DIRECTIONAL_SPLIT, RUSH_HOUR_WINDOWS, TRAFFIC_LOOKAHEAD_MI,
 };
 use crate::sim::vehicle::{AIR_DENSITY, G as GRAVITY_MPS2, MPS_TO_MPH};
 use crate::sim::weather::{effects, WeatherEffects, WeatherKind};
 use crate::speech_text::{brake_lights_cue, merging_traffic_cue, slow_lead_cue};
 
 mod beside;
+mod oncoming;
 mod platoon;
 mod vehicle;
 mod work_zone;
@@ -85,14 +86,20 @@ pub const SLOW_CALL_ECHO_MI: f64 = 1.0;
 /// looked for. Rural interstates have an exit every five to ten miles, so
 /// one is nearly always inside this; where none is, the drawn mile stands.
 pub const TURN_OFF_SEARCH_MI: f64 = 15.0;
-// The mirror check before a lane change: the target lane must be clear this
-// far ahead of the truck and this far behind its drive tires, or the arrival
-// is a sideswipe. Read by the dodge's own arrival check, by the lane-gap cue,
-// by the L key, and by the hazard call that names the open side -- one
-// authority, so no two of them can answer differently.
+// The mirror check before a lane change: the target lane is open when it is
+// clear this far ahead of the truck and this far behind its drive tires.
+// Read by the lane-gap cue, by the L key, by the hazard call that names the
+// open side, by the platoon and by the work-zone merge -- one authority, so
+// no two of them can answer differently. Whether an arrival actually touched
+// anything is a narrower question: `TrafficManager::vehicle_alongside`.
 pub const DODGE_CLEARANCE_AHEAD_MI: f64 = 0.35;
 pub const DODGE_CLEARANCE_BEHIND_MI: f64 = 0.15;
-/// How much wider than the sideswipe test a spoken "open" looks. Positional
+/// DERIVED: the slack at each end of the truck within which an arrival in a
+/// lane counts as contact. One passenger car length: the AASHTO P design
+/// vehicle's 19 ft overall (Green Book 2018 Table 2-1a). A vehicle further
+/// off than that is in the lane, not against the truck.
+pub const CONTACT_MARGIN_FT: f64 = 19.0;
+/// How much wider than the mirror check a spoken "open" looks. Positional
 /// slack for what the look-ahead below cannot see -- a vehicle braking harder
 /// inside the horizon than its current speed says. Every mile of it makes the
 /// cue quieter, never more permissive.
@@ -118,6 +125,23 @@ const MERGE_SAFE_HEADWAY_S: f64 = 4.0;
 /// vehicle: nobody shares a whole corridor with you.
 pub const EXIT_AFTER_MIN_MI: f64 = 2.5;
 pub const EXIT_AFTER_MAX_MI: f64 = 11.0;
+
+/// How far behind the truck a courteous driver in the signaled lane keeps
+/// yielding (or shifting left) so the player's `vehicle_in_lane` clearance
+/// check opens cleanly rather than getting re-blocked by early re-acceleration.
+pub const SIGNAL_COURTESY_BEHIND_MI: f64 = 0.45;
+
+/// Deterministic courtesy trait for a bubble vehicle key (~75% of drivers
+/// yield or change lanes when the player signals into their lane; ~25% hold
+/// steady so merging still requires checking mirrors).
+pub fn courteous_to_signal(key: &str) -> bool {
+    let mut hash: u64 = 0xcbf29ce484222325;
+    for byte in key.as_bytes() {
+        hash ^= *byte as u64;
+        hash = hash.wrapping_mul(0x100000001b3);
+    }
+    !hash.is_multiple_of(4)
+}
 
 /// What each intent is doing, as a share of the road's posted limit.
 ///
@@ -151,6 +175,32 @@ pub fn traffic_speed_shares(intent: &str) -> (f64, f64) {
         other => panic!("unknown traffic intent {other:?}"),
     }
 }
+/// The lane a drawn vehicle takes on a road `count` lanes wide: see
+/// [`TrafficManager::intent_lane_for`]. Where it sits inside its half
+/// follows where its share sits inside its intent's band, so the fastest of
+/// a band is furthest left and the same draw always lands in the same lane.
+pub fn lane_for_draw(count: i64, intent: &str, limit_share: f64, vehicle_class: &str) -> i64 {
+    if count <= 1 {
+        return 0;
+    }
+    let (low, high) = traffic_speed_shares(intent);
+    let place = ((limit_share - low) / (high - low)).clamp(0.0, 1.0);
+    // The right half: the right lane alone up to three lanes, then the lanes
+    // up to the middle.
+    let right_top = if count >= 4 { (count - 1) / 2 } else { 0 };
+    let lane = if intent == "passing" {
+        let bottom = count / 2;
+        bottom + (place * (count - 1 - bottom) as f64).round() as i64
+    } else {
+        (place * right_top as f64).round() as i64
+    };
+    if count >= 3 && matches!(vehicle_class, "semi" | "box truck") {
+        lane.min(1)
+    } else {
+        lane
+    }
+}
+
 /// The floor is a share of the limit, not one absolute number: the bottom
 /// of the ordinary band. A braker inside a congestion zone runs at the
 /// zone's own pace, which is set separately and may be lower.
@@ -219,6 +269,29 @@ pub const FREEWAY_CLASSES: [(&str, f64); 13] = [
     ("car hauler", 0.15),
     ("service vehicle", 0.3),
 ];
+
+/// A traffic class's own length, bumper to bumper, for the sideswipe test.
+///
+/// READ: the AASHTO design vehicle each class is closest to (Green Book 2018
+/// Table 2-1a): P, 19 ft, for the passenger vehicles; SU-30, 30 ft, for a box
+/// truck or a service vehicle; BUS-40, 40.5 ft; MH, the motor home, 30 ft;
+/// WB-67, 73.5 ft, for every tractor-trailer. ASSUMED: a motorcycle, which the
+/// Green Book has no design vehicle for, 7 ft, and P for a class this table
+/// does not name.
+///
+/// `TrafficVehicle::length_mi` is a quarter mile for every vehicle, the
+/// spacing the following and platoon logic were tuned on, so it cannot say
+/// whether a vehicle is alongside the truck.
+pub fn body_length_ft(vehicle_class: &str) -> f64 {
+    match rig_class(vehicle_class) {
+        "box truck" | "service vehicle" => 30.0,
+        "bus" => 40.5,
+        "RV" => 30.0,
+        "semi" => crate::sim::cross_traffic::COMBINATION_LENGTH_FT,
+        "motorcycle" => 7.0,
+        _ => 19.0,
+    }
+}
 
 /// One draw from [`FREEWAY_CLASSES`].
 pub(crate) fn freeway_class(rng: &mut PyRandom) -> &'static str {
@@ -350,6 +423,9 @@ pub struct TrafficManager {
     pub player_lane: i64,
     /// The lane a tap-change is moving INTO, or None the rest of the time.
     pub player_lane_target: Option<i64>,
+    /// The lane the player is signaling or steering toward, so courteous
+    /// vehicles behind in that lane can ease off to open a merge gap.
+    pub player_signal_lane: Option<i64>,
     /// The lane roadwork has coned off where the truck is, in the truck's
     /// lane numbering, mirrored by the trip each frame (`work_zone.rs`).
     pub closed_lane: Option<i64>,
@@ -394,6 +470,7 @@ impl TrafficManager {
             braking_zones: Vec::new(),
             player_lane: 0,
             player_lane_target: None,
+            player_signal_lane: None,
             closed_lane: None,
             held_road: Vec::new(),
             empty_real_time_s: 0.0,
@@ -570,7 +647,7 @@ impl TrafficManager {
                 // Passing traffic lives in the left lane where the road has
                 // one; everyone else holds the right lane, where trucks are
                 // supposed to be.
-                let lane = self.intent_lane_at(intent, position_mi);
+                let lane = self.intent_lane_for(intent, position_mi, limit_share, vehicle_class);
                 // Nobody shares a whole corridor with you -- the same rule the
                 // rolling bubble already applied. Without it the route's
                 // opening population was permanent: a slow vehicle placed at
@@ -603,6 +680,16 @@ impl TrafficManager {
     /// enforcement layer's own cues. The intent is `patrolling`, not
     /// `cruising`, so the trooper pass-by sound can actually play.
     pub fn add_enforcement_traffic(&mut self, posts: &[EnforcementPost]) {
+        self.add_enforcement_traffic_in(posts, |_| CountryWords::Us);
+    }
+
+    /// [`TrafficManager::add_enforcement_traffic`], with each patrol car
+    /// told the police words of the country its post is in.
+    pub fn add_enforcement_traffic_in(
+        &mut self,
+        posts: &[EnforcementPost],
+        police_words_at: impl Fn(f64) -> CountryWords,
+    ) {
         let mut existing_keys: HashSet<String> =
             self.vehicles.iter().map(|v| v.key.clone()).collect();
         for post in posts {
@@ -615,7 +702,7 @@ impl TrafficManager {
             }
             // A roving patrol runs with traffic, which is the posted number.
             let speed = self.posted_limit_at(post.at_mi);
-            self.vehicles.push(TrafficVehicle::new(
+            let mut vehicle = TrafficVehicle::new(
                 &key,
                 post.at_mi,
                 speed,
@@ -623,7 +710,9 @@ impl TrafficManager {
                 0,
                 "patrolling",
                 "state trooper",
-            ));
+            );
+            vehicle.police_words = police_words_at(post.at_mi);
+            self.vehicles.push(vehicle);
             existing_keys.insert(key);
         }
         sort_by_position(&mut self.vehicles);
@@ -640,7 +729,12 @@ impl TrafficManager {
                 continue;
             }
             let gap_mi = vehicle.position_mi - position_mi;
-            if gap_mi < -vehicle.length_mi || gap_mi > TRAFFIC_LOOKAHEAD_MI {
+            // Ahead means the vehicle's body reaches past the truck's front.
+            // Its quarter-mile `length_mi` is spacing, not a body: read here
+            // it made a car landing behind the truck the lead, and cruise
+            // slowed for a car it was pulling away from (2026-12-09).
+            let body_mi = body_length_ft(&vehicle.vehicle_class) / 5280.0;
+            if gap_mi < -body_mi || gap_mi > TRAFFIC_LOOKAHEAD_MI {
                 continue;
             }
             let context_gap_mi = gap_mi.max(0.0);
@@ -658,11 +752,7 @@ impl TrafficManager {
     }
 
     pub fn gap_text(&self, miles: f64) -> String {
-        if self.imperial {
-            format!("{} miles", fmt_f(miles, 1))
-        } else {
-            format!("{} kilometers", fmt_f(miles * 1.609344, 1))
-        }
+        crate::units::spoken_gap(miles, self.imperial)
     }
 
     pub fn speed_value(&self, mph: f64) -> String {
@@ -750,9 +840,11 @@ impl TrafficManager {
         let pace = 10.0_f64.max(zone_limit_mph);
         let anchor = (position_mi + 0.25).max(zone_start_mi + 0.2);
         let mut added = Vec::new();
-        let count = rng.randint(3, 5);
+        // Every lane jams, not two of them, at the density two lanes always
+        // had: three to five vehicles per two lanes.
+        let lanes = self.lane_count_at(anchor).max(2);
+        let count = (rng.randint(3, 5) * lanes + 1) / 2;
         for i in 0..count {
-            let lane = i % 2;
             let speed = 6.0_f64.max(pace + rng.uniform(-9.0, 4.0));
             let position = anchor + i as f64 * rng.uniform(0.25, 0.6);
             let intent = if i == 0 {
@@ -761,6 +853,14 @@ impl TrafficManager {
                 *rng.choice(&["following", "cruising"])
             };
             let vehicle_class = *rng.choice(&["car", "car", "semi", "box truck"]);
+            // On three lanes or more, semis and box trucks queue in the two
+            // right lanes, as they do in open traffic.
+            let heavy = matches!(vehicle_class, "semi" | "box truck");
+            let lane = if heavy && lanes >= 3 {
+                i % 2
+            } else {
+                i % lanes
+            };
             // A jam vehicle belongs to its jam: it keeps the injected crawl
             // (no road-speed draw -- the posted limit under it is the OPEN
             // road's, and a draw would dissolve the jam on the spot), and it
@@ -803,7 +903,7 @@ impl TrafficManager {
         let mut nearest: Option<&TrafficVehicle> = None;
         let mut nearest_gap = f64::INFINITY;
         for vehicle in &self.vehicles {
-            if vehicle.lane != lane {
+            if vehicle.oncoming || vehicle.lane != lane {
                 continue;
             }
             let gap = vehicle.position_mi - position_mi;
@@ -819,6 +919,45 @@ impl TrafficManager {
         nearest
     }
 
+    /// The vehicle in `lane` that a truck arriving there touches: the
+    /// sideswipe test.
+    ///
+    /// Contact needs a vehicle alongside (owner, 2026-12-09). Positions are
+    /// route miles, and the two ends are not the same point: the truck's
+    /// `position_mi` is its FRONT bumper and it runs `rig_length_mi` back
+    /// from there; a traffic vehicle's `position_mi` is its REAR bumper and
+    /// its body ([`body_length_ft`]) runs forward from there, as
+    /// `lead_vehicle` and the platoon read it. A vehicle whose body overlaps
+    /// the truck's span, widened by `CONTACT_MARGIN_FT` at each end, is hit. The
+    /// mirror check (`vehicle_in_lane` with the `DODGE_CLEARANCE_*` window)
+    /// says whether the lane is open, and reaches a third of a mile ahead:
+    /// it called a truck landing a few hundred feet behind a car a
+    /// collision. A landing that close is the lead-vehicle logic's to handle.
+    pub fn vehicle_alongside(
+        &self,
+        position_mi: f64,
+        lane: i64,
+        rig_length_mi: f64,
+    ) -> Option<&TrafficVehicle> {
+        let margin_mi = CONTACT_MARGIN_FT / 5280.0;
+        let front_mi = position_mi + margin_mi;
+        let rear_mi = position_mi - rig_length_mi - margin_mi;
+        self.vehicles
+            .iter()
+            .filter(|vehicle| !vehicle.oncoming && vehicle.lane == lane)
+            // A vehicle's position is its rear bumper; its body runs forward
+            // from there.
+            .filter(|vehicle| {
+                let body_mi = body_length_ft(&vehicle.vehicle_class) / 5280.0;
+                vehicle.position_mi <= front_mi && vehicle.position_mi + body_mi >= rear_mi
+            })
+            .min_by(|a, b| {
+                (a.position_mi - position_mi)
+                    .abs()
+                    .total_cmp(&(b.position_mi - position_mi).abs())
+            })
+    }
+
     /// Civilian vehicles close by and holding roughly the truck's speed:
     /// traffic cover. Marked units do not count.
     pub fn pack_neighbours(
@@ -830,7 +969,7 @@ impl TrafficManager {
     ) -> i64 {
         let mut count = 0;
         for vehicle in &self.vehicles {
-            if vehicle.vehicle_class == "state trooper" {
+            if vehicle.oncoming || vehicle.vehicle_class == "state trooper" {
                 continue;
             }
             if (vehicle.position_mi - position_mi).abs() > radius_mi {
@@ -896,9 +1035,9 @@ impl TrafficManager {
     /// exist, where it could never be the lead the driver has to deal with
     /// and where its pass-by whoosh panned to a side of a road with no side.
     pub fn lane_count_at(&self, mile: f64) -> i64 {
-        let mile = held_road_mile(&self.held_road, mile);
+        let mile = held_lane_mile(&self.held_road, mile);
         match self.leg_offset_forward_at(mile) {
-            Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+            Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
             None => DEFAULT_LEG_LANES,
         }
     }
@@ -925,22 +1064,41 @@ impl TrafficManager {
     }
 
     /// [`TrafficManager::lane_count_at`] for an already resolved leg.
-    fn lane_count_on(leg: &Leg, offset: f64) -> i64 {
-        for seg in leg.lane_segments() {
-            if seg.start_mi <= offset && offset <= seg.end_mi {
-                return 1.max(MAX_DRIVABLE_LANES.min(seg.your_side()));
-            }
+    fn lane_count_on(leg: &Leg, offset: f64, forward: bool) -> i64 {
+        if let Some((lanes, _)) = leg.lanes_toward(offset, forward) {
+            return lanes.max(1);
         }
         if leg.divided == Some(false) {
             return 1;
         }
-        MAX_DRIVABLE_LANES.min(leg_lane_count(Some(leg)))
+        leg_lane_count(Some(leg)).max(1)
     }
 
-    /// The lane a vehicle with this intent takes here. Passing traffic lives
-    /// in the left lane where the road has one, and in the only lane there is
-    /// where it does not.
+    /// The lane a vehicle with this intent takes here, drawn at the middle
+    /// of its intent's speed band. See [`TrafficManager::intent_lane_for`].
     pub fn intent_lane_at(&self, intent: &str, mile: f64) -> i64 {
+        let (low, high) = traffic_speed_shares(intent);
+        self.intent_lane_for(intent, mile, (low + high) / 2.0, "car")
+    }
+
+    /// The lane a vehicle with this intent, speed share and class takes
+    /// here. Faster traffic sits further left (owner approved, 2026-12-09):
+    /// passing traffic in the left half of the road, the fastest of it in
+    /// the left lane, and everyone else in the right half, the faster of them
+    /// further from the right lane. On three or more lanes a semi or box
+    /// truck is drawn in the two right lanes whatever its intent, the way
+    /// trucks drive; that is where trucks are placed, not a rule the player
+    /// is held to.
+    ///
+    /// Two lanes your side come out as they always have: passing traffic in
+    /// the left lane, the rest in the right lane.
+    pub fn intent_lane_for(
+        &self,
+        intent: &str,
+        mile: f64,
+        limit_share: f64,
+        vehicle_class: &str,
+    ) -> i64 {
         if intent == "merging" {
             // -1 is the ramp beside the right lane. It is deliberately not a
             // drivable player lane: update() keeps the vehicle there until a
@@ -948,10 +1106,7 @@ impl TrafficManager {
             // truck and making the player solve the NPC's yield sign.
             return -1;
         }
-        if intent != "passing" {
-            return 0;
-        }
-        (self.lane_count_at(mile) - 1).clamp(0, 1)
+        lane_for_draw(self.lane_count_at(mile), intent, limit_share, vehicle_class)
     }
 
     /// The posted limit for a car here -- the posted number rather than the
@@ -966,10 +1121,20 @@ impl TrafficManager {
 
     /// [`TrafficManager::posted_limit_at`] for an already resolved leg.
     fn posted_limit_on(leg: &Leg, offset: f64) -> f64 {
-        if let Some(baked) = leg_speed_limit_at(leg, offset) {
+        use crate::sim::limit_gaps::{before_first_posting, capping_posting};
+        // Short of the first posting, the first one long enough to be
+        // played holds only where it caps the road before it, as the truck
+        // reads it.
+        let at = if before_first_posting(leg, offset) {
+            capping_posting(leg, offset).map(|p| p.at_mi)
+        } else {
+            Some(offset)
+        };
+        if let Some(baked) = at.and_then(|at| leg_speed_limit_at(leg, at)) {
             return baked;
         }
-        crate::sim::limit_gaps::unposted_limit(leg, offset, corridor_speed_limit(&leg.highway, ""))
+        let open_road = crate::sim::limit_gaps::open_road_mph(leg, offset, "");
+        crate::sim::limit_gaps::unposted_limit(leg, offset, open_road)
     }
 
     /// Signed grade at a route mile, positive uphill in the direction of
@@ -1190,6 +1355,13 @@ impl TrafficManager {
             // this cell of it is carrying somebody.
             let density = self.leg_density(leg, night, Some(mile));
             if rng.random() > density {
+                if self.vehicles.len() < MAX_BUBBLE_VEHICLES {
+                    if let Some(oncoming) =
+                        self.oncoming_for_cell(cell, density, position_mi, &mut rng)
+                    {
+                        self.vehicles.push(oncoming);
+                    }
+                }
                 continue;
             }
             let behind = mile < position_mi;
@@ -1227,7 +1399,7 @@ impl TrafficManager {
             let vehicle_class = freeway_class(&mut rng);
             let (limit_share, governor) = Self::intent_speed_draw(intent, &mut rng, vehicle_class);
             let speed = self.road_speed_mph(mile, limit_share, governor, 0.0);
-            let lane = self.intent_lane_at(intent, mile);
+            let lane = self.intent_lane_for(intent, mile, limit_share, vehicle_class);
             let exit_at =
                 self.turn_off_mile(mile + rng.uniform(EXIT_AFTER_MIN_MI, EXIT_AFTER_MAX_MI));
             self.vehicles.push(
@@ -1249,6 +1421,12 @@ impl TrafficManager {
                     break;
                 }
                 self.vehicles.push(vehicle);
+            }
+            if self.vehicles.len() < MAX_BUBBLE_VEHICLES {
+                if let Some(oncoming) = self.oncoming_for_cell(cell, density, position_mi, &mut rng)
+                {
+                    self.vehicles.push(oncoming);
+                }
             }
         }
     }
@@ -1307,7 +1485,7 @@ impl TrafficManager {
         // behind arrival keeps the normal passing-lane draw and is heard as
         // it overtakes.
         let lane = if behind_player {
-            self.intent_lane_at(intent, mile)
+            self.intent_lane_for(intent, mile, limit_share, vehicle_class)
         } else {
             self.player_lane
         };
@@ -1380,17 +1558,24 @@ impl TrafficManager {
             // vehicle where this frame found it, so resolve that leg once.
             let road = self.leg_offset_forward_at(vehicle.position_mi);
             // Past a town on the Interstate: its lanes and its posting.
-            let held_mi = held_road_mile(&self.held_road, vehicle.position_mi);
+            let held_mi = held_lane_mile(&self.held_road, vehicle.position_mi);
             let lane_road = if held_mi == vehicle.position_mi {
                 road
             } else {
                 self.leg_offset_forward_at(held_mi)
             };
             let lanes_here = match lane_road {
-                Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+                Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
                 None => DEFAULT_LEG_LANES,
             };
-            let posted_here = match lane_road {
+            // A passed town keeps its lanes but runs the held limit.
+            let limit_mi = held_road_mile(&self.held_road, vehicle.position_mi);
+            let limit_road = if limit_mi == held_mi {
+                lane_road
+            } else {
+                self.leg_offset_forward_at(limit_mi)
+            };
+            let posted_here = match limit_road {
                 Some((leg, offset, _)) => Self::posted_limit_on(leg, offset),
                 None => DEFAULT_LIMIT_MPH,
             };
@@ -1398,6 +1583,18 @@ impl TrafficManager {
                 Some((leg, offset, forward)) => Self::grade_pct_on(leg, offset, forward),
                 None => 0.0,
             };
+            if vehicle.oncoming {
+                vehicle.position_mi -= vehicle.speed_mph.max(0.0) * game_hours;
+                vehicle.lane = -1;
+                vehicle.visual_lane = 1.0;
+                vehicle.relative_lane = -1;
+                let still_two_lane = self.is_undivided_two_lane_at(vehicle.position_mi);
+                let rel_mi = vehicle.position_mi - position_mi;
+                if rel_mi >= -1.0 && (still_two_lane || rel_mi < 0.3) {
+                    kept.push(vehicle);
+                }
+                continue;
+            }
             // Any vehicle still on the ramp, not only one labelled merging: a
             // merger that reached road speed while yielding is relabelled
             // cruising below, and under the old test it then rode the ramp
@@ -1543,10 +1740,23 @@ impl TrafficManager {
             // What is ahead in this lane, and whether to go round it or sit
             // behind it (`platoon.rs`): decided on the road as the frame
             // found it, before this vehicle moves.
-            let follow = self.see_the_road(&company, index, &mut vehicle, lanes_here);
+            let follow = self.see_the_road(&company, index, &mut vehicle, lanes_here, position_mi);
+            vehicle.slew_visual_lane(dt);
             vehicle.relative_lane = self.player_lane - vehicle.lane;
             let pace = follow.as_ref().map_or(f64::INFINITY, |f| f.pace_mph);
-            let target = vehicle.target_speed_mph.min(climb).min(pace);
+            let signal_yield_mph = if self.player_signal_lane == Some(vehicle.lane)
+                && (-SIGNAL_COURTESY_BEHIND_MI..=-0.015).contains(&gap)
+                && courteous_to_signal(&vehicle.key)
+            {
+                (self.truck_speed_mph.abs() * 0.85).max(25.0)
+            } else {
+                f64::INFINITY
+            };
+            let target = vehicle
+                .target_speed_mph
+                .min(climb)
+                .min(pace)
+                .min(signal_yield_mph);
             let delta = target - vehicle.speed_mph;
             vehicle.speed_mph += (-6.0 * dt).max((4.0 * dt).min(delta));
             vehicle.position_mi += vehicle.speed_mph.max(0.0) * game_hours;

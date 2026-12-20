@@ -19,6 +19,9 @@ use sdl2::keyboard::Keycode;
 use crate::states::base::InputEvent;
 use crate::touch::recognizer::{Recognizer, Tuning};
 use crate::touch::{fingers, Gesture, TouchInput};
+use crate::touch::{FingerEvent, FingerKind};
+use ff_core::touch::keyboard::{passes_over_keys, takes_the_finger, Gate};
+use ff_core::touch::recognizer::Stroke;
 
 /// Haptics on or off, from the Touch gestures settings.
 static HAPTICS: AtomicBool = AtomicBool::new(true);
@@ -43,6 +46,11 @@ pub(crate) struct AndroidTouch {
     density: f32,
     keyboard: Option<bool>,
     keyboard_checked_ms: Option<u32>,
+    /// A text field has the talking keyboard up: one finger types, and its
+    /// events go to the field as they are.
+    talking_keyboard: bool,
+    /// What the talking keyboard hears of the fingers: nothing of a flick.
+    gate: Gate,
 }
 
 impl AndroidTouch {
@@ -54,6 +62,18 @@ impl AndroidTouch {
             density: if density > 0.0 { density } else { 1.0 },
             keyboard: None,
             keyboard_checked_ms: None,
+            talking_keyboard: false,
+            gate: Gate::Idle,
+        }
+    }
+
+    /// Follow the active screen: a text field with the talking keyboard up
+    /// gets the raw fingers, and only the gestures that pass over the keys.
+    pub(crate) fn set_talking_keyboard(&mut self, on: bool) {
+        if on != self.talking_keyboard {
+            log::info!("touch: talking keyboard {}", if on { "up" } else { "down" });
+            self.talking_keyboard = on;
+            self.gate = Gate::Idle;
         }
     }
 
@@ -81,6 +101,7 @@ impl AndroidTouch {
             .any(|event| matches!(event, InputEvent::WindowFocusLost))
         {
             self.recognizer.cancel();
+            self.gate = Gate::Idle;
             touch.release_into(&mut events);
         }
         let mut gestures: Vec<Gesture> = Vec::new();
@@ -95,8 +116,11 @@ impl AndroidTouch {
                     y,
                     ..
                 } => {
-                    let (x, y) = self.points(x * width, y * height);
-                    self.recognizer.down(finger_id, x, y, seconds(timestamp));
+                    let (px, py) = self.points(x * width, y * height);
+                    self.recognizer.down(finger_id, px, py, seconds(timestamp));
+                    let stroke = self.recognizer.stroke(finger_id, seconds(timestamp));
+                    let finger = finger_event(finger_id, FingerKind::Down, x, y, timestamp);
+                    self.keys(&mut events, finger, stroke);
                 }
                 Event::FingerMotion {
                     timestamp,
@@ -105,8 +129,11 @@ impl AndroidTouch {
                     y,
                     ..
                 } => {
-                    let (x, y) = self.points(x * width, y * height);
-                    self.recognizer.moved(finger_id, x, y, seconds(timestamp));
+                    let (px, py) = self.points(x * width, y * height);
+                    self.recognizer.moved(finger_id, px, py, seconds(timestamp));
+                    let stroke = self.recognizer.stroke(finger_id, seconds(timestamp));
+                    let finger = finger_event(finger_id, FingerKind::Move, x, y, timestamp);
+                    self.keys(&mut events, finger, stroke);
                 }
                 Event::FingerUp {
                     timestamp,
@@ -115,8 +142,19 @@ impl AndroidTouch {
                     y,
                     ..
                 } => {
-                    let (x, y) = self.points(x * width, y * height);
-                    self.recognizer.up(finger_id, x, y, seconds(timestamp));
+                    let (px, py) = self.points(x * width, y * height);
+                    self.recognizer.up(finger_id, px, py, seconds(timestamp));
+                    // A finger that lifts at the end of a flick up or down
+                    // was moving the cursor, not choosing a key.
+                    let lifted = gestures.len();
+                    gestures.extend(self.recognizer.drain());
+                    let stroke = if gestures[lifted..].iter().any(|&g| takes_the_finger(g)) {
+                        Stroke::Flicking
+                    } else {
+                        Stroke::Exploring
+                    };
+                    let finger = finger_event(finger_id, FingerKind::Up, x, y, timestamp);
+                    self.keys(&mut events, finger, stroke);
                 }
                 // Android's back (the back gesture or button), trapped so it
                 // does not close the game: it goes back, as the two-finger
@@ -130,7 +168,17 @@ impl AndroidTouch {
             }
         }
         self.recognizer.tick(seconds(now_ms));
+        if let Some(finger) = self.gate.finger() {
+            let (gate, heard) = self
+                .gate
+                .settle(self.recognizer.stroke(finger, seconds(now_ms)));
+            self.gate = gate;
+            self.hand_over(&mut events, heard);
+        }
         gestures.extend(self.recognizer.drain());
+        if self.talking_keyboard {
+            gestures.retain(|&gesture| passes_over_keys(gesture));
+        }
         for gesture in gestures {
             if HAPTICS.load(Ordering::Relaxed) {
                 if let Some(haptic) = gesture.haptic() {
@@ -140,6 +188,22 @@ impl AndroidTouch {
             events.extend(touch.handle(gesture).events);
         }
         events
+    }
+
+    /// Hand a finger to the talking keyboard, if it is up, through the gate
+    /// that keeps flicks from it.
+    fn keys(&mut self, events: &mut Vec<InputEvent>, finger: FingerEvent, stroke: Stroke) {
+        if self.talking_keyboard {
+            let (gate, heard) = self.gate.next(finger, stroke);
+            self.gate = gate;
+            self.hand_over(events, heard);
+        }
+    }
+
+    fn hand_over(&self, events: &mut Vec<InputEvent>, heard: Vec<FingerEvent>) {
+        if self.talking_keyboard {
+            events.extend(heard.into_iter().map(InputEvent::Finger));
+        }
     }
 
     fn points(&self, x: f32, y: f32) -> (f32, f32) {
@@ -164,6 +228,18 @@ impl AndroidTouch {
                 Gesture::KeyboardDisconnected
             });
         }
+    }
+}
+
+/// A finger for the talking keyboard: `x` and `y` are SDL's, already
+/// fractions of the window.
+fn finger_event(finger: i64, kind: FingerKind, x: f32, y: f32, timestamp: u32) -> FingerEvent {
+    FingerEvent {
+        finger,
+        kind,
+        x,
+        y,
+        t: seconds(timestamp),
     }
 }
 

@@ -313,6 +313,7 @@ fn test_every_carrier_a_save_can_name_has_a_carrier_page() {
     }
     for (key, row) in carriers {
         let plan = pay_plan_for_key(Some(key));
+        assert_eq!(row["pay"]["perMove"].as_f64(), plan.per_move, "{key}");
         assert_eq!(
             row["pay"]["payShare"].as_f64().unwrap(),
             plan.pay_share,
@@ -354,6 +355,11 @@ fn the_xp_ceiling_terms_follow_the_python_arithmetic() {
 fn city_labels_drop_a_missing_state() {
     let dir = tempfile::tempdir().unwrap();
     fs::create_dir_all(dir.path().join("us")).unwrap();
+    fs::write(
+        dir.path().join("index.json"),
+        r#"{"countries": [{"code": "US", "path": "us", "cities": "cities.json"}]}"#,
+    )
+    .unwrap();
     fs::write(
         dir.path().join("us/cities.json"),
         r#"{"cities": {"nowhere_us": {"spoken_city": "Nowhere"}, "austin_tx_us": {"spoken_city": "Austin", "state": "TX"}}}"#,

@@ -95,8 +95,8 @@ fn test_each_street_posts_its_own_limit_joined_where_neighbours_agree() {
     assert!(!trip.zones.iter().any(|z| z.reason == "facility gate"));
     // The provenance stays in the data, never in a line.
     assert_eq!(
-        trip.street_limit_at(0.2).map(|l| l.source.as_str()),
-        Some("statutory")
+        trip.street_limit_at(0.2).map(|l| l.source),
+        Some("statutory".to_string())
     );
     assert_eq!(
         trip.street_controls_between(0.0, 3.0),
@@ -131,18 +131,77 @@ fn test_a_chain_that_ends_on_the_street_posts_no_gate_zone() {
     assert_eq!(trip.driveway_mi(), None);
 }
 
+/// The first facility with a multi-leg chain that ends in its yard, and
+/// whether the layer stores a departure for it.
+fn yard_chain_site(stored_departure: bool) -> (String, String) {
+    let world = get_world();
+    let approaches = world.facility_approaches().expect("the layer loads");
+    world
+        .cities
+        .iter()
+        .find_map(|(key, city)| {
+            city.locations.iter().find_map(|location| {
+                let route = world.facility_approach_route(key, &location.name).ok()?;
+                let stored = approaches
+                    .get(&location.id)
+                    .is_some_and(|a| a.departure.is_some());
+                (route.legs.len() >= 2
+                    && route.legs.last()?.local_yard
+                    && stored == stored_departure)
+                    .then(|| (key.clone(), location.name.clone()))
+            })
+        })
+        .unwrap_or_else(|| panic!("no yard chain with stored departure {stored_departure}"))
+}
+
+fn outbound_trip(route: Route) -> Trip {
+    Trip::new(
+        route,
+        TruckState::default(),
+        WeatherSystem::new("", Some(3), None, None, false),
+        TripOptions {
+            seed: Some(3),
+            outbound: true,
+            ..Default::default()
+        },
+    )
+}
+
 #[test]
 fn test_outbound_the_yard_comes_first_and_has_no_driveway_to_find() {
+    // A site with a departure routed out of it drives that chain, not the
+    // arrival backwards: its own streets, with the controls that face it.
     let world = get_world();
-    let Some((city, name)) = world.cities.iter().find_map(|(key, city)| {
-        city.locations.iter().find_map(|location| {
-            let route = world.facility_approach_route(key, &location.name).ok()?;
-            (route.legs.len() >= 2 && route.legs.last()?.local_yard)
-                .then(|| (key.clone(), location.name.clone()))
-        })
-    }) else {
-        panic!("no facility chain with a driveway in the shipped data");
-    };
+    let (city, name) = yard_chain_site(true);
+    let location = world.facility_location(&city, &name).unwrap();
+    let stored = world.facility_approaches().unwrap()[&location.id]
+        .departure
+        .clone()
+        .unwrap();
+    let outbound = world
+        .facility_departure_route(&city, &name)
+        .expect("the world answers")
+        .expect("a chain facility departs on its chain");
+    assert!(outbound.legs[0].local_yard);
+    let stored_miles: f64 = stored.segments.iter().map(|s| s.miles).sum();
+    let driven: f64 = outbound.legs.iter().map(|l| l.miles).sum();
+    assert!(
+        (stored_miles - driven).abs() < 0.05,
+        "{stored_miles} vs {driven}"
+    );
+    let trip = outbound_trip(outbound);
+    assert_eq!(trip.zones[0].reason, "yard");
+    assert_eq!(trip.zones[0].start_mi, 0.0);
+    assert_eq!(trip.driveway_mi(), None);
+}
+
+#[test]
+fn test_outbound_without_a_stored_departure_reverses_the_arrival() {
+    // A chain kept from an older bake has no departure of its own: the
+    // arrival is driven backwards. The same streets carry the same limits
+    // the other way; their controls face the inbound truck and stay behind.
+    let world = get_world();
+    let (city, name) = yard_chain_site(false);
     let inbound = world
         .facility_approach_route(&city, &name)
         .expect("inbound");
@@ -151,24 +210,13 @@ fn test_outbound_the_yard_comes_first_and_has_no_driveway_to_find() {
         .expect("the world answers")
         .expect("a chain facility departs on its chain");
     assert!(outbound.legs[0].local_yard);
-    // The same streets carry the same limits the other way; their controls
-    // face the inbound truck and stay behind.
     let last = inbound.legs.len() - 1;
     assert_eq!(outbound.legs[last].local_limit, inbound.legs[0].local_limit);
     assert!(outbound
         .legs
         .iter()
         .all(|leg| leg.local_controls.is_empty()));
-    let trip = Trip::new(
-        outbound,
-        TruckState::default(),
-        WeatherSystem::new("", Some(3), None, None, false),
-        TripOptions {
-            seed: Some(3),
-            outbound: true,
-            ..Default::default()
-        },
-    );
+    let trip = outbound_trip(outbound);
     assert_eq!(trip.zones[0].reason, "yard");
     assert_eq!(trip.zones[0].start_mi, 0.0);
     assert_eq!(trip.driveway_mi(), None);
@@ -256,4 +304,144 @@ fn test_a_street_that_only_changes_name_is_called_once_at_the_join() {
             .any(|t| t.starts_with("In ") && t.contains("turn left onto Industrial Parkway")),
         "{spoken:?}"
     );
+}
+
+fn change(at_mi: f64, mph: f64, source: &str) -> ff_core::data::world_models::LimitChange {
+    ff_core::data::world_models::LimitChange {
+        at_mi,
+        mph,
+        source: source.to_string(),
+        basis: String::new(),
+    }
+}
+
+/// Phillips Avenue in Sioux Falls in small: one street signed 25, then 15
+/// for its downtown blocks, then 25 again, before a turn onto a 45 road.
+fn one_street_two_signs(city: &str) -> Vec<Leg> {
+    vec![
+        Leg::local(
+            city,
+            1.0,
+            "Phillips Avenue",
+            "Start on Phillips Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new())
+        .with_limit_changes(vec![change(0.3, 15.0, "read"), change(0.7, 25.0, "read")]),
+        Leg::local(
+            city,
+            1.0,
+            "Industrial Parkway",
+            "Turn left onto Industrial Parkway.",
+            45.0,
+        )
+        .with_turn_deg(90.0)
+        .with_street(limit(45.0, "read"), Vec::new()),
+    ]
+}
+
+/// The same limits where each sign starts a street of its own.
+fn three_streets(city: &str) -> Vec<Leg> {
+    vec![
+        Leg::local(
+            city,
+            0.3,
+            "Phillips Avenue",
+            "Start on Phillips Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new()),
+        Leg::local(city, 0.4, "Main Street", "Continue onto Main Street.", 15.0)
+            .with_street(limit(15.0, "read"), Vec::new()),
+        Leg::local(
+            city,
+            0.3,
+            "Dakota Avenue",
+            "Continue onto Dakota Avenue.",
+            25.0,
+        )
+        .with_street(limit(25.0, "read"), Vec::new()),
+        Leg::local(
+            city,
+            1.0,
+            "Industrial Parkway",
+            "Turn left onto Industrial Parkway.",
+            45.0,
+        )
+        .with_turn_deg(90.0)
+        .with_street(limit(45.0, "read"), Vec::new()),
+    ]
+}
+
+fn limit_lines(trip: &mut Trip, to_mi: f64) -> Vec<(i64, String)> {
+    trip.traffic_manager.rolling_bubble = false;
+    trip.traffic_manager.vehicles = Vec::new();
+    let mut out = Vec::new();
+    let mut mi = 0.0;
+    while mi < to_mi {
+        trip.position_mi = mi;
+        for event in trip.update(0.0) {
+            let text = event.text().to_string();
+            if text.to_lowercase().contains("limit") {
+                out.push(((mi * 100.0).round() as i64, text));
+            }
+        }
+        mi += 0.01;
+    }
+    out
+}
+
+#[test]
+fn test_a_limit_change_inside_a_street_is_a_change_between_streets() {
+    // Brief C ruling, 2026-12-11: a street signed in stretches posts each
+    // stretch, with the same zones, the same lines at the same places and
+    // so the same keeper eases as if each stretch were its own street.
+    let city = "abilene_tx_us";
+    let spans = trip_on(one_street_two_signs(city), false);
+    let streets = trip_on(three_streets(city), false);
+    let limits = |t: &Trip| -> Vec<(f64, f64, f64)> {
+        zones(t).into_iter().map(|z| (z.1, z.2, z.3)).collect()
+    };
+    let got = limits(&spans);
+    assert_eq!(got, limits(&streets));
+    assert_eq!(
+        got.iter().map(|z| z.2).collect::<Vec<_>>(),
+        vec![25.0, 15.0, 25.0, 45.0]
+    );
+    let messages =
+        |t: &Trip| -> Vec<String> { t.zones.iter().map(|z| t.zone_entry_message(z)).collect() };
+    assert_eq!(messages(&spans), messages(&streets));
+    let mut spans = spans;
+    let mut streets = streets;
+    let heard = limit_lines(&mut spans, 2.0);
+    assert!(!heard.is_empty());
+    assert_eq!(heard, limit_lines(&mut streets, 2.0));
+    // The provenance of each stretch stays in the data.
+    assert_eq!(spans.street_limit_at(0.5).map(|l| l.mph), Some(15.0));
+    assert_eq!(spans.street_limit_at(0.8).map(|l| l.mph), Some(25.0));
+}
+
+#[test]
+fn test_a_street_driven_the_other_way_meets_its_signs_in_reverse() {
+    // Signed 25, then 15 from 0.3 mi to its end: the other way it starts at
+    // 15 and turns 25 with 0.3 mi to go.
+    let leg = Leg::local(
+        "abilene_tx_us",
+        1.0,
+        "Phillips Avenue",
+        "Start on Phillips Avenue.",
+        25.0,
+    )
+    .with_street(limit(25.0, "read"), Vec::new())
+    .with_limit_changes(vec![change(0.3, 15.0, "derived")]);
+    assert_eq!(leg.street_limit_mph_at(0.1), Some(25.0));
+    assert_eq!(leg.street_limit_mph_at(0.5), Some(15.0));
+    let (first, changes) = leg.reversed_street_limits();
+    let first = first.expect("a limit");
+    assert_eq!((first.mph, first.source.as_str()), (15.0, "derived"));
+    let got: Vec<(f64, f64, &str)> = changes
+        .iter()
+        .map(|c| (c.at_mi, c.mph, c.source.as_str()))
+        .collect();
+    assert_eq!(got, vec![(0.7, 25.0, "read")]);
 }

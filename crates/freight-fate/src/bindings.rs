@@ -42,7 +42,12 @@ pub use hearken::bindings::{
     key_saved_name, key_spoken_name, pad_button_short_name, parse_key_name, Chord, PadChord,
 };
 pub use touch::{
-    touch_gesture_name, touch_gesture_noun, touch_second_finger, touch_slots, TouchCommand,
+    control_action, held_control, touch_follows, touch_gesture_name, touch_gesture_noun, touch_row,
+    touch_rows, touch_second_finger, touch_slots, Carry, PairWords, Practice, TouchCommand,
+    TouchForm, TouchGroup, TouchLayer, TouchRow, TouchSet,
+};
+pub use touch::{
+    menu_follows, menu_row, MenuCommand, MenuRow, MenuSet, MENU_GROUPS, MENU_ROWS, MUST_KEEP,
 };
 
 /// One discrete driving control a player can move to another key or button.
@@ -57,6 +62,8 @@ pub enum Action {
     SteerRight,
     Straighten,
     Engine,
+    Reefer,
+    Apu,
     ParkingBrake,
     Horn,
     /// Keyboard only by default, like the lane locator: the cab controls
@@ -64,6 +71,7 @@ pub enum Action {
     DriverWindow,
     Fan,
     Climate,
+    Wipers,
     Cruise,
     CruiseResume,
     /// Pad only: the keyboard's plus and minus keys stay fixed.
@@ -81,6 +89,8 @@ pub enum Action {
     Weather,
     Lane,
     LaneLocator,
+    MirrorLeft,
+    MirrorRight,
     Grade,
     Upcoming,
     LastAnnouncement,
@@ -186,6 +196,20 @@ const TABLE: &[Row] = &[
         &[PadChord::modified(Pad::A)],
     ),
     (
+        Action::Reefer,
+        "reefer",
+        "Reefer on or off",
+        &[Chord::alt(Key::R)],
+        &[],
+    ),
+    (
+        Action::Apu,
+        "apu",
+        "APU on or off",
+        &[Chord::alt(Key::U)],
+        &[],
+    ),
+    (
         Action::ParkingBrake,
         "parking_brake",
         "Parking brake",
@@ -212,6 +236,13 @@ const TABLE: &[Row] = &[
         "climate",
         "Heat or air conditioning",
         &[Chord::shift(Key::Z)],
+        &[],
+    ),
+    (
+        Action::Wipers,
+        "wipers",
+        "Wipers",
+        &[Chord::alt(Key::W)],
         &[],
     ),
     (
@@ -327,6 +358,20 @@ const TABLE: &[Row] = &[
         "lane_locator",
         "Lane locator",
         &[Chord::plain(Key::I)],
+        &[],
+    ),
+    (
+        Action::MirrorLeft,
+        "mirror_left",
+        "Check left mirror",
+        &[Chord::alt(Key::Left)],
+        &[],
+    ),
+    (
+        Action::MirrorRight,
+        "mirror_right",
+        "Check right mirror",
+        &[Chord::alt(Key::Right)],
         &[],
     ),
     (
@@ -760,6 +805,8 @@ pub type Rebind = hearken::bindings::Rebind<Action>;
 pub struct KeyBindings {
     inner: hearken::bindings::KeyBindings<Action>,
     touch: HashMap<Gesture, TouchCommand>,
+    /// The menu gestures the player moved ([`MenuCommand`]).
+    touch_menu: HashMap<Gesture, MenuCommand>,
 }
 
 impl KeyBindings {
@@ -774,6 +821,7 @@ impl KeyBindings {
             // Keeps a move only for a control the device has, as before.
             inner: hearken::bindings::KeyBindings::from_parts(keys, pad),
             touch: touch::parse_touch(&settings.touch_bindings),
+            touch_menu: touch::parse_menu(&settings.touch_menu_bindings),
         }
     }
 
@@ -792,16 +840,18 @@ impl KeyBindings {
         settings.key_bindings = keys.join(";");
         settings.pad_bindings = pad.join(";");
         settings.touch_bindings = touch::saved_touch(&self.touch);
+        settings.touch_menu_bindings = touch::saved_menu(&self.touch_menu);
     }
 
     /// True when nothing has been moved from its default.
     pub fn is_default(&self) -> bool {
-        self.inner.is_default() && self.touch.is_empty()
+        self.inner.is_default() && self.touch.is_empty() && self.touch_menu.is_empty()
     }
 
     pub fn reset(&mut self) {
         self.inner.reset();
         self.touch.clear();
+        self.touch_menu.clear();
     }
 
     pub fn reset_keys(&mut self) {
@@ -917,6 +967,8 @@ fn hint_action(hint: &str) -> Option<Action> {
         "reverse" => Action::Reverse,
         "neutral" => Action::Neutral,
         "engine" => Action::Engine,
+        "reefer" => Action::Reefer,
+        "apu" => Action::Apu,
         "parking_brake" => Action::ParkingBrake,
         "take_exit" => Action::TakeExit,
         "rest" => Action::Rest,

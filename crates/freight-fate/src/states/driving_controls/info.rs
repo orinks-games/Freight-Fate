@@ -151,13 +151,14 @@ impl DrivingState {
         // exit I am"). Asked for, never volunteered.
         // "set" until the blinker runs, "on" once it clicks, as the X line.
         let armed = match self.armed_exit() {
-            Some(stop) => format!(
-                " Signal {} for {}, {}.",
-                self.signal_verb(),
-                self.armed_exit_name(ctx, &stop),
-                ctx.settings
-                    .distance_text(stop.at_mi - self.trip.position_mi, true)
-            ),
+            Some(stop) => {
+                let signal_verb = self.signal_verb();
+                let signal_target = self.armed_exit_name(ctx, &stop);
+                let distance_text = ctx
+                    .settings
+                    .distance_text(stop.at_mi - self.trip.position_mi, true);
+                format!(" Signal {signal_verb} for {signal_target}, {distance_text}.")
+            }
             None => String::new(),
         };
         ctx.say(&format!("{speed}, {gear}{rpm}.{control}{air}{armed}"));
@@ -228,15 +229,26 @@ impl DrivingState {
             ctx.say(&gate);
             return;
         }
+        // Off the destination exit the highway trip has ended at its last
+        // mile, so the limit there is still the interstate's: S on the Gary
+        // approach said "Truck limit 65 miles per hour." with the gate 0.1
+        // miles ahead (R1 review drive, 2026-11-22). Answer with the ramp the
+        // truck is on instead: the destination approach's limit.
+        if let Some(limit) = self.approach_limit_after_exit() {
+            let over = self.trip.truck.speed_mph() - limit;
+            let comparison = if over >= 1.0 {
+                format!(" About {} over.", ctx.settings.speed_text(over))
+            } else {
+                String::new()
+            };
+            let limit_text = ctx.settings.speed_text(limit);
+            ctx.say(&format!("Speed limit {limit_text}.{comparison}"));
+            return;
+        }
         let position = self.trip.position_mi;
         let (limit, reason) = self.trip.speed_limit_at(position);
         // A street is not a zone: its limit is its own (`spoken_zone`).
-        let zone = match reason {
-            Some(reason) if !ff_core::sim::trip::is_street_zone_reason(&reason) => {
-                format!(", in a {reason} zone")
-            }
-            _ => String::new(),
-        };
+        let zone = reason.filter(|reason| !ff_core::sim::trip::is_street_zone_reason(reason));
         let over = self.trip.truck.speed_mph() - limit;
         let comparison = if over >= 1.0 {
             format!(" About {} over.", ctx.settings.speed_text(over))
@@ -270,15 +282,41 @@ impl DrivingState {
             ),
             _ => String::new(),
         };
-        let lead = if is_truck_limit {
-            "Truck limit"
-        } else {
-            "Speed limit"
+        let speed_value = ctx.settings.speed_text(limit);
+        let posted = match (is_truck_limit, zone) {
+            (true, Some(reason)) => format!("Truck limit {speed_value}, in a {reason} zone."),
+            (true, None) => format!("Truck limit {speed_value}."),
+            (false, Some(reason)) => format!("Speed limit {speed_value}, in a {reason} zone."),
+            (false, None) => format!("Speed limit {speed_value}."),
         };
-        let limit_text = ctx.settings.speed_text(limit);
-        ctx.say(&format!(
-            "{lead} {limit_text}{zone}.{split}{comparison}{advisory}"
-        ));
+        ctx.say(&format!("{posted}{split}{comparison}{advisory}"));
+    }
+
+    /// The limit of the ramp past the destination exit: the destination
+    /// approach's, never above the corridor's own. S speaks it, and the ramp
+    /// cap, the dash and the pacer go by it (`after_exit_limit_mph`). None
+    /// while the truck is still on the highway, on streets that post their
+    /// own limits, or off the ramp, where the gate's 15 is back on the map
+    /// (`post_gate_zone`).
+    ///
+    /// The ramp never takes the gate's 15. A plain ramp ends at the gate
+    /// with its stop sign or light a few hundred feet short of it, and the
+    /// gate's half mile reached back over that bar: the dash called "Over
+    /// the limit of 15" while the assist slowed for the sign, and the roll
+    /// from the sign was held at 15 where the owner wants road (2026-09-03,
+    /// "crawling at 12"). The stop at the ramp's end is the ramp's own rule.
+    pub fn approach_limit_after_exit(&mut self) -> Option<f64> {
+        if !self.destination_exit_taken
+            || self.ramp_mi.is_none()
+            || self.surface_chain
+            || self.departure_chain
+            || self.stop_chain.is_some()
+            || self.trip.is_facility_approach_route()
+        {
+            return None;
+        }
+        let (corridor, _) = self.trip.speed_limit_at(self.trip.position_mi);
+        Some(corridor.min(ff_core::sim::trip_models::DESTINATION_APPROACH_LIMIT_MPH))
     }
 
     /// The bend under the wheels, or the next one close ahead -- whichever
@@ -547,22 +585,27 @@ impl DrivingState {
                         "downhill grade"
                     };
                     let ahead = probe - position;
-                    let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
-                        format!("in {}", self.trip.distance_text(ahead))
-                    } else {
-                        "just ahead".to_string()
-                    };
-                    let running = format!("running {}.", self.trip.distance_text(run_mi));
+                    let pct = pct.abs();
+                    let distance_text = self.trip.distance_text(run_mi);
                     if steepened {
-                        return format!(
-                            "It steepens to {:.1} percent {distance}, {running}",
-                            pct.abs()
-                        );
+                        let distance = if ahead >= GRADE_WARN_MIN_RUN_MI {
+                            let distance_text = self.trip.distance_text(ahead);
+                            format!("in {distance_text}")
+                        } else {
+                            "just ahead".to_string()
+                        };
+                        let running = format!("running {distance_text}.");
+                        return format!("It steepens to {pct:.1} percent {distance}, {running}");
                     }
-                    return format!(
-                        "Next, a {:.1} percent {direction} {distance}, {running}",
-                        pct.abs()
-                    );
+                    let run = distance_text;
+                    return if ahead >= GRADE_WARN_MIN_RUN_MI {
+                        let distance = self.trip.distance_text(ahead);
+                        format!(
+                            "Next, a {pct:.1} percent {direction} in {distance}, running {run}."
+                        )
+                    } else {
+                        format!("Next, a {pct:.1} percent {direction} just ahead, running {run}.")
+                    };
                 }
             }
             if pct.abs() < GRADE_WARN_CLEAR_PCT {
@@ -836,16 +879,41 @@ impl DrivingState {
         let range_mi = self.fuel_range_mi();
         let fraction = self.trip.truck.fuel_fraction() * 100.0;
         let gallons = self.trip.truck.fuel_gal;
-        ctx.say(&format!(
-            "Fuel {fraction:.0} percent, {gallons:.0} gallons. Range about {}.",
-            ctx.settings.distance_text(range_mi, false)
-        ));
+        let mut line = if ctx.settings.imperial() {
+            format!(
+                "Fuel {fraction:.0} percent, {gallons:.0} gallons. Range about {}.",
+                ctx.settings.distance_text(range_mi, false)
+            )
+        } else {
+            let volume = ctx.settings.volume_text(gallons);
+            format!(
+                "Fuel {fraction:.0} percent, {volume}. Range about {}.",
+                ctx.settings.distance_text(range_mi, false)
+            )
+        };
+        if self.trip.truck.reefer_on {
+            line.push_str(" Reefer on.");
+        }
+        if self.trip.truck.apu_on {
+            line.push_str(" APU on.");
+        }
+        if self.trip.truck.cargo_needs_reefer() {
+            line.push(' ');
+            line.push_str(
+                &self
+                    .trip
+                    .truck
+                    .reefer_temp_status_text(ctx.settings.imperial()),
+            );
+            line.push('.');
+        }
+        ctx.say(&line);
     }
 
     /// `_speak_weather()`: V -- conditions first, because the answer must lead
     /// for braille displays.
     pub fn speak_weather(&mut self, ctx: &mut GameContext) {
-        let imperial = ctx.settings.imperial_units;
+        let imperial = ctx.settings.imperial();
         let safe_speed = ctx
             .settings
             .speed_text(self.trip.weather.effects().safe_speed_mph);
@@ -865,6 +933,12 @@ impl DrivingState {
         // Daylight is the default; only the dark or the half-light is news.
         if tod != "day" {
             parts.push(format!("It is {tod}."));
+        }
+        if let Some(glass) = self
+            .cab
+            .windshield_weather_suffix(self.trip.weather.current)
+        {
+            parts.push(glass.to_string());
         }
         ctx.say(&parts.join(" "));
     }

@@ -336,8 +336,14 @@ fn test_the_assist_stands_on_everything_when_service_braking_is_losing() {
     // even that, the assist uses the hardest stop the rig has, which is what
     // the driver would do and exactly what the B key already gives them.
     let mut harness = start_drive_scaled("Escalate", Some(20.0));
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
     harness.app.ctx.settings.automatic_emergency_braking = true;
     harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
         d.truck_mut().velocity_mps = 65.0 / MPH_PER_MPS;
         d.truck_mut().grade = -0.06;
         d.truck_mut().grip = 0.7;
@@ -909,7 +915,7 @@ fn test_the_hazard_call_names_the_left_lane_when_that_is_the_open_one() {
     let harness = meet_a_slow_car("Left Open", "partial", 2, 0, &[], false);
     assert_eq!(
         the_call(&harness),
-        "Change lanes or brake! Slow car. Left lane open."
+        "Change lanes or brake! Slow car. Open on your left."
     );
     assert!(harness.read_drive(|d| d.hazard_dodgeable));
     // On partial the lane change is the driver's to make.
@@ -924,7 +930,7 @@ fn test_the_hazard_call_names_the_right_lane_when_that_is_the_open_one() {
     let harness = meet_a_slow_car("Right Open", "partial", 2, 1, &[], false);
     assert_eq!(
         the_call(&harness),
-        "Change lanes or brake! Slow car. Right lane open."
+        "Change lanes or brake! Slow car. Open on your right."
     );
     assert!(harness.read_drive(|d| d.hazard_dodgeable));
 }
@@ -934,14 +940,14 @@ fn test_the_hazard_call_offers_either_side_from_the_middle_of_three() {
     let harness = meet_a_slow_car("Either Open", "partial", 3, 1, &[], false);
     assert_eq!(
         the_call(&harness),
-        "Change lanes or brake! Slow car. Either lane open."
+        "Change lanes or brake! Slow car. Open on both sides."
     );
     // A semi riding alongside on the left leaves only the right.
     drop(harness);
     let harness = meet_a_slow_car("Left Held", "partial", 3, 1, &[2], false);
     assert_eq!(
         the_call(&harness),
-        "Change lanes or brake! Slow car. Right lane open."
+        "Change lanes or brake! Slow car. Open on your right."
     );
 }
 
@@ -966,7 +972,7 @@ fn test_the_terse_rung_keeps_the_thing_and_the_open_side() {
     // Quiet drops the opener -- the named lane says everything it did -- and
     // the one-tap answer survives in full.
     let harness = meet_a_slow_car("Terse Left", "partial", 2, 0, &[], true);
-    assert_eq!(the_call(&harness), "Slow car. Left lane open.");
+    assert_eq!(the_call(&harness), "Slow car. Open on your left.");
 }
 
 #[test]

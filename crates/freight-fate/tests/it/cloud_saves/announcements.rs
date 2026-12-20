@@ -211,6 +211,61 @@ fn test_an_untrusted_evicted_name_is_not_spoken() {
 }
 
 #[test]
+fn test_eviction_accepts_a_current_line_suffix_without_relaxing_the_local_limit() {
+    for (local_len, accepted) in [(64, true), (65, false)] {
+        let key = cloud_slot_name(&"N".repeat(local_len));
+        let transport = FakeTransport::replying(json!({
+            "ok": true, "revision": 1, "evictedSaveName": key
+        }));
+        let service = make_service(&transport, &ManualClock::new());
+        let token = service
+            .backup_now("Road Star", profile("Road Star", 5000.0))
+            .unwrap();
+        let outcome = service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .unwrap();
+        assert_eq!(
+            outcome,
+            if accepted {
+                format!("accepted:evicted:{key}")
+            } else {
+                "accepted".to_string()
+            }
+        );
+    }
+}
+
+#[test]
+fn eviction_parentheses_must_be_exactly_the_current_release_suffix() {
+    for (key, accepted) in [
+        ("Old Road (Career 2)", true),
+        ("Old Road - Career 2", true),
+        ("Old Road (Career 3)", false),
+        ("Old Road (Career 2) extra", false),
+        ("Old (Road) (Career 2)", false),
+        ("Old Road (Career 2) (Career 2)", false),
+        (" (Career 2)", false),
+    ] {
+        let transport =
+            FakeTransport::replying(json!({"ok": true, "revision": 1, "evictedSaveName": key}));
+        let service = make_service(&transport, &ManualClock::new());
+        let token = service
+            .backup_now("Road Star", profile("Road Star", 5000.0))
+            .unwrap();
+        assert_eq!(
+            service
+                .outcome_for(&cloud_slot_name("Road Star"), token)
+                .unwrap(),
+            if accepted {
+                format!("accepted:evicted:{key}")
+            } else {
+                "accepted".to_string()
+            }
+        );
+    }
+}
+
+#[test]
 fn test_a_manual_backup_carries_the_exact_eviction_outcome() {
     let transport = FakeTransport::replying(json!({
         "ok": true,
@@ -224,7 +279,9 @@ fn test_a_manual_backup_carries_the_exact_eviction_outcome() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted:evicted:Old Road")
     );
     assert!(service.take_announcements().is_empty());
@@ -241,7 +298,9 @@ fn test_a_manual_backup_stays_silent_so_the_menu_watch_can_speak() {
         .backup_now("Road Star", profile("Road Star", 5000.0))
         .unwrap();
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
     assert!(service.take_announcements().is_empty());
@@ -364,7 +423,9 @@ fn test_manual_refusal_never_reaches_the_global_channel() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("rejected:invalid_achievement")
     );
     assert!(service.take_announcements().is_empty());
@@ -389,7 +450,9 @@ fn test_manual_success_after_a_spoken_refusal_recovers_silently_and_rearms() {
         .backup_now("Road Star", profile("Road Star", 5001.0))
         .unwrap();
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
     assert!(service.take_announcements().is_empty());
@@ -414,7 +477,9 @@ fn test_manual_refusal_seeds_the_dedupe_for_the_background_channel() {
         .backup_now("Road Star", profile("Road Star", 5000.0))
         .unwrap();
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("conflict")
     );
     assert!(service.take_announcements().is_empty()); // the menu watch owns this one

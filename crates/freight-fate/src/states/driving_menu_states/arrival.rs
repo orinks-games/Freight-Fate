@@ -8,17 +8,23 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use ff_core::data::world_models::HomeTerminal;
-use ff_core::models::business::{display_rank_for, uses_company_career_ranks_for, SettlementTerms};
+use ff_core::models::border_freight::yard_drop_line;
+use ff_core::models::business::{
+    company_driver_pay, display_rank_for, uses_company_career_ranks_for, SettlementTerms,
+    COMPANY_DRIVER,
+};
 use ff_core::models::career::{standing_xp_rate, xp_rate_settlement_clause};
 use ff_core::models::career_ladder::relabel_level_up_announcements;
-use ff_core::models::cargo_condition::{cargo_condition_text, settle_cargo, CargoSettlement};
+use ff_core::models::cargo_condition::{
+    cargo_condition_text, pay_loss_share, settle_cargo, CargoSettlement, CargoVocabulary,
+};
 use ff_core::models::carrier_fleet::{
     assigned_truck_key, equipment_held_back, fleet_tier_for_level, fleet_upgrade_announcement,
     withheld_promotion_text, WITHHELD_UNLOCK_TAIL,
 };
 use ff_core::models::credentials::MANUAL_SPEC_DIFFERENTIAL;
 use ff_core::models::enforcement;
+use ff_core::models::home_base::{self, ParkedAt, ParkedInputs};
 use ff_core::models::jobs::{lane_key, Job};
 use ff_core::models::solvency::{self, deductions_from_settlement};
 use ff_core::models::trucks::truck_model;
@@ -39,22 +45,28 @@ use crate::states::driving_core::{
     reputation_pay_bonus, unique_consecutive, wallet_delta, xp_class_multiplier, xp_streak_bonus,
 };
 use crate::states::driving_damage::{damage_summary_line, preventable_damage_charge};
-use crate::states::driving_menu_states::badges::award_arrival_achievements;
+use crate::states::driving_menu_states::badges::{
+    award_arrival_achievements, award_bobtail_road_badges,
+};
 use crate::states::driving_menu_states::{
     DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH, ROAD_GRIME_PER_MILE, SETTLEMENT_LOW_FUEL_FRACTION,
 };
+use ff_core::models::business::experience_pay;
 
 /// `_settlement_hours(driving)`: no run settles at a faster average than a
 /// truck can actually hold.
 pub fn settlement_hours(driving: &DrivingState) -> f64 {
     let driven_hours = driving.trip.game_minutes / 60.0;
-    let minimum_hours = driving.job.distance_mi / DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH;
+    // After a ferry crossing the drive's own road is the road from the far
+    // port; the hours before it were spent before this drive began.
+    let minimum_hours = driving.job.settlement_mi() / DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH;
     driven_hours.max(minimum_hours)
 }
 
 const ARRIVAL_INTRO_HELP: &str =
     "Up and down review the summary. Enter repeats the line. Escape continues.";
 
+mod ferry_route;
 mod settlement;
 
 pub struct ArrivalState {
@@ -64,13 +76,23 @@ pub struct ArrivalState {
     new_achievement_names: Vec<String>,
     announcements: Vec<String>,
     pub summary_lines: Vec<String>,
-    pub terminal: HomeTerminal,
+    pub terminal: ParkedAt,
     /// Miles the co-driver drove on this load; 0 when the player drove it.
     pub(crate) team_miles: f64,
     /// The road journal's line for a team load.
     pub team_note: Option<String>,
     /// The settlement row for the co-driver's share of the pay.
     pub(crate) team_line: Option<String>,
+}
+
+/// The facility a finished drive leaves the truck at: the receiver for a
+/// delivery, none for an empty reposition.
+fn arrival_parked_facility(job: &Job) -> String {
+    if job.bobtail {
+        String::new()
+    } else {
+        job.destination_location.clone()
+    }
 }
 
 impl ArrivalState {
@@ -82,12 +104,24 @@ impl ArrivalState {
     /// Build settlement with an appointment time captured at receiver
     /// check-in. `driving` may already include later unloading time.
     pub fn new_at(ctx: &mut GameContext, driving: &mut DrivingState, arrival_hours: f64) -> Self {
-        let terminal = ctx
-            .world
-            .home_terminal(&driving.job.destination)
-            .unwrap_or_else(|_| {
-                HomeTerminal::new("Terminal", &driving.job.destination, "", "yard")
-            });
+        // Where the truck ends up: the carrier terminal in the home terminal
+        // city, else the receiver it just delivered to (a reposition has no
+        // facility), else the city's public lot -- never a yard elsewhere.
+        let terminal = {
+            let p = profile_of(ctx);
+            let facility = arrival_parked_facility(&driving.job);
+            home_base::parked_at(
+                ctx.world,
+                ParkedInputs {
+                    carrier_key: &p.carrier_key,
+                    carrier_name: &p.carrier_name,
+                    business_status: &p.business_status,
+                    home_terminal_city: &p.home_terminal_city,
+                    current_city: &driving.job.destination,
+                    parked_facility: &facility,
+                },
+            )
+        };
         let mut state = ArrivalState {
             menu: MenuCore::new("Delivery complete").with_intro_help(ARRIVAL_INTRO_HELP),
             summary_parts: Vec::new(),
@@ -161,6 +195,9 @@ impl ArrivalState {
             return;
         }
         let unlock = display_rank_for(profile_of(ctx)).unlock;
+        if unlock.is_empty() {
+            return; // a rank that opens nothing promises no tractor
+        }
         let target = format!("Unlock: {unlock}");
         for message in announcements.iter_mut() {
             if message.starts_with("Level up!") && message.contains(&target) {

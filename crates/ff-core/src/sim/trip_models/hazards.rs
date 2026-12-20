@@ -66,33 +66,25 @@ impl OpenSide {
         }
     }
 
-    /// The lane answer, in the L key's own words ("left lane open", see
-    /// docs/ontology.md), so the call and the readout never disagree.
+    /// The lane answer, in the L key's own words ("Open on your left.", see
+    /// docs/ontology.md), so the call and the readout never disagree. It
+    /// names the side, never the lane: on a road five wide "the third lane"
+    /// is a sum to do in the middle of a hazard, and "on your left" is not
+    /// (owner approved, 2026-12-09).
     pub fn spoken(self) -> &'static str {
         match self {
-            OpenSide::Left => "Left lane open.",
-            OpenSide::Right => "Right lane open.",
-            OpenSide::Either => "Either lane open.",
+            OpenSide::Left => "Open on your left.",
+            OpenSide::Right => "Open on your right.",
+            OpenSide::Either => "Open on both sides.",
             OpenSide::Neither => "No lane open.",
         }
     }
 
-    /// [`Self::spoken`] for a truck in `lane` of `count`, naming the open
-    /// neighbour the way the L key and a lane change do: on a road three
-    /// wide, the lane left of the right lane is the middle lane, and "Left
-    /// lane open." then a move into "the middle lane" read as two different
-    /// lanes (agent drive to Uvalde, 2026-10-06).
-    pub fn spoken_from(self, lane: i64, count: i64) -> String {
-        let neighbour = match self {
-            OpenSide::Left => lane + 1,
-            OpenSide::Right => lane - 1,
-            OpenSide::Either | OpenSide::Neither => return self.spoken().to_string(),
-        };
-        let mut name = crate::sim::lane::lane_label(neighbour, count).to_string();
-        if let Some(first) = name.get_mut(0..1) {
-            first.make_ascii_uppercase();
-        }
-        format!("{name} lane open.")
+    /// [`Self::spoken`] for a truck in `lane` of `count`. The side is the
+    /// same on every road, so the lane and count no longer change it; kept
+    /// so every caller asks one place.
+    pub fn spoken_from(self, _lane: i64, _count: i64) -> String {
+        self.spoken().to_string()
     }
 }
 

@@ -24,12 +24,12 @@ use serde_json::{json, Map, Value};
 
 use ff_core::models::profile::{set_save_listener, Profile};
 use freight_fate::cloud_saves::{
-    backup_status, backup_summary, classify_upload_failure, cloud_content, conflict_status,
-    delete_save, download_save, list_saves, profile_dict_from_content, recovery_status,
-    rejection_status, restore_to_disk, save_slot_name, set_public_save, upload_save, url_quote,
-    BackupAnnouncements, CloudAuthError, CloudSaves, CloudSavesOptions, DownloadError, PublicKeys,
-    RestoreError, RestoreHooks, SavesList, SyncState, AUTH_HELP, AUTH_PAUSED_STATUS, DEBOUNCE_S,
-    RETRY_INTERVAL_S,
+    backup_status, backup_summary, classify_upload_failure, cloud_content, cloud_slot_name,
+    conflict_status, delete_save, download_save, list_saves, local_name_for_slot,
+    profile_dict_from_content, recovery_status, rejection_status, restore_to_disk, save_slot_name,
+    set_public_save, upload_save, url_quote, BackupAnnouncements, CloudAuthError, CloudSaves,
+    CloudSavesOptions, DownloadError, PublicKeys, RestoreError, RestoreHooks, SavesList, SyncState,
+    AUTH_HELP, AUTH_PAUSED_STATUS, DEBOUNCE_S, RETRY_INTERVAL_S,
 };
 use freight_fate::meaningful_play::MeaningfulPlayReason;
 use freight_fate::net::testing::{ClosureTransport, FakeTransport, ManualClock};
@@ -42,14 +42,15 @@ use freight_fate::app::{share, GameContext, SharedState};
 use freight_fate::states::base::{InputEvent, Key, Menu, State};
 use freight_fate::states::city::{CityMenuState, BACKUP_RESULT_WAIT_S};
 use freight_fate::states::cloud_save_states::{
-    CloudBackupConsentState, CloudBackupState, CloudSlotState, ConfirmDeleteCloudState,
-    CLOUD_DISCLOSURE, LEGACY_BACKUP_NOTICE,
+    install_restored_profile, CloudBackupConsentState, CloudBackupState, CloudSlotState,
+    ConfirmDeleteCloudState, CLOUD_DISCLOSURE, LEGACY_BACKUP_NOTICE,
 };
 use freight_fate::states::online_hub::OnlineHubState;
 use freight_fate::states::online_states::set_identity_store_override;
 
 mod account_api;
 mod announcements;
+mod carryover;
 mod integrity;
 mod manual_backup;
 mod manual_freshness;
@@ -158,7 +159,11 @@ fn drain(service: &CloudSaves, clock: &Arc<ManualClock>) {
 }
 
 fn revision_of(service: &CloudSaves, name: &str) -> Option<i64> {
-    service.sync_state().slot(name).get("revision")?.as_i64()
+    service
+        .sync_state()
+        .slot(&cloud_slot_name(name))
+        .get("revision")?
+        .as_i64()
 }
 
 fn conflict_map(latest_revision: Option<i64>) -> Map<String, Value> {

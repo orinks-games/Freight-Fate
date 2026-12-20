@@ -177,7 +177,6 @@ impl Audio for MusicAudio {
     fn set_engine_duck(&mut self, _duck: f64) {}
     fn set_speech_duck(&mut self, _duck: f64) {}
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn set_jake_voice(&mut self, _classic: bool) {}
     fn has_asset(&mut self, _key: &str) -> bool {
         true
     }
@@ -957,6 +956,30 @@ fn test_a_playlist_stream_song_survives_into_the_reception_tick() {
 }
 
 #[test]
+fn test_a_new_station_is_not_read_as_playing_the_last_ones_song() {
+    // Toronto, November 27: tuned from CHFI to CIUT in the Radio app, the
+    // front row read "Now playing on CIUT 89.5FM: 98.1 CHFI Toronto." The
+    // song remembered from the station just left answered for the new one,
+    // which had sent no title yet.
+    let mut app = TestApp::new();
+    let mut d = a_denver_drive(&mut app, 5);
+    let tape = MusicAudio::install(&mut app);
+    tape.set_now_playing("98.1 CHFI Toronto");
+    tune_playlist(&mut app, &mut d, "pl-first", &["https://radio.test/chfi"]);
+    radio_frame(&mut d, &mut app);
+    assert_eq!(d.radio_now_playing.as_deref(), Some("98.1 CHFI Toronto"));
+
+    *tape.now_playing.borrow_mut() = None;
+    tune_playlist(&mut app, &mut d, "pl-second", &["https://radio.test/ciut"]);
+
+    assert_eq!(d.radio_now_playing, None);
+    assert_eq!(
+        d.radio_now_playing_text(&mut app.ctx),
+        "My Playlist is not sending song information right now."
+    );
+}
+
+#[test]
 fn test_a_playlist_station_on_a_file_entry_still_sends_no_song_information() {
     // A file off the player's own disk is not a broadcast: nothing is
     // publishing a title, so the honest answer is the one it always gave.
@@ -1073,6 +1096,42 @@ fn test_driving_out_of_a_stations_range_says_so_and_retunes_the_cab() {
             .contains("listening to FFR, Freight Fate Roadhouse"),
         "{}",
         presence.detail
+    );
+}
+
+#[test]
+fn test_without_the_roadhouse_pack_a_fade_with_nothing_local_lands_on_the_eagle() {
+    // Orinks, 2026-11-30: with no pack, a lost station goes to internet
+    // radio. The same fade as above, with the Roadhouse off the dial.
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let mut d = a_denver_drive(&mut app, 916);
+    let tape = MusicAudio::install(&mut app);
+    d.radio.roadhouse_absent = true;
+    d.trip.truck.start_engine();
+    d.update_audio(&mut app.ctx, 0.0);
+    let mut catalog = d.radio.catalog.clone();
+    catalog.retain(|station| dial_group(station) != TERRESTRIAL_GROUP);
+    catalog.push(a_ranged_stream("kmhf-denver"));
+    d.radio.set_catalog(catalog);
+    tune(&mut d, &mut app, "kmhf-denver");
+    radio_frame(&mut d, &mut app);
+    assert!(!d.roadhouse_on_dial());
+    app.clear_speech();
+
+    d.trip.position_mi = 120.0;
+    radio_frame(&mut d, &mut app);
+
+    let on_air = d.radio.tuned_station();
+    assert_eq!(on_air.id, ff_core::radio::AUDIBLE_FALLBACK_STATION_ID);
+    let eagle = on_air.display_name();
+    let said = app.event_lines();
+    let expected = format!("Mile High 91.5 faded out of range. Falling back to {eagle}");
+    assert!(said.iter().any(|line| line.contains(&expected)), "{said:?}");
+    assert_eq!(
+        tape.last_stream().as_deref(),
+        Some(on_air.stream_url.as_str()),
+        "the cab retunes to what the dial says"
     );
 }
 
@@ -1240,5 +1299,40 @@ fn test_radio_segues_trigger_at_acoustic_outro_before_catalog_end() {
     assert!(
         (600..=3000).contains(&fade_in),
         "song-to-song radio segue should crossfade naturally, got {fade_in}ms"
+    );
+}
+
+#[test]
+fn test_a_settings_change_without_the_roadhouse_pack_lands_with_no_line() {
+    // The Roadhouse plays Synthesized music without its pack. Turning Music
+    // source back to Original takes it off the dial: the radio lands, so a
+    // landing that will not open goes to the next landing, not down a band.
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    app.ctx.settings.synth_music = true;
+    let mut d = a_denver_drive(&mut app, 916);
+    let _tape = MusicAudio::install(&mut app);
+    d.radio.roadhouse_absent = true;
+    d.trip.truck.start_engine();
+    d.update_audio(&mut app.ctx, 0.0);
+    radio_frame(&mut d, &mut app);
+    tune(&mut d, &mut app, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(d.radio.tuned_station().id, SAFE_ROUTE_PLAYLIST);
+    app.clear_speech();
+
+    app.ctx.settings.synth_music = false;
+    d.apply_radio_settings_to_drive(&mut app.ctx);
+
+    let on_air = d.radio.tuned_station();
+    assert_ne!(on_air.id, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(dial_group(&on_air), TERRESTRIAL_GROUP, "{}", on_air.id);
+    assert_eq!(
+        d.radio.landing,
+        ff_core::radio::landing::Landing::Landed { terrestrial: true }
+    );
+    let said = app.event_lines();
+    assert!(
+        !said.iter().any(|line| line.contains("left the dial")),
+        "{said:?}"
     );
 }

@@ -143,6 +143,19 @@ fn ask_alt(harness: &mut PlaytestHarness, key: Key) -> String {
     harness.transcript().join(" | ")
 }
 
+/// The driving time left in "10 hours 35 minutes of driving left.", in hours.
+fn driving_left_h(text: &str) -> Option<f64> {
+    let re = Regex::new(r"(?:(\d+) hours?)?(?: ?(\d+) minutes?)? of driving left")
+        .expect("a valid audit pattern");
+    let c = re.captures(text)?;
+    let num = |i: usize| c.get(i).and_then(|m| m.as_str().parse::<f64>().ok());
+    let (h, m) = (num(1), num(2));
+    if h.is_none() && m.is_none() {
+        return None;
+    }
+    Some(h.unwrap_or(0.0) + m.unwrap_or(0.0) / 60.0)
+}
+
 fn number_after(text: &str, pattern: &str) -> Option<f64> {
     let re = Regex::new(pattern).expect("a valid audit pattern");
     re.captures(text)
@@ -810,8 +823,8 @@ fn test_the_hours_key_counts_down_the_same_wheel_time_the_duty_log_recorded() {
     harness.press_key(Key::K, None);
 
     let said_before = ask_alt(&mut harness, Key::D);
-    let left_before = number_after(&said_before, r"Driving time left: (\d+(?:\.\d+)?) hours")
-        .expect("the hours key names the driving time left");
+    let left_before =
+        driving_left_h(&said_before).expect("the hours key names the driving time left");
     let logged_before = hos_of(&harness.app.ctx).driving_min;
 
     for _ in 0..12_000 {
@@ -819,8 +832,8 @@ fn test_the_hours_key_counts_down_the_same_wheel_time_the_duty_log_recorded() {
     }
 
     let said_after = ask_alt(&mut harness, Key::D);
-    let left_after = number_after(&said_after, r"Driving time left: (\d+(?:\.\d+)?) hours")
-        .expect("the hours key names the driving time left");
+    let left_after =
+        driving_left_h(&said_after).expect("the hours key names the driving time left");
     let logged_after = hos_of(&harness.app.ctx).driving_min;
 
     let counted_down_h = left_before - left_after;
@@ -829,8 +842,8 @@ fn test_the_hours_key_counts_down_the_same_wheel_time_the_duty_log_recorded() {
         logged_h > 0.2,
         "the drive never put meaningful time on the wheel: {logged_h:.3} hours"
     );
-    // The spoken figure is rounded to a tenth of an hour, so a tenth of slack
-    // either way is the readout's own resolution, not a disagreement.
+    // The spoken figure is rounded down to 5 minutes, so a tenth of an hour
+    // of slack either way is the readout's own resolution, not a disagreement.
     assert!(
         (counted_down_h - logged_h).abs() <= 0.1,
         "Alt+D counted down {counted_down_h:.2} hours; the duty log recorded \

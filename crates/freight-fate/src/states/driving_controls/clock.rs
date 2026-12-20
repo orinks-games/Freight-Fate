@@ -97,7 +97,8 @@ impl DrivingState {
         };
         let tail = if full_hours {
             let mode = ctx.settings.hos_mode.clone();
-            let mut clause = hos_of(ctx).summary(&mode);
+            let stays = self.trip.road_ahead_stays_in_canada();
+            let mut clause = hos_of(ctx).summary_ahead(&mode, stays);
             let route = if terse {
                 String::new()
             } else {
@@ -123,6 +124,27 @@ impl DrivingState {
                 .settings
                 .distance_text(self.trip.remaining_miles(), false);
             ctx.say(&format!("{now} Pickup {facility}, {remaining}.{tail}"));
+            return;
+        }
+        if self.job.personal_road_trip {
+            let speed = self.trip.truck.speed_mph();
+            let moving = speed >= ff_core::sim::trip::ETA_MIN_MPH;
+            let gate_mi = self.gate_distance_mi(ctx);
+            let eta = match gate_mi {
+                Some(gate) => gate / if moving { speed } else { STREET_PACE_MPH },
+                None => self.trip.eta_game_hours(HIGHWAY_PACE_MPH),
+            };
+            if self.road_trip_off_duty(ctx) {
+                ctx.say(&format!(
+                    "{now} Personal road trip, arrival in {eta:.1} hours. Hours of service \
+                     paused, no deadline."
+                ));
+            } else {
+                ctx.say(&format!(
+                    "{now} Personal road trip, arrival in {eta:.1} hours. Driving on your hours \
+                     past the 75 kilometers of personal use, no deadline."
+                ));
+            }
             return;
         }
         let remaining = self.job.deadline_game_h - hours_used;
@@ -164,10 +186,19 @@ impl DrivingState {
         } else {
             "Running behind"
         };
+        // Under an hour the tenths read "Arrival 0.0 hours" at the gate (alpha
+        // 14 sweep, 2026-12-11), so the arrival is minutes there, worded the
+        // way the hours readouts say them: never "0 minutes".
+        let soon = (eta < 1.0).then(|| ff_core::sim::hos::hours_text(eta * 60.0));
         if terse {
-            ctx.say(&format!(
-                "{now} {verdict}: arrival in {eta:.1} hours, deadline in {remaining:.1}.{tail}"
-            ));
+            match &soon {
+                Some(minutes) => ctx.say(&format!(
+                    "{now} {verdict}: arrival in {minutes}, deadline in {remaining:.1}.{tail}"
+                )),
+                None => ctx.say(&format!(
+                    "{now} {verdict}: arrival in {eta:.1} hours, deadline in {remaining:.1}.{tail}"
+                )),
+            }
             return;
         }
         // With the highway still ahead the estimate is mostly the route's
@@ -180,10 +211,16 @@ impl DrivingState {
             "at a typical highway pace"
         };
         let appointment = deadline_appointment(self, ctx);
-        ctx.say(&format!(
-            "{now} {verdict}. Arrival {eta:.1} hours {basis}. Deadline {remaining:.1}, due \
-             {appointment}.{tail}"
-        ));
+        match &soon {
+            Some(minutes) => ctx.say(&format!(
+                "{now} {verdict}. Arrival in {minutes} {basis}. Deadline {remaining:.1}, due \
+                 {appointment}.{tail}"
+            )),
+            None => ctx.say(&format!(
+                "{now} {verdict}. Arrival {eta:.1} hours {basis}. Deadline {remaining:.1}, due \
+                 {appointment}.{tail}"
+            )),
+        }
     }
 
     // Alt A, Alt S, and Alt D split the three hours numbers a driver plans
@@ -200,23 +237,12 @@ impl DrivingState {
         if let Some(clause) = self.co_driver_clock_clause(ctx) {
             return clause;
         }
-        let Some(limit) = hos_of(ctx).next_limit(&ctx.settings.hos_mode) else {
-            return String::new();
-        };
-        if limit.remaining_min <= 0.0 {
-            return match limit.kind {
-                "break" => "Break overdue.",
-                "drive" => "Out of driving time for this shift.",
-                _ => "Your duty window has closed.",
-            }
-            .to_string();
-        }
-        let left = hos::duration_text(limit.remaining_min / 60.0);
-        match limit.kind {
-            "break" => format!("30-minute break due in {left}."),
-            "drive" => format!("Driving time left: {left}."),
-            _ => format!("Duty window closes in {left}."),
-        }
+        let terse = self.terse_speech(ctx);
+        hos_of(ctx).clock_clause(
+            &ctx.settings.hos_mode,
+            self.trip.road_ahead_stays_in_canada(),
+            terse,
+        )
     }
 
     /// `_hos_key_notice()`: where the hours detail went, for the first few
@@ -244,26 +270,41 @@ impl DrivingState {
     /// `_speak_hos_wheel_time()`: Alt A -- how much of this shift is already
     /// behind you.
     pub fn speak_hos_wheel_time(&mut self, ctx: &mut GameContext) {
+        if self.road_trip_off_duty(ctx) {
+            ctx.say("Personal road trip, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let text = hos_of(ctx).wheel_time_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let text = hos_of(ctx).wheel_time_summary_ahead(&mode, stays, terse);
         ctx.say(&text);
     }
 
     /// `_speak_hos_break()`: Alt S -- when the 30-minute break comes due.
     pub fn speak_hos_break(&mut self, ctx: &mut GameContext) {
+        if self.road_trip_off_duty(ctx) {
+            ctx.say("Personal road trip, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let text = hos_of(ctx).break_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let text = hos_of(ctx).break_summary(&mode, stays, terse);
         ctx.say(&text);
     }
 
     /// `_speak_hos_drive_left()`: Alt D -- what ends this shift, and where you
     /// can legally stop before it.
     pub fn speak_hos_drive_left(&mut self, ctx: &mut GameContext) {
+        if self.road_trip_off_duty(ctx) {
+            ctx.say("Personal road trip, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let mut text = hos_of(ctx).drive_time_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let mut text = hos_of(ctx).drive_time_summary(&mode, stays, terse);
         if !terse {
             let route = self.hos_route_context(ctx);
             if !route.is_empty() {
@@ -319,6 +360,23 @@ impl DrivingState {
         best
     }
 
+    /// Whether the truck is still parked in the departure yard before moving.
+    ///
+    /// Accepting a job puts the player at the wheel at mile 0.0. Until the truck
+    /// actually moves out of the yard, sleeping here is a full yard rest rather
+    /// than an emergency shoulder sleep on the highway.
+    pub fn in_departure_yard(&self) -> bool {
+        self.phase != DRIVE_PHASE_SCHOOL
+            && !self.surface_chain
+            && self.stop_chain.is_none()
+            && self.ramp_stop.is_none()
+            && !self.chain_checkpoint_hold
+            && !self.co_driver_driving()
+            && !self.job.ferry.as_ref().is_some_and(|f| f.crossed())
+            && self.trip.truck.speed_mph() <= DOCKING_MAX_MPH
+            && self.journey_position_mi() <= 0.0
+    }
+
     /// `emergency_shoulder_sleep_reason()`: why shoulder sleep is offered
     /// now, or None when it is not.
     ///
@@ -328,6 +386,9 @@ impl DrivingState {
     /// closing in with no reachable stop) but the option itself is always
     /// there.
     pub fn emergency_shoulder_sleep_reason(&self, ctx: &GameContext) -> Option<String> {
+        if self.in_departure_yard() {
+            return None; // still parked in the yard; offer full yard rest instead
+        }
         if self.trip.truck.speed_mph() > DOCKING_MAX_MPH {
             return None;
         }
@@ -338,7 +399,7 @@ impl DrivingState {
             return Some("Fatigue is severe, and no route stop is nearby.".to_string());
         }
         let mode = &ctx.settings.hos_mode;
-        if !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
+        if !self.road_trip_off_duty(ctx) && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
             if hos_of(ctx).in_violation(mode) {
                 return Some(
                     "You are past your hours-of-service limit, and there is no stop here."

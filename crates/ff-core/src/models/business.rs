@@ -6,10 +6,10 @@
 //! leased-on owner-operator track once the 30-level career ladder has enough
 //! reputation, cash, and miles behind it.
 
+use crate::models::buy_in::{buy_in_cash_needed, cheapest_buy_in_price};
 use crate::models::career::CareerProfile;
 use crate::models::career_ladder::{
     display_rank_for_level, next_company_rank_for_level, next_rank_for_level, rank_for_level,
-    STARTER_CARRIER_NAME,
 };
 use crate::models::enforcement::StandingProfile;
 use crate::models::jobs::Job;
@@ -35,7 +35,10 @@ pub const OWNER_OPERATOR_PREP_CHECKLIST_LEVEL: i64 = 14;
 pub const OWNER_OPERATOR_LEVEL: i64 = 18;
 pub const OWNER_OPERATOR_REPUTATION: f64 = 80.0;
 pub const OWNER_OPERATOR_DELIVERIES: i64 = 35;
-pub const OWNER_OPERATOR_BUY_IN: f64 = 35_000.0;
+/// What the buy-in cost before 2.0, when it handed over the tractor
+/// dispatch had assigned. A first tractor from one of those buy-ins (saved
+/// with no `buy_in_paid`) still goes back for no more than this.
+pub const OLD_BUY_IN_PRICE: f64 = 35_000.0;
 pub const OWNER_OPERATOR_WORKING_CAPITAL: f64 = 10_000.0;
 pub const OWNER_OPERATOR_REVENUE_MULT: f64 = 1.12;
 pub const AUTHORITY_READY_LEVEL: i64 = 21;
@@ -56,6 +59,61 @@ pub const OWNER_SETTLEMENT_FEE_SHARE: f64 = 0.02;
 pub const AUTHORITY_INSURANCE_PER_MILE: f64 = 0.14;
 pub const AUTHORITY_COMPLIANCE_PER_MILE: f64 = 0.06;
 pub const AUTHORITY_FACTORING_FEE_SHARE: f64 = 0.035;
+
+/// Long-service fee steps: an owner-operator's settlement service fee and
+/// factoring fee each drop by [`OWNER_FEE_STEP_SHARE`] at every level listed
+/// here, the way a carrier or factor prices a customer with years of clean
+/// settlements behind them. Spoken as the unlocks of levels 33, 36 and 39.
+pub const OWNER_FEE_STEP_LEVELS: [i64; 3] = [33, 36, 39];
+pub const OWNER_FEE_STEP_SHARE: f64 = 0.005;
+
+/// The share of gross the fee steps take off, at a career level. The one
+/// place the owner-operator fee table lives; `None` (no level known) is the
+/// full fee.
+pub fn owner_fee_discount_share(level: Option<i64>) -> f64 {
+    let Some(level) = level else {
+        return 0.0;
+    };
+    let steps = OWNER_FEE_STEP_LEVELS
+        .iter()
+        .filter(|l| level >= **l)
+        .count();
+    OWNER_FEE_STEP_SHARE * steps as f64
+}
+
+/// The leased-on settlement service fee share at a career level.
+pub fn owner_settlement_fee_share(level: Option<i64>) -> f64 {
+    OWNER_SETTLEMENT_FEE_SHARE - owner_fee_discount_share(level)
+}
+
+/// The factoring (billing) fee share under own authority at a career level.
+pub fn authority_factoring_fee_share(level: Option<i64>) -> f64 {
+    AUTHORITY_FACTORING_FEE_SHARE - owner_fee_discount_share(level)
+}
+
+/// Experience pay, company drivers only: the share of gross load pay the
+/// carrier adds for long service, by career level. It goes with the driver
+/// to any carrier, as pay scales by years of experience do in real
+/// trucking. Spoken as the unlocks of levels 33, 36 and 39.
+pub const EXPERIENCE_PAY_LEVELS: [(i64, f64); 3] = [(33, 0.01), (36, 0.02), (39, 0.03)];
+
+/// The experience pay share at a career level (0 below the first step, or
+/// with no level known).
+pub fn experience_pay_share(level: Option<i64>) -> f64 {
+    let Some(level) = level else {
+        return 0.0;
+    };
+    EXPERIENCE_PAY_LEVELS
+        .iter()
+        .rev()
+        .find(|(min_level, _)| level >= *min_level)
+        .map_or(0.0, |(_, share)| *share)
+}
+
+/// Experience pay on one load, in dollars.
+pub fn experience_pay(gross_pay: f64, level: Option<i64>) -> f64 {
+    round_py_n(gross_pay * experience_pay_share(level), 2)
+}
 
 // A PrePass-style weigh-in-motion transponder: the fleet's own equipment, so
 // a company driver gets one issued once dispatch trusts them with it, the
@@ -157,16 +215,33 @@ pub fn player_pays_operating_costs(status: &str) -> bool {
     is_owner_operator(status)
 }
 
-/// `business.carrier_name(profile)`: the carrier on the profile, or the
-/// starter carrier when the profile carries none.
+/// `business.carrier_name(profile)`: the carrier on the profile (by key
+/// from the catalog when only the key was saved), or an empty string when
+/// there is no carrier. There is no fallback carrier: a driver with no
+/// carrier is its own state, and callers say so instead of naming anyone.
 pub fn carrier_name<P: StandingProfile + ?Sized>(profile: &P) -> String {
-    let name = profile.carrier_name();
-    if name.is_empty() {
-        STARTER_CARRIER_NAME.to_string()
-    } else {
-        name.to_string()
+    let name = profile.carrier_name().trim();
+    if !name.is_empty() {
+        return name.to_string();
     }
+    crate::models::carriers::carrier(profile.carrier_key().trim())
+        .map(|c| c.name.clone())
+        .unwrap_or_default()
 }
+
+/// A company driver with no carrier (let go where no carrier near home
+/// would take them).
+pub fn has_no_carrier<P: StandingProfile + ?Sized>(profile: &P) -> bool {
+    crate::models::carriers::is_unassigned_company_driver(
+        profile.carrier_key(),
+        profile.carrier_name(),
+        profile.business_status(),
+    )
+}
+
+/// Spoken for a driver with no carrier wherever a carrier would be named.
+pub const NO_CARRIER_STATUS: &str =
+    "No carrier. Apply to a carrier at the terminal to get back on freight.";
 
 pub fn carrier_key<P: StandingProfile + ?Sized>(profile: &P) -> String {
     profile.carrier_key().to_string()
@@ -336,11 +411,22 @@ pub fn owner_operator_eligibility<P: BusinessProfile + ?Sized>(profile: &P) -> (
     }
     let career = profile.career();
     let mut reasons: Vec<String> = Vec::new();
-    if !profile.cdl_clear() {
+    if has_no_carrier(profile) {
         reasons.push(
-            "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a truck."
-                .to_string(),
+            "Apply to a carrier first: a leased-on tractor is leased to a carrier.".to_string(),
         );
+    }
+    if !profile.cdl_clear() {
+        reasons.push(match profile.home_words().licence() {
+            Some(licence) => format!(
+                "Hold a clear {licence}: no lessor puts a suspended or disqualified driver in a \
+                 truck."
+            ),
+            None => {
+                "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a truck."
+                    .to_string()
+            }
+        });
     }
     if career.level() < OWNER_OPERATOR_LEVEL {
         let rank = rank_for_level(OWNER_OPERATOR_LEVEL);
@@ -358,12 +444,13 @@ pub fn owner_operator_eligibility<P: BusinessProfile + ?Sized>(profile: &P) -> (
             fmt_f(OWNER_OPERATOR_REPUTATION, 0)
         ));
     }
-    let needed_cash = OWNER_OPERATOR_BUY_IN + OWNER_OPERATOR_WORKING_CAPITAL;
+    let cheapest = cheapest_buy_in_price();
+    let needed_cash = buy_in_cash_needed(cheapest);
     if profile.money() < needed_cash {
         reasons.push(format!(
-            "Save {} dollars: {} for the truck buy-in and {} for working capital.",
+            "Save {} dollars: {} for the cheapest sleeper tractor and {} for working capital.",
             fmt_grouped(needed_cash, 0),
-            fmt_grouped(OWNER_OPERATOR_BUY_IN, 0),
+            fmt_grouped(cheapest, 0),
             fmt_grouped(OWNER_OPERATOR_WORKING_CAPITAL, 0)
         ));
     }
@@ -375,6 +462,12 @@ pub fn owner_operator_eligibility<P: BusinessProfile + ?Sized>(profile: &P) -> (
 
 pub fn business_path_label<P: BusinessProfile + ?Sized>(profile: &P) -> String {
     let rank = display_rank_for(profile);
+    if has_no_carrier(profile) {
+        return format!(
+            "{NO_CARRIER_STATUS} Level {}: {}. {}.",
+            rank.level, rank.title, rank.stage
+        );
+    }
     let option = option_for_profile(profile);
     format!(
         "{}. Level {}: {}. {}. {}",
@@ -411,10 +504,7 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
         }
         return match next_rank_for_level(level) {
             None => "You are at the top career rank.".to_string(),
-            Some(next_rank) => format!(
-                "Next: level {}, {}. {}",
-                next_rank.level, next_rank.title, next_rank.unlock
-            ),
+            Some(next_rank) => next_rank_text(next_rank, profile.home_words()),
         };
     }
 
@@ -422,10 +512,13 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
     if ok && profile.owner_operator_declined() {
         // The driver said no. The plan reads on down the ladder, and the
         // buy-in is mentioned as a door, never as the next step.
-        return format!("Company driver by choice. {}", company_ladder_next(level));
+        return format!(
+            "Company driver by choice. {}",
+            company_ladder_next(level, profile.home_words())
+        );
     }
     if ok {
-        return "Next: the owner-operator buy-in under Business status, where you buy the truck you drive."
+        return "Next: the owner-operator buy-in under Business status, where you buy a tractor of your own."
             .to_string();
     }
     // The Business Prep Driver rank (14) starts reading the real checklist,
@@ -433,10 +526,7 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
     if level < OWNER_OPERATOR_PREP_CHECKLIST_LEVEL {
         return match next_rank_for_level(level) {
             None => "You are at the top career rank.".to_string(),
-            Some(next_rank) => format!(
-                "Next: level {}, {}. {}",
-                next_rank.level, next_rank.title, next_rank.unlock
-            ),
+            Some(next_rank) => next_rank_text(next_rank, profile.home_words()),
         };
     }
     format!("Owner-operator gate locked: {}", reasons.join(" "))
@@ -444,15 +534,28 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
 
 /// The next rung of the ladder read as a company career: what a driver who
 /// turned the buy-in down hears in place of the offer.
-fn company_ladder_next(level: i64) -> String {
+fn company_ladder_next(level: i64, words: crate::models::country_words::CountryWords) -> String {
     match next_company_rank_for_level(level) {
         None => "You are at the top career rank. The owner-operator buy-in stays open under \
                  Business status if you ever want it."
             .to_string(),
-        Some(next_rank) => format!(
-            "Next: level {}, {}. {}",
-            next_rank.level, next_rank.title, next_rank.unlock
-        ),
+        Some(next_rank) => next_rank_text(next_rank, words),
+    }
+}
+
+/// "Next: level N, Title." plus what that rank opens, when it opens anything.
+fn next_rank_text(
+    next_rank: &crate::models::career_ladder::CareerRank,
+    words: crate::models::country_words::CountryWords,
+) -> String {
+    let unlock = next_rank.unlock_in(words);
+    if unlock.is_empty() {
+        format!("Next: level {}, {}.", next_rank.level, next_rank.title)
+    } else {
+        format!(
+            "Next: level {}, {}. {unlock}",
+            next_rank.level, next_rank.title
+        )
     }
 }
 
@@ -523,6 +626,12 @@ fn business_status_summary_inner<P: BusinessProfile + ?Sized>(profile: &P) -> St
             next_business_unlock(profile)
         );
     }
+    if has_no_carrier(profile) {
+        return format!(
+            "Company driver with no carrier. Level {}: {}. {NO_CARRIER_STATUS}",
+            rank.level, rank.title
+        );
+    }
     let (ok, _reasons) = owner_operator_eligibility(profile);
     if ok && profile.owner_operator_declined() {
         return format!(
@@ -530,16 +639,16 @@ fn business_status_summary_inner<P: BusinessProfile + ?Sized>(profile: &P) -> St
             carrier_name(profile),
             rank.level,
             rank.title,
-            company_ladder_next(profile.career().level())
+            company_ladder_next(profile.career().level(), profile.home_words())
         );
     }
     if ok {
         return format!(
-            "You are a company driver for {}, level {} {}. You qualify for the owner-operator buy-in: you buy the truck you drive and keep hauling for the carrier as a leased-on owner-operator. The buy-in costs {} dollars and keeps {} dollars of working capital in the bank.",
+            "You are a company driver for {}, level {} {}. You qualify for the owner-operator buy-in: you buy a tractor of your own and keep hauling for the carrier as a leased-on owner-operator. Tractors start at {} dollars, and {} dollars stays in the bank as working capital.",
             carrier_name(profile),
             rank.level,
             rank.title,
-            fmt_grouped(OWNER_OPERATOR_BUY_IN, 0),
+            fmt_grouped(cheapest_buy_in_price(), 0),
             fmt_grouped(OWNER_OPERATOR_WORKING_CAPITAL, 0)
         );
     }
@@ -573,17 +682,24 @@ pub fn company_driver_pay(
     on_time: bool,
     carrier_key_value: Option<&str>,
     reputation: Option<f64>,
+    level: Option<i64>,
 ) -> f64 {
     let plan = pay_plan_for_key(carrier_key_value);
-    let wage_floor = plan.stop_pay + job.distance_mi * plan.min_per_mile;
-    let wage_share = gross_pay * plan.pay_share;
+    let wage = if let Some(per_move) = plan.per_move {
+        per_move + job.relay_deadhead_pay
+    } else {
+        let floor = plan.stop_pay + job.credited_mi() * plan.min_per_mile;
+        floor.max(gross_pay * plan.pay_share)
+    };
+    let bonus_basis = plan.per_move.unwrap_or(gross_pay);
     let mut bonus = if on_time {
-        gross_pay * plan.on_time_bonus_share
+        bonus_basis * plan.on_time_bonus_share
     } else {
         0.0
     };
-    bonus += reputation_pay_bonus(gross_pay, reputation);
-    round_py_n(wage_floor.max(wage_share) + bonus, 2)
+    bonus += reputation_pay_bonus(bonus_basis, reputation);
+    bonus += experience_pay(bonus_basis, level);
+    round_py_n(wage + bonus, 2)
 }
 
 pub fn owner_operator_gross(gross_pay: f64) -> f64 {
@@ -599,8 +715,9 @@ pub fn owner_operator_charges(
     gross_pay: f64,
     transponder: bool,
     record_surcharge: f64,
+    level: Option<i64>,
 ) -> Vec<BusinessCharge> {
-    let miles = job.distance_mi;
+    let miles = job.credited_mi();
     let mut charges = vec![
         BusinessCharge {
             label: "maintenance reserve",
@@ -617,7 +734,7 @@ pub fn owner_operator_charges(
         },
         BusinessCharge {
             label: "settlement service fee",
-            amount: round_py_n(gross_pay * OWNER_SETTLEMENT_FEE_SHARE, 2),
+            amount: round_py_n(gross_pay * owner_settlement_fee_share(level), 2),
         },
     ];
     if transponder {
@@ -630,7 +747,7 @@ pub fn owner_operator_charges(
 }
 
 pub fn independent_authority_charges(job: &Job, gross_pay: f64) -> Vec<BusinessCharge> {
-    independent_authority_charges_for_trailers::<&str>(job, gross_pay, &[], false, 1.0)
+    independent_authority_charges_for_trailers::<&str>(job, gross_pay, &[], false, 1.0, None)
 }
 
 pub fn independent_authority_charges_for_trailers<S: AsRef<str>>(
@@ -639,8 +756,9 @@ pub fn independent_authority_charges_for_trailers<S: AsRef<str>>(
     owned_trailers: &[S],
     transponder: bool,
     record_surcharge: f64,
+    level: Option<i64>,
 ) -> Vec<BusinessCharge> {
-    let miles = job.distance_mi;
+    let miles = job.credited_mi();
     let owned_trailer_charge = owned_trailer_charge_per_mile(job.cargo.key, owned_trailers);
     let trailer_charge = match owned_trailer_charge {
         None => BusinessCharge {
@@ -669,7 +787,7 @@ pub fn independent_authority_charges_for_trailers<S: AsRef<str>>(
         },
         BusinessCharge {
             label: "billing fee",
-            amount: round_py_n(gross_pay * AUTHORITY_FACTORING_FEE_SHARE, 2),
+            amount: round_py_n(gross_pay * authority_factoring_fee_share(level), 2),
         },
     ];
     if transponder {
@@ -705,6 +823,9 @@ pub struct SettlementTerms<'a> {
     /// record (`enforcement::record_insurance_surcharge`); 1.0 is a clean
     /// window, and a company driver is always 1.0.
     pub record_surcharge: f64,
+    /// The career level the load was hauled at, for experience pay and the
+    /// owner-operator fee steps. `None` prices as below level 33.
+    pub level: Option<i64>,
 }
 
 impl Default for SettlementTerms<'_> {
@@ -715,6 +836,7 @@ impl Default for SettlementTerms<'_> {
             reputation: None,
             transponder: false,
             record_surcharge: 1.0,
+            level: None,
         }
     }
 }
@@ -754,6 +876,7 @@ pub fn build_business_settlement(
             terms.owned_trailers,
             terms.transponder,
             terms.record_surcharge,
+            terms.level,
         );
         let raw = gross_pay - driver_charges - charges.iter().map(|c| c.amount).sum::<f64>();
         return BusinessSettlement {
@@ -768,8 +891,13 @@ pub fn build_business_settlement(
     }
     if is_owner_operator(status) {
         let gross_pay = owner_operator_gross(gross_pay);
-        let charges =
-            owner_operator_charges(job, gross_pay, terms.transponder, terms.record_surcharge);
+        let charges = owner_operator_charges(
+            job,
+            gross_pay,
+            terms.transponder,
+            terms.record_surcharge,
+            terms.level,
+        );
         let raw = gross_pay - driver_charges - charges.iter().map(|c| c.amount).sum::<f64>();
         return BusinessSettlement {
             status: status.to_string(),
@@ -782,8 +910,17 @@ pub fn build_business_settlement(
         };
     }
 
-    let raw = company_driver_pay(job, gross_pay, on_time, terms.carrier_key, terms.reputation)
-        - driver_charges;
+    // A ferry fare in the pay is the carrier's, which pays the ship: the
+    // driver's wages are figured on the pay without it.
+    let gross_pay = (gross_pay - job.ferry_fare_usd()).max(0.0);
+    let raw = company_driver_pay(
+        job,
+        gross_pay,
+        on_time,
+        terms.carrier_key,
+        terms.reputation,
+        terms.level,
+    ) - driver_charges;
     BusinessSettlement {
         status: COMPANY_DRIVER.to_string(),
         status_label: status_label(COMPANY_DRIVER),

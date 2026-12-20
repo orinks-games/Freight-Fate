@@ -3,13 +3,17 @@
 //! so the settlement arithmetic stays readable.
 
 use chrono::{Datelike, Local};
+use ff_core::achievements::career_two::{drive_end_badges, CattleDelivery, DriveEnd};
 use ff_core::achievements::{add_unique_stat, increment_stat, reset_stat};
 use ff_core::data::regions::REGIONS;
+use ff_core::models::border_freight::yard_drop_line;
+use ff_core::models::cargo_condition::{cargo_outcome, CARGO_OUTCOME_CLEAN};
 use ff_core::models::carrier_fleet::{fleet_tier_for_level, FLEET_TIERS};
 use ff_core::models::co_driver;
+use ff_core::sim::livestock::Footing;
 use ff_core::sim::season::{
-    date_text, is_friday_the_thirteenth, is_truck_driver_appreciation_week, player_calendar_hours,
-    season,
+    calendar_date, date_text, is_friday_the_thirteenth, is_truck_driver_appreciation_week,
+    player_calendar_hours, real_weekday_name, season, weekday_name,
 };
 use ff_core::sim::vehicle::{combination_tare_kg, max_legal_cargo_tons, TruckSpecs};
 use serde_json::Value;
@@ -28,6 +32,30 @@ use crate::states::driving_menu_states::{simple_arrival_badge, ArrivalState};
 /// must not crash a settlement.
 fn live_calendar(ctx: &GameContext, d: &DrivingState) -> bool {
     d.trip.weather.provider.is_some() && ctx.settings.live_weather_controls_calendar
+}
+
+/// The month of a calendar date line such as "November 12".
+fn arrival_month(date: &str) -> &str {
+    date.split_whitespace().next().unwrap_or_default()
+}
+
+/// The weekday on the destination's clock. The calendar runs on the
+/// career's own clock; the destination's local hour says how far its time
+/// zone sits from it, so a load in at 11 PM Saturday in Sudbury is a
+/// Saturday there whatever the career clock's day.
+fn local_weekday(calendar_hours: f64, local_hour: f64, live: bool) -> &'static str {
+    let mut offset = local_hour - calendar_hours.rem_euclid(24.0);
+    if offset > 12.0 {
+        offset -= 24.0;
+    } else if offset < -12.0 {
+        offset += 24.0;
+    }
+    let local = calendar_hours + offset;
+    if live {
+        real_weekday_name(local, None)
+    } else {
+        weekday_name(local)
+    }
 }
 
 /// How close to the legal ceiling a load has to come to count as "pushing
@@ -255,13 +283,20 @@ pub(crate) fn award_arrival_achievements(
     if total_miles >= 10_000.0 {
         push(&mut ids, "ten_thousand_miles");
     }
-    if total_miles >= 50_000.0 {
-        push(&mut ids, "fifty_thousand_miles");
+    for (miles, badge) in [
+        (50_000.0, "fifty_thousand_miles"),
+        (250_000.0, "quarter_million_miles"),
+        (500_000.0, "half_million_miles"),
+        (1_000_000.0, "million_miles"),
+    ] {
+        if total_miles >= miles {
+            push(&mut ids, badge);
+        }
     }
     if money >= 100_000.0 {
         push(&mut ids, "hundred_grand");
     }
-    // Ladder milestones for the 30-level arc. "max_level" is the level-20
+    // Ladder milestones for the 40-level arc. "max_level" is the level-20
     // veteran badge (its copy has said "level twenty" since the ladder grew
     // past the old cap).
     for (milestone, badge) in [
@@ -271,6 +306,8 @@ pub(crate) fn award_arrival_achievements(
         (20, "max_level"),
         (25, "level_twenty_five"),
         (30, "level_thirty"),
+        (35, "level_thirty_five"),
+        (40, "level_forty"),
     ] {
         if level >= milestone {
             push(&mut ids, badge);
@@ -441,8 +478,14 @@ pub(crate) fn award_arrival_achievements(
     if deliveries >= 25 {
         push(&mut ids, "twenty_five_deliveries");
     }
-    if deliveries >= 200 {
-        push(&mut ids, "two_hundred_deliveries");
+    for (count, badge) in [
+        (200, "two_hundred_deliveries"),
+        (300, "three_hundred_deliveries"),
+        (500, "five_hundred_deliveries"),
+    ] {
+        if deliveries >= count {
+            push(&mut ids, badge);
+        }
     }
     if money >= 250_000.0 {
         push(&mut ids, "quarter_million_bank");
@@ -488,7 +531,9 @@ pub(crate) fn award_arrival_achievements(
         player_calendar_hours(p.game_hours, Some(p.calendar_game_hours()), live)
     };
     let career_season = season(calendar_hours);
-    if career_season == "winter" {
+    // Made It Through December: winter on the far side of December. Any
+    // winter delivery used to earn it, so it fired on December 1.
+    if matches!(calendar_date(calendar_hours).month(), 1 | 2) {
         push(&mut ids, "winter_delivery");
     }
     if add_unique_stat(profile_mut_of(ctx), "seasons_delivered", career_season) >= 4 {
@@ -597,6 +642,37 @@ pub(crate) fn award_arrival_achievements(
         }
     }
 
+    // -- 2.0: Alaska and the Alcan, the border yard, cattle, the carrier --
+    let cattle = d.trip.truck.livestock.as_ref().map(|load| CattleDelivery {
+        hours_aboard: load.hours_aboard(),
+        limit_hours: load.limit_h,
+        one_down: load.footing == Footing::OneDown,
+        clean: cargo_outcome(d.trip.truck.cargo_damage_pct) == CARGO_OUTCOME_CLEAN,
+    });
+    let carrier_key = profile_of(ctx).carrier_key.clone();
+    let game_hours = profile_of(ctx).game_hours;
+    let month = arrival_month(&arrival_date);
+    let local_weekday = local_weekday(calendar_hours, arrival_hour, live);
+    let end = DriveEnd {
+        route,
+        destination: &dest,
+        origin: &origin,
+        bobtail: false,
+        team: state.team_miles > 0.0,
+        season: career_season,
+        month,
+        local_weekday,
+        local_hour: arrival_hour,
+        spring_weight_limit: job.seasonal_weight_limit.is_some(),
+        border_yard_drop: yard_drop_line(job).is_some(),
+        cattle,
+        carrier_key: &carrier_key,
+        game_hours,
+    };
+    for badge in drive_end_badges(profile_mut_of(ctx), world, &end) {
+        push(&mut ids, badge);
+    }
+
     // A team load: the badges for driving the haul yourself are not earned
     // on miles someone else drove, and a surprise co-driver has a badge of
     // their own.
@@ -619,4 +695,48 @@ pub(crate) fn award_arrival_achievements(
         }
     }
     ctx.save_profile();
+}
+
+/// The road badges an empty run can earn (the Whittier tunnel, the Alaska
+/// Highway's legs), appended to the bobtail summary.
+pub(crate) fn award_bobtail_road_badges(
+    state: &mut ArrivalState,
+    ctx: &mut GameContext,
+    d: &DrivingState,
+) {
+    let dest = d.route.cities.last().cloned().unwrap_or_default();
+    let origin = d.route.cities.first().cloned().unwrap_or_default();
+    let (game_hours, calendar_hours) = {
+        let p = profile_of(ctx);
+        let live = live_calendar(ctx, d);
+        (
+            p.game_hours,
+            player_calendar_hours(p.game_hours, Some(p.calendar_game_hours()), live),
+        )
+    };
+    let arrival_date = date_text(calendar_hours);
+    let end = DriveEnd {
+        route: &d.route,
+        destination: &dest,
+        origin: &origin,
+        bobtail: true,
+        team: false,
+        season: "",
+        month: arrival_month(&arrival_date),
+        local_weekday: "",
+        local_hour: 0.0,
+        spring_weight_limit: false,
+        border_yard_drop: false,
+        cattle: None,
+        carrier_key: "",
+        game_hours,
+    };
+    let world = ctx.world;
+    for badge in drive_end_badges(profile_mut_of(ctx), world, &end) {
+        if let Some(result) = ctx.award_achievement_with(badge, false, false) {
+            state
+                .summary_parts
+                .push(result.award.message.normal.clone());
+        }
+    }
 }

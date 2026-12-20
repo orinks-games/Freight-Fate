@@ -15,12 +15,7 @@ use crate::states::driving_team::TeamMode;
 /// and the board's job details both use it, so the board promises only
 /// what the dock offers.
 pub(crate) fn team_drive_min(ctx: &GameContext, job: &Job) -> f64 {
-    let route = ctx
-        .world
-        .supported_route(&job.origin, &job.destination, None)
-        .ok()
-        .flatten();
-    match route {
+    match job.posted_route(ctx.world) {
         Some(route) => {
             ff_core::models::jobs::route_drive_hours(Some(&route), 0.0, Some(ctx.world)) * 60.0
         }

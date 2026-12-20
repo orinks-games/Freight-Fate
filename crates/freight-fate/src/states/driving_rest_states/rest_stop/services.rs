@@ -545,7 +545,8 @@ impl RestStopState {
     pub(super) fn walk_around(&mut self, ctx: &mut GameContext) {
         let Some(text) = self.driving.clone().with(ctx, |d, ctx| {
             let lines = d.walk_around_lines(ctx);
-            let minutes = d.hand_work_min(ctx, WALK_AROUND_MIN);
+            let minutes = d.hand_work_min(ctx, walk_around_minutes(d));
+            let doubles = d.trip.truck.doubles_hooked();
             advance_on_duty_clock(
                 d,
                 ctx,
@@ -553,18 +554,34 @@ impl RestStopState {
                 Some("on_duty_not_driving"),
                 "pre-trip walk-around",
             );
-            let body = if lines.is_empty() {
+            // The doubles line names both trailers and the dolly once, at
+            // its start, so a clean set needs no second list.
+            let body = if lines.is_empty() && doubles {
+                "Nothing to write up.".to_string()
+            } else if lines.is_empty() {
                 "Nothing to write up: tires, brakes, lights and the trailer would all pass."
                     .to_string()
             } else {
                 lines.join(" ")
             };
-            format!(
-                "Walk-around done, {} minutes. {body} It is {}. {}",
-                fmt_f(minutes, 0),
-                clock_text(d.trip.local_hour()),
-                deadline_text(d, ctx)
-            )
+            // One whole sentence per case: a fragment spliced into a shell
+            // would go out in English whatever language the player reads.
+            if doubles {
+                format!(
+                    "Walk-around done, both trailers and the converter dolly, {} minutes. \
+                     {body} It is {}. {}",
+                    fmt_f(minutes, 0),
+                    clock_text(d.trip.local_hour()),
+                    deadline_text(d, ctx)
+                )
+            } else {
+                format!(
+                    "Walk-around done, {} minutes. {body} It is {}. {}",
+                    fmt_f(minutes, 0),
+                    clock_text(d.trip.local_hour()),
+                    deadline_text(d, ctx)
+                )
+            }
         }) else {
             return;
         };

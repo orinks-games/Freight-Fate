@@ -237,8 +237,13 @@ fn test_loaded_automatic_uses_progressive_early_upshifts() {
         .filter(|(_, gear)| (2..=5).contains(gear))
         .map(|(when, _)| *when)
         .collect();
-    assert_eq!(early_times.len(), 4);
-    assert!(early_times.windows(2).all(|w| w[1] - w[0] >= 1.5));
+    // The default rig skips second on level ground at full throttle (1, 3,
+    // 4, 5; skips at full weight, Orinks 2026-11-30).
+    assert_eq!(early_times.len(), 3);
+    // Each low gear is pulled to the power shift point and shifted there,
+    // not held on the limiter for the comfort interval (Orinks, 2026-11-30):
+    // a loaded rig still spends most of a second in each.
+    assert!(early_times.windows(2).all(|w| w[1] - w[0] >= 0.7));
 }
 
 #[test]
@@ -288,6 +293,21 @@ fn test_empty_automatic_shifts_low_range_faster_than_loaded() {
     let empty_time = time_to_fifth(0.0);
     assert!(loaded_time.is_some() && empty_time.is_some());
     assert!(empty_time.unwrap() < loaded_time.unwrap());
+}
+
+#[test]
+fn braking_below_first_gear_idle_waits_for_the_restart_gear() {
+    let mut truck = make_auto_truck();
+    truck.set_air_ready(false);
+    truck.cargo_kg = 0.0;
+    truck.transmission.gear = 5;
+    truck.transmission.gear_hold_timer = 5.0;
+    truck.brake = 0.3;
+    truck.velocity_mps = 0.6;
+    assert!(truck.coupled_rpm(Some(1)) < truck.specs.idle_rpm);
+    assert_eq!(truck.auto_shift(), None);
+    truck.velocity_mps = 0.0;
+    assert_eq!(truck.auto_shift(), Some(3));
 }
 
 #[test]
@@ -434,8 +454,10 @@ fn test_automatic_does_not_rush_through_low_gears_on_launch() {
 
     drive(&mut t, 5.0);
 
-    assert!((5.0..=13.0).contains(&t.speed_mph()));
-    assert!(t.transmission.gear <= 4);
+    // Five seconds in, a loaded rig is through the short low gears and into
+    // fifth at most, still at city-street pace.
+    assert!((5.0..=14.0).contains(&t.speed_mph()));
+    assert!(t.transmission.gear <= 5);
 }
 
 #[test]
@@ -2160,4 +2182,80 @@ fn test_a_loaded_truck_builds_speed_in_real_seconds_at_every_pace() {
             "{pace}x shifted differently"
         );
     }
+}
+
+#[test]
+fn test_clutch_in_spools_down_slowly_while_blip_rises_fast() {
+    let mut t = TruckState::default();
+    t.set_air_ready(false);
+    t.start_engine();
+    t.transmission.automatic = false;
+    t.transmission.gear = 5;
+    t.transmission.clutch = 1.0;
+    t.rpm = 1800.0;
+    t.throttle = 0.0;
+
+    // Holding the clutch for 0.4 s should spool down into the rev-match band
+    // rather than plunging straight to idle (~650 RPM).
+    drive(&mut t, 0.4);
+    assert!(
+        t.rpm > 1250.0 && t.rpm < 1650.0,
+        "expected gradual flywheel spool-down after 0.4 s, got {:.1} RPM",
+        t.rpm
+    );
+
+    // A throttle blip should climb back up much faster than the fall.
+    let before_blip = t.rpm;
+    t.throttle = 1.0;
+    drive(&mut t, 0.25);
+    assert!(
+        t.rpm - before_blip > 350.0,
+        "expected snappy throttle blip, climbed only {:.1} RPM",
+        t.rpm - before_blip
+    );
+}
+
+#[test]
+fn test_gear_from_neutral_steps_adjacent_when_in_band_and_falls_back_to_road_speed() {
+    let mut t = TruckState::default();
+    t.transmission.automatic = false;
+    t.transmission.clutch = 1.0;
+
+    // Stopped in neutral -> 1st.
+    t.velocity_mps = 0.0;
+    assert_eq!(t.gear_from_neutral(1), 1);
+
+    // 5th -> Neutral at ~16 mph (~1755 RPM in 5th, ~1256 RPM in 6th) -> ShiftUp picks 6th.
+    assert!(t.transmission.request_gear(5).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 16.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(1), 6);
+
+    // 6th -> Neutral at ~18 mph (~1975 RPM in 5th) -> ShiftDown picks 5th.
+    assert!(t.transmission.request_gear(6).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 18.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(-1), 5);
+
+    // 6th -> Neutral at 25 mph (5th would over-rev past 2200 RPM) -> falls back to road-speed gear.
+    t.velocity_mps = 25.0 / 2.23694;
+    let fallback = t.gear_from_neutral(-1);
+    assert!(
+        t.coupled_rpm(Some(fallback)) <= t.specs.max_rpm,
+        "gear {fallback} over-revs at 25 mph"
+    );
+    assert_eq!(fallback, t.lowest_gear_for_road_speed());
+
+    // 5th -> Neutral -> braked to a stop -> ShiftUp picks 1st.
+    assert!(t.transmission.request_gear(5).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 0.0;
+    assert_eq!(t.gear_from_neutral(1), 1);
+
+    // 10th -> Neutral -> slowed to 10 mph -> ShiftUp falls back to road-speed gear (not 10th).
+    assert!(t.transmission.request_gear(10).ok);
+    assert!(t.transmission.request_gear(0).ok);
+    t.velocity_mps = 10.0 / 2.23694;
+    assert_eq!(t.gear_from_neutral(1), t.lowest_gear_for_road_speed());
+    assert!(t.gear_from_neutral(1) > 1 && t.gear_from_neutral(1) < 10);
 }

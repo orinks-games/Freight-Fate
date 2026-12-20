@@ -14,6 +14,33 @@
 //! player moves: each page says once which group of the three-finger tap
 //! list it is in.
 
+use crate::bindings::KeyBindings;
+
+use super::main_menu_help_moved::{render_touch, COMMAND_LIST_TOUCH_TEMPLATE};
+
+pub(super) const FUEL_TOUCH_LINE: &str = "To hear fuel and remaining range, {{do:fuel}}.";
+pub(super) const SPEED_LIMIT_TOUCH_LINE: &str =
+    "To hear the posted limit, the zone, and how far over you are, {{do:speed_limit}}.";
+pub(super) const RADIO_POWER_TOUCH_LINE: &str = "{{do:radio}} to switch the radio on or off.";
+
+pub(super) fn render_phone_touch(b: &KeyBindings, line: &str) -> Option<String> {
+    render_touch(b, line).or_else(|| {
+        let fallback = match line {
+            FUEL_TOUCH_LINE => {
+                "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel."
+            }
+            SPEED_LIMIT_TOUCH_LINE => {
+                "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit."
+            }
+            COMMAND_LIST_TOUCH_TEMPLATE => {
+                "Scrub with two fingers to pause, then open Driving commands. Flick to a command and double tap to run it."
+            }
+            _ => return None,
+        };
+        Some(fallback.to_string())
+    })
+}
+
 /// Lines a phone or tablet build reads differently: `(desktop line, with a
 /// keyboard, by touch)`, `None` leaving the line out. Phones have no
 /// personal playlists (their Playlists folder is out of the player's reach),
@@ -50,12 +77,12 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward.",
         Some("With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward."),
-        Some("The radio plays while the engine runs. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
+        Some("The radio plays while the engine runs. {{do:radio}} to switch it on or off. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
     ),
     (
         "Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, your playlists, favorites, and broadcast or web stations.",
         Some("Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, favorites, and broadcast or web stations."),
-        Some("Radio and CB on the three-finger tap list turns the radio on or off, saves favorites, and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
+        Some("Radio and CB on the three-finger tap list saves favorites and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
     ),
     (
         "Hold Shift to change volume in ten percent steps: Page Up or semicolon raises it, Page Down or apostrophe lowers it.",
@@ -105,7 +132,7 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "How do I change stations or play my own music? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes. Put playlist files in the Playlists folder inside your saves folder. Radio status gives its location.",
         Some("How do I change stations? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes."),
-        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the three-finger tap list."),
+        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off."),
     ),
     (
         "Can I play in braille only? Set Output to braille only under Settings, Speech. It needs NVDA or JAWS.",
@@ -196,15 +223,17 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Double tap to signal for an announced exit or cancel the signal.",
             "Everything else is on the three-finger tap list. Tap with three fingers, flick to a command, and double tap to run it.",
             "Its first row is the Status menu, with Route, Driver, Map, and Radio reports, plus Driver apps.",
-            "Under Speed and cruise, Posted speed limit reads the limit, the zone, and how far over you are. Safe speed is there too.",
+            SPEED_LIMIT_TOUCH_LINE,
+            "Safe speed is under Speed and cruise.",
             "Under Road and stops are Grade, Weather, and Lane position, which also says whether the lane beside you is open.",
             "Rest stop, also under Road and stops, plans rest while moving or opens a nearby stop when fully stopped.",
             "Repeat the last announcement is on the list. Repeat the last CB chatter, under Radio and CB, gives its current distance.",
             "Where am I has the state, the road, the town or nearest town, the direction, and the county.",
-            "Under Truck, Fuel reads fuel and range.",
-            "Under Hours and clock, Clock reads the clock, deadline, and nearest hours limit. Time at the wheel adds time on duty. What ends this shift adds reachable legal rest.",
+            FUEL_TOUCH_LINE,
+            "Under Hours and clock, Clock reads the clock, deadline, and nearest hours limit. Time at the wheel reads how long you have driven since your last rest. What ends this shift adds the rest stops you can reach.",
             "Tap with two fingers to stop the driving event voice. Flick down with two fingers to pause. Flick up with two fingers for the wheel's help.",
             "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio.",
+            RADIO_POWER_TOUCH_LINE,
             "Most gestures can be moved under Settings, Gameplay, Controls, then Touch gestures. These pages follow your assignments.",
         ],
     ),
@@ -252,7 +281,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and stops on the three-finger tap list, tells you which neighboring lanes are available. Check before changing lanes or returning after a pass.",
             "A passing vehicle grows louder alongside you, then fades ahead. Listen for which side it is on, but use the lane check before moving over.",
             "Mainline traffic stays to your left on an on-ramp. The distant freeway sound follows traffic activity, so busy and quiet stretches sound different.",
-            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the open lane it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
+            "When you hear Brake now, slow down right away. Change lanes or brake means something is in your lane: move to the side it names, or slow to 30 and take it. Rockfall or a stopped car needs a stop.",
             "Tire debris is called out and driven over. Nothing brakes for it. Full lane keeping moves over for debris and slow vehicles when a lane is open, and avoids starting a pass near an exit.",
             "Leave a coned lane when warned. Driving through barrels causes damage, a citation, and a serious violation.",
             "Weather changes grip, visibility, safe speed, following distance, and fuel use. Weather, under Road and stops on the list, reports conditions. Snow and ice need gentler braking and steering.",
@@ -268,13 +297,14 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
         "Hours, fatigue, and rest stops",
         "Hours, fatigue, and rest stops",
         &[
-            "The hours clock permits eleven driving hours after ten hours off, inside a fourteen-hour duty window. A thirty-minute break is due after eight cumulative driving hours.",
-            "Any thirty minutes in a row without driving count as that break, including loading or inspection. They do not necessarily reset the duty window.",
-            "Realistic and Relaxed hours use the same limits. Relaxed brings lighter fines, fewer inspections, and rare road hazards. A warning comes before each limit: at one hour left on Relaxed pacing and two hours on Standard. Real time warns at two hours, one hour and thirty minutes. No warning comes for a limit you will not reach before the trip ends.",
+            "Hours of service limit your driving. On Relaxed, the default, you may drive 11 hours after a 10-hour rest. A 30-minute break is due after 8 hours of driving. Canada and Alaska have their own numbers, and the game says them when you cross.",
+            "Any 30 minutes in a row away from the wheel count as that break, including loading or an inspection.",
+            "Realistic adds two limits. Your work day ends 14 hours after your last rest, however much of it you drove. Weekly hours allow 70 hours of work in 8 days, and a 34-hour restart resets them.",
+            "Relaxed also brings lighter fines, fewer inspections, and rare road hazards. A warning comes before each limit: at one hour left on Relaxed pacing and two hours on Standard. Real time warns at two hours, one hour and thirty minutes. No warning comes for a limit you will not reach before the trip ends.",
             "Time at the wheel, When the break is due, and What ends this shift are under Hours and clock on the three-finger tap list. Check again as traffic or weather changes.",
-            "Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part pauses the duty window. The short part does not, until the pair is done.",
-            "A nap that is not part of a split leaves the duty window running.",
-            "Fatigue rises faster at night and reduces reaction time. On-duty time at a stop, such as fueling, a dock or an inspection, builds it at a third of the driving rate. Respond to nod-off warnings by steering or braking. Repeated misses can force you off the road.",
+            "A 10-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. Under Realistic the long part pauses your work day, and the short part does not until the pair is done.",
+            "A nap that is not part of a split does not reset your hours.",
+            "Fatigue rises faster at night and reduces reaction time. Work at a stop, such as fueling, a dock or an inspection, builds it at a third of the driving rate. Respond to nod-off warnings by steering or braking. Repeated misses can force you off the road.",
             "Job details and the departure line say how many hours of a run fall at night, between 9 PM and 5 AM.",
             "Fatigue slows work by hand. Fueling, the walk-around, chain work and pulling into a stop take longer from worn up, and the menus read the longer minutes.",
             "An inspection or traffic stop while you are severe ends in a ten-hour fatigue out-of-service order. On Relaxed pacing the first one is a warning.",
@@ -283,7 +313,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "A stop offers only its listed services. A full parking lot can still sell diesel. A motel may offer full rest at your expense.",
             "Sleeping 10 hours in the lot gives poor rest: 5 points an hour, never below 30. Ten hours in sleeper parking is proper sleep.",
             "Away from route points and fully stopped, Rest stop under Road and stops, or the pause menu, offers emergency sleep on the shoulder. Ten hours pass with poor rest, and you may get a parking ticket or minor damage.",
-            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your duty time and limits.",
+            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your hours and limits.",
         ],
     ),
     (
@@ -346,7 +376,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "I missed my exit. What now? Keep driving and follow the turnaround guidance. {{do:route}} for the distance left.",
             "The truck will not move. What should I check? Fuel, the engine, air pressure, and the parking brake. Damage, worn parts, or a suspended CDL can also stop you.",
             "How do I know when a hill ends? Grade, under Road and stops on the list, reads the grade under the wheels and the next one worth planning for.",
-            "How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the list.",
+            "How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off.",
             "Can I hear a weather warning again? With live weather on, the Weather app under Driver apps lists active alerts. A two-finger flick left also steps back through recent messages.",
             "Can I steer myself? Yes. Choose the Realistic preset, or set lane keeping to off, under Settings, Gameplay, Driving assistance.",
         ],

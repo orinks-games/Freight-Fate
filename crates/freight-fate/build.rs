@@ -106,6 +106,7 @@ fn link_prism_system_libraries() {
             "UIKit",
             "AVFoundation",
             "AudioToolbox",
+            "CallKit",
             "CoreAudio",
             "CoreBluetooth",
             "CoreFoundation",
@@ -129,8 +130,9 @@ fn link_prism_system_libraries() {
 
 /// Compile the UIKit keyboard, gesture and VoiceOver bridges, the raw finger
 /// queue for the shared recognizer (`ios/ff_fingers.m`), the window and
-/// scene (`ios/ff_window.m`), and the sound session and background time
-/// (`ios/ff_lifecycle.m`).
+/// scene (`ios/ff_window.m`), the sound session and background time
+/// (`ios/ff_lifecycle.m`), and the backup mark on downloads
+/// (`ios/ff_storage.m`).
 ///
 /// It is the one piece of the iOS port that has to be Objective-C: a view
 /// over SDL's own, carrying the gesture recognizers and the accessibility
@@ -144,7 +146,10 @@ fn build_ios_bridge() {
         "ios/ff_keyboard.m",
         "ios/ff_lifecycle.m",
         "ios/ff_orientation.m",
+        "ios/ff_storage.m",
     ];
+    let crash_signal = "ios/ff_crash_signal.c";
+    println!("cargo:rerun-if-changed={crash_signal}");
     for source in sources {
         println!("cargo:rerun-if-changed={source}");
     }
@@ -156,6 +161,9 @@ fn build_ios_bridge() {
         .flag("-fobjc-arc")
         .flag("-fmodules")
         .compile("ff_touch");
+    cc::Build::new()
+        .file(crash_signal)
+        .compile("ff_crash_signal");
 }
 
 /// Link clang's own runtime for iOS. SDL2's and Prism's `@available` checks

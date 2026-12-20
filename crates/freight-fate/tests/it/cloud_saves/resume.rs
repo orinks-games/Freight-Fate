@@ -18,9 +18,12 @@ fn tracked(app: &mut TestApp, transport: SharedTransport) -> (CloudSaves, PathBu
     });
     let local = Profile::load(&path).unwrap();
     let (_, hash) = cloud_content(&Value::Object(local.to_dict()));
-    service
-        .sync_state()
-        .record_synced_for_driver("Road Star", 1, &hash, &identity().driver_id);
+    service.sync_state().record_synced_for_driver(
+        &cloud_slot_name("Road Star"),
+        1,
+        &hash,
+        &identity().driver_id,
+    );
     app.ctx.services.cloud = service.clone();
     (service, path)
 }
@@ -29,12 +32,17 @@ fn newer() -> SharedTransport {
     Arc::new(ClosureTransport(
         |url: &str, _: Option<&Value>, _: &[(String, String)], _: Option<&str>| {
             if url.contains("saveName=") {
+                assert!(url.contains(&url_quote(&cloud_slot_name("Road Star"))));
                 let (profile, signature) = money77_profile();
-                Ok(make_cloud_reply(&profile, signature, 2))
+                let mut reply = make_cloud_reply(&profile, signature, 2);
+                reply["saveName"] = json!(cloud_slot_name("Road Star"));
+                Ok(reply)
             } else {
-                Ok(
-                    json!({"saves": [{"saveName": "Road Star", "revision": 2, "createdAt": 123, "summary": "Road Star, level 1, 77,000 dollars"}]}),
-                )
+                Ok(json!({"saves": [
+                    {"saveName": "Road Star", "revision": 99},
+                    {"saveName": "Road Star (Career 3)", "revision": 100},
+                    {"saveName": cloud_slot_name("Road Star"), "revision": 2, "createdAt": 123, "summary": "Road Star, level 1, 77,000 dollars"}
+                ]}))
             }
         },
     ))
@@ -121,8 +129,12 @@ fn clean_newer_cloud_is_verified_installed_and_continued() {
         }
     );
     assert_eq!(Profile::load(&path).unwrap().money(), 77000.0);
+    assert_eq!(Profile::load(&path).unwrap().created_line, "2.0");
     assert!(path.with_extension("ffsave.bak").exists());
-    assert_eq!(service.sync_state().slot("Road Star")["revision"], json!(2));
+    assert_eq!(
+        service.sync_state().slot(&cloud_slot_name("Road Star"))["revision"],
+        json!(2)
+    );
     assert!(app
         .main_lines()
         .iter()
@@ -140,17 +152,68 @@ fn clean_newer_cloud_is_verified_installed_and_continued() {
 }
 
 #[test]
+fn resume_only_tracks_this_lines_release_qualified_slot() {
+    assert_eq!(cloud_slot_name("Road Star"), "Road Star (Career 2)");
+    for other_slot in ["Road Star", "Road Star (Career 3)"] {
+        let mut app = TestApp::new();
+        let transport = FakeTransport::replying(json!({"saves": [
+            {"saveName": other_slot, "revision": 99}
+        ]}));
+        let (service, path) = tracked(&mut app, transport.clone());
+        let before = fs::read(&path).unwrap();
+        service.check_resume(true);
+        assert_eq!(
+            service.resume_state(),
+            CheckState::Done {
+                pulled: 0,
+                conflicts: 0
+            }
+        );
+        assert_eq!(transport.request_count(), 1);
+        assert_eq!(fs::read(&path).unwrap(), before);
+        assert!(service.conflicts().is_empty());
+    }
+
+    let mut app = TestApp::new();
+    let transport = FakeTransport::replying(json!({"saves": [
+        {"saveName": cloud_slot_name("Road Star"), "revision": 2}
+    ]}));
+    let (service, path) = tracked(&mut app, transport.clone());
+    let hash = service.sync_state().slot(&cloud_slot_name("Road Star"))["hash"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    service.sync_state().forget(&cloud_slot_name("Road Star"));
+    service.sync_state().record_synced("Road Star", 1, &hash);
+    let before = fs::read(&path).unwrap();
+    service.check_resume(true);
+    assert_eq!(
+        service.resume_state(),
+        CheckState::Done {
+            pulled: 0,
+            conflicts: 0
+        }
+    );
+    assert_eq!(transport.request_count(), 1);
+    assert_eq!(fs::read(&path).unwrap(), before);
+    assert_eq!(service.sync_state().slot("Road Star")["revision"], json!(1));
+}
+
+#[test]
 fn another_account_and_legacy_sync_records_are_not_tracked() {
     for legacy in [false, true] {
         let mut app = TestApp::new();
-        let transport =
-            FakeTransport::replying(json!({"saves": [{"saveName": "Road Star", "revision": 2}]}));
+        let transport = FakeTransport::replying(
+            json!({"saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 2}]}),
+        );
         let (service, path) = tracked(&mut app, transport.clone());
         if legacy {
-            let slot = service.sync_state().slot("Road Star");
-            service
-                .sync_state()
-                .record_synced("Road Star", 1, slot["hash"].as_str().unwrap());
+            let slot = service.sync_state().slot(&cloud_slot_name("Road Star"));
+            service.sync_state().record_synced(
+                &cloud_slot_name("Road Star"),
+                1,
+                slot["hash"].as_str().unwrap(),
+            );
         } else {
             service.set_identity(Some(OnlineIdentity::new("another-driver", "another-token")));
         }
@@ -180,11 +243,11 @@ fn normalized_resume_stays_clean_for_the_next_revision() {
             if url.contains("saveName=") {
                 let (profile, signature) = money77_profile();
                 let mut reply = make_cloud_reply(&profile, signature, revision);
-                reply["saveName"] = json!(save_slot_name("Road Star"));
+                reply["saveName"] = json!(cloud_slot_name("Road Star"));
                 Ok(reply)
             } else {
                 Ok(
-                    json!({"saves": [{"saveName": save_slot_name("Road Star"), "revision": revision}]}),
+                    json!({"saves": [{"saveName": cloud_slot_name("Road Star"), "revision": revision}]}),
                 )
             }
         },
@@ -203,7 +266,7 @@ fn normalized_resume_stays_clean_for_the_next_revision() {
     let (_, downloaded_hash) = cloud_content(&money77_profile().0);
     assert_ne!(installed_hash, downloaded_hash);
     assert_eq!(
-        service.sync_state().slot(&save_slot_name("Road Star"))["hash"],
+        service.sync_state().slot(&cloud_slot_name("Road Star"))["hash"],
         installed_hash
     );
     revision.store(3, std::sync::atomic::Ordering::SeqCst);
@@ -216,7 +279,7 @@ fn normalized_resume_stays_clean_for_the_next_revision() {
         }
     );
     assert_eq!(
-        service.sync_state().slot(&save_slot_name("Road Star"))["revision"],
+        service.sync_state().slot(&cloud_slot_name("Road Star"))["revision"],
         3
     );
     assert!(service.conflicts().is_empty());
@@ -231,16 +294,16 @@ fn continue_uses_the_most_recent_remote_career_after_multiple_pickups() {
                 ("Recent Driver", "2jyPu1Pi2yhN76JT9IwBiR5a2VGDWaB94dc8479ebuVdJPCWbJyAmDquw2TKlVelm7aVuXg/4/Os24oAGKCqAw=="),
                 ("Older Driver", "4aasPJ7yxa67rGo6PTUrTt2UDa6vK0aEVoiLfJ8YvNazfTscn6fupDiJfo3hAfya3XYPHGWMybpZeWSHXSBGBA=="),
             ] {
-                if url.contains("saveName=") && url.contains(&url_quote(&save_slot_name(name))) {
+                if url.contains("saveName=") && url.contains(&url_quote(&cloud_slot_name(name))) {
                     let profile = json!({"name": name, "money": 77000.0, "version": 7});
                     let mut reply = make_cloud_reply(&profile, signature, 2);
-                    reply["saveName"] = json!(save_slot_name(name));
+                    reply["saveName"] = json!(cloud_slot_name(name));
                     return Ok(reply);
                 }
             }
             Ok(json!({"saves": [
-                {"saveName": save_slot_name("Recent Driver"), "revision": 2, "createdAt": 200},
-                {"saveName": save_slot_name("Older Driver"), "revision": 2, "createdAt": 100}
+                {"saveName": cloud_slot_name("Recent Driver"), "revision": 2, "createdAt": 200},
+                {"saveName": cloud_slot_name("Older Driver"), "revision": 2, "createdAt": 100}
             ]}))
         },
     ));
@@ -252,17 +315,19 @@ fn continue_uses_the_most_recent_remote_career_after_multiple_pickups() {
         let local = Profile::load(&path).unwrap();
         let (_, hash) = cloud_content(&Value::Object(local.to_dict()));
         service.sync_state().record_synced_for_driver(
-            &save_slot_name(name),
+            &cloud_slot_name(name),
             1,
             &hash,
             &identity().driver_id,
         );
-        // Windows refuses to change a file's times through a read-only handle.
         fs::File::options()
             .write(true)
             .open(&path)
             .unwrap()
-            .set_modified(std::time::UNIX_EPOCH + Duration::from_secs(local_time))
+            .set_times(
+                fs::FileTimes::new()
+                    .set_modified(std::time::UNIX_EPOCH + Duration::from_secs(local_time)),
+            )
             .unwrap();
     }
     app.ctx.settings.cloud_resume = true;
@@ -302,12 +367,12 @@ fn older_pickup_preserves_continue_order_and_invalid_times_are_ignored() {
                 if url.contains("saveName=") {
                     let (profile, signature) = money77_profile();
                     let mut reply = make_cloud_reply(&profile, signature, 2);
-                    reply["saveName"] = json!(save_slot_name("Road Star"));
+                    reply["saveName"] = json!(cloud_slot_name("Road Star"));
                     Ok(reply)
                 } else {
                     Ok(json!({"saves": [
-                        {"saveName": save_slot_name("Road Star"), "revision": 2, "createdAt": created_at},
-                        {"saveName": save_slot_name("Recent local"), "revision": 1}
+                        {"saveName": cloud_slot_name("Road Star"), "revision": 2, "createdAt": created_at},
+                        {"saveName": cloud_slot_name("Recent local"), "revision": 1}
                     ]}))
                 }
             },
@@ -318,7 +383,7 @@ fn older_pickup_preserves_continue_order_and_invalid_times_are_ignored() {
         let recent = Profile::load(&recent_path).unwrap();
         let (_, hash) = cloud_content(&Value::Object(recent.to_dict()));
         service.sync_state().record_synced_for_driver(
-            &save_slot_name("Recent local"),
+            &cloud_slot_name("Recent local"),
             1,
             &hash,
             &identity().driver_id,
@@ -371,20 +436,20 @@ fn unsupported_backup_does_not_stop_a_compatible_career_resuming() {
     let transport = Arc::new(ClosureTransport(
         |url: &str, _: Option<&Value>, _: &[(String, String)], _: Option<&str>| {
             if url.contains("saveName=") {
-                if url.contains(&url_quote(&save_slot_name("Unsupported Driver"))) {
+                if url.contains(&url_quote(&cloud_slot_name("Unsupported Driver"))) {
                     let profile = json!({"name": "Unsupported Driver", "money": 77000.0, "version": 7, "created_line": "99.0"});
                     let mut reply = make_cloud_reply(&profile, "e+6E6dmvfZHmSUtWaTrao0wPxHOSMdS18/eVVsR9dCNuZmfHQmnoXYxL8FkntU4AiTIilL13ep4HO3BVr69KCw==", 2);
-                    reply["saveName"] = json!(save_slot_name("Unsupported Driver"));
+                    reply["saveName"] = json!(cloud_slot_name("Unsupported Driver"));
                     return Ok(reply);
                 }
                 let (profile, signature) = money77_profile();
                 let mut reply = make_cloud_reply(&profile, signature, 2);
-                reply["saveName"] = json!(save_slot_name("Road Star"));
+                reply["saveName"] = json!(cloud_slot_name("Road Star"));
                 return Ok(reply);
             }
             Ok(json!({"saves": [
-                {"saveName": save_slot_name("Unsupported Driver"), "revision": 2, "createdAt": 100},
-                {"saveName": save_slot_name("Road Star"), "revision": 2, "createdAt": 200}
+                {"saveName": cloud_slot_name("Unsupported Driver"), "revision": 2, "createdAt": 100},
+                {"saveName": cloud_slot_name("Road Star"), "revision": 2, "createdAt": 200}
             ]}))
         },
     ));
@@ -394,7 +459,7 @@ fn unsupported_backup_does_not_stop_a_compatible_career_resuming() {
     let unsupported = Profile::load(&unsupported_path).unwrap();
     let (_, hash) = cloud_content(&Value::Object(unsupported.to_dict()));
     service.sync_state().record_synced_for_driver(
-        &save_slot_name("Unsupported Driver"),
+        &cloud_slot_name("Unsupported Driver"),
         1,
         &hash,
         &identity().driver_id,
@@ -412,7 +477,7 @@ fn unsupported_backup_does_not_stop_a_compatible_career_resuming() {
     assert_eq!(
         service
             .sync_state()
-            .slot(&save_slot_name("Unsupported Driver"))["revision"],
+            .slot(&cloud_slot_name("Unsupported Driver"))["revision"],
         json!(1)
     );
     assert_eq!(Profile::load(&path).unwrap().money(), 77000.0);
@@ -438,7 +503,10 @@ fn dirty_local_records_the_existing_conflict_choice() {
         }
     );
     assert_eq!(Profile::load(&path).unwrap().money(), 12345.0);
-    assert_eq!(service.conflicts()["Road Star"]["latestRevision"], json!(2));
+    assert_eq!(
+        service.conflicts()[&cloud_slot_name("Road Star")]["latestRevision"],
+        json!(2)
+    );
     assert_eq!(
         service.take_resume_lines(),
         ["Road Star changed on another device. Open Cloud backup to choose which copy to keep."]
@@ -449,12 +517,12 @@ fn dirty_local_records_the_existing_conflict_choice() {
 fn same_revision_empty_cloud_and_untracked_careers_stay_local() {
     for (reply, tracked_slot) in [
         (
-            json!({"saves": [{"saveName": "Road Star", "revision": 1}]}),
+            json!({"saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 1}]}),
             true,
         ),
         (json!({"saves": []}), true),
         (
-            json!({"saves": [{"saveName": "Road Star", "revision": 2}]}),
+            json!({"saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 2}]}),
             false,
         ),
     ] {
@@ -462,7 +530,7 @@ fn same_revision_empty_cloud_and_untracked_careers_stay_local() {
         let transport = FakeTransport::replying(reply);
         let (service, path) = tracked(&mut app, transport.clone());
         if !tracked_slot {
-            service.sync_state().forget("Road Star");
+            service.sync_state().forget(&cloud_slot_name("Road Star"));
         }
         let before = fs::read(&path).unwrap();
         service.check_resume(true);
@@ -486,7 +554,7 @@ fn auth_network_and_bad_signature_leave_disk_and_sync_untouched() {
             if url.contains("saveName=") {
                 Ok(json!({"content": "broken"}))
             } else {
-                Ok(json!({"saves": [{"saveName": "Road Star", "revision": 2}]}))
+                Ok(json!({"saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 2}]}))
             }
         },
     ));
@@ -511,11 +579,14 @@ fn auth_network_and_bad_signature_leave_disk_and_sync_untouched() {
         let mut app = TestApp::new();
         let (service, path) = tracked(&mut app, transport);
         let before = fs::read(&path).unwrap();
-        let sync = service.sync_state().slot("Road Star");
+        let sync = service.sync_state().slot(&cloud_slot_name("Road Star"));
         service.check_resume(true);
         assert_eq!(service.resume_state(), expected);
         assert_eq!(fs::read(path).unwrap(), before);
-        assert_eq!(service.sync_state().slot("Road Star"), sync);
+        assert_eq!(
+            service.sync_state().slot(&cloud_slot_name("Road Star")),
+            sync
+        );
         assert!(service.take_resume_lines().is_empty());
     }
 }

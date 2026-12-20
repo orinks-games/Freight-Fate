@@ -159,7 +159,7 @@ impl DrivingState {
         let remaining_mi = if on_facility_ramp {
             self.ramp_mi
         } else if !self.trip.finished
-            && self.trip.is_facility_approach_route()
+            && self.trip.on_facility_approach(self.trip.position_mi)
             && !self.trip.outbound
         {
             Some(self.trip.remaining_miles())
@@ -604,6 +604,54 @@ impl DrivingState {
             );
         }
         self.jake_slip_active = slipping;
+        if let Some(abs) = ctx.playtest_abs {
+            self.trip.truck.abs_state = abs;
+        }
+        // The two pedal lines tell the driver what to do with their foot, so
+        // they speak only while it is the driver's own foot on that pedal:
+        // an assist braking or accelerating has nothing for the driver to
+        // ease. The edge is the state AND the foot, so each press that meets
+        // the ABS speaks once. `status` still reports both machines.
+        let abs = self.trip.truck.abs_active() && self.driver_brake_down;
+        if abs && !self.abs_active {
+            ctx.say_event_with(
+                "ABS pulsing. Hold steady on the brake.",
+                SayEvent::new().category(SpeechCategory::Safety),
+            );
+        }
+        self.abs_active = abs;
+        if let Some(traction) = ctx.playtest_drive_traction {
+            self.trip.truck.drive_traction_state = traction;
+        }
+        // On a grade the tires cannot climb, the climb line below says why, and
+        // easing off would not help.
+        let spinning = self.trip.truck.drive_wheels_spinning()
+            && self.driver_throttle_down
+            && !self.trip.truck.cannot_climb();
+        if spinning && !self.wheelspin_active {
+            ctx.say_event_with(
+                "Drive wheels spinning. Ease off the throttle.",
+                SayEvent::new().category(SpeechCategory::Safety),
+            );
+        }
+        self.wheelspin_active = spinning;
+        if let Some(climb) = ctx.playtest_climb {
+            self.trip.truck.climb_state = climb;
+        }
+        // Stopped on a grade the drive wheels cannot pull: said once, as the
+        // truck comes to rest on it, with the way out the truck has. Every
+        // throttle meets the same wall here, so it speaks whoever holds the
+        // pedal. The co-driver's own chain work has its own notes.
+        let stuck = self.trip.truck.cannot_climb() && !self.co_driver_driving();
+        if stuck && !self.cannot_climb_said {
+            let line = if self.usable_chains_aboard(ctx) {
+                "Too icy to climb this grade. Put your chains on from the pause menu."
+            } else {
+                "Too icy to climb this grade. You have no chains. Call dispatch for a set."
+            };
+            ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
+        }
+        self.cannot_climb_said = stuck;
         // The co-driver's chain work speaks through their notes; the snap's
         // damage is theirs to note, not a reason to hand back.
         let warns = self.chain_worker(ctx).speaks();
@@ -635,6 +683,13 @@ impl DrivingState {
                     SayEvent::new().category(SpeechCategory::Safety),
                 );
             }
+        }
+        if self.trip.truck.reefer_just_starved {
+            self.trip.truck.reefer_just_starved = false;
+            ctx.say_event_with(
+                "Reefer fuel is gone.",
+                SayEvent::new().category(SpeechCategory::Safety),
+            );
         }
         // An onset is passing chain speed's overspeed number after having
         // been back at or under chain speed. Each onset is its own line to
@@ -680,7 +735,8 @@ impl DrivingState {
         if !self.chain_reminder_said.insert(ahead.key.clone()) {
             return;
         }
-        let highway = ahead.highway;
+        let highway =
+            ff_core::data::route_words::spoken_leg_highway(&ahead.state, true, &ahead.highway);
         let line = if ahead.exit_label.is_empty() {
             format!("Chain law on {highway}. You have no chains.")
         } else {
@@ -894,7 +950,10 @@ impl DrivingState {
         if !self.chain_checkpoint_hold {
             return None;
         }
-        let duty_limit = ff_core::sim::hos::limits(&ctx.settings.hos_mode).map(|l| l.1);
+        // Under Relaxed the work day limits nothing (Orinks, 2026-12-09).
+        let duty_limit = ff_core::sim::hos::limits(&ctx.settings.hos_mode)
+            .filter(|_| ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode))
+            .map(|l| l.1);
         let mut waited = 0.0;
         loop {
             if self.trip.chain_law_level() == 0 {
@@ -914,20 +973,20 @@ impl DrivingState {
                 let waited_text = ff_core::sim::hos::duration_text(waited / 60.0);
                 return Some(match (waited > 0.0, turn_back) {
                     (true, true) => format!(
-                        "You waited {waited_text}, and your duty window is nearly used \
-                         up. The chain law still stands. Sleep at the chain control from the pause \
+                        "You waited {waited_text}, and your work day is nearly \
+                         over. The chain law still stands. Sleep at the chain control from the pause \
                          menu, or turn back."
                     ),
                     (true, false) => format!(
-                        "You waited {waited_text}, and your duty window is nearly used \
-                         up. The chain law still stands. Sleep at the chain control from the pause \
+                        "You waited {waited_text}, and your work day is nearly \
+                         over. The chain law still stands. Sleep at the chain control from the pause \
                          menu."
                     ),
-                    (false, true) => "Your duty window is nearly used up. The chain law \
+                    (false, true) => "Your work day is nearly over. The chain law \
                                       still stands. Sleep at the chain control from the pause menu, \
                                       or turn back."
                         .to_string(),
-                    (false, false) => "Your duty window is nearly used up. The chain \
+                    (false, false) => "Your work day is nearly over. The chain \
                                        law still stands. Sleep at the chain control from the pause \
                                        menu."
                         .to_string(),

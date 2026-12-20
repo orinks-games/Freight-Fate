@@ -48,6 +48,7 @@ pub use record::{
 };
 
 use crate::models::business_constants::is_owner_operator;
+use crate::models::country_words::CountryWords;
 use crate::models::solvency::{debt_owed, debt_rung, money_text};
 use crate::pyfmt::{round_py_int, round_py_n};
 use crate::settings::ScoreDisplay;
@@ -201,6 +202,23 @@ pub const UNSAFE_DAMAGE_FINE: f64 = 2300.0;
 /// and California and New York both pass 1,000 on a first offense; the federal
 /// exposure standing behind them reaches 10,000.
 pub const WEIGH_STATION_BYPASS_FINE: f64 = 1800.0;
+/// First US inbound-reporting violation under 19 U.S.C. 1436(b).
+/// Source: https://www.law.cornell.edu/uscode/text/19/1436.
+pub const BORDER_US_FIRST_FINE: f64 = 5_000.0;
+/// Later US inbound-reporting violations under 19 U.S.C. 1436(b).
+/// Source: https://www.law.cornell.edu/uscode/text/19/1436.
+pub const BORDER_US_REPEAT_FINE: f64 = 10_000.0;
+/// Bank of Canada FXUSDCAD 2025 average, 249 daily Valet API observations.
+pub const CAD_PER_USD: f64 = 1.3978;
+/// First CBSA AMPS C023 penalty, CAD 2,000 converted to USD at CAD_PER_USD.
+/// Source: https://www.cbsa-asfc.gc.ca/trade-commerce/amps/contraventions-infractions/c023-eng.html.
+pub const BORDER_CA_FIRST_FINE_USD: f64 = 1_431.0;
+/// Second CBSA AMPS C023 penalty, CAD 4,000 converted to USD at CAD_PER_USD.
+/// Source: https://www.cbsa-asfc.gc.ca/trade-commerce/amps/contraventions-infractions/c023-eng.html.
+pub const BORDER_CA_SECOND_FINE_USD: f64 = 2_862.0;
+/// Third-and-later CBSA AMPS C023 penalty, CAD 8,000 converted to USD at CAD_PER_USD.
+/// Source: https://www.cbsa-asfc.gc.ca/trade-commerce/amps/contraventions-infractions/c023-eng.html.
+pub const BORDER_CA_THIRD_FINE_USD: f64 = 5_723.0;
 /// The chain-law citation where no state figure has been sourced (CA, WA,
 /// NV, ID, MT, UT): UNVERIFIED placeholder, the old Colorado figure,
 /// until each state's own schedule is read.
@@ -406,6 +424,16 @@ pub trait StandingProfile {
     fn equipment_hold_clause(&self) -> String {
         String::new()
     }
+    /// The licence words this career hears (`Profile::home_words`).
+    fn home_words(&self) -> CountryWords {
+        CountryWords::Us
+    }
+}
+
+/// The Canadian licence name for this career's `{licence}` slot; `None` for
+/// a US career, whose lines name the CDL themselves.
+pub fn licence_name<P: StandingProfile + ?Sized>(profile: &P) -> Option<&'static str> {
+    profile.home_words().licence()
 }
 
 /// The record a profile always carries; `None` is the `SimpleNamespace` of
@@ -634,6 +662,117 @@ pub fn trust_band_text(band: &str) -> &'static str {
     }
     "Dispatch trust: last chance. One assigned load at a time, no refusals, \
      and the carrier is deciding whether to keep you."
+}
+
+/// Spoken in place of any trust line for a company driver with no carrier:
+/// there is no dispatcher to trust them or not.
+pub const NO_CARRIER_TRUST_TEXT: &str =
+    "Dispatch trust: none. You have no carrier, so there is no dispatch until one takes you on.";
+
+fn has_no_carrier<P: StandingProfile + ?Sized>(profile: &P) -> bool {
+    crate::models::carriers::is_unassigned_company_driver(
+        profile.carrier_key(),
+        profile.carrier_name(),
+        profile.business_status(),
+    )
+}
+
+/// [`trust_band_text`] for this driver. A driver kept on sufferance (the
+/// last-chance fleet, or the carrier that took them on after a let-go) is
+/// never let go over the record or the debt (`carrier_termination_due`,
+/// `solvency::hard_capped`), so their last-chance line says that instead of
+/// "deciding whether to keep you".
+pub fn trust_band_text_for<P: StandingProfile + ?Sized>(profile: &P, band: &str) -> String {
+    if let Some(text) = licence_trust_text(profile, band) {
+        return text;
+    }
+    if band == TRUST_LAST_CHANCE && kept_on_sufferance(profile) {
+        let carrier = match profile.carrier_name().trim() {
+            "" => "Your carrier",
+            name => name,
+        };
+        return format!(
+            "Dispatch trust: last chance. One assigned load at a time and no refusals. \
+             {carrier} will not end your seat over your record or what you owe."
+        );
+    }
+    trust_band_text(band).to_string()
+}
+
+/// The last-chance line when a pulled CDL is what put the driver there.
+///
+/// The carrier does not weigh a suspension or a disqualification against
+/// the seat (`carrier_termination_due` never reads the licence): it simply
+/// has no loads for a driver who cannot drive, and a lifetime
+/// disqualification ends dispatch for good. "The carrier is deciding whether
+/// to keep you" said neither. `None` when the licence is clear, or when the
+/// carrier really is weighing the seat over the record or the service.
+fn licence_trust_text<P: StandingProfile + ?Sized>(profile: &P, band: &str) -> Option<String> {
+    let record = profile.driving_record()?;
+    if band != TRUST_LAST_CHANCE || !record.suspended(profile.game_hours()) {
+        return None;
+    }
+    let licence = licence_name(profile);
+    if record.lifetime_disqualified {
+        return Some(match licence {
+            Some(licence) => format!(
+                "Dispatch trust: none. With your {licence} disqualified for life there is no \
+                 dispatch."
+            ),
+            None => "Dispatch trust: none. With a lifetime CDL disqualification there is no \
+                     dispatch."
+                .to_string(),
+        });
+    }
+    if carrier_termination_due(profile) {
+        return None;
+    }
+    let status_verb = status_verb(record);
+    Some(match licence {
+        Some(licence) => format!(
+            "Dispatch trust: last chance. No loads at all while your {licence} is {status_verb}."
+        ),
+        None => {
+            format!("Dispatch trust: last chance. No loads at all while your CDL is {status_verb}.")
+        }
+    })
+}
+
+/// [`trust_text`] for this driver: the sufferance wording where it applies,
+/// and [`NO_CARRIER_TRUST_TEXT`] with no carrier.
+pub fn trust_text_for<P: StandingProfile + ?Sized>(profile: &P, reputation: f64) -> String {
+    if has_no_carrier(profile) {
+        return NO_CARRIER_TRUST_TEXT.to_string();
+    }
+    let band = trust_band(reputation);
+    let text = trust_band_text_for(profile, band);
+    // Clean runs rebuild service, not a pulled licence.
+    if band == TRUST_FULL || licence_trust_text(profile, band).is_some() {
+        return text;
+    }
+    format!("{text} Clean on-time runs rebuild it.")
+}
+
+/// [`trust_text_for`] in the player's preferred score-display mode.
+pub fn trust_text_for_with_display<P: StandingProfile + ?Sized>(
+    profile: &P,
+    reputation: f64,
+    mode: ScoreDisplay,
+) -> String {
+    if has_no_carrier(profile) {
+        return NO_CARRIER_TRUST_TEXT.to_string();
+    }
+    let band = trust_band(reputation);
+    let plain = trust_band_text_for(profile, band);
+    let text = match plain.strip_prefix(&format!("Dispatch trust: {band}.")) {
+        Some(rest) => format!("{}{rest}", trust_score_head(reputation, mode)),
+        None => plain,
+    };
+    // Clean runs rebuild service, not a pulled licence.
+    if band == TRUST_FULL || licence_trust_text(profile, band).is_some() {
+        return text;
+    }
+    format!("{text} Clean on-time runs rebuild it.")
 }
 
 /// What a trust band means, after its label: the sentences that follow
@@ -891,7 +1030,7 @@ pub fn record_clears_text<P: StandingProfile + ?Sized>(
 /// differ, and a suspension once "cleared" on a day already gone
 /// (reported 2026-09-29). A day a new year away says so, or a year-long
 /// disqualification would name today's own date.
-fn calendar_day_text<P: StandingProfile + ?Sized>(profile: &P, career_hours: f64) -> String {
+pub fn calendar_day_text<P: StandingProfile + ?Sized>(profile: &P, career_hours: f64) -> String {
     let now = profile.calendar_now_hours();
     let at = now + (career_hours - profile.game_hours()).max(0.0);
     let year = |h: f64| ((CAREER_START_DAY_OF_YEAR + h / HOURS_PER_DAY) / DAYS_PER_YEAR).floor();
@@ -906,6 +1045,20 @@ fn calendar_day_text<P: StandingProfile + ?Sized>(profile: &P, career_hours: f64
         weekday_name(at)
     };
     format!("{weekday}, {}{when}", date_text(at))
+}
+
+/// The spoken day the oldest violation still counted leaves the review
+/// window, or empty with nothing counted.
+fn record_oldest_ages_out_text<P: StandingProfile + ?Sized>(profile: &P) -> String {
+    let counted = std::cell::Cell::new(None::<i64>);
+    record_clears_text(profile, |citations, serious| {
+        let total = citations + serious;
+        let first = counted.get().unwrap_or_else(|| {
+            counted.set(Some(total));
+            total
+        });
+        total > 0 && total >= first
+    })
 }
 
 /// The day the carrier's record review lets go: back under its floor.
@@ -953,21 +1106,37 @@ pub fn record_consequence_text<P: StandingProfile + ?Sized>(profile: &P) -> Stri
         }
         return format!("Insurance surcharge: {percent} percent until {until}.");
     }
-    if !under_carrier_review(profile) {
+    if has_no_carrier(profile) || !under_carrier_review(profile) {
         return String::new();
     }
-    if record_past_termination_floor(record, game_hours) {
-        if profile.carrier_key() == LAST_CHANCE_CARRIER_KEY {
+    if kept_on_sufferance(profile) {
+        // Never let go over the record (`carrier_termination_due`), so no
+        // countdown to a let-go is spoken here, and a clean record (nothing
+        // left to age out) needs no line at all.
+        let ages_out = record_oldest_ages_out_text(profile);
+        if ages_out.trim().is_empty() {
+            return String::new();
+        }
+        let keeper = match profile.carrier_name().trim() {
+            "" => "Your carrier",
+            name => name,
+        };
+        if record_past_termination_floor(record, game_hours) {
             return format!(
-                "The carrier's insurer will not carry a record like that. {} keeps you on, on \
-                 probation, until {}.",
-                LAST_CHANCE_CARRIER_NAME,
+                "The carrier's insurer will not carry a record like that. {keeper} keeps you on, \
+                 on probation, until {}.",
                 record_clears_text(profile, |citations, serious| {
                     citations >= CARRIER_TERMINATION_CITATIONS
                         || serious >= CARRIER_TERMINATION_SERIOUS
                 })
             );
         }
+        return format!(
+            "{keeper} keeps you on, on probation, whatever the record says. The oldest \
+             entry ages out {ages_out}."
+        );
+    }
+    if record_past_termination_floor(record, game_hours) {
         return "The carrier's insurer will not carry that record. The carrier ends your \
                 employment at the next terminal."
             .to_string();
@@ -1015,21 +1184,35 @@ pub fn career_ended<P: StandingProfile + ?Sized>(profile: &P) -> bool {
 }
 
 /// The terminal greeting's sentence for a career that is over.
-pub fn career_ended_text() -> &'static str {
-    "Your CDL is disqualified for life, so this career cannot drive again. Close out this \
-     career removes the save."
+pub fn career_ended_text(words: CountryWords) -> String {
+    match words.licence() {
+        Some(licence) => format!(
+            "Your {licence} is disqualified for life, so this career cannot drive again. Close \
+             out this career removes the save."
+        ),
+        None => "Your CDL is disqualified for life, so this career cannot drive again. Close out \
+                 this career removes the save."
+            .to_string(),
+    }
 }
 
 /// The notice the terminal reads once, the first time the driver comes in
 /// after the disqualification. Long on purpose, like the termination and
 /// repossession notices: the most consequential thing the game ever says
 /// should not be a line gone to the first keypress.
-pub fn disqualification_notice_lines() -> Vec<String> {
-    vec![
-        "That was the second major offense on your CDL. Under the federal rules a second \
-         major offense disqualifies a commercial license for life, and there is no waiting \
-         it out."
+pub fn disqualification_notice_lines(words: CountryWords) -> Vec<String> {
+    let first = match words.licence() {
+        Some(licence) => format!(
+            "That was the second major offence on your {licence}. A second major offence \
+             disqualifies it for life, and there is no waiting it out."
+        ),
+        None => "That was the second major offense on your CDL. Under the federal rules a \
+                 second major offense disqualifies a commercial license for life, and there is \
+                 no waiting it out."
             .to_string(),
+    };
+    vec![
+        first,
         "No carrier can put you in a seat, the dispatch board is closed to you, and the \
          owner-operator buy-in is off the table. Rest, the garage, the logbook and your \
          stats still work here."
@@ -1058,13 +1241,30 @@ pub fn standing_way_back<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let cause = standing_cause(profile);
     if cause == CAUSE_LICENCE {
         let clears = clears_text(profile);
+        let licence = licence_name(profile);
         if clears.is_empty() {
-            return "Your CDL is disqualified for life, so the seat is not coming back."
-                .to_string();
+            return match licence {
+                Some(licence) => format!(
+                    "Your {licence} is disqualified for life, so the seat is not coming back."
+                ),
+                None => {
+                    "Your CDL is disqualified for life, so the seat is not coming back.".to_string()
+                }
+            };
         }
-        return format!(
-            "Your CDL is suspended, so the yard holds your seat until it clears {clears}."
-        );
+        let record = record_of(profile);
+        let status_verb = status_verb(record);
+        let status_noun = status_noun(record);
+        return match licence {
+            Some(licence) => format!(
+                "Your {licence} is {status_verb}, so the yard holds your seat until the \
+                 {status_noun} ends {clears}."
+            ),
+            None => format!(
+                "Your CDL is {status_verb}, so the yard holds your seat until the {status_noun} \
+                 ends {clears}."
+            ),
+        };
     }
     if cause == CAUSE_RECORD {
         let record = record_of(profile);
@@ -1109,18 +1309,19 @@ pub fn dispatch_trust_line_with_display<P: StandingProfile + ?Sized>(
     profile: &P,
     mode: ScoreDisplay,
 ) -> String {
+    if has_no_carrier(profile) {
+        return NO_CARRIER_TRUST_TEXT.to_string();
+    }
     let band = standing_band(profile);
     let service_sets_band = band == trust_band(profile.career_reputation());
-    let mut parts = vec![if service_sets_band {
-        let suffix = trust_band_text(band)
-            .strip_prefix(&format!("Dispatch trust: {band}."))
-            .unwrap_or("");
-        format!(
+    let plain = trust_band_text_for(profile, band);
+    let head_prefix = format!("Dispatch trust: {band}.");
+    let mut parts = vec![match plain.strip_prefix(&head_prefix) {
+        Some(suffix) if service_sets_band => format!(
             "{}{suffix}",
             trust_score_head(profile.career_reputation(), mode)
-        )
-    } else {
-        trust_band_text(band).to_string()
+        ),
+        _ => plain,
     }];
     let way_back = standing_way_back(profile);
     if !way_back.is_empty() {
@@ -1146,13 +1347,27 @@ pub fn board_reputation_note(reputation: f64) -> String {
     }
 }
 
+/// A carrier that keeps this driver whatever the record says: the
+/// last-chance fleet, or the carrier that took them on after a termination
+/// knowing the record (`DrivingRecord::sufferance_carrier_key`).
+pub fn kept_on_sufferance<P: StandingProfile + ?Sized>(profile: &P) -> bool {
+    let key = profile.carrier_key();
+    key == LAST_CHANCE_CARRIER_KEY
+        || profile.driving_record().is_some_and(|record| {
+            !record.sufferance_carrier_key.is_empty() && record.sufferance_carrier_key == key
+        })
+}
+
 /// A company driver the carrier will not keep on the insurance any longer.
 pub fn carrier_termination_due<P: StandingProfile + ?Sized>(profile: &P) -> bool {
     if is_owner_operator(profile.business_status()) {
         return false;
     }
-    if profile.carrier_key() == LAST_CHANCE_CARRIER_KEY {
-        return false; // already at the fleet of last resort; nowhere further down
+    if kept_on_sufferance(profile) {
+        return false; // already taken on knowing the record; nowhere further down
+    }
+    if profile.carrier_key().trim().is_empty() {
+        return false; // no carrier to let the driver go
     }
     if profile.career_reputation() < REPUTATION_TERMINATION {
         return true;
@@ -1221,17 +1436,26 @@ pub fn status_verb(record: &DrivingRecord) -> &'static str {
 pub fn standing_text<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let record = record_of(profile);
     let game_hours = profile.game_hours();
+    let licence = licence_name(profile);
     if record.lifetime_disqualified {
-        return "Record: your CDL is disqualified for life. You cannot take driving work."
-            .to_string();
+        return match licence {
+            Some(licence) => format!(
+                "Record: your {licence} is disqualified for life. You cannot take driving work."
+            ),
+            None => "Record: your CDL is disqualified for life. You cannot take driving work."
+                .to_string(),
+        };
     }
     if record.suspended(game_hours) {
         let left = days_text(record.days_left(game_hours));
         let verb = status_verb(record);
-        return format!(
-            "Record: CDL {verb}, {left} remaining. It clears {}.",
-            clears_text(profile)
-        );
+        let clears_text = clears_text(profile);
+        return match licence {
+            Some(licence) => {
+                format!("Record: {licence} {verb}, {left} remaining. It clears {clears_text}.")
+            }
+            None => format!("Record: CDL {verb}, {left} remaining. It clears {clears_text}."),
+        };
     }
     let citations = record.citations_in_window(game_hours);
     let incidents = record.safety_incidents_within(game_hours, REVIEW_WINDOW_DAYS);
@@ -1285,12 +1509,16 @@ pub fn standing_text<P: StandingProfile + ?Sized>(profile: &P) -> String {
         };
         parts.push(format!("{} {noun}", count_word(majors)));
     }
-    let tail = if majors >= 1 {
-        " One more major offense disqualifies your CDL for life."
-    } else if serious == 1 {
-        " One more before your CDL is suspended for 60 days."
-    } else {
-        ""
+    let tail = match (licence, majors >= 1, serious == 1) {
+        (Some(licence), true, _) => {
+            format!(" One more major offence disqualifies your {licence} for life.")
+        }
+        (Some(licence), false, true) => {
+            format!(" One more before your {licence} is suspended for 60 days.")
+        }
+        (None, true, _) => " One more major offense disqualifies your CDL for life.".to_string(),
+        (None, false, true) => " One more before your CDL is suspended for 60 days.".to_string(),
+        (_, false, false) => String::new(),
     };
     let consequence = record_consequence_text(profile);
     let consequence = if consequence.is_empty() {
@@ -1304,61 +1532,156 @@ pub fn standing_text<P: StandingProfile + ?Sized>(profile: &P) -> String {
 /// The first thing the dispatch board says while the CDL is not valid.
 pub fn suspension_board_line<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let record = record_of(profile);
+    let licence = licence_name(profile);
     if record.lifetime_disqualified {
-        return "Dispatch board. Your CDL is disqualified for life, so there is no \
-                driving work here. The board is listed for reference only."
-            .to_string();
+        return match licence {
+            Some(licence) => format!(
+                "Dispatch board. Your {licence} is disqualified for life, so there is no driving \
+                 work here. The board is listed for reference only."
+            ),
+            None => "Dispatch board. Your CDL is disqualified for life, so there is no \
+                     driving work here. The board is listed for reference only."
+                .to_string(),
+        };
     }
-    format!(
-        "Dispatch board. Your CDL is {}. Driving jobs return {}.",
-        status_verb(record),
-        clears_text(profile)
-    )
+    let status_verb = status_verb(record);
+    let clears_text = clears_text(profile);
+    match licence {
+        Some(licence) => format!(
+            "Dispatch board. Your {licence} is {status_verb}. Driving jobs return {clears_text}."
+        ),
+        None => {
+            format!("Dispatch board. Your CDL is {status_verb}. Driving jobs return {clears_text}.")
+        }
+    }
 }
 
 /// Why a job cannot be taken, said once, with the way back.
 pub fn suspension_refusal_line<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let record = record_of(profile);
+    let licence = licence_name(profile);
     if record.lifetime_disqualified {
-        return "You cannot take driving work with a lifetime CDL disqualification.".to_string();
+        return match licence {
+            Some(licence) => {
+                format!("You cannot take driving work. Your {licence} is disqualified for life.")
+            }
+            None => {
+                "You cannot take driving work with a lifetime CDL disqualification.".to_string()
+            }
+        };
     }
-    format!(
-        "You cannot take this job while your CDL is {}. It clears {}.",
-        status_verb(record),
-        clears_text(profile)
-    )
+    let status_verb = status_verb(record);
+    let clears_text = clears_text(profile);
+    match licence {
+        Some(licence) => format!(
+            "You cannot take this job while your {licence} is {status_verb}. It clears \
+             {clears_text}."
+        ),
+        None => format!(
+            "You cannot take this job while your CDL is {status_verb}. It clears {clears_text}."
+        ),
+    }
+}
+
+/// The CDL status as a noun: "disqualification" for a major offense,
+/// "suspension" for the serious-violation ladder.
+pub fn status_noun(record: &DrivingRecord) -> &'static str {
+    if status_verb(record) == "disqualified" {
+        "disqualification"
+    } else {
+        "suspension"
+    }
+}
+
+/// The terminal row that sits out a pulled CDL, named for what it is.
+pub fn wait_out_label(record: &DrivingRecord, words: CountryWords) -> String {
+    let status_noun = status_noun(record);
+    match words.licence() {
+        Some(licence) => format!("Wait out the {licence} {status_noun}"),
+        None => format!("Wait out the CDL {status_noun}"),
+    }
 }
 
 /// Why a bobtail (a drive with no trailer to another board) is refused while
 /// the CDL is pulled. A bobtail is still driving a commercial vehicle.
 pub fn suspension_drive_refusal_line<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let record = record_of(profile);
+    let licence = licence_name(profile);
     if record.lifetime_disqualified {
-        return "You cannot drive with a lifetime CDL disqualification, not even without a trailer."
-            .to_string();
+        return match licence {
+            Some(licence) => format!(
+                "You cannot drive, not even without a trailer. Your {licence} is disqualified \
+                 for life."
+            ),
+            None => "You cannot drive with a lifetime CDL disqualification, not even without a \
+                     trailer."
+                .to_string(),
+        };
     }
-    let verb = status_verb(record);
-    let noun = if verb == "disqualified" {
-        "disqualification"
-    } else {
-        "suspension"
-    };
-    format!(
-        "You cannot drive, not even without a trailer, while your CDL is {verb}. The {noun} ends {}.",
-        clears_text(profile)
-    )
+    let noun = status_noun(record);
+    let status_verb = status_verb(record);
+    let clears_text = clears_text(profile);
+    let wait_out_label = wait_out_label(record, profile.home_words());
+    match licence {
+        Some(licence) => format!(
+            "You cannot drive, not even without a trailer, while your {licence} is {status_verb}. \
+             The {noun} ends {clears_text}. {wait_out_label} is on the terminal menu."
+        ),
+        None => format!(
+            "You cannot drive, not even without a trailer, while your CDL is {status_verb}. The \
+             {noun} ends {clears_text}. {wait_out_label} is on the terminal menu."
+        ),
+    }
+}
+
+/// The terminal's objective while the CDL is pulled: wait it out, with the
+/// real time left. Empty for a lifetime disqualification, which the greeting
+/// already says in full; `None` when the CDL is clear.
+pub fn suspended_objective_text<P: StandingProfile + ?Sized>(profile: &P) -> Option<String> {
+    let record = record_of(profile);
+    if record.lifetime_disqualified {
+        return Some(String::new());
+    }
+    let game_hours = profile.game_hours();
+    if !record.suspended(game_hours) {
+        return None;
+    }
+    let status_noun = status_noun(record);
+    let days_text = days_text(record.days_left(game_hours));
+    let wait_out_label = wait_out_label(record, profile.home_words());
+    Some(match licence_name(profile) {
+        Some(licence) => format!(
+            "wait out the {licence} {status_noun}, {days_text} remaining. Choose \
+             {wait_out_label} on this menu to skip ahead."
+        ),
+        None => format!(
+            "wait out the CDL {status_noun}, {days_text} remaining. Choose {wait_out_label} on \
+             this menu to skip ahead."
+        ),
+    })
 }
 
 /// The CDL line on the career screens: short, factual, always available.
 pub fn career_menu_status<P: StandingProfile + ?Sized>(profile: &P) -> String {
     let record = record_of(profile);
     let game_hours = profile.game_hours();
+    let licence = licence_name(profile);
     if record.lifetime_disqualified {
-        return "CDL: disqualified for life".to_string();
+        return match licence {
+            Some(licence) => format!("{licence}: disqualified for life"),
+            None => "CDL: disqualified for life".to_string(),
+        };
     }
     if record.suspended(game_hours) {
         let left = days_text(record.days_left(game_hours));
-        return format!("CDL: {}, {left} remaining", status_verb(record));
+        let status_verb = status_verb(record);
+        return match licence {
+            Some(licence) => format!("{licence}: {status_verb}, {left} remaining"),
+            None => format!("CDL: {status_verb}, {left} remaining"),
+        };
     }
-    "CDL: clear".to_string()
+    match licence {
+        Some(licence) => format!("{licence}: clear"),
+        None => "CDL: clear".to_string(),
+    }
 }

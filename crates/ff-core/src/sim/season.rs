@@ -61,12 +61,15 @@ pub const REGION_CLIMATE: [(&str, (f64, f64, f64)); 16] = [
 /// `REGION_CLIMATE["heartland"]`.
 pub const DEFAULT_CLIMATE: (f64, f64, f64) = (11.0, 14.0, 7.0);
 
-/// `REGION_CLIMATE.get(region, DEFAULT_CLIMATE)`.
+/// `REGION_CLIMATE.get(region, DEFAULT_CLIMATE)`, with the Alaska and
+/// Canada rows of [`crate::data::climate`] (derived from station normals)
+/// after the lower-48 ones.
 pub fn region_climate(region: &str) -> (f64, f64, f64) {
     REGION_CLIMATE
         .iter()
         .find(|(name, _)| *name == region)
         .map(|(_, climate)| *climate)
+        .or_else(|| crate::data::climate::northern_climate(region))
         .unwrap_or(DEFAULT_CLIMATE)
 }
 
@@ -164,11 +167,16 @@ pub fn weekday_name(game_hours: f64) -> &'static str {
 /// keeps the day of the year but not the year, so `weekday_name` read it on
 /// 2001's weekdays, three days off 2026's (seasonal audit, 2026-10-01).
 pub fn real_weekday_name(live_hours: f64, now: Option<NaiveDateTime>) -> &'static str {
+    WEEKDAY_NAMES[real_date(live_hours, now).weekday().num_days_from_monday() as usize]
+}
+
+/// The real date for a point on the live calendar clock, counted from the
+/// real moment `now` (the local clock when `None`).
+pub fn real_date(live_hours: f64, now: Option<NaiveDateTime>) -> NaiveDate {
     let now = now.unwrap_or_else(|| Local::now().naive_local());
     let now_hours = real_clock_game_hours(Some(now));
     let days = ((now_hours.rem_euclid(24.0) + (live_hours - now_hours)) / 24.0).floor() as i64;
-    let date = now.date() + chrono::Duration::days(days);
-    WEEKDAY_NAMES[date.weekday().num_days_from_monday() as usize]
+    now.date() + chrono::Duration::days(days)
 }
 
 /// Saturday or Sunday: commuter rush hours do not form.
@@ -247,6 +255,12 @@ pub fn career_year(game_hours: f64) -> i64 {
 }
 
 /// Outdoor temperature in Celsius: seasonal swing plus a daily swing.
+///
+/// The daily swing peaks at [`WARMEST_HOUR`] of `game_hours`'s own clock.
+/// The career clock is Eastern time, so a caller for a place elsewhere
+/// passes it moved onto that place's wall clock
+/// ([`to_local`](crate::sim::timezones::to_local)); otherwise the warmest
+/// hour lands near 11 AM in Fairbanks.
 pub fn temperature_c(region: &str, game_hours: f64) -> f64 {
     let (mean, seasonal_amp, daily_amp) = region_climate(region);
     let doy = day_of_year(game_hours);

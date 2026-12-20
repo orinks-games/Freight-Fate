@@ -73,6 +73,46 @@ pub fn region_label(region: &str) -> Option<&'static str> {
         .map(|(_, label)| *label)
 }
 
+/// The home region picker's rows for Canada, by province or territory code:
+/// the groups the Canadian regional carriers cover. `City::region` stays the
+/// nearest US region (it drives weather and markets); a Canadian home city
+/// is listed under one of these rows instead, never under a US region.
+pub const CANADA_PICKER_GROUPS: &[(&str, &str, &[&str])] = &[
+    ("ca_alberta", "Alberta", &["AB"]),
+    (
+        "ca_atlantic",
+        "Atlantic provinces",
+        &["NB", "NS", "PE", "NL"],
+    ),
+    ("ca_british_columbia", "British Columbia", &["BC"]),
+    ("ca_ontario", "Ontario", &["ON"]),
+    ("ca_quebec", "Quebec", &["QC"]),
+    ("ca_prairies", "Saskatchewan and Manitoba", &["SK", "MB"]),
+    (
+        "ca_north",
+        "Yukon and Northwest Territories",
+        &["YT", "NT", "NU"],
+    ),
+];
+
+/// The picker row key for a Canadian province or territory code, or `None`
+/// for a code outside Canada.
+pub fn canada_picker_group(state_code: &str) -> Option<&'static str> {
+    let code = state_code.trim().to_ascii_uppercase();
+    CANADA_PICKER_GROUPS
+        .iter()
+        .find(|(_, _, codes)| codes.contains(&code.as_str()))
+        .map(|(key, _, _)| *key)
+}
+
+/// The spoken name of a Canadian picker row key.
+pub fn canada_picker_label(key: &str) -> Option<&'static str> {
+    CANADA_PICKER_GROUPS
+        .iter()
+        .find(|(k, _, _)| *k == key)
+        .map(|(_, label, _)| *label)
+}
+
 /// States that fall entirely within one region, keyed by 2-letter code (the
 /// form city data stores since the slug-key migration). States that span more
 /// than one region (Texas, Nevada, Tennessee, Pennsylvania, New York) are
@@ -139,6 +179,27 @@ pub const STATE_REGION: &[(&str, &str)] = &[
     // Pacific Northwest
     ("OR", "pacific_northwest"),
     ("WA", "pacific_northwest"),
+    // Phase A ALCAN through-freight: Lower Mainland / corridor BC (and YT later)
+    // share PNW weather/hazard flavor until a Canada region taxonomy lands.
+    ("BC", "pacific_northwest"),
+    ("YT", "pacific_northwest"),
+    // Career 2.0 western corridor (director's region table in the Canada
+    // network plan, 2026-11-22): Alberta shares Montana's Rockies flavor,
+    // the Prairie provinces North Dakota's Heartland.
+    ("AB", "rockies"),
+    ("SK", "heartland"),
+    ("MB", "heartland"),
+    // Career 2.0 northern corridor (same table): the Northwest Territories
+    // take Alberta's row, the road north runs out of the Peace country.
+    ("NT", "rockies"),
+    // Atlantic corridor: the Maritimes share Maine's Northeast flavor.
+    ("NB", "northeast"),
+    ("NS", "northeast"),
+    ("PE", "northeast"),
+    ("NL", "northeast"),
+    // Phase A ALCAN Fairbanks terminus: AK shares PNW weather/hazard flavor
+    // until a dedicated Alaska region taxonomy lands.
+    ("AK", "pacific_northwest"),
 ];
 
 /// Return the canonical region for a city by state code and coordinates.
@@ -256,6 +317,24 @@ pub fn classify_region(state: &str, lat: f64, lon: f64) -> Result<&'static str, 
         } else {
             "northeast"
         }),
+        // Ontario: the north (Sudbury, North Bay) is Upper Midwest northwoods;
+        // the St. Lawrence and Ottawa valleys east of -76.0 (Brockville,
+        // Ottawa, Cornwall) are the Northeast, like the New York side of the
+        // river; Windsor to Kingston is Great Lakes country.
+        "ON" => Ok(if lat >= 46.0 {
+            "upper_midwest"
+        } else if lon > -76.0 {
+            "northeast"
+        } else {
+            "great_lakes"
+        }),
+        // Quebec is the Northeast, except Abitibi (Val-d'Or, Rouyn-Noranda),
+        // the mining and forest north-west, which is Upper Midwest.
+        "QC" => Ok(if lat >= 47.0 && lon <= -76.5 {
+            "upper_midwest"
+        } else {
+            "northeast"
+        }),
         _ => STATE_REGION
             .iter()
             .find(|(code, _)| *code == state)
@@ -277,6 +356,30 @@ mod tests {
     //! coverage checks live in `crates/ff-core/tests/data_regions.rs`.
     use super::*;
     use crate::data::world_constants::{lookup, MARKET_TAG_FACILITY_TYPES, REGION_MARKET_TAGS};
+
+    #[test]
+    fn every_canadian_code_has_one_picker_row_and_no_us_code_has_one() {
+        for (code, row) in [
+            ("AB", "ca_alberta"),
+            ("BC", "ca_british_columbia"),
+            ("SK", "ca_prairies"),
+            ("MB", "ca_prairies"),
+            ("ON", "ca_ontario"),
+            ("QC", "ca_quebec"),
+            ("NB", "ca_atlantic"),
+            ("NS", "ca_atlantic"),
+            ("PE", "ca_atlantic"),
+            ("NL", "ca_atlantic"),
+            ("YT", "ca_north"),
+            ("NT", "ca_north"),
+        ] {
+            assert_eq!(super::canada_picker_group(code), Some(row), "{code}");
+            assert!(super::canada_picker_label(row).is_some(), "{row}");
+        }
+        for code in ["WA", "AK", "ME", "NY", "MT"] {
+            assert_eq!(super::canada_picker_group(code), None, "{code}");
+        }
+    }
 
     #[test]
     fn test_every_region_covered_in_flavor_tables() {
@@ -340,6 +443,30 @@ mod tests {
         assert_eq!(classify_region("NY", 40.71, -74.01).unwrap(), "northeast"); // New York
         assert_eq!(classify_region("TN", 35.96, -83.92).unwrap(), "appalachia"); // Knoxville
         assert_eq!(classify_region("TN", 36.16, -86.78).unwrap(), "mid_south"); // Nashville
+                                                                                // Ontario and Quebec splits.
+        assert_eq!(
+            classify_region("ON", 46.49, -80.99).unwrap(),
+            "upper_midwest"
+        ); // Sudbury
+        assert_eq!(classify_region("ON", 45.42, -75.70).unwrap(), "northeast"); // Ottawa
+        assert_eq!(classify_region("ON", 43.65, -79.38).unwrap(), "great_lakes"); // Toronto
+        assert_eq!(
+            classify_region("QC", 48.10, -77.78).unwrap(),
+            "upper_midwest"
+        ); // Val-d'Or
+        assert_eq!(classify_region("QC", 45.50, -73.57).unwrap(), "northeast"); // Montreal
+        assert_eq!(classify_region("QC", 48.43, -71.07).unwrap(), "northeast"); // Saguenay
+    }
+
+    #[test]
+    fn test_classifier_maps_the_prairie_provinces() {
+        assert_eq!(classify_region("AB", 51.05, -114.07).unwrap(), "rockies"); // Calgary
+        assert_eq!(classify_region("SK", 50.45, -104.61).unwrap(), "heartland"); // Regina
+        assert_eq!(classify_region("NB", 46.09, -64.78).unwrap(), "northeast"); // Moncton
+        assert_eq!(classify_region("NS", 44.65, -63.58).unwrap(), "northeast"); // Halifax
+        assert_eq!(classify_region("PE", 46.24, -63.13).unwrap(), "northeast"); // Charlottetown
+        assert_eq!(classify_region("MB", 49.90, -97.14).unwrap(), "heartland"); // Winnipeg
+        assert_eq!(classify_region("NT", 62.45, -114.37).unwrap(), "rockies"); // Yellowknife
     }
 
     #[test]

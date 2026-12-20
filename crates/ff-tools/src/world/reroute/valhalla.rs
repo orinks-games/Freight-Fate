@@ -35,13 +35,39 @@ fn base(var: &str) -> String {
 /// truck up the Tri-State and the Pennsylvania Turnpike; the old router left
 /// this at its 0.5 default and put legs on parallel surface roads to dodge
 /// them (Orinks, 2026-11-05).
-fn truck_options() -> serde_json::Value {
+///
+/// `height_m` replaces the 4.11 m height where a network carries its legal
+/// height as a clearance: Maine and the Maritimes tag `maxheight=4.1` on
+/// whole road networks (see `osm-restrictions`), which at 4.11 m leaves New
+/// Brunswick and Nova Scotia with no truck road at all.
+/// What a run may change about the routing truck. Every field left `None`
+/// keeps the loaded 80,000 lb tractor-trailer below.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Truck {
+    pub height_m: Option<f64>,
+    /// Gross weight in metric tons, for a crossing whose OpenStreetMap tags
+    /// give its general limit but not the permit an articulated truck rides
+    /// on (the George Washington Bridge: `maxweight=50000 lbs`,
+    /// `maxweight:hgv_articulated=80000 lbs`, which the router does not read).
+    pub weight_t: Option<f64>,
+    pub axle_t: Option<f64>,
+    /// Route through ways whose access tags would refuse the truck.
+    pub ignore_access: bool,
+}
+
+fn truck_options(truck: Truck) -> serde_json::Value {
     serde_json::json!({
-        "height": 4.11,
+        "height": truck.height_m.unwrap_or(4.11),
+        "ignore_access": truck.ignore_access,
         "width": 2.59,
         "length": 21.64,
-        "weight": 36.29,
-        "axle_load": 15.42,
+        // 80,000 lb is 36.287 t, and a bridge tagged maxweight=40 st (40
+        // short tons, also 80,000 lb) is the same number. Rounded up to 36.29
+        // the truck was 3 kg over every such posting, so legal roads were
+        // refused (Charleston to Pikeville went 150 miles round instead of
+        // 108 on US 119).
+        "weight": truck.weight_t.unwrap_or(36.28),
+        "axle_load": truck.axle_t.unwrap_or(15.42),
         "hazmat": false,
         "use_tolls": 1.0,
     })
@@ -123,25 +149,106 @@ pub struct Route {
     pub maneuvers: Vec<(Vec<String>, f64)>,
 }
 
+/// Valhalla's public server answers at most this many locations a request.
+const MAX_LOCATIONS: usize = 10;
+
+/// Compass bearing in degrees from `a` to `b`, both `(lat, lon)`.
+fn bearing(a: (f64, f64), b: (f64, f64)) -> f64 {
+    let (la, lb) = (a.0.to_radians(), b.0.to_radians());
+    let dl = (b.1 - a.1).to_radians();
+    let y = dl.sin() * lb.cos();
+    let x = la.cos() * lb.sin() - la.sin() * lb.cos() * dl.cos();
+    (y.atan2(x).to_degrees() + 360.0) % 360.0
+}
+
 /// The truck route between two points through the curated `via` pins.
-pub fn route(start: (f64, f64), end: (f64, f64), via: &[(f64, f64)]) -> Result<Option<Route>> {
-    if via.len() + 2 > 10 {
-        return Err("Valhalla routes at most 10 locations, endpoints included".into());
+///
+/// More pins than one request takes are routed in pieces that meet at a
+/// pin. Each meeting pin carries the heading from the location before it
+/// to the one after, so the two pieces join on the same carriageway.
+/// `avoid` points are Valhalla `exclude_locations`: the road nearest each
+/// is left out of every piece.
+pub fn route(
+    start: (f64, f64),
+    end: (f64, f64),
+    via: &[(f64, f64)],
+    avoid: &[(f64, f64)],
+    truck: Truck,
+) -> Result<Option<Route>> {
+    let mut points = vec![start];
+    points.extend_from_slice(via);
+    points.push(end);
+    let mut whole = Route {
+        shape: Vec::new(),
+        miles: 0.0,
+        has_toll: false,
+        maneuvers: Vec::new(),
+    };
+    let mut from = 0;
+    while from + 1 < points.len() {
+        let to = (from + MAX_LOCATIONS - 1).min(points.len() - 1);
+        let heading = |i: usize| {
+            (i > 0 && i + 1 < points.len()).then(|| bearing(points[i - 1], points[i + 1]))
+        };
+        let Some(piece) =
+            route_piece(&points[from..=to], heading(from), heading(to), avoid, truck)?
+        else {
+            return Ok(None);
+        };
+        let mut shape = piece.shape;
+        if let (Some(last), Some(first)) = (whole.shape.last(), shape.first()) {
+            if last == first {
+                shape.remove(0);
+            }
+        }
+        whole.shape.extend(shape);
+        whole.miles += piece.miles;
+        whole.has_toll |= piece.has_toll;
+        whole.maneuvers.extend(piece.maneuvers);
+        from = to;
     }
-    let mut locations = vec![serde_json::json!({"lat": start.0, "lon": start.1})];
-    for &(lat, lon) in via {
+    Ok(Some(whole))
+}
+
+/// One request: the first and last points are the ends, the rest pins. An
+/// end that is itself a pin of the whole route carries its heading.
+fn route_piece(
+    points: &[(f64, f64)],
+    start_heading: Option<f64>,
+    end_heading: Option<f64>,
+    avoid: &[(f64, f64)],
+    truck: Truck,
+) -> Result<Option<Route>> {
+    let end_point = |p: (f64, f64), heading: Option<f64>| match heading {
+        Some(h) => serde_json::json!({
+            "lat": p.0, "lon": p.1, "heading": h.round(), "heading_tolerance": 60,
+            "search_filter": {"min_road_class": "primary", "exclude_ramp": true},
+        }),
+        None => serde_json::json!({"lat": p.0, "lon": p.1}),
+    };
+    let (Some(&start), Some(&end)) = (points.first(), points.last()) else {
+        return Ok(None);
+    };
+    let mut locations = vec![end_point(start, start_heading)];
+    for &(lat, lon) in &points[1..points.len() - 1] {
         locations.push(serde_json::json!({
             "lat": lat, "lon": lon, "type": "through",
             "search_filter": {"min_road_class": "primary", "exclude_ramp": true},
         }));
     }
-    locations.push(serde_json::json!({"lat": end.0, "lon": end.1}));
-    let body = serde_json::json!({
+    locations.push(end_point(end, end_heading));
+    let mut body = serde_json::json!({
         "locations": locations,
         "costing": "truck",
-        "costing_options": {"truck": truck_options()},
+        "costing_options": {"truck": truck_options(truck)},
         "directions_options": {"units": "miles"},
     });
+    if !avoid.is_empty() {
+        body["exclude_locations"] = avoid
+            .iter()
+            .map(|&(lat, lon)| serde_json::json!({"lat": lat, "lon": lon}))
+            .collect();
+    }
     let Some(result) = post(&base("FF_VALHALLA_URL"), "/route", &body)? else {
         return Ok(None);
     };
@@ -177,13 +284,23 @@ pub fn route(start: (f64, f64), end: (f64, f64), via: &[(f64, f64)]) -> Result<O
             .into_iter()
             .flatten()
         {
-            let names = m
-                .get("street_names")
-                .and_then(|n| n.as_array())
-                .into_iter()
-                .flatten()
-                .filter_map(|n| n.as_str().map(str::to_string))
-                .collect();
+            // The road's number often rides only in `begin_street_names`
+            // (Valhalla writes "BC 97" there and "Cariboo Highway" in
+            // `street_names`), so both lists name the maneuver's road.
+            let mut names: Vec<String> = Vec::new();
+            for key in ["street_names", "begin_street_names"] {
+                for n in m
+                    .get(key)
+                    .and_then(|n| n.as_array())
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|n| n.as_str())
+                {
+                    if !names.iter().any(|have| have == n) {
+                        names.push(n.to_string());
+                    }
+                }
+            }
             let miles = m.get("length").and_then(|l| l.as_f64()).unwrap_or(0.0);
             maneuvers.push((names, miles));
         }
@@ -249,9 +366,19 @@ pub fn shield_key(name: &str) -> Option<(&'static str, String)> {
     const DIRECTIONS: &[&str] = &["N", "S", "E", "W", "NORTH", "SOUTH", "EAST", "WEST"];
     let text = name.replace('.', " ").replace('-', " - ");
     let mut words: Vec<&str> = text.split_whitespace().collect();
-    while words
-        .first()
-        .is_some_and(|w| DIRECTIONS.contains(&w.to_uppercase().as_str()))
+    // Nebraska signs its state highways with an N ("N 92", "N-2"), which
+    // reads as a direction word: a lone N straight before the number is
+    // the shield, not a heading.
+    let nebraska = words.len() >= 2
+        && words[0] == "N"
+        && words[1..]
+            .iter()
+            .find(|w| **w != "-")
+            .is_some_and(|w| w.chars().all(|c| c.is_ascii_digit()));
+    while !nebraska
+        && words
+            .first()
+            .is_some_and(|w| DIRECTIONS.contains(&w.to_uppercase().as_str()))
     {
         words.remove(0);
     }
@@ -272,7 +399,24 @@ pub fn shield_key(name: &str) -> Option<(&'static str, String)> {
     let class = match prefix.as_str() {
         "I" | "INTERSTATE" => "I",
         "US" | "US HIGHWAY" | "US HWY" | "US ROUTE" => "US",
-        "SR" | "STATE HIGHWAY" | "STATE ROUTE" | "STATE ROAD" | "HIGHWAY" | "ROUTE" => "STATE",
+        "SR" | "STATE HIGHWAY" | "STATE ROUTE" | "STATE ROAD" | "HIGHWAY" | "HWY" | "ROUTE" => {
+            "STATE"
+        }
+        // Canada's shields as OpenStreetMap writes them: the Trans-Canada
+        // ("TCH 1") and the Yellowhead ("YH 16") are their provinces' routes
+        // of the same number.
+        // Manitoba signs its primary roads Provincial Trunk Highways.
+        "TCH" | "YH" | "PTH" => "STATE",
+        // Nova Scotia's trunks ("Trunk 4"), its routes below the 100-series.
+        "TRUNK" => "STATE",
+        // Quebec's autoroutes ("A-20", "Autoroute 20").
+        "A" | "AUTOROUTE" => "STATE",
+        // Michigan signs its state trunklines with an M ("M 32", "M-115").
+        "M" => "STATE",
+        // Kansas signs its state highways with a K ("K 156", "K-61").
+        "K" => "STATE",
+        // Nebraska's state highways ("N 92", "N-71").
+        "N" => "STATE",
         "CR" | "COUNTY ROAD" | "COUNTY ROUTE" => "CR",
         p if p.ends_with(" ROUTE") || p.ends_with(" HIGHWAY") || p.ends_with(" ROAD") => "STATE",
         p if p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()) => "STATE",
@@ -282,12 +426,82 @@ pub fn shield_key(name: &str) -> Option<(&'static str, String)> {
 }
 
 /// Is `name` (as OpenStreetMap writes it) the road `highway` (as the world
-/// writes it)? Class and number both, so US 95 is not I-95.
+/// writes it)? Class and number both, so US 95 is not I-95. A label naming
+/// several roads ("Hwy 15 / Pacific Highway") matches any of them, and a
+/// road known by name rather than number (the Alaska Highway, the Coquihalla)
+/// matches that name: Canadian legs are labelled that way, and every
+/// province's route collapses to the state class, so "BC 97" is "Hwy 97".
 pub fn matches_shield(name: &str, highway: &str) -> bool {
-    match (shield_key(highway), shield_key(name)) {
-        (Some(a), Some(b)) => a == b,
-        _ => false,
-    }
+    highway
+        .split('/')
+        .flat_map(|part| part.split(" and "))
+        .map(str::trim)
+        .filter(|part| !part.is_empty())
+        .any(|part| match (shield_key(part), shield_key(name)) {
+            (Some(a), Some(b)) => a == b,
+            (None, Some(b)) => same_name(name, part) || named_route_is(part, &b),
+            (None, None) => same_name(name, part),
+            // Ontario and Quebec routes carry a bare number as their ref
+            // ("401", "20"): a provincial route of that number.
+            (Some((class, number)), None) => class == "STATE" && bare_number(name) == Some(number),
+        })
+}
+
+/// Alaska and Yukon highways are known by name, and the world labels its
+/// legs that way, but the truck router often names a stretch only by its
+/// route number ("AK 1" for the Seward Highway), so a named label also
+/// matches the numbers its road carries. Read from the `ref` tags on the
+/// OpenStreetMap ways of each name (planet of 2026-11-16): one road can
+/// carry two numbers along its length (the Seward Highway is AK 1 to Tern
+/// Lake and AK 9 on to Seward; the Richardson is AK 4 from Valdez and
+/// AK 2 from Delta Junction).
+const NAMED_ROUTES: &[(&str, &[&str])] = &[
+    ("Alaska Highway", &["AK 2", "YK 1"]),
+    ("Dalton Highway", &["AK 11"]),
+    ("Elliott Highway", &["AK 2"]),
+    ("George Parks Highway", &["AK 3"]),
+    ("Parks Highway", &["AK 3"]),
+    ("Glenn Highway", &["AK 1"]),
+    ("Haines Highway", &["AK 7", "YK 3"]),
+    ("Haines Road", &["YK 3"]),
+    ("Klondike Highway", &["AK 98", "YK 2"]),
+    ("Richardson Highway", &["AK 4", "AK 2"]),
+    ("Seward Highway", &["AK 1", "AK 9"]),
+    ("Steese Highway", &["AK 2", "AK 6"]),
+    ("Sterling Highway", &["AK 1"]),
+    ("Tok Cutoff", &["AK 1"]),
+];
+
+fn named_route_is(label: &str, shield: &(&'static str, String)) -> bool {
+    NAMED_ROUTES
+        .iter()
+        .filter(|(road, _)| same_name(label, road))
+        .flat_map(|(_, numbers)| numbers.iter())
+        .any(|number| shield_key(number).as_ref() == Some(shield))
+}
+
+/// A road OpenStreetMap names by its bare number ("2", "16", "401",
+/// "20"), as the Prairie provinces, Ontario and Quebec do: the number, so a
+/// provincial shield of that number matches. "16B" or "16A" (a business or
+/// alternate route) is not bare, so it matches nothing.
+fn bare_number(name: &str) -> Option<String> {
+    let name = name.trim();
+    (!name.is_empty() && name.chars().all(|c| c.is_ascii_digit())).then(|| name.to_string())
+}
+
+fn same_name(a: &str, b: &str) -> bool {
+    // A street's direction word is not part of its name: OpenStreetMap
+    // writes "East Palmer-Wasilla Highway" for the Palmer-Wasilla Highway.
+    const DIRECTIONS: &[&str] = &["north", "south", "east", "west"];
+    let norm = |s: &str| {
+        let mut words: Vec<String> = s.split_whitespace().map(str::to_lowercase).collect();
+        if words.len() > 2 && DIRECTIONS.contains(&words[0].as_str()) {
+            words.remove(0);
+        }
+        words.join(" ")
+    };
+    let (a, b) = (norm(a), norm(b));
+    !b.is_empty() && a == b
 }
 
 #[cfg(test)]
@@ -324,5 +538,70 @@ mod tests {
         assert!(matches_shield("TX 6", "State Highway 6"));
         assert!(matches_shield("NC 16", "NC-16"));
         assert!(!matches_shield("Tri-State Tollway", "I-94"));
+        assert!(matches_shield("M 115 West", "M-115"));
+        assert!(matches_shield("M 32", "M-32"));
+        assert!(!matches_shield("M 32", "US-23"));
+        assert!(matches_shield("K 156", "K-156"));
+        assert!(matches_shield("KS 156", "K-156"));
+        assert!(!matches_shield("K 156", "US-156"));
+        assert!(matches_shield("N 92", "N-92"));
+        assert!(matches_shield("N-2 East", "N-2"));
+        assert!(!matches_shield("N 92", "US-77"));
+        assert!(matches_shield("N US 81", "US-81"));
+    }
+
+    #[test]
+    fn canadian_labels_match_by_number_or_by_name() {
+        assert!(matches_shield("BC 97", "Hwy 97"));
+        assert!(matches_shield("BC 97", "Highway 97"));
+        assert!(matches_shield("Alaska Highway", "Alaska Highway"));
+        assert!(matches_shield("alaska  highway", "Alaska Highway"));
+        assert!(!matches_shield("John Hart Highway", "Alaska Highway"));
+        assert!(matches_shield("BC 1", "Hwy 1 / Hwy 97"));
+        assert!(matches_shield("BC 97", "Hwy 1 / Hwy 97"));
+        assert!(!matches_shield("BC 5", "Hwy 1 / Hwy 97"));
+        assert!(matches_shield(
+            "Pacific Highway",
+            "Hwy 15 / Pacific Highway"
+        ));
+        assert!(matches_shield("I-5", "I-5 / US-97"));
+        assert!(matches_shield("TCH 1 West", "Hwy 1 / Hwy 97"));
+        assert!(matches_shield("YH 16", "Hwy 16"));
+        assert!(matches_shield("Highway 401", "Hwy 401"));
+        assert!(matches_shield("401", "Hwy 401"));
+        assert!(matches_shield("20", "A-20"));
+        assert!(matches_shield("Autoroute 40", "A-40"));
+        assert!(!matches_shield("20", "A-40"));
+        assert!(!matches_shield("94", "I-94"));
+        assert!(!matches_shield("Autoroute Jean-Lesage", "A-20"));
+        assert!(matches_shield("16", "Hwy 16 / Yellowhead Highway"));
+        assert!(matches_shield("2", "Hwy 2"));
+        assert!(!matches_shield("16B", "Hwy 16"));
+        assert!(!matches_shield("2", "Hwy 16"));
+        assert!(matches_shield("PTH 1 West", "Hwy 1 / Trans-Canada Highway"));
+    }
+
+    #[test]
+    fn alaska_named_highways_match_their_route_numbers() {
+        assert!(matches_shield("AK 1", "Seward Highway"));
+        assert!(matches_shield("AK 9", "Seward Highway"));
+        assert!(matches_shield(
+            "AK 3 North",
+            "George Parks Highway / Glenn Highway"
+        ));
+        assert!(matches_shield("AK 2", "Richardson Highway"));
+        assert!(matches_shield("AK 4", "Richardson Highway"));
+        assert!(matches_shield(
+            "AK 1",
+            "Seward Highway and Portage Glacier Highway"
+        ));
+        assert!(!matches_shield("AK 3", "Richardson Highway"));
+        assert!(!matches_shield("US 1", "Seward Highway"));
+        assert!(!matches_shield("AK 2", "Dalton Highway"));
+        assert!(matches_shield(
+            "East Palmer-Wasilla Highway",
+            "Palmer-Wasilla Highway"
+        ));
+        assert!(!matches_shield("East Street", "Street"));
     }
 }

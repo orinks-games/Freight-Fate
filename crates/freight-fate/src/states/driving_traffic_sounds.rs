@@ -63,9 +63,9 @@ pub const RAMP_DIVERGENCE: f64 = 0.35;
 /// The crossroad is this far past a ramp's stop bar.
 pub const CROSS_SETBACK_FT: f64 = 30.0;
 const SPEED_OF_SOUND_MPH: f64 = 767.0;
-/// Doppler is felt, not measured: kept to a few percent so a fast closing
-/// speed never turns a car into a siren.
-const DOPPLER_LIMIT: f64 = 0.05;
+/// Doppler is felt, not exaggerated: kept to ten percent so fast and
+/// oncoming passes sweep naturally without turning a car into a siren.
+const DOPPLER_LIMIT: f64 = 0.10;
 /// How quickly the bed follows the road, in seconds to close most of a gap.
 const BED_SMOOTH_S: f64 = 2.0;
 /// The bed's level at the busiest road the model has.
@@ -81,6 +81,8 @@ pub struct HeardVehicle {
     pub distance_ft: f64,
     pub volume: f64,
     pub pan: f64,
+    /// Degrees clockwise from the windshield, including the rear half.
+    pub azimuth: f64,
     pub rate: f64,
 }
 
@@ -175,6 +177,23 @@ pub fn traffic_sound_pan(across_ft: f64, along_ft: f64) -> f64 {
     (0.85 * across_ft / spread).clamp(-0.85, 0.85)
 }
 
+/// Retain the same lane separation as stereo at a distance. Pan alone
+/// cannot distinguish an overtaking car from one still up the road.
+pub fn traffic_azimuth(across_ft: f64, along_ft: f64) -> f64 {
+    if across_ft == 0.0 && along_ft == 0.0 {
+        return 0.0;
+    }
+    across_ft.atan2(along_ft * PAN_ALONG_SHARE).to_degrees()
+}
+
+/// Stereo balance turns down the far side. The two-ear filter already
+/// supplies that difference, so match the energy of the original pan
+/// instead of turning down either ear a second time.
+pub fn traffic_headphone_gain(pan: f64) -> f64 {
+    let far = 1.0 - pan.abs().min(1.0);
+    ((1.0 + far * far) * 0.5).sqrt()
+}
+
 /// Playback rate: a slower vehicle sounds lower, and one closing on the cab
 /// a few percent higher than one pulling away. `approach_mph` is how fast the
 /// distance is shrinking, in real miles per hour.
@@ -240,16 +259,21 @@ impl DrivingState {
             // it: the freeway falls away faster than the gentle in-traffic
             // law, as a road the cab is leaving does.
             let mut diverged = 1.0;
-            let (across, closing_mph) = if on_ramp {
+            let (across, closing_mph) = if vehicle.oncoming {
+                // Oncoming two-lane traffic passes one lane to the left of
+                // lane 0 at the combined closing speed of both vehicles.
+                let lanes = 1.0 - player_lane as f64;
+                (-lanes * LANE_WIDTH_FT, -vehicle.speed_mph - truck_mph)
+            } else if on_ramp {
                 // The odometer holds on the ramp: the mainline streams past a
                 // standing point at its own speed, off to the left and
                 // farther each foot the truck rolls down the ramp.
-                let at_gore = (vehicle.lane.max(0) as f64 + 0.5) * LANE_WIDTH_FT + RAMP_SPLIT_FT;
+                let at_gore = (vehicle.visual_lane.max(0.0) + 0.5) * LANE_WIDTH_FT + RAMP_SPLIT_FT;
                 let over = at_gore + self.traffic_ramp_rolled_ft * RAMP_DIVERGENCE;
                 diverged = (at_gore.hypot(along) / over.hypot(along)).sqrt();
                 (-over, vehicle.speed_mph)
             } else {
-                let lanes = (vehicle.lane - player_lane) as f64;
+                let lanes = vehicle.visual_lane - player_lane as f64;
                 (-lanes * LANE_WIDTH_FT, vehicle.speed_mph - truck_mph)
             };
             let distance = along.hypot(across);
@@ -274,6 +298,7 @@ impl DrivingState {
                     * behind_share(along)
                     * rolling_share(vehicle.speed_mph),
                 pan: traffic_sound_pan(across, along),
+                azimuth: traffic_azimuth(across, along),
                 rate: traffic_sound_rate(vehicle.speed_mph, approach),
             });
         }
@@ -302,6 +327,7 @@ impl DrivingState {
                     distance_ft: distance,
                     volume: traffic_sound_volume(distance) * rolling_share(vehicle.speed_mph),
                     pan: traffic_sound_pan(across, setback),
+                    azimuth: traffic_azimuth(across, setback),
                     rate: traffic_sound_rate(vehicle.speed_mph, approach),
                 });
             }
@@ -322,6 +348,9 @@ impl DrivingState {
     /// vehicle is. Runs after the trip has stepped the bubble, so the
     /// positions are this frame's.
     pub fn update_traffic_sounds(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.mirror_glance = self
+            .mirror_glance
+            .next(ff_core::sim::mirror_glance::MirrorGlanceEvent::Tick(dt));
         if self.ramp_mi.is_some() {
             self.traffic_ramp_rolled_ft += self.trip.truck.velocity_mps.abs() * dt * 3.28084;
         } else {
@@ -358,9 +387,12 @@ impl DrivingState {
             let channel = CH_TRAFFIC_SOUNDS[index];
             // start_loop dedupes on a running key, so this is also the level
             // update, and it restarts the loop if anything stopped it.
+            let glance_gain = self.mirror_glance.audio_gain_for_pan(vehicle.pan);
+            let volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0)
+                * traffic_headphone_gain(vehicle.pan);
+            ctx.audio.start_loop_with(channel, vehicle.key, volume, 150);
             ctx.audio
-                .start_loop_with(channel, vehicle.key, vehicle.volume, 150);
-            ctx.audio.set_loop_pan(channel, vehicle.pan);
+                .set_traffic_position(channel, vehicle.pan, Some(vehicle.azimuth));
             ctx.audio.set_loop_rate(channel, vehicle.rate);
             if let Some(id) = vehicle.id.strip_prefix("cross:") {
                 if let Some(bubble) = self.cross_bubble.as_mut() {

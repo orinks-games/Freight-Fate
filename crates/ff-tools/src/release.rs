@@ -31,9 +31,10 @@ pub mod appimage;
 mod archive;
 pub mod ios;
 mod macos;
-mod packs;
+pub(crate) mod packs;
 pub mod plist;
 pub mod seal;
+pub mod station_packs;
 pub mod updates;
 
 use std::path::{Path, PathBuf};
@@ -73,22 +74,30 @@ const BAKED_MAGIC: &[u8] = b"FFDATA\x00\x00";
 /// the list is what [`verify_rust_payload`] checks did NOT leak into the
 /// payload, so a half-migrated build that ships both is caught.
 const RUST_BAKED_SOURCE_FILES: &[&str] = &[
+    "border_yards.json",
     "buffs.json",
+    "carriers.json",
     "channel3000.json",
     "city_services.json",
     "facility_approaches.json",
     "facility_endpoints.json",
+    "ferries.json",
+    "freight_geography.json",
     "local_approaches.json",
     "local_geometry.json",
     "radio_catalog.json",
     "radio_community.json",
     "radio_imported.json",
+    "radio_imported_canada.json",
     "street_limits.json",
     "world_data/index.json",
     "world_data/geo.json",
     "world_data/us/cities.json",
+    "world_data/ca/cities.json",
     "world_data/us/gameplay/curves.jsonl",
     "world_data/us/gameplay/curve_artifacts.jsonl",
+    "world_data/ca/gameplay/curves.jsonl",
+    "world_data/ca/gameplay/curve_artifacts.jsonl",
 ];
 /// Loose runtime data files still shipped as files, because the container
 /// does not cover them. Empty today -- everything the game loads is baked --
@@ -101,11 +110,10 @@ const LICENSED_SOUND_TREE: &str = "sounds-licensed";
 /// Build-only leftovers in the Cargo profile directory that carry a native
 /// suffix on some platforms but are not runtime libraries.
 const CARGO_NON_RUNTIME_SUFFIXES: &[&str] = &["pdb", "d", "rlib", "lib", "exp"];
-/// The big packs every release carries. They rarely change between builds,
+/// The big pack every release carries. It rarely changes between builds,
 /// so the in-game updater usually keeps the player's own (it compares every
 /// file against the release's signed file index; see `release/updates.rs`).
-pub const UPDATE_SKIPPED_PACKS: &[&str] =
-    &["freight_fate/music.pak", "freight_fate/channel3000.pak"];
+pub const UPDATE_SKIPPED_PACKS: &[&str] = &["freight_fate/music.pak"];
 
 /// Where the checkout keeps its build output.
 pub fn dist_dir() -> PathBuf {
@@ -123,7 +131,7 @@ pub fn staged_dir() -> PathBuf {
 }
 
 /// The version a developer snapshot reports: `[workspace.metadata.release]
-/// package-version` in the root Cargo.toml (`1.9.8.dev0`). It carries the
+/// package-version` in the root Cargo.toml (`2.0.0.dev0`). It carries the
 /// `.devN` the crate version cannot, so a snapshot never calls itself the
 /// stable release.
 pub fn project_version() -> Result<String> {
@@ -228,13 +236,14 @@ pub fn cargo_exe_name(platform: &str) -> String {
     )
 }
 
-/// True for public 1.8 nightlies and Career 1.9 tester prereleases.
+/// Recognize current and legacy snapshot tags, including 1.8 nightlies.
 pub fn is_snapshot_label(label: &str) -> bool {
     if label.starts_with("nightly-") || label.starts_with("alpha-") || label.starts_with("beta-") {
         return true;
     }
     label
-        .strip_prefix("1.9-tester-")
+        .strip_prefix("2.0-tester-")
+        .or_else(|| label.strip_prefix("1.9-tester-"))
         .is_some_and(|d| d.len() == 8 && d.bytes().all(|b| b.is_ascii_digit()))
 }
 
@@ -319,11 +328,17 @@ fn stage_release_docs(root: &Path) -> Result<()> {
     // not part of the game: a player never reads it.
 }
 
+/// The packs copied from `assets/` into a build beside `sounds.pak`. No
+/// radio station pack is one of them, Channel 3000's included: the game
+/// downloads those.
+const STAGED_PACKS: [&str; 1] = ["music.pak"];
+
 /// Stage the approved packs and keep the credits readable.
 fn stage_sound_pack(root: &Path) -> Result<()> {
     let assets = util::repo_root().join(SOURCE_ASSETS);
     let package = root.join("freight_fate");
-    for pack in ["sounds.pak", "music.pak", "channel3000.pak"] {
+    packs::stage_effects_pack(&assets, &package.join("sounds.pak"))?;
+    for pack in STAGED_PACKS {
         util::copy_file(&assets.join(pack), &package.join(pack))?;
     }
     let credits = assets.join("sounds").join("CREDITS.md");
@@ -550,7 +565,7 @@ fn stage_rust_build(
 ) -> Result<PathBuf> {
     let repo = util::repo_root();
     let assets = repo.join(SOURCE_ASSETS);
-    for pack in ["sounds.pak", "music.pak", "channel3000.pak"] {
+    for pack in ["sounds.pak", "music.pak"] {
         require_real_pack(&assets.join(pack))?;
     }
     let plan = plan_rust_layout(profile_dir, &repo, platform, baked_data)?;
@@ -742,6 +757,27 @@ pub fn verify_no_shipped_secrets(build: &Path) -> Result<()> {
     Ok(())
 }
 
+/// A build must carry no radio station pack: the game downloads each into
+/// the player's data folder, where the player can add or remove it.
+fn refuse_shipped_station_packs(resource_root: &Path) -> Result<()> {
+    for dir in [
+        resource_root.to_path_buf(),
+        resource_root.join("freight_fate"),
+    ] {
+        for pin in station_packs::STATION_PACKS {
+            if dir.join(pin.file).exists() {
+                return Err(format!(
+                    "The build carries {} in {}; station packs are downloads and must \
+                     not ship",
+                    pin.file,
+                    dir.display()
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Prove the staged folder holds what the binary loads.
 fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Result<()> {
     let executable_root = runtime_root(build);
@@ -763,7 +799,6 @@ fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Resu
         root.join("SOUND_CREDITS.md"),
         root.join("freight_fate").join("sounds.pak"),
         root.join("freight_fate").join("music.pak"),
-        root.join("freight_fate").join("channel3000.pak"),
         root.join("freight_fate")
             .join(LOOSE_SOUND_TREE)
             .join("CREDITS.md"),
@@ -842,6 +877,7 @@ fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Resu
     // macOS and Linux: SDL2, Prism and the audio engine are compiled into the
     // executable; staging refuses a dynamic SDL2 link.
     packs::verify_sound_packs(build, pack_lister)?;
+    refuse_shipped_station_packs(&root)?;
     verify_no_shipped_secrets(build)?;
     if platform != "win32" && !is_executable(&exe) {
         return Err(format!(
@@ -923,9 +959,11 @@ fn build_rust(
     if macos_non_launch_verify && platform != "darwin" {
         return Err("macOS non-launch verification requires macOS".into());
     }
-    // Restore the verified music and Channel 3000 packs before Cargo runs.
+    // Restore the verified music pack before Cargo runs.
     packs::ensure_music_pack(None)?;
-    packs::ensure_channel3000_pack(None)?;
+    // The station packs are not shipped: the game downloads them. A build
+    // fails while one is not published with its pinned size.
+    station_packs::require_published()?;
     util::run(&mut cargo_build_command(target_dir, label)?)?;
     let profile_dir = cargo_profile_dir(target_dir);
     let baked = bake_world_data_with(&release_tool(&profile_dir, BAKE_BIN), None)?;

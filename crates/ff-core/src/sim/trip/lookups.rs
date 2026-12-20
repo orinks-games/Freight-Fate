@@ -8,7 +8,8 @@ use crate::data::street_limits::load_street_limits;
 use crate::data::world_models::{lane_word, py_capitalize, Interchange, Leg, Stop};
 use crate::pyfmt::{fmt_f, round_py_int};
 use crate::sim::limit_gaps::{
-    before_first_posting, is_unposted, unposted_limit, unposted_truck_cap, GAP_HOLD_HIGHWAY_MPH,
+    before_first_posting, capping_posting, in_canada_at, is_unposted, open_road_mph,
+    unposted_limit, unposted_truck_cap, GAP_HOLD_HIGHWAY_MPH,
 };
 use crate::sim::traffic_manager::{
     TrafficVehicle, DODGE_CLEARANCE_AHEAD_MI, DODGE_CLEARANCE_BEHIND_MI, LANE_GAP_ACT_REAL_S,
@@ -16,6 +17,7 @@ use crate::sim::traffic_manager::{
 };
 use crate::sim::trip_models::*;
 use crate::sim::trip_route_helpers::{fallback_grade, stop_offset_for_direction};
+use crate::sim::weather_service::WeatherService;
 use crate::units::{distance_unit, spoken_distance, to_distance};
 
 /// How far from a leg's start a departure reads through town postings for
@@ -85,27 +87,21 @@ impl Trip {
         let forward = self.route.cities[leg_i] == leg.a;
         let offset = (sample_mile - leg_start).clamp(0.0, leg.miles.max(0.0));
         let sample_offset = if forward { offset } else { leg.miles - offset };
-        for seg in leg.lane_segments() {
-            if seg.start_mi <= sample_offset && sample_offset <= seg.end_mi {
-                return Some((seg.your_side(), seg.divided()));
-            }
-        }
-        None
+        leg.lanes_toward(sample_offset, forward)
     }
 
-    /// Lanes on our side at a route mile, from the best data available,
-    /// capped at `MAX_DRIVABLE_LANES`: the spoken vocabulary has three lane
-    /// names. This is the same answer the driving state steers by.
+    /// Lanes on our side at a route mile, from the best data available.
+    /// This is the same answer the driving state steers by.
     pub fn lane_count_at(&self, mile: Option<f64>) -> i64 {
         if let Some((lanes, _)) = self.lanes_at(mile) {
-            return 1.max(MAX_DRIVABLE_LANES.min(lanes));
+            return lanes.max(1);
         }
         let (leg_i, _) = self.leg_at_mile(self.lane_road_mile(mile.unwrap_or(self.position_mi)));
         let leg = &self.route.legs[leg_i];
         if leg.divided == Some(false) {
             return 1;
         }
-        MAX_DRIVABLE_LANES.min(leg_lane_count(Some(leg)))
+        leg_lane_count(Some(leg)).max(1)
     }
 
     /// The roadwork zone whose cones cover this mile, taper included. Not
@@ -164,11 +160,11 @@ impl Trip {
 
     /// The vehicle holding `lane_index` beside the truck, or None.
     ///
-    /// The window is the sideswipe test's, widened by `LANE_GAP_MARGIN_MI` at
+    /// The window is the mirror check's, widened by `LANE_GAP_MARGIN_MI` at
     /// both ends and swept `LANE_GAP_ACT_REAL_S` real seconds forward through
     /// the traffic's relative motion: whatever this call misses, the collision
-    /// check misses too, so "open" can never be the more optimistic of the two
-    /// answers -- not now, and not by the time the driver acting on it arrives
+    /// check (`vehicle_alongside_in`, a narrower window) misses too, so
+    /// "open" can never be the more optimistic of the two answers -- not now, and not by the time the driver acting on it arrives
     /// in the lane. One reading for the lane-gap cue, the L key, and the
     /// hazard call's named side.
     pub fn lane_blocker_at(&self, mile: Option<f64>, lane_index: i64) -> Option<&TrafficVehicle> {
@@ -187,6 +183,30 @@ impl Trip {
         // over in the left lane always is. Left out, the right lane read open
         // with a box truck alongside on the ramp (player report, 2026-10-13).
         in_lane(lane_index).or_else(|| (lane_index == 0).then(|| in_lane(-1)).flatten())
+    }
+
+    /// The vehicle a lane change arriving in `lane_index` now touches, or
+    /// None: [`TrafficManager::vehicle_alongside`] over the truck's own
+    /// length ([`Trip::truck_length_ft`]).
+    ///
+    /// [`TrafficManager::vehicle_alongside`]: crate::sim::traffic_manager::TrafficManager::vehicle_alongside
+    pub fn vehicle_alongside_in(&self, lane_index: i64) -> Option<&TrafficVehicle> {
+        self.traffic_manager.vehicle_alongside(
+            self.position_mi,
+            lane_index,
+            self.truck_length_ft() / 5280.0,
+        )
+    }
+
+    /// The truck on the road, front bumper to rear, feet: the hitched
+    /// trailer program's combination (a single, twin 28s or turnpike
+    /// doubles), or the tractor alone running bobtail.
+    pub fn truck_length_ft(&self) -> f64 {
+        if self.truck.trailer_attached {
+            self.truck.trailer_set.length_ft
+        } else {
+            crate::sim::cross_traffic::TRACTOR_LENGTH_FT
+        }
     }
 
     /// Which of the truck's neighbouring lanes a dodge can go into right
@@ -246,6 +266,37 @@ impl Trip {
         lowest
     }
 
+    /// The live weather and alert service at this trip milepost, picked by
+    /// the country of the state the road is in (or, where the bake names no
+    /// state, of the city the leg leaves): the Weather Service in the United
+    /// States and wherever neither says, Environment Canada in a province
+    /// or territory, None in a country neither serves.
+    pub fn live_weather_service(&self, mile: f64) -> Option<WeatherService> {
+        let mut country = if self.route.legs.is_empty() {
+            String::new()
+        } else {
+            self.country_at(mile)
+        };
+        // A road the bake gives no state, such as a facility's own access
+        // road, is in the country of the city it serves.
+        if country.is_empty() {
+            let (leg_i, _) = if self.route.legs.is_empty() {
+                (0, 0.0)
+            } else {
+                self.leg_at_mile(mile)
+            };
+            if let Some(city) = self
+                .route
+                .cities
+                .get(leg_i)
+                .and_then(|id| self.world.cities.get(id))
+            {
+                country = city.country.clone();
+            }
+        }
+        WeatherService::for_country(&country)
+    }
+
     /// The state the truck is in, or empty where the bake is silent.
     pub fn state_at(&self, mile: Option<f64>) -> String {
         let sample_mile = mile.unwrap_or(self.position_mi);
@@ -281,7 +332,7 @@ impl Trip {
             return (false, None);
         }
         // On the Interstate past a town: the posting the held limit is.
-        let mile = self.lane_road_mile(mile);
+        let mile = self.limit_road_mile(mile);
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let forward = self.route.cities[leg_i] == leg.a;
@@ -417,9 +468,14 @@ impl Trip {
             Some((cap, _)) => limit.min(cap),
             None => limit,
         };
-        // Short of the first posting nothing was read, so the road out of
-        // town never runs faster than the first number it does post.
-        in_town(baked.map_or(limit, |first| limit.min(first)))
+        // Short of the first posting nothing was read. The first posting
+        // long enough to be played caps the road before it only where it
+        // is that road's own (`capping_posting`); elsewhere the unposted
+        // rule answers.
+        let capped = capping_posting(leg, leg_offset)
+            .and_then(|p| truck_capped_speed_limit(leg, p.at_mi))
+            .map_or(limit, |first| limit.min(first));
+        in_town(capped)
     }
 
     /// The limit just past the town the truck is in, in travel order: past
@@ -490,12 +546,14 @@ impl Trip {
     }
 
     /// The limit a car would be given where the leg has no posting: the
-    /// highway/region heuristic, held to the postings around a coverage gap
-    /// and to the urban limit near a city. No truck cap.
+    /// highway/region heuristic (the province's statutory default in
+    /// Canada), held to the postings around a coverage gap and, in the United
+    /// States, to the urban limit near a city. No truck cap. The urban limit
+    /// is a miles-per-hour figure, so Canada keeps its round default there.
     fn unposted_heuristic_at(&self, mile: f64, leg: &Leg, leg_offset: f64) -> f64 {
-        let base = corridor_speed_limit(&leg.highway, &self.region_at(mile));
+        let base = open_road_mph(leg, leg_offset, &self.region_at(mile));
         let base = unposted_limit(leg, leg_offset, base);
-        if self.near_city(mile) {
+        if self.near_city(mile) && !in_canada_at(leg, leg_offset) {
             return base.min(URBAN_LIMIT_MPH);
         }
         base
@@ -682,38 +740,57 @@ impl Trip {
         congestion_limit_mph(ratio, self.corridor_limit_at(start_mi))
     }
 
+    /// Effective limit of a zone right now without mutating it, or `None` when
+    /// a congestion zone is flowing free.
+    pub fn zone_limit_now(&self, zone: &Zone) -> Option<f64> {
+        let Some(aadt) = zone.aadt else {
+            return Some(zone.limit_mph);
+        };
+        // Today's volume, not the annual mean: the same draw the zone formed
+        // under, so a run stays consistent with itself.
+        self.congestion_limit_now(aadt * zone.day_factor, zone.lanes, zone.start_mi)
+    }
+
+    /// Read-only view of [`Self::speed_limit_at`] for display surfaces that
+    /// hold `&Trip`. Evaluates congestion activity and live speed identically
+    /// without mutating `self.zones`.
+    pub fn peek_speed_limit_at(&self, mile: f64) -> (f64, Option<String>) {
+        let mut best: Option<(f64, &str)> = None;
+        for zone in &self.zones {
+            if !(zone.start_mi <= mile && mile <= zone.end_mi) {
+                continue;
+            }
+            let Some(limit) = self.zone_limit_now(zone) else {
+                continue;
+            };
+            if best.is_none_or(|(best_limit, _)| limit < best_limit) {
+                best = Some((limit, zone.reason.as_str()));
+            }
+        }
+        match best {
+            Some((limit, reason)) => (limit, Some(reason.to_string())),
+            None => (self.corridor_limit_at(mile), None),
+        }
+    }
+
     /// Whether a zone applies right now. Fixed zones always do; congestion
     /// zones follow the clock, and an active one gets its effective traffic
     /// speed refreshed here.
     pub fn zone_is_active(&self, zone: &mut Zone) -> bool {
-        let Some(aadt) = zone.aadt else {
-            return true;
+        let Some(limit) = self.zone_limit_now(zone) else {
+            return false;
         };
-        // Today's volume, not the annual mean: the same draw the zone formed
-        // under, so a run stays consistent with itself.
-        match self.congestion_limit_now(aadt * zone.day_factor, zone.lanes, zone.start_mi) {
-            None => false,
-            Some(limit) => {
-                zone.limit_mph = limit;
-                true
-            }
-        }
+        zone.limit_mph = limit;
+        true
     }
 
     /// `zone_is_active` for the zone at `index` in `self.zones`.
     pub fn zone_is_active_index(&mut self, index: usize) -> bool {
-        let Some(aadt) = self.zones[index].aadt else {
-            return true;
+        let Some(limit) = self.zone_limit_now(&self.zones[index]) else {
+            return false;
         };
-        let (lanes, start_mi) = (self.zones[index].lanes, self.zones[index].start_mi);
-        let aadt = aadt * self.zones[index].day_factor;
-        match self.congestion_limit_now(aadt, lanes, start_mi) {
-            None => false,
-            Some(limit) => {
-                self.zones[index].limit_mph = limit;
-                true
-            }
-        }
+        self.zones[index].limit_mph = limit;
+        true
     }
 
     /// Index into `zones` of the slowest zone active at this mile.
@@ -864,7 +941,7 @@ impl Trip {
         };
         // Its own sentence, so a catalog has it whole when the lane and
         // grade around it change.
-        let highway = &leg.highway;
+        let highway = leg.spoken_highway();
         let on_road = format!("On {highway} toward {toward_text}.");
         format!("{dist}. {on_road}{lane_part} {terrain_text}. {next_context}")
     }
@@ -1001,6 +1078,59 @@ impl Trip {
             .all(|leg| leg.route_points().len() < 2)
     }
 
+    /// The first leg index of the route's facility approach, when the route
+    /// either IS a facility approach (`Some(0)`) or is a highway corridor
+    /// joined onto a shipper's facility approach tail (`corridor.then(&approach)`).
+    pub fn facility_approach_start_leg(&self) -> Option<usize> {
+        if self.is_facility_approach_route() {
+            return Some(0);
+        }
+        let legs = &self.route.legs;
+        let cities = &self.route.cities;
+        if legs.len() < 2 || cities.len() != legs.len() + 1 {
+            return None;
+        }
+        let mut start = legs.len();
+        while start > 1 {
+            let i = start - 1;
+            let leg = &legs[i];
+            if leg.a == leg.b && cities[i] == cities[i + 1] {
+                start = i;
+            } else {
+                break;
+            }
+        }
+        if start == legs.len() {
+            return None;
+        }
+        let tail = &legs[start..];
+        if tail
+            .iter()
+            .any(|leg| leg.local_speed_mph > 0.0 || !leg.local_cue.is_empty())
+            || tail.iter().all(|leg| leg.route_points().len() < 2)
+        {
+            Some(start)
+        } else {
+            None
+        }
+    }
+
+    /// Route mile where the facility approach begins: `Some(0.0)` for a pure
+    /// facility approach, `Some(join_mi)` for a relayed pickup's appended
+    /// street chain, or `None` for a plain highway corridor.
+    pub fn facility_approach_start_mi(&self) -> Option<f64> {
+        self.facility_approach_start_leg()
+            .and_then(|i| self.leg_starts.get(i).copied())
+    }
+
+    /// Whether `route_mile` is on the route's facility approach (the whole
+    /// route on a same-city approach, or at/past the join mile on a relayed
+    /// pickup).
+    pub fn on_facility_approach(&self, route_mile: f64) -> bool {
+        self.facility_approach_start_mi()
+            .is_some_and(|start| route_mile >= start)
+    }
+
     /// This run's statutory street limit, or None where nothing covers it.
     pub fn statutory_street_mph(&self) -> Option<f64> {
         let mut state = self.local_state.clone();
@@ -1010,7 +1140,8 @@ impl Trip {
             if self.route.legs.is_empty() {
                 return None;
             }
-            state = self.state_at(Some(0.0));
+            let sample_mi = self.facility_approach_start_mi().unwrap_or(0.0);
+            state = self.state_at(Some(sample_mi));
         }
         if state.is_empty() {
             return None;
@@ -1277,12 +1408,9 @@ impl Trip {
         for (i, leg) in self.route.legs.iter().enumerate() {
             let leg_start = self.leg_starts[i];
             let forward = self.route.cities[i] == leg.a;
-            let segs: Vec<_> = if forward {
-                leg.lane_segments().iter().collect()
-            } else {
-                leg.lane_segments().iter().rev().collect()
-            };
-            for seg in segs {
+            // Short holes in the lane layer come back filled with the lower
+            // side (`Leg::lane_pieces_toward`), as `lanes_at` reads them.
+            for seg in leg.lane_pieces_toward(forward) {
                 let (s, e) = if forward {
                     (leg_start + seg.start_mi, leg_start + seg.end_mi)
                 } else {
@@ -1291,13 +1419,11 @@ impl Trip {
                         leg_start + (leg.miles - seg.start_mi),
                     )
                 };
-                // Capped like every other answer about lanes the DRIVER has
-                // (owner playtest, Denver->Silverthorne, 2026-08-19).
                 runs.push(LaneRun {
                     start_mi: s,
                     end_mi: e,
-                    lanes: MAX_DRIVABLE_LANES.min(seg.your_side()),
-                    divided: seg.divided(),
+                    lanes: seg.lanes,
+                    divided: seg.divided,
                 });
             }
         }
@@ -1340,6 +1466,20 @@ impl Trip {
             collapsed.push(r);
         }
         coalesce(collapsed)
+    }
+
+    /// Whether a change of lane count at a boundary is said (rule set
+    /// 2026-12-09): only to or from one lane, and a drop to one lane only for
+    /// a truck in the right lane, because a truck in any other lane has just
+    /// lost its lane and hears that instead.
+    pub fn lane_change_is_spoken(prev_side: i64, new_side: i64, truck_lane: i64) -> bool {
+        if new_side == prev_side {
+            return false;
+        }
+        if new_side == 1 {
+            return truck_lane <= 0;
+        }
+        prev_side == 1
     }
 
     pub fn lane_change_message(prev_side: i64, new_side: i64) -> String {

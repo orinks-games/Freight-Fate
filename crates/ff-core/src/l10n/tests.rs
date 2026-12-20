@@ -93,7 +93,7 @@ fn exact_lines_translate() {
 #[test]
 fn templates_carry_their_captures() {
     let tr = spanish();
-    assert_eq!(tr.translate("It is 3:15 PM."), "Son las 3:15 PM.");
+    assert_eq!(tr.translate("It is 3:15 PM."), "Son las 15:15.");
     assert_eq!(
         tr.translate("Truck damage is 12 percent."),
         "El camión tiene un 12 por ciento de daños."
@@ -127,12 +127,12 @@ fn sentences_translate_one_at_a_time() {
     let tr = spanish();
     assert_eq!(
         tr.translate("It is 9:00 AM. Truck damage is 3 percent."),
-        "Son las 9:00 AM. El camión tiene un 3 por ciento de daños."
+        "Son las 09:00. El camión tiene un 3 por ciento de daños."
     );
     // An unknown sentence stays English beside a known one.
     assert_eq!(
         tr.translate("It is 9:00 AM. Nobody knows this one."),
-        "Son las 9:00 AM. Nobody knows this one."
+        "Son las 09:00. Nobody knows this one."
     );
 }
 
@@ -196,10 +196,7 @@ fn non_ascii_text_survives_splitting() {
         )
         .expect("parses"),
     );
-    assert_eq!(
-        tr.translate("It is 9:00 AM. Settings"),
-        "现在是9:00 AM。设置"
-    );
+    assert_eq!(tr.translate("It is 9:00 AM. Settings"), "现在是09:00。设置");
     // Already-translated text passes through without panicking on
     // multi-byte boundaries.
     assert_eq!(tr.translate("现在是。 设置: 你好"), "现在是。 设置: 你好");
@@ -271,7 +268,7 @@ fn a_known_passage_inside_a_longer_line_translates_whole() {
     let tr = spanish();
     assert_eq!(
         tr.translate("Billboard: Nuts. We sell them. Next exit. It is 3:15 PM."),
-        "Valla: Nueces. Las vendemos. Próxima salida. Son las 3:15 PM."
+        "Valla: Nueces. Las vendemos. Próxima salida. Son las 15:15."
     );
 }
 
@@ -753,7 +750,7 @@ fn a_sentence_opens_with_a_capital_and_names_need_few_letters_of_frame() {
     let tr = listen();
     assert_eq!(
         tr.translate("It is 8 AM. 451 miles remaining of 451."),
-        "Son las 8 AM. Quedan 451 miles de 451."
+        "Son las 08:00. Quedan 451 miles de 451."
     );
     assert_eq!(
         tr.translate("Next place in 20 miles: Groton, South Dakota on US-12."),
@@ -808,7 +805,7 @@ msgstr "vence mañana"
     let tr = Translator::new(Catalog::from_po("es", po).expect("parses"));
     assert_eq!(
         tr.translate("Time: 8:02 AM Central Time, due tomorrow."),
-        "Hora: 8:02 AM hora del Centro, vence mañana."
+        "Hora: 08:02 hora del Centro, vence mañana."
     );
 }
 
@@ -861,4 +858,68 @@ fn a_long_line_of_commas_is_matched_without_retrying_every_cut() {
     assert_eq!(caps["d"], "Left");
     assert_eq!(caps["e"], "");
     assert_eq!(caps["f"], "Right");
+}
+
+#[test]
+fn a_carrier_display_name_is_translated_when_said_alone() {
+    // Display names live in the catalog so a language can give them their
+    // own form. Spoken lines that only name the carrier go through the
+    // ordinary exact match. A name filled into a sentence stays English:
+    // carrier name recordings stay in English for now, and company names
+    // are proper names.
+    let tr = Translator::new(
+        Catalog::from_po(
+            "es",
+            "msgid \"Pennsauken Creek Drayage\"\n\
+             msgstr \"Pennsauken Creek Drayage (ES)\"\n\
+             \n\
+             msgid \"{carrier} is hiring.\"\n\
+             msgstr \"{carrier} está contratando.\"\n",
+        )
+        .expect("parses"),
+    );
+    assert_eq!(
+        tr.translate("Pennsauken Creek Drayage"),
+        "Pennsauken Creek Drayage (ES)"
+    );
+    assert_eq!(
+        tr.translate("Pennsauken Creek Drayage is hiring."),
+        "Pennsauken Creek Drayage está contratando."
+    );
+}
+
+#[test]
+fn every_game_language_has_its_site_prefix() {
+    let expected = [
+        ("es", "es"),
+        ("fr", "fr"),
+        ("de", "de"),
+        ("pt_BR", "pt-br"),
+        ("it", "it"),
+        ("ru", "ru"),
+        ("pl", "pl"),
+        ("zh_CN", "zh-cn"),
+        ("ja", "ja"),
+        ("tr", "tr"),
+        ("vi", "vi"),
+    ];
+    for (code, prefix) in expected {
+        assert_eq!(site_prefix(code), Some(prefix), "{code}");
+    }
+    // Every built-in language but English is on the site.
+    let translated: Vec<&str> = LANGUAGES
+        .iter()
+        .map(|lang| lang.code)
+        .filter(|code| *code != ENGLISH)
+        .collect();
+    let mapped: Vec<&str> = expected.iter().map(|(code, _)| *code).collect();
+    assert_eq!(translated, mapped);
+}
+
+#[test]
+fn english_and_unknown_languages_have_no_site_prefix() {
+    assert_eq!(site_prefix(ENGLISH), None);
+    assert_eq!(site_prefix("pt_PT"), None);
+    assert_eq!(site_prefix("pt-br"), None);
+    assert_eq!(site_prefix(""), None);
 }

@@ -333,6 +333,22 @@ impl State for SchoolDrivingState {
         self.drive.handle_gesture(ctx, gesture)
     }
 
+    fn handle_ios_custom_action(
+        &mut self,
+        ctx: &mut GameContext,
+        action: crate::app::ios_actions::CustomAction,
+    ) {
+        self.drive.handle_ios_custom_action(ctx, action);
+    }
+
+    fn touch_controls_released(
+        &mut self,
+        ctx: &mut GameContext,
+        released: &[ff_core::touch_holds::HeldControl],
+    ) {
+        self.drive.touch_controls_released(ctx, released);
+    }
+
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         self.drive.handle_controller(ctx, event);
     }
@@ -357,7 +373,7 @@ impl State for SchoolDrivingState {
         self.drive.presence(ctx)
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         self.drive.online_presence(ctx)
     }
 
@@ -386,9 +402,12 @@ pub struct DrivingSchoolState {
     menu: MenuCore<Self>,
 }
 
-const SCHOOL_INTRO_HELP: &str =
-    "Lessons run on a practice road where nothing counts: no money, no wear, no hours. Escape \
-     returns to the terminal.";
+const SCHOOL_INTRO_HELP: &str = "Escape returns to the terminal.";
+
+/// On each lesson row, where F1 finds it: the menu's intro is heard only
+/// when it has no rows (director, 2026-12-11).
+const PRACTICE_ROAD_HELP: &str =
+    "Lessons run on a practice road. Nothing there counts toward money, wear or hours.";
 
 impl DrivingSchoolState {
     pub fn new() -> Self {
@@ -440,7 +459,7 @@ impl Menu for DrivingSchoolState {
                 MenuItem::new(*name, move |s: &mut Self, ctx: &mut GameContext| {
                     s.start(ctx, lesson)
                 })
-                .help(*blurb)
+                .help(format!("{blurb} {PRACTICE_ROAD_HELP}"))
             })
             .collect();
         items.push(

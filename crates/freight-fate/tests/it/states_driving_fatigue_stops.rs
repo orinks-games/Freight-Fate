@@ -62,6 +62,8 @@ fn stop_params(out_of_service: bool) -> EnforcementStopParams {
         construction_zone: false,
         inspection_on_stop: false,
         inspection_level: None,
+        fine_is_final: false,
+        charged_to_carrier: false,
     }
 }
 
@@ -260,8 +262,14 @@ fn the_rest_call_is_offered_drowsy_on_a_load_and_not_rested() {
     set_fatigue(&mut app, &drive, 50.0);
     assert!(!call_rows(&mut app, &drive).iter().any(|r| r == REST_ROW));
     set_fatigue(&mut app, &drive, 65.0);
-    let rows = call_rows(&mut app, &drive);
-    assert!(rows.ends_with(&[REST_ROW.to_string(), "Back".to_string()]));
+    let drowsy_rows = call_rows(&mut app, &drive);
+    assert_eq!(drowsy_rows.last().map(String::as_str), Some("Back"));
+    assert_eq!(
+        drowsy_rows
+            .get(drowsy_rows.len().saturating_sub(2))
+            .map(String::as_str),
+        Some(REST_ROW)
+    );
     set_fatigue(&mut app, &drive, 90.0);
     assert!(call_rows(&mut app, &drive).iter().any(|r| r == REST_ROW));
 }

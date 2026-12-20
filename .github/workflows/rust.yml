@@ -11,10 +11,10 @@
 # that a path filter skips stays "expected -- waiting for status" forever,
 # so nothing here may be made required while the filter stays.
 #
-#   checks         fmt, the translation files, the test-target layout and the
-#                  Hearken leaf-type grep. No game build and a sparse checkout:
-#                  well under a minute, on GitHub's hosted runners (free for this
-#                  public repository).
+#   checks         fmt, the translation files, the test-target layout, the
+#                  Hearken leaf-type grep and the workflow script tests. No
+#                  game build and a sparse checkout: well under a minute, on
+#                  GitHub's hosted runners (free for this public repository).
 #   clippy_windows cargo clippy on windows-2025 via rust-setup (cache-key
 #                  clippy, with sccache).
 
@@ -27,7 +27,7 @@ on:
   push:
     # Alongside main and dev, the Rust release lines take direct pushes instead
     # of PRs, so each needs its own entry for this CI to run.
-    branches: [main, dev, feat/career-1.9, feat/rust-port]
+    branches: [main, dev, feat/career-1.9, feat/career-2.0, feat/rust-port]
     # A release tag runs everything below plus the macOS tests. GitHub does
     # not apply the path filter to a tag push, so a tag always runs.
     tags: ["v*"]
@@ -44,6 +44,7 @@ on:
       - ".cargo/**"
       - ".github/workflows/rust.yml"
       - ".github/actions/**"
+      - ".github/scripts/**"
       # Read by the build or the tests from outside crates/: test fixtures
       # and the JAWS script.
       - "tests/fixtures/**"
@@ -52,7 +53,7 @@ on:
       # with the spoken text in crates/ by `cargo tools l10n-extract`.
       - "lang/**"
   pull_request:
-    branches: [main, dev, feat/career-1.9]
+    branches: [main, dev, feat/career-1.9, feat/career-2.0]
     # Keep in step with the push list.
     paths:
       - "crates/**"
@@ -65,6 +66,7 @@ on:
       - ".cargo/**"
       - ".github/workflows/rust.yml"
       - ".github/actions/**"
+      - ".github/scripts/**"
       - "tests/fixtures/**"
       - "tools/jaws/**"
       - "lang/**"
@@ -88,7 +90,7 @@ jobs:
     # manifests only, and the translation and test-target checks build
     # ff-tools without its `world` feature, so ff-core, SDL2 and Hearken
     # stay out of it. The checkout is sparse and blobless: the 330 MB of
-    # world data under data/ is not needed here, only the one file the
+    # world data under data/ is not needed here, only the files the
     # translation extractor reads.
     name: fmt, translations and test targets
     runs-on: ubuntu-24.04
@@ -103,10 +105,12 @@ jobs:
             !/*/
             /.cargo/
             /.github/actions/update-source/
+            /.github/scripts/
             /crates/
             /vendor/
             /lang/
             /data/buffs.json
+            /data/carriers.json
 
       - name: Install the pinned toolchain
         run: rustup show
@@ -116,6 +120,9 @@ jobs:
 
       - name: Check shared channel source resolver
         run: node --test .github/actions/update-source/resolve.test.cjs
+
+      - name: Check the TestFlight What to Test note rules
+        run: node --test .github/scripts/what-to-test.test.cjs
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:

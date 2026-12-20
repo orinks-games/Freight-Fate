@@ -8,6 +8,7 @@ use ff_core::models::profile::Profile;
 use ff_core::sim::hos::DutySegment;
 use ff_core::sim::real_weather::{Observation, RealWeatherProvider};
 use freight_fate::app::testing::TestApp;
+use freight_fate::bindings::{Action, TouchCommand};
 use freight_fate::states::base::SimpleMenuState;
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::driving_menu_states::DriveRef;
@@ -55,6 +56,7 @@ fn test_time_and_weather_is_a_screen_of_lines() {
 #[test]
 fn test_first_day_briefing_is_a_screen_of_lines() {
     let mut app = TestApp::new();
+    app.ctx.controller.set_hardware_keyboard(true);
     at_terminal(&mut app, "Briefing Rows");
     app.clear_speech();
     select::<CityMenuState>(&mut app, "First-day briefing");
@@ -66,12 +68,9 @@ fn test_first_day_briefing_is_a_screen_of_lines() {
         cfg!(target_os = "ios")
     );
     let rows = labels::<SimpleMenuState>(&app);
+    assert!(rows[0].starts_with("First-day briefing: "), "{rows:?}");
     assert!(
-        rows[0].starts_with("First-day briefing: welcome aboard "),
-        "{rows:?}"
-    );
-    assert!(
-        rows[1].starts_with("Your assigned truck is parked at "),
+        rows[1].starts_with("Orientation and your truck are at Northstar Freight Lines "),
         "{rows:?}"
     );
     assert!(
@@ -90,7 +89,7 @@ fn test_first_day_briefing_is_a_screen_of_lines() {
 }
 
 #[test]
-fn ios_first_day_briefing_queues_navigation_cues_once() {
+fn phone_first_day_briefing_queues_navigation_cues_once() {
     struct Phone;
     impl Drop for Phone {
         fn drop(&mut self) {
@@ -139,7 +138,58 @@ fn ios_first_day_briefing_queues_navigation_cues_once() {
 }
 
 #[test]
-fn ios_briefing_navigation_cues_are_recoverable_after_a_swipe() {
+fn phone_first_day_briefing_reads_the_current_touch_controls() {
+    struct Phone;
+    impl Drop for Phone {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+
+    freight_fate::device::force_phone(true);
+    let _phone = Phone;
+    let mut app = TestApp::new();
+    app.ctx.controller.restart_input(true);
+    at_terminal(&mut app, "Briefing Touch Controls");
+    move_to::<CityMenuState>(&mut app, "First-day briefing");
+    app.dispatch_gesture(Gesture::DoubleTap);
+    let rows = labels::<SimpleMenuState>(&app);
+    for line in [
+        "To hear fuel and remaining range, tap with three fingers and open Truck for Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, tap with three fingers and open Speed and cruise for Posted speed limit.",
+        "Hold three fingers on the screen to switch the radio on or off.",
+    ] {
+        assert!(rows.iter().any(|row| row == line), "{rows:?}");
+    }
+
+    app.dispatch_gesture(Gesture::Escape);
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerHoldBegan, TouchCommand::Nothing);
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::Tap, TouchCommand::Action(Action::Radio));
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
+    move_to::<CityMenuState>(&mut app, "First-day briefing");
+    app.dispatch_gesture(Gesture::DoubleTap);
+    let rows = labels::<SimpleMenuState>(&app);
+    assert!(
+        rows.iter()
+            .any(|row| row == "Tap to switch the radio on or off."),
+        "{rows:?}"
+    );
+    for line in [
+        "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit.",
+    ] {
+        assert!(rows.iter().any(|row| row == line), "{rows:?}");
+    }
+}
+
+#[test]
+fn phone_briefing_navigation_cues_are_recoverable_after_a_swipe() {
     struct Phone;
     impl Drop for Phone {
         fn drop(&mut self) {
@@ -213,7 +263,10 @@ fn test_logbook_opens_with_what_you_are_doing_and_since_when() {
     let mut app = TestApp::new();
     app.ctx.profile = Some(logged_profile("Logbook Rows"));
     let lines = logbook_lines(&app.ctx, None);
-    assert_eq!(lines[0], "Driving since 7 AM at I-90.");
+    assert_eq!(
+        lines[0],
+        "Driving since 6 AM at I-90. Times in Central Time."
+    );
     // The status is not said a second time inside the hours lines.
     assert!(!lines[1].contains("ELD status"), "{lines:?}");
     assert!(lines[1].starts_with("Driving left: "), "{lines:?}");
@@ -243,13 +296,18 @@ fn test_logbook_totals_are_one_line_and_entries_read_newest_first() {
         "{lines:?}"
     );
     let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
-    assert_eq!(lines[at + 1], "Driving, 7 AM to 10 AM, 3 hours, I-90.");
+    // Yesterday held only the start of the night off.
+    assert_eq!(lines[at + 1], "Yesterday: off duty.");
+    assert_eq!(lines[at + 2], "Driving, 6 AM to 9 AM, 3 hours, I-90.");
     assert_eq!(
-        lines[at + 2],
-        "On duty, not driving, 6 AM to 7 AM, 1 hour, Chicago, pre-trip."
+        lines[at + 3],
+        "On duty, not driving, 5 AM to 6 AM, 1 hour, Chicago, pre-trip."
     );
-    assert!(lines[at + 3].starts_with("Off duty, "), "{lines:?}");
-    assert_eq!(lines.len(), at + 4, "{lines:?}");
+    assert!(
+        lines[at + 4].starts_with("Off duty, 11 PM to 5 AM, 6 hours, Chicago."),
+        "{lines:?}"
+    );
+    assert_eq!(lines.len(), at + 5, "{lines:?}");
 }
 
 #[test]
@@ -260,7 +318,7 @@ fn test_logbook_screen_reads_the_first_line_on_entry() {
     app.push_state(LogbookState::new(None));
     let said = app.main_lines().join(" ");
     assert!(
-        said.contains("Logbook. Driving since 7 AM at I-90."),
+        said.contains("Logbook. Driving since 6 AM at I-90. Times in Central Time."),
         "{said}"
     );
     let rows = labels::<LogbookState>(&app);
@@ -446,4 +504,44 @@ fn test_live_data_providers_ignore_the_online_services_master_switch() {
     app.ctx.settings.real_traffic = false;
     assert!(app.ctx.real_weather_provider().is_none());
     assert!(app.ctx.real_traffic_provider().is_none());
+}
+
+/// A provider that records which service each fetch went to: the Weather
+/// Service fails, Environment Canada reports light rain at 4 C.
+fn two_service_provider(log: &Arc<Mutex<Vec<&'static str>>>) -> RealWeatherProvider {
+    let nws = Arc::clone(log);
+    let eccc = Arc::clone(log);
+    RealWeatherProvider::new(Arc::new(move |_lat, _lon| {
+        nws.lock().unwrap().push("nws");
+        Err("offline bench".to_string())
+    }))
+    .with_canada_fetch(Arc::new(move |_lat, _lon| {
+        eccc.lock().unwrap().push("eccc");
+        Ok(Observation::new("Light Rain", 5.0, Some(4.0), None).observed_at(WALL_NOW))
+    }))
+    .with_wall_clock(Arc::new(|| WALL_NOW))
+    .with_threaded(false)
+}
+
+#[test]
+fn test_a_canadian_terminal_reads_live_weather_from_environment_canada() {
+    let mut app = TestApp::new();
+    career(&mut app, "Toronto Weather Driver", "Toronto");
+    app.ctx.settings.real_weather = true;
+    let log = Arc::new(Mutex::new(Vec::new()));
+    app.ctx
+        .set_real_weather_provider(Arc::new(two_service_provider(&log)));
+    // The terminal warms its own city, then the screen reads it.
+    let rows = weather_rows(&mut app);
+    assert!(
+        rows[3].starts_with("Live weather in Toronto: rain"),
+        "{rows:?}"
+    );
+    let asked = log.lock().unwrap().clone();
+    assert!(!asked.is_empty());
+    assert!(asked.iter().all(|s| *s == "eccc"), "{asked:?}");
+    // Warming a Canadian city by key asks Environment Canada as well.
+    log.lock().unwrap().clear();
+    app.ctx.warm_real_weather("kingston_on_ca");
+    assert_eq!(log.lock().unwrap().as_slice(), ["eccc"]);
 }

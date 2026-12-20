@@ -15,6 +15,7 @@
 //! instant the clock is moved with the truck so the pacer is not deciding
 //! what the hazard machinery said.
 
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::traffic_manager::TrafficVehicle;
 use ff_core::sim::trip_models::{NavigationCue, TripEvent, TripEventData, TripEventKind, Zone};
 use ff_core::sim::weather::WeatherKind;
@@ -264,7 +265,10 @@ fn test_entering_the_yard_access_road_is_a_notice_not_slowing_traffic() {
     // entry: a soft notice, never the traffic-slowing earcon the sound
     // catalog promises means a jam.
     let mut harness = a_drive("Yard Zone");
-    harness.with_drive(|drive, _| drive.phase = DRIVE_PHASE_PICKUP);
+    harness.with_drive(|drive, _| {
+        drive.phase = DRIVE_PHASE_PICKUP;
+        drive.arrival_way = ArrivalWay::RouteEnd;
+    });
     let log = harness.app.record_audio();
     arm(
         &mut harness,
@@ -288,6 +292,67 @@ fn test_entering_the_yard_access_road_is_a_notice_not_slowing_traffic() {
         "{played:?}"
     );
     assert!(played.iter().any(|key| key == "ui/notify"), "{played:?}");
+}
+
+#[test]
+fn test_a_jam_entry_and_its_brake_lights_play_the_slowing_cue_once() {
+    // Entering heavy traffic and the brake lights of the car ahead arrive in
+    // the same tick. Each carried the slowing cue, and the two copies played
+    // 20 ms apart (agent drive, Houston to Dallas, 2026-12-01). The second
+    // keeps its words; a later cue, once the moment has passed, plays again.
+    let mut harness = a_drive("Jam Entry");
+    let log = harness.app.record_audio();
+    let jam = || {
+        let mut zone = Zone::new(0.0, 2.0, 48.0, "heavy traffic");
+        zone.aadt = Some(90_000.0);
+        TripEvent {
+            kind: TripEventKind::ZoneEnter,
+            message: SpokenMessage::new("Heavy traffic. Traffic slowing to 48."),
+            data: TripEventData {
+                zone: Some(zone),
+                ..Default::default()
+            },
+        }
+    };
+    let brake_lights = || {
+        let cue = NavigationCue::new("traffic:jam", "traffic", 0.2, "traffic ahead", "");
+        TripEvent {
+            kind: TripEventKind::GpsCue,
+            message: SpokenMessage::new("Brake lights, 0.2 miles. Traffic is backing up."),
+            data: TripEventData {
+                cue: Some(cue),
+                npc_vehicle: Some(TrafficVehicle::new(
+                    "npc", 0.2, 40.0, 40.0, 1, "cruising", "car",
+                )),
+                ..Default::default()
+            },
+        }
+    };
+    let slowing = |log: &freight_fate::app::testing::AudioLog| -> usize {
+        log.borrow()
+            .played
+            .iter()
+            .filter(|(key, _, _)| key == "events/traffic_slowing")
+            .count()
+    };
+    arm(&mut harness, jam());
+    arm(&mut harness, brake_lights());
+    assert_eq!(slowing(&log), 1);
+    assert!(
+        event_lines(&harness)
+            .iter()
+            .any(|line| line.contains("Brake lights")),
+        "{:?}",
+        event_lines(&harness)
+    );
+
+    harness.with_drive(|drive, ctx| {
+        for _ in 0..120 {
+            drive.update_ambient_events(ctx, DT);
+        }
+    });
+    arm(&mut harness, brake_lights());
+    assert_eq!(slowing(&log), 2);
 }
 
 // -- resolution -----------------------------------------------------------------------
@@ -645,6 +710,45 @@ fn test_assist_releases_its_own_emergency_application() {
         drive.update_hazard(ctx, DT);
     });
     assert!(harness.read_drive(|d| d.truck().emergency_brake));
+}
+
+#[test]
+fn test_chill_escalates_a_losing_stop_as_soon_as_realistic_does() {
+    // The emergency application is the last resort in both modes. Chill once
+    // held it back until 1.2 seconds were left, which turned a stop the
+    // escalation would have made into a collision.
+    for mode in [
+        ff_core::settings::DrivingPhysicsMode::Realistic,
+        ff_core::settings::DrivingPhysicsMode::Chill,
+    ] {
+        let mut harness = a_drive("Chill Escalation");
+        harness.app.ctx.settings.set_physics_mode(mode);
+        // Held at 67 mph with three seconds left: the measured stop is
+        // losing from the first frame, so the confirm window alone decides.
+        let mut escalated_with_s = None;
+        for _ in 0..90 {
+            harness.with_drive(move |drive, ctx| {
+                drive.truck_mut().physics_mode = mode;
+                if drive.hazard_deadline.is_none() {
+                    drive.hazard_deadline = Some(3.0);
+                }
+                drive.truck_mut().velocity_mps = 30.0;
+                drive.update_hazard(ctx, DT);
+            });
+            let (emergency, left) =
+                harness.read_drive(|d| (d.aeb_emergency, d.hazard_deadline.unwrap_or(0.0)));
+            if emergency {
+                escalated_with_s = Some(left);
+                break;
+            }
+        }
+        let left =
+            escalated_with_s.unwrap_or_else(|| panic!("{mode:?}: a losing stop never escalated"));
+        assert!(
+            left > 1.5,
+            "{mode:?}: escalated with only {left:.2} seconds left"
+        );
+    }
 }
 
 // -- which lane the hazard is in --------------------------------------------------------

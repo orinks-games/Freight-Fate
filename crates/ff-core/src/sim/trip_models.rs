@@ -319,10 +319,31 @@ pub const EXIT_COMMIT_WINDOW_MI: f64 = 0.4;
 /// Wisconsin, 1,158 miles from the Montana receiver, and taking it settled the
 /// load from there (transcripts, 2026-07-16). Past the window the synthetic
 /// end-of-route exit takes over.
-pub const DESTINATION_EXIT_SCAN_WINDOW_MI: f64 = 25.0;
+///
+/// Eight miles, not the 25 it was: past the last freeway exit a leg runs on to
+/// its city on the road it is named for, and a trip that ended at that exit
+/// paid for miles nobody drove. Casa Grande to Globe ended at US-60 exit 227,
+/// 24 miles short, where the freeway ends at Superior and US-60 carries on as
+/// a two-lane road to Globe (missing roads pass, 2026-11-22). Calibrated on
+/// the 1,929 single-leg trips that end at a signed exit: 1,807 end within 8
+/// miles of the city; the other 122 all have open highway after the exit
+/// (39 to 75 mph posted on average, none of it town streets), so past 8 miles
+/// the trip ends in town instead ([`DestinationArrival::InTown`]).
+///
+/// [`DestinationArrival::InTown`]: crate::sim::trip::destination_exit::DestinationArrival::InTown
+pub const DESTINATION_EXIT_SCAN_WINDOW_MI: f64 = 8.0;
 
 // -- How a loaded truck sheds speed for something ahead ----------------------
 pub const APPROACH_DECEL_MPS2: f64 = 0.4;
+/// How fast the speed keeper builds speed on a street, for the build-and-shed
+/// test between close corners (`keeper_build_and_shed_mi` in the game).
+/// Measured on the bench, not assumed
+/// (`test_the_keepers_build_rate_is_the_one_its_planner_assumes`): 10 to 28
+/// mph on the flat at 0.94 m/s2 empty and 0.49 with 18 t aboard. Planned
+/// under the loaded figure, for the reason the ease plans at 0.4: a build
+/// priced too fast is a corner the truck reaches over its number. The
+/// street-chain bake prices a corner's time with it too.
+pub const KEEPER_BUILD_MPS2: f64 = 0.4;
 pub const APPROACH_REACTION_S: f64 = 6.0;
 pub const APPROACH_SETTLE_S: f64 = 2.0;
 pub const MPH_PER_MPS: f64 = 2.23694;
@@ -467,9 +488,11 @@ pub fn heuristic_aadt(highway: &str, near_city: bool) -> f64 {
 
 pub const CONSTRUCTION_CLOSURE_CHANCE: f64 = 0.65;
 pub const DEFAULT_LEG_LANES: i64 = 2;
-/// The most lanes per direction the game can put a driver in -- a SPEECH
-/// limit before a driving one: `lane_label` has exactly three names.
-pub const MAX_DRIVABLE_LANES: i64 = 3;
+/// The most lanes one side of a mapped road carries (nine, on today's map).
+/// The drive takes the map's count as it is; this is the ceiling the slow
+/// data test holds the map to, so a bad tag at a refresh fails a test before
+/// it reaches a drive. `lane_label` has a name for every lane up to it.
+pub const MAX_MAPPED_LANES: i64 = 9;
 pub const TRAFFIC_LOOKAHEAD_MI: f64 = 2.5;
 pub const TRAFFIC_WARNING_GAP_S: f64 = 2.2;
 pub const TRAFFIC_PRESSURE_LOOKAHEAD_MI: f64 = 2.5;
@@ -697,6 +720,9 @@ pub struct RoadsideCallout {
     pub spoken: String,
     /// True when this place name explains a speed limit change just ahead.
     pub explains_limit: bool,
+    /// The name of the place a map landmark stands for, so a line that names
+    /// a town can be matched to the town's own; empty for everything else.
+    pub place: String,
 }
 
 impl RoadsideCallout {
@@ -707,6 +733,7 @@ impl RoadsideCallout {
             category: category.to_string(),
             spoken: spoken.to_string(),
             explains_limit: false,
+            place: String::new(),
         }
     }
 
@@ -716,9 +743,19 @@ impl RoadsideCallout {
     pub fn is_place_callout(&self) -> bool {
         self.category == "village" || self.explains_limit
     }
+
+    /// Placed attraction signs bypass the chatter budget. They still spend
+    /// it, so the next random billboard waits behind them. (Rivers are not
+    /// callouts: their names come with their water, `Trip::check_rivers`.)
+    pub fn waits_for_chatter_budget(&self) -> bool {
+        !self.is_place_callout() && self.category != "billboard_sign"
+    }
 }
 
 pub const LANDMARK_MIN_SPACING_MI: f64 = 2.0;
+/// How close a landmark line and a town's record must stand to be one place:
+/// the billboard baker writes both at the same milepost.
+pub const TOWN_LINE_SAME_MILE_MI: f64 = 0.05;
 pub const VILLAGE_PASS_OFF_MI: f64 = 1.5;
 pub const VILLAGE_MIN_SPACING_MI: f64 = LANDMARK_MIN_SPACING_MI;
 pub const VILLAGE_PAIR_WINDOW_MI: f64 = 1.5;
@@ -1017,6 +1054,13 @@ impl RoadStop {
         typed_name(self.label(), &self.name, ": ")
     }
 
+    /// [`spoken_name`](Self::spoken_name) where it opens a line or a
+    /// sentence: a kept type prefix starts with a capital ("Travel center:
+    /// Speed Pro Truck Stop."), and stays lowercase mid-sentence.
+    pub fn spoken_name_opening(&self) -> String {
+        crate::speech_text::sentence_start(&self.spoken_name())
+    }
+
     /// Whether a driver can buy fuel here.
     pub fn sells_fuel(&self) -> bool {
         self.actions.iter().any(|action| action == "fuel")
@@ -1183,6 +1227,15 @@ impl TollCharge {
     pub fn name(&self) -> &str {
         &self.event.name
     }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct BorderBooth {
+    pub key: String,
+    pub name: String,
+    pub at_mi: f64,
+    pub entering_country: String,
+    pub agency: String,
 }
 
 #[derive(Debug, Clone, PartialEq)]

@@ -59,7 +59,9 @@ impl DrivingState {
     /// What the officer finds on this truck and this driver at `level`.
     pub fn inspection_report(&self, ctx: &GameContext, level: InspectionLevel) -> InspectionReport {
         let mode = ctx.settings.hos_mode.clone();
-        let over_hours = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        let over_hours = !self.road_trip_off_duty(ctx)
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && hos_of(ctx).safe_parking_grace != hos::SafeParkingGrace::Active
             && hos_of(ctx).in_violation(&mode);
         let trailer = self.citable_trailer_defect(ctx);
         let mut report = inspect(&InspectionInput {
@@ -187,6 +189,8 @@ impl DrivingState {
             self.place_out_of_service_minutes(ctx, oos_minutes);
             let served = if oos_minutes < hos::SLEEP_MIN {
                 "thirty minutes"
+            } else if oos_minutes >= hos::RESTART_MIN {
+                "thirty-four hours"
             } else {
                 "ten hours"
             };
@@ -278,11 +282,25 @@ impl DrivingState {
             "Routine roadside inspection, Level 3: license, medical card, logbook and the \
              load's paperwork.{blitz}"
         );
-        let lights = if self.driving_hints(ctx) && ctx.touch_hints() {
-            "Lights behind you for a routine inspection. Double tap to signal, then stop on the \
-             shoulder."
-                .to_string()
-        } else if self.driving_hints(ctx) {
+        let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+            .then(|| {
+                ctx.touch_action_line(
+                    crate::bindings::Action::TakeExit,
+                    crate::bindings::TouchForm::Opening,
+                    "Lights behind you for a routine inspection. Double tap to signal, then stop \
+                     on the shoulder.",
+                    |touch_signal| {
+                        format!(
+                            "Lights behind you for a routine inspection. {touch_signal} to \
+                             signal, then stop on the shoulder."
+                        )
+                    },
+                )
+            })
+            .flatten();
+        let lights = if let Some(touch) = touch {
+            touch
+        } else if self.driving_hints(ctx) && !ctx.touch_hints() {
             format!(
                 "Lights behind you for a routine inspection. Signal with {} and stop on the \
                  shoulder.",

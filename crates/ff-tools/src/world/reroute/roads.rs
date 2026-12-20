@@ -86,16 +86,20 @@ fn state_relations(block: &PrimitiveBlock) -> Vec<(String, Vec<i64>)> {
     let mut out = Vec::new();
     for group in block.groups() {
         for rel in group.relations() {
-            let (mut admin, mut level, mut name) = (false, false, None);
+            let (mut admin, mut level, mut name, mut english) = (false, false, None, None);
             for (k, v) in rel.tags() {
                 match k {
                     "boundary" => admin = v == "administrative",
                     "admin_level" => level = v == "4",
                     "name" => name = Some(v.to_string()),
+                    "name:en" => english = Some(v.to_string()),
                     _ => {}
                 }
             }
-            let Some(name) = name.filter(|_| admin && level) else {
+            // The English name where the relation has one: Quebec's own
+            // `name` is "Québec", and the game names provinces as geo.json
+            // spells them.
+            let Some(name) = english.or(name).filter(|_| admin && level) else {
                 continue;
             };
             let ways = rel
@@ -211,8 +215,12 @@ pub fn read(paths: &[impl AsRef<Path>], cells: &HashSet<Cell>) -> Result<Network
         ways.push(OsmWay {
             id,
             route_ref: road.route_ref.clone(),
+            name: String::new(),
             mph: None,
             hgv: false,
+            ca_mph: None,
+            ca_hgv: false,
+            ca_kmh: None,
             coords,
         });
         classes.insert(id, road);
@@ -256,21 +264,6 @@ impl Network {
             .into_iter()
             .filter_map(|(w, d)| self.roads.get(&w.id).map(|r| (r, d)))
             .min_by(|a, b| a.1.total_cmp(&b.1))
-    }
-
-    /// Any road within `tol_m` whose `ref` passes `test`.
-    pub fn any_ref_near(
-        &self,
-        lat: f64,
-        lon: f64,
-        tol_m: f64,
-        test: impl Fn(&str) -> bool,
-    ) -> bool {
-        let coslat = lat.to_radians().cos();
-        self.index
-            .near(lat, lon, tol_m, coslat)
-            .into_iter()
-            .any(|(w, _)| w.route_ref.split(';').any(|r| test(r.trim())))
     }
 }
 

@@ -6,8 +6,8 @@
 //! already-used legs penalized, giving genuinely different alternatives
 //! (fastest vs. detour).
 
-use std::cmp::{Ordering, Reverse};
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::cmp::Ordering;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -17,23 +17,26 @@ use parking_lot::Mutex;
 use serde_json::Value;
 
 use super::baked::{BakedData, CorridorRef};
+use super::border_yards::border_yards_at;
 use super::branded_plazas::screen_branded_plazas;
-use super::data_resources::{baked_at, data_root, read_text_at};
+use super::data_resources::{baked_at, country_gameplay_text_at, data_root, read_text_at};
+use super::ferries::ferries_at;
 use super::legacy_aliases::LEGACY_CITY_SLUGS;
 use super::stop_bounds::screen_stop_bounds;
 use super::stop_twins::screen_twin_stops;
+use super::street_route_refs;
 use super::world_constants::{
     ALTERNATE_ROUTE_EXTRA_RATIO, ALTERNATE_ROUTE_MAX_EXTRA_MILES, ALTERNATE_ROUTE_MIN_EXTRA_MILES,
 };
-use super::world_corridor::raw_metadata_complete;
+use super::world_corridor::{raw_metadata_complete, validate_tunnel_raw};
 use super::world_loader::{load_world_data, WorldData};
 use super::world_local_data::{
     load_city_service_data, load_facility_approaches, load_facility_endpoints,
     load_local_approaches, load_local_geometries, CityServiceData,
 };
 use super::world_models::{
-    City, CorridorDetail, DataError, DetailSource, FacilityApproach, FacilityEndpoint,
-    HomeTerminal, Leg, LocalApproach, LocalGeometry, Location, Route,
+    City, CorridorDetail, CrossingLoad, DataError, DetailSource, FacilityApproach,
+    FacilityEndpoint, Leg, LocalApproach, LocalGeometry, Location, RoadCrossing, Route,
 };
 use super::world_parsing::{
     expand_market_locations, flagged_limits_from, is_legacy_market_name, market_tags_for_city,
@@ -41,10 +44,37 @@ use super::world_parsing::{
 };
 
 mod builders;
+mod search;
 use builders::{
     build_city_aliases, build_legacy_facility_ids, build_service_city_keys, city_identity,
     py_float_or, validate_city_locations,
 };
+pub use search::route_searches_run;
+
+/// The leg a hop from `a` to `b` drives, among those `allowed`: the main
+/// road's record for this direction, else its other-direction record, else
+/// a detour leg. Both directions may carry separate corridor records.
+fn pick_hop<'l>(
+    legs: &'l [Arc<Leg>],
+    a: &str,
+    b: &str,
+    allowed: impl Fn(&Arc<Leg>) -> bool,
+) -> Option<&'l Arc<Leg>> {
+    let main = |leg: &&Arc<Leg>| leg.detour_for.is_empty() && allowed(leg);
+    legs.iter()
+        .filter(main)
+        .find(|leg| leg.a.as_str() == a && leg.b.as_str() == b)
+        .or_else(|| legs.iter().filter(main).find(|leg| leg.other(a) == b))
+        .or_else(|| {
+            legs.iter()
+                .filter(|leg| allowed(leg))
+                .find(|leg| leg.other(a) == b)
+        })
+}
+
+/// Search cost added to a legal detour leg, in miles. It runs between the
+/// same two cities as the road it bypasses; on a tie the main road wins.
+const DETOUR_TIE_BREAK_MILES: f64 = 0.01;
 
 /// Routing cost multiplier for a leg carrying a truck_advisory (see
 /// `shortest_route`). Calibrated, not tasted: carriers accept the ~1.7x
@@ -58,6 +88,9 @@ pub const TRUCK_ADVISORY_COST_MULT: f64 = 2.5;
 pub type Penalties = HashMap<usize, f64>;
 
 type Lazy<T> = OnceCell<Result<T, DataError>>;
+
+#[path = "world_road_parts.rs"]
+mod road_parts;
 
 /// The loaded world: every city and leg, the alias tables that keep old
 /// saves resolving, and the route graph. Immutable once built; the lazy
@@ -73,6 +106,11 @@ pub struct World {
     service_city_keys: HashMap<String, String>,
     adjacency: HashMap<String, Vec<Arc<Leg>>>,
     supported_route_cache: Mutex<HashMap<(String, String), Option<Route>>>,
+    /// Each carrier's home states, derived once per world
+    /// (`models::carrier_home::home_states`), by carrier key.
+    home_states_memo: Mutex<HashMap<String, Arc<crate::models::carrier_home::HomeStates>>>,
+    /// The road parts, derived once (`road_part`).
+    road_parts_memo: once_cell::sync::OnceCell<road_parts::RoadParts>,
     /// Where the loose runtime data files live (`city_services.json`, ...).
     data_dir: PathBuf,
     // The nationwide local-driving data (city services, facility endpoints
@@ -110,6 +148,7 @@ impl World {
         let countries = data.geo.unwrap_or_default().countries;
         let mut cities: IndexMap<String, City> = IndexMap::new();
         let mut facilities_by_id: HashMap<String, Location> = HashMap::new();
+        let border = border_yards_at(&data_dir)?;
         for (key, c) in &data.cities {
             let lat = py_float_or(&c.lat, 0.0)?;
             let lon = py_float_or(&c.lon, 0.0)?;
@@ -120,15 +159,25 @@ impl World {
                 .map(|loc| parse_location(loc, key, &identity.spoken_city, lat, lon))
                 .collect::<Result<Vec<_>, _>>()?;
             let tags = market_tags_for_city(key, &identity.state_code, c, &explicit_locs);
-            let locs = expand_market_locations(
-                key,
+            let mut locs = if c.no_freight {
+                explicit_locs
+            } else {
+                expand_market_locations(key, &identity.spoken_city, lat, lon, &explicit_locs, &tags)
+            };
+            // Border transfer yards join their city after the market
+            // expansion, so they add to its freight rather than replacing
+            // the facility types the endpoint sweep already pinned.
+            if let Some(border) = border.as_ref().filter(|b| &b.city == key) {
+                for raw in border.location_values() {
+                    locs.push(parse_location(&raw, key, &identity.spoken_city, lat, lon)?);
+                }
+            }
+            validate_city_locations(
                 &identity.spoken_city,
-                lat,
-                lon,
-                &explicit_locs,
-                &tags,
-            );
-            validate_city_locations(&identity.spoken_city, &locs, &mut facilities_by_id)?;
+                &locs,
+                c.no_freight,
+                &mut facilities_by_id,
+            )?;
             cities.insert(
                 key.clone(),
                 City {
@@ -136,6 +185,7 @@ impl World {
                     state: identity.state_name,
                     region: c.region.clone(),
                     locations: locs,
+                    no_freight: c.no_freight,
                     lat,
                     lon,
                     market_tags: tags,
@@ -175,8 +225,7 @@ impl World {
         };
 
         // Postings tools/screen_limit_artifacts.py found off the leg's highway.
-        let artifacts =
-            read_text_at(&data_dir.join("world_data/us/gameplay/limit_artifacts.jsonl"));
+        let artifacts = country_gameplay_text_at(&data_dir, "limit_artifacts.jsonl");
         let mut flagged_limits = flagged_limits_from(&artifacts.unwrap_or_default());
         let mut legs: Vec<Arc<Leg>> = Vec::with_capacity(data.legs.len());
         for (index, leg) in data.legs.into_iter().enumerate() {
@@ -201,6 +250,7 @@ impl World {
             // which twin it keeps is decided on the recorded types.
             let stops = screen_branded_plazas(stops);
             let corridor = leg.corridor;
+            validate_tunnel_raw(&corridor, &leg_from, &leg_to)?;
             let from_state = cities
                 .get(&leg_from)
                 .ok_or_else(|| DataError::key(format!("Unknown city: {leg_from}")))?
@@ -230,6 +280,19 @@ impl World {
                 Value::Null => String::new(),
                 v => py_str(v).trim().to_string(),
             };
+            let detour_for = match &leg.detour_for {
+                Value::Null => String::new(),
+                v => py_str(v).trim().to_string(),
+            };
+            let crossings: Vec<RoadCrossing> = match &leg.crossings {
+                Value::Null => Vec::new(),
+                v => serde_json::from_value(v.clone()).map_err(|e| {
+                    DataError::value(format!("{leg_from} to {leg_to} has invalid crossings: {e}"))
+                })?,
+            };
+            for crossing in &crossings {
+                crossing.validate(&format!("{leg_from} to {leg_to}"))?;
+            }
             let mut built = Leg::lazy(
                 &leg_from,
                 &leg_to,
@@ -253,6 +316,8 @@ impl World {
             built.lanes = lanes;
             built.divided = divided;
             built.truck_advisory = truck_advisory;
+            built.crossings = crossings;
+            built.detour_for = detour_for;
             built.meta_complete = Some(meta_complete);
             legs.push(Arc::new(built));
         }
@@ -281,6 +346,8 @@ impl World {
             service_city_keys,
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
+            home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -336,7 +403,12 @@ impl World {
         let mut facilities_by_id: HashMap<String, Location> = HashMap::new();
         for baked in baked_cities {
             let city = City::from(baked);
-            validate_city_locations(&city.name, &city.locations, &mut facilities_by_id)?;
+            validate_city_locations(
+                &city.name,
+                &city.locations,
+                city.no_freight,
+                &mut facilities_by_id,
+            )?;
             cities.insert(city.key.clone(), city);
         }
         let (city_aliases, ambiguous_spoken) = build_city_aliases(&cities);
@@ -380,6 +452,8 @@ impl World {
             built.local_turn_deg = baked.local_turn_deg;
             built.divided = baked.divided;
             built.truck_advisory = baked.truck_advisory;
+            built.crossings = baked.crossings;
+            built.detour_for = baked.detour_for;
             built.meta_complete = baked.meta_complete;
             legs.push(Arc::new(built));
         }
@@ -408,6 +482,8 @@ impl World {
             service_city_keys,
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
+            home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -435,7 +511,8 @@ impl World {
         // quietly dropping the overlay.
         if overlay.is_none() {
             if let Some(container) = baked_at(data_dir)? {
-                return World::from_baked(container, data_dir.to_path_buf());
+                return World::from_baked(container, data_dir.to_path_buf())?
+                    .with_checked_ferries();
             }
         }
         World::load_json_with_overlay(data_dir, overlay)
@@ -452,7 +529,18 @@ impl World {
                 data = merge_overlay(data, WorldData::from_json_str(&text)?);
             }
         }
-        World::from_data_at(data, data_dir.to_path_buf())
+        World::from_data_at(data, data_dir.to_path_buf())?.with_checked_ferries()
+    }
+
+    /// A loaded world, once its ferry timetable is checked against it: a
+    /// broken file, or a port that is not a map city, would strand a driver
+    /// at the dock, so either stops the world loading. Test fixtures built
+    /// from a value skip it; their maps hold no ports.
+    fn with_checked_ferries(self) -> Result<World, DataError> {
+        if let Some(ferries) = ferries_at(&self.data_dir)? {
+            ferries.validate_cities(|key| self.cities.contains_key(key))?;
+        }
+        Ok(self)
     }
 
     /// The data directory the lazy local-driving files are read from.
@@ -487,7 +575,9 @@ impl World {
                         load_facility_approaches(&self.data_dir.join("facility_approaches.json"))?
                     }
                 };
-                Ok(self.remap_facility_ids(raw))
+                let mut approaches = self.remap_facility_ids(raw);
+                street_route_refs::name_facility_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -515,7 +605,9 @@ impl World {
                     Some(container) => container.local_approaches()?,
                     None => load_local_approaches(&self.data_dir.join("local_approaches.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut approaches = self.remap_local_ids(raw);
+                street_route_refs::name_local_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -528,7 +620,9 @@ impl World {
                     Some(container) => container.local_geometries()?,
                     None => load_local_geometries(&self.data_dir.join("local_geometry.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut geometries = self.remap_local_ids(raw);
+                street_route_refs::name_local_geometries(&mut geometries);
+                Ok(geometries)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -619,6 +713,23 @@ impl World {
 
     /// The legs touching a city (empty for an unknown city, where Python
     /// raised `KeyError`).
+    /// A carrier's home states, derived by `derive` the first time this
+    /// world is asked for `carrier_key` and kept for every later board.
+    pub fn memo_home_states(
+        &self,
+        carrier_key: &str,
+        derive: impl FnOnce() -> crate::models::carrier_home::HomeStates,
+    ) -> Arc<crate::models::carrier_home::HomeStates> {
+        if let Some(home) = self.home_states_memo.lock().get(carrier_key) {
+            return Arc::clone(home);
+        }
+        let home = Arc::new(derive());
+        self.home_states_memo
+            .lock()
+            .insert(carrier_key.to_string(), Arc::clone(&home));
+        home
+    }
+
     pub fn neighbors(&self, city: &str) -> &[Arc<Leg>] {
         self.adjacency
             .get(&self.resolve_city_key(city))
@@ -684,71 +795,43 @@ impl World {
     }
 
     /// Stable fallback for legacy jobs that only named a city.
+    ///
+    /// Only `company_yard` or `terminal` may be returned. Travel centers and
+    /// truck parking are fuel/rest pins, never dispatch yards. When the city
+    /// has neither, this errors (`{city} has no freight facilities`) rather
+    /// than inventing a warehouse or picking a fuel stop — callers should
+    /// treat that city as not offering a default freight endpoint.
     pub fn default_facility(&self, city: &str) -> Result<&Location, DataError> {
         let key = self.resolve_city_key(city);
         let Some(city_obj) = self.cities.get(&key) else {
             return Err(DataError::key(format!("Unknown city: {city}")));
         };
         let locations = &city_obj.locations;
-        const PREFERRED: &[&str] = &[
-            "company_yard",
-            "terminal",
-            "dry_warehouse",
-            "warehouse",
-            "distribution",
-            "cross_dock",
-        ];
+        const PREFERRED: &[&str] = &["company_yard", "terminal"];
         for facility_type in PREFERRED {
             if let Some(location) = locations.iter().find(|l| l.facility_type == *facility_type) {
                 return Ok(location);
             }
         }
-        locations
-            .first()
-            .ok_or_else(|| DataError::key(format!("{city} has no freight facilities")))
+        Err(DataError::key(format!("{city} has no freight facilities")))
     }
 
-    /// Return the player's dispatch yard for a service area.
-    ///
-    /// The world data mostly lists shippers and receivers rather than company
-    /// yards, so explicit terminal facilities are preferred and every other
-    /// city gets a stable fallback yard name. `HomeTerminal.city` carries the
-    /// spoken city name -- the terminal object exists to be announced.
-    pub fn home_terminal(&self, city: &str) -> Result<HomeTerminal, DataError> {
+    /// Name of this city's own `terminal` (preferred) or `company_yard`
+    /// freight pin, for cosmetic naming only (the fallback garage). World
+    /// pins are freight endpoints and are never a player's home terminal:
+    /// that is the hiring carrier's own yard (see `models::carriers`).
+    pub fn yard_pin_name(&self, city: &str) -> Option<&str> {
         let key = self.resolve_city_key(city);
-        let Some(city_obj) = self.cities.get(&key) else {
-            return Err(DataError::key(format!("Unknown city: {city}")));
-        };
-        if let Some(location) = city_obj
-            .locations
+        let city = self.cities.get(&key)?;
+        city.locations
             .iter()
             .find(|l| l.facility_type == "terminal")
-        {
-            return Ok(HomeTerminal::new(
-                &location.name,
-                &city_obj.name,
-                &city_obj.state,
-                "terminal",
-            ));
-        }
-        if let Some(location) = city_obj
-            .locations
-            .iter()
-            .find(|l| l.facility_type == "company_yard")
-        {
-            return Ok(HomeTerminal::new(
-                &location.name,
-                &city_obj.name,
-                &city_obj.state,
-                "company_yard",
-            ));
-        }
-        Ok(HomeTerminal::new(
-            &format!("{} Company Yard", city_obj.name),
-            &city_obj.name,
-            &city_obj.state,
-            "company_yard",
-        ))
+            .or_else(|| {
+                city.locations
+                    .iter()
+                    .find(|l| l.facility_type == "company_yard")
+            })
+            .map(|l| l.name.as_str())
     }
 
     // ------------------------------------------------------------ routing
@@ -759,6 +842,17 @@ impl World {
     /// the historical full graph available for legacy saves and map integrity
     /// checks while supported freight routes are enriched lane by lane.
     /// `Ok(None)` when no road connects the cities; `Err` for an unknown city.
+    ///
+    /// A route between two cities of one country stays in that country when
+    /// such a road exists: the search runs first with every leg that touches
+    /// another country walled, and only when that finds nothing runs again
+    /// on the whole map. The career has no in-bond paperwork, so Detroit to
+    /// Buffalo by the 401 through Ontario would put a domestic load through
+    /// two customs booths for no reason the driver hears; Bellingham to
+    /// Fairbanks has no road that stays in the US and still runs through
+    /// British Columbia and the Yukon. Every search goes through here (the
+    /// alternatives, the legal route around a refused crossing, a reroute
+    /// during a drive), so all of them keep the rule.
     pub fn shortest_route(
         &self,
         start: &str,
@@ -768,85 +862,54 @@ impl World {
     ) -> Result<Option<Route>, DataError> {
         let start = self.resolve_city_key(start);
         let end = self.resolve_city_key(end);
-        if !self.cities.contains_key(&start) {
-            return Err(DataError::key(format!("Unknown city: {start}")));
-        }
-        if !self.cities.contains_key(&end) {
-            return Err(DataError::key(format!("Unknown city: {end}")));
-        }
-        let has_penalties = penalties.is_some_and(|p| !p.is_empty());
-        let mut dist: HashMap<String, f64> = HashMap::new();
-        dist.insert(start.clone(), 0.0);
-        let mut prev: HashMap<String, (String, Arc<Leg>)> = HashMap::new();
-        let mut heap: BinaryHeap<Reverse<(OrdF64, String)>> = BinaryHeap::new();
-        heap.push(Reverse((OrdF64(0.0), start.clone())));
-        let mut visited: HashSet<String> = HashSet::new();
-        while let Some(Reverse((OrdF64(d), city))) = heap.pop() {
-            if !visited.insert(city.clone()) {
-                continue;
-            }
-            if city == end {
-                break;
-            }
-            let Some(legs) = self.adjacency.get(&city) else {
-                continue;
+        let (Some(from), Some(to)) = (self.cities.get(&start), self.cities.get(&end)) else {
+            let missing = if self.cities.contains_key(&start) {
+                end
+            } else {
+                start
             };
-            for leg in legs {
-                if require_metadata && !self.leg_metadata_complete(leg) {
-                    continue;
-                }
-                let nxt = leg.other(&city);
-                let mut cost = if has_penalties {
-                    leg.miles
-                        * penalties
-                            .and_then(|p| p.get(&leg.id))
-                            .copied()
-                            .unwrap_or(1.0)
-                } else {
-                    leg.miles
-                };
-                if !leg.truck_advisory.is_empty() {
-                    // Strong avoidance, never refusal. Calibrated against the
-                    // decision real carriers make at Red Mountain Pass: they
-                    // accept the ~1.7x-distance detour through Cortez and
-                    // Moab rather than run a warned pass, so the multiplier
-                    // only has to clear that ratio for the detour to win
-                    // wherever one exists; 2.5 clears it with margin. A pair
-                    // of towns whose ONLY road is the warned one still
-                    // routes -- the advisory is a warning, not a wall.
-                    cost *= TRUCK_ADVISORY_COST_MULT;
-                }
-                let nd = d + cost;
-                if nd < dist.get(nxt).copied().unwrap_or(f64::INFINITY) {
-                    dist.insert(nxt.to_string(), nd);
-                    prev.insert(nxt.to_string(), (city.clone(), Arc::clone(leg)));
-                    heap.push(Reverse((OrdF64(nd), nxt.to_string())));
-                }
+            return Err(DataError::key(format!("Unknown city: {missing}")));
+        };
+        if from.country == to.country {
+            let country = from.country.clone();
+            if let Some(route) =
+                self.search(&start, &end, penalties, require_metadata, Some(&country))
+            {
+                return Ok(Some(route));
             }
         }
-        if !prev.contains_key(&end) && start != end {
-            return Ok(None);
-        }
-        let mut cities = vec![end.clone()];
-        let mut legs: Vec<Arc<Leg>> = Vec::new();
-        let mut cur = end;
-        while cur != start {
-            let (parent, leg) = prev
-                .get(&cur)
-                .expect("every visited city has a parent")
-                .clone();
-            legs.push(leg);
-            cities.push(parent.clone());
-            cur = parent;
-        }
-        cities.reverse();
-        legs.reverse();
-        Ok(Some(Route::new(cities, legs)))
+        Ok(self.search(&start, &end, penalties, require_metadata, None))
+    }
+
+    /// Whether a leg has both ends in `country`.
+    fn leg_within(&self, leg: &Leg, country: &str) -> bool {
+        [&leg.a, &leg.b].iter().all(|key| {
+            self.cities
+                .get(key.as_str())
+                .is_some_and(|c| c.country == country)
+        })
+    }
+
+    /// A saved trip's city keys, resolved, with any hop the map retired
+    /// swapped for the legs that replaced it (see [`retired_legs`]).
+    ///
+    /// [`retired_legs`]: crate::data::retired_legs
+    fn resolve_route_cities<S: AsRef<str>>(&self, cities: &[S]) -> Vec<String> {
+        let cities: Vec<String> = cities
+            .iter()
+            .map(|c| self.resolve_city_key(c.as_ref()))
+            .collect();
+        crate::data::retired_legs::expand_retired_hops(cities, |a, b| {
+            self.adjacency
+                .get(a)
+                .is_some_and(|legs| pick_hop(legs, a, b, |_| true).is_some())
+        })
     }
 
     /// Rebuild a route from its city sequence (used by saved trips).
     ///
-    /// Returns None if any hop is missing, so callers can fall back
+    /// A hop the map retired is rebuilt on the legs that replaced it.
+    /// Returns None if any other hop is missing, so callers can fall back
     /// gracefully when a save references a road that no longer exists. This is
     /// intentionally the legacy/full graph path; new freight uses supported
     /// route helpers so missing metadata cannot silently invent conditions.
@@ -854,17 +917,38 @@ impl World {
         if cities.len() < 2 {
             return None;
         }
-        let cities: Vec<String> = cities
-            .iter()
-            .map(|c| self.resolve_city_key(c.as_ref()))
-            .collect();
+        let cities = self.resolve_route_cities(cities);
         let mut legs: Vec<Arc<Leg>> = Vec::new();
         for pair in cities.windows(2) {
             let (a, b) = (&pair[0], &pair[1]);
             let leg = self
                 .adjacency
                 .get(a)
-                .and_then(|legs| legs.iter().find(|x| x.other(a) == b))?;
+                .and_then(|legs| pick_hop(legs, a, b, |_| true))?;
+            legs.push(Arc::clone(leg));
+        }
+        Some(Route::new(cities, legs))
+    }
+
+    /// `route_from_cities` for a trip carrying `load`: where a hop has a
+    /// legal detour beside a road whose crossing refuses the load, the hop
+    /// is the detour, the road a saved trip with that load was planned on.
+    pub fn route_from_cities_for<S: AsRef<str>>(
+        &self,
+        cities: &[S],
+        load: &CrossingLoad,
+    ) -> Option<Route> {
+        if cities.len() < 2 {
+            return None;
+        }
+        let cities = self.resolve_route_cities(cities);
+        let mut legs: Vec<Arc<Leg>> = Vec::new();
+        for pair in cities.windows(2) {
+            let (a, b) = (&pair[0], &pair[1]);
+            let legal = |leg: &Arc<Leg>| leg.crossings.iter().all(|c| c.refusal(load).is_none());
+            let leg = self.adjacency.get(a).and_then(|legs| {
+                pick_hop(legs, a, b, legal).or_else(|| pick_hop(legs, a, b, |_| true))
+            })?;
             legs.push(Arc::clone(leg));
         }
         Some(Route::new(cities, legs))
@@ -908,7 +992,129 @@ impl World {
         self.route_options(start, end, count, true)
     }
 
-    /// Up to `count` distinct routes, fastest first.
+    /// Every leg a crossing on it refuses this load, walled off for the
+    /// route search. Empty for a load no crossing on the map turns away.
+    pub fn crossing_blocks(&self, load: &CrossingLoad) -> Penalties {
+        self.legs
+            .iter()
+            .filter(|leg| leg.crossings.iter().any(|c| c.refusal(load).is_some()))
+            .map(|leg| (leg.id, f64::INFINITY))
+            .collect()
+    }
+
+    /// The shortest supported route this load may legally drive: around
+    /// every tunnel or bridge whose rules turn it away. None when no such
+    /// road exists, which is a load dispatch must not offer.
+    pub fn legal_route(
+        &self,
+        start: &str,
+        end: &str,
+        load: &CrossingLoad,
+    ) -> Result<Option<Route>, DataError> {
+        let blocks = self.crossing_blocks(load);
+        let best = self.supported_route(start, end, None)?;
+        if blocks.is_empty() {
+            return Ok(best);
+        }
+        // Removing legs never shortens a search, so a best road that already
+        // misses every refusing crossing is the legal best too.
+        if let Some(route) = best {
+            if route.legs.iter().all(|leg| !blocks.contains_key(&leg.id)) {
+                return Ok(Some(route));
+            }
+        }
+        self.shortest_route(start, end, Some(&blocks), true)
+    }
+
+    /// Up to `count` supported routes this load may legally drive, shortest
+    /// first; see `legal_route`.
+    pub fn legal_route_options(
+        &self,
+        start: &str,
+        end: &str,
+        count: usize,
+        load: &CrossingLoad,
+    ) -> Result<Vec<Route>, DataError> {
+        let blocks = self.crossing_blocks(load);
+        self.route_options_with(start, end, count, true, &blocks)
+    }
+
+    /// The road ahead re-planned around a crossing that refuses this load,
+    /// with the crossing's spoken rule; None when the road ahead is legal.
+    ///
+    /// The new road starts at the next city the truck has not yet left, so
+    /// everything behind the truck is unchanged. With no legal road onward
+    /// from there it runs back the way it came to the origin and takes the
+    /// origin's legal road, so a refused truck always has a way to go.
+    pub fn legalize_route_ahead(
+        &self,
+        route: &Route,
+        position_mi: f64,
+        load: &CrossingLoad,
+    ) -> Option<(Route, String)> {
+        let mut start_mi = 0.0;
+        let mut ahead = None;
+        for (i, leg) in route.legs.iter().enumerate() {
+            if start_mi >= position_mi - 1e-6 {
+                ahead = Some(i);
+                break;
+            }
+            start_mi += leg.miles;
+        }
+        let ahead = ahead?;
+        let reason = route.legs[ahead..]
+            .iter()
+            .find_map(|leg| leg.crossings.iter().find_map(|c| c.refusal_spoken(load)))?;
+        let here = route.cities.get(ahead)?;
+        let destination = route.cities.last()?;
+        let mut cities = route.cities[..ahead].to_vec();
+        let mut legs = route.legs[..ahead].to_vec();
+        if let Some(tail) = self.legal_route(here, destination, load).ok().flatten() {
+            cities.extend(tail.cities);
+            legs.extend(tail.legs);
+        } else {
+            let origin = route.cities.first()?;
+            let onward = self.legal_route(origin, destination, load).ok().flatten()?;
+            cities.extend(route.cities[..=ahead].iter().rev().cloned());
+            legs.extend(route.legs[..ahead].iter().rev().cloned());
+            cities.extend(onward.cities.into_iter().skip(1));
+            legs.extend(onward.legs);
+        }
+        Some((Route::new(cities, legs), reason))
+    }
+
+    /// The road onward from the city at `ahead` (an index into the route's
+    /// cities) that this load may legally drive without leg `avoid_leg`,
+    /// spliced after the road already driven; None when there is none
+    /// within the usual alternate-route allowance of the road it replaces.
+    pub fn detour_ahead(
+        &self,
+        route: &Route,
+        ahead: usize,
+        load: &CrossingLoad,
+        avoid_leg: usize,
+    ) -> Option<Route> {
+        let here = route.cities.get(ahead)?;
+        let destination = route.cities.last()?;
+        let mut blocks = self.crossing_blocks(load);
+        blocks.insert(avoid_leg, f64::INFINITY);
+        let tail = self
+            .shortest_route(here, destination, Some(&blocks), true)
+            .ok()
+            .flatten()?;
+        let remaining: f64 = route.legs.get(ahead..)?.iter().map(|leg| leg.miles).sum();
+        if tail.miles() > max_alternate_miles(remaining) {
+            return None;
+        }
+        let mut cities = route.cities[..ahead].to_vec();
+        let mut legs = route.legs[..ahead].to_vec();
+        cities.extend(tail.cities);
+        legs.extend(tail.legs);
+        Some(Route::new(cities, legs))
+    }
+
+    /// Up to `count` distinct routes, cheapest first as the search weighs
+    /// them (see [`route_search_cost`]): the first is `supported_route`'s.
     pub fn route_options(
         &self,
         start: &str,
@@ -916,10 +1122,24 @@ impl World {
         count: usize,
         require_metadata: bool,
     ) -> Result<Vec<Route>, DataError> {
+        self.route_options_with(start, end, count, require_metadata, &HashMap::new())
+    }
+
+    /// `route_options` over a graph with `walls` already penalised -- an
+    /// infinite penalty takes a leg out of every search.
+    fn route_options_with(
+        &self,
+        start: &str,
+        end: &str,
+        count: usize,
+        require_metadata: bool,
+        walls: &Penalties,
+    ) -> Result<Vec<Route>, DataError> {
         let mut routes: Vec<Route> = Vec::new();
-        let mut penalties: Penalties = HashMap::new();
+        let mut penalties: Penalties = walls.clone();
         let mut seen: HashSet<Vec<String>> = HashSet::new();
-        let Some(best) = self.shortest_route(start, end, None, require_metadata)? else {
+        let first = (!walls.is_empty()).then_some(walls);
+        let Some(best) = self.shortest_route(start, end, first, require_metadata)? else {
             return Ok(routes);
         };
         let max_miles = max_alternate_miles(best.miles());
@@ -940,9 +1160,35 @@ impl World {
                 *penalties.entry(leg.id).or_insert(1.0) *= 2.5;
             }
         }
-        routes.sort_by(|a, b| a.miles().partial_cmp(&b.miles()).unwrap_or(Ordering::Equal));
+        // Ranked as the search weighs them, so the first option is the road
+        // `supported_route` finds and the board posts. Ranked by miles alone,
+        // a road over a warned pass came first on the strength of its miles:
+        // Durango to Montrose by the Million Dollar Highway headed the route
+        // menu and a company driver was sent over it, while the board posted
+        // the longer way round.
+        routes.sort_by(|a, b| route_search_cost(a).total_cmp(&route_search_cost(b)));
         Ok(routes)
     }
+}
+
+/// A route's cost as the search weighs it: its miles, with a warned leg at
+/// `TRUCK_ADVISORY_COST_MULT` times its length and a detour leg losing a
+/// tie to the road it bypasses.
+pub fn route_search_cost(route: &Route) -> f64 {
+    route
+        .legs
+        .iter()
+        .map(|leg| {
+            let mut cost = leg.miles;
+            if !leg.detour_for.is_empty() {
+                cost += DETOUR_TIE_BREAK_MILES;
+            }
+            if !leg.truck_advisory.is_empty() {
+                cost *= TRUCK_ADVISORY_COST_MULT;
+            }
+            cost
+        })
+        .sum()
 }
 
 /// A total order on finite distances so they can sit in a `BinaryHeap`
@@ -979,4 +1225,19 @@ static WORLD: OnceCell<World> = OnceCell::new();
 /// Python import was.
 pub fn get_world() -> &'static World {
     WORLD.get_or_init(|| World::load().expect("the shipped world data loads"))
+}
+
+/// Great-circle distance in statute miles (carrier terminal and hiring radius).
+pub fn air_miles(lat1: f64, lon1: f64, lat2: f64, lon2: f64) -> f64 {
+    const EARTH_MI: f64 = 3958.7613;
+    let (lat1, lon1, lat2, lon2) = (
+        lat1.to_radians(),
+        lon1.to_radians(),
+        lat2.to_radians(),
+        lon2.to_radians(),
+    );
+    let dlat = lat2 - lat1;
+    let dlon = lon2 - lon1;
+    let a = (dlat / 2.0).sin().powi(2) + lat1.cos() * lat2.cos() * (dlon / 2.0).sin().powi(2);
+    EARTH_MI * 2.0 * a.sqrt().asin()
 }

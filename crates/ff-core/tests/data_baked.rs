@@ -235,22 +235,19 @@ fn a_spread_of_legs_has_identical_corridor_detail() {
 #[ignore = "bake: rebuilds the whole baked container (~12s); run with --ignored -- see the module note"]
 fn baked_curves_match_the_screened_jsonl_table() {
     let json = json_world();
-    let curves_text = std::fs::read_to_string(
-        fixture()
-            .json_dir
-            .join("world_data/us/gameplay/curves.jsonl"),
-    )
-    .expect("curves.jsonl");
-    let artifacts_text = std::fs::read_to_string(
-        fixture()
-            .json_dir
-            .join("world_data/us/gameplay/curve_artifacts.jsonl"),
-    )
-    .expect("curve_artifacts.jsonl");
+    // Every country's table, joined as the loader joins them: the container
+    // carries Canada's curves too.
+    let json_dir = &fixture().json_dir;
+    let curves_text =
+        ff_core::data::data_resources::country_gameplay_text_at(json_dir, "curves.jsonl")
+            .expect("curves.jsonl");
+    let artifacts_text =
+        ff_core::data::data_resources::country_gameplay_text_at(json_dir, "curve_artifacts.jsonl")
+            .expect("curve_artifacts.jsonl");
     let want: HashMap<String, Vec<CurveRecord>> = curves::build_from_sources(
         &curves_text,
         &artifacts_text,
-        &ff_core::data::curve_road::read_leg_geometry(&fixture().json_dir.join("world_data")),
+        &ff_core::data::curve_road::read_leg_geometry(&json_dir.join("world_data")),
         &json,
     );
     let got = curves::load();
@@ -369,6 +366,16 @@ fn street_limits_buffs_and_the_radio_catalogs_match_in_full() {
         assert_eq!(got.get(id), Some(buff), "buff {id}");
     }
 
+    assert!(
+        !ff_core::models::carriers::carrier_catalog().is_empty(),
+        "carriers.json reads back from the container"
+    );
+
+    assert!(
+        ff_core::models::freight_geography::regional_balance("florida", 15, 42, 0).is_some(),
+        "freight_geography.json reads back from the container"
+    );
+
     let want = ff_core::radio::load_full_catalog(json_dir).expect("radio catalog");
     let got = ff_core::radio::default_radio_catalog();
     assert_eq!(got.len(), want.len(), "radio station count");
@@ -392,11 +399,16 @@ fn the_container_holds_every_section_and_nothing_stray() {
         "legs",
         "local_approaches",
         "local_geometry",
+        "text:border_yards.json",
         "text:buffs.json",
+        "text:carriers.json",
         "text:channel3000.json",
+        "text:ferries.json",
+        "text:freight_geography.json",
         "text:radio_catalog.json",
         "text:radio_community.json",
         "text:radio_imported.json",
+        "text:radio_imported_canada.json",
         "text:street_limits.json",
     ];
     want.sort_unstable();

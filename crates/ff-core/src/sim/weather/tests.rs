@@ -27,6 +27,86 @@ fn with_provider(region: &str, seed: i64, provider: Box<dyn WeatherProvider>) ->
 // -- tests/test_weather_trip.py ---------------------------------------------
 
 #[test]
+fn simulated_high_wind_and_storm_gusts_vary_within_their_ranges() {
+    let mut highs = Vec::new();
+    let mut storms = Vec::new();
+    for seed in 0..60 {
+        let mut s = system("heartland", seed);
+        s.forced = Some(WeatherKind::Wind);
+        s.current = WeatherKind::Wind;
+        highs.push(s.wind_mph());
+        s.forced = Some(WeatherKind::Thunderstorm);
+        s.current = WeatherKind::Thunderstorm;
+        storms.push(s.wind_mph());
+    }
+    let spread = |v: &[f64]| {
+        let lo = v.iter().cloned().fold(f64::MAX, f64::min);
+        let hi = v.iter().cloned().fold(f64::MIN, f64::max);
+        (lo, hi)
+    };
+    let (lo, hi) = spread(&highs);
+    assert!(lo >= HIGH_WIND_MPH.0 && hi <= HIGH_WIND_MPH.1, "{lo}..{hi}");
+    assert!(hi - lo > 20.0, "high winds vary: {lo}..{hi}");
+    let (lo, hi) = spread(&storms);
+    assert!(
+        lo >= STORM_GUST_MPH.0 && hi <= STORM_GUST_MPH.1,
+        "{lo}..{hi}"
+    );
+    assert!(hi - lo > 10.0, "storm gusts vary: {lo}..{hi}");
+    let mut again = system("heartland", 7);
+    again.current = WeatherKind::Wind;
+    let mut other = system("heartland", 7);
+    other.current = WeatherKind::Wind;
+    assert_eq!(again.wind_mph(), other.wind_mph(), "seeded peaks repeat");
+}
+
+#[test]
+fn a_simulated_blow_eases_off_over_a_few_hours() {
+    let mut s = system("heartland", 1);
+    s.forced = Some(WeatherKind::Wind);
+    s.current = WeatherKind::Wind;
+    s.blow = Some(WindBlow {
+        kind: WeatherKind::Wind,
+        peak_mph: 55.0,
+        minutes: 0.0,
+    });
+    let mut last = s.wind_mph();
+    assert_eq!(last, 55.0);
+    let mut under_cbbt_level = None;
+    for step in 1..=10 {
+        s.update(30.0);
+        let now = s.wind_mph();
+        assert!(now <= last, "the wind only eases: {last} then {now}");
+        if now < 40.0 && under_cbbt_level.is_none() {
+            under_cbbt_level = Some(step * 30);
+        }
+        last = now;
+    }
+    assert!(
+        under_cbbt_level.is_some_and(|m| m <= 120),
+        "{under_cbbt_level:?}"
+    );
+    assert_eq!(last, HIGH_WIND_MPH.0, "it eases to the least high wind");
+    s.forced = Some(WeatherKind::Clear);
+    s.update(1.0);
+    assert_eq!(s.wind_mph(), BLOW_CALM_MPH, "a spent blow is calm");
+}
+
+#[test]
+fn a_new_blow_starts_when_the_sky_turns_windy() {
+    let mut s = system("heartland", 3);
+    s.forced = Some(WeatherKind::Clear);
+    s.update(1.0);
+    s.blow = None;
+    s.forced = Some(WeatherKind::Thunderstorm);
+    s.update(10.0);
+    let blow = s.blow.expect("a storm blows");
+    assert_eq!(blow.kind, WeatherKind::Thunderstorm);
+    assert_eq!(blow.minutes, 0.0);
+    assert!((STORM_GUST_MPH.0..=STORM_GUST_MPH.1).contains(&blow.peak_mph));
+}
+
+#[test]
 fn test_all_conditions_have_effects() {
     for kind in WeatherKind::ALL {
         assert!(EFFECTS.iter().any(|(k, _)| *k == kind));
@@ -494,17 +574,14 @@ fn test_describe_reads_visibility_with_python_g_formatting() {
     drop(_guard);
 
     assert_eq!(fog.describe(true, false), "fog, visibility 0.3 miles");
-    assert_eq!(
-        fog.describe(false, false),
-        "fog, visibility 0.482803 kilometers"
-    );
+    assert_eq!(fog.describe(false, false), "fog, visibility 0.5 kilometers");
     assert_eq!(
         storm.describe(true, false),
-        "thunderstorm, visibility 1 miles, slick roads"
+        "thunderstorm, visibility 1 mile, slick roads"
     );
     assert_eq!(
         storm.describe(false, false),
-        "thunderstorm, visibility 1.60934 kilometers, slick roads"
+        "thunderstorm, visibility 1.6 kilometers, slick roads"
     );
     assert_eq!(
         heavy.describe(true, false),
@@ -512,7 +589,7 @@ fn test_describe_reads_visibility_with_python_g_formatting() {
     );
     assert_eq!(
         heavy.describe(false, false),
-        "heavy rain, visibility 2.41402 kilometers, slick roads"
+        "heavy rain, visibility 2.4 kilometers, slick roads"
     );
     assert_eq!(ice.describe(true, false), "freezing rain, ice on the road");
 }
@@ -1366,6 +1443,13 @@ fn test_visibility_shortens_hazard_reaction() {
     assert!((trip.visibility_reaction_factor() - 0.5).abs() < 1e-9);
     trip.weather.current = WeatherKind::Fog; // 0.3 mi -> floored
     assert!((trip.visibility_reaction_factor() - 0.4).abs() < 1e-9);
+    // Clouded windshield shortens Clear weather toward fog levels without touching raw weather.
+    trip.weather.current = WeatherKind::Clear;
+    trip.windshield_clarity = 1.0;
+    assert_eq!(trip.visibility_reaction_factor(), 1.0);
+    trip.windshield_clarity = 0.0;
+    assert!((trip.visibility_reaction_factor() - 0.4).abs() < 1e-9);
+    assert_eq!(trip.weather.effects().visibility_mi, 10.0);
 }
 
 #[test]
@@ -3057,26 +3141,33 @@ fn test_toll_cues_and_charges_deduplicate() {
     use crate::sim::trip_models::TripEventKind;
 
     let mut trip = make_trip_on("New York", "Philadelphia", seeded(2));
-    trip.position_mi = 6.1;
-    assert!(gps_events(&trip.update(0.0)).is_empty());
+    // An exit-traffic line for the next interchange can share this mile;
+    // only the toll lines are pinned here.
+    trip.position_mi = 73.6;
+    let before = trip.update(0.0);
+    assert!(
+        !gps_messages(&before).iter().any(|m| m.contains("toll")),
+        "{:?}",
+        gps_messages(&before)
+    );
 
-    trip.position_mi = 7.2;
+    trip.position_mi = 74.7;
     let advance = trip.update(0.0);
     let repeat = trip.update(0.0);
     assert_eq!(
         gps_messages(&advance),
-        vec!["ticket system toll point, New Jersey Turnpike ticket entry. Toll about 18 dollars."]
+        vec!["E-ZPass toll point, New Jersey Turnpike settlement. Toll 63 dollars."]
     );
     assert!(gps_events(&repeat).is_empty());
 
-    trip.position_mi = 9.0;
+    trip.position_mi = 76.9;
     let charged = trip.update(0.0);
     let charged_again = trip.update(0.0);
     assert_eq!(
         kind_messages(&charged, TripEventKind::TollCharged),
-        vec!["ticket system toll at New Jersey Turnpike ticket entry, estimated 18 dollars, billed to carrier settlement."]
+        vec!["E-ZPass toll at New Jersey Turnpike settlement, 63 dollars, billed to carrier settlement."]
     );
-    assert_eq!(trip.toll_expense(), 18.0);
+    assert_eq!(trip.toll_expense(), 62.51);
     assert!(kind_messages(&charged_again, TripEventKind::TollCharged).is_empty());
 }
 
@@ -3099,7 +3190,7 @@ fn test_zero_amount_toll_entry_marker_does_not_record_expense() {
     trip.position_mi = 16.3;
     assert_eq!(
         gps_messages(&trip.update(0.0)),
-        vec!["ticket system toll point, Pennsylvania Turnpike eastern ticket entry."]
+        vec!["Ticket system toll point, Pennsylvania Turnpike eastern ticket entry."]
     );
     trip.position_mi = 18.2;
     let entry = trip.update(0.0);
@@ -3153,7 +3244,10 @@ fn test_traffic_context_and_warning_are_grounded_in_lead_vehicle() {
     assert!(context.closing_mph > 15.0);
     assert_eq!(trip.traffic_target_speed(), Some(45.0));
 
-    let events = trip.update(1.0);
+    // A short step: at this pace a whole second carries the truck a third
+    // of a mile, through the lead, and a vehicle it has passed is not its
+    // lead.
+    let events = trip.update(0.05);
     let hazards: Vec<_> = events
         .iter()
         .filter(|e| e.kind == TripEventKind::Hazard)
@@ -3213,7 +3307,7 @@ fn test_city_events_keep_crossing_fallback_without_mapped_state_line() {
 fn test_city_events_include_state_without_repeating_crossing() {
     use crate::sim::trip_models::TripEventKind;
 
-    let route = route_of(&["New York", "Buffalo", "Cleveland"]);
+    let route = route_of(&["Syracuse", "Buffalo", "Cleveland"]);
     let mut trip = trip_on(route.clone(), system("northeast", 1), seeded(2));
     trip.position_mi = route.legs[0].miles;
     let events = trip.update(0.0);
@@ -3379,4 +3473,33 @@ fn test_weather_is_asked_again_at_a_state_line() {
         }),
         "the lookup point must be the same from the crossing onward"
     );
+}
+
+#[test]
+fn test_peek_speed_limit_at_matches_speed_limit_at_for_congestion_zones() {
+    use crate::sim::trip_models::Zone;
+
+    let mut trip = make_trip(2, 1.0);
+    let pos = 10.0_f64.min(trip.total_miles() / 2.0);
+    trip.position_mi = pos;
+    let tz_offset = trip.current_timezone().offset_h;
+    let corridor = trip.corridor_limit_at(pos);
+    trip.zones = vec![Zone::new(pos - 2.0, pos + 2.0, 50.0, "heavy traffic")
+        .with_congestion(Some(140_000.0), 2)
+        .with_day_factor(1.0)];
+
+    // Off-peak (3:58 AM): congestion zone is inactive; peek must not return the 50 mph placeholder.
+    trip.start_hour = (3.0 + 58.0 / 60.0) - tz_offset;
+    trip.game_minutes = 0.0;
+    assert_eq!(trip.peek_speed_limit_at(pos), (corridor, None));
+    assert_eq!(trip.speed_limit_at(pos), (corridor, None));
+
+    // Peak (5:00 PM): congestion zone is active; peek must return the live limit, not 50.
+    trip.start_hour = 17.0 - tz_offset;
+    trip.game_minutes = 0.0;
+    trip.zones[0].limit_mph = 50.0;
+    let peeked = trip.peek_speed_limit_at(pos);
+    let live = trip.speed_limit_at(pos);
+    assert_eq!(peeked.1.as_deref(), Some("heavy traffic"));
+    assert_eq!(peeked, live);
 }

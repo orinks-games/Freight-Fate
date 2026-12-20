@@ -7,7 +7,10 @@
 
 use ff_core::settings::Settings;
 
-use crate::speech::{SpeechSink, BUILTIN_BACKEND};
+use crate::speech::{
+    backend::{event_voice_choice, EventVoiceChoice},
+    SpeechSink, ANDROID_EVENT_TTS_BACKEND, ANDROID_TTS_BACKEND, BUILTIN_BACKEND,
+};
 
 /// A voice's spoken name from its registry name.
 pub(super) fn spoken_voice_name(registry: &str) -> String {
@@ -15,6 +18,7 @@ pub(super) fn spoken_voice_name(registry: &str) -> String {
         "OneCore" => "Windows OneCore".to_string(),
         BUILTIN_BACKEND => "built-in voice".to_string(),
         "UIA" => "Narrator".to_string(),
+        ANDROID_EVENT_TTS_BACKEND => ANDROID_TTS_BACKEND.to_string(),
         other => other.to_string(),
     }
 }
@@ -50,21 +54,30 @@ pub(super) fn main_voice_step(saved: &str, options: &[String], d: i64) -> Option
     stops[i].map(str::to_string)
 }
 
-/// Whether road events go through the main voice: the separate voice is off,
-/// it names the voice that is the main voice right now, or it is not among
-/// the separate voices this machine offers (nothing but the main voice can
-/// speak).
-pub(super) fn events_share_main(s: &Settings, main_name: &str, options: &[String]) -> bool {
-    !s.sapi_events || s.event_backend == main_name || !options.contains(&s.event_backend)
+/// The separate event voice that will actually speak road events, or `None`
+/// when road events go through the main voice.
+///
+/// Mirrors [`event_voice_choice`]: when the separate voice is enabled and
+/// the saved preference is neither the main voice nor one of `options` (for
+/// example the default `"SAPI"` on Android, macOS or Linux), events fall
+/// back to `options[0]` rather than sharing the main voice.
+fn effective_event_voice(s: &Settings, main_name: &str, options: &[String]) -> Option<String> {
+    if options.is_empty() {
+        return None;
+    }
+    let preference = s.sapi_events.then_some(s.event_backend.as_str());
+    match event_voice_choice(preference, main_name, options) {
+        EventVoiceChoice::Shared => None,
+        EventVoiceChoice::Separate(name) => Some(name),
+    }
 }
 
 /// The value of the Driving event voice row. `options` is the separate
 /// event voices on offer.
 pub(super) fn event_voice_label(s: &Settings, main_name: &str, options: &[String]) -> String {
-    if events_share_main(s, main_name, options) {
-        "main voice".to_string()
-    } else {
-        spoken_voice_name(&s.event_backend)
+    match effective_event_voice(s, main_name, options) {
+        None => "main voice".to_string(),
+        Some(name) => spoken_voice_name(&name),
     }
 }
 
@@ -78,8 +91,11 @@ pub(super) fn event_voice_step(
 ) -> Option<String> {
     let mut stops: Vec<Option<&str>> = vec![None];
     stops.extend(options.iter().map(|option| Some(option.as_str())));
-    let current = (!events_share_main(s, main_name, options)).then_some(s.event_backend.as_str());
-    let i = stops.iter().position(|stop| *stop == current).unwrap_or(0) as i64;
+    let current = effective_event_voice(s, main_name, options);
+    let i = stops
+        .iter()
+        .position(|stop| *stop == current.as_deref())
+        .unwrap_or(0) as i64;
     stops[(i + d).rem_euclid(stops.len() as i64) as usize].map(str::to_string)
 }
 
@@ -186,6 +202,7 @@ pub(super) struct RowsSignature {
     rate: bool,
     pitch: bool,
     volume: bool,
+    event_pan: bool,
     voices: bool,
     jaws: bool,
 }
@@ -195,6 +212,7 @@ pub(super) fn rows_signature(speech: &dyn SpeechSink) -> RowsSignature {
         rate: speech.supports_rate(),
         pitch: speech.supports_pitch(),
         volume: speech.supports_volume(),
+        event_pan: speech.event_supports_pan(),
         voices: !speech.voice_names().is_empty(),
         jaws: speech.backend_name().eq_ignore_ascii_case("jaws"),
     }
@@ -217,6 +235,7 @@ mod tests {
             ("SAPI", "SAPI"),
             ("NVDA", "NVDA"),
             ("Speech Dispatcher", "Speech Dispatcher"),
+            (ANDROID_EVENT_TTS_BACKEND, ANDROID_TTS_BACKEND),
         ] {
             assert_eq!(spoken_voice_name(registry), spoken);
         }
@@ -288,6 +307,20 @@ mod tests {
             event_voice_label(&events(true, "SAPI"), "Genny", &[]),
             "main voice"
         );
+        // Saved preference ("SAPI") absent on this platform: events fall back
+        // to the first available separate voice, not "main voice".
+        assert_eq!(
+            event_voice_label(
+                &events(true, "SAPI"),
+                ANDROID_TTS_BACKEND,
+                &names(&[ANDROID_EVENT_TTS_BACKEND])
+            ),
+            ANDROID_TTS_BACKEND
+        );
+        assert_eq!(
+            event_voice_label(&events(true, "SAPI"), "VoiceOver", &names(&["AVSpeech"])),
+            "AVSpeech"
+        );
     }
 
     #[test]
@@ -305,6 +338,27 @@ mod tests {
         ] {
             assert_eq!(event_voice_step(&s, main, &options, d), next);
         }
+        // Saved preference ("SAPI") absent: current stop is options[0], so
+        // stepping moves away from it rather than landing on it again.
+        let android_options = names(&[ANDROID_EVENT_TTS_BACKEND, "Genny"]);
+        assert_eq!(
+            event_voice_step(
+                &events(true, "SAPI"),
+                ANDROID_TTS_BACKEND,
+                &android_options,
+                1
+            ),
+            some("Genny")
+        );
+        assert_eq!(
+            event_voice_step(
+                &events(true, "SAPI"),
+                ANDROID_TTS_BACKEND,
+                &android_options,
+                -1
+            ),
+            None
+        );
     }
 
     #[test]

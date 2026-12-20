@@ -11,16 +11,19 @@ use ff_core::pyrandom::PyRandom;
 use super::{
     asset_bytes, Audio, AudioBackend, AudioError, Buses, HearkenBackend, KeyProbe, NullBackend,
     RadioVoicing, SustainLoopSpec, VolumeUpdate, ALERT_HOLD_TIMEOUT_S, CH_AIR, CH_ALERT,
-    CH_AMBIENT, CH_CAB_FAN, CH_CAB_WIND, CH_EDGE, CH_HORN, CH_JAKE, CH_LANE_GUIDE, CH_OUTSIDE,
-    CH_RADIO_FX, CH_ROAD, CH_ROAD_SONG, CH_SCALE, CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS,
-    CH_WEATHER, CH_WEATHER_B, CUE_HOLD_TIMEOUT_S, HORN_LOOP, JAKE_BAND_PREFIX, JAKE_CLASSIC_KEY,
-    JAKE_RECORDED_KEY, SFX_EXTENSIONS,
+    CH_AMBIENT, CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_DIFF, CH_EDGE, CH_HORN,
+    CH_JAKE, CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_ROAD, CH_ROAD_SONG,
+    CH_SCALE, CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
+    CUE_HOLD_TIMEOUT_S, HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY, SFX_EXTENSIONS,
 };
 
 /// The level a bank multiplies each trigger by, so no two clunks land
 /// identically (about ±1.4 dB). A caller keeping a hit at or under 1.0
 /// asks for no more than `1.0 / BANK_JITTER.1`.
 pub const BANK_JITTER: (f64, f64) = (0.85, 1.17);
+
+const SHIFT_AUTO_BANK: &str = "vehicle/shift_auto";
+const SHIFT_CAB_BANK: &str = "vehicle/shift_cab";
 
 /// Facade over the active backend; the rest of the game talks only to this.
 pub struct AudioEngine {
@@ -33,7 +36,6 @@ pub struct AudioEngine {
     alert_hold_key: String,          // continuous alert tone being re-asserted
     alert_hold_s: f64,               // time left before the hold lapses
     cue_holds: HashMap<String, f64>, // caller-owned held cues, name -> time left
-    jake_voice_classic: bool,        // Settings: real (recorded) or classic (synth)
     rng: PyRandom,
     // Test seam: the asset universe `has_asset` and `play_bank` probe, in
     // place of the real pack-and-loose lookup (the Python tests monkeypatched
@@ -84,7 +86,6 @@ impl AudioEngine {
             alert_hold_key: String::new(),
             alert_hold_s: 0.0,
             cue_holds: HashMap::new(),
-            jake_voice_classic: false,
             rng: PyRandom::new_unseeded(),
             asset_probe: None,
             silence_notice: false,
@@ -151,10 +152,6 @@ impl AudioEngine {
         self.asset_probe = probe;
     }
 
-    pub fn jake_voice_classic(&self) -> bool {
-        self.jake_voice_classic
-    }
-
     fn asset_exists(&self, key: &str) -> bool {
         match &self.asset_probe {
             Some(probe) => probe(key),
@@ -162,49 +159,12 @@ impl AudioEngine {
         }
     }
 
-    /// Route a sound key through the player's chosen jake voice.
-    ///
-    /// Every caller -- the real drive and the Learn game sounds demo alike --
-    /// asks for `engine/jake_1600` by name; this is the one place that swaps
-    /// it for the classic synth cut when the setting calls for it, so
-    /// neither call site needs to know the A/B exists.
+    /// Route every jake-brake band key to the single recorded jake cut.
     fn route_voice_key(&self, key: &str) -> String {
-        if key == JAKE_CLASSIC_KEY {
-            // Asked for the classic cut BY NAME -- the Learn game sounds entry
-            // that exists to demo it. Never re-voiced, or the demo of one
-            // voice would play the other.
-            return key.to_string();
+        if key.starts_with(JAKE_BAND_PREFIX) {
+            return JAKE_RECORDED_KEY.to_string();
         }
-        if !key.starts_with(JAKE_BAND_PREFIX) {
-            return key.to_string();
-        }
-        // ONE voice per setting, whatever the rpm -- and that is true in BOTH
-        // directions, which is what took three goes to get right.
-        //
-        // There is exactly one real jake recording (engine/jake_1600) and one
-        // synth cut kept from before it (engine/jake_1600_synth). The other
-        // five band files -- 1200, 1400, 1800, 2000, 2200 -- are all synths.
-        //
-        // 2026-08-17 fixed the classic direction: every band maps to the
-        // synth, so "classic" stopped meaning "synth at 1600, Jerry's
-        // recording everywhere else". The REAL direction was left alone, and
-        // it had the same fault in mirror image -- band keys passed straight
-        // through, so "real" meant the recording at 1600 and a synth at every
-        // other band. Rpm moves constantly on a descent, so the two voices
-        // alternated and the owner heard both, whichever setting he chose
-        // (2026-08-19: "both the synth and the recording play when the jake is
-        // used despite the setting").
-        //
-        // The single recording therefore stands for every band on "real", the
-        // way the single synth already stood for every band on "classic".
-        // Level still tracks rpm and retard stage (JAKE_STAGE_GAIN), so the
-        // growl still answers the grade; what it no longer does is change
-        // voice halfway down one.
-        if self.jake_voice_classic {
-            JAKE_CLASSIC_KEY.to_string()
-        } else {
-            JAKE_RECORDED_KEY.to_string()
-        }
+        key.to_string()
     }
 
     /// Discover a numbered round-robin bank (`base_01`..) once, cached.
@@ -347,6 +307,11 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(base) {
             return;
         }
+        let base = if base == SHIFT_AUTO_BANK && !self.bank_keys(SHIFT_CAB_BANK).is_empty() {
+            SHIFT_CAB_BANK
+        } else {
+            base
+        };
         let keys = self.bank_keys(base);
         if keys.is_empty() {
             self.play_with(fallback, volume, pan);
@@ -413,41 +378,6 @@ impl Audio for AudioEngine {
         }
     }
 
-    /// Pick the jake voice: the recorded 1600 jake or the classic synth.
-    ///
-    /// Applies live -- a jake growl already sounding on the descent restarts
-    /// on the new cut in place, the same instant A/B the engine voice
-    /// setting gives.
-    fn set_jake_voice(&mut self, classic: bool) {
-        if self.jake_voice_classic == classic {
-            return;
-        }
-        self.jake_voice_classic = classic;
-        let Some((key, volume)) = self.backend.loop_entry(CH_JAKE) else {
-            return;
-        };
-        if !key.starts_with(JAKE_BAND_PREFIX) {
-            return; // not a jake loop at all; nothing to swap
-        }
-        // EVERY band, not just 1600. A descent runs through 1200 to 2200, so
-        // guarding on the one band meant flipping the setting anywhere else
-        // did nothing at all -- the old voice kept sounding until rpm next
-        // crossed a boundary, and the driver heard the setting they had just
-        // left (owner, 2026-08-19: "either the synthesized brake plays or the
-        // recorded one, not both"). Restart on the band that is actually
-        // sounding; the voice routing picks the voice.
-        // Leaving classic, the synth stood in for every band, so 1600 -- the
-        // cut it was made from -- is the honest band to come back on. Leaving
-        // real, restart the band that is sounding and let the routing pick
-        // the voice.
-        let band = if key == JAKE_CLASSIC_KEY {
-            JAKE_RECORDED_KEY.to_string()
-        } else {
-            key
-        };
-        self.start_loop_with(CH_JAKE, &band, volume, 120);
-    }
-
     /// Cached; call sites use it to prefer a licensed cue and fall back to
     /// the committed one -- or to stay silent where silence was the old
     /// behavior -- on a clean clone.
@@ -477,6 +407,10 @@ impl Audio for AudioEngine {
 
     fn set_loop_pan(&mut self, channel: u32, pan: f64) {
         self.backend.set_loop_pan(channel, pan);
+    }
+
+    fn set_traffic_position(&mut self, channel: u32, pan: f64, azimuth: Option<f64>) {
+        self.backend.set_traffic_position(channel, pan, azimuth);
     }
 
     fn set_loop_rate(&mut self, channel: u32, rate: f64) {
@@ -668,6 +602,8 @@ impl Audio for AudioEngine {
         // A pause or an arrival cuts the alert now, without the watchdog's
         // fraction of a second of tone over the top of the menu.
         self.release_alert_with(200);
+        // The glass freezes with the drive, even halfway through travel.
+        self.stop_loop_with(CH_CAB_WINDOW, 25);
         for ch in [
             CH_ROAD,
             CH_WEATHER,
@@ -699,16 +635,21 @@ impl Audio for AudioEngine {
             CH_TRAFFIC_SOUNDS[1],
             CH_TRAFFIC_SOUNDS[2],
             CH_TRAFFIC_BED,
-            // The cab's window rush and blower: set every frame at the wheel.
+            // The cab's window rush, blower, and rain-on-glass: set every frame at the wheel.
             CH_CAB_WIND,
             CH_CAB_FAN,
+            CH_RAIN_GLASS,
             // The outside beds, also set every frame at the wheel.
             CH_OUTSIDE[0],
             CH_OUTSIDE[1],
             CH_OUTSIDE[2],
             CH_OUTSIDE[3],
-            // The tires' song, set every frame at the wheel.
+            // The tires' song, bridge deck bed, turbo spool and axle whine,
+            // set every frame at the wheel.
             CH_ROAD_SONG,
+            CH_BRIDGE_DECK,
+            CH_TURBO,
+            CH_DIFF,
         ] {
             self.stop_loop_with(ch, 400);
         }
@@ -733,6 +674,11 @@ impl Audio for AudioEngine {
         transition: ff_core::music_playback::MusicTransition,
     ) {
         self.backend.play_music_transition(track, transition);
+    }
+
+    /// Loop a shipped music track seamlessly on the music bus.
+    fn play_music_loop(&mut self, track: &str, fade_ms: u32) {
+        self.backend.play_music_loop(track, fade_ms);
     }
 
     /// Stream a live radio URL when the active backend supports it.

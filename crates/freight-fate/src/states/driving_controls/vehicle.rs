@@ -25,8 +25,12 @@ impl DrivingState {
     /// pedal the driver can release, and the downgrade call asks for J with
     /// cruise still pulling up to the crest (agent drive, I-70, 2026-09-25).
     pub fn toggle_engine_brake(&mut self, ctx: &mut GameContext) {
-        let foot_on_it = self.held(ctx, Action::Accelerate)
-            || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05);
+        let foot_on_it = if ctx.settings.toggle_pedals && !self.co_driver_driving() {
+            ctx.toggle_pedal == ff_core::sim::pedal_latch::TogglePedal::Gas
+        } else {
+            self.held(ctx, Action::Accelerate)
+                || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05)
+        };
         if foot_on_it && !self.trip.truck.engine_brake() && !self.auto_jake {
             ctx.say("Release the accelerator before turning the jake on.");
             return;
@@ -99,6 +103,7 @@ impl DrivingState {
         // zero the moment their reason ran out ("we see no reason for you to
         // be doing that", player report, 2026-10-14).
         self.cruise_jake_stage = 0;
+        self.keeper_jake_stage = 0;
         self.curve_assist_jake = false;
         self.jake_selected_stage = stage;
         self.trip.truck.engine_brake_stage = stage;
@@ -151,7 +156,7 @@ impl DrivingState {
         }
         if self.trip.truck.transmission.request_gear(NEUTRAL).ok {
             ctx.audio
-                .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
+                .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
             ctx.say("Neutral.");
         }
         self.toggle_engine_with(ctx, Say::queued());
@@ -182,6 +187,8 @@ impl DrivingState {
             }
             self.trip.truck.stop_engine();
             ctx.audio.engine_stop();
+            self.shift_hold_rpm = None;
+            self.manual_engage_clunk_pending = false;
             self.set_status("Engine off.");
             ctx.say_with(
                 "Engine off.",
@@ -245,17 +252,43 @@ impl DrivingState {
         }
         // On touch, gas releases the parking brake and drives.
         if ctx.touch_hints() {
+            use crate::bindings::TouchForm;
             if !self.trip.truck.parking_brake {
-                return "Air ready. Swipe up and hold to drive.".to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to drive.",
+                        |gas| format!("Air ready. {gas} to drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
             if self.trip.truck.air_ready() {
-                return "Air ready. Swipe up and hold to release the parking brake and drive."
-                    .to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to release the parking brake and drive.",
+                        |gas| format!("Air ready. {gas} to release the parking brake and drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
-            return format!(
-                "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking brake \
-                 and drive."
-            );
+            return ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    &format!(
+                        "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking \
+                         brake and drive."
+                    ),
+                    |gas| {
+                        format!(
+                            "Air {psi:.0} psi. At 100 psi, {gas} to release the parking brake \
+                             and drive."
+                        )
+                    },
+                )
+                .unwrap_or_else(|| self.air_readout());
         }
         let brake_hint = ctx.control_hint("parking_brake");
         if self.trip.truck.parking_brake {
@@ -321,7 +354,12 @@ impl DrivingState {
             }
             return;
         }
+        ctx.release_toggle_pedal();
         self.trip.truck.set_parking_brake();
+        // Before anything is said: the confirmation below can cut a queued
+        // "Set the parking brake to check in.", and the hand-back reads the
+        // live facts to decide whether that line is still true.
+        self.refresh_live_facts();
         self.trip.truck.throttle = 0.0;
         self.cancel_cruise_for_parking_brake(ctx);
         let speed = self.trip.truck.speed_mph();
@@ -376,12 +414,22 @@ impl DrivingState {
     /// ([`ff_core::sim::touch_clutch::TouchClutch`]): pressed for the shift, out again after the time
     /// an automatic's shift interrupts torque.
     pub fn manual_shift(&mut self, ctx: &mut GameContext, gear: i32) {
-        let rolling_reverse =
-            gear == REVERSE && self.trip.truck.speed_mph() > REVERSE_ENGAGE_MAX_MPH;
+        let doubles_refusal = if gear == REVERSE {
+            self.trip.truck.doubles_reverse_refusal()
+        } else {
+            None
+        };
+        let rolling_reverse = doubles_refusal.is_none()
+            && gear == REVERSE
+            && self.trip.truck.speed_mph() > REVERSE_ENGAGE_MAX_MPH;
         let by_touch = ctx.touch_hints() && !self.trip.truck.transmission.automatic;
-        let before = (self.touch_clutch, self.trip.truck.transmission.clutch);
         let from = self.trip.truck.transmission.gear;
-        if by_touch {
+        let no_hold_direction = ctx.settings.toggle_pedals
+            && self.trip.truck.velocity_mps.abs() < 0.3
+            && (gear == REVERSE || (from <= NEUTRAL && gear == 1));
+        let works_clutch = by_touch || no_hold_direction;
+        let before = (self.touch_clutch, self.trip.truck.transmission.clutch);
+        if works_clutch {
             self.touch_clutch = self
                 .touch_clutch
                 .next(TouchClutchEvent::Shift { from, to: gear });
@@ -389,15 +437,29 @@ impl DrivingState {
             tr.clutch = tr.clutch.max(self.touch_clutch.pedal());
         }
         let result = self.trip.truck.request_gear(gear);
-        if by_touch && !result.ok {
+        if works_clutch && !result.ok {
             (self.touch_clutch, self.trip.truck.transmission.clutch) = before;
         }
-        if result.ok {
+        if let Some(refusal) = doubles_refusal {
+            // A set of doubles cannot be backed; nothing ground or broke.
+            ctx.audio.play("ui/error");
+            self.set_status(refusal);
+            ctx.say(refusal);
+        } else if result.ok {
+            if no_hold_direction {
+                ctx.release_toggle_pedal();
+            }
             // The lever: kachunk. The second half -- the gear taking as the
             // clutch comes back in -- is played by update_audio when it
             // actually happens, the way an automatic's engagement is.
             ctx.audio
-                .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
+                .play_bank("vehicle/shift_manual", "vehicle/gear_shift");
+            // Crossing the 10-speed low/high range split (gears 1-5 <-> 6-10)
+            // flips the pneumatic range/splitter selector, including through neutral.
+            if result.range_split {
+                ctx.audio
+                    .play_with(ff_core::cab_sounds::SPLITTER_CLICK_KEY, 1.0, 0.0);
+            }
             self.manual_engage_clunk_pending = true;
             if by_touch && from == NEUTRAL && gear >= 1 {
                 // Retires the gear sentence in the touch neutral line.
@@ -429,6 +491,65 @@ impl DrivingState {
             }
         } else {
             ctx.say(&result.message);
+        }
+    }
+
+    /// Alt+R: trailer refrigeration unit on or off.
+    pub fn toggle_reefer(&mut self, ctx: &mut GameContext) {
+        if !self.trip.truck.cargo_needs_reefer()
+            || !self.trip.truck.trailer_attached
+            || self.trip.truck.cargo_kg <= 0.0
+        {
+            ctx.audio.play("ui/error");
+            ctx.say("No reefer load aboard.");
+            return;
+        }
+        if self.trip.truck.reefer_on {
+            self.trip.truck.stop_reefer();
+            self.set_status("Reefer off.");
+            ctx.say_with(
+                "Reefer off.",
+                Say::new().category(SpeechCategory::Confirmation),
+            );
+            return;
+        }
+        if self.trip.truck.start_reefer() {
+            self.set_status("Reefer on.");
+            ctx.say_with(
+                "Reefer on.",
+                Say::new().category(SpeechCategory::Confirmation),
+            );
+            return;
+        }
+        ctx.audio.play("ui/error");
+        if self.trip.truck.fuel_gal <= 0.0 {
+            ctx.say("No fuel for the reefer.");
+        } else {
+            ctx.say("The reefer will not start.");
+        }
+    }
+
+    /// Alt+U: auxiliary power unit on or off.
+    pub fn toggle_apu(&mut self, ctx: &mut GameContext) {
+        if self.trip.truck.apu_on {
+            self.trip.truck.stop_apu();
+            self.set_status("APU off.");
+            ctx.say_with(
+                "APU off.",
+                Say::new().category(SpeechCategory::Confirmation),
+            );
+            return;
+        }
+        if self.trip.truck.start_apu() {
+            self.set_status("APU on.");
+            ctx.say_with("APU on.", Say::new().category(SpeechCategory::Confirmation));
+            return;
+        }
+        ctx.audio.play("ui/error");
+        if self.trip.truck.fuel_gal <= 0.0 {
+            ctx.say("No fuel for the APU.");
+        } else {
+            ctx.say("The APU will not start.");
         }
     }
 }

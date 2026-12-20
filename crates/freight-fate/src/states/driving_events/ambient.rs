@@ -214,6 +214,7 @@ impl DrivingState {
         if self.ambient_event_cooldown_s > 0.0 {
             self.ambient_event_cooldown_s = 0.0f64.max(self.ambient_event_cooldown_s - dt);
         }
+        self.traffic_slowing_quiet_s = 0.0f64.max(self.traffic_slowing_quiet_s - dt);
         // Age everything waiting, including through a hazard: a hazard no
         // longer discards the queue, so this is what stops a line describing
         // a mile the truck left long ago from being spoken as if it were now.

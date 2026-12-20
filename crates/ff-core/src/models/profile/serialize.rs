@@ -61,6 +61,21 @@ impl Profile {
             Value::from(self.current_city.as_str()),
         );
         d.insert(
+            "home_terminal_city".into(),
+            Value::from(self.home_terminal_city.as_str()),
+        );
+        d.insert(
+            "parked_facility".into(),
+            Value::from(self.parked_facility.as_str()),
+        );
+        d.insert("home_city".into(), Value::from(self.home_city.as_str()));
+        if self.carrier_home_time != Default::default() {
+            d.insert(
+                "carrier_home_time".into(),
+                Value::from(self.carrier_home_time.key()),
+            );
+        }
+        d.insert(
             "created_line".into(),
             Value::from(self.created_line.as_str()),
         );
@@ -151,8 +166,22 @@ impl Profile {
         d.insert("trailer_programs".into(), strings(&self.trailer_programs));
         d.insert("owned_trailers".into(), strings(&self.owned_trailers));
         d.insert(
+            "turnpike_program_notice_seen".into(),
+            Value::from(self.turnpike_program_notice_seen),
+        );
+        d.insert(
             "owner_operator_declined".into(),
             Value::from(self.owner_operator_declined),
+        );
+        d.insert("buy_in_paid".into(), Value::from(self.buy_in_paid));
+        d.insert("carryover".into(), Value::from(self.carryover.key()));
+        d.insert(
+            "border_authority".into(),
+            Value::from(self.border_authority.key()),
+        );
+        d.insert(
+            "border_authority_ready_h".into(),
+            Value::from(self.border_authority.ready_at_h()),
         );
         d.insert("career".into(), {
             let mut career = serde_json::to_value(&self.career).expect("a career serialises");
@@ -196,6 +225,9 @@ impl Profile {
         // gate already vouched for it by save version, so stamp the explicit
         // marker on the resave and the version threshold is needed only once.
         if !d.contains_key("created_line") {
+            migrated = true;
+        }
+        if !d.contains_key("home_terminal_city") {
             migrated = true;
         }
         d.remove("version");
@@ -296,11 +328,65 @@ impl Profile {
             migrated = true;
         }
 
-        Profile {
+        let saved_home = s("home_terminal_city", "");
+        // A save with no home terminal (a 1.9 career copied forward) is
+        // homed at its carrier's terminal nearest the driver's home city
+        // when one is saved, else nearest the truck. 1.9 saved neither home,
+        // so a copied 1.9 career keys on the truck's city.
+        let saved_home_city = s("home_city", "");
+        let home_base = if saved_home.trim().is_empty() {
+            saved_home_city.as_str()
+        } else {
+            saved_home.as_str()
+        };
+        let carryover =
+            crate::models::carryover::Carryover::from_key(&s("carryover", "")).unwrap_or_default();
+        let hiring = crate::models::carriers::hiring_carrier(
+            &s("carrier_key", &defaults.carrier_key),
+            &s("carrier_name", &defaults.carrier_name),
+            &s("business_status", &defaults.business_status),
+        );
+        // A carried career owed the carrier choice keeps the city it lives in
+        // as its home terminal city while its regional does not hire there:
+        // the fallback carrier's terminal would read as a home it never had.
+        let keeps_unserved_home = carryover
+            == crate::models::carryover::Carryover::CarrierChoiceDue
+            && !saved_home.trim().is_empty()
+            && hiring.is_some_and(|c| {
+                !c.hires_in(crate::data::world::get_world(), &saved_home)
+                    && !c
+                        .terminal_city_keys
+                        .contains(&crate::data::world::get_world().resolve_city_key(&saved_home))
+            });
+        let home_terminal_city = if keeps_unserved_home {
+            crate::data::world::get_world().resolve_city_key(&saved_home)
+        } else {
+            migrate_home_terminal_city(
+                hiring,
+                home_base,
+                &s("current_city", &defaults.current_city),
+            )
+        };
+        // A stale saved home (not the carrier's terminal city) was corrected:
+        // write the correction back on the next save.
+        if !saved_home.is_empty()
+            && crate::data::world::get_world().resolve_city_key(&saved_home) != home_terminal_city
+        {
+            migrated = true;
+        }
+        let mut profile = Profile {
             name: s("name", &defaults.name),
             money,
             money_guard: MoneyGuard::seeded(money),
             current_city: s("current_city", &defaults.current_city),
+            home_terminal_city: home_terminal_city.clone(),
+            parked_facility: s("parked_facility", ""),
+            home_city: s("home_city", ""),
+            carrier_home_time: crate::models::carrier_home_time::CarrierHomeTime::from_key(&s(
+                "carrier_home_time",
+                "",
+            ))
+            .unwrap_or_default(),
             created_line: s("created_line", &defaults.created_line),
             migration_notice_pending: b("migration_notice_pending", false),
             integrity_modified: b("integrity_modified", false),
@@ -330,7 +416,28 @@ impl Profile {
             weigh_station_transponder: b("weigh_station_transponder", false),
             trailer_programs: list("trailer_programs"),
             owned_trailers: list("owned_trailers"),
+            // Missing on every save written before the notice existed.
+            turnpike_program_notice_seen: b("turnpike_program_notice_seen", false),
             owner_operator_declined: b("owner_operator_declined", false),
+            // Missing on every save from 1.9 and earlier: their first tractor
+            // keeps the old buy-in's hand-back cap.
+            buy_in_paid: f("buy_in_paid", 0.0).max(0.0),
+            // Missing on every save from 1.9 and from 2.0 builds before the
+            // carry-over: native (see `copy_forward` for earlier copies).
+            carryover,
+            // Missing on every save before the application existed, and an
+            // unknown value reads as missing: a career already on its own
+            // authority keeps its lanes (held); any other is not held.
+            border_authority: crate::models::border_authority::BorderAuthority::from_key(
+                &s("border_authority", ""),
+                f("border_authority_ready_h", 0.0),
+            )
+            .unwrap_or_else(|| {
+                crate::models::border_authority::BorderAuthority::for_save_without_field(
+                    s("business_status", &defaults.business_status)
+                        == crate::models::business_constants::INDEPENDENT_AUTHORITY,
+                )
+            }),
             career,
             driving_record,
             selection_score: f("selection_score", SAFETY_RECORD_BASELINE),
@@ -346,6 +453,44 @@ impl Profile {
             // A save that had to be migrated on load is rewritten on the next
             // save, so the conversion is not redone on every launch.
             needs_migration_resave: migrated,
+        };
+        // A save written before the flag owes the notice only if it leases
+        // double_van without turnpike_double right now; latch it otherwise so a
+        // later double_van lease never triggers it.
+        if !d.contains_key("turnpike_program_notice_seen") && !profile.turnpike_program_notice_due()
+        {
+            profile.turnpike_program_notice_seen = true;
         }
+        profile
     }
+}
+
+/// Home terminal city for a (possibly old) save: the hiring carrier's
+/// terminal city nearest the saved home (or `current_city` when the save has
+/// none), within the hiring radius for a regional. A saved home that is already one of the carrier's terminal cities
+/// is kept. No world-pin search: world `terminal`/`company_yard` pins are
+/// freight endpoints, never homes. With no hiring carrier (own authority)
+/// the saved home, or else the current city, is kept as a city key.
+pub(crate) fn migrate_home_terminal_city(
+    carrier: Option<&crate::models::carriers::Carrier>,
+    saved_home: &str,
+    current_city: &str,
+) -> String {
+    use crate::data::world::get_world;
+    let world = get_world();
+    let base = if saved_home.trim().is_empty() {
+        current_city
+    } else {
+        saved_home
+    };
+    let key = world.resolve_city_key(base);
+    let Some(carrier) = carrier else {
+        return key;
+    };
+    if carrier.terminal_city_keys.contains(&key) {
+        return key;
+    }
+    // A regional out of its hiring radius has no home there: the national
+    // fallback carrier's terminal city, never a terminal out of range.
+    crate::models::carriers::home_terminal_city_or_fallback(Some(carrier), world, &key)
 }

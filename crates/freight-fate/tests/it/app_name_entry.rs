@@ -394,8 +394,8 @@ fn an_empty_name_starts_the_career_as_driver() {
     let start = start.borrow();
     let start = start
         .as_any()
-        .downcast_ref::<freight_fate::states::main_menu::CareerStartState>()
-        .expect("Career start opens");
+        .downcast_ref::<freight_fate::states::main_menu::HomeTerminalState>()
+        .expect("Home region opens");
     assert_eq!(start.driver_name, "Driver");
 }
 

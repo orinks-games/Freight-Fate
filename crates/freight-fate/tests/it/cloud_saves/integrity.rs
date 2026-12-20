@@ -76,6 +76,36 @@ fn test_restore_verifies_then_writes_a_locally_signed_save() {
 }
 
 #[test]
+fn test_either_release_slot_installs_under_the_profiles_name() {
+    let _app = TestApp::new();
+    let (dict, sig) = money77_profile();
+    let hooks = RestoreHooks {
+        is_legacy: &is_pre_1_9_save,
+        write: &install_restored_profile,
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let sync_state = SyncState::new(dir.path());
+    let mut previous_path = None;
+    for key in ["Road Star".to_string(), cloud_slot_name("Road Star")] {
+        let mut reply = make_cloud_reply(&dict, sig, 4);
+        reply["saveName"] = json!(key);
+        let payload = download(reply).unwrap().unwrap();
+        let path =
+            restore_to_disk(&payload, Some(&sync_state), &hooks, Some(&test_keys())).unwrap();
+        assert_eq!(path, ff_core::models::profile::save_path_for("Road Star"));
+        let loaded = Profile::load(&path).unwrap();
+        assert_eq!(loaded.name, "Road Star");
+        assert_eq!(sync_state.slot(&key)["revision"], 4);
+        if let Some(previous) = &previous_path {
+            assert_eq!(&path, previous);
+            assert!(path.with_extension("ffsave.bak").exists());
+        }
+        previous_path = Some(path);
+    }
+    assert_eq!(sync_state.slots().len(), 2);
+}
+
+#[test]
 fn test_unverified_restore_changes_neither_disk_nor_sync_state() {
     let dir = tempfile::tempdir().unwrap();
     let writer = DiskWriter::new(dir.path());
@@ -229,7 +259,7 @@ fn test_newer_cloud_restore_refuses_without_touching_disk_or_sync_state() {
     let before = fs::read(&path).unwrap();
     let (dict, sig) = money77_profile();
     let mut payload = download(make_cloud_reply(&dict, sig, 3)).unwrap().unwrap();
-    payload["profile"]["created_line"] = json!("2.0");
+    payload["profile"]["created_line"] = json!("2.1");
     let cloud_before = payload.clone();
     let sync_state = SyncState::new(dir.path());
     sync_state.record_synced("Road Star", 2, "previous hash");
@@ -240,7 +270,7 @@ fn test_newer_cloud_restore_refuses_without_touching_disk_or_sync_state() {
         restore(&writer, &payload, Some(&sync_state)),
         Err(RestoreError::NewerCareer {
             name: "Road Star".to_string(),
-            line: "2.0".to_string(),
+            line: "2.1".to_string(),
         })
     );
     assert_eq!(payload, cloud_before);
@@ -270,7 +300,7 @@ fn test_newer_cloud_refusal_is_spoken_and_preserves_local_save() {
     let p = ff_core::models::profile::Profile::named("Future Driver");
     let path = p.save().unwrap();
     let mut dict = p.to_dict();
-    dict.insert("created_line".into(), json!("2.0"));
+    dict.insert("created_line".into(), json!("2.1"));
     fs::write(&path, ff_core::models::profile::encode_save_bytes(&dict)).unwrap();
     let before = fs::read(&path).unwrap();
     let mut slot = CloudSlotState::new(&mut app.ctx, "Future Driver", vec![], None, None);
@@ -284,20 +314,20 @@ fn test_newer_cloud_refusal_is_spoken_and_preserves_local_save() {
         assert!(app
             .main_lines()
             .iter()
-            .any(|line| line.contains("was made in Freight Fate 2.0")));
+            .any(|line| line.contains("was made in Freight Fate 2.1")));
         assert_eq!(fs::read(&path).unwrap(), before);
         assert!(!slot.busy);
     }
     assert!(transport.posts().is_empty());
     slot.busy = true;
-    slot.outcome.post("newer_refused:2.0".to_string());
+    slot.outcome.post("newer_refused:2.1".to_string());
     let slot = push(&mut app, slot);
     app.clear_speech();
     with_state::<CloudSlotState, _>(&slot, |s| State::update(s, &mut app.ctx, 0.0));
     assert!(app
         .main_lines()
         .iter()
-        .any(|line| line.contains("This career was made in Freight Fate 2.0")));
+        .any(|line| line.contains("This career was made in Freight Fate 2.1")));
     assert!(app
         .main_lines()
         .iter()
@@ -346,6 +376,41 @@ fn test_current_line_backup_without_marker_still_restores() {
     let path = restore(&writer, &payload, Some(&SyncState::new(dir.path()))).unwrap();
     let restored: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
     assert_eq!(restored["money"], 77_000.0);
+}
+
+#[test]
+fn test_1_9_restore_and_its_next_upload_are_stamped_2_0() {
+    let _app = TestApp::new();
+    let dict = json!({"created_line": "1.9", "money": 77000, "name": "Road Star", "version": 7});
+    let signature =
+        "Z1+q4+f49sJHhRPfYX9IAz0HeZmB8icB7rP911Ax+Re+ZZp/ZQ/LQQRoE2aYy2LYCL/UkSjf6t62h3gISymjCg==";
+    let payload = download(make_cloud_reply(&dict, signature, 3))
+        .unwrap()
+        .unwrap();
+    let before = payload.clone();
+    let hooks = RestoreHooks {
+        is_legacy: &is_pre_1_9_save,
+        write: &install_restored_profile,
+    };
+    let path = restore_to_disk(&payload, None, &hooks, Some(&test_keys())).unwrap();
+    let (raw, _) = ff_core::models::profile::sealed::read(&path).unwrap();
+    let (disk, _) = ff_core::models::profile::decode_save_bytes(&raw).unwrap();
+    assert_eq!(disk["created_line"], "2.0");
+    assert_eq!(payload, before);
+    let loaded = Profile::load(&path).unwrap();
+    let transport = FakeTransport::revisions();
+    let clock = ManualClock::new();
+    let service = make_service(&transport, &clock);
+    service.queue_backup(&loaded.name, Value::Object(loaded.to_dict()));
+    drain(&service, &clock);
+    assert_eq!(transport.posts().len(), 1);
+    let bytes = base64::engine::general_purpose::STANDARD
+        .decode(transport.posts()[0]["content"].as_str().unwrap())
+        .unwrap();
+    assert_eq!(
+        profile_dict_from_content(&bytes).unwrap()["created_line"],
+        "2.0"
+    );
 }
 
 #[test]

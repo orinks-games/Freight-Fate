@@ -1,15 +1,12 @@
 //! Hours of service, ELD duty status, fatigue, and the day/night clock.
 //!
-//! Simplified FMCSA-style rules running entirely on the in-game clock (the
-//! trip's `game_minutes`, never wall time): 11 hours of driving after a
-//! 10-hour reset, a 14-hour duty window after coming on duty, and a
-//! 30-minute break after 8 cumulative hours of driving. The break may be any
-//! 30 consecutive non-driving minutes, including on-duty-not-driving work.
+//! Hours-of-service rules running entirely on the in-game clock (the trip's
+//! `game_minutes`, never wall time), selected by the jurisdiction under the
+//! truck.
 //!
-//! The model includes 7/3 and 8/2 sleeper split credits but intentionally skips
-//! 60/70-hour cycle limits for now; the save schema records explicit duty
-//! statuses so those rules can be added without changing how drive, facility,
-//! and POI time is classified.
+//! The lower-48 rules retain their 7/3 and 8/2 sleeper split credits and
+//! 70-hour/8-day on-duty cycle. Alaska and Canadian rule sets use the same
+//! duty-status history with their jurisdiction-specific limits.
 //!
 //! Everything here is deterministic and platform-free so the headless tests
 //! can exercise the rules directly.
@@ -19,16 +16,35 @@
 //! and overnight parking rolls stay here.
 
 mod clock;
+mod counted_under;
 mod duty_log;
+mod hours_state;
+mod parked_rest;
+mod personal_travel;
 mod pyjson;
+mod readouts;
+mod restart;
+mod safe_parking;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_relaxed_words;
+#[cfg(test)]
 mod tests_rest;
+#[cfg(test)]
+mod tests_restart;
 mod warnings;
+pub use warnings::HoursNotice;
 
-pub use clock::{HosClock, HosEvent, HosLimit};
+pub use clock::{CycleEntry, HosClock, HosEvent, HosLimit};
+pub use counted_under::{CountedUnder, CountedUnderEvent};
 pub use duty_log::{DutyLog, DutySegment, DutyTotals};
+pub use hours_state::{hours_text, HoursLeft, HoursLimit, HoursOwed, HoursState};
+pub use parked_rest::{ParkedRest, ParkedRestEvent, RejoinedRest};
+pub use personal_travel::{PersonalTravelEvent, PersonalTravelState, CANADA_PERSONAL_USE_KM};
+pub use readouts::{GRACE_LINE, HOURS_OFF};
+pub use restart::{RestartOffer, RestartPlace};
+pub use safe_parking::{SafeParkingEvent, SafeParkingGrace, SafeParkingNotice};
 
 use crate::pyfmt::{fmt_f, pct02, py_int, round_py_int};
 use crate::pyrandom::PyRandom;
@@ -49,16 +65,216 @@ pub const SPLIT_LONG_ALT_MIN: f64 = 480.0;
 pub const HOS_HISTORY_MAX: usize = 96;
 pub const HOS_SPLIT_REST_HISTORY_MAX: usize = 16;
 
+/// Jurisdiction-specific hours-of-service rule set for a driver's current
+/// location.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum HosRules {
+    #[default]
+    Us,
+    Alaska,
+    CanadaSouth60,
+    CanadaNorth60,
+}
+
+impl HosRules {
+    /// Select the rule set for a state, province, or territory name.
+    pub fn for_jurisdiction(state: &str) -> Self {
+        match state.trim().to_ascii_lowercase().as_str() {
+            "alaska" | "ak" => Self::Alaska,
+            "yukon" | "yt" | "northwest territories" | "nt" | "nwt" | "nunavut" | "nu" => {
+                Self::CanadaNorth60
+            }
+            "british columbia"
+            | "bc"
+            | "alberta"
+            | "ab"
+            | "saskatchewan"
+            | "sk"
+            | "manitoba"
+            | "mb"
+            | "ontario"
+            | "on"
+            | "quebec"
+            | "qc"
+            | "new brunswick"
+            | "nb"
+            | "nova scotia"
+            | "ns"
+            | "prince edward island"
+            | "pe"
+            | "pei"
+            | "newfoundland and labrador"
+            | "nl" => Self::CanadaSouth60,
+            _ => Self::Us,
+        }
+    }
+
+    /// Stable save-file key for this rule set.
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Us => "us",
+            Self::Alaska => "alaska",
+            Self::CanadaSouth60 => "canada_south_60",
+            Self::CanadaNorth60 => "canada_north_60",
+        }
+    }
+
+    /// Whether these are the federal Canadian rules, south or north of 60.
+    pub fn is_canadian(self) -> bool {
+        matches!(self, Self::CanadaSouth60 | Self::CanadaNorth60)
+    }
+
+    /// Parse a saved rule key, defaulting unknown values to US rules.
+    pub fn from_key(key: &str) -> Self {
+        match key.trim().to_ascii_lowercase().as_str() {
+            "alaska" => Self::Alaska,
+            "canada_south_60" => Self::CanadaSouth60,
+            "canada_north_60" => Self::CanadaNorth60,
+            _ => Self::Us,
+        }
+    }
+}
+
+/// The full night a rest offers, chosen in one place for the rest menu, the
+/// preview, the lot, the motel and their lines (director's review of brief
+/// 2, 2026-11-25).
+///
+/// Eight consecutive hours off end the Canadian counts (SOR/2005-313 s.12
+/// and s.13; north of 60, s.39) but not the US ones, which want 10 (49 CFR
+/// 395.3(a)(1)). So the night is 8 hours only under Canadian rules on a road
+/// that stays in Canada; a road ahead that enters the United States, or no
+/// trip at all, gets the 10-hour night that clears both.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FullNight {
+    TenHours,
+    EightHours,
+}
+
+impl FullNight {
+    /// The night on offer under `rules`, with the road still ahead staying
+    /// in Canada or not.
+    pub fn choose(rules: HosRules, road_ahead_stays_in_canada: bool) -> Self {
+        if rules.is_canadian() && road_ahead_stays_in_canada {
+            Self::EightHours
+        } else {
+            Self::TenHours
+        }
+    }
+
+    /// Minutes of consecutive rest the night takes.
+    pub fn minutes(self) -> f64 {
+        match self {
+            Self::TenHours => SLEEP_MIN,
+            Self::EightHours => CANADA_RESET_MIN,
+        }
+    }
+
+    /// Whole hours, for the lines.
+    pub fn hours(self) -> i64 {
+        match self {
+            Self::TenHours => 10,
+            Self::EightHours => 8,
+        }
+    }
+
+    /// The agent server's name for it.
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::TenHours => "ten_hours",
+            Self::EightHours => "eight_hours",
+        }
+    }
+}
+
 /// minimum break that resets the 8-hour rule
 pub const BREAK_MIN: f64 = 30.0;
 /// a full 10-hour off-duty reset
 pub const SLEEP_MIN: f64 = 600.0;
 
+/// 49 CFR 395.3(b)(2): 70 on-duty hours in any 8 consecutive days.
+pub const CYCLE_LIMIT_MIN: f64 = 70.0 * 60.0;
+pub const CYCLE_WINDOW_MIN: f64 = 8.0 * 24.0 * 60.0;
+/// 49 CFR 395.3(c): 34 consecutive off-duty hours restart the cycle.
+pub const RESTART_MIN: f64 = 34.0 * 60.0;
+/// READ: Alaska permits 15 hours of driving after 10 consecutive hours off
+/// under 49 CFR 395.1(h)(1)(i).
+/// <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.1>
+pub const ALASKA_DRIVE_LIMIT_MIN: f64 = 15.0 * 60.0;
+/// READ: Alaska permits 20 hours on duty after 10 consecutive hours off
+/// under 49 CFR 395.1(h)(1)(i).
+/// <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.1>
+pub const ALASKA_ON_DUTY_LIMIT_MIN: f64 = 20.0 * 60.0;
+/// DERIVED: 80 hours over the existing 8-day ledger for a carrier operating
+/// every day under 49 CFR 395.1(h)(1)(i).
+/// <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.1>
+pub const ALASKA_CYCLE_LIMIT_MIN: f64 = 80.0 * 60.0;
+/// ASSUMED: Alaska keeps the existing 34-hour restart; 49 CFR 395.1(h)(1)
+/// does not specify a cycle restart.
+/// <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.1>
+pub const ALASKA_RESTART_MIN: f64 = RESTART_MIN;
+/// READ: Canada south of 60 permits 13 hours driving and 14 hours on duty
+/// in a day under SOR/2005-313 s.12, then 8 hours off under s.13.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_SOUTH_DRIVE_LIMIT_MIN: f64 = 13.0 * 60.0;
+/// READ: Canada south of 60 permits 14 hours on duty under SOR/2005-313 s.12.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_SOUTH_ON_DUTY_LIMIT_MIN: f64 = 14.0 * 60.0;
+/// READ: Canada south of 60 permits 16 elapsed hours after the last 8-hour
+/// off-duty period under SOR/2005-313 s.13.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_SOUTH_SHIFT_LIMIT_MIN: f64 = 16.0 * 60.0;
+/// READ: Canada south of 60 permits 70 hours in 7 days under
+/// SOR/2005-313 s.26.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_SOUTH_CYCLE_LIMIT_MIN: f64 = 70.0 * 60.0;
+/// READ: Canada north of 60 permits 15 hours driving and 18 hours on duty
+/// under SOR/2005-313 s.39.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_NORTH_DRIVE_LIMIT_MIN: f64 = 15.0 * 60.0;
+/// READ: Canada north of 60 permits 18 hours on duty under SOR/2005-313 s.39.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_NORTH_ON_DUTY_LIMIT_MIN: f64 = 18.0 * 60.0;
+/// READ: Canada north of 60 permits 20 elapsed hours after the last 8-hour
+/// off-duty period under SOR/2005-313 s.39.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_NORTH_SHIFT_LIMIT_MIN: f64 = 20.0 * 60.0;
+/// READ: Canada north of 60 permits 80 hours in 7 days under
+/// SOR/2005-313 s.51.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_NORTH_CYCLE_LIMIT_MIN: f64 = 80.0 * 60.0;
+/// READ: 8 consecutive hours off reset the Canadian daily counts, south of
+/// 60 under SOR/2005-313 s.13 and north of 60 under s.39.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_RESET_MIN: f64 = 8.0 * 60.0;
+/// READ: both Canadian cycle variants restart after 36 consecutive hours off
+/// under SOR/2005-313 ss.28 and 53.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_RESTART_MIN: f64 = 36.0 * 60.0;
+/// READ: Canadian cycle 1 uses a rolling 7-day window under
+/// SOR/2005-313 ss.26 and 39.
+/// <https://laws-lois.justice.gc.ca/eng/Regulations/SOR-2005-313/FullText.html>
+pub const CANADA_CYCLE_WINDOW_MIN: f64 = 7.0 * 24.0 * 60.0;
+/// The ELD status line mentions the cycle once this little is left on it.
+pub const CYCLE_SPEAK_MIN: f64 = 24.0 * 60.0;
+
+/// Whether this mode enforces the elapsed shift window (14h US / 20h AK /
+/// 14h & 16h CA). Only realistic does; relaxed enforces driving hours and
+/// the 30-minute break without a shift window or weekly cycle cap.
+pub fn enforces_shift_window(mode: &str) -> bool {
+    mode == "realistic"
+}
+
+/// The cycle limit of a mode; `Some(CYCLE_LIMIT_MIN)` only in realistic mode
+/// and `None` in relaxed, warnings_only, off, or debug_off.
+pub fn cycle_limit(mode: &str) -> Option<f64> {
+    (mode == "realistic").then_some(CYCLE_LIMIT_MIN)
+}
+
 /// (drive limit, duty window, driving allowed before a 30-minute break),
 /// all in game minutes.
 pub const REALISTIC_LIMITS: (f64, f64, f64) = (11.0 * 60.0, 14.0 * 60.0, 8.0 * 60.0);
-/// Relaxed keeps the same 11-hour drive, 14-hour window, and 8-hour-before-break
-/// rule as realistic. What it eases is money and odds, not the clock.
+/// Relaxed shares the same 11-hour drive and 8-hour-before-break limits
+/// as realistic (while skipping the 14-hour shift window and weekly cycle).
 pub const RELAXED_LIMITS: (f64, f64, f64) = REALISTIC_LIMITS;
 
 /// `LIMITS[mode]`: the enforced limits of a mode, None for the modes that
@@ -72,6 +288,35 @@ pub fn limits(mode: &str) -> Option<(f64, f64, f64)> {
 }
 
 /// `mode in HOS_NON_ENFORCED_MODES`.
+/// Whether lines name on-duty time: only under the full rules, where the
+/// work day counts it. Under Relaxed on-duty time limits nothing, so no
+/// spoken line names it outside the logbook (Orinks, 2026-12-09).
+pub fn says_on_duty(mode: &str) -> bool {
+    enforces_shift_window(mode)
+}
+
+/// "5 minutes on duty." under the full rules, "5 minutes." otherwise: the
+/// time a piece of work takes, as its own sentence.
+pub fn work_minutes_sentence(mode: &str, minutes: f64) -> String {
+    let minutes = fmt_f(minutes, 0);
+    if says_on_duty(mode) {
+        format!("{minutes} minutes on duty.")
+    } else {
+        format!("{minutes} minutes.")
+    }
+}
+
+/// The result line after a full night: "Driving hours reset." under
+/// Relaxed; the work day, and weekly hours when a restart finished, under
+/// the full rules.
+pub fn hours_reset_text(mode: &str, weekly: bool) -> &'static str {
+    match (says_on_duty(mode), weekly) {
+        (false, _) => "Driving hours reset.",
+        (true, false) => "Driving hours and work day reset.",
+        (true, true) => "Driving hours, work day and weekly hours reset.",
+    }
+}
+
 pub fn is_non_enforced(mode: &str) -> bool {
     HOS_NON_ENFORCED_MODES.contains(&mode)
 }
@@ -92,13 +337,21 @@ pub fn duty_status_label(status: &str) -> String {
     }
 }
 
-// Relaxed mode keeps random road hazards rare so the player can focus on
-// driver responsibility -- hours of service, fueling, repairs, fatigue --
-// instead of constant emergency braking. Realistic and debug modes leave
-// hazard frequency untouched.
+// Rare road hazards reduces random road hazards to 20% so players who prefer
+// fewer sudden obstacles can separate that choice from HOS enforcement.
 pub const RELAXED_HAZARD_SCALE: f64 = 0.2;
 
-/// Random road-hazard frequency multiplier for a difficulty mode.
+/// Random road-hazard frequency multiplier for the `road_hazards` setting
+/// ("normal" vs "rare").
+pub fn road_hazard_scale(road_hazards: &str) -> f64 {
+    if road_hazards == "rare" {
+        RELAXED_HAZARD_SCALE
+    } else {
+        1.0
+    }
+}
+
+/// Legacy HOS-keyed random road-hazard frequency multiplier.
 pub fn hazard_scale(mode: &str) -> f64 {
     if mode == "relaxed" {
         RELAXED_HAZARD_SCALE
@@ -108,10 +361,6 @@ pub fn hazard_scale(mode: &str) -> f64 {
 }
 
 pub const WARNING_THRESHOLDS_MIN: [f64; 3] = [120.0, 60.0, 30.0];
-
-pub fn warning_is_urgent(message: &str) -> bool {
-    message.starts_with("Hours of service violation:")
-}
 
 /// The Python raised `ValueError` here; the ledger methods panic with the
 /// same message, since a negative or non-finite increment is a programming

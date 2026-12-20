@@ -13,8 +13,8 @@ use std::sync::Arc;
 
 use ff_core::assets_pack::{write_pack, CombinedPack, SoundPack};
 use freight_fate::audio::{
-    asset_bytes, asset_bytes_from, asset_path_in, engine_band_keys, verify_sound_assets,
-    MUSIC_EXTENSIONS, SFX_EXTENSIONS,
+    asset_bytes, asset_bytes_from, asset_path_in, verify_sound_assets, MUSIC_EXTENSIONS,
+    SFX_EXTENSIONS,
 };
 
 use crate::audio_support::shipped_sounds;
@@ -105,79 +105,69 @@ fn test_verify_sound_assets_passes_in_source_checkout() {
     assert!(asset_bytes("ui/menu_select", SFX_EXTENSIONS).is_some());
 }
 
-/// A pack carrying every engine band but one -- an older pack's ring --
-/// and a loose tree carrying the whole ring.
-fn ring_fixture(tmp: &Path, partial: bool) -> (CombinedPack, PathBuf) {
-    let sounds = write_fixture_sounds(tmp);
-    std::fs::create_dir_all(sounds.join("engine")).unwrap();
-    for key in engine_band_keys() {
-        if partial && key == "engine/midhigh" {
-            continue; // the band the checkout added later
-        }
-        let name = key.split_once('/').unwrap().1;
-        std::fs::write(
-            sounds.join("engine").join(format!("{name}.ogg")),
-            format!("{} {name} band", if partial { "old" } else { "packed" }),
-        )
-        .unwrap();
-    }
-    let pack = pack_from(&sounds, &tmp.join("sounds.pak"));
-    let loose = tmp.join("loose");
-    std::fs::create_dir_all(loose.join("engine")).unwrap();
-    for key in engine_band_keys() {
-        let name = key.split_once('/').unwrap().1;
-        std::fs::write(
-            loose.join("engine").join(format!("{name}.wav")),
-            format!("loose {name} band"),
-        )
-        .unwrap();
-    }
-    (pack, loose)
-}
-
 #[test]
-fn test_partial_ring_in_pack_is_not_blended_with_the_loose_tree() {
-    // Bands crossfade into each other, so a pack that is missing one band
-    // must not supply the other four: the whole ring comes off the loose
-    // tree.
-    let tmp = tempfile::tempdir().unwrap();
-    let (pack, loose) = ring_fixture(tmp.path(), true);
-    let roots = [loose.clone()];
-    for key in engine_band_keys() {
-        let (data, ext) = asset_bytes_from(Some(&pack), &roots, key, SFX_EXTENSIONS)
-            .unwrap_or_else(|| panic!("{key}"));
+fn test_default_pack_has_no_legacy_engine_samples() {
+    if !shipped_sounds() {
+        return;
+    }
+    for key in [
+        "engine/idle",
+        "engine/low",
+        "engine/mid",
+        "engine/midhigh",
+        "engine/high",
+    ] {
         assert!(
-            !data.starts_with(b"old "),
-            "{key} came from the partial pack"
+            asset_bytes(key, SFX_EXTENSIONS).is_none(),
+            "{key} remained in the default pack"
         );
-        let loose_path = asset_path_in(&roots, key, SFX_EXTENSIONS).unwrap();
-        assert_eq!(loose_path.extension().unwrap().to_str().unwrap(), ext);
-        assert_eq!(&data[..], &std::fs::read(loose_path).unwrap()[..]);
     }
-    // Everything outside the ring still prefers the pack, as before.
-    let found = asset_bytes_from(Some(&pack), &roots, "ui/menu_select", SFX_EXTENSIONS).unwrap();
-    assert_eq!(
-        (&found.0[..], found.1.as_str()),
-        (&b"fake ogg for menu select"[..], "ogg")
-    );
 }
 
 #[test]
-fn test_complete_ring_in_pack_is_used() {
-    let tmp = tempfile::tempdir().unwrap();
-    let (pack, loose) = ring_fixture(tmp.path(), false);
-    for key in engine_band_keys() {
-        let name = key.split_once('/').unwrap().1;
-        let found = asset_bytes_from(
-            Some(&pack),
-            std::slice::from_ref(&loose),
-            key,
-            SFX_EXTENSIONS,
-        )
-        .unwrap();
-        assert_eq!(
-            (&found.0[..], found.1.as_str()),
-            (format!("packed {name} band").as_bytes(), "ogg")
+fn test_default_pack_has_no_removed_unused_assets() {
+    if !shipped_sounds() {
+        return;
+    }
+    let path =
+        ff_core::assets_pack::default_pack_dir().join(ff_core::assets_pack::DEFAULT_PACK_NAME);
+    if !ff_core::assets_pack::pack_available(&path) {
+        return;
+    }
+    let names = SoundPack::open(&path).unwrap().names();
+    for removed in [
+        "engine_stereo/idle.wav",
+        "engine_stereo/low.wav",
+        "engine_stereo/low_coast.wav",
+        "engine_stereo/mid.wav",
+        "engine_stereo/mid_coast.wav",
+        "engine_stereo/midhigh.wav",
+        "engine_stereo/midhigh_coast.wav",
+        "engine_stereo/high.wav",
+        "engine_stereo/high_pull.wav",
+        "engine_stereo/high_coast.wav",
+        "engine_stereo/loopcheck-ladder.json",
+        "engine/rev_launch.ogg",
+        "engine/rev_load.ogg",
+        "radio/imaging/radio_imaging_impact.ogg",
+        "radio/imaging/radio_imaging_riser.ogg",
+        "radio/imaging/radio_imaging_shimmer.ogg",
+        "radio/imaging/radio_imaging_stinger.ogg",
+        "radio/imaging/radio_imaging_whoosh_long.ogg",
+        "radio/imaging/radio_imaging_whoosh_short.ogg",
+        "traffic/box_truck_pass.ogg",
+        "traffic/bus_pass.ogg",
+        "traffic/motorcycle_pass.ogg",
+        "traffic/pickup_pass.ogg",
+        "traffic/semi_pass.ogg",
+        "traffic/tractor_pass.ogg",
+        "vehicle/lane_drift.ogg",
+        "vehicle/tined_whine.ogg",
+        "weather/fog_horn.ogg",
+    ] {
+        assert!(
+            !names.iter().any(|n| n == removed),
+            "{removed} remained in the default pack"
         );
     }
 }
@@ -246,4 +236,101 @@ fn test_missing_music_pack_falls_back_to_loose_music_files() {
         (&found.0[..], found.1.as_str()),
         (&b"fake ogg for menu select"[..], "ogg")
     );
+}
+
+#[test]
+fn test_shipped_cab_sounds_resolve_as_ogg_and_skip_generated_fallback() {
+    if !shipped_sounds() {
+        return;
+    }
+    let cab_keys = [
+        ff_core::cab_sounds::WINDOW_MOTOR_KEY,
+        ff_core::cab_sounds::WIND_RUSH_KEY,
+        ff_core::cab_sounds::FAN_KEY,
+        ff_core::cab_sounds::AC_CLUTCH_KEY,
+        ff_core::cab_sounds::WIPER_SWIPE_KEY,
+        ff_core::cab_sounds::WIPER_SQUEAK_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_LIGHT_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_MEDIUM_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_HEAVY_KEY,
+        ff_core::cab_sounds::FROST_CUE_KEY,
+        ff_core::cab_sounds::FOG_CUE_KEY,
+        ff_core::cab_sounds::GLASS_CLEAR_KEY,
+    ];
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| {
+        freight_fate::audio::has_shipped_asset(key, SFX_EXTENSIONS)
+    });
+    for key in cab_keys {
+        assert!(
+            freight_fate::audio::has_shipped_asset(key, SFX_EXTENSIONS),
+            "missing shipped cab asset: {key}"
+        );
+        let (bytes, ext) = asset_bytes(key, SFX_EXTENSIONS).unwrap();
+        assert_eq!(ext, "ogg", "{key} should resolve as ogg, not {ext}");
+        let info = freight_fate::audio::probe_clip(bytes)
+            .unwrap_or_else(|e| panic!("{key}.{ext} failed to decode: {e}"));
+        assert_eq!(
+            info.sample_rate, 44_100,
+            "{key}.{ext} unexpected sample rate"
+        );
+    }
+}
+
+#[test]
+fn shipped_manual_shifts_and_selector_use_the_recorded_cab_cuts() {
+    if !shipped_sounds() {
+        return;
+    }
+    let selector = ff_core::cab_sounds::SPLITTER_CLICK_KEY;
+    let mut takes = std::collections::HashSet::new();
+    for key in std::iter::once(selector.to_owned())
+        .chain((1..=15).map(|slot| format!("vehicle/shift_manual_{slot:02}")))
+    {
+        assert!(
+            freight_fate::audio::has_shipped_asset(&key, SFX_EXTENSIONS),
+            "{key}"
+        );
+        let (bytes, ext) = asset_bytes(&key, SFX_EXTENSIONS).unwrap();
+        assert_eq!(ext, "wav", "{key}");
+        let clip = freight_fate::audio::probe_clip(bytes.clone()).unwrap();
+        assert_eq!(clip.sample_rate, 48_000, "{key}");
+        let duration = freight_fate::audio::asset_length_s(&key);
+        assert!((0.10..0.20).contains(&duration), "{key}: {duration}");
+        if key != selector {
+            takes.insert(bytes);
+        }
+    }
+    assert!(
+        takes.len() >= 5,
+        "expected at least five different lever sounds"
+    );
+}
+
+#[test]
+fn shipped_wiper_cycles_match_the_motion_and_keep_both_channels() {
+    if !shipped_sounds() {
+        return;
+    }
+    use freight_fate::audio::{asset_length_s, probe_clip};
+    for surface in ["swipe", "squeak"] {
+        for (speed, seconds) in [("low", 1.4), ("high", 0.75)] {
+            let mut first = None;
+            for take in ["a", "b"] {
+                let key = format!("cab/wiper_{surface}_{speed}_{take}");
+                let (data, ext) = asset_bytes(&key, SFX_EXTENSIONS).expect("packed wiper cycle");
+                assert_eq!(ext, "ogg");
+                assert!((asset_length_s(&key) - seconds).abs() < 0.02, "{key}");
+                assert_eq!(probe_clip(data.clone()).unwrap().sample_rate, 44_100);
+                let identification = data
+                    .windows(7)
+                    .position(|s| s == b"\x01vorbis")
+                    .expect("Vorbis identification packet");
+                assert_eq!(data[identification + 11], 2, "{key} must be stereo");
+                if let Some(previous) = &first {
+                    assert!(previous != &data, "{key} duplicates the first sweep");
+                }
+                first = Some(data);
+            }
+        }
+    }
 }

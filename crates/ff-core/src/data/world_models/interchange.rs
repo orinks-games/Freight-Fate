@@ -1,6 +1,7 @@
 //! Highway exits and the route-shield helpers their spoken phrases use (the
 //! `Interchange` half of `world_models.py`).
 
+use super::roadside_stop_words::signs_a_roadside_stop;
 use once_cell::sync::Lazy;
 use regex::Regex;
 
@@ -53,6 +54,10 @@ pub struct Interchange {
     pub ramp_terminal_node_forward: Option<i64>,
     pub ramp_terminal_node_backward: Option<i64>,
     pub ramp_terminal_source: String,
+    /// The code of the state or province the exit is in ("OR", "NB"), set
+    /// at load; its route refs are said as words for it
+    /// ([`crate::data::route_words`]). Empty keeps them as read.
+    pub state: String,
 }
 
 impl Interchange {
@@ -129,18 +134,32 @@ impl Interchange {
         };
         let mut parts = vec![head];
         if let Some(via) = via {
-            let via = format_route_ref(via);
+            let via = format_route_ref(&self.said(via));
             if !via.is_empty() {
                 parts.push(format!("for {via}"));
             }
         }
-        let dest = join_destinations(&destinations_without_via(via.unwrap_or(""), destinations));
+        let dest: Vec<String> = destinations_without_via(via.unwrap_or(""), destinations)
+            .iter()
+            .map(|d| self.said(d))
+            .collect();
+        let dest = join_destinations(&dest);
         if !dest.is_empty() {
             parts.push(format!("toward {dest}"));
         } else if !self.name.is_empty() && self.exit_ref.is_empty() {
             parts.push(format!("for {}", self.name));
         }
         parts.join(" ")
+    }
+
+    /// A sign's route refs said as words for the exit's state; as read when
+    /// no state was set.
+    fn said(&self, value: &str) -> String {
+        if self.state.is_empty() {
+            value.to_string()
+        } else {
+            crate::data::route_words::spoken_via(&self.state, value)
+        }
     }
 
     pub fn exit_label(&self) -> String {
@@ -150,8 +169,45 @@ impl Interchange {
             format!("exit {}", self.exit_ref)
         }
     }
+
+    /// Whether a delivery may leave the highway here (see
+    /// [`can_be_destination_exit`]).
+    pub fn can_be_destination_exit(&self) -> bool {
+        can_be_destination_exit(
+            &self.exit_ref,
+            &self.via,
+            &self.destinations,
+            &self.ramp_far_end,
+        )
+    }
 }
 
+/// Whether an exit can be where a delivery leaves the highway. A numbered
+/// exit always can. An exit with no number can when its sign names a road
+/// or a place to call it by, its ramp ends on a surface street, and the
+/// sign is not for a rest area, a weigh station or another stop a delivery
+/// never takes. Toms River to Trenton leaves NJ 29 at the unnumbered exit
+/// for NJ 129 North, signed Trenton; while only numbered exits counted, the
+/// call named I-295's exit 1A-B, 3.4 miles out, and the truck drove past
+/// its real exit (2026-12-11). The facility street bake keeps to the same
+/// rule, so the chain it bakes starts where the drive leaves the highway.
+pub fn can_be_destination_exit(
+    exit_ref: &str,
+    via: &str,
+    destinations: &[String],
+    ramp_far_end: &str,
+) -> bool {
+    if !exit_ref.trim().is_empty() {
+        return true;
+    }
+    if via.trim().is_empty() && destinations.iter().all(|d| d.trim().is_empty()) {
+        return false;
+    }
+    if ramp_far_end == "motorway" {
+        return false;
+    }
+    !destinations.iter().any(|d| signs_a_roadside_stop(d))
+}
 fn near_from(phrase: &str) -> String {
     let mut chars = phrase.chars();
     let head: String = chars
@@ -184,7 +240,9 @@ fn has_modifier(value: &str) -> bool {
     })
 }
 
-/// "US 31 South;US 280" -> "US-31 South and US-280".
+/// "US 31 South;US 280" -> "US-31 South and US-280". Only a shield code
+/// (all capitals: I, US, OK, SR) is joined to its number; a spelled-out word
+/// stays a word ("Route 255", "Highway 104").
 pub fn format_route_ref(value: &str) -> String {
     let mut out: Vec<String> = Vec::new();
     for chunk in value.split(';') {
@@ -193,13 +251,111 @@ pub fn format_route_ref(value: &str) -> String {
             continue;
         }
         let mut parts: Vec<String> = reference.split(' ').map(str::to_string).collect();
-        if parts.len() >= 2 && parts[1].chars().next().is_some_and(|c| c.is_numeric()) {
+        if parts.len() >= 2
+            && parts[1].chars().next().is_some_and(|c| c.is_numeric())
+            && parts[0].chars().all(|c| c.is_ascii_uppercase())
+        {
             let joined = format!("{}-{}", parts[0], parts[1]);
             parts.splice(0..2, [joined]);
         }
         out.push(parts.join(" "));
     }
     out.join(" and ")
+}
+
+/// The province code ("NB") for a code or an English name ("New
+/// Brunswick"), from the provincial diesel table, which lists every
+/// province and territory the map reaches, and Newfoundland and Labrador,
+/// whose roads are being added.
+fn province_code(province: &str) -> Option<&'static str> {
+    if matches!(province, "NL" | "Newfoundland and Labrador") {
+        return Some("NL");
+    }
+    crate::models::economy::CANADA_DIESEL_CENTS_PER_L
+        .iter()
+        .find(|(code, name, _)| *code == province || *name == province)
+        .map(|(code, _, _)| *code)
+}
+
+/// Quebec's autoroutes in service, from the table of current autoroutes in
+/// Wikipedia's "Autoroutes of Quebec" (read 2026-11-22). A-720 is left out:
+/// it became Route 136. A bare number on this list is an autoroute; any
+/// other number below 100 or from 400 up is some other road (I-87 at
+/// Lacolle, Ontario's 401) and stays as read.
+const QUEBEC_AUTOROUTES: &[u32] = &[
+    5, 10, 13, 15, 19, 20, 25, 30, 31, 35, 40, 50, 55, 70, 73, 85, 410, 440, 520, 530, 540, 573,
+    610, 640, 730, 740, 930, 955, 973,
+];
+
+/// The word a province signs its numbered roads with, for a route number
+/// OpenStreetMap gives bare ("255", "143 Sud", "1A") or behind the
+/// province's code ("NS 102"): an exit line says "for Route 255" or "for
+/// Highway 102", never "for 255" or "for N S 102". `province` is where the
+/// exit is, as a code or the English name; a chunk's own province code wins
+/// over it. `None` keeps the number as read: anywhere outside Canada, a via
+/// that does not start with a route number, and a number the province's
+/// rule cannot name for certain.
+///
+/// - Quebec: Route for 100 to 399, A- for a number on [`QUEBEC_AUTOROUTES`].
+/// - New Brunswick, Prince Edward Island, and Newfoundland and Labrador:
+///   Route.
+/// - Nova Scotia: Highway for 100 to 199, Trunk below 100, Route from 200.
+/// - Ontario: Highway for the 400-series, 400 to 427, or behind its own
+///   "ON" code. Other bare numbers are mostly county and regional roads the
+///   relation pass did not find.
+/// - Manitoba: Highway below 200; Provincial Roads from 200 stay as read.
+/// - British Columbia, Alberta, Saskatchewan, Yukon, Northwest Territories:
+///   Highway.
+pub fn provincial_route(province: &str, via: &str) -> Option<String> {
+    let mut words = via.split_whitespace().peekable();
+    let mut code = province_code(province);
+    let mut own_code = false;
+    if let Some(own) = words.peek().and_then(|w| province_code(w)) {
+        code = Some(own);
+        own_code = true;
+        words.next();
+    }
+    let code = code?;
+    let shield = words.next()?;
+    // A lettered number (1A, 7A, 97C) keeps its letter.
+    let digits = shield.trim_end_matches(|c: char| c.is_ascii_uppercase());
+    if digits.is_empty() || shield.len() - digits.len() > 1 {
+        return None;
+    }
+    let number: u32 = digits.parse().ok()?;
+    let rest: Vec<&str> = words.collect();
+    let word = match code {
+        "QC" if (100..400).contains(&number) => "Route ",
+        "QC" if QUEBEC_AUTOROUTES.contains(&number) => "A-",
+        "NB" | "PE" | "NL" => "Route ",
+        "NS" => match number {
+            100..=199 => "Highway ",
+            0..=99 => "Trunk ",
+            _ => "Route ",
+        },
+        "ON" if own_code || (400..=427).contains(&number) => "Highway ",
+        "MB" if number < 200 => "Highway ",
+        "BC" | "AB" | "SK" | "YT" | "NT" => "Highway ",
+        _ => return None,
+    };
+    let mut out = format!("{word}{shield}");
+    for w in rest {
+        out.push(' ');
+        out.push_str(w);
+    }
+    Some(out)
+}
+
+/// `via` with every `;`-separated bare route number named by its province's
+/// word (see [`provincial_route`]); anything else is kept as read.
+pub fn name_provincial_routes(province: &str, via: &str) -> String {
+    if via.trim().is_empty() {
+        return via.to_string();
+    }
+    via.split(';')
+        .map(|chunk| provincial_route(province, chunk).unwrap_or_else(|| chunk.trim().to_string()))
+        .collect::<Vec<_>>()
+        .join(";")
 }
 
 static ROUTE_TOKEN: Lazy<Regex> =
@@ -308,6 +464,87 @@ mod tests {
             record.spoken_phrase_on("I-35", &cities, &[]),
             "exit 42 for OK-53 West toward Comanche"
         );
+    }
+
+    #[test]
+    fn a_bare_canadian_route_number_takes_its_province_word() {
+        assert_eq!(name_provincial_routes("Quebec", "255"), "Route 255");
+        assert_eq!(name_provincial_routes("QC", "143 Sud"), "Route 143 Sud");
+        assert_eq!(name_provincial_routes("Quebec", "20"), "A-20");
+        assert_eq!(name_provincial_routes("Quebec", "55;20"), "A-55;A-20");
+        assert_eq!(name_provincial_routes("New Brunswick", "2"), "Route 2");
+        assert_eq!(name_provincial_routes("Nova Scotia", "102"), "Highway 102");
+        assert_eq!(name_provincial_routes("Nova Scotia", "4"), "Trunk 4");
+        assert_eq!(name_provincial_routes("Nova Scotia", "236"), "Route 236");
+        assert_eq!(name_provincial_routes("Ontario", "401"), "Highway 401");
+        let table = [
+            // Quebec: Routes 100 to 399, autoroutes only from the list, and
+            // any other number as read (I-87, I-91, Ontario's 401).
+            ("Quebec", "116", "Route 116"),
+            ("Quebec", "399", "Route 399"),
+            ("Quebec", "85", "A-85"),
+            ("Quebec", "640", "A-640"),
+            ("Quebec", "87", "87"),
+            ("Quebec", "91", "91"),
+            ("Quebec", "401", "401"),
+            ("Quebec", "720", "720"),
+            ("QC", "ON 401", "Highway 401"),
+            // Ontario: the 400-series, or a number behind its own code.
+            ("Ontario", "400", "Highway 400"),
+            ("Ontario", "427", "Highway 427"),
+            ("Ontario", "428", "428"),
+            ("Ontario", "27", "27"),
+            ("Ontario", "2", "2"),
+            ("Ontario", "450", "450"),
+            ("Ontario", "ON 7", "Highway 7"),
+            // Manitoba: Highways below 200, Provincial Roads as read.
+            ("Manitoba", "75 South", "Highway 75 South"),
+            ("Manitoba", "199", "Highway 199"),
+            ("Manitoba", "200", "200"),
+            ("Manitoba", "624", "624"),
+            // The western provinces and the territories.
+            ("British Columbia", "97C West", "Highway 97C West"),
+            ("Alberta", "2A South", "Highway 2A South"),
+            ("Saskatchewan", "11A North", "Highway 11A North"),
+            ("Yukon", "2", "Highway 2"),
+            // Newfoundland and Labrador signs every number as a Route.
+            ("Newfoundland and Labrador", "1", "Route 1"),
+            ("NL", "430", "Route 430"),
+            // A lettered number keeps its letter; two letters are not a route.
+            ("Prince Edward Island", "1A", "Route 1A"),
+            ("Nova Scotia", "7A", "Trunk 7A"),
+            ("New Brunswick", "1X", "Route 1X"),
+            ("Alberta", "1XY", "1XY"),
+            ("Alberta", "A1", "A1"),
+        ];
+        for (province, via, spoken) in table {
+            assert_eq!(
+                name_provincial_routes(province, via),
+                spoken,
+                "{province}: {via}"
+            );
+        }
+        // A province code on the sign gives way to the province's word.
+        assert_eq!(
+            name_provincial_routes("NB", "NS 102;2"),
+            "Highway 102;Route 2"
+        );
+        assert_eq!(name_provincial_routes("Maine", "NB 1"), "Route 1");
+        assert_eq!(name_provincial_routes("Maine", "ME 9"), "ME 9");
+        // Read as written: a signed shield, a name, a US state.
+        assert_eq!(name_provincial_routes("Ontario", "QEW"), "QEW");
+        assert_eq!(name_provincial_routes("Maine", "1"), "1");
+        let record = ix(
+            "185",
+            &name_provincial_routes("Quebec", "255"),
+            &["Baie-du-Febvre"],
+        );
+        assert_eq!(
+            record.spoken_phrase(),
+            "exit 185 for Route 255 toward Baie-du-Febvre"
+        );
+        let record = ix("15", &name_provincial_routes("Nova Scotia", "102"), &[]);
+        assert_eq!(record.spoken_phrase(), "exit 15 for Highway 102");
     }
 
     #[test]

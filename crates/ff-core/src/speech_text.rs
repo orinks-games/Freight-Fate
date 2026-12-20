@@ -206,7 +206,7 @@ pub fn terse_silent(normal: impl Into<String>) -> SpokenMessage {
 /// slow -- but the order is the recommendation, and at a hazard the first
 /// word is the one that gets acted on. This call is only ever used where a
 /// lane is genuinely open: `Trip::open_side_at` gates it, and the line ends
-/// by NAMING that lane ("Left lane open.") so one tap is enough (owner,
+/// by NAMING that lane ("Open on your left.", by side since 2026-12-09) so one tap is enough (owner,
 /// 2026-09-01). A stretch with nowhere to go gets a bare "Brake!" and "No
 /// lane open." instead. See [`in_lane_hazard_call`].
 pub const HAZARD_DODGE_CALL: &str = "Change lanes or brake!";
@@ -250,7 +250,7 @@ pub fn hazard_call(call: &str, body: &str) -> SpokenMessage {
 ///
 /// "Change lanes or brake!" used to leave a blind driver guessing whether a
 /// lane change was even possible, and reaching for one on a road that had
-/// nowhere to go. Now the line ends with the side ("Left lane open."), in the
+/// nowhere to go. Now the line ends with the side ("Open on your left."), in the
 /// L key's own words, so one tap of that arrow is the whole answer; where
 /// both neighbours are held or there is one lane this side it is "Brake!"
 /// and "No lane open.", so the driver brakes without reaching for a move
@@ -404,16 +404,39 @@ pub fn terse_parking_label(certainty: &str) -> Option<&'static str> {
         .map(|(_, label)| *label)
 }
 
-/// The take-exit hint on touch. Double tap is fixed to the exit at the
-/// wheel, so a touch prompt is its own sentence ("Double tap to signal."),
-/// never "Press a double tap", and the keyboard and controller sentences
-/// keep their wording and translations.
+/// The take-exit hint on touch with the default layout. A touch prompt is
+/// its own sentence ("Double tap to signal."), never "Press a double tap",
+/// and the keyboard and controller sentences keep their wording and
+/// translations.
 pub const TOUCH_EXIT_HINT: &str = "a double tap";
+
+/// What opens a touch exit hint for a gesture the player moved: the
+/// gesture's instruction follows it ("Flick up with three fingers").
+/// No key or button name starts this way.
+pub const TOUCH_EXIT_MARK: &str = "touch: ";
+
+/// The take-exit hint on touch, from the instruction of the gesture that
+/// answers the road now: [`TOUCH_EXIT_HINT`] for the default double tap,
+/// else the instruction after [`TOUCH_EXIT_MARK`].
+pub fn touch_exit_hint(instruction: &str) -> String {
+    if instruction == "Double tap" {
+        TOUCH_EXIT_HINT.to_string()
+    } else {
+        format!("{TOUCH_EXIT_MARK}{instruction}")
+    }
+}
+
+/// The moved gesture's instruction a touch exit hint carries.
+fn moved_touch_exit(exit_hint: &str) -> Option<&str> {
+    exit_hint.strip_prefix(TOUCH_EXIT_MARK)
+}
 
 /// "Press X to signal for the exit.", or the touch sentence.
 pub fn signal_for_the_exit_sentence(exit_hint: &str) -> String {
     if exit_hint == TOUCH_EXIT_HINT {
         "Double tap to signal for the exit.".to_string()
+    } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+        format!("{gesture} to signal for the exit.")
     } else {
         format!("Press {exit_hint} to signal for the exit.")
     }
@@ -434,6 +457,8 @@ pub fn sentence_start(text: &str) -> String {
 pub fn signal_sentence(exit_hint: &str) -> String {
     if exit_hint == TOUCH_EXIT_HINT {
         "Double tap to signal.".to_string()
+    } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+        format!("{gesture} to signal.")
     } else {
         format!("Press {exit_hint} to signal.")
     }
@@ -511,6 +536,14 @@ pub fn stop_callout(parts: &StopCalloutParts<'_>) -> SpokenMessage {
     } else {
         format!(" at {exit_label}")
     };
+    // The name opens the line unless the planned prefix does: a kept type
+    // prefix starts with a capital there ("Truck fuel station: McLeod Lake
+    // Petro-Canada in 7 kilometers."), never mid-sentence.
+    let typed_name = if planned_prefix.is_empty() {
+        sentence_start(typed_name)
+    } else {
+        typed_name.to_string()
+    };
     let mut normal_parts = vec![format!(
         "{planned_prefix}{typed_name}{exit_part} in {distance}."
     )];
@@ -557,6 +590,8 @@ pub fn stop_callout(parts: &StopCalloutParts<'_>) -> SpokenMessage {
     if !planned_prefix.is_empty() && !exit_hint.is_empty() {
         terse = if exit_hint == TOUCH_EXIT_HINT {
             format!("{terse} Double tap to signal.")
+        } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+            format!("{terse} {gesture} to signal.")
         } else {
             format!("{terse} Press {exit_hint} to signal.")
         };
@@ -565,6 +600,28 @@ pub fn stop_callout(parts: &StopCalloutParts<'_>) -> SpokenMessage {
 }
 
 // -- money lines ---------------------------------------------------------------
+
+/// A toll point's name inside a toll line: the line already says "toll",
+/// so a name that ends in it ("Gordie Howe International Bridge toll")
+/// drops that word here. The data keeps the name whole.
+pub fn toll_line_name(name: &str) -> &str {
+    name.strip_suffix(" toll")
+        .or_else(|| name.strip_suffix(" Toll"))
+        .unwrap_or(name)
+}
+
+/// Marks a toll amount as Canadian dollars for [`toll_charged`]: the amount
+/// text carries it so every caller's signature stays the same.
+pub const CANADIAN: &str = " CAD";
+
+/// A booth's spoken amount: its Canadian price where it posts one, else the
+/// US dollar charge, whole dollars either way.
+pub fn toll_amount_text(toll: &crate::data::world_models::TollEvent) -> String {
+    match toll.canadian_amount() {
+        Some(cad) => format!("{}{CANADIAN}", crate::pyfmt::fmt_f(cad, 0)),
+        None => crate::pyfmt::fmt_f(toll.amount, 0),
+    }
+}
 
 /// The charged toll: what it cost always speaks (ROUTE, never dropped);
 /// terse keeps the cost and who pays, drops the bookkeeping prose.
@@ -575,12 +632,30 @@ pub fn toll_charged(
     estimated: bool,
 ) -> SpokenMessage {
     let estimate = if estimated { "estimated " } else { "" };
+    let name = toll_line_name(name);
+    if let Some(cad) = amount_text.strip_suffix(CANADIAN) {
+        // A Canadian booth says the Canadian price (Orinks, 2026-11-22).
+        return SpokenMessage::with_terse(
+            sentence_start(&format!(
+                "{method_label} toll at {name}, {estimate}{cad} Canadian dollars, billed to carrier settlement."
+            )),
+            format!("Toll, {cad} Canadian dollars, carrier."),
+        );
+    }
     SpokenMessage::with_terse(
-        format!(
+        sentence_start(&format!(
             "{method_label} toll at {name}, {estimate}{amount_text} dollars, billed to carrier settlement."
-        ),
+        )),
         format!("Toll, {amount_text} dollars, carrier."),
     )
+}
+
+/// The toll point notice ahead of a plaza or entry: "Cash or card toll
+/// point, Gordie Howe International Bridge. Toll 44 dollars." `toll_text`
+/// is the amount sentence with its leading space, or empty for an entry.
+pub fn toll_point_notice(method_label: &str, name: &str, toll_text: &str) -> String {
+    let name = toll_line_name(name);
+    sentence_start(&format!("{method_label} toll point, {name}.{toll_text}"))
 }
 
 // -- speed and cruise ----------------------------------------------------------
@@ -845,6 +920,27 @@ mod tests {
         assert_eq!(sentence_start(""), "");
     }
 
+    /// A moved touch gesture fills the exit sentences in place of "Double
+    /// tap"; the default keeps its literal.
+    #[test]
+    fn test_a_moved_touch_exit_names_its_gesture() {
+        assert_eq!(touch_exit_hint("Double tap"), TOUCH_EXIT_HINT);
+        assert_eq!(
+            signal_for_the_exit_sentence(TOUCH_EXIT_HINT),
+            "Double tap to signal for the exit."
+        );
+        let moved = touch_exit_hint("Flick up with three fingers");
+        assert_eq!(
+            signal_for_the_exit_sentence(&moved),
+            "Flick up with three fingers to signal for the exit."
+        );
+        assert_eq!(
+            signal_sentence(&moved),
+            "Flick up with three fingers to signal."
+        );
+        assert_eq!(signal_sentence("X"), "Press X to signal.");
+    }
+
     #[test]
     fn test_a_spelled_out_class_takes_an() {
         for class in ["SUV", "RV"] {
@@ -872,16 +968,16 @@ mod tests {
         let pair = in_lane_hazard_call("Slow car.", OpenSide::Left);
         assert_eq!(
             pair.normal,
-            "Change lanes or brake! Slow car. Left lane open."
+            "Change lanes or brake! Slow car. Open on your left."
         );
-        assert_eq!(pair.terse.as_deref(), Some("Slow car. Left lane open."));
+        assert_eq!(pair.terse.as_deref(), Some("Slow car. Open on your left."));
         assert_eq!(
             in_lane_hazard_call("Debris on the road.", OpenSide::Right).normal,
-            "Change lanes or brake! Debris on the road. Right lane open."
+            "Change lanes or brake! Debris on the road. Open on your right."
         );
         assert_eq!(
             in_lane_hazard_call("Debris on the road.", OpenSide::Either).normal,
-            "Change lanes or brake! Debris on the road. Either lane open."
+            "Change lanes or brake! Debris on the road. Open on both sides."
         );
     }
 
@@ -891,8 +987,8 @@ mod tests {
         // braked for, so the call asks for nothing and terse is the same.
         assert_eq!(small_debris_body("the tire debris"), "Tire debris.");
         assert_eq!(small_debris_body("the debris"), "Debris.");
-        let pair = small_debris_call("Tire debris.", "Left lane open.");
-        assert_eq!(pair.normal, "Tire debris. Left lane open.");
+        let pair = small_debris_call("Tire debris.", "Open on your left.");
+        assert_eq!(pair.normal, "Tire debris. Open on your left.");
         assert_eq!(pair.terse, None);
         assert_eq!(
             small_debris_call("Tire debris.", "No lane open.").normal,
@@ -901,23 +997,34 @@ mod tests {
     }
 
     #[test]
-    fn test_on_a_road_three_wide_the_call_names_the_lane_a_tap_lands_in() {
+    fn test_the_call_names_the_side_on_every_road() {
         // Agent drive to Uvalde, 2026-10-06: from the right lane of three the
         // call said "Left lane open." and the tap then said "Changing to the
-        // middle lane." The answer names the lane the L key would.
-        assert_eq!(OpenSide::Left.spoken_from(0, 3), "Middle lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(2, 3), "Middle lane open.");
-        assert_eq!(OpenSide::Left.spoken_from(1, 3), "Left lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(1, 3), "Right lane open.");
-        assert_eq!(OpenSide::Either.spoken_from(1, 3), "Either lane open.");
-        // Two wide, nothing changes.
-        assert_eq!(OpenSide::Left.spoken_from(0, 2), "Left lane open.");
-        assert_eq!(OpenSide::Right.spoken_from(1, 2), "Right lane open.");
+        // middle lane.", two names for one lane. Since 2026-12-09 the answer
+        // names the side on every road (owner approved), so it never names a
+        // lane at all, and a road five wide needs no sum.
+        for count in 2..=9 {
+            for lane in 0..count {
+                assert_eq!(
+                    OpenSide::Left.spoken_from(lane, count),
+                    "Open on your left."
+                );
+                assert_eq!(
+                    OpenSide::Right.spoken_from(lane, count),
+                    "Open on your right."
+                );
+                assert_eq!(
+                    OpenSide::Either.spoken_from(lane, count),
+                    "Open on both sides."
+                );
+                assert_eq!(OpenSide::Neither.spoken_from(lane, count), "No lane open.");
+            }
+        }
         let named = OpenSide::Left.spoken_from(0, 3);
         assert_eq!(
             in_lane_hazard_call_named("A sudden lane closure ahead.", OpenSide::Left, &named)
                 .normal,
-            "Change lanes or brake! A sudden lane closure ahead. Middle lane open."
+            "Change lanes or brake! A sudden lane closure ahead. Open on your left."
         );
     }
 
@@ -1087,7 +1194,7 @@ mod tests {
         });
         assert_eq!(
             pair.normal,
-            "travel center: Flying J Travel Center Corfu at exit 48A in 5 miles. \
+            "Travel center: Flying J Travel Center Corfu at exit 48A in 5 miles. \
              Confirmed truck parking. Press X to signal for the exit."
         );
         assert_eq!(
@@ -1213,7 +1320,7 @@ mod tests {
         let none = callout(Some(false));
         assert_eq!(
             none.normal,
-            "truck parking: The 115 Truck Stop at exit 115 in 5 miles. \
+            "Truck parking: The 115 Truck Stop at exit 115 in 5 miles. \
              Confirmed truck parking. No fuel. Press X to signal for the exit."
         );
         assert_eq!(
@@ -1223,7 +1330,7 @@ mod tests {
         let pumps = callout(Some(true));
         assert_eq!(
             pumps.normal,
-            "truck parking: The 115 Truck Stop at exit 115 in 5 miles. \
+            "Truck parking: The 115 Truck Stop at exit 115 in 5 miles. \
              Confirmed truck parking. Fuel. Press X to signal for the exit."
         );
         // Terse keeps only the verdict that changes the plan.
@@ -1288,6 +1395,36 @@ mod tests {
             pair.terse.as_deref(),
             Some("The 115 Truck Stop, 2 miles. No fuel.")
         );
+    }
+
+    #[test]
+    fn a_toll_line_starts_with_a_capital_and_says_toll_once() {
+        let pair = toll_charged(
+            "cash or card",
+            "Gordie Howe International Bridge toll",
+            "44",
+            false,
+        );
+        assert_eq!(
+            pair.normal,
+            "Cash or card toll at Gordie Howe International Bridge, 44 dollars, billed to carrier settlement."
+        );
+        assert_eq!(pair.terse.as_deref(), Some("Toll, 44 dollars, carrier."));
+        assert_eq!(
+            toll_point_notice(
+                "cash or card",
+                "Gordie Howe International Bridge toll",
+                " Toll 44 dollars."
+            ),
+            "Cash or card toll point, Gordie Howe International Bridge. Toll 44 dollars."
+        );
+        let cad = toll_charged("cash or card", "Blue Water Bridge toll", "35 CAD", false);
+        assert_eq!(
+            cad.normal,
+            "Cash or card toll at Blue Water Bridge, 35 Canadian dollars, billed to carrier settlement."
+        );
+        assert_eq!(toll_line_name("Tolland toll"), "Tolland");
+        assert_eq!(toll_line_name("Tolland"), "Tolland");
     }
 
     #[test]

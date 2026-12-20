@@ -1,9 +1,9 @@
-//! The adaptive-cruise loop itself: the gap, the posted-limit lookahead, the
-//! grade preview, and holding the target from above.
+//! The adaptive-cruise loop itself: the gap, the grade preview, and holding
+//! the target from above. The posted-limit lookahead is `cruise_limit_ahead`.
 
 use crate::speech::EventPriority;
 use ff_core::sim::transmission::JAKE_MAX_RPM;
-use ff_core::sim::trip::{is_highway_zone_reason, LIMIT_WARNING_MAX_LEAD_MI};
+use ff_core::sim::trip::is_highway_zone_reason;
 use ff_core::sim::vehicle::CHAIN_SAFE_MPH;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
@@ -56,169 +56,6 @@ impl DrivingState {
             return Some(SpokenMessage::new("Low visibility, longer gap."));
         }
         None
-    }
-
-    /// Distance ACC needs to ease down to a specific lower limit.
-    ///
-    /// Everything here runs on the REAL clock. The truck's physics steps in
-    /// real seconds and only the distance it covers is multiplied by
-    /// `effective_time_scale` (`Trip::update`), so the comfort deceleration
-    /// and the working setpoint's walk at `CRUISE_ACCEL_MPH_PER_S` both cost
-    /// `effective_time_scale` times the road under compression. So does the
-    /// quarter-mile margin, which is the time the brake trim needs to taper
-    /// onto the number. Sized on physics and margin at real time, cruise at
-    /// ten times reached a drop from 55 to 35 in the rain at 42, and the
-    /// overspeed warning fired for a speed cruise itself had chosen (agent
-    /// drive into Wausau on WI-29, 2026-10-27). The same real-seconds
-    /// conversion the "drops to X" pacenote uses
-    /// (`Trip::limit_drop_warning_lead_mi`).
-    pub fn acc_limit_lookahead_mi(&self, speed_mph: f64, target_mph: f64) -> f64 {
-        self.acc_limit_lookahead_at_scale_mi(
-            speed_mph,
-            target_mph,
-            self.trip.effective_time_scale(),
-        )
-    }
-
-    /// [`Self::acc_limit_lookahead_mi`] under a given clock compression.
-    pub fn acc_limit_lookahead_at_scale_mi(
-        &self,
-        speed_mph: f64,
-        target_mph: f64,
-        scale: f64,
-    ) -> f64 {
-        let speed_mps = 0.0f64.max(speed_mph * 0.44704);
-        let target_mps = 0.0f64.max(target_mph * 0.44704);
-        if target_mps >= speed_mps {
-            return ACC_LIMIT_LOOKAHEAD_MIN_MI;
-        }
-        let scale = scale.max(1.0);
-        let braking_m = (speed_mps * speed_mps - target_mps * target_mps)
-            / (2.0 * ACC_LIMIT_COMFORT_DECEL_MPS2);
-        let braking_mi = 0.0f64.max(braking_m / 1609.344) * scale;
-        let ramp_real_s = (speed_mph - target_mph) / CRUISE_ACCEL_MPH_PER_S;
-        let mean_mph = (speed_mph + target_mph) / 2.0;
-        let ramp_mi = ramp_real_s * mean_mph * scale / 3600.0;
-        let margin_mi = ACC_LIMIT_LOOKAHEAD_MIN_MI * scale;
-        let max_mi = LIMIT_WARNING_MAX_LEAD_MI.min(ACC_LIMIT_LOOKAHEAD_MAX_MI * scale);
-        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(max_mi.min(braking_mi.max(ramp_mi) + margin_mi))
-    }
-
-    /// How far ahead the posted-limit scan looks.
-    ///
-    /// The real-time ceiling opens up with compression so the ramp distance
-    /// above can fit, but never past the spoken limit warning's own ceiling:
-    /// cruise must not ease for a number the driver has not been told about.
-    pub fn acc_limit_lookahead_max_mi(&self) -> f64 {
-        let scale = self.trip.effective_time_scale().max(1.0);
-        LIMIT_WARNING_MAX_LEAD_MI.min(ACC_LIMIT_LOOKAHEAD_MAX_MI * scale)
-    }
-
-    /// The gore of the exit cruise is set for, while the truck is short of it.
-    ///
-    /// The road past it is not the truck's: the trip's miles run on along the
-    /// highway into town, and a town limit there is on the highway, not on
-    /// the ramp. Read as a drop ahead, the 50 inside Oshawa held cruise at 58
-    /// on Highway 401 for three kilometres, then let go 800 meters before exit
-    /// 415, and cruise built from 59 to 87 into a 50 ramp (agent drive,
-    /// 2026-11-25). The ramp has its own number, `cruise_exit_mph`.
-    pub fn armed_exit_gore_mi(&self) -> Option<f64> {
-        self.cruise_exit_mph?;
-        if self.ramp_mi.is_some() {
-            return None;
-        }
-        self.exit_stop
-            .as_ref()
-            .map(|stop| stop.at_mi)
-            .filter(|gore| *gore > self.trip.position_mi)
-    }
-
-    /// Lowest posted limit close enough that ACC should start slowing now.
-    pub fn acc_posted_limit_ahead(&mut self, ctx: &mut GameContext) -> (f64, Option<String>) {
-        let start = self.trip.position_mi;
-        let end = self
-            .trip
-            .total_miles()
-            .min(start + self.acc_limit_lookahead_max_mi())
-            .min(self.armed_exit_gore_mi().unwrap_or(f64::INFINITY));
-        let (under_wheels, under_reason) = self.trip.speed_limit_at(start);
-        let (mut lowest_limit, mut lowest_reason) = (under_wheels, under_reason);
-        // Keep aiming at a drop already being slowed for. The window below
-        // is a braking distance sized from the truck's speed, so it
-        // retracts as cruise slows: without this the drop fell back out of
-        // sight, the cap lifted, and cruise wound the truck up again --
-        // then found the drop again a moment later (see `acc_limit_hold`).
-        //
-        // Held only while the drop is still inside the window this road
-        // calls for, priced where the truck's own slowing cannot shrink it:
-        // at the open-road speed and the trip's full compression. A drop
-        // caught five miles out at full pace stayed held after a signaled
-        // exit put the clock on real time, and cruise crawled the real miles
-        // to it at the lower number (owner's drive into Jamestown,
-        // 2026-11-04).
-        let mut lowest_at = start;
-        let road_mph = under_wheels + ACC_LIMIT_OFFSET_MPH;
-        let open_mph = self
-            .trip
-            .truck
-            .speed_mph()
-            .max(self.cruise_mph.map_or(road_mph, |set| set.min(road_mph)));
-        let window_scale = if self.trip.real_time_override().is_some() {
-            self.trip.effective_time_scale()
-        } else {
-            self.trip.time_scale
-        };
-        match self.acc_limit_hold.clone() {
-            // Not past the gore either: a hold caught before the exit was
-            // set is the same town limit the scan below no longer reads.
-            Some((at_mi, limit, reason))
-                if start < at_mi
-                    && at_mi <= end
-                    && limit < lowest_limit
-                    && at_mi - start
-                        <= self.acc_limit_lookahead_at_scale_mi(
-                            open_mph,
-                            limit + ACC_LIMIT_OFFSET_MPH,
-                            window_scale,
-                        ) + ACC_LIMIT_LOOKAHEAD_STEP_MI =>
-            {
-                lowest_limit = limit;
-                lowest_reason = reason;
-                lowest_at = at_mi;
-            }
-            Some(_) => self.acc_limit_hold = None,
-            None => {}
-        }
-        // Priced at the speed cruise is climbing to (what it held last frame,
-        // after every cap) as well as the speed it is doing: a truck pulling
-        // up from 44 toward 80 found a drop to 40 a quarter mile ahead only once it was already past 47, and then had
-        // to ease back for it (owner's drive out of Buffalo, 2026-11-04).
-        let speed = self
-            .trip
-            .truck
-            .speed_mph()
-            .max(self.cruise_held_mph.unwrap_or(0.0));
-        let mut probe = start + ACC_LIMIT_LOOKAHEAD_STEP_MI;
-        while probe <= end + 1e-6 {
-            let (limit, reason) = self.trip.speed_limit_at(probe);
-            let cap_mph = limit + ACC_LIMIT_OFFSET_MPH;
-            let braking_mi = self.acc_limit_lookahead_mi(speed, cap_mph);
-            if limit < lowest_limit && probe - start <= braking_mi {
-                lowest_limit = limit;
-                lowest_reason = reason;
-                lowest_at = probe;
-            }
-            probe += ACC_LIMIT_LOOKAHEAD_STEP_MI;
-        }
-        if lowest_limit < under_wheels {
-            self.acc_limit_hold = Some((lowest_at, lowest_limit, lowest_reason.clone()));
-        }
-        if let Some(restricted) = self.restricted_zone_limit_ahead(ctx) {
-            if restricted.0 <= lowest_limit {
-                return (restricted.0, Some(restricted.1));
-            }
-        }
-        (lowest_limit, lowest_reason)
     }
 
     /// Grade every tenth of a mile over the road ahead.
@@ -424,12 +261,11 @@ impl DrivingState {
         accelerating: bool,
         clutch_disengaged: bool,
     ) {
+        self.announce_limp_cruise_cap(ctx);
+        self.announce_bc_limiter(ctx);
         if self.cruise_mph.is_none() {
             return;
         }
-        // A limp-mode cap under the set speed is invisible from the seat: the
-        // truck simply never reaches its number. Name it, once per engagement.
-        self.announce_limp_cruise_cap(ctx);
         self.acc_follow_cue_s = 0.0f64.max(self.acc_follow_cue_s - dt);
         if self.update_descent_control(ctx, dt, braking) {
             return;
@@ -504,12 +340,10 @@ impl DrivingState {
                 self.cruise_snubbing = false;
             }
             if self.cruise_snubbing {
-                let weather_brake: f64 = if self.trip.weather.effects().grip < 0.7 {
-                    0.45
-                } else {
-                    0.65
-                };
-                let snub = weather_brake.min(CRUISE_SNUB_BRAKE);
+                // Sized on dry pavement and carried to the grip under the
+                // wheels, so a snub on ice is still a snub
+                // (`TruckState::assist_brake_pedal`).
+                let snub = self.trip.truck.assist_brake_pedal(CRUISE_SNUB_BRAKE);
                 self.trip.truck.brake = self.trip.truck.brake.max(snub);
             }
             return;
@@ -550,6 +384,13 @@ impl DrivingState {
         let exit_capped = exit_cap.is_some_and(|cap| cap < target_mph);
         if exit_capped {
             target_mph = exit_cap.expect("checked above");
+        }
+        // Never over the posting the truck is in while an exit is armed: the
+        // exit's number is read off the road at the gore, and a slower
+        // stretch before it (the Blue Water Bridge approach, 50 km/h) must not
+        // be driven over its limit "for the exit" (agent drive, 2026-11-22).
+        if self.cruise_exit_mph.is_some() {
+            target_mph = target_mph.min(self.trip.speed_limit_at(self.trip.position_mi).0);
         }
         // A pacenote capped cruise for a bend: hold the advisory until the
         // curve's footprint is behind the truck, then climb back silently --
@@ -618,7 +459,7 @@ impl DrivingState {
             }
             Some(reason) if restricted => format!("for the {reason}"),
             _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
-                format!("for the {} limit ahead", ctx.settings.speed_value(posted))
+                self.limit_ahead_text(ctx, posted)
             }
             _ => format!("for the {} limit", ctx.settings.speed_value(posted)),
         };
@@ -648,13 +489,19 @@ impl DrivingState {
             let exit_named = self
                 .cruise_exit_mph
                 .is_some_and(|exit| exit <= cap_mph + 0.5);
+            // A lower posting right behind this one is named now, and its
+            // own cap a few seconds on is then no news (`acc_limit_stair_mph`).
+            let said_mph = match self.acc_limit_stair_mph {
+                Some(stair) if !restricted => cap_mph.min(stair + ACC_LIMIT_OFFSET_MPH),
+                _ => cap_mph,
+            };
             if slowing
                 && !exit_named
                 && self
                     .acc_limit_cap_said
                     .is_none_or(|said| cap_mph < said - 0.5)
             {
-                self.acc_limit_cap_said = Some(cap_mph);
+                self.acc_limit_cap_said = Some(said_mph);
                 // The cause only where the speed limit cue does not already
                 // carry it: a plain posted drop is its own announcement.
                 let reason = match limit_reason.as_deref() {
@@ -672,7 +519,7 @@ impl DrivingState {
                 // easing to 45 miles per hour" -- seventeen seconds before
                 // a trooper stopped him over the gap the easing was
                 // closing. The truck slowed itself and never said why.
-                let eased = ctx.settings.speed_value(cap_mph);
+                let eased = ctx.settings.speed_value(said_mph);
                 let message = match reason {
                     Some(reason) => format!("{reason}, cruise easing to {eased}."),
                     None => format!("Cruise easing to {eased}."),
@@ -739,6 +586,20 @@ impl DrivingState {
             // news again.
             self.acc_weather_cap_said = None;
         }
+        // Smoothly resume out of highway work zones instead of surging to set speed.
+        let in_work_zone = self
+            .trip
+            .active_zone_at(self.trip.position_mi)
+            .is_some_and(|z| z.reason == "construction" || z.reason == "construction merge");
+        if self.last_zone_was_work_zone && !in_work_zone {
+            self.predictive_cruise = self.predictive_cruise.next(
+                ff_core::sim::predictive_cruise::PredictiveCruiseEvent::TriggerSmoothResume {
+                    target_mph: set_mph,
+                },
+            );
+        }
+        self.last_zone_was_work_zone = in_work_zone;
+
         // The preview goes on last so it can only ever move the number the
         // caps already agreed on, and it is clamped against the posted cap:
         // banking momentum for a hill must never bank it past the limit.
@@ -762,6 +623,48 @@ impl DrivingState {
             target_mph = applied;
         }
         self.track_predictive_cruise(delta, reason);
+        let pcc_stalk_open =
+            ctx.settings.descent_speed_control != "off" && self.assist_jake_allowed(ctx);
+        let pcc_ceiling = JAKE_STAGES.min(0.max(self.auto_jake_max_stage()));
+        if ctx.settings.predictive_cruise {
+            let preview_grade = self.preview_grade_ahead().map(|(g, _)| g).unwrap_or(0.0);
+            let climb_ahead = preview_grade.max(0.0);
+            let descent_ahead = preview_grade.min(0.0);
+            let crest_preview = if self.trip.truck.grade > 0.01 && descent_ahead < 0.0 {
+                descent_ahead
+            } else {
+                0.0
+            };
+            let jake_warranted_or_steep = self.retarder_staging_warranted(descent_ahead);
+            self.predictive_cruise = self.predictive_cruise.next(
+                ff_core::sim::predictive_cruise::PredictiveCruiseEvent::Update {
+                    speed_mph: self.trip.truck.speed_mph(),
+                    target_mph,
+                    grade_here: self.trip.truck.grade,
+                    climb_ahead,
+                    descent_ahead,
+                    crest_preview,
+                    jake_available: pcc_stalk_open && jake_warranted_or_steep,
+                    jake_ceiling: pcc_ceiling,
+                },
+            );
+            if let ff_core::sim::predictive_cruise::PredictiveCruiseState::ResumingSmooth {
+                ramp_mph_per_s,
+                ..
+            } = self.predictive_cruise
+            {
+                let floor = self
+                    .cruise_working_mph
+                    .unwrap_or_else(|| self.trip.truck.speed_mph());
+                let ramped = (floor + ramp_mph_per_s * dt).min(target_mph);
+                self.cruise_working_mph = Some(ramped);
+                target_mph = target_mph.min(ramped);
+            }
+        } else {
+            self.predictive_cruise = self
+                .predictive_cruise
+                .next(ff_core::sim::predictive_cruise::PredictiveCruiseEvent::Disengaged);
+        }
         let context = self.trip.traffic_context();
         let mut following = false;
         if let Some(context) = context.as_ref() {
@@ -798,8 +701,15 @@ impl DrivingState {
             // and the follow cue re-announces itself forever.
             let headway_mi = desired_gap * lead_mph.max(5.0) / 3600.0;
             let approach_m = 0.0f64.max(context.gap_mi - headway_mi) * 1609.344;
+            // Priced on the clock the road runs on: the brakes take the
+            // closing speed off in real seconds while the gap closes at the
+            // pacing, so at twenty times the same slowdown needs twenty times
+            // the road. Planned on the clock before the traffic hold, so cruise
+            // eases off early and the hold (`ff_core::sim::traffic_clock`)
+            // rarely has to pull the clock down far.
+            let scale = self.trip.time_scale_before_traffic().max(1.0);
             let closing_allowed_mph =
-                (2.0 * ACC_FOLLOW_DECEL_MPS2 * approach_m).sqrt() * MPH_PER_MPS;
+                (2.0 * ACC_FOLLOW_DECEL_MPS2 * approach_m / scale).sqrt() * MPH_PER_MPS;
             let follow_mph = lead_mph + closing_allowed_mph;
             if follow_mph < target_mph - 0.5 || context.gap_seconds() <= desired_gap + 1.0 {
                 target_mph = target_mph.min(follow_mph);
@@ -941,15 +851,19 @@ impl DrivingState {
         // Only take the new trim when it can still move the pedal -- and the RPM
         // ceiling holding the pedal down counts as pinned just as much as the
         // floor or the roof does.
+        // The drive wheels' limit is a roof like full throttle: on ice cruise
+        // never demands more than the tires can put down, or it spins them
+        // and the driver is told to ease off a pedal they are not on.
+        let traction_cap = self.trip.truck.assist_throttle_cap();
         let saturated = servo_braking
             || retarding_grade
             || (demand <= 0.0 && error < 0.0)
-            || (demand >= 1.0 && error > 0.0)
+            || (demand >= traction_cap.min(1.0) && error > 0.0)
             || (ceiling_factor < 1.0 && error > 0.0);
         if !saturated {
             self.cruise_trim = trim;
         }
-        self.cruise_throttle = demand.clamp(0.0, 1.0);
+        self.cruise_throttle = demand.clamp(0.0, traction_cap);
         // Ramp the applied throttle up to the held integrator value rather than
         // snapping, so cruise eases back in after a clutch release; drops (traffic
         // or a lower limit) still apply immediately. On a steady frame the applied
@@ -1064,11 +978,6 @@ impl DrivingState {
         self.cruise_jake_cooldown_s = 0.0f64.max(self.cruise_jake_cooldown_s - dt);
         if closing {
             if over > CRUISE_CLOSE_FEATHER_FROM_MPH {
-                let weather_brake: f64 = if self.trip.weather.effects().grip < 0.7 {
-                    0.45
-                } else {
-                    0.65
-                };
                 // Net of whatever the retarder is already doing. On a downgrade
                 // the stage below is kept up on purpose -- dropping it would
                 // hand the whole grade to the drums -- but it is already buying
@@ -1089,7 +998,13 @@ impl DrivingState {
                 // new application costs air, and the tanks lost the race to
                 // the compressor on the mainline (agent drive D, 2026-09-24).
                 let feather = (over - CRUISE_CLOSE_FEATHER_FROM_MPH).min(1.0);
-                let wanted = feather * weather_brake.min(over / 30.0) - jake_fraction;
+                // The trim is a dry-road pedal, carried to this road's grip;
+                // the retarder's share is already priced against it
+                // (`assist_full_decel_mps2` is this road's full stop). A
+                // second, lower ceiling on slick roads used to stack on top
+                // of the grip itself and leave ice cruise a third of a stop.
+                let dry_trim = CRUISE_CLOSE_MAX_BRAKE.min(over / CRUISE_CLOSE_FULL_TRIM_MPH);
+                let wanted = feather * self.trip.truck.assist_brake_pedal(dry_trim) - jake_fraction;
                 if wanted > 0.0 {
                     self.trip.truck.brake = self.trip.truck.brake.max(wanted);
                 }
@@ -1178,15 +1093,34 @@ impl DrivingState {
             && self
                 .descent_safe_mph
                 .is_some_and(|safe| speed_now > safe + CRUISE_JAKE_OVER_MPH);
-        let steep_hill = (may_retard && self.descent_safe_mph.is_some()) || over_hill_number;
+        // Full retard for a steep hill is set near or over its number, not
+        // well under it. Well under the number in a gear that tops out short
+        // of it, the retarder steps down even with a steep pitch in sight: a
+        // stage on holds the gear, and a loaded truck slowed to a stop where
+        // a pitch eased (Coquihalla, map roadmap drive, 2026-12-10).
+        let well_under = over < -CRUISE_JAKE_UNDER_MPH;
+        let dragged_under = well_under && self.held_gear_short_of_number();
+        let steep_hill =
+            (may_retard && self.descent_safe_mph.is_some() && !well_under) || over_hill_number;
+        let anticipated_jake = if stalk_open && over > -1.0 {
+            self.predictive_cruise.anticipated_jake_stage().min(ceiling)
+        } else {
+            0
+        };
         let mut wanted = current;
-        if !still_a_grade {
+        if !still_a_grade && anticipated_jake == 0 {
             wanted = 0;
+        } else if !still_a_grade && anticipated_jake > 0 {
+            wanted = current.max(anticipated_jake);
         } else if steep_hill {
             wanted = ceiling;
         } else if may_retard && over > CRUISE_JAKE_OVER_MPH && !slowing {
             wanted = current + 1;
-        } else if over < -CRUISE_JAKE_UNDER_MPH && self.descent_safe_mph.is_none() {
+        } else if may_retard && anticipated_jake > current && over > 0.25 && !slowing {
+            wanted = anticipated_jake;
+        } else if dragged_under
+            || (over < -CRUISE_JAKE_UNDER_MPH && self.descent_safe_mph.is_none())
+        {
             // Not with a steep pitch in sight: the easier quarter mile
             // between two of them is not the bottom of the hill, and a
             // retarder let down there only comes straight back up.
@@ -1288,16 +1222,8 @@ impl DrivingState {
             self.cruise_snubbing = true;
         }
         if self.cruise_snubbing {
-            let weather_brake: f64 = if self.trip.weather.effects().grip < 0.7 {
-                0.45
-            } else {
-                0.65
-            };
-            self.trip.truck.brake = self
-                .trip
-                .truck
-                .brake
-                .max(weather_brake.min(CRUISE_SNUB_BRAKE));
+            let snub = self.trip.truck.assist_brake_pedal(CRUISE_SNUB_BRAKE);
+            self.trip.truck.brake = self.trip.truck.brake.max(snub);
         }
     }
 }

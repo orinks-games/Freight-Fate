@@ -1,6 +1,7 @@
 //! The no-chains reminder the dispatch board speaks once before it
 //! accepts a load that needs chains the truck does not carry.
 
+use ff_core::data::route_words::spoken_leg_highway;
 use ff_core::models::jobs::Job;
 use ff_core::sim::chain_control::{posted_level, RoadReading};
 use ff_core::sim::real_weather_alerts::{alerts_raise_chain_law, warm_route_alerts};
@@ -8,6 +9,7 @@ use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::{rig_must_chain, ChainCorridorAhead, CHAIN_LAW_LEAD_MI};
 use ff_core::sim::vehicle::TruckState;
 use ff_core::sim::weather::{effects, WeatherSystem};
+use ff_core::sim::weather_service::WeatherService;
 
 use crate::app::GameContext;
 use crate::states::city::profile;
@@ -28,10 +30,7 @@ pub(super) fn chain_reminder_before_accepting(ctx: &mut GameContext, job: &Job) 
             return None;
         }
     }
-    let route = ctx
-        .world
-        .supported_route(&job.origin, &job.destination, None)
-        .ok()??;
+    let route = super::first_drive_route(ctx.world, job)?;
     // The sky here is never the offline forecast: that draw is unseeded
     // until the drive starts, so it would name a law the road won't post.
     let trip = Trip::new(
@@ -42,18 +41,19 @@ pub(super) fn chain_reminder_before_accepting(ctx: &mut GameContext, job: &Job) 
             seed: Some(1),
             career_hours: Some(profile(ctx).game_hours),
             world: Some(ctx.world),
+            hold_passed_towns: true,
             ..Default::default()
         },
     );
     if let Some(ahead) = posted_chain_law_on_route(ctx, &trip) {
-        let highway = ahead.highway;
+        let highway = spoken_leg_highway(&ahead.state, true, &ahead.highway);
         return Some(format!(
             "A chain law is in effect on {highway} on this route. You have no chains. The \
              garage here sells them. Enter again to accept."
         ));
     }
     let ahead = trip.chain_carry_corridors().into_iter().next()?;
-    let highway = ahead.highway;
+    let highway = spoken_leg_highway(&ahead.state, true, &ahead.highway);
     Some(format!(
         "Trucks on {highway} must carry chains this season. You have no chains. The garage \
          here sells them. Enter again to accept."
@@ -83,11 +83,16 @@ fn posted_chain_law_on_route(ctx: &mut GameContext, trip: &Trip) -> Option<Chain
             .and_then(|a| a.get(city.lat, city.lon))
             .is_some_and(|found| alerts_raise_chain_law(&found));
         let (lat, lon) = (city.lat, city.lon);
-        let observed = ctx.real_weather_provider().and_then(|provider| {
-            // Keyed as the pickup's route weather is (`city_pickup`).
-            provider.request(key, lat, lon);
-            provider.get(key)
-        });
+        // The city's country picks the live service.
+        let service = WeatherService::for_country(&city.country);
+        let observed = ctx
+            .real_weather_provider()
+            .zip(service)
+            .and_then(|(provider, service)| {
+                // Keyed as the pickup's route weather is (`city_pickup`).
+                provider.request_from(service, key, lat, lon);
+                provider.get(key)
+            });
         // The law follows the road: only observed snow or ice posts one,
         // and a warning only raises it (`chain_control::posted_level`).
         posted_level(RoadReading {

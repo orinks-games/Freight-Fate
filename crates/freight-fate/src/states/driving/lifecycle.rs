@@ -9,6 +9,7 @@ use ff_core::sim::weather::WeatherKind;
 use ff_core::spoken_advice::{instruction_retired, note_demonstrated};
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::driving_core::*;
 
 use super::DrivingState;
@@ -36,19 +37,30 @@ impl DrivingState {
         // The surface chain once off the highway.
         let route = &self.trip.route;
         if route.legs.is_empty() {
-            return self.job.destination.clone();
+            return ctx.world.spoken_city(&self.job.destination, None);
         }
         let index = self.trip.current_leg_index().min(route.legs.len() - 1);
         let leg = &route.legs[index];
+        // Cities by their spoken names: the route and the job hold keys
+        // ("gary_in_us"), which a logbook line read out loud.
+        let city = |key: &str| ctx.world.spoken_city(key, None);
         if self.surface_chain {
-            return format!("{} in {}", leg.highway, self.job.destination);
+            return format!(
+                "{} in {}",
+                leg.spoken_highway(),
+                city(&self.job.destination)
+            );
         }
         if self.departure_chain {
-            return format!("{} in {}", leg.highway, self.job.origin);
+            return format!("{} in {}", leg.spoken_highway(), city(&self.job.origin));
         }
-        let start = route.cities.get(index).cloned().unwrap_or_default();
-        let end = route.cities.get(index + 1).cloned().unwrap_or_default();
-        format!("{} from {start} to {end}", leg.highway)
+        let start = route.cities.get(index).map(|c| city(c)).unwrap_or_default();
+        let end = route
+            .cities
+            .get(index + 1)
+            .map(|c| city(c))
+            .unwrap_or_default();
+        format!("{} from {start} to {end}", leg.spoken_highway())
     }
 
     /// Whether driving lines may name a key (the Driving hints setting).
@@ -85,10 +97,31 @@ impl DrivingState {
         touch: &str,
     ) -> String {
         if ctx.touch_hints() && message.contains(keyboard) {
+            if touch.is_empty() {
+                // No gesture reaches the command: the line keeps what it
+                // says and drops the instruction, as it does with hints off.
+                return self
+                    .without_key_hint(ctx, message.clone(), keyboard)
+                    .replacen(keyboard, "", 1)
+                    .trim_end()
+                    .to_string();
+            }
             message.replacen(keyboard, touch, 1)
         } else {
             message
         }
+    }
+
+    /// "Turn two fingers right to restart the engine.", on the gesture that
+    /// starts the engine now; empty when none does.
+    pub fn touch_restart_sentence(&self, ctx: &GameContext) -> String {
+        ctx.touch_line(
+            TouchCommand::StartEngine,
+            TouchForm::Opening,
+            "Turn two fingers right to restart the engine.",
+            |gesture| format!("{gesture} to restart the engine."),
+        )
+        .unwrap_or_default()
     }
 
     /// `_instruction_retired(action)` (research doc R7). Always retired with
@@ -122,7 +155,11 @@ impl DrivingState {
         self.trip.exit_hint = if self.instruction_retired(ctx, "take_exit") {
             String::new()
         } else if ctx.touch_hints() {
-            ff_core::speech_text::TOUCH_EXIT_HINT.to_string()
+            // The gesture that answers the road now; none leaves the hint
+            // out, as a retired one does.
+            ctx.touch_instruction(Action::TakeExit)
+                .map(|gesture| ff_core::speech_text::touch_exit_hint(&gesture))
+                .unwrap_or_default()
         } else {
             ctx.control_hint("take_exit")
         };
@@ -141,7 +178,14 @@ impl DrivingState {
             return "Engine off.".to_string();
         }
         if ctx.touch_hints() {
-            return "Turn two fingers right to start the engine.".to_string();
+            return ctx
+                .touch_line(
+                    TouchCommand::StartEngine,
+                    TouchForm::Opening,
+                    "Turn two fingers right to start the engine.",
+                    |gesture| format!("{gesture} to start the engine."),
+                )
+                .unwrap_or_else(|| "Engine off.".to_string());
         }
         format!("Press {} to start the engine.", ctx.control_hint("engine"))
     }
@@ -158,9 +202,12 @@ impl DrivingState {
             return "Cruise paused. ".to_string();
         }
         if ctx.touch_hints() {
-            let touch_instruction =
-                ctx.touch_instruction_while_pedal(crate::bindings::Action::Cruise);
-            return format!("Cruise paused. {touch_instruction} to cancel it. ");
+            return match ctx.touch_instruction_while_pedal(crate::bindings::Action::Cruise) {
+                Some(touch_instruction) => {
+                    format!("Cruise paused. {touch_instruction} to cancel it. ")
+                }
+                None => "Cruise paused. ".to_string(),
+            };
         }
         let control_hint = ff_core::speech_text::sentence_start(&ctx.control_hint("cruise_set"));
         format!("Cruise paused. {control_hint} cancels it. ")
@@ -173,8 +220,16 @@ impl DrivingState {
             return String::new();
         }
         if ctx.touch_hints() {
-            return "At air ready, swipe up and hold to release the parking brake and drive."
-                .to_string();
+            return ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    "At air ready, swipe up and hold to release the parking brake and drive.",
+                    |gesture| {
+                        format!("At air ready, {gesture} to release the parking brake and drive.")
+                    },
+                )
+                .unwrap_or_default();
         }
         format!(
             "At air ready, {} releases the parking brake.",
@@ -271,11 +326,16 @@ impl DrivingState {
             "manual"
         };
         let now = clock_text(self.trip.local_hour());
-        let imperial = ctx.settings.imperial_units;
+        let imperial = ctx.settings.imperial();
         if self.resumed {
             let hours_used = self.trip.game_minutes / 60.0;
             let (drive_name, destination) = if self.phase == DRIVE_PHASE_PICKUP {
                 ("pickup drive", self.pickup_facility_text(ctx))
+            } else if self.job.personal_road_trip {
+                (
+                    "personal road trip",
+                    self.job.spoken_destination().to_string(),
+                )
             } else {
                 ("loaded delivery", self.job.spoken_destination().to_string())
             };
@@ -292,11 +352,18 @@ impl DrivingState {
                 // a translated line split them mid-sentence and left the
                 // parking brake in English.
                 let status = format!("{speed_control}{}", self.parked_entry_status());
-                let text = format!(
-                    "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} of {:.0} \
-                     hours used. {now}. {mode}. {report_lead}. {status}",
-                    self.job.deadline_game_h
-                );
+                let text = if self.job.personal_road_trip || self.phase == DRIVE_PHASE_PICKUP {
+                    format!(
+                        "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} hours \
+                         in. {now}. {mode}. {report_lead}. {status}"
+                    )
+                } else {
+                    format!(
+                        "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} of \
+                         {:.0} hours used. {now}. {mode}. {report_lead}. {status}",
+                        self.job.deadline_game_h
+                    )
+                };
                 ctx.say_with(text, Say::queued());
             } else {
                 let engine = self.engine_entry_instruction(ctx);
@@ -307,12 +374,26 @@ impl DrivingState {
                 // in every translation of this line.
                 let status = format!("{speed_control}{engine} {brake}");
                 let status = status.trim_end();
-                let text = format!(
-                    "Resuming {drive_name}: {:.0} tons of {} to {destination}. {progress} \
-                     {hours_used:.1} of {:.0} hours. {now}. {transmission} {report_lead}. \
-                     {status}",
-                    self.job.weight_tons, self.job.cargo.label, self.job.deadline_game_h,
-                );
+                let text = if self.job.personal_road_trip {
+                    format!(
+                        "Resuming {drive_name} to {destination}. {progress} {hours_used:.1} hours \
+                         in, no deadline. {now}. {transmission} {report_lead}. {status}"
+                    )
+                } else if self.phase == DRIVE_PHASE_PICKUP {
+                    format!(
+                        "Resuming {drive_name} to {destination}. {progress} {hours_used:.1} hours \
+                         in. {now}. {transmission} {report_lead}. {status}"
+                    )
+                } else {
+                    format!(
+                        "Resuming {drive_name}: {} of {} to {destination}. {progress} \
+                         {hours_used:.1} of {:.0} hours. {now}. {transmission} {report_lead}. \
+                         {status}",
+                        ctx.settings.tons_text(self.job.weight_tons),
+                        self.job.spoken_cargo_label(),
+                        self.job.deadline_game_h,
+                    )
+                };
                 ctx.say_with(text, Say::queued());
             }
         } else {
@@ -363,6 +444,7 @@ impl DrivingState {
         // a resolved stop already makes (`end_stop_audio`).
         self.siren.stop(ctx.audio.as_mut());
         self.stop_liquid_cues(ctx);
+        self.stop_livestock_cues(ctx);
         {
             let mut settings = RadioSettingsMut(&mut ctx.settings);
             self.radio.write_settings(&mut settings);
@@ -405,6 +487,7 @@ impl DrivingState {
         self.jake_cue_key = None;
         self.lane_guide_tone_on = false;
         self.lane_guide_pan_applied = 0.0;
+        self.lane_guide_volume_applied = 0.0;
     }
 
     /// `is_night(self.trip.local_hour)`: the drive's own day/night flag, for

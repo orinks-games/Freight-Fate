@@ -5,6 +5,7 @@
 //! prices) until `models::trucks` lands.
 
 use crate::models::business_constants::{is_owner_operator, COMPANY_DRIVER};
+use crate::models::business_stage::{apply_event_to_fields, BusinessEvent, BusinessStage};
 use crate::models::career_ladder::STARTER_CARRIER_NAME;
 use crate::models::enforcement::{DrivingRecord, StandingProfile};
 use crate::models::solvency::SolvencyProfile;
@@ -37,10 +38,15 @@ pub(crate) struct FakeProfile {
     pub pay_advance: f64,
     pub pay_advance_used_for_load: bool,
     pub authority_readiness: bool,
+    pub owner_operator_declined: bool,
+    pub buy_in_paid: f64,
     pub weigh_station_transponder: bool,
     pub dispatch_board_cached: bool,
     /// What `carrier_fleet.equipment_hold_clause` would say.
     pub hold_clause: String,
+    /// What the fallback rule hands a driver who is let go: `(key, name)`,
+    /// `None` for no carrier. The national last-chance carrier by default.
+    pub fallback: Option<(String, String)>,
 }
 
 impl Default for FakeProfile {
@@ -63,9 +69,15 @@ impl Default for FakeProfile {
             pay_advance: 0.0,
             pay_advance_used_for_load: false,
             authority_readiness: false,
+            owner_operator_declined: false,
+            buy_in_paid: 0.0,
             weigh_station_transponder: false,
             dispatch_board_cached: true,
             hold_clause: String::new(),
+            fallback: Some((
+                crate::models::enforcement::LAST_CHANCE_CARRIER_KEY.to_string(),
+                crate::models::enforcement::LAST_CHANCE_CARRIER_NAME.to_string(),
+            )),
         }
     }
 }
@@ -148,6 +160,29 @@ impl SolvencyProfile for FakeProfile {
         self.carrier_key = key.to_string();
         self.carrier_name = name.to_string();
     }
+    fn let_go_near_phrase(&self) -> String {
+        "your home in Buffalo".to_string()
+    }
+    fn take_fallback_carrier(&mut self, firing_key: &str) -> Option<String> {
+        if let Some(record) = self.driving_record.as_mut() {
+            record.let_go_by = firing_key.to_string();
+        }
+        match self.fallback.clone() {
+            Some((key, name)) => {
+                if let Some(record) = self.driving_record.as_mut() {
+                    record.sufferance_carrier_key = key.clone();
+                }
+                self.carrier_key = key;
+                self.carrier_name = name.clone();
+                Some(name)
+            }
+            None => {
+                self.carrier_key.clear();
+                self.carrier_name.clear();
+                None
+            }
+        }
+    }
     fn set_pay_advance(&mut self, amount: f64) {
         self.pay_advance = amount;
     }
@@ -163,11 +198,20 @@ impl SolvencyProfile for FakeProfile {
     fn set_owned_trailers(&mut self, trailers: Vec<String>) {
         self.owned_trailers = trailers;
     }
-    fn set_business_status(&mut self, status: &str) {
-        self.business_status = status.to_string();
+    fn apply_business_event(&mut self, event: BusinessEvent) -> Option<BusinessStage> {
+        let stage = apply_event_to_fields(
+            &mut self.business_status,
+            &mut self.authority_readiness,
+            &mut self.owner_operator_declined,
+            event,
+        )?;
+        if !stage.is_owner_operator() {
+            self.buy_in_paid = 0.0;
+        }
+        Some(stage)
     }
-    fn set_authority_readiness(&mut self, ready: bool) {
-        self.authority_readiness = ready;
+    fn buy_in_paid(&self) -> f64 {
+        self.buy_in_paid
     }
     fn set_weigh_station_transponder(&mut self, on: bool) {
         self.weigh_station_transponder = on;

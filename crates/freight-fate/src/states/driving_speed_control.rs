@@ -11,6 +11,7 @@
 //! and where the cruise loop imports them; they are re-exported here so this
 //! module's own surface reads like the Python file's.
 
+use ff_core::pyfmt::round_py;
 use ff_core::sim::trip::is_highway_zone_reason;
 use ff_core::sim::trip_route_helpers::zone_key;
 use ff_core::sim::vehicle::MIN_STOPPING_DECEL_MPS2;
@@ -19,7 +20,6 @@ use ff_core::speech_pacing::SpeechCategory;
 use crate::app::{GameContext, Say, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_turns::TURN_COMMIT_TAIL_MI;
 
 pub use crate::states::driving_events::pending::{
     KEEPER_EASE_UNDERSHOOT_MPH, KEEPER_OVERRUN_MPH, KEEPER_OVERRUN_S, KEEPER_SNUB_DECEL_MPS2,
@@ -55,18 +55,17 @@ pub const KEEPER_SETTLE_REAL_S: f64 = ff_core::sim::trip_models::APPROACH_SETTLE
 // costs a stretch at the lower number, arriving late costs the corner, the
 // loop-back, and the session with it.
 pub const KEEPER_EASE_DECEL_MPS2: f64 = APPROACH_DECEL_MPS2;
-// How fast the keeper builds speed on a street, for the build-and-shed test
-// between close corners (`keeper_build_and_shed_mi`). Measured on the bench,
-// not assumed (`test_the_keepers_build_rate_is_the_one_its_planner_assumes`):
-// 10 to 28 mph on the flat at 0.94 m/s2 empty and 0.49 with 18 t aboard.
-// Planned under the loaded figure, for the reason the ease plans at 0.4: a
-// build priced too fast is a corner the truck reaches over its number.
-pub const KEEPER_BUILD_MPS2: f64 = 0.4;
+// How fast the keeper builds speed on a street. It lives in ff-core beside
+// `APPROACH_DECEL_MPS2` because the street-chain bake prices corners with it.
+pub use ff_core::sim::trip_models::KEEPER_BUILD_MPS2;
 // A ceiling, so a long access road is never crawled from one end.
 pub const KEEPER_EASE_MAX_MI: f64 = 0.75;
 // Scan step for the posted-limit look ahead. A city block is shorter than the
 // tenth of a mile adaptive cruise steps by on the corridor.
 pub const KEEPER_LIMIT_PROBE_MI: f64 = 0.05;
+/// Just short of a corner's milepost, to read the limit in force on the
+/// approach to it rather than on the street it turns onto.
+const CORNER_LIMIT_EPS_MI: f64 = 1e-4;
 
 impl DrivingState {
     /// `_clear_cruise(*, preserve_exit_cap=False)`.
@@ -106,6 +105,9 @@ impl DrivingState {
         self.cruise_jake_last_step = 0;
         self.cruise_snubbing = false;
         self.pcc_phase = String::new();
+        self.predictive_cruise = self
+            .predictive_cruise
+            .next(ff_core::sim::predictive_cruise::PredictiveCruiseEvent::Disengaged);
         self.climb_cue_said = false;
         self.limp_cruise_said = false;
         self.acc_following = false;
@@ -133,6 +135,15 @@ impl DrivingState {
         self.keeper_snub = 0.0;
         self.keeper_corner_braking = false;
         self.keeper_follow = Default::default();
+        if self.keeper_jake_stage > 0 {
+            self.keeper_jake_stage = 0;
+            self.trip.truck.engine_brake_stage = 0;
+        }
+        if self.cruise_mph.is_none() {
+            self.predictive_cruise = self
+                .predictive_cruise
+                .next(ff_core::sim::predictive_cruise::PredictiveCruiseEvent::Disengaged);
+        }
         self.keeper_droop_s = 0.0;
         self.keeper_droop_said = false;
         self.keeper_overrun_s = 0.0;
@@ -162,6 +173,7 @@ impl DrivingState {
         self.clear_stop_pause();
         self.speed_control_target_mph = None;
         self.speed_control_floor_said = false;
+        self.bridge_resume_said = None;
         // A curve pause dies with the session it was holding open: a manual
         // K, the driver's own emergency brake, or any other disarm during the
         // bend must not leave a resume mile behind to re-engage a session
@@ -187,20 +199,22 @@ impl DrivingState {
             return;
         }
         let Some(target) = self.resume_target_mph else {
-            // With cruise off, a flick up sets it at this speed, while flick
-            // up is still on Raise the cruise target.
+            // With cruise off, the gesture on Raise the cruise target sets it
+            // at this speed; touch_instruction names that gesture first.
             if ctx.touch_hints() {
-                use crate::bindings::{Action, TouchCommand};
-                let flick = ctx.bindings.touch_command(crate::touch::Gesture::SwipeUp)
-                    == Some(TouchCommand::Action(Action::CruiseUp));
-                if flick {
-                    ctx.say("No remembered cruise speed yet. Flick up to set one.");
-                } else {
-                    ctx.say(&format!(
-                        "No remembered cruise speed yet. {} to set one.",
-                        ctx.touch_instruction(Action::Cruise)
-                    ));
-                }
+                let line = ctx
+                    .touch_action_line(
+                        crate::bindings::Action::Cruise,
+                        crate::bindings::TouchForm::Opening,
+                        "No remembered cruise speed yet. Flick up to set one.",
+                        |touch_instruction| {
+                            format!(
+                                "No remembered cruise speed yet. {touch_instruction} to set one."
+                            )
+                        },
+                    )
+                    .unwrap_or_else(|| "No remembered cruise speed yet.".to_string());
+                ctx.say(&line);
                 return;
             }
             let key = ff_core::speech_text::sentence_start(
@@ -287,7 +301,7 @@ impl DrivingState {
         }
         // Rolling FORWARD: backing away from a bar is not driving on from it,
         // and speed_mph reads the same either way.
-        if self.trip.truck.velocity_mps <= 0.0 || speed < KEEPER_MIN_MPH {
+        if self.trip.truck.velocity_mps <= 0.0 || speed < keeper_pickup_mph(&self.trip.truck) {
             return false;
         }
         self.clear_stop_pause();
@@ -313,6 +327,11 @@ impl DrivingState {
     /// job-scoped session once the player is rolling again.
     pub fn resume_speed_control_if_ready(&mut self, ctx: &mut GameContext, braking: bool) {
         if !self.speed_control_armed || self.cruise_mph.is_some() || self.keeper_mph.is_some() {
+            return;
+        }
+        // All assists is stopping at a customs booth: cruise waits for the
+        // booth, not for the brake to ease on the way in.
+        if self.trip.booth_stop_active {
             return;
         }
         if self.speed_control_paused_at_stop && !self.lift_transit_pause(braking) {
@@ -399,7 +418,7 @@ impl DrivingState {
                 // rolling.
                 || t.transmission.in_reverse()
                 || t.velocity_mps <= 0.0
-                || t.speed_mph() < KEEPER_MIN_MPH
+                || t.speed_mph() < keeper_pickup_mph(t)
             {
                 return;
             }
@@ -468,8 +487,42 @@ impl DrivingState {
                 return;
             }
             self.engage_keeper(ctx, limit, KEEPER_OPEN_ROAD_BRIDGE, Some(limit), false);
+            // One resume line, with the number cruise will hold: the bridge
+            // used to say "Cruise resuming." and the handoff at road speed
+            // "Cruise resuming, 45." a few seconds later (R1 review drive,
+            // Chicago to Gary, 2026-11-22). The handoff stays quiet when it
+            // lands on this same number.
+            //
+            // The number is the one cruise will hold under the posting here,
+            // as the handoff names it. Pulling away from a customs booth into
+            // a 30 km/h zone with cruise set at 72, the bridge said "Cruise
+            // resuming, 72." and the handoff "Cruise resuming, 38 for the 30
+            // limit." moments later (owner: say it once, 2026-12-03).
+            let set = round_py(self.speed_control_target_mph.unwrap_or(limit))
+                .clamp(CRUISE_MIN_MPH, CRUISE_MAX_MPH);
+            // The posting is read the way the handoff reads it, so a lower
+            // limit just past the booth counts too.
+            let (posted, cap_reason) = self.acc_posted_limit_ahead(ctx);
+            let restricted = cap_reason.as_deref().is_some_and(is_highway_zone_reason);
+            let cap = if restricted {
+                posted
+            } else {
+                posted + ACC_LIMIT_OFFSET_MPH
+            };
+            let (target, exit_note) = if cap < set {
+                (cap, self.limit_cap_note(ctx, cap_reason.as_deref(), posted))
+            } else {
+                (set, String::new())
+            };
+            self.bridge_resume_said = Some((round_py(target), exit_note.clone()));
+            let speed_value = ctx.settings.speed_value(target);
+            let line = if exit_note.is_empty() {
+                format!("Cruise resuming, {speed_value}.")
+            } else {
+                format!("Cruise resuming, {speed_value}{exit_note}.")
+            };
             ctx.say_event_with(
-                "Cruise resuming.",
+                line,
                 SayEvent::queued()
                     .priority(EventPriority::Important)
                     .category(SpeechCategory::Confirmation),
@@ -749,6 +802,8 @@ impl DrivingState {
             .corner_targets_ahead()
             .into_iter()
             .find(|(cue, _)| cue.at_mi - position > 0.0);
+        // The corner ahead and its number, kept for the limit probe below.
+        let corner_ahead = next.as_ref().map(|(cue, advise)| (cue.at_mi, *advise));
         if let Some((cue, advise)) = next {
             let ahead = cue.at_mi - position;
             // A corner too close to build back up to the street's number and
@@ -769,7 +824,15 @@ impl DrivingState {
             // Held through each corner itself, not up to it: releasing on the
             // milepost puts the throttle back on mid-turn, so a run of corners
             // at one number holds to the far side of the last of them.
-            let until = cue.at_mi + TURN_COMMIT_TAIL_MI;
+            //
+            // The far side is where the rear of the combination clears the
+            // corner, not the corner's commit tail. Held for the whole 792 ft
+            // tail, a 73.5 ft truck crawled a tenth of a mile at 8 to 14 mph
+            // on a 35 mph street after every corner, 12 to 21 real seconds
+            // each, and the driveway's 5 was held almost to the gate
+            // (facility streets playtest, 2026-12-09).
+            let clear_mi = self.trip.corner_clear_mi();
+            let until = cue.at_mi + clear_mi;
             // A hold left over from a corner the truck is already past
             // (its tail runs on so the throttle stays off mid-turn) gives way
             // to the next corner's own number, higher or lower: a 792 ft tail
@@ -777,7 +840,7 @@ impl DrivingState {
             // truck to 8.7 for a 13.4 corner.
             let past_held_corner = demand.as_ref().is_some_and(|held| {
                 held.2 == "turn"
-                    && position >= held.0 - TURN_COMMIT_TAIL_MI
+                    && position >= held.0 - clear_mi
                     && cue.at_mi < held.0
                     && held.0 < until
             });
@@ -841,6 +904,21 @@ impl DrivingState {
             let (posted, reason) = self.trip.speed_limit_at(probe);
             let in_window = probe - position <= self.keeper_ease_mi(posted, scale);
             let taper_shed = taper_end.is_some_and(|end| probe <= end + KEEPER_LIMIT_PROBE_MI);
+            // A lower limit that only begins at or past the next corner, when
+            // that corner's own number is at or under it: the corner already
+            // brings the truck down, so easing for the limit ahead of it only
+            // crawls the block. The keeper eased for a yard's 15 from 0.7 mile
+            // out, on a 35 mph street, and the truck was at 5 a quarter mile
+            // short of the driveway turn (Bentonville, 2026-12-09).
+            let past_corner = corner_ahead.is_some_and(|(at_mi, advise)| {
+                at_mi <= probe
+                    && advise <= posted
+                    && self.trip.speed_limit_at(at_mi - CORNER_LIMIT_EPS_MI).0 > posted
+            });
+            if posted < limit && past_corner {
+                probe += KEEPER_LIMIT_PROBE_MI;
+                continue;
+            }
             if posted < limit && (in_window || taper_shed) {
                 let lower = demand.as_ref().is_none_or(|d| posted < d.1);
                 if lower {
@@ -855,7 +933,8 @@ impl DrivingState {
             probe += KEEPER_LIMIT_PROBE_MI;
         }
         self.keeper_ease_target = demand.clone();
-        demand.map(|(_, mph, reason)| (mph, reason))
+        let profiled = self.keeper_corner_profile_mph(demand.as_ref(), corner_ahead, limit);
+        demand.map(|(_, mph, reason)| (profiled.unwrap_or(mph), reason))
     }
 }
 
@@ -906,5 +985,16 @@ impl DrivingState {
             let held = ctx.settings.speed_text(CHAIN_SAFE_MPH);
             self.say_route_confirmation(ctx, format!("Cruise held to {held} for chains."));
         }
+    }
+}
+
+/// The road speed at which armed speed control picks a rolling truck up:
+/// lower where a press spins the drive wheels, since a tap there never
+/// reaches the ordinary pick-up.
+fn keeper_pickup_mph(truck: &ff_core::sim::vehicle::TruckState) -> f64 {
+    if truck.effective_grip() < truck.physics_tuning().wheelspin_grip_ceiling {
+        KEEPER_SLICK_MIN_MPH
+    } else {
+        KEEPER_MIN_MPH
     }
 }

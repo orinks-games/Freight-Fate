@@ -217,13 +217,20 @@ fn the_co_driver_drives_up_to_a_ramp_light_the_assist_stopped_short_of() {
 /// set at 60 on a 65 road for `seconds`. Returns the fastest the truck went,
 /// whether descent control ever said it could not hold the grade, and
 /// whether the co-driver braked for it.
-fn co_driver_descent(grade_pct: f64, brake_temp_c: f64, seconds: f64) -> (f64, bool, bool) {
+fn co_driver_descent(
+    grade_pct: f64,
+    brake_temp_c: f64,
+    seconds: f64,
+    physics_mode: ff_core::settings::DrivingPhysicsMode,
+) -> (f64, bool, bool) {
     use crate::transcript_cruise_support::{
         bench_road_segments, release_keys, start_drive_scaled, MPS_PER_MPH, START_MI,
     };
     let mut harness = start_drive_scaled("Team Descent", Some(10.0));
+    harness.app.ctx.settings.set_physics_mode(physics_mode);
     release_keys(&mut harness);
     harness.with_drive(move |d, ctx| {
+        d.truck_mut().physics_mode = physics_mode;
         let grades = [
             (0.0, START_MI + 0.2, 0.0),
             (START_MI + 0.2, 400.0, grade_pct),
@@ -266,9 +273,14 @@ fn co_driver_descent(grade_pct: f64, brake_temp_c: f64, seconds: f64) -> (f64, b
 
 #[test]
 fn the_co_driver_brakes_for_a_grade_descent_control_cannot_hold() {
-    // Hot drums on 8 percent: descent control alone let the truck run on to
-    // 82 and said it could not hold the grade, and the co-driver drove on.
-    let (fastest, beaten, braked) = co_driver_descent(-8.0, 500.0, 60.0);
+    // Hot drums on 8 percent in Realistic: descent control alone let the truck run
+    // on to 82 and said it could not hold the grade, and the co-driver drove on.
+    let (fastest, beaten, braked) = co_driver_descent(
+        -8.0,
+        500.0,
+        60.0,
+        ff_core::settings::DrivingPhysicsMode::Realistic,
+    );
     assert!(braked, "the co-driver never braked for the grade");
     assert!(
         !beaten,
@@ -279,7 +291,12 @@ fn the_co_driver_brakes_for_a_grade_descent_control_cannot_hold() {
 
 #[test]
 fn on_a_grade_descent_control_holds_the_co_driver_leaves_the_brakes_alone() {
-    let (fastest, beaten, braked) = co_driver_descent(-7.0, 200.0, 60.0);
+    let (fastest, beaten, braked) = co_driver_descent(
+        -7.0,
+        200.0,
+        60.0,
+        ff_core::settings::DrivingPhysicsMode::Chill,
+    );
     assert!(!beaten && !braked, "braked on a grade the assist held");
     assert!(
         fastest <= 61.0,

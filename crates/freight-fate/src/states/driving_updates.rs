@@ -20,6 +20,7 @@
 //! * [`radio`] -- reception, the FM fringe, station rotation and personal
 //!   playlists, the dial keys, and the live-data source syncs.
 //! * [`radio_synth`] -- the Roadhouse in Synthesized mode.
+//! * [`radio_rap`] -- the rap station's dial gate and unreadable clips.
 //! * [`road_texture`] -- seams and bridge joints under the wheels.
 //! * [`outside`] -- birds, insects and the river outside the truck.
 //! * [`hazards`] -- the braking budget, automatic emergency braking, hazard
@@ -37,6 +38,7 @@
 //! block names the module that owns it; that module's task deletes its block
 //! when it lands.
 
+pub mod after_crossing;
 pub mod air;
 pub mod cab;
 pub mod conditions;
@@ -54,6 +56,7 @@ pub mod pacing;
 pub mod pending;
 pub mod radio;
 pub mod radio_channel3000;
+pub mod radio_packs;
 pub mod radio_synth;
 pub mod road_tally;
 pub mod road_texture;
@@ -76,13 +79,10 @@ pub fn limit_drop_speech_latency_s() -> f64 {
 /// Spoken word for a lane count, used by the road-narrows call
 /// (`leave_a_lane_the_road_closed`): "one lane" reads better than "1 lane(s)".
 pub fn lane_count_words(count: i64) -> String {
-    match count {
-        1 => "one lane".to_string(),
-        2 => "two lanes".to_string(),
-        3 => "three lanes".to_string(),
-        4 => "four lanes".to_string(),
-        other => format!("{other} lanes"),
+    if count == 1 {
+        return "one lane".to_string();
     }
+    format!("{} lanes", ff_core::data::world_models::lane_word(count))
 }
 
 // Re-crossings inside this window are pinballing, not lane changes.
@@ -148,29 +148,26 @@ pub use crate::states::driving_core::OVERREV_GRACE_S;
 pub const OVERREV_REPEAT_S: f64 = 10.0;
 
 // An automatic shift caps audible engine load so the bed doesn't duck out.
-pub const SHIFT_LOAD_CAP: f64 = 0.45;
+pub use crate::audio::SHIFT_LOAD_CAP;
 // ...but the load floor (0.68) keeps a capped engine at 82 percent of full
 // level -- the "undertone at the last rpm" the owner heard through every
 // shift. The disengage duck drops the whole bed below that floor through
 // the torque interrupt, then rides the same recovery curve back up: the
 // engine genuinely falls away and returns, like a clutch actually opening.
-// How far it falls is bounded by the game's own model: a torque interrupt
-// is an UNLOADED engine, so the gap sits a little under the off-throttle
-// bed (cap x duck = 0.54 of full, 2 dB under coasting), never a cliff
-// below it. The 0.35 it shipped with put the gap 7.5 dB under coasting and
-// 11 dB under full load -- more than the whole full-to-idle span -- and a
-// one-second downshift at that level was "the engine cuts out when it
-// shifts" (testers, 2026-09-03).
-pub const SHIFT_DISENGAGE_DUCK: f64 = 0.65;
-// The gear taking at the end of an auto shift: a soft pick from the shift
-// bank, quieter than the interrupt clunk (0.65) that opened the shift.
-pub const SHIFT_END_CLUNK_VOLUME: f64 = 0.4;
+// Keep the duck gentle enough that an upshift sighs into the next gear
+// without sounding like a power cut or hesitation.
+pub const SHIFT_DISENGAGE_DUCK: f64 = 0.78;
+// Powered upshifts and braking downshifts skip the opening clunk.
+// Other automatic shifts cue the opening of the driveline.
+pub const AUTO_SHIFT_START_CLUNK_VOLUME: f64 = 0.12;
+pub const SHIFT_END_CLUNK_VOLUME: f64 = 0.22;
+// Unloaded automatic downshifts under service braking engage softly so
+// braking from highway speed to a stop does not rattle through every gear.
+pub const AUTO_BRAKE_DOWNSHIFT_VOLUME: f64 = 0.08;
 // When the shift completes the cap eases from SHIFT_LOAD_CAP back to full over
 // this window. The curve (a key into audio_fades.CURVES) shapes the return: an
-// ease-out leaves the shift level quickly -- so the engine doesn't sit soft --
-// while still arriving at full load gently instead of snapping. A plain "linear"
-// ramp had to be stretched long to hide the snap, which sounded too soft.
-pub const SHIFT_LOAD_RECOVERY_S: f64 = 0.032;
+// ease-out leaves the shift level smoothly without snapping or hesitating.
+pub const SHIFT_LOAD_RECOVERY_S: f64 = 0.12;
 pub const SHIFT_LOAD_RECOVERY_CURVE: &str = "ease_out";
 
 /// `_shift_recovery_curve`: resolved once, as the Python module resolved it
@@ -181,7 +178,10 @@ pub fn shift_recovery_curve(t: f64) -> f64 {
 }
 
 // Low-pass raw throttle before it reaches the audible engine-load envelope.
-pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.45;
+// Short enough that a lift changes the engine's tone within a fraction of a
+// second, as a real one does (0.45 s held both sides audible for over a
+// second on the stepped engine).
+pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.15;
 
 // The jake's voice: synthesized growl loops at fixed rpm points, picked by
 // nearest engine speed. Retarding power goes as cylinders x rpm, so the
@@ -202,14 +202,9 @@ pub const JAKE_MIN_RPM: f64 = 950.0;
 // longer than a shift or a cruise throttle pulse, short enough that a jake
 // switched off is simply off.
 pub const JAKE_CUE_HOLD_S: f64 = 2.0;
-// Both jake voices are 1600 rpm cuts (the one real recording and the one
-// synth kept beside it), and one voice stands for every band, so the growl
-// used to sit on one note however the revs moved. It is re-pitched from
-// this native speed every frame instead: a downshift on a grade now climbs
-// with the revs and a gear run down to the shift point falls with them,
-// which is what a manual driver listens for. Clamped so 950 rpm and redline
-// stay inside what a re-pitched recording can carry without sounding like
-// tape.
+// The recorded jake is a 1600 rpm cut, so it tracks the live revs instead of
+// sitting on one note. The clamp keeps 950 rpm and redline inside what the
+// recording can carry cleanly.
 pub const JAKE_VOICE_NATIVE_RPM: f64 = 1600.0;
 pub const JAKE_RATE_MIN: f64 = 0.55;
 pub const JAKE_RATE_MAX: f64 = 1.4;
@@ -283,6 +278,7 @@ pub mod live {
         static SPEED_MPH: Cell<f64> = const { Cell::new(0.0) };
         static HAZARD_ACTIVE: Cell<bool> = const { Cell::new(false) };
         static ARRIVAL_MENU_OPEN: Cell<bool> = const { Cell::new(false) };
+        static PARKING_BRAKE_SET: Cell<bool> = const { Cell::new(false) };
         static STOP_MENU_OPEN: Cell<bool> = const { Cell::new(false) };
         static GATE_STOP_PROMPTED: Cell<bool> = const { Cell::new(false) };
         static STOP_OFFER_OPEN: Cell<bool> = const { Cell::new(false) };
@@ -363,6 +359,18 @@ pub mod live {
 
     pub fn exit_signal_on() -> bool {
         EXIT_SIGNAL_ON.with(|cell| cell.get())
+    }
+
+    /// Whether the parking brake is set. "Set the parking brake to check
+    /// in." cut by the driver's own P press and handed back after "Parking
+    /// brake set." asks for a brake that is already on (2.0 sync drive,
+    /// 2026-11-21).
+    pub fn set_parking_brake_set(value: bool) {
+        PARKING_BRAKE_SET.with(|cell| cell.set(value));
+    }
+
+    pub fn parking_brake_set() -> bool {
+        PARKING_BRAKE_SET.with(|cell| cell.get())
     }
 
     /// How fast the truck is gaining, and the speed cruise or the keeper is
@@ -493,6 +501,7 @@ mod tests {
     fn lane_counts_read_as_words_up_to_four() {
         assert_eq!(lane_count_words(1), "one lane");
         assert_eq!(lane_count_words(4), "four lanes");
-        assert_eq!(lane_count_words(5), "5 lanes");
+        assert_eq!(lane_count_words(5), "five lanes");
+        assert_eq!(lane_count_words(12), "12 lanes");
     }
 }

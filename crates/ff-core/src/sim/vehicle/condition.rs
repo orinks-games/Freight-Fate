@@ -41,6 +41,14 @@ impl TruckState {
         self.transmission.reset_to_neutral();
     }
 
+    /// The words this load's condition is spoken in.
+    pub fn cargo_vocabulary(&self) -> crate::models::cargo_condition::CargoVocabulary {
+        crate::models::cargo_condition::CargoVocabulary::for_load(
+            self.liquid.is_some(),
+            self.livestock.is_some(),
+        )
+    }
+
     /// Move the freight's condition meter; returns what was added.
     pub fn add_cargo_damage(&mut self, pct: f64) -> f64 {
         if !self.trailer_attached || self.cargo_kg <= 0.0 {
@@ -119,6 +127,13 @@ impl TruckState {
     /// crash of gears, not a shift. It is refused, and the attempt costs the
     /// driveline -- a real box would be short some teeth afterwards.
     pub fn request_gear(&mut self, target: i32) -> ShiftResult {
+        // A set of doubles is not backed: the dolly folds under the rear
+        // trailer. Refused before the speed guard, so it never grinds.
+        if target == REVERSE {
+            if let Some(refused) = self.doubles_reverse_shift_result() {
+                return refused;
+            }
+        }
         if target == REVERSE
             && !self.transmission.automatic
             && self.speed_mph() > REVERSE_ENGAGE_MAX_MPH
@@ -132,6 +147,7 @@ impl TruckState {
                 ok: false,
                 message: "Reverse will not go in at this speed. Stop the truck first.".to_string(),
                 grind: true,
+                range_split: false,
             };
         }
         self.transmission.request_gear(target)
@@ -142,6 +158,9 @@ impl TruckState {
         self.velocity_mps *= (1.0 - severity).max(0.2);
         self.add_damage_from(severity * 18.0, preventable, "a collision");
         // Whatever hit the tractor went through the freight as well.
-        self.add_cargo_damage(severity * CARGO_COLLISION_PCT * self.cargo_fragility);
+        let fragility = self
+            .physics_tuning()
+            .effective_cargo_fragility(self.cargo_fragility);
+        self.add_cargo_damage(severity * CARGO_COLLISION_PCT * fragility);
     }
 }

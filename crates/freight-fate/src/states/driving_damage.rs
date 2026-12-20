@@ -160,14 +160,22 @@ pub fn preventable_damage_charge(driving: &DrivingState) -> (f64, f64, String) {
 pub fn cargo_status_clause(truck: &TruckState) -> String {
     let condition = truck.cargo_damage_pct;
     // A tank load gets the tank vocabulary. Diesel does not "shift but sound".
-    let liquid = truck.liquid.is_some();
+    let vocabulary = truck.cargo_vocabulary();
     if condition < 1.0 {
-        return if liquid { "settled" } else { "secure" }.to_string();
+        return cargo_condition_text(condition, vocabulary).to_string();
     }
     format!(
         "{}, {condition:.0} percent",
-        cargo_condition_text(condition, liquid)
+        cargo_condition_text(condition, vocabulary)
     )
+}
+
+fn min_cap(a: Option<f64>, b: Option<f64>) -> Option<f64> {
+    match (a, b) {
+        (Some(a), Some(b)) => Some(a.min(b)),
+        (Some(cap), None) | (None, Some(cap)) => Some(cap),
+        (None, None) => None,
+    }
 }
 
 impl DrivingState {
@@ -210,7 +218,13 @@ impl DrivingState {
             }
         };
         let speed_mph = self.trip.truck.speed_mph();
+        let ambient = self
+            .trip
+            .weather
+            .temperature_c()
+            .unwrap_or(ff_core::sim::vehicle::AMBIENT_C);
         let t = &mut self.trip.truck;
+        t.ambient_temp_c = ambient;
         t.corner_overspeed_mph =
             advisory_mph.map_or(0.0, |advisory| (speed_mph - advisory).max(0.0));
         // The advisory itself as well as the excess: a liquid load needs the
@@ -240,11 +254,17 @@ impl DrivingState {
 
     pub fn announce_cargo_condition(&mut self, ctx: &mut GameContext) {
         let cargo_damage_pct = self.trip.truck.cargo_damage_pct;
-        let liquid = self.trip.truck.liquid.is_some();
         let outcome = cargo_outcome(cargo_damage_pct);
-        let words = cargo_condition_text(cargo_damage_pct, liquid);
+        let words = cargo_condition_text(cargo_damage_pct, self.trip.truck.cargo_vocabulary());
         ctx.audio.play("ui/warning");
-        let message = if self.terse_speech(ctx) {
+        let message = if self.trip.truck.livestock.is_some() {
+            let terse = self.terse_speech(ctx);
+            ff_core::sim::livestock::cattle_condition_line(
+                cargo_damage_pct,
+                terse,
+                !self.cargo_coaching_said,
+            )
+        } else if self.terse_speech(ctx) {
             let consequence = match outcome {
                 "exception" => "Exception on the bill.",
                 "claim" => "Claim likely.",
@@ -286,9 +306,17 @@ impl DrivingState {
         // this sends, including that first one, carries the pay consequence
         // (an exception, a claim, a refused load), and the category governs
         // the whole line, not just the tail. MONEY, not COACHING.
+        //
+        // Queued, never interrupting. A collision is what usually moves the
+        // load this far, and its "Collision!" line is the one being spoken
+        // when this arrives. Cutting it made the speech layer hand the cut
+        // line back afterwards, so the driver heard the collision twice
+        // (alpha drive sweep, I-55, 2026-12-11). Important, so it waits its
+        // turn rather than being dropped as stale chatter.
         ctx.say_event_with(
             message,
-            SayEvent::new()
+            SayEvent::queued()
+                .priority(EventPriority::Important)
                 .key("cargo_condition")
                 .category(SpeechCategory::Money),
         );
@@ -543,7 +571,7 @@ impl DrivingState {
         if self.pull_over.is_some() {
             return true;
         }
-        if self.phase == DRIVE_PHASE_DELIVERY && self.destination_exit_taken {
+        if self.arrives_by_town_exit() && self.destination_exit_taken {
             let remaining = self.trip.total_miles() - self.trip.position_mi;
             return remaining <= FACILITY_GATE_ZONE_MI;
         }
@@ -551,10 +579,11 @@ impl DrivingState {
     }
 
     pub fn update_damage_cap(&mut self, dt: f64) {
+        let limiter = (self.trip.state_at(None) == BC_STATE_NAME).then_some(BC_LIMITER_MPH);
         let target = self.damage_cap_target();
         let Some(target) = target.filter(|_| !self.limp_cap_suspended()) else {
             self.limp_cap_mph = None;
-            self.trip.truck.speed_cap_mph = None;
+            self.trip.truck.speed_cap_mph = limiter;
             return;
         };
         self.limp_cap_mph = Some(match self.limp_cap_mph {
@@ -564,7 +593,7 @@ impl DrivingState {
             None => target.max(self.trip.truck.speed_mph()),
             Some(cap) => target.max(cap - LIMP_CAP_RAMP_MPH_PER_S * dt),
         });
-        self.trip.truck.speed_cap_mph = self.limp_cap_mph;
+        self.trip.truck.speed_cap_mph = min_cap(self.limp_cap_mph, limiter);
     }
 
     /// Say once per engagement that limp mode, not the grade, owns the target.
@@ -573,9 +602,15 @@ impl DrivingState {
     /// set speed is unreachable for a reason the driver cannot see, so name it
     /// and name what cruise is holding instead.
     pub fn announce_limp_cruise_cap(&mut self, ctx: &mut GameContext) {
+        let Some(limp_cap) = self.limp_cap_mph else {
+            return;
+        };
         let (Some(cap), Some(target)) = (self.trip.truck.speed_cap_mph, self.cruise_mph) else {
             return;
         };
+        if cap + 1e-6 < limp_cap {
+            return;
+        }
         if self.limp_cruise_said {
             return;
         }
@@ -589,6 +624,29 @@ impl DrivingState {
         // easing line -- an assist changing what the truck does is a
         // consequence, not colour (automation-handoff sweep, 2026-08-20, the
         // deferred 2026-08-15 audit).
+        ctx.say_event_with(
+            message,
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Status),
+        );
+    }
+
+    pub fn announce_bc_limiter(&mut self, ctx: &mut GameContext) {
+        if self.bc_limiter_said
+            || self.trip.state_at(None) != BC_STATE_NAME
+            || self.limp_cap_mph.is_some()
+            || !self.trip.truck.speed_governed()
+        {
+            return;
+        }
+        self.bc_limiter_said = true;
+        let message = if self.terse_speech(ctx) {
+            "Limiter, 105 kilometers per hour."
+        } else {
+            "Speed limiter: British Columbia caps heavy trucks at 105 kilometers per hour, about 65 \
+             miles per hour."
+        };
         ctx.say_event_with(
             message,
             SayEvent::queued()
@@ -632,6 +690,7 @@ impl DrivingState {
 
     /// Owner-operator: their truck, their bill, and it is not refusable.
     pub fn roadside_repair_out_of_pocket(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         let cost = self.roadside_service_cost();
@@ -730,12 +789,8 @@ impl DrivingState {
             ctx.control_hint("engine")
         );
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, SayEvent::new().category(SpeechCategory::Safety));
     }
 
@@ -747,6 +802,7 @@ impl DrivingState {
     /// dispatch-trust layer, which reads the event; nothing here terminates
     /// anybody.
     pub fn carrier_grounds_the_tractor(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         {
@@ -872,12 +928,8 @@ impl DrivingState {
             ctx.control_hint("engine")
         );
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, SayEvent::new().category(SpeechCategory::Safety));
     }
 
@@ -976,6 +1028,7 @@ impl DrivingState {
         truck.cargo_damage_pct = old.cargo_damage_pct;
         truck.cargo_fragility = old.cargo_fragility;
         truck.liquid = old.liquid;
+        truck.livestock = old.livestock;
         truck.preventable_damage_pct = old.preventable_damage_pct;
         profile_of(ctx).load_truck_condition(&mut self.trip.truck);
         let damage_pct = self.trip.truck.damage_pct;

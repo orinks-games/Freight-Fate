@@ -16,7 +16,7 @@ use serde_json::Value;
 
 use crate::pyfmt::{fmt_f, round_py_int};
 use crate::speech_pacing::{disposition_for, Disposition, SpeechCategory, DEFAULT_DRIVING_SPEECH};
-use crate::units::{to_distance, MILES_TO_KM};
+use crate::units::{spoken_feet_or_meters, to_distance, MILES_TO_KM};
 
 /// How score readouts balance the descriptive band and the numeric score.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -37,13 +37,63 @@ impl From<ScoreDisplay> for Value {
     }
 }
 
+/// Persisted driving-physics modes: Chill (default) vs Realistic.
+pub const DRIVING_PHYSICS_MODES: [&str; 2] = ["chill", "realistic"];
+
+/// Explicit driving-physics mode controlling cargo shifting, rollover,
+/// tanker surge, trailer sway/whip, slick traction, wear, microsleeps, and
+/// cattle footing.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DrivingPhysicsMode {
+    #[default]
+    Chill,
+    Realistic,
+}
+
+impl DrivingPhysicsMode {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Chill => "chill",
+            Self::Realistic => "realistic",
+        }
+    }
+
+    pub fn from_tag(tag: &str) -> Option<Self> {
+        match tag {
+            "chill" => Some(Self::Chill),
+            "realistic" => Some(Self::Realistic),
+            _ => None,
+        }
+    }
+
+    /// Cycle through physics modes (`Chill <-> Realistic`).
+    pub const fn next(self, direction: i64) -> Self {
+        let _ = direction;
+        match self {
+            Self::Chill => Self::Realistic,
+            Self::Realistic => Self::Chill,
+        }
+    }
+
+    pub const fn is_chill(self) -> bool {
+        matches!(self, Self::Chill)
+    }
+
+    pub const fn is_realistic(self) -> bool {
+        matches!(self, Self::Realistic)
+    }
+}
+
 mod assists;
 mod migrate;
 pub mod paths;
 pub use touch::{DEEP_SWIPE_MAX_POINTS, DEEP_SWIPE_MIN_POINTS, DEEP_SWIPE_STEP_POINTS};
 mod touch;
 mod units;
-pub use assists::AssistStash;
+pub use assists::{
+    AssistStash, SpeedAssistMode, SteeringAssistMode, SPEED_ASSIST_MODES, STEERING_ASSIST_MODES,
+};
 #[cfg(test)]
 mod tests;
 
@@ -96,12 +146,15 @@ pub const SETTINGS_VERSION: i64 = 3;
 /// town and village names are not chatter. They are governed by the
 /// place_callouts ladder instead, because the name that explains a speed
 /// limit drop must survive a player turning the ambient colour off.
-pub const CHATTER_CATEGORY_FIELDS: [(&str, &str); 10] = [
+pub const CHATTER_CATEGORY_FIELDS: [(&str, &str); 11] = [
     ("national_park", "chatter_parks"),
     ("national_forest", "chatter_parks"),
     ("wilderness", "chatter_parks"),
     ("protected_area", "chatter_parks"),
     ("river", "chatter_rivers"),
+    // A named bridge ("Crossing the Confederation Bridge.") is the same
+    // kind of line as a river's, often over the same water.
+    ("bridge", "chatter_rivers"),
     ("mountain_pass", "chatter_passes"),
     ("highway_marker", "chatter_passes"),
     ("museum", "chatter_museums"),
@@ -195,6 +248,7 @@ pub const ACC_GAP_DEFAULT: &str = "normal";
 pub const LANE_CUE_LOUDNESS_MODES: [&str; 3] = ["subtle", "standard", "prominent"];
 pub const DESCENT_SPEED_CONTROL_MODES: [&str; 4] = ["off", "realistic", "balanced", "interactive"];
 pub const PEDAL_LATCH_MODES: [&str; 2] = ["on", "off"];
+pub const ROAD_HAZARD_MODES: [&str; 2] = ["normal", "rare"];
 pub const UPDATE_CHANNELS: [&str; 4] = ["", "stable", "beta", "alpha"];
 
 /// One preset field's value: the assist switches are bools, descent speed
@@ -205,7 +259,7 @@ pub enum AssistValue {
     Mode(&'static str),
 }
 
-pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
+pub const DRIVING_ASSIST_FIELDS: [&str; 11] = [
     "automatic_emergency_braking",
     "lane_departure_warning",
     "stop_and_go_assist",
@@ -219,6 +273,12 @@ pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
     "destination_approach_assist",
     "curve_speed_assist",
     "route_transition_assist",
+    // Automatic wipers match wiper speed to rain and snow. On in All assists,
+    // off in Balanced and Realistic.
+    "auto_wipers",
+    // Automatic climate engages heat and fan speed to clear frost and fog.
+    // On in All assists, off in Balanced and Realistic.
+    "auto_climate",
     // Lane keeping is a preset field like the rest. It used to sit outside
     // them, which is how the preset row came to read "Realistic" over fully
     // automated lane keeping -- the one row a player checks to learn how much
@@ -228,7 +288,7 @@ pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
 
 use AssistValue::{Flag, Mode};
 
-pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
+pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 11]); 3] = [
     (
         "realistic",
         [
@@ -240,6 +300,8 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(false),
             Flag(true),
             Flag(true),
+            Flag(false),
+            Flag(false),
             Mode("off"),
         ],
     ),
@@ -254,6 +316,8 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(true),
             Flag(true),
             Flag(true),
+            Flag(false),
+            Flag(false),
             Mode("partial"),
         ],
     ),
@@ -268,13 +332,15 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(true),
             Flag(true),
             Flag(true),
+            Flag(true),
+            Flag(true),
             Mode("full"),
         ],
     ),
 ];
 
 /// `DRIVING_ASSIST_PRESETS[name]`.
-pub fn driving_assist_preset(name: &str) -> Option<&'static [AssistValue; 9]> {
+pub fn driving_assist_preset(name: &str) -> Option<&'static [AssistValue; 11]> {
     DRIVING_ASSIST_PRESETS
         .iter()
         .find(|(preset, _)| *preset == name)
@@ -305,6 +371,11 @@ macro_rules! settings_fields {
             /// they take the wheel again. Never saved itself.
             #[serde(skip)]
             pub co_driver_stash: Option<Box<AssistStash>>,
+            /// The country the units are judged in right now. Never saved:
+            /// a drive, a city screen or the main menu moves it through
+            /// `Settings::move_units`.
+            #[serde(skip)]
+            pub units_place: crate::units::UnitsPlace,
         }
 
         impl Default for Settings {
@@ -313,6 +384,7 @@ macro_rules! settings_fields {
                     $( $name: ($default).into(), )*
                     lane_keeping_unreadable: false,
                     co_driver_stash: None,
+                    units_place: crate::units::UnitsPlace::default(),
                 }
             }
         }
@@ -354,7 +426,12 @@ settings_fields! {
     /// 2026-08-08: two testers lost real weather to this switch with no
     /// explanation at the weather toggle).
     online_services: bool = true => bool_truthy,
-    imperial_units: bool = true => bool_truthy,
+    /// The Units row: "automatic" (miles in the United States, kilometers
+    /// in Canada), "imperial" or "metric". Read it through
+    /// `Settings::imperial()` or `units()`, which add where the truck is;
+    /// never compare the string. The 1.9 key `imperial_units` is read once
+    /// by the loader and still written for a 1.9 build sharing the file.
+    units: String = "automatic" => str_checked,
     /// The engine voice: "real" plays the multisample recorded-cab ring
     /// (release builds carry the licensed cuts); "classic" keeps the
     /// original single pitched loop for players who prefer the familiar
@@ -415,16 +492,18 @@ settings_fields! {
     /// follows the wall-clock date. Turn this off to let the career calendar
     /// advance while live conditions continue to come from the NWS.
     live_weather_controls_calendar: bool = true => bool_strict,
-    /// hours of service: realistic/relaxed (debug_off is an internal dev
-    /// bypass)
-    hos_mode: String = "realistic" => str_checked,
+    /// hours of service: relaxed (default: 11h drive, 30m break, 10h/8h reset,
+    /// no 14h shift window or weekly cap) or realistic (full FMCSA/Canadian
+    /// window and cycle rules). `debug_off` is an internal dev bypass.
+    hos_mode: String = "relaxed" => str_checked,
     /// Whether score readouts speak both the band and number, only the
     /// number, or only the descriptive band.
     #[serde(default)]
     score_display: ScoreDisplay = ScoreDisplay::Both => score_display,
-    /// Optional early advice from the legal-reach planner. The mandatory
-    /// hours warnings and requested readouts do not depend on this switch.
-    hos_planning_hints: bool = false => bool_strict,
+    /// Early advice from the legal-reach planner (on by default). The
+    /// mandatory hours warnings and requested readouts do not depend on
+    /// this switch.
+    hos_planning_hints: bool = true => bool_strict,
     /// How much of the lane-holding work the truck does. "full" keeps the
     /// truck centred, takes your exits for you, and turns Left and Right
     /// into tap lane changes. "partial" drifts gently and gives you generous
@@ -494,6 +573,13 @@ settings_fields! {
     /// the truth about the ruleset it is running -- the whole point of the
     /// 2026-08-09 ruling.
     driving_assistance_preset: String = "all" => str_checked,
+    /// Independent steering-assist toggle ("manual", "partial", "full", or
+    /// "custom" when individual steering rows diverge). Lets players pair
+    /// lane-centering with manual speed/jake braking, or vice versa.
+    steering_assist_mode: String = "full" => str_checked,
+    /// Independent speed-assist toggle ("manual", "light", "standard",
+    /// "strong", or "custom" when individual speed rows diverge).
+    speed_assist_mode: String = "strong" => str_checked,
     automatic_emergency_braking: bool = true => bool_strict,
     lane_departure_warning: bool = true => bool_strict,
     stop_and_go_assist: bool = true => bool_strict,
@@ -610,7 +696,8 @@ settings_fields! {
     chatter_billboards: bool = true => bool_strict,
     /// Place names along the road. "sparse" speaks only the names that
     /// explain a speed limit change ("Entering Strawberry" right before the
-    /// 35); "all" adds the towns the route passes; "off" silences place
+    /// 35) or name a held passed town (`sim::town_pass`); "all" adds the
+    /// towns the route passes; "off" silences place
     /// names entirely. The full baked place layer is never read aloud at any
     /// tier -- it exists to answer on-demand orientation questions.
     place_callouts: String = "sparse" => str_checked,
@@ -716,6 +803,8 @@ settings_fields! {
     /// The same for the iPhone and iPad driving gestures
     /// (`tap=fuel;magic_tap=none`).
     touch_bindings: String = "" => str_plain,
+    /// The same for the gestures in menus (`tap=choose;double_tap=read_again`).
+    touch_menu_bindings: String = "" => str_plain,
     /// Touch feedback on iPhone and iPad gesture recognition.
     touch_haptics: bool = true => bool_strict,
     /// Whether the one-time iOS gesture-practice offer was made.
@@ -784,6 +873,31 @@ settings_fields! {
     /// (`ff_core::touch::recognizer`) instead of UIKit's (Touch gestures,
     /// New gesture reading). Kept until the native one is retired.
     touch_shared_recogniser: bool = false => bool_strict,
+    toggle_pedals: bool = false => bool_truthy,
+    /// The rap station's optional pack: "" never answered, "yes" keep it
+    /// installed, "no" keep it off (`ff_core::radio_rap::install::Choice`).
+    /// The update offer asks only while this is "".
+    radio_rap_pack: String = "" => str_plain,
+    /// The other station packs' choices, "country=yes;blues=no"
+    /// (`ff_core::radio_packs::parse_choices`). The Sticky's stays in
+    /// `radio_rap_pack`, where its answer was saved before the list.
+    radio_pack_choices: String = "" => str_plain,
+    /// The message at start that says where the radio stations are was
+    /// heard (`states::radio_packs_notice` in the game). Shown once.
+    radio_packs_notice_seen: bool = false => bool_strict,
+    /// Driving physics tuning: "chill" (default, forgiving thresholds and
+    /// softened driving hazards) or "realistic" (full strict simulation).
+    driving_physics: String = "chill" => str_checked,
+    /// Matches wiper speed to rain and snow and turns wipers off when dry.
+    /// On in All assists, off in Balanced and Realistic.
+    auto_wipers: bool = true => bool_strict,
+    /// Engages heat and fan speed to clear and prevent frost and fog.
+    /// On in All assists, off in Balanced and Realistic.
+    auto_climate: bool = true => bool_strict,
+    /// Random road hazards frequency ("normal" default or "rare").
+    road_hazards: String = "normal" => str_checked,
+    /// Stereo pan for the driving event voice, -1.0 (left) to 1.0 (right).
+    event_speech_pan: f64 = 0.0 => pan,
 }
 
 impl Settings {
@@ -799,7 +913,23 @@ impl Settings {
     /// coercion the loader applies (`setattr(settings, name, value)`).
     /// `false` when `name` is not a field.
     pub fn set_field(&mut self, name: &str, value: &Value) -> bool {
-        self.assign_raw(name, value)
+        if name == "imperial_units" {
+            // The 1.9 key, still accepted from old scenario scripts: true
+            // holds miles everywhere, false kilometers.
+            let mut imperial = true;
+            migrate::coerce::bool_truthy(&mut imperial, value, name);
+            self.set_units_mode(if imperial {
+                crate::units::UnitsMode::Imperial
+            } else {
+                crate::units::UnitsMode::Metric
+            });
+            return true;
+        }
+        let known = self.assign_raw(name, value);
+        if name == "units" {
+            self.normalize_units();
+        }
+        known
     }
 
     /// Whether the truck holds the lane -- and takes the exits -- itself.
@@ -819,15 +949,24 @@ impl Settings {
         !self.lane_is_automated()
     }
 
+    /// Effective driving physics mode (`Chill` on unrecognized values).
+    pub fn physics_mode(&self) -> DrivingPhysicsMode {
+        DrivingPhysicsMode::from_tag(&self.driving_physics).unwrap_or(DrivingPhysicsMode::Chill)
+    }
+
+    /// Persist a driving physics mode on settings.
+    pub fn set_physics_mode(&mut self, mode: DrivingPhysicsMode) {
+        self.driving_physics = mode.as_str().to_string();
+    }
+
     /// Whether something supplies the wheel a bend asks for, so the truck
-    /// follows the road's curve without the driver steering it: curve
-    /// assistance, or partial lane keeping, which steers through the road's
-    /// curve the same way while lane changes and speed stay the driver's
-    /// (owner ruling, 2026-09-24). Lane keeping off adds nothing, so with
-    /// curve assistance off too the bend is the driver's own wheel; full
-    /// holds the lane outright.
+    /// follows the road's curve without the driver steering it: partial lane
+    /// keeping, or curve assistance when steering assist is not explicitly
+    /// Manual. Pairing Manual steering with Standard/Strong speed assist keeps
+    /// curve braking active while leaving bend steering to the driver.
     pub fn road_steers_the_bend(&self) -> bool {
-        self.curve_speed_assist || self.lane_keeping == "partial"
+        self.lane_keeping == "partial"
+            || (self.curve_speed_assist && self.steering_assist_mode != "manual")
     }
 
     /// The spoken value with the clause that says what it costs you.
@@ -923,6 +1062,13 @@ impl Settings {
 /// captures the player's unit as a `bool` and asks this.
 pub fn distance_text_for(miles: f64, imperial: bool, precise: bool) -> String {
     let value = to_distance(miles, imperial);
+    // A tenth is the least the precise form can say. Under it the tenths
+    // read "0.0 miles" with the thing still ahead ("Coming up: facility gate
+    // in 0.0 miles", alpha 14 sweep, 2026-12-11), so it says round feet or
+    // meters there, the words the gate warning and the stop bar use.
+    if precise && value < 0.1 {
+        return spoken_feet_or_meters(miles.max(0.0), imperial);
+    }
     let unit = if imperial { "mile" } else { "kilometer" };
     let text = if precise {
         fmt_f(value, 1)
@@ -940,9 +1086,15 @@ pub fn distance_text_for(miles: f64, imperial: bool, precise: bool) -> String {
 /// [`Settings::short_distance_text`] with the unit setting passed rather than
 /// borrowed. See [`distance_text_for`].
 pub fn short_distance_text_for(miles: f64, imperial: bool) -> String {
+    // A whole distance is read whole, "2 miles", the way the other lines say
+    // it, never "2.0 miles".
+    let tenths = |miles: f64| {
+        let whole = fmt_f(to_distance(miles, imperial), 1).ends_with(".0");
+        distance_text_for(miles, imperial, !whole)
+    };
     if imperial {
         if miles > 1.125 {
-            return distance_text_for(miles, imperial, true);
+            return tenths(miles);
         }
         let quarters = round_py_int(miles * 4.0).max(1);
         return match quarters {
@@ -950,12 +1102,12 @@ pub fn short_distance_text_for(miles: f64, imperial: bool) -> String {
             2 => "half a mile".to_string(),
             3 => "three quarters of a mile".to_string(),
             4 => "one mile".to_string(),
-            _ => distance_text_for(miles, imperial, true),
+            _ => tenths(miles),
         };
     }
     let km = miles * MILES_TO_KM;
     if km >= 0.95 {
-        return distance_text_for(miles, imperial, true);
+        return tenths(miles);
     }
     let meters = round_py_int(km * 10.0).max(1) * 100;
     format!("{meters} meters")

@@ -1239,7 +1239,9 @@ fn test_the_pickup_progress_summary_speaks_the_players_unit() {
         d.pickup_facility_text(&app.ctx)
     )));
 
-    app.ctx.settings.imperial_units = false;
+    app.ctx
+        .settings
+        .set_units_mode(ff_core::units::UnitsMode::Metric);
     let metric = d.pickup_progress_summary(&app.ctx);
     assert!(metric.contains("kilometers remaining of"));
     assert!(!metric.contains("miles"));
@@ -1320,7 +1322,6 @@ impl Audio for SurgeAudio {
     fn set_engine_duck(&mut self, _duck: f64) {}
     fn set_speech_duck(&mut self, _duck: f64) {}
     fn set_engine_voice(&mut self, _classic: bool) {}
-    fn set_jake_voice(&mut self, _classic: bool) {}
     fn has_asset(&mut self, _key: &str) -> bool {
         true
     }

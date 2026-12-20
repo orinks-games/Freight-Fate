@@ -4,7 +4,7 @@
 //! follows.
 
 use ff_core::pyfmt::{fmt_f, fmt_grouped};
-use ff_core::sim::hos;
+use ff_core::sim::hos::{self, FullNight, RestartOffer, RestartPlace};
 use ff_core::sim::stop_lot::StopLot;
 use ff_core::sim::trip_models::RoadStop;
 use ff_core::sim::vehicle::TruckState;
@@ -14,12 +14,14 @@ use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_rest_clock, clock_text, hos_mut_of, poi_ambient_key, profile_mut_of, profile_of,
-    settle_lift_before_sleep, shut_down_engine, FacilityEngine, MOTEL_COST,
+    advance_rest_clock, clock_text, full_night_of, hos_mut_of, hos_of, poi_ambient_key,
+    profile_mut_of, profile_of, settle_lift_before_sleep, shut_down_engine, FacilityEngine,
+    MOTEL_COST,
 };
 use crate::states::driving_menu_states::{keep_rows, DriveRef};
 use crate::states::driving_rest_states::back_on_the_road_line;
 use crate::states::driving_rest_states::fuel_pump::FuelPump;
+use crate::states::driving_rest_states::rest_stop::restart::{can_pay_for_room, rest_out_restart};
 use crate::states::driving_rest_states::short_stay::{ShortStay, BREAK_ROW, FOOD_ROW};
 use crate::states::driving_rest_states::shoulder::ShoulderSleepConfirmationState;
 use crate::states::driving_rest_states::RestFocus;
@@ -136,19 +138,38 @@ impl ParkingFullState {
             })
             .help("Back to the road for the next rest stop."),
         );
-        items.push(
-            MenuItem::new(
+        // Under Canadian rules on a road that stays in Canada, 8 hours off
+        // resets the clocks (SOR/2005-313 s.13), so the motel sells an 8-hour
+        // night there: each its own line.
+        let (motel_label, motel_help) = if full_night_of(ctx, d) == FullNight::EightHours {
+            (
+                format!(
+                    "Motel room: sleep 8 hours for {} dollars",
+                    fmt_f(MOTEL_COST, 0)
+                ),
+                "A motel near the exit, paid from your own pocket. Legal 8-hour reset, and \
+                 sleep takes off 8 points of fatigue an hour.",
+            )
+        } else {
+            (
                 format!(
                     "Motel room: sleep 10 hours for {} dollars",
                     fmt_f(MOTEL_COST, 0)
                 ),
-                |s: &mut Self, ctx| s.motel(ctx),
-            )
-            .help(
                 "A motel near the exit, paid from your own pocket. Legal 10-hour reset, and \
                  sleep takes off 8 points of fatigue an hour.",
-            ),
-        );
+            )
+        };
+        items.push(MenuItem::new(motel_label, |s: &mut Self, ctx| s.motel(ctx)).help(motel_help));
+        // The restart is the motel's too: a full lot has nowhere to park
+        // for it. One pick, as the room's night.
+        let offer = hos_of(ctx).restart_offer(&ctx.settings.hos_mode);
+        if let (Some(label), Some(help)) = (
+            offer.label(RestartPlace::Motel),
+            offer.help(RestartPlace::Motel),
+        ) {
+            items.push(MenuItem::new(label, |s: &mut Self, ctx| s.motel_restart(ctx)).help(help));
+        }
         items.push(
             MenuItem::new("Park on the shoulder and sleep", |s: &mut Self, ctx| {
                 s.shoulder(ctx)
@@ -193,12 +214,15 @@ impl ParkingFullState {
             // because the driver bedded down in a motel instead of the
             // sleeper.
             let engine_off = shut_down_engine(d, ctx);
-            advance_rest_clock(d, ctx, hos::SLEEP_MIN, None, "");
+            let night = full_night_of(ctx, d);
+            let reset_min = night.minutes();
+            let canadian_reset = night == FullNight::EightHours;
+            advance_rest_clock(d, ctx, reset_min, None, "");
             settle_lift_before_sleep(d, ctx);
-            hos_mut_of(ctx).sleep();
+            hos_mut_of(ctx).rest_reset(night);
             {
                 let p = profile_mut_of(ctx);
-                p.fatigue = hos::rest_sleep(p.fatigue, hos::SLEEP_MIN);
+                p.fatigue = hos::rest_sleep(p.fatigue, reset_min);
             }
             let snapshot = d.snapshot(ctx);
             {
@@ -208,22 +232,38 @@ impl ParkingFullState {
             }
             let money = profile_of(ctx).money();
             let control_hint = ff_core::speech_text::sentence_start(&ctx.control_hint("engine"));
-            let text = format!(
-                "{engine_off}Motel, {} dollars, 10 hours. {}. Driving and duty clocks reset. \
-                 {} dollars. {} starts the engine.",
-                fmt_grouped(MOTEL_COST, 0),
-                clock_text(d.trip.local_hour()),
-                fmt_grouped(money, 0),
-                control_hint
-            );
+            let text = if canadian_reset {
+                format!(
+                    "{engine_off}Motel, {} dollars, 8 hours. {}. {} \
+                     {} dollars. {} starts the engine.",
+                    fmt_grouped(MOTEL_COST, 0),
+                    clock_text(d.trip.local_hour()),
+                    ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
+                    fmt_grouped(money, 0),
+                    control_hint
+                )
+            } else {
+                format!(
+                    "{engine_off}Motel, {} dollars, 10 hours. {}. {} \
+                     {} dollars. {} starts the engine.",
+                    fmt_grouped(MOTEL_COST, 0),
+                    clock_text(d.trip.local_hour()),
+                    ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
+                    fmt_grouped(money, 0),
+                    control_hint
+                )
+            };
             let starts = format!("{control_hint} starts the engine.");
             let text = d.without_key_hint(ctx, text, &starts);
-            d.with_touch_sentence(
-                ctx,
-                text,
-                &starts,
-                "Turn two fingers right to start the engine.",
-            )
+            let touch = ctx
+                .touch_line(
+                    crate::bindings::TouchCommand::StartEngine,
+                    crate::bindings::TouchForm::Opening,
+                    "Turn two fingers right to start the engine.",
+                    |gesture| format!("{gesture} to start the engine."),
+                )
+                .unwrap_or_default();
+            d.with_touch_sentence(ctx, text, &starts, &touch)
         }) else {
             return;
         };
@@ -237,16 +277,43 @@ impl ParkingFullState {
         // stop has no beds, so the lot night IS a bunk night.
     }
 
+    /// The restart in a motel room: paid a night's room a day, rested in
+    /// one pick, then back to the road like the room's night.
+    fn motel_restart(&mut self, ctx: &mut GameContext) {
+        let offer = hos_of(ctx).restart_offer(&ctx.settings.hos_mode);
+        if offer == RestartOffer::None || !can_pay_for_room(ctx, offer) {
+            return;
+        }
+        let Some(text) = self.driving.clone().with(ctx, |d, ctx| {
+            rest_out_restart(d, ctx, offer, RestartPlace::Motel)
+        }) else {
+            return;
+        };
+        self.save_here(ctx, true);
+        ctx.audio.play("ui/notify");
+        ctx.pop_state();
+        ctx.say_with(text, Say::new());
+        ctx.award_restart_badges(false);
+    }
+
     fn shoulder(&mut self, ctx: &mut GameContext) {
         let reason = format!(
             "The truck parking at {} is full tonight.",
             self.stop.spoken_name()
         );
+        let deadline_running = self
+            .driving
+            .read(|d| {
+                !d.job.personal_road_trip
+                    && d.phase != crate::states::driving_core::DRIVE_PHASE_PICKUP
+            })
+            .unwrap_or(true);
         let state = ShoulderSleepConfirmationState::from_menu(
             self.driving.clone(),
             &reason,
             Some(self.stop.at_mi),
-        );
+        )
+        .with_deadline_running(deadline_running);
         ctx.push_state(state);
     }
 

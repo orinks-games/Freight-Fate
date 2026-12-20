@@ -172,7 +172,7 @@ impl DrivingState {
             // at 900 feet, and "1000 feet." there is a distance that is not
             // true (review of the realistic exit, 2026-09-24).
             let gap_mi = ramp_mi - RAMP_ACCESS_MI;
-            let unit_mi = if ctx.settings.imperial_units {
+            let unit_mi = if ctx.settings.imperial() {
                 1.0 / 5280.0
             } else {
                 1.0 / 1609.344
@@ -234,7 +234,8 @@ impl DrivingState {
                 }
                 self.trip.position_mi = self.trip.total_miles();
                 self.trip.finished = true;
-                self.open_facility_arrival(ctx);
+                // The dock on a delivery, the check-in on a pickup.
+                self.open_ready_facility_arrival(ctx);
             } else {
                 self.open_poi_stop(ctx, &stop, true, None);
             }
@@ -329,6 +330,9 @@ impl DrivingState {
         self.ramp_stop = None;
         self.ramp_end_said = false;
         self.ramp_arrival_grace_s = 0.0;
+        self.destination_arrival_active = false;
+        self.destination_assist_brake = 0.0;
+        self.selected_stop_assist_brake = 0.0;
         let planned = self.trip.is_planned(&stop);
         if planned {
             self.trip.planned_stop_key = None;
@@ -740,7 +744,15 @@ impl DrivingState {
             // The identical core line keeps the flow predictable by ear; a
             // repeat miss earns help, not scolding.
             if self.driving_hints(ctx) && ctx.touch_hints() {
-                message.push_str(" Swipe down and hold to brake well before it.");
+                let brake = ctx
+                    .touch_action_line(
+                        crate::bindings::Action::Brake,
+                        crate::bindings::TouchForm::Opening,
+                        " Swipe down and hold to brake well before it.",
+                        |brake| format!(" {brake} to brake well before it."),
+                    )
+                    .unwrap_or_else(|| " Brake well before it.".to_string());
+                message.push_str(&brake);
             } else if self.driving_hints(ctx) {
                 message.push_str(&format!(
                     " Brake with {} well before it.",
@@ -768,6 +780,7 @@ impl DrivingState {
     pub fn update_selected_stop_assist(&mut self, ctx: &mut GameContext) -> bool {
         let on_streets = self.stop_chain.is_some();
         let Some(stop) = self.ramp_stop.clone().or_else(|| self.stop_chain.clone()) else {
+            self.selected_stop_assist_brake = 0.0;
             return false;
         };
         let selected = self.selected_stop_assist_armed
@@ -776,12 +789,14 @@ impl DrivingState {
         if !(selected || self.scale_stop_is_assisted(ctx, &stop))
             || (!on_streets && !self.ramp_terminal_done)
         {
+            self.selected_stop_assist_brake = 0.0;
             return false;
         }
         if !on_streets
             && (self.ramp_mi.is_some_and(|mi| mi <= -RAMP_OVERSHOOT_MI)
                 || self.stop_chain_route(&stop).is_some())
         {
+            self.selected_stop_assist_brake = 0.0;
             return false;
         }
         let gap_mi = if on_streets {
@@ -794,6 +809,7 @@ impl DrivingState {
             self.trip.truck.throttle = 0.0;
             self.trip.truck.brake = 1.0;
             self.trip.truck.set_parking_brake();
+            self.selected_stop_assist_brake = 0.0;
             self.finish_stop_chain(ctx);
             self.ramp_mi = None;
             self.ramp_stop = None;
@@ -806,7 +822,9 @@ impl DrivingState {
         }
         if speed <= DOCKING_MAX_MPH {
             // Stopped short of the entrance: never trap the driver in a brake
-            // hold. The ramp guidance tells them to pull ahead.
+            // hold. Clear the servo state too so the next creep frame does not
+            // bypass the trigger threshold and re-apply the brake in a loop.
+            self.selected_stop_assist_brake = 0.0;
             self.trip.truck.brake = 0.0;
             return false;
         }

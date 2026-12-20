@@ -113,7 +113,7 @@ impl DrivingState {
     /// The length of the road signed at the gate speed: the trip's own yard
     /// or gate zone once posted, else the one the run would post. None at all
     /// on a street chain whose gate stands on the street itself.
-    fn gate_zone_length_mi(&self) -> f64 {
+    pub(crate) fn gate_zone_length_mi(&self) -> f64 {
         let zone = match self.trip.gate_zone() {
             Some(zone) => zone.clone(),
             None if self.trip.has_street_detail() => return 0.0,
@@ -296,17 +296,26 @@ impl DrivingState {
     /// drive that burns its own fuel (the chain checkpoint turn back).
     pub fn charge_scripted_hours(&mut self, ctx: &mut GameContext, minutes: f64) {
         let end_hour = self.absolute_game_hour(ctx, None);
+        let duty_status = if self.road_trip_off_duty(ctx) {
+            "off_duty"
+        } else {
+            "driving"
+        };
         record_duty_interval(
             self,
             ctx,
             end_hour - minutes / 60.0,
             end_hour,
-            "driving",
+            duty_status,
             "",
             None,
         );
-        // A turnaround is driving time on every commercial reposition.
-        hos_mut_of(ctx).drive(minutes);
+        if self.road_trip_off_duty(ctx) {
+            hos_mut_of(ctx).exempt(minutes);
+        } else {
+            // A turnaround is driving time on every commercial reposition.
+            hos_mut_of(ctx).drive(minutes);
+        }
         let fatigue_mult = tuning_for_time_scale(self.trip.time_scale).fatigue_rate;
         let night = is_night(self.trip.local_hour());
         let now_h = self.absolute_game_hour(ctx, None);
@@ -358,7 +367,14 @@ impl DrivingState {
             // The identical core line keeps the flow predictable by ear; a
             // repeat miss earns help, not scolding.
             if self.driving_hints(ctx) && ctx.touch_hints() {
-                message += " Swipe down and hold to brake well before the gate.";
+                message += &ctx
+                    .touch_action_line(
+                        crate::bindings::Action::Brake,
+                        crate::bindings::TouchForm::Opening,
+                        " Swipe down and hold to brake well before the gate.",
+                        |brake| format!(" {brake} to brake well before the gate."),
+                    )
+                    .unwrap_or_else(|| " Brake well before the gate.".to_string());
             } else if self.driving_hints(ctx) {
                 message += &format!(
                     " Brake with {} well before the gate.",

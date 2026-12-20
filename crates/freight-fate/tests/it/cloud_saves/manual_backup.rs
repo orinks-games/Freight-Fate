@@ -16,7 +16,9 @@ fn test_backup_now_skips_the_debounce() {
     // No debounce wait: the attempt went out inside the call.
     assert_eq!(transport.posts().len(), 1);
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
     assert_eq!(revision_of(&service, "Road Star"), Some(1));
@@ -43,7 +45,9 @@ fn test_backup_now_bypasses_the_transient_retry_backoff() {
         .unwrap();
     assert_eq!(transport.posts().len(), 2);
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
 }
@@ -57,7 +61,7 @@ fn test_backup_now_reports_content_already_on_the_server() {
     drain(&service, &clock);
 
     transport.set_reply(Some(json!({
-        "saves": [{"saveName": "Road Star", "revision": 1}]
+        "saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 1}]
     })));
 
     let token = service
@@ -67,7 +71,9 @@ fn test_backup_now_reports_content_already_on_the_server() {
     assert_eq!(transport.posts().len(), 1); // the content-hash skip still holds
     assert_eq!(transport.request_count(), 2); // upload, then a fresh cloud revision check
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("unchanged")
     );
 }
@@ -82,7 +88,9 @@ fn test_backup_now_reports_a_rejection_with_its_reason() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("rejected:invalid_achievement")
     );
 }
@@ -99,7 +107,9 @@ fn test_backup_now_reports_the_auth_family() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("auth")
     );
 }
@@ -116,7 +126,9 @@ fn test_backup_now_reports_network_trouble_and_keeps_retrying() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("network")
     );
     // The snapshot stays queued for the background retry cadence.
@@ -136,10 +148,14 @@ fn test_backup_now_records_a_fresh_conflict() {
         .unwrap();
 
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("conflict")
     );
-    assert!(service.conflicts().contains_key("Road Star"));
+    assert!(service
+        .conflicts()
+        .contains_key(&cloud_slot_name("Road Star")));
 }
 
 #[test]
@@ -147,7 +163,7 @@ fn test_backup_now_respects_a_recorded_conflict() {
     // The conflict guard is unchanged: a live cloud copy still blocks the
     // upload -- but the manual attempt reports it instead of staying silent.
     let transport = RoutedTransport::new(
-        json!({"ok": true, "saves": [{"saveName": "Road Star", "revision": 40}]}),
+        json!({"ok": true, "saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 40}]}),
         None,
     );
     let service = make_service_with(
@@ -158,7 +174,7 @@ fn test_backup_now_respects_a_recorded_conflict() {
     );
     service
         .sync_state()
-        .record_conflict("Road Star", &conflict_map(Some(40)));
+        .record_conflict(&cloud_slot_name("Road Star"), &conflict_map(Some(40)));
 
     let token = service
         .backup_now("Road Star", profile("Road Star", 5000.0))
@@ -166,7 +182,9 @@ fn test_backup_now_respects_a_recorded_conflict() {
 
     assert!(transport.posts().is_empty());
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("conflict")
     );
 }
@@ -191,11 +209,15 @@ fn test_outcome_for_ignores_results_from_an_earlier_attempt() {
         .backup_now("Road Star", profile("Road Star", 5000.0))
         .unwrap();
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
     // A later attempt's poller never hears the old result.
-    assert!(service.outcome_for("Road Star", token + 1).is_none());
+    assert!(service
+        .outcome_for(&cloud_slot_name("Road Star"), token + 1)
+        .is_none());
 }
 
 #[test]
@@ -251,7 +273,9 @@ fn test_an_upload_in_flight_when_save_is_pressed_keeps_its_own_verdict() {
                                            // background token no watch ever matches.
     let token = tokens.lock().unwrap()[0];
     assert_eq!(
-        service.outcome_for("Road Star", token).as_deref(),
+        service
+            .outcome_for(&cloud_slot_name("Road Star"), token)
+            .as_deref(),
         Some("accepted")
     );
 }
@@ -305,7 +329,7 @@ fn test_terminal_save_says_when_the_latest_save_is_already_backed_up() {
     State::update(&mut menu, &mut app.ctx, 0.0);
 
     transport.set_reply(Some(json!({
-        "saves": [{"saveName": "Road Star", "revision": 1}]
+        "saves": [{"saveName": cloud_slot_name("Road Star"), "revision": 1}]
     })));
 
     app.clear_speech();

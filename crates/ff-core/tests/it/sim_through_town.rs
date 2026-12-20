@@ -47,6 +47,7 @@ fn reach(postings: &[(f64, f64)], bends: &[(f64, f64)], limit_mi: f64) -> f64 {
     let (raw, bend, limit_mi) = scan(postings, bends, limit_mi);
     Side {
         limit_mi,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*raw,
         town_bend: &*bend,
     }
@@ -93,6 +94,7 @@ fn nothing_off_the_interstate_makes_no_window() {
     let (raw, bend, limit_mi) = scan(&[(0.0, 65.0)], &[], THROUGH_TOWN_REACH_MI);
     let side = Side {
         limit_mi,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*raw,
         town_bend: &*bend,
     };
@@ -105,12 +107,14 @@ fn a_posted_50_outside_the_window_is_kept_and_the_held_limit_follows_it() {
     let (raw, bend, limit_mi) = scan(&[(0.0, 30.0), (1.0, 50.0), (5.0, 70.0)], &[], 10.0);
     let on = Side {
         limit_mi,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*raw,
         town_bend: &*bend,
     };
     let (back_raw, back_bend, _) = scan(&[(0.0, 30.0), (0.5, 70.0)], &[], 10.0);
     let back = Side {
         limit_mi,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*back_raw,
         town_bend: &*back_bend,
     };
@@ -128,11 +132,13 @@ fn the_held_limit_follows_a_posted_55_on_one_side() {
     let (on_raw, on_bend, _) = scan(&[(0.0, 35.0), (0.8, 70.0)], &[], 10.0);
     let back = Side {
         limit_mi: 10.0,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*back_raw,
         town_bend: &*back_bend,
     };
     let on = Side {
         limit_mi: 10.0,
+        street_mph: THROUGH_TOWN_STREET_MPH,
         raw: &*on_raw,
         town_bend: &*on_bend,
     };
@@ -161,6 +167,122 @@ fn a_street_posting_running_out_to_the_ramp_is_taken_in() {
         THROUGH_TOWN_REACH_MI,
     );
     assert!(near(got, 3.4), "{got}");
+}
+
+#[test]
+fn each_side_reads_streets_at_its_own_threshold_and_floors_the_held_limit() {
+    use ff_core::sim::through_town::{street_mph, CANADA_STREET_KMH, HIGHWAY_STREET_MPH};
+    use ff_core::units::MILES_TO_KM;
+    assert_eq!(street_mph(true, false), THROUGH_TOWN_STREET_MPH);
+    assert_eq!(street_mph(false, false), HIGHWAY_STREET_MPH);
+    assert_eq!(street_mph(false, true) * MILES_TO_KM, CANADA_STREET_KMH);
+    let side = |postings: &[(f64, f64)], street: f64| {
+        let (raw, bend, limit_mi) = scan(postings, &[], 10.0);
+        (raw, bend, limit_mi, street)
+    };
+    let reach_of = |(raw, bend, limit_mi, street): &(Raw, Bend, f64, f64)| {
+        Side {
+            limit_mi: *limit_mi,
+            street_mph: *street,
+            raw: &**raw,
+            town_bend: &**bend,
+        }
+        .reach(THROUGH_TOWN_GAP_MI)
+    };
+    // A 45 is a US route's own zone and an Interstate's street.
+    assert_eq!(reach_of(&side(&[(0.0, 45.0), (3.0, 65.0)], 45.0)), 0.0);
+    assert!(near(
+        reach_of(&side(&[(0.0, 40.0), (3.0, 65.0)], 45.0)),
+        2.95
+    ));
+    // In Canada a 70 km/h stays and a 60 km/h is a street.
+    let kmh = |k: f64| k / MILES_TO_KM;
+    let canada = street_mph(false, true);
+    assert_eq!(
+        reach_of(&side(&[(0.0, kmh(70.0)), (3.0, kmh(90.0))], canada)),
+        0.0
+    );
+    assert!(near(
+        reach_of(&side(&[(0.0, kmh(60.0)), (3.0, kmh(90.0))], canada)),
+        2.95
+    ));
+    // Interstate behind, a US route on: each side's posting outside is
+    // raised to its own floor, then the lower is held.
+    let back = side(&[(0.0, 30.0), (1.0, 40.0)], THROUGH_TOWN_STREET_MPH);
+    let on = side(&[(0.0, 30.0), (1.0, 40.0), (2.0, 60.0)], HIGHWAY_STREET_MPH);
+    let back_side = Side {
+        limit_mi: 1.5,
+        street_mph: back.3,
+        raw: &*back.0,
+        town_bend: &*back.1,
+    };
+    let on_side = Side {
+        limit_mi: 10.0,
+        street_mph: on.3,
+        raw: &*on.0,
+        town_bend: &*on.1,
+    };
+    let (_, _, held, from_on) =
+        passed_window(&back_side, &on_side, THROUGH_TOWN_GAP_MI).expect("a window");
+    assert_eq!(
+        held, THROUGH_TOWN_STREET_MPH,
+        "the back side's 40 raised to 50"
+    );
+    assert!(!from_on);
+    // A Canadian side raised to its floor holds a round 70 km/h.
+    let (craw, cbend, _) = scan(&[(0.0, kmh(50.0)), (1.0, kmh(60.0))], &[], 10.0);
+    let canada_side = Side {
+        limit_mi: 1.5,
+        street_mph: canada,
+        raw: &*craw,
+        town_bend: &*cbend,
+    };
+    let (_, _, held, _) =
+        passed_window(&canada_side, &canada_side, THROUGH_TOWN_GAP_MI).expect("a window");
+    assert_eq!(held * MILES_TO_KM, CANADA_STREET_KMH);
+}
+
+#[test]
+fn a_bend_that_costs_at_the_held_limit_keeps_the_roads_posting() {
+    use ff_core::sim::through_town::{reach_short_of_bends, SideBend};
+    use ff_core::sim::trip_models::approach_shed_mi;
+    let bend = |near_mi: f64, safe_mph: f64| SideBend {
+        near_mi,
+        far_mi: near_mi + 0.05,
+        safe_mph,
+        posting_mph: 35.0,
+        town: false,
+    };
+    // A gentle bend changes nothing.
+    assert_eq!(
+        reach_short_of_bends(4.0, 55.0, &[bend(2.0, 80.0)], true),
+        4.0
+    );
+    // Driving away from the node the truck sheds to it first.
+    let got = reach_short_of_bends(4.0, 55.0, &[bend(3.0, 40.0)], true);
+    let want = 3.0 - 0.1 - approach_shed_mi(55.0, 35.0);
+    assert!((got - want).abs() < 1e-9, "{got} {want}");
+    // Driving in, it meets the bend from the posting outside.
+    let got = reach_short_of_bends(4.0, 55.0, &[bend(3.0, 40.0)], false);
+    assert!((got - 2.9).abs() < 1e-9, "{got}");
+    // One at the node leaves that side nothing; one past the reach, all.
+    assert_eq!(
+        reach_short_of_bends(4.0, 55.0, &[bend(0.0, 30.0)], false),
+        0.0
+    );
+    assert_eq!(
+        reach_short_of_bends(4.0, 55.0, &[bend(5.0, 30.0)], true),
+        4.0
+    );
+    // A town bend inside the window leaves the road with it, until a cut
+    // for a mainline bend leaves it outside; then it is kept too.
+    let corner = SideBend {
+        town: true,
+        ..bend(2.97, 20.0)
+    };
+    assert_eq!(reach_short_of_bends(4.0, 55.0, &[corner], false), 4.0);
+    let got = reach_short_of_bends(4.0, 55.0, &[corner, bend(3.0, 40.0)], false);
+    assert!((got - 2.87).abs() < 1e-9, "{got}");
 }
 
 // -- Routes, synthetic -------------------------------------------------------
@@ -212,54 +334,42 @@ fn sample(at_mi: f64, mph: f64) -> SpeedLimitSample {
 }
 
 #[test]
-fn a_town_on_a_us_route_keeps_its_limit_and_an_interstate_does_not() {
+fn a_town_on_a_us_route_gets_a_window_like_an_interstate() {
+    // A 30 on either side of the city is its streets, on any highway.
     let into_town = || vec![sample(0.0, 65.0), sample(57.0, 30.0)];
     let out_of_town = || vec![sample(0.0, 30.0), sample(2.0, 65.0)];
+    for highway in ["US-24", "I-74"] {
+        let trip = two_leg_trip(highway, into_town(), out_of_town());
+        assert_eq!(
+            trip.through_towns.len(),
+            1,
+            "{highway}: {:?}",
+            trip.through_towns
+        );
+        assert_eq!(trip.corridor_limit_at(59.0), 65.0, "{highway}");
+        assert_eq!(trip.corridor_limit_at(61.0), 65.0, "{highway}");
+        // Past the window the leg reads as it did.
+        assert_eq!(trip.corridor_limit_at(70.0), 65.0, "{highway}");
+    }
+}
+
+#[test]
+fn a_45_near_the_city_is_a_us_routes_own_zone_and_an_interstates_street() {
+    let into_town = || vec![sample(0.0, 65.0), sample(57.0, 45.0)];
+    let out_of_town = || vec![sample(0.0, 45.0), sample(2.0, 65.0)];
     let us = two_leg_trip("US-24", into_town(), out_of_town());
-    assert!(us.through_towns.is_empty());
-    assert_eq!(us.corridor_limit_at(59.0), 30.0);
-    assert_eq!(us.corridor_limit_at(61.0), 30.0);
+    assert!(us.through_towns.is_empty(), "{:?}", us.through_towns);
+    assert_eq!(us.corridor_limit_at(59.0), 45.0);
+    assert_eq!(us.corridor_limit_at(61.0), 45.0);
     let interstate = two_leg_trip("I-74", into_town(), out_of_town());
-    assert_eq!(
-        interstate.through_towns.len(),
-        1,
-        "{:?}",
-        interstate.through_towns
-    );
     assert_eq!(interstate.corridor_limit_at(59.0), 65.0);
     assert_eq!(interstate.corridor_limit_at(61.0), 65.0);
-    // Past the window the leg reads as it did.
-    assert_eq!(interstate.corridor_limit_at(70.0), 65.0);
 }
 
 // -- Routes, real ------------------------------------------------------------
 
-/// Chicago to St. Louis on I-55 through Bloomington and Springfield. The
-/// map's own first route is the one leg, which passes no city.
 fn chicago_st_louis() -> Trip {
-    let route = route_from_cities(
-        world(),
-        &[
-            "chicago_il_us",
-            "bloomington_il_us",
-            "springfield_il_us",
-            "st_louis_mo_us",
-        ],
-    );
-    let mut truck = TruckState::default();
-    truck.transmission.automatic = true;
-    truck.start_engine();
-    let mut trip = Trip::new(
-        route,
-        truck,
-        weather("great_lakes", 1),
-        TripOptions {
-            world: Some(world()),
-            ..TripOptions::seeded(1)
-        },
-    );
-    trip.traffic_manager.rolling_bubble = false;
-    trip
+    make_trip(world(), "chicago_il_us", "st_louis_mo_us", 1)
 }
 
 fn exit_mile(trip: &Trip) -> f64 {
@@ -272,15 +382,23 @@ fn exit_mile(trip: &Trip) -> f64 {
 #[test]
 fn chicago_to_st_louis_holds_highway_speed_past_joliet_and_bloomington() {
     let trip = chicago_st_louis();
-    // Joliet is not a city on this map: the first leg passes it.
+    assert_eq!(
+        trip.route.cities,
+        [
+            "chicago_il_us",
+            "joliet_il_us",
+            "bloomington_il_us",
+            "springfield_il_us",
+            "st_louis_mo_us"
+        ]
+    );
     let exit = exit_mile(&trip);
     let mut mile = 0.0;
     let mut low = Vec::new();
     while mile < exit {
         let limit = trip.corridor_limit_at(mile);
-        // The first 2.75 miles are Chicago's own streets, driven to the
-        // on-ramp.
-        if mile >= 2.75 && limit < THROUGH_TOWN_STREET_MPH {
+        // The first mile is Chicago's own streets, driven to the on-ramp.
+        if mile >= 1.0 && limit < THROUGH_TOWN_STREET_MPH {
             low.push(format!("{mile:.1}: {limit}"));
         }
         let open_road = (40.0..=56.0).contains(&mile) || (126.0..=146.0).contains(&mile);
@@ -301,34 +419,31 @@ fn chicago_to_st_louis_holds_the_interstate_posting_at_springfield() {
     let springfield = trip
         .through_towns
         .iter()
-        .find(|w| w.node == 2)
+        .find(|w| w.node == 3)
         .expect("a window at Springfield");
     assert!(springfield.held_mph >= 55.0, "{springfield:?}");
-    assert!(trip.corridor_limit_at(205.0) >= 55.0);
+    assert!(trip.corridor_limit_at(210.0) >= 55.0);
 }
 
 #[test]
 fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
     let trip = chicago_st_louis();
-    let bloomington = trip
+    let joliet = trip
         .through_towns
         .iter()
         .find(|w| w.node == 1)
-        .expect("a window at Bloomington")
+        .expect("a window at Joliet")
         .clone();
     let cue = trip
         .navigation_cues
         .iter()
         .find(|c| c.key == "continue:1")
-        .expect("the continue cue toward Springfield");
-    assert!(
-        (cue.at_mi - (bloomington.to_mi + 0.1)).abs() < 1e-9,
-        "{cue:?}"
-    );
+        .expect("the continue cue toward Bloomington");
+    assert!((cue.at_mi - (joliet.to_mi + 0.1)).abs() < 1e-9, "{cue:?}");
     let left = trip.leg_starts[2] - cue.at_mi;
     assert!(
         cue.text.contains(&format!(
-            "for {} toward Springfield",
+            "for {} toward Bloomington",
             trip.distance_text(left)
         )),
         "{} ({left:.2} miles left)",
@@ -347,15 +462,10 @@ fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
 }
 
 #[test]
-fn a_trip_that_ends_in_bloomington_holds_highway_speed_to_its_exit() {
-    let trip = make_trip(world(), "chicago_il_us", "bloomington_il_us", 1);
-    assert!(trip
-        .through_towns
-        .iter()
-        .any(|w| w.kind == ThroughTownKind::Arrival));
+fn a_trip_that_ends_in_joliet_holds_highway_speed_to_its_exit() {
+    let trip = make_trip(world(), "chicago_il_us", "joliet_il_us", 1);
     let exit = exit_mile(&trip);
-    // Past Chicago's own streets to the on-ramp.
-    let mut mile = 2.75;
+    let mut mile = 1.0;
     while mile < exit {
         assert!(trip.corridor_limit_at(mile) >= 55.0, "{mile:.1}");
         mile += 0.1;
@@ -404,7 +514,7 @@ fn a_trip_out_of_bloomington_reads_highway_speed_past_the_on_ramp() {
 fn an_in_town_arrival_keeps_its_town_limit() {
     for (from, to) in [
         ("casa_grande_az_us", "globe_az_us"),
-        ("little_rock_ar_us", "jonesboro_ar_us"),
+        ("yuma_az_us", "buckeye_az_us"),
     ] {
         let trip = make_trip(world(), from, to, 1);
         assert!(
@@ -425,18 +535,16 @@ fn an_in_town_arrival_keeps_its_town_limit() {
         assert_eq!(trip.corridor_limit_at(end), trip.raw_corridor_limit_at(end));
         assert!(trip.corridor_limit_at(end) < 45.0, "{from} to {to}");
     }
-    // Little Rock to Jonesboro is I-40: an Interstate that ends in town.
-    let trip = make_trip(world(), "little_rock_ar_us", "jonesboro_ar_us", 1);
+    // Yuma to Buckeye is I-8 and I-10: an Interstate that ends in town.
+    let trip = make_trip(world(), "yuma_az_us", "buckeye_az_us", 1);
     assert_eq!(highway_class(&trip.route.legs[0].highway), "interstate");
 }
 
 #[test]
-fn a_town_between_two_us_routes_keeps_its_limit() {
-    // Clovis, New Mexico, between US-70 and US-60.
-    let route = route_from_cities(
-        world(),
-        &["roswell_nm_us", "clovis_nm_us", "amarillo_tx_us"],
-    );
+fn a_town_between_two_us_routes_holds_the_highway_past_it() {
+    // Clovis, New Mexico, between US-70 and US-84. It read 25 on its
+    // streets at the node.
+    let route = route_from_cities(world(), &["roswell_nm_us", "clovis_nm_us", "lubbock_tx_us"]);
     assert_ne!(highway_class(&route.legs[0].highway), "interstate");
     assert_ne!(highway_class(&route.legs[1].highway), "interstate");
     let trip = Trip::new(
@@ -449,9 +557,15 @@ fn a_town_between_two_us_routes_keeps_its_limit() {
             ..Default::default()
         },
     );
-    assert!(trip.through_towns.is_empty());
     let node = trip.leg_starts[1];
-    assert!(trip.corridor_limit_at(node + 0.1) < 45.0);
+    assert!(trip.raw_corridor_limit_at(node + 0.1) < 45.0);
+    let window = trip
+        .through_towns
+        .iter()
+        .find(|w| w.kind == ThroughTownKind::Passed && w.node == 1)
+        .expect("a window at Clovis");
+    assert!(window.held_mph >= 45.0, "{window:?}");
+    assert!(trip.corridor_limit_at(node + 0.1) >= 45.0);
 }
 
 #[test]
@@ -500,7 +614,7 @@ fn traffic_runs_the_held_limit_inside_a_window() {
         );
     }
     // Joliet and Bloomington: cars and the truck share the posting there.
-    for mile in [47.0, 132.0] {
+    for mile in [47.0, 139.0] {
         assert_eq!(
             trip.traffic_manager.posted_limit_at(mile),
             trip.corridor_limit_at(mile),
@@ -512,7 +626,7 @@ fn traffic_runs_the_held_limit_inside_a_window() {
 // -- The sweep ---------------------------------------------------------------
 
 /// Long Interstate routes across the map, for the sweep.
-const LONG_ROUTES: &[(&str, &str)] = &[
+pub(crate) const LONG_ROUTES: &[(&str, &str)] = &[
     ("chicago_il_us", "st_louis_mo_us"),
     ("chicago_il_us", "dallas_tx_us"),
     ("atlanta_ga_us", "dallas_tx_us"),

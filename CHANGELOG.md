@@ -2,6 +2,338 @@
 
 ## Unreleased
 
+### Compatibility
+
+- **1.9 careers carry over on your first 2.0 start, and the originals stay playable in 1.9.** Continue picks the one you played last.
+- **Carried 1.9 Prairie Link drivers now choose a carrier at the terminal.** Stay with Prairie Link or pick another; money, level, trucks and record stay.
+- **Carried 1.9 careers keep the home city their first delivery left from,** instead of wherever the truck was parked.
+- **Recoverable set-aside 1.9 careers now carry over to 2.0.** Their original files stay untouched.
+- **2.0 careers have their own cloud backups, such as Road Star (Career 2).** Deleting a career removes only its own version's backup.
+- **1.9 cloud backups restored in 2.0 now become 2.0 careers.** Later backups identify the version needed to continue them.
+- **A 1.9 Units choice of imperial becomes Automatic in 2.0.** A choice of metric stays metric.
+
+### Added
+
+- **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
+- **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
+- **Delete account in the Online menu opens the orinks.net account deletion page.**
+- **You can pan the driving voice left or right in Settings, Speech.** Set it from 100 percent left to 100 percent right on supported voices.
+- **Nearly 400 more local AM and FM radio stations now come in across the United States and Quebec.** (Thanks to Jennifer, @lightsrage, #1062.)
+- **You can hear vehicles approach, pass the cab and fall behind.** Headphones make it easier to tell front from back.
+- **Channel 3000 plays Christmas shows, sketches and songs from December 1 through January 1.** Tune to 87.7.
+- **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
+- **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
+- **Alaska's spring weight limits now apply.** From April to mid-June, offers on thawing highways carry lighter loads and name the road.
+- **Alaska Marine Highway ferries carry trucks to Juneau, Ketchikan, Haines and Skagway.** Some loads ride them, and an empty truck can cross too.
+- **The map now follows the Alaska Highway from Blaine through Prince George and Dawson Creek to Whitehorse,** on the real roads, bends and towns.
+- **The map now reaches Fort McMurray, Yellowknife, Prince Rupert, Stewart and Dawson City.** The Deh Cho Bridge charges trucks going north.
+- **The map now crosses western Canada,** from Vancouver to Winnipeg on the Trans-Canada and Yellowhead highways, with six more border crossings.
+- **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
+- **The map now joins Winnipeg to Thunder Bay, Sault Ste. Marie, Timmins and North Bay** on Highways 17 and 11.
+- **The map now reaches The Pas, Flin Flon, Dauphin, Swan River, Chapleau and International Falls.** A toll bridge joins Fort Frances and International Falls.
+- **The map now reaches Ontario and Quebec,** from Windsor and Sarnia through Toronto, Ottawa and Montreal to Quebec City.
+- **The map now reaches Thompson, Baie-Comeau, Sept-Îles and Chibougamau,** on Manitoba's Highway 6 and Quebec's northern routes.
+- **The map now reaches New Brunswick, Nova Scotia and Prince Edward Island,** through Houlton and Calais, with the Cobequid Pass and Confederation Bridge tolls.
+- **Newfoundland is on the map, with eight towns from Port aux Basques to St. John's.** Marine Atlantic sails from North Sydney all year, and to Argentia in summer.
+- **Canadian ferry fares are spoken in Canadian dollars, then US dollars.** A Canadian crossing over 5 hours is logged as sleeper berth.
+- **Four more border crossings are open: the Peace Bridge, the Seaway International Bridge, Ogdensburg-Prescott and Edmundston-Madawaska.** Fort Erie, Prescott, Massena, Ogdensburg and Madawaska take deliveries.
+- **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
+- **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
+- **More than 500 new roads link nearby cities across the lower 48.** Thirty-six towns join the map, including Cape May, Galveston and Joliet.
+- **Towns a short drive apart no longer need a long detour.** Boise City to Raton is now 126 miles, down from 523.
+- **A route between two US cities stays in the United States when a US road exists.** Alaska routes still run through Canada.
+- **Alaska's freight comes by sea through Tacoma, Seattle and Anchorage.** Seafood, Alaska West Express, Skagway and Haines loads leave by road.
+- **Northern towns ship real freight,** from Anchorage's Carlile, Lynden and Sourdough Express terminals to the mills at Kenora, Hearst and Kapuskasing.
+- **Road loads between Alaska and the lower 48 are flatbed and refrigerated freight,** and cross Canada in bond.
+- **Dispatch brings trucks back out of Alaska.** Chatanika sends its drivers out as they level up, and other carriers offer a load out first.
+- **You can now start a career in Canada with one of thirteen Canadian carriers,** or as an owner-operator leased to Longspur Transport.
+- **Canadian carriers' boards carry about as many loads into the United States as Canadian trucking does.** A national's board still crosses far more often than a regional's.
+- **Independent owner-operators apply for Canadian authority.** Business status has the application: 2,500 dollars and about 10 days, then dispatch lists loads into Canada.
+- **Trucks now stop for customs at every border crossing, both ways.** All assists brakes for the booth, and driving past it brings a penalty.
+- **Dispatch now offers loads into Canada and back,** with customs time in the deadline. A US carrier may not haul between Canadian towns.
+- **Units has a new Automatic choice, the default in 2.0:** miles in the United States, kilometers in Canada, said once at the border.
+- **In kilometers, fuel is in liters, loads in tonnes and low bridges in meters,** and the cruise dial steps 95, 100, 105.
+- **Canadian speed limits are said as signed and apply from the line.** British Columbia holds heavy trucks to 105 kilometers per hour.
+- **Diesel and tolls in Canada cost what they do there.** Pumps and booths say the Canadian price, and you are billed in US dollars.
+- **Live weather and alerts now cover Canada.** The Weather app names the Canadian station and gives wind, gusts, visibility and a forecast.
+- **The clock keeps Newfoundland and Atlantic Time in the east, Mountain Time in the far north, and British Columbia's new year-round time.**
+- **Canadian and Alaska highways have their fuel stops, lodges, service centres and rest areas,** so long northern runs have places to fuel and sleep.
+- **Fifty-six carriers now hire across the map, including Alaska.** Regional carriers serve every lower-48 city, and local carriers work 18 big cities and ports.
+- **Three new national carriers lean toward refrigerated freight, doubles, or steel, machinery and lumber.**
+- **Company drivers can go home without moving their truck from the terminal.** When your carrier allows home parking, bring the truck back when work resumes.
+- **Local carriers pay per move and favor shorter runs on their dispatch boards.** The empty drive to pick up a relayed load is paid too.
+- **Dispatch boards and lane pay now follow regional freight supply and the seasons.** Tab on the dispatch board reads them in Market watch.
+- **Dispatch now offers planned two-load tours from level 3.** Accept both legs together or just the first, and the second leg waits on the destination dispatch board.
+- **Some loads now post a pickup window for the next morning.** You can rest before departing or head to the shipper and wait.
+- **Away from home near home time, dispatch now favors loads heading toward your home terminal or home city.** Job details name which loads work you toward home.
+- **Destination request lets any driver steer toward a chosen city.** Dispatch favors paid loads heading there, and arrival opens Take time off here.
+- **Job details now report realistic 34-hour or 36-hour restart needs and regional lane rates.** Owner-operators also hear the destination market's freight conditions.
+- **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
+- **Under Realistic hours, the logbook reads each of the last 8 days.** Its times follow your home terminal's time zone.
+- **Owner-operators can take an off-duty personal road trip of up to 600 miles.** In Canada only the first 75 kilometers are off duty.
+- **Own-authority drivers can move their home base within their country for 1,500 dollars.** Choose Move home base in Business status or Take time off here.
+- **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
+- **Hours of service now follow Alaska and Canadian rules where you drive.** You hear the new limits as you cross into each place.
+- **Loads that stay in Canada plan on Canadian hours and 8-hour nights.** Bound for the United States, the hours readout adds your US hours.
+- **Realistic hours now count weekly hours, 70 in 8 days.** A 34-hour restart resets them, and the sleep that finishes it says so.
+- **Terminals and stops offer a 34-hour restart once a day or less of weekly hours is left.** It is free at home.
+- **Berth time on a team load now counts toward the 34-hour restart, or 36 hours in Canada.** A parked handover keeps your rest going.
+- **Rain, snow, frost and fog now cloud the windshield.** Wipers and cab heat clear it, by hand or with Automatic wipers and Automatic climate.
+- **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
+- **The Sticky 89.9, a rap station hosted by Tasha V, is a new optional download.**
+- **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
+- **Predictive cruise now prepares the jake brake before crests and downgrades.** It also resumes smoothly out of work zones and green lights.
+- **Steering toward an occupied lane now plays a directional blind-spot chirp.** On All assists, a tap signals, waits for a gap, and glides over.
+- **Driving assistance settings now let you set Steering assist and Speed assist independently.** Existing presets still work, and saved settings carry over.
+- **Assist handoffs now play short tones** when speed keeper locks onto traffic or curve assistance brakes.
+- **Live cattle are a new freight class from level 5,** hauled from sale barns to feed yards and on to beef plants.
+- **Cattle must arrive within 28 hours, and they react to hard braking, sharp turns and heat.** If one goes down, choose Check the cattle.
+- **Hours of service stop counting within 150 air miles of a cattle shipper or receiver,** and no 30-minute break is needed with cattle aboard.
+- **Turnpike doubles pull two 48-foot vans on five turnpikes, from the Thruway to Kansas,** with the doubles endorsement and the long combination vehicle certificate.
+- **A set of doubles counts both trailers and the dolly in its weight,** and hooking or breaking a set adds time on duty.
+- **The rear trailer of a set of doubles can whip on a hard swerve at 40 miles per hour or more.**
+- **Twin parcel trailers now stay on the Interstates.** Dispatch drops a lane that leaves them.
+- **The reefer and the APU have their own keys, Alt+R and Alt+U.** Cold freight warms slowly with the reefer off.
+- **Laredo now has two border transfer yards for Mexico freight.** Southbound loads drop at the yard, and northbound trailers wait on their paperwork.
+- **Tunnels and bridges now turn away only the hazardous loads they ban,** and dispatch routes those loads around them. Job details name the material.
+- **High winds close the Chesapeake Bay Bridge-Tunnel and the Mackinac Bridge to trucks,** and hazardous and heavy loads wait for a Mackinac escort.
+- **Toll roads and bridges now charge their published truck rates,** from the Thruway to the Golden Gate. One-way tolls charge one way.
+- **Simulated high winds now vary and ease off over a few hours.** Live weather reads the wind at the bridge itself.
+- **You can call dispatch while stopped about the trip.** Report a delay, your hours, road conditions, truck trouble or load trouble.
+- **Thirty-three new achievements,** for Alaska and Canada, customs, cattle, one carrier, restarts, the Laredo yards, levels 35 and 40, deliveries and miles.
+- **The career ladder goes to level 40, and experience past level 30 now counts.** The dispatch board shows nine offers from level 31.
+- **Levels 33 to 39 add experience pay for company drivers and lower settlement fees for owner-operators.**
+- **Billboards follow each state's and province's sign law, notice what you haul, and keep each country's holidays.**
+- **Alt+Left and Alt+Right check your left or right mirror.** You hear whether that lane is clear while traffic audio focuses on that side.
+- **The Freight Fate Roadhouse has a Coast to Coast station ID and hiring ads for fifteen carriers,** which the other music stations carry too.
+- **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
+- **Take time off here is now offered at home.** Owner-operators find it at the terminal when the truck is parked at home.
+
+### Changed
+
+- **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
+- **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
+- **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
+- **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
+- **Hills and bends in Canada and Alaska, and on the roads that cross the border, follow government elevation surveys read on the road itself.**
+- **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
+- **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
+- **A Canadian career holds a Class 1 or AZ licence and a dangerous goods certificate.** On Canadian roads, police stop you, not troopers.
+- **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
+- **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
+- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
+- **Hours readouts say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
+- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** Realistic says work day and weekly hours instead of duty window and cycle.
+- **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
+- **Taking the wheel back from a sleeping shift now reads the shift summary.** You hear how far your co-driver drove, fuel and customs, as at a normal hand-back.
+- **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
+- **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
+- **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
+- **Facility streets now reach many Canadian and Alaska sites,** Quebec's mills and smelters, Juneau and Nanaimo among them.
+- **Some deliveries now leave the highway at an exit with no number.** The GPS names it by its sign: "exit for Mississippi 6 East toward Downtown Tupelo".
+- **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
+- **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
+- **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.
+- **Automatic trucks now shift the low gears near 1,800 RPM and skip gears pulling away on level ground, as a Mack mDRIVE does.** Gearshifts and the engine brake are real truck recordings.
+- **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
+- **Slick roads, high crosswinds, and tight ramps now trigger ABS, wheelspin, trailer sway, and off-tracking.** Automatic shifts also hold lower gears longer on downgrades.
+- **The owner-operator buy-in now buys a tractor you choose, at its dealer price.** Tractors you already own stay yours.
+- **Truck dealer rows give each tractor's miles per gallon, and the heavy hauler now costs 78,000 dollars.**
+- **Traffic glides smoothly between lanes, passes on two-lane highways, yields to your turn signal, and launches in waves from red lights.**
+- **Freeway traffic, passing vehicles and ramp cross traffic now use real recordings.** Vehicles driving alongside hold a steady exterior sound by lane.
+- **The manual now covers hours of service, going home and time off in Career 2.0.**
+- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.**
+- **A new career starts at your carrier's terminal, such as Northstar Freight Lines Chicago terminal.** Pick a region, a home city, then a carrier.
+- **The terminal says where your truck really is:** at your carrier's terminal, a facility, a truck stop, or just the city.
+- **If a carrier lets you go, a carrier hiring near your home takes you on.** If none can, choose Apply to a carrier.
+- **When a company driver's board has no load, dispatch sends the truck empty to the nearest city with one,** paid at the empty-mile rate.
+- **A company driver now loses only their own pay for a refused or damaged load.** The damage deductible still applies.
+- **A CDL pulled at speed now ends the run.** A relief driver takes the truck back to the city the run left from.
+- **Dispatch trust no longer says the carrier may let you go while your CDL is pulled.** It says your seat is held.
+- **A suspended or disqualified CDL no longer sends you to the dispatch board.** The terminal menu offers to wait it out instead.
+- **A debt firing or repossession is now said as you enter the terminal,** before the terminal menu.
+- **After a felony roadside stop the truck is towed to an impound lot in that city.** Release takes 12 hours, logged off duty.
+- **Travel centers and truck parking lots are now for fuel, parking and rest only.** They never ship or receive freight.
+- **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
+- **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
+- **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **The terminal's Logbook help now says it reads your hours left to drive.** Those lines come first, before the recent entries.
+- **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
+- **Menu hints that were never heard now sit where you hear them.** F1 on the pickup screen explains Escape, and the dispatch board names Tab for the market.
+
+### Improved
+
+- **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
+- **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
+- **The engine sounds steadier on the highway near 1,850 RPM.** You’ll hear more low rumble pulling a heavy load.
+- **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
+- **The turbo whistle rises under load.** Roll down the driver’s window to hear more air escape on shifts.
+- **You can hear the engine rev against the parking brake without the turbo winding up.**
+- **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
+- **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
+- **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
+- **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
+- **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
+- **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
+- **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
+- **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.
+
+### Fixed
+
+- **With the driver window up, outside sounds stay muffled and the truck engine sounds inside the cab.** Lowering the window opens them up.
+- **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
+- **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
+- **Fuel your co-driver buys while you sleep now says what it cost.** The wake-up summary and their note name the dollars taken from your money.
+- **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
+- **Roadside speed limits and curve advisories now match your dashboard units.** Automatic switches to kilometres per hour in Canada.
+- **Shifting up or down from neutral on keyboard now engages the fitting gear while rolling.** First gear still engages from a stop.
+- **Driving readouts translate weigh station exits, truck limits, grades, and signed highway directions.**
+- **Downhill advisories, weigh station exit signs, and directions on highways with longer names no longer fall back to English.**
+- **Resting before loading no longer says your delivery is late.** Rest prompts, wake-ups, and status readouts state that the delivery deadline starts after loading.
+- **The HUD speed limit sign now matches the spoken speed limit when a heavy-traffic zone is inactive.** Off-peak drives no longer show a phantom heavy-traffic limit.
+- **Brazilian Portuguese uses a complete retranslation, and clocks, dates, exits, pacenotes, and assembled readouts now translate.** Spoken times use 24-hour format outside English, and HUD weather and clock text match the selected language.
+  Contributed by Tadeu Jr. ([@tadeujrtec](https://github.com/tadeujrtec)) in [issue #1068](https://github.com/orinks-games/Freight-Fate/issues/1068).
+- **Departure and merge directions now translate into every supported language.** Local route directions like Highway 11 south from Abbotsford no longer stay in English.
+- **Shifting through neutral between fifth and sixth now plays the splitter click.**
+- **You can now take a full 10-hour rest in the yard before moving after accepting a job.** Press T or open the pause menu.
+- **Departure directions name the local road on more routes.** Leaving Abbotsford for Bellingham, you hear Highway 11 south toward the U.S. border.
+- **Raindrops sound softer on the windshield and roof, with less ticking.**
+- **Passing traffic no longer clicks or cuts out when a recording repeats.**
+- **Weather reports now say “1 mile” and “1 degree.”** Temperatures that round to zero lose the minus sign.
+- **Channel 3000 keeps its place in the regular lineup while the holiday pack update downloads.**
+- **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.
+  Contributed by Tim ([@trssharp](https://github.com/trssharp)) in [PR #1052](https://github.com/orinks-games/Freight-Fate/pull/1052).
+- **An achievement earned while taking time off is no longer cut off.** It is spoken after the time off line.
+- **The automatic settles into idle as you stop,** with one quiet click as the gear engages. Engine sounds blend smoothly as revs rise and fall.
+- **The Mack no longer knocks while coasting.**
+- **Where your truck is parked is said whole in every language.** Arrival summaries no longer mix English into the service area.
+- **Readouts say feet, meters or minutes when something is close,** not "0.0 miles" or "0.0 hours".
+- **"Low traction limits descent control." is said once on an icy road,** not on every downgrade.
+- **A truck stopped on ice gets moving again.** On an upgrade too steep to climb, the game says so and points to your chains.
+- **A co-driver who gets stuck on a ramp wakes you.**
+- **The speed keeper now stops for a stopped vehicle ahead on a street.** It brakes firmly in one steady press instead of rolling past it.
+- **The redline warning is said once while the automatic gearbox shifts up out of it.**
+- **A collision that damages the load is said once.** The collision line plays whole, then the load report follows.
+- **Automatic braking no longer misses debris when the game stutters on a busy computer.** The truck slows for lumber after a called-off pass.
+- **Lane keeping on full now reaches the right lane for an exit in heavy traffic.** It eases off and drops in behind a vehicle.
+- **A speed limit warning is no longer lost behind a long roadside stop callout.** Before, neither the warning nor the sign's limit was said.
+- **Weather alerts wait for the road voice to finish.** An alert no longer cuts off a route instruction, which was then said again from the start.
+- **Bridge and water names are no longer skipped in the last mile before an exit.**
+- **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
+- **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
+- **A loaded truck no longer stops where a steep downgrade eases.** Descent control lets it run up to the easier grade's speed.
+- **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
+- **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They take fewer turns and no shortcuts through parking lots.
+- **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
+- **Facility streets now change speed limit where the signs do, not once per street.** Street names such as "E 4th St" are said in full.
+- **Seventy-three legs are back on the road they are named for,** clear of express lanes, carpool lanes and low bridges. Harrisburg to Pittsburgh stays on the Pennsylvania Turnpike past Breezewood.
+- **Three legs are renamed for the roads they follow.** Cleveland to Chicago is now I-80 / I-90 and pays the Chicago Skyway toll.
+- **The route forecast at the shipper names states and provinces, not weather regions.**
+- **Simulated weather is warmest in the local afternoon everywhere.** In Alaska and the West, the warm part of the day no longer comes before noon.
+- **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp light when facility streets lie ahead, and "Air ready." is no longer said at the delivery gate.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
+- **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
+- **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
+- **The board plans a placarded or twin-trailer load's hours on the road it will drive,** not the shortest road.
+- **The first route option is now the road the board posted.** Company drivers are no longer sent over the Million Dollar Highway instead.
+- **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
+- **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
+- **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
+- **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
+- **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
+- **Merge and location lines now say the signed direction on nine three-digit Interstates.** I-680 and I-880 in California say north and south, as signed.
+- **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
+- **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
+- **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
+- **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
+- **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
+- **Cruise eases in behind slow traffic in faster driving modes instead of braking hard.** Time slows while you close on a vehicle you cannot pass.
+- **The engine brake stays off through short dips and still engages on long descents.** (Reported by Armstrong25)
+- **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2 and US-54.
+- **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
+- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
+- **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
+- **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
+- **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
+- **On Windows, you can quit the game while using a third-party SAPI voice.**
+- **Loading at a pickup no longer takes you off duty.**
+- **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
+- **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
+- **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.
+- **Stop names in the approach call and the stop menu start with a capital, and so does the parking line after the name,** such as "Travel center" and "Limited truck parking."
+- **A newly tuned station no longer reads out the last station's song.** Now playing waits for the new station's own title.
+- **Lane keeping keeps steering in snow and freezing rain.** It used to switch off with a tone and let the truck leave the road.
+- **Cruise brakes harder on ice and snow.** It reaches the weather's safe speed sooner and holds it on downgrades it used to lose.
+- **ABS and wheelspin warnings wait for your own foot.** They stay quiet while cruise works the pedals, and ABS no longer pulses on a light brake.
+- **Named river and bridge announcements no longer get crowded out by roadside chatter.**
+- **Every river you hear under the truck is now named.** Rivers near a town, a billboard or another river used to pass with no name.
+- **Relayed pickups now keep highway driving until the shipper's streets begin, then hand off to speed keeper and slow for corners.**
+- **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
+- **Birds and insects fade as you pick up speed.** Slow down or open the driver’s window to hear more outside.
+- **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
+- **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
+- **Automatic upshifts under power now clunk once, with a softer cue so the rev drop stays clear, and highway ambience no longer has repeating beeps.** Crossing a ramp light on yellow no longer chimes green.
+- **The Golden Gate Bridge is now named on northbound trips.**
+- **Deliveries no longer end at a freeway exit miles short of town.** Dallas to Tyler now drives US 69 into Tyler.
+- **The truck dealer no longer offers the standard rig for nothing.** It is listed only if you own it.
+- **The truck's starter gives way to a brief idle before the engine revs up to build air.**
+- **Automatic gear changes start with a softer clunk so the drop in revs is easier to hear.**
+- **Crossing into the District of Columbia now says "the District of Columbia."**
+- **Toll lines no longer say the word toll twice,** as in toll at Alligator Alley commercial toll.
+- **A roadside attraction board is no longer skipped when a joke board came just before it.**
+- **An empty run now parks and settles when it arrives,** without offering to drop a loaded trailer it never had.
+- **Mountain passes are now named only where the road goes over them.** Trail passes beside the highway stay quiet.
+- **Cruise no longer sets a speed over the limit for an exit.** On a slow road before a ramp, it holds the posted limit.
+- **Cruise coming back after a slowdown now says it once,** with the speed it will hold.
+- **Past the destination exit, the S key, the assists and the speed warning go by the approach limit,** not the interstate's.
+- **A stop with only fuel pumps no longer offers a motel room or a night in the lot.**
+- **Setting the parking brake at a gate no longer repeats the reminder to set it.**
+- **Dispatch calls now read cargo damage, hours and distance cleanly,** and no longer call a sound load damaged.
+- **Save notices now show their text on screen,** not only their title and OK.
+- **A longer road from dispatch is now paid by the mile.** When construction sends a company driver the long way, the pay follows.
+- **The delivery screen now reads deductibles, an uncovered balance, road tickets and any freight claim.** They had only reached the spoken summary.
+- **A team load's deadline no longer leaves room for a 10-hour sleep,** at any urgency.
+- **A refused load's settlement no longer reads a pay figure or an on-time bonus.** It says the receiver refused it.
+
+### Mobile
+
+- **Freight Fate now runs on Android 8.0 and newer.**
+- **Freight Fate now requires iOS or iPadOS 15 or later.**
+- **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
+- **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
+- **On Android, the first-day briefing explains how to save your career and return to the main menu.**
+- **Closing the game from Android's recent apps screen no longer offers a problem report at the next start.** It also no longer reads the menu as it closes.
+- **On iPhone and iPad, Game Center now tracks 100 achievements across every category.** Already-earned badges backfill automatically the next time you sign in.
+- **On iPhone and iPad, Game Center signs you in and syncs achievements and leaderboards.** Open Game Center from the main menu to check status or view standings.
+- **On iPhone and iPad, custom actions let you navigate menus, steer, sound the horn, pause, and toggle pedals without swiping or holding.**
+- **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
+- **On iPhone and iPad, queued accessibility actions can no longer pause a drive after you switch apps.**
+- **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
+- **On iOS 17 and later, VoiceOver Direct Touch waits for you to activate the game area.**
+- **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**
+- **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
+- **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
+- **On a phone or tablet, a three-finger hold while driving switches the radio on or off.** Touch gestures settings can move it.
+- **On a phone or tablet, every tap, flick and turn at the wheel can run another command.** Settings lists them under Driving gestures.
+- **On a phone or tablet, the holds at the wheel can run other commands too.** Gas and brake can swap holds, but always keep one.
+- **On a phone or tablet, spoken prompts and How to play name the gesture you chose for each command.**
+- **On a phone or tablet, menu gestures can run other commands too.** Settings lists them under Menu gestures.
+- **On iPhone and iPad, music or a podcast from another app always plays alongside the game.** There is no longer an Other apps' audio setting.
+- **On phones and tablets, How to play and the first-day briefing teach the fuel, speed limit, and radio power controls.**
+- **On iPhone and iPad, game sounds come back as soon as a phone call ends.** They could stay silent for up to 16 seconds.
+- **On iPhone and iPad, the game no longer reports a crash after iOS starts it in the background before you open it.** Game sounds start once the game is on screen.
+- **On iPhone and iPad, reopening after a normal closure or TestFlight update no longer triggers a crash report.**
+- **On a phone or tablet, a gesture given a radio tuning, volume or category command now works.**
+- **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+- **On Android, returning to the game from the home screen no longer leaves the display black.**
+- **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
+- **On Android, the Driving event voice now uses its own voice instead of the main voice.** Menu lines no longer cut off road events.
+- **On phones and tablets, changing lanes now plays a light haptic tick when Touch haptics is on.**
+- **On iPhone and iPad, VoiceOver now focuses the game area at launch and double-tapping activates Direct Touch.**
+
 ## 1.9.8 - 2026-12-16
 
 ### Compatibility

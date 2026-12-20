@@ -15,8 +15,9 @@
 //! exits and their ramps can no longer come from different OSM sets. See
 //! [`discover`] and [`ramps`] for what changed from the Python.
 //!
-//! Each Interstate leg, and each other leg that already carries exits, is
-//! read against its archived road (`world_data/us/geometry/`). A leg with no
+//! Each Interstate leg, each Canadian leg, and each other leg that already
+//! carries exits, is read against its archived road
+//! (`world_data/<country>/geometry/`). A leg with no
 //! archived road keeps what it has. What the run keeps from the old data:
 //!
 //! * an exit record whose `source` is not this tool's read (or the Python's
@@ -41,6 +42,7 @@ pub mod discover;
 pub mod ramps;
 pub mod read;
 pub mod record;
+pub mod sign_text;
 pub mod topo;
 
 use std::collections::HashSet;
@@ -49,7 +51,6 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use super::geo;
 use super::pbf;
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Value};
@@ -60,11 +61,67 @@ use ramps::RampCounts;
 use record::{Carry, Sources};
 
 const USAGE: &str = "usage: osm-exits --pbf FILE [--pbf FILE ...] [--only from:to;from:to] \
-                     [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
+                     [--extract-date YYYY-MM-DD] [--snapshot NAME] [--any-label] [--write]";
 
 const DEFAULT_SNAPSHOT: &str = "Geofabrik extract";
 
 static INTERSTATE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^I-\d+$").unwrap());
+/// A leg labelled for a named freeway (the New Jersey Turnpike, the Garden
+/// State Parkway, the Atlantic City Expressway) has numbered exits as an
+/// Interstate does.
+static NAMED_FREEWAY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\b(turnpike|parkway|expressway|thruway|freeway)\b").unwrap());
+
+/// Whether a leg is read for exits. An Interstate, a named freeway, a leg
+/// that already carries exits, and a Canadian leg are; `--any-label` reads
+/// every leg in `--only` (a US or state highway that is a freeway for part
+/// of its length, as NJ 55 is), and exits appear only where it is one.
+fn reads_exits(highway: &str, has_exits: bool, canadian: bool, any_label: bool) -> bool {
+    INTERSTATE.is_match(highway)
+        || NAMED_FREEWAY.is_match(highway)
+        || has_exits
+        || canadian
+        || any_label
+}
+
+/// The state or province (its English name, as `state_miles` spells it)
+/// at a mile of the leg, from the leg's own crossings
+/// (`corridor.state_crossings`), starting from its first state.
+pub fn state_at(leg: &Value, mi: f64) -> String {
+    let corridor = leg.get("corridor");
+    let mut state = corridor
+        .and_then(|c| c.get("state_miles"))
+        .and_then(Value::as_array)
+        .and_then(|a| a.first())
+        .and_then(|s| s.get("state"))
+        .map(Value::py_str)
+        .unwrap_or_default();
+    for crossing in corridor
+        .and_then(|c| c.get("state_crossings"))
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let at = crossing
+            .get("at_mi")
+            .and_then(Value::as_f64)
+            .unwrap_or(f64::MAX);
+        if at <= mi {
+            state = crossing.get("state").map(Value::py_str).unwrap_or_default();
+        }
+    }
+    state
+}
+
+/// French on a stretch of the leg inside Quebec, as signed there; English
+/// elsewhere.
+fn sign_language_at(leg: &Value, mi: f64) -> sign_text::SignLanguage {
+    if state_at(leg, mi) == "Quebec" {
+        sign_text::SignLanguage::French
+    } else {
+        sign_text::SignLanguage::English
+    }
+}
 
 fn leg_id(leg: &Value) -> String {
     let end = |k| leg.get(k).map(Value::py_str).unwrap_or_default();
@@ -136,10 +193,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["pbf", "only", "extract-date", "snapshot"],
-            flags: &["write"],
+            flags: &["write", "any-label"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
+    let any_label = args.flag("any-label");
     let pbfs: Vec<PathBuf> = args.all("pbf").iter().map(PathBuf::from).collect();
     if pbfs.is_empty() {
         return Err(format!("--pbf is required\n{USAGE}"));
@@ -168,7 +226,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let root = crate::util::repo_root();
     let source = source_root();
     let mut world = load_world(&source)?;
-    let lines = geo::load_archive(&root.join("data/world_data/us/geometry"))?;
+    let lines = crate::world::country::load_archives()?;
     let terminals_in_use = chain_terminals(&root, &world)?;
     println!(
         "{} archived leg lines, {} street-chain terminals; reading {} extract(s) dated {date}",
@@ -195,6 +253,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut tally = Tally::default();
     let mut found = DiscoverCounts::default();
     let mut ramp_counts = RampCounts::default();
+    let world_view = world.clone();
     let legs = world
         .get_mut("legs")
         .and_then(Value::as_array_mut)
@@ -212,7 +271,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .and_then(Value::as_array)
             .cloned()
             .unwrap_or_default();
-        if !INTERSTATE.is_match(&highway) && old.is_empty() {
+        // Canada has no Interstates: its freeways (Hwy 1 through the Lower
+        // Mainland, the 401) are provincial routes, so a Canadian leg is
+        // read whatever its label, and finds exits only where it is one.
+        let canadian = crate::world::country::leg_touches(&world_view, leg, "CA");
+        if !reads_exits(
+            &highway,
+            !old.is_empty(),
+            canadian,
+            any_label && only.is_some(),
+        ) {
             tally.not_eligible += 1;
             continue;
         }
@@ -243,7 +311,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &topo,
             &snapper,
             exits,
-            &highway,
+            &record::LegRoad {
+                highway: &highway,
+                lang_at: &|mi| sign_language_at(leg, mi),
+            },
             &known,
             &sources,
             &mut ramp_counts,
@@ -383,4 +454,20 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
          (their exit is gone).",
         t.stops_moved, t.stops_kept, t.stops_unlinked
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::reads_exits;
+
+    #[test]
+    fn interstates_and_named_freeways_are_read_for_exits() {
+        assert!(reads_exits("I-295", false, false, false));
+        assert!(reads_exits("New Jersey Turnpike", false, false, false));
+        assert!(reads_exits("Garden State Parkway", false, false, false));
+        assert!(reads_exits("Atlantic City Expressway", false, false, false));
+        assert!(!reads_exits("US-40", false, false, false));
+        assert!(reads_exits("NJ-55", false, false, true));
+        assert!(reads_exits("US-40", true, false, false));
+    }
 }

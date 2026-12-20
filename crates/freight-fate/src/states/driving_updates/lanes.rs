@@ -4,6 +4,7 @@
 
 use crate::speech::EventPriority;
 use ff_core::data::curves::{advisory_with_bank_mph, superelevation_at};
+use ff_core::models::doubles::rear_trailer_whip_text;
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::lane::{in_lane_phrase, RoadConditions};
 use ff_core::sim::trip_models::Zone;
@@ -116,13 +117,22 @@ impl DrivingState {
         // finding, 2026-09-19).
         let mut over_mph: f64 = 0.0;
         if ctx.settings.curve_speed_assist {
+            let chill = self.trip.truck.physics_mode.is_chill();
             match active.as_ref().filter(|c| !c.connector) {
                 Some(bend) => {
-                    let margin = if self.curve_assist_active { 2.0 } else { 5.0 };
-                    curve_assisting =
-                        self.trip.truck.speed_mph() > bend.advisory_mph as f64 + margin;
-                    excess_now =
-                        Some(0.0f64.max(self.trip.truck.speed_mph() - bend.advisory_mph as f64));
+                    if chill {
+                        let hold = self.curve_hold_mph(ctx, bend);
+                        let margin = if self.curve_assist_active { 0.0 } else { 1.0 };
+                        curve_assisting = self.trip.truck.speed_mph() > hold + margin;
+                        excess_now = Some(0.0f64.max(self.trip.truck.speed_mph() - hold));
+                    } else {
+                        let margin = if self.curve_assist_active { 2.0 } else { 5.0 };
+                        curve_assisting =
+                            self.trip.truck.speed_mph() > bend.advisory_mph as f64 + margin;
+                        excess_now = Some(
+                            0.0f64.max(self.trip.truck.speed_mph() - bend.advisory_mph as f64),
+                        );
+                    }
                     over_mph = excess_now.unwrap_or(0.0);
                 }
                 None => {
@@ -136,7 +146,7 @@ impl DrivingState {
                         let radius_ft = 1.0 / curve.abs();
                         let mut heuristic = advisory_with_bank_mph(radius_ft, RAMP_MAX_MPH) as f64;
                         if self.curve_assist_active {
-                            heuristic -= 3.0;
+                            heuristic -= if chill { 1.5 } else { 3.0 };
                         }
                         curve_assisting = self.trip.truck.speed_mph() > heuristic;
                         over_mph = 0.0f64.max(self.trip.truck.speed_mph() - heuristic);
@@ -270,11 +280,10 @@ impl DrivingState {
             // nothing at all. `over_mph`, not `excess_now`: a ramp has a
             // number to be over too, and reading the retarder's gate here
             // pressed a flat tenth of the pedal down every hot ramp.
-            self.trip.truck.brake = self
-                .trip
-                .truck
-                .brake
-                .max(service_share * 0.35f64.min(0.1 + over_mph * 0.02));
+            // A dry-road pedal, carried to the grip under the wheels.
+            let dry = 0.35f64.min(0.1 + over_mph * 0.02);
+            let pedal = service_share * self.trip.truck.assist_brake_pedal(dry);
+            self.trip.truck.brake = self.trip.truck.brake.max(pedal);
         }
         // ON A RAMP, THE RAMP OWNS THE SPEECH. A ramp with no baked bend is
         // priced off its own radius above, so an exit taken over that number
@@ -439,14 +448,99 @@ impl DrivingState {
         // (`street_corner_curvature`).
         let road = RoadConditions {
             curvature: curve + self.street_corner_curvature(),
+            // The tractor drifts in a crosswind the same with doubles as
+            // with a single; the rear trailer's amplified sway is its own
+            // (`rear_trailer_whip`).
             wind,
             grip,
             bank,
         };
+        // Lane-keep availability before the lane controller. Nothing raises
+        // the dropout today: lane keeping steers whenever it is switched on,
+        // full or partial, in snow and in freezing rain (Orinks's ruling,
+        // 2026-11-27). Handing the wheel back there, with a tone and no
+        // spoken line, put the truck off the slickest roads in the game (2.0
+        // alpha report). The machine, its scenario tag and the tone stay: a
+        // dropout staged through `scenario` holds (and runs as off) until lane
+        // keeping is switched off, and nothing in play starts one.
+        let prev_lk = self.lane_keep_availability;
+        let snow_covered = prev_lk.is_dropped_out();
+        self.lane_keep_availability = self.lane_keep_availability.next(
+            ff_core::sim::lane_keep_status::LaneKeepStatusEvent::Evaluate {
+                enabled: mode != "off",
+                snow_covered,
+            },
+        );
+        if ff_core::sim::lane_keep_status::LaneKeepAvailability::dropped_out_from(
+            prev_lk,
+            self.lane_keep_availability,
+        ) {
+            ctx.audio.play(assist_cues::LANE_KEEP_DROPOUT_KEY);
+        }
+        let effective_mode = if self.lane_keep_availability.is_dropped_out() {
+            "off"
+        } else {
+            mode.as_str()
+        };
         // The turn a hold toward follows the road for, from its call on
         // (`hold_turn_side`, `LaneKeeping::turn_in_play`).
         self.lane.turn_in_play = self.hold_turn_side();
-        let off_road_event = self.lane.update(dt, speed_mps, road, &mode, takes_the_bend);
+        // Partial lane keeping eases the driver's steer to what the rear
+        // trailer of a set of doubles can take, so the driver's own steering
+        // never whips it under that assist. Lane keeping off leaves the swing
+        // to the driver; dropped out on snow it runs as off.
+        self.lane.rear_steer_limit = if ff_core::sim::lane::assist_steers(effective_mode) {
+            self.trip.truck.rear_trailer_steer_limit()
+        } else {
+            None
+        };
+        let off_road_event = self
+            .lane
+            .update(dt, speed_mps, road, effective_mode, takes_the_bend);
+        // Active blind-spot warning on Balanced/All when steering toward an
+        // occupied adjacent lane.
+        if (mode == "partial" || mode == "full")
+            && self.lane_change_target.is_none()
+            && self.assisted_lane_change.waiting_target().is_none()
+            && self.ramp_mi.is_none()
+            && self.trip.truck.speed_mph() >= LANE_MIN_MPH
+        {
+            let steer_dir = if self.lane.steering < -0.25 {
+                Some(1i64)
+            } else if self.lane.steering > 0.25 {
+                Some(-1i64)
+            } else {
+                None
+            };
+            if let Some(dir) = steer_dir {
+                let adj = self.lane.lane + dir;
+                if (0..self.lane.lane_count).contains(&adj) && self.lane_blocked_text(adj).is_some()
+                {
+                    if let Some(side) =
+                        ff_core::sim::lane_change_assist::BlindSpotSide::from_direction(dir)
+                    {
+                        let was_idle = matches!(
+                            self.assisted_lane_change,
+                            ff_core::sim::lane_change_assist::AssistedLaneChange::Idle
+                        );
+                        self.assisted_lane_change = self.assisted_lane_change.next(
+                            ff_core::sim::lane_change_assist::LaneChangeAssistEvent::BlindSpotDetected {
+                                side,
+                            },
+                        );
+                        if was_idle {
+                            ctx.audio.play_with(
+                                assist_cues::BLIND_SPOT_CHIRP_KEY,
+                                0.85,
+                                side.pan(),
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        self.rear_trailer_whip(ctx, dt);
+        self.single_trailer_stability(ctx, dt, road.curvature, wind);
         if off_road_event {
             // The shoulder costs the truck whether or not anything warns about
             // it, and a charge is never silent: the rumble and the line play
@@ -480,7 +574,90 @@ impl DrivingState {
 
     /// Advance an assist-off tap change: signal clicks, then the flip.
     pub fn update_tap_lane_change(&mut self, ctx: &mut GameContext, dt: f64) {
+        // Assisted lane change waiting for a safe gap (All assists): keep the
+        // turn signal active so PR #789 courtesy yielding opens a gap, then
+        // glide smoothly into the target lane as soon as it clears.
+        if let Some((wait_target, _)) = self.assisted_lane_change.waiting_target() {
+            let clamped = wait_target.min(self.lane.lane_count - 1);
+            if self.ramp_mi.is_some()
+                || clamped == self.lane.lane
+                || !self.trip.truck.engine_on
+                || self.trip.truck.speed_mph() < LANE_MIN_MPH
+                || self.lane_keep_availability.is_dropped_out()
+            {
+                self.assisted_lane_change = self
+                    .assisted_lane_change
+                    .next(ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Cancel);
+                if !self.exit_blinker_on() {
+                    ctx.audio.release_cue("vehicle/turn_signal");
+                }
+                return;
+            }
+            let pan = if clamped > self.lane.lane { -0.6 } else { 0.6 };
+            if !self.exit_blinker_on() {
+                ctx.audio.update_cue("vehicle/turn_signal", 0.8, pan);
+            }
+            self.lane_signal_timer += dt;
+            if self.lane_signal_timer >= LANE_SIGNAL_CLICK_S {
+                self.lane_signal_timer = 0.0;
+                if !self.exit_blinker_on() {
+                    ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
+                }
+            }
+            let gap_open = self.lane_gap_open(clamped) && Some(clamped) != self.closed_lane_here();
+            let next_state = self.assisted_lane_change.next(
+                ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Tick {
+                    dt,
+                    gap_open,
+                    blind_spot_occupied: !gap_open,
+                    glide_complete: false,
+                },
+            );
+            self.assisted_lane_change = next_state;
+            match next_state {
+                ff_core::sim::lane_change_assist::AssistedLaneChange::Gliding {
+                    target_lane,
+                    ..
+                } => {
+                    self.lane_change_target = Some(target_lane);
+                    self.pass_returning = false;
+                    self.exit_drop_in = false;
+                    self.keeping_lane_change = false;
+                    self.lane_change_timer = LANE_TAP_CHANGE_S;
+                    self.lane_signal_timer = 0.0;
+                    ctx.say_event_with(
+                        format!(
+                            "Gap open. Gliding to the {} lane.",
+                            lane_label(target_lane, self.lane.lane_count)
+                        ),
+                        SayEvent::queued().category(SpeechCategory::Confirmation),
+                    );
+                }
+                ff_core::sim::lane_change_assist::AssistedLaneChange::Idle => {
+                    if !self.exit_blinker_on() {
+                        ctx.audio.release_cue("vehicle/turn_signal");
+                    }
+                    ctx.say_event_with(
+                        format!(
+                            "No gap opened. Staying in the {} lane.",
+                            self.lane.lane_name()
+                        ),
+                        SayEvent::queued().category(SpeechCategory::Status),
+                    );
+                }
+                _ => {}
+            }
+            return;
+        }
         let Some(mut target) = self.lane_change_target else {
+            self.assisted_lane_change = self.assisted_lane_change.next(
+                ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Tick {
+                    dt,
+                    gap_open: true,
+                    blind_spot_occupied: false,
+                    glide_complete: true,
+                },
+            );
             if !self.steer_cue_active && !self.exit_blinker_on() {
                 ctx.audio.release_cue("vehicle/turn_signal");
             }
@@ -527,6 +704,14 @@ impl DrivingState {
                 return;
             }
             self.lane.lane = target;
+            self.assisted_lane_change = self.assisted_lane_change.next(
+                ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Tick {
+                    dt: 0.0,
+                    gap_open: true,
+                    blind_spot_occupied: false,
+                    glide_complete: true,
+                },
+            );
             // The tap change crosses the same painted line: same marker roll.
             let volume = 1.0f64.min(0.7 * self.cue_loudness(ctx));
             ctx.audio.play_with("vehicle/lane_line_cross", volume, pan);
@@ -556,24 +741,21 @@ impl DrivingState {
     /// into, resolve any dodgeable hazard, and reset keep-right pressure.
     pub fn finish_lane_change(&mut self, ctx: &mut GameContext, quiet: bool) {
         let pass_return = std::mem::take(&mut self.pass_returning);
+        let drop_in = pass_return | std::mem::take(&mut self.exit_drop_in);
         self.left_lane_s = 0.0;
         self.keep_right_nags = 0;
         let lane_index = self.lane.lane;
         let lane_count = self.lane.lane_count;
-        // Lane keeping's move back keeps a real headway (`pass_return_blocker`)
-        // and re-checked it every frame of the move, so dropping in behind a
-        // vehicle that just went by is not contact.
-        let other = if pass_return {
+        // Lane keeping's move back, and its move right for an exit, keep a
+        // real headway (`pass_return_blocker`) and re-checked it every frame
+        // of the move, so dropping in behind a vehicle that just went by is
+        // not contact. Anything else is contact only with a vehicle
+        // alongside: one that lands a few hundred feet behind a car is the
+        // following logic's.
+        let other = if drop_in {
             self.pass_return_blocker(lane_index)
         } else {
-            self.trip.traffic_manager.vehicle_in_lane(
-                self.trip.position_mi,
-                lane_index,
-                DODGE_CLEARANCE_AHEAD_MI,
-                DODGE_CLEARANCE_BEHIND_MI,
-                0.0,
-                0.0,
-            )
+            self.trip.vehicle_alongside_in(lane_index)
         }
         .map(|vehicle| vehicle.vehicle_class.clone());
         if let Some(vehicle_class) = other {
@@ -606,6 +788,12 @@ impl DrivingState {
                 ctx.say_event_with(text, SayEvent::new().category(SpeechCategory::Safety));
                 return;
             }
+        }
+        if !quiet {
+            crate::app::sdl_shell::play_touch_haptic(
+                ctx.settings.touch_haptics,
+                ff_core::touch::Haptic::Tick,
+            );
         }
         if self.hazard_deadline.is_some() && self.hazard_dodgeable && lane_index != self.hazard_lane
         {
@@ -893,7 +1081,10 @@ impl DrivingState {
         };
         self.ticket_fines_paid += fine;
         let saw_it = match self.trip.active_post_at(self.trip.position_mi) {
-            Some(post) => format!("A trooper working this {} saw it", post.reason()),
+            Some(_) if self.trip.police_words().is_canadian() => {
+                "A police officer saw it".to_string()
+            }
+            Some(_) => "A trooper saw it".to_string(),
             None => "The work crew called it in".to_string(),
         };
         let ladder = self.log_enforcement(
@@ -1002,3 +1193,79 @@ impl DrivingState {
         }
     }
 }
+
+impl DrivingState {
+    /// A set of doubles: a quick steer or a gust swings the rear trailer
+    /// harder than the tractor. Past the whip threshold the freight shifts
+    /// and the driver hears why, once per swerve.
+    ///
+    /// Full lane keeping runs no drift model, so both readings are zero
+    /// there: its lane changes are timed, signalled and gentle, and the
+    /// steering keys under it only ask for one (`tap_lane_change`). There
+    /// is no abrupt steer to report while it drives.
+    fn rear_trailer_whip(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.rear_whip_cooldown_s = (self.rear_whip_cooldown_s - dt).max(0.0);
+        let steer_g = self.lane.transient_lateral_g();
+        let wind_g = self.lane.wind_lateral_g;
+        let whipped = self.trip.truck.update_rear_trailer(dt, steer_g, wind_g);
+        if !whipped {
+            return;
+        }
+        // Every whip frame belongs to an episode, and every episode is
+        // spoken and shown when it starts, so freight never shifts silently.
+        let new_episode = self.rear_whip_cooldown_s <= 0.0;
+        self.rear_whip_cooldown_s = REAR_WHIP_EPISODE_GAP_S;
+        if new_episode {
+            let text = rear_trailer_whip_text(self.trip.truck.cargo_kg > 0.0);
+            self.set_status(text);
+            let mut opts = SayEvent::queued().priority(EventPriority::Important);
+            opts.category = Some(SpeechCategory::Safety);
+            ctx.say_event_with(text, opts);
+        }
+    }
+
+    /// Single-trailer crosswind sway and tight-ramp off-tracking.
+    ///
+    /// Speaks once on transition into swaying or off-tracking so the driver
+    /// hears when crosswind is pushing an empty/light box or when the trailer
+    /// tandems are cutting inside on a tight ramp curve. Doubles use
+    /// `rear_trailer_whip` instead.
+    fn single_trailer_stability(&mut self, ctx: &mut GameContext, dt: f64, curve: f64, wind: f64) {
+        use ff_core::sim::vehicle::{crosswind_lateral_g, TrailerSwayState};
+
+        let state = if let Some(held) = ctx.playtest_trailer_sway {
+            self.trip.truck.trailer_sway_state = held;
+            held
+        } else {
+            let wind_g = crosswind_lateral_g(wind, self.lane.wind_lateral_g);
+            self.trip
+                .truck
+                .update_single_trailer_stability(dt, wind_g, curve, self.lane.offset)
+        };
+        if state != self.trailer_sway_state {
+            match state {
+                TrailerSwayState::OffTracking => {
+                    let text =
+                        "Trailer off-tracking tight on the inside. Give the curve more room.";
+                    self.set_status(text);
+                    let mut opts = SayEvent::queued().priority(EventPriority::Important);
+                    opts.category = Some(SpeechCategory::Safety);
+                    ctx.say_event_with(text, opts);
+                }
+                TrailerSwayState::Swaying => {
+                    let text = "Trailer swaying in the wind. Ease off your speed.";
+                    self.set_status(text);
+                    let mut opts = SayEvent::queued().priority(EventPriority::Important);
+                    opts.category = Some(SpeechCategory::Safety);
+                    ctx.say_event_with(text, opts);
+                }
+                TrailerSwayState::Steady => {}
+            }
+            self.trailer_sway_state = state;
+        }
+    }
+}
+
+/// Seconds without a whip before the next whip is a new episode with its
+/// own line. One swerve's back-and-forth stays one line.
+const REAR_WHIP_EPISODE_GAP_S: f64 = 3.0;

@@ -150,7 +150,7 @@ fn test_carrier_paid_charges_do_not_increase_player_progression() {
         &["New York", "Philadelphia"],
         Settle::default(),
     );
-    let carrier_charges = 30.0 + 185.0;
+    let carrier_charges = 62.51 + 12.0 + 185.0;
     let expected = build_business_settlement_basic(COMPANY_DRIVER, &job, gross, true, 0.0);
 
     assert!(
@@ -229,7 +229,7 @@ fn test_a_carried_balance_is_collected_at_a_capped_share_not_all_at_once() {
     let profile = app.ctx.profile.as_ref().expect("a career");
     let collected = ((1000.0 + net - profile.money()) * 100.0).round() / 100.0;
 
-    assert!(summary.contains("Charges 215: "), "{summary}");
+    assert!(summary.contains("Charges 260: "), "{summary}");
     assert!(summary.contains("Balance owed"), "{summary}");
     assert!(collected > 0.0); // it really is being paid down
     assert!(collected <= (net * COLLECTION_SHARE * 100.0).round() / 100.0 + 0.01);
@@ -265,9 +265,9 @@ fn test_owner_operator_settlement_deducts_business_costs() {
     );
     assert!(expected.business_charge_total() > 0.0);
     let profile = app.ctx.profile.as_ref().expect("a career");
-    // NY-Philly electronics to a grocery DC: $30 tolls + $185 lumper, no washout.
+    // NY-Philly electronics to a grocery DC: $74.51 tolls + $185 lumper, no washout.
     // Those dollars used to be spoken and never hit the wallet.
-    let ledger = 30.0 + 185.0;
+    let ledger = 62.51 + 12.0 + 185.0;
     assert!(
         summary.contains("These came off this settlement"),
         "{summary}"
@@ -445,7 +445,7 @@ fn test_restored_toll_charges_do_not_duplicate_or_pay_out() {
         "position_mi": 79.0,
         "game_minutes": 45.0,
         "toll_charges": [
-            {"name": "New Jersey Turnpike ticket entry", "amount": 18.0},
+            {"name": "New Jersey Turnpike settlement", "amount": 62.51},
             {"name": "Delaware River Turnpike Toll Bridge settlement point", "amount": 12.0},
         ],
         "start_damage": 0.0,
@@ -453,9 +453,9 @@ fn test_restored_toll_charges_do_not_duplicate_or_pay_out() {
 
     let mut resumed =
         DrivingState::from_snapshot(&mut app.ctx, &snapshot).expect("the snapshot resumes");
-    assert!(approx(resumed.trip.toll_expense(), 30.0));
+    assert!(approx(resumed.trip.toll_expense(), 74.51));
     let events = resumed.trip.update(0.0);
-    assert!(approx(resumed.trip.toll_expense(), 30.0));
+    assert!(approx(resumed.trip.toll_expense(), 74.51));
     assert!(!events
         .iter()
         .any(|event| event.kind == TripEventKind::TollCharged));
@@ -516,7 +516,7 @@ fn test_toll_route_does_not_pay_more_than_equal_non_toll_route() {
 
     assert!(approx(toll_gross, non_toll_gross));
     assert!(
-        toll_summary.contains("Carrier-paid or reimbursed charges 30 dollars"),
+        toll_summary.contains("Carrier-paid or reimbursed charges 75 dollars"),
         "{toll_summary}"
     );
     assert!(
@@ -577,4 +577,134 @@ fn test_repaid_advance_still_counts_as_lifetime_earnings() {
         profile.money(),
         -headroom
     );
+}
+
+/// Tickets paid on the road reach the settlement rows the player arrows
+/// through, next to the charges, not only the composed summary.
+#[test]
+fn tickets_paid_on_the_road_are_read_on_the_settlement_rows() {
+    let mut app = TestApp::new();
+    let job = a_job(JobSpec::default());
+    app.ctx.profile = Some(Profile::named_in("Settlement Rows", &job.origin));
+    let route = app
+        .ctx
+        .world
+        .route_from_cities(&["New York".to_string(), "Philadelphia".to_string()])
+        .expect("a route");
+    let mut driving = DrivingState::new(
+        &mut app.ctx,
+        job,
+        route,
+        Some(4),
+        DRIVE_PHASE_DELIVERY,
+        None,
+    );
+    driving.speeding_tickets = 2;
+    driving.ticket_fines_paid = 450.0;
+    driving.jake_zone_fines = 1;
+    driving.jake_fines_paid = 200.0;
+    driving.trip.position_mi = driving.trip.total_miles();
+    driving.trip.update(0.0);
+    let arrival = ArrivalState::new(&mut app.ctx, &mut driving);
+    let rows = arrival.summary_lines.join(" | ");
+    assert!(
+        rows.contains("On-the-spot speeding tickets this trip: 2, already paid, 450 dollars."),
+        "{rows}"
+    );
+    assert!(
+        rows.contains("Engine brake citations this trip: 1, already paid, 200 dollars."),
+        "{rows}"
+    );
+}
+
+/// Settle a New York to Philadelphia load whose freight arrived at
+/// `cargo_damage` percent, for `business_status`, and hand back the screen.
+fn settle_with_cargo_damage(business_status: &'static str, cargo_damage: f64) -> ArrivalState {
+    let mut app = TestApp::new();
+    let job = a_job(JobSpec::default());
+    let mut profile = Profile::named_in("Refused Load", &job.origin);
+    profile.business_status = business_status.to_string();
+    app.ctx.profile = Some(profile);
+    let route = app
+        .ctx
+        .world
+        .route_from_cities(&["New York".to_string(), "Philadelphia".to_string()])
+        .expect("a route");
+    let mut driving = DrivingState::new(
+        &mut app.ctx,
+        job,
+        route,
+        Some(4),
+        DRIVE_PHASE_DELIVERY,
+        None,
+    );
+    driving.trip.truck.cargo_damage_pct = cargo_damage;
+    driving.trip.position_mi = driving.trip.total_miles();
+    driving.trip.update(0.0);
+    ArrivalState::new(&mut app.ctx, &mut driving)
+}
+
+/// A refused load pays nothing, and every row says so: no pay figure, no
+/// bonus, and an arrival line that names the refusal instead of the clock.
+#[test]
+fn a_refused_load_reads_no_pay_and_no_bonus() {
+    for status in [COMPANY_DRIVER, LEASED_OWNER_OPERATOR] {
+        let arrival = settle_with_cargo_damage(status, 100.0);
+        let rows = arrival.summary_lines.join(" | ");
+        assert_eq!(arrival.title(), "Load refused", "{status}");
+        assert!(
+            arrival.summary_lines[0].starts_with("In Philadelphia. Net "),
+            "{status}: {rows}"
+        );
+        assert!(
+            rows.contains("Pay for the load: none. The receiver refused it."),
+            "{status}: {rows}"
+        );
+        assert!(
+            rows.contains("Receiver refused the load"),
+            "{status}: {rows}"
+        );
+        for word in [
+            "On time",
+            "Late in",
+            "bonus",
+            "Pay for the load: 1",
+            "Pay for the load: 2",
+        ] {
+            assert!(!rows.contains(word), "{status} read {word:?}: {rows}");
+        }
+        let summary = arrival.summary_parts.join(" ");
+        assert!(summary.contains("refused by the receiver"), "{summary}");
+        assert!(summary.contains("Pay for the load: none."), "{summary}");
+    }
+}
+
+/// A load the receiver takes with a claim is still paid: its pay and bonus
+/// rows stand, and the claim row says what came off.
+#[test]
+fn a_claimed_load_reads_its_pay_bonus_and_what_came_off() {
+    for status in [COMPANY_DRIVER, LEASED_OWNER_OPERATOR] {
+        let arrival = settle_with_cargo_damage(status, 40.0);
+        let rows = arrival.summary_lines.join(" | ");
+        assert_eq!(arrival.title(), "Delivery complete", "{status}");
+        assert!(
+            arrival.summary_lines[0].starts_with("On time in Philadelphia"),
+            "{status}: {rows}"
+        );
+        let pay = arrival
+            .summary_lines
+            .iter()
+            .find(|row| row.starts_with("Pay for the load: "))
+            .expect("a pay row");
+        assert!(pay.ends_with(" dollars."), "{status}: {pay}");
+        assert!(
+            rows.contains("On-time delivery bonus: "),
+            "{status}: {rows}"
+        );
+        assert!(rows.contains("off this settlement"), "{status}: {rows}");
+        assert!(
+            !rows.contains("none. The receiver refused it"),
+            "{status}: {rows}"
+        );
+    }
 }

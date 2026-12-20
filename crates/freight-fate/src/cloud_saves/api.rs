@@ -18,11 +18,41 @@ use crate::net::{NetError, Transport};
 use crate::online_presence::{base_url, py_str, truthy, OnlineIdentity};
 use ff_core::cloud_save_integrity::{verify_cloud_revision_with, CloudSaveIntegrityError};
 use ff_core::models::career::level_for_xp;
-use ff_core::models::profile::newer_career_line;
+use ff_core::models::profile::{carry_over_1_9_dict, newer_career_line};
 use ff_core::pyfmt::fmt_grouped;
 
 fn saves_url() -> String {
     format!("{}/api/freight-fate/saves", base_url())
+}
+
+pub(crate) enum AccountConnection {
+    Connected,
+    Rejected,
+    Unconfirmed,
+}
+
+pub(crate) fn check_account_connection(
+    identity: &OnlineIdentity,
+    transport: &dyn Transport,
+) -> AccountConnection {
+    let url = format!("{}?driverId={}", saves_url(), identity.driver_id);
+    match transport.call(&url, None, &identity.auth_headers(), None) {
+        Ok(reply) if reply.get("ok").and_then(Value::as_bool) == Some(true) => {
+            AccountConnection::Connected
+        }
+        Err(error)
+            if matches!(
+                (
+                    error.http_code(),
+                    error.error_body().get("error").and_then(Value::as_str)
+                ),
+                (Some(401), Some("unauthorized")) | (Some(404), Some("driver_not_found"))
+            ) =>
+        {
+            AccountConnection::Rejected
+        }
+        _ => AccountConnection::Unconfirmed,
+    }
 }
 
 /// `urllib.parse.quote(text)`: percent-encode everything but the unreserved
@@ -473,6 +503,11 @@ pub fn restore_to_disk(
     }
     let mut profile = verify_cloud_revision_with(&profile_dict, payload, keys, &|_| Ok(()))
         .map_err(RestoreError::Integrity)?;
+    if let Some(map) = profile.as_object_mut() {
+        // A 1.9 backup lands the way a copied 1.9 career does: stamped 2.0,
+        // home fixed, and the carrier choice owed where its carrier shrank.
+        carry_over_1_9_dict(map);
+    }
     // Absolution. The server grants this only on a revision it signed and
     // fully validated, so a career that was marked purely for moving between
     // computers stops carrying the mark. The signature is verified above,

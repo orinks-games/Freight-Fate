@@ -305,7 +305,7 @@ fn test_back_to_back_berth_rests_are_one_period() {
     c.sleeper_split_rest(180.0);
     assert_eq!(c.split_rest_history.len(), 1);
     assert_eq!(c.split_rest_history[0].minutes, 360.0);
-    assert_eq!(c.reset_minutes_left(), Some(240.0));
+    assert_eq!(c.reset_minutes_left(FullNight::TenHours), Some(240.0));
 
     // Reaching 7 hours takes the whole period off the window.
     c.sleeper_split_rest(60.0);
@@ -315,7 +315,7 @@ fn test_back_to_back_berth_rests_are_one_period() {
     c.sleeper_split_rest(180.0);
     assert_eq!(c.driving_min, 0.0);
     assert_eq!(c.duty_min, 0.0);
-    assert_eq!(c.reset_minutes_left(), None);
+    assert_eq!(c.reset_minutes_left(FullNight::TenHours), None);
 }
 
 #[test]
@@ -339,7 +339,7 @@ fn test_split_pending_summary_names_needed_pair() {
 
     assert_eq!(
         c.split_pending_summary(),
-        Some("Split rest started: 2 more hours off duty or in the sleeper finish it.")
+        Some("Split rest started: 2 more hours of rest finish it.")
     );
 }
 
@@ -394,7 +394,7 @@ fn drive_collecting(c: &mut HosClock, minutes: f64, mode: &str, step: f64) -> Ve
     while elapsed < minutes {
         c.drive(step);
         elapsed += step;
-        msgs.extend(c.check_warnings(mode));
+        msgs.extend(c.check_warnings(mode).into_iter().map(|n| n.text));
     }
     msgs
 }
@@ -407,26 +407,20 @@ fn drive_collecting_realistic(c: &mut HosClock, minutes: f64) -> Vec<String> {
 fn test_warnings_fire_once_per_threshold() {
     let mut c = HosClock::new();
     let msgs = drive_collecting_realistic(&mut c, 485.0); // past the 8-hour break rule
-    assert_eq!(
-        msgs.iter().filter(|m| m.contains("2 hours until")).count(),
-        1
-    );
-    assert_eq!(
-        msgs.iter().filter(|m| m.contains("1 hour until")).count(),
-        1
-    );
-    assert_eq!(
-        msgs.iter()
-            .filter(|m| m.contains("30 minutes until"))
-            .count(),
-        1
-    );
-    assert_eq!(msgs.iter().filter(|m| m.contains("violation")).count(), 1);
+    for said in [
+        "30-minute break due in 2 hours.",
+        "30-minute break due in 1 hour.",
+        "30-minute break due in 30 minutes.",
+        "30-minute break overdue. Take it at the next rest stop. Driving on risks fines at \
+         inspections.",
+    ] {
+        assert_eq!(msgs.iter().filter(|m| *m == said).count(), 1, "{msgs:?}");
+    }
     // driving on never repeats a break warning; only the separate
     // 11-hour drive limit may speak up as it approaches
     let later = drive_collecting_realistic(&mut c, 60.0);
     assert!(!later.iter().any(|m| m.contains("break")));
-    assert!(later.iter().all(|m| m.contains("driving time")));
+    assert!(later.iter().all(|m| m.contains("of driving left")));
 }
 
 #[test]
@@ -447,7 +441,7 @@ fn test_break_rearms_break_warnings_only() {
     let msgs = drive_collecting_realistic(&mut c, 60.0); // driving_min 485 -> 545
     assert!(msgs
         .iter()
-        .any(|m| m.contains("driving time") && m.contains("2 hours")));
+        .any(|m| m == "2 hours of driving left. Then a 10-hour rest."));
     // break thresholds can fire again on the fresh break window
     let msgs = drive_collecting_realistic(&mut c, 60.0); // since_break 60 -> 120... not yet
     assert!(!msgs.iter().any(|m| m.contains("break")));
@@ -474,8 +468,11 @@ fn test_warning_batch_speaks_only_most_urgent_limit() {
     let msgs = c.check_warnings("realistic");
 
     assert_eq!(msgs.len(), 1);
-    assert!(msgs[0].contains("violation"));
-    assert!(msgs[0].contains("driving time"));
+    assert!(msgs[0].urgent);
+    assert_eq!(
+        msgs[0],
+        "Out of driving hours. Take a 10-hour rest. Driving on risks fines at inspections."
+    );
 }
 
 #[test]
@@ -496,9 +493,10 @@ fn test_hos_summary_includes_time_units() {
 
     let summary = c.summary("realistic");
 
-    assert!(summary.contains("9 hours of driving left"));
-    assert!(summary.contains("30-minute break due in 6 hours"));
-    assert!(summary.contains("12 hours left in the duty window"));
+    assert_eq!(
+        summary,
+        "30-minute break due in 6 hours. 9 hours of driving left. Then a 10-hour rest."
+    );
 }
 
 #[test]
@@ -511,8 +509,10 @@ fn test_hos_summary_omits_break_when_duty_window_closes_first() {
 
     let summary = c.summary("realistic");
 
-    assert!(summary.contains("1.8 hours left in the duty window"));
-    assert!(!summary.contains("30-minute break due"));
+    assert_eq!(
+        summary,
+        "1 hour 45 minutes left in your work day. Then a 10-hour rest."
+    );
 }
 
 // -- the one-answer readouts (Alt A, Alt S, Alt D) ---------------------------------
@@ -528,15 +528,18 @@ fn duty_closes_first() -> HosClock {
 }
 
 #[test]
-fn test_wheel_time_leads_with_its_own_noun_and_names_both_spent_clocks() {
+fn test_wheel_time_says_driving_and_how_long_the_work_day_has_run() {
     let mut c = HosClock::new();
     c.drive(324.0);
 
-    let said = c.wheel_time_summary("realistic", false);
-
-    assert!(said.starts_with("Driven "));
-    assert!(said.contains("Driven 5.4 hours"));
-    assert!(said.contains("On duty 5.4 hours"));
+    assert_eq!(
+        c.wheel_time_summary("realistic", false),
+        "5 hours 20 minutes driven. Your work day started 5 hours 20 minutes ago."
+    );
+    assert_eq!(
+        c.wheel_time_summary("relaxed", false),
+        "5 hours 20 minutes driven since your last rest."
+    );
 }
 
 #[test]
@@ -544,9 +547,10 @@ fn test_terse_wheel_time_keeps_the_driving_number_alone() {
     let mut c = HosClock::new();
     c.drive(324.0);
 
-    let said = c.wheel_time_summary("realistic", true);
-
-    assert_eq!(said, "At the wheel 5.4 hours.");
+    assert_eq!(
+        c.wheel_time_summary("realistic", true),
+        "5 hours 20 minutes driven."
+    );
 }
 
 #[test]
@@ -556,14 +560,20 @@ fn test_wheel_time_speaks_short_stretches_as_minutes() {
 
     assert!(c
         .wheel_time_summary("realistic", false)
-        .contains("Driven 24 minutes"));
+        .starts_with("20 minutes driven."));
+    let mut c = HosClock::new();
+    c.drive(7.0);
+    assert!(c
+        .wheel_time_summary("realistic", false)
+        .starts_with("7 minutes driven."));
 }
 
 #[test]
 fn test_wheel_time_says_no_driving_yet_on_a_fresh_shift() {
-    assert!(HosClock::new()
-        .wheel_time_summary("realistic", false)
-        .contains("Driven nothing yet"));
+    assert_eq!(
+        HosClock::new().wheel_time_summary("realistic", false),
+        "No driving since your last rest."
+    );
 }
 
 #[test]
@@ -571,12 +581,29 @@ fn test_wheel_time_flags_being_out_of_hours() {
     let mut c = HosClock::new();
     c.drive(11.0 * 60.0 + 30.0);
 
-    assert!(c
+    assert_eq!(
+        c.wheel_time_summary("realistic", false),
+        "11 hours 30 minutes driven. Out of driving hours."
+    );
+    assert_eq!(
+        c.wheel_time_summary("realistic", true),
+        "11 hours 30 minutes driven. Out of driving hours."
+    );
+}
+
+#[test]
+fn test_wheel_time_names_the_safe_parking_grace_when_out_of_hours() {
+    let mut c = HosClock::new();
+    c.drive(11.0 * 60.0 + 30.0);
+    assert!(!c
         .wheel_time_summary("realistic", false)
-        .contains("Out of hours."));
-    assert!(c
-        .wheel_time_summary("realistic", true)
-        .contains("Out of hours."));
+        .contains(GRACE_LINE));
+    c.safe_parking_grace = SafeParkingGrace::Active;
+    assert_eq!(
+        c.wheel_time_summary("realistic", false),
+        "11 hours 30 minutes driven. Out of driving hours. You may drive to the nearest rest \
+         stop to park."
+    );
 }
 
 #[test]
@@ -584,10 +611,10 @@ fn test_wheel_time_flags_an_overdue_break_without_calling_it_out_of_hours() {
     let mut c = HosClock::new();
     c.drive(481.0);
 
-    let said = c.wheel_time_summary("realistic", false);
-
-    assert!(said.contains("30-minute break is overdue"));
-    assert!(!said.contains("out of hours"));
+    assert_eq!(
+        c.wheel_time_summary("realistic", false),
+        "8 hours driven. 30-minute break overdue."
+    );
 }
 
 #[test]
@@ -596,25 +623,24 @@ fn test_wheel_time_answers_instead_of_going_quiet_with_enforcement_off() {
     c.drive(324.0);
 
     for mode in ["off", "debug_off"] {
-        let said = c.wheel_time_summary(mode, false);
-        assert!(said.contains("Driven 5.4 hours"));
-        assert!(said.contains("Hours enforcement off."));
+        assert_eq!(
+            c.wheel_time_summary(mode, false),
+            "5 hours 20 minutes driven since your last rest. Hours of service off."
+        );
     }
 }
 
 #[test]
-fn test_break_key_leads_with_the_break_and_counts_driving_time() {
+fn test_break_key_says_when_the_break_comes_due() {
     let mut c = HosClock::new();
     c.drive(120.0);
 
-    assert_eq!(
-        c.break_summary("realistic", false),
-        "30-minute break due in 6 hours of driving."
-    );
-    assert_eq!(
-        c.break_summary("realistic", true),
-        "30-minute break due in 6 hours."
-    );
+    for terse in [false, true] {
+        assert_eq!(
+            c.break_summary("realistic", true, terse),
+            "30-minute break due in 6 hours."
+        );
+    }
 }
 
 #[test]
@@ -622,27 +648,20 @@ fn test_break_key_speaks_minutes_when_under_an_hour() {
     let mut c = HosClock::new();
     c.drive(456.0);
 
-    assert!(c
-        .break_summary("realistic", false)
-        .contains("30-minute break due in 24 minutes"));
+    assert_eq!(
+        c.break_summary("realistic", true, false),
+        "30-minute break due in 20 minutes."
+    );
 }
 
 #[test]
-fn test_break_key_answers_the_break_first_then_the_window_that_closes_first() {
-    // summary() omits the break here; a key the player pressed for the break
-    // has to answer the break, then add the fact that overrides it.
-    let said = duty_closes_first().break_summary("realistic", false);
-
-    assert!(said.starts_with("30-minute break due in 3.5 hours"));
-    assert!(said.contains(", 1.8 hours left in the duty window"));
-}
-
-#[test]
-fn test_terse_break_key_still_names_the_window_that_closes_first() {
-    let said = duty_closes_first().break_summary("realistic", true);
-
-    assert!(said.contains("30-minute break due in 3.5 hours"));
-    assert!(said.contains("duty window 1.8 hours"));
+fn test_break_key_says_no_break_is_needed_when_the_work_day_ends_first() {
+    for terse in [false, true] {
+        assert_eq!(
+            duty_closes_first().break_summary("realistic", true, terse),
+            "No break needed before your 10-hour rest."
+        );
+    }
 }
 
 #[test]
@@ -651,69 +670,75 @@ fn test_break_key_reports_an_overdue_break_with_what_to_do() {
     c.drive(481.0);
 
     assert_eq!(
-        c.break_summary("realistic", false),
-        "Break overdue. Take a 30 minute break at a rest stop."
+        c.break_summary("realistic", true, false),
+        "30-minute break overdue. Take it at the next rest stop."
     );
-    assert_eq!(c.break_summary("realistic", true), "Break overdue.");
+    assert_eq!(
+        c.break_summary("realistic", true, true),
+        "30-minute break overdue."
+    );
 }
 
 #[test]
-fn test_break_key_says_a_break_will_not_help_once_the_shift_is_over() {
+fn test_break_key_answers_the_rest_once_the_day_is_over() {
     let mut c = HosClock::new();
     c.drive(11.0 * 60.0 + 30.0);
+    assert_eq!(
+        c.break_summary("realistic", true, false),
+        "Out of driving hours. Take a 10-hour rest."
+    );
 
-    let said = c.break_summary("realistic", false);
-
-    assert!(said.contains("out of driving time for this shift"));
-    assert!(said.contains("Sleep 10 hours"));
-}
-
-#[test]
-fn test_break_key_names_the_duty_window_when_that_is_the_blown_clock() {
     let mut c = HosClock::new();
     c.driving_min = 100.0;
     c.duty_min = 14.0 * 60.0 + 30.0;
     c.since_break_min = 60.0;
-
-    let said = c.break_summary("realistic", false);
-
-    assert!(said.contains("past your duty window"));
-    assert_eq!(said.matches("but").count(), 1); // one overriding fact, not two stacked clauses
+    assert_eq!(
+        c.break_summary("realistic", true, false),
+        "Your work day is over. Take a 10-hour rest."
+    );
 }
 
 #[test]
-fn test_break_key_says_none_required_with_enforcement_off() {
+fn test_break_key_says_hours_are_off_with_enforcement_off() {
     for mode in ["off", "debug_off"] {
-        assert!(HosClock::new()
-            .break_summary(mode, false)
-            .contains("Break: none required."));
-        assert!(HosClock::new()
-            .break_summary(mode, false)
-            .contains("Hours enforcement off."));
+        assert_eq!(
+            HosClock::new().break_summary(mode, true, false),
+            "Hours of service off."
+        );
     }
 }
 
 #[test]
-fn test_drive_time_key_names_both_clocks_and_leads_with_driving_time() {
+fn test_drive_time_key_says_the_break_then_the_rest() {
     let mut c = HosClock::new();
     c.drive(300.0);
 
     assert_eq!(
-        c.drive_time_summary("realistic", false),
-        "Driving time left: 6 hours. Duty window closes in 9 hours."
+        c.drive_time_summary("realistic", true, false),
+        "30-minute break due in 3 hours. 6 hours of driving left. Then a 10-hour rest."
     );
     assert_eq!(
-        c.drive_time_summary("realistic", true),
-        "Driving time left: 6 hours, duty window 9 hours."
+        c.drive_time_summary("realistic", true, true),
+        "30-minute break due in 3 hours."
+    );
+    c.take_break(30.0);
+    assert_eq!(
+        c.drive_time_summary("realistic", true, false),
+        "6 hours of driving left. Then a 10-hour rest."
     );
 }
 
 #[test]
-fn test_drive_time_key_leads_with_the_duty_window_when_that_binds() {
-    let said = duty_closes_first().drive_time_summary("realistic", false);
-
-    assert!(said.starts_with("Duty window closes in 1.8 hours"));
-    assert!(said.contains("Driving time left: 4.1 hours"));
+fn test_drive_time_key_names_the_work_day_when_that_binds() {
+    assert_eq!(
+        duty_closes_first().drive_time_summary("realistic", true, false),
+        "1 hour 45 minutes left in your work day. Then a 10-hour rest."
+    );
+    assert_eq!(
+        duty_closes_first().drive_time_summary("relaxed", true, false),
+        "30-minute break due in 3 hours 30 minutes. 4 hours 5 minutes of driving left. Then \
+         a 10-hour rest."
+    );
 }
 
 #[test]
@@ -725,12 +750,12 @@ fn test_drive_time_key_names_which_clock_ran_out() {
     over_duty.duty_min = 14.0 * 60.0 + 30.0;
 
     assert_eq!(
-        over_drive.drive_time_summary("realistic", false),
-        "Out of driving time for this shift. Sleep 10 hours at a rest stop to reset."
+        over_drive.drive_time_summary("realistic", true, false),
+        "Out of driving hours. Take a 10-hour rest."
     );
     assert_eq!(
-        over_duty.drive_time_summary("realistic", false),
-        "Your duty window has closed. Sleep 10 hours at a rest stop to reset."
+        over_duty.drive_time_summary("realistic", true, false),
+        "Your work day is over. Take a 10-hour rest."
     );
 }
 
@@ -739,12 +764,15 @@ fn test_drive_time_key_adds_the_overdue_break_that_comes_first() {
     let mut c = HosClock::new();
     c.drive(481.0);
 
-    assert!(c
-        .drive_time_summary("realistic", false)
-        .contains("break is overdue and comes first"));
-    assert!(c
-        .drive_time_summary("realistic", true)
-        .contains("break overdue"));
+    assert_eq!(
+        c.drive_time_summary("realistic", true, false),
+        "30-minute break overdue. Take it at the next rest stop. 2 hours 55 minutes of driving \
+         left. Then a 10-hour rest."
+    );
+    assert_eq!(
+        c.drive_time_summary("realistic", true, true),
+        "30-minute break overdue."
+    );
 }
 
 #[test]
@@ -753,47 +781,47 @@ fn test_drive_time_key_carries_the_pending_sleeper_split() {
     c.drive(300.0);
     c.sleeper_split_rest(480.0);
 
-    for terse in [false, true] {
-        assert!(c
-            .drive_time_summary("realistic", terse)
-            .contains("Split rest started"));
-    }
+    assert!(c
+        .drive_time_summary("realistic", true, false)
+        .contains("Split rest started"));
     // The split belongs to the shift-ending key, not the other two.
     assert!(!c
-        .break_summary("realistic", false)
-        .contains("Sleeper split"));
+        .break_summary("realistic", true, false)
+        .contains("Split rest"));
     assert!(!c
         .wheel_time_summary("realistic", false)
-        .contains("Sleeper split"));
+        .contains("Split rest"));
 }
 
 #[test]
-fn test_drive_time_key_says_no_limit_with_enforcement_off() {
+fn test_drive_time_key_says_hours_are_off_with_enforcement_off() {
     let mut c = HosClock::new();
     c.drive(20.0 * 60.0);
 
     for mode in ["off", "debug_off"] {
-        let said = c.drive_time_summary(mode, false);
-        assert!(said.contains("no limit"));
-        assert!(said.contains("Hours enforcement off."));
+        assert_eq!(
+            c.drive_time_summary(mode, true, false),
+            "Hours of service off."
+        );
     }
 }
 
 #[test]
-fn test_the_three_hours_keys_never_share_a_first_word() {
+fn test_alt_a_never_leads_like_the_other_two_keys() {
     let mut c = HosClock::new();
     c.drive(120.0);
 
     for terse in [false, true] {
-        let firsts: std::collections::HashSet<String> = [
-            c.wheel_time_summary("realistic", terse),
-            c.break_summary("realistic", terse),
-            c.drive_time_summary("realistic", terse),
-        ]
-        .iter()
-        .map(|said| said.split_whitespace().next().unwrap().to_string())
-        .collect();
-        assert_eq!(firsts.len(), 3);
+        let wheel = c.wheel_time_summary("realistic", terse);
+        for other in [
+            c.break_summary("realistic", true, terse),
+            c.drive_time_summary("realistic", true, terse),
+        ] {
+            assert_ne!(
+                wheel.split_whitespace().next(),
+                other.split_whitespace().next()
+            );
+        }
     }
 }
 
@@ -803,8 +831,8 @@ fn test_relaxed_does_not_speak_thirteen_seventy_five_as_hours_of_service() {
     c.drive(10.0 * 60.0);
     for said in [
         c.wheel_time_summary("relaxed", false),
-        c.break_summary("relaxed", false),
-        c.drive_time_summary("relaxed", false),
+        c.break_summary("relaxed", true, false),
+        c.drive_time_summary("relaxed", true, false),
         c.summary("relaxed"),
     ] {
         assert!(!said.contains("13.75"), "{said}");
@@ -856,7 +884,7 @@ fn test_off_mode_never_warns_or_violates() {
     assert!(!c.in_violation("off"));
     assert_eq!(c.remaining_min("off"), None);
     assert!(!c.summary("off").contains("developer mode"));
-    assert!(c.summary("off").contains("Hours enforcement off."));
+    assert_eq!(c.summary("off"), "Hours of service off.");
 }
 
 // -- serialization and compatibility ----------------------------------------------
@@ -1466,7 +1494,7 @@ fn test_arrival_note_names_only_the_limit_that_matters() {
     // Fresh clock: the 8-hour break is the nearest limit.
     assert!(clock
         .arrival_note("realistic", 60.0)
-        .contains("break is due"));
+        .contains("30-minute break is due"));
     // Arriving after the nearest limit warns instead.
     let late = clock.arrival_note("realistic", 10.0 * 60.0);
     assert!(late.contains("before you would reach it"));
@@ -1474,7 +1502,7 @@ fn test_arrival_note_names_only_the_limit_that_matters() {
     // Duty window closing before the break drops the break entirely.
     clock.duty_min = 13.5 * 60.0;
     let note = clock.arrival_note("realistic", 15.0);
-    assert!(note.contains("duty window closes"));
+    assert!(note.contains("your work day ends"));
     assert!(!note.contains("break"));
     // Non-enforced modes stay quiet.
     assert_eq!(HosClock::new().arrival_note("off", 60.0), "");
@@ -1485,7 +1513,7 @@ fn arrival_note_spells_the_gap_in_hours() {
     let clock = HosClock::new();
     assert_eq!(
         clock.arrival_note("realistic", 10.0 * 60.0),
-        " Your break comes about 2 hours before you would reach it."
+        " Your 30-minute break comes due about 2 hours before you would reach it."
     );
     assert_eq!(
         clock.arrival_note("realistic", 60.0),
@@ -1573,7 +1601,7 @@ fn test_violation_causes_name_the_blown_limits_plainly() {
     clock.drive(14.0 * 60.0 + 30.0);
     let causes = clock.violation_causes("realistic");
     assert!(causes.iter().any(|c| c.contains("11-hour driving limit")));
-    assert!(causes.iter().any(|c| c.contains("14-hour duty window")));
+    assert!(causes.iter().any(|c| c.contains("14-hour work day")));
 }
 
 // -- port-specific pins ---------------------------------------------------------------
@@ -1651,13 +1679,623 @@ fn next_limit_keeps_the_first_on_a_tie() {
     let limit = c.next_limit("realistic").unwrap();
     assert_eq!(limit.kind, "break");
     assert_eq!(limit.remaining_min, 480.0);
-    assert!(warning_is_urgent("Hours of service violation: x"));
-    assert!(!warning_is_urgent("Hours of service: 2 hours until x."));
     assert!(HOS_MODES.contains(&"relaxed"));
     assert_eq!(HOS_FINES[3], 2000.0);
     assert_eq!(SHOULDER_SLEEP_LIMIT_BUFFER_MIN, 120.0);
     assert_eq!(SHOULDER_DAMAGE_PCT, 3.0);
     assert_eq!(FATIGUE_SEVERE, 80.0);
+}
+
+// -- the 70-hour/8-day cycle ledger -------------------------------------------------
+
+/// `cycles` shifts of `drive_min` each, a full sleep between, so the daily
+/// clocks stay fresh while the cycle ledger fills.
+fn cycle_used_after(c: &mut HosClock, cycles: usize, drive_min: f64) {
+    for _ in 0..cycles {
+        c.drive(drive_min);
+        c.sleep();
+    }
+}
+
+#[test]
+fn cycle_accrues_only_on_duty() {
+    let mut c = HosClock::new();
+    c.drive(300.0);
+    c.on_duty(60.0);
+    c.off_duty(120.0);
+    assert!(approx(c.cycle_used_min(), 360.0));
+    assert!(approx(c.restart_off_min, 120.0));
+}
+
+#[test]
+fn cycle_ages_out_after_eight_days() {
+    let mut c = HosClock::new();
+    c.drive(600.0);
+    // Alternate a minute on duty with a long off-duty stretch: each round is
+    // 1001 minutes (~8.3 days over 12 rounds) and no off-duty stretch ever
+    // reaches the 34-hour restart.
+    for _ in 0..12 {
+        c.on_duty(1.0);
+        c.off_duty(1000.0);
+    }
+    assert!(c.cycle_clock_min > CYCLE_WINDOW_MIN);
+    // The 600-minute drive ended more than 8 days behind the ledger clock,
+    // and the round-1 minute merged into its hour bucket went with it.
+    assert!(approx(c.cycle_used_min(), 11.0));
+    assert!(c.cycle_used_min() < 600.0 + 12.0);
+}
+
+#[test]
+fn restart_clears_ledger() {
+    let mut c = HosClock::new();
+    c.drive(600.0);
+    c.sleeper(600.0);
+    c.sleeper(600.0);
+    c.off_duty(840.0); // 2040 consecutive off-duty minutes
+    assert!(approx(c.cycle_used_min(), 0.0));
+
+    let mut loaded = HosClock::new();
+    cycle_used_after(&mut loaded, 7, 600.0);
+    assert!(loaded.cycle_used_min() >= CYCLE_LIMIT_MIN);
+    loaded.restart();
+    assert!(approx(loaded.cycle_used_min(), 0.0));
+    assert!(approx(loaded.restart_remaining_min(), 0.0));
+
+    // Any on-duty minute breaks the restart streak.
+    let mut streak = HosClock::new();
+    streak.off_duty(500.0);
+    streak.drive(1.0);
+    assert!(approx(streak.restart_off_min, 0.0));
+    assert!(streak.restart_remaining_min() > 0.0);
+}
+
+#[test]
+fn cycle_limit_enforced_in_realistic_only_not_relaxed_or_debug_off() {
+    let mut c = HosClock::new();
+    cycle_used_after(&mut c, 7, 600.0); // 4200 on-duty minutes on the ledger
+    assert!(c.in_violation("realistic"));
+    assert!(!c.in_violation("relaxed"));
+    assert!(!c.in_violation("debug_off"));
+    assert_eq!(cycle_limit("realistic"), Some(CYCLE_LIMIT_MIN));
+    assert_eq!(cycle_limit("relaxed"), None);
+    assert_eq!(cycle_limit("warnings_only"), None);
+    assert_eq!(cycle_limit("off"), None);
+    assert_eq!(c.blown_kinds("realistic"), vec!["cycle"]);
+    assert!(c.blown_kinds("relaxed").is_empty());
+    assert_eq!(
+        c.summary("realistic"),
+        "Weekly hours used up. Take a 34-hour restart at a terminal or a stop with parking."
+    );
+    assert_eq!(c.out_of_service_minutes("realistic"), RESTART_MIN);
+    assert!(c
+        .violation_causes("realistic")
+        .contains(&"you had used up your 70 weekly hours".to_string()));
+}
+
+#[test]
+fn summary_mentions_cycle_only_when_a_day_is_left() {
+    let fresh = HosClock::new();
+    assert!(!fresh.summary("realistic").contains("Weekly"));
+
+    let mut c = HosClock::new();
+    cycle_used_after(&mut c, 6, 600.0); // used 3600, remaining 600 <= 1440
+    let summary = c.summary("realistic");
+    assert!(summary.ends_with("Weekly hours: 10 hours left. A 34-hour restart resets them."));
+    assert!(c
+        .summary_lines("realistic")
+        .iter()
+        .any(|line| line == "Weekly hours: 60 of 70 hours used, 10 hours left."));
+    // The logbook reads weekly hours under the full rules always (ruling Q6).
+    assert!(fresh
+        .summary_lines("realistic")
+        .iter()
+        .any(|line| line == "Weekly hours: 0 of 70 hours used, 70 hours left."));
+    assert!(!fresh
+        .summary_lines("relaxed")
+        .iter()
+        .any(|line| line.contains("Weekly")));
+}
+
+#[test]
+fn check_warnings_speaks_cycle_thresholds() {
+    let mut c = HosClock::new();
+    cycle_used_after(&mut c, 6, 600.0); // used 3600
+    c.on_duty(500.0); // used 4100, cycle remaining 100
+
+    let msgs = c.check_warnings("realistic");
+    assert_eq!(msgs.len(), 1);
+    assert_eq!(
+        msgs[0],
+        "Weekly hours: 2 hours left. Then a 34-hour restart."
+    );
+    c.drive(45.0); // remaining 55
+    let msgs = c.check_warnings("realistic");
+    assert_eq!(msgs.len(), 1);
+    assert_eq!(
+        msgs[0],
+        "Weekly hours: 1 hour left. Then a 34-hour restart."
+    );
+    c.drive(30.0); // remaining 25
+    let msgs = c.check_warnings("realistic");
+    assert_eq!(msgs.len(), 1);
+    assert_eq!(
+        msgs[0],
+        "Weekly hours: 30 minutes left. Then a 34-hour restart."
+    );
+    c.drive(30.0); // used up
+    let msgs = c.check_warnings("realistic");
+    assert_eq!(msgs.len(), 1);
+    assert_eq!(
+        msgs[0],
+        "Weekly hours used up. Take a 34-hour restart. Driving on risks fines at inspections."
+    );
+}
+
+#[test]
+fn cycle_round_trips_through_save() {
+    let mut c = HosClock::new();
+    c.drive(300.0);
+    c.on_duty(60.0);
+    c.off_duty(120.0);
+    c.drive(90.0);
+
+    let loaded = HosClock::from_dict(&c.to_dict());
+    assert_eq!(loaded, c);
+
+    // An old save carries no cycle keys: the ledger starts fresh.
+    let mut data = c.to_dict();
+    let obj = data.as_object_mut().unwrap();
+    obj.remove("cycle_clock_min");
+    obj.remove("restart_off_min");
+    obj.remove("cycle_entries");
+    let old = HosClock::from_dict(&data);
+    assert_eq!(old.cycle_clock_min, 0.0);
+    assert_eq!(old.restart_off_min, 0.0);
+    assert!(old.cycle_entries.is_empty());
+    assert!(approx(old.cycle_used_min(), 0.0));
+
+    // Unreadable fields fall back to zeros; unreadable entries are skipped.
+    let partial = HosClock::from_dict(&json!({
+        "cycle_clock_min": "nope",
+        "restart_off_min": [],
+        "cycle_entries": [{"end_min": 100.0, "on_duty_min": 60.0}, 7, {"end_min": "x"}],
+    }));
+    assert_eq!(partial.cycle_clock_min, 0.0);
+    assert_eq!(partial.restart_off_min, 0.0);
+    assert_eq!(
+        partial.cycle_entries,
+        vec![CycleEntry {
+            end_min: 100.0,
+            on_duty_min: 60.0
+        }]
+    );
+}
+
+#[test]
+fn arrival_note_names_the_cycle_when_it_binds() {
+    let mut clock = HosClock::new();
+    cycle_used_after(&mut clock, 6, 600.0);
+    clock.on_duty(550.0); // cycle remaining 50, the nearest limit
+    assert_eq!(
+        clock.arrival_note("realistic", 60.0),
+        " Your weekly hours run out about 10 minutes before you would reach it."
+    );
+    assert_eq!(
+        clock.arrival_note("realistic", 40.0),
+        " You would arrive before your weekly hours run out."
+    );
+}
+
+#[test]
+fn jurisdiction_rules_map_and_round_trip_keys() {
+    for (jurisdiction, rules, key) in [
+        ("Alaska", HosRules::Alaska, "alaska"),
+        ("Yukon", HosRules::CanadaNorth60, "canada_north_60"),
+        (
+            "Northwest Territories",
+            HosRules::CanadaNorth60,
+            "canada_north_60",
+        ),
+        ("Nunavut", HosRules::CanadaNorth60, "canada_north_60"),
+        (
+            "British Columbia",
+            HosRules::CanadaSouth60,
+            "canada_south_60",
+        ),
+        ("Alberta", HosRules::CanadaSouth60, "canada_south_60"),
+        ("Saskatchewan", HosRules::CanadaSouth60, "canada_south_60"),
+        ("Manitoba", HosRules::CanadaSouth60, "canada_south_60"),
+        ("Ontario", HosRules::CanadaSouth60, "canada_south_60"),
+        ("Quebec", HosRules::CanadaSouth60, "canada_south_60"),
+        ("New Brunswick", HosRules::CanadaSouth60, "canada_south_60"),
+        ("Nova Scotia", HosRules::CanadaSouth60, "canada_south_60"),
+        (
+            "Prince Edward Island",
+            HosRules::CanadaSouth60,
+            "canada_south_60",
+        ),
+        (
+            "Newfoundland and Labrador",
+            HosRules::CanadaSouth60,
+            "canada_south_60",
+        ),
+        ("Washington", HosRules::Us, "us"),
+        ("", HosRules::Us, "us"),
+    ] {
+        assert_eq!(HosRules::for_jurisdiction(jurisdiction), rules);
+        assert_eq!(rules.key(), key);
+        assert_eq!(HosRules::from_key(key), rules);
+    }
+    assert_eq!(HosRules::from_key("unknown"), HosRules::Us);
+}
+
+#[test]
+fn alaska_has_fifteen_driving_hours_and_no_break_limit() {
+    let mut clock = HosClock::new();
+    clock.set_rules(HosRules::Alaska);
+    clock.drive(12.0 * 60.0);
+    assert!(!clock.in_violation("realistic"));
+    assert!(!clock
+        .statuses("realistic")
+        .iter()
+        .any(|limit| limit.kind == "break"));
+
+    clock.drive(2.0 * 60.0 + 59.0);
+    assert!(!clock.in_violation("realistic"));
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["drive"]);
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["drive"]);
+    assert_eq!(
+        clock.next_limit("realistic").unwrap().due,
+        "your Alaska driving limit is reached. You need 10 hours off"
+    );
+
+    let mut duty = HosClock::new();
+    duty.set_rules(HosRules::Alaska);
+    duty.drive(10.0 * 60.0);
+    duty.on_duty(9.0 * 60.0 + 59.0);
+    assert!(!duty.in_violation("realistic"));
+    duty.on_duty(1.0);
+    assert_eq!(duty.blown_kinds("realistic"), vec!["duty"]);
+    duty.on_duty(1.0);
+    assert_eq!(duty.blown_kinds("realistic"), vec!["duty"]);
+    assert_eq!(
+        duty.next_limit("realistic").unwrap().due,
+        "your 20 hours on duty are used. You need 10 hours off"
+    );
+
+    let mut us = HosClock::new();
+    us.drive(12.0 * 60.0);
+    assert!(us.in_violation("realistic"));
+}
+
+#[test]
+fn canada_south_limits_and_eight_hour_rest_reset() {
+    let mut clock = HosClock::new();
+    clock.set_rules(HosRules::CanadaSouth60);
+    clock.drive(12.0 * 60.0 + 59.0);
+    assert!(!clock.in_violation("realistic"));
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["drive"]);
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["drive"]);
+    assert_eq!(
+        clock.next_limit("realistic").unwrap().due,
+        "your Canadian driving limit is reached. You need 8 hours off"
+    );
+
+    let mut duty = HosClock::new();
+    duty.set_rules(HosRules::CanadaSouth60);
+    duty.on_duty(13.0 * 60.0 + 59.0);
+    assert!(!duty.in_violation("realistic"));
+    duty.on_duty(1.0);
+    assert_eq!(duty.blown_kinds("realistic"), vec!["duty"]);
+    duty.on_duty(1.0);
+    assert_eq!(
+        duty.next_limit("realistic").unwrap().due,
+        "your Canadian on-duty limit is reached. You need 8 hours off"
+    );
+
+    let mut rested = HosClock::new();
+    rested.set_rules(HosRules::CanadaSouth60);
+    rested.drive(6.0 * 60.0);
+    rested.off_duty(8.0 * 60.0);
+    assert_eq!(rested.ca_driving_min, 0.0);
+    assert_eq!(rested.ca_on_duty_min, 0.0);
+    assert_eq!(rested.ca_elapsed_min, 0.0);
+    rested.drive(12.0 * 60.0 + 59.0);
+    assert!(!rested.in_violation("realistic"));
+    assert_eq!(rested.driving_min, 18.0 * 60.0 + 59.0);
+    rested.drive(1.0);
+    assert_eq!(rested.blown_kinds("realistic"), vec!["drive"]);
+    assert_eq!(rested.driving_min, 19.0 * 60.0);
+}
+
+#[test]
+fn canada_shift_limit_warns_with_jurisdiction_wording() {
+    let mut clock = HosClock::new();
+    clock.set_rules(HosRules::CanadaSouth60);
+    clock.drive(6.0 * 60.0);
+    clock.off_duty(7.0 * 60.0);
+    clock.drive(2.0 * 60.0 + 59.0);
+    assert!(!clock.in_violation("realistic"));
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["shift"]);
+    clock.drive(1.0);
+    assert_eq!(clock.blown_kinds("realistic"), vec!["shift"]);
+    assert_eq!(
+        clock.next_limit("realistic").unwrap().due,
+        "your shift has run too long since your last 8 hours off. You need 8 hours off"
+    );
+    assert_eq!(
+        clock.check_warnings("realistic"),
+        vec!["Your work day is over. Take an 8-hour rest. Driving on risks fines at inspections."]
+    );
+    assert_eq!(clock.out_of_service_minutes("realistic"), 8.0 * 60.0);
+    assert_eq!(
+        clock.violation_causes("realistic"),
+        vec!["you had driven 16 hours after your last 8 hours off"]
+    );
+    assert_eq!(
+        clock.summary("realistic"),
+        "Canadian hours rules. Your work day is over. Take an 8-hour rest."
+    );
+}
+
+#[test]
+fn canada_north_driving_duty_and_elapsed_limits() {
+    let mut driving = HosClock::new();
+    driving.set_rules(HosRules::CanadaNorth60);
+    driving.drive(14.0 * 60.0 + 59.0);
+    assert!(!driving.in_violation("realistic"));
+    driving.drive(1.0);
+    assert_eq!(driving.blown_kinds("realistic"), vec!["drive"]);
+    driving.drive(1.0);
+    assert_eq!(
+        driving.next_limit("realistic").unwrap().due,
+        "your Canadian driving limit is reached. You need 8 hours off"
+    );
+
+    let mut duty_at_limit = HosClock::new();
+    duty_at_limit.set_rules(HosRules::CanadaNorth60);
+    duty_at_limit.on_duty(17.0 * 60.0 + 59.0);
+    assert!(!duty_at_limit.in_violation("realistic"));
+    duty_at_limit.on_duty(1.0);
+    assert_eq!(duty_at_limit.blown_kinds("realistic"), vec!["duty"]);
+
+    let mut duty = HosClock::new();
+    duty.set_rules(HosRules::CanadaNorth60);
+    duty.on_duty(18.0 * 60.0 + 1.0);
+    assert_eq!(duty.blown_kinds("realistic"), vec!["duty"]);
+    assert_eq!(
+        duty.next_limit("realistic").unwrap().due,
+        "your Canadian on-duty limit is reached. You need 8 hours off"
+    );
+
+    let mut shift = HosClock::new();
+    shift.set_rules(HosRules::CanadaNorth60);
+    shift.on_duty(17.0 * 60.0);
+    shift.off_duty(2.0 * 60.0 + 59.0);
+    assert!(!shift.in_violation("realistic"));
+    shift.off_duty(1.0);
+    assert_eq!(shift.blown_kinds("realistic"), vec!["shift"]);
+    shift.off_duty(1.0);
+    assert_eq!(
+        shift.violation_causes("realistic"),
+        vec!["you had driven 20 hours after your last 8 hours off"]
+    );
+}
+
+#[test]
+fn jurisdiction_summaries_name_the_active_rules_and_limits() {
+    let mut alaska = HosClock::new();
+    alaska.set_rules(HosRules::Alaska);
+    assert_eq!(
+        alaska.summary("realistic"),
+        "Alaska hours rules. 15 hours of driving left. Then a 10-hour rest."
+    );
+
+    let mut south = HosClock::new();
+    south.set_rules(HosRules::CanadaSouth60);
+    assert_eq!(
+        south.summary("realistic"),
+        "Canadian hours rules. 13 hours of driving left. Then an 8-hour rest."
+    );
+
+    let mut north = HosClock::new();
+    north.set_rules(HosRules::CanadaNorth60);
+    assert_eq!(
+        north.summary("realistic"),
+        "North of 60 hours rules. 15 hours of driving left. Then an 8-hour rest."
+    );
+
+    south.cycle_clock_min = CYCLE_WINDOW_MIN;
+    south.cycle_entries = vec![CycleEntry {
+        end_min: south.cycle_clock_min,
+        on_duty_min: 60.0 * 60.0,
+    }];
+    assert_eq!(
+        south.summary("realistic"),
+        "Canadian hours rules. Weekly hours: 10 hours left. Then a 36-hour restart."
+    );
+}
+
+#[test]
+fn cycle_window_varies_without_changing_the_eight_day_ledger() {
+    let mut clock = HosClock::new();
+    clock.cycle_clock_min = CYCLE_WINDOW_MIN;
+    clock.cycle_entries = vec![CycleEntry {
+        end_min: 12.0 * 60.0,
+        on_duty_min: 60.0,
+    }];
+    assert_eq!(clock.cycle_used_min_within(CYCLE_WINDOW_MIN), 60.0);
+    assert_eq!(
+        clock.cycle_remaining_min("realistic"),
+        Some(CYCLE_LIMIT_MIN - 60.0)
+    );
+    clock.set_rules(HosRules::Alaska);
+    assert_eq!(
+        clock.cycle_remaining_min("realistic"),
+        Some(ALASKA_CYCLE_LIMIT_MIN - 60.0)
+    );
+    clock.set_rules(HosRules::CanadaSouth60);
+    assert_eq!(clock.cycle_used_min(), 60.0);
+    assert_eq!(clock.cycle_used_min_within(CANADA_CYCLE_WINDOW_MIN), 0.0);
+    assert_eq!(
+        clock.cycle_remaining_min("realistic"),
+        Some(CANADA_SOUTH_CYCLE_LIMIT_MIN)
+    );
+
+    let mut alaska_cycle = HosClock::new();
+    alaska_cycle.set_rules(HosRules::Alaska);
+    alaska_cycle.cycle_clock_min = CYCLE_WINDOW_MIN;
+    alaska_cycle.cycle_entries = vec![CycleEntry {
+        end_min: CYCLE_WINDOW_MIN,
+        on_duty_min: ALASKA_CYCLE_LIMIT_MIN - 1.0,
+    }];
+    assert!(!alaska_cycle.in_violation("realistic"));
+    alaska_cycle.cycle_entries[0].on_duty_min = ALASKA_CYCLE_LIMIT_MIN;
+    assert_eq!(alaska_cycle.blown_kinds("realistic"), vec!["cycle"]);
+    alaska_cycle.cycle_entries[0].on_duty_min += 1.0;
+    assert_eq!(alaska_cycle.blown_kinds("realistic"), vec!["cycle"]);
+
+    let mut south = HosClock::new();
+    south.set_rules(HosRules::CanadaSouth60);
+    for _ in 0..6 {
+        south.drive(600.0);
+        south.off_duty(600.0);
+    }
+    south.drive(599.0);
+    south.off_duty(600.0);
+    assert!(!south.in_violation("realistic"));
+    south.drive(1.0);
+    assert_eq!(south.blown_kinds("realistic"), vec!["cycle"]);
+    south.drive(1.0);
+    assert_eq!(south.blown_kinds("realistic"), vec!["cycle"]);
+    assert_eq!(
+        south.out_of_service_minutes("realistic"),
+        CANADA_RESTART_MIN
+    );
+    assert_eq!(
+        south.summary("realistic"),
+        "Canadian hours rules. Weekly hours used up. Take a 36-hour restart at a terminal or a stop with parking."
+    );
+
+    let mut north = HosClock::new();
+    north.set_rules(HosRules::CanadaNorth60);
+    for _ in 0..7 {
+        north.drive(600.0);
+        north.off_duty(600.0);
+    }
+    north.drive(599.0);
+    north.off_duty(600.0);
+    assert!(!north.in_violation("realistic"));
+    north.drive(1.0);
+    assert_eq!(north.blown_kinds("realistic"), vec!["cycle"]);
+    north.drive(1.0);
+    assert_eq!(north.blown_kinds("realistic"), vec!["cycle"]);
+}
+
+#[test]
+fn canadian_cycle_requires_thirty_six_hours_while_us_uses_thirty_four() {
+    let mut canada = HosClock::new();
+    canada.set_rules(HosRules::CanadaSouth60);
+    canada.drive(600.0);
+    canada.off_duty(34.0 * 60.0);
+    assert_eq!(canada.cycle_used_min(), 600.0);
+    canada.off_duty(2.0 * 60.0);
+    assert_eq!(canada.cycle_used_min(), 0.0);
+
+    let mut us = HosClock::new();
+    us.drive(600.0);
+    us.off_duty(34.0 * 60.0);
+    assert_eq!(us.cycle_used_min(), 0.0);
+}
+
+#[test]
+fn set_rules_rearms_all_jurisdiction_warnings() {
+    let mut clock = HosClock::new();
+    clock.drive(8.0 * 60.0);
+    clock.off_duty(30.0);
+    clock.drive(2.0 * 60.0 + 1.0);
+    clock.on_duty(30.0);
+    let us_warning = clock.check_warnings("realistic");
+    assert_eq!(us_warning.len(), 1);
+    assert!(us_warning[0].contains("of driving left. Then a 10-hour rest."));
+    assert!(!clock.warned.is_empty());
+    clock.warned.extend(
+        ["duty:120", "shift:120", "break:120", "cycle:120"]
+            .into_iter()
+            .map(str::to_string),
+    );
+    assert!(clock.set_rules(HosRules::Alaska));
+    assert!(clock.warned.is_empty());
+    assert!(clock.check_warnings("realistic").is_empty());
+    clock.drive(179.0);
+    assert_eq!(
+        clock.check_warnings("realistic"),
+        vec!["2 hours of driving left. Then a 10-hour rest."]
+    );
+    assert!(!clock.set_rules(HosRules::Alaska));
+}
+
+#[test]
+fn alaska_split_credit_recalculates_on_duty_since_first_rest() {
+    let mut clock = HosClock::new();
+    clock.set_rules(HosRules::Alaska);
+    clock.drive(10.0 * 60.0);
+    clock.sleeper(7.0 * 60.0);
+    clock.drive(2.0 * 60.0);
+    clock.off_duty(3.0 * 60.0);
+    assert_eq!(clock.shift_on_duty_min, 2.0 * 60.0);
+    assert_eq!(clock.driving_min, 2.0 * 60.0);
+}
+
+#[test]
+fn hos_save_keeps_the_us_key_set_and_round_trips_canadian_fields() {
+    let us = HosClock::new().to_dict();
+    let mut keys: Vec<_> = us.as_object().unwrap().keys().map(String::as_str).collect();
+    keys.sort_unstable();
+    assert_eq!(
+        keys,
+        [
+            "cycle_clock_min",
+            "cycle_entries",
+            "driving_min",
+            "duty_min",
+            "history",
+            "non_driving_min",
+            "off_duty_min",
+            "restart_off_min",
+            "since_break_min",
+            "split_credit_key",
+            "split_rest_history",
+            "status",
+            "warned",
+        ]
+    );
+
+    let mut canada = HosClock::new();
+    canada.set_rules(HosRules::CanadaNorth60);
+    canada.drive(90.0);
+    canada.on_duty(30.0);
+    let saved = canada.to_dict();
+    assert_eq!(saved["hos_rules"], "canada_north_60");
+    assert_eq!(HosClock::from_dict(&saved), canada);
+
+    let invalid = HosClock::from_dict(&json!({
+        "hos_rules": "unknown",
+        "shift_on_duty_min": [],
+        "ca_driving_min": "invalid",
+        "ca_on_duty_min": null,
+        "ca_elapsed_min": false,
+    }));
+    assert_eq!(invalid.rules, HosRules::Us);
+    assert_eq!(invalid.shift_on_duty_min, 0.0);
+    assert_eq!(invalid.ca_driving_min, 0.0);
+    assert_eq!(invalid.ca_on_duty_min, 0.0);
+    assert_eq!(invalid.ca_elapsed_min, 0.0);
 }
 
 #[test]
@@ -1669,10 +2307,10 @@ fn test_drive_and_duty_share_one_sleep_countdown() {
     let msgs = drive_collecting_realistic(&mut c, 655.0);
     let sleep_lines: Vec<&String> = msgs
         .iter()
-        .filter(|m| m.contains("10 hours of sleep") && !m.contains("violation"))
+        .filter(|m| m.contains("Then a 10-hour rest."))
         .collect();
     assert_eq!(sleep_lines.len(), 3, "{sleep_lines:?}");
-    assert!(sleep_lines.iter().all(|m| m.contains("driving time")));
+    assert!(sleep_lines.iter().all(|m| m.contains("of driving left")));
 }
 
 #[test]
@@ -1682,10 +2320,10 @@ fn test_duty_window_speaks_when_it_is_the_nearer_limit() {
     let msgs = drive_collecting_realistic(&mut c, 125.0);
     assert!(
         msgs.iter()
-            .any(|m| m.contains("2 hours") && m.contains("duty window")),
+            .any(|m| m == "2 hours left in your work day. Then a 10-hour rest."),
         "{msgs:?}"
     );
-    assert!(!msgs.iter().any(|m| m.contains("driving time")));
+    assert!(!msgs.iter().any(|m| m.contains("of driving left")));
 }
 
 #[test]
@@ -1699,9 +2337,10 @@ fn test_a_driving_mode_speaks_only_its_own_marks() {
         elapsed += 5.0;
         msgs.extend(c.check_warnings_with("realistic", &[60.0], |_| false));
     }
-    let countdown: Vec<&String> = msgs
+    let countdown: Vec<&str> = msgs
         .iter()
-        .filter(|m| m.starts_with("Hours of service: "))
+        .filter(|m| !m.urgent)
+        .map(|m| m.text.as_str())
         .collect();
     assert!(
         countdown.iter().all(|m| m.contains("1 hour")),
@@ -1710,7 +2349,7 @@ fn test_a_driving_mode_speaks_only_its_own_marks() {
     assert_eq!(
         countdown
             .iter()
-            .filter(|m| m.contains("10 hours of sleep"))
+            .filter(|m| m.contains("Then a 10-hour rest."))
             .count(),
         1
     );
@@ -1735,4 +2374,509 @@ fn test_no_countdown_for_a_limit_the_trip_ends_inside() {
     assert!(c
         .check_warnings_with("realistic", &[120.0], |_| false)
         .is_empty());
+}
+
+#[test]
+fn exempt_livestock_time_spends_no_limit() {
+    let mut c = HosClock::new();
+    c.drive(60.0);
+    let before = (
+        c.driving_min,
+        c.duty_min,
+        c.since_break_min,
+        c.cycle_used_min(),
+    );
+    c.exempt(180.0);
+    assert_eq!(
+        (
+            c.driving_min,
+            c.duty_min,
+            c.since_break_min,
+            c.cycle_used_min()
+        ),
+        before
+    );
+    // The calendar still moved: the 8-day window slid by the same time.
+    assert_eq!(c.cycle_clock_min, 240.0);
+    assert_eq!(c.restart_off_min, 0.0);
+}
+
+#[test]
+fn the_break_is_waived_while_livestock_are_aboard() {
+    let mut c = HosClock::new();
+    c.drive(7.0 * 60.0 + 50.0);
+    c.drive(15.0);
+    c.waive_break();
+    assert_eq!(c.since_break_min, 0.0);
+    assert!(!c.warned.iter().any(|w| w.starts_with("break:")));
+    // The driving limit is unchanged.
+    assert_eq!(c.driving_min, 8.0 * 60.0 + 5.0);
+}
+
+#[test]
+fn a_waived_break_is_not_named_in_the_readouts() {
+    let mode = "realistic";
+    let mut c = HosClock::new();
+    c.drive(60.0);
+    c.waive_break();
+    assert_eq!(
+        c.break_summary(mode, true, false),
+        "No 30-minute break is required with cattle aboard."
+    );
+    assert!(!c.summary(mode).contains("break"), "{}", c.summary(mode));
+    assert!(
+        c.summary_lines(mode)
+            .iter()
+            .all(|line| !line.contains("break")),
+        "{:?}",
+        c.summary_lines(mode)
+    );
+    assert_ne!(c.next_limit(mode).map(|l| l.kind), Some("break"));
+    // Once the cattle are off the break counts again.
+    c.restore_break();
+    assert!(c
+        .break_summary(mode, true, false)
+        .starts_with("30-minute break due in"));
+}
+
+/// The full night on offer, over (rules, road ahead): 8 hours only under
+/// Canadian rules on a road that stays in Canada (brief 2 review).
+#[test]
+fn the_full_night_is_eight_hours_only_in_canada_on_a_road_that_stays_there() {
+    use FullNight::{EightHours, TenHours};
+    let table = [
+        (HosRules::Us, false, TenHours),
+        (HosRules::Us, true, TenHours),
+        (HosRules::Alaska, false, TenHours),
+        (HosRules::Alaska, true, TenHours),
+        (HosRules::CanadaSouth60, false, TenHours),
+        (HosRules::CanadaSouth60, true, EightHours),
+        (HosRules::CanadaNorth60, false, TenHours),
+        (HosRules::CanadaNorth60, true, EightHours),
+    ];
+    for (rules, stays, night) in table {
+        assert_eq!(
+            FullNight::choose(rules, stays),
+            night,
+            "{rules:?}, stays {stays}"
+        );
+        let mut clock = HosClock::new();
+        clock.set_rules(rules);
+        assert_eq!(clock.full_night(stays), night, "{rules:?}, stays {stays}");
+    }
+    assert_eq!((TenHours.hours(), TenHours.minutes()), (10, SLEEP_MIN));
+    assert_eq!(
+        (EightHours.hours(), EightHours.minutes()),
+        (8, CANADA_RESET_MIN)
+    );
+}
+
+#[test]
+fn the_eight_hour_night_ends_the_canadian_counts_and_leaves_the_us_counts_running() {
+    let mut ca = HosClock::new();
+    ca.set_rules(HosRules::CanadaSouth60);
+    let night = ca.full_night(true);
+    assert_eq!(night, FullNight::EightHours);
+    ca.drive(12.0 * 60.0);
+    ca.rest_reset(night);
+    assert_eq!(ca.ca_driving_min, 0.0);
+    assert_eq!(ca.ca_on_duty_min, 0.0);
+    assert!(!ca.in_violation("realistic"));
+    assert_eq!(ca.reset_minutes_left(night), None);
+    // 8 hours off is not the US reset: back in the US the driving count
+    // still holds the 12 hours.
+    assert_eq!(ca.driving_min, 12.0 * 60.0);
+    assert_eq!(ca.off_duty_min, 8.0 * 60.0);
+
+    // A rest already under way owes only the rest of the 8 hours.
+    let mut part = HosClock::new();
+    part.set_rules(HosRules::CanadaNorth60);
+    part.drive(60.0);
+    part.sleeper(3.0 * 60.0);
+    assert_eq!(
+        part.reset_minutes_left(FullNight::EightHours),
+        Some(5.0 * 60.0)
+    );
+    part.rest_reset(FullNight::EightHours);
+    assert_eq!(part.off_duty_min, 8.0 * 60.0);
+    assert_eq!(part.ca_driving_min, 0.0);
+
+    // Under Canadian rules with the road ahead entering the US, the night
+    // is the 10-hour one, which ends both sets of counts.
+    let mut crossing = HosClock::new();
+    crossing.set_rules(HosRules::CanadaSouth60);
+    let night = crossing.full_night(false);
+    assert_eq!(night, FullNight::TenHours);
+    crossing.drive(12.0 * 60.0);
+    crossing.rest_reset(night);
+    assert_eq!(crossing.driving_min, 0.0);
+    assert_eq!(crossing.ca_driving_min, 0.0);
+
+    let mut us = HosClock::new();
+    us.drive(10.0 * 60.0);
+    us.rest_reset(us.full_night(true));
+    assert_eq!(us.driving_min, 0.0);
+    assert_eq!(us.history.last().unwrap().source, "full_reset");
+}
+
+/// Under Canadian rules on a road into the United States one answer comes
+/// from the nearer limit of the two rule sets (ruling Q3, 2026-12-09), and
+/// the split sentence under Canadian rules is spoken only then.
+#[test]
+fn test_canadian_road_into_the_us_gives_one_answer() {
+    let mut c = HosClock::default();
+    c.set_rules(HosRules::CanadaSouth60);
+    c.drive(10.0 * 60.0 + 21.0);
+    assert_eq!(c.summary_ahead("realistic", true), c.summary("realistic"));
+    assert_eq!(
+        c.summary_ahead("realistic", false),
+        "US hours rules. 30-minute break overdue. Take it at the next rest stop. 35 minutes of driving left. Then a 10-hour rest."
+    );
+
+    // The keys that name no rule set lead with the US rules when the US
+    // counts decide, and Alt A reads the US time driven (agent drive,
+    // 2026-12-10: it said "1 minute driven" beside an overdue break).
+    for text in [
+        c.clock_clause("realistic", false, false),
+        c.drive_time_summary("realistic", false, false),
+        c.break_summary("realistic", false, false),
+        c.wheel_time_summary_ahead("realistic", false, false),
+    ] {
+        assert!(text.starts_with("US hours rules. "), "{text}");
+    }
+    assert!(
+        c.wheel_time_summary_ahead("realistic", false, false)
+            .starts_with("US hours rules. 10 hours 20 minutes driven."),
+        "{}",
+        c.wheel_time_summary_ahead("realistic", false, false)
+    );
+    assert!(!c
+        .clock_clause("realistic", true, false)
+        .contains("US hours"));
+
+    c.sleeper_split_rest(480.0);
+    let pending = c.split_pending_summary().expect("a split under way");
+    assert_eq!(c.split_pending_spoken(), None);
+    assert!(!c.summary("realistic").contains(pending));
+    assert!(c.summary_ahead("realistic", false).ends_with(pending));
+
+    c.set_rules(HosRules::Alaska);
+    assert_eq!(c.split_pending_spoken(), Some(pending));
+    c.set_rules(HosRules::Us);
+    assert_eq!(c.split_pending_spoken(), Some(pending));
+}
+
+/// Under Canadian rules on a road into the United States the US limit can
+/// come first; on a road that stays in Canada only the Canadian ones count.
+#[test]
+fn test_next_limit_ahead_takes_the_nearer_us_limit_toward_the_border() {
+    let mut c = HosClock::default();
+    c.set_rules(HosRules::CanadaSouth60);
+    c.drive(10.0 * 60.0 + 21.0);
+    // An 8-hour night in Canada: the Canadian counts and the break are
+    // fresh, the US driving and duty counts are not.
+    c.ca_driving_min = 0.0;
+    c.ca_on_duty_min = 0.0;
+    c.since_break_min = 0.0;
+    let canada = c.next_limit_ahead("realistic", true).expect("enforced");
+    assert_eq!(
+        canada.remaining_min,
+        c.next_limit("realistic").unwrap().remaining_min
+    );
+    assert!(canada.remaining_min > 60.0, "{canada:?}");
+    let border = c.next_limit_ahead("realistic", false).expect("enforced");
+    assert_eq!(border.kind, "drive");
+    assert_eq!(border.remaining_min, 39.0);
+    c.set_rules(HosRules::Us);
+    assert_eq!(
+        c.next_limit_ahead("realistic", false),
+        c.next_limit("realistic")
+    );
+}
+
+#[test]
+fn road_hazard_scale_follows_normal_and_rare() {
+    assert_eq!(road_hazard_scale("normal"), 1.0);
+    assert_eq!(road_hazard_scale("rare"), RELAXED_HAZARD_SCALE);
+    assert_eq!(road_hazard_scale("unexpected"), 1.0);
+    assert!(enforces_shift_window("realistic"));
+    assert!(!enforces_shift_window("relaxed"));
+    assert!(!enforces_shift_window("off"));
+}
+
+#[test]
+fn relaxed_us_skips_duty_window_and_cycle_while_enforcing_drive_and_break() {
+    let mut c = HosClock::new();
+    // Put 72 hours on the cycle ledger and 15 hours on the duty window, while
+    // keeping driving within 11 hours and breaks taken.
+    cycle_used_after(&mut c, 7, 600.0);
+    c.on_duty(900.0); // 15 hours on duty: past 14h window, resets break clock
+    c.drive(120.0); // 2h driving, 17h duty
+
+    assert!(c.in_violation("realistic"));
+    assert!(!c.in_violation("relaxed"));
+    assert_eq!(out_limit(&c, "relaxed"), None);
+    // Weekly hours used up lead: the nightly rest does not clear them.
+    assert_eq!(out_limit(&c, "realistic"), Some(HoursLimit::Weekly));
+    assert_eq!(c.cycle_remaining_min("relaxed"), None);
+
+    let kinds: Vec<&str> = c.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(kinds, vec!["break", "drive"]);
+    assert!(c.check_warnings("relaxed").is_empty());
+
+    let summary = c.summary("relaxed");
+    assert!(summary.contains("9 hours of driving left"), "{summary}");
+    assert!(
+        summary.contains("30-minute break due in 6 hours"),
+        "{summary}"
+    );
+    assert!(!summary.contains("duty window"), "{summary}");
+    assert!(!summary.contains("Cycle:"), "{summary}");
+
+    let lines = c.summary_lines("relaxed");
+    assert_eq!(
+        lines,
+        vec![
+            "Driving left: 9 hours.".to_string(),
+            "30-minute break due in 6 hours.".to_string(),
+        ]
+    );
+
+    let drive_summary = c.drive_time_summary("relaxed", true, false);
+    assert_eq!(
+        drive_summary,
+        "30-minute break due in 6 hours. 9 hours of driving left. Then a 10-hour rest."
+    );
+    assert_eq!(
+        c.break_summary("relaxed", true, false),
+        "30-minute break due in 6 hours."
+    );
+    let note = c.arrival_note("relaxed", 400.0);
+    assert!(note.contains("break"), "{note}");
+    assert!(!note.contains("duty window"), "{note}");
+    assert!(!note.contains("70-hour cycle"), "{note}");
+
+    // Drive past 8h without a break -> break violation in relaxed.
+    c.drive(361.0); // 481 driving since break, 481 total driving (<11h)
+    assert!(c.in_violation("relaxed"));
+    assert_eq!(c.blown_kinds("relaxed"), vec!["break"]);
+
+    // 30-min break clears break violation; drive past 11h triggers drive violation.
+    c.take_break(30.0);
+    assert!(!c.in_violation("relaxed"));
+    c.drive(180.0); // 661 total driving
+    assert!(c.in_violation("relaxed"));
+    assert_eq!(c.blown_kinds("relaxed"), vec!["drive"]);
+    assert_eq!(out_limit(&c, "relaxed"), Some(HoursLimit::Driving));
+
+    // 10h sleep resets driving & break in relaxed.
+    c.sleep();
+    assert!(!c.in_violation("relaxed"));
+    assert_eq!(c.driving_min, 0.0);
+    assert_eq!(c.since_break_min, 0.0);
+}
+
+#[test]
+fn relaxed_alaska_and_canada_skip_duty_shift_and_cycle_while_enforcing_drive() {
+    // Alaska: 20h duty and 80h cycle ignored in relaxed; 15h drive enforced.
+    let mut ak = HosClock::new();
+    ak.set_rules(HosRules::Alaska);
+    cycle_used_after(&mut ak, 8, 600.0);
+    ak.on_duty(21.0 * 60.0);
+    ak.drive(60.0);
+    assert!(ak.in_violation("realistic"));
+    assert!(!ak.in_violation("relaxed"));
+    assert_eq!(out_limit(&ak, "relaxed"), None);
+    let ak_kinds: Vec<&str> = ak.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(ak_kinds, vec!["drive"]);
+    assert!(!ak.summary("relaxed").contains("on duty"));
+    assert!(!ak.summary("relaxed").contains("Cycle:"));
+    assert_eq!(
+        ak.drive_time_summary("relaxed", true, false),
+        "14 hours of driving left. Then a 10-hour rest."
+    );
+    ak.drive(14.0 * 60.0 + 1.0);
+    assert!(ak.in_violation("relaxed"));
+    assert_eq!(ak.blown_kinds("relaxed"), vec!["drive"]);
+
+    // Canada South of 60: 14h duty, 16h shift, 70h cycle ignored in relaxed; 13h drive enforced.
+    let mut ca = HosClock::new();
+    ca.set_rules(HosRules::CanadaSouth60);
+    cycle_used_after(&mut ca, 7, 600.0);
+    ca.on_duty(15.0 * 60.0);
+    ca.off_duty(2.0 * 60.0);
+    ca.drive(60.0);
+    assert!(ca.in_violation("realistic"));
+    assert!(!ca.in_violation("relaxed"));
+    let ca_kinds: Vec<&str> = ca.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(ca_kinds, vec!["drive"]);
+    assert_eq!(
+        ca.summary("relaxed"),
+        "Canadian hours rules. 12 hours of driving left. Then an 8-hour rest."
+    );
+    assert_eq!(
+        ca.summary_ahead("relaxed", false),
+        "US hours rules. 30-minute break due in 7 hours. 10 hours of driving left. Then a 10-hour rest. Split rest started: 8 more hours in the sleeper finish it."
+    );
+    assert!(!ca.arrival_note("relaxed", 800.0).contains("shift"));
+    ca.drive(12.0 * 60.0 + 1.0);
+    assert!(ca.in_violation("relaxed"));
+    assert_eq!(ca.blown_kinds("relaxed"), vec!["drive"]);
+
+    // 8-hour Canadian reset clears Canadian driving limit in relaxed.
+    ca.rest_reset(FullNight::EightHours);
+    assert!(!ca.in_violation("relaxed"));
+    assert_eq!(ca.ca_driving_min, 0.0);
+}
+
+#[test]
+fn safe_parking_grace_masks_violations_alarms_and_serializes_when_active() {
+    let mut c = HosClock::new();
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(!c
+        .to_dict()
+        .as_object()
+        .unwrap()
+        .contains_key("safe_parking_grace"));
+
+    c.drive(11.0 * 60.0 + 5.0);
+    assert!(c.raw_in_violation("realistic"));
+    assert!(c.in_violation("realistic"));
+
+    let notice =
+        c.apply_safe_parking_event(SafeParkingEvent::ReceiverUnloadFinished { out_of_hours: true });
+    assert_eq!(notice, Some(SafeParkingNotice::GrantedAfterUnload));
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Active);
+    assert!(c.raw_in_violation("realistic"));
+    assert!(!c.in_violation("realistic"));
+    assert!(!c.in_violation("relaxed"));
+
+    // Violation alarms are suppressed while safe-parking grace is active.
+    assert!(c.check_warnings("realistic").is_empty());
+    assert!(c.summary("realistic").ends_with(GRACE_LINE));
+    assert!(c.summary_lines("realistic")[0].ends_with(GRACE_LINE));
+
+    // Serialization includes "safe_parking_grace": "active" only when Active.
+    let saved = c.to_dict();
+    assert_eq!(saved["safe_parking_grace"], "active");
+    let reloaded = HosClock::from_dict(&saved);
+    assert_eq!(reloaded.safe_parking_grace, SafeParkingGrace::Active);
+    assert!(!reloaded.in_violation("realistic"));
+
+    // Passing a stop ends grace and lets the violation alarm fire on the next check.
+    let ended = c.apply_safe_parking_event(SafeParkingEvent::PassedSafeParkingStop);
+    assert_eq!(ended, Some(SafeParkingNotice::EndedOnPassedStop));
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(c.in_violation("realistic"));
+    assert!(!c.check_warnings("realistic").is_empty());
+
+    // RestTaken via sleep clears Active grace.
+    c.apply_safe_parking_event(SafeParkingEvent::ReceiverUnloadFinished { out_of_hours: true });
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Active);
+    c.sleep();
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(!c
+        .to_dict()
+        .as_object()
+        .unwrap()
+        .contains_key("safe_parking_grace"));
+}
+
+#[test]
+fn destination_goal_and_personal_travel_persist_on_hos_clock_only_when_active() {
+    use crate::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
+
+    let mut c = HosClock::new();
+    let default_dict = c.to_dict();
+    let obj = default_dict.as_object().unwrap();
+    assert!(!obj.contains_key("destination_goal"));
+    assert!(!obj.contains_key("personal_travel"));
+
+    c.apply_destination_goal_event(DestinationGoalEvent::SetGoal {
+        city: "phoenix_az_us".to_string(),
+        current_city: "chicago_il_us".to_string(),
+    });
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+
+    let saved = c.to_dict();
+    assert_eq!(saved["destination_goal"]["state"], "working_toward");
+    assert_eq!(saved["destination_goal"]["city"], "phoenix_az_us");
+    assert_eq!(saved["personal_travel"], "road_trip_active");
+
+    let reloaded = HosClock::from_dict(&saved);
+    assert_eq!(
+        reloaded.destination_goal,
+        DestinationGoalState::WorkingToward {
+            city: "phoenix_az_us".to_string()
+        }
+    );
+    assert_eq!(
+        reloaded.personal_travel,
+        PersonalTravelState::RoadTripActive
+    );
+
+    // Mid-trip sleep keeps RoadTripActive; arrival transitions to RestRequiredBeforeDispatch,
+    // which clears on full rest.
+    let mut arrived = reloaded;
+    arrived.sleep();
+    assert_eq!(arrived.personal_travel, PersonalTravelState::RoadTripActive);
+    arrived.apply_personal_travel_event(PersonalTravelEvent::ArrivedFromRoadTrip);
+    arrived.apply_destination_goal_event(DestinationGoalEvent::ArrivedInCity {
+        city: "phoenix_az_us".to_string(),
+    });
+    let saved_arrived = arrived.to_dict();
+    let reloaded_arrived = HosClock::from_dict(&saved_arrived);
+    assert_eq!(
+        reloaded_arrived.personal_travel,
+        PersonalTravelState::RestRequiredBeforeDispatch
+    );
+    assert_eq!(
+        reloaded_arrived.destination_goal,
+        DestinationGoalState::Arrived {
+            city: "phoenix_az_us".to_string()
+        }
+    );
+
+    let mut after_sleep = reloaded_arrived;
+    after_sleep.sleep();
+    assert_eq!(after_sleep.personal_travel, PersonalTravelState::Inactive);
+    after_sleep.apply_destination_goal_event(DestinationGoalEvent::TimeOffFinished);
+    assert_eq!(after_sleep.destination_goal, DestinationGoalState::None);
+    let clean = after_sleep.to_dict();
+    assert!(!clean.as_object().unwrap().contains_key("destination_goal"));
+    assert!(!clean.as_object().unwrap().contains_key("personal_travel"));
+}
+
+#[test]
+fn a_canadian_road_trip_goes_on_hours_past_75_km() {
+    let mut c = HosClock::default();
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+    // Under US rules the kilometers are not counted.
+    assert!(!c.record_road_trip_km(200.0));
+    assert_eq!(c.personal_travel, PersonalTravelState::RoadTripActive);
+    c.set_rules(HosRules::CanadaSouth60);
+    assert!(!c.record_road_trip_km(70.0));
+    assert!(c.record_road_trip_km(10.0), "past 75 km of personal use");
+    assert_eq!(c.personal_travel, PersonalTravelState::RoadTripOnHours);
+    assert!(!c.record_road_trip_km(10.0), "said once");
+    // Saved and loaded mid-trip, the allowance stays spent.
+    let back = HosClock::from_dict(&c.to_dict());
+    assert_eq!(back.personal_travel, PersonalTravelState::RoadTripOnHours);
+    assert!((back.road_trip_canada_km - 80.0).abs() < 1e-9);
+    // Arrival owes the same rest; a new trip starts a fresh allowance.
+    c.apply_personal_travel_event(PersonalTravelEvent::ArrivedFromRoadTrip);
+    assert_eq!(
+        c.personal_travel,
+        PersonalTravelState::RestRequiredBeforeDispatch
+    );
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+    assert_eq!(c.road_trip_canada_km, 0.0);
+}
+
+/// The spent limit that ends the day, the break left out.
+fn out_limit(c: &HosClock, mode: &str) -> Option<HoursLimit> {
+    match c.hours_state(mode, true) {
+        HoursState::OutOfHours { limit, .. } if limit != HoursLimit::Break => Some(limit),
+        _ => None,
+    }
 }

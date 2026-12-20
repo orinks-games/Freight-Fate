@@ -7,6 +7,7 @@ use ff_core::sim::trip_models::RoadStop;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::base::TimedMessageState;
 use crate::states::driving::{DrivingState, StopVisit};
 use crate::states::driving_core::*;
@@ -25,11 +26,14 @@ pub(super) enum HosRestPurpose {
 
 pub(super) enum HosRestChoice {
     NotNeeded,
-    NoReachable,
+    NoReachable {
+        is_cycle: bool,
+    },
     Recommended {
         stop: Box<RoadStop>,
         purpose: HosRestPurpose,
         fallback: bool,
+        is_cycle: bool,
     },
 }
 
@@ -40,11 +44,33 @@ impl DrivingState {
         let exit_hint = ctx.control_hint("take_exit");
         if self.pull_over.is_some() {
             self.set_status("Rest-stop planning unavailable during a police stop.");
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Resolve the police stop first. Double tap to signal the trooper stop.".to_string()
-            } else if self.driving_hints(ctx) {
+            let stop_kind = if self.trip.police_words().is_canadian() {
+                "police stop"
+            } else {
+                "trooper stop"
+            };
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_action_line(
+                        Action::TakeExit,
+                        TouchForm::Opening,
+                        &format!(
+                            "Resolve the police stop first. Double tap to signal the {stop_kind}."
+                        ),
+                        |touch_signal| {
+                            format!(
+                                "Resolve the police stop first. {touch_signal} to signal the \
+                                 {stop_kind}."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
-                    "Resolve the police stop first. Press {exit_hint} to signal the trooper stop."
+                    "Resolve the police stop first. Press {exit_hint} to signal the {stop_kind}."
                 )
             } else {
                 "Resolve the police stop first.".to_string()
@@ -78,9 +104,27 @@ impl DrivingState {
                 .as_ref()
                 .expect("checked above")
                 .spoken_name();
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                format!("On the ramp for {name}. Stop at the scale, then double tap to check in.")
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_line(
+                        TouchCommand::AnswerRoad,
+                        TouchForm::Mid,
+                        &format!(
+                            "On the ramp for {name}. Stop at the scale, then double tap to check \
+                             in."
+                        ),
+                        |check_in| {
+                            format!(
+                                "On the ramp for {name}. Stop at the scale, then {check_in} to \
+                                 check in."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "On the ramp for {name}. Stop at the scale, then press {rest_hint} to check \
                      in."
@@ -94,6 +138,14 @@ impl DrivingState {
         let stop = self.trip.nearest_stop_within(1.5).cloned();
         if self.trip.truck.speed_mph() <= DOCKING_MAX_MPH {
             let Some(stop) = stop else {
+                if self.in_departure_yard() {
+                    if !secure_truck_for_stopped_menu(self, ctx) {
+                        self.say_plain(ctx, "Come to a complete stop first.");
+                        return;
+                    }
+                    self.push_yard_sleep_confirmation(ctx);
+                    return;
+                }
                 if let Some(hint) = self.gate_short_hint(ctx) {
                     self.say_plain(ctx, hint);
                     return;
@@ -187,7 +239,8 @@ impl DrivingState {
         if let Some(selected) = self.selected_rest_stop() {
             let ahead = selected.at_mi - self.trip.position_mi;
             if ahead <= 0.0 {
-                self.say_plain(ctx, format!("{} is behind you.", selected.spoken_name()));
+                let name = selected.spoken_name_opening();
+                self.say_plain(ctx, format!("{name} is behind you."));
                 return;
             }
             let prefix = match self.selected_stop_purpose {
@@ -235,17 +288,33 @@ impl DrivingState {
     /// The stop itself comes from the planner, which checks action, parking,
     /// vehicle access, route position, and legal reach.
     pub(super) fn hos_rest_choice(&self, ctx: &GameContext) -> HosRestChoice {
+        self.rest_choice_from_advice(ctx, self.hos_stop_advice(ctx))
+    }
+
+    /// Sleep/cycle-specific recommendation for `StopPlanPurpose::Sleep`, checking
+    /// enforced drive, duty, shift, and cycle limits even when a 30-minute break
+    /// comes slightly earlier.
+    pub(super) fn hos_sleep_rest_choice(&self, ctx: &GameContext) -> HosRestChoice {
+        self.rest_choice_from_advice(ctx, self.hos_sleep_stop_advice(ctx))
+    }
+
+    fn rest_choice_from_advice(
+        &self,
+        ctx: &GameContext,
+        advice: Option<ff_core::models::jobs::hos_stops::HosStopAdvice>,
+    ) -> HosRestChoice {
         if !ctx.settings.hos_planning_hints {
             return HosRestChoice::NotNeeded;
         }
-        let Some(advice) = self.hos_stop_advice(ctx) else {
+        let Some(advice) = advice else {
             return HosRestChoice::NotNeeded;
         };
         if advice.destination_reachable {
             return HosRestChoice::NotNeeded;
         }
+        let is_cycle = advice.limit_kind == "cycle";
         let Some(fallback) = advice.stop.as_ref() else {
-            return HosRestChoice::NoReachable;
+            return HosRestChoice::NoReachable { is_cycle };
         };
         let Some(selected) = advice
             .suggested
@@ -269,6 +338,7 @@ impl DrivingState {
             stop: Box::new(selected.clone()),
             purpose,
             fallback: selected.key() == fallback.key(),
+            is_cycle,
         }
     }
 
@@ -386,6 +456,36 @@ impl DrivingState {
             self.say_plain(ctx, "Come to a complete stop first.");
             return;
         }
+        // Entering a stop menu manually (e.g. pressing the rest/stop key while
+        // stopped short on that stop's ramp) must leave that entry ramp behind;
+        // otherwise returning to the road keeps the ramp and its approach
+        // assists active. Leave unrelated ramps (such as a delivery ramp, where
+        // `ramp_stop` is `None`) untouched.
+        if self
+            .stop_chain
+            .as_ref()
+            .is_some_and(|chain| chain.key() == stop.key())
+        {
+            self.finish_stop_chain(ctx);
+        }
+        if self.ramp_mi.is_some()
+            && self
+                .ramp_stop
+                .as_ref()
+                .is_some_and(|ramp| ramp.key() == stop.key())
+        {
+            self.ramp_mi = None;
+            self.ramp_stop = None;
+            self.ramp_control = String::new();
+            self.ramp_end_said = false;
+            self.ramp_arrival_grace_s = 0.0;
+            self.exit_signal_on = false;
+            self.cruise_exit_mph = None;
+            self.reset_exit_lane_state();
+            self.trip.on_ramp = false;
+        }
+        self.selected_stop_assist_brake = 0.0;
+        self.selected_stop_assist_said = false;
         let selected_rest_intent = self.is_selected_stop(Some(stop));
         let preferred_rest = preferred_rest.unwrap_or_else(|| {
             let has = |name: &str| stop.actions.iter().any(|action| action == name);

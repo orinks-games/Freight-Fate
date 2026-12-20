@@ -8,13 +8,17 @@
 //! driver into whatever is on, part way through, like the other stations;
 //! while tuned, each new clip plays as the schedule reaches it.
 //!
-//! The clips come from `channel3000.pak`, opened the first time one is
-//! played. A build without that pack keeps the station off the dial
-//! altogether rather than tuning to dead air.
+//! The clips come from Channel 3000's station pack, a download in
+//! Settings, Audio, Radio stations like the others: the station is on the
+//! dial only while that pack is installed (`radio_packs::gate_station_packs`
+//! and `sync_station_packs`), and the schedule runs whether it is or not,
+//! so a pack added mid-drive joins a station already on the air. A clip
+//! that will not read takes the station off the dial, and the radio lands
+//! the way it does for any station that leaves, rather than sit on dead
+//! air.
 //!
 //! Its own file because `radio` is already past the 1000-line limit.
 
-use ff_core::assets_pack::channel3000_pack_available;
 use ff_core::channel3000::{clip_asset_key, default_manifest, Schedule, CHANNEL_3000_ID};
 use ff_core::radio::{default_radio_catalog, RadioStation};
 
@@ -23,17 +27,29 @@ use crate::states::driving::DrivingState;
 
 /// The schedule this drive's Channel 3000 runs, signed on `airtime_s`
 /// before the drive began (the head start every station gets) at the
-/// drive's starting local hour. `None` when this build has no manifest.
-pub fn channel3000_for_drive(trip_seed: i64, local_hour: f64, airtime_s: f64) -> Option<Schedule> {
-    let manifest = default_manifest()?;
-    let mut schedule = Schedule::new(manifest, &format!("{trip_seed}|{CHANNEL_3000_ID}"));
+/// drive's starting local hour. The install state lets the schedule start
+/// without opening the pack. `None` when this build has no manifest.
+pub fn channel3000_for_drive(
+    trip_seed: i64,
+    local_hour: f64,
+    airtime_s: f64,
+    holiday_available: bool,
+) -> Option<Schedule> {
+    let mut schedule = Schedule::broadcast(&format!("{trip_seed}|{CHANNEL_3000_ID}"))?;
+    schedule.set_holiday_available(holiday_available);
     schedule.advance(airtime_s, local_hour);
     Some(schedule)
 }
 
-/// Whether Channel 3000 can be heard in this build: a schedule and a pack.
-pub fn channel3000_playable(schedule: Option<&Schedule>) -> bool {
-    schedule.is_some() && channel3000_pack_available()
+/// Check the mounted pack when tuning or changing clips. Older downloads
+/// contain the regular shows alone.
+fn prepare_clip(schedule: &mut Schedule, hour: f64) {
+    if let Some(clip) = default_manifest().and_then(|m| m.holiday_clips.first()) {
+        schedule.set_holiday_available(super::radio_packs::clip_readable(&clip_asset_key(
+            &clip.key,
+        )));
+    }
+    schedule.advance(0.0, hour);
 }
 
 impl DrivingState {
@@ -41,9 +57,9 @@ impl DrivingState {
         station.id == CHANNEL_3000_ID
     }
 
-    /// Put Channel 3000 on the dial, or take it off. The drive does this
-    /// once at the start from what the build carries; a test does it to
-    /// stand in for the pack. Never on without a schedule to play.
+    /// Put Channel 3000 on the dial, or take it off, whatever its pack's
+    /// state: a test's stand-in for the pack where only the dial matters.
+    /// Never on without a schedule to play.
     pub fn set_channel3000_on_dial(&mut self, on: bool) {
         let on = on && self.channel3000.is_some();
         let listed = self.radio.catalog.iter().any(Self::is_channel3000);
@@ -91,14 +107,37 @@ impl DrivingState {
         let Some(schedule) = self.channel3000.as_mut() else {
             return;
         };
-        schedule.start(hour);
+        prepare_clip(schedule, hour);
         let Some(clip) = schedule.on_air() else {
             return;
         };
         self.channel3000_serial = schedule.serial();
-        self.radio_playing_key = clip_asset_key(&clip.key);
+        let key = clip_asset_key(&clip.key);
+        let elapsed_s = schedule.elapsed_s();
+        // Unreadable, the station is off the dial and the next frame's
+        // playback tunes wherever the dial landed.
+        self.play_channel3000_clip(ctx, key, fade_ms, elapsed_s);
+    }
+
+    /// Play one of the station's clips. False, and nothing played, when it
+    /// will not read from the pack: the station then leaves the dial, the
+    /// way a music station whose clips will not read does.
+    fn play_channel3000_clip(
+        &mut self,
+        ctx: &mut GameContext,
+        key: String,
+        fade_ms: u32,
+        elapsed_s: f64,
+    ) -> bool {
+        if !super::radio_packs::clip_readable(&key) {
+            self.radio_station_id = CHANNEL_3000_ID.to_string();
+            self.take_station_off_dial();
+            return false;
+        }
+        self.radio_playing_key = key;
         ctx.audio
-            .play_music_at(&self.radio_playing_key, fade_ms, schedule.elapsed_s());
+            .play_music_at(&self.radio_playing_key, fade_ms, elapsed_s);
+        true
     }
 
     /// While tuned: start each new clip as the schedule reaches it. The
@@ -108,19 +147,26 @@ impl DrivingState {
             self.start_channel3000(ctx, 2500);
             return;
         }
-        let Some(schedule) = self.channel3000.as_ref() else {
+        let hour = self.trip.local_hour();
+        let Some(schedule) = self.channel3000.as_mut() else {
             return;
         };
         if schedule.serial() == self.channel3000_serial {
             return;
         }
+        prepare_clip(schedule, hour);
         let Some(clip) = schedule.on_air() else {
             return;
         };
         self.channel3000_serial = schedule.serial();
-        self.radio_playing_key = clip_asset_key(&clip.key);
-        ctx.audio
-            .play_music_at(&self.radio_playing_key, 300, schedule.elapsed_s());
+        let key = clip_asset_key(&clip.key);
+        let elapsed_s = schedule.elapsed_s();
+        if !self.play_channel3000_clip(ctx, key, 300, elapsed_s)
+            && self.radio.enabled
+            && self.trip.truck.engine_on
+        {
+            self.play_radio_current(ctx);
+        }
     }
 
     /// Shift+Y on Channel 3000: the title of what is on, from the schedule.

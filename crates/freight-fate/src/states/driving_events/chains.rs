@@ -50,20 +50,18 @@ impl DrivingState {
         if !self.facility_streets_on {
             return None;
         }
+        let (city, location) = self.arrival_facility();
         if let Some(node) = self.destination_terminal_node(ctx) {
             let exit_chain = ctx
                 .world
-                .facility_exit_route(&self.job.destination, &self.job.destination_location, node)
+                .facility_exit_route(city, location, node)
                 .ok()
                 .flatten();
             if let Some(route) = exit_chain.filter(|route| !route.legs.is_empty()) {
                 return Some(route);
             }
         }
-        let route = ctx
-            .world
-            .facility_approach_route(&self.job.destination, &self.job.destination_location)
-            .ok()?;
+        let route = ctx.world.facility_approach_route(city, location).ok()?;
         if route.legs.len() < 2 {
             return None;
         }
@@ -77,7 +75,7 @@ impl DrivingState {
     /// this delivery arrives in: the key of the street chain from there. Read
     /// off the highway trip, which is parked aside once the streets begin.
     pub fn destination_terminal_node(&self, ctx: &GameContext) -> Option<i64> {
-        if self.phase != DRIVE_PHASE_DELIVERY {
+        if !self.arrives_by_town_exit() {
             return None;
         }
         let highway = if self.surface_chain {
@@ -136,16 +134,17 @@ impl DrivingState {
         let Some(route) = self.surface_chain_route(ctx) else {
             return false;
         };
-        let local_state = self.city_state(ctx, &self.job.destination.clone());
+        let arrival_city = self.arrival_facility().0.to_string();
+        let local_state = self.city_state(ctx, &arrival_city);
         let first_corner = self.enter_streets(ctx, &route, local_state, false, announce);
         self.surface_chain = true;
         if announce {
             let street = Self::start_street_text(&route);
             ctx.audio.play_with("ui/notify", 0.7, 0.0);
-            let message = format!(
-                "{street}.{first_corner} {} to the facility gate.",
-                self.trip.distance_text(route.miles())
-            );
+            // Quarter steps under a mile and a bit: a 0.51 mile chain was
+            // "1 mile to the facility gate." (New York, 2026-12-09).
+            let distance_text = self.trip.ahead_text(route.miles());
+            let message = format!("{street}.{first_corner} {distance_text} to the facility gate.");
             self.announce_streets(ctx, message, !first_corner.is_empty());
         }
         true
@@ -155,7 +154,7 @@ impl DrivingState {
     fn start_street_text(route: &Route) -> String {
         let first = &route.legs[0];
         if first.local_cue.is_empty() {
-            format!("Start on {}", first.highway)
+            format!("Start on {}", first.spoken_highway())
         } else {
             first.local_cue.trim_end_matches('.').to_string()
         }
@@ -204,6 +203,7 @@ impl DrivingState {
             destination_label: self.trip.destination_label.clone(),
             local_state,
             road_stop,
+            hold_passed_towns: true,
             ..Default::default()
         };
         let mut surface = Trip::new(
@@ -220,6 +220,7 @@ impl DrivingState {
         surface.game_minutes = self.trip.game_minutes; // deadline and clock continuity
         surface.toll_charges = self.trip.toll_charges.clone(); // settlement reads the live trip
         surface.hos_violation = self.trip.hos_violation;
+        surface.full_hours_rules = self.trip.full_hours_rules;
         let mut old = self.replace_trip(surface);
         let weather = std::mem::replace(&mut old.weather, self.placeholder_weather());
         self.trip.weather = weather;
@@ -391,6 +392,7 @@ impl DrivingState {
         highway.game_minutes = self.trip.game_minutes;
         highway.toll_charges = self.trip.toll_charges.clone();
         highway.hos_violation = self.trip.hos_violation;
+        highway.full_hours_rules = self.trip.full_hours_rules;
         highway.truck = self.trip.truck.clone();
         let mut streets = self.replace_trip(highway);
         let weather = std::mem::replace(&mut streets.weather, self.placeholder_weather());
@@ -440,15 +442,15 @@ impl DrivingState {
             // Driven outbound: the gate is the first thing behind you,
             // and this chain ends at the on-ramp.
             outbound: true,
+            hold_passed_towns: true,
             ..Default::default()
         };
-        let merge_highway = self
+        let departure_closing = self
             .trip
             .route
             .legs
             .first()
-            .map(|leg| leg.highway.clone())
-            .unwrap_or_default();
+            .map(|leg| (leg.departure_target(), leg.spoken_highway()));
         let surface = Trip::new(
             route.clone(),
             self.trip.truck.clone(),
@@ -471,17 +473,21 @@ impl DrivingState {
         if announce {
             let first = &route.legs[0];
             let street = if first.local_cue.is_empty() {
-                format!("Start on {}", first.highway)
+                format!("Start on {}", first.spoken_highway())
             } else {
                 first.local_cue.trim_end_matches('.').to_string()
             };
             let distance = self.trip.distance_text(route.miles());
+            let closing = match departure_closing {
+                Some((Some(target), _)) => format!("{distance} to the junction for {target}."),
+                Some((None, merge_highway)) => {
+                    format!("{distance} to the {merge_highway} on-ramp.")
+                }
+                None => format!("{distance} to the highway on-ramp."),
+            };
             let mut opts = SayEvent::queued().priority(EventPriority::Important);
             opts.category = Some(SpeechCategory::Navigation);
-            ctx.say_event_with(
-                format!("{street}. {distance} to the {merge_highway} on-ramp."),
-                opts,
-            );
+            ctx.say_event_with(format!("{street}. {closing}"), opts);
             self.mark_start_cue_said();
         }
         true
@@ -517,12 +523,18 @@ impl DrivingState {
         self.departure_chain = false;
         // Coming up the ramp you are in the right lane, merging left.
         self.lane.recentre(0);
-        let merge_highway = self
+        let merge_lead = self
             .trip
             .route
             .legs
             .first()
-            .map(|leg| leg.highway.clone())
+            .map(|leg| match leg.departure_target() {
+                Some(target) => format!("Follow signs for {target}."),
+                None => {
+                    let merge_highway = leg.spoken_highway();
+                    format!("Up the ramp onto {merge_highway}.")
+                }
+            })
             .unwrap_or_default();
         // The acceleration lane is a real stretch of road with a real length,
         // not a moment. Handing straight to the highway meant arriving at the
@@ -553,7 +565,7 @@ impl DrivingState {
         self.trip.controlled_ramp = true;
         let lane_text = spoken_feet_or_meters(
             self.departure_ramp_mi.unwrap_or(0.0),
-            ctx.settings.imperial_units,
+            ctx.settings.imperial(),
         );
         // Hand the lane to the KEEPER explicitly, here, rather than leaving it
         // to the resume path to work out. The swap happens late in the frame,
@@ -579,10 +591,13 @@ impl DrivingState {
         ctx.audio.play_with("vehicle/signal_tone", 0.6, -0.6);
         let mut opts = SayEvent::queued().priority(EventPriority::Important);
         opts.category = Some(SpeechCategory::Navigation);
-        ctx.say_event_with(
-            format!("Up the ramp onto {merge_highway}. {lane_text} of acceleration lane."),
-            opts,
-        );
+        let lane_clause = format!("{lane_text} of acceleration lane.");
+        let line = if merge_lead.is_empty() {
+            lane_clause
+        } else {
+            format!("{merge_lead} {lane_clause}")
+        };
+        ctx.say_event_with(line, opts);
     }
 
     /// Run down the acceleration lane after pulling out of a facility.

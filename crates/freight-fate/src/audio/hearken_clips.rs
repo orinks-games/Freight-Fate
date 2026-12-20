@@ -4,16 +4,59 @@
 //! Hearken knows nothing of the game's packs. The generated-sound registry,
 //! `sounds.pak`, the licensed overlay and the loose tree are searched here in
 //! the order [`playback_bytes`] and [`asset_bytes`] always searched them,
-//! engine cuts come back cab-sealed exactly as BASS was given them, and a
-//! miss is never cached: a sound the game generates and registers as it runs
-//! (the lane guide tone, the siren signature, a synthesized music piece) is
-//! heard the first time it is asked for after it exists.
+//! stereo engine loops use tuned phase-matched boundaries, and a miss is never
+//! cached:
+//! a sound the game generates and registers as it runs (the lane guide tone,
+//! the siren signature, a synthesized music piece) is heard the first time it
+//! is asked for after it exists.
 
 use std::sync::Arc;
 
 use hearken::audio::ClipSource;
 
 use super::assets::{asset_bytes, playback_bytes, AssetBytes, MUSIC_EXTENSIONS, SFX_EXTENSIONS};
+use super::{is_stereo_cab_loop, STEREO_HIGH_COAST, STEREO_HIGH_PULL};
+
+pub(super) const CAB_SAMPLE_RATE: u32 = 48_000;
+pub(super) const CAB_START_MAX_FRAMES: usize = CAB_SAMPLE_RATE as usize * 10;
+const CAB_LOOP_CROSSFADE_FRAMES: usize = 4_800;
+const CAB_FRAME_BYTES: usize = 4;
+// Where each known cab recording loops, and the RPM it was recorded at. The
+// older rows are zero-crossing and phase matches in the first approved cab
+// recordings: cropping there avoids the comb filtering that a long head/tail
+// crossfade added to the steady engine note. The Mack rows (2026-11-30) were
+// cut to whole engine cycles with their seam already blended, so they loop
+// whole. The frame count guards against applying one recording's edit points
+// or native RPM to a replacement.
+const CAB_LOOP_RANGES: [(&str, usize, usize, usize, f64); 22] = [
+    ("engine_stereo/idle", 141_773, 28_359, 108_091, 650.0),
+    ("engine_stereo/low", 23_516, 0, 23_516, 898.0),
+    ("engine_stereo/low", 115_761, 804, 84_393, 898.0),
+    ("engine_stereo/mid", 95_062, 0, 95_062, 1274.0),
+    ("engine_stereo/mid", 121_569, 3_925, 118_938, 1274.0),
+    ("engine_stereo/midhigh", 68_512, 0, 68_512, 1473.0),
+    ("engine_stereo/midhigh", 175_932, 1_923, 141_387, 1473.0),
+    ("engine_stereo/high", 49_472, 0, 49_472, 1988.0),
+    ("engine_stereo/high", 136_293, 1_466, 128_564, 1988.0),
+    (STEREO_HIGH_PULL.0, 17_702, 0, 17_702, 2160.0),
+    // The pull loop in the pack before the Mack set. Measured on the owner's
+    // PC: the step across its ends is under half the 99th-percentile step
+    // between neighbouring samples inside the file, so it loops whole.
+    (STEREO_HIGH_PULL.0, 52_848, 0, 52_848, 2160.0),
+    (STEREO_HIGH_COAST.0, 16_372, 0, 16_372, 2115.0),
+    (STEREO_HIGH_COAST.0, 52_848, 0, 52_848, 2115.0),
+    // The in-cab Mack 427 set: native RPM measured from the half-order line
+    // spacing (rpm / 120) after each cut was time-warped to one steady RPM.
+    ("engine_stereo/idle", 141_928, 0, 141_928, 649.1),
+    ("engine_stereo/low", 88_068, 0, 88_068, 1133.8),
+    ("engine_stereo/low_coast", 63_914, 0, 63_914, 1126.3),
+    ("engine_stereo/mid", 159_616, 0, 159_616, 1322.4),
+    ("engine_stereo/mid_coast", 90_283, 0, 90_283, 1352.4),
+    ("engine_stereo/midhigh", 286_300, 0, 286_300, 1629.6),
+    ("engine_stereo/midhigh_coast", 105_715, 0, 105_715, 1588.9),
+    ("engine_stereo/high", 63_686, 0, 63_686, 1902.7),
+    ("engine_stereo/high_coast", 52_716, 0, 52_716, 1667.5),
+];
 
 /// The game's sound lookup as a Hearken [`ClipSource`]. Stateless, so it
 /// caches nothing, misses included.
@@ -39,8 +82,288 @@ impl FfClips {
 
 impl ClipSource for FfClips {
     fn load(&mut self, key: &str) -> Option<Arc<[u8]>> {
+        if let Some((band, frames)) = key.split_once('@') {
+            if is_stereo_cab_loop(band) {
+                let frames = frames.parse::<usize>().ok()?;
+                let (bytes, _) = Self::sfx(band)?;
+                return cab_band_with_preroll(band, &bytes, frames);
+            }
+        }
+        if is_stereo_cab_loop(key) {
+            let (bytes, _) = Self::sfx(key)?;
+            return cab_loop_wav(key, &bytes);
+        }
         FfClips::sfx(key).map(|(bytes, _ext)| bytes)
     }
+}
+
+/// The cab overlay uses stereo PCM16 at 48 kHz. Read chunks so a WAV
+/// with producer metadata before its samples still works.
+fn cab_wav_samples(bytes: &[u8]) -> Option<&[u8]> {
+    if bytes.get(..4)? != b"RIFF" || bytes.get(8..12)? != b"WAVE" {
+        return None;
+    }
+    let mut position = 12;
+    let mut pcm = false;
+    while let Some(header) = bytes.get(position..position + 8) {
+        let size = u32::from_le_bytes(header[4..8].try_into().ok()?) as usize;
+        let start = position + 8;
+        let chunk = bytes.get(start..start.checked_add(size)?)?;
+        match &header[..4] {
+            b"fmt " => {
+                pcm = chunk.get(..4)? == [1, 0, 2, 0]
+                    && chunk.get(4..8)? == CAB_SAMPLE_RATE.to_le_bytes()
+                    && chunk.get(12..16)? == [4, 0, 16, 0];
+            }
+            b"data" => {
+                return (pcm && !chunk.is_empty() && chunk.len() % CAB_FRAME_BYTES == 0)
+                    .then_some(chunk);
+            }
+            _ => {}
+        }
+        position = start + size + (size & 1);
+    }
+    None
+}
+
+pub(super) fn cab_start_frames(bytes: &[u8]) -> Option<usize> {
+    let frames = cab_wav_samples(bytes)?.len() / CAB_FRAME_BYTES;
+    (frames <= CAB_START_MAX_FRAMES).then_some(frames)
+}
+
+fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
+    if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
+        return None;
+    }
+    let samples = cab_loop_samples(key, bytes)?;
+    let silence_bytes = frames * CAB_FRAME_BYTES;
+    let mut out =
+        ff_core::wav::pcm16_header((silence_bytes + samples.len()) / 2, 2, CAB_SAMPLE_RATE);
+    out.resize(out.len() + silence_bytes, 0);
+    out.extend_from_slice(&samples);
+    Some(out.into())
+}
+
+/// The RPM a known cab recording was made at, read from the loop table by
+/// its key and length. A pull loop shares its band's plain rows, since the
+/// Mack set ships the same cut under both names. `None` for a recording the
+/// table does not know, which then plays at its band's default native.
+pub(super) fn cab_loop_native(key: &str, bytes: &[u8]) -> Option<f64> {
+    let frames = cab_wav_samples(bytes)?.len() / CAB_FRAME_BYTES;
+    cab_loop_row(key, frames).map(|&(.., native)| native)
+}
+
+fn cab_loop_row(
+    key: &str,
+    frames: usize,
+) -> Option<&'static (&'static str, usize, usize, usize, f64)> {
+    let plain = key.strip_suffix("_pull");
+    let matches = |candidate: &str, expected: usize| expected == frames && candidate == key;
+    CAB_LOOP_RANGES
+        .iter()
+        .find(|(candidate, expected, ..)| matches(candidate, *expected))
+        .or_else(|| {
+            let plain = plain?;
+            CAB_LOOP_RANGES
+                .iter()
+                .find(|(candidate, expected, ..)| *expected == frames && *candidate == plain)
+        })
+}
+
+pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
+    if key.starts_with(super::STEREO_LADDER_PREFIX) {
+        type LadderCacheMap = std::collections::HashMap<(String, usize), Arc<[u8]>>;
+        static LADDER_CACHE: std::sync::OnceLock<std::sync::Mutex<LadderCacheMap>> =
+            std::sync::OnceLock::new();
+        let cache = LADDER_CACHE.get_or_init(|| std::sync::Mutex::new(Default::default()));
+        let cache_key = (key.to_string(), bytes.len());
+        if let Ok(guard) = cache.lock() {
+            if let Some(hit) = guard.get(&cache_key) {
+                return Some(Arc::clone(hit));
+            }
+        }
+        let samples = cab_loop_samples(key, bytes)?;
+        let mut out = ff_core::wav::pcm16_header(samples.len() / 2, 2, CAB_SAMPLE_RATE);
+        out.extend_from_slice(&samples);
+        let arc: Arc<[u8]> = out.into();
+        if let Ok(mut guard) = cache.lock() {
+            guard.insert(cache_key, Arc::clone(&arc));
+        }
+        return Some(arc);
+    }
+    let samples = cab_loop_samples(key, bytes)?;
+    let mut out = ff_core::wav::pcm16_header(samples.len() / 2, 2, CAB_SAMPLE_RATE);
+    out.extend_from_slice(&samples);
+    Some(out.into())
+}
+
+const LADDER_LOOP_MIN_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2;
+const LADDER_LEVEL_BLOCK_FRAMES: usize = CAB_SAMPLE_RATE as usize / 200; // 5 ms
+const LADDER_LEVEL_HALF_WINDOW_BLOCKS: usize = 30; // +/-150 ms = 300 ms circular window
+const LADDER_FADE_FRAMES: usize = CAB_SAMPLE_RATE as usize / 2; // 500 ms equal-power overlap
+const LADDER_SEARCH_FRAMES: usize = CAB_SAMPLE_RATE as usize / 4; // 250 ms phase search
+const LADDER_CORR_FRAMES: usize = CAB_SAMPLE_RATE as usize / 10; // 100 ms correlation window
+const LADDER_SEARCH_DECIM: usize = 16; // 2.75 kHz coarse grid for fast O(N) phase search
+
+/// Align a ladder loop's wrap seam to the best-correlated engine firing cycle
+/// with a long equal-power crossfade, then level slow RMS drift circularly
+/// across the assembled loop so highway loops play without boundary clicks,
+/// timbre jumps, or crossfade volume pulses.
+fn prepare_ladder_loop_samples(samples: &[u8]) -> Option<Vec<u8>> {
+    let frames = samples.len() / CAB_FRAME_BYTES;
+    if frames < LADDER_LOOP_MIN_FRAMES {
+        return Some(samples.to_vec());
+    }
+    let mut pcm = Vec::with_capacity(frames * 2);
+    for &chunk in samples.as_chunks::<2>().0 {
+        pcm.push(f64::from(i16::from_le_bytes(chunk)));
+    }
+
+    // 1. Two-stage phase-locked correlation search across up to 250 ms:
+    // coarse 16x-decimated scan followed by +/-16 frame full-rate refinement
+    // over the center of the equal-power overlap.
+    let fade = LADDER_FADE_FRAMES.min(frames / 3);
+    let search = LADDER_SEARCH_FRAMES.min(frames / 4);
+    let corr_len = LADDER_CORR_FRAMES.min(fade);
+    let corr_off = (fade - corr_len) / 2;
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| (pcm[i * 2] + pcm[i * 2 + 1]) * 0.5)
+        .collect();
+    let corr_at = |t0: usize, step: usize| -> f64 {
+        let (mut dot, mut e1, mut e2) = (0.0, 0.0, 0.0);
+        let mut i = corr_off;
+        let end = corr_off + corr_len;
+        while i < end {
+            let a = mono[i];
+            let b = mono[t0 + i];
+            dot += a * b;
+            e1 += a * a;
+            e2 += b * b;
+            i += step;
+        }
+        dot / ((e1 * e2).sqrt() + 1e-9)
+    };
+    let mut best_d = 0usize;
+    let mut best_score = f64::NEG_INFINITY;
+    let mut d = 0usize;
+    while d <= search {
+        let t0 = frames - fade - d;
+        if t0 <= fade {
+            break;
+        }
+        let sc = corr_at(t0, LADDER_SEARCH_DECIM);
+        if sc > best_score {
+            best_score = sc;
+            best_d = d;
+        }
+        d += LADDER_SEARCH_DECIM;
+    }
+    let refine_lo = best_d.saturating_sub(LADDER_SEARCH_DECIM);
+    let refine_hi = (best_d + LADDER_SEARCH_DECIM).min(search);
+    for d in refine_lo..=refine_hi {
+        let t0 = frames - fade - d;
+        if t0 <= fade {
+            break;
+        }
+        let sc = corr_at(t0, 4);
+        if sc > best_score {
+            best_score = sc;
+            best_d = d;
+        }
+    }
+    let t0 = frames - fade - best_d;
+
+    // 2. Assemble [fade..t0] followed by the long equal-power seam crossfade.
+    let mut assembled = Vec::with_capacity(t0 * 2);
+    assembled.extend_from_slice(&pcm[fade * 2..t0 * 2]);
+    let half_pi = std::f64::consts::FRAC_PI_2;
+    for i in 0..fade {
+        let u = i as f64 / fade as f64;
+        let w_tail = (u * half_pi).cos();
+        let w_head = (u * half_pi).sin();
+        for ch in 0..2 {
+            assembled.push(pcm[(t0 + i) * 2 + ch] * w_tail + pcm[i * 2 + ch] * w_head);
+        }
+    }
+
+    // 3. Circular slow RMS leveling on the assembled loop so any crossfade
+    // energy bump/dip and any recording swell are flattened seamlessly.
+    let out_frames = assembled.len() / 2;
+    let blk = LADDER_LEVEL_BLOCK_FRAMES;
+    let nb = out_frames.div_ceil(blk);
+    let mut blk_e = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let i0 = b * blk * 2;
+        let i1 = ((b + 1) * blk).min(out_frames) * 2;
+        let seg = &assembled[i0..i1];
+        let e = seg.iter().map(|&x| x * x).sum::<f64>() / seg.len().max(1) as f64;
+        blk_e.push(e);
+    }
+    let mean_rms = (blk_e.iter().sum::<f64>() / nb.max(1) as f64).sqrt();
+    let half = LADDER_LEVEL_HALF_WINDOW_BLOCKS.min(nb / 2);
+    let win_len = (half * 2 + 1) as f64;
+    let mut gains = Vec::with_capacity(nb);
+    for b in 0..nb {
+        let mut sum = 0.0;
+        for off in 0..=(half * 2) {
+            let idx = (b + nb + off - half) % nb;
+            sum += blk_e[idx];
+        }
+        let loc_rms = (sum / win_len).sqrt();
+        gains.push((mean_rms / loc_rms.max(1.0)).clamp(0.65, 1.50));
+    }
+
+    let mut out = Vec::with_capacity(out_frames * CAB_FRAME_BYTES);
+    for i in 0..out_frames {
+        let pos_b = i as f64 / blk as f64;
+        let b0 = (pos_b as usize).min(nb - 1);
+        let b1 = (b0 + 1) % nb;
+        let frac = pos_b - b0 as f64;
+        let g = gains[b0] * (1.0 - frac) + gains[b1] * frac;
+        for ch in 0..2 {
+            let v = (assembled[i * 2 + ch] * g)
+                .round()
+                .clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
+            out.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+    Some(out)
+}
+
+fn cab_loop_samples(key: &str, bytes: &[u8]) -> Option<Vec<u8>> {
+    let samples = cab_wav_samples(bytes)?;
+    if key.starts_with(super::STEREO_LADDER_PREFIX) {
+        return prepare_ladder_loop_samples(samples);
+    }
+    let frames = samples.len() / CAB_FRAME_BYTES;
+    if let Some(&(_, _, start, end, _)) = cab_loop_row(key, frames) {
+        return Some(
+            samples
+                .get(start * CAB_FRAME_BYTES..end * CAB_FRAME_BYTES)?
+                .to_vec(),
+        );
+    }
+    let fade_bytes = CAB_LOOP_CROSSFADE_FRAMES * CAB_FRAME_BYTES;
+    let middle = samples.get(fade_bytes..samples.len().checked_sub(fade_bytes)?)?;
+    let tail = samples.get(samples.len() - fade_bytes..)?;
+    let head = samples.get(..fade_bytes)?;
+    let mut out = Vec::with_capacity(samples.len() - fade_bytes);
+    out.extend_from_slice(middle);
+    for i in 0..CAB_LOOP_CROSSFADE_FRAMES {
+        let progress = (i + 1) as f64 / (CAB_LOOP_CROSSFADE_FRAMES + 1) as f64;
+        let tail_gain = (progress * std::f64::consts::FRAC_PI_2).cos();
+        let head_gain = (progress * std::f64::consts::FRAC_PI_2).sin();
+        for channel in 0..2 {
+            let offset = (i * 2 + channel) * 2;
+            let tail_sample = i16::from_le_bytes(tail[offset..offset + 2].try_into().ok()?);
+            let head_sample = i16::from_le_bytes(head[offset..offset + 2].try_into().ok()?);
+            let sample = (f64::from(tail_sample) * tail_gain + f64::from(head_sample) * head_gain)
+                .round()
+                .clamp(f64::from(i16::MIN), f64::from(i16::MAX)) as i16;
+            out.extend_from_slice(&sample.to_le_bytes());
+        }
+    }
+    Some(out)
 }
 
 /// The sample rate a clip was recorded at, read from its own headers: what
@@ -86,6 +409,90 @@ mod tests {
     }
 
     #[test]
+    fn cab_band_is_silent_for_the_intro_and_uses_the_prepared_loop() {
+        let intro_frames = 9_600;
+        let pcm: Vec<i16> = (0..12_000).flat_map(|i| [100 + i, -100 - i]).collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        assert_eq!(cab_start_frames(&wav), Some(12_000));
+        let prepared = cab_band_with_preroll("engine_stereo/test", &wav, intro_frames).unwrap();
+        let samples = cab_wav_samples(&prepared).unwrap();
+        let silence_end = intro_frames * CAB_FRAME_BYTES;
+        assert!(samples[..silence_end].iter().all(|&byte| byte == 0));
+        assert_eq!(
+            &samples[silence_end..],
+            cab_loop_samples("engine_stereo/test", &wav)
+                .unwrap()
+                .as_slice()
+        );
+    }
+
+    #[test]
+    fn cab_loop_crossfades_its_tail_into_its_head() {
+        let pcm: Vec<i16> = (0..12_000).flat_map(|i| [100 + i, -100 - i]).collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples("engine_stereo/test", &wav).unwrap();
+        assert_eq!(
+            looped.len(),
+            (12_000 - CAB_LOOP_CROSSFADE_FRAMES) * CAB_FRAME_BYTES
+        );
+        assert_eq!(
+            &looped[..CAB_FRAME_BYTES],
+            &cab_wav_samples(&wav).unwrap()[CAB_LOOP_CROSSFADE_FRAMES * CAB_FRAME_BYTES..]
+                [..CAB_FRAME_BYTES]
+        );
+    }
+
+    #[test]
+    fn approved_cab_loop_uses_its_phase_matched_boundaries() {
+        let (_, frames, start, end, _) = CAB_LOOP_RANGES[0];
+        let pcm: Vec<i16> = (0..frames)
+            .flat_map(|frame| {
+                let sample = (frame % i16::MAX as usize) as i16;
+                [sample, -sample]
+            })
+            .collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples("engine_stereo/idle", &wav).unwrap();
+        assert_eq!(looped.len(), (end - start) * CAB_FRAME_BYTES);
+        assert_eq!(
+            &looped[..CAB_FRAME_BYTES],
+            &cab_wav_samples(&wav).unwrap()[start * CAB_FRAME_BYTES..(start + 1) * CAB_FRAME_BYTES]
+        );
+    }
+
+    #[test]
+    fn retained_cab_loop_uses_its_original_phase_matched_boundaries() {
+        let (_, frames, start, end, _) = CAB_LOOP_RANGES[2];
+        let pcm: Vec<i16> = (0..frames)
+            .flat_map(|frame| {
+                let sample = (frame % i16::MAX as usize) as i16;
+                [sample, -sample]
+            })
+            .collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples("engine_stereo/low", &wav).unwrap();
+        assert_eq!(looped.len(), (end - start) * CAB_FRAME_BYTES);
+        assert_eq!(
+            &looped[..CAB_FRAME_BYTES],
+            &cab_wav_samples(&wav).unwrap()[start * CAB_FRAME_BYTES..(start + 1) * CAB_FRAME_BYTES]
+        );
+    }
+
+    #[test]
+    fn packed_high_pull_loops_whole() {
+        let frames = 52_848;
+        let pcm: Vec<i16> = (0..frames)
+            .flat_map(|frame| {
+                let sample = (frame % i16::MAX as usize) as i16;
+                [sample, -sample]
+            })
+            .collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples(STEREO_HIGH_PULL.0, &wav).unwrap();
+        assert_eq!(looped, cab_wav_samples(&wav).unwrap());
+    }
+
+    #[test]
     fn a_generated_sound_registered_after_a_miss_resolves() {
         let key = "test/hearken_clips_late_registration";
         let mut clips = FfClips;
@@ -93,5 +500,35 @@ mod tests {
         let wav = hearken::synth::wav_bytes(&[0.0; 10], 44_100);
         ff_core::assets_pack::register_generated_sound(key, wav.clone(), "wav");
         assert_eq!(clips.load(key).as_deref(), Some(&wav[..]));
+    }
+
+    #[test]
+    fn ladder_loop_phase_aligns_and_smooths_wrap_seam() {
+        // 1.2 s synthetic 90 Hz stereo tone with a non-integer cycle count so
+        // raw wrap has a large discontinuity, plus a slow amplitude swell.
+        let frames = CAB_SAMPLE_RATE as usize * 6 / 5;
+        let pcm: Vec<i16> = (0..frames)
+            .flat_map(|i| {
+                let t = i as f64 / f64::from(CAB_SAMPLE_RATE);
+                let swell = 1.0 + 0.18 * (2.0 * std::f64::consts::PI * 0.8 * t).sin();
+                let v =
+                    (9000.0 * swell * (2.0 * std::f64::consts::PI * 93.7 * t).sin()).round() as i16;
+                [v, v]
+            })
+            .collect();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+        let looped = cab_loop_samples("engine_stereo/ladder/p1858", &wav).unwrap();
+        let out_frames = looped.len() / CAB_FRAME_BYTES;
+        assert!(out_frames > frames / 2 && out_frames < frames);
+        let first = i16::from_le_bytes([looped[0], looped[1]]);
+        let last = i16::from_le_bytes([
+            looped[(out_frames - 1) * CAB_FRAME_BYTES],
+            looped[(out_frames - 1) * CAB_FRAME_BYTES + 1],
+        ]);
+        let seam_jump = (i32::from(first) - i32::from(last)).abs();
+        assert!(
+            seam_jump < 400,
+            "expected phase-aligned seam jump < 400, got {seam_jump}"
+        );
     }
 }

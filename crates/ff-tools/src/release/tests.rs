@@ -2,6 +2,9 @@ use super::*;
 
 #[test]
 fn snapshot_labels() {
+    assert!(is_snapshot_label("2.0-tester-20261218"));
+    assert!(!is_snapshot_label("2.0-tester-2026121"));
+    assert!(!is_snapshot_label("2.0-tester-2026121x"));
     assert!(is_snapshot_label("1.9-tester-20261017"));
     assert!(is_snapshot_label("nightly-20260611"));
     assert!(!is_snapshot_label("1.9-tester-2026101"));
@@ -59,4 +62,23 @@ fn appimage_launcher_runs_the_staged_executable() {
         .expect("AppRun is committed");
     assert!(apprun.contains(&format!("\"$HERE/opt/freightfate/{APP_NAME}\"")));
     assert_eq!(staged_dir(), build_dir().join(APP_NAME));
+}
+
+#[test]
+fn a_staged_build_never_carries_a_station_pack() {
+    for pin in station_packs::STATION_PACKS {
+        assert!(!STAGED_PACKS.contains(&pin.file));
+        assert!(!UPDATE_SKIPPED_PACKS.iter().any(|p| p.ends_with(pin.file)));
+    }
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(dir.path().join("freight_fate")).unwrap();
+    refuse_shipped_station_packs(dir.path()).unwrap();
+    std::fs::write(
+        dir.path().join("freight_fate").join("radio-country.pak"),
+        b"x",
+    )
+    .unwrap();
+    assert!(refuse_shipped_station_packs(dir.path())
+        .unwrap_err()
+        .contains("must not ship"));
 }

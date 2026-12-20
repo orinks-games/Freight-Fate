@@ -1,0 +1,2218 @@
+{
+  "northstar": {
+    "name": "Northstar Freight Lines",
+    "tier": "national",
+    "terminal_city_keys": [
+      "chicago_il_us",
+      "atlanta_ga_us",
+      "dallas_tx_us",
+      "riverside_ca_us",
+      "boise_id_us",
+      "newark_nj_us",
+      "north_platte_ne_us",
+      "albuquerque_nm_us",
+      "bismarck_nd_us",
+      "jacksonville_fl_us",
+      "portland_or_us",
+      "houston_tx_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 400.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.36,
+      "min_per_mile": 0.82,
+      "stop_pay": 175.0,
+      "on_time_bonus_share": 0.04
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "cross_border": true
+  },
+  "great_lakes_training": {
+    "name": "Great Lakes Training Transport",
+    "tier": "national",
+    "terminal_city_keys": [
+      "milwaukee_wi_us",
+      "memphis_tn_us",
+      "phoenix_az_us",
+      "columbus_oh_us",
+      "garden_city_ks_us",
+      "twin_falls_id_us",
+      "jacksonville_fl_us",
+      "newark_nj_us",
+      "san_antonio_tx_us",
+      "fargo_nd_us",
+      "sacramento_ca_us",
+      "spokane_wa_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 250.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.33,
+      "min_per_mile": 0.74,
+      "stop_pay": 225.0,
+      "on_time_bonus_share": 0.02
+    },
+    "dispatch": {
+      "short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.08
+    },
+    "cargo_weight_bonus": {},
+    "solvency_fallback": true
+  },
+  "prairie_link": {
+    "name": "Prairie Link Regional",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "kansas_city_mo_us",
+      "omaha_ne_us",
+      "wichita_ks_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.95,
+      "stop_pay": 130.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.7,
+      "long_haul_bias": 0.1,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "grain": 0.25,
+      "farm_inputs": 0.2,
+      "bulk": 0.15
+    },
+    "lane_area": "the central plains around Kansas City, Omaha, and Wichita"
+  },
+  "summit_value": {
+    "name": "Summit Value Logistics",
+    "tier": "national",
+    "terminal_city_keys": [
+      "denver_co_us",
+      "los_angeles_ca_us",
+      "houston_tx_us",
+      "nashville_tn_us",
+      "allentown_pa_us",
+      "omaha_ne_us",
+      "boise_id_us",
+      "orlando_fl_us",
+      "el_paso_tx_us",
+      "milwaukee_wi_us",
+      "billings_mt_us",
+      "portland_or_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 400.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.38,
+      "min_per_mile": 0.78,
+      "stop_pay": 150.0,
+      "on_time_bonus_share": 0.06
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.35,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "electronics": 0.2,
+      "automotive": 0.15,
+      "parcel": 0.15
+    },
+    "cross_border": true
+  },
+  "androscoggin_freight": {
+    "name": "Androscoggin Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "boston_ma_us",
+      "hartford_ct_us",
+      "portland_me_us",
+      "albany_ny_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "New England and the upper Hudson",
+    "cross_border": true
+  },
+  "kittatinny_crossroads": {
+    "name": "Kittatinny Crossroads Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "newark_nj_us",
+      "philadelphia_pa_us",
+      "harrisburg_pa_us",
+      "baltimore_md_us",
+      "pittsburgh_pa_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the Chesapeake"
+  },
+  "meherrin_transport": {
+    "name": "Meherrin Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "charlotte_nc_us",
+      "greensboro_nc_us",
+      "richmond_va_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Carolinas and Virginia"
+  },
+  "alapaha_regional": {
+    "name": "Alapaha Regional",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "atlanta_ga_us",
+      "birmingham_al_us",
+      "savannah_ga_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+  },
+  "sunpine_freight": {
+    "name": "Sunpine Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "jacksonville_fl_us",
+      "orlando_fl_us",
+      "miami_fl_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Florida peninsula and south Georgia"
+  },
+  "barataria_carriers": {
+    "name": "Barataria Carriers",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "new_orleans_la_us",
+      "baton_rouge_la_us",
+      "mobile_al_us",
+      "jackson_ms_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the central Gulf Coast"
+  },
+  "lone_mesa_freight": {
+    "name": "Lone Mesa Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "dallas_tx_us",
+      "houston_tx_us",
+      "san_antonio_tx_us",
+      "mcallen_tx_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Texas Triangle and the Rio Grande Valley"
+  },
+  "saint_francis_river": {
+    "name": "Saint Francis River Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "memphis_tn_us",
+      "little_rock_ar_us",
+      "nashville_tn_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Mid-South around Memphis, Little Rock, and Nashville"
+  },
+  "olentangy_valley": {
+    "name": "Olentangy Valley Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "columbus_oh_us",
+      "cincinnati_oh_us",
+      "louisville_ky_us",
+      "indianapolis_in_us",
+      "detroit_mi_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Ohio Valley and the lower Great Lakes",
+    "cross_border": true
+  },
+  "loonwater_regional": {
+    "name": "Loonwater Regional",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "minneapolis_mn_us",
+      "fargo_nd_us",
+      "bismarck_nd_us",
+      "duluth_mn_us",
+      "green_bay_wi_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the Upper Peninsula",
+    "cross_border": true
+  },
+  "verdigris_transport": {
+    "name": "Verdigris Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "oklahoma_city_ok_us",
+      "tulsa_ok_us",
+      "amarillo_tx_us",
+      "lubbock_tx_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the southern plains of Oklahoma and the Texas Panhandle"
+  },
+  "musselshell_freight": {
+    "name": "Musselshell Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "denver_co_us",
+      "cheyenne_wy_us",
+      "billings_mt_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Front Range and the high plains, from Colorado to Montana",
+    "cross_border": true
+  },
+  "pinyon_basin": {
+    "name": "Pinyon Basin Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "salt_lake_city_ut_us",
+      "boise_id_us",
+      "las_vegas_nv_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+  },
+  "san_simon_freight": {
+    "name": "San Simon Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "phoenix_az_us",
+      "tucson_az_us",
+      "albuquerque_nm_us",
+      "el_paso_tx_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the desert Southwest"
+  },
+  "tehachapi_motor_lines": {
+    "name": "Tehachapi Motor Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "los_angeles_ca_us",
+      "fresno_ca_us",
+      "sacramento_ca_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "California, from the Los Angeles basin through the Central Valley to Reno"
+  },
+  "chehalis_freight": {
+    "name": "Chehalis Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "seattle_wa_us",
+      "portland_or_us",
+      "spokane_wa_us",
+      "medford_or_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Pacific Northwest",
+    "cross_border": true
+  },
+  "chatanika_freight": {
+    "name": "Chatanika Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "anchorage_ak_us",
+      "fairbanks_ak_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, Fairbanks, Tok, and Deadhorse on the Dalton Highway",
+    "cross_border": true,
+    "highway_home_state": "AK"
+  },
+  "des_plaines_cartage": {
+    "name": "Des Plaines River Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "chicago_il_us",
+      "gary_in_us",
+      "aurora_il_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "Chicagoland"
+  },
+  "basin_harbor_drayage": {
+    "name": "Basin Harbor Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "los_angeles_ca_us",
+      "riverside_ca_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "the Los Angeles basin and the Inland Empire"
+  },
+  "knik_arm_cartage": {
+    "name": "Knik Arm Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "anchorage_ak_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "Anchorage, the Mat-Su valley, and Seward"
+  },
+  "winterset_refrigerated": {
+    "name": "Winterset Refrigerated Lines",
+    "tier": "national",
+    "terminal_city_keys": [
+      "salinas_ca_us",
+      "yakima_wa_us",
+      "garden_city_ks_us",
+      "mcallen_tx_us",
+      "lakeland_fl_us",
+      "green_bay_wi_us",
+      "syracuse_ny_us",
+      "little_rock_ar_us",
+      "phoenix_az_us",
+      "bismarck_nd_us",
+      "twin_falls_id_us",
+      "charlotte_nc_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 400.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.37,
+      "min_per_mile": 0.8,
+      "stop_pay": 160.0,
+      "on_time_bonus_share": 0.05
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.2,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "food": 0.3,
+      "refrigerated": 0.3
+    },
+    "lane_area": "the lower 48",
+    "specialty": "refrigerated freight",
+    "cross_border": true
+  },
+  "double_springs_linehaul": {
+    "name": "Double Springs Linehaul",
+    "tier": "national",
+    "terminal_city_keys": [
+      "memphis_tn_us",
+      "indianapolis_in_us",
+      "riverside_ca_us",
+      "salt_lake_city_ut_us",
+      "sacramento_ca_us",
+      "allentown_pa_us",
+      "sioux_falls_sd_us",
+      "portland_or_us",
+      "orlando_fl_us",
+      "billings_mt_us",
+      "fort_worth_tx_us",
+      "albuquerque_nm_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 250.0,
+      "max": 1200.0
+    },
+    "company_pay": {
+      "pay_share": 0.35,
+      "min_per_mile": 0.86,
+      "stop_pay": 165.0,
+      "on_time_bonus_share": 0.04
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.3,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "parcel_doubles": 0.35,
+      "turnpike_doubles": 0.2,
+      "parcel": 0.2
+    },
+    "lane_area": "the lower 48",
+    "specialty": "doubles",
+    "cross_border": true
+  },
+  "open_hearth_flatbed": {
+    "name": "Open Hearth Flatbed Lines",
+    "tier": "national",
+    "terminal_city_keys": [
+      "pittsburgh_pa_us",
+      "birmingham_al_us",
+      "houston_tx_us",
+      "portland_or_us",
+      "tulsa_ok_us",
+      "gary_in_us",
+      "bakersfield_ca_us",
+      "worcester_ma_us",
+      "rapid_city_sd_us",
+      "tampa_fl_us",
+      "salt_lake_city_ut_us",
+      "el_paso_tx_us"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 400.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.37,
+      "min_per_mile": 0.86,
+      "stop_pay": 185.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.1,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "steel": 0.3,
+      "machinery": 0.2,
+      "lumber_paper": 0.2,
+      "construction": 0.15
+    },
+    "lane_area": "the lower 48",
+    "specialty": "steel, machinery and lumber",
+    "cross_border": true
+  },
+  "elochoman_freight": {
+    "name": "Elochoman Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "tacoma_wa_us",
+      "yakima_wa_us",
+      "eugene_or_us",
+      "bend_or_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.94,
+      "stop_pay": 130.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.2,
+      "food": 0.15
+    },
+    "lane_area": "the Cascades, from Puget Sound to central Oregon",
+    "cross_border": true
+  },
+  "cosumnes_freight": {
+    "name": "Cosumnes Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "stockton_ca_us",
+      "reno_nv_us",
+      "redding_ca_us",
+      "elko_nv_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 140.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "food": 0.2,
+      "farm_inputs": 0.15
+    },
+    "lane_area": "northern California and northern Nevada"
+  },
+  "cuyama_transport": {
+    "name": "Cuyama Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "san_diego_ca_us",
+      "bakersfield_ca_us",
+      "riverside_ca_us",
+      "phoenix_az_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "container": 0.2,
+      "retail": 0.15
+    },
+    "lane_area": "Southern California and Arizona"
+  },
+  "hovenweep_freight": {
+    "name": "Hovenweep Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "flagstaff_az_us",
+      "farmington_nm_us",
+      "grand_junction_co_us",
+      "pueblo_co_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.95,
+      "stop_pay": 125.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "bulk": 0.2,
+      "construction": 0.15
+    },
+    "lane_area": "the Four Corners and southern Colorado"
+  },
+  "two_medicine_freight": {
+    "name": "Two Medicine Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "missoula_mt_us",
+      "great_falls_mt_us",
+      "casper_wy_us",
+      "rapid_city_sd_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.95,
+      "stop_pay": 125.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "grain": 0.2,
+      "livestock": 0.2,
+      "bulk": 0.1
+    },
+    "lane_area": "Montana, Wyoming and the Black Hills",
+    "cross_border": true
+  },
+  "lake_traverse_freight": {
+    "name": "Lake Traverse Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "sioux_falls_sd_us",
+      "minot_nd_us",
+      "north_platte_ne_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.95,
+      "stop_pay": 125.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "grain": 0.25,
+      "farm_inputs": 0.2
+    },
+    "lane_area": "the Dakotas and Nebraska",
+    "cross_border": true
+  },
+  "tahquamenon_freight": {
+    "name": "Tahquamenon Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "madison_wi_us",
+      "wausau_wi_us",
+      "marquette_mi_us",
+      "st_cloud_mn_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 140.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.25,
+      "food": 0.1
+    },
+    "lane_area": "Wisconsin, central Minnesota and the Upper Peninsula",
+    "cross_border": true
+  },
+  "kishwaukee_transport": {
+    "name": "Kishwaukee Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "des_moines_ia_us",
+      "davenport_ia_us",
+      "peoria_il_us",
+      "st_louis_mo_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 450.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.92,
+      "stop_pay": 145.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "grain": 0.2,
+      "farm_inputs": 0.15,
+      "machinery": 0.1
+    },
+    "lane_area": "Iowa, central Illinois and St. Louis"
+  },
+  "shiawassee_freight": {
+    "name": "Shiawassee Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "grand_rapids_mi_us",
+      "fort_wayne_in_us",
+      "toledo_oh_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 400.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.91,
+      "stop_pay": 150.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "automotive": 0.25,
+      "steel": 0.15
+    },
+    "lane_area": "Michigan, northern Indiana and northwest Ohio",
+    "cross_border": true
+  },
+  "laguna_madre_freight": {
+    "name": "Laguna Madre Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "corpus_christi_tx_us",
+      "laredo_tx_us",
+      "beaumont_tx_us",
+      "lafayette_la_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "chemicals": 0.2,
+      "container": 0.15
+    },
+    "lane_area": "the Texas and Louisiana Gulf Coast"
+  },
+  "sulphur_draw_transport": {
+    "name": "Sulphur Draw Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "midland_tx_us",
+      "lubbock_tx_us",
+      "el_paso_tx_us",
+      "san_angelo_tx_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.95,
+      "stop_pay": 125.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "bulk": 0.2,
+      "chemicals": 0.15
+    },
+    "lane_area": "West Texas and the Permian Basin"
+  },
+  "anclote_freight": {
+    "name": "Anclote Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "tallahassee_fl_us",
+      "tampa_fl_us",
+      "fort_myers_fl_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 450.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.92,
+      "stop_pay": 145.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "food": 0.2,
+      "construction": 0.15
+    },
+    "lane_area": "the Florida Gulf Coast"
+  },
+  "pasquotank_freight": {
+    "name": "Pasquotank Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "raleigh_nc_us",
+      "wilmington_nc_us",
+      "charleston_sc_us",
+      "norfolk_va_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "container": 0.2,
+      "lumber_paper": 0.15
+    },
+    "lane_area": "the Carolina and Virginia coast"
+  },
+  "sebasticook_freight": {
+    "name": "Sebasticook Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "bangor_me_us",
+      "burlington_vt_us",
+      "syracuse_ny_us"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.25,
+      "food": 0.1
+    },
+    "lane_area": "Maine, Vermont and upstate New York",
+    "cross_border": true
+  },
+  "bergen_point_drayage": {
+    "name": "Bergen Point Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "newark_nj_us",
+      "new_york_ny_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3,
+      "port_container": 0.2
+    },
+    "lane_area": "the New York and New Jersey port"
+  },
+  "pennsauken_creek_drayage": {
+    "name": "Pennsauken Creek Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "philadelphia_pa_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3,
+      "port_container": 0.2
+    },
+    "lane_area": "the Port of Philadelphia and South Jersey"
+  },
+  "colgate_creek_drayage": {
+    "name": "Colgate Creek Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "baltimore_md_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3,
+      "port_container": 0.2
+    },
+    "lane_area": "the Port of Baltimore"
+  },
+  "wassaw_sound_drayage": {
+    "name": "Wassaw Sound Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "savannah_ga_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3,
+      "retail": 0.1
+    },
+    "lane_area": "the Port of Savannah"
+  },
+  "brays_bayou_cartage": {
+    "name": "Brays Bayou Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "houston_tx_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "chemicals": 0.2,
+      "container": 0.15
+    },
+    "lane_area": "greater Houston"
+  },
+  "village_creek_cartage": {
+    "name": "Village Creek Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "dallas_tx_us",
+      "fort_worth_tx_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "retail": 0.2,
+      "parcel": 0.15
+    },
+    "lane_area": "Dallas and Fort Worth"
+  },
+  "nancy_creek_cartage": {
+    "name": "Nancy Creek Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "atlanta_ga_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "parcel": 0.2,
+      "retail": 0.15
+    },
+    "lane_area": "greater Atlanta"
+  },
+  "duwamish_drayage": {
+    "name": "Duwamish Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "seattle_wa_us",
+      "tacoma_wa_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3
+    },
+    "lane_area": "Seattle and Tacoma"
+  },
+  "carquinez_drayage": {
+    "name": "Carquinez Drayage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "san_francisco_ca_us",
+      "san_jose_ca_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.25,
+      "food": 0.1
+    },
+    "lane_area": "the San Francisco Bay Area"
+  },
+  "zacate_creek_cartage": {
+    "name": "Zacate Creek Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "laredo_tx_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "retail": 0.2,
+      "general": 0.15
+    },
+    "lane_area": "Laredo and its border crossings"
+  },
+  "nonconnah_cartage": {
+    "name": "Nonconnah Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "memphis_tn_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "parcel": 0.25,
+      "general": 0.1
+    },
+    "lane_area": "Memphis"
+  },
+  "quindaro_cartage": {
+    "name": "Quindaro Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "kansas_city_mo_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "general": 0.15,
+      "grain": 0.1
+    },
+    "lane_area": "greater Kansas City"
+  },
+  "virginia_key_cartage": {
+    "name": "Virginia Key Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "miami_fl_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "food": 0.2,
+      "container": 0.15
+    },
+    "lane_area": "greater Miami"
+  },
+  "tanners_creek_cartage": {
+    "name": "Tanners Creek Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "norfolk_va_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.3
+    },
+    "lane_area": "Hampton Roads"
+  },
+  "ecorse_river_cartage": {
+    "name": "Ecorse River Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "detroit_mi_us"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "automotive": 0.3,
+      "steel": 0.15
+    },
+    "lane_area": "greater Detroit"
+  },
+  "longspur_transport": {
+    "name": "Longspur Transport",
+    "tier": "national",
+    "terminal_city_keys": [
+      "surrey_bc_ca",
+      "kamloops_bc_ca",
+      "prince_george_bc_ca",
+      "calgary_ab_ca",
+      "edmonton_ab_ca",
+      "saskatoon_sk_ca",
+      "regina_sk_ca",
+      "winnipeg_mb_ca",
+      "thunder_bay_on_ca",
+      "mississauga_on_ca",
+      "montreal_qc_ca",
+      "moncton_nb_ca"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 250.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.36,
+      "min_per_mile": 0.82,
+      "stop_pay": 175.0,
+      "on_time_bonus_share": 0.04
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "Canada",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "great_shield_transport": {
+    "name": "Great Shield Transport",
+    "tier": "national",
+    "terminal_city_keys": [
+      "abbotsford_bc_ca",
+      "prince_george_bc_ca",
+      "red_deer_ab_ca",
+      "grande_prairie_ab_ca",
+      "regina_sk_ca",
+      "winnipeg_mb_ca",
+      "thunder_bay_on_ca",
+      "sudbury_on_ca",
+      "hamilton_on_ca",
+      "quebec_city_qc_ca",
+      "saint_john_nb_ca",
+      "halifax_ns_ca"
+    ],
+    "hiring_radius_mi": null,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 250.0,
+      "max": 3000.0
+    },
+    "company_pay": {
+      "pay_share": 0.36,
+      "min_per_mile": 0.82,
+      "stop_pay": 175.0,
+      "on_time_bonus_share": 0.04
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "steel": 0.3,
+      "machinery": 0.2,
+      "lumber_paper": 0.2,
+      "construction": 0.15
+    },
+    "lane_area": "Canada",
+    "specialty": "steel, machinery and lumber",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "nicola_valley_freight": {
+    "name": "Nicola Valley Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "surrey_bc_ca",
+      "kamloops_bc_ca",
+      "prince_george_bc_ca",
+      "cranbrook_bc_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.2
+    },
+    "lane_area": "British Columbia",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "sheep_river_transport": {
+    "name": "Sheep River Transport",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "calgary_ab_ca",
+      "edmonton_ab_ca",
+      "grande_prairie_ab_ca",
+      "lethbridge_ab_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "machinery": 0.2,
+      "construction": 0.15
+    },
+    "lane_area": "Alberta",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "assiniboine_freight": {
+    "name": "Assiniboine Freight Lines",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "regina_sk_ca",
+      "saskatoon_sk_ca",
+      "winnipeg_mb_ca",
+      "brandon_mb_ca",
+      "thompson_mb_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "grain": 0.25,
+      "farm_inputs": 0.2
+    },
+    "lane_area": "Saskatchewan and Manitoba",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "speed_river_freight": {
+    "name": "Speed River Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "mississauga_on_ca",
+      "london_on_ca",
+      "kingston_on_ca",
+      "windsor_on_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 500.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "automotive": 0.25,
+      "retail": 0.1
+    },
+    "lane_area": "southern Ontario",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "mattawa_river_freight": {
+    "name": "Mattawa River Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "sudbury_on_ca",
+      "thunder_bay_on_ca",
+      "timmins_on_ca",
+      "sault_ste_marie_on_ca",
+      "dryden_on_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 900.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.25,
+      "bulk": 0.15
+    },
+    "lane_area": "northern Ontario",
+    "cross_border": false,
+    "base_country": "CA"
+  },
+  "transport_chaudiere": {
+    "name": "Transport Chaudière",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "montreal_qc_ca",
+      "quebec_city_qc_ca",
+      "saguenay_qc_ca",
+      "riviere_du_loup_qc_ca",
+      "val_d_or_qc_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "lumber_paper": 0.2,
+      "food": 0.1
+    },
+    "lane_area": "Quebec",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "fundy_shore_freight": {
+    "name": "Fundy Shore Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "moncton_nb_ca",
+      "halifax_ns_ca",
+      "saint_john_nb_ca",
+      "edmundston_nb_ca",
+      "sydney_ns_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 600.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "food": 0.2,
+      "refrigerated": 0.15
+    },
+    "lane_area": "the Atlantic provinces",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "liard_river_freight": {
+    "name": "Liard River Freight",
+    "tier": "regional",
+    "terminal_city_keys": [
+      "edmonton_ab_ca",
+      "grande_prairie_ab_ca",
+      "hay_river_nt_ca",
+      "whitehorse_yt_ca",
+      "yellowknife_nt_ca",
+      "dawson_city_yt_ca"
+    ],
+    "hiring_radius_mi": 250.0,
+    "home_time_policy": "terminal_only",
+    "run_band_mi": {
+      "min": 150.0,
+      "max": 1400.0
+    },
+    "company_pay": {
+      "pay_share": 0.34,
+      "min_per_mile": 0.93,
+      "stop_pay": 135.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "short_haul_bias": 0.0,
+      "regional_bias": 0.6,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.0
+    },
+    "cargo_weight_bonus": {
+      "construction": 0.2,
+      "fuel_bulk": 0.1
+    },
+    "lane_area": "the North",
+    "cross_border": true,
+    "base_country": "CA"
+  },
+  "port_lands_cartage": {
+    "name": "Port Lands Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "mississauga_on_ca",
+      "toronto_on_ca"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "greater Toronto",
+    "cross_border": false,
+    "base_country": "CA"
+  },
+  "lachine_cartage": {
+    "name": "Lachine Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "montreal_qc_ca"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {},
+    "lane_area": "greater Montreal",
+    "cross_border": false,
+    "base_country": "CA"
+  },
+  "annacis_island_cartage": {
+    "name": "Annacis Island Cartage",
+    "tier": "local",
+    "terminal_city_keys": [
+      "surrey_bc_ca",
+      "vancouver_bc_ca"
+    ],
+    "hiring_radius_mi": 50.0,
+    "home_time_policy": "home_allowed",
+    "run_band_mi": {
+      "min": 25.0,
+      "max": 150.0
+    },
+    "company_pay": {
+      "per_move": 210.0,
+      "on_time_bonus_share": 0.03
+    },
+    "dispatch": {
+      "local_short_haul_bias": 0.8,
+      "regional_bias": 0.0,
+      "long_haul_bias": 0.0,
+      "deadline_slack": 1.05
+    },
+    "cargo_weight_bonus": {
+      "container": 0.2
+    },
+    "lane_area": "greater Vancouver",
+    "cross_border": false,
+    "base_country": "CA"
+  }
+}

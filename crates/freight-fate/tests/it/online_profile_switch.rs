@@ -1,12 +1,13 @@
 use ff_core::models::business::{
-    OWNER_OPERATOR_BUY_IN, OWNER_OPERATOR_DELIVERIES, OWNER_OPERATOR_LEVEL,
-    OWNER_OPERATOR_REPUTATION, OWNER_OPERATOR_WORKING_CAPITAL,
+    OWNER_OPERATOR_DELIVERIES, OWNER_OPERATOR_LEVEL, OWNER_OPERATOR_REPUTATION,
 };
+use ff_core::models::buy_in::{buy_in_cash_needed, cheapest_buy_in_price};
 use ff_core::models::career::LEVEL_XP;
 use ff_core::models::jobs::{make_reposition_job, Job, JobBoard, OfferOptions};
 use ff_core::models::profile::Profile;
 
 use freight_fate::app::testing::TestApp;
+use freight_fate::cloud_saves::cloud_slot_name;
 use freight_fate::meaningful_play::{MeaningfulPlayReason, MeaningfulPlayTracker};
 use freight_fate::states::city::{BusinessStatusState, CityMenuState, GarageState, JobBoardState};
 use freight_fate::states::city_pickup::{start_loaded_drive, LoadedDriveOptions};
@@ -49,7 +50,7 @@ fn pending_reason(app: &TestApp) -> Option<MeaningfulPlayReason> {
     app.ctx
         .cloud_saves_service()
         .meaningful_play_tracker()
-        .for_upload(name)
+        .for_upload(&cloud_slot_name(name))
         .map(|stamp| stamp.reason)
 }
 
@@ -68,7 +69,7 @@ fn loading_browsing_and_unchanged_save_do_not_mark_a_public_switch() {
         .ctx
         .cloud_saves_service()
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .is_none());
 }
 
@@ -108,7 +109,7 @@ fn changed_save_marks_only_after_persistent_content_changes() {
         .ctx
         .cloud_saves_service()
         .meaningful_play_tracker()
-        .for_upload("Road Star")
+        .for_upload(&cloud_slot_name("Road Star"))
         .expect("persistent gameplay change should mark the save");
     assert_eq!(stamp.reason, MeaningfulPlayReason::ChangedSave);
 }
@@ -352,11 +353,11 @@ fn changing_business_status_marks_business_changed() {
         profile.career.xp = LEVEL_XP[(OWNER_OPERATOR_LEVEL - 1) as usize];
         profile.career.deliveries = OWNER_OPERATOR_DELIVERIES;
         profile.career.reputation = OWNER_OPERATOR_REPUTATION;
-        profile.set_money(OWNER_OPERATOR_BUY_IN + OWNER_OPERATOR_WORKING_CAPITAL);
+        profile.set_money(buy_in_cash_needed(cheapest_buy_in_price()));
     }
     app.push_state(BusinessStatusState::new());
 
-    select::<BusinessStatusState>(&mut app, "Owner-operator buy-in");
+    buy_in_cheapest(&mut app);
 
     assert_eq!(
         pending_reason(&app),

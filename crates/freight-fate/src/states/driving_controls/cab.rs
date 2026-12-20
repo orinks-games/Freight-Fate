@@ -1,10 +1,10 @@
-//! The driver window and climate keys: Z, Alt Z and Shift Z by default.
+//! The driver window, climate, and wiper keys: Z, Alt Z, Shift Z, and Alt W by default.
 //!
 //! Each press is confirmed in a word or two. Parked with the engine off the
 //! change is otherwise inaudible, and a toggle the player cannot hear land
 //! is a toggle they press twice.
 
-use ff_core::cab_sounds::{AC_CLUTCH_KEY, WINDOW_MOTOR_KEY};
+use ff_core::cab_sounds::AC_CLUTCH_KEY;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, Say};
@@ -12,14 +12,24 @@ use crate::states::driving::DrivingState;
 
 impl DrivingState {
     pub fn toggle_driver_window(&mut self, ctx: &mut GameContext) {
+        let before = self.cab.window();
         let line = self.cab.toggle_window();
-        ctx.audio.play_with(WINDOW_MOTOR_KEY, 0.6, -0.5);
+        self.sync_window_audio(ctx, before);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
     pub fn step_cab_fan(&mut self, ctx: &mut GameContext) {
         let was_on = self.cab.compressor_on();
         let line = self.cab.step_fan();
+        if ctx.settings.auto_climate {
+            self.auto_climate_synced = Some(ff_core::sim::cab::recommended_climate(
+                self.trip.weather.temperature_c(),
+                self.trip.weather.current,
+                self.cab.windshield_frost(),
+                self.cab.windshield_fog(),
+            ));
+            self.auto_climate_engaged = false;
+        }
         self.click_compressor_if_engaged(ctx, was_on);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
@@ -27,7 +37,28 @@ impl DrivingState {
     pub fn toggle_cab_climate(&mut self, ctx: &mut GameContext) {
         let was_on = self.cab.compressor_on();
         let line = self.cab.toggle_mode();
+        if ctx.settings.auto_climate {
+            self.auto_climate_synced = Some(ff_core::sim::cab::recommended_climate(
+                self.trip.weather.temperature_c(),
+                self.trip.weather.current,
+                self.cab.windshield_frost(),
+                self.cab.windshield_fog(),
+            ));
+            self.auto_climate_engaged = false;
+        }
         self.click_compressor_if_engaged(ctx, was_on);
+        ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
+    }
+
+    pub fn step_wipers(&mut self, ctx: &mut GameContext) {
+        let line = self.cab.step_wipers();
+        if ctx.settings.auto_wipers {
+            let weather = self.trip.weather.current;
+            let speed = self.trip.truck.velocity_mps;
+            let needs_clear = ff_core::sim::cab::wetting_rate_per_s(weather, speed) == 0.0
+                && self.cab.windshield_wet_clarity() < 1.0;
+            self.auto_wipers_synced = Some((weather, needs_clear));
+        }
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 

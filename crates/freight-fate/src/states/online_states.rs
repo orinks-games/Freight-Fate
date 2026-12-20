@@ -260,11 +260,14 @@ impl OnlineSetupState {
         // an account with no driver yet can take the guest over.
         let current = load_identity();
         let guest = online_guest::guest_for(current.as_ref(), &data_dir).and(current);
+        let language =
+            crate::online_presence::site_language(ctx.translator.language()).map(str::to_owned);
         self.worker = run_worker(threaded, "online-activation", move || {
             let activation = online_activation::start_activation_as(
                 transport.as_ref(),
                 &data_dir,
                 guest.as_ref(),
+                language.as_deref(),
             );
             if stop.is_set() {
                 // player already backed out

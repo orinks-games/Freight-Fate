@@ -224,6 +224,16 @@ impl DrivingState {
             json!(self.trip.truck.cargo_damage_pct),
         );
         out.insert("cargo_cue_at".to_string(), json!(self.cargo_cue_at));
+        // Live cattle: the five machines and their clocks, whole.
+        if let Some(load) = &self.trip.truck.livestock {
+            if let Ok(value) = serde_json::to_value(load) {
+                out.insert("livestock".to_string(), value);
+            }
+            out.insert(
+                "livestock_hint_said".to_string(),
+                json!(self.livestock_hint_said),
+            );
+        }
         out.insert(
             "cargo_coaching_said".to_string(),
             json!(self.cargo_coaching_said),
@@ -255,6 +265,16 @@ impl DrivingState {
             json!(self.trip.truck.air_brake_snapshot()),
         );
         out.insert("engine_on".to_string(), json!(self.trip.truck.engine_on));
+        out.insert("reefer_on".to_string(), json!(self.trip.truck.reefer_on));
+        out.insert("apu_on".to_string(), json!(self.trip.truck.apu_on));
+        out.insert(
+            "cargo_temp_c".to_string(),
+            json!(self.trip.truck.cargo_temp_c),
+        );
+        out.insert(
+            "reefer_out_of_range_min".to_string(),
+            json!(self.trip.truck.reefer_out_of_range_min),
+        );
         out.insert("chains_on".to_string(), json!(self.trip.truck.chains_on));
         out.insert(
             "chain_checkpoint_hold".to_string(),
@@ -283,6 +303,7 @@ impl DrivingState {
         out.insert("fatigue".to_string(), json!(profile_of(ctx).fatigue));
         out.insert("hos_fine_count".to_string(), json!(self.hos_fine_count));
         out.insert("enforcement_events".to_string(), json!(enforcement_events));
+        out.insert("bond".to_string(), json!(self.trip.bond.key()));
         out.insert(
             "out_of_service_count".to_string(),
             json!(self.out_of_service_count),
@@ -362,6 +383,12 @@ impl DrivingState {
         } else {
             DRIVE_PHASE_DELIVERY
         };
+        // A load a tunnel refuses resumes on the legal detour it was planned on.
+        let load = job_from_payload(job_payload_data).map(|job| job.crossing_load());
+        let rebuild = |cities: &[String]| match &load {
+            Some(load) => ctx.world.route_from_cities_for(cities, load),
+            None => ctx.world.route_from_cities(cities),
+        };
         // The Facility streets setting the drive started under; a save from
         // before the setting was driven on the streets.
         let facility_streets = b(data, "facility_streets", true);
@@ -371,29 +398,58 @@ impl DrivingState {
                 .get("origin_location")
                 .and_then(Value::as_str)
                 .unwrap_or_default();
-            let approach = ctx
-                .world
-                .facility_approach_route_with(origin, location, facility_streets)
-                .ok();
             if s(data, "route_kind") == "deadhead_approach" {
                 // A relayed load: the corridor the save names, then the
-                // shipper's approach rebuilt fresh, joined as it was driven.
+                // shipper's streets rebuilt fresh when the drive takes them.
                 // The approach's own duplicated end city comes off first.
                 let mut cities = strings(data, "route_cities");
                 while cities.len() > 2 && cities.last() == cities.get(cities.len() - 2) {
                     cities.pop();
                 }
-                let corridor = ctx.world.route_from_cities(&cities)?;
-                match approach {
-                    Some(approach) => corridor.then(&approach),
-                    None => corridor,
-                }
+                let corridor = rebuild(&cities)?;
+                ctx.world
+                    .pickup_deadhead_route(&corridor, origin, location, facility_streets)
             } else {
-                approach?
+                ctx.world
+                    .facility_approach_route_with(origin, location, facility_streets)
+                    .ok()?
             }
         } else {
             let cities = strings(data, "route_cities");
-            ctx.world.route_from_cities(&cities)?
+            if cities.windows(2).all(|pair| pair[0] == pair[1]) {
+                // A delivery that is one town's streets: a ferry load's
+                // drive from a shipper in the port town to the terminal, or
+                // from the terminal to a receiver in the town the ship
+                // docked in. No corridor joins a town to itself, so the
+                // approach is rebuilt the way the drive built it.
+                let field = |key: &str| {
+                    job_payload_data
+                        .get(key)
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                };
+                if field("destination_type")
+                    == ff_core::models::jobs::ferry_lane::FERRY_TERMINAL_TYPE
+                {
+                    ctx.world
+                        .facility_approach_route_with(
+                            field("origin"),
+                            field("origin_location"),
+                            false,
+                        )
+                        .ok()?
+                } else {
+                    ctx.world
+                        .facility_approach_route_with(
+                            field("destination"),
+                            field("destination_location"),
+                            facility_streets,
+                        )
+                        .ok()?
+                }
+            } else {
+                rebuild(&cities)?
+            }
         };
         // Pre-slug saves store display names; canonicalize before any
         // world lookup so an old trip resumes instead of being dropped.
@@ -408,7 +464,7 @@ impl DrivingState {
         // model they were written under, so the floor is applied once to a
         // save that predates the marker and never again.
         let deadline_model = i(data, "deadline_model", 0);
-        if deadline_model < 1 {
+        if deadline_model < 1 && !job.personal_road_trip {
             job.deadline_game_h = fair_active_deadline(
                 &job,
                 &route,
@@ -422,6 +478,7 @@ impl DrivingState {
         // requires sleep and will overrun its saved deadline. This runs once;
         // the resume owner persists the new marker immediately.
         if deadline_model < ACTIVE_TRIP_DEADLINE_MODEL
+            && !job.personal_road_trip
             && phase == DRIVE_PHASE_DELIVERY
             && limits(&ctx.settings.hos_mode).is_some()
         {
@@ -437,6 +494,7 @@ impl DrivingState {
                             + DEADLINE_DISPATCH_MIN_SLACK_H;
                         job.deadline_game_h = round_py_n(job.deadline_game_h.max(floor), 1);
                         job.deadline_covers_rest = true;
+                        job.deadline_rest_canadian = legal.eight_hour_nights();
                     }
                 }
             }
@@ -484,6 +542,16 @@ impl DrivingState {
         state.trip.truck.cargo_damage_pct = f(data, "cargo_damage_pct", 0.0);
         state.cargo_cue_at = f(data, "cargo_cue_at", 0.0);
         state.cargo_coaching_said = b(data, "cargo_coaching_said", false);
+        // A resumed cattle load keeps its clock and its footing; the
+        // departure line was said when it left the shipper.
+        if let Some(load) = data
+            .get("livestock")
+            .and_then(|value| serde_json::from_value(value.clone()).ok())
+        {
+            state.trip.truck.livestock = Some(load);
+            state.livestock_departure_said = true;
+            state.livestock_hint_said = b(data, "livestock_hint_said", false);
+        }
         // Saves from before the wear meters count deltas from the resume
         // point: the truck just loaded the profile's wear, so the run
         // simply reports a little less instead of failing to load.
@@ -640,6 +708,13 @@ impl DrivingState {
         state.departure_checked = true;
         // Everything behind the resume point was heard before the save.
         state.settle_enforcement_at(state.trip.position_mi);
+        // The load's border papers; a save from before they were kept has
+        // them from its lane and the booths behind the truck.
+        state.trip.bond = data
+            .get("bond")
+            .and_then(Value::as_str)
+            .and_then(ff_core::sim::bond::BondState::from_key)
+            .unwrap_or_else(|| state.trip.bond_at(state.trip.position_mi));
         let air_brake = data.get("air_brake").cloned().unwrap_or(Value::Null);
         state
             .trip
@@ -648,6 +723,16 @@ impl DrivingState {
         if b(data, "engine_on", false) {
             state.trip.truck.start_engine();
         }
+        state.reset_cab_for_outside(ctx);
+        state.trip.truck.reefer_on = b(data, "reefer_on", false);
+        state.trip.truck.apu_on = b(data, "apu_on", false);
+        state.trip.truck.cargo_temp_c = f(data, "cargo_temp_c", state.trip.truck.cargo_temp_c);
+        state.trip.truck.reefer_out_of_range_min = f(data, "reefer_out_of_range_min", 0.0);
+        // cargo_needs_reefer is rebuilt from the job on restore via init/fragility paths;
+        // also re-derive here so mid-trip resumes keep the TRU meaningful.
+        state.trip.truck.cargo_needs_reefer = state.job.cargo.needs_reefer()
+            && state.trip.truck.trailer_attached
+            && state.trip.truck.cargo_kg > 0.0;
         state.air_ready_said = state.trip.truck.air_ready();
         state.low_air_said = state.trip.truck.air_low_warning();
         // Already under the line on resume: do not re-announce a cue the

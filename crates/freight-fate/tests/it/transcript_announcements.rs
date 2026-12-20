@@ -280,6 +280,7 @@ fn test_horn_loops_while_key_is_held() {
     let mut app = TestApp::new();
     let log = app.record_audio();
     let mut d = a_drive(&mut app);
+    d.truck_mut().set_air_ready(true);
 
     d.handle_key_event(&mut app.ctx, &InputEvent::key_text(Key::H, 'h'));
     d.handle_key_event(&mut app.ctx, &InputEvent::key_up(Key::H));
@@ -289,6 +290,64 @@ fn test_horn_loops_while_key_is_held() {
     d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Escape));
     let horn = log.borrow().horn.clone();
     assert_eq!(&horn[horn.len() - 2..], ["start", "stop"]);
+}
+
+#[test]
+fn horn_waits_for_a_fresh_press_after_low_air() {
+    let mut app = TestApp::new();
+    let log = app.record_audio();
+    let mut d = a_drive(&mut app);
+    d.truck_mut()
+        .set_air_pressure_psi(TruckState::HORN_PROTECTION_PSI);
+    app.clear_speech();
+    let repeat = InputEvent::KeyDown {
+        key: Key::H,
+        mods: Mods::NONE,
+        text: Some('h'),
+        repeat: true,
+    };
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::H));
+    d.handle_key_event(&mut app.ctx, &repeat);
+    assert!(!d.truck().horn_on);
+    assert!(log.borrow().horn.is_empty());
+    assert_eq!(app.event_lines(), ["Not enough air for the horn."]);
+    d.truck_mut().set_air_ready(true);
+    d.handle_key_event(&mut app.ctx, &repeat);
+    assert!(!d.truck().horn_on);
+    d.handle_key_event(&mut app.ctx, &InputEvent::key_up(Key::H));
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::H));
+    assert!(d.truck().horn_on);
+    d.truck_mut()
+        .set_air_pressure_psi(TruckState::HORN_PROTECTION_PSI);
+    app.clear_speech();
+    d.update_horn_protection(&mut app.ctx);
+    d.update_horn_protection(&mut app.ctx);
+    assert_eq!(app.event_lines(), ["Horn cut out, low air pressure."]);
+    assert!(!d.truck().horn_on);
+    d.truck_mut().set_air_ready(true);
+    d.handle_key_event(&mut app.ctx, &repeat);
+    assert!(!d.truck().horn_on);
+}
+
+#[test]
+fn horn_on_the_pad_obeys_the_valve_and_other_button_releases_leave_it_alone() {
+    use freight_fate::controller::ControllerButton;
+    let mut app = TestApp::new();
+    let log = app.record_audio();
+    let mut d = a_drive(&mut app);
+    d.truck_mut().set_air_pressure_psi(45.0);
+    let down = InputEvent::button(ControllerButton::LeftStick);
+    let up = InputEvent::button_up(ControllerButton::LeftStick);
+    d.handle_controller_event(&mut app.ctx, &down);
+    assert!(!d.truck().horn_on);
+    assert!(log.borrow().horn.is_empty());
+    d.handle_controller_event(&mut app.ctx, &up);
+    d.truck_mut().set_air_ready(true);
+    d.handle_controller_event(&mut app.ctx, &down);
+    d.handle_controller_event(&mut app.ctx, &InputEvent::button_up(ControllerButton::A));
+    assert!(d.truck().horn_on);
+    d.handle_controller_event(&mut app.ctx, &up);
+    assert!(!d.truck().horn_on);
 }
 
 // -- the curve callout ----------------------------------------------------------------
@@ -552,10 +611,11 @@ fn test_zone_entry_no_longer_destroys_pending_ambient_chatter() {
             TripEventData::default(),
         ),
     );
-    assert_eq!(
-        d.pending_ambient_events.back().unwrap().priority,
-        Some(EventPriority::Important)
-    );
+    // The crossing waits for the weather line to finish, in the queue that
+    // never drops a line at a state line.
+    let waiting = d.after_crossing.last().expect("the crossing call waits");
+    assert_eq!(waiting.text, "Crossing Ohio.");
+    assert_eq!(waiting.kind.priority(), Some(EventPriority::Important));
     assert_eq!(
         app.event_calls(),
         vec![("Weather: rain.".to_string(), false)]
@@ -578,7 +638,7 @@ fn test_zone_entry_no_longer_destroys_pending_ambient_chatter() {
     // behind a backlog before flushing it and speaking fresh. That flush is
     // the pacer working, and it is invisible from where Python recorded.
     // What the case is actually about survives it -- the crossing waiting in
-    // the ambient queue is untouched, and still speaks.
+    // its queue is untouched, and still speaks.
     assert_eq!(
         app.event_calls().last().cloned(),
         Some(("Construction ahead. Speed limit 45.".to_string(), true))
@@ -586,6 +646,7 @@ fn test_zone_entry_no_longer_destroys_pending_ambient_chatter() {
 
     let spacing = tuning_for_time_scale(d.trip.time_scale).ambient_spacing_s;
     advance_ambient(&mut app, &mut d, &clock, spacing);
+    d.update_after_crossing(&mut app.ctx, spacing);
     assert_eq!(
         app.event_calls().last().cloned(),
         Some(("Crossing Ohio.".to_string(), false))

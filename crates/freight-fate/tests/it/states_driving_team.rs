@@ -1,21 +1,28 @@
 //! The co-driver driving whole loads through the real frame: the app's
 //! own tick, the player's controls, and the screens the road opens.
 
+use ff_core::app_lifecycle::AppEvent;
+use ff_core::models::business::LEASED_OWNER_OPERATOR;
 use ff_core::models::co_driver::{self, PairingReason};
 use ff_core::sim::weather::WeatherKind;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::app::GameContext;
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::{ArrivalState, FacilityArrivalState};
+use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::driving_team::{TeamDrive, TeamMode};
+
+use crate::states_driving_team_sleep_jump::a_scale_wanting_the_truck_in;
 
 const DT: f64 = 1.0 / 60.0;
 
-/// A quiet road: no traffic, hazards, inspections, patrols or weather, so
-/// the case reads the co-driver and nothing else.
+/// A quiet road with fuel and parking stops on a real interstate corridor:
+/// no traffic, hazards, inspections, patrols or weather, so the case reads
+/// the co-driver and nothing else.
 fn quiet_drive(name: &str) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery::named(name));
+    harness.start_route("Chicago", "Indianapolis", RouteSetup::seeded(7).named(name));
     harness.with_drive(|d, _| {
         d.tutorial = None;
         d.departure_checked = true;
@@ -268,6 +275,43 @@ fn the_pause_menu_offers_a_co_driver_only_on_a_load_that_left_with_one() {
         rows.contains(&"Hand the wheel to Dan and sleep".to_string()),
         "{rows:?}"
     );
+}
+
+#[test]
+fn the_wheel_cannot_change_hands_from_pause_while_the_sound_is_held() {
+    let mut harness = team_ready();
+    harness.with_drive(|d, ctx| d.ensure_team(ctx));
+
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionBegan));
+    for row in [
+        "Hand the wheel to Dan and ride along",
+        "Hand the wheel to Dan and sleep",
+    ] {
+        harness.select_menu_item(row);
+        assert!(harness.state_is::<PauseMenuState>());
+        assert!(!harness.app.ctx.co_driver_away);
+    }
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionEnded));
+    harness.select_menu_item("Hand the wheel to Dan and ride along");
+    assert!(harness.state_is::<DrivingState>());
+    assert!(harness.app.ctx.co_driver_away);
+
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionBegan));
+    harness.select_menu_item("Take the wheel back");
+    assert!(harness.state_is::<PauseMenuState>());
+    assert!(harness.app.ctx.co_driver_away);
+    harness
+        .app
+        .handle_event(&InputEvent::App(AppEvent::AudioInterruptionEnded));
+    harness.select_menu_item("Take the wheel back");
+    assert!(harness.state_is::<DrivingState>());
+    assert!(!harness.app.ctx.co_driver_away);
 }
 
 #[test]
@@ -530,6 +574,7 @@ fn a_slept_shift_is_simulated_rather_than_played() {
         d.trip.position_mi = 3.0;
         d.truck_mut().velocity_mps = 60.0 / 2.236_936;
         d.cruise_mph = Some(60.0);
+        scale_before_the_exit(d, ctx);
         d.hand_wheel_to_co_driver(ctx, TeamMode::SleepThrough);
         d.truck_mut().parking_brake = false;
     });
@@ -581,6 +626,16 @@ fn a_slept_shift_is_simulated_rather_than_played() {
     assert!(exit.is_some_and(|exit| at < exit), "{at} past {exit:?}");
 }
 
+/// An open scale 15 miles short of the receiver's exit: driven live, so a
+/// slept shift stays on the road short of it rather than passing on to the
+/// receiver's gate.
+fn scale_before_the_exit(d: &mut DrivingState, ctx: &mut GameContext) {
+    let exit = d
+        .destination_exit_stop(ctx)
+        .expect("this route has a destination exit");
+    a_scale_wanting_the_truck_in(d, exit.at_mi - 15.0);
+}
+
 /// The truck on the open road at 60 with the cruise set, the co-driver at
 /// the wheel and the player asleep.
 fn asleep_at_speed(name: &str) -> PlaytestHarness {
@@ -600,6 +655,7 @@ fn asleep_at_speed(name: &str) -> PlaytestHarness {
 #[test]
 fn a_slept_shift_fuels_without_leaving_the_road() {
     let mut harness = asleep_at_speed("Team Sim Fuel");
+    harness.with_drive(scale_before_the_exit);
     let (first_fuel, exit) = harness.with_drive(|d, ctx| {
         let tank = d.truck().specs.fuel_tank_gal;
         d.truck_mut().fuel_gal = tank * 0.2;
@@ -607,16 +663,32 @@ fn a_slept_shift_fuels_without_leaving_the_road() {
         (fuel_stops_ahead(d).first().cloned(), exit)
     });
     let first_fuel = first_fuel.expect("this route sells diesel");
-    let (jump, fuel, fueled_at) = harness.with_drive(|d, ctx| {
+    let (jump, fuel, fueled_at, spent, paid) = harness.with_drive(|d, ctx| {
+        if let Some(profile) = ctx.profile.as_mut() {
+            profile.business_status = LEASED_OWNER_OPERATOR.to_string();
+        }
+        let money = |ctx: &GameContext| ctx.profile.as_ref().expect("a career").money();
+        let before = money(ctx);
         let jump = d.sleep_ahead(ctx);
-        let fueled = d
+        let log = d
             .team
             .as_ref()
             .and_then(|team| team.wheel.as_ref())
-            .map(|wheel| wheel.log.fuel_stops.clone())
+            .map(|wheel| wheel.log.clone())
             .unwrap_or_default();
-        (jump, d.truck().fuel_fraction(), fueled)
+        let fuel = d.truck().fuel_fraction();
+        (
+            jump,
+            fuel,
+            log.fuel_stops,
+            before - money(ctx),
+            log.fuel_spent,
+        )
     });
+    // The wake-up summary names what the fuel took from the player's
+    // money, so it has to be all of it (player report, 2026-12-10).
+    assert!(paid > 0.0, "the player paid for the fuel");
+    assert!((spent - paid).abs() < 0.01, "spent {spent}, logged {paid}");
     let jump = jump.expect("the shift passes as time");
     assert!(
         !fueled_at.is_empty(),

@@ -12,11 +12,21 @@ to the desktop snapshot. A push build never goes to the Friends group. Its
 
 Uploads run one at a time. A run in flight is never cancelled, and GitHub keeps
 only the newest waiting run, so a burst of merges builds the first commit and
-then the latest one. A push that changes only files the app does not ship (the
-roadmap, agent notes, other workflows) builds nothing.
-A push whose every commit says `[skip ios]` (a desktop-only change) builds
-nothing either. For a merged pull request, put the tag in its title, since the
-merge commit carries the title.
+then the latest one.
+
+A push builds only when it changes something the app is built from: iOS code,
+shared game code, world data, sounds, translations or the build setup. A push
+that changes only documentation, the changelog, tests, the Android app, the
+agent server or other workflows builds nothing. The changelog and the manual
+are bundled into the app, so a text-only change reaches the phone with the
+next build. `.github/scripts/ios-needs-build.sh` holds the full rule, and a
+file it does not know about builds.
+
+Two tags change this. A push whose every commit says `[skip ios]` (a
+desktop-only change) builds nothing. A commit that says `[build ios]` builds
+whatever it changed. For a merged pull request, put the tag in its title,
+since the merge commit carries the title. A manual run (below) also builds
+any commit.
 
 The build number is the next one after the highest already in TestFlight, so
 push builds and dispatched builds never reuse a number.
@@ -45,11 +55,29 @@ Who gets an uploaded build is the testers input:
   `cargo tools ios-signing distribute --build-number N`.
 
 The whats_new input is the "What to Test" note testers read in the TestFlight
-app. Leave it empty and the note is the branch and commit, which means nothing
-to Friends, so write one or two plain sentences for a build that goes to them:
+app. A build for Friends (upload=true with testers=friends) must have one, and
+the run stops in its first few seconds, before the Mac build, when it is empty
+or breaks one of these rules:
+
+- Say only what to try in this build, as concrete steps in plain words.
+- No commit hashes, pull request numbers, GitHub links, "Built from" lines,
+  commit prefixes such as "fix:", or skip tags.
+- No keyboard keys (Enter, Escape, arrow keys, F1 and so on). Friends play on
+  iPhone, so name the touch action or the on-screen button.
+- American spelling: color, center, traveled, tire.
+- At most 4000 characters.
+
+The run log lists every problem it found. For example:
 
     gh workflow run ios-testflight.yml -R orinks-games/Freight-Fate --ref dev \
-      -f upload=true -f whats_new="New touch controls: a flick is one step."
+      -f upload=true -f whats_new='Start a new career and, at the terminal, open First-day briefing. • It should tell you: "Choose Back or use a two-finger scrub to leave."'
+
+A verification run with testers=friends and a whats_new checks the note the
+same way, so you can try the wording first. A push build, a testers=internal
+upload and a verification run with whats_new empty keep the one-line note: the
+branch, the commit and the commit subject. The rules live in
+.github/scripts/what-to-test.cjs, with tests beside it that the Rust workflow
+runs.
 
 Recommended first run, verification only:
 
@@ -77,7 +105,7 @@ summary, and sends them to TestFlight as the build's release notes.
   use the same bundle id.
 - Version (CFBundleShortVersionString): the project version (package-version
   under [workspace.metadata.release] in the root Cargo.toml) cut to three
-  numbers, so 1.9.8.dev0 is 1.9.8. To ship a new version, change it there; the
+  numbers, so 2.0.0.dev0 is 2.0.0. To ship a new version, change it there; the
   run refuses a version lower than one TestFlight already has.
 - Build number (CFBundleVersion): the run asks App Store Connect for the highest
   number it has for the app and uses max(that, run number) + 1, so it continues

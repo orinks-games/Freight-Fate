@@ -108,15 +108,20 @@ fn test_hearken_engine_pan_is_inherited_and_moves_without_restarting() {
         r.engine.set_engine_pan(-0.6);
         r.engine.engine_start_with(false);
         r.engine.update(1.0);
-        r.engine.set_engine_rpm_with(1150.0, 0.7);
-        let keys: Vec<&str> = if classic || !all_engine_cuts() {
-            vec![if classic {
-                ENGINE_CLASSIC_LOOP_KEY
-            } else {
-                ENGINE_LOOP_KEY
-            }]
+        // A stepped engine runs only the loops near its speed: stay at idle,
+        // where the loop it starts on is the one heard.
+        let rpm = if classic || stereo_ladder().is_empty() {
+            1150.0
         } else {
-            ENGINE_BANDS.iter().map(|(key, _)| *key).collect()
+            650.0
+        };
+        r.engine.set_engine_rpm_with(rpm, 0.7);
+        let keys: Vec<&str> = if classic {
+            vec![ENGINE_CLASSIC_LOOP_KEY]
+        } else if all_engine_cuts() {
+            stereo_engine_loops()
+        } else {
+            Vec::new()
         };
         let channels: Vec<u64> = keys.iter().map(|key| r.channel(key)).collect();
         let plays = play_count(&r);
@@ -125,7 +130,6 @@ fn test_hearken_engine_pan_is_inherited_and_moves_without_restarting() {
             .map(|c| r.rec.last_mix(*c).unwrap().gain)
             .collect();
         let bands = r.hearken().engine_bands();
-        let wobble = r.hearken().engine_wobble();
         for (pan, expected) in [
             (-0.6, -0.6),
             (0.0, 0.0),
@@ -142,7 +146,6 @@ fn test_hearken_engine_pan_is_inherited_and_moves_without_restarting() {
                 assert!((f64::from(mix.pan) - expected).abs() < 1e-6);
                 assert_eq!(mix.gain, gains[i]);
             }
-            assert_eq!(r.hearken().engine_wobble(), wobble);
             for (before, after) in bands.iter().zip(r.hearken().engine_bands()) {
                 assert_eq!(before.last_rate, after.last_rate);
                 assert_eq!(before.last_volume, after.last_volume);
@@ -195,24 +198,15 @@ fn test_hearken_music_never_loops_and_fades_in_to_the_music_level() {
         assert!(r.engine.music_playing());
         assert_eq!(r.engine.music_length_s(), Some(61.5));
     }
-    // The outgoing track ramped to silence over 800 ms when the next one
-    // started; its handle stays live through the crossfade, so it is not
-    // stopped until the fade has run.
+    // The outgoing track faded over 800 ms when the next one started. Since
+    // the menu crossfades (#885) it ramps to silence and is freed once the
+    // fade ends, rather than being stopped with a fade.
     let first = r.channel(tracks[0]);
-    let fade_out = r.rec.calls().into_iter().find_map(|call| match call {
-        Call::SetMixRamped {
-            channel: c,
-            mix,
-            ramps,
-        } if c == first && mix.gain == 0.0 => Some(ramps.gain_ms),
-        Call::SetMix {
-            channel: c,
-            mix,
-            ramp_ms,
-        } if c == first && mix.gain == 0.0 => Some(ramp_ms),
-        _ => None,
-    });
-    assert_eq!(fade_out, Some(800));
+    assert!(r.rec.calls().into_iter().any(|call| matches!(
+        call,
+        Call::SetMixRamped { channel, mix, ramps }
+            if channel == first && mix.gain == 0.0 && ramps.gain_ms == 800
+    )));
     // The same track again is not restarted.
     let plays = play_count(&r);
     r.engine.play_music(tracks[1]);

@@ -18,8 +18,10 @@ use ff_core::sound_catalog::{SoundCategory, SoundEntry, CATALOG};
 
 use crate::app::{GameContext, Say};
 use crate::audio::{asset_length_s, Audio};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
+use crate::states::driving_core::assist_cues::register_assist_cues;
 use crate::states::driving_core::siren::register_enforcement_sounds;
 
 /// The audio facade as the demo sequencer drives it. It lives beside its
@@ -64,7 +66,7 @@ impl LearnSoundsState {
         Self {
             menu: MenuCore::new("Learn game sounds").with_intro_help(
                 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. \
-                 Inside a group, Enter plays a sound and F1 explains it.",
+                 Inside a group, Enter plays a sound.",
             ),
         }
     }
@@ -133,8 +135,7 @@ impl LearnSoundCategoryState {
     pub fn new(category: SoundCategory) -> Self {
         Self {
             menu: MenuCore::new(category.name).with_intro_help(
-                "Up and Down choose a sound, Enter plays it, and F1 explains it and when \
-                 you hear it. Escape goes back. Moving to another sound or going back \
+                "Up and Down choose a sound, Enter plays it. Escape goes back. Moving to another sound or going back \
                  stops a sound that keeps running. A short sound finishes on its own.",
             ),
             category,
@@ -156,10 +157,21 @@ impl LearnSoundCategoryState {
             self.demo.can_play(&audio, entry)
         };
         if !playable && ctx.touch_hints() {
-            ctx.say(&format!(
-                "{} is not in this copy of the game. A flick up with two fingers still explains it.",
-                entry.name
-            ));
+            let line = match ctx.bindings.menu_moved(MenuCommand::Help, TouchForm::Noun) {
+                None => format!(
+                    "{} is not in this copy of the game. A flick up with two fingers still explains it.",
+                    entry.name
+                ),
+                Some(help) if help.is_empty() => {
+                    format!("{} is not in this copy of the game.", entry.name)
+                }
+                Some(help) => format!(
+                    "{} is not in this copy of the game. {} still explains it.",
+                    entry.name,
+                    ff_core::speech_text::sentence_start(&help)
+                ),
+            };
+            ctx.say(&line);
             return;
         }
         if !playable {
@@ -191,8 +203,8 @@ impl Menu for LearnSoundCategoryState {
 
     /// Open the screen, ready to play everything the catalog names.
     ///
-    /// The enforcement signature and the two ladder earcons are synthesized
-    /// rather than shipped, and nothing else publishes the earcons at all --
+    /// The enforcement signature, the two ladder earcons and the assist
+    /// earcons are synthesized rather than shipped, and nothing else publishes the earcons at all --
     /// the ladder does not yet sound anything in gameplay, only this screen
     /// does. Opening this screen from the main menu would otherwise land on
     /// an entry that resolved to nothing -- a cue demonstrated as silence,
@@ -205,6 +217,7 @@ impl Menu for LearnSoundCategoryState {
     fn enter(&mut self, ctx: &mut GameContext) {
         register_enforcement_sounds();
         register_lane_guide_tone();
+        register_assist_cues();
         self.stop_demo(ctx);
         // The base `Menu::enter`: rebuild the rows, play the open sound,
         // announce.

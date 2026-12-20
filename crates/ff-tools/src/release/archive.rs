@@ -29,11 +29,14 @@ pub fn linux_archive_suffix(machine: &str) -> Result<&'static str> {
     }
 }
 
-/// A Career 1.9 tester snapshot, an alpha build (`alpha-<timestamp>`, cut
+/// A Career 1.9 or 2.0 tester snapshot, an alpha build (`alpha-<timestamp>`, cut
 /// from 1.9 onward) or a stable tag from v1.9.0 on. Their Apple Silicon
 /// archive is named `-macos-arm64`; a 1.8 stable keeps `-macos`.
 pub fn is_career_19_label(label: &str) -> bool {
-    if label.starts_with("1.9-tester-") || label.starts_with("alpha-") {
+    if label.starts_with("2.0-tester-")
+        || label.starts_with("1.9-tester-")
+        || label.starts_with("alpha-")
+    {
         return true;
     }
     let re = regex::Regex::new(r"^v?(\d+)\.(\d+)\.").expect("valid regex");
@@ -280,7 +283,6 @@ mod tests {
             "USER_MANUAL.md",
             "freight_fate/sounds.pak",
             "freight_fate/music.pak",
-            "freight_fate/channel3000.pak",
             "freight_fate/data/world.ffdata",
         ];
         for f in files {
@@ -327,6 +329,7 @@ mod tests {
 
     #[test]
     fn labels_and_suffixes() {
+        assert!(is_career_19_label("2.0-tester-20261218"));
         assert!(is_career_19_label("1.9-tester-20261001"));
         assert!(is_career_19_label("alpha-20261108173950"));
         assert!(is_career_19_label("v1.9.4"));

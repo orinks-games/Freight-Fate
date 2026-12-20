@@ -80,12 +80,22 @@ fn stepped(label: Label<SettingsCategoryState>, action: Adjust, help: &str) -> C
 /// The transmission row's help on a touch screen, naming the gestures the
 /// shift commands are on now.
 fn transmission_touch_help(ctx: &GameContext) -> String {
-    let up = ctx.touch_instruction(Action::ShiftUp);
-    let down = ctx.touch_instruction(Action::ShiftDown);
-    format!(
-        "Automatic shifts for you. In manual, the clutch works itself. \
-         {up} to shift up. {down} to shift down."
-    )
+    match (
+        ctx.touch_instruction(Action::ShiftUp),
+        ctx.touch_instruction(Action::ShiftDown),
+    ) {
+        (Some(up), Some(down)) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. \
+             {up} to shift up. {down} to shift down."
+        ),
+        (Some(up), None) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. {up} to shift up."
+        ),
+        (None, Some(down)) => format!(
+            "Automatic shifts for you. In manual, the clutch works itself. {down} to shift down."
+        ),
+        (None, None) => "Automatic shifts for you. In manual, the clutch works itself.".to_string(),
+    }
 }
 
 /// Map the label to the row it names, for keeping focus across a rebuild:
@@ -106,15 +116,15 @@ impl SettingsCategoryState {
             dyn_label(|s| {
                 format!(
                     "Units: {}",
-                    if s.imperial_units {
-                        "imperial, miles"
-                    } else {
-                        "metric, kilometers"
+                    match s.units_mode() {
+                        UnitsMode::Automatic => "automatic",
+                        UnitsMode::Imperial => "imperial, miles",
+                        UnitsMode::Metric => "metric, kilometers",
                     }
                 )
             }),
-            adjust(|s, ctx, d| s.toggle_units(ctx, d)),
-            "Distance and speed in miles or kilometers.",
+            adjust(|s, ctx, d| s.cycle_units(ctx, d)),
+            "Automatic uses miles in the United States and kilometers in Canada.",
         ));
         let (transmission, action) = stepped(
             dyn_label(|s| {

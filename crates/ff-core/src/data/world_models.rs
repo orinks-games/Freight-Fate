@@ -9,19 +9,33 @@
 
 use std::fmt;
 
+use chrono::{Datelike, NaiveDate, NaiveTime};
+use serde::{Deserialize, Serialize};
+
 use super::world_constants::{
     lookup, screened_vehicle_access, vehicle_access_allows, DEFAULT_VEHICLE_ACCESS,
     LOCATION_TYPE_LABELS, PARKING_CERTAINTY_LABELS, STOP_TYPE_LABELS, TOLL_METHOD_LABELS,
 };
 
+mod crossing;
 mod interchange;
+mod lane_gaps;
 mod leg;
+mod roadside_stop_words;
 mod street;
-pub use interchange::{
-    destinations_without_via, format_route_ref, join_destinations, route_token, Interchange,
+pub use crossing::{
+    CrossingLoad, EscortRule, HazardClass, HazmatHours, HazmatRule, RoadCrossing, WindDecision,
+    WindRule,
 };
+pub use interchange::{
+    can_be_destination_exit, destinations_without_via, format_route_ref, join_destinations,
+    name_provincial_routes, provincial_route, route_token, Interchange,
+};
+pub use lane_gaps::{LanePiece, SHORT_LANE_GAP_MI};
 pub use leg::{BillboardBan, CorridorBuilder, CorridorDetail, DetailSource, Leg, Route, NO_LEG_ID};
-pub use street::{Driveway, ExitChain, LocalGeometrySegment, StreetControl, StreetLimit};
+pub use street::{
+    Driveway, ExitChain, LimitChange, LocalGeometrySegment, StreetControl, StreetLimit,
+};
 
 /// The errors the Python data layer raised: `ValueError` for data that
 /// fails validation, `KeyError` for an unknown city/facility/service, and
@@ -67,6 +81,125 @@ impl From<serde_json::Error> for DataError {
 
 fn strings(items: &[&str]) -> Vec<String> {
     items.iter().map(|s| s.to_string()).collect()
+}
+
+/// Published operating rules for a controlled one-lane tunnel.  Unlike an
+/// ordinary road record this is deliberately data-led: dates, words and the
+/// cited source travel with the rule rather than being hidden in gameplay.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TunnelData {
+    pub source_url: String,
+    pub access_date: String,
+    pub planning_text: String,
+    pub toll_text: String,
+    pub closed_text: String,
+    pub hours_not_published_text: String,
+    pub hours: Vec<TunnelHours>,
+    pub schedule: TunnelSchedule,
+    pub speed_mph: f64,
+    pub length_mi: f64,
+    pub speed_source_url: String,
+    pub speed_access_date: String,
+    pub length_source_url: String,
+    pub length_access_date: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TunnelHours {
+    pub valid_from: String,
+    pub valid_to: String,
+    pub opens: String,
+    pub closes: String,
+    pub source_url: String,
+    pub access_date: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TunnelSchedule {
+    pub opening_minutes: u32,
+    pub interval_minutes: u32,
+    #[serde(default)]
+    pub summer_bear_valley_to_whittier: String,
+    #[serde(default)]
+    pub summer_whittier_to_bear_valley: String,
+    #[serde(default)]
+    pub winter_bear_valley_to_whittier: String,
+    #[serde(default)]
+    pub winter_whittier_to_bear_valley: String,
+    pub source_url: String,
+    pub access_date: String,
+}
+
+impl TunnelData {
+    /// Validate source provenance and the published date/time windows at load,
+    /// not the first time a player reaches the tunnel.
+    pub fn validate(&self, context: &str) -> Result<(), DataError> {
+        fn source(url: &str, date: &str, context: &str) -> Result<(), DataError> {
+            if url.trim().is_empty() || date.trim().is_empty() {
+                return Err(DataError::value(format!(
+                    "{context} has no source URL or access date"
+                )));
+            }
+            NaiveDate::parse_from_str(date, "%Y-%m-%d")
+                .map_err(|_| DataError::value(format!("{context} has invalid access date")))?;
+            Ok(())
+        }
+        source(&self.source_url, &self.access_date, context)?;
+        if self.hours.is_empty() {
+            return Err(DataError::value(format!("{context} has no hours")));
+        }
+        // The career calendar maps every drive into 2026, so published hours
+        // must cover all of it: a gate with no known hours would hold the
+        // truck with no opening to wait for.
+        let ranges: Vec<(String, String)> = self
+            .hours
+            .iter()
+            .map(|h| (h.valid_from.clone(), h.valid_to.clone()))
+            .collect();
+        let mut day = NaiveDate::from_ymd_opt(2026, 1, 1)
+            .ok_or_else(|| DataError::value(format!("{context} calendar")))?;
+        while day.year() == 2026 {
+            let key = day.format("%Y-%m-%d").to_string();
+            if !ranges.iter().any(|(from, to)| *from <= key && key <= *to) {
+                return Err(DataError::value(format!(
+                    "{context} has no published hours for {key}"
+                )));
+            }
+            day = day
+                .succ_opt()
+                .ok_or_else(|| DataError::value(format!("{context} calendar")))?;
+        }
+        for hours in &self.hours {
+            source(&hours.source_url, &hours.access_date, context)?;
+            let from = NaiveDate::parse_from_str(&hours.valid_from, "%Y-%m-%d")
+                .map_err(|_| DataError::value(format!("{context} has invalid hours dates")))?;
+            let to = NaiveDate::parse_from_str(&hours.valid_to, "%Y-%m-%d")
+                .map_err(|_| DataError::value(format!("{context} has invalid hours dates")))?;
+            if from > to
+                || NaiveTime::parse_from_str(&hours.opens, "%H:%M").is_err()
+                || NaiveTime::parse_from_str(&hours.closes, "%H:%M").is_err()
+            {
+                return Err(DataError::value(format!("{context} has invalid hours")));
+            }
+        }
+        source(
+            &self.schedule.source_url,
+            &self.schedule.access_date,
+            context,
+        )?;
+        source(&self.speed_source_url, &self.speed_access_date, context)?;
+        source(&self.length_source_url, &self.length_access_date, context)?;
+        if self.schedule.opening_minutes == 0
+            || self.schedule.interval_minutes == 0
+            || self.speed_mph <= 0.0
+            || self.length_mi <= 0.0
+        {
+            return Err(DataError::value(format!(
+                "{context} has invalid tunnel operating data"
+            )));
+        }
+        Ok(())
+    }
 }
 
 /// A freight facility in a city: shipper, receiver, or both.
@@ -134,8 +267,9 @@ impl Location {
     }
 }
 
-/// The player's dispatch yard for a service area (`city` carries the SPOKEN
-/// city name -- the terminal object exists to be announced).
+/// The player's carrier home terminal (`city` carries the SPOKEN city name --
+/// the terminal object exists to be announced). Built from `data/carriers.json`
+/// terminal cities, never from world freight pins.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct HomeTerminal {
     pub name: String,
@@ -155,14 +289,19 @@ impl HomeTerminal {
     }
 
     pub fn label(&self) -> &'static str {
-        if self.kind == "terminal" {
-            "company terminal"
-        } else {
-            "company yard"
+        match self.kind.as_str() {
+            "carrier_terminal" => "terminal",
+            "terminal" => "company terminal",
+            _ => "company yard",
         }
     }
 
+    /// A carrier terminal's name already says "terminal"
+    /// ("Northstar Freight Lines Chicago terminal"), so it is spoken as is.
     pub fn spoken_name(&self) -> String {
+        if self.kind == "carrier_terminal" {
+            return self.name.clone();
+        }
         crate::speech_text::typed_name(self.label(), &self.name, ": ")
     }
 
@@ -281,6 +420,12 @@ pub struct FacilityApproach {
     pub driveway: Option<Driveway>,
     /// One chain per ramp terminal a delivery can arrive at, whole.
     pub exit_chains: Vec<ExitChain>,
+    /// The chain driven out of the site, routed outbound so it keeps to
+    /// one-way streets: `terminal_node` is the node `segments` starts from,
+    /// and `driveway` marks where the yard ENDS (a departure starts in it).
+    /// `None` in data baked before it existed; a departure then drives
+    /// `segments` reversed.
+    pub departure: Option<ExitChain>,
 }
 
 /// A roadside stop (truck stop, rest area, weigh station, ...) along a leg.
@@ -302,6 +447,9 @@ pub struct Stop {
     /// Whether a combination vehicle can physically get in here. Defaults to
     /// tractor_trailer so unclassified data keeps behaving as it always has.
     pub vehicle_access: String,
+    /// How `vehicle_access` was decided: "read", "assumed", or "" when the
+    /// record does not say (see `world_constants::VEHICLE_ACCESS_BASES`).
+    pub vehicle_access_basis: String,
     /// Signed exit number of the interchange that serves this stop, decided
     /// once at bake time (`tools/snap_stops_to_interchanges.py`); "" when
     /// nothing decided it and the mile-marker lookup still stands in.
@@ -330,6 +478,7 @@ impl Default for Stop {
             curation: "curated".to_string(),
             parking_spaces: 0,
             vehicle_access: DEFAULT_VEHICLE_ACCESS.to_string(),
+            vehicle_access_basis: String::new(),
             exit_ref: String::new(),
             interchange_mi: None,
             approach_chains: Vec::new(),
@@ -361,6 +510,7 @@ impl Stop {
             self.parking_spaces,
             &self.services,
             &self.vehicle_access,
+            &self.vehicle_access_basis,
         )
     }
 
@@ -452,6 +602,7 @@ pub const LANE_WORD: &[(i64, &str)] = &[
     (6, "six"),
     (7, "seven"),
     (8, "eight"),
+    (9, "nine"),
 ];
 
 pub fn lane_word(n: i64) -> String {
@@ -478,6 +629,10 @@ pub struct LaneSegment {
     pub lanes_forward: i64,
     pub lanes_backward: i64,
     pub oneway: bool,
+    /// `lanes_forward` / `lanes_backward` run with the LEG, a to b, rather
+    /// than with the OSM way (`"lanes_sides": "leg"`, stored by the lanes
+    /// bake since PR 982). Only then can a direction be read from them.
+    pub sides_follow_leg: bool,
     pub source: String,
 }
 
@@ -515,6 +670,32 @@ impl LaneSegment {
             // Undivided two-way: split the total, floor at one lane your side.
             None => (self.lanes.div_euclid(2)).max(1),
         }
+    }
+
+    /// Lanes for a truck driving the leg `forward` (a to b) or back.
+    ///
+    /// Where the bake stored the split in the leg's own direction and the
+    /// two sides add up to the whole road, the truck gets its own side's
+    /// count: the climbing lane on its side of a two-lane road is a lane it
+    /// has (owner approved, 2026-12-09). Everywhere else this is
+    /// [`Self::your_side`], the smaller side, because a split that does not
+    /// add up (a centre turn lane, a missing side) or one stored against the
+    /// way cannot say which side is the truck's, and guessing handed a truck
+    /// the oncoming passing lane once (2026-10-13).
+    pub fn your_side_toward(&self, forward: bool) -> i64 {
+        if !self.oneway
+            && self.sides_follow_leg
+            && self.lanes_forward > 0
+            && self.lanes_backward > 0
+            && self.lanes_forward + self.lanes_backward == self.lanes
+        {
+            return if forward {
+                self.lanes_forward
+            } else {
+                self.lanes_backward
+            };
+        }
+        self.your_side()
     }
 }
 
@@ -556,6 +737,33 @@ pub struct HpmsTerrain {
     pub name: String,
     pub sections: i64,
     pub source: String,
+    /// The class of each stretch of the leg, in order, where the class was
+    /// derived from ground relief (Canadian legs). Empty where the leg has
+    /// only its one class, which then stands for every mile of it.
+    pub stretches: Vec<TerrainStretch>,
+}
+
+impl HpmsTerrain {
+    /// The class at `at_mi`: its stretch's, or the leg's where no stretch
+    /// covers the mile.
+    pub fn type_at(&self, at_mi: f64) -> i64 {
+        self.stretches
+            .iter()
+            .find(|s| s.start_mi <= at_mi && at_mi < s.end_mi)
+            .or_else(|| self.stretches.last().filter(|s| at_mi >= s.end_mi))
+            .or_else(|| self.stretches.first().filter(|s| at_mi < s.start_mi))
+            .map_or(self.terrain_type, |s| s.terrain_type)
+    }
+}
+
+/// One run of a leg's road whose ground reads one terrain class, from
+/// `start_mi` to `end_mi` (bake direction). Same classes as
+/// [`HpmsTerrain::terrain_type`].
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct TerrainStretch {
+    pub start_mi: f64,
+    pub end_mi: f64,
+    pub terrain_type: i64,
 }
 
 /// Traffic volume in effect from `at_mi` until the next sample.
@@ -603,6 +811,20 @@ impl Default for TrafficVolumeSample {
 /// stops' vocabulary. A billboard faces one way and its copy says "ahead" or
 /// "next exit", so a placed billboard is heard only forward unless the data
 /// says otherwise; everything else is heard both ways. Empty means both.
+///
+/// Water the road crosses is a `river` (the map draws it as a river) or a
+/// `water` record (a lake, reservoir, bay, sound, strait, harbour and the
+/// like). Both carry `water`, the kind of water ("river", "lake",
+/// "reservoir", "bay"...), and `to_mi`, where the road leaves the water:
+/// a long crossing is a span from `at_mi` to `to_mi`, and a point crossing
+/// has `to_mi == at_mi`. `silent` is empty for a crossing whose name is
+/// said, else why it is not (`unnamed`; `named_before`: a later
+/// crossing of water already named on the leg, or a second name for the
+/// same water; `enclosing`: a smaller named water on the same stretch says
+/// the name; `within`: a short water inside a longer named crossing, which
+/// says the name; `open_sea`: a gulf, sea or ocean, which is never named):
+/// such water still plays its sound. Every other landmark leaves the three
+/// at their defaults.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Landmark {
     pub name: String,
@@ -612,11 +834,29 @@ pub struct Landmark {
     pub spoken: String,
     pub off_mi: f64,
     pub directions: Vec<String>,
+    pub to_mi: f64,
+    pub water: String,
+    pub silent: String,
 }
 
 impl Landmark {
     pub fn applies_to_direction(&self, forward: bool) -> bool {
         self.directions.is_empty() || applies_to_direction(&self.directions, forward)
+    }
+
+    /// Whether this is water the road crosses (a river or other water).
+    pub fn is_water(&self) -> bool {
+        matches!(self.category.as_str(), "river" | "water")
+    }
+
+    /// The crossing's span in leg miles, low to high: `(at_mi, to_mi)`, or
+    /// the point twice when the record has no span.
+    pub fn water_span(&self) -> (f64, f64) {
+        if self.to_mi > self.at_mi {
+            (self.at_mi, self.to_mi)
+        } else {
+            (self.at_mi, self.at_mi)
+        }
     }
 }
 
@@ -669,6 +909,7 @@ impl RouteCheckpoint {
         match self.checkpoint_type.as_str() {
             "highway_change" => "highway change",
             "state_line" => "state line",
+            "border" => "port of entry",
             _ => "corridor place",
         }
     }
@@ -718,6 +959,12 @@ pub struct TollEvent {
     /// road really costs. Defaults to both, which is right for turnpikes and
     /// mainline barriers.
     pub directions: Vec<String>,
+    /// The price on the booth's own sign when it is not in US dollars, and
+    /// its currency ("CAD"). `amount` stays the US dollar charge the
+    /// settlement carries; this is what the driver hears at the booth.
+    /// Zero and empty for a booth that posts US dollars.
+    pub amount_local: f64,
+    pub currency: String,
 }
 
 impl Default for TollEvent {
@@ -733,6 +980,8 @@ impl Default for TollEvent {
             source: String::new(),
             amount_plate: 0.0,
             directions: strings(&["both"]),
+            amount_local: 0.0,
+            currency: String::new(),
         }
     }
 }
@@ -749,6 +998,12 @@ impl TollEvent {
 
     pub fn applies_to_direction(&self, forward: bool) -> bool {
         applies_to_direction(&self.directions, forward)
+    }
+
+    /// The booth's price in its own currency, when that is Canadian dollars:
+    /// a Canadian booth says the Canadian price (Orinks, 2026-11-22).
+    pub fn canadian_amount(&self) -> Option<f64> {
+        (self.currency == "CAD" && self.amount_local > 0.0).then_some(self.amount_local)
     }
 
     pub fn method_label(&self) -> String {
@@ -838,6 +1093,8 @@ pub struct City {
     pub state: String,
     pub region: String,
     pub locations: Vec<Location>,
+    /// Real endpoint with no verified freight facility.  It is not a market.
+    pub no_freight: bool,
     pub lat: f64,
     pub lon: f64,
     pub market_tags: Vec<String>,
@@ -848,6 +1105,14 @@ pub struct City {
 }
 
 impl City {
+    /// The climate row the simulated temperature reads here
+    /// ([`climate_region`](crate::data::climate::climate_region)), or the
+    /// freight region for a city it cannot place.
+    pub fn climate(&self) -> &str {
+        crate::data::climate::climate_region(&self.state_code, self.lat, self.lon)
+            .unwrap_or(&self.region)
+    }
+
     pub fn spoken_qualified(&self) -> String {
         if self.state.is_empty() {
             self.name.clone()
@@ -919,6 +1184,72 @@ mod tests {
         };
         assert_eq!(split.your_side(), 2);
         assert_eq!(lane_word(2), "two");
+        assert_eq!(lane_word(9), "nine");
         assert_eq!(lane_word(11), "11");
+    }
+
+    #[test]
+    fn lane_segment_gives_the_truck_its_own_side_only_where_the_split_is_sure() {
+        // A climbing lane one way on a two-lane road, stored with the leg.
+        let climbing = LaneSegment {
+            lanes: 3,
+            lanes_forward: 2,
+            lanes_backward: 1,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(climbing.your_side_toward(true), 2);
+        assert_eq!(climbing.your_side_toward(false), 1);
+        // The same split stored against the OSM way: no side is the truck's.
+        let way_sides = LaneSegment {
+            sides_follow_leg: false,
+            ..climbing.clone()
+        };
+        assert_eq!(way_sides.your_side_toward(true), 1);
+        assert_eq!(way_sides.your_side_toward(false), 1);
+        // A centre turn lane: two each way plus one shared, so the sides do
+        // not add up to the road, and the truck never gets more than two.
+        let centre_turn = LaneSegment {
+            lanes: 5,
+            lanes_forward: 2,
+            lanes_backward: 2,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(centre_turn.your_side_toward(true), 2);
+        assert_eq!(centre_turn.your_side_toward(false), 2);
+        let wide_turn = LaneSegment {
+            lanes: 5,
+            lanes_forward: 3,
+            lanes_backward: 1,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(wide_turn.your_side_toward(true), 1);
+        assert_eq!(wide_turn.your_side_toward(false), 1);
+        // No split at all: half the road, as before.
+        let no_split = LaneSegment {
+            lanes: 3,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(no_split.your_side_toward(true), 1);
+        assert_eq!(no_split.your_side_toward(false), 1);
+        // One side missing: the smaller side.
+        let one_side = LaneSegment {
+            lanes: 3,
+            lanes_forward: 2,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(one_side.your_side_toward(true), 1);
+        // A divided carriageway is its own count either way.
+        let divided = LaneSegment {
+            lanes: 4,
+            oneway: true,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(divided.your_side_toward(false), 4);
     }
 }

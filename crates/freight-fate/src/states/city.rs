@@ -24,11 +24,12 @@
 use serde_json::{Map, Value};
 
 use ff_core::data::world::World;
-use ff_core::data::world_models::{HomeTerminal, Route};
+use ff_core::data::world_models::Route;
 use ff_core::input_hints::TOUCH;
 use ff_core::models::business::{is_owner_operator, COMPANY_DRIVER, INDEPENDENT_AUTHORITY};
 use ff_core::models::enforcement;
-use ff_core::models::jobs::relay::{relay_load, RelayRequest};
+use ff_core::models::home_base::{ParkedAt, ParkedKind};
+use ff_core::models::jobs::relay::{fallback_reposition, relay_load, usable, RelayRequest};
 use ff_core::models::jobs::{
     board_offer_count, came_from_city, departure_deadline_hours, job_from_payload, job_payload,
     normalize_job_cities, plan_hos, Job, JobBoard, OfferOptions, ACTIVE_TRIP_FAIRNESS_SLACK,
@@ -39,33 +40,49 @@ use ff_core::music::crc32;
 use ff_core::playtest_levers::{forced_dispatch_destination, resolve_city_forgiving};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, py_int, round_py_n};
 use ff_core::sim::hos::limits;
+use ff_core::sim::season::player_calendar_hours;
 
 use crate::app::{GameContext, Say};
 use crate::states::base::{Menu, MenuItem, SimpleMenuState};
 use crate::states::driving::DrivingState;
 use crate::states::main_menu::TouchPracticeOfferState;
+use crate::states::main_menu_help_phone::{
+    render_phone_touch, FUEL_TOUCH_LINE, RADIO_POWER_TOUCH_LINE, SPEED_LIMIT_TOUCH_LINE,
+};
 
 mod board;
+mod choose_carrier;
 mod close_out;
 mod extras;
-mod held_load;
+pub(crate) mod ferry;
+pub(crate) mod held_load;
 mod terminal;
+mod travel;
 mod truck_status;
 mod weather;
 
 pub use board::{
-    describe_job, locked_reason, trailer_note, JobBoardState, JobDetailState, JOB_BOARD_INTRO_HELP,
+    describe_job, locked_reason, trailer_note, JobBoardState, JobDetailState, TourOfferState,
+    JOB_BOARD_INTRO_HELP,
 };
+pub use choose_carrier::ChooseCarrierState;
 pub use close_out::CloseOutCareerState;
-pub use extras::{BobtailDestState, PayDebtState};
+pub use extras::{ApplyToCarrierState, BobtailDestState, PayDebtState};
+pub use ferry::FerrySailingsState;
+pub(crate) use ferry::{ferry_row_help, has_sailings, in_alaska};
 pub(crate) use terminal::local_zone as city_local_zone;
 pub use terminal::CityMenuState;
+pub(crate) use travel::{launch_empty_drive, relocate_home_base_here};
+pub use travel::{
+    BobtailCityPickerState, BobtailModeState, BobtailRegionPickerState, DestinationCityPickerState,
+    DestinationGoalMenuState, DestinationRegionPickerState, TimeOffState,
+};
 pub use truck_status::TruckStatusState;
 
 // `from .city_pickup import ...` / `from .city_business import ...`: the
 // Python module re-exported these, and the tests import them from here.
 pub use crate::states::city_business::{
-    BusinessStatusState, EndorsementCourseState, TrailerProgramState, TruckShopState,
+    BusinessStatusState, BuyInState, EndorsementCourseState, TrailerProgramState, TruckShopState,
     UpgradeShopState,
 };
 pub use crate::states::city_garage::GarageState;
@@ -85,20 +102,28 @@ pub(crate) fn profile(ctx: &GameContext) -> &Profile {
         .expect("the terminal screens run with a loaded career")
 }
 
+pub(crate) fn dispatch_calendar_hours(ctx: &mut GameContext) -> f64 {
+    let p = profile(ctx);
+    player_calendar_hours(
+        p.game_hours,
+        Some(p.calendar_game_hours()),
+        ctx.real_weather_provider().is_some() && ctx.settings.live_weather_controls_calendar,
+    )
+}
+
 pub(crate) fn profile_mut(ctx: &mut GameContext) -> &mut Profile {
     ctx.profile
         .as_mut()
         .expect("the terminal screens run with a loaded career")
 }
 
-/// The terminal the truck is parked at. An unknown current city is a data
-/// bug the Python surfaced as `KeyError`; here it falls back to a plain
-/// "Terminal" rather than taking the hub screen down.
-pub(crate) fn home_terminal(ctx: &GameContext) -> HomeTerminal {
-    let city = &profile(ctx).current_city;
-    ctx.world
-        .home_terminal(city)
-        .unwrap_or_else(|_| HomeTerminal::new("Terminal", city, "", "yard"))
+/// Where the truck is parked right now: an impound lot after a police tow,
+/// else the carrier terminal in the home terminal city, else the facility it last delivered or dropped at, else
+/// the city's travel center or truck parking, else just the city. Never a
+/// yard in another city and never a bare "Terminal" (see
+/// `ff_core::models::home_base`).
+pub(crate) fn parked_at(ctx: &GameContext) -> ParkedAt {
+    profile(ctx).parked_at(ctx.world)
 }
 
 /// Python `str.capitalize()`: first character upper, the rest lower.
@@ -126,10 +151,16 @@ pub(crate) fn record_city_duty(
     if ctx.profile.is_none() {
         return;
     }
-    let terminal = home_terminal(ctx);
+    let p = profile(ctx);
+    let place =
+        if p.carrier_home_time() == ff_core::models::carrier_home_time::CarrierHomeTime::Working {
+            parked_at(ctx).name
+        } else {
+            ctx.world.spoken_city(p.driver_city(), Some(true))
+        };
     profile_mut(ctx)
         .duty_log
-        .record(status, start_hour, end_hour, &terminal.name, note);
+        .record(status, start_hour, end_hour, &place, note);
     if status == "on_duty_not_driving" {
         city_on_duty_fatigue(ctx, start_hour, end_hour);
     } else {
@@ -171,11 +202,6 @@ pub(crate) fn sleeps_needed(drive_h: f64, first_shift_h: f64, shift_h: f64) -> i
 // Empty-drive range for shopping another city's board.
 pub const BOBTAIL_RANGE_MI: f64 = 400.0;
 
-// Company drivers don't get to bobtail on a whim (that's the owner-operator
-// menu item above); instead dispatch relays them a load from a nearby city
-// when the board here is thin -- see `relay_load_for_board` and
-// `ff_core::models::jobs::relay` for the rule and its thresholds.
-
 // How long a manual "Save game" waits for its cloud backup result before
 // handing the attempt back to the background retry. Long enough for a normal
 // round trip, short enough that a dead network never holds the answer hostage.
@@ -203,50 +229,102 @@ pub fn first_day_guidance_active(profile: &Profile) -> bool {
     !first_dispatch_done(profile) && deliveries <= 0
 }
 
+/// The briefing as one spoken line, as career creation says it.
+pub fn first_day_orientation_message(ctx: &GameContext, prefix: &str) -> String {
+    first_day_orientation_lines(ctx, prefix).join(" ")
+}
+
 /// The briefing one sentence per line, for the terminal's re-readable
-/// screen. Career creation speaks a shorter form,
-/// [`crate::states::main_menu::first_day_orientation_message`].
+/// screen.
 pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<String> {
     let p = profile(ctx);
-    let terminal = home_terminal(ctx);
+    if p.is_unassigned_company_driver() {
+        return vec![format!(
+            "{prefix}You have no carrier right now. {}",
+            ff_core::models::career_objectives::NO_CARRIER_OBJECTIVE
+        )];
+    }
     let option = option_for_profile(p);
-    // Spoken city, never the map key: the raw key read "parked at Chicago
-    // Company Yard in the chicago_il_us service area" (found by the first
-    // agent-driven playtest, 2026-08-30).
-    let location = format!(
-        "{} in {} service area",
-        terminal.spoken_name(),
-        ff_core::speech_text::the_city(&ctx.world.spoken_city(&p.current_city, None))
-    );
-    if option.is_owner_operator() {
-        return vec![
+    // At the carrier terminal (where every new career starts), say what
+    // happens there. Its name already says the city ("Northstar Freight
+    // Lines Chicago terminal"), so the city is not said again. Anywhere
+    // else, just where the truck is.
+    let parked = parked_at(ctx);
+    let where_line = if parked.kind == ParkedKind::CarrierTerminal {
+        if option.is_owner_operator() {
+            format!("Lease orientation and your truck are at {}.", parked.name)
+        } else {
+            format!("Orientation and your truck are at {}.", parked.name)
+        }
+    } else {
+        format!("Truck parked {}.", first_day_parked_location(ctx))
+    };
+    let mut lines = if option.is_owner_operator() {
+        vec![
             format!(
-                "{prefix}First-day briefing: leased to {}, parked at {location}.",
+                "{prefix}First-day briefing: leased to {}.",
                 option.carrier_name
             ),
+            where_line,
             format!(
-                "You own a new truck with a full tank and {} dollars of working capital.",
+                "New truck with a full tank, and {} dollars of working capital.",
                 fmt_grouped(p.money(), 0)
             ),
-            "Fuel, repairs, truck wear, trailer programs, and business reserves come out \
-             of your cash."
-                .to_string(),
-            "Next: the dispatch board.".to_string(),
+            "Fuel, repairs, wear, trailers, and reserves come out of your cash.".to_string(),
+        ]
+    } else {
+        let mut lines = vec![
+            format!("{prefix}First-day briefing: {}.", option.carrier_name),
+            where_line,
         ];
+        // Say how a hire got to an out-of-town carrier terminal.
+        if let Some(home) = travelled_from_home_city(ctx, p) {
+            lines.push(format!(
+                "The carrier paid your travel from {home} and a hotel."
+            ));
+        }
+        lines.extend([
+            "Carrier covers fuel, repairs, insurance, and trailers.".to_string(),
+            format!("Dispatch style: {}.", option.dispatch_profile().summary()),
+            "Dispatch assigns your loads. A refusal goes on your record.".to_string(),
+        ]);
+        lines
+    };
+    if crate::device::phone() && ctx.touch_hints() {
+        lines.extend(
+            [
+                FUEL_TOUCH_LINE,
+                SPEED_LIMIT_TOUCH_LINE,
+                RADIO_POWER_TOUCH_LINE,
+            ]
+            .into_iter()
+            .filter_map(|line| render_phone_touch(&ctx.bindings, line)),
+        );
     }
-    vec![
-        format!(
-            "{prefix}First-day briefing: welcome aboard {}.",
-            option.carrier_name
-        ),
-        format!("Your assigned truck is parked at {location}."),
-        "The carrier covers fuel, repairs, insurance, and trailer support.".to_string(),
-        format!("Dispatch style: {}.", option.dispatch.summary()),
-        "As a new hire, dispatch assigns your load and route, and refusing an assignment \
-         goes on your service record."
-            .to_string(),
-        "Next: the dispatch board.".to_string(),
-    ]
+    lines.push("Next: the dispatch board.".to_string());
+    lines
+}
+
+/// The spoken home city a company hire travelled from, when the career's
+/// picked home city is not its carrier terminal city.
+fn travelled_from_home_city(ctx: &GameContext, p: &Profile) -> Option<String> {
+    if p.home_city.trim().is_empty() {
+        return None;
+    }
+    let home = ctx.world.resolve_city_key(&p.home_city);
+    if home == ctx.world.resolve_city_key(&p.home_terminal_city) {
+        return None;
+    }
+    Some(ctx.world.spoken_city(&home, None))
+}
+
+/// "at {place} in the {city} service area" (or "in the {city} service area" when
+/// only the city is known) for the first-day briefing. Spoken city, never
+/// the map key: the raw key read "parked at Chicago Company Yard in the
+/// chicago_il_us service area" (found by the first agent-driven playtest,
+/// 2026-08-30).
+pub(crate) fn first_day_parked_location(ctx: &GameContext) -> String {
+    parked_at(ctx).service_area_phrase(ctx.world)
 }
 
 /// The refusal for any drive started from the terminal while the CDL is
@@ -282,6 +360,9 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
         Value::from(p.business_status.clone()),
     );
     key.insert("carrier_key".into(), Value::from(p.carrier_key.clone()));
+    if p.hiring_carrier().is_some() {
+        key.insert("carrier_run_band".into(), Value::from(true));
+    }
     key.insert(
         "authority_readiness".into(),
         Value::from(p.authority_readiness),
@@ -300,6 +381,15 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
         "force_dest".into(),
         Value::from(forced_dispatch_destination()),
     );
+    // A driver on their own authority finds their own freight; a board
+    // cached while their last carrier's routes still bound it (an empty one
+    // outside that carrier's home state) is drawn again.
+    if p.lane_authority().own_authority {
+        key.insert("own_freight".into(), Value::from(true));
+    }
+    if let Some(goal) = p.hos.destination_goal.working_toward_city() {
+        key.insert("destination_goal".into(), Value::from(goal.to_string()));
+    }
     Value::Object(key)
 }
 
@@ -349,7 +439,10 @@ fn py_repr_sorted_items(key: &Value) -> String {
 /// Open the dispatch board: restore the cached board when it is still
 /// current, else build a fresh one and cache it. Pushes the board and
 /// returns its jobs.
-pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
+/// The dispatch board's jobs as the driver would open them: the cached
+/// board when it is still current, else a fresh one, cached. The second
+/// value is the playtest lever's note, when a lever forced a load.
+pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
     let world = ctx.world;
     let (key, cache, hos) = {
         let p = profile_mut(ctx);
@@ -366,7 +459,38 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
     if let Some(seed) = seed {
         ctx.dispatch_board_seed = Some(seed.wrapping_add(1));
     }
-    let mut board = JobBoard::new(world, seed, Some(&hos));
+    // Ferry loads are booked on the sailing the driver hears at the
+    // terminal: the timetable read on the same calendar.
+    let ferry_clock = crate::states::city::ferry::ferry_clock(ctx);
+    let now_h = profile(ctx).game_hours;
+    let cal_hours = dispatch_calendar_hours(ctx);
+    let mut board = JobBoard::new(world, seed, Some(&hos))
+        .with_calendar_hours(cal_hours)
+        .with_ferry_clock(now_h, ferry_clock);
+    {
+        let p = profile(ctx);
+        if p.career.deliveries > 0 {
+            board = board.with_game_hours(now_h);
+        }
+        // Trailer programs lock loads only for a driver who pays for them,
+        // the same test as the board's own locked rows (`locked_reason`).
+        if is_owner_operator(&p.business_status) {
+            let mut compatible = p.active_trailer_programs();
+            compatible.extend(p.visible_owned_trailers());
+            board = board.with_trailer_programs(compatible);
+        }
+        if let Some(home) = ff_core::models::home_base::home_time_target(
+            ctx.world,
+            &p.home_terminal_city,
+            &p.home_city,
+            p.hiring_carrier().is_some(),
+        ) {
+            board = board.with_home_city(&home);
+        }
+        if let Some(goal) = p.hos.destination_goal.working_toward_city() {
+            board = board.with_destination_goal(goal);
+        }
+    }
     let mut lever_note = String::new();
     let mut jobs: Option<Vec<Job>> = None;
     if let Some(cache) = cache.as_ref().and_then(Value::as_object) {
@@ -402,12 +526,34 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
         Some(jobs) => jobs,
         None => {
             let mut fresh = {
+                let force_tour = ctx.playtest_force_tour_offer;
                 let p = profile(ctx);
                 let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
                 // Where the truck came from shapes where dispatch sends it
                 // next: the straight return is damped, cities behind the
                 // truck lean down, so a career traces loops, not bounces.
                 let came_from = came_from_city(world, &p.recent_lanes, &p.current_city);
+                let base_count = enforcement::board_offers_for_band(
+                    board_offer_count(p.career.level()) as i64,
+                    enforcement::standing_band(p),
+                )
+                .max(0) as usize;
+                let doy =
+                    ff_core::models::freight_geography::day_of_year_from_calendar_hours(cal_hours);
+                let origin_key = world.resolve_city_key(&p.current_city);
+                let origin_region = world
+                    .cities
+                    .get(&origin_key)
+                    .map(|c| c.region.as_str())
+                    .unwrap_or("");
+                let count = ff_core::models::freight_geography::scale_board_offer_count(
+                    base_count,
+                    origin_region,
+                    doy,
+                    p.market.seed as u64,
+                    p.market.day,
+                );
+                let destination_goal = p.hos.destination_goal.working_toward_city().unwrap_or("");
                 board.offers(
                     &p.current_city,
                     &endorsements,
@@ -416,20 +562,26 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
                         // trust: the band the dispatch trust line speaks, so a
                         // record or debt holding it down holds the board down
                         // too (owner, 2026-09-28).
-                        count: enforcement::board_offers_for_band(
-                            board_offer_count(p.career.level()) as i64,
-                            enforcement::standing_band(p),
-                        )
-                        .max(0) as usize,
+                        count,
                         level: p.career.level(),
                         market: Some(&p.market),
                         carrier_key: Some(&p.carrier_key),
                         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                         came_from: came_from.as_deref(),
+                        lane_authority: Some(p.lane_authority()),
+                        calendar_hours: cal_hours,
+                        market_seed: p.market.seed as u64,
+                        market_day: p.market.day,
+                        home_city: &p.home_city,
+                        home_terminal_city: &p.home_terminal_city,
+                        hos_mode: &ctx.settings.hos_mode,
+                        force_tour_offer: force_tour,
+                        destination_goal,
                     },
                 )
             };
-            let relay = relay_load_for_board(ctx, &key, &fresh);
+            ctx.playtest_force_tour_offer = false;
+            let relay = relay_load_for_board(ctx, &key, &fresh, (now_h, ferry_clock));
             if let Some(relay) = relay {
                 if !fresh.is_empty() {
                     // Replaces a slot rather than adding one: the board still shows
@@ -445,9 +597,16 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
             }
             lever_note = add_forced_board_job(ctx, &mut board, &mut fresh);
             let mut cache = Map::new();
+            let forced = forced_dispatch_destination();
+            let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
+            if let Some(tour_job) = held_load::tour_load(profile(ctx), world) {
+                held_load::carry_tour_onto_board(&mut fresh, tour_job, &mut cache, |job| {
+                    forced
+                        .as_ref()
+                        .is_some_and(|key| &world.resolve_city_key(&job.destination) == key)
+                });
+            }
             if let Some(held) = held_load::held_load(profile(ctx), world) {
-                let forced = forced_dispatch_destination();
-                let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
                 held_load::carry_onto_board(&mut fresh, held, &mut cache, |job| {
                     forced
                         .as_ref()
@@ -465,7 +624,40 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
             fresh
         }
     };
-    ctx.push_state(JobBoardState::new(ctx, jobs.clone()));
+    let mut jobs = jobs;
+    board::rebook_ferry_loads(ctx, &mut jobs);
+    (jobs, lever_note)
+}
+
+pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
+    if profile(ctx).is_unassigned_company_driver() {
+        // No carrier, no dispatcher: say so instead of an empty board.
+        ctx.audio.play("ui/error");
+        ctx.say(
+            "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
+             at the terminal to take a seat.",
+        );
+        return Vec::new();
+    }
+    if profile(ctx).hos.personal_travel.blocks_dispatch() {
+        ctx.audio.play("ui/error");
+        ctx.say(
+            "You arrived on a personal road trip. Sleep or take time off here before opening the \
+             dispatch board.",
+        );
+        return Vec::new();
+    }
+    // An application that came due since the terminal last looked is
+    // approved before the board is drawn, so the board and the line agree.
+    if let Some(line) = profile_mut(ctx).approve_border_authority_if_due(false) {
+        ctx.save_profile();
+        ctx.audio.play("ui/notify");
+        ctx.say_with(line, Say::queued());
+    }
+    let (jobs, lever_note) = dispatch_board_jobs(ctx);
+    let mut board_state = JobBoardState::new(ctx, jobs.clone());
+    board_state.read_reposition_help(ctx);
+    ctx.push_state(board_state);
     if !lever_note.is_empty() {
         // Queued behind the board announcement, which interrupts.
         ctx.say_with(lever_note, Say::queued());
@@ -511,18 +703,29 @@ pub(crate) fn warm_dispatch_board(world: &'static World, city: &str) {
 }
 
 /// The load dispatch relays onto a company driver's board when the board
-/// here is thin (`ff_core::models::jobs::relay`): a load from one of the
-/// nearest freight towns, its deadhead paid at the empty-mile rate (the
-/// delivery clock starts at the shipper), offered as one assignment. None
-/// when the board here is good enough, for an owner-operator (their own
-/// "Bobtail to a nearby city" is how they reposition, on their own fuel),
-/// and for a brand new hire, whose first dispatch is always freight from
-/// this yard.
+/// here is thin (`ff_core::models::jobs::relay`), its deadhead paid at the
+/// empty-mile rate, or an assigned reposition when nothing here or nearby
+/// fits. None when the board here is good enough, for an owner-operator
+/// (their "Bobtail to a nearby city" repositions them), and for a brand new
+/// hire, whose first dispatch is always freight from this yard.
 ///
 /// Seeded off the board's own cache key so the same board relays the same
 /// load every time it is reopened, exactly like the rest of the cached
 /// offers -- see dispatch_cache_key.
-pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Option<Job> {
+/// The seed a relay's candidate boards draw from: the dispatch board's own
+/// cache key, so the towns it tests are the towns the board would.
+pub(crate) fn relay_seed(p: &Profile) -> i64 {
+    i64::from(crc32(
+        py_repr_sorted_items(&dispatch_cache_key(p)).as_bytes(),
+    ))
+}
+
+pub fn relay_load_for_board(
+    ctx: &GameContext,
+    key: &Value,
+    local: &[Job],
+    when: (f64, ff_core::sim::ferry::FerryClock),
+) -> Option<Job> {
     let p = profile(ctx);
     let status = if p.business_status.is_empty() {
         COMPANY_DRIVER
@@ -551,8 +754,20 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
         carrier_key: Some(&p.carrier_key),
         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
         seed,
+        lane_authority: Some(p.lane_authority()),
     };
-    relay_load(world, &request, local, &nearby).map(|relay| relay.job)
+    // Nothing here the driver can take and nothing to relay: the carrier
+    // sends the truck empty to the nearest city with a load for it.
+    let stranded = !local.iter().any(|job| usable(job, &endorsements));
+    relay_load(world, &request, local, &nearby)
+        .map(|relay| relay.job)
+        .or_else(|| stranded.then(|| fallback_reposition(world, &request, &nearby))?)
+        .or_else(|| {
+            let data = ff_core::data::ferries::ferries()?;
+            stranded.then(|| {
+                ff_core::models::jobs::relay::ferry_reposition(world, &request, data, when)
+            })?
+        })
 }
 
 /// FREIGHT_FATE_FORCE_DEST playtest lever: guarantee one load to the
@@ -562,13 +777,27 @@ fn add_forced_board_job(
     board: &mut JobBoard<'_>,
     jobs: &mut Vec<Job>,
 ) -> String {
-    let dest = forced_dispatch_destination();
+    let dest = ctx
+        .playtest_board_load_to
+        .clone()
+        .unwrap_or_else(forced_dispatch_destination);
     if dest.is_empty() {
         return String::new();
     }
     let world = ctx.world;
     let p = profile(ctx);
-    let key = resolve_city_forgiving(world, &dest);
+    // A facility by name ("SCI Cross Dock") stands for its city, and the
+    // load is the one delivered to that facility.
+    let facility = world.cities.iter().find_map(|(city_key, city)| {
+        city.locations
+            .iter()
+            .find(|loc| loc.name.eq_ignore_ascii_case(dest.trim()))
+            .map(|loc| (city_key.clone(), loc.id.clone()))
+    });
+    let key = match &facility {
+        Some((city_key, _)) => city_key.clone(),
+        None => resolve_city_forgiving(world, &dest),
+    };
     if !world.cities.contains_key(&key) {
         return format!("Playtest lever: no city called {dest} to dispatch to.");
     }
@@ -576,26 +805,45 @@ fn add_forced_board_job(
         return String::new();
     }
     let spoken = world.spoken_city(&key, Some(true));
-    if jobs
-        .iter()
-        .any(|job| world.resolve_city_key(&job.destination) == key)
-    {
+    let delivers_here = |job: &Job| match &facility {
+        Some((_, id)) => &job.destination_facility_id == id,
+        None => world.resolve_city_key(&job.destination) == key,
+    };
+    if jobs.iter().any(delivers_here) {
         return format!("Playtest lever: the board already offers {spoken}.");
     }
+    let spoken = match &facility {
+        Some(_) => format!("{} in {spoken}", dest.trim()),
+        None => spoken,
+    };
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
-    let job = board.offer_to(
-        &p.current_city,
-        &key,
-        &endorsements,
-        OfferOptions {
-            count: 0,
-            level: p.career.level(),
-            market: Some(&p.market),
-            carrier_key: Some(&p.carrier_key),
-            direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
-            came_from: None,
-        },
-    );
+    // The board picks the receiver among the city's; a named facility is
+    // drawn for until it comes up.
+    let tries = if facility.is_some() { 200 } else { 1 };
+    let job = (0..tries)
+        .filter_map(|_| {
+            board.offer_to(
+                &p.current_city,
+                &key,
+                &endorsements,
+                OfferOptions {
+                    count: 0,
+                    level: p.career.level(),
+                    market: Some(&p.market),
+                    carrier_key: Some(&p.carrier_key),
+                    direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
+                    came_from: None,
+                    lane_authority: Some(p.lane_authority()),
+                    market_seed: p.market.seed as u64,
+                    market_day: p.market.day,
+                    home_city: &p.home_city,
+                    home_terminal_city: &p.home_terminal_city,
+                    hos_mode: &ctx.settings.hos_mode,
+                    ..OfferOptions::default()
+                },
+            )
+        })
+        .find(delivers_here);
     let Some(job) = job else {
         return format!("Playtest lever: no supported dispatch from here to {spoken}.");
     };
@@ -664,6 +912,58 @@ pub struct DrivingLaunch {
     /// Set only by `start_loaded_drive`.
     pub resume: Option<LoadedDepartureResume>,
     pub announcement: LaunchAnnouncement,
+    /// The drive to the port, carried onto the drive from the far port.
+    pub ferry_carry: Option<FerryCarry>,
+}
+
+/// What a ferry load's drive to the port hands the drive from the far
+/// port: the truck as it was parked, and the load's running ledger (tolls,
+/// tickets, the wear it started with), so the settlement reads the whole
+/// load and not only the road after the crossing.
+pub struct FerryCarry {
+    pub truck: ff_core::sim::vehicle::TruckState,
+    pub tolls: Vec<ff_core::sim::trip_models::TollCharge>,
+    pub speeding_tickets: i64,
+    pub ticket_fines_paid: f64,
+    pub jake_zone_fines: i64,
+    pub jake_fines_paid: f64,
+    pub start_damage: f64,
+    pub start_tire_wear: f64,
+    pub start_brake_wear: f64,
+    pub start_engine_wear: f64,
+    pub drove_automatic: bool,
+}
+
+impl FerryCarry {
+    pub fn from_drive(d: &DrivingState) -> Self {
+        FerryCarry {
+            truck: d.trip.truck.clone(),
+            tolls: d.trip.toll_charges.clone(),
+            speeding_tickets: d.speeding_tickets,
+            ticket_fines_paid: d.ticket_fines_paid,
+            jake_zone_fines: d.jake_zone_fines,
+            jake_fines_paid: d.jake_fines_paid,
+            start_damage: d.start_damage,
+            start_tire_wear: d.start_tire_wear,
+            start_brake_wear: d.start_brake_wear,
+            start_engine_wear: d.start_engine_wear,
+            drove_automatic: d.drove_automatic,
+        }
+    }
+
+    fn apply(self, d: &mut DrivingState) {
+        d.trip.truck = self.truck;
+        d.trip.toll_charges = self.tolls;
+        d.speeding_tickets = self.speeding_tickets;
+        d.ticket_fines_paid = self.ticket_fines_paid;
+        d.jake_zone_fines = self.jake_zone_fines;
+        d.jake_fines_paid = self.jake_fines_paid;
+        d.start_damage = self.start_damage;
+        d.start_tire_wear = self.start_tire_wear;
+        d.start_brake_wear = self.start_brake_wear;
+        d.start_engine_wear = self.start_engine_wear;
+        d.drove_automatic = self.drove_automatic;
+    }
 }
 
 impl DrivingLaunch {
@@ -681,6 +981,7 @@ impl DrivingLaunch {
             start_hour: None,
             resume: None,
             announcement,
+            ferry_carry: None,
         }
     }
 }
@@ -726,13 +1027,17 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
         start_hour,
         resume,
         announcement,
+        ferry_carry,
     } = launch;
     // The board may have been cached before this shift's hours were spent,
     // and the pickup or deadhead can consume a duty window after acceptance.
     // Reconcile the deadline once, at the loaded departure, against the route
     // and legal hours the driver actually has. Resuming a snapshot does not
     // pass through this function, so a save cannot grant a fresh deadline.
-    let deadline_note = if phase == DRIVE_PHASE_DELIVERY {
+    // The drive from the far port keeps the deadline the booking set: the
+    // crossing and the road to it are already spent.
+    let crossed = job.ferry.as_ref().is_some_and(|f| f.crossed());
+    let deadline_note = if phase == DRIVE_PHASE_DELIVERY && !crossed && !job.personal_road_trip {
         let clock = limits(&ctx.settings.hos_mode)
             .is_some()
             .then(|| &profile(ctx).hos);
@@ -767,7 +1072,11 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
     // The line needs the route, and the drive takes it by value, so build
     // what the summary reads before handing the route over.
     let route_for_line = route.clone();
+    let trip_seed = trip_seed.or(ctx.drive_seed);
     let mut driving = DrivingState::new(ctx, job, route, trip_seed, phase, start_hour);
+    if let Some(carry) = ferry_carry {
+        carry.apply(&mut driving);
+    }
     // The co-driver the dock offered rides in the sleeper for the whole
     // load, even when the player leaves at the wheel. Judged again on the
     // road, a full night's rest made the rest of the load one shift and
@@ -793,6 +1102,12 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
             resume.speed_control_target_mph,
         );
         driving.pending_team = resume.team;
+    }
+    // The truck is driving out, so it has left any impound lot a police tow
+    // put it in: a deadhead, reposition, bobtail or loaded leg that is
+    // later abandoned must not come back "parked at an impound lot".
+    if profile(ctx).parked_facility == ff_core::models::home_base::IMPOUND_LOT_FACILITY {
+        profile_mut(ctx).parked_facility.clear();
     }
     let snapshot = driving.snapshot(ctx);
     profile_mut(ctx).active_trip = Some(snapshot);
@@ -822,7 +1137,19 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
                     // An empty briefing leaves a double space behind.
                     line.split_whitespace().collect::<Vec<_>>().join(" ")
                 }
-                None => loaded_departure_line(ctx, &lead, &route_for_line, engine_on),
+                None => {
+                    let mut line = loaded_departure_line(ctx, &lead, &route_for_line, engine_on);
+                    if driving.trip.truck.reefer_on && driving.trip.truck.cargo_needs_reefer() {
+                        line.push(' ');
+                        line.push_str(
+                            &driving
+                                .trip
+                                .truck
+                                .reefer_running_announcement(ctx.settings.imperial()),
+                        );
+                    }
+                    line
+                }
             }
         }
     };
@@ -878,6 +1205,20 @@ mod tests {
         assert_eq!(sleeps_needed(5.0, 11.0, 11.0), 0);
         assert_eq!(sleeps_needed(12.0, 11.0, 11.0), 1);
         assert_eq!(sleeps_needed(25.0, 3.0, 11.0), 2);
+    }
+
+    #[test]
+    fn an_independents_board_cache_key_is_their_own() {
+        // A board cached under the old key (no `own_freight`) never matches
+        // an independent's key, so it is drawn again on opening.
+        let mut p = Profile::named_in("Indie", "seattle_wa_us");
+        p.carrier_key = "chatanika_freight".to_string();
+        assert!(dispatch_cache_key(&p).get("own_freight").is_none());
+        p.set_business_stage(ff_core::models::business_stage::BusinessStage::OwnAuthority);
+        assert_eq!(
+            dispatch_cache_key(&p).get("own_freight"),
+            Some(&Value::from(true))
+        );
     }
 
     #[test]

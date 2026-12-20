@@ -239,6 +239,14 @@ impl DrivingState {
             return Ok(pedals);
         }
 
+        // Stopped on a grade too icy to climb: the player is woken at once,
+        // ramp or not (the stall rule below waits out the ramp, and a ramp is
+        // where this happens). Taking the wheel, they hear the climb line
+        // and its way out.
+        if self.trip.truck.cannot_climb() {
+            return Err("stalled".to_string());
+        }
+
         if !self.trip.truck.engine_on {
             if pilot.beat_s == 0.0 {
                 self.pilot_press(ctx, pilot, Action::Engine);
@@ -336,17 +344,8 @@ impl DrivingState {
         // Speed control does the driving. The co-driver brings the truck up
         // near the posted limit, sets the cruise there, and taps the set
         // speed up when the limit rises.
-        let (posted, zone) = self.trip.speed_limit_at(self.trip.position_mi);
-        // In weather that takes grip or sight, the co-driver brings the
-        // truck up to what the weather allows, not the posted limit, the
-        // same cap the cruise holds: pressing on to the limit only had the
-        // cruise brake it back down.
-        let effects = self.trip.weather.effects();
-        let limit = if effects.is_adverse() {
-            posted.min(effects.safe_speed_mph)
-        } else {
-            posted
-        };
+        let (_, zone) = self.trip.speed_limit_at(self.trip.position_mi);
+        let limit = self.co_driver_hold_mph(self.trip.position_mi);
         let near_limit = speed >= (limit - CRUISE_SET_MARGIN_MPH).max(3.0);
         let armed = self.keeper_mph.is_some() || self.cruise_mph.is_some();
         // A light, sign or yield the assist has taken, or a deceleration
@@ -356,8 +355,11 @@ impl DrivingState {
         // A chain stop the assist is braking for, or a hazard it may brake
         // for, is no time for a foot on the accelerator either: it held the
         // truck off the chain-up stop, and drove it toward the hazard until
-        // the automatic brake took over.
+        // the automatic brake took over. The customs booth's stop the same:
+        // the assist brakes the truck to the booth and closes up to it.
         let assist_has_pedals = self.terminal_assist_owns(ctx)
+            || self.trip.booth_stop_active
+            || self.booth_close_up
             || self.decel_lane_brake > 0.0
             || self.chain_stop.is_some()
             || self.hazard_deadline.is_some();
@@ -380,6 +382,15 @@ impl DrivingState {
                     Action::Cruise
                 };
                 self.pilot_press(ctx, pilot, action);
+            } else if ready && self.pilot_left_a_stop_pause() {
+                // Paused the arrival way at a stop the truck has driven on
+                // from (a customs booth the player cleared, then handed
+                // over at): the pause would wait for a departure that never
+                // comes, and they drove on the bare accelerator, 118 in a
+                // 100 (agent drive, 2026-11-28). It lifts as at a ramp's
+                // light, and the session resumes once the truck is rolling.
+                log::info!(target: TRANSCRIPT_TARGET, "[co-driver] resumes the paused speed control");
+                self.speed_control_transit_pause = true;
             }
         } else {
             pilot.accel_s = 0.0;
@@ -436,6 +447,22 @@ impl DrivingState {
         }
         pilot.descent_snub_to = None;
         false
+    }
+
+    /// Speed control is held by an arrival pause the truck has driven on
+    /// from: rolling on the highway, with no stop, exit, gate or receiver's
+    /// arrival that the pause could still be waiting for.
+    fn pilot_left_a_stop_pause(&self) -> bool {
+        self.speed_control_armed
+            && self.speed_control_paused_at_stop
+            && !self.speed_control_transit_pause
+            && !self.trip.finished
+            && !self.destination_arrival_active
+            && !self.destination_exit_taken
+            && self.ramp_mi.is_none()
+            && self.ramp_stop.is_none()
+            && self.exit_stop.is_none()
+            && !self.exit_signal_on
     }
 
     /// Short of a ramp's light or sign with the assist holding nothing, the
@@ -678,6 +705,20 @@ impl DrivingState {
         self.pilot_drop_plan(pilot);
         if purpose == StopPurpose::ShiftEnd {
             self.team_shift_event(TeamShiftEvent::LotOutOfReach);
+        }
+    }
+
+    /// The speed the co-driver holds at `mile`: the posted limit, or what
+    /// the weather allows where it takes grip or sight, the same cap the
+    /// cruise holds. Pressing on to the limit in weather only had the cruise
+    /// brake the truck back down. A slept shift's jump is paced by it too.
+    pub(crate) fn co_driver_hold_mph(&mut self, mile: f64) -> f64 {
+        let (posted, _) = self.trip.speed_limit_at(mile);
+        let effects = self.trip.weather.effects();
+        if effects.is_adverse() {
+            posted.min(effects.safe_speed_mph)
+        } else {
+            posted
         }
     }
 
