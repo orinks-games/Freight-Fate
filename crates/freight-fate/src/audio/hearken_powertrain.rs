@@ -297,10 +297,10 @@ mod tests {
             CH_ROAD_SONG,
             CH_BRIDGE_DECK,
             CH_TRAFFIC_BED,
-            CH_HORN,
         ] {
             assert_eq!(loop_bus(ch), EXTERIOR_BUS);
         }
+        assert_eq!(loop_bus(CH_HORN), bus_of(Category::Sfx));
         assert_eq!(loop_bus(CH_RAIN_GLASS), bus_of(Category::Weather));
         assert_eq!(
             one_shot_bus("weather/thunder", Category::Weather),
@@ -310,7 +310,10 @@ mod tests {
             one_shot_bus("traffic/car_pass", Category::Sfx),
             EXTERIOR_BUS
         );
-        assert_eq!(one_shot_bus("vehicle/horn", Category::Sfx), EXTERIOR_BUS);
+        assert_eq!(
+            one_shot_bus("vehicle/horn", Category::Sfx),
+            bus_of(Category::Sfx)
+        );
         assert_eq!(
             one_shot_bus("vehicle/seam_steer_01", Category::Road),
             EXTERIOR_BUS
@@ -440,10 +443,10 @@ mod tests {
     }
 
     #[test]
-    fn horn_is_muffled_with_window_up_and_clear_with_window_down() {
+    fn horn_stays_unmuffled_with_window_up() {
         use ff_core::audio_loops::SustainLoopSpec;
 
-        let key = "probe/horn_glass_live";
+        let key = "probe/horn_unmuffled";
         register_generated_sound(key, probe_tone(2500.0), "wav");
         let mut engine =
             HearkenBackend::with_backend(Box::new(KiraBackend::offline(48000).unwrap()));
@@ -462,9 +465,8 @@ mod tests {
         };
         let closed = listen(0.0);
         let open = listen(1.0);
-        let shut = listen(0.0);
-        assert!(closed > 0.00001 && open > 8.0 * closed, "{closed} {open}");
-        assert!((shut / closed - 1.0).abs() < 0.05);
+        assert!(closed > 0.00001, "{closed}");
+        assert!((open / closed - 1.0).abs() < 0.05, "{closed} {open}");
     }
 
     #[test]

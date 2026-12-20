@@ -41,8 +41,8 @@ use super::hearken_clips::{clip_sample_rate, FfClips};
 use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::{
-    KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_HORN, CH_RADIO_FX, CH_REVERSE, CH_ROAD,
-    CH_ROAD_SONG, CH_TRAFFIC_BED, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
+    KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_REVERSE, CH_ROAD, CH_ROAD_SONG,
+    CH_TRAFFIC_BED, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
@@ -93,7 +93,7 @@ pub(super) const RADIO_VOICING_SWITCH_MS: u32 = 300;
 pub(super) const RADIO_WINDOW_FOLLOW_MS: u32 = 50;
 
 /// The bus a non-traffic loop rides: radio, turbo spool, and exterior
-/// weather, road, horn, and traffic beds carry their own cab-glass inserts.
+/// weather, road, and traffic beds carry their own cab-glass inserts.
 pub(super) fn loop_bus(channel: u32) -> Bus {
     if channel == CH_RADIO_FX {
         RADIO_BUS
@@ -101,13 +101,7 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         SPOOL_BUS
     } else if matches!(
         channel,
-        CH_ROAD
-            | CH_ROAD_SONG
-            | CH_BRIDGE_DECK
-            | CH_TRAFFIC_BED
-            | CH_WEATHER
-            | CH_WEATHER_B
-            | CH_HORN
+        CH_ROAD | CH_ROAD_SONG | CH_BRIDGE_DECK | CH_TRAFFIC_BED | CH_WEATHER | CH_WEATHER_B
     ) {
         EXTERIOR_BUS
     } else {
@@ -115,8 +109,8 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
     }
 }
 
-/// Radio, turbo releases, and exterior weather, road-surface, horn, and
-/// traffic cues carry their own filters on dedicated buses.
+/// Radio, turbo releases, and exterior weather, road-surface, and traffic cues
+/// carry their own filters on dedicated buses.
 pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
     if key.starts_with("radio/") {
         RADIO_BUS
@@ -124,7 +118,6 @@ pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
         RELEASE_BUS
     } else if key.starts_with("weather/")
         || key.starts_with("traffic/")
-        || key == "vehicle/horn"
         || category == Category::Road
     {
         EXTERIOR_BUS
@@ -664,7 +657,7 @@ impl HearkenBackend {
                 return;
             }
         };
-        let bus = loop_bus(channel);
+        let bus = bus_of(loop_category(channel));
         let start = Start::LOOP.volume(0.0).region(region);
         let sound = self.audio.play_clip(key, data, bus, start);
         if sound == Sound::NONE {
