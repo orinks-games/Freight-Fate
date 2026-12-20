@@ -896,7 +896,7 @@ name = "ff-core"
 version = "2.0.0"
 dependencies = [
  "aho-corasick",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bincode",
  "chrono",
  "ed25519-dalek",
@@ -925,7 +925,7 @@ dependencies = [
 name = "ff-tools"
 version = "2.0.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "crc32fast",
  "ff-core",
@@ -1005,7 +1005,7 @@ name = "freight-fate"
 version = "2.0.0"
 dependencies = [
  "ab_glyph",
- "base64 0.22.1",
+ "base64 0.23.1",
  "cc",
  "chrono",
  "crc32fast",
