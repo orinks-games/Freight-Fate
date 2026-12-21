@@ -88,12 +88,9 @@ impl DrivingState {
         let command = if !self.trip.truck.engine_on
             && !self.co_driver_driving()
             && matches!(
-                gesture,
-                Gesture::TwoFingerSwipeLeft | Gesture::TwoFingerSwipeRight
-            )
-            && matches!(
-                command,
-                TouchCommand::PreviousMessage | TouchCommand::NextMessage
+                (gesture, command),
+                (Gesture::TwoFingerSwipeLeft, TouchCommand::PreviousMessage)
+                    | (Gesture::TwoFingerSwipeRight, TouchCommand::NextMessage)
             ) {
             TouchCommand::StartEngine
         } else {

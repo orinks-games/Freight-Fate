@@ -166,8 +166,14 @@ fn two_finger_swipe_left_or_right_starts_engine_when_off_and_reviews_messages_wh
         "expected message review while engine is running, got: {spoke}"
     );
 
-    // Custom binding on two-finger swipe is still respected even when engine is off.
+    // Custom or swapped binding on two-finger swipe is still respected even when engine is off.
     harness.app.dispatch_gesture(Gesture::RotateLeft);
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+    harness.app.ctx.bindings.set_touch_command(
+        Gesture::TwoFingerSwipeLeft,
+        freight_fate::bindings::TouchCommand::NextMessage,
+    );
+    harness.app.dispatch_gesture(Gesture::TwoFingerSwipeLeft);
     assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
     harness.app.ctx.bindings.set_touch_command(
         Gesture::TwoFingerSwipeRight,
