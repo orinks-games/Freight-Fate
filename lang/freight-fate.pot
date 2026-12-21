@@ -24150,16 +24150,12 @@ msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr ""
 
 #: crates/freight-fate/src/app/sdl_shell/tilt_sensor.rs
-msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+msgid "Portrait"
 msgstr ""
 
 #. placeholders: {count}
 #: crates/freight-fate/src/app/sdl_shell/tilt_sensor.rs
 msgid "{count} sensors, no accelerometer"
-msgstr ""
-
-#: crates/freight-fate/src/app/sdl_shell/tilt_sensor.rs
-msgid "Portrait"
 msgstr ""
 
 #: crates/freight-fate/src/app/testing.rs
@@ -35716,6 +35712,12 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it. "
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -57625,6 +57627,12 @@ msgid ""
 "If the controller does nothing, check that Controller is enabled under "
 "Settings, Gameplay, Controls. The game uses the first controller it finds, "
 "so disconnect other controllers."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs

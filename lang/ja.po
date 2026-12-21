@@ -19679,16 +19679,13 @@ msgstr "Freight Fate キー計測"
 msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "矢印キーを一つずつ数秒間押し続けてください。自動的に終わります。"
 
-msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+# leave empty: an agent server status line or word, never spoken
+msgid "Portrait"
+msgstr ""
 
 # leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
-msgid "Portrait"
 msgstr ""
 
 msgid "ff-rust-app"
@@ -29205,6 +29202,11 @@ msgstr ""
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it. "
 msgstr ""
 
 msgid ""
@@ -47827,6 +47829,11 @@ msgstr ""
 "でコントローラーが有効になっているか確認してください。ゲームは最初に見つけたコントローラーを使うので、他のコントローラーは接続を切ってください。"
 
 msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it."
+msgstr ""
+
+msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
 msgstr "もう一度ブレーキを踏むか、アクセルを踏むと保持が解除されます。アクセルは保持されません。"
 
@@ -52207,6 +52214,9 @@ msgstr "左にフリック"
 
 msgid "flick right"
 msgstr "右にフリック"
+
+#~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+#~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
 #~ msgid "Recent logbook entries."
 #~ msgstr "最近の勤務状況記録。"

@@ -181,6 +181,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
         "Starting and stopping the truck",
         &[
             "Turn two fingers right to start the engine. Turn them left to stop it once the truck has stopped.",
+            "When the engine is off, you can also flick left or right with two fingers to start it.",
             "Wait for air pressure to reach 100 psi, then swipe up and hold to release the parking brake. Repeated hard braking uses air.",
             "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to brake.",
             "A deep swipe down, about three flicks long, is the hardest stop. Under one mile per hour it sets the parking brake.",

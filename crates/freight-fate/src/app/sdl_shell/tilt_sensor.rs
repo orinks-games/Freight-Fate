@@ -8,15 +8,14 @@
 //! (the `Sensor` is dropped, which stops CoreMotion's updates) the frame
 //! either ends.
 //!
-//! The screen lock: SDL's UIKit view controller answers
-//! `supportedInterfaceOrientations` from the `SDL_IOS_ORIENTATIONS` hint each
-//! time UIKit asks (`src/video/uikit/SDL_uikitwindow.m`,
-//! `UIKit_GetSupportedOrientations`), so locking sets the hint to the
-//! orientation the screen has and asks UIKit to ask again
-//! (`ios/ff_orientation.m`); unlocking puts all four back. Android reads that
-//! hint only when the window is made, so there the activity asks Android to
-//! hold the orientation it has (`android::lock_orientation`) and puts back
-//! SDL's own request when the lock ends.
+//! The screen orientation stays locked to portrait on iPhone, iPad, and
+//! Android so rotating the phone never flips swipe directions or shifts
+//! VoiceOver's coordinate space. `SDL_IOS_ORIENTATIONS` is set to
+//! [`PORTRAIT_ORIENTATION`] at startup and stays there even when tilt
+//! steering starts or stops. Android's manifest also declares
+//! `android:screenOrientation="portrait"`, and `android::lock_orientation`
+//! holds the current portrait lock during tilt steering and restores it
+//! afterward.
 
 use std::time::Instant;
 
@@ -24,9 +23,8 @@ use ff_core::sim::tilt_sensor::{tilt_degrees, GravityFilter, ScreenOrientation};
 
 use crate::app::tilt::TiltRead;
 
-/// Every orientation the game turns to when nothing is locked.
-pub(super) const ALL_ORIENTATIONS: &str =
-    "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight";
+/// The only orientation mobile builds allow: upright portrait.
+pub(super) const PORTRAIT_ORIENTATION: &str = "Portrait";
 
 /// The accelerometer while tilt steering is running.
 struct Running {
@@ -105,21 +103,17 @@ impl TiltSensor {
         }
     }
 
-    /// Hold the screen in the orientation it has, or let it turn again.
+    /// Keep the screen locked to portrait when tilt steering starts or stops.
     /// Returns the hint the change set, `None` when nothing changed.
     pub(super) fn lock(&mut self, lock: bool) -> Option<&'static str> {
         if lock == self.locked {
             return None;
         }
         self.locked = lock;
-        let hint = if lock {
-            orientation_hint(display_orientation())
-        } else {
-            ALL_ORIENTATIONS
-        };
+        let hint = PORTRAIT_ORIENTATION;
         log::info!(
-            "tilt: screen orientation {}",
-            if lock { hint } else { "free" }
+            "tilt: screen orientation {} (portrait locked)",
+            if lock { "held" } else { "restored" }
         );
         sdl2::hint::set("SDL_IOS_ORIENTATIONS", hint);
         Some(hint)
@@ -159,32 +153,17 @@ fn display_orientation() -> ScreenOrientation {
     }
 }
 
-/// The `SDL_IOS_ORIENTATIONS` name for one orientation. UIKit's landscape
-/// names count the home edge, so SDL's landscape (right edge up) is UIKit's
-/// LandscapeRight (`SDL_uikitmodes.m`).
-fn orientation_hint(orientation: ScreenOrientation) -> &'static str {
-    match orientation {
-        ScreenOrientation::Portrait => "Portrait",
-        ScreenOrientation::PortraitFlipped => "PortraitUpsideDown",
-        ScreenOrientation::Landscape => "LandscapeRight",
-        ScreenOrientation::LandscapeFlipped => "LandscapeLeft",
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn each_orientation_locks_to_its_uikit_name() {
-        for (orientation, name) in [
-            (ScreenOrientation::Portrait, "Portrait"),
-            (ScreenOrientation::PortraitFlipped, "PortraitUpsideDown"),
-            (ScreenOrientation::Landscape, "LandscapeRight"),
-            (ScreenOrientation::LandscapeFlipped, "LandscapeLeft"),
-        ] {
-            assert_eq!(orientation_hint(orientation), name);
-            assert!(ALL_ORIENTATIONS.split(' ').any(|n| n == name));
-        }
+    fn mobile_orientation_stays_locked_to_portrait() {
+        assert_eq!(PORTRAIT_ORIENTATION, "Portrait");
+        let mut sensor = TiltSensor::default();
+        assert_eq!(sensor.lock(true), Some("Portrait"));
+        assert_eq!(sensor.lock(true), None);
+        assert_eq!(sensor.lock(false), Some("Portrait"));
+        assert_eq!(sensor.lock(false), None);
     }
 }

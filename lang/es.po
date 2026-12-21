@@ -21678,16 +21678,13 @@ msgstr "Prueba de teclas de Freight Fate"
 msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "Mantén pulsada cada flecha unos segundos; termina sola."
 
-msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+# leave empty: an agent server status line or word, never spoken
+msgid "Portrait"
+msgstr ""
 
 # leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
-msgid "Portrait"
 msgstr ""
 
 msgid "ff-rust-app"
@@ -32267,6 +32264,11 @@ msgstr ""
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it. "
 msgstr ""
 
 msgid ""
@@ -53046,6 +53048,11 @@ msgstr ""
 "desconecta los demás mandos."
 
 msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it."
+msgstr ""
+
+msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
 msgstr ""
 "Frena otra vez o acelera para soltar la retención. El acelerador nunca se "
@@ -57837,6 +57844,9 @@ msgstr "deslizamiento a la izquierda"
 
 msgid "flick right"
 msgstr "deslizamiento a la derecha"
+
+#~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+#~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
 #~ msgid "Recent logbook entries."
 #~ msgstr "Últimas entradas del registro de horas de servicio."

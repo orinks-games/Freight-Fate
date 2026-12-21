@@ -667,6 +667,12 @@ impl DrivingState {
                 }
             }
         }
+        if at(&[G::TwoFingerSwipeLeft, G::TwoFingerSwipeRight]) {
+            text.push_str(
+                "When the engine is off, you can also flick left or right with two fingers to \
+                 start it. ",
+            );
+        }
         for row in crate::bindings::touch_rows() {
             let Some(command) = ctx.bindings.touch_command(row.gesture) else {
                 continue;

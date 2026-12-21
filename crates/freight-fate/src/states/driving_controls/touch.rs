@@ -80,6 +80,25 @@ impl DrivingState {
         let Some(command) = ctx.bindings.resolve(TouchLayer::Driving, gesture) else {
             return false;
         };
+        // Alternative engine start for players who have trouble with the
+        // two-finger twist: when the engine is off and two-finger swipe left
+        // or right still holds its default message-review binding, start the
+        // engine instead. While the engine is running, both gestures continue
+        // reviewing messages as usual.
+        let command = if !self.trip.truck.engine_on
+            && !self.co_driver_driving()
+            && matches!(
+                gesture,
+                Gesture::TwoFingerSwipeLeft | Gesture::TwoFingerSwipeRight
+            )
+            && matches!(
+                command,
+                TouchCommand::PreviousMessage | TouchCommand::NextMessage
+            ) {
+            TouchCommand::StartEngine
+        } else {
+            command
+        };
         self.run_touch_command(ctx, command);
         true
     }

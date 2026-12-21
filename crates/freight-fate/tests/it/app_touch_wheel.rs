@@ -137,6 +137,46 @@ fn a_turn_left_stops_the_engine_only_when_stopped() {
     assert!(harness.with_drive(|drive, _| drive.trip.truck.engine_on));
 }
 
+#[test]
+fn two_finger_swipe_left_or_right_starts_engine_when_off_and_reviews_messages_when_on() {
+    let mut harness = a_drive("Touch Engine Swipe Alternative");
+    rolling(&mut harness, 0.0);
+
+    // Engine off: two-finger swipe right starts the engine.
+    harness.app.dispatch_gesture(Gesture::RotateLeft);
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+    harness.app.dispatch_gesture(Gesture::TwoFingerSwipeRight);
+    assert!(harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+
+    // Engine off again: two-finger swipe left also starts the engine.
+    harness.app.dispatch_gesture(Gesture::RotateLeft);
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+    harness.app.dispatch_gesture(Gesture::TwoFingerSwipeLeft);
+    assert!(harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+
+    // Engine running: two-finger swipe left/right still reviews messages instead of restarting.
+    harness.app.ctx.say("First driving message.");
+    harness.app.ctx.say("Second driving message.");
+    harness.clear_speech();
+    harness.app.dispatch_gesture(Gesture::TwoFingerSwipeLeft);
+    assert!(harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+    let spoke = harness.transcript().join(" ");
+    assert!(
+        spoke.contains("First driving message.") || spoke.contains("Second driving message."),
+        "expected message review while engine is running, got: {spoke}"
+    );
+
+    // Custom binding on two-finger swipe is still respected even when engine is off.
+    harness.app.dispatch_gesture(Gesture::RotateLeft);
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+    harness.app.ctx.bindings.set_touch_command(
+        Gesture::TwoFingerSwipeRight,
+        freight_fate::bindings::TouchCommand::Nothing,
+    );
+    harness.app.dispatch_gesture(Gesture::TwoFingerSwipeRight);
+    assert!(!harness.with_drive(|drive, _| drive.trip.truck.engine_on));
+}
+
 // -- double tap answers the road -----------------------------------------------------
 
 #[test]

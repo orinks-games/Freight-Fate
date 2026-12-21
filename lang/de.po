@@ -21707,16 +21707,13 @@ msgstr "Freight Fate Tastenprobe"
 msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "Halte jede Pfeiltaste ein paar Sekunden lang; sie endet von selbst."
 
-msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+# leave empty: an agent server status line or word, never spoken
+msgid "Portrait"
+msgstr ""
 
 # leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
-msgid "Portrait"
 msgstr ""
 
 msgid "ff-rust-app"
@@ -32284,6 +32281,11 @@ msgstr ""
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it. "
 msgstr ""
 
 msgid ""
@@ -53060,6 +53062,11 @@ msgstr ""
 "Controller, also trenne andere Controller."
 
 msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it."
+msgstr ""
+
+msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
 msgstr ""
 "Brems noch einmal oder gib Gas, um sie zu lösen. Das Gas rastet nie ein."
@@ -57842,6 +57849,9 @@ msgstr "Wischen nach links"
 
 msgid "flick right"
 msgstr "Wischen nach rechts"
+
+#~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+#~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
 #~ msgid "Recent logbook entries."
 #~ msgstr "Die letzten Einträge im Fahrtenbuch."

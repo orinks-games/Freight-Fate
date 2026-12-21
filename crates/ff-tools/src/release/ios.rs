@@ -146,20 +146,11 @@ fn info_plist(version: &str, target: Target, build_number: Option<&str>) -> Plis
         ),
         (
             "UISupportedInterfaceOrientations",
-            Plist::strings(&[
-                "UIInterfaceOrientationPortrait",
-                "UIInterfaceOrientationLandscapeLeft",
-                "UIInterfaceOrientationLandscapeRight",
-            ]),
+            Plist::strings(&["UIInterfaceOrientationPortrait"]),
         ),
         (
             "UISupportedInterfaceOrientations~ipad",
-            Plist::strings(&[
-                "UIInterfaceOrientationPortrait",
-                "UIInterfaceOrientationPortraitUpsideDown",
-                "UIInterfaceOrientationLandscapeLeft",
-                "UIInterfaceOrientationLandscapeRight",
-            ]),
+            Plist::strings(&["UIInterfaceOrientationPortrait"]),
         ),
         // Game controllers: SDL2 reads them through GameController.
         ("GCSupportsControllerUserInteraction", Plist::Bool(true)),

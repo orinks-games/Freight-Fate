@@ -19427,16 +19427,13 @@ msgstr "Freight Fate按键探测"
 msgid "Hold each arrow key for a few seconds; it finishes by itself."
 msgstr "每个方向键都按住几秒钟；它会自动结束。"
 
-msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
-msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+# leave empty: an agent server status line or word, never spoken
+msgid "Portrait"
+msgstr ""
 
 # leave empty: a data check or load error message, never spoken
 #. placeholders: {count}
 msgid "{count} sensors, no accelerometer"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
-msgid "Portrait"
 msgstr ""
 
 msgid "ff-rust-app"
@@ -28849,6 +28846,11 @@ msgstr ""
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it. "
 msgstr ""
 
 msgid ""
@@ -47065,6 +47067,11 @@ msgid ""
 msgstr "如果手柄没有反应，请检查 设置、游戏玩法、操作 中的手柄是否已启用。游戏使用找到的第一个手柄，所以请断开其他手柄。"
 
 msgid ""
+"When the engine is off, you can also flick left or right with two fingers "
+"to start it."
+msgstr ""
+
+msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
 msgstr "再刹一次或踩油门即可解除锁定。油门永远不会锁定。"
 
@@ -51354,6 +51361,9 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+#~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
+#~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 
 #~ msgid "Recent logbook entries."
 #~ msgstr "最近的值班状态记录条目。"

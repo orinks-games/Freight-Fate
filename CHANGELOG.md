@@ -313,7 +313,6 @@
 - **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
 - **On iPhone and iPad, queued accessibility actions can no longer pause a drive after you switch apps.**
 - **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
-- **On iOS 17 and later, VoiceOver Direct Touch waits for you to activate the game area.**
 - **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**
 - **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
 - **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
@@ -333,7 +332,10 @@
 - **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
 - **On Android, the Driving event voice now uses its own voice instead of the main voice.** Menu lines no longer cut off road events.
 - **On phones and tablets, changing lanes now plays a light haptic tick when Touch haptics is on.**
-- **On iPhone and iPad, VoiceOver now focuses the game area at launch and double-tapping activates Direct Touch.**
+- **On iPhone and iPad, VoiceOver focuses the game area at launch.**
+- **On iPhone and iPad, VoiceOver Direct Touch stays active across gestures, engine starts, and screen changes.** VoiceOver still regains normal control during phone calls and in text fields.
+- **On iPhone, iPad, and Android, the screen stays locked in portrait.** Rotating the device no longer turns the screen or flips swipe directions.
+- **On phones and tablets, flicking left or right with two fingers starts the engine when it is off.** While the engine is running, both gestures continue reviewing messages.
 
 ## 1.9.8 - 2026-12-16
 
