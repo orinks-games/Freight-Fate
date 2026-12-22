@@ -75,7 +75,7 @@ jobs:
       # when asked; the check below reads ff_touch.m's from there.
       CC_ENABLE_DEBUG_OUTPUT: "1"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install the pinned Rust toolchain and the iOS target
         run: |
