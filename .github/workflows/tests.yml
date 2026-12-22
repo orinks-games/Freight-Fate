@@ -71,7 +71,7 @@ jobs:
       - name: Look for a nightly run of this commit
         id: tested
         if: github.event_name == 'schedule'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .tests-head
           key: tests-nightly-${{ steps.head.outputs.sha }}
@@ -114,7 +114,7 @@ jobs:
       # again every night until dev moves. A cancelled run marks nothing.
       - name: Mark this commit tested
         if: ${{ !cancelled() && github.event_name == 'schedule' && steps.tested.outputs.cache-hit != 'true' && (steps.clippy.outcome == 'success' || steps.clippy.outcome == 'failure') }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .tests-head
           key: tests-nightly-${{ steps.head.outputs.sha }}
