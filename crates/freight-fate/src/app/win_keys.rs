@@ -22,9 +22,9 @@ use windows_sys::Win32::UI::Input::{
 };
 #[cfg(windows)]
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallWindowProcW, DefWindowProcW, SetWindowLongPtrW, GWLP_WNDPROC, RI_KEY_BREAK, WM_CHAR,
-    WM_ENDSESSION, WM_INPUT, WM_KEYDOWN, WM_KEYUP, WM_QUERYENDSESSION, WM_SYSKEYDOWN, WM_SYSKEYUP,
-    WNDPROC,
+    CallWindowProcW, DefWindowProcW, SetWindowLongPtrW, GWLP_WNDPROC, RI_KEY_BREAK, RI_KEY_E0,
+    WM_CHAR, WM_ENDSESSION, WM_INPUT, WM_KEYDOWN, WM_KEYUP, WM_QUERYENDSESSION, WM_SYSKEYDOWN,
+    WM_SYSKEYUP, WNDPROC,
 };
 
 /// A press or release observed directly from a physical hardware keyboard via
@@ -37,6 +37,7 @@ pub(super) enum PhysicalKeyEvent {
 }
 
 const RI_KEY_BREAK_FLAG: u16 = 0x0001;
+const RI_KEY_E0_FLAG: u16 = 0x0002;
 
 fn key_from_vk(vk: u16) -> Option<Key> {
     match vk {
@@ -81,6 +82,11 @@ fn key_from_vk(vk: u16) -> Option<Key> {
 
 fn parse_raw_keyboard_event(has_device: bool, vk: u16, flags: u16) -> Option<PhysicalKeyEvent> {
     if !has_device {
+        return None;
+    }
+    // With Num Lock off, keypad 2/4/6/8 report VK_LEFT..=VK_DOWN without the
+    // E0 extended-key flag; only dedicated arrow keys carry RI_KEY_E0.
+    if matches!(vk, 0x25..=0x28) && flags & RI_KEY_E0_FLAG == 0 {
         return None;
     }
     let key = key_from_vk(vk)?;
@@ -178,11 +184,13 @@ fn record_raw_input(lparam: LPARAM) {
     // SAFETY: `dwType == RIM_TYPEKEYBOARD` selects the `keyboard` union field.
     let kb = unsafe { raw.data.keyboard };
     let has_device = !raw.header.hDevice.is_null();
-    let flags = if kb.Flags & (RI_KEY_BREAK as u16) != 0 {
-        RI_KEY_BREAK_FLAG
-    } else {
-        0
-    };
+    let mut flags = 0u16;
+    if kb.Flags & (RI_KEY_BREAK as u16) != 0 {
+        flags |= RI_KEY_BREAK_FLAG;
+    }
+    if kb.Flags & (RI_KEY_E0 as u16) != 0 {
+        flags |= RI_KEY_E0_FLAG;
+    }
     if let Some(event) = parse_raw_keyboard_event(has_device, kb.VKey, flags) {
         PHYSICAL_KEYS.with(|events| events.borrow_mut().push(event));
     }
@@ -366,27 +374,37 @@ mod tests {
 
     #[test]
     fn raw_keyboard_event_requires_hardware_device_and_maps_arrows() {
-        use super::{parse_raw_keyboard_event, PhysicalKeyEvent, RI_KEY_BREAK_FLAG};
+        use super::{
+            parse_raw_keyboard_event, PhysicalKeyEvent, RI_KEY_BREAK_FLAG, RI_KEY_E0_FLAG,
+        };
         use crate::states::base::Key;
 
         // Synthetic SendInput (null device handle) is ignored.
-        assert_eq!(parse_raw_keyboard_event(false, 0x26, 0), None);
+        assert_eq!(parse_raw_keyboard_event(false, 0x26, RI_KEY_E0_FLAG), None);
         assert_eq!(
-            parse_raw_keyboard_event(false, 0x26, RI_KEY_BREAK_FLAG),
+            parse_raw_keyboard_event(false, 0x26, RI_KEY_E0_FLAG | RI_KEY_BREAK_FLAG),
             None
         );
 
-        // Hardware Up Arrow press and release map cleanly.
+        // Keypad 8/2 with Num Lock off report VK_UP/VK_DOWN without RI_KEY_E0
+        // and must not be treated as dedicated arrow keys.
+        assert_eq!(parse_raw_keyboard_event(true, 0x26, 0), None);
         assert_eq!(
-            parse_raw_keyboard_event(true, 0x26, 0),
+            parse_raw_keyboard_event(true, 0x28, RI_KEY_BREAK_FLAG),
+            None
+        );
+
+        // Hardware dedicated Up/Down Arrow press and release carry RI_KEY_E0.
+        assert_eq!(
+            parse_raw_keyboard_event(true, 0x26, RI_KEY_E0_FLAG),
             Some(PhysicalKeyEvent::Down(Key::Up))
         );
         assert_eq!(
-            parse_raw_keyboard_event(true, 0x26, RI_KEY_BREAK_FLAG),
+            parse_raw_keyboard_event(true, 0x26, RI_KEY_E0_FLAG | RI_KEY_BREAK_FLAG),
             Some(PhysicalKeyEvent::Up(Key::Up))
         );
         assert_eq!(
-            parse_raw_keyboard_event(true, 0x28, RI_KEY_BREAK_FLAG),
+            parse_raw_keyboard_event(true, 0x28, RI_KEY_E0_FLAG | RI_KEY_BREAK_FLAG),
             Some(PhysicalKeyEvent::Up(Key::Down))
         );
     }
