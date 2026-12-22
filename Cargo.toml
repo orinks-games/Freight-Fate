@@ -12,7 +12,7 @@ members = [
 exclude = ["vendor/prism-sys"]
 
 [workspace.package]
-version = "1.9.8"
+version = "1.9.9"
 edition = "2021"
 rust-version = "1.95"
 license = "PolyForm-Noncommercial-1.0.0"
@@ -25,7 +25,7 @@ authors = ["Joshua Tubbs (Orinks)"]
 [workspace.metadata.release]
 # Persistent save-sealing identity; the private key is backed up separately.
 seal-id = "k1:d371c108f7f1437a"
-package-version = "1.9.8.dev0"
+package-version = "1.9.9.dev0"
 # The public half of the game's update key: the in-game updater trusts only
 # manifests signed with it. Empty until `cargo tools update-key --new` makes
 # the key; until then release builds do not update themselves.
@@ -72,7 +72,7 @@ sdl2 = "0.38"
 #   [patch."https://github.com/orinks-games/hearken"]
 #   hearken = { path = "../hearken/crates/hearken" }
 # to a cargo config (never commit it).
-hearken = { git = "https://github.com/orinks-games/hearken", rev = "dcf48aabefccedd851764e897cd2d5ce857a4be2", default-features = false, features = ["kira", "radio"] }
+hearken = { git = "https://github.com/orinks-games/hearken", rev = "05ee893c170f3f63d34f18902d54b8d52d5ab478", default-features = false, features = ["kira", "radio"] }
 # The engine's signed self-updater, on its own: Freight Fate keeps its own
 # update screens and release tooling, and uses the engine's checks,
 # downloads (only the files that changed, when it can) and swap. The game
@@ -100,7 +100,7 @@ webbrowser = "1"
 # versions they resolve.
 jni = "0.22"
 ndk-context = "0.1"
-windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_IO", "Win32_System_Kernel", "Win32_System_LibraryLoader", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_IO", "Win32_System_Kernel", "Win32_System_LibraryLoader", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse"] }
 proptest = "1"
 memmap2 = "0.9"
 # 2.x, not 3: the 3.0.0 release on crates.io ships with no features at all

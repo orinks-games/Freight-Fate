@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.9.9 - 2026-12-22
+
+### Compatibility
+
+- **You can continue your 1.9.8 careers in 1.9.9.** Careers created in the 2.0 beta still need 2.0.
+
+### Fixed
+
+- **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.
+- **Releasing the Up Arrow after holding it while driving stops accelerating right away.** Queued screen-reader key presses no longer keep the throttle down.
+- **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
+
 ## 1.9.8 - 2026-12-16
 
 ### Compatibility

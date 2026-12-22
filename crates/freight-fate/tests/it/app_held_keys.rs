@@ -141,3 +141,65 @@ fn test_a_new_screen_never_inherits_the_last_screens_hold() {
     app.push_state(Blank);
     assert!(!app.ctx.input.is_pressed(Key::Up));
 }
+
+#[test]
+fn test_physical_release_drops_throttle_even_while_jaws_backlog_drains() {
+    let mut app = TestApp::new();
+    let clock = app.fake_pacer_clock();
+    let mut d = a_drive(&mut app);
+    app.ctx.input.set_bridge(true);
+
+    // Hold Up Arrow for 10 seconds while JAWS emits synthetic press+release
+    // pairs every ~250 ms.
+    app.ctx.input.physical_press(Key::Up);
+    let mut now_ms = 0u64;
+    let mut next_pair_ms = 0u64;
+    let mut spacing_idx = 0usize;
+    while now_ms < 10_000 {
+        app.ctx.input.begin_frame(DT);
+        now_ms += FRAME_MS;
+        if now_ms >= next_pair_ms {
+            app.ctx.input.press(Key::Up, Mods::NONE);
+            app.ctx.input.release(Key::Up, Mods::NONE);
+            let step = if next_pair_ms == 0 {
+                JAWS_FIRST_REPEAT_MS
+            } else {
+                let s = JAWS_SPACINGS_MS[spacing_idx % JAWS_SPACINGS_MS.len()];
+                spacing_idx += 1;
+                s
+            };
+            next_pair_ms += step;
+        }
+        d.update_frame(&mut app.ctx, DT);
+        clock.advance(DT);
+    }
+    assert!(
+        d.trip.truck.throttle > 0.95,
+        "truck should be at full throttle after 10 s hold"
+    );
+
+    // Player releases the physical Up Arrow; JAWS keeps draining queued
+    // synthetic Up pairs for another 5 seconds. Throttle must drop to 0
+    // immediately and stay at 0.
+    app.ctx.input.physical_release(Key::Up);
+    let release_ms = now_ms;
+    while now_ms - release_ms < 5_000 {
+        app.ctx.input.begin_frame(DT);
+        now_ms += FRAME_MS;
+        if now_ms >= next_pair_ms {
+            app.ctx.input.press(Key::Up, Mods::NONE);
+            app.ctx.input.release(Key::Up, Mods::NONE);
+            let s = JAWS_SPACINGS_MS[spacing_idx % JAWS_SPACINGS_MS.len()];
+            spacing_idx += 1;
+            next_pair_ms += s;
+        }
+        d.update_frame(&mut app.ctx, DT);
+        clock.advance(DT);
+        if now_ms - release_ms > 500 {
+            assert_eq!(
+                d.trip.truck.throttle, 0.0,
+                "queued JAWS backlog restarted throttle after physical release"
+            );
+        }
+    }
+}
