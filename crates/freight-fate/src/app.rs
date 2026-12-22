@@ -205,6 +205,10 @@ pub struct App {
     // join the SDL batch in `frame`, so they retain the normal held-key,
     // controller, speech and state-dispatch behavior.
     queued_player_input: Vec<InputEvent>,
+    /// Keys currently held via `queue_player_input` (e.g. autonomous road
+    /// observer) so SDL keyboard-state reconciliation does not drop them on
+    /// frames without new queued events.
+    queued_held_keys: std::collections::HashSet<crate::states::base::Key>,
     /// The role each held pad bumper was pressed as, under the Second layer
     /// bumper row (see `controller::bumpers`).
     bumper_roles: crate::controller::bumpers::BumperRoles,
@@ -1342,6 +1346,7 @@ impl App {
             clock: FrameClock::new(true),
             initial_state: None,
             queued_player_input: Vec::new(),
+            queued_held_keys: std::collections::HashSet::new(),
             bumper_roles: Default::default(),
             operator_keys_ignored: false,
             world_held: false,
@@ -1434,6 +1439,15 @@ impl App {
     }
 
     fn queue_player_input(&mut self, event: InputEvent) {
+        match &event {
+            InputEvent::KeyDown { key, .. } => {
+                self.queued_held_keys.insert(*key);
+            }
+            InputEvent::KeyUp { key, .. } => {
+                self.queued_held_keys.remove(key);
+            }
+            _ => {}
+        }
         self.queued_player_input.push(event);
     }
 
@@ -2051,6 +2065,9 @@ impl App {
             }
             InputEvent::WindowFocusLost => {
                 log::info!("window focus lost");
+                #[cfg(windows)]
+                win_keys::clear_physical_state();
+                self.queued_held_keys.clear();
                 self.ctx.release_toggle_pedal();
                 self.ctx.input.clear();
                 self.dispatch_to_state(event);
@@ -2307,6 +2324,15 @@ impl App {
         self.ctx
             .input
             .set_bridge(self.ctx.speech.backend_name().eq_ignore_ascii_case("jaws"));
+        #[cfg(windows)]
+        if !self.operator_keys_ignored {
+            for physical in win_keys::drain_physical_keys() {
+                match physical {
+                    win_keys::PhysicalKeyEvent::Down(key) => self.ctx.input.physical_press(key),
+                    win_keys::PhysicalKeyEvent::Up(key) => self.ctx.input.physical_release(key),
+                }
+            }
+        }
         if let Some(probe) = self.key_probe.as_mut() {
             probe.begin_frame(&self.ctx.input);
         }
@@ -2319,6 +2345,14 @@ impl App {
             self.handle_event(event);
             if let Some(probe) = self.key_probe.as_mut() {
                 probe.note(&self.ctx.input, event);
+            }
+        }
+        if !self.operator_keys_ignored {
+            if let Some(shell) = self.shell.as_ref() {
+                let queued_held = &self.queued_held_keys;
+                self.ctx.input.reconcile_held(|key| {
+                    queued_held.contains(&key) || shell.is_key_down(key).unwrap_or(true)
+                });
             }
         }
         if let Some(probe) = self.key_probe.as_mut() {
