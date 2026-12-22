@@ -2051,6 +2051,8 @@ impl App {
             }
             InputEvent::WindowFocusLost => {
                 log::info!("window focus lost");
+                #[cfg(windows)]
+                win_keys::clear_physical_state();
                 self.ctx.release_toggle_pedal();
                 self.ctx.input.clear();
                 self.dispatch_to_state(event);

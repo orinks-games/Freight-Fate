@@ -2,6 +2,7 @@
 
 #[cfg(windows)]
 use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 #[cfg(windows)]
 use std::sync::OnceLock;
 
@@ -80,6 +81,38 @@ fn key_from_vk(vk: u16) -> Option<Key> {
     }
 }
 
+/// Tracks which hardware keys are currently down so Windows Raw Input
+/// auto-repeat `Down` messages do not re-trigger `physical_press` after a
+/// menu-to-driving state transition cleared held inputs.
+#[derive(Default)]
+struct RawKeyboardTracker {
+    down: HashSet<Key>,
+}
+
+impl RawKeyboardTracker {
+    fn process(&mut self, has_device: bool, vk: u16, flags: u16) -> Option<PhysicalKeyEvent> {
+        let event = parse_raw_keyboard_event(has_device, vk, flags)?;
+        match event {
+            PhysicalKeyEvent::Down(key) => {
+                if self.down.insert(key) {
+                    Some(PhysicalKeyEvent::Down(key))
+                } else {
+                    None
+                }
+            }
+            PhysicalKeyEvent::Up(key) => {
+                self.down.remove(&key);
+                Some(PhysicalKeyEvent::Up(key))
+            }
+        }
+    }
+
+    #[cfg(windows)]
+    fn clear(&mut self) {
+        self.down.clear();
+    }
+}
+
 fn parse_raw_keyboard_event(has_device: bool, vk: u16, flags: u16) -> Option<PhysicalKeyEvent> {
     if !has_device {
         return None;
@@ -137,11 +170,18 @@ thread_local! {
     static PACKET_CHAR_PENDING: Cell<bool> = const { Cell::new(false) };
     static PACKET_KEY_TO_RELEASE: Cell<Option<(u32, u32)>> = const { Cell::new(None) };
     static PHYSICAL_KEYS: RefCell<Vec<PhysicalKeyEvent>> = const { RefCell::new(Vec::new()) };
+    static RAW_TRACKER: RefCell<RawKeyboardTracker> = RefCell::new(RawKeyboardTracker::default());
 }
 
 #[cfg(windows)]
 pub(super) fn drain_physical_keys() -> Vec<PhysicalKeyEvent> {
     PHYSICAL_KEYS.with(|events| std::mem::take(&mut *events.borrow_mut()))
+}
+
+#[cfg(windows)]
+pub(super) fn clear_physical_state() {
+    RAW_TRACKER.with(|tracker| tracker.borrow_mut().clear());
+    PHYSICAL_KEYS.with(|events| events.borrow_mut().clear());
 }
 
 #[cfg(windows)]
@@ -191,7 +231,9 @@ fn record_raw_input(lparam: LPARAM) {
     if kb.Flags & (RI_KEY_E0 as u16) != 0 {
         flags |= RI_KEY_E0_FLAG;
     }
-    if let Some(event) = parse_raw_keyboard_event(has_device, kb.VKey, flags) {
+    let event =
+        RAW_TRACKER.with(|tracker| tracker.borrow_mut().process(has_device, kb.VKey, flags));
+    if let Some(event) = event {
         PHYSICAL_KEYS.with(|events| events.borrow_mut().push(event));
     }
 }
@@ -406,6 +448,33 @@ mod tests {
         assert_eq!(
             parse_raw_keyboard_event(true, 0x28, RI_KEY_E0_FLAG | RI_KEY_BREAK_FLAG),
             Some(PhysicalKeyEvent::Up(Key::Down))
+        );
+    }
+
+    #[test]
+    fn raw_keyboard_tracker_suppresses_auto_repeat_downs_until_release() {
+        use super::{PhysicalKeyEvent, RawKeyboardTracker, RI_KEY_BREAK_FLAG, RI_KEY_E0_FLAG};
+        use crate::states::base::Key;
+
+        let mut tracker = RawKeyboardTracker::default();
+        // Initial physical Up Arrow press emits Down.
+        assert_eq!(
+            tracker.process(true, 0x26, RI_KEY_E0_FLAG),
+            Some(PhysicalKeyEvent::Down(Key::Up))
+        );
+        // Subsequent Windows Raw Input auto-repeat Down messages while still
+        // held are suppressed so unpausing cannot reactivate acceleration.
+        assert_eq!(tracker.process(true, 0x26, RI_KEY_E0_FLAG), None);
+        assert_eq!(tracker.process(true, 0x26, RI_KEY_E0_FLAG), None);
+
+        // Physical release emits Up and allows the next fresh press through.
+        assert_eq!(
+            tracker.process(true, 0x26, RI_KEY_E0_FLAG | RI_KEY_BREAK_FLAG),
+            Some(PhysicalKeyEvent::Up(Key::Up))
+        );
+        assert_eq!(
+            tracker.process(true, 0x26, RI_KEY_E0_FLAG),
+            Some(PhysicalKeyEvent::Down(Key::Up))
         );
     }
 }
