@@ -180,6 +180,9 @@
 
 ### Fixed
 
+- The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
+- Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
+
 - **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
 - **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.
 - **Releasing the Up Arrow after holding it while driving stops accelerating right away.** Queued screen-reader key presses no longer keep the throttle down.

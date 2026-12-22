@@ -179,6 +179,15 @@ pub fn leg_state_at(leg: &Leg, offset_mi: f64) -> String {
     state.to_string()
 }
 
+/// Census county runs cover only US miles. The first or last run on a
+/// cross-border road can otherwise extend into Canada in either direction.
+pub fn leg_county_at(leg: &Leg, offset_mi: f64) -> &str {
+    if crate::data::world_parsing::is_province(&leg_state_at(leg, offset_mi)) {
+        return "";
+    }
+    crate::data::counties::county_at(leg.counties(), offset_mi)
+}
+
 /// The last posting at or before a leg offset, or None where none is baked.
 pub fn posted_sample_at(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
     let samples = leg.speed_limits();

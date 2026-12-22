@@ -3,10 +3,9 @@
 
 use std::sync::Arc;
 
-use ff_core::data::counties::county_at;
 use ff_core::data::world_models::Leg;
 use ff_core::sim::trip::spoken_short_miles;
-use ff_core::sim::trip_models::leg_state_at;
+use ff_core::sim::trip_models::{leg_county_at, leg_state_at};
 use ff_core::sim::trip_route_helpers::leg_heading;
 use ff_core::units::{spoken_feet_or_meters, MILES_TO_KM};
 
@@ -509,7 +508,7 @@ impl DrivingState {
     /// the city the streets belong to.
     pub fn speak_current_county(&mut self, ctx: &mut GameContext) {
         let county = match self.highway_frame() {
-            Some(frame) => county_at(frame.leg.counties(), frame.native_offset).to_string(),
+            Some(frame) => leg_county_at(&frame.leg, frame.native_offset).to_string(),
             None => {
                 let city = self.local_route_city();
                 city_county(ctx, &city)
@@ -701,7 +700,7 @@ fn city_county(ctx: &GameContext, city: &str) -> String {
         } else {
             continue;
         };
-        let county = county_at(leg.counties(), offset);
+        let county = leg_county_at(leg, offset);
         if county.is_empty() {
             continue;
         }

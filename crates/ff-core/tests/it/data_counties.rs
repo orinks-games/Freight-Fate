@@ -68,3 +68,25 @@ fn aurora_to_milwaukee_crosses_lake_county_before_the_state_line() {
     assert_eq!(county_at(leg.counties(), line - 0.5), "Lake County");
     assert_eq!(county_at(leg.counties(), line + 0.5), "Kenosha County");
 }
+
+#[test]
+fn whatcom_county_stops_at_the_border_in_both_directions() {
+    use ff_core::sim::trip_models::leg_county_at;
+
+    let world = world();
+    let wa = "bellingham_wa_us";
+    let bc = "abbotsford_bc_ca";
+    for (a, b) in [(wa, bc), (bc, wa)] {
+        let leg = world.legs.iter().find(|l| l.a == a && l.b == b).unwrap();
+        let line = leg.state_crossings()[0].at_mi;
+        let (before, after) = if a == wa {
+            ("Whatcom County", "")
+        } else {
+            ("", "Whatcom County")
+        };
+        assert_eq!(leg_county_at(leg, 0.0), before);
+        assert_eq!(leg_county_at(leg, line - 0.01), before);
+        assert_eq!(leg_county_at(leg, line), after);
+        assert_eq!(leg_county_at(leg, leg.miles), after);
+    }
+}
