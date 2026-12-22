@@ -592,6 +592,65 @@ impl SdlShell {
     pub fn pump_during_quit(&mut self) {
         let _ = self.poll();
     }
+
+    /// Ask SDL's live keyboard state whether `key` is currently down. Returns
+    /// `None` under the dummy video driver (where SDL has no real keyboard) or
+    /// for keys without a single scancode mapping.
+    pub fn is_key_down(&self, key: Key) -> Option<bool> {
+        if self.video.current_video_driver() == "dummy" {
+            return None;
+        }
+        let scancode = scancode_from_key(key)?;
+        Some(self.pump.keyboard_state().is_scancode_pressed(scancode))
+    }
+}
+
+fn scancode_from_key(key: Key) -> Option<sdl2::keyboard::Scancode> {
+    use sdl2::keyboard::Scancode;
+    match key {
+        Key::Up => Some(Scancode::Up),
+        Key::Down => Some(Scancode::Down),
+        Key::Left => Some(Scancode::Left),
+        Key::Right => Some(Scancode::Right),
+        Key::Space => Some(Scancode::Space),
+        Key::Return => Some(Scancode::Return),
+        Key::Escape => Some(Scancode::Escape),
+        Key::Tab => Some(Scancode::Tab),
+        Key::Backspace => Some(Scancode::Backspace),
+        Key::A => Some(Scancode::A),
+        Key::B => Some(Scancode::B),
+        Key::C => Some(Scancode::C),
+        Key::D => Some(Scancode::D),
+        Key::E => Some(Scancode::E),
+        Key::F => Some(Scancode::F),
+        Key::G => Some(Scancode::G),
+        Key::H => Some(Scancode::H),
+        Key::I => Some(Scancode::I),
+        Key::J => Some(Scancode::J),
+        Key::K => Some(Scancode::K),
+        Key::L => Some(Scancode::L),
+        Key::M => Some(Scancode::M),
+        Key::N => Some(Scancode::N),
+        Key::O => Some(Scancode::O),
+        Key::P => Some(Scancode::P),
+        Key::Q => Some(Scancode::Q),
+        Key::R => Some(Scancode::R),
+        Key::S => Some(Scancode::S),
+        Key::T => Some(Scancode::T),
+        Key::U => Some(Scancode::U),
+        Key::V => Some(Scancode::V),
+        Key::W => Some(Scancode::W),
+        Key::X => Some(Scancode::X),
+        Key::Y => Some(Scancode::Y),
+        Key::Z => Some(Scancode::Z),
+        Key::LShift => Some(Scancode::LShift),
+        Key::RShift => Some(Scancode::RShift),
+        Key::LCtrl => Some(Scancode::LCtrl),
+        Key::RCtrl => Some(Scancode::RCtrl),
+        Key::LAlt => Some(Scancode::LAlt),
+        Key::RAlt => Some(Scancode::RAlt),
+        _ => None,
+    }
 }
 
 #[cfg(target_os = "android")]

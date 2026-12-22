@@ -2299,6 +2299,7 @@ impl App {
         if self.operator_keys_ignored {
             events = without_operator_keys(events);
         }
+        let used_queued_input = !self.queued_player_input.is_empty();
         events.append(&mut self.queued_player_input);
         // Clock the held-key tracker before this frame's events: a screen
         // reader's re-injected press-and-release pairs are told apart from a
@@ -2307,6 +2308,15 @@ impl App {
         self.ctx
             .input
             .set_bridge(self.ctx.speech.backend_name().eq_ignore_ascii_case("jaws"));
+        #[cfg(windows)]
+        if !self.operator_keys_ignored {
+            for physical in win_keys::drain_physical_keys() {
+                match physical {
+                    win_keys::PhysicalKeyEvent::Down(key) => self.ctx.input.physical_press(key),
+                    win_keys::PhysicalKeyEvent::Up(key) => self.ctx.input.physical_release(key),
+                }
+            }
+        }
         if let Some(probe) = self.key_probe.as_mut() {
             probe.begin_frame(&self.ctx.input);
         }
@@ -2319,6 +2329,13 @@ impl App {
             self.handle_event(event);
             if let Some(probe) = self.key_probe.as_mut() {
                 probe.note(&self.ctx.input, event);
+            }
+        }
+        if !self.operator_keys_ignored && !used_queued_input {
+            if let Some(shell) = self.shell.as_ref() {
+                self.ctx
+                    .input
+                    .reconcile_held(|key| shell.is_key_down(key).unwrap_or(true));
             }
         }
         if let Some(probe) = self.key_probe.as_mut() {

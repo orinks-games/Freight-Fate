@@ -1,10 +1,11 @@
 //! SDL drops Windows keys with zero scan codes except arrows; braille notetakers and automation tools can send keys that way.
 
 #[cfg(windows)]
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 #[cfg(windows)]
 use std::sync::OnceLock;
 
+use crate::states::base::Key;
 #[cfg(windows)]
 use ff_core::session_end::{SessionAction, SessionEvent, WindowsSession};
 
@@ -15,10 +16,80 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     MapVirtualKeyW, VkKeyScanW, MAPVK_VK_TO_VSC_EX, VK_PACKET,
 };
 #[cfg(windows)]
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallWindowProcW, DefWindowProcW, SetWindowLongPtrW, GWLP_WNDPROC, WM_CHAR, WM_ENDSESSION,
-    WM_KEYDOWN, WM_KEYUP, WM_QUERYENDSESSION, WM_SYSKEYDOWN, WM_SYSKEYUP, WNDPROC,
+use windows_sys::Win32::UI::Input::{
+    GetRawInputData, RegisterRawInputDevices, HRAWINPUT, RAWINPUT, RAWINPUTDEVICE, RAWINPUTHEADER,
+    RID_INPUT, RIM_TYPEKEYBOARD,
 };
+#[cfg(windows)]
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    CallWindowProcW, DefWindowProcW, SetWindowLongPtrW, GWLP_WNDPROC, RI_KEY_BREAK, WM_CHAR,
+    WM_ENDSESSION, WM_INPUT, WM_KEYDOWN, WM_KEYUP, WM_QUERYENDSESSION, WM_SYSKEYDOWN, WM_SYSKEYUP,
+    WNDPROC,
+};
+
+/// A press or release observed directly from a physical hardware keyboard via
+/// Windows Raw Input (`WM_INPUT` with a non-null device handle), bypassing
+/// screen-reader keyboard hooks.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum PhysicalKeyEvent {
+    Down(Key),
+    Up(Key),
+}
+
+const RI_KEY_BREAK_FLAG: u16 = 0x0001;
+
+fn key_from_vk(vk: u16) -> Option<Key> {
+    match vk {
+        0x25 => Some(Key::Left),
+        0x26 => Some(Key::Up),
+        0x27 => Some(Key::Right),
+        0x28 => Some(Key::Down),
+        0x20 => Some(Key::Space),
+        0x0D => Some(Key::Return),
+        0x1B => Some(Key::Escape),
+        0x09 => Some(Key::Tab),
+        0x08 => Some(Key::Backspace),
+        0x41 => Some(Key::A),
+        0x42 => Some(Key::B),
+        0x43 => Some(Key::C),
+        0x44 => Some(Key::D),
+        0x45 => Some(Key::E),
+        0x46 => Some(Key::F),
+        0x47 => Some(Key::G),
+        0x48 => Some(Key::H),
+        0x49 => Some(Key::I),
+        0x4A => Some(Key::J),
+        0x4B => Some(Key::K),
+        0x4C => Some(Key::L),
+        0x4D => Some(Key::M),
+        0x4E => Some(Key::N),
+        0x4F => Some(Key::O),
+        0x50 => Some(Key::P),
+        0x51 => Some(Key::Q),
+        0x52 => Some(Key::R),
+        0x53 => Some(Key::S),
+        0x54 => Some(Key::T),
+        0x55 => Some(Key::U),
+        0x56 => Some(Key::V),
+        0x57 => Some(Key::W),
+        0x58 => Some(Key::X),
+        0x59 => Some(Key::Y),
+        0x5A => Some(Key::Z),
+        _ => None,
+    }
+}
+
+fn parse_raw_keyboard_event(has_device: bool, vk: u16, flags: u16) -> Option<PhysicalKeyEvent> {
+    if !has_device {
+        return None;
+    }
+    let key = key_from_vk(vk)?;
+    if flags & RI_KEY_BREAK_FLAG != 0 {
+        Some(PhysicalKeyEvent::Up(key))
+    } else {
+        Some(PhysicalKeyEvent::Down(key))
+    }
+}
 
 const SCAN_CODE_MASK: u64 = 0xff << 16;
 const EXTENDED_KEY_MASK: u64 = 1 << 24;
@@ -59,6 +130,62 @@ thread_local! {
     static SESSION: Cell<WindowsSession> = const { Cell::new(WindowsSession::Running) };
     static PACKET_CHAR_PENDING: Cell<bool> = const { Cell::new(false) };
     static PACKET_KEY_TO_RELEASE: Cell<Option<(u32, u32)>> = const { Cell::new(None) };
+    static PHYSICAL_KEYS: RefCell<Vec<PhysicalKeyEvent>> = const { RefCell::new(Vec::new()) };
+}
+
+#[cfg(windows)]
+pub(super) fn drain_physical_keys() -> Vec<PhysicalKeyEvent> {
+    PHYSICAL_KEYS.with(|events| std::mem::take(&mut *events.borrow_mut()))
+}
+
+#[cfg(windows)]
+fn register_raw_keyboard(hwnd: HWND) {
+    // Generic Desktop (0x01) / Keyboard (0x06), foreground-only (`dwFlags = 0`).
+    let device = RAWINPUTDEVICE {
+        usUsagePage: 0x01,
+        usUsage: 0x06,
+        dwFlags: 0,
+        hwndTarget: hwnd,
+    };
+    // SAFETY: `device` is a valid `RAWINPUTDEVICE` for the duration of the call
+    // and `hwnd` is the live SDL window handle.
+    let ok = unsafe {
+        RegisterRawInputDevices(&device, 1, std::mem::size_of::<RAWINPUTDEVICE>() as u32)
+    };
+    if ok == 0 {
+        log::warn!("keyboard: could not register raw keyboard input");
+    }
+}
+
+#[cfg(windows)]
+fn record_raw_input(lparam: LPARAM) {
+    let mut raw: RAWINPUT = unsafe { std::mem::zeroed() };
+    let mut size = std::mem::size_of::<RAWINPUT>() as u32;
+    // SAFETY: `raw` is a stack-allocated `RAWINPUT` buffer of `size` bytes and
+    // `lparam` is the `HRAWINPUT` handle from `WM_INPUT`.
+    let written = unsafe {
+        GetRawInputData(
+            lparam as HRAWINPUT,
+            RID_INPUT,
+            (&mut raw as *mut RAWINPUT).cast(),
+            &mut size,
+            std::mem::size_of::<RAWINPUTHEADER>() as u32,
+        )
+    };
+    if written == u32::MAX || raw.header.dwType != RIM_TYPEKEYBOARD {
+        return;
+    }
+    // SAFETY: `dwType == RIM_TYPEKEYBOARD` selects the `keyboard` union field.
+    let kb = unsafe { raw.data.keyboard };
+    let has_device = !raw.header.hDevice.is_null();
+    let flags = if kb.Flags & (RI_KEY_BREAK as u16) != 0 {
+        RI_KEY_BREAK_FLAG
+    } else {
+        0
+    };
+    if let Some(event) = parse_raw_keyboard_event(has_device, kb.VKey, flags) {
+        PHYSICAL_KEYS.with(|events| events.borrow_mut().push(event));
+    }
 }
 
 #[cfg(windows)]
@@ -77,6 +204,7 @@ pub(super) fn install(hwnd: isize) {
             log::warn!("keyboard: could not subclass the SDL window");
             return None;
         }
+        register_raw_keyboard(hwnd as HWND);
         // SAFETY: SetWindowLongPtrW returned the previous non-null WNDPROC.
         unsafe { std::mem::transmute::<isize, WNDPROC>(previous) }
     });
@@ -129,6 +257,9 @@ unsafe extern "system" fn window_proc(
     }
     let packet_key = wparam == usize::from(VK_PACKET);
     match message {
+        WM_INPUT => {
+            record_raw_input(lparam);
+        }
         WM_KEYDOWN | WM_SYSKEYDOWN if packet_key => {
             PACKET_CHAR_PENDING.with(|pending| pending.set(true));
             PACKET_KEY_TO_RELEASE.with(|key| key.set(None));
@@ -231,5 +362,32 @@ mod tests {
     fn builds_key_down_and_key_up_lparams() {
         assert_eq!(key_lparam(0x1c, false, false), 0x001c_0001);
         assert_eq!(key_lparam(0xe048, true, true) as u64, 0xc148_0001);
+    }
+
+    #[test]
+    fn raw_keyboard_event_requires_hardware_device_and_maps_arrows() {
+        use super::{parse_raw_keyboard_event, PhysicalKeyEvent, RI_KEY_BREAK_FLAG};
+        use crate::states::base::Key;
+
+        // Synthetic SendInput (null device handle) is ignored.
+        assert_eq!(parse_raw_keyboard_event(false, 0x26, 0), None);
+        assert_eq!(
+            parse_raw_keyboard_event(false, 0x26, RI_KEY_BREAK_FLAG),
+            None
+        );
+
+        // Hardware Up Arrow press and release map cleanly.
+        assert_eq!(
+            parse_raw_keyboard_event(true, 0x26, 0),
+            Some(PhysicalKeyEvent::Down(Key::Up))
+        );
+        assert_eq!(
+            parse_raw_keyboard_event(true, 0x26, RI_KEY_BREAK_FLAG),
+            Some(PhysicalKeyEvent::Up(Key::Up))
+        );
+        assert_eq!(
+            parse_raw_keyboard_event(true, 0x28, RI_KEY_BREAK_FLAG),
+            Some(PhysicalKeyEvent::Up(Key::Down))
+        );
     }
 }
