@@ -180,6 +180,8 @@
 
 ### Fixed
 
+- **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.
+- **Releasing the Up Arrow after holding it while driving stops accelerating right away.** Queued screen-reader key presses no longer keep the throttle down.
 - **With the driver window up, outside sounds stay muffled and the truck engine sounds inside the cab.** Lowering the window opens them up.
 - **Weigh stations no longer trap you in a low-air brake loop.** Releasing the parking brake after check-in lets you drive off normally.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
