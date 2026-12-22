@@ -180,6 +180,7 @@
 
 ### Fixed
 
+- **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
 - **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.
 - **Releasing the Up Arrow after holding it while driving stops accelerating right away.** Queued screen-reader key presses no longer keep the throttle down.
 - **With the driver window up, outside sounds stay muffled and the truck engine sounds inside the cab.** Lowering the window opens them up.
