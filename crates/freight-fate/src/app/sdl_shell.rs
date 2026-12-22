@@ -595,60 +595,61 @@ impl SdlShell {
 
     /// Ask SDL's live keyboard state whether `key` is currently down. Returns
     /// `None` under the dummy video driver (where SDL has no real keyboard) or
-    /// for keys without a single scancode mapping.
+    /// for keys without a single scancode mapping in the active keyboard layout.
     pub fn is_key_down(&self, key: Key) -> Option<bool> {
         if self.video.current_video_driver() == "dummy" {
             return None;
         }
-        let scancode = scancode_from_key(key)?;
+        let keycode = keycode_from_key(key)?;
+        let scancode = sdl2::keyboard::Scancode::from_keycode(keycode)?;
         Some(self.pump.keyboard_state().is_scancode_pressed(scancode))
     }
 }
 
-fn scancode_from_key(key: Key) -> Option<sdl2::keyboard::Scancode> {
-    use sdl2::keyboard::Scancode;
+fn keycode_from_key(key: Key) -> Option<sdl2::keyboard::Keycode> {
+    use sdl2::keyboard::Keycode;
     match key {
-        Key::Up => Some(Scancode::Up),
-        Key::Down => Some(Scancode::Down),
-        Key::Left => Some(Scancode::Left),
-        Key::Right => Some(Scancode::Right),
-        Key::Space => Some(Scancode::Space),
-        Key::Return => Some(Scancode::Return),
-        Key::Escape => Some(Scancode::Escape),
-        Key::Tab => Some(Scancode::Tab),
-        Key::Backspace => Some(Scancode::Backspace),
-        Key::A => Some(Scancode::A),
-        Key::B => Some(Scancode::B),
-        Key::C => Some(Scancode::C),
-        Key::D => Some(Scancode::D),
-        Key::E => Some(Scancode::E),
-        Key::F => Some(Scancode::F),
-        Key::G => Some(Scancode::G),
-        Key::H => Some(Scancode::H),
-        Key::I => Some(Scancode::I),
-        Key::J => Some(Scancode::J),
-        Key::K => Some(Scancode::K),
-        Key::L => Some(Scancode::L),
-        Key::M => Some(Scancode::M),
-        Key::N => Some(Scancode::N),
-        Key::O => Some(Scancode::O),
-        Key::P => Some(Scancode::P),
-        Key::Q => Some(Scancode::Q),
-        Key::R => Some(Scancode::R),
-        Key::S => Some(Scancode::S),
-        Key::T => Some(Scancode::T),
-        Key::U => Some(Scancode::U),
-        Key::V => Some(Scancode::V),
-        Key::W => Some(Scancode::W),
-        Key::X => Some(Scancode::X),
-        Key::Y => Some(Scancode::Y),
-        Key::Z => Some(Scancode::Z),
-        Key::LShift => Some(Scancode::LShift),
-        Key::RShift => Some(Scancode::RShift),
-        Key::LCtrl => Some(Scancode::LCtrl),
-        Key::RCtrl => Some(Scancode::RCtrl),
-        Key::LAlt => Some(Scancode::LAlt),
-        Key::RAlt => Some(Scancode::RAlt),
+        Key::Up => Some(Keycode::UP),
+        Key::Down => Some(Keycode::DOWN),
+        Key::Left => Some(Keycode::LEFT),
+        Key::Right => Some(Keycode::RIGHT),
+        Key::Space => Some(Keycode::SPACE),
+        Key::Return => Some(Keycode::RETURN),
+        Key::Escape => Some(Keycode::ESCAPE),
+        Key::Tab => Some(Keycode::TAB),
+        Key::Backspace => Some(Keycode::BACKSPACE),
+        Key::A => Some(Keycode::A),
+        Key::B => Some(Keycode::B),
+        Key::C => Some(Keycode::C),
+        Key::D => Some(Keycode::D),
+        Key::E => Some(Keycode::E),
+        Key::F => Some(Keycode::F),
+        Key::G => Some(Keycode::G),
+        Key::H => Some(Keycode::H),
+        Key::I => Some(Keycode::I),
+        Key::J => Some(Keycode::J),
+        Key::K => Some(Keycode::K),
+        Key::L => Some(Keycode::L),
+        Key::M => Some(Keycode::M),
+        Key::N => Some(Keycode::N),
+        Key::O => Some(Keycode::O),
+        Key::P => Some(Keycode::P),
+        Key::Q => Some(Keycode::Q),
+        Key::R => Some(Keycode::R),
+        Key::S => Some(Keycode::S),
+        Key::T => Some(Keycode::T),
+        Key::U => Some(Keycode::U),
+        Key::V => Some(Keycode::V),
+        Key::W => Some(Keycode::W),
+        Key::X => Some(Keycode::X),
+        Key::Y => Some(Keycode::Y),
+        Key::Z => Some(Keycode::Z),
+        Key::LShift => Some(Keycode::LSHIFT),
+        Key::RShift => Some(Keycode::RSHIFT),
+        Key::LCtrl => Some(Keycode::LCTRL),
+        Key::RCtrl => Some(Keycode::RCTRL),
+        Key::LAlt => Some(Keycode::LALT),
+        Key::RAlt => Some(Keycode::RALT),
         _ => None,
     }
 }
