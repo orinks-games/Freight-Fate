@@ -350,7 +350,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Relaxed pacing passes about ten minutes of road and clock each real minute, with more response time and gentler consequences. Standard moves twice as fast. Real time follows the clock at real speed.",
             "Change pacing mid-drive from the pause menu. It begins when the truck next stops. Legal hours and time remaining on a deadline stay intact.",
             "Choose simulated or available live weather, traffic, and parking separately from online sharing. Fuel prices can use the weekly national diesel average with regional differences or simulated regional prices.",
-            "Adjust music, radio, engine, weather, and gameplay cues separately if one covers another. Lower game sounds during speech turns the engine, weather, and radio to half volume while the road voice speaks.",
+            "Adjust music, radio, engine, road noise, weather, and gameplay cues separately if one covers another. Lower game sounds during speech turns the engine, weather, and radio to half volume while the road voice speaks.",
             "Driving speech chooses Standard, Quiet, or Urgent only announcements. Readouts still answer when asked. Place names and roadside chatter have separate controls.",
             "You can choose a separate driving event voice.",
         ],

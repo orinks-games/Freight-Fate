@@ -114,7 +114,7 @@ When you first launch the game, it asks how much driving assistance you'd like. 
 
 ### Starting your career
 
-Choose New career on the main menu and enter your name. Then pick a home region, a home city in it, and a carrier that hires there. The last list also has the owner-operator start. A company supplies your equipment and covers routine equipment costs. If you start as an owner-operator, those bills are yours. Keep that difference in mind when planning how much money you need between loads.
+Choose New career on the main menu and enter your name. Then pick a home country, a region or a Canadian province or territory, a home city in it, and a carrier that hires there. The last list also has the owner-operator start. A company supplies your equipment and covers routine equipment costs. If you start as an owner-operator, those bills are yours. Keep that difference in mind when planning how much money you need between loads.
 
 Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own region, and Canada has a region for each province group: Alberta, the Atlantic provinces, British Columbia, Ontario, Quebec, Saskatchewan and Manitoba, and the Yukon and Northwest Territories. Only Canadian carriers hire in Canada, and only US carriers hire in the United States. In the Yukon and the Northwest Territories, Liard River Freight is the one carrier. A Canadian career has its own owner-operator start, leased to Longspur Transport, and its training list has no doubles or LCV course, since no Canadian lane offers that freight. A town where nothing ships a load a new driver can take isn't offered as a home.
 
@@ -1297,19 +1297,20 @@ This is where you change units, transmission, and eligible shortcuts. Open Keybo
 
 ### Audio settings
 
-If one sound is covering another, adjust that sound's volume rather than lowering everything at once. Music, radio, engine sounds, and driving cues have separate settings. Lane and edge cue volume lets you make the guidance easier to hear without changing the whole mix.
+If one sound is covering another, adjust that sound's volume rather than lowering everything at once. Music, radio, engine sounds, road noise, and driving cues have separate settings. Lane and edge cue volume lets you make the guidance easier to hear without changing the whole mix.
 
 | Setting | Purpose |
 | --- | --- |
 | Master volume | Overall game volume. |
-| Gameplay cues volume | Horn, alerts, road, facility, and gameplay cue sounds. |
+| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, wind at the open window, facility and other gameplay cue sounds. |
 | Lane and edge cue volume | Make rumble strips, shoulder sounds, the lane locator, and hairpin warning bars easier to hear. This works alongside Gameplay cues volume and adjusts only these road cues. Quieter keeps them below the engine, Standard brings them to its level, and Louder helps them stand out. Assistance presets leave your choice unchanged. |
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
 | Outside sounds volume | Birds by day, insects at night, and the rivers you pass. Raising the driver window muffles them. |
+| Road noise volume | The steady sound of the tires on the road. It rises with speed. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
-| Engine sounds volume | Engine start, shutdown, and running engine sounds. |
+| Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
 | Engine sound | Real plays the engine recorded from a working truck cab, following the RPM through its range. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
 | Engine brake sound | Recorded, the default, plays the real engine brake growl. Classic plays the synthesized growl from earlier versions. Changes apply at once, even while driving. |
 | Music volume | Menu and facility background music volume. |
@@ -1509,7 +1510,7 @@ You are in Canada with Units on Automatic, the default. Back in the United State
 
 ### Can I start a career in Canada?
 
-Yes. Choose a Canadian home region when you start a new career. Thirteen Canadian carriers hire there, and the Canadian owner-operator start leases you to Longspur Transport. See [Starting your career](#starting-your-career).
+Yes. Choose Canada as your home country when you start a new career, then a province or territory. Thirteen Canadian carriers hire there, and the Canadian owner-operator start leases you to Longspur Transport. See [Starting your career](#starting-your-career).
 
 ### Why didn't my load go to a Canadian town from here?
 

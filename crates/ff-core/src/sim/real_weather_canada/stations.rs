@@ -62,7 +62,7 @@ impl EcccFetcher {
             }
         }
         let read = self
-            .get_json(&station_list_url())
+            .get_json("station list", &station_list_url())
             .map(|doc| parse_station_list(&doc));
         let mut state = lock_unpoisoned(&self.station_list);
         match read {
@@ -94,7 +94,7 @@ impl EcccFetcher {
     /// alert is in effect at the point. A failed read is no.
     fn alert_says_freezing(&self, lat: f64, lon: f64) -> bool {
         let now = (self.wall_clock)();
-        self.get_json(&canada_alerts_url(lat, lon))
+        self.get_json("alerts", &canada_alerts_url(lat, lon))
             .map(|doc| {
                 parse_canada_alerts(&doc, now)
                     .iter()
@@ -117,7 +117,10 @@ impl EcccFetcher {
         let mut coded: Option<(Station, SwobReading)> = None;
         for (station, miles) in nearest_stations(list, lat, lon) {
             let reading = match self
-                .get_json(&station_observation_url(&station.id))
+                .get_json(
+                    &format!("station {}", station.id),
+                    &station_observation_url(&station.id),
+                )
                 .and_then(|doc| parse_swob(&doc))
             {
                 Ok(reading) => reading,

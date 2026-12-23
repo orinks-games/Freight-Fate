@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Road noise volume in Settings, Audio sets the steady sound of the tires on the road.** Learn game sounds plays it under Road noise.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
 - **Delete account in the Online menu opens the orinks.net account deletion page.**
@@ -27,6 +28,7 @@
 - **Alaska Marine Highway ferries carry trucks to Juneau, Ketchikan, Haines and Skagway.** Some loads ride them, and an empty truck can cross too.
 - **The map now follows the Alaska Highway from Blaine through Prince George and Dawson Creek to Whitehorse,** on the real roads, bends and towns.
 - **The map now reaches Fort McMurray, Yellowknife, Prince Rupert, Stewart and Dawson City.** The Deh Cho Bridge charges trucks going north.
+- **Forks, Washington is on the map, and US-101 now runs all the way round the Olympic Peninsula.** Forks ships lumber from its sawmill.
 - **The map now crosses western Canada,** from Vancouver to Winnipeg on the Trans-Canada and Yellowhead highways, with six more border crossings.
 - **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
 - **The map now joins Winnipeg to Thunder Bay, Sault Ste. Marie, Timmins and North Bay** on Highways 17 and 11.
@@ -115,6 +117,7 @@
 - **The Radio app lists Favorites, Search stations and the station lists before the streamer-safe and music source lines.**
 - **Stations in range shows 25 stations at a time, like search results.** Page Down moves to the next page.
 - **A radio tune that crosses into another category names it first.** Stepping past your last favorite says "Terrestrial" before the station.
+- **A new career now starts with Home country, then a US region or a Canadian province or territory.** Each Canadian row's help says which it is.
 - **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
 - **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
@@ -188,6 +191,9 @@
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
 - **Radio search lists local stations you can hear before web streams.** Searching WBEZ near Chicago now finds the Chicago station first.
 - **The radio help now points to the Radio app for your playlists folder,** not a Radio status screen that was removed.
+- **A brief network fault no longer makes the game say the live weather check failed.** Each check asks again before it gives up.
+- **After you cross into a new place, the Weather app keeps the last report's age until live weather answers there.** It no longer says the age is unavailable.
+- **Driving from British Columbia into Washington, live weather answers right after the border.** The first stretch no longer stays on the Canadian reading.
 
 - **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
 - **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.

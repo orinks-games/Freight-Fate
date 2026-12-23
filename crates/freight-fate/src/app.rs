@@ -336,6 +336,12 @@ pub struct DrivingObservation {
     /// "Barrie-Oro, 6.1 mi, code, station 6151064" ("none" with no live
     /// report or no station).
     pub weather_station: String,
+    /// The weather source as the trip last reported it (live, loading,
+    /// last_known, fallback or simulated) and where the live checks for the
+    /// truck's position stand (untried, first_check, rechecking, answered,
+    /// held, too_old, failed, or none).
+    pub weather_source: &'static str,
+    pub weather_check: &'static str,
     /// What is alive outside, and the bed playing for it ("none" if quiet).
     pub outside: ff_core::sim::outside::OutsideScene,
     pub outside_bed: &'static str,
@@ -676,6 +682,11 @@ impl PlayerInputFrame<'_> {
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
         self.app.driving_observation()
+    }
+
+    /// The volume buses as they stand, for `observe`.
+    pub fn audio_mix(&self) -> Option<crate::audio::Buses> {
+        self.app.ctx.audio.mix()
     }
 
     /// The crossing of the load under way, for `status`: at the wheel on
@@ -1605,6 +1616,8 @@ impl App {
             frost_level: drive.cab.windshield_frost(),
             fog_level: drive.cab.windshield_fog(),
             weather_service: drive.trip.weather.live_service(),
+            weather_source: drive.trip.weather_source_status,
+            weather_check: drive.trip.weather.live_check_key(),
             weather_station: drive.trip.weather.live_report().map_or_else(
                 || "none".to_string(),
                 ff_core::sim::weather_report::describe_station,
