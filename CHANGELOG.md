@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Career stats now opens on where you are, such as “Location: Halifax, Nova Scotia.”** The Continue row names the state or province too.
 - **Road noise volume in Settings, Audio sets the steady sound of the tires on the road.** Learn game sounds plays it under Road noise.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.

@@ -10922,6 +10922,10 @@ msgstr "{name}で"
 msgid "at {name} in {city}"
 msgstr "{city}の{name}にいます"
 
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "{state}の{name}にいます"
+
 #. placeholders: {city}
 msgid "in the {city} service area"
 msgstr "{city} 周辺にいます"
@@ -22481,6 +22485,10 @@ msgstr "、最高レベル"
 #. one clause of a longer line
 msgid "top level"
 msgstr "最高レベル"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "現在地: {city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"

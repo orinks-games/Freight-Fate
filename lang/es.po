@@ -12303,6 +12303,10 @@ msgstr "en {name}"
 msgid "at {name} in {city}"
 msgstr "en {name}, en {city}"
 
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "en {name}, en {state}"
+
 #. placeholders: {city}
 msgid "in the {city} service area"
 msgstr "en la zona de servicio de {city}"
@@ -24717,6 +24721,10 @@ msgstr ", nivel máximo"
 #. one clause of a longer line
 msgid "top level"
 msgstr "nivel máximo"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "Ubicación: {city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"

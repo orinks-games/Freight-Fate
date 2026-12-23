@@ -533,9 +533,12 @@ pub fn career_location(ctx: &GameContext, profile: &Profile) -> String {
     }
     if profile.is_unassigned_company_driver() {
         // No truck to be parked: the driver is just in the city.
-        return format!("in {}", ctx.world.spoken_city(&profile.current_city, None));
+        return format!(
+            "in {}",
+            ctx.world.spoken_city(&profile.current_city, Some(true))
+        );
     }
-    profile.parked_at(ctx.world).phrase(ctx.world)
+    profile.parked_at(ctx.world).located_phrase(ctx.world)
 }
 
 /// `Mon D, YYYY at H:MM AM` for a save file's modification time.
