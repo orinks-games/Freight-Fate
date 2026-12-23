@@ -480,8 +480,9 @@ fn add_place(dests: &mut Vec<String>, place: String) {
 }
 
 /// Equal, or one letter added, dropped or changed, in names long enough
-/// (8 letters) that a one-letter difference is not two real places.
-fn one_letter_apart(a: &str, b: &str) -> bool {
+/// (8 letters) that a one-letter difference is not two real places. The
+/// refresh gate uses it too, to tell a dropped duplicate from a lost place.
+pub fn one_letter_apart(a: &str, b: &str) -> bool {
     let a: Vec<char> = a.to_lowercase().chars().collect();
     let b: Vec<char> = b.to_lowercase().chars().collect();
     if a.len().min(b.len()) < 8 || a.len().abs_diff(b.len()) > 1 {

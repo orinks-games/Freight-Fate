@@ -17,6 +17,7 @@ use ff_core::data::grades::road_class;
 use serde_json::Value;
 
 use super::legview::{self as lv, Posting};
+use crate::world::osm::exits::discover::one_letter_apart;
 use crate::world::osm::exits::sign_text::place_key;
 
 #[derive(Debug)]
@@ -469,12 +470,14 @@ fn signs(x: &Value) -> String {
 }
 
 /// Whether two readings of one exit's signs say the same words: the name
-/// and the road fold the same, and the places fold to the same set. A
-/// dropped duplicate counts only when every new place is one of the old
-/// places and none of the old ones is lost.
+/// and the road fold the same (`place_key`), every new place is one of the
+/// old places, and every old place the new sign lacks was a duplicate of
+/// one it kept: the same words, or one letter apart the way the exit tools
+/// merge two spellings ("Highstown" beside "Hightstown"). A place dropped
+/// outright ("Hartford" off a New Haven sign) is a change.
 fn same_sign_words(old: &Value, new: &Value) -> bool {
     let text = |x: &Value, k: &str| place_key(x.get(k).and_then(Value::as_str).unwrap_or(""));
-    let places = |x: &Value| -> std::collections::BTreeSet<String> {
+    let places = |x: &Value| -> Vec<String> {
         x.get("destinations")
             .and_then(Value::as_array)
             .into_iter()
@@ -484,9 +487,13 @@ fn same_sign_words(old: &Value, new: &Value) -> bool {
             .filter(|p| !p.is_empty())
             .collect()
     };
+    let (was, now) = (places(old), places(new));
     text(old, "name") == text(new, "name")
         && text(old, "via") == text(new, "via")
-        && places(old) == places(new)
+        && now.iter().all(|p| was.contains(p))
+        && was
+            .iter()
+            .all(|p| now.contains(p) || now.iter().any(|q| one_letter_apart(p, q)))
 }
 
 /// The exit, stop and name rules on one leg.

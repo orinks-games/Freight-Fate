@@ -270,7 +270,20 @@ fn a_sign_that_says_the_same_words_is_respelled_not_changed() {
             exit(json!(["Lebanon"]), "US 377; OK 99"),
             "name-respelled",
         ),
+        (
+            exit(json!(["Hightstown", "Freehold", "Highstown"]), "NJ 33"),
+            exit(json!(["Hightstown", "Freehold"]), "NJ 33"),
+            "name-respelled",
+        ),
         // A new place, a lost place, or a new road: the words changed.
+        (
+            exit(
+                json!(["New Haven", "New York City", "Hartford"]),
+                "I 91 South",
+            ),
+            exit(json!(["New Haven", "New York City"]), "I 91 South"),
+            "name-changed",
+        ),
         (
             exit(json!(["Lebanon"]), "OH 48"),
             exit(json!(["Lebanon", "Morrow"]), "OH 48"),
