@@ -277,75 +277,91 @@
         "miles": 5892.0,
         "spoken_share": 0.982,
         "unspoken_share": 0.018,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0002
       },
       "British Columbia": {
         "miles": 9414.4,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0008
       },
       "Manitoba": {
         "miles": 3038.1,
         "spoken_share": 0.72,
         "unspoken_share": 0.28,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0001
       },
       "New Brunswick": {
         "miles": 1922.3,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0118
       },
       "Newfoundland and Labrador": {
         "miles": 1487.0,
         "spoken_share": 0.0,
         "unspoken_share": 1.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0006
       },
       "Northwest Territories": {
         "miles": 734.8,
         "spoken_share": 0.0,
         "unspoken_share": 1.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0
       },
       "Nova Scotia": {
         "miles": 918.6,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0032
       },
       "Ontario": {
         "miles": 9131.6,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0011
       },
       "Prince Edward Island": {
         "miles": 197.4,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0846
       },
       "Quebec": {
         "miles": 4999.1,
         "spoken_share": 0.994,
         "unspoken_share": 0.006,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0
       },
       "Saskatchewan": {
         "miles": 3074.4,
         "spoken_share": 1.0,
         "unspoken_share": 0.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0003
       },
       "Yukon": {
         "miles": 2025.8,
         "spoken_share": 0.0,
         "unspoken_share": 1.0,
-        "missing_share": 0.0
+        "missing_share": 0.0,
+        "carried_share": 0.0
       }
     },
-    "accessed": "2026-12-22"
+    "carried": {
+      "kind": "assumed: a sample every 0.1 mi that falls in no outline (open water, the line itself, a gap between two files) keeps the run before it; carried_share is that fill's share of each province's miles, and samples_share its share of all samples",
+      "samples_share": 0.0014
+    },
+    "accessed": "2026-12-23"
   }
 }

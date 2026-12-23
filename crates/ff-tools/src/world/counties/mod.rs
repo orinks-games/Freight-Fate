@@ -196,14 +196,18 @@ struct RegionTally {
     /// Miles on legs with no archived road to read, by the leg's own
     /// state and province miles.
     missing_mi: f64,
+    /// Miles of samples that fell in no outline and kept the run before
+    /// them: an assumed fill, not a reading.
+    carried_mi: f64,
     spoken_lines: usize,
     silent_lines: usize,
     samples: Vec<String>,
 }
 
-/// `(at_mi, county index)` runs along one leg, with the samples taken and
-/// how many of them fell in no county.
-type LegRuns = (Vec<(f64, usize)>, usize, usize);
+/// `(at_mi, county index)` runs along one leg, with the samples taken, how
+/// many of them fell in no county, and the county each such sample carried
+/// on (none before the first run).
+type LegRuns = (Vec<(f64, usize)>, usize, usize, Vec<usize>);
 
 /// The county runs along one leg; empty when no sample lands in any county.
 fn leg_runs(line: &LegLine, leg_miles: f64, lookup: &Lookup) -> LegRuns {
@@ -215,12 +219,16 @@ fn leg_runs(line: &LegLine, leg_miles: f64, lookup: &Lookup) -> LegRuns {
     let steps = (leg_miles / STEP_MI).ceil().max(1.0) as usize;
     let mut runs: Vec<(f64, usize)> = Vec::new();
     let (mut samples, mut missed) = (0, 0);
+    let mut carried = Vec::new();
     let mut last: Option<(f64, usize)> = None;
     for k in 0..=steps {
         let mile = (k as f64 * STEP_MI).min(leg_miles);
         samples += 1;
         let Some(here) = county_at(mile) else {
             missed += 1;
+            if let Some((_, before)) = last {
+                carried.push(before);
+            }
             continue;
         };
         match last {
@@ -250,7 +258,7 @@ fn leg_runs(line: &LegLine, leg_miles: f64, lookup: &Lookup) -> LegRuns {
         }
         last = Some((mile, here));
     }
-    (runs, samples, missed)
+    (runs, samples, missed, carried)
 }
 
 fn leg_id(leg: &Value) -> String {
@@ -328,7 +336,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             record: d.record,
             name: d.spoken,
             region: d.province,
-            source,
+            source: d.source.unwrap_or(source),
             shape: d.shape,
         }
     };
@@ -428,9 +436,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         let had_archive = result.is_some();
         let runs = match result {
-            Some((runs, leg_samples, leg_missed)) => {
+            Some((runs, leg_samples, leg_missed, carried)) => {
                 samples += leg_samples;
                 missed += leg_missed;
+                for i in carried {
+                    let region = lookup.counties[i].region.to_string();
+                    tally.entry(region).or_default().carried_mi += STEP_MI;
+                }
                 runs
             }
             None => {
@@ -571,6 +583,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     "spoken_share" => crate::world::layers::round(share(t.spoken_mi), 3),
                     "unspoken_share" => crate::world::layers::round(share(t.unspoken_mi), 3),
                     "missing_share" => crate::world::layers::round(share(t.missing_mi), 3),
+                    "carried_share" => crate::world::layers::round(share(t.carried_mi), 4),
                 }),
             );
         }
@@ -583,7 +596,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "kind" => "read: the local area each Canadian mile lies in, from the \
                            boundary files named in each run's source",
                 "provinces" => Value::Object(provinces),
-                "accessed" => "2026-12-22",
+                "carried" => Value::Object(crate::pyobj! {
+                    "kind" => "assumed: a sample every 0.1 mi that falls in no outline (open \
+                               water, the line itself, a gap between two files) keeps the run \
+                               before it; carried_share is that fill's share of each \
+                               province's miles, and samples_share its share of all samples",
+                    "samples_share" => crate::world::layers::round(
+                        if samples == 0 { 0.0 } else { missed as f64 / samples as f64 },
+                        4,
+                    ),
+                }),
+                "accessed" => "2026-12-23",
             }),
         );
     }
@@ -650,7 +673,7 @@ mod tests {
         // Due east along latitude 0.5, from lon -0.5 to 0.5.
         let line = LegLine::new(vec![(0.5, -0.5), (0.5, 0.5)]);
         let miles = line.length_m() / geo::M_PER_MI;
-        let (runs, _, missed) = leg_runs(&line, miles, &lookup);
+        let (runs, _, missed, _) = leg_runs(&line, miles, &lookup);
         assert_eq!(missed, 0);
         assert_eq!(runs.len(), 2);
         assert_eq!(runs[0], (0.0, 0));

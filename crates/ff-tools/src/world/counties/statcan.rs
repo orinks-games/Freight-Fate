@@ -33,6 +33,9 @@ pub struct Division {
     pub record: String,
     pub spoken: Option<String>,
     pub province: &'static str,
+    /// A source of its own, in place of its file's (a dissolved village
+    /// read as the municipality that took it in).
+    pub source: Option<&'static str>,
     pub shape: Polygon,
 }
 
@@ -165,6 +168,7 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
                 .join(" "),
             spoken: spoken_division(&prop("CDNAME"), &prop("CDTYPE"), &prop("PRUID")),
             province: province(&prop("PRUID")),
+            source: None,
             shape: Polygon { rings, bbox },
         });
     }

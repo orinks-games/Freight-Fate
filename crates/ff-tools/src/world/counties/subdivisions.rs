@@ -32,9 +32,9 @@
 //! is on record as having no municipality. Saskatchewan's unorganized north
 //! is the Northern Saskatchewan Administration District.
 //!
-//! The census is the 2021 one. A village that has dissolved since is left
-//! out (see [`DISSOLVED`]), so its ground reads as the municipality that
-//! took it in.
+//! The census is the 2021 one. A village that has dissolved since is read
+//! as the municipality that took it in, with the source that says so (see
+//! [`DISSOLVED`]).
 
 use std::path::Path;
 
@@ -144,25 +144,46 @@ const ALBERTA_IMPROVEMENT_DISTRICTS: &[(&str, &str)] = &[
 ];
 
 /// Villages in the 2021 census that have dissolved since, by province
-/// code, name and type. Each is left out, so the samples over it carry on
-/// the run of the municipality around it, which is the one that took it
-/// in:
-///
-/// - Hythe became a hamlet in the County of Grande Prairie (Alberta
-///   Municipal Affairs, Hythe viability report; not among the villages in
-///   Alberta's Municipal Codes 2026).
-/// - Findlater became a special service area of the Rural Municipality of
-///   Dufferin on 2022-01-01 (Saskatchewan Gazette, 2021-12-17, p. 3798).
-/// - Plunkett did the same in the Rural Municipality of Viscount on
-///   2022-04-01 (Saskatchewan Gazette, 2022-03-04, p. 529).
-///
-/// Neither Saskatchewan village is in Elections Saskatchewan's "Directory
-/// of Communities" (January 2025). Only the villages on the game's roads
-/// were checked against the current lists.
-pub const DISSOLVED: &[(&str, &str, &str)] = &[
-    ("48", "Hythe", "VL"),
-    ("47", "Findlater", "VL"),
-    ("47", "Plunkett", "VL"),
+/// code, name and type, with the municipality that took each in and the
+/// source that says so. The village's census outline is kept and read as
+/// that municipality, with this source on its run. Only the villages on the
+/// game's roads were checked against the current lists: Alberta's
+/// Municipal Codes 2026 and Elections Saskatchewan's "Directory of
+/// Communities" (January 2025), neither of which lists these three.
+pub const DISSOLVED: &[(&str, &str, &str, &str, &str)] = &[
+    (
+        "48",
+        "Hythe",
+        "VL",
+        "the County of Grande Prairie",
+        "Derived: the Village of Hythe's outline from Statistics Canada's 2021 census \
+         subdivisions (Esri Canada's copy, read 2026-12-22), read as the County of Grande \
+         Prairie, which took it in as a hamlet (Alberta Municipal Affairs, Hythe viability \
+         report, alberta.ca; Hythe is not among the villages in Alberta's Municipal Codes \
+         2026, open.alberta.ca), read 2026-12-23.",
+    ),
+    (
+        "47",
+        "Findlater",
+        "VL",
+        "the Rural Municipality of Dufferin",
+        "Derived: the Village of Findlater's outline from Statistics Canada's 2021 census \
+         subdivisions (Esri Canada's copy, read 2026-12-22), read as the Rural Municipality \
+         of Dufferin No. 190, which took it in as a special service area on 2022-01-01 (The \
+         Saskatchewan Gazette, 2021-12-17, p. 3798; not in Elections Saskatchewan's Directory \
+         of Communities, January 2025), read 2026-12-23.",
+    ),
+    (
+        "47",
+        "Plunkett",
+        "VL",
+        "the Rural Municipality of Viscount",
+        "Derived: the Village of Plunkett's outline from Statistics Canada's 2021 census \
+         subdivisions (Esri Canada's copy, read 2026-12-22), read as the Rural Municipality \
+         of Viscount No. 341, which took it in as a special service area on 2022-04-01 (The \
+         Saskatchewan Gazette, 2022-03-04, p. 529; not in Elections Saskatchewan's Directory \
+         of Communities, January 2025), read 2026-12-23.",
+    ),
 ];
 
 /// "Corman Park No. 344" without its number: the number is the province's
@@ -287,13 +308,13 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
             prop("CSDTYPE"),
             prop("PRUID"),
         );
-        if DISSOLVED
+        let dissolved = DISSOLVED
             .iter()
-            .any(|&(p, n, t)| p == pruid && n == name && t == kind)
-        {
-            continue;
-        }
-        let spoken = spoken_subdivision(&uid, &name, &kind);
+            .find(|&&(p, n, t, _, _)| p == pruid && n == name && t == kind);
+        let spoken = match dissolved {
+            Some(&(_, _, _, took_in, _)) => Some(took_in.to_string()),
+            None => spoken_subdivision(&uid, &name, &kind),
+        };
         let wanted = match pruid.as_str() {
             "46" | "47" | "48" => true,
             "35" => spoken.is_some(),
@@ -314,6 +335,7 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
             record: format!("{name} ({kind})"),
             spoken,
             province: province(&pruid),
+            source: dissolved.map(|d| d.4),
             shape: Polygon { rings, bbox },
         });
     }
@@ -428,6 +450,16 @@ mod tests {
         // Reserves and unorganized land are recorded, not spoken.
         assert_eq!(said("Siksika 146", "IRI", "48"), None);
         assert_eq!(said("Division No. 23, Unorganized", "NO", "46"), None);
+    }
+
+    #[test]
+    fn a_dissolved_village_names_the_municipality_that_took_it_in() {
+        for &(_, village, kind, took_in, source) in DISSOLVED {
+            assert_eq!(kind, "VL", "{village}");
+            assert!(took_in.starts_with("the "), "{village}: {took_in}");
+            assert!(source.starts_with("Derived: "), "{village}: {source}");
+            assert!(source.contains(village), "{village}: {source}");
+        }
     }
 
     #[test]

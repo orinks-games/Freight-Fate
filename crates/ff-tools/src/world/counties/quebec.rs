@@ -128,6 +128,7 @@ pub fn read(mrc_path: &Path, munic_path: &Path) -> Result<Vec<Division>> {
                 spoken_municipality(&name, &designation)
             },
             province: "Quebec",
+            source: None,
             shape,
         });
     }
@@ -141,6 +142,7 @@ pub fn read(mrc_path: &Path, munic_path: &Path) -> Result<Vec<Division>> {
             spoken: Some(spoken_mrc(&name)),
             record: format!("{name} (MRC)"),
             province: "Quebec",
+            source: None,
             shape,
         });
     }
