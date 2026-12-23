@@ -76,7 +76,8 @@ pub use touch_menu_gestures::{MenuCommandPickerState, MenuGestureGroupState, Men
 pub use touch_practice::{TouchLeave, TouchLeaveEvent, TouchPracticeOfferState};
 
 pub use crate::states::main_menu_career::{
-    region_menu_name, CareerStartState, HomeCityState, HomeTerminalState,
+    region_menu_name, CareerStartState, HomeCityState, HomeCountry, HomeCountryState,
+    HomeTerminalState,
 };
 pub use crate::states::main_menu_help::{
     controls_help_page, help_page, help_pages, render_help_line, HelpState, HELP_PAGES,
@@ -532,9 +533,12 @@ pub fn career_location(ctx: &GameContext, profile: &Profile) -> String {
     }
     if profile.is_unassigned_company_driver() {
         // No truck to be parked: the driver is just in the city.
-        return format!("in {}", ctx.world.spoken_city(&profile.current_city, None));
+        return format!(
+            "in {}",
+            ctx.world.spoken_city(&profile.current_city, Some(true))
+        );
     }
-    profile.parked_at(ctx.world).phrase(ctx.world)
+    profile.parked_at(ctx.world).located_phrase(ctx.world)
 }
 
 /// `Mon D, YYYY at H:MM AM` for a save file's modification time.
@@ -831,7 +835,7 @@ impl TextEntry for NameEntryState {
             trimmed => trimmed.to_string(),
         };
         ctx.audio.play("ui/menu_select");
-        ctx.push_state(HomeTerminalState::new(ctx, &name));
+        ctx.push_state(HomeCountryState::new(ctx, &name));
     }
 }
 

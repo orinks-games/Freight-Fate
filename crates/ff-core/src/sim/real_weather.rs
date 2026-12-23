@@ -22,7 +22,7 @@
 //! `_default_fetch` machinery); tests inject a `fetch` closure exactly as the
 //! Python tests did, plus the monotonic and wall clocks.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
 use std::time::Instant;
@@ -40,6 +40,8 @@ pub use super::weather_report::ObservationDetails;
 pub use super::weather_service::WeatherService;
 
 use super::real_weather_canada::{map_condition_canada, EcccFetcher};
+pub use check_state::{CheckEnd, CheckEvent, CheckNote, LiveCheck};
+pub use retry::RetryPolicy;
 
 pub const API_ROOT: &str = "https://api.weather.gov";
 /// NWS asks every client to identify itself; a contact URL is recommended.
@@ -235,6 +237,7 @@ impl Drop for FetchSlot {
 pub struct NwsFetcher {
     transport: Arc<dyn HttpTransport>,
     wall_clock: Clock,
+    retry: RetryPolicy,
     station_cache: Mutex<HashMap<String, Vec<String>>>,
     station_pick: Mutex<HashMap<String, usize>>,
 }
@@ -244,6 +247,7 @@ impl NwsFetcher {
         Self {
             transport,
             wall_clock: wall_clock(),
+            retry: RetryPolicy::real(),
             station_cache: Mutex::new(HashMap::new()),
             station_pick: Mutex::new(HashMap::new()),
         }
@@ -255,14 +259,26 @@ impl NwsFetcher {
         self
     }
 
+    /// Replace the clock and the sleep a retry inside a check uses.
+    pub fn with_retry_policy(mut self, policy: RetryPolicy) -> Self {
+        self.retry = policy;
+        self
+    }
+
     /// Wrap the fetcher as the provider's `fetch` callable.
     pub fn fetch_fn(self: Arc<Self>) -> FetchFn {
         Arc::new(move |lat, lon| self.default_fetch(lat, lon))
     }
 
-    /// Fetch and decode a JSON document from the NWS API. Errors on failure.
-    pub fn get_json(&self, url: &str) -> Result<Value, TransportError> {
-        self.transport.get_json(
+    /// Fetch and decode a JSON document from the NWS API, asking again
+    /// after a passing fault ([`retry`]). `link` names the request in the
+    /// log. Errors on failure.
+    pub fn get_json(&self, link: &str, url: &str) -> Result<Value, TransportError> {
+        retry::get_json(
+            self.transport.as_ref(),
+            &self.retry,
+            "NWS",
+            link,
             url,
             &[
                 ("User-Agent", USER_AGENT),
@@ -304,7 +320,10 @@ impl NwsFetcher {
             return Ok(cached.clone());
         }
         let point = self
-            .get_json(&format!("{API_ROOT}/points/{}", Self::point_path(lat, lon)))
+            .get_json(
+                "points lookup",
+                &format!("{API_ROOT}/points/{}", Self::point_path(lat, lon)),
+            )
             .map_err(|e| format!("points lookup: {}", e.message))?;
         let stations_url = point
             .pointer("/properties/observationStations")
@@ -312,7 +331,7 @@ impl NwsFetcher {
             .map(py_str)
             .ok_or("point has no observationStations")?;
         let stations = self
-            .get_json(&stations_url)
+            .get_json("station list", &stations_url)
             .map_err(|e| format!("station list: {}", e.message))?;
         let station_urls: Vec<String> = stations
             .get("observationStations")
@@ -363,7 +382,9 @@ impl NwsFetcher {
             let Some(url) = urls.get(i) else {
                 continue;
             };
-            let fetched = self.get_json(url).map_err(|e| e.message);
+            let fetched = self
+                .get_json("latest observation", url)
+                .map_err(|e| e.message);
             let parsed = match fetched.and_then(|doc| {
                 let mut parsed = parse_observation(&doc)?;
                 parsed.details.station_distance_mi = parse::station_position(&doc)
@@ -425,16 +446,22 @@ struct Inner {
     // with request keys as aliases, so same-place keys share one fetch.
     obs_by_station: HashMap<String, CachedObservation>,
     station_for_key: HashMap<String, String>,
-    failed_at: HashMap<String, f64>,
-    inflight: HashSet<String>,
-    // Route segments currently in a stale-observation stretch, so the
-    // miss is logged once when the stretch starts rather than on every
-    // RETRY_AFTER_S retry until the station catches up.
-    stale_logged: HashSet<String>,
-    // The last failure logged per request key, so a stretch of identical
-    // failures writes one warning and a changed reason writes another,
-    // instead of one every RETRY_AFTER_S.
-    error_logged: HashMap<String, String>,
+    // Where each request key's checks stand: running or not, and how the
+    // last one ended (which also decides what is logged once per stretch).
+    checks: HashMap<String, LiveCheck>,
+}
+
+impl Inner {
+    fn check(&self, city: &str) -> LiveCheck {
+        self.checks.get(city).cloned().unwrap_or_default()
+    }
+
+    /// Move a key's check by `event`; what to log about it.
+    fn advance(&mut self, city: &str, event: CheckEvent) -> CheckNote {
+        let (state, note) = self.check(city).next(event);
+        self.checks.insert(city.to_string(), state);
+        note
+    }
 }
 
 /// How one worker run ended. The Python `_worker` returns nothing; this
@@ -649,7 +676,12 @@ impl RealWeatherProvider {
 
     /// Whether a network request for this location is actually in flight.
     pub fn refreshing(&self, city: &str) -> bool {
-        lock_unpoisoned(&self.ctx.inner).inflight.contains(city)
+        lock_unpoisoned(&self.ctx.inner).check(city).running()
+    }
+
+    /// Where this key's live weather checks stand.
+    pub fn check_state(&self, city: &str) -> LiveCheck {
+        lock_unpoisoned(&self.ctx.inner).check(city)
     }
 
     /// Age of the cached station observation, separate from fetch activity.
@@ -661,8 +693,9 @@ impl RealWeatherProvider {
 
     /// Whether the most recent completed refresh attempt failed.
     pub fn refresh_failed(&self, city: &str) -> bool {
-        let inner = lock_unpoisoned(&self.ctx.inner);
-        !inner.inflight.contains(city) && inner.failed_at.contains_key(city)
+        lock_unpoisoned(&self.ctx.inner)
+            .check(city)
+            .refresh_failed()
     }
 
     /// True when live data is not usable *and* a fetch has failed.
@@ -679,7 +712,7 @@ impl RealWeatherProvider {
         if Self::entry_for(&inner, city).is_some_and(|entry| Self::usable(&self.ctx, entry)) {
             return false;
         }
-        inner.failed_at.contains_key(city)
+        inner.check(city).last().failed_at().is_some()
     }
 
     /// Ensure fresh data for `city` is available or being fetched, from the
@@ -695,7 +728,7 @@ impl RealWeatherProvider {
         let station = Self::service_identity(service, lat, lon);
         {
             let mut inner = lock_unpoisoned(&self.ctx.inner);
-            if inner.inflight.contains(city) {
+            if inner.check(city).running() {
                 return;
             }
             if let Some(entry) = inner.obs_by_station.get(&station) {
@@ -704,16 +737,16 @@ impl RealWeatherProvider {
                     inner
                         .station_for_key
                         .insert(city.to_string(), station.clone());
-                    inner.failed_at.remove(city);
+                    if inner.check(city).last().failed_at().is_some() {
+                        inner.advance(city, CheckEvent::ServedByAnother);
+                    }
                     return;
                 }
             }
-            if let Some(failed) = inner.failed_at.get(city) {
-                if now - failed < RETRY_AFTER_S {
-                    return;
-                }
+            if !inner.check(city).may_start(now) {
+                return;
             }
-            inner.inflight.insert(city.to_string());
+            inner.advance(city, CheckEvent::Start);
         }
         let ctx = self.ctx.clone();
         let city = city.to_string();
@@ -792,164 +825,22 @@ impl WeatherProvider for RealWeatherProvider {
     fn observation_age_s(&mut self, city: &str) -> Option<f64> {
         RealWeatherProvider::observation_age_s(self, city)
     }
+
+    fn check_key(&mut self, city: &str) -> Option<&'static str> {
+        Some(self.check_state(city).key())
+    }
 }
 
-fn run_worker(
-    ctx: &WorkerContext,
-    service: WeatherService,
-    city: &str,
-    lat: f64,
-    lon: f64,
-) -> WorkerOutcome {
-    let station = RealWeatherProvider::service_identity(service, lat, lon);
-    let (fetch, label) = match service {
-        WeatherService::UnitedStates => (&ctx.fetch, "NWS"),
-        WeatherService::Canada => (ctx.canada_fetch.as_ref().unwrap_or(&ctx.fetch), "ECCC"),
-    };
-    let outcome = match fetch(lat, lon) {
-        Ok(fetched) => {
-            let observed_at = fetched.observed_at.unwrap_or_else(|| (ctx.wall_clock)());
-            let age_s = (ctx.wall_clock)() - observed_at;
-            if age_s > OUTAGE_HOLD_MAX_AGE_S {
-                // NWS answered fine, but the newest observation the station
-                // has on offer is older than OUTAGE_HOLD_MAX_AGE_S. This is
-                // an expected, routine condition for a dead or parked
-                // station -- not a fetch failure -- so it is handled in its
-                // own clause, ahead of the generic error handler, and never
-                // surfaces as a warning-with-traceback. Fall back like any
-                // other miss (any previously cached conditions keep serving
-                // for up to STALE_AFTER_S) but treat this as routine, not an
-                // error: no traceback, and only one log line per stretch of
-                // staleness -- not one every RETRY_AFTER_S until the station
-                // catches up.
-                let already_logged = {
-                    let mut inner = lock_unpoisoned(&ctx.inner);
-                    inner.failed_at.insert(city.to_string(), (ctx.clock)());
-                    inner.error_logged.remove(city);
-                    let already = inner.stale_logged.contains(city);
-                    inner.stale_logged.insert(city.to_string());
-                    already
-                };
-                if already_logged {
-                    WorkerOutcome::StaleSilent
-                } else {
-                    let age_min = age_s / 60.0;
-                    let limit_min = OUTAGE_HOLD_MAX_AGE_S / 60.0;
-                    log::info!(
-                        "Real weather for {city}: newest station observation is {age_min:.0} min \
-                         old (limit {limit_min:.0} min) -- holding previous conditions until a \
-                         newer reading arrives"
-                    );
-                    WorkerOutcome::StaleLogged
-                }
-            } else {
-                // Past OBSERVATION_MAX_AGE_S (and within the outage hold):
-                // served as last-known, noted once per stretch.
-                let held = age_s > OBSERVATION_MAX_AGE_S;
-                let kind = match service {
-                    WeatherService::UnitedStates => {
-                        map_condition(&fetched.text, fetched.wind_kmh, fetched.visibility_mi)
-                    }
-                    WeatherService::Canada => map_condition_canada(
-                        &fetched.text,
-                        fetched.wind_kmh,
-                        fetched.visibility_mi,
-                        fetched.temperature_c,
-                    ),
-                };
-                let already_noted = {
-                    let mut inner = lock_unpoisoned(&ctx.inner);
-                    // A held reading never replaces a newer one already
-                    // cached for the same place.
-                    let newer_cached = inner.obs_by_station.get(&station).is_some_and(|entry| {
-                        entry.observed_at >= observed_at && RealWeatherProvider::usable(ctx, entry)
-                    });
-                    if !(held && newer_cached) {
-                        inner.obs_by_station.insert(
-                            station.clone(),
-                            CachedObservation {
-                                kind,
-                                temperature_c: fetched.temperature_c,
-                                wind_kmh: fetched.wind_kmh,
-                                fetched_at: (ctx.clock)(),
-                                observed_at,
-                                details: ObservationDetails {
-                                    visibility_mi: fetched
-                                        .details
-                                        .visibility_mi
-                                        .or(fetched.visibility_mi),
-                                    ..fetched.details.clone()
-                                },
-                            },
-                        );
-                    }
-                    inner.station_for_key.insert(city.to_string(), station);
-                    inner.failed_at.remove(city);
-                    inner.error_logged.remove(city);
-                    if held {
-                        !inner.stale_logged.insert(city.to_string())
-                    } else {
-                        inner.stale_logged.remove(city);
-                        false
-                    }
-                };
-                if held {
-                    if !already_noted {
-                        let age_min = age_s / 60.0;
-                        log::info!(
-                            "Real weather for {city}: newest station observation is {age_min:.0} \
-                             min old -- serving it as last-known live weather ({label} {:?})",
-                            fetched.text
-                        );
-                    }
-                    return finish(ctx, city, WorkerOutcome::Held);
-                }
-                log::info!(
-                    "Real weather for {city}: {} ({label} {:?}, wind {:.0} km/h, temp {}, vis {})",
-                    kind.value(),
-                    fetched.text,
-                    fetched.wind_kmh,
-                    fetched
-                        .temperature_c
-                        .map(|t| format!("{t:.0}C"))
-                        .unwrap_or_else(|| "n/a".to_string()),
-                    fetched
-                        .visibility_mi
-                        .map(|v| format!("{v:.1}mi"))
-                        .unwrap_or_else(|| "n/a".to_string()),
-                );
-                WorkerOutcome::Cached
-            }
-        }
-        Err(err) => {
-            let repeat = {
-                let mut inner = lock_unpoisoned(&ctx.inner);
-                inner.failed_at.insert(city.to_string(), (ctx.clock)());
-                let repeat = inner.error_logged.get(city) == Some(&err);
-                inner.error_logged.insert(city.to_string(), err.clone());
-                repeat
-            };
-            if repeat {
-                WorkerOutcome::FailedSilent
-            } else {
-                log::warn!("Real weather fetch failed for {city}: {err}");
-                WorkerOutcome::Failed
-            }
-        }
-    };
-    finish(ctx, city, outcome)
-}
-
-/// End a worker run: the key is no longer in flight.
-fn finish(ctx: &WorkerContext, city: &str, outcome: WorkerOutcome) -> WorkerOutcome {
-    lock_unpoisoned(&ctx.inner).inflight.remove(city);
-    outcome
-}
-
+pub mod check_state;
 mod parse;
+mod worker;
+use worker::run_worker;
+pub mod retry;
 pub(crate) use parse::iso_timestamp;
 pub use parse::{parse_observation, temp_to_c, visibility_to_mi, wind_to_kmh};
 
+#[cfg(test)]
+mod reliability_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

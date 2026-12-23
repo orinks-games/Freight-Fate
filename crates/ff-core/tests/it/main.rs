@@ -52,6 +52,7 @@ mod data_low_clearances;
 mod data_mountain_northwest;
 mod data_nj_truck_routes;
 mod data_northeast;
+mod data_olympic_peninsula;
 mod data_pavement;
 mod data_place_names;
 mod data_regions;

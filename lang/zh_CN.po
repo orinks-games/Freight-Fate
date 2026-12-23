@@ -5179,23 +5179,38 @@ msgstr "太平洋西北部"
 msgid "Alberta"
 msgstr "艾伯塔省"
 
-msgid "Atlantic provinces"
-msgstr "大西洋各省"
-
 msgid "British Columbia"
 msgstr "不列颠哥伦比亚省"
+
+msgid "Manitoba"
+msgstr "曼尼托巴省"
+
+msgid "New Brunswick"
+msgstr "新不伦瑞克省"
+
+msgid "Newfoundland and Labrador"
+msgstr "纽芬兰与拉布拉多省"
+
+msgid "Nova Scotia"
+msgstr "新斯科舍省"
 
 msgid "Ontario"
 msgstr "安大略省"
 
+msgid "Prince Edward Island"
+msgstr "爱德华王子岛省"
+
 msgid "Quebec"
 msgstr "Quebec"
 
-msgid "Saskatchewan and Manitoba"
-msgstr "萨斯喀彻温省和曼尼托巴省"
+msgid "Saskatchewan"
+msgstr "萨斯喀彻温省"
 
-msgid "Yukon and Northwest Territories"
-msgstr "育空地区和西北地区"
+msgid "Nunavut"
+msgstr "努纳武特地区"
+
+msgid "Yukon"
+msgstr "育空地区"
 
 # same as English
 msgid "Richardson Highway"
@@ -9833,27 +9848,6 @@ msgid ""
 "{doubles_break_extra_min} extra minutes of work"
 msgstr "双挂车：甩下后挂车，停放转换台车，甩下前挂车，多出{doubles_break_extra_min}分钟工作"
 
-msgid "Yukon"
-msgstr "育空地区"
-
-msgid "Saskatchewan"
-msgstr "萨斯喀彻温省"
-
-msgid "Manitoba"
-msgstr "曼尼托巴省"
-
-msgid "New Brunswick"
-msgstr "新不伦瑞克省"
-
-msgid "Nova Scotia"
-msgstr "新斯科舍省"
-
-msgid "Prince Edward Island"
-msgstr "爱德华王子岛省"
-
-msgid "Newfoundland and Labrador"
-msgstr "纽芬兰与拉布拉多省"
-
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "这单货物已经预支过工资了。先把它送达。"
 
@@ -10818,6 +10812,10 @@ msgstr "在{name}"
 #. placeholders: {name}, {city}
 msgid "at {name} in {city}"
 msgstr "在{city}的{name}"
+
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "在{state}的{name}"
 
 #. placeholders: {city}
 msgid "in the {city} service area"
@@ -13154,6 +13152,10 @@ msgstr "电台已开启。"
 msgid "Tuned to {display_name}."
 msgstr "已调到{display_name}。"
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}。已调到{display_name}。"
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}。已调到{display_name}。"
@@ -15381,16 +15383,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -17399,13 +17401,6 @@ msgstr "模拟备用天气；无法获取实时天气"
 msgid "Simulated weather"
 msgstr "模拟天气"
 
-msgid "The report is less than a minute old"
-msgstr "观测数据是不到一分钟前的"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "观测数据是{minutes}{unit}前的"
-
 msgid "Live weather is updating for your current location"
 msgstr "正在更新你当前位置的实时天气"
 
@@ -17514,6 +17509,13 @@ msgstr "路面湿滑"
 
 msgid "strong crosswinds"
 msgstr "强侧风"
+
+msgid "The report is less than a minute old"
+msgstr "观测数据是不到一分钟前的"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "观测数据是{minutes}{unit}前的"
 
 msgid "cloudy"
 msgstr "多云"
@@ -17726,6 +17728,14 @@ msgid ""
 msgstr ""
 "每个弯道和街角，任何车道保持模式下都有。车道保持为部分或关闭、并且车道偏离警告开启时，它也会偏向一侧来纠正漂移。车道引导声音设为提示音时，发动机声留在中"
 "间，改由提示音偏向。转向引导一行可以反转打方向的方向。"
+
+msgid "Road noise"
+msgstr "路噪"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr "轮胎压过路面的声音。卡车一开动就响起，随车速升高。在“设置”、“音频”里的“路噪音量”调节大小。"
 
 msgid "Where you sit in the lane"
 msgstr "你在车道里的位置"
@@ -19731,6 +19741,9 @@ msgstr "收音机状态"
 msgid "What the radio is playing"
 msgstr "收音机在播什么"
 
+msgid "Radio app"
+msgstr "电台应用"
+
 msgid "Escape is the pause menu"
 msgstr "Escape是暂停菜单"
 
@@ -20214,10 +20227,14 @@ msgid ""
 "one to tune it."
 msgstr ""
 
-msgid "Every station that comes in here. Double tap one to tune it."
-msgstr "这里能收到的所有电台。双击某个电台收听。"
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
+msgstr "本地电台，加上在哪里都能收到的网络、AFN和国际电台。双击某个电台收听。"
 
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 msgid "Double tap tunes this station."
@@ -22182,6 +22199,10 @@ msgstr "，已是最高等级"
 #. one clause of a longer line
 msgid "top level"
 msgstr "最高等级"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "当前位置：{city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"
@@ -28332,10 +28353,11 @@ msgstr "{radio_status}播报电台、收藏状态、音量和直播安全模式�
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} 在电台提供时说出歌曲。"
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
-msgstr "司机应用平板上有收音机应用，可以搜索频段、按名称调台和保存收藏。"
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
+msgstr "{radio_app}打开电台应用，可以搜索频段、按名称调台和保存收藏。"
 
 #. placeholders: {engine}
 msgid ""
@@ -35818,6 +35840,9 @@ msgstr "正在收听"
 msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr "在电台上按Enter调到它。Escape返回司机应用。"
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "在电台上按Enter调到它。Escape回到驾驶。"
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr "收藏：安全备用电台始终在频段上"
 
@@ -35882,9 +35907,6 @@ msgstr "收音机：{else}，调到{tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Enter打开或关闭收音机。"
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "频段上有什么。Enter重复一遍。"
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "把调到的电台存入收藏或从收藏中移除。"
 
@@ -35902,17 +35924,8 @@ msgid "Search stations"
 msgstr "搜索电台"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
-msgstr "输入名称、呼号或节目类型的一部分。匹配结果按信号从近到远列出。"
-
-msgid "Browse by category"
-msgstr "按类别浏览"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr "浏览全部电台，或者一个类别，比如地面广播或网络电台。范围内的电台排在前面。"
+"Type part of a name, call sign, or format. Stations in range list first."
+msgstr "输入名称、呼号或节目类型的一部分。范围内的电台排在前面。"
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -35923,6 +35936,14 @@ msgid ""
 "Enter on one tunes it."
 msgstr "Freight Fate电台、你的播放列表和收藏，以及附近的电台。在一个电台上按Enter调到它。"
 
+msgid "Browse by category"
+msgstr "按类别浏览"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr "浏览全部电台，或者一个类别，比如地面广播或网络电台。范围内的电台排在前面。"
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "范围内的电台：{in_range}"
@@ -35930,8 +35951,16 @@ msgstr "范围内的电台：{in_range}"
 msgid "range"
 msgstr "range"
 
-msgid "Every station that comes in here. Enter on one tunes it."
-msgstr "这里能收到的所有电台。在一个电台上按Enter调到它。"
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr "本地电台，加上在哪里都能收到的网络、AFN和国际电台。在一个电台上按Enter调到它。"
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "频段上有什么。Enter重复一遍。"
+
+msgid "Close the Radio app and resume driving."
+msgstr "关闭电台应用，继续驾驶。"
 
 msgid "Suggest a station"
 msgstr "推荐电台"
@@ -36092,6 +36121,10 @@ msgstr "搜索"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "搜索电台。"
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "搜索电台。{text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -42897,8 +42930,10 @@ msgstr "游戏的总音量。"
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "游戏提示音量：百分之{pct}"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "喇叭、警报、道路、厂区和游戏提示的声音。"
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr "喇叭、警报、车流、雨刷、驾驶室风扇、车窗打开时的风声、设施以及其他游戏提示音。"
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -42983,6 +43018,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "白天的鸟叫，夜里的虫鸣，还有你经过的河流。"
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "路噪音量：百分之{pct}"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "轮胎压过路面的持续声音，随车速升高。"
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "路面声音音量：百分之{pct}"
 
@@ -42995,8 +43037,10 @@ msgstr "车轮压过路面接缝和桥梁伸缩缝的咚咚声，以及轮胎在
 msgid "Engine sounds volume: {pct} percent"
 msgstr "发动机声音音量：百分之{pct}"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "发动机启动、熄火和运转的声音。"
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr "发动机启动、熄火和运转的声音，还有涡轮和后桥的啸声。"
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -44252,6 +44296,63 @@ msgstr "职业生涯起步。"
 msgid "Career start. {count} {noun} in {place}."
 msgstr "职业生涯起步。{place}有{count}{noun}。"
 
+msgid "Home country"
+msgstr "所在国家"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr "Up和Down、Home和End，或者输入一个字母来选择国家。Enter打开，Escape返回。"
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr "向右或向左轻扫选择国家。双击打开。双指向下轻扫返回。"
+
+msgid "Canada, 1 province"
+msgstr "加拿大，1个省"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "加拿大，{n}个省"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "加拿大，{n}个省和地区"
+
+msgid "Home cities in 1 province."
+msgstr "起始城市分布在1个省。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "起始城市分布在{p}个省。"
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "起始城市分布在1个省和1个地区。"
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "起始城市分布在1个省和{t}个地区。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "起始城市分布在{p}个省和1个地区。"
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "起始城市分布在{p}个省和{t}个地区。"
+
+msgid "Home country for your new career."
+msgstr "你新职业生涯的起始国家。"
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "美国，{n}个地区"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "{n}个有承运商招人的起始区域。"
+
 msgid "Home region"
 msgstr "所在地区"
 
@@ -44260,8 +44361,74 @@ msgid ""
 "home cities, Escape goes back."
 msgstr "Up和Down、Home和End，或者输入一个字母来选择区域。Enter打开该区域的起始城市，Escape返回。"
 
+msgid "Home province or territory"
+msgstr "所在省或地区"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr "Up和Down、Home和End，或者输入一个字母来选择省或地区。Enter打开该地的起始城市，Escape返回。"
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr "向右或向左轻扫选择省或地区。双击打开该地的起始城市。双指向下轻扫返回。"
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr "西北地区，是一个地区。1个有承运商招人的起始城市。"
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "西北地区，是一个地区。"
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr "西北地区，是一个地区。{count}个有承运商招人的起始城市。"
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "{count}个有承运商招人的起始城市。"
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "1个有承运商招人的起始城市。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}，是一个地区。"
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr "{name}，是一个地区。1个有承运商招人的起始城市。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr "{name}，是一个地区。{count}个有承运商招人的起始城市。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}，是一个省。"
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}，是一个省。1个有承运商招人的起始城市。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr "{name}，是一个省。{count}个有承运商招人的起始城市。"
+
 msgid "Home region for your new career."
 msgstr "你新职业生涯的起始区域。"
+
+msgid "Home province or territory for your new career."
+msgstr "你新职业生涯的起始省或地区。"
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -44928,9 +45095,8 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
-msgstr "{control_status}打开路线、司机、地图和电台报告，以及司机应用。"
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
+msgstr "{control_status}打开路线、司机和地图报告，以及司机应用。"
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -45596,13 +45762,37 @@ msgid ""
 "what you selected. Escape returns to Driver apps, then to driving status."
 msgstr "在报告里，Up和Down浏览信息，Enter重复你选中的内容。Escape返回“司机应用”，再按返回驾驶状态。"
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "超出范围的电台在这里无法调到。"
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr "可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。"
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr "“电台”可以打开或关闭收音机、调台和管理收藏。"
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
 msgstr ""
-"“电台”可以打开或关闭收音机、调台和管理收藏。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。超出范围的电台在这里无法"
-"调到。"
+"“电台”可以打开或关闭收音机、调台和管理收藏。驾驶时也可以用{key_radio_app}打开它。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目"
+"类型搜索，然后选择一个结果。超出范围的电台在这里无法调到。"
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "你还可以在那里推荐电台。"
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "驾驶时也可以用{key_radio_app}打开它。"
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -45718,10 +45908,11 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite}取消收藏。"
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
-msgstr "电台状态会列出能收到的电台。用“电台”应用选择或搜索电台，以及浏览收藏。"
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
+msgstr "{key_radio_app}打开电台应用，可以搜索、浏览范围内的电台和选择收藏。"
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -45734,10 +45925,10 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
-"把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台状态会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
+"把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台应用会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
 "频文件、网络路径或流地址。"
 
 msgid ""
@@ -45823,12 +46014,12 @@ msgstr ""
 "天气、车流和停车可以分别选择模拟数据或可用的实时数据，与在线分享无关。燃油价格可以使用每周全国柴油平均价加上地区差价，也可以使用模拟的地区价格。"
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调到一半"
-"音量。"
+"如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、路噪、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调"
+"到一半音量。"
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -46041,19 +46232,19 @@ msgstr "怎么换电台或播放我自己的音乐？"
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "怎么换电台或播放我自己的音乐？发动机运转时，{control_radio}打开收音机，Page Up或Page "
-"Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台状态会说出它的位置。"
+"Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台应用会说出它的位置。"
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
 msgstr "把播放列表文件放进存档文件夹里的Playlists文件夹。"
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "电台状态会说出它的位置。"
+msgid "The Radio app gives its location."
+msgstr "电台应用会说出它的位置。"
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -47027,6 +47218,11 @@ msgstr ""
 "在“收音机与CB电台”里收藏或取消收藏。“收音机状态”播报电台、收藏状态、信号、音量和直播安全模式状态。“收音机在播什么”播报能获取到的歌曲信息。"
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr "“收音机与CB电台”里的“电台应用”打开电台应用，可以搜索、浏览范围内的电台和选择收藏。"
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -47176,9 +47372,9 @@ msgstr ""
 "{do_upcoming}朗读前方的情况：你打了转向灯的出口、匝道尽头的红绿灯或停车标志、下一个更低的限速、下一个停靠点，以及需要减速的下一个弯道。"
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
-msgstr "它的第一行是状态菜单，里面有路线、司机、地图和电台报告，以及司机应用。"
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
+msgstr "它的第一行是状态菜单，里面有路线、司机和地图报告，以及司机应用。"
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -47267,6 +47463,14 @@ msgid ""
 "with poor rest, and you may get a parking ticket or minor damage."
 msgstr ""
 "远离路线地点并完全停下时，“道路与停靠点”下的“休息停靠”或暂停菜单提供紧急路肩睡觉。会过去10小时，休息效果差，还可能吃停车罚单或受到轻微损坏。"
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"“电台”可以打开或关闭收音机、调台和管理收藏。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。超出范围的电台在这里无法"
+"调到。"
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -51364,6 +51568,85 @@ msgstr "向右轻扫"
 
 #~ msgid "Close status and resume driving."
 #~ msgstr "关闭状态，继续驾驶。"
+
+#~ msgid "Every station that comes in here. Double tap one to tune it."
+#~ msgstr "这里能收到的所有电台。双击某个电台收听。"
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr "司机应用平板上有收音机应用，可以搜索频段、按名称调台和保存收藏。"
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr "输入名称、呼号或节目类型的一部分。匹配结果按信号从近到远列出。"
+
+#~ msgid "Every station that comes in here. Enter on one tunes it."
+#~ msgstr "这里能收到的所有电台。在一个电台上按Enter调到它。"
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr "{control_status}打开路线、司机、地图和电台报告，以及司机应用。"
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr "电台状态会列出能收到的电台。用“电台”应用选择或搜索电台，以及浏览收藏。"
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台状态会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
+#~ "频文件、网络路径或流地址。"
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "怎么换电台或播放我自己的音乐？发动机运转时，{control_radio}打开收音机，Page Up或Page "
+#~ "Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台状态会说出它的位置。"
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "电台状态会说出它的位置。"
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr "它的第一行是状态菜单，里面有路线、司机、地图和电台报告，以及司机应用。"
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr "喇叭、警报、车流、雨刷、驾驶室风扇、设施以及其他游戏提示音。"
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "大西洋各省"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "萨斯喀彻温省和曼尼托巴省"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "育空地区和西北地区"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "喇叭、警报、道路、厂区和游戏提示的声音。"
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "发动机启动、熄火和运转的声音。"
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调到一半"
+#~ "音量。"
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

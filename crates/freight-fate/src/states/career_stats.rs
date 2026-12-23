@@ -129,7 +129,11 @@ impl CareerStatsState {
             Some(xp_owed) => format!(", {} to level {}", fmt_grouped(xp_owed, 0), level + 1),
             None => ", top level".to_string(),
         };
+        // Between loads nothing else on the terminal said the state or
+        // province: the title names the lot, the city at most.
+        let city = ctx.world.spoken_city(p.driver_city(), Some(true));
         let mut lines = vec![
+            format!("Location: {city}"),
             format!(
                 "Level {level} driver, {} experience{next}",
                 fmt_f(career.xp, 0)

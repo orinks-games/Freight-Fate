@@ -6006,25 +6006,46 @@ msgstr "vùng Tây Bắc Thái Bình Dương"
 msgid "Alberta"
 msgstr "Alberta"
 
-msgid "Atlantic provinces"
-msgstr "Các tỉnh vùng Đại Tây Dương"
-
 # same as English
 msgid "British Columbia"
 msgstr "British Columbia"
 
 # same as English
+msgid "Manitoba"
+msgstr "Manitoba"
+
+# same as English
+msgid "New Brunswick"
+msgstr "New Brunswick"
+
+msgid "Newfoundland and Labrador"
+msgstr "Newfoundland và Labrador"
+
+# same as English
+msgid "Nova Scotia"
+msgstr "Nova Scotia"
+
+# same as English
 msgid "Ontario"
 msgstr "Ontario"
+
+# same as English
+msgid "Prince Edward Island"
+msgstr "Prince Edward Island"
 
 msgid "Quebec"
 msgstr "Quebec"
 
-msgid "Saskatchewan and Manitoba"
-msgstr "Saskatchewan và Manitoba"
+# same as English
+msgid "Saskatchewan"
+msgstr "Saskatchewan"
 
-msgid "Yukon and Northwest Territories"
-msgstr "Yukon và Northwest Territories"
+msgid "Nunavut"
+msgstr "Nunavut"
+
+# same as English
+msgid "Yukon"
+msgstr "Yukon"
 
 # same as English
 msgid "Richardson Highway"
@@ -11217,33 +11238,6 @@ msgstr ""
 "Rơ-moóc đôi: tháo rơ-moóc sau, đỗ xe dolly nối, tháo rơ-moóc trước, thêm "
 "{doubles_break_extra_min} phút làm việc"
 
-# same as English
-msgid "Yukon"
-msgstr "Yukon"
-
-# same as English
-msgid "Saskatchewan"
-msgstr "Saskatchewan"
-
-# same as English
-msgid "Manitoba"
-msgstr "Manitoba"
-
-# same as English
-msgid "New Brunswick"
-msgstr "New Brunswick"
-
-# same as English
-msgid "Nova Scotia"
-msgstr "Nova Scotia"
-
-# same as English
-msgid "Prince Edward Island"
-msgstr "Prince Edward Island"
-
-msgid "Newfoundland and Labrador"
-msgstr "Newfoundland và Labrador"
-
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bạn đã ứng lương cho lô hàng này rồi. Hãy giao hàng xong trước."
 
@@ -12323,6 +12317,10 @@ msgstr "đang ở {name}"
 #. placeholders: {name}, {city}
 msgid "at {name} in {city}"
 msgstr "đang ở {name} tại {city}"
+
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "đang ở {name} tại {state}"
 
 #. placeholders: {city}
 msgid "in the {city} service area"
@@ -14955,6 +14953,10 @@ msgstr "Đã bật đài."
 msgid "Tuned to {display_name}."
 msgstr "Đang nghe {display_name}."
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}. Đang nghe {display_name}."
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}. Đang nghe {display_name}."
@@ -17241,16 +17243,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -19314,13 +19316,6 @@ msgstr "Thời tiết mô phỏng; không có dữ liệu thời tiết thực t
 msgid "Simulated weather"
 msgstr "Thời tiết mô phỏng"
 
-msgid "The report is less than a minute old"
-msgstr "Báo cáo mới cách đây chưa đầy một phút"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "Báo cáo cách đây {minutes} {unit}"
-
 msgid "Live weather is updating for your current location"
 msgstr "Đang cập nhật thời tiết thực tế cho vị trí hiện tại"
 
@@ -19430,6 +19425,13 @@ msgstr "đường trơn trượt"
 
 msgid "strong crosswinds"
 msgstr "gió tạt ngang mạnh"
+
+msgid "The report is less than a minute old"
+msgstr "Báo cáo mới cách đây chưa đầy một phút"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "Báo cáo cách đây {minutes} {unit}"
 
 msgid "cloudy"
 msgstr "nhiều mây"
@@ -19648,6 +19650,16 @@ msgstr ""
 "đang bật. Khi âm dẫn làn đặt sang âm báo, tiếng động cơ giữ nguyên ở giữa "
 "và âm báo sẽ nghiêng thay. Dòng Hướng dẫn đánh lái có thể đảo ngược chiều "
 "đánh lái."
+
+msgid "Road noise"
+msgstr "Tiếng lốp"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr ""
+"Tiếng lốp trên mặt đường. Nó bắt đầu khi xe lăn bánh và to dần theo tốc độ. "
+"Âm lượng tiếng lốp trong Cài đặt, Âm thanh chỉnh mức của nó."
 
 msgid "Where you sit in the lane"
 msgstr "Vị trí xe trong làn"
@@ -21909,6 +21921,9 @@ msgstr "Trạng thái radio"
 msgid "What the radio is playing"
 msgstr "Bài đang phát trên radio"
 
+msgid "Radio app"
+msgstr "Ứng dụng Radio"
+
 msgid "Escape is the pause menu"
 msgstr "phím Escape là menu tạm dừng"
 
@@ -22441,10 +22456,16 @@ msgid ""
 "one to tune it."
 msgstr ""
 
-msgid "Every station that comes in here. Double tap one to tune it."
-msgstr "Mọi đài bắt được sóng ở đây. Chạm đúp vào một đài để dò tới đài đó."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
+msgstr ""
+"Các đài địa phương, cùng các đài trực tuyến, AFN và quốc tế bắt được sóng ở "
+"mọi nơi. Chạm đúp vào một đài để dò tới đài đó."
 
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 msgid "Double tap tunes this station."
@@ -24563,6 +24584,10 @@ msgstr ", cấp tối đa"
 #. one clause of a longer line
 msgid "top level"
 msgstr "cấp tối đa"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "Vị trí: {city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"
@@ -31361,12 +31386,13 @@ msgstr ""
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} đọc tên bài hát khi đài có gửi thông tin."
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
 msgstr ""
-"Máy tính bảng Ứng dụng tài xế có ứng dụng Radio để tìm tần số, dò theo tên "
-"và lưu đài yêu thích."
+"{radio_app} mở ứng dụng Radio để tìm tần số, dò theo tên và lưu đài yêu "
+"thích."
 
 #. placeholders: {engine}
 msgid ""
@@ -39402,6 +39428,9 @@ msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr ""
 "Nhấn Enter trên một đài để dò nghe. Nhấn Escape để quay lại Ứng dụng tài xế."
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "Nhấn Enter trên một đài để dò nghe. Nhấn Escape để quay lại lái xe."
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr "Yêu thích: đài dự phòng an toàn luôn có sẵn trên băng tần"
 
@@ -39481,9 +39510,6 @@ msgstr "Radio: {else}, đang mở đài {tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Nhấn Enter để bật hoặc tắt radio."
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "Những gì đang có trên bảng dò đài. Nhấn Enter để nghe lại."
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "Lưu hoặc xóa đài đang nghe khỏi mục yêu thích."
 
@@ -39501,21 +39527,10 @@ msgid "Search stations"
 msgstr "Tìm kiếm đài"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
+"Type part of a name, call sign, or format. Stations in range list first."
 msgstr ""
-"Nhập một phần tên đài, mã hiệu đài hoặc thể loại. Kết quả xếp đài gần nhất "
+"Nhập một phần tên đài, mã hiệu đài hoặc thể loại. Các đài bắt được sóng xếp "
 "lên trước."
-
-msgid "Browse by category"
-msgstr "Duyệt theo nhóm"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr ""
-"Duyệt toàn bộ các đài, hoặc chọn một nhóm như đài phát thanh mặt đất hay "
-"đài trực tuyến. Các đài bắt được sóng xếp lên trước."
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -39528,6 +39543,16 @@ msgstr ""
 "Các đài Freight Fate, danh sách phát và mục yêu thích của bạn, cùng các đài "
 "ở gần. Nhấn Enter vào một đài để nghe."
 
+msgid "Browse by category"
+msgstr "Duyệt theo nhóm"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr ""
+"Duyệt toàn bộ các đài, hoặc chọn một nhóm như đài phát thanh mặt đất hay "
+"đài trực tuyến. Các đài bắt được sóng xếp lên trước."
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "Đài trong vùng phủ sóng: {in_range}"
@@ -39535,8 +39560,18 @@ msgstr "Đài trong vùng phủ sóng: {in_range}"
 msgid "range"
 msgstr "phạm vi"
 
-msgid "Every station that comes in here. Enter on one tunes it."
-msgstr "Mọi đài bắt được sóng tại đây. Nhấn Enter vào một đài để nghe."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr ""
+"Các đài địa phương, cùng các đài trực tuyến, AFN và quốc tế bắt được sóng ở "
+"mọi nơi. Nhấn Enter vào một đài để nghe."
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "Những gì đang có trên bảng dò đài. Nhấn Enter để nghe lại."
+
+msgid "Close the Radio app and resume driving."
+msgstr "Đóng ứng dụng Radio và tiếp tục lái."
 
 msgid "Suggest a station"
 msgstr "Đề xuất đài mới"
@@ -39704,6 +39739,10 @@ msgstr "Tìm kiếm"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "Tìm kiếm đài."
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "Tìm kiếm đài. {text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -47345,8 +47384,12 @@ msgstr "Âm lượng chung của toàn bộ trò chơi."
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "Âm lượng tín hiệu lối chơi: {pct} phần trăm"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "Âm thanh còi, cảnh báo, mặt đường, cơ sở và các tín hiệu lối chơi."
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr ""
+"Còi, cảnh báo, xe cộ, gạt nước, quạt cabin, gió lùa qua cửa sổ mở, cơ sở và "
+"các tín hiệu lối chơi khác."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -47448,6 +47491,13 @@ msgstr ""
 "Chim hót ban ngày, côn trùng kêu ban đêm, và những dòng sông bạn đi qua."
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "Âm lượng tiếng lốp: {pct} phần trăm"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "Tiếng lốp đều đều trên mặt đường. Nó to dần theo tốc độ."
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "Âm lượng mặt đường: {pct} phần trăm"
 
@@ -47462,8 +47512,12 @@ msgstr ""
 msgid "Engine sounds volume: {pct} percent"
 msgstr "Âm lượng động cơ: {pct} phần trăm"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "Âm thanh đề máy, tắt máy và tiếng động cơ khi vận hành."
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr ""
+"Âm thanh đề máy, tắt máy và tiếng động cơ khi vận hành, cùng tiếng tua-bin "
+"và tiếng rít của cầu sau."
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -48928,6 +48982,67 @@ msgstr "Bắt đầu sự nghiệp."
 msgid "Career start. {count} {noun} in {place}."
 msgstr "Bắt đầu sự nghiệp. {count} {noun} tại {place}."
 
+msgid "Home country"
+msgstr "Quốc gia gốc"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr ""
+"Phím Lên và Xuống, Home và End, hoặc gõ một chữ cái để chọn quốc gia. Enter "
+"mở quốc gia đó, Escape để quay lại."
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr ""
+"Vuốt nhanh sang phải hoặc trái để chọn quốc gia. Chạm đúp để mở. Vuốt hai "
+"ngón xuống để quay lại."
+
+msgid "Canada, 1 province"
+msgstr "Canada, 1 tỉnh bang"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "Canada, {n} tỉnh bang"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "Canada, {n} tỉnh bang và vùng lãnh thổ"
+
+msgid "Home cities in 1 province."
+msgstr "Thành phố gốc ở 1 tỉnh bang."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "Thành phố gốc ở {p} tỉnh bang."
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "Thành phố gốc ở 1 tỉnh bang và 1 vùng lãnh thổ."
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "Thành phố gốc ở 1 tỉnh bang và {t} vùng lãnh thổ."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "Thành phố gốc ở {p} tỉnh bang và 1 vùng lãnh thổ."
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "Thành phố gốc ở {p} tỉnh bang và {t} vùng lãnh thổ."
+
+msgid "Home country for your new career."
+msgstr "Quốc gia gốc cho sự nghiệp mới của bạn."
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "Hoa Kỳ, {n} vùng"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "{n} vùng gốc có hãng vận tải đang tuyển."
+
 msgid "Home region"
 msgstr "Vùng đặt trạm chính"
 
@@ -48938,8 +49053,85 @@ msgstr ""
 "Phím Lên và Xuống, Home và End, hoặc gõ một chữ cái để chọn vùng. Enter mở "
 "các thành phố gốc của vùng, Escape để quay lại."
 
+msgid "Home province or territory"
+msgstr "Tỉnh bang hoặc vùng lãnh thổ gốc"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+"Phím Lên và Xuống, Home và End, hoặc gõ một chữ cái để chọn tỉnh bang hoặc "
+"vùng lãnh thổ. Enter mở các thành phố gốc ở đó, Escape để quay lại."
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr ""
+"Vuốt nhanh sang phải hoặc trái để chọn tỉnh bang hoặc vùng lãnh thổ. Chạm "
+"đúp để mở các thành phố gốc ở đó. Vuốt hai ngón xuống để quay lại."
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr ""
+"Northwest Territories, một vùng lãnh thổ. 1 thành phố gốc có hãng vận tải "
+"đang tuyển."
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "Northwest Territories, một vùng lãnh thổ."
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr ""
+"Northwest Territories, một vùng lãnh thổ. {count} thành phố gốc có hãng vận "
+"tải đang tuyển."
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "{count} thành phố gốc có hãng vận tải đang tuyển."
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "1 thành phố gốc có hãng vận tải đang tuyển."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}, một vùng lãnh thổ."
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr ""
+"{name}, một vùng lãnh thổ. 1 thành phố gốc có hãng vận tải đang tuyển."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, một vùng lãnh thổ. {count} thành phố gốc có hãng vận tải đang tuyển."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}, một tỉnh bang."
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}, một tỉnh bang. 1 thành phố gốc có hãng vận tải đang tuyển."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, một tỉnh bang. {count} thành phố gốc có hãng vận tải đang tuyển."
+
 msgid "Home region for your new career."
 msgstr "Vùng gốc cho sự nghiệp mới của bạn."
+
+msgid "Home province or territory for your new career."
+msgstr "Tỉnh bang hoặc vùng lãnh thổ gốc cho sự nghiệp mới của bạn."
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -49753,11 +49945,10 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
 msgstr ""
-"{control_status} mở các báo cáo Tuyến đường, Tài xế, Bản đồ và Đài phát "
-"thanh cùng mục Ứng dụng tài xế."
+"{control_status} mở các báo cáo Tuyến đường, Tài xế và Bản đồ cùng mục Ứng "
+"dụng tài xế."
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -50658,15 +50849,42 @@ msgstr ""
 "thông tin, Enter đọc lại dòng đang chọn. Escape quay lại Ứng dụng tài xế, "
 "rồi quay tiếp về trạng thái lái xe."
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "Các đài ngoài vùng phủ sóng sẽ không bắt được tại đây."
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
 msgstr ""
-"Ứng dụng Radio dùng để bật tắt radio, dò đài và lưu đài yêu thích. Bạn cũng "
-"có thể đề xuất đài mới tại đây. Tìm kiếm theo một phần tên đài, ký hiệu "
-"phát sóng hoặc thể loại, rồi chọn kết quả. Các đài ngoài vùng phủ sóng sẽ "
-"không bắt được tại đây."
+"Tìm kiếm theo một phần tên đài, ký hiệu phát sóng hoặc thể loại, rồi chọn "
+"kết quả."
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr "Ứng dụng Radio dùng để bật tắt radio, dò đài và lưu đài yêu thích."
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"Ứng dụng Radio dùng để bật tắt radio, dò đài và lưu đài yêu thích. "
+"{key_radio_app} cũng mở ứng dụng này khi đang lái. Bạn cũng có thể đề xuất "
+"đài mới tại đây. Tìm kiếm theo một phần tên đài, ký hiệu phát sóng hoặc thể "
+"loại, rồi chọn kết quả. Các đài ngoài vùng phủ sóng sẽ không bắt được tại "
+"đây."
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "Bạn cũng có thể đề xuất đài mới tại đây."
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "{key_radio_app} cũng mở ứng dụng này khi đang lái."
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -50816,12 +51034,13 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite} xóa đài đó."
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
 msgstr ""
-"Trạng thái radio liệt kê các đài đang bắt được sóng. Dùng ứng dụng Đài phát "
-"thanh để chọn hoặc tìm đài và duyệt danh sách yêu thích."
+"{key_radio_app} mở ứng dụng Radio để tìm kiếm, duyệt các đài bắt được sóng "
+"và chọn đài yêu thích."
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -50837,13 +51056,13 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
 "Đặt tệp danh sách phát M3U, M3U8 hoặc PLS vào thư mục Playlists nằm trong "
-"thư mục lưu game của bạn. Mục Trạng thái radio sẽ báo vị trí thư mục này và "
-"tự nạp lại danh sách phát mỗi khi mở. Nội dung trong danh sách có thể là "
-"tệp âm thanh, đường dẫn mạng hoặc địa chỉ luồng phát."
+"thư mục lưu game của bạn. Ứng dụng Radio sẽ báo vị trí thư mục này và tự "
+"nạp lại danh sách phát mỗi khi mở. Nội dung trong danh sách có thể là tệp "
+"âm thanh, đường dẫn mạng hoặc địa chỉ luồng phát."
 
 msgid ""
 "Personal playlists normally play in order and resume where you left them. "
@@ -50963,14 +51182,14 @@ msgstr ""
 "dùng giá mô phỏng theo vùng."
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"Chỉnh riêng âm lượng nhạc nền, radio, động cơ, thời tiết và tín hiệu lái xe "
-"nếu âm này lấn át âm kia. Tùy chọn Giảm âm thanh game khi có giọng đọc sẽ "
-"hạ âm lượng động cơ, thời tiết và radio xuống một nửa khi giọng báo đường "
-"đang đọc."
+"Chỉnh riêng âm lượng nhạc nền, radio, động cơ, tiếng lốp, thời tiết và tín "
+"hiệu lái xe nếu âm này lấn át âm kia. Tùy chọn Giảm âm thanh game khi có "
+"giọng đọc sẽ hạ âm lượng động cơ, thời tiết và radio xuống một nửa khi "
+"giọng báo đường đang đọc."
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -51248,13 +51467,13 @@ msgstr "Làm sao để đổi đài hoặc phát nhạc riêng của tôi?"
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "Làm sao để đổi đài hoặc phát nhạc riêng của tôi? Khi động cơ đang nổ máy, "
 "{control_radio} bật radio, còn Page Up hoặc Page Down dùng để dò đài. Đặt "
-"tệp danh sách phát vào thư mục Playlists trong thư mục lưu game. Mục Trạng "
-"thái radio có báo vị trí thư mục đó."
+"tệp danh sách phát vào thư mục Playlists trong thư mục lưu game. Ứng dụng "
+"Radio có báo vị trí thư mục đó."
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
@@ -51262,8 +51481,8 @@ msgstr ""
 "Đặt tệp danh sách phát vào thư mục Playlists trong thư mục lưu game."
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "Mục Trạng thái radio có báo vị trí thư mục đó."
+msgid "The Radio app gives its location."
+msgstr "Ứng dụng Radio có báo vị trí thư mục đó."
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -52365,6 +52584,13 @@ msgstr ""
 "trực tiếp. Radio đang phát gì đọc thông tin bài hát có sẵn."
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr ""
+"Mục Ứng dụng Radio trong Radio và CB mở ứng dụng Radio để tìm kiếm, duyệt "
+"các đài bắt được sóng và chọn đài yêu thích."
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -52562,11 +52788,11 @@ msgstr ""
 "tiếp theo và khúc cua tiếp theo cần giảm tốc."
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
 msgstr ""
-"Dòng đầu tiên là Menu trạng thái, gồm các báo cáo Tuyến đường, Tài xế, Bản "
-"đồ và Đài phát thanh, cùng mục Ứng dụng tài xế."
+"Dòng đầu tiên là Menu trạng thái, gồm các báo cáo Tuyến đường, Tài xế và "
+"Bản đồ, cùng mục Ứng dụng tài xế."
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -52690,6 +52916,16 @@ msgstr ""
 "Đường và điểm dừng, hoặc menu tạm dừng, sẽ mở tùy chọn ngủ khẩn cấp trên lề "
 "đường. Mười giờ trôi qua với giấc nghỉ không sâu, và bạn có thể bị phạt đỗ "
 "xe hoặc hư hỏng nhẹ."
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"Ứng dụng Radio dùng để bật tắt radio, dò đài và lưu đài yêu thích. Bạn cũng "
+"có thể đề xuất đài mới tại đây. Tìm kiếm theo một phần tên đài, ký hiệu "
+"phát sóng hoặc thể loại, rồi chọn kết quả. Các đài ngoài vùng phủ sóng sẽ "
+"không bắt được tại đây."
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -57129,6 +57365,103 @@ msgstr "vuốt nhanh sang phải"
 
 #~ msgid "Close status and resume driving."
 #~ msgstr "Đóng màn hình trạng thái và tiếp tục lái."
+
+#~ msgid "Every station that comes in here. Double tap one to tune it."
+#~ msgstr "Mọi đài bắt được sóng ở đây. Chạm đúp vào một đài để dò tới đài đó."
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr ""
+#~ "Máy tính bảng Ứng dụng tài xế có ứng dụng Radio để tìm tần số, dò theo tên "
+#~ "và lưu đài yêu thích."
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr ""
+#~ "Nhập một phần tên đài, mã hiệu đài hoặc thể loại. Kết quả xếp đài gần nhất "
+#~ "lên trước."
+
+#~ msgid "Every station that comes in here. Enter on one tunes it."
+#~ msgstr "Mọi đài bắt được sóng tại đây. Nhấn Enter vào một đài để nghe."
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr ""
+#~ "{control_status} mở các báo cáo Tuyến đường, Tài xế, Bản đồ và Đài phát "
+#~ "thanh cùng mục Ứng dụng tài xế."
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr ""
+#~ "Trạng thái radio liệt kê các đài đang bắt được sóng. Dùng ứng dụng Đài phát "
+#~ "thanh để chọn hoặc tìm đài và duyệt danh sách yêu thích."
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "Đặt tệp danh sách phát M3U, M3U8 hoặc PLS vào thư mục Playlists nằm trong "
+#~ "thư mục lưu game của bạn. Mục Trạng thái radio sẽ báo vị trí thư mục này và "
+#~ "tự nạp lại danh sách phát mỗi khi mở. Nội dung trong danh sách có thể là "
+#~ "tệp âm thanh, đường dẫn mạng hoặc địa chỉ luồng phát."
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "Làm sao để đổi đài hoặc phát nhạc riêng của tôi? Khi động cơ đang nổ máy, "
+#~ "{control_radio} bật radio, còn Page Up hoặc Page Down dùng để dò đài. Đặt "
+#~ "tệp danh sách phát vào thư mục Playlists trong thư mục lưu game. Mục Trạng "
+#~ "thái radio có báo vị trí thư mục đó."
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "Mục Trạng thái radio có báo vị trí thư mục đó."
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr ""
+#~ "Dòng đầu tiên là Menu trạng thái, gồm các báo cáo Tuyến đường, Tài xế, Bản "
+#~ "đồ và Đài phát thanh, cùng mục Ứng dụng tài xế."
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr ""
+#~ "Còi, cảnh báo, xe cộ, gạt nước, quạt cabin, cơ sở và các tín hiệu lối chơi "
+#~ "khác."
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "Các tỉnh vùng Đại Tây Dương"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "Saskatchewan và Manitoba"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "Yukon và Northwest Territories"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "Âm thanh còi, cảnh báo, mặt đường, cơ sở và các tín hiệu lối chơi."
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "Âm thanh đề máy, tắt máy và tiếng động cơ khi vận hành."
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "Chỉnh riêng âm lượng nhạc nền, radio, động cơ, thời tiết và tín hiệu lái xe "
+#~ "nếu âm này lấn át âm kia. Tùy chọn Giảm âm thanh game khi có giọng đọc sẽ "
+#~ "hạ âm lượng động cơ, thời tiết và radio xuống một nửa khi giọng báo đường "
+#~ "đang đọc."
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

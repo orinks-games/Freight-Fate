@@ -130,6 +130,9 @@ pub enum Action {
     RadioCategoryPrev,
     RadioStatus,
     RadioNowPlaying,
+    /// The Radio app straight from the wheel, without the Status menu and
+    /// Driver apps on the way (Liam Erven's stream, 2026-12-20).
+    RadioApp,
 }
 
 /// `(action, saved id, spoken label, default keyboard chords, default pad
@@ -625,6 +628,15 @@ const TABLE: &[Row] = &[
         "What the radio is playing",
         &[Chord::shift(Key::Y)],
         &[PadChord::modified(Pad::Back)],
+    ),
+    // No pad chord: every button is taken, and the pad reaches the app
+    // through the Status menu or the driving commands list.
+    (
+        Action::RadioApp,
+        "radio_app",
+        "Radio app",
+        &[Chord::shift(Key::M)],
+        &[],
     ),
 ];
 

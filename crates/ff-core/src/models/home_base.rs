@@ -66,6 +66,29 @@ impl ParkedAt {
         }
     }
 
+    /// [`phrase`](Self::phrase) with the state or province always named:
+    /// "at {name} in Halifax, Nova Scotia", "in Columbus, Ohio". The career
+    /// menus answer "where am I" with it, where a bare "Halifax" leaves a
+    /// player guessing which province, or whether it is one.
+    pub fn located_phrase(&self, world: &World) -> String {
+        let city = world.spoken_city(&self.city_key, Some(true));
+        let bare = world.spoken_city(&self.city_key, Some(false));
+        match self.kind {
+            ParkedKind::City => format!("in {city}"),
+            ParkedKind::Impound => format!("at an impound lot in {city}"),
+            // "Sheboygan Company Yard in Sheboygan, Wisconsin" says the city
+            // twice; the state alone finishes it.
+            _ if names_its_city(&self.name, &bare) => match world.city(&self.city_key) {
+                Ok(c) if !c.state.is_empty() => {
+                    let state = &c.state;
+                    format!("at {} in {state}", self.name)
+                }
+                _ => format!("at {}", self.name),
+            },
+            _ => format!("at {} in {city}", self.name),
+        }
+    }
+
     /// "at {name} in the {city} service area", or "in the {city} service
     /// area" when only the city is known, so a sentence reads "Parked {}."
     /// without inventing a place.
@@ -543,6 +566,11 @@ mod tests {
         assert_eq!(
             p.phrase(world),
             "at Northstar Freight Lines Chicago terminal"
+        );
+        // The career menus name the state, never the city twice.
+        assert_eq!(
+            p.located_phrase(world),
+            "at Northstar Freight Lines Chicago terminal in Illinois"
         );
     }
 

@@ -633243,6 +633243,242 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "forks-wa-us:lumber_paper:riverside-forest-products-forks-sawmill": {
+      "approach_road": "North Forks Avenue (US 101)",
+      "city": "forks_wa_us",
+      "departure": {
+        "segments": [
+          {
+            "controls": [],
+            "cue": "Start on Industrial Center.",
+            "limit_basis": "town",
+            "limit_mph": 25.0,
+            "limit_source": "statutory",
+            "miles": 0.45,
+            "road": "Industrial Center",
+            "speed_mph": 25.0,
+            "turn_deg": 0.0
+          },
+          {
+            "controls": [],
+            "cue": "Turn right onto Sitkum-Sol Duc Road.",
+            "limit_basis": "town",
+            "limit_mph": 25.0,
+            "limit_source": "statutory",
+            "miles": 0.12,
+            "road": "Sitkum-Sol Duc Road",
+            "speed_mph": 25.0,
+            "turn_deg": 86.2
+          },
+          {
+            "controls": [],
+            "cue": "Turn left onto US 101.",
+            "limit_mph": 50.0,
+            "limit_source": "read",
+            "miles": 0.94,
+            "road": "US 101",
+            "speed_mph": 50.0,
+            "turn_deg": 91.0
+          },
+          {
+            "controls": [
+              {
+                "at_mi": 0.71,
+                "kind": "signal"
+              }
+            ],
+            "cue": "Continue onto North Forks Avenue (US 101).",
+            "limit_changes": [
+              {
+                "at_mi": 0.2,
+                "limit_mph": 30.0,
+                "limit_source": "read"
+              }
+            ],
+            "limit_mph": 50.0,
+            "limit_source": "read",
+            "miles": 0.78,
+            "road": "North Forks Avenue (US 101)",
+            "speed_mph": 30.0,
+            "turn_deg": 0.0
+          }
+        ],
+        "street_counts": {
+          "ambiguous": 0,
+          "conflicts": 0,
+          "controlled": 1,
+          "crosses_town_line": 0,
+          "designated_mi": 1.72,
+          "end_gaps_longer_than_reading": 0,
+          "end_gaps_past_cutoff": 0,
+          "end_gaps_to_reading": 0,
+          "end_gaps_to_statute": 0,
+          "intersections": 11,
+          "junction_readings_left_out": 0,
+          "residential_mi": 0.45,
+          "service_between_streets": 0,
+          "short_stretches_folded": 0,
+          "street_edges": 68
+        },
+        "terminal_node": 47191541,
+        "total_miles": 2.29
+      },
+      "dock_hint": false,
+      "endpoint_name": "Forks Industrial Park",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "forks-wa-us:lumber_paper:riverside-forest-products-forks-sawmill",
+      "facility_name": "Riverside Forest Products Forks Sawmill",
+      "facility_type": "lumber_paper",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [
+            {
+              "at_mi": 0.06,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Start on North Forks Avenue (US 101).",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.09,
+          "road": "North Forks Avenue (US 101)",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Sol Duc Way.",
+          "limit_basis": "rural",
+          "limit_mph": 50.0,
+          "limit_source": "statutory",
+          "miles": 0.44,
+          "road": "Sol Duc Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto North Forks Avenue (US 101).",
+          "limit_changes": [
+            {
+              "at_mi": 0.03,
+              "limit_mph": 50.0,
+              "limit_source": "read"
+            }
+          ],
+          "limit_input": "short_stretch_lower_neighbour",
+          "limit_mph": 50.0,
+          "limit_source": "derived",
+          "miles": 0.24,
+          "road": "North Forks Avenue (US 101)",
+          "speed_mph": 50.0,
+          "turn_deg": 39.5
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto US 101.",
+          "limit_mph": 50.0,
+          "limit_source": "read",
+          "miles": 0.94,
+          "road": "US 101",
+          "speed_mph": 50.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Sitkum-Sol Duc Road.",
+          "limit_basis": "town",
+          "limit_mph": 25.0,
+          "limit_source": "statutory",
+          "miles": 0.12,
+          "road": "Sitkum-Sol Duc Road",
+          "speed_mph": 25.0,
+          "turn_deg": 91.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Industrial Center.",
+          "limit_basis": "town",
+          "limit_mph": 25.0,
+          "limit_source": "statutory",
+          "miles": 0.45,
+          "road": "Industrial Center",
+          "speed_mph": 25.0,
+          "turn_deg": 86.2
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for forks_wa_us, Washington; matched to lumber_paper by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
+      "source_type": "osm_local_road_graph",
+      "state": "Washington",
+      "street_choice": "fastest_by_time_2026_12",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 1,
+        "crosses_town_line": 1,
+        "designated_mi": 1.26,
+        "end_gaps_longer_than_reading": 0,
+        "end_gaps_past_cutoff": 0,
+        "end_gaps_to_reading": 0,
+        "end_gaps_to_statute": 0,
+        "intersections": 11,
+        "junction_readings_left_out": 0,
+        "residential_mi": 0.88,
+        "service_between_streets": 0,
+        "short_stretches_folded": 1,
+        "street_edges": 55
+      },
+      "target_type": "facility",
+      "total_miles": 2.28,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "forks-wa-us:retail_distribution:forks-outfitters-thriftway": {
+      "approach_road": "South Forks Avenue (US 101)",
+      "city": "forks_wa_us",
+      "dock_hint": false,
+      "endpoint_name": "Forks Outfitters Thriftway",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "forks-wa-us:retail_distribution:forks-outfitters-thriftway",
+      "facility_name": "Forks Outfitters Thriftway",
+      "facility_type": "retail_distribution",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use South Forks Avenue (US 101) for the facility approach.",
+          "miles": 2.1,
+          "road": "South Forks Avenue (US 101)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Stand-in: the approach ends at the curated pin for Forks Outfitters Thriftway, not at a mapped object; the site's kind there is assumed.",
+      "source_type": "facility_approach_fallback",
+      "state": "Washington",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "fort-collins-co-us:company_yard:fort-collins-company-yard": {
       "approach_road": "South Sherwood Street",
       "city": "fort_collins_co_us",
@@ -1434948,457 +1435184,86 @@
       "turn_level": false,
       "yard_hint": false
     },
-    "port-angeles-wa-us:cold_storage:port-angeles-cold-storage": {
+    "port-angeles-wa-us:lumber_paper:interfor-port-angeles-sawmill": {
       "approach_road": "local facility access road",
       "city": "port_angeles_wa_us",
       "dock_hint": false,
-      "endpoint_name": "Port Angeles Cold Storage",
-      "endpoint_source_backed": false,
-      "estimated": true,
-      "facility_id": "port-angeles-wa-us:cold_storage:port-angeles-cold-storage",
-      "facility_name": "Port Angeles Cold Storage",
-      "facility_type": "cold_storage",
-      "fallback": true,
-      "fallback_reason": "Re-geocode within city bounds found no high-confidence OSM name+type match inside 6.4 mi; estimated near city pending better source evidence.",
-      "final_hint": "Facility approach uses estimated-near-city context after re-geocode; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
-      "segments": [
-        {
-          "cue": "Use local facility access road for the facility approach.",
-          "miles": 2.1,
-          "road": "local facility access road"
-        }
-      ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to cold_storage by cold storage naming; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
-      "source_type": "facility_approach_fallback",
-      "state": "Washington",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:company_yard:port-angeles-company-yard": {
-      "approach_road": "a service road",
-      "city": "port_angeles_wa_us",
-      "departure": {
-        "segments": [
-          {
-            "controls": [],
-            "cue": "Start on South E Street.",
-            "limit_basis": "town",
-            "limit_mph": 25.0,
-            "limit_source": "statutory",
-            "miles": 0.17,
-            "road": "South E Street",
-            "speed_mph": 25.0,
-            "turn_deg": 0.0
-          },
-          {
-            "controls": [
-              {
-                "at_mi": 0.76,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.97,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 1.29,
-                "kind": "signal"
-              }
-            ],
-            "cue": "Turn right onto West 8th Street.",
-            "limit_changes": [
-              {
-                "at_mi": 0.24,
-                "limit_mph": 30.0,
-                "limit_source": "read"
-              }
-            ],
-            "limit_input": "end_gap_adjacent_reading",
-            "limit_mph": 30.0,
-            "limit_source": "derived",
-            "miles": 1.48,
-            "road": "West 8th Street",
-            "speed_mph": 30.0,
-            "turn_deg": 90.1
-          },
-          {
-            "controls": [
-              {
-                "at_mi": 0.0,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.21,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.49,
-                "kind": "signal"
-              }
-            ],
-            "cue": "Turn left onto South Peabody Street.",
-            "limit_changes": [
-              {
-                "at_mi": 0.49,
-                "limit_input": "end_gap_adjacent_reading",
-                "limit_mph": 30.0,
-                "limit_source": "derived"
-              }
-            ],
-            "limit_mph": 30.0,
-            "limit_source": "read",
-            "miles": 0.53,
-            "road": "South Peabody Street",
-            "speed_mph": 30.0,
-            "turn_deg": 90.3
-          },
-          {
-            "controls": [],
-            "cue": "Turn left onto a service road.",
-            "limit_basis": "town",
-            "limit_mph": 25.0,
-            "limit_source": "statutory",
-            "miles": 0.14,
-            "road": "a service road",
-            "speed_mph": 15.0,
-            "turn_deg": 88.8
-          }
-        ],
-        "street_counts": {
-          "ambiguous": 0,
-          "conflicts": 0,
-          "controlled": 6,
-          "crosses_town_line": 0,
-          "designated_mi": 0.0,
-          "end_gaps_longer_than_reading": 0,
-          "end_gaps_past_cutoff": 0,
-          "end_gaps_to_reading": 2,
-          "end_gaps_to_statute": 0,
-          "intersections": 23,
-          "junction_readings_left_out": 0,
-          "residential_mi": 0.39,
-          "service_between_streets": 0,
-          "short_stretches_folded": 0,
-          "street_edges": 65
-        },
-        "terminal_node": 3935239049,
-        "total_miles": 2.32
-      },
-      "dock_hint": false,
-      "endpoint_name": "Mariupul Storage",
-      "endpoint_source_backed": true,
-      "estimated": false,
-      "exit_chains": [],
-      "exit_chains_failed": [],
-      "facility_id": "port-angeles-wa-us:company_yard:port-angeles-company-yard",
-      "facility_name": "Port Angeles Company Yard",
-      "facility_type": "company_yard",
-      "fallback": false,
-      "fallback_reason": "",
-      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": true,
-      "representative_fallback": false,
-      "road_snapped": true,
-      "route_failure": "",
-      "segments": [
-        {
-          "controls": [],
-          "cue": "Start on a service road.",
-          "limit_basis": "town",
-          "limit_mph": 25.0,
-          "limit_source": "statutory",
-          "miles": 0.14,
-          "road": "a service road",
-          "speed_mph": 15.0,
-          "turn_deg": 0.0
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.04,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.32,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn right onto South Peabody Street.",
-          "limit_changes": [
-            {
-              "at_mi": 0.04,
-              "limit_mph": 30.0,
-              "limit_source": "read"
-            }
-          ],
-          "limit_input": "end_gap_adjacent_reading",
-          "limit_mph": 30.0,
-          "limit_source": "derived",
-          "miles": 0.53,
-          "road": "South Peabody Street",
-          "speed_mph": 30.0,
-          "turn_deg": 88.8
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.0,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.2,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.51,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.73,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn right onto West 8th Street.",
-          "limit_changes": [
-            {
-              "at_mi": 1.24,
-              "limit_input": "end_gap_adjacent_reading",
-              "limit_mph": 30.0,
-              "limit_source": "derived"
-            }
-          ],
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 1.48,
-          "road": "West 8th Street",
-          "speed_mph": 30.0,
-          "turn_deg": 90.3
-        },
-        {
-          "controls": [],
-          "cue": "Turn left onto South E Street.",
-          "limit_basis": "town",
-          "limit_mph": 25.0,
-          "limit_source": "statutory",
-          "miles": 0.17,
-          "road": "South E Street",
-          "speed_mph": 25.0,
-          "turn_deg": 90.1
-        }
-      ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to company_yard by building=warehouse tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-17.",
-      "source_type": "osm_local_road_graph",
-      "state": "Washington",
-      "street_choice": "fastest_by_time_2026_12",
-      "street_counts": {
-        "ambiguous": 0,
-        "conflicts": 0,
-        "controlled": 6,
-        "crosses_town_line": 0,
-        "designated_mi": 0.0,
-        "end_gaps_longer_than_reading": 0,
-        "end_gaps_past_cutoff": 0,
-        "end_gaps_to_reading": 2,
-        "end_gaps_to_statute": 0,
-        "intersections": 23,
-        "junction_readings_left_out": 0,
-        "residential_mi": 0.39,
-        "service_between_streets": 0,
-        "short_stretches_folded": 0,
-        "street_edges": 65
-      },
-      "target_type": "facility",
-      "total_miles": 2.32,
-      "turn_level": true,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:cross_dock:port-angeles-cross-dock": {
-      "approach_road": "local facility access road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Light",
+      "endpoint_name": "Interfor",
       "endpoint_source_backed": true,
       "estimated": true,
-      "facility_id": "port-angeles-wa-us:cross_dock:port-angeles-cross-dock",
-      "facility_name": "Port Angeles Cross-Dock",
-      "facility_type": "cross_dock",
+      "facility_id": "port-angeles-wa-us:lumber_paper:interfor-port-angeles-sawmill",
+      "facility_name": "Interfor Port Angeles Sawmill",
+      "facility_type": "lumber_paper",
       "fallback": true,
-      "fallback_reason": "Sourced endpoint failed the freight-site screen: The sourced endpoint is a power-grid object, not a freight site. A street chain to it is not claimed.",
+      "fallback_reason": "Sourced endpoint failed the freight-site screen: The endpoint's source object is no longer in the local extract. A street chain to it is not claimed.",
       "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
       "nearest_road_context": false,
       "representative_fallback": false,
       "road_snapped": false,
-      "route_failure": "Sourced endpoint failed the freight-site screen: The sourced endpoint is a power-grid object, not a freight site.",
+      "route_failure": "Sourced endpoint failed the freight-site screen: The endpoint's source object is no longer in the local extract.",
       "segments": [
         {
           "cue": "Use the local facility access road for the facility approach.",
-          "miles": 2.1,
+          "miles": 5.3,
           "road": "local facility access road",
           "speed_mph": 25.0,
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to cross_dock by logistics/warehouse/freight tags or name; industrial landuse with freight naming; port/container terminal tags or name; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to lumber_paper by craft=sawmill tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
       "source_type": "facility_approach_fallback",
       "state": "Washington",
       "target_type": "facility",
-      "total_miles": 2.1,
+      "total_miles": 5.3,
       "turn_level": false,
       "yard_hint": false
     },
-    "port-angeles-wa-us:dry_warehouse:port-angeles-dry-warehouse": {
+    "port-angeles-wa-us:port:port-of-port-angeles-terminal-3-and-log-yard": {
       "approach_road": "local facility access road",
       "city": "port_angeles_wa_us",
       "dock_hint": false,
-      "endpoint_name": "Washington Substation",
+      "endpoint_name": "Port of Port Angeles - Log Yard",
       "endpoint_source_backed": true,
       "estimated": true,
-      "facility_id": "port-angeles-wa-us:dry_warehouse:port-angeles-dry-warehouse",
-      "facility_name": "Port Angeles Dry Warehouse",
-      "facility_type": "dry_warehouse",
+      "facility_id": "port-angeles-wa-us:port:port-of-port-angeles-terminal-3-and-log-yard",
+      "facility_name": "Port of Port Angeles Terminal 3 and Log Yard",
+      "facility_type": "port",
       "fallback": true,
-      "fallback_reason": "Sourced endpoint failed the freight-site screen: The sourced endpoint is a power-grid object, not a freight site. A street chain to it is not claimed.",
+      "fallback_reason": "Sourced endpoint failed the freight-site screen: The endpoint's source object is no longer in the local extract. A street chain to it is not claimed.",
       "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
       "nearest_road_context": false,
       "representative_fallback": false,
       "road_snapped": false,
-      "route_failure": "Sourced endpoint failed the freight-site screen: The sourced endpoint is a power-grid object, not a freight site.",
+      "route_failure": "Sourced endpoint failed the freight-site screen: The endpoint's source object is no longer in the local extract.",
       "segments": [
         {
           "cue": "Use the local facility access road for the facility approach.",
-          "miles": 2.1,
+          "miles": 2.2,
           "road": "local facility access road",
           "speed_mph": 25.0,
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to dry_warehouse by logistics/warehouse/freight tags or name; port/container terminal tags or name; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to port by port words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
       "source_type": "facility_approach_fallback",
       "state": "Washington",
       "target_type": "facility",
-      "total_miles": 2.1,
+      "total_miles": 2.2,
       "turn_level": false,
       "yard_hint": false
     },
-    "port-angeles-wa-us:farm_elevator:port-angeles-grain-elevator": {
-      "approach_road": "South Mount Angeles Road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Grain Elevator",
-      "endpoint_source_backed": false,
-      "estimated": true,
-      "facility_id": "port-angeles-wa-us:farm_elevator:port-angeles-grain-elevator",
-      "facility_name": "Port Angeles Grain Elevator",
-      "facility_type": "farm_elevator",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
-      "segments": [
-        {
-          "cue": "Use South Mount Angeles Road for the facility approach.",
-          "miles": 2.1,
-          "road": "South Mount Angeles Road",
-          "speed_mph": 25.0
-        }
-      ],
-      "source_note": "Representative fallback for Port Angeles Grain Elevator in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
-      "state": "Washington",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:food_processor:port-angeles-food-processing-plant": {
-      "approach_road": "Boathaven Drive",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Food Processing Plant",
-      "endpoint_source_backed": false,
-      "estimated": true,
-      "facility_id": "port-angeles-wa-us:food_processor:port-angeles-food-processing-plant",
-      "facility_name": "Port Angeles Food Processing Plant",
-      "facility_type": "food_processor",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
-      "segments": [
-        {
-          "cue": "Use Boathaven Drive for the facility approach.",
-          "miles": 2.1,
-          "road": "Boathaven Drive",
-          "speed_mph": 25.0
-        }
-      ],
-      "source_note": "Representative fallback for Port Angeles Food Processing Plant in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
-      "state": "Washington",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:grocery_retail_dc:port-angeles-grocery-distribution-center": {
-      "approach_road": "Tumwater Truck Route (WA 117)",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Grocery Distribution Center",
-      "endpoint_source_backed": false,
-      "estimated": true,
-      "facility_id": "port-angeles-wa-us:grocery_retail_dc:port-angeles-grocery-distribution-center",
-      "facility_name": "Port Angeles Grocery Distribution Center",
-      "facility_type": "grocery_retail_dc",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
-      "segments": [
-        {
-          "cue": "Use Tumwater Truck Route (WA 117) for the facility approach.",
-          "miles": 2.1,
-          "road": "Tumwater Truck Route (WA 117)",
-          "speed_mph": 25.0
-        }
-      ],
-      "source_note": "Representative fallback for Port Angeles Grocery Distribution Center in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
-      "state": "Washington",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:lumber_paper:port-angeles-lumber-and-paper-yard": {
+    "port-angeles-wa-us:retail_distribution:safeway-port-angeles": {
       "approach_road": "a service road",
       "city": "port_angeles_wa_us",
       "departure": {
         "driveway": {
-          "at_mi": 0.1,
+          "at_mi": 0.06,
           "kind": "service_road",
-          "lat": 48.1029985,
-          "lon": -123.5147998,
-          "node": 7320966924,
+          "lat": 48.1158133,
+          "lon": -123.4339424,
+          "node": 3803031103,
           "source": "derived from OpenStreetMap road class: the last node of the departure chain's first run of highway=service or access=private ways; no property line is mapped"
         },
         "segments": [
@@ -1435407,90 +1435272,43 @@
             "cue": "Start on a service road.",
             "limit_mph": 15.0,
             "limit_source": "assumed",
-            "miles": 0.1,
+            "miles": 0.06,
             "road": "a service road",
             "speed_mph": 15.0,
             "turn_deg": 0.0
           },
           {
             "controls": [],
-            "cue": "Turn right onto South Dry Creek Road.",
-            "limit_mph": 35.0,
+            "cue": "Turn right onto South Lincoln Street (US 101).",
+            "limit_mph": 25.0,
             "limit_source": "read",
-            "miles": 0.09,
-            "road": "South Dry Creek Road",
-            "speed_mph": 35.0,
-            "turn_deg": 91.4
-          },
-          {
-            "controls": [
-              {
-                "at_mi": 0.0,
-                "kind": "stop"
-              }
-            ],
-            "cue": "Turn left onto Olympic Highway (US 101).",
-            "limit_changes": [
-              {
-                "at_mi": 1.56,
-                "limit_mph": 45.0,
-                "limit_source": "read"
-              },
-              {
-                "at_mi": 2.89,
-                "limit_input": "short_stretch_lower_neighbour",
-                "limit_mph": 45.0,
-                "limit_source": "derived"
-              }
-            ],
-            "limit_mph": 50.0,
-            "limit_source": "read",
-            "miles": 2.95,
-            "road": "Olympic Highway (US 101)",
-            "speed_mph": 50.0,
-            "turn_deg": 99.7
+            "miles": 0.05,
+            "road": "South Lincoln Street (US 101)",
+            "speed_mph": 25.0,
+            "turn_deg": 91.1
           },
           {
             "controls": [],
-            "cue": "Continue onto West Lauridsen Boulevard (US 101).",
-            "limit_changes": [
-              {
-                "at_mi": 0.2,
-                "limit_mph": 25.0,
-                "limit_source": "read"
-              },
-              {
-                "at_mi": 0.42,
-                "limit_mph": 30.0,
-                "limit_source": "read"
-              }
-            ],
-            "limit_mph": 35.0,
-            "limit_source": "read",
-            "miles": 0.67,
-            "road": "West Lauridsen Boulevard (US 101)",
-            "speed_mph": 30.0,
-            "turn_deg": 0.0
+            "cue": "Turn left onto East 4th Street.",
+            "limit_basis": "town",
+            "limit_mph": 25.0,
+            "limit_source": "statutory",
+            "miles": 0.2,
+            "road": "East 4th Street",
+            "speed_mph": 25.0,
+            "turn_deg": 90.0
           },
           {
             "controls": [
               {
-                "at_mi": 0.35,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.56,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.84,
+                "at_mi": 0.21,
                 "kind": "signal"
               }
             ],
             "cue": "Turn left onto South Peabody Street.",
             "limit_changes": [
               {
-                "at_mi": 0.84,
+                "at_mi": 0.21,
                 "limit_input": "end_gap_adjacent_reading",
                 "limit_mph": 30.0,
                 "limit_source": "derived"
@@ -1435498,10 +1435316,10 @@
             ],
             "limit_mph": 30.0,
             "limit_source": "read",
-            "miles": 0.88,
+            "miles": 0.25,
             "road": "South Peabody Street",
             "speed_mph": 30.0,
-            "turn_deg": 72.2
+            "turn_deg": 90.0
           },
           {
             "controls": [],
@@ -1435518,40 +1435336,40 @@
         "street_counts": {
           "ambiguous": 0,
           "conflicts": 0,
-          "controlled": 4,
+          "controlled": 1,
           "crosses_town_line": 0,
-          "designated_mi": 3.37,
+          "designated_mi": 0.01,
           "end_gaps_longer_than_reading": 0,
           "end_gaps_past_cutoff": 0,
           "end_gaps_to_reading": 1,
           "end_gaps_to_statute": 0,
-          "intersections": 43,
+          "intersections": 6,
           "junction_readings_left_out": 0,
-          "residential_mi": 0.09,
+          "residential_mi": 0.2,
           "service_between_streets": 0,
-          "short_stretches_folded": 1,
-          "street_edges": 114
+          "short_stretches_folded": 0,
+          "street_edges": 30
         },
         "terminal_node": 3935239049,
-        "total_miles": 4.83
+        "total_miles": 0.7
       },
       "dock_hint": false,
       "driveway": {
-        "at_mi": 4.73,
+        "at_mi": 0.56,
         "kind": "service_road",
-        "lat": 48.1029985,
-        "lon": -123.5147998,
-        "node": 7320966924,
+        "lat": 48.1154543,
+        "lon": -123.433605,
+        "node": 9635642069,
         "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
       },
-      "endpoint_name": "Interfor",
+      "endpoint_name": "Safeway",
       "endpoint_source_backed": true,
       "estimated": false,
       "exit_chains": [],
       "exit_chains_failed": [],
-      "facility_id": "port-angeles-wa-us:lumber_paper:port-angeles-lumber-and-paper-yard",
-      "facility_name": "Port Angeles Lumber and Paper Yard",
-      "facility_type": "lumber_paper",
+      "facility_id": "port-angeles-wa-us:retail_distribution:safeway-port-angeles",
+      "facility_name": "Safeway Port Angeles",
+      "facility_type": "retail_distribution",
       "fallback": false,
       "fallback_reason": "",
       "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
@@ -1435576,14 +1435394,6 @@
           "controls": [
             {
               "at_mi": 0.04,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.32,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.53,
               "kind": "signal"
             }
           ],
@@ -1435598,349 +1435408,92 @@
           "limit_input": "end_gap_adjacent_reading",
           "limit_mph": 30.0,
           "limit_source": "derived",
-          "miles": 0.88,
+          "miles": 0.25,
           "road": "South Peabody Street",
           "speed_mph": 30.0,
           "turn_deg": 88.8
         },
         {
-          "controls": [
-            {
-              "at_mi": 0.23,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn right onto West Lauridsen Boulevard (US 101).",
-          "limit_changes": [
-            {
-              "at_mi": 0.23,
-              "limit_mph": 25.0,
-              "limit_source": "read"
-            },
-            {
-              "at_mi": 0.48,
-              "limit_mph": 35.0,
-              "limit_source": "read"
-            }
-          ],
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.67,
-          "road": "West Lauridsen Boulevard (US 101)",
+          "controls": [],
+          "cue": "Turn right onto East 4th Street.",
+          "limit_basis": "town",
+          "limit_mph": 25.0,
+          "limit_source": "statutory",
+          "miles": 0.17,
+          "road": "East 4th Street",
           "speed_mph": 25.0,
-          "turn_deg": 72.2
-        },
-        {
-          "controls": [],
-          "cue": "Continue onto Olympic Highway (US 101).",
-          "limit_changes": [
-            {
-              "at_mi": 0.06,
-              "limit_mph": 45.0,
-              "limit_source": "read"
-            },
-            {
-              "at_mi": 1.39,
-              "limit_mph": 50.0,
-              "limit_source": "read"
-            }
-          ],
-          "limit_input": "short_stretch_lower_neighbour",
-          "limit_mph": 45.0,
-          "limit_source": "derived",
-          "miles": 2.95,
-          "road": "Olympic Highway (US 101)",
-          "speed_mph": 50.0,
-          "turn_deg": 0.0
-        },
-        {
-          "controls": [],
-          "cue": "Turn right onto South Dry Creek Road.",
-          "limit_mph": 35.0,
-          "limit_source": "read",
-          "miles": 0.09,
-          "road": "South Dry Creek Road",
-          "speed_mph": 35.0,
-          "turn_deg": 99.7
+          "turn_deg": 90.0
         },
         {
           "controls": [],
           "cue": "Turn left onto a service road.",
           "limit_mph": 15.0,
           "limit_source": "assumed",
-          "miles": 0.1,
+          "miles": 0.17,
           "road": "a service road",
           "speed_mph": 15.0,
-          "turn_deg": 91.4
+          "turn_deg": 58.6
         }
       ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to lumber_paper by craft=sawmill tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-20.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to retail_distribution by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
       "source_type": "osm_local_road_graph",
       "state": "Washington",
       "street_choice": "fastest_by_time_2026_12",
       "street_counts": {
         "ambiguous": 0,
         "conflicts": 0,
-        "controlled": 4,
+        "controlled": 1,
         "crosses_town_line": 0,
-        "designated_mi": 3.38,
+        "designated_mi": 0.0,
         "end_gaps_longer_than_reading": 0,
         "end_gaps_past_cutoff": 0,
         "end_gaps_to_reading": 1,
         "end_gaps_to_statute": 0,
-        "intersections": 44,
+        "intersections": 5,
         "junction_readings_left_out": 0,
-        "residential_mi": 0.09,
+        "residential_mi": 0.17,
         "service_between_streets": 0,
-        "short_stretches_folded": 1,
-        "street_edges": 116
+        "short_stretches_folded": 0,
+        "street_edges": 25
       },
       "target_type": "facility",
-      "total_miles": 4.83,
+      "total_miles": 0.73,
       "turn_level": true,
       "yard_hint": false
     },
-    "port-angeles-wa-us:port_terminal:port-angeles-port-terminal": {
-      "approach_road": "a service road",
+    "port-angeles-wa-us:shopping_mall:walmart-supercenter-port-angeles": {
+      "approach_road": "East Kolonels Way",
       "city": "port_angeles_wa_us",
-      "departure": {
-        "segments": [
-          {
-            "controls": [
-              {
-                "at_mi": 0.99,
-                "kind": "signal"
-              }
-            ],
-            "cue": "Start on Marine Drive.",
-            "limit_basis": "town",
-            "limit_changes": [
-              {
-                "at_mi": 1.09,
-                "limit_mph": 30.0,
-                "limit_source": "read"
-              },
-              {
-                "at_mi": 1.23,
-                "limit_input": "end_gap_adjacent_reading",
-                "limit_mph": 30.0,
-                "limit_source": "derived"
-              }
-            ],
-            "limit_mph": 25.0,
-            "limit_source": "statutory",
-            "miles": 1.26,
-            "road": "Marine Drive",
-            "speed_mph": 30.0,
-            "turn_deg": 0.0
-          },
-          {
-            "controls": [
-              {
-                "at_mi": 0.22,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.32,
-                "kind": "signal"
-              },
-              {
-                "at_mi": 0.42,
-                "kind": "signal"
-              }
-            ],
-            "cue": "Continue onto West 1st Street.",
-            "limit_changes": [
-              {
-                "at_mi": 0.4,
-                "limit_input": "short_stretch_lower_neighbour",
-                "limit_mph": 20.0,
-                "limit_source": "derived"
-              },
-              {
-                "at_mi": 0.42,
-                "limit_mph": 35.0,
-                "limit_source": "read"
-              }
-            ],
-            "limit_mph": 20.0,
-            "limit_source": "read",
-            "miles": 0.52,
-            "road": "West 1st Street",
-            "speed_mph": 20.0,
-            "turn_deg": 0.0
-          },
-          {
-            "controls": [],
-            "cue": "Turn left onto North Chase Street.",
-            "limit_basis": "town",
-            "limit_mph": 25.0,
-            "limit_source": "statutory",
-            "miles": 0.05,
-            "road": "North Chase Street",
-            "speed_mph": 25.0,
-            "turn_deg": 88.9
-          },
-          {
-            "controls": [],
-            "cue": "Turn left onto a service road.",
-            "limit_basis": "town",
-            "limit_mph": 25.0,
-            "limit_source": "statutory",
-            "miles": 0.05,
-            "road": "a service road",
-            "speed_mph": 15.0,
-            "turn_deg": 91.0
-          }
-        ],
-        "street_counts": {
-          "ambiguous": 0,
-          "conflicts": 0,
-          "controlled": 4,
-          "crosses_town_line": 0,
-          "designated_mi": 0.1,
-          "end_gaps_longer_than_reading": 1,
-          "end_gaps_past_cutoff": 0,
-          "end_gaps_to_reading": 1,
-          "end_gaps_to_statute": 1,
-          "intersections": 16,
-          "junction_readings_left_out": 0,
-          "residential_mi": 0.04,
-          "service_between_streets": 0,
-          "short_stretches_folded": 1,
-          "street_edges": 81
-        },
-        "terminal_node": 3935239049,
-        "total_miles": 1.88
-      },
       "dock_hint": false,
-      "endpoint_name": "Port of Port Angeles - Log Yard",
+      "endpoint_name": "Walmart Supercenter",
       "endpoint_source_backed": true,
-      "estimated": false,
-      "exit_chains": [],
-      "exit_chains_failed": [],
-      "facility_id": "port-angeles-wa-us:port_terminal:port-angeles-port-terminal",
-      "facility_name": "Port Angeles Port Terminal",
-      "facility_type": "port_terminal",
-      "fallback": false,
-      "fallback_reason": "",
-      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "estimated": true,
+      "facility_id": "port-angeles-wa-us:shopping_mall:walmart-supercenter-port-angeles",
+      "facility_name": "Walmart Supercenter Port Angeles",
+      "facility_type": "shopping_mall",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
-      "nearest_road_context": true,
+      "nearest_road_context": false,
       "representative_fallback": false,
-      "road_snapped": true,
+      "road_snapped": false,
       "route_failure": "",
       "segments": [
         {
-          "controls": [],
-          "cue": "Start on a service road.",
-          "limit_basis": "town",
-          "limit_mph": 25.0,
-          "limit_source": "statutory",
-          "miles": 0.14,
-          "road": "a service road",
-          "speed_mph": 15.0,
+          "cue": "Use East Kolonels Way for the facility approach.",
+          "miles": 4.1,
+          "road": "East Kolonels Way",
+          "speed_mph": 25.0,
           "turn_deg": 0.0
-        },
-        {
-          "controls": [],
-          "cue": "Turn left onto North Peabody Street.",
-          "limit_basis": "town",
-          "limit_mph": 25.0,
-          "limit_source": "statutory",
-          "miles": 0.05,
-          "road": "North Peabody Street",
-          "speed_mph": 25.0,
-          "turn_deg": 91.1
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.2,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.29,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.4,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn left onto East Front Street (US 101).",
-          "limit_changes": [
-            {
-              "at_mi": 0.2,
-              "limit_mph": 20.0,
-              "limit_source": "read"
-            },
-            {
-              "at_mi": 0.29,
-              "limit_mph": 25.0,
-              "limit_source": "read"
-            }
-          ],
-          "limit_mph": 35.0,
-          "limit_source": "read",
-          "miles": 0.54,
-          "road": "East Front Street (US 101)",
-          "speed_mph": 25.0,
-          "turn_deg": 89.8
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.37,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn left onto Marine Drive.",
-          "limit_changes": [
-            {
-              "at_mi": 0.13,
-              "limit_mph": 30.0,
-              "limit_source": "read"
-            },
-            {
-              "at_mi": 0.27,
-              "limit_basis": "town",
-              "limit_mph": 25.0,
-              "limit_source": "statutory"
-            }
-          ],
-          "limit_mph": 20.0,
-          "limit_source": "read",
-          "miles": 1.36,
-          "road": "Marine Drive",
-          "speed_mph": 20.0,
-          "turn_deg": 37.2
         }
       ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to port_terminal by port words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-17.",
-      "source_type": "osm_local_road_graph",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to shopping_mall by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
+      "source_type": "facility_approach_fallback",
       "state": "Washington",
-      "street_choice": "fastest_by_time_2026_12",
-      "street_counts": {
-        "ambiguous": 0,
-        "conflicts": 0,
-        "controlled": 4,
-        "crosses_town_line": 0,
-        "designated_mi": 0.2,
-        "end_gaps_longer_than_reading": 1,
-        "end_gaps_past_cutoff": 0,
-        "end_gaps_to_reading": 0,
-        "end_gaps_to_statute": 1,
-        "intersections": 17,
-        "junction_readings_left_out": 0,
-        "residential_mi": 0.0,
-        "service_between_streets": 0,
-        "short_stretches_folded": 0,
-        "street_edges": 82
-      },
       "target_type": "facility",
-      "total_miles": 2.09,
-      "turn_level": true,
+      "total_miles": 4.1,
+      "turn_level": false,
       "yard_hint": false
     },
     "port-canaveral-fl-us:chemical_petroleum_terminal:seaport-canaveral": {
@@ -2005858,70 +2005411,21 @@
     }
   },
   "coverage": {
-    "corners": 8336,
+    "corners": 8332,
     "corners_angle_assumed": 250,
-    "corners_angle_read": 8086,
+    "corners_angle_read": 8082,
     "corners_angle_read_ratio": 0.97,
     "endpoint_screen_refused": 799,
-    "facilities": 5697,
+    "facilities": 5694,
     "gate_yard_dock_hints": 0,
-    "nearest_road_fallback": 936,
-    "representative_fallback": 2221,
-    "road_snapped": 2540,
+    "nearest_road_fallback": 937,
+    "representative_fallback": 2218,
+    "road_snapped": 2539,
     "source_backed_endpoints": 3476,
     "stale_chain_kept": 29,
-    "street_limits": {
-      "chains_kept_as_stored": {
-        "chain_moved": 330,
-        "chain_not_rebuilt": 190,
-        "row_unchanged_by_the_run": 133
-      },
-      "chains_reannotated": 9313,
-      "derived_share": 0.0418,
-      "end_gap_cutoffs_mi": {
-        "0_to_21_mph": 1.0,
-        "21_to_32_mph": 2.0,
-        "32_to_47_mph": 2.0,
-        "over_47_mph": 2.0
-      },
-      "end_gaps_longer_than_reading": 2863,
-      "end_gaps_past_cutoff": 370,
-      "end_gaps_to_reading": 6683,
-      "end_gaps_to_statute": 3233,
-      "junction_readings_left_out": 13380,
-      "limit_changes_inside_streets": 27927,
-      "miles_by_kind": {
-        "assumed": 1152.58,
-        "assumed_rural": 127.94,
-        "assumed_town": 3131.43,
-        "derived_end_gap_adjacent_reading": 1165.92,
-        "derived_lower_reading_both_sides": 418.94,
-        "derived_same_reading_both_sides": 442.9,
-        "derived_short_stretch_lower_neighbour": 84.52,
-        "read": 28631.26,
-        "statutory_rural": 2580.94,
-        "statutory_town": 12453.54,
-        "statutory_town_business_assumed": 371.66
-      },
-      "read_share": 0.5663,
-      "short_stretches_folded": 1985,
-      "spoken_limit_changes_per_chain": {
-        "median": 3,
-        "p90": 7,
-        "total": 33944,
-        "worst": 24,
-        "worst_chain": "allentown-pa-us:grocery_retail_dc:allentown-grocery-distribution-center exit3:4332569592"
-      },
-      "street_names_spelled_out": 16,
-      "town_limit_business_district_assumed": [
-        "Alaska",
-        "Iowa",
-        "Oregon"
-      ]
-    },
     "streets": {
       "default_chains": {
-        "chains": 2473,
+        "chains": 2472,
         "chains_corners_read_after_lookout": 88,
         "chains_matched_to_osm": 3,
         "chains_unmeasured": 63,
@@ -2005929,48 +2005433,48 @@
         "controls_by_kind": {
           "all_way_stop": 500,
           "give_way": 242,
-          "signal": 25033,
+          "signal": 25021,
           "stop": 701
         },
         "driveways": 1497,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 281.27,
+          "assumed_past_driveway": 281.34,
           "assumed_rural": 20.63,
           "assumed_town": 581.54,
-          "derived_past_driveway": 734.28,
-          "statutory_rural": 511.27,
-          "statutory_town": 2464.24,
+          "derived_past_driveway": 730.41,
+          "statutory_rural": 511.71,
+          "statutory_town": 2464.48,
           "statutory_town_business_assumed": 83.55
         },
-        "hgv_designated_miles": 2036.18,
-        "hgv_designated_share": 0.2126,
-        "intersections": 105605,
-        "intersections_with_control": 29529,
+        "hgv_designated_miles": 2033.86,
+        "hgv_designated_share": 0.2125,
+        "intersections": 105537,
+        "intersections_with_control": 29517,
         "limit_miles": {
-          "assumed": 883.44,
-          "derived": 734.28,
-          "read": 4898.97,
-          "statutory": 3059.06
+          "assumed": 883.51,
+          "derived": 730.41,
+          "read": 4895.86,
+          "statutory": 3059.74
         },
         "limit_mph_miles": {
           "10.0": 1.96,
           "12.43": 1.11,
-          "15.0": 298.32,
+          "15.0": 298.39,
           "18.64": 8.81,
-          "20.0": 204.65,
+          "20.0": 203.29,
           "24.85": 51.01,
-          "25.0": 2229.2,
+          "25.0": 2229.44,
           "27.96": 1.47,
-          "30.0": 2142.08,
+          "30.0": 2138.86,
           "31.07": 888.31,
-          "35.0": 1368.81,
+          "35.0": 1368.18,
           "37.28": 219.36,
           "40.0": 442.83,
           "43.5": 80.46,
-          "45.0": 678.6,
+          "45.0": 675.65,
           "49.71": 206.53,
           "5.0": 0.34,
-          "50.0": 146.33,
+          "50.0": 147.95,
           "55.0": 404.01,
           "55.92": 32.2,
           "60.0": 37.6,
@@ -2005980,14 +2005484,14 @@
           "75.0": 8.69
         },
         "limit_read_ratio": 0.5116,
-        "residential_miles": 691.1,
-        "residential_share": 0.0722,
+        "residential_miles": 691.67,
+        "residential_share": 0.0723,
         "screen_ambiguous_stop_on_intersection_node": 367,
         "screen_read_limit_not_multiple_of_5": 1071,
         "screen_signal_and_sign_at_one_intersection": 49,
-        "segments_crossing_town_line": 473,
-        "turns": 8047,
-        "turns_with_control": 2994,
+        "segments_crossing_town_line": 474,
+        "turns": 8043,
+        "turns_with_control": 2993,
         "unmeasured_why": {
           "no_path_with_these_streets": 30,
           "stale_endpoint": 29,
@@ -2005995,7 +2005499,7 @@
         }
       },
       "departure_chains": {
-        "chains": 2344,
+        "chains": 2343,
         "chains_corners_read_after_lookout": 386,
         "chains_matched_to_osm": 0,
         "chains_unmeasured": 0,
@@ -2006003,48 +2005507,48 @@
         "controls_by_kind": {
           "all_way_stop": 499,
           "give_way": 252,
-          "signal": 25213,
-          "stop": 872
+          "signal": 25202,
+          "stop": 871
         },
         "driveways": 1450,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 244.85,
+          "assumed_past_driveway": 244.81,
           "assumed_rural": 23.05,
           "assumed_town": 581.1,
-          "derived_past_driveway": 598.65,
+          "derived_past_driveway": 597.17,
           "statutory_rural": 521.8,
-          "statutory_town": 2532.93,
+          "statutory_town": 2532.03,
           "statutory_town_business_assumed": 70.14
         },
-        "hgv_designated_miles": 2067.83,
+        "hgv_designated_miles": 2066.09,
         "hgv_designated_share": 0.217,
-        "intersections": 102531,
-        "intersections_with_control": 28952,
+        "intersections": 102466,
+        "intersections_with_control": 28940,
         "limit_miles": {
-          "assumed": 849.0,
-          "derived": 598.65,
-          "read": 4955.52,
-          "statutory": 3124.87
+          "assumed": 848.96,
+          "derived": 597.17,
+          "read": 4951.9,
+          "statutory": 3123.97
         },
         "limit_mph_miles": {
           "10.0": 3.59,
           "12.43": 1.21,
-          "15.0": 242.55,
+          "15.0": 242.51,
           "18.64": 9.38,
-          "20.0": 165.52,
+          "20.0": 165.0,
           "24.85": 35.73,
-          "25.0": 1901.35,
+          "25.0": 1900.5,
           "27.96": 2.45,
-          "30.0": 1938.29,
+          "30.0": 1935.65,
           "31.07": 758.24,
-          "35.0": 1230.29,
+          "35.0": 1229.53,
           "37.28": 241.58,
           "40.0": 556.98,
           "43.5": 100.57,
           "45.0": 1037.42,
           "49.71": 264.49,
           "5.0": 0.4,
-          "50.0": 221.32,
+          "50.0": 220.09,
           "55.0": 568.04,
           "55.92": 49.99,
           "60.0": 49.66,
@@ -2006053,15 +2005557,15 @@
           "70.0": 26.93,
           "75.0": 7.52
         },
-        "limit_read_ratio": 0.5201,
-        "residential_miles": 659.65,
-        "residential_share": 0.0692,
+        "limit_read_ratio": 0.52,
+        "residential_miles": 659.78,
+        "residential_share": 0.0693,
         "screen_ambiguous_stop_on_intersection_node": 414,
         "screen_read_limit_not_multiple_of_5": 1080,
         "screen_signal_and_sign_at_one_intersection": 30,
         "segments_crossing_town_line": 476,
-        "turns": 7701,
-        "turns_with_control": 3033,
+        "turns": 7698,
+        "turns_with_control": 3031,
         "unmeasured_why": {}
       },
       "exit_chains": {
@@ -2006142,18 +2005646,10 @@
         "unmeasured_why": {}
       }
     },
-    "turn_level": 2473,
+    "turn_level": 2472,
     "turn_level_end_resnapped": 137,
     "turn_level_kept_from_older_router_ca": 3,
-    "turn_level_kept_from_older_router_us": 85,
-    "exit_chains_left_out_no_trip_takes": 18,
-    "exit_chains_left_out_slower_than_today": 331,
-    "exit_chains_left_out_slower_by_the_wheel": 5,
-    "rebaked_chains_kept_as_stored_slower": {
-      "arrival": 46,
-      "departure": 61,
-      "exit": 102
-    }
+    "turn_level_kept_from_older_router_us": 85
   },
   "generated": {
     "accessed": "2026-06-27",
@@ -2006185,31 +2005681,15 @@
     "gate_policy": "No gate, yard, dock, driveway, or private entrance is claimed unless future source data explicitly proves it.",
     "max_route_mi": 18.0,
     "merge": {
-      "accessed": "2026-12-10",
-      "added": 0,
+      "accessed": "2026-12-22",
+      "added": 6,
       "batch_states": [
-        "Alberta",
-        "British Columbia",
-        "Manitoba",
-        "New Brunswick",
-        "Newfoundland and Labrador",
-        "Northwest Territories",
-        "Nova Scotia",
-        "Ontario",
-        "Prince Edward Island",
-        "Quebec",
-        "Saskatchewan",
-        "Yukon"
+        "Washington"
       ],
-      "kept": 799,
-      "kept_turn_level": 3,
-      "kept_turn_level_fresh_route_failed": {
-        "disconnected": 1,
-        "fresh_route_not_turn_level": 1,
-        "over_budget": 1
-      },
-      "new_geometry": 353,
-      "refreshed": 91
+      "kept": 0,
+      "kept_turn_level": 0,
+      "new_geometry": 0,
+      "refreshed": 0
     },
     "regeocode_far_pins": {
       "accessed": "2026-09-16",
@@ -2006299,28 +2005779,17 @@
       "limit": "Per segment: read = OpenStreetMap maxspeed on most of the street's miles. Otherwise limit_basis says which statute governs, judged at each edge's midpoint by the boundary the state's code keys on (tools/census_boundaries.py: Census 2020 Urban Areas as the stand-in for a frontage-density district, incorporated places for corporate limits): town -> the state's in-town district default (statutory), or 25 named / 15 unnamed where the code sets none (assumed); rural -> the state's default for an unposted road outside town, numbered highway or local road by OSM class (statutory), or the table's median rural figure where the code sets none (assumed). Past the driveway no statute reaches: assumed 25/15, no basis. Citations in data/street_limits.json."
     },
     "us": {
-      "accessed": "2026-12-10",
-      "attempted": 728,
-      "extract_date": "2026-11-30",
-      "facilities": 1065,
+      "accessed": "2026-12-22",
+      "attempted": 4,
+      "extract_date": "",
+      "facilities": 6,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
-        "Rhode Island",
-        "South Carolina",
-        "South Dakota",
-        "Tennessee",
-        "Texas",
-        "Utah",
-        "Vermont",
-        "Virginia",
-        "Washington",
-        "West Virginia",
-        "Wisconsin",
-        "Wyoming"
+        "Washington"
       ],
-      "skipped_no_input_rows": 15,
+      "skipped_no_input_rows": 0,
       "town_boundary": "the boundary the state's code keys on: Census 2020 Urban Areas (TIGER/Line 2023 UAC20) as the stand-in for a built-up district, or the incorporated places of the Census 2023 cartographic boundary file (1:500,000) as the corporate limits",
-      "turn_level": 531
+      "turn_level": 2
     }
   },
   "sources": [
@@ -2006877,10 +2006346,10 @@
     },
     {
       "available": true,
-      "bytes": 5511296056,
-      "extract_date": "2026-11-30",
-      "file": "/home/user/osm/conus-roadsep.osm.pbf",
-      "modified": 1796872590.9048004,
+      "bytes": 36727431,
+      "extract_date": "",
+      "file": "/home/user/osm/roads.osm.pbf",
+      "modified": 1797984397.0944562,
       "state": "Washington"
     },
     {

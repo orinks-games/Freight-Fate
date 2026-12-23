@@ -9,8 +9,9 @@ const DRIVER_WINDOW: &str =
 // neither catalogued above nor listed here. A trailing "/*" excludes a whole
 // folder.
 //
-// vehicle/road is in NEITHER list as a plain bed -- it is catalogued once, as
-// the road lean, because what teaches a player something is its pan.
+// vehicle/road is in NEITHER list: it is catalogued twice, as Road noise (the
+// bed itself, by its everyday name) and as Where you sit in the lane (its
+// pan, which is what teaches a decision).
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "engine_stereo/start",

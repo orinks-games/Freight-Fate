@@ -114,7 +114,7 @@ When you first launch the game, it asks how much driving assistance you'd like. 
 
 ### Starting your career
 
-Choose New career on the main menu and enter your name. Then pick a home region, a home city in it, and a carrier that hires there. The last list also has the owner-operator start. A company supplies your equipment and covers routine equipment costs. If you start as an owner-operator, those bills are yours. Keep that difference in mind when planning how much money you need between loads.
+Choose New career on the main menu and enter your name. Then pick a home country, a region or a Canadian province or territory, a home city in it, and a carrier that hires there. The last list also has the owner-operator start. A company supplies your equipment and covers routine equipment costs. If you start as an owner-operator, those bills are yours. Keep that difference in mind when planning how much money you need between loads.
 
 Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own region, and Canada has a region for each province group: Alberta, the Atlantic provinces, British Columbia, Ontario, Quebec, Saskatchewan and Manitoba, and the Yukon and Northwest Territories. Only Canadian carriers hire in Canada, and only US carriers hire in the United States. In the Yukon and the Northwest Territories, Liard River Freight is the one carrier. A Canadian career has its own owner-operator start, leased to Longspur Transport, and its training list has no doubles or LCV course, since no Canadian lane offers that freight. A town where nothing ships a load a new driver can take isn't offered as a home.
 
@@ -1099,6 +1099,7 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | Shift+O | Driving commands | Remove the current station from favorites. |
 | Y | Right bumper plus left stick click | Speak radio station, whether it is a favorite, source, signal or fallback state, volume, and streamer-safe status. |
 | Shift+Y | Right bumper plus Back | Speak what the radio is playing right now. |
+| Shift+M | Driving commands | Open the [Radio app](#radio-app). Escape returns to the road. |
 | Tab | Right bumper plus Start | Grouped driving status screens. |
 
 | Screen | Information |
@@ -1117,7 +1118,9 @@ Press Tab while driving, or the right bumper and Start on a controller, and choo
 
 ### Radio app
 
-Radio opens a menu where you can switch the radio on or off, check whether streamer-safe mode is on, tune a station, save or remove a favorite, browse stations, and suggest a station. Local stations lists every Freight Fate station, your playlists and favorites, and the terrestrial stations in range, with how far off each one is. Stations in range adds the web and satellite streams too. Search stations lets you type part of a name, call sign, or format and press Enter for results. Results show 25 at a time; use the Next page and Previous page rows, or PageDown and PageUp, to reach the rest. Browse by category lists all stations or one category, such as Terrestrial or Web radio, in the same 25-row pages. Stations in range come first, local terrestrial ahead of web radio, and a station that repeats is listed once; out-of-range stations follow. Choose a result and press Enter to tune it. A station marked out of range here cannot be tuned from your current location.
+Shift+M opens the Radio app straight from the wheel, and Escape returns to the road. It is also under Driver apps. The app opens on what is playing and the radio's power. Then come saving or removing the tuned station as a favorite, Favorites, Search stations, Local stations, Browse by category and Stations in range. Below those are the streamer-safe and music source lines, and Suggest a station.
+
+Local stations lists every Freight Fate station, your playlists and favorites, and the terrestrial stations in range, with how far off each one is. Stations in range adds the web and satellite streams too. Search stations lets you type part of a name, call sign, or format and press Enter for results. Results show 25 at a time; use the Next page and Previous page rows, or PageDown and PageUp, to reach the rest. Browse by category and Stations in range use the same 25-row pages. In search and browse results, stations in range come first, local terrestrial ahead of web radio, and a station that repeats is listed once; out-of-range stations follow. Choose a result and press Enter to tune it. A station marked out of range here cannot be tuned from your current location. Escape from the results returns to the search field with your text still in it.
 
 Favorites gives you a shorter list of stations you've saved. The [radio guide](#radio-and-playlists) explains the dial, signal changes, personal music, and music settings.
 
@@ -1294,19 +1297,20 @@ This is where you change units, transmission, and eligible shortcuts. Open Keybo
 
 ### Audio settings
 
-If one sound is covering another, adjust that sound's volume rather than lowering everything at once. Music, radio, engine sounds, and driving cues have separate settings. Lane and edge cue volume lets you make the guidance easier to hear without changing the whole mix.
+If one sound is covering another, adjust that sound's volume rather than lowering everything at once. Music, radio, engine sounds, road noise, and driving cues have separate settings. Lane and edge cue volume lets you make the guidance easier to hear without changing the whole mix.
 
 | Setting | Purpose |
 | --- | --- |
 | Master volume | Overall game volume. |
-| Gameplay cues volume | Horn, alerts, road, facility, and gameplay cue sounds. |
+| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, wind at the open window, facility and other gameplay cue sounds. |
 | Lane and edge cue volume | Make rumble strips, shoulder sounds, the lane locator, and hairpin warning bars easier to hear. This works alongside Gameplay cues volume and adjusts only these road cues. Quieter keeps them below the engine, Standard brings them to its level, and Louder helps them stand out. Assistance presets leave your choice unchanged. |
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
 | Outside sounds volume | Birds by day, insects at night, and the rivers you pass. Raising the driver window muffles them. |
+| Road noise volume | The steady sound of the tires on the road. It rises with speed. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
-| Engine sounds volume | Engine start, shutdown, and running engine sounds. |
+| Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
 | Engine sound | Real plays the engine recorded from a working truck cab, following the RPM through its range. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
 | Engine brake sound | Recorded, the default, plays the real engine brake growl. Classic plays the synthesized growl from earlier versions. Changes apply at once, even while driving. |
 | Music volume | Menu and facility background music volume. |
@@ -1420,7 +1424,7 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 ### Finding a station
 
-Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
+Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Where a plain tune crosses into a category with more than one station, the radio names that category first, so you hear when you step past your last favorite. Open the [Radio app](#radio-app) with Shift+M if you already know the name or want to browse your favorites.
 
 The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
@@ -1442,7 +1446,7 @@ A station whose pack you have not added is not on the dial. With no pack at all,
 
 ### Playing your own music
 
-To bring your own music, put an M3U, M3U8, or PLS playlist in the Playlists folder inside your saves folder. Radio status tells you where the folder is and reloads it when you open that screen. Playlist entries can point to files, network paths, or stream URLs. Supported formats include mp3, ogg, opus, flac, aac, wma, and tracker .it, .xm, .s3m, .mod, and .mo3.
+To bring your own music, put an M3U, M3U8, or PLS playlist in the Playlists folder inside your saves folder. The Radio app tells you where the folder is and reloads it when you open it. Playlist entries can point to files, network paths, or stream URLs. Supported formats include mp3, ogg, opus, flac, aac, wma, and tracker .it, .xm, .s3m, .mod, and .mo3.
 
 Stations remember their position when you tune away. Your playlists normally play in order and resume where you left them. Turn on Shuffle personal playlists to hear every track once in a random order, with a new order each time through. Unreadable entries are skipped, and slow streams get time to connect. If none can play, the game explains the problem and names the folder.
 
@@ -1506,7 +1510,7 @@ You are in Canada with Units on Automatic, the default. Back in the United State
 
 ### Can I start a career in Canada?
 
-Yes. Choose a Canadian home region when you start a new career. Thirteen Canadian carriers hire there, and the Canadian owner-operator start leases you to Longspur Transport. See [Starting your career](#starting-your-career).
+Yes. Choose Canada as your home country when you start a new career, then a province or territory. Thirteen Canadian carriers hire there, and the Canadian owner-operator start leases you to Longspur Transport. See [Starting your career](#starting-your-career).
 
 ### Why didn't my load go to a Canadian town from here?
 
@@ -1554,7 +1558,7 @@ G reads the grade under the wheels and the next grade worth planning for.
 
 ### How do I change stations or play my own music?
 
-With the engine running, M switches the radio on, and Page Up or Page Down tunes. Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder; Radio status says where it is. See [Radio and playlists](#radio-and-playlists).
+With the engine running, M switches the radio on, and Page Up or Page Down tunes. Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder; the Radio app says where it is. See [Radio and playlists](#radio-and-playlists).
 
 ### Can I hear a weather warning again?
 

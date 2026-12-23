@@ -24,22 +24,23 @@ fn test_local_approach_data_covers_supported_map() {
     // 982 fallback. The rest is the US file. The 2026-12-09 Alaska run and
     // the eight sourced northern sites added 58 rows, all road-snapped. The
     // 2026-12-12 street chains for towns without them added 120 facility
-    // rows, all road-snapped and named.
-    assert_eq!(coverage["approaches"], 7583);
-    assert_eq!(coverage["osm_road"], 1760);
+    // rows, all road-snapped and named. Forks and Port Angeles (2026-12-22)
+    // added six surveyed sites and dropped nine Port Angeles stand-ins.
+    assert_eq!(coverage["approaches"], 7580);
+    assert_eq!(coverage["osm_road"], 1766);
     // Every road-snapped target carries a real road name where OSM has one:
     // the snap prefers the nearest *named* road, so "unnamed public road"
     // only survives where OSM truly has no named street inside the radius.
-    assert_eq!(coverage["named_road"], 1758);
-    assert_eq!(coverage["fallback"], 5823);
-    assert_eq!(coverage["estimated"], 5823);
+    assert_eq!(coverage["named_road"], 1764);
+    assert_eq!(coverage["fallback"], 5814);
+    assert_eq!(coverage["estimated"], 5814);
     assert_eq!(
         coverage["by_type"]["city_service"],
         serde_json::json!({"estimated": 695, "fallback": 695, "named_road": 1174, "osm_road": 1174, "total": 1869})
     );
     assert_eq!(
         coverage["by_type"]["facility"],
-        serde_json::json!({"estimated": 5128, "fallback": 5128, "named_road": 584, "osm_road": 586, "total": 5714})
+        serde_json::json!({"estimated": 5119, "fallback": 5119, "named_road": 590, "osm_road": 592, "total": 5711})
     );
 
     // The coverage block records the sweep's own inventory. The map has grown
