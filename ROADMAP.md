@@ -5174,6 +5174,8 @@ Each release after 2.0 carries one feature.
   at the wheel close the status screens first; a bend call or a new limit
   is heard over them. The Escape
   pause menu and the F2 command list still stop the drive.
+  The Radio app keeps it running too, however it is opened (owner,
+  2026-12-23).
 - [ ] Found along the way (2026-12-23): a status screen's lines are read
       when it opens, so miles to go and the clock on an open screen fall
       behind while the truck drives. Reopening it reads them again.

@@ -195,6 +195,13 @@ impl Menu for RadioAppState {
         &mut self.menu
     }
 
+    /// The truck drives on while the player tunes, searches or browses,
+    /// however the app was opened: Shift+M at the wheel, Driving commands
+    /// or Driver apps (see `State::keeps_drive_running`).
+    fn keeps_drive_running(&self) -> bool {
+        true
+    }
+
     fn update(&mut self, ctx: &mut GameContext, dt: f64) {
         if std::mem::take(&mut self.enter_pending) {
             Menu::enter(self, ctx);
