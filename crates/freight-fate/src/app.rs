@@ -43,8 +43,8 @@ mod android_touch;
 pub mod boot_timing;
 mod career_badges;
 mod co_driver;
-mod covered_drive;
 pub mod context;
+mod covered_drive;
 #[cfg(windows)]
 mod crash_log;
 pub mod held_keys;

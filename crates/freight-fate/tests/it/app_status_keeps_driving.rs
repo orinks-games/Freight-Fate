@@ -67,7 +67,8 @@ fn screens_opened_from_status_keep_the_truck_driving() {
     let drive = a_rolling_drive(&mut app);
     app.ctx
         .push_state(DrivingStatusState::with_drive(DriveRef::of(&drive)));
-    app.ctx.push_state(DriverAppsState::new(DriveRef::of(&drive)));
+    app.ctx
+        .push_state(DriverAppsState::new(DriveRef::of(&drive)));
     let before = position(&drive);
     frames(&mut app, 120);
     assert!(position(&drive) > before + 0.01);
@@ -112,7 +113,8 @@ fn the_road_putting_up_a_screen_closes_status_first() {
     let drive = a_rolling_drive(&mut app);
     app.ctx
         .push_state(DrivingStatusState::with_drive(DriveRef::of(&drive)));
-    app.ctx.push_state(DriverAppsState::new(DriveRef::of(&drive)));
+    app.ctx
+        .push_state(DriverAppsState::new(DriveRef::of(&drive)));
     // As the frame has it while the drive runs under the screens.
     app.ctx.covered_drive = Some(0);
     app.ctx
