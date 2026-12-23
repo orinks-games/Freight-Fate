@@ -12409,6 +12409,10 @@ msgstr "chez {name}"
 msgid "at {name} in {city}"
 msgstr "à {name} à {city}"
 
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "à {name} à {state}"
+
 #. placeholders: {city}
 msgid "in the {city} service area"
 msgstr "dans la zone de service de {city}"
@@ -24953,6 +24957,10 @@ msgstr ", niveau maximal"
 #. one clause of a longer line
 msgid "top level"
 msgstr "niveau maximal"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "Position : {city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"
