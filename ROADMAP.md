@@ -8822,7 +8822,9 @@ report (`liam-stream-feedback/report-e.md` in the project files).
 - [x] A plain tune that crosses into another dial category names it
       first, as a category jump does. A station saved as a favorite during
       a sweep keeps its old category for that sweep, so the next press
-      names nothing.
+      names nothing. A category holding one station on the sweep is not
+      named, so streamer-safe's two-station dial and a lone favorite tune
+      with the plain line.
 - [x] The favorites list drops "favorite" from each row. Coming back from
       search results says the field and its text, not the whole field
       instruction.

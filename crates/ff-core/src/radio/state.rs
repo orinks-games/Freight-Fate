@@ -772,9 +772,17 @@ impl RadioState {
         // Stepping past the last favorite into Terrestrial used to sound the
         // same as stepping between two favorites (Liam Erven's stream,
         // 2026-12-20): the category leads the line where the dial crosses
-        // one, as it does after a category jump.
+        // one, as it does after a category jump. A category holding one
+        // station on this sweep says nothing its station does not, so it
+        // stays unnamed (director ruling, 2026-12-23): streamer-safe's
+        // two-station dial and a lone favorite tune with the plain line.
         let to_group = self.sweep_group(&reception.station);
-        let prefix = if self.sweep_group(&current_station) == to_group {
+        let shared = receptions
+            .iter()
+            .filter(|r| self.sweep_group(&r.station) == to_group)
+            .nth(1)
+            .is_some();
+        let prefix = if !shared || self.sweep_group(&current_station) == to_group {
             format!("Tuned to {}.", reception.station.display_name())
         } else {
             format!(

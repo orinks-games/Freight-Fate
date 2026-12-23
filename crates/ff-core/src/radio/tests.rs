@@ -2712,9 +2712,10 @@ fn a_tune_that_leaves_favorites_names_the_category_it_enters() {
         terrestrial_at("cat-a", "KAAA", 0.0),
         terrestrial_at("cat-b", "KBBB", 0.1),
         terrestrial_at("cat-c", "KCCC", 0.2),
+        terrestrial_at("cat-d", "KDDD", 0.3),
     ];
     all.extend(catalog());
-    let favorites = vec!["cat-a".to_string()];
+    let favorites = vec!["cat-a".to_string(), "cat-b".to_string()];
     let mut radio = RadioState::new(all)
         .with_enabled(true)
         .with_position(Some(DALLAS))
@@ -2722,26 +2723,62 @@ fn a_tune_that_leaves_favorites_names_the_category_it_enters() {
     radio.select_station("cat-a", None);
     let tuned = radio.current_station();
     assert_eq!(radio.group(&tuned), FAVORITES_GROUP);
-    let mut lines = Vec::new();
-    let mut groups = Vec::new();
-    for _ in 0..3 {
-        lines.push(radio.tune(1, None).message);
+    let line = radio.tune(1, None).message;
+    assert!(line.starts_with("Tuned to KBBB"), "{line}");
+    let line = radio.tune(1, None).message;
+    assert!(line.starts_with("Terrestrial. Tuned to"), "{line}");
+    let line = radio.tune(1, None).message;
+    assert!(line.starts_with("Tuned to"), "{line}");
+    radio.tune(-1, None);
+    let line = radio.tune(-1, None).message;
+    assert!(line.starts_with("Favorites. Tuned to KBBB"), "{line}");
+}
+
+#[test]
+fn a_lone_favorite_is_not_named_when_the_dial_reaches_it() {
+    // A category holding one station on this sweep says nothing its
+    // station does not (director ruling, 2026-12-23).
+    let mut all = vec![
+        terrestrial_at("one-a", "KAAA", 0.0),
+        terrestrial_at("one-b", "KBBB", 0.1),
+        terrestrial_at("one-c", "KCCC", 0.2),
+    ];
+    all.extend(catalog());
+    let favorites = vec!["one-a".to_string()];
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    radio.select_station("one-a", None);
+    let line = radio.tune(1, None).message;
+    assert!(line.starts_with("Terrestrial. Tuned to"), "{line}");
+    let line = radio.tune(-1, None).message;
+    assert!(line.starts_with("Tuned to KAAA"), "{line}");
+}
+
+#[test]
+fn the_streamer_safe_dial_tunes_without_category_names() {
+    let mut radio = RadioState::new(catalog())
+        .with_enabled(true)
+        .with_streamer_safe(true)
+        .with_position(Some(DALLAS));
+    let receptions = radio.sweep_receptions();
+    let mut checked = 0;
+    for _ in 0..receptions.len() + 1 {
+        let line = radio.tune(1, None).message;
         let tuned = radio.current_station();
-        groups.push(radio.group(&tuned));
+        let group = radio.group(&tuned);
+        let alone = receptions
+            .iter()
+            .filter(|r| radio.group(&r.station) == group)
+            .count()
+            == 1;
+        if alone {
+            assert!(line.starts_with("Tuned to"), "{line}");
+            checked += 1;
+        }
     }
-    // Every line that lands in a new category leads with its name, and
-    // only those lines do.
-    let mut previous = FAVORITES_GROUP;
-    for (line, group) in lines.iter().zip(&groups) {
-        let named = line.starts_with(&format!("{}. Tuned to", dial_category_name(*group)));
-        assert_eq!(named, *group != previous, "{line}");
-        previous = *group;
-    }
-    assert!(
-        lines[0].starts_with("Terrestrial. Tuned to"),
-        "{}",
-        lines[0]
-    );
+    assert!(checked > 0, "no category of one on the streamer-safe dial");
 }
 
 #[test]

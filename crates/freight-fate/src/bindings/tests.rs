@@ -56,6 +56,32 @@ fn a_saved_binding_keeps_its_key_when_an_update_adds_that_default() {
 }
 
 #[test]
+fn a_bindings_file_from_before_the_radio_app_loads_as_saved() {
+    // Shift+M became the Radio app's default on 2026-12-23. A file that
+    // already moved another control there keeps that choice, and the Radio
+    // app waits for a key; a file that never used Shift+M gets it.
+    let settings = Settings {
+        key_bindings: "radio_status=shift+m;cruise_resume=shift+backspace".into(),
+        ..Settings::default()
+    };
+    let b = KeyBindings::from_settings(&settings);
+    assert_eq!(b.action_for(Key::M, Mods::SHIFT), Some(Action::RadioStatus));
+    assert_eq!(
+        b.action_for(Key::Backspace, Mods::SHIFT),
+        Some(Action::CruiseResume)
+    );
+    assert!(b.chords(Action::RadioApp).is_empty());
+
+    let settings = Settings {
+        key_bindings: "cruise_resume=shift+backspace".into(),
+        ..Settings::default()
+    };
+    let b = KeyBindings::from_settings(&settings);
+    assert_eq!(b.action_for(Key::M, Mods::SHIFT), Some(Action::RadioApp));
+    assert_eq!(b.action_for(Key::M, Mods::NONE), Some(Action::Radio));
+}
+
+#[test]
 fn a_saved_pad_binding_keeps_a_new_radio_default() {
     let settings = Settings {
         pad_bindings: "horn=rstick_right".into(),
