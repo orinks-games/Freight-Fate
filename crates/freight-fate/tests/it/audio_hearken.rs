@@ -147,11 +147,10 @@ fn test_hearken_engine_tracks_rpm_within_a_recording() {
     let channel = r.channel(key);
     assert!((r.rec.last_mix(channel).unwrap().pitch - 1.02).abs() < 1e-6);
     // From idle to the governor (2,200), every loop heard stays near its speed,
-    // except where no recording exists. These ranges are the ones the
-    // pack's build report lists; a recut that moves them updates both.
+    // except where no recording exists between thinned anchors.
     let stretched: [(&str, &[(i32, i32)]); 2] = [
-        ("pull", &[(689, 987), (2089, 2200)]),
-        ("coast", &[(764, 1043), (1813, 2200)]),
+        ("pull", &[(660, 960)]),
+        ("coast", &[(764, 1043), (1915, 2200)]),
     ];
     for (load, side) in [(1.0, "pull"), (0.0, "coast")] {
         let ranges = stretched.iter().find(|(s, _)| *s == side).unwrap().1;

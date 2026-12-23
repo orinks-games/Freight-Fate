@@ -23086,6 +23086,25 @@ msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Dash rocker switch click right after flipping a cab toggle."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Selector detent click right after stepping a multi-position cab switch."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Cruise control switch or dial click right after adjusting cruise or high "
+"idle."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Radio button or dial click right after operating the cab radio."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
@@ -40136,9 +40155,9 @@ msgstr ""
 msgid "Cruise resuming, {speed_value}{exit_note}."
 msgstr ""
 
-#. placeholders: {rpm}
+#. placeholders: {next}
 #: crates/freight-fate/src/states/driving_events/cruise.rs
-msgid "High idle {rpm} RPM."
+msgid "High idle {next} RPM."
 msgstr ""
 
 #. placeholders: {speed_text}, {speed_text2}

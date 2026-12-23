@@ -120,6 +120,22 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "Range-split switch cue layered over manual 5-to-6 gear changes.",
     ),
     (
+        "cab/switch_rocker",
+        "Dash rocker switch click right after flipping a cab toggle.",
+    ),
+    (
+        "cab/switch_detent",
+        "Selector detent click right after stepping a multi-position cab switch.",
+    ),
+    (
+        "cab/switch_cruise",
+        "Cruise control switch or dial click right after adjusting cruise or high idle.",
+    ),
+    (
+        "cab/switch_radio",
+        "Radio button or dial click right after operating the cab radio.",
+    ),
+    (
         "cab/wiper_swipe",
         "The wipers at the speed you or Automatic wipers set: texture, not \
          a decision.",

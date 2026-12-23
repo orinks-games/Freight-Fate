@@ -4,7 +4,7 @@
 //! change is otherwise inaudible, and a toggle the player cannot hear land
 //! is a toggle they press twice.
 
-use ff_core::cab_sounds::AC_CLUTCH_KEY;
+use ff_core::cab_sounds::{AC_CLUTCH_KEY, SWITCH_DETENT_KEY, SWITCH_ROCKER_KEY};
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, Say};
@@ -31,6 +31,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -47,6 +48,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
+        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -59,6 +61,7 @@ impl DrivingState {
                 && self.cab.windshield_wet_clarity() < 1.0;
             self.auto_wipers_synced = Some((weather, needs_clear));
         }
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 

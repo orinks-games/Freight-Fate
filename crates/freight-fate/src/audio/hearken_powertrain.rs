@@ -55,9 +55,8 @@ impl Powertrain {
             reflections_right: Vec::new(),
             ..CabSpeakersParams::default()
         };
-        // Seat the engine behind the firewall and closed glass: trim upper
-        // mechanical clatter with the window up and open it up as the glass
-        // lowers.
+        // The Mack recordings are already in-cab cuts, so keep the closed
+        // window warm without double-muffling the firing-order pitch cues.
         let engine = insert(
             audio,
             bus_of(Category::Engine),
@@ -67,52 +66,53 @@ impl Powertrain {
                 mid_db: 0.0,
                 sealed: CabTone {
                     low_shelf_hz: 150.0,
-                    low_shelf_db: 1.5,
-                    high_shelf_hz: 1200.0,
-                    high_shelf_db: -8.5,
-                    makeup_db: -1.5,
+                    low_shelf_db: 0.5,
+                    high_shelf_hz: 1800.0,
+                    high_shelf_db: -3.5,
+                    makeup_db: 0.0,
                 },
                 open: CabTone {
                     low_shelf_hz: 150.0,
                     low_shelf_db: 0.0,
-                    high_shelf_hz: 3200.0,
-                    high_shelf_db: -1.0,
-                    makeup_db: 0.0,
+                    high_shelf_hz: 3600.0,
+                    high_shelf_db: 0.0,
+                    makeup_db: 1.0,
                 },
                 ..direct.clone()
             },
         );
-        // Bring out the low firing pulses in the pull recordings while keeping
-        // the same cab-glass rolloff active at every throttle level.
+        // Keep modest low-end weight in pull recordings without masking the
+        // rising pitch harmonics that manual drivers shift by.
         let pull = insert(
             audio,
             PULL_BUS,
             CabSpeakersParams {
                 highpass_hz: 20.0,
                 lowpass_hz: 7500.0,
-                mid_hz: 96.0,
-                mid_db: 3.0,
-                mid_q: 0.88,
+                mid_hz: 120.0,
+                mid_db: 1.5,
+                mid_q: 0.85,
                 sealed: CabTone {
                     low_shelf_hz: 150.0,
-                    low_shelf_db: 2.0,
-                    high_shelf_hz: 1200.0,
-                    high_shelf_db: -8.5,
-                    makeup_db: -1.5,
+                    low_shelf_db: 1.0,
+                    high_shelf_hz: 1800.0,
+                    high_shelf_db: -3.0,
+                    makeup_db: 0.0,
                 },
                 open: CabTone {
                     low_shelf_hz: 150.0,
-                    low_shelf_db: 1.0,
-                    high_shelf_hz: 3200.0,
-                    high_shelf_db: -1.0,
-                    makeup_db: 0.0,
+                    low_shelf_db: 0.5,
+                    high_shelf_hz: 3600.0,
+                    high_shelf_db: 0.5,
+                    makeup_db: 1.0,
                 },
                 ..direct.clone()
             },
         );
 
-        // Let the rising compressor note through the glass. Opening it
-        // admits the hiss around the note without restarting the loop.
+        // Keep the rising compressor note audible inside the engine bed behind
+        // closed glass without the old +4 dB spike; opening the window brings
+        // the whistle and hiss forward naturally.
         let spool = insert(
             audio,
             SPOOL_BUS,
@@ -120,10 +120,10 @@ impl Powertrain {
                 highpass_hz: 330.0,
                 lowpass_hz: 8500.0,
                 mid_hz: 1240.0,
-                mid_db: 4.0,
-                mid_q: 2.1,
-                sealed: tone(1950.0, -12.0, 0.0),
-                open: tone(3600.0, -1.5, -2.0),
+                mid_db: 2.0,
+                mid_q: 1.5,
+                sealed: tone(1950.0, -11.0, 0.0),
+                open: tone(3600.0, -1.5, -1.5),
                 ..direct.clone()
             },
         );
@@ -228,9 +228,9 @@ mod tests {
             let hiss = response(&p.spool, 5500.0);
             let note = response(&p.spool, 1200.0);
             assert!(hiss > last_hiss, "{window}: {hiss}");
-            assert!((-1.0..5.0).contains(&note), "{window}: {note}");
+            assert!((-1.0..4.0).contains(&note), "{window}: {note}");
             if window == 0.0 {
-                assert!(hiss < -10.0, "{hiss}");
+                assert!(hiss < -9.0, "{hiss}");
                 assert!(response(&p.release, 1000.0) < -3.0);
                 assert!(response(&p.release, 5500.0) < -12.0);
             } else if window == 1.0 {
@@ -261,7 +261,7 @@ mod tests {
             let engine_low = response(&p.engine, 100.0);
             let pull_low = response(&p.pull, 100.0);
             assert!(
-                pull_low > engine_low + 2.0,
+                pull_low > engine_low + 1.0,
                 "pull bands keep extra low-end body at window {window}: {pull_low} vs {engine_low}"
             );
             let engine_high = response(&p.engine, 4000.0);
@@ -275,11 +275,11 @@ mod tests {
                 "{window}: {pull_high} <= {last_pull_high}"
             );
             if window == 0.0 {
-                assert!(engine_high < -8.0, "sealed engine 4 kHz: {engine_high}");
-                assert!(pull_high < -8.0, "sealed pull 4 kHz: {pull_high}");
+                assert!(engine_high < -2.5, "sealed engine 4 kHz: {engine_high}");
+                assert!(pull_high < -2.0, "sealed pull 4 kHz: {pull_high}");
             } else if window == 1.0 {
-                assert!(engine_high > -3.0, "open engine 4 kHz: {engine_high}");
-                assert!(pull_high > -3.0, "open pull 4 kHz: {pull_high}");
+                assert!(engine_high > -0.5, "open engine 4 kHz: {engine_high}");
+                assert!(pull_high > 0.0, "open pull 4 kHz: {pull_high}");
             }
             last_engine_high = engine_high;
             last_pull_high = pull_high;
@@ -403,7 +403,7 @@ mod tests {
         let eng_open = listen_engine(1.0);
         let eng_shut = listen_engine(0.0);
         assert!(
-            eng_closed > 0.00001 && eng_open > 3.0 * eng_closed,
+            eng_closed > 0.00001 && eng_open > 2.0 * eng_closed,
             "{eng_closed} {eng_open}"
         );
         assert!((eng_shut / eng_closed - 1.0).abs() < 0.05);
@@ -488,5 +488,145 @@ mod tests {
         let closed = render_at(0.0);
         let open = render_at(1.0);
         assert!(closed > 0.00001 && open > 8.0 * closed, "{closed} {open}");
+    }
+
+    #[test]
+    fn render_audition_wavs_when_requested() {
+        use ff_core::cab_sounds::{
+            register_cab_sounds, SWITCH_CRUISE_KEY, SWITCH_DETENT_KEY, SWITCH_RADIO_KEY,
+            SWITCH_ROCKER_KEY,
+        };
+        use ff_core::sim::turbo::{TurboInput, TurboState, TURBO_FADE_MS, TURBO_SPOOL_KEY};
+
+        let Ok(out_dir) = std::env::var("FREIGHT_FATE_AUDIT_DIR") else {
+            return;
+        };
+        let out_dir = std::path::PathBuf::from(out_dir);
+        std::fs::create_dir_all(&out_dir).expect("create audit dir");
+        register_cab_sounds();
+
+        let sr = 48_000usize;
+        let step_frames = sr / 20; // 50 ms control ticks
+        let dt = step_frames as f64 / sr as f64;
+
+        let write_wav = |name: &str, frames: &[[f32; 2]]| {
+            let mut pcm = Vec::with_capacity(frames.len() * 2);
+            for s in frames {
+                pcm.push((s[0].clamp(-1.0, 1.0) * 32767.0) as i16);
+                pcm.push((s[1].clamp(-1.0, 1.0) * 32767.0) as i16);
+            }
+            let wav = ff_core::wav::pcm16_wav(&pcm, 2, sr as u32);
+            std::fs::write(out_dir.join(name), wav).expect("write audition wav");
+        };
+
+        let make_engine = |window: f64| {
+            let mut engine =
+                HearkenBackend::with_backend(Box::new(KiraBackend::offline(sr as u32).unwrap()));
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+            engine.engine_start(false);
+            engine.engine_intro_gain.set(1.0);
+            engine
+        };
+
+        let step_turbo = |engine: &mut HearkenBackend,
+                          turbo: &mut TurboState,
+                          rpm: f64,
+                          throttle: f64,
+                          clutch_out: bool,
+                          window: f64| {
+            let out = turbo.step(TurboInput {
+                engine_on: true,
+                rpm,
+                idle_rpm: 650.0,
+                max_rpm: 2100.0,
+                throttle,
+                hold_throttle: 0.25,
+                shifting: false,
+                clutch_out,
+                turbo_level: 0.85,
+                window_open: window,
+                dt,
+            });
+            if out.spool_level > 0.0 {
+                engine.start_loop(CH_TURBO, TURBO_SPOOL_KEY, out.spool_level, TURBO_FADE_MS);
+                engine.set_loop_rate(CH_TURBO, out.spool_rate);
+            } else {
+                engine.stop_loop(CH_TURBO, TURBO_FADE_MS);
+            }
+            if let Some(vol) = out.blowoff_volume {
+                engine.play(TURBO_BLOWOFF_KEY, vol, 0.0);
+            }
+        };
+
+        // 01: idle 1s -> parked free-rev 3s -> loaded pull 3.5s -> lift/blowoff 2.5s (window closed)
+        {
+            let mut engine = make_engine(0.0);
+            let mut turbo = TurboState::default();
+            let mut out = Vec::new();
+            for tick in 0..200 {
+                let t = tick as f64 * dt;
+                let (rpm, load, throttle, clutch_out) = if t < 1.0 {
+                    (650.0, 0.0, 0.0, true)
+                } else if t < 4.0 {
+                    let frac = (t - 1.0) / 3.0;
+                    (650.0 + 1300.0 * frac, 0.58, 1.0, true)
+                } else if t < 7.5 {
+                    let frac = (t - 4.0) / 3.5;
+                    (1050.0 + 800.0 * frac, 1.0, 1.0, false)
+                } else {
+                    let frac = ((t - 7.5) / 2.5).min(1.0);
+                    (1850.0 - 550.0 * frac, 0.0, 0.0, false)
+                };
+                engine.update(dt);
+                engine.set_engine_rpm(rpm, load);
+                step_turbo(&mut engine, &mut turbo, rpm, throttle, clutch_out, 0.0);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav("01_parked_rev_and_pull_closed.wav", &out);
+        }
+
+        // 02: loaded pull 3.5s -> shift blowoff + coast 2.5s (window open)
+        {
+            let mut engine = make_engine(1.0);
+            let mut turbo = TurboState::default();
+            let mut out = Vec::new();
+            for tick in 0..120 {
+                let t = tick as f64 * dt;
+                let (rpm, load, throttle) = if t < 3.5 {
+                    let frac = t / 3.5;
+                    (1050.0 + 800.0 * frac, 1.0, 1.0)
+                } else {
+                    let frac = ((t - 3.5) / 2.5).min(1.0);
+                    (1850.0 - 550.0 * frac, 0.0, 0.0)
+                };
+                engine.update(dt);
+                engine.set_engine_rpm(rpm, load);
+                step_turbo(&mut engine, &mut turbo, rpm, throttle, false, 1.0);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav("02_pull_window_open.wav", &out);
+        }
+
+        // 03: engine cruise 1350 RPM with the 4 cab switches one second apart
+        {
+            let mut engine = make_engine(0.0);
+            let mut out = Vec::new();
+            for tick in 0..100 {
+                match tick {
+                    15 => engine.play(SWITCH_ROCKER_KEY, 0.52, 0.0),
+                    35 => engine.play(SWITCH_DETENT_KEY, 0.50, 0.0),
+                    55 => engine.play(SWITCH_CRUISE_KEY, 0.50, 0.0),
+                    75 => engine.play(SWITCH_RADIO_KEY, 0.48, 0.0),
+                    _ => {}
+                }
+                engine.update(dt);
+                engine.set_engine_rpm(1350.0, 0.35);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav("03_cab_switches_over_engine.wav", &out);
+        }
     }
 }

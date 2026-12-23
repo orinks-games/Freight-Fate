@@ -1101,6 +1101,8 @@ impl DrivingState {
         // nothing and say nothing while Synthesized streamer-safe mode
         // holds the radio on the Roadhouse) -- never speak it.
         if !action.message.is_empty() {
+            ctx.audio
+                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
             ctx.say(&action.message);
         }
     }
@@ -1195,6 +1197,8 @@ impl DrivingState {
         if self.radio.station_locked() && station_id != SAFE_ROUTE_PLAYLIST {
             return String::new();
         }
+        ctx.audio
+            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
         let was_off = !self.radio.enabled;
         self.radio.enabled = true;
         let id = station_id.to_string();
@@ -1294,6 +1298,8 @@ impl DrivingState {
         if message.is_empty() {
             return;
         }
+        ctx.audio
+            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
         if ctx.profile.is_some() && self.radio.favorite_ids.len() != previous_count {
             let mut favorites: Vec<String> = self.radio.favorite_ids.iter().cloned().collect();
             favorites.sort();
@@ -1310,12 +1316,14 @@ impl DrivingState {
     /// radio is on or off and whether the engine is running: the setting
     /// is what it is regardless of power state.
     pub fn adjust_radio_volume(&mut self, ctx: &mut GameContext, direction: i64) {
-        let value = ff_core::pyfmt::round_py_n(
-            ctx.settings.radio_volume + RADIO_VOLUME_STEP * direction as f64,
-            2,
-        )
-        .clamp(0.0, 1.0);
+        let before = ctx.settings.radio_volume;
+        let value = ff_core::pyfmt::round_py_n(before + RADIO_VOLUME_STEP * direction as f64, 2)
+            .clamp(0.0, 1.0);
         ctx.settings.radio_volume = value;
+        if (value - before).abs() > 1e-9 {
+            ctx.audio
+                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.45, 0.0);
+        }
         let _ = ctx.settings.save();
         self.apply_radio_volume(ctx);
         let pct = ff_core::pyfmt::round_py(value * 100.0) as i64;

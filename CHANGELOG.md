@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Cruise, radio, engine brake, and cab switches now click when you change them.** Each control group has its own switch or dial sound.
 - **Career stats now opens on where you are, such as “Location: Halifax, Nova Scotia.”** The Continue row names the state or province too.
 - **Road noise volume in Settings, Audio sets the steady sound of the tires on the road.** Learn game sounds plays it under Road noise.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
@@ -191,6 +192,7 @@
 
 ### Fixed
 
+- **Engine pitch rises clearly again as revs climb, and the turbo blends into it.** Manual drivers can hear shift points and parked revs more clearly.
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
 - **Radio search lists local stations you can hear before web streams.** Searching WBEZ near Chicago now finds the Chicago station first.

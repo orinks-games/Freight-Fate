@@ -20939,6 +20939,21 @@ msgstr "Comme la ventilation."
 msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
 msgstr ""
 
+msgid "Dash rocker switch click right after flipping a cab toggle."
+msgstr ""
+
+msgid ""
+"Selector detent click right after stepping a multi-position cab switch."
+msgstr ""
+
+msgid ""
+"Cruise control switch or dial click right after adjusting cruise or high "
+"idle."
+msgstr ""
+
+msgid "Radio button or dial click right after operating the cab radio."
+msgstr ""
+
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
 "decision."
@@ -36534,9 +36549,9 @@ msgstr "repris"
 msgid "Cruise resuming, {speed_value}{exit_note}."
 msgstr "Régulateur repris, {speed_value}{exit_note}."
 
-#. placeholders: {rpm}
-msgid "High idle {rpm} RPM."
-msgstr "Ralenti accéléré {rpm} tours par minute."
+#. placeholders: {next}
+msgid "High idle {next} RPM."
+msgstr ""
 
 #. placeholders: {speed_text}, {speed_text2}
 msgid "Cruise speed {speed_text}. Ramp approach {speed_text2}."
@@ -58621,6 +58636,9 @@ msgstr "coup vers la gauche"
 
 msgid "flick right"
 msgstr "coup vers la droite"
+
+#~ msgid "High idle {rpm} RPM."
+#~ msgstr "Ralenti accéléré {rpm} tours par minute."
 
 #~ msgid "Close status and resume driving."
 #~ msgstr "Fermer l'état et reprendre la conduite."

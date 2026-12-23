@@ -1,6 +1,7 @@
 //! Arming and adjusting automatic speed control: the cruise dial, the speed
 //! keeper, and the keeper's own snubs.
 
+use ff_core::cab_sounds::SWITCH_CRUISE_KEY;
 use ff_core::pyfmt::round_py;
 use ff_core::sim::keeper_follow::FollowEvent;
 use ff_core::sim::trip::is_highway_zone_reason;
@@ -39,6 +40,7 @@ impl DrivingState {
         // (warm-up, faster air build), press again to drop it. It also
         // cancels on its own the moment the parking brake releases.
         if self.trip.truck.high_idle_allowed() {
+            ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
             if self.trip.truck.high_idle_rpm.is_none() {
                 self.trip.truck.high_idle_rpm = Some(HIGH_IDLE_DEFAULT_RPM);
                 let rpm = HIGH_IDLE_DEFAULT_RPM;
@@ -50,6 +52,7 @@ impl DrivingState {
             return;
         }
         if self.speed_control_armed || self.keeper_mph.is_some() || self.cruise_mph.is_some() {
+            ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
             self.disarm_speed_control(ctx);
             self.say_plain(ctx, "Cruise off.");
             return;
@@ -62,6 +65,7 @@ impl DrivingState {
         // the highway is cruise's, held at its limit.
         let zone_reason = zone_reason.filter(|reason| !is_highway_zone_reason(reason));
         if let Some(zone_reason) = zone_reason {
+            ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
             self.engage_keeper(ctx, limit, &zone_reason, None, true);
             return;
         }
@@ -73,6 +77,7 @@ impl DrivingState {
             );
             return;
         }
+        ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
         let speed = self.trip.truck.speed_mph();
         self.engage_cruise(ctx, speed, false);
     }
@@ -315,9 +320,12 @@ impl DrivingState {
                 } else {
                     -HIGH_IDLE_STEP_RPM
                 };
-                let rpm = (rpm + step).clamp(HIGH_IDLE_MIN_RPM, HIGH_IDLE_MAX_RPM);
-                self.trip.truck.high_idle_rpm = Some(rpm);
-                self.say_plain(ctx, format!("High idle {rpm:.0} RPM."));
+                let next = (rpm + step).clamp(HIGH_IDLE_MIN_RPM, HIGH_IDLE_MAX_RPM);
+                self.trip.truck.high_idle_rpm = Some(next);
+                if (next - rpm).abs() > 1e-9 {
+                    ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
+                }
+                self.say_plain(ctx, format!("High idle {next:.0} RPM."));
                 return;
             }
         }
@@ -328,7 +336,8 @@ impl DrivingState {
             self.say_plain(ctx, "Cruise off.");
             return;
         }
-        let base = match self.speed_control_target_mph {
+        let previous = self.speed_control_target_mph;
+        let base = match previous {
             Some(base) => base,
             None => {
                 let position = self.trip.position_mi;
@@ -338,6 +347,9 @@ impl DrivingState {
         };
         let target = cruise_step_target_in(base, direction, fine, ctx.settings.imperial());
         self.speed_control_target_mph = Some(target);
+        if previous.is_none_or(|prev| (target - prev).abs() > 1e-9) {
+            ctx.audio.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
+        }
         if self.cruise_mph.is_some() {
             self.cruise_mph = Some(target);
             if let Some(exit) = self.cruise_exit_mph {

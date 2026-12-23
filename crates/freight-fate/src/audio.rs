@@ -456,13 +456,15 @@ pub fn engine_band_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
 /// How far a stepped loop may play from the speed it was recorded at, as a
 /// fraction: neighbours hand over inside this window wherever their steps
 /// are close enough.
-pub const LADDER_PITCH_WINDOW: f64 = 0.06;
+pub const LADDER_PITCH_WINDOW: f64 = 0.12;
 
 /// Equal-power weights for a ladder of loops recorded at `natives`
-/// (ascending) at `rpm`. At most two neighbours sound. Where the step
-/// between them is under twice [`LADDER_PITCH_WINDOW`], the hand-over sits
-/// where both are inside the window; a wider step hands over across its
-/// middle half, and the stretch is the price of the missing recording.
+/// (ascending) at `rpm`. At most two neighbours sound. The wide gap out of
+/// idle hands off early so revving from idle climbs into the working diesel
+/// recording instead of stretching idle. Where the step between neighbours is
+/// under twice [`LADDER_PITCH_WINDOW`], the hand-over sits where both are
+/// inside the window; a wider step hands over across its middle half, and
+/// the stretch is the price of the missing recording.
 pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
     let mut weights = vec![0.0; natives.len()];
     let (Some(&first), Some(&last)) = (natives.first(), natives.last()) else {
@@ -483,7 +485,10 @@ pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
         }
         let gap = (natives[i + 1] / natives[i]).ln();
         let x = (rpm / natives[i]).ln();
-        let (from, to) = if gap <= window {
+        let (from, to) = if i == 0 && natives[i + 1] / natives[i] > 1.35 {
+            // Leave idle early when revving into the first working cut.
+            (gap * 0.08, gap * 0.65)
+        } else if gap <= window {
             // A blend extending past a native RPM leaves a neighbour
             // audible right until the next pair replaces it.
             (0.0, gap)

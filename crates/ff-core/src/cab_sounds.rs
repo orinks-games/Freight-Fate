@@ -31,6 +31,10 @@ pub const FROST_CUE_KEY: &str = "cab/frost_cue";
 pub const FOG_CUE_KEY: &str = "cab/fog_cue";
 pub const GLASS_CLEAR_KEY: &str = "cab/glass_clear";
 pub const SPLITTER_CLICK_KEY: &str = "cab/splitter_click";
+pub const SWITCH_ROCKER_KEY: &str = "cab/switch_rocker";
+pub const SWITCH_DETENT_KEY: &str = "cab/switch_detent";
+pub const SWITCH_CRUISE_KEY: &str = "cab/switch_cruise";
+pub const SWITCH_RADIO_KEY: &str = "cab/switch_radio";
 
 const RATE: u32 = 44100;
 
@@ -346,7 +350,131 @@ const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
     (FOG_CUE_KEY, fog_cue_wav),
     (GLASS_CLEAR_KEY, glass_clear_wav),
     (SPLITTER_CLICK_KEY, splitter_click_wav),
+    (SWITCH_ROCKER_KEY, switch_rocker_wav),
+    (SWITCH_DETENT_KEY, switch_detent_wav),
+    (SWITCH_CRUISE_KEY, switch_cruise_wav),
+    (SWITCH_RADIO_KEY, switch_radio_wav),
 ];
+
+fn unit_rms(mut buf: Vec<f64>) -> Vec<f64> {
+    let rms = (buf.iter().map(|v| v * v).sum::<f64>() / buf.len().max(1) as f64).sqrt();
+    if rms > 0.0 {
+        for v in &mut buf {
+            *v /= rms;
+        }
+    }
+    buf
+}
+
+fn finalize_switch_wav(mono: &[f64], peak_target: f64) -> Vec<u8> {
+    let peak = mono.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    let gain = if peak > 0.0 {
+        peak_target * 32767.0 / peak
+    } else {
+        0.0
+    };
+    let mut samples = Vec::with_capacity(mono.len() * 2);
+    for x in mono {
+        let v = (x * gain).round().clamp(-32768.0, 32767.0) as i16;
+        samples.push(v);
+        samples.push(v);
+    }
+    write_wav_pcm16(RATE, 2, &samples)
+}
+
+/// Chunky dash rocker switch toggle (~55 ms): low plastic housing thump plus
+/// a crisp latch snap and brief contact seat.
+pub fn switch_rocker_wav() -> Vec<u8> {
+    let frames = (RATE as f64 * 0.055) as usize;
+    let body_n = unit_rms(band_noise(frames, 0x5eed_6001, 350.0, 1800.0, 1));
+    let snap_n = unit_rms(band_noise(frames, 0x5eed_6002, 2000.0, 4500.0, 1));
+    let mut mono = vec![0.0; frames];
+    for i in 0..frames {
+        let t = i as f64 / RATE as f64;
+        if (0.002..0.032).contains(&t) {
+            let ta = t - 0.002;
+            let e_body = (1.0 - (-ta / 0.0008).exp()) * (-ta / 0.0065).exp();
+            let e_snap = (1.0 - (-ta / 0.0004).exp()) * (-ta / 0.0028).exp();
+            let thump = (std::f64::consts::TAU * 620.0 * ta).sin() * 0.45;
+            mono[i] += 0.80 * e_body * body_n[i] + 0.70 * e_snap * snap_n[i] + e_body * thump;
+        }
+        if t >= 0.018 {
+            let tb = t - 0.018;
+            let e_seat = (1.0 - (-tb / 0.0006).exp()) * (-tb / 0.0042).exp();
+            let click = (std::f64::consts::TAU * 1350.0 * tb).sin() * 0.35;
+            mono[i] += 0.55 * e_seat * body_n[i] + 0.45 * e_seat * click;
+        }
+        mono[i] = (mono[i] * 1.25).tanh();
+    }
+    finalize_switch_wav(&mono, 0.68)
+}
+
+/// Stalk or rotary selector detent (~40 ms): firm mid-band pawl click with a
+/// short spring tick.
+pub fn switch_detent_wav() -> Vec<u8> {
+    let frames = (RATE as f64 * 0.040) as usize;
+    let body_n = unit_rms(band_noise(frames, 0x5eed_6011, 600.0, 3200.0, 1));
+    let edge_n = unit_rms(band_noise(frames, 0x5eed_6012, 2400.0, 5600.0, 1));
+    let mut mono = vec![0.0; frames];
+    for i in 0..frames {
+        let t = i as f64 / RATE as f64;
+        if (0.002..0.024).contains(&t) {
+            let ta = t - 0.002;
+            let e_body = (1.0 - (-ta / 0.0005).exp()) * (-ta / 0.0040).exp();
+            let e_edge = (1.0 - (-ta / 0.0003).exp()) * (-ta / 0.0020).exp();
+            let pawl = (std::f64::consts::TAU * 1680.0 * ta).sin() * 0.40;
+            mono[i] += 0.75 * e_body * body_n[i] + 0.65 * e_edge * edge_n[i] + e_edge * pawl;
+        }
+        if t >= 0.014 {
+            let tb = t - 0.014;
+            let e_tick = (1.0 - (-tb / 0.0003).exp()) * (-tb / 0.0022).exp();
+            let spring = (std::f64::consts::TAU * 2800.0 * tb).sin() * 0.30;
+            mono[i] += 0.45 * e_tick * edge_n[i] + e_tick * spring;
+        }
+        mono[i] = (mono[i] * 1.25).tanh();
+    }
+    finalize_switch_wav(&mono, 0.66)
+}
+
+/// Steering-wheel cruise thumb switch / dial tick (~30 ms): compact, clean
+/// micro-switch click.
+pub fn switch_cruise_wav() -> Vec<u8> {
+    let frames = (RATE as f64 * 0.030) as usize;
+    let body_n = unit_rms(band_noise(frames, 0x5eed_6021, 900.0, 4200.0, 1));
+    let mut mono = vec![0.0; frames];
+    for i in 0..frames {
+        let t = i as f64 / RATE as f64;
+        if t >= 0.002 {
+            let ta = t - 0.002;
+            let e = (1.0 - (-ta / 0.0003).exp()) * (-ta / 0.0032).exp();
+            let chime = (std::f64::consts::TAU * 2150.0 * ta).sin() * 0.38
+                + (std::f64::consts::TAU * 3400.0 * ta).sin() * 0.18;
+            mono[i] += 0.85 * e * body_n[i] + e * chime;
+        }
+        mono[i] = (mono[i] * 1.20).tanh();
+    }
+    finalize_switch_wav(&mono, 0.62)
+}
+
+/// Dash-stereo button press / rotary encoder notch (~28 ms): light, crisp
+/// high-mid click distinct from the cruise thumb switch.
+pub fn switch_radio_wav() -> Vec<u8> {
+    let frames = (RATE as f64 * 0.028) as usize;
+    let body_n = unit_rms(band_noise(frames, 0x5eed_6031, 1100.0, 4800.0, 1));
+    let mut mono = vec![0.0; frames];
+    for i in 0..frames {
+        let t = i as f64 / RATE as f64;
+        if t >= 0.0015 {
+            let ta = t - 0.0015;
+            let e = (1.0 - (-ta / 0.00025).exp()) * (-ta / 0.0024).exp();
+            let notch = (std::f64::consts::TAU * 2950.0 * ta).sin() * 0.36
+                + (std::f64::consts::TAU * 4350.0 * ta).sin() * 0.22;
+            mono[i] += 0.78 * e * body_n[i] + e * notch;
+        }
+        mono[i] = (mono[i] * 1.20).tanh();
+    }
+    finalize_switch_wav(&mono, 0.58)
+}
 
 /// Eaton-style pneumatic range/splitter switch: crisp thumb-toggle detent
 /// followed by an unmistakable air-valve puff and range-piston seat clack.
@@ -509,6 +637,34 @@ mod tests {
         assert_eq!(fog_cue_wav(), fog_cue_wav());
         assert_eq!(glass_clear_wav(), glass_clear_wav());
         assert_eq!(splitter_click_wav(), splitter_click_wav());
+        assert_eq!(switch_rocker_wav(), switch_rocker_wav());
+        assert_eq!(switch_detent_wav(), switch_detent_wav());
+        assert_eq!(switch_cruise_wav(), switch_cruise_wav());
+        assert_eq!(switch_radio_wav(), switch_radio_wav());
+    }
+
+    #[test]
+    fn cab_switch_families_are_distinct_valid_and_unclipped() {
+        let cues = [
+            (switch_rocker_wav(), 0.055),
+            (switch_detent_wav(), 0.040),
+            (switch_cruise_wav(), 0.030),
+            (switch_radio_wav(), 0.028),
+        ];
+        for (bytes, expected_s) in &cues {
+            let pcm = mono(bytes);
+            let secs = pcm.len() as f64 / RATE as f64;
+            assert!((secs - expected_s).abs() < 0.002, "duration {secs}");
+            let peak = pcm.iter().map(|&v| v.abs()).fold(0.0_f64, f64::max) / 32767.0;
+            assert!(
+                (0.50..=0.75).contains(&peak),
+                "switch peak should be crisp without clipping, got {peak:.3}"
+            );
+            assert!(rms_dbfs(&pcm) > -35.0, "switch cue should not be silent");
+        }
+        assert_ne!(cues[0].0, cues[1].0);
+        assert_ne!(cues[1].0, cues[2].0);
+        assert_ne!(cues[2].0, cues[3].0);
     }
 
     #[test]

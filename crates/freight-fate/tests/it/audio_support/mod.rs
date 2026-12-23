@@ -82,7 +82,7 @@ impl HearkenRig {
     }
 }
 
-/// The stepped engine's loops as the pack's band table lists them, in
+/// The stepped engine's thinned anchor loops as the runtime plays them, in
 /// ascending RPM: (key, recorded RPM, role). Empty without a table.
 pub fn stereo_ladder() -> Vec<(String, f64, String)> {
     let Some((bytes, _)) = asset_bytes(STEREO_LADDER_MANIFEST_KEY, &["json"]) else {
@@ -104,7 +104,43 @@ pub fn stereo_ladder() -> Vec<(String, f64, String)> {
         })
         .collect();
     loops.sort_by(|a, b| a.1.total_cmp(&b.1));
+    let pick_role = |target: &str| -> Vec<usize> {
+        let indices: Vec<usize> = loops
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, _, role))| role == target)
+            .map(|(i, _)| i)
+            .collect();
+        if indices.len() <= 2 {
+            return indices;
+        }
+        let mut kept = vec![indices[0]];
+        let mut last_rpm = loops[indices[0]].1;
+        let last_idx = *indices.last().unwrap();
+        for &i in &indices[1..indices.len() - 1] {
+            if loops[i].1 / last_rpm >= 1.16 {
+                kept.push(i);
+                last_rpm = loops[i].1;
+            }
+        }
+        if *kept.last().unwrap() != last_idx {
+            kept.push(last_idx);
+        }
+        kept
+    };
+    let pull_kept = pick_role("pull");
+    let coast_kept = pick_role("coast");
     loops
+        .into_iter()
+        .enumerate()
+        .filter(|(i, (_, _, role))| match role.as_str() {
+            "both" => true,
+            "pull" => pull_kept.contains(i),
+            "coast" => coast_kept.contains(i),
+            _ => false,
+        })
+        .map(|(_, row)| row)
+        .collect()
 }
 
 /// How many loops the recorded engine keeps track of: the ladder's length

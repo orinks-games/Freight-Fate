@@ -29,10 +29,8 @@ const CRUISE_EXCESS_DEADBAND: f64 = 0.10;
 /// audibly spooled even without net acceleration (steep uphill climbs).
 const CLIMB_HOLD_THRESHOLD: f64 = 0.85;
 /// Peak loop level at full boost and `turbo_level = 1.0`.
-const MAX_SPOOL_LEVEL: f64 = 0.34;
+const MAX_SPOOL_LEVEL: f64 = 0.28;
 /// Peak one-shot level for the release cue at full boost and `turbo_level = 1.0`.
-/// 0.40 rather than the 0.34 the earlier cue used: the Mack release peaks
-/// 1.5 dB under it at the same level (A-weighted, over 50 ms).
 const MAX_BLOWOFF_LEVEL: f64 = 0.40;
 /// How much louder the spool and release are with the driver window all the
 /// way down, in decibels, scaled by how far down it is. The audio backend
@@ -198,10 +196,9 @@ impl TurboState {
             0.0
         } else {
             let audible = (self.boost - AUDIBLE_BOOST) / (1.0 - AUDIBLE_BOOST);
-            // Gear changes usually come well before full boost. Bring the
-            // whistle forward through the working range, then ease into
-            // the same full-boost ceiling, even with the window open.
-            let presence = audible * (2.0 - audible);
+            // Ramp the whistle smoothly with boost so it stays audible
+            // through normal pulls while blending inside the engine bed.
+            let presence = audible.powf(0.85);
             presence * level * MAX_SPOOL_LEVEL * window
         };
         // Let the pitch follow the turbine through a pull and its run-down.
@@ -369,8 +366,8 @@ mod tests {
         let early = pull(1_100.0, 0.50);
         let working = pull(1_400.0, 0.50);
         let heavy = pull(1_400.0, 0.95);
-        assert!(early.spool_level > 0.05);
-        assert!(working.spool_level > 0.10);
+        assert!(early.spool_level > 0.02 && early.spool_level < working.spool_level);
+        assert!(working.spool_level > 0.06);
         assert!(working.spool_rate > early.spool_rate + 0.1);
         assert!(heavy.spool_level > working.spool_level);
         assert!(heavy.spool_level <= MAX_SPOOL_LEVEL);
