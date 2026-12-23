@@ -53,7 +53,13 @@ static WORDS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[a-z]+").unwrap())
 
 /// A sayable place from a tag value, or empty.
 pub fn clean_place(value: &str) -> String {
-    let text = value.split_whitespace().collect::<Vec<_>>().join(" ");
+    // An underscore is a mapper's stand-in for a space ("Rabbit_Valley");
+    // a voice reads it out as "underscore".
+    let text = value
+        .replace('_', " ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
     let lowered = text.to_lowercase();
     if text.is_empty() || RAW_MARKERS.iter().any(|m| lowered.contains(m)) {
         return String::new();
@@ -77,14 +83,40 @@ pub fn clean_place(value: &str) -> String {
     unshout(&text)
 }
 
+/// Ordinary sign words of four or five letters that a sign may print in
+/// capitals. Any other capital word that short stays as written, because
+/// it is far more often an initialism a voice must spell (NASA, USFS,
+/// SEPTA, IKEA, OMSI), and lowering it ("Nasa", "Usfs") makes a screen
+/// reader say it as a word. Taken from the words the 2026-12-14 dry run
+/// saw on signs, plus the sign words and state names of that length.
+const SHOUTED_SIGN_WORDS: &[&str] = &[
+    // Compass points.
+    "NORTH", "SOUTH", "EAST", "WEST", // Words of the sign itself.
+    "ROUTE", "LOOP", "SPUR", "PIKE", "ROAD", "EXIT", "ONLY", "LANE", "LANES", "TOLL", "CASH",
+    "TRUCK", "CARS", "CITY", "TOWN", "PARK", "LAKE", "FORT", "MAIN", "MALL", "PLAZA", "BEACH",
+    "RIVER", "HILL", "HILLS", "VIEW", "POINT", "PORT", "STATE", "COUNTY", "UPPER", "LOWER",
+    // State names of four or five letters.
+    "IDAHO", "IOWA", "MAINE", "OHIO", "TEXAS", "UTAH",
+];
+
+/// Shouted words of six letters or more are read as words: an initialism
+/// that long is rare on a sign, and "BUSINESS", "PIKEPASS" or "DOWNTOWN"
+/// are the usual ones.
+const SHOUTED_WORD_MIN_LETTERS: usize = 6;
+
 /// Sign text in capitals spoken as a word reads ("Hwy 1 EAST" to "Hwy 1
-/// East"). Words of three letters or fewer stay as written, since those are
-/// codes and initials (YYC, USA).
+/// East"). Only shouted ordinary words are lowered: the compass points,
+/// the short sign words above, and any word of six letters or more. Other
+/// capital words stay as written, since those are codes and initials (YYC,
+/// NASA, USFS).
 fn unshout(text: &str) -> String {
     text.split(' ')
         .map(|w| {
-            let letters = w.chars().filter(|c| c.is_alphabetic()).count();
-            if letters >= 4 && w.chars().all(|c| !c.is_lowercase()) {
+            let letters: String = w.chars().filter(|c| c.is_alphabetic()).collect();
+            let shouted = !letters.is_empty() && w.chars().all(|c| !c.is_lowercase());
+            let ordinary = letters.chars().count() >= SHOUTED_WORD_MIN_LETTERS
+                || SHOUTED_SIGN_WORDS.contains(&letters.as_str());
+            if shouted && ordinary {
                 let mut chars = w.chars();
                 chars
                     .next()
@@ -448,8 +480,9 @@ fn add_place(dests: &mut Vec<String>, place: String) {
 }
 
 /// Equal, or one letter added, dropped or changed, in names long enough
-/// (8 letters) that a one-letter difference is not two real places.
-fn one_letter_apart(a: &str, b: &str) -> bool {
+/// (8 letters) that a one-letter difference is not two real places. The
+/// refresh gate uses it too, to tell a dropped duplicate from a lost place.
+pub fn one_letter_apart(a: &str, b: &str) -> bool {
     let a: Vec<char> = a.to_lowercase().chars().collect();
     let b: Vec<char> = b.to_lowercase().chars().collect();
     if a.len().min(b.len()) < 8 || a.len().abs_diff(b.len()) > 1 {
@@ -513,6 +546,8 @@ mod tests {
         assert_eq!(clean_place("Hwy 1 EAST"), "Hwy 1 East");
         assert_eq!(clean_place("Hope BUSINESS ROUTE"), "Hope Business Route");
         assert_eq!(clean_place("Airport YYC"), "Airport YYC");
+        assert_eq!(clean_place("Rabbit_Valley"), "Rabbit Valley");
+        assert_eq!(clean_place("_Fruita__"), "Fruita");
         assert!(names_an_exit("EXIT 171"));
         assert!(!names_an_exit("BC 5"));
         assert_eq!(
@@ -585,5 +620,39 @@ mod tests {
         let exits = vec![(10.0, 1usize), (11.0, 3), (14.0, 0)];
         let kept = space_out(exits, |e| e.0, |e| e.1);
         assert_eq!(kept, vec![(11.0, 3), (14.0, 0)]);
+    }
+
+    /// Every capital word the 2026-12-14 dry run lowered, and what it
+    /// should read now. Initialisms stay; shouted words become words.
+    #[test]
+    fn only_shouted_ordinary_words_are_lowered() {
+        for (sign, want) in [
+            ("NORTH Bend", "North Bend"),
+            ("Hwy 1 SOUTH", "Hwy 1 South"),
+            ("I 30 WEST", "I 30 West"),
+            ("EAST Moline", "East Moline"),
+            ("DOWNTOWN Ann Arbor", "Downtown Ann Arbor"),
+            ("PIKEPASS Only", "Pikepass Only"),
+            ("Battleship TEXAS", "Battleship Texas"),
+            (
+                "NASA John C. Stennis Space Center",
+                "NASA John C. Stennis Space Center",
+            ),
+            ("OMSI", "OMSI"),
+            ("USFS Road 20", "USFS Road 20"),
+            ("USDA Forest Service", "USDA Forest Service"),
+            ("USGS", "USGS"),
+            ("SEPTA", "SEPTA"),
+            ("IKEA", "IKEA"),
+            ("UMBC", "UMBC"),
+            ("CCBC Essex", "CCBC Essex"),
+            ("Circuit ICAR", "Circuit ICAR"),
+            ("I 30 West HOV", "I 30 West HOV"),
+            ("Hope BUSINESS ROUTE", "Hope Business Route"),
+            ("CITY CENTRE", "City Centre"),
+            ("US-30", "US-30"),
+        ] {
+            assert_eq!(clean_place(sign), want, "{sign}");
+        }
     }
 }

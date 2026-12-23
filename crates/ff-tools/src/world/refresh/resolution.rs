@@ -69,6 +69,14 @@ impl FlagState {
     pub fn blocks(self) -> bool {
         self == FlagState::Open
     }
+
+    /// Whether the resolution refuses the new reading, so the old value
+    /// must stay in the map. A refused flag that the gate finds again
+    /// fails the run (`gate::Status::StillShips`): the verdict is recorded,
+    /// but only a ledger pin keeps the old value.
+    pub fn refused(self) -> bool {
+        matches!(self, FlagState::Rejected | FlagState::KeptNoSource)
+    }
 }
 
 impl FlagEvent {

@@ -18,9 +18,12 @@
 //!    does not download the planet.
 //! 2. Each layer tool in [`layers::LAYERS`] order: a dry run, then
 //!    `--write`; then each corrections ledger of that layer applied and
-//!    checked again ([`layers::LEDGERS`]); then `index-world`. A real run
-//!    commits each layer on its own.
-//! 3. `index-world --check`, then the `data_*` and `sim_*` tests of
+//!    checked again ([`layers::LEDGERS`]); then the steps that follow that
+//!    layer ([`layers::FOLLOW_UPS`]: `leg-lanes` and `ca-traffic --stored`
+//!    after `osm-lanes`); then `index-world`. A real run commits each layer
+//!    with its follow-ups on its own.
+//! 3. The checks after every layer (`audit-routes --check`), then
+//!    `index-world --check`, then the `data_*` and `sim_*` tests of
 //!    `ff-core` with the slow sweeps (the Part 5 baselines among them),
 //!    unless `--skip-tests`.
 //! 4. The gate ([`gate`]): every flag, pins and resolutions applied. The
@@ -197,6 +200,29 @@ fn copy_tree(from: &Path, to: &Path) -> Result<()> {
         }
     }
     Ok(())
+}
+
+/// Run one follow-up step ([`layers::FOLLOW_UPS`]); its row's note goes in
+/// the report under it.
+fn follow_up_step(
+    follow: &layers::FollowUp,
+    cut: &cut::Cut,
+    log: &Path,
+    tools_root: Option<&Path>,
+) -> Result<Step> {
+    let mut args: Vec<String> = follow.args.iter().map(|s| s.to_string()).collect();
+    if follow.roads {
+        let roads = cut.input(layers::Input::Roads).ok_or_else(|| {
+            format!(
+                "{} needs roads.osm.pbf (or raw.osm.pbf) in the cut",
+                follow.args[0]
+            )
+        })?;
+        args.extend(["--pbf".into(), roads.display().to_string()]);
+    }
+    let mut step = tool_step(&follow.args.join(" "), &args, log, tools_root)?;
+    step.details.push(follow.says.to_string());
+    Ok(step)
 }
 
 /// The command line a layer tool gets.
@@ -395,6 +421,18 @@ fn run_main(argv: &[String]) -> Result<i32> {
                 }
             }
         }
+        for (k, follow) in layers::follow_ups(&selected, Some(layer.name))
+            .into_iter()
+            .enumerate()
+        {
+            let step = follow_up_step(follow, &cut, &log(&format!("then-{}", k + 1)), tools_root)?;
+            let ok = step.ok;
+            steps.push(step);
+            if !ok {
+                failed = true;
+                break 'layers;
+            }
+        }
         let step = tool_step(
             "index-world",
             &["index-world".to_string()],
@@ -427,6 +465,14 @@ fn run_main(argv: &[String]) -> Result<i32> {
                     details: Vec::new(),
                 });
             }
+        }
+    }
+    if !failed {
+        for (k, check) in layers::follow_ups(&selected, None).into_iter().enumerate() {
+            let log = work.join(format!("check-{}-{}.log", k + 1, check.args[0]));
+            let step = follow_up_step(check, &cut, &log, tools_root)?;
+            failed |= !step.ok;
+            steps.push(step);
         }
     }
     if !failed {

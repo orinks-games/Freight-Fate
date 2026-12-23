@@ -269,3 +269,29 @@ These exits signed a number that no nearby road carries, often because the
 street the sign names sits in the ramp's `destination:street` tag, which the
 exit tools do not read. Where no source names the number's road, the number
 is dropped and the street or town the sign also names is kept.
+
+## exits_kept.jsonl
+
+One JSON record per line. Each record puts back one old exit record that the
+exit tools dropped or renumbered, where no source settles the change. Keep
+the file sorted by `leg`, then the kept exit's mile.
+`cargo tools exit-keep-corrections --write` applies it, and `--check` fails
+when a kept record is missing from the map.
+
+| Field | What it holds |
+|---|---|
+| `leg` | The leg, as `"from_id:to_id"`. |
+| `exit` | The whole interchange record as it stood before the read: mile, number, sign and ramps. |
+| `replaces` | The `exit_ref` the new read put at that spot, or `""` when it put nothing there. |
+| `source` | Where the old record came from: the map extract's date, or the commit it was read at. |
+| `reason` | Why no source settles the change, such as no agency exit list for the road. |
+
+Applying removes the exit named by `replaces` within 1 mile of the kept
+record, then puts the kept record in mile order. A `replaces` that matches no
+exit within that reach is an error. A kept record already in the map is left
+as it is.
+
+The refresh applies this ledger after `osm-exits` and `osm-exit-routes`, and
+before `exit_signs.jsonl`. So a sign pinned on a kept exit still goes on. The
+refresh gate counts an exit-gone or sign flag at a kept exit's number as
+pinned.

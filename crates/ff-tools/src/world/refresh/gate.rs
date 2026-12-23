@@ -9,15 +9,17 @@
 //!
 //! Pins: a flag on a stretch a corrections ledger holds is not open; the
 //! ledger already decided that stretch. Any ledger record is a pin, whatever
-//! its `kind` or `verdict`. Resolutions: a flag the resolutions file has
-//! decided takes that state.
+//! its `kind` or `verdict`, but only for the flags its ledger's row in
+//! [`LEDGERS`] says it covers ([`Covers`]): a pin holds one layer. Resolutions:
+//! a flag the resolutions file has decided takes that state, except that a
+//! refused reading found again fails the run ([`Status::StillShips`]).
 
 use std::collections::BTreeMap;
 
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
-use super::layers::{LEDGERS, RESOLUTIONS_FILE};
+use super::layers::{Covers, LEDGERS, RESOLUTIONS_FILE};
 use super::legview as lv;
 use super::resolution::{self, FlagState, Resolution};
 use super::rules::{self, Flag};
@@ -28,9 +30,53 @@ use crate::util::Result;
 #[derive(Debug, Clone)]
 pub struct Pin {
     pub ledger: &'static str,
+    pub covers: Covers,
     pub leg: String,
     pub from_mi: f64,
     pub to_mi: f64,
+    /// The exit number an exit sign record holds.
+    pub exit_ref: Option<String>,
+}
+
+impl Pin {
+    /// Whether this pin excuses `flag`: same leg, a flag its ledger covers,
+    /// and inside its span (an exit sign pin goes by exit number instead).
+    pub fn covers(&self, flag: &Flag) -> bool {
+        let inside = self.from_mi <= flag.from_mi + 0.1 && flag.to_mi <= self.to_mi + 0.1;
+        let name_changed = flag.rule.name == rules::NAME_CHANGED.name;
+        self.leg == flag.leg
+            && match self.covers {
+                Covers::Layer(layer) => flag.rule.layer == layer && inside,
+                Covers::ExitSign => {
+                    name_changed && flag.exit.is_some() && flag.exit == self.exit_ref
+                }
+                Covers::PlaceName => name_changed && flag.exit.is_none() && inside,
+                Covers::KeptExit => {
+                    (name_changed || flag.rule.name == rules::EXIT_GONE.name)
+                        && flag.exit.is_some()
+                        && flag.exit == self.exit_ref
+                }
+                Covers::Nothing => false,
+            }
+    }
+}
+
+/// The ledger that could hold the old value against `flag`, if any.
+pub fn ledger_for(flag: &Flag) -> Option<&'static str> {
+    LEDGERS
+        .iter()
+        .find(|l| {
+            let probe = Pin {
+                ledger: l.file,
+                covers: l.covers,
+                leg: flag.leg.clone(),
+                from_mi: f64::NEG_INFINITY,
+                to_mi: f64::INFINITY,
+                exit_ref: flag.exit.clone(),
+            };
+            probe.covers(flag)
+        })
+        .map(|l| l.file)
 }
 
 /// How far either side of a point record (`at_mi`) its pin reaches.
@@ -60,9 +106,17 @@ pub fn pins(tree: &Tree) -> Result<Vec<Pin>> {
             };
             out.push(Pin {
                 ledger: ledger.file,
+                covers: ledger.covers,
                 leg: leg.to_string(),
                 from_mi,
                 to_mi,
+                // An exit sign record names its exit; a kept exit record
+                // holds the whole old exit, number and all.
+                exit_ref: r
+                    .get("exit_ref")
+                    .or_else(|| r.get("exit").and_then(|e| e.get("exit_ref")))
+                    .and_then(Value::as_str)
+                    .map(|s| s.split_whitespace().collect()),
             });
         }
     }
@@ -75,6 +129,12 @@ pub enum Status {
     /// A corrections ledger holds this stretch.
     Pinned(&'static str),
     State(FlagState),
+    /// The flag was resolved as refused (rejected, or kept with no
+    /// source), yet the refreshed map still holds the refused reading: a
+    /// resolution records a verdict, and only a ledger pin keeps the old
+    /// value. Fails the run on any rule. Names the ledger that can hold the
+    /// old value, when one can.
+    StillShips(FlagState, Option<&'static str>),
 }
 
 impl Status {
@@ -82,6 +142,15 @@ impl Status {
         match self {
             Status::Pinned(l) => format!("pinned by {l}"),
             Status::State(s) => s.word().to_string(),
+            Status::StillShips(s, Some(l)) => format!(
+                "{}, but the map still holds the refused reading; pin the old value in {l}",
+                s.word()
+            ),
+            Status::StillShips(s, None) => format!(
+                "{}, but the map still holds the refused reading, and no corrections ledger \
+                 holds this layer yet; the layer tool must keep the old value",
+                s.word()
+            ),
         }
     }
 }
@@ -94,9 +163,14 @@ pub struct Found {
 }
 
 impl Found {
-    /// A blocking rule whose flag is still open.
+    /// A blocking rule whose flag is still open, or a refused reading the
+    /// map still holds (on any rule: a person's verdict says it is wrong).
     pub fn fails(&self) -> bool {
-        self.flag.rule.blocking && matches!(self.status, Status::State(s) if s.blocks())
+        match self.status {
+            Status::State(s) => self.flag.rule.blocking && s.blocks(),
+            Status::StillShips(..) => true,
+            Status::Pinned(_) => false,
+        }
     }
 
     pub fn to_json(&self) -> Value {
@@ -310,14 +384,17 @@ pub fn status(flag: &Flag, pins: &[Pin], resolutions: &[Resolution]) -> Status {
             flag.to_mi,
         )
     }) {
+        // A flag is about a reading the refreshed map holds, so a refused
+        // reading found again is one that would ship.
+        if r.state.refused() {
+            return Status::StillShips(r.state, ledger_for(flag));
+        }
         return Status::State(r.state);
     }
-    // A pin covers a flag that lies inside its span. A lost pin is the
-    // pin's own alarm; the pin cannot excuse it.
+    // A pin covers a flag of its own layer that lies inside its span. A
+    // lost pin is the pin's own alarm; the pin cannot excuse it.
     if flag.rule.name != rules::AGENCY_DIFFERS.name {
-        if let Some(p) = pins.iter().find(|p| {
-            p.leg == flag.leg && p.from_mi <= flag.from_mi + 0.1 && flag.to_mi <= p.to_mi + 0.1
-        }) {
+        if let Some(p) = pins.iter().find(|p| p.covers(flag)) {
             return Status::Pinned(p.ledger);
         }
     }
