@@ -17072,16 +17072,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -19150,14 +19150,6 @@ msgstr ""
 msgid "Simulated weather"
 msgstr "Смоделированная погода"
 
-msgid "The report is less than a minute old"
-msgstr "Наблюдению меньше минуты"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr ""
-"Наблюдение сделано {minutes} {unit:||}{minutes:минуту|минуты|минут} назад"
-
 msgid "Live weather is updating for your current location"
 msgstr "Погода в реальном времени обновляется для вашего места"
 
@@ -19270,6 +19262,14 @@ msgstr "скользкие дороги"
 
 msgid "strong crosswinds"
 msgstr "сильный боковой ветер"
+
+msgid "The report is less than a minute old"
+msgstr "Наблюдению меньше минуты"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr ""
+"Наблюдение сделано {minutes} {unit:||}{minutes:минуту|минуты|минут} назад"
 
 msgid "cloudy"
 msgstr "облачно"

@@ -16785,16 +16785,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -18849,13 +18849,6 @@ msgstr "Yedek simüle hava durumu; canlı hava durumu yok"
 msgid "Simulated weather"
 msgstr "Simüle hava durumu"
 
-msgid "The report is less than a minute old"
-msgstr "Gözlem bir dakikadan daha yeni"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "Gözlem {minutes} {unit} önce yapıldı"
-
 msgid "Live weather is updating for your current location"
 msgstr "Şu anki konumunuz için canlı hava durumu güncelleniyor"
 
@@ -18964,6 +18957,13 @@ msgstr "kaygan yollar"
 
 msgid "strong crosswinds"
 msgstr "güçlü yan rüzgar"
+
+msgid "The report is less than a minute old"
+msgstr "Gözlem bir dakikadan daha yeni"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "Gözlem {minutes} {unit} önce yapıldı"
 
 msgid "cloudy"
 msgstr "bulutlu"

@@ -15563,16 +15563,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -17584,13 +17584,6 @@ msgstr "予備のシミュレーションの天気。実際の天気は取得で
 msgid "Simulated weather"
 msgstr "シミュレーションの天気"
 
-msgid "The report is less than a minute old"
-msgstr "観測から1分たっていません"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "観測から{minutes}{unit}たっています"
-
 msgid "Live weather is updating for your current location"
 msgstr "現在地の実際の天気を更新しています"
 
@@ -17699,6 +17692,13 @@ msgstr "滑りやすい路面"
 
 msgid "strong crosswinds"
 msgstr "強い横風"
+
+msgid "The report is less than a minute old"
+msgstr "観測から1分たっていません"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "観測から{minutes}{unit}たっています"
 
 msgid "cloudy"
 msgstr "曇り"

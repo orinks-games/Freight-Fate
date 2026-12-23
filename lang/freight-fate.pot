@@ -17411,7 +17411,7 @@ msgstr ""
 msgid "status"
 msgstr ""
 
-#: crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/weather.rs crates/freight-fate/src/states/city/weather.rs
+#: crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/weather/live_report.rs crates/freight-fate/src/states/city/weather.rs
 msgid "minutes"
 msgstr ""
 
@@ -19133,17 +19133,17 @@ msgstr ""
 msgid "forecast only"
 msgstr ""
 
+#. placeholders: {id}
+#: crates/ff-core/src/sim/real_weather_canada/stations.rs
+msgid "station {id}"
+msgstr ""
+
 #: crates/ff-core/src/sim/real_weather_canada/stations.rs
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 #: crates/ff-core/src/sim/real_weather_canada/stations.rs
 msgid "nothing decides the sky"
-msgstr ""
-
-#. placeholders: {id}
-#: crates/ff-core/src/sim/real_weather_canada/stations.rs
-msgid "station {id}"
 msgstr ""
 
 #. placeholders: {site}
@@ -21356,7 +21356,7 @@ msgstr ""
 msgid "empty"
 msgstr ""
 
-#: crates/ff-core/src/sim/tunnel.rs crates/ff-core/src/sim/weather.rs crates/freight-fate/src/states/city/weather.rs
+#: crates/ff-core/src/sim/tunnel.rs crates/ff-core/src/sim/weather/live_report.rs crates/freight-fate/src/states/city/weather.rs
 msgid "minute"
 msgstr ""
 
@@ -21681,15 +21681,6 @@ msgid "Simulated weather"
 msgstr ""
 
 #: crates/ff-core/src/sim/weather.rs
-msgid "The report is less than a minute old"
-msgstr ""
-
-#. placeholders: {minutes}, {unit}
-#: crates/ff-core/src/sim/weather.rs
-msgid "The report is {minutes} {unit} old"
-msgstr ""
-
-#: crates/ff-core/src/sim/weather.rs
 msgid "Live weather is updating for your current location"
 msgstr ""
 
@@ -21827,6 +21818,15 @@ msgstr ""
 
 #: crates/ff-core/src/sim/weather.rs
 msgid "strong crosswinds"
+msgstr ""
+
+#: crates/ff-core/src/sim/weather/live_report.rs
+msgid "The report is less than a minute old"
+msgstr ""
+
+#. placeholders: {minutes}, {unit}
+#: crates/ff-core/src/sim/weather/live_report.rs
+msgid "The report is {minutes} {unit} old"
 msgstr ""
 
 #: crates/ff-core/src/sim/weather/tables.rs

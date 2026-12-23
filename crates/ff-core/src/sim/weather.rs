@@ -209,6 +209,12 @@ pub trait WeatherProvider {
     fn observation_age_s(&mut self, _city: &str) -> Option<f64> {
         None
     }
+
+    /// Where the live weather checks for `city` stand, as the agent
+    /// server's status names it, when the provider keeps such a state.
+    fn check_key(&mut self, _city: &str) -> Option<&'static str> {
+        None
+    }
 }
 
 /// Evolving weather for the current region of a trip.
@@ -252,6 +258,12 @@ pub struct WeatherSystem {
     pub live_raw: Option<WeatherKind>,
     pub live_city: Option<String>,
     pub live_kind: Option<WeatherKind>,
+    /// The request key whose observation last drove the sky. When the
+    /// truck moves on to a place whose first check has not answered, that
+    /// observation keeps serving as last-known, and its age is read here.
+    held_city: Option<String>,
+    /// [`Self::live_check_key`], as of the last poll.
+    check_key: &'static str,
     /// What else the live report measured, as of the last poll.
     live_report: Option<crate::sim::weather_report::ObservationDetails>,
     last_observed_kind: Option<WeatherKind>,
@@ -352,6 +364,8 @@ impl WeatherSystem {
             live_raw: None,
             live_city: None,
             live_kind: None,
+            held_city: None,
+            check_key: "none",
             live_report: None,
             last_observed_kind: None,
             last_observed_temperature: None,
@@ -659,6 +673,7 @@ impl WeatherSystem {
         self.live_raw = None;
         self.live_city = None;
         self.live_kind = None;
+        self.held_city = None;
         self.carried_last_known = false;
         self.session_had_live = false;
         self.fallback_active = false;
@@ -752,19 +767,6 @@ impl WeatherSystem {
             return false;
         };
         provider.refresh_failed(city)
-    }
-
-    /// A standalone age sentence for the current station observation.
-    pub fn observation_age_text(&mut self) -> Option<String> {
-        let city = self.city.as_deref()?;
-        let provider = self.provider.as_deref_mut()?;
-        let age_s = provider.observation_age_s(city)?;
-        let minutes = ((age_s / 60.0).floor() as i64).max(0);
-        if minutes < 1 {
-            return Some("The report is less than a minute old".to_string());
-        }
-        let unit = if minutes == 1 { "minute" } else { "minutes" };
-        Some(format!("The report is {minutes} {unit} old"))
     }
 
     /// Honest last-known status for announcements and source reports: an
@@ -897,6 +899,7 @@ impl WeatherSystem {
         let (kind, report) = {
             let provider = self.provider.as_deref_mut()?;
             provider.request_from(service, &city, lat, lon);
+            self.check_key = provider.check_key(&city).unwrap_or("none");
             (provider.get(&city), provider.get_details(&city))
         };
         self.live_report = report.filter(|_| kind.is_some());
@@ -911,6 +914,7 @@ impl WeatherSystem {
         self.live = true;
         self.session_had_live = true;
         self.carried_last_known = false;
+        self.held_city = Some(city.clone());
         let same_observation = Some(kind) == self.live_raw && self.city == self.live_city;
         if !same_observation {
             self.last_observed_kind = Some(kind);

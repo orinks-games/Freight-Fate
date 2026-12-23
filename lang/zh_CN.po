@@ -15381,16 +15381,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -17399,13 +17399,6 @@ msgstr "模拟备用天气；无法获取实时天气"
 msgid "Simulated weather"
 msgstr "模拟天气"
 
-msgid "The report is less than a minute old"
-msgstr "观测数据是不到一分钟前的"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "观测数据是{minutes}{unit}前的"
-
 msgid "Live weather is updating for your current location"
 msgstr "正在更新你当前位置的实时天气"
 
@@ -17514,6 +17507,13 @@ msgstr "路面湿滑"
 
 msgid "strong crosswinds"
 msgstr "强侧风"
+
+msgid "The report is less than a minute old"
+msgstr "观测数据是不到一分钟前的"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "观测数据是{minutes}{unit}前的"
 
 msgid "cloudy"
 msgstr "多云"
