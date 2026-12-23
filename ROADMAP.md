@@ -9098,6 +9098,38 @@ parked on `feat/street-lights-2-0`. Detail in
       812).** Its text could not be fetched; the cycle, splits and band
       come from FHWA-HOP-08-024 and TTI 0-6402-P1 (PR #232).
 
+### December 22 career menus and road noise (Liam Erven's stream)
+
+Liam Erven streamed Freight Fate on 2026-12-20. Two of the six items the
+owner listed from it on 2026-12-22 are here.
+
+- [x] A new career picks its country first. Home country lists the United
+      States and Canada. The United States keeps the region list, with
+      Alaska on its own row. Canada lists one row per province or
+      territory with a home city, and each row's help says which it is.
+      The old groups (Atlantic provinces, Saskatchewan and Manitoba, Yukon
+      and Northwest Territories) are gone. Inside a province the city row
+      is the city name alone. Destination request and Drive empty list the
+      same province rows, with no country step.
+- [x] Road noise, the steady `vehicle/road` loop, has its own volume,
+      "Road noise volume" (default 80 percent). It rode Gameplay cues
+      before; an older settings file starts it at that player's Gameplay
+      cues level, so no mix moves. It never ducks under speech, and the
+      closed window still muffles it. Learn game sounds has a "Road noise"
+      entry before "Where you sit in the lane". The Gameplay cues and
+      Engine sounds help name what those rows really move, the window wind
+      included.
+- [ ] (Found along the way) Newfoundland and Labrador and Nunavut have no
+      home city, because no carrier hires there; Canada's row counts 9
+      provinces and 2 territories. Recorded, not a fault.
+- [ ] (Found along the way) Steady textures a new player hears have no
+      Learn game sounds entry: the turbo, the rear axle's whine, the grate deck
+      hum, the concrete bridge deck and the distant freeway traffic. The catalog leaves them out as
+      "texture, not a decision". The stream showed players look a steady
+      sound up by name; the owner decides whether they get entries.
+- [ ] (Found along the way) Road surface volume also moves the hollow
+      concrete bridge deck, which its help leaves out.
+
 ### Found along the way in 1.9, moved to 2.0
 
 Open work found during the 1.9 gate that does not cost the drive, moved

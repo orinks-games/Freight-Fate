@@ -684,6 +684,11 @@ impl PlayerInputFrame<'_> {
         self.app.driving_observation()
     }
 
+    /// The volume buses as they stand, for `observe`.
+    pub fn audio_mix(&self) -> Option<crate::audio::Buses> {
+        self.app.ctx.audio.mix()
+    }
+
     /// The crossing of the load under way, for `status`: at the wheel on
     /// the road to the port or from it, or parked at the terminal.
     pub fn ferry_load_state(&self) -> Option<String> {

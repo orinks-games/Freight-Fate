@@ -90,6 +90,15 @@ const LANE: SoundCategory = SoundCategory {
              engine stays centered and the tone leans instead. The Steering guide \
              row reverses which way to steer.",
         ),
+        // The steady bed itself, by its everyday name: a player who hears a
+        // sound rising with speed looks for "road noise" (Liam Erven's
+        // stream, 2026-12-20). Centred, at the lane entry's level.
+        SoundEntry::new(
+            "Road noise",
+            &[Cue::new("vehicle/road").volume(0.6).hold_s(3.0)],
+            "The tires on the road. It starts when the truck rolls and rises \
+             with speed. Road noise volume in Settings, Audio sets its level.",
+        ),
         SoundEntry::new(
             "Where you sit in the lane",
             &[

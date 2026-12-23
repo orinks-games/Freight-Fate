@@ -638,6 +638,10 @@ impl Settings {
             if !data.contains_key("road_surface_volume") {
                 s.road_surface_volume = s.sfx_volume;
             }
+            // Road noise split off Gameplay cues the same way (2.0).
+            if !data.contains_key("road_noise_volume") {
+                s.road_noise_volume = s.sfx_volume;
+            }
         }
         for level in [
             &mut s.master_volume,
@@ -646,6 +650,7 @@ impl Settings {
             &mut s.radio_volume,
             &mut s.weather_volume,
             &mut s.outside_volume,
+            &mut s.road_noise_volume,
             &mut s.road_surface_volume,
             &mut s.engine_volume,
             &mut s.ui_volume,
