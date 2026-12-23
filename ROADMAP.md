@@ -8497,6 +8497,13 @@ US-101 now runs all the way round the Olympic Peninsula.
       Washington's scenic system (RCW 47.42.020 and 47.42.025), so both
       legs carry a sign ban span outside the city limits of Port Angeles,
       Forks, Hoquiam and Aberdeen, as the other Olympic Peninsula legs do.
+- [x] Two Twilight billboards stand inside the Forks city limits on the
+      Aberdeen side, in Orinks's own wording: the Forever Twilight in Forks
+      Collection 1.9 miles before town, and Bella Swan's red pickup at the
+      visitor center as a truck leaves for Aberdeen. A third, about the
+      September festival, is approved and kept in reserve. None stands on
+      the Port Angeles side: its only legal stretch sits between the Sol
+      Duc and Calawah crossings, too close to both to be heard.
 - [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
       Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
       the one Humptulips fuel point has no name. Add a stop when a source
