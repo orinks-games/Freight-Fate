@@ -198,6 +198,71 @@ fn a_lost_exit_a_renamed_sign_a_lost_stop_and_an_unsayable_name_are_flagged() {
     assert_eq!(rule_hits(&flags, "name-unsayable").len(), 1);
 }
 
+#[test]
+fn a_sign_that_says_the_same_words_is_respelled_not_changed() {
+    let exit = |dest: Value, via: &str| json!({"at_mi": 5.0, "exit_ref": "12", "name": "", "destinations": dest, "via": via});
+    let cases = [
+        // Capitals, punctuation, St. for Saint, a duplicate dropped: same words.
+        (
+            exit(json!(["DOWNTOWN"]), "OH 48"),
+            exit(json!(["Downtown"]), "OH 48"),
+            "name-respelled",
+        ),
+        (
+            exit(json!(["St. Joseph"]), ""),
+            exit(json!(["Saint Joseph"]), ""),
+            "name-respelled",
+        ),
+        (
+            exit(json!(["Medicine Hat", "Medicine-Hat"]), "1 West"),
+            exit(json!(["Medicine Hat"]), "1 West"),
+            "name-respelled",
+        ),
+        (
+            exit(json!(["Lebanon"]), "US 377;OK 99"),
+            exit(json!(["Lebanon"]), "US 377; OK 99"),
+            "name-respelled",
+        ),
+        // A new place, a lost place, or a new road: the words changed.
+        (
+            exit(json!(["Lebanon"]), "OH 48"),
+            exit(json!(["Lebanon", "Morrow"]), "OH 48"),
+            "name-changed",
+        ),
+        (
+            exit(json!(["Lebanon", "Morrow"]), "OH 48"),
+            exit(json!(["Lebanon"]), "OH 48"),
+            "name-changed",
+        ),
+        (
+            exit(json!(["Medicine Hat"]), "201"),
+            exit(json!(["Medicine Hat"]), "Stoney Trail NW"),
+            "name-changed",
+        ),
+    ];
+    for (old, new, want) in cases {
+        let mut base = leg("I-71", 50.0, vec![]);
+        base["corridor"]["interchanges"] = json!([old.clone()]);
+        let mut now = base.clone();
+        now["corridor"]["interchanges"] = json!([new.clone()]);
+        let mut flags = Vec::new();
+        rules::exits_stops_names(Some(&base), &now, &mut flags);
+        let names: Vec<&str> = flags.iter().map(|f| f.rule.name).collect();
+        assert_eq!(names, [want], "{old} to {new}");
+    }
+    const { assert!(!rules::NAME_RESPELLED.blocking) };
+    // A landmark spelled differently in the same words is respelled too.
+    let mut base = leg("I-71", 50.0, vec![]);
+    base["corridor"]["landmarks"] =
+        json!([{"at_mi": 20.0, "category": "park", "name": "St. Francis State Park"}]);
+    let mut now = base.clone();
+    now["corridor"]["landmarks"] =
+        json!([{"at_mi": 20.0, "category": "park", "name": "Saint Francis State Park"}]);
+    let mut flags = Vec::new();
+    rules::exits_stops_names(Some(&base), &now, &mut flags);
+    assert_eq!(rule_hits(&flags, "name-respelled").len(), 1);
+}
+
 fn flag(rule: &'static rules::Rule, from: f64, to: f64, reading: &str) -> Flag {
     Flag {
         rule,

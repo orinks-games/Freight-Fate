@@ -17,6 +17,7 @@ use ff_core::data::grades::road_class;
 use serde_json::Value;
 
 use super::legview::{self as lv, Posting};
+use crate::world::osm::exits::sign_text::place_key;
 
 #[derive(Debug)]
 pub struct Rule {
@@ -110,6 +111,16 @@ pub const NAME_CHANGED: Rule = Rule {
     says: "An exit's signs, or a landmark at the same place, now read differently.",
     bar: "A hard rule from the plan.",
 };
+pub const NAME_RESPELLED: Rule = Rule {
+    name: "name-respelled",
+    layer: "names",
+    blocking: false,
+    says: "An exit's signs, or a landmark at the same place, are spelled differently but say \
+           the same words: only capitals, punctuation, spacing, \"St.\" for \"Saint\" or a \
+           place written twice changed.",
+    bar: "Report only: no agency can be asked about a spelling, and the words a player \
+          hears do not change. The fold is the exit tools' own (`place_key`).",
+};
 pub const NAME_UNSAYABLE: Rule = Rule {
     name: "name-unsayable",
     layer: "names",
@@ -130,6 +141,7 @@ pub const RULES: &[&Rule] = &[
     &EXIT_GONE,
     &STOP_GONE,
     &NAME_CHANGED,
+    &NAME_RESPELLED,
     &NAME_UNSAYABLE,
 ];
 
@@ -383,6 +395,27 @@ fn signs(x: &Value) -> String {
     format!("{} | {} | {}", text("name"), dest.join("; "), text("via"))
 }
 
+/// Whether two readings of one exit's signs say the same words: the name
+/// and the road fold the same, and the places fold to the same set. A
+/// dropped duplicate counts only when every new place is one of the old
+/// places and none of the old ones is lost.
+fn same_sign_words(old: &Value, new: &Value) -> bool {
+    let text = |x: &Value, k: &str| place_key(x.get(k).and_then(Value::as_str).unwrap_or(""));
+    let places = |x: &Value| -> std::collections::BTreeSet<String> {
+        x.get("destinations")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(place_key)
+            .filter(|p| !p.is_empty())
+            .collect()
+    };
+    text(old, "name") == text(new, "name")
+        && text(old, "via") == text(new, "via")
+        && places(old) == places(new)
+}
+
 /// The exit, stop and name rules on one leg.
 pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let id = lv::leg_id(new);
@@ -417,7 +450,11 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
                 was: format!("exit {key}"),
             }),
             Some(n) if signs(n) != signs(x) => out.push(Flag {
-                rule: &NAME_CHANGED,
+                rule: if same_sign_words(x, n) {
+                    &NAME_RESPELLED
+                } else {
+                    &NAME_CHANGED
+                },
                 leg: id.clone(),
                 from_mi: at_mi(n),
                 to_mi: at_mi(n),
@@ -447,7 +484,11 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         }
         if let Some(old) = old_marks.iter().find(|m| near(m)) {
             out.push(Flag {
-                rule: &NAME_CHANGED,
+                rule: if place_key(&old.2) == place_key(name) {
+                    &NAME_RESPELLED
+                } else {
+                    &NAME_CHANGED
+                },
                 leg: id.clone(),
                 from_mi: *at,
                 to_mi: *at,

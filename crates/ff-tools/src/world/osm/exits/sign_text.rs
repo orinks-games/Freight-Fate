@@ -43,8 +43,9 @@ pub fn fold_compass(dests: &mut Vec<String>, via: &mut String) -> bool {
 
 /// A destination with accents set aside, "St" read as Saint and "Ste" as
 /// Sainte, case and punctuation dropped: two places that compare equal
-/// here are one place written twice.
-fn place_key(place: &str) -> String {
+/// here are one place written twice. The refresh gate folds with it too,
+/// so the gate and the exit tools agree on what "the same place" means.
+pub fn place_key(place: &str) -> String {
     let folded: String = place
         .chars()
         .filter(|c| !matches!(c, '\u{200B}' | '\u{200C}' | '\u{200D}' | '\u{FEFF}'))
