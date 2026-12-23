@@ -8464,6 +8464,57 @@ a carrier slice (owner, 2026-10-26).
       among them Love's Madras, Pilot Orla, Pilot Lolo, ONE9 Tucumcari and
       the Independence Rock, Mule Creek Junction and Kane Springs rest areas.
 
+### Forks and the Olympic Peninsula loop (December 22)
+
+Liam Erven asked on his 2026-12-20 stream why Forks, Washington was missing.
+US-101 now runs all the way round the Olympic Peninsula.
+
+- [x] Forks is a city, pinned on US-101 at Division Street. Two new US-101
+      legs close the loop: Port Angeles to Forks (57 miles, by Lake
+      Crescent and Sappho) and Forks to Aberdeen (108 miles, by the Hoh
+      River, Kalaloch, Queets, Lake Quinault, Humptulips and Hoquiam).
+      Both were routed by the truck router and keep its miles. A load from
+      Port Angeles to Aberdeen now goes round by Forks, the shorter way.
+- [x] Every layer was read for both legs: bends, USGS 3DEP grades, HPMS
+      terrain, lanes, traffic and pavement, NBI bridge decks (19 of 23
+      matched), counties, posted limits, water crossings, park and forest
+      landmarks, and the towns on the road. Forks to Aberdeen crosses
+      Clallam, Jefferson, Grays Harbor, Jefferson again and Grays Harbor.
+      "Passing Lake Crescent." is spoken beside the lake, far enough from
+      the park line before it to be heard at time compression.
+- [x] Real freight in Forks and Port Angeles, which had none of its own.
+      Forks: the Riverside Forest Products sawmill (ships lumber and bulk)
+      and Forks Outfitters Thriftway. Port Angeles: Interfor's sawmill, the
+      Port's Terminal 3 and log yard, a Safeway and a Walmart. McKinley
+      Paper is left out; it has been idle since August 2024. Both cities
+      are curated markets now, so no stand-in sites remain there.
+- [x] No standing truck restriction on either leg. The Hoh River bridge
+      has carried an oversize restriction since 2010, and in July 2026
+      WSDOT put it under one-way work at 25 mph. Neither binds a legal
+      load, so neither is modelled. The 12-foot width limit at Lake
+      Crescent in 2005 was temporary.
+- [x] No roadside billboards outside the towns. US-101 here is on
+      Washington's scenic system (RCW 47.42.020 and 47.42.025), so both
+      legs carry a sign ban span outside the city limits of Port Angeles,
+      Forks, Hoquiam and Aberdeen, as the other Olympic Peninsula legs do.
+- [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
+      Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
+      the one Humptulips fuel point has no name. Add a stop when a source
+      shows truck diesel.
+- [ ] (Found along the way) SR-112 to Neah Bay, SR-113 to Clallam Bay and
+      SR-110 to La Push were not surveyed. Look for real freight there
+      before adding the roads.
+- [ ] (Found along the way) The Riverside sawmill in Forks has its air
+      permit (March 2026) and was hiring at the mill in October 2026, but no
+      source gives its first day of production. Check it is running before
+      the 2.0 stable release.
+- [ ] (Found along the way) `reroute-enrich` and the layer tools after it
+      drop a leg's top-level `terrain`, so the loader then refuses the
+      leg. It was set by hand from HPMS here.
+- [ ] (Found along the way) `local-geometry` lists `--city` in its usage
+      but refuses it; it ran by province, and the rows for other towns
+      were kept as they were.
+
 ### Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)
 
 - [x] 35 new legs between neighbours the map routed far around, in Iowa,
