@@ -78,9 +78,17 @@ pub fn spoken_mrc(name: &str) -> String {
 }
 
 /// The spoken form of a municipality inside an equivalent territory: a city
-/// by its recorded name, anything else silent.
+/// by its recorded name, anything else silent. The capital is recorded as
+/// plain "Québec", which a listener takes for the province, so it is spoken
+/// "Québec City", the name its own English pages use.
 pub fn spoken_municipality(name: &str, designation: &str) -> Option<String> {
-    (designation == "V").then(|| name.to_string())
+    if designation != "V" {
+        return None;
+    }
+    Some(match name {
+        "Québec" => "Québec City".to_string(),
+        _ => name.to_string(),
+    })
 }
 
 /// Quebec's areas in lookup order: first the municipalities that stand
@@ -149,5 +157,9 @@ mod tests {
         );
         assert_eq!(spoken_municipality("Laval", "V").as_deref(), Some("Laval"));
         assert_eq!(spoken_municipality("Lac-Édouard", "M"), None);
+        assert_eq!(
+            spoken_municipality("Québec", "V").as_deref(),
+            Some("Québec City")
+        );
     }
 }

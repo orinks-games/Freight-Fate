@@ -88,6 +88,16 @@ fn test_county_key_names_a_quebec_city_in_its_own_territory() {
 }
 
 #[test]
+fn test_county_key_says_quebec_city_not_the_province_name() {
+    // Quebec records its capital as plain "Québec", which a listener takes
+    // for the province.
+    assert_eq!(
+        county_line("quebec_city_qc_ca", "saguenay_qc_ca", 3.0),
+        "In Québec City."
+    );
+}
+
+#[test]
 fn test_county_key_names_a_british_columbia_regional_district_with_the() {
     assert_eq!(
         county_line("kamloops_bc_ca", "salmon_arm_bc_ca", 60.0),
