@@ -120,12 +120,23 @@ pub fn lanes(leg: &Value) -> Vec<LaneSegment> {
         .collect()
 }
 
-/// Lanes on the driver's side at `m`, where a piece covers it.
-pub fn lanes_at(pieces: &[LaneSegment], m: f64) -> Option<i64> {
+/// Lanes on the driver's side at `m`, driving the leg `forward` (as stored)
+/// or back, where a piece covers it: the count the game plays
+/// ([`LaneSegment::your_side_toward`]), so an uneven split stored in the
+/// leg's direction gives each side its own count.
+pub fn lanes_toward(pieces: &[LaneSegment], m: f64, forward: bool) -> Option<i64> {
     pieces
         .iter()
         .find(|p| p.start_mi <= m && m < p.end_mi)
-        .map(LaneSegment::your_side)
+        .map(|p| p.your_side_toward(forward))
+}
+
+/// Both directions' counts at `m`, forward then back.
+pub fn lanes_at(pieces: &[LaneSegment], m: f64) -> (Option<i64>, Option<i64>) {
+    (
+        lanes_toward(pieces, m, true),
+        lanes_toward(pieces, m, false),
+    )
 }
 
 /// The state or province at `m`, from the leg's state miles.

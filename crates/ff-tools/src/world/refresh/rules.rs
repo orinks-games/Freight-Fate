@@ -14,6 +14,7 @@
 //! set it (the 10 mph drop, the two-lane drop and the layer change share).
 
 use ff_core::data::grades::road_class;
+use ff_core::data::world_models::LaneSegment;
 use serde_json::Value;
 
 use super::legview::{self as lv, Posting};
@@ -364,35 +365,52 @@ fn limit_raised<'a>(
     }
 }
 
-/// The lane rules on one leg.
+/// The lane rules on one leg, read as the game plays them in each
+/// direction: a split stored in the leg's direction gives each side its own
+/// count, so a street with two lanes one way and one the other is a one-lane
+/// read only driven back.
 pub fn lanes(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let id = lv::leg_id(new);
     let total = lv::miles(new);
     let nl = lv::lanes(new);
     let bl = base.map(lv::lanes).unwrap_or_default();
     let word = |n: Option<i64>| n.map_or_else(|| "no lane count".into(), |n| format!("{n} lanes"));
-    if road_class(lv::highway(new)) == "interstate" {
+    for forward in [true, false] {
+        let way = if forward { "" } else { ", driven back" };
+        // Driven back, a mile where both reads are the forward ones (a
+        // divided carriageway, an even split) was judged already.
+        let at = |pieces: &[LaneSegment], m: f64| {
+            let same = lv::lanes_at(&bl, m).0 == lv::lanes_at(&bl, m).1
+                && lv::lanes_at(&nl, m).0 == lv::lanes_at(&nl, m).1;
+            if forward || !same {
+                lv::lanes_toward(pieces, m, forward)
+            } else {
+                None
+            }
+        };
+        if road_class(lv::highway(new)) == "interstate" {
+            push(
+                out,
+                &ONE_LANE_INTERSTATE,
+                &id,
+                runs(total, 0.1, |m| {
+                    let (b, n) = (at(&bl, m), at(&nl, m));
+                    (n == Some(1) && b != Some(1)).then(|| (format!("1 lane{way}"), word(b)))
+                }),
+            );
+        }
         push(
             out,
-            &ONE_LANE_INTERSTATE,
+            &LANE_DROP_2,
             &id,
-            runs(total, 0.1, |m| {
-                let (b, n) = (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m));
-                (n == Some(1) && b != Some(1)).then(|| ("1 lane".to_string(), word(b)))
+            runs(total, 0.1, |m| match (at(&bl, m), at(&nl, m)) {
+                (Some(b), Some(n)) if b - n >= 2 => {
+                    Some((format!("{}{way}", word(Some(n))), word(Some(b))))
+                }
+                _ => None,
             }),
         );
     }
-    push(
-        out,
-        &LANE_DROP_2,
-        &id,
-        runs(total, 0.1, |m| {
-            match (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m)) {
-                (Some(b), Some(n)) if b - n >= 2 => Some((word(Some(n)), word(Some(b)))),
-                _ => None,
-            }
-        }),
-    );
 }
 
 /// `(kind, value, unit word)` of a restriction record.

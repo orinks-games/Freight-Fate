@@ -190,6 +190,38 @@ fn a_new_one_lane_interstate_piece_and_a_two_lane_drop_are_flagged() {
     assert_eq!(rule_hits(&flags, "lane-drop-2").len(), 1);
 }
 
+/// Oconee Street, Athens (athens_ga_us:chattanooga_tn_us, mile 1.2): three
+/// lanes, two in the leg's direction and one back. The game plays two
+/// driving the leg and one driven back, so the gate reads the same.
+#[test]
+fn an_uneven_split_is_read_the_way_the_game_plays_each_direction() {
+    let mut base = leg("I-20", 3.0, vec![]);
+    base["corridor"]["lane_segments"] = json!([{"start_mi": 1.0, "end_mi": 1.5, "lanes": 4}]);
+    let mut new = base.clone();
+    new["corridor"]["lane_segments"] = json!([{
+        "start_mi": 1.0, "end_mi": 1.5, "lanes": 3,
+        "lanes_forward": 2, "lanes_backward": 1, "lanes_sides": "leg"
+    }]);
+    let mut flags = Vec::new();
+    rules::lanes(Some(&base), &new, &mut flags);
+    assert_eq!(
+        rule_hits(&flags, "one-lane-interstate"),
+        [(1.0, 1.5, "1 lane, driven back".to_string())]
+    );
+    // A split the game cannot place (it does not add up) plays the smaller
+    // side both ways, and is judged once.
+    new["corridor"]["lane_segments"] = json!([{
+        "start_mi": 1.0, "end_mi": 1.5, "lanes": 4,
+        "lanes_forward": 2, "lanes_backward": 1, "lanes_sides": "leg"
+    }]);
+    let mut flags = Vec::new();
+    rules::lanes(Some(&base), &new, &mut flags);
+    assert_eq!(
+        rule_hits(&flags, "one-lane-interstate"),
+        [(1.0, 1.5, "1 lane".to_string())]
+    );
+}
+
 #[test]
 fn a_new_low_bridge_on_an_interstate_is_flagged_and_a_legal_one_is_not() {
     let mut base = leg("I-80", 30.0, vec![]);
