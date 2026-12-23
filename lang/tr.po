@@ -14488,6 +14488,10 @@ msgstr "Radyo açık."
 msgid "Tuned to {display_name}."
 msgstr "İstasyon: {display_name}."
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}. İstasyon: {display_name}."
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}. İstasyon: {display_name}."
@@ -21422,6 +21426,9 @@ msgstr "Radyo durumu"
 msgid "What the radio is playing"
 msgstr "Radyoda ne çalıyor"
 
+msgid "Radio app"
+msgstr "Radyo uygulaması"
+
 msgid "Escape is the pause menu"
 msgstr "Escape duraklatma menüsünü açar"
 
@@ -21961,12 +21968,16 @@ msgid ""
 "one to tune it."
 msgstr ""
 
-msgid "Every station that comes in here. Double tap one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
 msgstr ""
-"Buradan çekebilen tüm istasyonlar. Birini açmak için üzerine iki kez "
-"dokunun."
+"Yerel istasyonlar, ayrıca her yerde çeken internet, AFN ve uluslararası "
+"istasyonlar. Birini açmak için üzerine iki kez dokunun."
 
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 msgid "Double tap tunes this station."
@@ -30848,12 +30859,13 @@ msgstr ""
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} istasyon gönderiyorsa şarkıyı söyler."
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
 msgstr ""
-"Şoför uygulamaları tabletinde, frekansları aramak, istasyonu adıyla seçmek "
-"ve favorileri tutmak için bir Radyo uygulaması var."
+"{radio_app} frekansları aramak, istasyonu adıyla seçmek ve favorileri "
+"tutmak için Radyo uygulamasını açar."
 
 #. placeholders: {engine}
 msgid ""
@@ -38825,6 +38837,9 @@ msgstr "şu an açık"
 msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr "Bir istasyonda Enter ona geçer. Escape Şoför uygulamalarına döner."
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "Bir istasyonda Enter ona geçer. Escape sürüşe döner."
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr "Favoriler: güvenli yedek istasyon her zaman listede"
 
@@ -38901,9 +38916,6 @@ msgstr "Radyo: {else}, açık istasyon: {tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Enter radyoyu açar ya da kapatır."
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "Listede neler var. Enter tekrarlar."
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "Açık istasyonu favorilere kaydeder ya da çıkarır."
 
@@ -38921,21 +38933,10 @@ msgid "Search stations"
 msgstr "İstasyon ara"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
+"Type part of a name, call sign, or format. Stations in range list first."
 msgstr ""
-"Adın, çağrı işaretinin ya da türün bir kısmını yazın. Sonuçlar en güçlü "
-"sinyalden başlar."
-
-msgid "Browse by category"
-msgstr "Kategoriye göre gözat"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr ""
-"Tüm istasyonlara ya da Karasal veya Web radyosu gibi bir kategoriye "
-"gözatın. Çeken istasyonlar önce listelenir."
+"Adın, çağrı işaretinin ya da türün bir kısmını yazın. Çeken istasyonlar "
+"önce listelenir."
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -38948,6 +38949,16 @@ msgstr ""
 "Freight Fate istasyonları, çalma listeleriniz ve favorileriniz, ve "
 "yakındaki istasyonlar. Birinde Enter ona geçer."
 
+msgid "Browse by category"
+msgstr "Kategoriye göre gözat"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr ""
+"Tüm istasyonlara ya da Karasal veya Web radyosu gibi bir kategoriye "
+"gözatın. Çeken istasyonlar önce listelenir."
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "Çeken istasyonlar: {in_range}"
@@ -38955,8 +38966,18 @@ msgstr "Çeken istasyonlar: {in_range}"
 msgid "range"
 msgstr "menzil"
 
-msgid "Every station that comes in here. Enter on one tunes it."
-msgstr "Burada çeken her istasyon. Birinde Enter ona geçer."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr ""
+"Yerel istasyonlar, ayrıca her yerde çeken internet, AFN ve uluslararası "
+"istasyonlar. Birinde Enter ona geçer."
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "Listede neler var. Enter tekrarlar."
+
+msgid "Close the Radio app and resume driving."
+msgstr "Radyo uygulamasını kapat ve sürüşe devam et."
 
 msgid "Suggest a station"
 msgstr "İstasyon öner"
@@ -39123,6 +39144,10 @@ msgstr "Ara"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "İstasyon ara."
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "İstasyon ara. {text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -49251,11 +49276,10 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
 msgstr ""
-"{control_status} Rota, Şoför, Harita ve Radyo raporlarını ve Şoför "
-"uygulamalarını açar."
+"{control_status} Rota, Şoför ve Harita raporlarını ve Şoför uygulamalarını "
+"açar."
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -50130,15 +50154,41 @@ msgstr ""
 "Bir raporda Yukarı ve Aşağı bilgiler arasında gezinir, Enter seçtiğinizi "
 "tekrarlar. Escape Şoför uygulamaları'na, sonra sürüş durumuna döner."
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "Kapsama dışındaki istasyonlar buradan açılamaz."
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr ""
+"Adın bir kısmı, çağrı işareti ya da türle arayın, sonra bir sonuç seçin."
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr ""
+"Radyo uygulaması radyoyu açıp kapatır, istasyon arar ve favorileri tutar."
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
 msgstr ""
 "Radyo uygulaması radyoyu açıp kapatır, istasyon arar ve favorileri tutar. "
-"Orada istasyon da önerebilirsiniz. Adın bir kısmı, çağrı işareti ya da "
-"türle arayın, sonra bir sonuç seçin. Kapsama dışındaki istasyonlar buradan "
-"açılamaz."
+"{key_radio_app} onu sürüş sırasında da açar. Orada istasyon da "
+"önerebilirsiniz. Adın bir kısmı, çağrı işareti ya da türle arayın, sonra "
+"bir sonuç seçin. Kapsama dışındaki istasyonlar buradan açılamaz."
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "Orada istasyon da önerebilirsiniz."
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "{key_radio_app} onu sürüş sırasında da açar."
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -50282,12 +50332,13 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite} onu çıkarır."
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
 msgstr ""
-"Radyo durumu çekilebilen istasyonları listeler. Bir istasyon seçmek ya da "
-"aramak ve favorilere göz atmak için Radyo uygulamasını kullanın."
+"{key_radio_app} aramak, çeken istasyonlara göz atmak ve bir favori seçmek "
+"için Radyo uygulamasını açar."
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -50302,12 +50353,12 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
 "M3U, M3U8 ya da PLS çalma listelerini kayıt klasörünüzün içindeki Playlists "
-"klasörüne koyun. Radyo durumu klasörün yerini verir ve açıldığında çalma "
-"listelerini yeniden yükler. Girişler ses dosyası, ağ yolu ya da yayın "
+"klasörüne koyun. Radyo uygulaması klasörün yerini verir ve açıldığında "
+"çalma listelerini yeniden yükler. Girişler ses dosyası, ağ yolu ya da yayın "
 "adresi olabilir."
 
 msgid ""
@@ -50704,13 +50755,13 @@ msgstr "İstasyonu nasıl değiştiririm ya da kendi müziğimi nasıl çalarım
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "İstasyonu nasıl değiştiririm ya da kendi müziğimi nasıl çalarım? Motor "
 "çalışırken {control_radio} radyoyu açar, Page Up ya da Page Down istasyon "
 "arar. Çalma listesi dosyalarını kayıt klasörünüzün içindeki Playlists "
-"klasörüne koyun. Radyo durumu yerini verir."
+"klasörüne koyun. Radyo uygulaması yerini verir."
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
@@ -50719,8 +50770,8 @@ msgstr ""
 "koyun."
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "Radyo durumu yerini verir."
+msgid "The Radio app gives its location."
+msgstr "Radyo uygulaması yerini verir."
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -51823,6 +51874,13 @@ msgstr ""
 "mod durumunu okur. Radyoda ne çalıyor, mevcut şarkı bilgisini okur."
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr ""
+"Radyo ve telsiz altındaki Radyo uygulaması, aramak, çeken istasyonlara göz "
+"atmak ve bir favori seçmek için Radyo uygulamasını açar."
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -52013,11 +52071,11 @@ msgstr ""
 "mola yeri ve yavaşlamanız gereken sonraki viraj."
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
 msgstr ""
-"İlk satırı Durum menüsüdür; Güzergâh, Şoför, Harita ve Radyo raporlarını ve "
-"Şoför uygulamalarını içerir."
+"İlk satırı Durum menüsüdür; Güzergâh, Şoför ve Harita raporlarını ve Şoför "
+"uygulamalarını içerir."
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -52138,6 +52196,16 @@ msgstr ""
 "Rota noktalarından uzakta ve tam dururken, Yol ve mola yerleri altındaki "
 "Mola yeri ya da duraklatma menüsü emniyet şeridinde acil uyku önerir. Kötü "
 "dinlenmeyle on saat geçer, park cezası ya da hafif hasar alabilirsiniz."
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"Radyo uygulaması radyoyu açıp kapatır, istasyon arar ve favorileri tutar. "
+"Orada istasyon da önerebilirsiniz. Adın bir kısmı, çağrı işareti ya da "
+"türle arayın, sonra bir sonuç seçin. Kapsama dışındaki istasyonlar buradan "
+"açılamaz."
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -56588,6 +56656,73 @@ msgstr "sola fiske"
 
 msgid "flick right"
 msgstr "sağa fiske"
+
+#~ msgid "Every station that comes in here. Double tap one to tune it."
+#~ msgstr ""
+#~ "Buradan çekebilen tüm istasyonlar. Birini açmak için üzerine iki kez "
+#~ "dokunun."
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr ""
+#~ "Şoför uygulamaları tabletinde, frekansları aramak, istasyonu adıyla seçmek "
+#~ "ve favorileri tutmak için bir Radyo uygulaması var."
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr ""
+#~ "Adın, çağrı işaretinin ya da türün bir kısmını yazın. Sonuçlar en güçlü "
+#~ "sinyalden başlar."
+
+#~ msgid "Every station that comes in here. Enter on one tunes it."
+#~ msgstr "Burada çeken her istasyon. Birinde Enter ona geçer."
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr ""
+#~ "{control_status} Rota, Şoför, Harita ve Radyo raporlarını ve Şoför "
+#~ "uygulamalarını açar."
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr ""
+#~ "Radyo durumu çekilebilen istasyonları listeler. Bir istasyon seçmek ya da "
+#~ "aramak ve favorilere göz atmak için Radyo uygulamasını kullanın."
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "M3U, M3U8 ya da PLS çalma listelerini kayıt klasörünüzün içindeki Playlists "
+#~ "klasörüne koyun. Radyo durumu klasörün yerini verir ve açıldığında çalma "
+#~ "listelerini yeniden yükler. Girişler ses dosyası, ağ yolu ya da yayın "
+#~ "adresi olabilir."
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "İstasyonu nasıl değiştiririm ya da kendi müziğimi nasıl çalarım? Motor "
+#~ "çalışırken {control_radio} radyoyu açar, Page Up ya da Page Down istasyon "
+#~ "arar. Çalma listesi dosyalarını kayıt klasörünüzün içindeki Playlists "
+#~ "klasörüne koyun. Radyo durumu yerini verir."
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "Radyo durumu yerini verir."
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr ""
+#~ "İlk satırı Durum menüsüdür; Güzergâh, Şoför, Harita ve Radyo raporlarını ve "
+#~ "Şoför uygulamalarını içerir."
 
 #~ msgid ""
 #~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "

@@ -16341,6 +16341,11 @@ msgstr ""
 msgid "Tuned to {display_name}."
 msgstr ""
 
+#. placeholders: {dial_category_name}, {display_name}
+#: crates/ff-core/src/radio/state.rs
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr ""
+
 #. placeholders: {label}, {display_name}
 #: crates/ff-core/src/radio/state.rs
 msgid "{label}. Tuned to {display_name}."
@@ -24548,6 +24553,10 @@ msgid "What the radio is playing"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
+msgid "Radio app"
+msgstr ""
+
+#: crates/freight-fate/src/bindings.rs
 msgid "Escape is the pause menu"
 msgstr ""
 
@@ -25144,11 +25153,15 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Every station that comes in here. Double tap one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/menu_lines.rs
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
@@ -35097,10 +35110,11 @@ msgstr ""
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr ""
 
+#. placeholders: {radio_app}
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
 msgstr ""
 
 #. placeholders: {engine}
@@ -43179,7 +43193,7 @@ msgstr ""
 msgid "On the keyboard: {key}."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs
+#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Back to driving"
 msgstr ""
 
@@ -43216,7 +43230,7 @@ msgstr ""
 msgid "Radio category: {name}"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_menu_states/stop_purpose.rs
+#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_menu_states/stop_purpose.rs crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Back to driving."
 msgstr ""
 
@@ -44337,6 +44351,10 @@ msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr ""
 
@@ -44417,10 +44435,6 @@ msgid "Enter switches the radio on or off."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "What is on the dial. Enter repeats it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Saves or removes the tuned station in favorites."
 msgstr ""
 
@@ -44443,18 +44457,7 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Browse by category"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
+"Type part of a name, call sign, or format. Stations in range list first."
 msgstr ""
 
 #. placeholders: {local}
@@ -44468,6 +44471,16 @@ msgid ""
 "Enter on one tunes it."
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Browse by category"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr ""
+
 #. placeholders: {in_range}
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Stations in range: {in_range}"
@@ -44478,7 +44491,17 @@ msgid "range"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Every station that comes in here. Enter on one tunes it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "What is on the dial. Enter repeats it."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Close the Radio app and resume driving."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs crates/freight-fate/src/states/driving_radio_suggest.rs
@@ -44681,6 +44704,11 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Search stations."
+msgstr ""
+
+#. placeholders: {text}
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Search stations. {text}"
 msgstr ""
 
 #. placeholders: {TOUCH_FIELD_HELP}
@@ -55376,8 +55404,7 @@ msgstr ""
 #. placeholders: {control_status}
 #: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -56131,11 +56158,40 @@ msgid ""
 "what you selected. Escape returns to Driver apps, then to driving status."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "Out-of-range stations cannot be tuned here."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr ""
+
+#. placeholders: {key_radio_app}
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "You can also suggest a station there."
+msgstr ""
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "{key_radio_app} opens it from the wheel too."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -56271,10 +56327,11 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu_help.rs
+#. placeholders: {key_radio_app}
+#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -56288,7 +56345,7 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
 
@@ -56623,8 +56680,8 @@ msgstr ""
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 
 #. one sentence of a longer line
@@ -56634,7 +56691,7 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu_help.rs
-msgid "Radio status gives its location."
+msgid "The Radio app gives its location."
 msgstr ""
 
 #. placeholders: {control_radio}
@@ -57754,6 +57811,12 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -57924,8 +57987,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -58024,6 +58087,13 @@ msgid ""
 "Away from route points and fully stopped, Rest stop under Road and stops, "
 "or the pause menu, offers emergency sleep on the shoulder. Ten hours pass "
 "with poor rest, and you may get a parking ticket or minor damage."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
