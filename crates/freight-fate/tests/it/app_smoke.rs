@@ -19,7 +19,8 @@ use freight_fate::states::driving_core::{DRIVE_PHASE_DELIVERY, DRIVE_PHASE_PICKU
 use freight_fate::states::driving_menu_states::{ArrivalState, FacilityArrivalState};
 use freight_fate::states::driving_pause_states::{AbandonJobConfirmationState, PauseMenuState};
 use freight_fate::states::main_menu::{
-    CareerStartState, HomeCityState, HomeTerminalState, MainMenuState, NameEntryState,
+    CareerStartState, HomeCityState, HomeCountryState, HomeTerminalState, MainMenuState,
+    NameEntryState,
 };
 use freight_fate::updater;
 
@@ -30,6 +31,8 @@ fn new_career_to_city(app: &mut TestApp) {
     select::<MainMenuState>(app, "New career");
     assert!(is::<NameEntryState>(app));
     key(app, Key::Return); // default name
+    assert!(is::<HomeCountryState>(app));
+    key(app, Key::Return); // default country
     assert!(is::<HomeTerminalState>(app));
     key(app, Key::Return); // default region
     key(app, Key::Return); // default home city
@@ -182,6 +185,8 @@ fn test_full_game_flow_headless() {
         app.dispatch_to_state(&InputEvent::typed(ch));
     }
     key(&mut app, Key::Return);
+    assert!(is::<HomeCountryState>(&app));
+    key(&mut app, Key::Return); // default country: United States
     assert!(is::<HomeTerminalState>(&app));
     key(&mut app, Key::Return); // default region: Great Lakes
     assert!(is::<HomeCityState>(&app));

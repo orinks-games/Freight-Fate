@@ -5179,23 +5179,38 @@ msgstr "太平洋西北部"
 msgid "Alberta"
 msgstr "艾伯塔省"
 
-msgid "Atlantic provinces"
-msgstr "大西洋各省"
-
 msgid "British Columbia"
 msgstr "不列颠哥伦比亚省"
+
+msgid "Manitoba"
+msgstr "曼尼托巴省"
+
+msgid "New Brunswick"
+msgstr "新不伦瑞克省"
+
+msgid "Newfoundland and Labrador"
+msgstr "纽芬兰与拉布拉多省"
+
+msgid "Nova Scotia"
+msgstr "新斯科舍省"
 
 msgid "Ontario"
 msgstr "安大略省"
 
+msgid "Prince Edward Island"
+msgstr "爱德华王子岛省"
+
 msgid "Quebec"
 msgstr "Quebec"
 
-msgid "Saskatchewan and Manitoba"
-msgstr "萨斯喀彻温省和曼尼托巴省"
+msgid "Saskatchewan"
+msgstr "萨斯喀彻温省"
 
-msgid "Yukon and Northwest Territories"
-msgstr "育空地区和西北地区"
+msgid "Nunavut"
+msgstr "努纳武特地区"
+
+msgid "Yukon"
+msgstr "育空地区"
 
 # same as English
 msgid "Richardson Highway"
@@ -9832,27 +9847,6 @@ msgid ""
 "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
 "{doubles_break_extra_min} extra minutes of work"
 msgstr "双挂车：甩下后挂车，停放转换台车，甩下前挂车，多出{doubles_break_extra_min}分钟工作"
-
-msgid "Yukon"
-msgstr "育空地区"
-
-msgid "Saskatchewan"
-msgstr "萨斯喀彻温省"
-
-msgid "Manitoba"
-msgstr "曼尼托巴省"
-
-msgid "New Brunswick"
-msgstr "新不伦瑞克省"
-
-msgid "Nova Scotia"
-msgstr "新斯科舍省"
-
-msgid "Prince Edward Island"
-msgstr "爱德华王子岛省"
-
-msgid "Newfoundland and Labrador"
-msgstr "纽芬兰与拉布拉多省"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "这单货物已经预支过工资了。先把它送达。"
@@ -15385,16 +15379,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -17403,13 +17397,6 @@ msgstr "模拟备用天气；无法获取实时天气"
 msgid "Simulated weather"
 msgstr "模拟天气"
 
-msgid "The report is less than a minute old"
-msgstr "观测数据是不到一分钟前的"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "观测数据是{minutes}{unit}前的"
-
 msgid "Live weather is updating for your current location"
 msgstr "正在更新你当前位置的实时天气"
 
@@ -17518,6 +17505,13 @@ msgstr "路面湿滑"
 
 msgid "strong crosswinds"
 msgstr "强侧风"
+
+msgid "The report is less than a minute old"
+msgstr "观测数据是不到一分钟前的"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "观测数据是{minutes}{unit}前的"
 
 msgid "cloudy"
 msgstr "多云"
@@ -17730,6 +17724,14 @@ msgid ""
 msgstr ""
 "每个弯道和街角，任何车道保持模式下都有。车道保持为部分或关闭、并且车道偏离警告开启时，它也会偏向一侧来纠正漂移。车道引导声音设为提示音时，发动机声留在中"
 "间，改由提示音偏向。转向引导一行可以反转打方向的方向。"
+
+msgid "Road noise"
+msgstr "路噪"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr "轮胎压过路面的声音。卡车一开动就响起，随车速升高。在“设置”、“音频”里的“路噪音量”调节大小。"
 
 msgid "Where you sit in the lane"
 msgstr "你在车道里的位置"
@@ -42905,8 +42907,10 @@ msgstr "游戏的总音量。"
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "游戏提示音量：百分之{pct}"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "喇叭、警报、道路、厂区和游戏提示的声音。"
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr "喇叭、警报、车流、雨刷、驾驶室风扇、车窗打开时的风声、设施以及其他游戏提示音。"
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -42991,6 +42995,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "白天的鸟叫，夜里的虫鸣，还有你经过的河流。"
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "路噪音量：百分之{pct}"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "轮胎压过路面的持续声音，随车速升高。"
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "路面声音音量：百分之{pct}"
 
@@ -43003,8 +43014,10 @@ msgstr "车轮压过路面接缝和桥梁伸缩缝的咚咚声，以及轮胎在
 msgid "Engine sounds volume: {pct} percent"
 msgstr "发动机声音音量：百分之{pct}"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "发动机启动、熄火和运转的声音。"
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr "发动机启动、熄火和运转的声音，还有涡轮和后桥的啸声。"
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -44260,6 +44273,63 @@ msgstr "职业生涯起步。"
 msgid "Career start. {count} {noun} in {place}."
 msgstr "职业生涯起步。{place}有{count}{noun}。"
 
+msgid "Home country"
+msgstr "所在国家"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr "Up和Down、Home和End，或者输入一个字母来选择国家。Enter打开，Escape返回。"
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr "向右或向左轻扫选择国家。双击打开。双指向下轻扫返回。"
+
+msgid "Canada, 1 province"
+msgstr "加拿大，1个省"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "加拿大，{n}个省"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "加拿大，{n}个省和地区"
+
+msgid "Home cities in 1 province."
+msgstr "起始城市分布在1个省。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "起始城市分布在{p}个省。"
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "起始城市分布在1个省和1个地区。"
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "起始城市分布在1个省和{t}个地区。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "起始城市分布在{p}个省和1个地区。"
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "起始城市分布在{p}个省和{t}个地区。"
+
+msgid "Home country for your new career."
+msgstr "你新职业生涯的起始国家。"
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "美国，{n}个地区"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "{n}个有承运商招人的起始区域。"
+
 msgid "Home region"
 msgstr "所在地区"
 
@@ -44268,8 +44338,74 @@ msgid ""
 "home cities, Escape goes back."
 msgstr "Up和Down、Home和End，或者输入一个字母来选择区域。Enter打开该区域的起始城市，Escape返回。"
 
+msgid "Home province or territory"
+msgstr "所在省或地区"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr "Up和Down、Home和End，或者输入一个字母来选择省或地区。Enter打开该地的起始城市，Escape返回。"
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr "向右或向左轻扫选择省或地区。双击打开该地的起始城市。双指向下轻扫返回。"
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr "西北地区，是一个地区。1个有承运商招人的起始城市。"
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "西北地区，是一个地区。"
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr "西北地区，是一个地区。{count}个有承运商招人的起始城市。"
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "{count}个有承运商招人的起始城市。"
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "1个有承运商招人的起始城市。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}，是一个地区。"
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr "{name}，是一个地区。1个有承运商招人的起始城市。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr "{name}，是一个地区。{count}个有承运商招人的起始城市。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}，是一个省。"
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}，是一个省。1个有承运商招人的起始城市。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr "{name}，是一个省。{count}个有承运商招人的起始城市。"
+
 msgid "Home region for your new career."
 msgstr "你新职业生涯的起始区域。"
+
+msgid "Home province or territory for your new career."
+msgstr "你新职业生涯的起始省或地区。"
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -45831,12 +45967,12 @@ msgstr ""
 "天气、车流和停车可以分别选择模拟数据或可用的实时数据，与在线分享无关。燃油价格可以使用每周全国柴油平均价加上地区差价，也可以使用模拟的地区价格。"
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调到一半"
-"音量。"
+"如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、路噪、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调"
+"到一半音量。"
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -51369,6 +51505,34 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr "喇叭、警报、车流、雨刷、驾驶室风扇、设施以及其他游戏提示音。"
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "大西洋各省"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "萨斯喀彻温省和曼尼托巴省"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "育空地区和西北地区"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "喇叭、警报、道路、厂区和游戏提示的声音。"
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "发动机启动、熄火和运转的声音。"
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "如果某个声音盖住了另一个，请分别调节音乐、收音机、发动机、天气和游戏提示音。“语音播报时降低游戏声音”会在道路语音说话时，把发动机、天气和收音机调到一半"
+#~ "音量。"
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

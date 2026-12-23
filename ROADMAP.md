@@ -8467,6 +8467,57 @@ a carrier slice (owner, 2026-10-26).
       among them Love's Madras, Pilot Orla, Pilot Lolo, ONE9 Tucumcari and
       the Independence Rock, Mule Creek Junction and Kane Springs rest areas.
 
+### Forks and the Olympic Peninsula loop (December 22)
+
+Liam Erven asked on his 2026-12-20 stream why Forks, Washington was missing.
+US-101 now runs all the way round the Olympic Peninsula.
+
+- [x] Forks is a city, pinned on US-101 at Division Street. Two new US-101
+      legs close the loop: Port Angeles to Forks (57 miles, by Lake
+      Crescent and Sappho) and Forks to Aberdeen (108 miles, by the Hoh
+      River, Kalaloch, Queets, Lake Quinault, Humptulips and Hoquiam).
+      Both were routed by the truck router and keep its miles. A load from
+      Port Angeles to Aberdeen now goes round by Forks, the shorter way.
+- [x] Every layer was read for both legs: bends, USGS 3DEP grades, HPMS
+      terrain, lanes, traffic and pavement, NBI bridge decks (19 of 23
+      matched), counties, posted limits, water crossings, park and forest
+      landmarks, and the towns on the road. Forks to Aberdeen crosses
+      Clallam, Jefferson, Grays Harbor, Jefferson again and Grays Harbor.
+      "Passing Lake Crescent." is spoken beside the lake, far enough from
+      the park line before it to be heard at time compression.
+- [x] Real freight in Forks and Port Angeles, which had none of its own.
+      Forks: the Riverside Forest Products sawmill (ships lumber and bulk)
+      and Forks Outfitters Thriftway. Port Angeles: Interfor's sawmill, the
+      Port's Terminal 3 and log yard, a Safeway and a Walmart. McKinley
+      Paper is left out; it has been idle since August 2024. Both cities
+      are curated markets now, so no stand-in sites remain there.
+- [x] No standing truck restriction on either leg. The Hoh River bridge
+      has carried an oversize restriction since 2010, and in July 2026
+      WSDOT put it under one-way work at 25 mph. Neither binds a legal
+      load, so neither is modelled. The 12-foot width limit at Lake
+      Crescent in 2005 was temporary.
+- [x] No roadside billboards outside the towns. US-101 here is on
+      Washington's scenic system (RCW 47.42.020 and 47.42.025), so both
+      legs carry a sign ban span outside the city limits of Port Angeles,
+      Forks, Hoquiam and Aberdeen, as the other Olympic Peninsula legs do.
+- [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
+      Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
+      the one Humptulips fuel point has no name. Add a stop when a source
+      shows truck diesel.
+- [ ] (Found along the way) SR-112 to Neah Bay, SR-113 to Clallam Bay and
+      SR-110 to La Push were not surveyed. Look for real freight there
+      before adding the roads.
+- [ ] (Found along the way) The Riverside sawmill in Forks has its air
+      permit (March 2026) and was hiring at the mill in October 2026, but no
+      source gives its first day of production. Check it is running before
+      the 2.0 stable release.
+- [ ] (Found along the way) `reroute-enrich` and the layer tools after it
+      drop a leg's top-level `terrain`, so the loader then refuses the
+      leg. It was set by hand from HPMS here.
+- [ ] (Found along the way) `local-geometry` lists `--city` in its usage
+      but refuses it; it ran by province, and the rows for other towns
+      were kept as they were.
+
 ### Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)
 
 - [x] 35 new legs between neighbours the map routed far around, in Iowa,
@@ -8915,6 +8966,42 @@ design, each with the director's pick.
 - [ ] (Found along the way) A Canadian alert is spoken by its English
       product name in title case; its own short name
       (`alert_short_name_en`) is unused.
+- [x] Live weather rides out a passing network fault (Liam Erven's
+      stream, 2026-12-20: "The latest live weather check failed" near the
+      border, live again five minutes later). A check is a chain of
+      requests (three to five for the Weather Service at a new place, up
+      to eleven for Environment Canada), and one failed link could fail
+      it. Now a
+      timeout, a dropped connection, 408, 429 or a 5xx is asked again up
+      to three times, 2 and 5 seconds apart, inside a 30 second budget per
+      check (measured 2026-12-22: every link answered in under a second).
+      A `Retry-After` up to 10 seconds is waited out; a longer one ends the
+      check and delays the next one, capped at 15 minutes. A 400 or 404 is
+      never asked again. Where a place's checks stand is one enum
+      (`sim/real_weather/check_state.rs`), reported by the agent server's
+      status as `weather_check`. The failure line is still said once per
+      outage, and only after the retries. After a cell change or the
+      border, the held reading's age stays in the Weather app instead of
+      "unavailable".
+- [x] (Found along the way, agent drive 2026-12-22) Southbound from
+      Abbotsford, the first Washington weather cell asked the Weather
+      Service about 49.0097, -122.3280, a point in British Columbia, and
+      every check there answered 404 until the next cell. The bake starts
+      a state at the first route point past the line (0.7 miles north of
+      the border here; 0.3 miles south of it northbound). A straddling
+      cell's weather point now sits 2 miles into its state (assumed,
+      `STATE_LINE_MARGIN_MI`).
+- [ ] (Found along the way) The baked state change on the Sumas to
+      Huntingdon legs sits 0.3 to 0.7 miles off the 49th parallel, and the
+      route crosses near -122.34 rather than at the port (-122.265). Check
+      the crossing's geometry and where the bake puts state lines.
+- [ ] (Found along the way) Each drive builds its own live weather
+      provider, so the first check of every trip starts cold (the NWS
+      point and station lookups, the Canadian site search), and the
+      reading the city screen warmed is not shared with the drive.
+- [ ] (Found along the way) The NWS weather alert feed is read without
+      the retry the observation checks now have; a failed alert read waits
+      for the next cycle.
 - [ ] Headlights as a control, on the same clarity model (July notes).
 
 ### Personal conveyance and duty-purpose correction
@@ -9013,6 +9100,38 @@ parked on `feat/street-lights-2-0`. Detail in
 - [ ] **Check the timing against the Signal Timing Manual 2nd ed. (NCHRP
       812).** Its text could not be fetched; the cycle, splits and band
       come from FHWA-HOP-08-024 and TTI 0-6402-P1 (PR #232).
+
+### December 22 career menus and road noise (Liam Erven's stream)
+
+Liam Erven streamed Freight Fate on 2026-12-20. Two of the six items the
+owner listed from it on 2026-12-22 are here.
+
+- [x] A new career picks its country first. Home country lists the United
+      States and Canada. The United States keeps the region list, with
+      Alaska on its own row. Canada lists one row per province or
+      territory with a home city, and each row's help says which it is.
+      The old groups (Atlantic provinces, Saskatchewan and Manitoba, Yukon
+      and Northwest Territories) are gone. Inside a province the city row
+      is the city name alone. Destination request and Drive empty list the
+      same province rows, with no country step.
+- [x] Road noise, the steady `vehicle/road` loop, has its own volume,
+      "Road noise volume" (default 80 percent). It rode Gameplay cues
+      before; an older settings file starts it at that player's Gameplay
+      cues level, so no mix moves. It never ducks under speech, and the
+      closed window still muffles it. Learn game sounds has a "Road noise"
+      entry before "Where you sit in the lane". The Gameplay cues and
+      Engine sounds help name what those rows really move, the window wind
+      included.
+- [ ] (Found along the way) Newfoundland and Labrador and Nunavut have no
+      home city, because no carrier hires there; Canada's row counts 9
+      provinces and 2 territories. Recorded, not a fault.
+- [ ] (Found along the way) Steady textures a new player hears have no
+      Learn game sounds entry: the turbo, the rear axle's whine, the grate deck
+      hum, the concrete bridge deck and the distant freeway traffic. The catalog leaves them out as
+      "texture, not a decision". The stream showed players look a steady
+      sound up by name; the owner decides whether they get entries.
+- [ ] (Found along the way) Road surface volume also moves the hollow
+      concrete bridge deck, which its help leaves out.
 
 ### Found along the way in 1.9, moved to 2.0
 

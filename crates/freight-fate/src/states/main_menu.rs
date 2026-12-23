@@ -76,7 +76,8 @@ pub use touch_menu_gestures::{MenuCommandPickerState, MenuGestureGroupState, Men
 pub use touch_practice::{TouchLeave, TouchLeaveEvent, TouchPracticeOfferState};
 
 pub use crate::states::main_menu_career::{
-    region_menu_name, CareerStartState, HomeCityState, HomeTerminalState,
+    region_menu_name, CareerStartState, HomeCityState, HomeCountry, HomeCountryState,
+    HomeTerminalState,
 };
 pub use crate::states::main_menu_help::{
     controls_help_page, help_page, help_pages, render_help_line, HelpState, HELP_PAGES,
@@ -834,7 +835,7 @@ impl TextEntry for NameEntryState {
             trimmed => trimmed.to_string(),
         };
         ctx.audio.play("ui/menu_select");
-        ctx.push_state(HomeTerminalState::new(ctx, &name));
+        ctx.push_state(HomeCountryState::new(ctx, &name));
     }
 }
 

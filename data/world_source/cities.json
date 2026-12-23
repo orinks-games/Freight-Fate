@@ -8027,9 +8027,67 @@
       "state": "WA",
       "country": "US",
       "region": "pacific_northwest",
-      "locations": [],
+      "locations": [
+        {
+          "name": "Interfor Port Angeles Sawmill",
+          "type": "lumber_paper",
+          "lat": 48.10416,
+          "lon": -123.51812,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "bulk"
+          ],
+          "source_note": "Read: Interfor's Port Angeles Division page (https://interfor.com/location/port-angeles/, read 2026-12-22): 243701 Highway 101, Port Angeles, WA; kiln-dried precision end trimmed studs shipped by truck and rail, operations jobs posted through December 2026. Position read from OpenStreetMap way 608958764 (craft=sawmill, name Interfor; OpenStreetMap planet file of 2026-12-14), on US 101 west of town. Roles derived: a sawmill ships lumber and takes in logs, carried as bulk."
+        },
+        {
+          "name": "Port of Port Angeles Terminal 3 and Log Yard",
+          "type": "port",
+          "lat": 48.13095,
+          "lon": -123.46166,
+          "ships": [
+            "general",
+            "machinery"
+          ],
+          "receives": [
+            "bulk",
+            "lumber_paper",
+            "general",
+            "machinery"
+          ],
+          "source_note": "Read: Port of Port Angeles report of 2026-08-12 (https://portofpa.com/2026-august-port-report/, read 2026-12-22): Terminal 3 is the Port's main cargo terminal, loading forest products for export and log barges for domestic mills, with general cargo and a heavy-lift pier; the Port's tariff page lists log yard rates as of 2026-04-02 (https://portofpa.com/marine/terminal-facilities/tariff/, read 2026-12-22); office 338 W. First Street, Port Angeles, WA 98362. Position read: the centroid of OpenStreetMap way 878897478 (industrial=lumber_yard, name Port of Port Angeles - Log Yard; OpenStreetMap planet file of 2026-12-14) beside the marine terminals. Roles derived: logs and forest products arrive by truck for the ships and barges; general and heavy-lift cargo moves both ways."
+        },
+        {
+          "name": "Safeway Port Angeles",
+          "type": "retail_distribution",
+          "lat": 48.11604,
+          "lon": -123.43533,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Read: OpenStreetMap way 144150076 (shop=supermarket, brand Safeway, designation Safeway 1492, 110 East 3rd Street, Port Angeles, WA 98362; OpenStreetMap planet file of 2026-12-14); pin is the centroid of the building. Roles derived: a supermarket receives dry and chilled food and ships nothing."
+        },
+        {
+          "name": "Walmart Supercenter Port Angeles",
+          "type": "shopping_mall",
+          "lat": 48.11112,
+          "lon": -123.36216,
+          "ships": [],
+          "receives": [
+            "retail",
+            "general",
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Read: OpenStreetMap way 254436241 (building=retail, brand Walmart, name Walmart Supercenter, 3411 East Kolonels Way, Port Angeles, WA 98362, check_date 2024-10-13; OpenStreetMap planet file of 2026-12-14); pin from the building's position. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing."
+        }
+      ],
       "lat": 48.1181,
-      "lon": -123.4307
+      "lon": -123.4307,
+      "source_note": "Port Angeles had no surveyed freight sites before 2026-12-22, so template sites were stamped there. Surveyed for the Forks build (Liam Erven stream feedback, brief C): the McKinley Paper mill on Ediz Hook is left out, idled in August 2024 with its staff laid off (https://resource-recycling.com/recycling/2024/07/16/washington-mill-to-close-citing-occ-prices-market-demand/, read 2026-12-22), and no later source shows it running."
     },
     "toms_river_nj_us": {
       "spoken_city": "Toms River",
@@ -16465,6 +16523,45 @@
             "general"
           ],
           "source_note": "Read: Costco Wholesale warehouse 155 at 6700 Island Highway North, Nanaimo BC (https://www.costco.ca/w/-/bc/nanaimo/155, read 2026-12-09). Pin is the centre of OpenStreetMap way 169520476 (building=warehouse, brand Costco) in the OpenStreetMap planet file of 2026-11-30. Big-box retail receiver, as Costco Prince George. Ships general freight, assumed: big-box stores send returns and empty pallets and totes back to the mainland on the delivering trucks; no published volume for this store."
+        }
+      ]
+    },
+    "forks_wa_us": {
+      "spoken_city": "Forks",
+      "state": "WA",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 47.95045,
+      "lon": -124.38542,
+      "source_note": "Pin on US 101 (Forks Avenue) at Division Street downtown, OpenStreetMap node 47191541 where North and South Forks Avenue (way 1531071659, trunk, ref US 101) meet East and West Division Street (OpenStreetMap API, read 2026-12-22), where a truck on US 101 passes through town. Forks was asked for by a viewer of Liam Erven's stream of 2026-12-20; Orinks asked for it with the US-101 connections on 2026-12-22. Region pacific_northwest, as the region's other Washington coast cities are.",
+      "locations": [
+        {
+          "name": "Riverside Forest Products Forks Sawmill",
+          "type": "lumber_paper",
+          "lat": 47.97258,
+          "lon": -124.39987,
+          "ships": [
+            "lumber_paper",
+            "bulk"
+          ],
+          "receives": [
+            "bulk"
+          ],
+          "source_note": "Read: Riverside Forest Products' notice of construction to the Olympic Region Clean Air Agency for its Forks sawmill, phase 1 (https://www.orcaa.org/wp-content/uploads/Landau_Riverside-Forks-Sawmill-Phase-1-NOC-Application-120825.pdf, dated 2025-12-08, read 2026-12-22): 143 Sitkum-Sol Duc Road, Forks, WA 98331, at the Forks Industrial Park; green dimension lumber from hemlock and Douglas fir, logs arriving by truck (about 55 log trucks a day), chips and shavings leaving by truck. Permitted: ORCAA approved the notice of construction on 2026-03-31 (https://www.orcaa.org/notices/notice-of-construction-riverside-forest-products-usa-inc/, read 2026-12-23). Hiring: Forks Forum and Peninsula Daily News report Riverside hiring 30 to 40 sawmill production and machine operator staff at the mill site in October 2026 (https://www.forksforum.com/2026/09/17/riverside-forest-products-to-host-hiring-event-in-forks/, read 2026-12-22); the start of production itself is not reported. Open: assumed, from the approved permit and the hiring at the site; no source read confirms the mill is producing. Position read: the centroid of OpenStreetMap way 1424400340 (landuse=industrial, name Forks Industrial Park; OpenStreetMap planet file of 2026-12-14). Roles derived from the application: lumber out, chips out as bulk, logs in as bulk."
+        },
+        {
+          "name": "Forks Outfitters Thriftway",
+          "type": "retail_distribution",
+          "lat": 47.94148,
+          "lon": -124.38697,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated",
+            "retail",
+            "general"
+          ],
+          "source_note": "Read: OpenStreetMap node 710300426 (shop=supermarket, name Thriftway, check_date 2026-06-20; OpenStreetMap planet file of 2026-12-14) on South Forks Avenue (US 101); the store is listed as Forks Outfitters Thriftway Food Store, 950 S Forks Ave, Forks, WA 98331 (https://www.mapquest.com/us/washington/forks-outfitters-thriftway-food-store-651800839, read 2026-12-22). Roles derived: a grocery and general store receives dry and chilled freight and ships nothing."
         }
       ]
     }

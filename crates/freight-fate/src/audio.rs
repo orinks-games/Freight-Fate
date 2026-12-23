@@ -578,6 +578,11 @@ pub trait Audio {
     fn sfx_volume(&self) -> f64;
     fn music_volume(&self) -> f64;
     fn weather_volume(&self) -> f64;
+    /// Every volume bus as it stands, for the agent server's `observe`;
+    /// `None` where a test double keeps no buses.
+    fn mix(&self) -> Option<Buses> {
+        None
+    }
     fn engine_volume(&self) -> f64;
     fn ui_volume(&self) -> f64;
     fn engine_running(&self) -> bool;
