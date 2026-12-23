@@ -5351,6 +5351,127 @@ msgstr ""
 msgid "source"
 msgstr "nguồn"
 
+# leave empty: a data check or load error message, never spoken
+msgid "province"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Census Area"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " City and Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Parish"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run with a US county form"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run in a province the leg never enters"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a US county on a leg that never leaves Canada"
+msgstr ""
+
+# same as English
+msgid "Alberta"
+msgstr "Alberta"
+
+# same as English
+msgid "British Columbia"
+msgstr "British Columbia"
+
+# same as English
+msgid "Manitoba"
+msgstr "Manitoba"
+
+# same as English
+msgid "New Brunswick"
+msgstr "New Brunswick"
+
+msgid "Newfoundland and Labrador"
+msgstr "Newfoundland và Labrador"
+
+# same as English
+msgid "Nova Scotia"
+msgstr "Nova Scotia"
+
+# same as English
+msgid "Northwest Territories"
+msgstr "Northwest Territories"
+
+# same as English
+msgid "Ontario"
+msgstr "Ontario"
+
+# same as English
+msgid "Prince Edward Island"
+msgstr "Prince Edward Island"
+
+msgid "Quebec"
+msgstr "Quebec"
+
+# same as English
+msgid "Saskatchewan"
+msgstr "Saskatchewan"
+
+# same as English
+msgid "Yukon"
+msgstr "Yukon"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "named"
+msgstr ""
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "unspoken"
+msgstr ""
+
+msgid "none"
+msgstr "không có"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "missing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "In {name}."
+msgstr "Tại {name}."
+
+msgid "Yukon has no counties."
+msgstr "Yukon không có quận hạt."
+
+msgid "The Northwest Territories have no counties."
+msgstr "Lãnh thổ Tây Bắc không có quận hạt."
+
+msgid "Newfoundland and Labrador has no counties."
+msgstr "Newfoundland và Labrador không có quận hạt."
+
+msgid "No regional district known here."
+msgstr "Không rõ khu vực hành chính nào tại đây."
+
+msgid "No municipality known here."
+msgstr "Không rõ đô thị tự quản nào tại đây."
+
+msgid "No county or district known here."
+msgstr "Không rõ quận hạt hay khu nào tại đây."
+
+msgid "No regional county municipality known here."
+msgstr "Không rõ đô thị quận vùng nào tại đây."
+
+msgid "No county known here."
+msgstr "Không rõ quận hạt nào tại đây."
+
 msgid "motorway"
 msgstr "motorway"
 
@@ -5926,10 +6047,6 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-# same as English
-msgid "Northwest Territories"
-msgstr "Northwest Territories"
-
 msgid "the Northwest Territories"
 msgstr "Northwest Territories"
 
@@ -6002,23 +6119,8 @@ msgstr "vùng Sa mạc Tây Nam"
 msgid "the Pacific Northwest"
 msgstr "vùng Tây Bắc Thái Bình Dương"
 
-# same as English
-msgid "Alberta"
-msgstr "Alberta"
-
 msgid "Atlantic provinces"
 msgstr "Các tỉnh vùng Đại Tây Dương"
-
-# same as English
-msgid "British Columbia"
-msgstr "British Columbia"
-
-# same as English
-msgid "Ontario"
-msgstr "Ontario"
-
-msgid "Quebec"
-msgstr "Quebec"
 
 msgid "Saskatchewan and Manitoba"
 msgstr "Saskatchewan và Manitoba"
@@ -6771,9 +6873,6 @@ msgstr "không rõ"
 
 msgid "no truck parking"
 msgstr "không có bãi đỗ xe tải"
-
-msgid "none"
-msgstr "không có"
 
 msgid "curated"
 msgstr "curated"
@@ -11216,33 +11315,6 @@ msgid ""
 msgstr ""
 "Rơ-moóc đôi: tháo rơ-moóc sau, đỗ xe dolly nối, tháo rơ-moóc trước, thêm "
 "{doubles_break_extra_min} phút làm việc"
-
-# same as English
-msgid "Yukon"
-msgstr "Yukon"
-
-# same as English
-msgid "Saskatchewan"
-msgstr "Saskatchewan"
-
-# same as English
-msgid "Manitoba"
-msgstr "Manitoba"
-
-# same as English
-msgid "New Brunswick"
-msgstr "New Brunswick"
-
-# same as English
-msgid "Nova Scotia"
-msgstr "Nova Scotia"
-
-# same as English
-msgid "Prince Edward Island"
-msgstr "Prince Edward Island"
-
-msgid "Newfoundland and Labrador"
-msgstr "Newfoundland và Labrador"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Bạn đã ứng lương cho lô hàng này rồi. Hãy giao hàng xong trước."
@@ -21837,8 +21909,8 @@ msgstr "Tên thị trấn"
 msgid "The direction"
 msgstr "Hướng di chuyển"
 
-msgid "The county"
-msgstr "Tên quận hạt"
+msgid "The county or regional district"
+msgstr "Tên quận hạt hoặc khu vực hành chính"
 
 msgid "Engine brake"
 msgstr "Phanh động cơ"
@@ -31454,11 +31526,13 @@ msgstr ""
 #. placeholders: {place_state}, {place_road}, {place_town}, {place_direction}, {place_county}
 msgid ""
 "{place_state} the state, {place_road} the road, {place_town} the town or "
-"the nearest one, {place_direction} the direction, {place_county} the county."
+"the nearest one, {place_direction} the direction, {place_county} the county "
+"or, in Canada, the regional district or municipality."
 msgstr ""
 "{place_state} đọc tên bang, {place_road} đọc tên đường, {place_town} đọc "
 "thị trấn hiện tại hoặc gần nhất, {place_direction} đọc hướng đi, "
-"{place_county} đọc quận hạt."
+"{place_county} đọc quận hạt, hoặc ở Canada là khu vực hành chính hay đô thị "
+"tự quản."
 
 msgid "The keypad numbers work the same way."
 msgstr "Các phím số bên bàn phím số cũng hoạt động tương tự."
@@ -37481,10 +37555,6 @@ msgid "No town near here."
 msgstr "Gần đây không có thị trấn nào."
 
 #. placeholders: {name}
-msgid "In {name}."
-msgstr "Tại {name}."
-
-#. placeholders: {name}
 msgid "Nearest town: {name}."
 msgstr "Thị trấn gần nhất: {name}."
 
@@ -37493,13 +37563,6 @@ msgstr "Đang chạy đường phố. Tại đây không có biển chỉ hướ
 
 msgid "No signed direction here."
 msgstr "Tại đây không có biển chỉ hướng."
-
-msgid "No county known here."
-msgstr "Không rõ quận hạt nào tại đây."
-
-#. placeholders: {county}
-msgid "In {county}."
-msgstr "Tại {county}."
 
 #. placeholders: {target}
 msgid "At {target}."
@@ -49656,24 +49719,26 @@ msgstr "Các phím tương đương trên bàn phím số cũng dùng được."
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality."
 msgstr ""
 "{control_place_state} đọc tên bang, {control_place_road} đọc tên đường, "
 "{control_place_town} đọc thị trấn hoặc thị trấn gần nhất, "
 "{control_place_direction} đọc hướng đi, và {control_place_county} đọc quận "
-"hạt."
+"hạt, hoặc ở Canada là khu vực hành chính hay đô thị tự quản."
 
 #. placeholders: {control_place_state}, {control_place_road}, {control_place_town}, {control_place_direction}, {control_place_county}
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county. Keypad equivalents "
-"work too."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality. Keypad equivalents work too."
 msgstr ""
 "{control_place_state} đọc tên bang, {control_place_road} đọc tên đường, "
 "{control_place_town} đọc thị trấn hoặc thị trấn gần nhất, "
 "{control_place_direction} đọc hướng đi, và {control_place_county} đọc quận "
-"hạt. Các phím tương đương trên bàn phím số cũng dùng được."
+"hạt, hoặc ở Canada là khu vực hành chính hay đô thị tự quản. Các phím tương "
+"đương trên bàn phím số cũng dùng được."
 
 #. placeholders: {control_lane}
 #. one sentence of a longer line
@@ -57126,6 +57191,41 @@ msgstr "vuốt nhanh sang trái"
 
 msgid "flick right"
 msgstr "vuốt nhanh sang phải"
+
+#~ msgid "The county"
+#~ msgstr "Tên quận hạt"
+
+#~ msgid ""
+#~ "{place_state} the state, {place_road} the road, {place_town} the town or "
+#~ "the nearest one, {place_direction} the direction, {place_county} the county."
+#~ msgstr ""
+#~ "{place_state} đọc tên bang, {place_road} đọc tên đường, {place_town} đọc "
+#~ "thị trấn hiện tại hoặc gần nhất, {place_direction} đọc hướng đi, "
+#~ "{place_county} đọc quận hạt."
+
+#~ msgid "In {county}."
+#~ msgstr "Tại {county}."
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county."
+#~ msgstr ""
+#~ "{control_place_state} đọc tên bang, {control_place_road} đọc tên đường, "
+#~ "{control_place_town} đọc thị trấn hoặc thị trấn gần nhất, "
+#~ "{control_place_direction} đọc hướng đi, và {control_place_county} đọc quận "
+#~ "hạt."
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county. Keypad equivalents "
+#~ "work too."
+#~ msgstr ""
+#~ "{control_place_state} đọc tên bang, {control_place_road} đọc tên đường, "
+#~ "{control_place_town} đọc thị trấn hoặc thị trấn gần nhất, "
+#~ "{control_place_direction} đọc hướng đi, và {control_place_county} đọc quận "
+#~ "hạt. Các phím tương đương trên bàn phím số cũng dùng được."
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

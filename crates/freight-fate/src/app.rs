@@ -336,6 +336,9 @@ pub struct DrivingObservation {
     /// "Barrie-Oro, 6.1 mi, code, station 6151064" ("none" with no live
     /// report or no station).
     pub weather_station: String,
+    /// The local area Alt+5 would name: its case (named, unspoken, none,
+    /// missing) and the name where there is one.
+    pub local_area: (&'static str, String),
     /// What is alive outside, and the bed playing for it ("none" if quiet).
     pub outside: ff_core::sim::outside::OutsideScene,
     pub outside_bed: &'static str,
@@ -1605,6 +1608,10 @@ impl App {
             frost_level: drive.cab.windshield_frost(),
             fog_level: drive.cab.windshield_fog(),
             weather_service: drive.trip.weather.live_service(),
+            local_area: {
+                let (kind, name, _) = drive.local_area_report(self.ctx.world);
+                (kind, name)
+            },
             weather_station: drive.trip.weather.live_report().map_or_else(
                 || "none".to_string(),
                 ff_core::sim::weather_report::describe_station,

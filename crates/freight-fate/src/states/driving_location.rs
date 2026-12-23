@@ -3,9 +3,10 @@
 
 use std::sync::Arc;
 
+use ff_core::data::counties::{city_local_area, province_of, LocalArea};
 use ff_core::data::world_models::Leg;
 use ff_core::sim::trip::spoken_short_miles;
-use ff_core::sim::trip_models::{leg_county_at, leg_state_at};
+use ff_core::sim::trip_models::{leg_local_area_at, leg_state_at};
 use ff_core::sim::trip_route_helpers::leg_heading;
 use ff_core::units::{spoken_feet_or_meters, MILES_TO_KM};
 
@@ -501,23 +502,32 @@ impl DrivingState {
         }
     }
 
-    /// Alt+5, the county the truck is in.
+    /// Alt+5, the county the truck is in, or its Canadian equivalent: the
+    /// regional district, municipality, county or regional county
+    /// municipality, by province.
     ///
-    /// On a highway leg it is the county under the wheels, from the runs
-    /// the map carries along each leg. On city streets it is the county of
-    /// the city the streets belong to.
+    /// On a highway leg it is the area under the wheels, from the runs the
+    /// map carries along each leg. On city streets it is the area of the
+    /// city the streets belong to.
     pub fn speak_current_county(&mut self, ctx: &mut GameContext) {
-        let county = match self.highway_frame() {
-            Some(frame) => leg_county_at(&frame.leg, frame.native_offset).to_string(),
+        let line = self.local_area_report(ctx.world).2;
+        ctx.say(&line);
+    }
+
+    /// The local area under the truck as the agent server reports it and
+    /// Alt+5 speaks it: the case (named, unspoken, none, missing), the
+    /// name where there is one, and the line.
+    pub fn local_area_report(
+        &self,
+        world: &'static ff_core::data::world::World,
+    ) -> (&'static str, String, String) {
+        let answer = |area: LocalArea<'_>| (area.kind(), area.name().to_string(), area.line());
+        match self.highway_frame_ref() {
+            Some(frame) => answer(leg_local_area_at(frame.leg, frame.native_offset)),
             None => {
                 let city = self.local_route_city();
-                city_county(ctx, &city)
+                answer(city_area(world, &city))
             }
-        };
-        if county.is_empty() {
-            ctx.say("No county known here.");
-        } else {
-            ctx.say(&format!("In {county}."));
         }
     }
 
@@ -686,37 +696,22 @@ impl DrivingState {
 }
 
 /// `world.cities[key].state`, empty where the key is not a world city.
-/// The county a city sits in: the one most of its legs start or end in.
-/// Each leg's road begins wherever the route left the city, so a city on a
-/// county line can answer from either side; the majority is its centre.
-fn city_county(ctx: &GameContext, city: &str) -> String {
-    let key = ctx.world.resolve_city_key(city);
-    let mut votes: Vec<(String, usize)> = Vec::new();
-    for leg in ctx.world.neighbors(&key) {
+/// The local area a city sits in, from what its legs say where each one
+/// leaves it; the city's own province answers when none says anything.
+fn city_area(world: &'static ff_core::data::world::World, city: &str) -> LocalArea<'static> {
+    let key = world.resolve_city_key(city);
+    let province = world.cities.get(&key).map_or("", |c| province_of(&c.state));
+    let answers = world.neighbors(&key).iter().filter_map(|leg| {
         let offset = if leg.a == key {
             0.0
         } else if leg.b == key {
             leg.miles
         } else {
-            continue;
+            return None;
         };
-        let county = leg_county_at(leg, offset);
-        if county.is_empty() {
-            continue;
-        }
-        match votes.iter_mut().find(|(name, _)| name == county) {
-            Some((_, count)) => *count += 1,
-            None => votes.push((county.to_string(), 1)),
-        }
-    }
-    // The first county to reach the top count wins a tie, so the answer
-    // follows the map's leg order and never changes between presses.
-    let top = votes.iter().map(|(_, count)| *count).max().unwrap_or(0);
-    votes
-        .into_iter()
-        .find(|(_, count)| *count == top)
-        .map(|(name, _)| name)
-        .unwrap_or_default()
+        Some(leg_local_area_at(leg, offset))
+    });
+    city_local_area(answers, province)
 }
 
 fn city_state(ctx: &GameContext, city: &str) -> String {
