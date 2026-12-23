@@ -14,9 +14,12 @@
 //! set it (the 10 mph drop, the two-lane drop and the layer change share).
 
 use ff_core::data::grades::road_class;
+use ff_core::data::world_models::LaneSegment;
 use serde_json::Value;
 
 use super::legview::{self as lv, Posting};
+use crate::world::osm::exits::discover::one_letter_apart;
+use crate::world::osm::exits::sign_text::place_key;
 
 #[derive(Debug)]
 pub struct Rule {
@@ -59,6 +62,20 @@ pub const AGENCY_DIFFERS: Rule = Rule {
     bar: "A hard rule from the plan. The ledger is re-applied after the layer, so a flag \
           here means a pin did not hold.",
 };
+pub const LIMIT_RAISED: Rule = Rule {
+    name: "limit-raised",
+    layer: "speed-limits",
+    blocking: true,
+    says: "A posted limit that rises: by 10 mph or more over a quarter mile or more, or by any \
+           amount over a mile or more. One flag per continuous rising stretch.",
+    bar: "A hard rule from the plan: no limit goes up on a guess. A confirmation needs the \
+          owning agency; a rejection needs the old limit pinned in speed_limits.jsonl.",
+};
+/// The shortest stretch a rise of [`RISE_BIG_MPH`] or more is flagged on.
+pub const RISE_BIG_MIN_MI: f64 = 0.25;
+pub const RISE_BIG_MPH: f64 = 10.0;
+/// The shortest stretch any rise is flagged on.
+pub const RISE_ANY_MIN_MI: f64 = 1.0;
 pub const DROP_10: Rule = Rule {
     name: "drop-10-mph",
     layer: "speed-limits",
@@ -110,6 +127,16 @@ pub const NAME_CHANGED: Rule = Rule {
     says: "An exit's signs, or a landmark at the same place, now read differently.",
     bar: "A hard rule from the plan.",
 };
+pub const NAME_RESPELLED: Rule = Rule {
+    name: "name-respelled",
+    layer: "names",
+    blocking: false,
+    says: "An exit's signs, or a landmark at the same place, are spelled differently but say \
+           the same words: only capitals, punctuation, spacing, \"St.\" for \"Saint\" or a \
+           place written twice changed.",
+    bar: "Report only: no agency can be asked about a spelling, and the words a player \
+          hears do not change. The fold is the exit tools' own (`place_key`).",
+};
 pub const NAME_UNSAYABLE: Rule = Rule {
     name: "name-unsayable",
     layer: "names",
@@ -123,6 +150,7 @@ pub const RULES: &[&Rule] = &[
     &INTERSTATE_LOW,
     &TRUCK_LIMIT_LOST,
     &AGENCY_DIFFERS,
+    &LIMIT_RAISED,
     &DROP_10,
     &ONE_LANE_INTERSTATE,
     &LANE_DROP_2,
@@ -130,6 +158,7 @@ pub const RULES: &[&Rule] = &[
     &EXIT_GONE,
     &STOP_GONE,
     &NAME_CHANGED,
+    &NAME_RESPELLED,
     &NAME_UNSAYABLE,
 ];
 
@@ -144,6 +173,9 @@ pub struct Flag {
     pub reading: String,
     /// What the map held there before.
     pub was: String,
+    /// The exit number, when the flag is about one exit's signs or the
+    /// exit itself. A pin from the exit sign ledger covers only its exit.
+    pub exit: Option<String>,
 }
 
 /// Contiguous sample runs that a rule picks out, keyed by the reading they
@@ -186,6 +218,7 @@ fn push(
         found
             .into_iter()
             .map(|(from_mi, to_mi, reading, was)| Flag {
+                exit: None,
                 rule,
                 leg: leg.to_string(),
                 from_mi,
@@ -265,6 +298,7 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
             _ => None,
         }),
     );
+    limit_raised(total, &at, &id, out);
     push(
         out,
         &DROP_10,
@@ -279,35 +313,104 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     );
 }
 
-/// The lane rules on one leg.
+/// The rising stretches of one leg: each continuous run of samples where
+/// the new posting is higher than the old, kept when it rises by
+/// [`RISE_BIG_MPH`] somewhere over [`RISE_BIG_MIN_MI`], or runs
+/// [`RISE_ANY_MIN_MI`]. The reading lists the new limits along it in order,
+/// and `was` the old ones.
+fn limit_raised<'a>(
+    total: f64,
+    at: &impl Fn(f64) -> (Option<&'a Posting>, Option<&'a Posting>),
+    id: &str,
+    out: &mut Vec<Flag>,
+) {
+    let rise = |m: f64| match at(m) {
+        (Some(b), Some(n)) => match (b.sample.mph, n.sample.mph) {
+            (Some(x), Some(y)) if y > x => Some(y - x),
+            _ => None,
+        },
+        _ => None,
+    };
+    for (from_mi, to_mi, _, _) in runs(total, RISE_BIG_MIN_MI, |m| {
+        rise(m).map(|_| (String::new(), String::new()))
+    }) {
+        let inside: Vec<f64> = lv::samples(total)
+            .filter(|m| *m >= from_mi - 1e-9 && *m <= to_mi + 1e-9)
+            .collect();
+        let biggest = inside.iter().filter_map(|m| rise(*m)).fold(0.0, f64::max);
+        if biggest < RISE_BIG_MPH && to_mi - from_mi < RISE_ANY_MIN_MI - 1e-9 {
+            continue;
+        }
+        let mut new_values: Vec<String> = Vec::new();
+        let mut old_values: Vec<String> = Vec::new();
+        for m in &inside {
+            if let (Some(b), Some(n)) = at(*m) {
+                if !new_values.contains(&n.reading()) {
+                    new_values.push(n.reading());
+                }
+                if !old_values.contains(&b.reading()) {
+                    old_values.push(b.reading());
+                }
+            }
+        }
+        out.push(Flag {
+            exit: None,
+            rule: &LIMIT_RAISED,
+            leg: id.to_string(),
+            from_mi,
+            to_mi,
+            reading: new_values.join(", "),
+            was: old_values.join(", "),
+        });
+    }
+}
+
+/// The lane rules on one leg, read as the game plays them in each
+/// direction: a split stored in the leg's direction gives each side its own
+/// count, so a street with two lanes one way and one the other is a one-lane
+/// read only driven back.
 pub fn lanes(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let id = lv::leg_id(new);
     let total = lv::miles(new);
     let nl = lv::lanes(new);
     let bl = base.map(lv::lanes).unwrap_or_default();
     let word = |n: Option<i64>| n.map_or_else(|| "no lane count".into(), |n| format!("{n} lanes"));
-    if road_class(lv::highway(new)) == "interstate" {
+    for forward in [true, false] {
+        let way = if forward { "" } else { ", driven back" };
+        // Driven back, a mile where both reads are the forward ones (a
+        // divided carriageway, an even split) was judged already.
+        let at = |pieces: &[LaneSegment], m: f64| {
+            let same = lv::lanes_at(&bl, m).0 == lv::lanes_at(&bl, m).1
+                && lv::lanes_at(&nl, m).0 == lv::lanes_at(&nl, m).1;
+            if forward || !same {
+                lv::lanes_toward(pieces, m, forward)
+            } else {
+                None
+            }
+        };
+        if road_class(lv::highway(new)) == "interstate" {
+            push(
+                out,
+                &ONE_LANE_INTERSTATE,
+                &id,
+                runs(total, 0.1, |m| {
+                    let (b, n) = (at(&bl, m), at(&nl, m));
+                    (n == Some(1) && b != Some(1)).then(|| (format!("1 lane{way}"), word(b)))
+                }),
+            );
+        }
         push(
             out,
-            &ONE_LANE_INTERSTATE,
+            &LANE_DROP_2,
             &id,
-            runs(total, 0.1, |m| {
-                let (b, n) = (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m));
-                (n == Some(1) && b != Some(1)).then(|| ("1 lane".to_string(), word(b)))
+            runs(total, 0.1, |m| match (at(&bl, m), at(&nl, m)) {
+                (Some(b), Some(n)) if b - n >= 2 => {
+                    Some((format!("{}{way}", word(Some(n))), word(Some(b))))
+                }
+                _ => None,
             }),
         );
     }
-    push(
-        out,
-        &LANE_DROP_2,
-        &id,
-        runs(total, 0.1, |m| {
-            match (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m)) {
-                (Some(b), Some(n)) if b - n >= 2 => Some((word(Some(n)), word(Some(b)))),
-                _ => None,
-            }
-        }),
-    );
 }
 
 /// `(kind, value, unit word)` of a restriction record.
@@ -353,6 +456,7 @@ pub fn restrictions(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
         };
         if !known && closes {
             out.push(Flag {
+                exit: None,
                 rule: &RESTRICTION_ON_NN,
                 leg: id.clone(),
                 from_mi: at,
@@ -383,6 +487,33 @@ fn signs(x: &Value) -> String {
     format!("{} | {} | {}", text("name"), dest.join("; "), text("via"))
 }
 
+/// Whether two readings of one exit's signs say the same words: the name
+/// and the road fold the same (`place_key`), every new place is one of the
+/// old places, and every old place the new sign lacks was a duplicate of
+/// one it kept: the same words, or one letter apart the way the exit tools
+/// merge two spellings ("Highstown" beside "Hightstown"). A place dropped
+/// outright ("Hartford" off a New Haven sign) is a change.
+fn same_sign_words(old: &Value, new: &Value) -> bool {
+    let text = |x: &Value, k: &str| place_key(x.get(k).and_then(Value::as_str).unwrap_or(""));
+    let places = |x: &Value| -> Vec<String> {
+        x.get("destinations")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(place_key)
+            .filter(|p| !p.is_empty())
+            .collect()
+    };
+    let (was, now) = (places(old), places(new));
+    text(old, "name") == text(new, "name")
+        && text(old, "via") == text(new, "via")
+        && now.iter().all(|p| was.contains(p))
+        && was
+            .iter()
+            .all(|p| now.contains(p) || now.iter().any(|q| one_letter_apart(p, q)))
+}
+
 /// The exit, stop and name rules on one leg.
 pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let id = lv::leg_id(new);
@@ -409,6 +540,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
             });
         match matched {
             None => out.push(Flag {
+                exit: Some(key.clone()),
                 rule: &EXIT_GONE,
                 leg: id.clone(),
                 from_mi: at_mi(x),
@@ -417,7 +549,12 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
                 was: format!("exit {key}"),
             }),
             Some(n) if signs(n) != signs(x) => out.push(Flag {
-                rule: &NAME_CHANGED,
+                exit: Some(key.clone()),
+                rule: if same_sign_words(x, n) {
+                    &NAME_RESPELLED
+                } else {
+                    &NAME_CHANGED
+                },
                 leg: id.clone(),
                 from_mi: at_mi(n),
                 to_mi: at_mi(n),
@@ -447,7 +584,12 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         }
         if let Some(old) = old_marks.iter().find(|m| near(m)) {
             out.push(Flag {
-                rule: &NAME_CHANGED,
+                exit: None,
+                rule: if place_key(&old.2) == place_key(name) {
+                    &NAME_RESPELLED
+                } else {
+                    &NAME_CHANGED
+                },
                 leg: id.clone(),
                 from_mi: *at,
                 to_mi: *at,
@@ -468,6 +610,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
     for (at, name) in stop_names(base) {
         if !now.iter().any(|(_, n)| *n == name) {
             out.push(Flag {
+                exit: None,
                 rule: &STOP_GONE,
                 leg: id.clone(),
                 from_mi: at,
@@ -490,6 +633,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
 
 fn name_flag(leg: &str, at: f64, what: &str, name: &str) -> Flag {
     Flag {
+        exit: None,
         rule: &NAME_UNSAYABLE,
         leg: leg.to_string(),
         from_mi: at,

@@ -316,7 +316,14 @@ pub struct Carry {
     pub chain_terminals_kept: usize,
     /// Old exits not read again but kept whole for a stop or chain.
     pub exits_kept_for_links: usize,
+    /// Old numbered exits the read did not produce, kept whole because the
+    /// extract still maps a junction with their number near their place.
+    pub exits_kept_still_mapped: usize,
 }
+
+/// How near an old exit's place a junction with its number must lie for
+/// the exit to be still mapped, in metres.
+pub const STILL_MAPPED_M: f64 = 1000.0;
 
 pub struct Merged {
     pub records: Vec<Value>,
@@ -410,13 +417,27 @@ fn ordered(o: Object) -> Object {
     out
 }
 
+/// The leg's old numbered exits read by this tool or the Python, as
+/// (number, mile), for the still-mapped check in [`merge`].
+pub fn old_numbered(old: &[Value]) -> Vec<(String, f64)> {
+    old.iter()
+        .filter_map(Value::as_object)
+        .filter(|o| ours(&str_of(o, "source"), EXIT_SOURCES))
+        .filter_map(|o| Some((bare_ref(o), o.get("at_mi")?.as_f64()?)))
+        .filter(|(r, _)| !r.is_empty())
+        .collect()
+}
+
 /// Merge a leg's fresh read over its old records (see the module docs for
-/// what is kept).
+/// what is kept). `still_mapped` lists the old numbered exits, by number and
+/// mile, whose number the extract still maps within [`STILL_MAPPED_M`] of
+/// their place.
 pub fn merge(
     old: &[Value],
     fresh: Vec<Fresh>,
     stop_miles: &[f64],
     chain_terminals: &HashSet<i64>,
+    still_mapped: &[(String, f64)],
     sources: &Sources,
     carry: &mut Carry,
 ) -> Merged {
@@ -455,11 +476,30 @@ pub fn merge(
                 .iter()
                 .any(|d| terminal_node(o, d).is_some_and(|n| chain_terminals.contains(&n)))
     };
+    // An old numbered exit the read produced no exit for, by number, on the
+    // whole leg, while the extract still maps a junction with that number
+    // near its place, stays whole too: the read lost it (the 2-mile spacing
+    // picked a neighbour whose mile moved, or the junction lies off the
+    // archived line), the map did not. So `exit-gone` at the gate means the
+    // number is gone from OpenStreetMap near that spot.
+    let mapped = |o: &Object, mi: f64| {
+        let r = bare_ref(o);
+        !r.is_empty()
+            && still_mapped
+                .iter()
+                .any(|(n, m)| *n == r && (m - mi).abs() <= 1e-6)
+            && !fresh.iter().any(|f| bare_ref(&f.record) == r)
+    };
+    let unpaired = |oi: &usize| !pairs.iter().any(|(p, _)| p == oi);
     let kept_old: Vec<(usize, f64)> = read
         .iter()
-        .filter(|(oi, o, mi)| !pairs.iter().any(|(p, _)| p == oi) && keyed(o, *mi))
+        .filter(|(oi, o, mi)| unpaired(oi) && (keyed(o, *mi) || mapped(o, *mi)))
         .map(|(oi, _, mi)| (*oi, *mi))
         .collect();
+    let for_links = read
+        .iter()
+        .filter(|(oi, o, mi)| unpaired(oi) && keyed(o, *mi))
+        .count();
     let keep_fresh: Vec<bool> = fresh
         .iter()
         .enumerate()
@@ -482,7 +522,8 @@ pub fn merge(
         };
         moved.push((*mi, to));
     }
-    carry.exits_kept_for_links += kept_old.len();
+    carry.exits_kept_for_links += for_links;
+    carry.exits_kept_still_mapped += kept_old.len() - for_links;
     let mut records: Vec<(f64, Object)> = hand
         .iter()
         .map(|o| {
@@ -685,6 +726,7 @@ pub fn layer_meta(
             "hand_set_facts" => carry.hand_set_facts,
             "chain_terminals_kept" => carry.chain_terminals_kept,
             "exits_kept_for_links" => carry.exits_kept_for_links,
+            "exits_kept_still_mapped" => carry.exits_kept_still_mapped,
         },
         "search_m" => crate::pyobj! {
             "junction_corridor" => discover::CORRIDOR_M,
@@ -753,6 +795,7 @@ mod tests {
             vec![fresh(6.0, "1", None), fresh(20.6, "307", Some(78))],
             &[],
             &chains,
+            &[],
             &s,
             &mut carry,
         );
@@ -765,5 +808,72 @@ mod tests {
         assert_eq!(carry.hand_set_facts, 1);
         assert_eq!(carry.chain_terminals_kept, 1);
         assert_eq!(merged.moved, vec![(20.4, Some(20.6)), (40.0, None)]);
+    }
+
+    /// Fayetteville to Rocky Mount, 2026-12-14: exit 71 lost to the
+    /// spacing while OpenStreetMap still maps it. It stays whole, and a fresh
+    /// exit crowding it gives way; exit 75, whose number is gone from the
+    /// extract, and exit 79, which the read produced at another mile, do not.
+    #[test]
+    fn an_old_exit_whose_number_is_still_mapped_stays_whole() {
+        let old = pyjson::loads(
+            r#"[
+              {"at_mi": 22.3, "exit_ref": "71", "name": "", "destinations": ["Long Branch Rd"],
+               "via": "", "highway": "I-95", "source": "OpenStreetMap highway=motorway_junction exit ref"},
+              {"at_mi": 24.9, "exit_ref": "73", "name": "", "destinations": [], "via": "",
+               "highway": "I-95", "source": "OpenStreetMap highway=motorway_junction exit ref"},
+              {"at_mi": 27.5, "exit_ref": "75", "name": "", "destinations": [], "via": "",
+               "highway": "I-95", "source": "OpenStreetMap highway=motorway_junction exit ref"},
+              {"at_mi": 31.0, "exit_ref": "79", "name": "", "destinations": [], "via": "",
+               "highway": "I-95", "source": "OpenStreetMap highway=motorway_junction exit ref"}
+            ]"#,
+        )
+        .unwrap();
+        let old = old.as_array().unwrap().clone();
+        assert_eq!(
+            old_numbered(&old),
+            [
+                ("71".to_string(), 22.3),
+                ("73".to_string(), 24.9),
+                ("75".to_string(), 27.5),
+                ("79".to_string(), 31.0)
+            ]
+        );
+        let s = Sources::new("test cut", "2026-10-19");
+        let mut carry = Carry::default();
+        let still = [("71".to_string(), 22.3), ("79".to_string(), 31.0)];
+        let merged = merge(
+            &old,
+            vec![
+                fresh(23.6, "72", None),
+                fresh(24.8, "73", None),
+                fresh(37.0, "79", None),
+            ],
+            &[],
+            &HashSet::new(),
+            &still,
+            &s,
+            &mut carry,
+        );
+        let refs: Vec<String> = merged
+            .records
+            .iter()
+            .filter_map(Value::as_object)
+            .map(bare_ref)
+            .collect();
+        assert_eq!(refs, ["71", "73", "79"]);
+        let kept = merged.records[0].as_object().unwrap();
+        assert_eq!(kept.get("at_mi").and_then(Value::as_f64), Some(22.3));
+        assert_eq!(carry.exits_kept_still_mapped, 1);
+        assert_eq!(carry.exits_kept_for_links, 0);
+        assert_eq!(
+            merged.moved,
+            vec![
+                (22.3, Some(22.3)),
+                (24.9, Some(24.8)),
+                (27.5, None),
+                (31.0, None)
+            ]
+        );
     }
 }

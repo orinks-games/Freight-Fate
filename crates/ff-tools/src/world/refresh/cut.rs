@@ -5,8 +5,10 @@
 //! the way the project's cuts are (`/mnt/project-files/osm-cut/`):
 //!
 //! ```text
-//! roads.osm.pbf          highway ways with all their tags (or roads.osm.pbf.part-NN,
-//!                        joined and checked against roads.sha256)
+//! roads.osm.pbf          highway ways with all their tags, and the road route
+//!                        relations (`r/route=road`) that osm-exit-routes reads
+//!                        (or roads.osm.pbf.part-NN, joined and checked against
+//!                        roads.sha256)
 //! places-stops.osm.pbf   places, parks, passes and stops
 //! water.osm.pbf          water areas and lines, bridges and tunnels, near the legs
 //! boundaries.osm.pbf     state and province boundary relations
@@ -16,7 +18,14 @@
 //!
 //! Making a cut from the planet file is the recipe in each cut's README:
 //! stream the dated osm-pds planet through `osmium extract`, then
-//! `osmium tags-filter`. This command does not download.
+//! `osmium tags-filter`. This command does not download. The roads filter
+//! must keep the road route relations, or `osm-exit-routes` finds no route
+//! to name a bare Canadian road number with:
+//!
+//! ```text
+//! osmium tags-filter raw.osm.pbf w/highway n/highway n/barrier=toll_booth r/route=road \
+//!     -o roads.osm.pbf
+//! ```
 
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;

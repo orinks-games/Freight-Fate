@@ -270,7 +270,7 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-09) Route names that do not match the road: 41 legs named for a US or state route ride a parallel Interstate or toll road for 5 miles or more (Casper to Lusk on I-25, Wilmington to Salisbury on DE 1), and 590 runs at a leg's end leave its named Interstate for the city. Decide whether the name should follow the road; speaking the road under the truck from the audit's per-leg runs would settle all of them.
 - [ ] (Found along the way, 2026-12-09) Toll roads with no toll on the leg: the router says these legs use a toll road, and the leg charges nothing. Austin to Houston (290 Toll, Manor Expressway), Kansas City to Denver (the Kansas Turnpike), Manchester to Hartford, Worcester to Hartford, Washington to Philadelphia, Orlando to Tampa and Coral Springs to Palm Bay (the Sawgrass Expressway and Florida's Turnpike). Read each operator's 5-axle rate and place the booths.
 - [ ] (Found along the way, 2026-12-09) Springfield to Hartford rides US 5 for 3.8 miles near Springfield (miles 4.1 to 8.0) after its re-route off the Hartford carpool lanes; every pin on I-91 there leaves the router with no path. Grenada to Oxford (MS 32 for 15 miles) and Mount Sterling to Hazard (KY 11 and 15 beside the Mountain Parkway) were tried and put back: the router would not hold MS 7 or the Parkway.
-- [ ] (Found along the way, 2026-12-09) Run `cargo tools audit-routes --check` in the monthly map refresh. It is a check, not a layer tool, so it has no row in the refresh's layer table yet; a re-tagged road can move a leg's road off its name without any layer changing.
+- [x] (Found along the way, 2026-12-09) Run `cargo tools audit-routes --check` in the monthly map refresh: a re-tagged road can move a leg's road off its name without any layer changing. `osm-refresh` runs it after the layers since 2026-12-23.
 - [ ] (Found along the way, 2026-11-23) Cape Charles to Norfolk lacks bridge water sound across most of the Chesapeake crossing: the reverse leg has only a short Chesapeake Bay Bridge-Tunnel span, while the remaining catalogued spans are forward-only. Verify reverse spans from a current source before adding positions; do not copy forward offsets.
 - [ ] (Found along the way) The terrain class reads at most 800 HPMS sections per leg, so a long leg is judged on whichever 800 the server returns first: Harrisburg to Pittsburgh across the Alleghenies reads level. Count every section in the leg's own corridor instead.
 - [x] (Found along the way) What the road is made of, and where it leaves the ground, is on the map (2026-11-20; the owner asked whether pavement data could make the planned road seams accurate). `cargo tools hpms-pavement` reads FHWA HPMS surface type and bridges, tunnels and causeways along every leg's archived road, each way; the road seams and bridge joints use it. Coverage and method: [November 20](#november-20-pavement-and-structures-from-hpms-found-along-the-way).
@@ -5933,11 +5933,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       leg's lanes and divided from its lane record (read miles only) for
       every leg touching Canada and every Alaska leg: 294 legs changed, the
       Watson Lake legs are one lane each way (2026-12-09).
-- [ ] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
+- [x] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
       and then `ca-traffic` again: the leg values come from the lane record,
-      and the count rows fall back to the leg's lanes. `osm-refresh` does not
-      run them yet, because its layer table takes only tools that read a cut
-      file.
+      and the count rows fall back to the leg's lanes. `osm-refresh` runs
+      both after `osm-lanes` since 2026-12-23 (`ca-traffic --stored`, which
+      keeps the stored counts and needs no network).
 - [ ] (Found along the way) 39 legs keep their old leg-level lanes because
       under half their miles carry an OSM lanes tag (Yellowhead and
       Highway 16 west of Prince George, Glenn Highway to Delta Junction,
@@ -7291,10 +7291,76 @@ and Alaska after the merge.
       planet itself (it takes a cut; each cut's README has the osmium
       recipe), run the check for
       postings above the legal maximum (a named slot in its gate tests;
-      speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
-      first dry run, 2026-12-09, covered speed limits and lanes only), and
+      speed limit stage 3 brings the test and its cited table), and
       check a sample of 2 to 5 mile low postings to measure what
-      the long-low flag misses (gate plan, Part 3).
+      the long-low flag misses (gate plan, Part 3). Exits and restrictions
+      went through the command on a fresh cut in the first full dry run
+      (2026-12-23, the planet of 2026-12-14).
+- [x] Fixes from the first full dry run (2026-12-23, the planet of
+      2026-12-14):
+  - [x] A ledger pin covers only flags of its own layer: a speed limit
+        line covers speed limit rules on its span, an exit sign line the
+        sign at its exit number, a landmark or village line a place name.
+        Before, a pin on a leg covered every flag on that leg.
+  - [x] A rejected or "kept, no source" flag whose reading is still in the
+        tree fails the run. The report names the ledger that can hold the
+        old value, or says that no ledger holds that layer yet.
+  - [x] `osm-exit-routes` runs monthly, so a default run names Canadian
+        roads again and re-applies `exit_signs.jsonl`. The roads cut must
+        keep `r/route=road`.
+  - [x] `leg-lanes --write` and `ca-traffic --stored --write` run after
+        `osm-lanes` (`--stored` keeps the stored counts and sets only the
+        lanes again), and `audit-routes --check` runs after the layers.
+  - [x] Exit sign text keeps initialisms (NASA, USFS, SEPTA), and an
+        underscore in a name becomes a space.
+  - [x] A sign or place name that changes only its spelling, in the same
+        words, is a report-only `name-respelled` flag.
+  - [x] An old numbered exit stays whole when the cut still maps a
+        junction with its number within 1 km and the new read has no exit
+        with that number on the leg (15 exits on 14 legs).
+  - [x] The lanes read leaves a gap where it would read a frontage road
+        beside the opposite carriageway of the leg's road (Big Spring to
+        Abilene, miles 62.4 to 63.6, read I-20 as one lane).
+  - [x] `corrections/exits_kept.jsonl` keeps a whole old exit record that
+        no source settles; it goes on after the exit reads and before
+        `exit_signs.jsonl`.
+  - [x] A speed limit that rises is a blocking `limit-raised` flag (a rise
+        of 10 mph or more over a quarter mile, or any rise over a mile).
+  - [x] The lane rules read each direction as the game plays it: Oconee
+        Street in Athens is two lanes on the leg and one driven back.
+- [ ] (Found along the way, 2026-12-23) The lane, speed limit and
+      restriction matchers take a road named after a route for the route
+      itself: Autoroute Transcanadienne beside A-40 (Montreal to Ottawa,
+      miles 23.4 to 25.4), and the I-20 frontage road at Big Spring, which
+      only the lanes read now skips.
+- [ ] (Found along the way, 2026-12-23) The restrictions read accepts any
+      motorway-class way within reach, not the leg's own road (New Haven to
+      Hartford, mile 37.2).
+- [ ] (Found along the way, 2026-12-23) The one-lane-interstate rule goes by
+      the leg's label, so it fires on ramps and town streets an Interstate
+      leg drives (20 of 22 in the first dry run were right).
+- [ ] (Found along the way, 2026-12-23) US-181 at Portland, Texas reads
+      40 mph with no 40 mph way within 90 m (Victoria to Corpus Christi).
+      Where the reading comes from is not known yet.
+- [ ] (Found along the way, 2026-12-23) An Illinois DOT posting that follows
+      an OpenStreetMap posting of the same number loses its agency mark at
+      load (Dubuque to Rockford, 0.65 mile from mile 45.65). The loader keeps
+      the first of two equal postings and drops the second, with its
+      source. Not a few-line fix: it is game code, and the spoken limit
+      lines depend on that merge.
+- [ ] (Found along the way, 2026-12-23) Real exits OpenStreetMap maps that
+      neither the old nor the new tree holds: I-10 exit 92, I-580 exit 50,
+      I-70 exit 218 and I-690 exit 12A. Their junctions lie more than 200 m
+      off the archived line, or on a way the read skips.
+- [ ] (Found along the way, 2026-12-23) New Brunswick's traffic count table
+      (gnb.socrata.com, dataset gdx2-xdus) answers 410 Gone, so a yearly
+      `ca-traffic` re-read fails until its address is updated.
+- [ ] (Found along the way, 2026-12-23) `ca-traffic` carries on when the
+      HPMS read fails on a cross-border leg's US side, and writes the leg
+      without it.
+- [ ] (Found along the way, 2026-12-23) `osm-refresh --layers exits` alone
+      leaves `exit_signs.jsonl` unapplied, because that ledger goes on after
+      `exit-routes`.
 - [ ] Run it once by hand and review the report with the owner, then a
       monthly routine in the project runs it, drives one changed leg on
       the agent server with Facility streets off, and opens the PR against
