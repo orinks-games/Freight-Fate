@@ -195,6 +195,9 @@ pub enum Covers {
     /// `name-changed` flags of the record's leg about a landmark or a
     /// village, never about an exit.
     PlaceName,
+    /// `exit-gone` and `name-changed` flags of the record's leg at the kept
+    /// exit's number (`exit.exit_ref`).
+    KeptExit,
     /// No gate flag: the ledger corrects something no rule judges.
     Nothing,
 }
@@ -213,6 +216,7 @@ pub struct Ledger {
     pub covers: Covers,
 }
 
+/// The ledgers, in the order the refresh applies those of one layer.
 pub const LEDGERS: &[Ledger] = &[
     Ledger {
         file: "speed_limits.jsonl",
@@ -220,6 +224,16 @@ pub const LEDGERS: &[Ledger] = &[
         apply: Apply::Command(&["speed-limit-corrections", "--write"]),
         check: Some(&["speed-limit-corrections", "--check"]),
         covers: Covers::Layer("speed-limits"),
+    },
+    // Old exit records the read dropped or renumbered and no agency list
+    // settles: back on after `osm-exits` and `osm-exit-routes`, before the
+    // exit sign ledger, so a sign pinned on a kept exit still goes on.
+    Ledger {
+        file: "exits_kept.jsonl",
+        layer: "exit-routes",
+        apply: Apply::Command(&["exit-keep-corrections", "--write"]),
+        check: Some(&["exit-keep-corrections", "--check"]),
+        covers: Covers::KeptExit,
     },
     // Exit signs the exit tools read wrong: `osm-exits` and
     // `osm-exit-routes` rewrite them, so the ledger goes back on after both.
@@ -304,10 +318,11 @@ pub fn select(spec: Option<&str>) -> Result<Vec<&'static Layer>> {
     Ok(LAYERS.iter().filter(|l| names.contains(&l.name)).collect())
 }
 
-/// The ledgers in `corrections`, each matched to its row. A `.jsonl` file
-/// with no row stops the run: the refresh cannot keep a pin it does not
-/// know how to apply. A row whose layer this refresh cannot run stops it
-/// too, when that file exists.
+/// The ledgers in `corrections`, each matched to its row, in [`LEDGERS`]
+/// order (the order the refresh applies them). A `.jsonl` file with no row
+/// stops the run: the refresh cannot keep a pin it does not know how to
+/// apply. A row whose layer this refresh cannot run stops it too, when that
+/// file exists.
 pub fn ledgers_in(corrections: &Path) -> Result<Vec<&'static Ledger>> {
     let mut found = Vec::new();
     let Ok(entries) = std::fs::read_dir(corrections) else {
@@ -335,6 +350,7 @@ pub fn ledgers_in(corrections: &Path) -> Result<Vec<&'static Ledger>> {
         }
         found.push(ledger);
     }
+    found.sort_by_key(|l| LEDGERS.iter().position(|r| r.file == l.file));
     Ok(found)
 }
 
@@ -392,6 +408,24 @@ mod tests {
                 f.args
             );
         }
+    }
+
+    #[test]
+    fn kept_exits_go_back_before_the_exit_signs() {
+        let dir =
+            std::env::temp_dir().join(format!("ff-refresh-ledger-order-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for f in ["exit_signs.jsonl", "exits_kept.jsonl", "speed_limits.jsonl"] {
+            std::fs::write(dir.join(f), "").unwrap();
+        }
+        let order: Vec<&str> = ledgers_in(&dir)
+            .unwrap()
+            .iter()
+            .filter(|l| l.layer == "exit-routes")
+            .map(|l| l.file)
+            .collect();
+        assert_eq!(order, ["exits_kept.jsonl", "exit_signs.jsonl"]);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

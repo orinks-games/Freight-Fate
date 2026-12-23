@@ -51,6 +51,11 @@ impl Pin {
                     name_changed && flag.exit.is_some() && flag.exit == self.exit_ref
                 }
                 Covers::PlaceName => name_changed && flag.exit.is_none() && inside,
+                Covers::KeptExit => {
+                    (name_changed || flag.rule.name == rules::EXIT_GONE.name)
+                        && flag.exit.is_some()
+                        && flag.exit == self.exit_ref
+                }
                 Covers::Nothing => false,
             }
     }
@@ -105,8 +110,11 @@ pub fn pins(tree: &Tree) -> Result<Vec<Pin>> {
                 leg: leg.to_string(),
                 from_mi,
                 to_mi,
+                // An exit sign record names its exit; a kept exit record
+                // holds the whole old exit, number and all.
                 exit_ref: r
                     .get("exit_ref")
+                    .or_else(|| r.get("exit").and_then(|e| e.get("exit_ref")))
                     .and_then(Value::as_str)
                     .map(|s| s.split_whitespace().collect()),
             });

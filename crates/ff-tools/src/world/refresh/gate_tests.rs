@@ -376,7 +376,11 @@ fn each_ledger_pins_only_the_flags_of_its_own_layer() {
         &gone,
         &river,
     ];
-    let rows: [(Pin, &[&Flag]); 6] = [
+    let rows: [(Pin, &[&Flag]); 7] = [
+        (
+            pin("exits_kept.jsonl", whole.0, whole.1, Some("12")),
+            &[&sign, &gone],
+        ),
         (pin("speed_limits.jsonl", 0.0, 60.0, None), &[&speed]),
         (
             pin("restrictions.jsonl", 21.75, 22.25, None),
