@@ -217,7 +217,8 @@ fn test_favorites_are_saved_listed_and_tuned_from_the_app() {
     assert!(top_is::<RadioStationListState>(&app));
     let rows = with_top_ctx::<RadioStationListState, _>(&mut app, build_labels);
     assert!(rows[0].starts_with(&tuned), "{rows:?}");
-    assert!(rows[0].ends_with("favorite"), "{rows:?}");
+    // Every row of the favorites list is a favorite, so no row says so.
+    assert!(!rows[0].contains("favorite"), "{rows:?}");
 }
 
 #[test]

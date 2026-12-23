@@ -15539,6 +15539,10 @@ msgstr "Rádio ligado."
 msgid "Tuned to {display_name}."
 msgstr "Sintonizado em {display_name}."
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}. Sintonizado em {display_name}."
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}. Sintonizado em {display_name}."
@@ -22693,6 +22697,9 @@ msgstr "Situação do rádio"
 msgid "What the radio is playing"
 msgstr "O que está tocando no rádio"
 
+msgid "Radio app"
+msgstr "Aplicativo Rádio"
+
 msgid "Escape is the pause menu"
 msgstr "Escape abre o menu de pausa"
 
@@ -23236,12 +23243,16 @@ msgid ""
 "one to tune it."
 msgstr ""
 
-msgid "Every station that comes in here. Double tap one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
 msgstr ""
-"Todas as estações que pegam aqui. Toque duplo numa delas para sintonizar "
-"ela."
+"Estações locais, mais as estações na internet, da AFN e internacionais que "
+"pegam em qualquer lugar. Toque duplo numa delas para sintonizar ela."
 
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 msgid "Double tap tunes this station."
@@ -32348,12 +32359,13 @@ msgstr ""
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} fala a música quando a estação a envia."
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
 msgstr ""
-"O tablet de aplicativos do motorista tem um aplicativo de rádio para buscar "
-"no dial, sintonizar pelo nome e guardar favoritos."
+"{radio_app} abre o aplicativo Rádio para buscar no dial, sintonizar pelo "
+"nome e guardar favoritos."
 
 #. placeholders: {engine}
 msgid ""
@@ -40471,6 +40483,9 @@ msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr ""
 "Enter numa estação sintoniza ela. Escape volta aos Aplicativos do motorista."
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "Enter numa estação sintoniza ela. Escape volta a dirigir."
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr ""
 "Favoritas: a estação de segurança reserva está sempre na lista de estações"
@@ -40551,9 +40566,6 @@ msgstr "Rádio: {else}, sintonizado em {tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Enter liga ou desliga o rádio."
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "O que está na lista de estações. Enter repete."
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "Salva ou remove a estação sintonizada das favoritas."
 
@@ -40572,21 +40584,10 @@ msgid "Search stations"
 msgstr "Buscar estações"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
+"Type part of a name, call sign, or format. Stations in range list first."
 msgstr ""
-"Digite parte de um nome, prefixo da estação ou formato. Os resultados "
-"listam o sinal mais próximo primeiro."
-
-msgid "Browse by category"
-msgstr "Navegar por categoria"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr ""
-"Navegue por todas as estações, ou por uma categoria como Terrestre ou Rádio "
-"na internet. Estações ao alcance aparecem primeiro."
+"Digite parte de um nome, prefixo da estação ou formato. Estações ao alcance "
+"aparecem primeiro."
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -40599,6 +40600,16 @@ msgstr ""
 "Estações do Freight Fate, suas playlists e favoritas, e estações por perto. "
 "Enter numa delas sintoniza ela."
 
+msgid "Browse by category"
+msgstr "Navegar por categoria"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr ""
+"Navegue por todas as estações, ou por uma categoria como Terrestre ou Rádio "
+"na internet. Estações ao alcance aparecem primeiro."
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "Estações ao alcance: {in_range}"
@@ -40607,8 +40618,18 @@ msgstr "Estações ao alcance: {in_range}"
 msgid "range"
 msgstr "range"
 
-msgid "Every station that comes in here. Enter on one tunes it."
-msgstr "Todas as estações que pegam aqui. Enter numa delas sintoniza ela."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr ""
+"Estações locais, mais as estações na internet, da AFN e internacionais que "
+"pegam em qualquer lugar. Enter numa delas sintoniza ela."
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "O que está na lista de estações. Enter repete."
+
+msgid "Close the Radio app and resume driving."
+msgstr "Fechar o aplicativo Rádio e retomar a direção."
 
 msgid "Suggest a station"
 msgstr "Sugerir uma estação"
@@ -40782,6 +40803,10 @@ msgstr "Buscar"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "Buscar estações."
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "Buscar estações. {text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -51101,11 +51126,10 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
 msgstr ""
-"{control_status} abre os relatórios de Rota, Motorista, Mapa e Rádio, além "
-"dos Aplicativos do motorista."
+"{control_status} abre os relatórios de Rota, Motorista e Mapa, além dos "
+"Aplicativos do motorista."
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -52009,15 +52033,43 @@ msgstr ""
 "Enter repete o que você selecionou. Escape volta aos Aplicativos do "
 "motorista e depois à situação da direção."
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "Estações fora de alcance não podem ser sintonizadas aqui."
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr ""
+"Busque por parte de um nome, indicativo ou formato e depois escolha um "
+"resultado."
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr ""
+"O aplicativo Rádio liga ou desliga o rádio, sintoniza e guarda favoritos."
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
 msgstr ""
 "O aplicativo Rádio liga ou desliga o rádio, sintoniza e guarda favoritos. "
-"Você também pode sugerir uma estação lá. Busque por parte de um nome, "
-"indicativo ou formato e depois escolha um resultado. Estações fora de "
-"alcance não podem ser sintonizadas aqui."
+"{key_radio_app} também abre ele ao volante. Você também pode sugerir uma "
+"estação lá. Busque por parte de um nome, indicativo ou formato e depois "
+"escolha um resultado. Estações fora de alcance não podem ser sintonizadas "
+"aqui."
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "Você também pode sugerir uma estação lá."
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "{key_radio_app} também abre ele ao volante."
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -52168,12 +52220,13 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite} remove."
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
 msgstr ""
-"A situação do rádio lista as estações que dá para receber. Use o aplicativo "
-"Rádio para escolher ou buscar uma estação e navegar pelos favoritos."
+"{key_radio_app} abre o aplicativo Rádio, para buscar, navegar pelas "
+"estações ao alcance e escolher uma favorita."
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -52189,12 +52242,12 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
 "Coloque listas de reprodução M3U, M3U8 ou PLS na pasta Playlists, dentro da "
-"sua pasta de jogos salvos. A situação do rádio dá o local da pasta e "
-"recarrega as listas de reprodução quando é aberta. Os itens podem ser "
+"sua pasta de jogos salvos. O aplicativo Rádio dá o local da pasta e "
+"recarrega as listas de reprodução quando é aberto. Os itens podem ser "
 "arquivos de áudio, caminhos de rede ou endereços de transmissão."
 
 msgid ""
@@ -52603,13 +52656,13 @@ msgstr "Como troco de estação ou toco minha própria música?"
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "Como troco de estação ou toco minha própria música? Com o motor ligado, "
 "{control_radio} liga o rádio, e Page Up ou Page Down sintoniza. Coloque os "
 "arquivos de playlist na pasta Playlists, dentro da sua pasta de jogos "
-"salvos. Situação do rádio diz onde ela fica."
+"salvos. O aplicativo Rádio diz onde ela fica."
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
@@ -52618,8 +52671,8 @@ msgstr ""
 "jogos salvos."
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "Situação do rádio diz onde ela fica."
+msgid "The Radio app gives its location."
+msgstr "O aplicativo Rádio diz onde ela fica."
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -53743,6 +53796,13 @@ msgstr ""
 "da música."
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr ""
+"Aplicativo Rádio, em Rádio e rádio PX, abre o aplicativo Rádio, para "
+"buscar, navegar pelas estações ao alcance e escolher uma favorita."
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -53943,11 +54003,11 @@ msgstr ""
 "reduzir."
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
 msgstr ""
 "A primeira linha dela é o menu de situação, com relatórios de Rota, "
-"Motorista, Mapa e Rádio, além dos Aplicativos do motorista."
+"Motorista e Mapa, além dos Aplicativos do motorista."
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -54073,6 +54133,16 @@ msgstr ""
 "Estrada e paradas, ou o menu de pausa, oferece sono de emergência no "
 "acostamento. Dez horas passam com descanso ruim, e você pode receber uma "
 "multa de estacionamento ou um dano pequeno."
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"O aplicativo Rádio liga ou desliga o rádio, sintoniza e guarda favoritos. "
+"Você também pode sugerir uma estação lá. Busque por parte de um nome, "
+"indicativo ou formato e depois escolha um resultado. Estações fora de "
+"alcance não podem ser sintonizadas aqui."
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -58651,6 +58721,73 @@ msgstr "deslize rápido para a direita"
 #~ "{control_place_town} a cidade ou a cidade mais próxima, "
 #~ "{control_place_direction} a direção e {control_place_county} o condado. Os "
 #~ "equivalentes no teclado numérico também funcionam."
+
+#~ msgid "Every station that comes in here. Double tap one to tune it."
+#~ msgstr ""
+#~ "Todas as estações que pegam aqui. Toque duplo numa delas para sintonizar "
+#~ "ela."
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr ""
+#~ "O tablet de aplicativos do motorista tem um aplicativo de rádio para buscar "
+#~ "no dial, sintonizar pelo nome e guardar favoritos."
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr ""
+#~ "Digite parte de um nome, prefixo da estação ou formato. Os resultados "
+#~ "listam o sinal mais próximo primeiro."
+
+#~ msgid "Every station that comes in here. Enter on one tunes it."
+#~ msgstr "Todas as estações que pegam aqui. Enter numa delas sintoniza ela."
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr ""
+#~ "{control_status} abre os relatórios de Rota, Motorista, Mapa e Rádio, além "
+#~ "dos Aplicativos do motorista."
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr ""
+#~ "A situação do rádio lista as estações que dá para receber. Use o aplicativo "
+#~ "Rádio para escolher ou buscar uma estação e navegar pelos favoritos."
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "Coloque listas de reprodução M3U, M3U8 ou PLS na pasta Playlists, dentro da "
+#~ "sua pasta de jogos salvos. A situação do rádio dá o local da pasta e "
+#~ "recarrega as listas de reprodução quando é aberta. Os itens podem ser "
+#~ "arquivos de áudio, caminhos de rede ou endereços de transmissão."
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "Como troco de estação ou toco minha própria música? Com o motor ligado, "
+#~ "{control_radio} liga o rádio, e Page Up ou Page Down sintoniza. Coloque os "
+#~ "arquivos de playlist na pasta Playlists, dentro da sua pasta de jogos "
+#~ "salvos. Situação do rádio diz onde ela fica."
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "Situação do rádio diz onde ela fica."
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr ""
+#~ "A primeira linha dela é o menu de situação, com relatórios de Rota, "
+#~ "Motorista, Mapa e Rádio, além dos Aplicativos do motorista."
 
 #~ msgid ""
 #~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "

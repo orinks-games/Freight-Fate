@@ -114,6 +114,10 @@
 
 ### Changed
 
+- **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** It is also under Radio and CB in Driving commands.
+- **The Radio app lists Favorites, Search stations and the station lists before the streamer-safe and music source lines.**
+- **Stations in range shows 25 stations at a time, like search results.** Page Down moves to the next page.
+- **A radio tune that crosses into another category names it first.** Stepping past your last favorite says "Terrestrial" before the station.
 - **A new career now starts with Home country, then a US region or a Canadian province or territory.** Each Canadian row's help says which it is.
 - **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
 - **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
@@ -186,6 +190,8 @@
 
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
+- **Radio search lists local stations you can hear before web streams.** Searching WBEZ near Chicago now finds the Chicago station first.
+- **The radio help now points to the Radio app for your playlists folder,** not a Radio status screen that was removed.
 - **A brief network fault no longer makes the game say the live weather check failed.** Each check asks again before it gives up.
 - **After you cross into a new place, the Weather app keeps the last report's age until live weather answers there.** It no longer says the age is unavailable.
 - **Driving from British Columbia into Washington, live weather answers right after the border.** The first stretch no longer stays on the Canadian reading.

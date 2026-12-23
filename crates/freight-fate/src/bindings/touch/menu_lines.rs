@@ -178,8 +178,8 @@ pub(super) static MENU_LINES: &[(&str, &str)] = &[
         "Freight Fate stations, your favorites, and stations nearby. {{m:choose}} one to tune it.",
     ),
     (
-        "Every station that comes in here. Double tap one to tune it.",
-        "Every station that comes in here. {{m:choose}} one to tune it.",
+        "Local stations, plus the web, AFN and international stations that come in everywhere. Double tap one to tune it.",
+        "Local stations, plus the web, AFN and international stations that come in everywhere. {{m:choose}} one to tune it.",
     ),
     ("Double tap tunes this station.", "{{m:choose}} tunes this station."),
     (

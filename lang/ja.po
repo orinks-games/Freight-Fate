@@ -13406,6 +13406,10 @@ msgstr "ラジオオン。"
 msgid "Tuned to {display_name}."
 msgstr "{display_name}に合わせました。"
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}。{display_name}に合わせました。"
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}。{display_name}に合わせました。"
@@ -20064,6 +20068,9 @@ msgstr "ラジオの状態"
 msgid "What the radio is playing"
 msgstr "ラジオで流れているもの"
 
+msgid "Radio app"
+msgstr "ラジオアプリ"
+
 msgid "Escape is the pause menu"
 msgstr "Escape は一時停止メニューです"
 
@@ -20558,10 +20565,14 @@ msgid ""
 "one to tune it."
 msgstr ""
 
-msgid "Every station that comes in here. Double tap one to tune it."
-msgstr "ここで受信できるすべての局です。ダブルタップで選局します。"
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Double tap one to tune it."
+msgstr "地元の局に加えて、どこでも受信できるウェブ、AFN、海外の局です。ダブルタップで選局します。"
 
-msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. {{m:choose}} one to tune it."
 msgstr ""
 
 msgid "Double tap tunes this station."
@@ -28762,10 +28773,11 @@ msgstr "{radio_status}で、放送局、お気に入りかどうか、音量、�
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} は局が伝えていれば曲を読み上げます。"
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
-msgstr "ドライバーアプリのタブレットにはラジオアプリがあり、ダイヤルの検索、名前での選局、お気に入りの保存ができます。"
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
+msgstr "{radio_app}でラジオアプリを開き、ダイヤルの検索、名前での選局、お気に入りの保存ができます。"
 
 #. placeholders: {engine}
 msgid ""
@@ -36289,6 +36301,9 @@ msgstr "選局中"
 msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr "局で Enter を押すと選局します。Escape でドライバーアプリに戻ります。"
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "局で Enter を押すと選局します。Escape で運転に戻ります。"
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr "お気に入り：安全な予備の局は常に選べます"
 
@@ -36354,9 +36369,6 @@ msgstr "ラジオ：{else}、{tuned}を選局中"
 msgid "Enter switches the radio on or off."
 msgstr "Enter でラジオをオンまたはオフにします。"
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "今選べる局です。Enter でもう一度読み上げます。"
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "選局中の局をお気に入りに保存、または外します。"
 
@@ -36374,17 +36386,8 @@ msgid "Search stations"
 msgstr "局を検索"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
-msgstr "名前、コールサイン、フォーマットの一部を入力してください。電波の強い局から順に一覧になります。"
-
-msgid "Browse by category"
-msgstr "カテゴリーで探す"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr "すべての局か、地上波やウェブラジオのような一つのカテゴリーを見ます。受信できる局が先に並びます。"
+"Type part of a name, call sign, or format. Stations in range list first."
+msgstr "名前、コールサイン、フォーマットの一部を入力してください。受信できる局が先に並びます。"
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -36395,6 +36398,14 @@ msgid ""
 "Enter on one tunes it."
 msgstr "Freight Fateの局、自分のプレイリストとお気に入り、近くの局です。Enter で選局します。"
 
+msgid "Browse by category"
+msgstr "カテゴリーで探す"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr "すべての局か、地上波やウェブラジオのような一つのカテゴリーを見ます。受信できる局が先に並びます。"
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "受信できる局：{in_range}"
@@ -36402,8 +36413,16 @@ msgstr "受信できる局：{in_range}"
 msgid "range"
 msgstr "range"
 
-msgid "Every station that comes in here. Enter on one tunes it."
-msgstr "ここで受信できるすべての局です。Enter で選局します。"
+msgid ""
+"Local stations, plus the web, AFN and international stations that come in "
+"everywhere. Enter on one tunes it."
+msgstr "地元の局に加えて、どこでも受信できるウェブ、AFN、海外の局です。Enter で選局します。"
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "今選べる局です。Enter でもう一度読み上げます。"
+
+msgid "Close the Radio app and resume driving."
+msgstr "ラジオアプリを閉じて運転に戻ります。"
 
 msgid "Suggest a station"
 msgstr "局を提案"
@@ -36564,6 +36583,10 @@ msgstr "検索"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "局を検索します。"
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "局を検索。{text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -45734,9 +45757,8 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
-msgstr "{control_status}で、ルート、ドライバー、マップ、ラジオのレポートと、ドライバーアプリを開きます。"
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
+msgstr "{control_status}で、ルート、ドライバー、マップのレポートと、ドライバーアプリを開きます。"
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -46466,13 +46488,37 @@ msgid ""
 msgstr ""
 "レポートでは、上下で情報を移動し、Enter で選んだものを繰り返します。Escape でドライバーアプリに、さらに運転のステータスに戻ります。"
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "電波の届かない局はここでは選べません。"
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr "名前、コールサイン、フォーマットの一部で検索し、結果を選びます。"
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr "ラジオアプリでは、ラジオのオンとオフ、選局、お気に入りの保存ができます。"
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
 msgstr ""
-"ラジオアプリでは、ラジオのオンとオフ、選局、お気に入りの保存ができます。局の提案もそこでできます。名前、コールサイン、フォーマットの一部で検索し、結果を"
-"選びます。電波の届かない局はここでは選べません。"
+"ラジオアプリでは、ラジオのオンとオフ、選局、お気に入りの保存ができます。運転中も{key_radio_app}で開けます。局の提案もそこでできます。名前"
+"、コールサイン、フォーマットの一部で検索し、結果を選びます。電波の届かない局はここでは選べません。"
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "局の提案もそこでできます。"
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "運転中も{key_radio_app}で開けます。"
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -46602,10 +46648,11 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite}で外します。"
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
-msgstr "ラジオの状態では、受信できる局を一覧にします。ラジオのアプリで、局を選んだり検索したり、お気に入りを見たりできます。"
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
+msgstr "{key_radio_app}でラジオアプリを開き、検索、受信できる局の一覧、お気に入りの選択ができます。"
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -46619,12 +46666,12 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
 "M3U、M3U8、PLS のプレイリストを、セーブフォルダーの中の Playlists "
-"フォルダーに入れてください。ラジオの状態でフォルダーの場所を伝え、開いたときにプレイリストを読み込み直します。項目には、音声ファイル、ネットワークのパス"
-"、ストリームのアドレスを使えます。"
+"フォルダーに入れてください。ラジオアプリでフォルダーの場所が分かり、開いたときにプレイリストを読み込み直します。項目には、音声ファイル、ネットワークのパ"
+"ス、ストリームのアドレスを使えます。"
 
 msgid ""
 "Personal playlists normally play in order and resume where you left them. "
@@ -46960,20 +47007,20 @@ msgstr "局を変えたり、自分の音楽を流したりするにはどうす
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "局を変えたり、自分の音楽を流したりするにはどうすればいいですか？エンジンがかかっているとき、{control_radio}でラジオをオンにし、Page "
 "Up か Page Down で選局します。プレイリストのファイルは、セーブフォルダーの中の Playlists "
-"フォルダーに入れてください。場所はラジオの状態で分かります。"
+"フォルダーに入れてください。場所はラジオアプリで分かります。"
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
 msgstr "プレイリストのファイルは、セーブフォルダーの中の Playlists フォルダーに入れてください。"
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "場所はラジオの状態で分かります。"
+msgid "The Radio app gives its location."
+msgstr "場所はラジオアプリで分かります。"
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -47990,6 +48037,11 @@ msgstr ""
 "。「ラジオで流れているもの」では、分かる範囲の曲の情報を読み上げます。"
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr "「ラジオと無線」の「ラジオアプリ」でラジオアプリを開き、検索、受信できる局の一覧、お気に入りの選択ができます。"
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -48153,9 +48205,9 @@ msgstr ""
 "次のカーブ。"
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
-msgstr "最初の行はステータスメニューで、ルート、ドライバー、マップ、ラジオのレポートと、ドライバーアプリがあります。"
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
+msgstr "最初の行はステータスメニューで、ルート、ドライバー、マップのレポートと、ドライバーアプリがあります。"
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -48252,6 +48304,14 @@ msgid ""
 msgstr ""
 "ルート上の地点から離れて完全に停まっているときは、「道路と停車地」の休憩のための停車か、一時停止メニューで、路肩での緊急の睡眠を選べます。10時間がたち"
 "、休息の質は悪く、駐車違反の切符や軽い損傷のおそれがあります。"
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"ラジオアプリでは、ラジオのオンとオフ、選局、お気に入りの保存ができます。局の提案もそこでできます。名前、コールサイン、フォーマットの一部で検索し、結果を"
+"選びます。電波の届かない局はここでは選べません。"
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -52453,6 +52513,59 @@ msgstr "右にフリック"
 #~ "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
 #~ "、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。テンキーの対応するキーでも使"
 #~ "えます。"
+
+#~ msgid "Every station that comes in here. Double tap one to tune it."
+#~ msgstr "ここで受信できるすべての局です。ダブルタップで選局します。"
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr "ドライバーアプリのタブレットにはラジオアプリがあり、ダイヤルの検索、名前での選局、お気に入りの保存ができます。"
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr "名前、コールサイン、フォーマットの一部を入力してください。電波の強い局から順に一覧になります。"
+
+#~ msgid "Every station that comes in here. Enter on one tunes it."
+#~ msgstr "ここで受信できるすべての局です。Enter で選局します。"
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr "{control_status}で、ルート、ドライバー、マップ、ラジオのレポートと、ドライバーアプリを開きます。"
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr "ラジオの状態では、受信できる局を一覧にします。ラジオのアプリで、局を選んだり検索したり、お気に入りを見たりできます。"
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "M3U、M3U8、PLS のプレイリストを、セーブフォルダーの中の Playlists "
+#~ "フォルダーに入れてください。ラジオの状態でフォルダーの場所を伝え、開いたときにプレイリストを読み込み直します。項目には、音声ファイル、ネットワークのパス"
+#~ "、ストリームのアドレスを使えます。"
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "局を変えたり、自分の音楽を流したりするにはどうすればいいですか？エンジンがかかっているとき、{control_radio}でラジオをオンにし、Page "
+#~ "Up か Page Down で選局します。プレイリストのファイルは、セーブフォルダーの中の Playlists "
+#~ "フォルダーに入れてください。場所はラジオの状態で分かります。"
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "場所はラジオの状態で分かります。"
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr "最初の行はステータスメニューで、ルート、ドライバー、マップ、ラジオのレポートと、ドライバーアプリがあります。"
 
 #~ msgid ""
 #~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "

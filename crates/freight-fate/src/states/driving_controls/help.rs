@@ -55,6 +55,7 @@ impl DrivingState {
         let remove_favorite = n(Action::RadioRemoveFavorite);
         let radio_status = n(Action::RadioStatus);
         let now_playing = n(Action::RadioNowPlaying);
+        let radio_app = n(Action::RadioApp);
         let status = n(Action::Status);
         let engine = n(Action::Engine);
         let parking_brake = n(Action::ParkingBrake);
@@ -207,11 +208,10 @@ impl DrivingState {
         lines.push(format!(
             "{now_playing} speaks the song when the station sends it."
         ));
-        lines.push(
-            "The Driver apps tablet has a Radio app to search the dial, tune by name, \
-             and keep favorites."
-                .to_string(),
-        );
+        lines.push(format!(
+            "{radio_app} opens the Radio app to search the dial, tune by name, and keep \
+             favorites."
+        ));
         lines.push(format!(
             "{engine} starts the engine, and stops it only below 5 miles per hour."
         ));

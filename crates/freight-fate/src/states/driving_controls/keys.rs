@@ -347,6 +347,7 @@ impl DrivingState {
             Action::RadioCategoryPrev => self.jump_radio_category(ctx, -1),
             Action::RadioNowPlaying => self.speak_radio_now_playing(ctx),
             Action::RadioStatus => self.speak_radio_status(ctx),
+            Action::RadioApp => self.push_radio_app(ctx),
             Action::Accelerate | Action::Brake | Action::EmergencyBrake | Action::Straighten => {}
         }
     }
