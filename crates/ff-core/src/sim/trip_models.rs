@@ -188,6 +188,37 @@ pub fn leg_county_at(leg: &Leg, offset_mi: f64) -> &str {
     crate::data::counties::county_at(leg.counties(), offset_mi)
 }
 
+/// What the location key says about the local area at a leg offset: the
+/// run there, judged against the state or province under the truck, so a
+/// run never answers across the border or a provincial line.
+pub fn leg_local_area_at(leg: &Leg, offset_mi: f64) -> crate::data::counties::LocalArea<'_> {
+    let ground = leg_state_name_at(leg, offset_mi);
+    let run = crate::data::counties::run_at(leg.counties(), offset_mi);
+    crate::data::counties::local_area(run, ground)
+}
+
+/// [`leg_state_at`] without the copy: the crossing's own state name.
+fn leg_state_name_at(leg: &Leg, offset_mi: f64) -> &str {
+    let crossings = leg.state_crossings();
+    if crossings.is_empty() {
+        let miles = leg.state_miles();
+        return if miles.len() == 1 {
+            miles[0].state.as_str()
+        } else {
+            ""
+        };
+    }
+    let mut state = crossings[0].from_state.as_str();
+    for crossing in crossings {
+        if crossing.at_mi <= offset_mi {
+            state = crossing.state.as_str();
+        } else {
+            break;
+        }
+    }
+    state
+}
+
 /// The last posting at or before a leg offset, or None where none is baked.
 pub fn posted_sample_at(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
     let samples = leg.speed_limits();

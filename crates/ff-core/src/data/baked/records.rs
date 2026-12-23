@@ -157,7 +157,41 @@ mirror!(BakedRouteRestriction => RouteRestriction {
     at_mi: f64, kind: String, feet: f64, tons: f64, source: String,
 });
 
-mirror!(BakedCountyRun => CountyRun { at_mi: f64, name: String, source: String });
+/// A county run as stored. The load screen's verdict is not stored: it is
+/// worked out again on every load ([`crate::data::counties::screen_county_runs`]).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BakedCountyRun {
+    pub at_mi: f64,
+    pub name: String,
+    pub source: String,
+    pub spoken: bool,
+    pub province: String,
+}
+
+impl From<&CountyRun> for BakedCountyRun {
+    fn from(value: &CountyRun) -> Self {
+        BakedCountyRun {
+            at_mi: value.at_mi,
+            name: value.name.clone(),
+            source: value.source.clone(),
+            spoken: value.spoken,
+            province: value.province.clone(),
+        }
+    }
+}
+
+impl From<BakedCountyRun> for CountyRun {
+    fn from(value: BakedCountyRun) -> Self {
+        CountyRun {
+            at_mi: value.at_mi,
+            name: value.name,
+            source: value.source,
+            spoken: value.spoken,
+            province: value.province,
+            rejected: None,
+        }
+    }
+}
 
 mirror!(BakedBillboardBan => BillboardBan {
     from_mi: f64, to_mi: f64, name: String, source: String,
@@ -433,6 +467,7 @@ impl From<&CorridorDetail> for BakedCorridor {
 
 impl From<BakedCorridor> for CorridorDetail {
     fn from(baked: BakedCorridor) -> Self {
+        let counties = screened_counties(from_mirror(baked.counties), &baked.state_miles);
         CorridorDetail {
             route_points: from_mirror(baked.route_points),
             elevation_samples: from_mirror(baked.elevation_samples),
@@ -451,11 +486,22 @@ impl From<BakedCorridor> for CorridorDetail {
             tunnel: baked.tunnel,
             billboard_bans: from_mirror(baked.billboard_bans),
             speed_limits_folded: baked.speed_limits_folded as usize,
-            counties: from_mirror(baked.counties),
+            counties,
             pavement: baked.pavement.map(Pavement::from),
             bridges: Bridges::from(baked.bridges),
         }
     }
+}
+
+/// The county runs after the load screen, against the leg's own state and
+/// province miles.
+fn screened_counties(
+    mut runs: Vec<CountyRun>,
+    state_miles: &[BakedStateMileage],
+) -> Vec<CountyRun> {
+    let regions: Vec<&str> = state_miles.iter().map(|m| m.state.as_str()).collect();
+    crate::data::counties::screen_county_runs(&mut runs, &regions);
+    runs
 }
 
 // --------------------------------------------------------------------- eager

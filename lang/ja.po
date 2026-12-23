@@ -4598,6 +4598,123 @@ msgstr "{from_city}から{to_city}: {py_str_float} の郡の区間に名前が�
 msgid "source"
 msgstr "source"
 
+# leave empty: a data check or load error message, never spoken
+msgid "province"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Census Area"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " City and Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Parish"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run with a US county form"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run in a province the leg never enters"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a US county on a leg that never leaves Canada"
+msgstr ""
+
+msgid "Alberta"
+msgstr "アルバータ州"
+
+msgid "British Columbia"
+msgstr "ブリティッシュコロンビア州"
+
+msgid "Manitoba"
+msgstr "マニトバ州"
+
+msgid "New Brunswick"
+msgstr "ニューブランズウィック州"
+
+msgid "Newfoundland and Labrador"
+msgstr "ニューファンドランド・ラブラドール州"
+
+msgid "Nova Scotia"
+msgstr "ノバスコシア州"
+
+msgid "Northwest Territories"
+msgstr "ノースウエスト準州"
+
+msgid "Ontario"
+msgstr "オンタリオ州"
+
+msgid "Prince Edward Island"
+msgstr "プリンスエドワードアイランド州"
+
+msgid "Quebec"
+msgstr "ケベック"
+
+msgid "Saskatchewan"
+msgstr "サスカチュワン州"
+
+msgid "Yukon"
+msgstr "ユーコン準州"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "named"
+msgstr ""
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "unspoken"
+msgstr ""
+
+msgid "none"
+msgstr "none"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "missing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "In {name}."
+msgstr "{name}にいます。"
+
+msgid "Yukon has no counties."
+msgstr "ユーコン準州には郡がありません。"
+
+msgid "The Northwest Territories have no counties."
+msgstr "ノースウエスト準州には郡がありません。"
+
+msgid "Newfoundland and Labrador has no counties."
+msgstr "ニューファンドランド・ラブラドール州には郡がありません。"
+
+msgid "No municipality here."
+msgstr "ここはどの自治体にも属していません。"
+
+msgid "No regional county municipality here."
+msgstr "ここはどの広域郡自治体にも属していません。"
+
+msgid "No regional district known here."
+msgstr "ここがどの広域行政区かわかりません。"
+
+msgid "No municipality known here."
+msgstr "ここがどの自治体かわかりません。"
+
+msgid "No county or district known here."
+msgstr "ここがどの郡か地区かわかりません。"
+
+msgid "No regional county municipality known here."
+msgstr "ここがどの広域郡自治体かわかりません。"
+
+msgid "No county known here."
+msgstr "ここがどの郡かわかりません。"
+
 msgid "motorway"
 msgstr "motorway"
 
@@ -5158,9 +5275,6 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-msgid "Northwest Territories"
-msgstr "ノースウエスト準州"
-
 msgid "the Northwest Territories"
 msgstr "Northwest Territories"
 
@@ -5233,41 +5347,8 @@ msgstr "南西部の砂漠"
 msgid "the Pacific Northwest"
 msgstr "太平洋岸北西部"
 
-msgid "Alberta"
-msgstr "アルバータ州"
-
-msgid "British Columbia"
-msgstr "ブリティッシュコロンビア州"
-
-msgid "Manitoba"
-msgstr "マニトバ州"
-
-msgid "New Brunswick"
-msgstr "ニューブランズウィック州"
-
-msgid "Newfoundland and Labrador"
-msgstr "ニューファンドランド・ラブラドール州"
-
-msgid "Nova Scotia"
-msgstr "ノバスコシア州"
-
-msgid "Ontario"
-msgstr "オンタリオ州"
-
-msgid "Prince Edward Island"
-msgstr "プリンスエドワードアイランド州"
-
-msgid "Quebec"
-msgstr "ケベック"
-
-msgid "Saskatchewan"
-msgstr "サスカチュワン州"
-
 msgid "Nunavut"
 msgstr "ヌナブト準州"
-
-msgid "Yukon"
-msgstr "ユーコン準州"
 
 # same as English
 msgid "Richardson Highway"
@@ -5900,9 +5981,6 @@ msgstr "unknown"
 
 msgid "no truck parking"
 msgstr "トラック駐車場なし"
-
-msgid "none"
-msgstr "none"
 
 msgid "curated"
 msgstr "curated"
@@ -19922,8 +20000,8 @@ msgstr "町"
 msgid "The direction"
 msgstr "方角"
 
-msgid "The county"
-msgstr "郡"
+msgid "The county or regional district"
+msgstr "郡または広域行政区"
 
 msgid "Engine brake"
 msgstr "エンジンブレーキ"
@@ -28786,10 +28864,11 @@ msgstr "{route} 進み具合、残りの距離、現在地。"
 #. placeholders: {place_state}, {place_road}, {place_town}, {place_direction}, {place_county}
 msgid ""
 "{place_state} the state, {place_road} the road, {place_town} the town or "
-"the nearest one, {place_direction} the direction, {place_county} the county."
+"the nearest one, {place_direction} the direction, {place_county} the county "
+"or, in Canada, the regional district or municipality."
 msgstr ""
 "{place_state} 州、{place_road} 道路、{place_town} 町または最寄りの町、{place_direction} "
-"方角、{place_county} 郡。"
+"方角、{place_county} 郡、カナダでは広域行政区か自治体。"
 
 msgid "The keypad numbers work the same way."
 msgstr "テンキーの数字も同じように使えます。"
@@ -34445,10 +34524,6 @@ msgid "No town near here."
 msgstr "近くに町はありません。"
 
 #. placeholders: {name}
-msgid "In {name}."
-msgstr "{name}にいます。"
-
-#. placeholders: {name}
 msgid "Nearest town: {name}."
 msgstr "最寄りの町：{name}。"
 
@@ -34457,13 +34532,6 @@ msgstr "市街地です。ここには方面の標識がありません。"
 
 msgid "No signed direction here."
 msgstr "ここには方面の標識がありません。"
-
-msgid "No county known here."
-msgstr "ここがどの郡かわかりません。"
-
-#. placeholders: {county}
-msgid "In {county}."
-msgstr "{county}にいます。"
 
 #. placeholders: {target}
 msgid "At {target}."
@@ -45610,21 +45678,23 @@ msgstr "テンキーの対応するキーでも使えます。"
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality."
 msgstr ""
 "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
-"、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。"
+"、{control_place_direction}で方角、{control_place_county}で郡、カナダでは広域行政区か自治体を読み上げます"
+"。"
 
 #. placeholders: {control_place_state}, {control_place_road}, {control_place_town}, {control_place_direction}, {control_place_county}
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county. Keypad equivalents "
-"work too."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality. Keypad equivalents work too."
 msgstr ""
 "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
-"、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。テンキーの対応するキーでも使"
-"えます。"
+"、{control_place_direction}で方角、{control_place_county}で郡、カナダでは広域行政区か自治体を読み上げます"
+"。テンキーの対応するキーでも使えます。"
 
 #. placeholders: {control_lane}
 #. one sentence of a longer line
@@ -52420,6 +52490,37 @@ msgstr "左にフリック"
 
 msgid "flick right"
 msgstr "右にフリック"
+
+#~ msgid "The county"
+#~ msgstr "郡"
+
+#~ msgid ""
+#~ "{place_state} the state, {place_road} the road, {place_town} the town or "
+#~ "the nearest one, {place_direction} the direction, {place_county} the county."
+#~ msgstr ""
+#~ "{place_state} 州、{place_road} 道路、{place_town} 町または最寄りの町、{place_direction} "
+#~ "方角、{place_county} 郡。"
+
+#~ msgid "In {county}."
+#~ msgstr "{county}にいます。"
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county."
+#~ msgstr ""
+#~ "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
+#~ "、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。"
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county. Keypad equivalents "
+#~ "work too."
+#~ msgstr ""
+#~ "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
+#~ "、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。テンキーの対応するキーでも使"
+#~ "えます。"
 
 #~ msgid "Every station that comes in here. Double tap one to tune it."
 #~ msgstr "ここで受信できるすべての局です。ダブルタップで選局します。"

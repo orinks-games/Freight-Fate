@@ -157,7 +157,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 25: a facility street carries each change of limit along it
 /// (`limit_changes`).
-pub const FORMAT_VERSION: u32 = 25;
+///
+/// 26: a county run says whether it is spoken (`spoken`) and names the
+/// province a Canadian run lies in (`province`).
+pub const FORMAT_VERSION: u32 = 26;
 
 const HEADER_LEN: usize = 32;
 

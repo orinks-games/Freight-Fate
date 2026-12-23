@@ -246,7 +246,8 @@ impl DrivingState {
         ));
         lines.push(format!(
             "{place_state} the state, {place_road} the road, {place_town} the town or \
-             the nearest one, {place_direction} the direction, {place_county} the county."
+             the nearest one, {place_direction} the direction, {place_county} the county or, \
+             in Canada, the regional district or municipality."
         ));
         lines.push("The keypad numbers work the same way.".to_string());
         lines.push(format!("{weather} weather."));
