@@ -8799,6 +8799,50 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Resume a cut-off download instead of starting
       it again.
 
+### Radio app usability (December 22, Liam Erven's stream)
+
+Liam Erven found the radio awkward on his December 20 stream, about 1:44
+into it. The audit drove twelve tasks through the agent server near
+Chicago and Aberdeen, Washington. The measured table is in the build
+report (`liam-stream-feedback/report-e.md` in the project files).
+
+- [x] Search lists stations in range in dial order, so a local station
+      comes before the web streams that are in range everywhere. Before,
+      "country" near Chicago gave 25 web streams on page 1, and the
+      terrestrial WBEZ came fourth of four.
+- [x] Shift+M (the "Radio app" control, no controller default) opens the
+      Radio app at the wheel, and Escape returns to driving. It is also in
+      Driving commands under Radio and CB. Before, the round trip took nine
+      presses through the Status menu and Driver apps.
+- [x] The app's front page leads with the favorite row, Favorites, Search
+      stations, Local stations, Browse by category and Stations in range.
+      The streamer-safe, music source and playlists folder lines follow.
+- [x] Stations in range pages 25 at a time; it was one list of 3,862 rows
+      near Chicago.
+- [x] A plain tune that crosses into another dial category names it
+      first, as a category jump does. A station saved as a favorite during
+      a sweep keeps its old category for that sweep, so the next press
+      names nothing.
+- [x] The favorites list drops "favorite" from each row. Coming back from
+      search results says the field and its text, not the whole field
+      instruction.
+- [x] The radio help stopped naming the Tab radio screen removed in 1.9.7,
+      and the Status menu help stopped listing a Radio report.
+- [ ] (Found along the way) Save or remove a favorite from a list row
+      without tuning it first. The game's menus have no second action on a
+      row yet, so this waits for one.
+- [ ] (Found along the way) Keep the last radio search for the next visit
+      to the search field.
+- [ ] (Found along the way) The imported catalog lists some stations
+      twice under one name. KBRD appears twice near Aberdeen, Washington,
+      as two rows that read the same. Merge the duplicates in the import.
+- [ ] (Found along the way) Controller: no button for the Radio app or
+      for removing a favorite, and search needs a keyboard. The pad
+      reaches both through Driving commands.
+- [ ] (Found along the way) A stream that fails twice stays off the dial
+      until the next session (owner rule, 2026-08-22). Decide whether a
+      player's own pick from search may try it again.
+
 ### Winter cab, wipers and ice roads (designed November 22)
 
 The owner asked for heat and air that do something (frost with the heat

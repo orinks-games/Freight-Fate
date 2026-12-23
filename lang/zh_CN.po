@@ -13154,6 +13154,10 @@ msgstr "电台已开启。"
 msgid "Tuned to {display_name}."
 msgstr "已调到{display_name}。"
 
+#. placeholders: {dial_category_name}, {display_name}
+msgid "{dial_category_name}. Tuned to {display_name}."
+msgstr "{dial_category_name}。已调到{display_name}。"
+
 #. placeholders: {label}, {display_name}
 msgid "{label}. Tuned to {display_name}."
 msgstr "{label}。已调到{display_name}。"
@@ -19730,6 +19734,9 @@ msgstr "收音机状态"
 
 msgid "What the radio is playing"
 msgstr "收音机在播什么"
+
+msgid "Radio app"
+msgstr "电台应用"
 
 msgid "Escape is the pause menu"
 msgstr "Escape是暂停菜单"
@@ -28332,10 +28339,11 @@ msgstr "{radio_status}播报电台、收藏状态、音量和直播安全模式�
 msgid "{now_playing} speaks the song when the station sends it."
 msgstr "{now_playing} 在电台提供时说出歌曲。"
 
+#. placeholders: {radio_app}
 msgid ""
-"The Driver apps tablet has a Radio app to search the dial, tune by name, "
-"and keep favorites."
-msgstr "司机应用平板上有收音机应用，可以搜索频段、按名称调台和保存收藏。"
+"{radio_app} opens the Radio app to search the dial, tune by name, and keep "
+"favorites."
+msgstr "{radio_app}打开电台应用，可以搜索频段、按名称调台和保存收藏。"
 
 #. placeholders: {engine}
 msgid ""
@@ -35818,6 +35826,9 @@ msgstr "正在收听"
 msgid "Enter on a station tunes it. Escape returns to Driver apps."
 msgstr "在电台上按Enter调到它。Escape返回司机应用。"
 
+msgid "Enter on a station tunes it. Escape returns to driving."
+msgstr "在电台上按Enter调到它。Escape回到驾驶。"
+
 msgid "Favorites: the safety fallback is always on the dial"
 msgstr "收藏：安全备用电台始终在频段上"
 
@@ -35882,9 +35893,6 @@ msgstr "收音机：{else}，调到{tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Enter打开或关闭收音机。"
 
-msgid "What is on the dial. Enter repeats it."
-msgstr "频段上有什么。Enter重复一遍。"
-
 msgid "Saves or removes the tuned station in favorites."
 msgstr "把调到的电台存入收藏或从收藏中移除。"
 
@@ -35902,17 +35910,8 @@ msgid "Search stations"
 msgstr "搜索电台"
 
 msgid ""
-"Type part of a name, call sign, or format. Matches list nearest signal "
-"first."
-msgstr "输入名称、呼号或节目类型的一部分。匹配结果按信号从近到远列出。"
-
-msgid "Browse by category"
-msgstr "按类别浏览"
-
-msgid ""
-"Browse all stations, or one category such as Terrestrial or Web radio. "
-"Stations in range list first."
-msgstr "浏览全部电台，或者一个类别，比如地面广播或网络电台。范围内的电台排在前面。"
+"Type part of a name, call sign, or format. Stations in range list first."
+msgstr "输入名称、呼号或节目类型的一部分。范围内的电台排在前面。"
 
 #. placeholders: {local}
 msgid "Local stations: {local}"
@@ -35923,6 +35922,14 @@ msgid ""
 "Enter on one tunes it."
 msgstr "Freight Fate电台、你的播放列表和收藏，以及附近的电台。在一个电台上按Enter调到它。"
 
+msgid "Browse by category"
+msgstr "按类别浏览"
+
+msgid ""
+"Browse all stations, or one category such as Terrestrial or Web radio. "
+"Stations in range list first."
+msgstr "浏览全部电台，或者一个类别，比如地面广播或网络电台。范围内的电台排在前面。"
+
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "范围内的电台：{in_range}"
@@ -35932,6 +35939,12 @@ msgstr "range"
 
 msgid "Every station that comes in here. Enter on one tunes it."
 msgstr "这里能收到的所有电台。在一个电台上按Enter调到它。"
+
+msgid "What is on the dial. Enter repeats it."
+msgstr "频段上有什么。Enter重复一遍。"
+
+msgid "Close the Radio app and resume driving."
+msgstr "关闭电台应用，继续驾驶。"
 
 msgid "Suggest a station"
 msgstr "推荐电台"
@@ -36092,6 +36105,10 @@ msgstr "搜索"
 #. one sentence of a longer line
 msgid "Search stations."
 msgstr "搜索电台。"
+
+#. placeholders: {text}
+msgid "Search stations. {text}"
+msgstr "搜索电台。{text}"
 
 #. placeholders: {TOUCH_FIELD_HELP}
 msgid ""
@@ -44928,9 +44945,8 @@ msgstr ""
 
 #. placeholders: {control_status}
 msgid ""
-"{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
-"apps."
-msgstr "{control_status}打开路线、司机、地图和电台报告，以及司机应用。"
+"{control_status} opens Route, Driver, and Map reports, plus Driver apps."
+msgstr "{control_status}打开路线、司机和地图报告，以及司机应用。"
 
 msgid ""
 "Left or Right Control stops the driving event voice. Escape pauses. F2 "
@@ -45596,13 +45612,37 @@ msgid ""
 "what you selected. Escape returns to Driver apps, then to driving status."
 msgstr "在报告里，Up和Down浏览信息，Enter重复你选中的内容。Escape返回“司机应用”，再按返回驾驶状态。"
 
+#. one sentence of a longer line
+msgid "Out-of-range stations cannot be tuned here."
+msgstr "超出范围的电台在这里无法调到。"
+
+#. one sentence of a longer line
 msgid ""
-"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
-"can also suggest a station there. Search by part of a name, call sign, or "
-"format, then choose a result. Out-of-range stations cannot be tuned here."
+"Search by part of a name, call sign, or format, then choose a result."
+msgstr "可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。"
+
+#. one sentence of a longer line
+msgid "The Radio app turns the radio on or off, tunes, and keeps favorites."
+msgstr "“电台”可以打开或关闭收音机、调台和管理收藏。"
+
+#. placeholders: {key_radio_app}
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. "
+"{key_radio_app} opens it from the wheel too. You can also suggest a station "
+"there. Search by part of a name, call sign, or format, then choose a "
+"result. Out-of-range stations cannot be tuned here."
 msgstr ""
-"“电台”可以打开或关闭收音机、调台和管理收藏。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。超出范围的电台在这里无法"
-"调到。"
+"“电台”可以打开或关闭收音机、调台和管理收藏。驾驶时也可以用{key_radio_app}打开它。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目"
+"类型搜索，然后选择一个结果。超出范围的电台在这里无法调到。"
+
+#. one sentence of a longer line
+msgid "You can also suggest a station there."
+msgstr "你还可以在那里推荐电台。"
+
+#. placeholders: {key_radio_app}
+#. one sentence of a longer line
+msgid "{key_radio_app} opens it from the wheel too."
+msgstr "驾驶时也可以用{key_radio_app}打开它。"
 
 msgid ""
 "Navigation reads your next guidance, progress, and next listed exit. Map "
@@ -45718,10 +45758,11 @@ msgstr ""
 msgid "{key_radio_remove_favorite} removes it."
 msgstr "{key_radio_remove_favorite}取消收藏。"
 
+#. placeholders: {key_radio_app}
 msgid ""
-"Radio status lists receivable stations. Use the Radio app to choose or "
-"search for a station and browse favorites."
-msgstr "电台状态会列出能收到的电台。用“电台”应用选择或搜索电台，以及浏览收藏。"
+"{key_radio_app} opens the Radio app, to search, browse the stations in "
+"range, and choose a favorite."
+msgstr "{key_radio_app}打开电台应用，可以搜索、浏览范围内的电台和选择收藏。"
 
 msgid ""
 "Regional stations fade as you leave their range. Favorites play from "
@@ -45734,10 +45775,10 @@ msgstr ""
 
 msgid ""
 "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
-"folder. Radio status gives the folder location and reloads the playlists "
+"folder. The Radio app gives the folder location and reloads the playlists "
 "when opened. Entries can be audio files, network paths, or stream addresses."
 msgstr ""
-"把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台状态会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
+"把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台应用会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
 "频文件、网络路径或流地址。"
 
 msgid ""
@@ -46041,19 +46082,19 @@ msgstr "怎么换电台或播放我自己的音乐？"
 msgid ""
 "How do I change stations or play my own music? With the engine running, "
 "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
-"playlist files in the Playlists folder inside your saves folder. Radio "
-"status gives its location."
+"playlist files in the Playlists folder inside your saves folder. The Radio "
+"app gives its location."
 msgstr ""
 "怎么换电台或播放我自己的音乐？发动机运转时，{control_radio}打开收音机，Page Up或Page "
-"Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台状态会说出它的位置。"
+"Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台应用会说出它的位置。"
 
 #. one sentence of a longer line
 msgid "Put playlist files in the Playlists folder inside your saves folder."
 msgstr "把播放列表文件放进存档文件夹里的Playlists文件夹。"
 
 #. one sentence of a longer line
-msgid "Radio status gives its location."
-msgstr "电台状态会说出它的位置。"
+msgid "The Radio app gives its location."
+msgstr "电台应用会说出它的位置。"
 
 #. placeholders: {control_radio}
 #. one sentence of a longer line
@@ -47027,6 +47068,11 @@ msgstr ""
 "在“收音机与CB电台”里收藏或取消收藏。“收音机状态”播报电台、收藏状态、信号、音量和直播安全模式状态。“收音机在播什么”播报能获取到的歌曲信息。"
 
 msgid ""
+"Radio app under Radio and CB opens the Radio app, to search, browse the "
+"stations in range, and choose a favorite."
+msgstr "“收音机与CB电台”里的“电台应用”打开电台应用，可以搜索、浏览范围内的电台和选择收藏。"
+
+msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
 "music the game composes plus the three original tracks, and takes Freight "
 "Fate's regional stations and voiced breaks off the dial. Real streams "
@@ -47176,9 +47222,9 @@ msgstr ""
 "{do_upcoming}朗读前方的情况：你打了转向灯的出口、匝道尽头的红绿灯或停车标志、下一个更低的限速、下一个停靠点，以及需要减速的下一个弯道。"
 
 msgid ""
-"Its first row is the Status menu, with Route, Driver, Map, and Radio "
-"reports, plus Driver apps."
-msgstr "它的第一行是状态菜单，里面有路线、司机、地图和电台报告，以及司机应用。"
+"Its first row is the Status menu, with Route, Driver, and Map reports, plus "
+"Driver apps."
+msgstr "它的第一行是状态菜单，里面有路线、司机和地图报告，以及司机应用。"
 
 msgid "Safe speed is under Speed and cruise."
 msgstr ""
@@ -47267,6 +47313,14 @@ msgid ""
 "with poor rest, and you may get a parking ticket or minor damage."
 msgstr ""
 "远离路线地点并完全停下时，“道路与停靠点”下的“休息停靠”或暂停菜单提供紧急路肩睡觉。会过去10小时，休息效果差，还可能吃停车罚单或受到轻微损坏。"
+
+msgid ""
+"The Radio app turns the radio on or off, tunes, and keeps favorites. You "
+"can also suggest a station there. Search by part of a name, call sign, or "
+"format, then choose a result. Out-of-range stations cannot be tuned here."
+msgstr ""
+"“电台”可以打开或关闭收音机、调台和管理收藏。你还可以在那里推荐电台。可以按名称的一部分、呼号或节目类型搜索，然后选择一个结果。超出范围的电台在这里无法"
+"调到。"
 
 msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
@@ -51361,6 +51415,51 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+#~ msgid ""
+#~ "The Driver apps tablet has a Radio app to search the dial, tune by name, "
+#~ "and keep favorites."
+#~ msgstr "司机应用平板上有收音机应用，可以搜索频段、按名称调台和保存收藏。"
+
+#~ msgid ""
+#~ "Type part of a name, call sign, or format. Matches list nearest signal "
+#~ "first."
+#~ msgstr "输入名称、呼号或节目类型的一部分。匹配结果按信号从近到远列出。"
+
+#~ msgid ""
+#~ "{control_status} opens Route, Driver, Map, and Radio reports, plus Driver "
+#~ "apps."
+#~ msgstr "{control_status}打开路线、司机、地图和电台报告，以及司机应用。"
+
+#~ msgid ""
+#~ "Radio status lists receivable stations. Use the Radio app to choose or "
+#~ "search for a station and browse favorites."
+#~ msgstr "电台状态会列出能收到的电台。用“电台”应用选择或搜索电台，以及浏览收藏。"
+
+#~ msgid ""
+#~ "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves "
+#~ "folder. Radio status gives the folder location and reloads the playlists "
+#~ "when opened. Entries can be audio files, network paths, or stream addresses."
+#~ msgstr ""
+#~ "把M3U、M3U8或PLS播放列表放进存档文件夹里的Playlists文件夹。电台状态会告诉你这个文件夹的位置，并在打开时重新载入播放列表。条目可以是音"
+#~ "频文件、网络路径或流地址。"
+
+#~ msgid ""
+#~ "How do I change stations or play my own music? With the engine running, "
+#~ "{control_radio} switches the radio on, and Page Up or Page Down tunes. Put "
+#~ "playlist files in the Playlists folder inside your saves folder. Radio "
+#~ "status gives its location."
+#~ msgstr ""
+#~ "怎么换电台或播放我自己的音乐？发动机运转时，{control_radio}打开收音机，Page Up或Page "
+#~ "Down调台。把播放列表文件放进存档文件夹里的Playlists文件夹。电台状态会说出它的位置。"
+
+#~ msgid "Radio status gives its location."
+#~ msgstr "电台状态会说出它的位置。"
+
+#~ msgid ""
+#~ "Its first row is the Status menu, with Route, Driver, Map, and Radio "
+#~ "reports, plus Driver apps."
+#~ msgstr "它的第一行是状态菜单，里面有路线、司机、地图和电台报告，以及司机应用。"
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
