@@ -331,11 +331,11 @@ impl Menu for RadioAppState {
                 |s: &mut Self, ctx| s.open_list(ctx, "range"),
             )
             .help(
-                "Local stations, plus the web, satellite, AFN and international stations \
+                "Local stations, plus the web, AFN and international stations \
                  that come in everywhere. Enter on one tunes it.",
             )
             .touch_help(
-                "Local stations, plus the web, satellite, AFN and international stations \
+                "Local stations, plus the web, AFN and international stations \
                  that come in everywhere. Double tap one to tune it.",
             ),
         ]);
