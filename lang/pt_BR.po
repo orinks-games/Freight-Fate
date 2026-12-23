@@ -6196,24 +6196,42 @@ msgstr "o noroeste do Pacífico"
 msgid "Alberta"
 msgstr "Alberta"
 
-msgid "Atlantic provinces"
-msgstr "Províncias do Atlântico"
-
 msgid "British Columbia"
 msgstr "Colúmbia Britânica"
 
+# same as English
+msgid "Manitoba"
+msgstr "Manitoba"
+
+msgid "New Brunswick"
+msgstr "Novo Brunswick"
+
+msgid "Newfoundland and Labrador"
+msgstr "Terra Nova e Labrador"
+
+msgid "Nova Scotia"
+msgstr "Nova Escócia"
+
 msgid "Ontario"
 msgstr "Ontário"
+
+msgid "Prince Edward Island"
+msgstr "Ilha do Príncipe Eduardo"
 
 # same as English
 msgid "Quebec"
 msgstr "Quebec"
 
-msgid "Saskatchewan and Manitoba"
-msgstr "Saskatchewan e Manitoba"
+# same as English
+msgid "Saskatchewan"
+msgstr "Saskatchewan"
 
-msgid "Yukon and Northwest Territories"
-msgstr "Yukon e Territórios do Noroeste"
+msgid "Nunavut"
+msgstr "Nunavut"
+
+# same as English
+msgid "Yukon"
+msgstr "Yukon"
 
 # same as English
 msgid "Richardson Highway"
@@ -11642,30 +11660,6 @@ msgid ""
 msgstr ""
 "Duplos: soltar o reboque traseiro, estacionar o dolly, soltar o dianteiro, "
 "{doubles_break_extra_min} minutos a mais de trabalho"
-
-# same as English
-msgid "Yukon"
-msgstr "Yukon"
-
-# same as English
-msgid "Saskatchewan"
-msgstr "Saskatchewan"
-
-# same as English
-msgid "Manitoba"
-msgstr "Manitoba"
-
-msgid "New Brunswick"
-msgstr "Novo Brunswick"
-
-msgid "Nova Scotia"
-msgstr "Nova Escócia"
-
-msgid "Prince Edward Island"
-msgstr "Ilha do Príncipe Eduardo"
-
-msgid "Newfoundland and Labrador"
-msgstr "Terra Nova e Labrador"
 
 msgid "Pay advance already taken for this load. Deliver it first."
 msgstr "Adiantamento já retirado para esta carga. Entregue-a primeiro."
@@ -20299,6 +20293,17 @@ msgstr ""
 "desligada e o aviso de saída de faixa está ligado. Com o som guia de faixa "
 "em tom, o motor fica centrado e o tom se inclina no lugar dele. A linha "
 "Guia de direção inverte o lado para o qual virar."
+
+msgid "Road noise"
+msgstr "Ruído de rodagem"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr ""
+"Os pneus na estrada. Começa quando o caminhão anda e aumenta com a "
+"velocidade. Volume do ruído de rodagem, em Configurações, Áudio, ajusta o "
+"nível."
 
 msgid "Where you sit in the lane"
 msgstr "Onde você está na faixa"
@@ -48436,8 +48441,12 @@ msgstr "O volume geral do jogo."
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "Volume dos sinais do jogo: {pct} por cento"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "Sons de buzina, alertas, estrada, local e sinais do jogo."
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+"sounds."
+msgstr ""
+"Buzina, alertas, trânsito, limpadores, ventilador da cabine, instalações e "
+"outros sinais sonoros da jogabilidade."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -48536,6 +48545,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Pássaros de dia, insetos à noite e os rios por onde você passa."
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "Volume do ruído de rodagem: {pct} por cento"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "O som constante dos pneus na estrada. Ele aumenta com a velocidade."
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "Volume da superfície da estrada: {pct} por cento"
 
@@ -48550,8 +48566,12 @@ msgstr ""
 msgid "Engine sounds volume: {pct} percent"
 msgstr "Volume dos sons do motor: {pct} por cento"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "Sons de partida do motor, desligamento e motor funcionando."
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr ""
+"Sons de partida do motor, desligamento e motor funcionando, com o turbo e o "
+"zumbido do eixo traseiro."
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -50034,6 +50054,68 @@ msgstr "Início de carreira."
 msgid "Career start. {count} {noun} in {place}."
 msgstr "Início de carreira. {count} {noun} em {place}."
 
+msgid "Home country"
+msgstr "País de origem"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr ""
+"Para cima e para baixo, Home e End, ou uma letra digitada escolhem um país. "
+"Enter abre o país, Escape volta."
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr ""
+"Deslize rápido para a direita ou para a esquerda para escolher um país. Dê "
+"um toque duplo para abri-lo. Deslize rápido para baixo com dois dedos para "
+"voltar."
+
+msgid "Canada, 1 province"
+msgstr "Canadá, 1 província"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "Canadá, {n} províncias"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "Canadá, {n} províncias e territórios"
+
+msgid "Home cities in 1 province."
+msgstr "Cidades de origem em 1 província."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "Cidades de origem em {p} províncias."
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "Cidades de origem em 1 província e 1 território."
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "Cidades de origem em 1 província e {t} territórios."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "Cidades de origem em {p} províncias e 1 território."
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "Cidades de origem em {p} províncias e {t} territórios."
+
+msgid "Home country for your new career."
+msgstr "País de origem da sua nova carreira."
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "Estados Unidos, {n} regiões"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "{n} regiões de origem onde uma transportadora está contratando."
+
 msgid "Home region"
 msgstr "Região de origem"
 
@@ -50044,8 +50126,91 @@ msgstr ""
 "Para cima e para baixo, Home e End, ou uma letra digitada escolhem uma "
 "região. Enter abre as cidades de origem dela, Escape volta."
 
+msgid "Home province or territory"
+msgstr "Província ou território de origem"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+"Para cima e para baixo, Home e End, ou uma letra digitada escolhem uma "
+"província ou um território. Enter abre as cidades de origem, Escape volta."
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr ""
+"Deslize rápido para a direita ou para a esquerda para escolher uma "
+"província ou um território. Dê um toque duplo para abrir as cidades de "
+"origem. Deslize rápido para baixo com dois dedos para voltar."
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr ""
+"Territórios do Noroeste, um território. 1 cidade de origem onde uma "
+"transportadora está contratando."
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "Territórios do Noroeste, um território."
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr ""
+"Territórios do Noroeste, um território. {count} cidades de origem onde uma "
+"transportadora está contratando."
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "{count} cidades de origem onde uma transportadora está contratando."
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "1 cidade de origem onde uma transportadora está contratando."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}, um território."
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr ""
+"{name}, um território. 1 cidade de origem onde uma transportadora está "
+"contratando."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, um território. {count} cidades de origem onde uma transportadora "
+"está contratando."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}, uma província."
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr ""
+"{name}, uma província. 1 cidade de origem onde uma transportadora está "
+"contratando."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, uma província. {count} cidades de origem onde uma transportadora "
+"está contratando."
+
 msgid "Home region for your new career."
 msgstr "Região de origem da sua nova carreira."
+
+msgid "Home province or territory for your new career."
+msgstr "Província ou território de origem da sua nova carreira."
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -52080,14 +52245,14 @@ msgstr ""
 "preços regionais simulados."
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"Ajuste música, rádio, motor, tempo e sinais sonoros da jogabilidade "
-"separadamente, se um cobrir outro. Diminuir os sons do jogo durante a fala "
-"coloca o motor, o tempo e o rádio na metade do volume enquanto a voz da "
-"estrada fala."
+"Ajuste música, rádio, motor, ruído de rodagem, tempo e sinais sonoros da "
+"jogabilidade separadamente, se um cobrir outro. Diminuir os sons do jogo "
+"durante a fala coloca o motor, o tempo e o rádio na metade do volume "
+"enquanto a voz da estrada fala."
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -58381,6 +58546,31 @@ msgstr "deslize rápido para a esquerda"
 
 msgid "flick right"
 msgstr "deslize rápido para a direita"
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "Províncias do Atlântico"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "Saskatchewan e Manitoba"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "Yukon e Territórios do Noroeste"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "Sons de buzina, alertas, estrada, local e sinais do jogo."
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "Sons de partida do motor, desligamento e motor funcionando."
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "Ajuste música, rádio, motor, tempo e sinais sonoros da jogabilidade "
+#~ "separadamente, se um cobrir outro. Diminuir os sons do jogo durante a fala "
+#~ "coloca o motor, o tempo e o rádio na metade do volume enquanto a voz da "
+#~ "estrada fala."
 
 # same as English
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

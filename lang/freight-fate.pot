@@ -6333,7 +6333,7 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-#: crates/ff-core/src/data/place_article.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+#: crates/ff-core/src/data/place_article.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
 msgid "Northwest Territories"
 msgstr ""
 
@@ -6437,28 +6437,48 @@ msgstr ""
 msgid "Alberta"
 msgstr ""
 
-#: crates/ff-core/src/data/regions.rs
-msgid "Atlantic provinces"
-msgstr ""
-
 #: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs crates/freight-fate/src/states/driving_core/constants.rs
 msgid "British Columbia"
+msgstr ""
+
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Manitoba"
+msgstr ""
+
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "New Brunswick"
+msgstr ""
+
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland and Labrador"
+msgstr ""
+
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Nova Scotia"
 msgstr ""
 
 #: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
 msgid "Ontario"
 msgstr ""
 
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Prince Edward Island"
+msgstr ""
+
 #: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs crates/freight-fate/src/online_activation.rs
 msgid "Quebec"
 msgstr ""
 
-#: crates/ff-core/src/data/regions.rs
-msgid "Saskatchewan and Manitoba"
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Saskatchewan"
 msgstr ""
 
 #: crates/ff-core/src/data/regions.rs
-msgid "Yukon and Northwest Territories"
+msgid "Nunavut"
+msgstr ""
+
+#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Yukon"
 msgstr ""
 
 #: crates/ff-core/src/data/seasonal_weight.rs
@@ -12317,34 +12337,6 @@ msgstr ""
 msgid ""
 "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
 "{doubles_break_extra_min} extra minutes of work"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Yukon"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Saskatchewan"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Manitoba"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "New Brunswick"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Nova Scotia"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Prince Edward Island"
-msgstr ""
-
-#: crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Newfoundland and Labrador"
 msgstr ""
 
 #: crates/ff-core/src/models/economy.rs
@@ -22093,6 +22085,16 @@ msgid ""
 "warning is on. With the lane guide sound set to tone, the engine stays "
 "centered and the tone leans instead. The Steering guide row reverses which "
 "way to steer."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Road noise"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
@@ -52865,7 +52867,9 @@ msgid "Gameplay cues volume: {pct} percent"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+"sounds."
 msgstr ""
 
 #. placeholders: {cue_loudness_label}
@@ -52962,6 +52966,15 @@ msgstr ""
 
 #. placeholders: {pct}
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Road noise volume: {pct} percent"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr ""
+
+#. placeholders: {pct}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid "Road surface volume: {pct} percent"
 msgstr ""
 
@@ -52977,7 +52990,9 @@ msgid "Engine sounds volume: {pct} percent"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Engine start, shutdown, and running engine sounds."
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
 msgstr ""
 
 #. placeholders: {engine_voice}
@@ -54444,6 +54459,78 @@ msgid "Career start. {count} {noun} in {place}."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home country"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Canada, 1 province"
+msgstr ""
+
+#. placeholders: {n}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Canada, {n} provinces"
+msgstr ""
+
+#. placeholders: {n}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Canada, {n} provinces and territories"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in 1 province."
+msgstr ""
+
+#. placeholders: {p}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in {p} provinces."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in 1 province and 1 territory."
+msgstr ""
+
+#. placeholders: {t}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in 1 province and {t} territories."
+msgstr ""
+
+#. placeholders: {p}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr ""
+
+#. placeholders: {p}, {t}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home country for your new career."
+msgstr ""
+
+#. placeholders: {n}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "United States, {n} regions"
+msgstr ""
+
+#. placeholders: {n}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{n} home regions where a carrier is hiring."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Home region"
 msgstr ""
 
@@ -54454,7 +54541,88 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home province or territory"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "The Northwest Territories, a territory."
+msgstr ""
+
+#. placeholders: {count}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr ""
+
+#. placeholders: {count}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{count} home cities where a carrier is hiring."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "1 home city where a carrier is hiring."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a territory."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr ""
+
+#. placeholders: {name}, {count}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a province."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr ""
+
+#. placeholders: {name}, {count}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Home region for your new career."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Home province or territory for your new career."
 msgstr ""
 
 #. placeholders: {place}
@@ -56213,9 +56381,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs

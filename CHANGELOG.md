@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Road noise volume in Settings, Audio sets the steady sound of the tires on the road.** Learn game sounds plays it under Road noise.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
 - **Delete account in the Online menu opens the orinks.net account deletion page.**
@@ -111,6 +112,7 @@
 
 ### Changed
 
+- **A new career now starts with Home country, then a US region or a Canadian province or territory.** Each Canadian row's help says which it is.
 - **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
 - **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
