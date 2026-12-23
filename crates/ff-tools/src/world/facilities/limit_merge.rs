@@ -21,7 +21,7 @@ use std::path::Path;
 
 use ff_core::pyfmt::round_py_n;
 
-use super::approaches_coverage::approach_coverage;
+use super::approaches_coverage::coverage_keeping_other_passes;
 use super::chain_match::{norm, MILES_TOLERANCE};
 use super::common::write_payload;
 use super::street_spans::END_GAP_CUTOFF_MI;
@@ -438,7 +438,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .or_else(|| fresh.first().and_then(|f| f.get("approaches")?.get(id)));
         merged.insert(id.as_str(), merge_row(row, new, &mut counts));
     }
-    let mut coverage = approach_coverage(&merged);
+    let mut coverage = coverage_keeping_other_passes(&merged, base.get("coverage"));
     let business = business_assumed_states();
     let limits = limit_meta(&merged, &counts, &business);
     if let Some(c) = coverage.as_object_mut() {

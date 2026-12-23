@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use super::approaches_coverage::approach_coverage;
+use super::approaches_coverage::{approach_coverage, coverage_keeping_other_passes};
 use super::approaches_merge::{
     chain_is_current, merge_existing, shared_turn_level_guard, FreshRow,
 };
@@ -714,4 +714,29 @@ fn row_changes_counts_owned_rows_and_flags_any_other() {
     assert_eq!(moved.changed_elsewhere, 0);
     merged.insert("b:1", Value::Object(pyobj! { "city" => "b", "x" => 9i64 }));
     assert_eq!(row_changes(&old, &merged, &owned).changed_elsewhere, 1);
+}
+
+#[test]
+fn a_rewrite_keeps_the_figures_other_passes_recorded() {
+    // The Forks run of 2026-12-22 rebuilt the block from the rows alone and
+    // erased `street_limits` and the brief 13 audit counts with it.
+    let rows = Object::new();
+    let mut stored = approach_coverage(&rows).as_object().cloned().unwrap();
+    stored.insert("exit_chains_left_out_no_trip_takes", 18i64.into());
+    stored.insert(
+        "street_limits",
+        Value::Object(pyobj! { "chains_reannotated" => 9313i64 }),
+    );
+    // A figure the rows do produce is recounted, never carried.
+    stored.insert("turn_level", 99i64.into());
+    let written = coverage_keeping_other_passes(&rows, Some(&Value::Object(stored)));
+    let written = written.as_object().unwrap();
+    assert_eq!(
+        written
+            .get("exit_chains_left_out_no_trip_takes")
+            .and_then(Value::as_i64),
+        Some(18)
+    );
+    assert!(written.contains_key("street_limits"));
+    assert_eq!(written.get("turn_level").and_then(Value::as_i64), Some(0));
 }

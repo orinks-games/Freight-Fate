@@ -8504,6 +8504,21 @@ US-101 now runs all the way round the Olympic Peninsula.
       September festival, is approved and kept in reserve. None stands on
       the Port Angeles side: its only legal stretch sits between the Sol
       Duc and Calawah crossings, too close to both to be heard.
+- [x] Street chains reach two of the six sites: the Riverside sawmill in
+      Forks and the Safeway in Port Angeles. The other four end at the
+      highway. The nine Port Angeles stand-ins that were removed had three
+      chains, so the map has one fewer chain than before.
+- [ ] (Found along the way) Street chains for Interfor's sawmill and the
+      Port's Terminal 3 in Port Angeles. The street-approach run refused
+      both because their mapped objects fell outside the extract it was
+      given; re-run it on a wider cut of the town. Forks Outfitters
+      Thriftway sits on a stand-in endpoint, and Walmart's site type is
+      outside the road-snap set, so neither gets a chain yet.
+- [x] The street-approach tools keep the figures other passes measured
+      (the street limit run, the brief 13 chain audit). The Forks run had
+      erased them on 2026-12-22; they are restored as recorded. A run
+      limited to a few towns still replaces the file's last-batch record
+      with its own, as the endpoint and local-approach files already do.
 - [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
       Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
       the one Humptulips fuel point has no name. Add a stop when a source
