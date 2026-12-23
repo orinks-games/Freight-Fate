@@ -330,8 +330,14 @@ impl Menu for RadioAppState {
                 format!("Stations in range: {in_range}"),
                 |s: &mut Self, ctx| s.open_list(ctx, "range"),
             )
-            .help("Every station that comes in here. Enter on one tunes it.")
-            .touch_help("Every station that comes in here. Double tap one to tune it."),
+            .help(
+                "Local stations, plus the web, satellite, AFN and international stations \
+                 that come in everywhere. Enter on one tunes it.",
+            )
+            .touch_help(
+                "Local stations, plus the web, satellite, AFN and international stations \
+                 that come in everywhere. Double tap one to tune it.",
+            ),
         ]);
         items.extend(dial_lines.into_iter().map(|line| {
             let spoken = line.clone();
