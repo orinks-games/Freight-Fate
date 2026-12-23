@@ -336,6 +336,12 @@ pub struct DrivingObservation {
     /// "Barrie-Oro, 6.1 mi, code, station 6151064" ("none" with no live
     /// report or no station).
     pub weather_station: String,
+    /// The weather source as the trip last reported it (live, loading,
+    /// last_known, fallback or simulated) and where the live checks for the
+    /// truck's position stand (untried, first_check, rechecking, answered,
+    /// held, too_old, failed, or none).
+    pub weather_source: &'static str,
+    pub weather_check: &'static str,
     /// The local area Alt+5 would name: its case (named, unspoken, none,
     /// missing) and the name where there is one.
     pub local_area: (&'static str, String),
@@ -679,6 +685,11 @@ impl PlayerInputFrame<'_> {
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
         self.app.driving_observation()
+    }
+
+    /// The volume buses as they stand, for `observe`.
+    pub fn audio_mix(&self) -> Option<crate::audio::Buses> {
+        self.app.ctx.audio.mix()
     }
 
     /// The crossing of the load under way, for `status`: at the wheel on
@@ -1608,6 +1619,8 @@ impl App {
             frost_level: drive.cab.windshield_frost(),
             fog_level: drive.cab.windshield_fog(),
             weather_service: drive.trip.weather.live_service(),
+            weather_source: drive.trip.weather_source_status,
+            weather_check: drive.trip.weather.live_check_key(),
             local_area: {
                 let (kind, name, _) = drive.local_area_report(self.ctx.world);
                 (kind, name)

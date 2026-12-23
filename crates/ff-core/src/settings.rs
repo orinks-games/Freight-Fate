@@ -661,6 +661,11 @@ settings_fields! {
     /// a settings file from before it starts at that player's weather
     /// level, so the mix they had does not move.
     outside_volume: f64 = 0.65 => level,
+    /// The steady road noise: the tires on the road, rising with speed
+    /// (`vehicle/road`). It rode Gameplay cues volume until this setting
+    /// split it off; a settings file from before it starts at that
+    /// player's cue level.
+    road_noise_volume: f64 = 0.8 => level,
     /// Pavement seams and bridge joints under the wheels. They rode
     /// Gameplay cues volume until this setting split them off; a settings
     /// file from before it starts at that player's cue level.

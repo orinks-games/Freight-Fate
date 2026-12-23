@@ -5889,14 +5889,8 @@ msgstr "пустынный Юго-Запад"
 msgid "the Pacific Northwest"
 msgstr "тихоокеанский Северо-Запад"
 
-msgid "Atlantic provinces"
-msgstr "Атлантические провинции"
-
-msgid "Saskatchewan and Manitoba"
-msgstr "Саскачеван и Манитоба"
-
-msgid "Yukon and Northwest Territories"
-msgstr "Юкон и Северо-Западные территории"
+msgid "Nunavut"
+msgstr "Нунавут"
 
 # same as English
 msgid "Richardson Highway"
@@ -17150,16 +17144,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -19228,14 +19222,6 @@ msgstr ""
 msgid "Simulated weather"
 msgstr "Смоделированная погода"
 
-msgid "The report is less than a minute old"
-msgstr "Наблюдению меньше минуты"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr ""
-"Наблюдение сделано {minutes} {unit:||}{minutes:минуту|минуты|минут} назад"
-
 msgid "Live weather is updating for your current location"
 msgstr "Погода в реальном времени обновляется для вашего места"
 
@@ -19348,6 +19334,14 @@ msgstr "скользкие дороги"
 
 msgid "strong crosswinds"
 msgstr "сильный боковой ветер"
+
+msgid "The report is less than a minute old"
+msgstr "Наблюдению меньше минуты"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr ""
+"Наблюдение сделано {minutes} {unit:||}{minutes:минуту|минуты|минут} назад"
 
 msgid "cloudy"
 msgstr "облачно"
@@ -19566,6 +19560,16 @@ msgstr ""
 "выключено, а предупреждение о выезде из полосы включено. Если звук "
 "подсказки полосы стоит на тоне, двигатель остаётся в центре, а смещается "
 "тон. Строка «Подсказка руления» меняет направление руления на обратное."
+
+msgid "Road noise"
+msgstr "Шум шин"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr ""
+"Шины на дороге. Звук появляется, когда грузовик трогается, и нарастает со "
+"скоростью. Его уровень задаёт громкость шума шин в разделе Настройки, Звук."
 
 msgid "Where you sit in the lane"
 msgstr "Где вы в полосе"
@@ -47957,8 +47961,12 @@ msgstr "Общая громкость игры."
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "Громкость игровых сигналов: {pct} {pct:процент|процента|процентов}"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "Гудок, оповещения, звуки дороги, объектов и игровых сигналов."
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr ""
+"Гудок, оповещения, движение, дворники, вентилятор кабины, ветер в открытом "
+"окне, звуки объектов и другие игровые сигналы."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -48055,6 +48063,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Птицы днём, насекомые ночью и реки, мимо которых вы проезжаете."
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "Громкость шума шин: {pct} {pct:процент|процента|процентов}"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "Ровный звук шин на дороге. Он нарастает со скоростью."
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr ""
 "Громкость дорожного покрытия: {pct} {pct:процент|процента|процентов}"
@@ -48070,8 +48085,12 @@ msgstr ""
 msgid "Engine sounds volume: {pct} percent"
 msgstr "Громкость двигателя: {pct} {pct:процент|процента|процентов}"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "Звуки запуска, остановки и работы двигателя."
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr ""
+"Звуки запуска, остановки и работы двигателя, а также турбина и вой заднего "
+"моста."
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -49552,6 +49571,75 @@ msgstr "Начало карьеры."
 msgid "Career start. {count} {noun} in {place}."
 msgstr "Начало карьеры. {place}, {noun}: {count}."
 
+msgid "Home country"
+msgstr "Домашняя страна"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr ""
+"Стрелки вверх и вниз, Home и End или набранная буква выбирают страну. Enter "
+"открывает её, Escape возвращает назад."
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr ""
+"Смахните вправо или влево, чтобы выбрать страну. Коснитесь дважды, чтобы "
+"открыть её. Смахните двумя пальцами вниз, чтобы вернуться."
+
+msgid "Canada, 1 province"
+msgstr "Канада, 1 провинция"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "Канада, {n} {n:провинция|провинции|провинций}"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr ""
+"Канада, {n} {n:провинция и территория|провинции и территории|провинций и "
+"территорий}"
+
+msgid "Home cities in 1 province."
+msgstr "Домашние города в 1 провинции."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "Домашние города в {p} {p:провинции|провинциях|провинциях}."
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "Домашние города в 1 провинции и 1 территории."
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr ""
+"Домашние города в 1 провинции и {t} {t:территории|территориях|территориях}."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr ""
+"Домашние города в {p} {p:провинции|провинциях|провинциях} и 1 территории."
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr ""
+"Домашние города в {p} {p:провинции|провинциях|провинциях} и {t} "
+"{t:территории|территориях|территориях}."
+
+msgid "Home country for your new career."
+msgstr "Домашняя страна для новой карьеры."
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "Соединённые Штаты, {n} {n:регион|региона|регионов}"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr ""
+"{n} {n:домашний регион|домашних региона|домашних регионов}, где нанимают "
+"перевозчики."
+
 msgid "Home region"
 msgstr "Домашний регион"
 
@@ -49562,8 +49650,89 @@ msgstr ""
 "Стрелки вверх и вниз, Home и End или набранная буква выбирают регион. Enter "
 "открывает его домашние города, Escape возвращает назад."
 
+msgid "Home province or territory"
+msgstr "Домашняя провинция или территория"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+"Стрелки вверх и вниз, Home и End или набранная буква выбирают провинцию или "
+"территорию. Enter открывает её домашние города, Escape возвращает назад."
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr ""
+"Смахните вправо или влево, чтобы выбрать провинцию или территорию. "
+"Коснитесь дважды, чтобы открыть её домашние города. Смахните двумя пальцами "
+"вниз, чтобы вернуться."
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr ""
+"Northwest Territories, территория. 1 домашний город, где нанимает "
+"перевозчик."
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "Northwest Territories, территория."
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr ""
+"Northwest Territories, территория. {count} {count:домашний город|домашних "
+"города|домашних городов}, где нанимают перевозчики."
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr ""
+"{count} {count:домашний город|домашних города|домашних городов}, где "
+"нанимают перевозчики."
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "1 домашний город, где нанимает перевозчик."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}, территория."
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr "{name}, территория. 1 домашний город, где нанимает перевозчик."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, территория. {count} {count:домашний город|домашних города|домашних "
+"городов}, где нанимают перевозчики."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}, провинция."
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}, провинция. 1 домашний город, где нанимает перевозчик."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, провинция. {count} {count:домашний город|домашних города|домашних "
+"городов}, где нанимают перевозчики."
+
 msgid "Home region for your new career."
 msgstr "Домашний регион для новой карьеры."
+
+msgid "Home province or territory for your new career."
+msgstr "Домашняя провинция или территория для новой карьеры."
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -51599,14 +51768,14 @@ msgstr ""
 "региональные цены."
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"Если один звук заглушает другой, настройте музыку, радио, двигатель, погоду "
-"и игровые сигналы по отдельности. Настройка «Звуки игры отступают перед "
-"речью» убавляет двигатель, погоду и радио до половины громкости, пока "
-"говорит дорожный голос."
+"Если один звук заглушает другой, настройте музыку, радио, двигатель, шум "
+"шин, погоду и игровые сигналы по отдельности. Настройка «Звуки игры "
+"отступают перед речью» убавляет двигатель, погоду и радио до половины "
+"громкости, пока говорит дорожный голос."
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -57876,6 +58045,38 @@ msgstr "смахивание вправо"
 #~ "{control_place_town} город или ближайший город, {control_place_direction} "
 #~ "направление, а {control_place_county} округ. Клавиши цифрового блока тоже "
 #~ "работают."
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr ""
+#~ "Гудок, оповещения, движение, дворники, вентилятор кабины, звуки объектов и "
+#~ "другие игровые сигналы."
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "Атлантические провинции"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "Саскачеван и Манитоба"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "Юкон и Северо-Западные территории"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "Гудок, оповещения, звуки дороги, объектов и игровых сигналов."
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "Звуки запуска, остановки и работы двигателя."
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "Если один звук заглушает другой, настройте музыку, радио, двигатель, погоду "
+#~ "и игровые сигналы по отдельности. Настройка «Звуки игры отступают перед "
+#~ "речью» убавляет двигатель, погоду и радио до половины громкости, пока "
+#~ "говорит дорожный голос."
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

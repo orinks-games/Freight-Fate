@@ -116,6 +116,25 @@ fn dial_taps(set: f64, wanted: f64, imperial: bool) -> Vec<bool> {
     taps
 }
 
+/// The volume buses for `observe`: each setting's level as the mix holds
+/// it now, so a test can tell which row moved which sound.
+fn mix_line(b: &crate::audio::Buses) -> String {
+    format!(
+        " Mix: master {:.2}, gameplay cues {:.2}, road noise {:.2}, road surface {:.2}, \
+         weather {:.2}, outside {:.2}, engine {:.2}, music {:.2}, menu {:.2}, speech duck {:.2}.",
+        b.master,
+        b.sfx,
+        b.road_noise,
+        b.road,
+        b.weather,
+        b.outside,
+        b.engine,
+        b.music,
+        b.ui,
+        b.speech_duck
+    )
+}
+
 #[cfg(test)]
 mod dial_tests {
     use super::dial_taps;
@@ -413,7 +432,7 @@ fn fatigue_state_line(
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
-         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; local_area {}{}; app {}.",
+         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; weather_source {}; weather_check {}; local_area {}{}; app {}.",
         o.alertness.key(),
         o.nod.key(),
         o.nod.misses,
@@ -475,6 +494,8 @@ fn fatigue_state_line(
         o.driveline.key(),
         ff_core::sim::weather_service::service_key(o.weather_service),
         o.weather_station,
+        o.weather_source,
+        o.weather_check,
         o.local_area.0,
         if o.local_area.1.is_empty() {
             String::new()
@@ -1170,6 +1191,7 @@ impl AgentPolicy {
                     });
                 }
                 Command::Observe => {
+                    let mix = input.audio_mix().map_or(String::new(), |b| mix_line(&b));
                     let _ = reply.send(Ok(match input.driving_observation() {
                         Some(o) => {
                             let cattle = o.livestock.map_or(String::new(), |l| {
@@ -1204,7 +1226,7 @@ impl AgentPolicy {
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
                              {:.2}. Wheels: {:.1} mph, grade {:+.2}%, grip {:.3}, drive {:.0} N \
-                             of {:.0} N, resisting {:.0} N. {rear}{}{cattle}{street}",
+                             of {:.0} N, resisting {:.0} N. {rear}{}{cattle}{street}{mix}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
@@ -1249,7 +1271,7 @@ impl AgentPolicy {
                             )
                         }
                         None => {
-                            "INSPECTOR: not at the wheel (a menu or stop screen is up).".to_string()
+                            format!("INSPECTOR: not at the wheel (a menu or stop screen is up).{mix}")
                         }
                     }));
                 }

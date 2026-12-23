@@ -5816,14 +5816,8 @@ msgstr "Çöl Güneybatısı"
 msgid "the Pacific Northwest"
 msgstr "Pasifik Kuzeybatısı"
 
-msgid "Atlantic provinces"
-msgstr "Atlantik eyaletleri"
-
-msgid "Saskatchewan and Manitoba"
-msgstr "Saskatchewan ve Manitoba"
-
-msgid "Yukon and Northwest Territories"
-msgstr "Yukon ve Northwest Territories"
+msgid "Nunavut"
+msgstr "Nunavut"
 
 # same as English
 msgid "Richardson Highway"
@@ -16863,16 +16857,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -18927,13 +18921,6 @@ msgstr "Yedek simüle hava durumu; canlı hava durumu yok"
 msgid "Simulated weather"
 msgstr "Simüle hava durumu"
 
-msgid "The report is less than a minute old"
-msgstr "Gözlem bir dakikadan daha yeni"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "Gözlem {minutes} {unit} önce yapıldı"
-
 msgid "Live weather is updating for your current location"
 msgstr "Şu anki konumunuz için canlı hava durumu güncelleniyor"
 
@@ -19042,6 +19029,13 @@ msgstr "kaygan yollar"
 
 msgid "strong crosswinds"
 msgstr "güçlü yan rüzgar"
+
+msgid "The report is less than a minute old"
+msgstr "Gözlem bir dakikadan daha yeni"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "Gözlem {minutes} {unit} önce yapıldı"
 
 msgid "cloudy"
 msgstr "bulutlu"
@@ -19260,6 +19254,17 @@ msgstr ""
 "ya da kapalıyken ve şeritten çıkma uyarısı açıkken kaymayı düzeltmek için "
 "de kayar. Şerit kılavuzu sesi tona ayarlıysa motor ortada kalır, bunun "
 "yerine ton kayar. Direksiyon kılavuzu satırı kırma yönünü tersine çevirir."
+
+msgid "Road noise"
+msgstr "Lastik sesi"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr ""
+"Lastiklerin yoldaki sesi. Kamyon yuvarlanmaya başlayınca başlar ve hızla "
+"birlikte yükselir. Düzeyini Ayarlar, Ses bölümündeki Lastik sesi ses düzeyi "
+"belirler."
 
 msgid "Where you sit in the lane"
 msgstr "Şeritteki yeriniz"
@@ -46779,8 +46784,12 @@ msgstr "Oyunun genel ses düzeyi."
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "Oynanış işaretleri ses düzeyi: yüzde {pct}"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "Korna, uyarılar, yol, tesis ve oynanış işaret sesleri."
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr ""
+"Korna, uyarılar, trafik, silecekler, kabin fanı, açık camdan gelen rüzgâr, "
+"tesisler ve diğer oynanış işareti sesleri."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -46878,6 +46887,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Gündüz kuşlar, gece böcekler ve yanından geçtiğiniz nehirler."
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "Lastik sesi ses düzeyi: yüzde {pct}"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "Lastiklerin yoldaki sabit sesi. Hızla birlikte yükselir."
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "Yol yüzeyi ses düzeyi: yüzde {pct}"
 
@@ -46892,8 +46908,12 @@ msgstr ""
 msgid "Engine sounds volume: {pct} percent"
 msgstr "Motor sesleri ses düzeyi: yüzde {pct}"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "Motor çalıştırma, durdurma ve çalışan motor sesleri."
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr ""
+"Motor çalıştırma, durdurma ve çalışan motor sesleri, turbo ve arka aksın "
+"uğultusuyla birlikte."
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -48350,6 +48370,67 @@ msgstr "Kariyer başlangıcı."
 msgid "Career start. {count} {noun} in {place}."
 msgstr "Kariyer başlangıcı. {place}: {count} {noun}."
 
+msgid "Home country"
+msgstr "Ev ülkesi"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr ""
+"Yukarı ve aşağı ok, Home ve End veya yazdığınız harf bir ülke seçer. Enter "
+"ülkeyi açar, Escape geri döner."
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr ""
+"Bir ülke seçmek için sağa veya sola kısa kaydırın. Açmak için iki kez "
+"dokunun. Geri dönmek için iki parmakla aşağı kısa kaydırın."
+
+msgid "Canada, 1 province"
+msgstr "Kanada, 1 eyalet"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "Kanada, {n} eyalet"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "Kanada, {n} eyalet ve bölge"
+
+msgid "Home cities in 1 province."
+msgstr "1 eyalette ev şehirleri."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "{p} eyalette ev şehirleri."
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "1 eyalet ve 1 bölgede ev şehirleri."
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "1 eyalet ve {t} bölgede ev şehirleri."
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "{p} eyalet ve 1 bölgede ev şehirleri."
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "{p} eyalet ve {t} bölgede ev şehirleri."
+
+msgid "Home country for your new career."
+msgstr "Yeni kariyeriniz için ev ülkesi."
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "Amerika Birleşik Devletleri, {n} bölge"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "Taşıyıcıların işe alım yaptığı {n} ev bölgesi."
+
 msgid "Home region"
 msgstr "Ana bölge"
 
@@ -48360,8 +48441,84 @@ msgstr ""
 "Yukarı ve aşağı ok, Home ve End veya yazdığınız harf bir bölge seçer. Enter "
 "bölgenin ev şehirlerini açar, Escape geri döner."
 
+msgid "Home province or territory"
+msgstr "Ev eyaleti veya bölgesi"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+"Yukarı ve aşağı ok, Home ve End veya yazdığınız harf bir eyalet veya bölge "
+"seçer. Enter ev şehirlerini açar, Escape geri döner."
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr ""
+"Bir eyalet veya bölge seçmek için sağa veya sola kısa kaydırın. Ev "
+"şehirlerini açmak için iki kez dokunun. Geri dönmek için iki parmakla aşağı "
+"kısa kaydırın."
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr ""
+"Northwest Territories, bir bölge. Bir taşıyıcının işe alım yaptığı 1 ev "
+"şehri."
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "Northwest Territories, bir bölge."
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr ""
+"Northwest Territories, bir bölge. Taşıyıcıların işe alım yaptığı {count} ev "
+"şehri."
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "Taşıyıcıların işe alım yaptığı {count} ev şehri."
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "Bir taşıyıcının işe alım yaptığı 1 ev şehri."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}, bir bölge."
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr "{name}, bir bölge. Bir taşıyıcının işe alım yaptığı 1 ev şehri."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr "{name}, bir bölge. Taşıyıcıların işe alım yaptığı {count} ev şehri."
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}, bir eyalet."
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}, bir eyalet. Bir taşıyıcının işe alım yaptığı 1 ev şehri."
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr ""
+"{name}, bir eyalet. Taşıyıcıların işe alım yaptığı {count} ev şehri."
+
 msgid "Home region for your new career."
 msgstr "Yeni kariyeriniz için ev bölgesi."
+
+msgid "Home province or territory for your new career."
+msgstr "Yeni kariyeriniz için ev eyaleti veya bölgesi."
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -50338,13 +50495,14 @@ msgstr ""
 "ulusal mazot ortalamasını ya da simüle bölgesel fiyatları kullanabilir."
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"Biri diğerini bastırıyorsa müziği, radyoyu, motoru, havayı ve oynanış "
-"işaretlerini ayrı ayrı ayarlayın. \"Konuşma için oyun sesleri geri çekilir\" "
-"seçeneği, yol sesi konuşurken motoru, havayı ve radyoyu yarı sese indirir."
+"Biri diğerini bastırıyorsa müziği, radyoyu, motoru, lastik sesini, havayı "
+"ve oynanış işaretlerini ayrı ayrı ayarlayın. \"Konuşma için oyun sesleri "
+"geri çekilir\" seçeneği, yol sesi konuşurken motoru, havayı ve radyoyu yarı "
+"sese indirir."
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -56535,6 +56693,37 @@ msgstr "sağa fiske"
 #~ "{control_place_town} kasabayı ya da en yakın kasabayı, "
 #~ "{control_place_direction} yönü, {control_place_county} ilçeyi okur. Tuş "
 #~ "takımındaki karşılıkları da çalışır."
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr ""
+#~ "Korna, uyarılar, trafik, silecekler, kabin fanı, tesisler ve diğer oynanış "
+#~ "işareti sesleri."
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "Atlantik eyaletleri"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "Saskatchewan ve Manitoba"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "Yukon ve Northwest Territories"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "Korna, uyarılar, yol, tesis ve oynanış işaret sesleri."
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "Motor çalıştırma, durdurma ve çalışan motor sesleri."
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "Biri diğerini bastırıyorsa müziği, radyoyu, motoru, havayı ve oynanış "
+#~ "işaretlerini ayrı ayrı ayarlayın. \"Konuşma için oyun sesleri geri çekilir\" "
+#~ "seçeneği, yol sesi konuşurken motoru, havayı ve radyoyu yarı sese indirir."
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

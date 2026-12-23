@@ -521,6 +521,35 @@ pub fn request(
     body: Option<&[u8]>,
     headers: &[(String, String)],
 ) -> Result<RawResponse, NetError> {
+    let reply = exchange(tier, method, url, body, headers)?;
+    if reply.status >= 400 {
+        return Err(NetError::Http {
+            code: reply.status,
+            body: reply.body,
+        });
+    }
+    Ok(RawResponse {
+        status: reply.status,
+        body: reply.body,
+    })
+}
+
+/// A reply of any status, with the one header a retry reads.
+struct Exchange {
+    status: u16,
+    retry_after: Option<String>,
+    body: Vec<u8>,
+}
+
+/// [`request`] without turning a status of 400 or above into an error, so
+/// the live-data transport can read the server's `Retry-After`.
+fn exchange(
+    tier: Tier,
+    method: Option<&str>,
+    url: &str,
+    body: Option<&[u8]>,
+    headers: &[(String, String)],
+) -> Result<Exchange, NetError> {
     let method = method
         .map(|m| m.to_ascii_uppercase())
         .unwrap_or_else(|| if body.is_some() { "POST" } else { "GET" }.to_string());
@@ -593,15 +622,51 @@ pub fn request(
             note_server_date(date.to_str().unwrap_or_default());
         }
     }
+    let retry_after = response
+        .headers()
+        .get("retry-after")
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_string);
     let body = response
         .body_mut()
         .with_config()
         .limit(64 * 1024 * 1024)
         .read_to_vec()?;
-    if status >= 400 {
-        return Err(NetError::Http { code: status, body });
+    Ok(Exchange {
+        status,
+        retry_after,
+        body,
+    })
+}
+
+/// A `Retry-After` value in whole seconds from `now`: either form the
+/// header allows, a count of seconds or an HTTP date. A date already past
+/// is zero; anything unreadable is none.
+pub fn retry_after_seconds(value: &str, now: DateTime<Utc>) -> Option<u64> {
+    let value = value.trim();
+    if let Ok(seconds) = value.parse::<u64>() {
+        return Some(seconds);
     }
-    Ok(RawResponse { status, body })
+    let at = DateTime::parse_from_rfc2822(value).ok()?;
+    let wait = at.with_timezone(&Utc) - now;
+    Some(wait.num_seconds().max(0) as u64)
+}
+
+/// The live-data form of a failed request: the log text, what kind of
+/// fault it was, and how long the server asked the client to wait.
+fn feed_transport_error(
+    method: &str,
+    url: &str,
+    error: &NetError,
+    retry_after: Option<&str>,
+) -> TransportError {
+    let text = feed_error_text(method, url, error);
+    match error {
+        NetError::Http { code, .. } => TransportError::status(*code, text)
+            .with_retry_after(retry_after.and_then(|value| retry_after_seconds(value, Utc::now()))),
+        NetError::Timeout(_) | NetError::Connection(_) => TransportError::network(text),
+        _ => TransportError::new(text),
+    }
 }
 
 // -- the server's clock ------------------------------------------------------------------
@@ -701,13 +766,22 @@ impl UreqTransport {
             .iter()
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
-        match request(Tier::Feeds, method, url, body, &owned) {
-            Ok(reply) => Ok(reply.body),
-            Err(e) => Err(TransportError::new(feed_error_text(
-                method.unwrap_or(if body.is_some() { "POST" } else { "GET" }),
-                url,
-                &e,
-            ))),
+        let verb = method.unwrap_or(if body.is_some() { "POST" } else { "GET" });
+        match exchange(Tier::Feeds, method, url, body, &owned) {
+            Ok(reply) if reply.status < 400 => Ok(reply.body),
+            Ok(reply) => {
+                let error = NetError::Http {
+                    code: reply.status,
+                    body: reply.body,
+                };
+                Err(feed_transport_error(
+                    verb,
+                    url,
+                    &error,
+                    reply.retry_after.as_deref(),
+                ))
+            }
+            Err(e) => Err(feed_transport_error(verb, url, &e, None)),
         }
     }
 }
@@ -849,5 +923,50 @@ mod tests {
                 "{tier:?}"
             );
         }
+    }
+
+    #[test]
+    fn retry_after_reads_seconds_and_http_dates() {
+        let now = DateTime::parse_from_rfc3339("2026-12-22T23:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        assert_eq!(retry_after_seconds("120", now), Some(120));
+        assert_eq!(retry_after_seconds(" 5 ", now), Some(5));
+        assert_eq!(
+            retry_after_seconds("Tue, 22 Dec 2026 23:01:30 GMT", now),
+            Some(90)
+        );
+        assert_eq!(
+            retry_after_seconds("Tue, 22 Dec 2026 22:59:00 GMT", now),
+            Some(0)
+        );
+        assert_eq!(retry_after_seconds("soon", now), None);
+    }
+
+    #[test]
+    fn a_feed_failure_says_what_kind_of_fault_it_was() {
+        use ff_core::sim::real_traffic::TransportFault;
+        let url = "https://api.weather.gov/points/48.75,-122.48";
+        let busy = feed_transport_error("GET", url, &NetError::http(503), Some("7"));
+        assert_eq!(busy.fault, TransportFault::Status(503));
+        assert_eq!(busy.retry_after_s, Some(7));
+        assert!(busy.worth_retrying());
+        let gone = feed_transport_error("GET", url, &NetError::http(404), None);
+        assert!(!gone.worth_retrying());
+        let slow = feed_transport_error(
+            "GET",
+            url,
+            &NetError::Timeout("timeout: global".to_string()),
+            None,
+        );
+        assert_eq!(slow.fault, TransportFault::Network);
+        assert!(slow.message.starts_with("The connection timed out."));
+        let unknown = feed_transport_error(
+            "GET",
+            url,
+            &NetError::HostNotFound("getaddrinfo failed".to_string()),
+            None,
+        );
+        assert!(!unknown.worth_retrying());
     }
 }

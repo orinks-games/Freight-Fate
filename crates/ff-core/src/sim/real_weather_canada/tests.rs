@@ -826,3 +826,5 @@ fn test_no_visibility_when_neither_station_measures_it() {
     assert_eq!(reading.visibility_mi, None);
     assert_eq!(reading.details.visibility_mi, None);
 }
+
+mod reliability;

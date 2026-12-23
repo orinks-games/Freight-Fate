@@ -5347,14 +5347,8 @@ msgstr "南西部の砂漠"
 msgid "the Pacific Northwest"
 msgstr "太平洋岸北西部"
 
-msgid "Atlantic provinces"
-msgstr "大西洋岸の州"
-
-msgid "Saskatchewan and Manitoba"
-msgstr "サスカチュワン州とマニトバ州"
-
-msgid "Yukon and Northwest Territories"
-msgstr "ユーコン準州とノースウエスト準州"
+msgid "Nunavut"
+msgstr "ヌナブト準州"
 
 # same as English
 msgid "Richardson Highway"
@@ -15641,16 +15635,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -17662,13 +17656,6 @@ msgstr "予備のシミュレーションの天気。実際の天気は取得で
 msgid "Simulated weather"
 msgstr "シミュレーションの天気"
 
-msgid "The report is less than a minute old"
-msgstr "観測から1分たっていません"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "観測から{minutes}{unit}たっています"
-
 msgid "Live weather is updating for your current location"
 msgstr "現在地の実際の天気を更新しています"
 
@@ -17777,6 +17764,13 @@ msgstr "滑りやすい路面"
 
 msgid "strong crosswinds"
 msgstr "強い横風"
+
+msgid "The report is less than a minute old"
+msgstr "観測から1分たっていません"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "観測から{minutes}{unit}たっています"
 
 msgid "cloudy"
 msgstr "曇り"
@@ -17989,6 +17983,15 @@ msgid ""
 msgstr ""
 "どのレーンキープ設定でも、すべてのカーブと街角で鳴ります。レーンキープが一部かオフで、車線逸脱警報がオンのときは、ふらつきを直す向きにも傾きます。レーン"
 "ガイドの音がトーンのときは、エンジン音は中央のままで、代わりにトーンが傾きます。操舵ガイドの行で、切る向きを逆にできます。"
+
+msgid "Road noise"
+msgstr "ロードノイズ"
+
+msgid ""
+"The tires on the road. It starts when the truck rolls and rises with speed. "
+"Road noise volume in Settings, Audio sets its level."
+msgstr ""
+"タイヤが路面を転がる音です。トラックが動き出すと鳴り、速度とともに大きくなります。音量は「設定」の「オーディオ」にあるロードノイズの音量で変えられます。"
 
 msgid "Where you sit in the lane"
 msgstr "車線の中での位置"
@@ -43485,8 +43488,10 @@ msgstr "ゲーム全体の音量です。"
 msgid "Gameplay cues volume: {pct} percent"
 msgstr "ゲームプレイの合図の音量：{pct}パーセント"
 
-msgid "Horn, alerts, road, facility, and gameplay cue sounds."
-msgstr "クラクション、警告、道路、施設、ゲームプレイの合図の音です。"
+msgid ""
+"Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
+"facility and other gameplay cue sounds."
+msgstr "クラクション、警告、交通、ワイパー、キャブのファン、開けた窓からの風、施設、そのほかのゲームプレイの合図の音です。"
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -43574,6 +43579,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "昼は鳥、夜は虫、そして通り過ぎる川の音です。"
 
 #. placeholders: {pct}
+msgid "Road noise volume: {pct} percent"
+msgstr "ロードノイズの音量：{pct}パーセント"
+
+msgid "The steady sound of the tires on the road. It rises with speed."
+msgstr "タイヤが路面を転がる一定の音です。速度とともに大きくなります。"
+
+#. placeholders: {pct}
 msgid "Road surface volume: {pct} percent"
 msgstr "路面の音の音量：{pct}パーセント"
 
@@ -43587,8 +43599,10 @@ msgstr ""
 msgid "Engine sounds volume: {pct} percent"
 msgstr "エンジンの音量：{pct}パーセント"
 
-msgid "Engine start, shutdown, and running engine sounds."
-msgstr "エンジンの始動、停止、走行中のエンジン音です。"
+msgid ""
+"Engine start, shutdown, and running engine sounds, with the turbo and the "
+"rear axle's whine."
+msgstr "エンジンの始動、停止、走行中のエンジン音に、ターボと後車軸のうなりも含みます。"
 
 #. placeholders: {engine_voice}
 msgid "Engine sound: {engine_voice}"
@@ -44889,6 +44903,63 @@ msgstr "キャリアの始め方。"
 msgid "Career start. {count} {noun} in {place}."
 msgstr "キャリアの開始。{place}で{count}{noun}。"
 
+msgid "Home country"
+msgstr "拠点の国"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a country. Enter opens "
+"it, Escape goes back."
+msgstr "上下の矢印キー、Home と End、または文字の入力で国を選びます。Enter で開き、Escape で戻ります。"
+
+msgid ""
+"Flick right or left to pick a country. Double tap opens it. Flick down with "
+"two fingers to go back."
+msgstr "右か左にフリックして国を選びます。ダブルタップで開きます。2本指で下にフリックすると戻ります。"
+
+msgid "Canada, 1 province"
+msgstr "カナダ、1州"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces"
+msgstr "カナダ、{n}州"
+
+#. placeholders: {n}
+msgid "Canada, {n} provinces and territories"
+msgstr "カナダ、{n}の州と準州"
+
+msgid "Home cities in 1 province."
+msgstr "本拠地の都市は1つの州にあります。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces."
+msgstr "本拠地の都市は{p}の州にあります。"
+
+msgid "Home cities in 1 province and 1 territory."
+msgstr "本拠地の都市は1つの州と1つの準州にあります。"
+
+#. placeholders: {t}
+msgid "Home cities in 1 province and {t} territories."
+msgstr "本拠地の都市は1つの州と{t}の準州にあります。"
+
+#. placeholders: {p}
+msgid "Home cities in {p} provinces and 1 territory."
+msgstr "本拠地の都市は{p}の州と1つの準州にあります。"
+
+#. placeholders: {p}, {t}
+msgid "Home cities in {p} provinces and {t} territories."
+msgstr "本拠地の都市は{p}の州と{t}の準州にあります。"
+
+msgid "Home country for your new career."
+msgstr "新しいキャリアの本拠地の国です。"
+
+#. placeholders: {n}
+msgid "United States, {n} regions"
+msgstr "アメリカ、{n}地域"
+
+#. placeholders: {n}
+msgid "{n} home regions where a carrier is hiring."
+msgstr "運送会社が採用している本拠地の地域が{n}つ。"
+
 msgid "Home region"
 msgstr "拠点の地域"
 
@@ -44898,8 +44969,75 @@ msgid ""
 msgstr ""
 "上下の矢印キー、Home と End、または文字の入力で地域を選びます。Enter でその地域の本拠地にできる都市を開き、Escape で戻ります。"
 
+msgid "Home province or territory"
+msgstr "拠点の州・準州"
+
+msgid ""
+"Up and Down, Home and End, or a typed letter pick a province or territory. "
+"Enter opens its home cities, Escape goes back."
+msgstr ""
+"上下の矢印キー、Home と End、または文字の入力で州か準州を選びます。Enter でその本拠地の都市を開き、Escape で戻ります。"
+
+msgid ""
+"Flick right or left to pick a province or territory. Double tap opens its "
+"home cities. Flick down with two fingers to go back."
+msgstr "右か左にフリックして州か準州を選びます。ダブルタップでその本拠地の都市を開きます。2本指で下にフリックすると戻ります。"
+
+msgid ""
+"The Northwest Territories, a territory. 1 home city where a carrier is "
+"hiring."
+msgstr "ノースウエスト準州、準州です。運送会社が採用している本拠地の都市が1つ。"
+
+#. one sentence of a longer line
+msgid "The Northwest Territories, a territory."
+msgstr "ノースウエスト準州、準州です。"
+
+#. placeholders: {count}
+msgid ""
+"The Northwest Territories, a territory. {count} home cities where a carrier "
+"is hiring."
+msgstr "ノースウエスト準州、準州です。運送会社が採用している本拠地の都市が{count}つ。"
+
+#. placeholders: {count}
+#. one sentence of a longer line
+msgid "{count} home cities where a carrier is hiring."
+msgstr "運送会社が採用している本拠地の都市が{count}つ。"
+
+#. one sentence of a longer line
+msgid "1 home city where a carrier is hiring."
+msgstr "運送会社が採用している本拠地の都市が1つ。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a territory."
+msgstr "{name}、準州です。"
+
+#. placeholders: {name}
+msgid "{name}, a territory. 1 home city where a carrier is hiring."
+msgstr "{name}、準州です。運送会社が採用している本拠地の都市が1つ。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a territory. {count} home cities where a carrier is hiring."
+msgstr "{name}、準州です。運送会社が採用している本拠地の都市が{count}つ。"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name}, a province."
+msgstr "{name}、州です。"
+
+#. placeholders: {name}
+msgid "{name}, a province. 1 home city where a carrier is hiring."
+msgstr "{name}、州です。運送会社が採用している本拠地の都市が1つ。"
+
+#. placeholders: {name}, {count}
+msgid "{name}, a province. {count} home cities where a carrier is hiring."
+msgstr "{name}、州です。運送会社が採用している本拠地の都市が{count}つ。"
+
 msgid "Home region for your new career."
 msgstr "新しいキャリアの本拠地の地域です。"
+
+msgid "Home province or territory for your new career."
+msgstr "新しいキャリアの本拠地の州か準州です。"
 
 #. placeholders: {place}
 msgid "{place}, 1 city"
@@ -46580,12 +46718,12 @@ msgstr ""
 "ーゼルの全国平均か、シミュレーションの地域ごとの価格を使えます。"
 
 msgid ""
-"Adjust music, radio, engine, weather, and gameplay cues separately if one "
-"covers another. Lower game sounds during speech turns the engine, weather, "
-"and radio to half volume while the road voice speaks."
+"Adjust music, radio, engine, road noise, weather, and gameplay cues "
+"separately if one covers another. Lower game sounds during speech turns the "
+"engine, weather, and radio to half volume while the road voice speaks."
 msgstr ""
-"ある音がほかの音をかき消すなら、音楽、ラジオ、エンジン、天気、ゲームプレイの合図を別々に調整してください。「読み上げ中はゲームの音を下げる」は、道路の声"
-"が話している間、エンジン、天気、ラジオを半分の音量にします。"
+"ある音がほかの音をかき消すなら、音楽、ラジオ、エンジン、ロードノイズ、天気、ゲームプレイの合図を別々に調整してください。「読み上げ中はゲームの音を下げる"
+"」は、道路の声が話している間、エンジン、天気、ラジオを半分の音量にします。"
 
 msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
@@ -52315,6 +52453,34 @@ msgstr "右にフリック"
 #~ "{control_place_state}で州、{control_place_road}で道路、{control_place_town}で町か一番近い町"
 #~ "、{control_place_direction}で方角、{control_place_county}で郡を読み上げます。テンキーの対応するキーでも使"
 #~ "えます。"
+
+#~ msgid ""
+#~ "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue "
+#~ "sounds."
+#~ msgstr "クラクション、警告、交通、ワイパー、キャブのファン、施設、そのほかのゲームプレイの合図の音です。"
+
+#~ msgid "Atlantic provinces"
+#~ msgstr "大西洋岸の州"
+
+#~ msgid "Saskatchewan and Manitoba"
+#~ msgstr "サスカチュワン州とマニトバ州"
+
+#~ msgid "Yukon and Northwest Territories"
+#~ msgstr "ユーコン準州とノースウエスト準州"
+
+#~ msgid "Horn, alerts, road, facility, and gameplay cue sounds."
+#~ msgstr "クラクション、警告、道路、施設、ゲームプレイの合図の音です。"
+
+#~ msgid "Engine start, shutdown, and running engine sounds."
+#~ msgstr "エンジンの始動、停止、走行中のエンジン音です。"
+
+#~ msgid ""
+#~ "Adjust music, radio, engine, weather, and gameplay cues separately if one "
+#~ "covers another. Lower game sounds during speech turns the engine, weather, "
+#~ "and radio to half volume while the road voice speaks."
+#~ msgstr ""
+#~ "ある音がほかの音をかき消すなら、音楽、ラジオ、エンジン、天気、ゲームプレイの合図を別々に調整してください。「読み上げ中はゲームの音を下げる」は、道路の声"
+#~ "が話している間、エンジン、天気、ラジオを半分の音量にします。"
 
 #~ msgid "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"
 #~ msgstr "Portrait PortraitUpsideDown LandscapeLeft LandscapeRight"

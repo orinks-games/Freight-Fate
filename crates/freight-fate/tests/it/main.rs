@@ -19,6 +19,7 @@ mod ledger_bends;
 mod ledger_reads;
 mod live_fuel_prices;
 mod live_weather_alerts;
+mod live_weather_reliability;
 mod pickup_town_exit;
 mod states_city_support;
 mod states_driving_county_key_canada;

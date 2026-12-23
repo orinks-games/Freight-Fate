@@ -139,9 +139,9 @@ Chapter 9.
 
 Setup: none.
 
-Do: New career, enter a name, pick a region, then a home city. Try a big
-city (Chicago, Dallas), a small one in the plains (Billings), and
-Anchorage.
+Do: New career, enter a name, pick United States, a region, then a home
+city. Try a big city (Chicago, Dallas), a small one in the plains
+(Billings), and Anchorage.
 
 Listen for: "Career start. 12 carriers hire in Chicago, Illinois." (the
 count changes by city), then local carriers first, then regional, then
@@ -167,10 +167,10 @@ assigned load leaves from there.
 
 ### 2.3 A career in Canada
 
-Do: New career, then pick a Canadian region (Alberta, Atlantic provinces,
-British Columbia, Ontario, Quebec, Saskatchewan and Manitoba, Yukon and
-Northwest Territories) and a home city. Try Toronto, Regina and
-Whitehorse.
+Do: New career, then pick Canada, a province or territory, and a home
+city. Each province and territory with a home city has its own row, and
+its help says whether it is a province or a territory. Try Toronto,
+Regina and Whitehorse.
 
 Listen for: only Canadian carriers in the list; in Toronto, Port Lands
 Cartage, Speed River Freight, Mattawa River Freight, Longspur Transport,
