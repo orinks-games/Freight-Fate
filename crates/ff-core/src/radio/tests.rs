@@ -2737,7 +2737,11 @@ fn a_tune_that_leaves_favorites_names_the_category_it_enters() {
         assert_eq!(named, *group != previous, "{line}");
         previous = *group;
     }
-    assert!(lines[0].starts_with("Terrestrial. Tuned to"), "{}", lines[0]);
+    assert!(
+        lines[0].starts_with("Terrestrial. Tuned to"),
+        "{}",
+        lines[0]
+    );
 }
 
 #[test]
