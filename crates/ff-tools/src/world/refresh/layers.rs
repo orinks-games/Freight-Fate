@@ -34,8 +34,9 @@ pub struct Layer {
     pub boundaries: bool,
     /// The tool writes an evidence file with `--report FILE`.
     pub report: bool,
-    /// Part of the monthly run (owner, 2026-10-26). The others run when
-    /// `--layers` names them: amenities quarterly, the rest on demand.
+    /// Part of the monthly run (owner, 2026-10-26; `exit-routes` joined it
+    /// 2026-12-23). The others run when `--layers` names them: amenities
+    /// quarterly, the rest on demand.
     pub monthly: bool,
 }
 
@@ -80,7 +81,10 @@ pub const LAYERS: &[Layer] = &[
         input: Input::Roads,
         boundaries: false,
         report: false,
-        monthly: false,
+        // Monthly with `exits`: that layer rewrites every sign, and this one
+        // names the bare Canadian road numbers on them; exit_signs.jsonl goes
+        // back on after it. Without it a monthly run leaves the signs half done.
+        monthly: true,
     },
     Layer {
         name: "landmarks",
@@ -287,7 +291,16 @@ mod tests {
     #[test]
     fn the_default_is_the_monthly_set_in_run_order() {
         let names: Vec<&str> = select(None).unwrap().iter().map(|l| l.name).collect();
-        assert_eq!(names, ["speed-limits", "exits", "lanes", "restrictions"]);
+        assert_eq!(
+            names,
+            [
+                "speed-limits",
+                "exits",
+                "lanes",
+                "restrictions",
+                "exit-routes"
+            ]
+        );
     }
 
     #[test]
