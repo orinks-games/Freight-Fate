@@ -15,12 +15,13 @@
 //! - A regional county municipality is spoken in its official English form,
 //!   "the Témiscouata Regional County Municipality", name as recorded,
 //!   accents included.
-//! - An equivalent territory (`MRS_DE_IND` "Municipalité régionale de comté
-//!   géographique": Laval, Lévis, Gatineau, the urban agglomerations of
-//!   Montréal, Québec and Longueuil, the north) is resolved to the
-//!   municipality under the truck: a city (`MUS_CO_DES` "V") is spoken by
-//!   its name as the province records it, "Laval", "Dorval". Anything else
-//!   there is recorded but not spoken.
+//! - A territory equivalent to a regional county municipality
+//!   (`MRS_DE_IND` "Municipalité régionale de comté géographique") is
+//!   either a city that holds the powers itself (Laval, Lévis, Gatineau,
+//!   Sherbrooke) or an urban agglomeration (Montréal, Longueuil, Québec,
+//!   La Tuque), plus the north. The game names the municipality under the
+//!   truck, by its recorded name: "Laval", "Dorval", "Brossard". See
+//!   [`spoken_municipality`].
 //! - An Indigenous territory (`MUS_DE_IND` "Territoire autochtone") is
 //!   recorded but not spoken, inside an MRC or not: no MRC governs it.
 
@@ -77,18 +78,27 @@ pub fn spoken_mrc(name: &str) -> String {
     }
 }
 
-/// The spoken form of a municipality inside an equivalent territory: a city
-/// by its recorded name, anything else silent. The capital is recorded as
-/// plain "Québec", which a listener takes for the province, so it is spoken
-/// "Québec City", the name its own English pages use.
+/// The spoken form of a municipality inside a territory equivalent to a
+/// regional county municipality: by its recorded name, with no type word,
+/// like its neighbours ("Montréal", "Brossard", "Senneville"). Unorganized
+/// and water territories (`NO`, `G`) have no municipality and stay silent.
+///
+/// - The capital is recorded as plain "Québec", which a listener takes for
+///   the province, so it is spoken "Québec City", its common English form.
+/// - The Eeyou Istchee Baie-James regional government's territory (`GR`)
+///   is spoken by its English name, "the Eeyou Istchee James Bay
+///   Territory", as Quebec's Act establishing the Eeyou Istchee James Bay
+///   Regional Government (CQLR c. G-1.04, s. 37, LégisQuébec, read
+///   2026-12-23) names it.
 pub fn spoken_municipality(name: &str, designation: &str) -> Option<String> {
-    if designation != "V" {
-        return None;
+    match (designation, name) {
+        ("GR", "Eeyou Istchee Baie-James") => {
+            Some("the Eeyou Istchee James Bay Territory".to_string())
+        }
+        ("V", "Québec") => Some("Québec City".to_string()),
+        ("V" | "VL" | "M" | "P", _) => Some(name.to_string()),
+        _ => None,
     }
-    Some(match name {
-        "Québec" => "Québec City".to_string(),
-        _ => name.to_string(),
-    })
 }
 
 /// Quebec's areas in lookup order: first the municipalities that stand
@@ -156,7 +166,22 @@ mod tests {
             "L'Islet Regional County Municipality"
         );
         assert_eq!(spoken_municipality("Laval", "V").as_deref(), Some("Laval"));
-        assert_eq!(spoken_municipality("Lac-Édouard", "M"), None);
+        assert_eq!(
+            spoken_municipality("Senneville", "VL").as_deref(),
+            Some("Senneville")
+        );
+        assert_eq!(
+            spoken_municipality("Lac-Édouard", "M").as_deref(),
+            Some("Lac-Édouard")
+        );
+        assert_eq!(
+            spoken_municipality("Eeyou Istchee Baie-James", "GR").as_deref(),
+            Some("the Eeyou Istchee James Bay Territory")
+        );
+        assert_eq!(
+            spoken_municipality("TNO aquatique de la MRC géographique de Montréal", "G"),
+            None
+        );
         assert_eq!(
             spoken_municipality("Québec", "V").as_deref(),
             Some("Québec City")

@@ -72,7 +72,7 @@ const SOURCE_CSD: &str = "Read: Statistics Canada 2021 Census census subdivision
                           Ontario's single-tier names from the Ministry of Municipal Affairs and \
                           Housing's List of Ontario municipalities, read 2026-12-22. The line is \
                           placed where the archived route geometry, sampled every 0.1 mi, \
-                          crosses the boundary (bisection between samples). A village, reserve \
+                          crosses the boundary (bisection between samples). A reserve \
                           or unorganized area is kept with spoken false.";
 
 const SOURCE_QC: &str = "Read: Quebec's Découpages administratifs 1:100 000 (Ministère des \

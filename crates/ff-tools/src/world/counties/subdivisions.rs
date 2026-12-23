@@ -22,14 +22,19 @@
 //! `liam-stream-feedback/data` folder.
 //!
 //! Type words come from Statistics Canada's census subdivision types
-//! (`CSDTYPE`: CY city, T town, RM rural municipality, MU municipality, MD
-//! municipal district, SM specialized municipality, ID improvement district,
-//! SA special area). Villages, summer villages, resort villages, northern
-//! villages and hamlets, First Nations reserves and settlements, Métis
-//! settlements, local government districts and unorganized areas are kept
-//! with `spoken` false (director's ruling, 2026-12-22), except Saskatchewan's
-//! unorganized north, which is the Northern Saskatchewan Administration
-//! District.
+//! (`CSDTYPE`: CY city, T town, VL village, SV summer village, RV resort
+//! village, NV, NT and NH northern village, town and hamlet, RM rural
+//! municipality, MU municipality, MD municipal district, SM specialized
+//! municipality, ID improvement district, SA special area, LGD local
+//! government district). Every incorporated municipality is named (director's
+//! ruling, 2026-12-23). First Nations reserves and settlements, Métis
+//! settlements and unorganized areas are kept with `spoken` false: the ground
+//! is on record as having no municipality. Saskatchewan's unorganized north
+//! is the Northern Saskatchewan Administration District.
+//!
+//! The census is the 2021 one. A village that has dissolved since is left
+//! out (see [`DISSOLVED`]), so its ground reads as the municipality that
+//! took it in.
 
 use std::path::Path;
 
@@ -106,6 +111,60 @@ const ALBERTA_SPECIALIZED: &[(&str, &str)] = &[
     ("Wood Buffalo", "the Regional Municipality of Wood Buffalo"),
 ];
 
+/// Alberta's counties whose own name is "County of ..." in Alberta's list
+/// ("Grande Prairie No. 1, County of"; Municipal Affairs, Municipal Codes
+/// 2026, open.alberta.ca, dated 2026-11-25, read 2026-12-23). The census
+/// records them as "Grande Prairie County No. 1". The rest of Alberta's
+/// counties are "Wheatland County" in both.
+const ALBERTA_COUNTY_OF: &[&str] = &[
+    "Barrhead",
+    "Forty Mile",
+    "Grande Prairie",
+    "Minburn",
+    "Newell",
+    "Northern Lights",
+    "Paintearth",
+    "St. Paul",
+    "Stettler",
+    "Two Hills",
+    "Vermilion River",
+    "Warner",
+    "Wetaskiwin",
+];
+
+/// Alberta's improvement districts by number, with the place each is named
+/// for in the same Alberta list ("Improvement District No. 09 (Banff)").
+const ALBERTA_IMPROVEMENT_DISTRICTS: &[(&str, &str)] = &[
+    ("4", "Waterton"),
+    ("9", "Banff"),
+    ("12", "Jasper National Park"),
+    ("13", "Elk Island"),
+    ("24", "Wood Buffalo"),
+    ("25", "Willmore Wilderness"),
+];
+
+/// Villages in the 2021 census that have dissolved since, by province
+/// code, name and type. Each is left out, so the samples over it carry on
+/// the run of the municipality around it, which is the one that took it
+/// in:
+///
+/// - Hythe became a hamlet in the County of Grande Prairie (Alberta
+///   Municipal Affairs, Hythe viability report; not among the villages in
+///   Alberta's Municipal Codes 2026).
+/// - Findlater became a special service area of the Rural Municipality of
+///   Dufferin on 2022-01-01 (Saskatchewan Gazette, 2021-12-17, p. 3798).
+/// - Plunkett did the same in the Rural Municipality of Viscount on
+///   2022-04-01 (Saskatchewan Gazette, 2022-03-04, p. 529).
+///
+/// Neither Saskatchewan village is in Elections Saskatchewan's "Directory
+/// of Communities" (January 2025). Only the villages on the game's roads
+/// were checked against the current lists.
+pub const DISSOLVED: &[(&str, &str, &str)] = &[
+    ("48", "Hythe", "VL"),
+    ("47", "Findlater", "VL"),
+    ("47", "Plunkett", "VL"),
+];
+
 /// "Corman Park No. 344" without its number: the number is the province's
 /// filing number, not part of how the municipality is named aloud.
 fn without_number(name: &str) -> &str {
@@ -122,6 +181,12 @@ pub fn spoken_subdivision(uid: &str, name: &str, csdtype: &str) -> Option<String
     // "Flin Flon (Part)": the census splits a city across a provincial
     // line; the part is still the city.
     let name = name.strip_suffix(" (Part)").unwrap_or(name);
+    // "Mountain (North)" and "Mountain (South)" are two census pieces of
+    // the Rural Municipality of Mountain. A spoken name has no brackets.
+    let name = match name.find(" (") {
+        Some(i) if name.ends_with(')') => &name[..i],
+        _ => name,
+    };
     if pruid == "35" {
         return ONTARIO_SINGLE_TIER
             .iter()
@@ -135,6 +200,13 @@ pub fn spoken_subdivision(uid: &str, name: &str, csdtype: &str) -> Option<String
     Some(match (pruid, csdtype) {
         (_, "CY") => format!("the City of {name}"),
         (_, "T") => format!("the Town of {name}"),
+        (_, "VL") => format!("the Village of {name}"),
+        ("48", "SV") => format!("the Summer Village of {name}"),
+        ("47", "RV") => format!("the Resort Village of {name}"),
+        ("47", "NV") => format!("the Northern Village of {name}"),
+        ("47", "NT") => format!("the Northern Town of {name}"),
+        ("47", "NH") => format!("the Northern Hamlet of {name}"),
+        ("46", "LGD") => format!("the Local Government District of {name}"),
         // North Battleford is Saskatchewan's one "CN" subdivision; it names
         // itself the City of North Battleford (cityofnb.ca, read 2026-12-22).
         ("47", "CN") if name == "North Battleford" => "the City of North Battleford".into(),
@@ -142,19 +214,45 @@ pub fn spoken_subdivision(uid: &str, name: &str, csdtype: &str) -> Option<String
         ("46", "MU") => format!("the Municipality of {name}"),
         // Alberta's counties are municipal districts in the census and
         // carry "County" in their name ("Cypress County", "Forty Mile County
-        // No. 8"); the rest are "the Municipal District of Taber".
-        ("48", "MD") if bare.contains("County") => bare.to_string(),
+        // No. 8"), spoken as Alberta names them ("Cypress County", "the
+        // County of Forty Mile"); the rest are "the Municipal District of
+        // Taber".
+        ("48", "MD") if bare.ends_with(" County") => {
+            let place = &bare[..bare.len() - " County".len()];
+            if ALBERTA_COUNTY_OF.contains(&place) {
+                format!("the County of {place}")
+            } else {
+                bare.to_string()
+            }
+        }
         ("48", "MD") => format!("the Municipal District of {bare}"),
+        // Alberta writes it "Lac La Biche County"; the census, "Lac la".
+        ("48", "SM") if name == "Lac la Biche County" => "Lac La Biche County".into(),
         ("48", "SM") => match ALBERTA_SPECIALIZED.iter().find(|(r, _)| *r == name) {
             Some((_, spoken)) => spoken.to_string(),
             None if name.contains("County") => name.to_string(),
             None => return None,
         },
-        // "Improvement District No. 9 Banff" is its legal name, number and
-        // all; Kananaskis is recorded bare.
-        ("48", "ID") if name.starts_with("Improvement District") => name.to_string(),
+        // "Improvement District No. 9 Banff" is spoken "Improvement District
+        // Number 9, Banff", the number spelled so every voice reads it the
+        // same (director's ruling, 2026-12-23). Kananaskis is recorded bare.
+        ("48", "ID") if name.starts_with("Improvement District No. ") => {
+            let rest = &name["Improvement District No. ".len()..];
+            let number = rest.split_whitespace().next().unwrap_or_default();
+            let number = number.trim_start_matches('0');
+            match ALBERTA_IMPROVEMENT_DISTRICTS
+                .iter()
+                .find(|(n, _)| *n == number)
+            {
+                Some((_, place)) => format!("Improvement District Number {number}, {place}"),
+                None => return None,
+            }
+        }
         ("48", "ID") => format!("the {name} Improvement District"),
-        ("48", "SA") => name.to_string(),
+        ("48", "SA") => format!(
+            "Special Area Number {}",
+            name.strip_prefix("Special Area No. ")?
+        ),
         ("47", "NO") if name == "Division No. 18, Unorganized" => {
             "the Northern Saskatchewan Administration District".into()
         }
@@ -189,6 +287,12 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
             prop("CSDTYPE"),
             prop("PRUID"),
         );
+        if DISSOLVED
+            .iter()
+            .any(|&(p, n, t)| p == pruid && n == name && t == kind)
+        {
+            continue;
+        }
         let spoken = spoken_subdivision(&uid, &name, &kind);
         let wanted = match pruid.as_str() {
             "46" | "47" | "48" => true,
@@ -237,7 +341,11 @@ mod tests {
         );
         assert_eq!(
             said("Forty Mile County No. 8", "MD", "48").as_deref(),
-            Some("Forty Mile County")
+            Some("the County of Forty Mile")
+        );
+        assert_eq!(
+            said("Wheatland County", "MD", "48").as_deref(),
+            Some("Wheatland County")
         );
         assert_eq!(
             said("Pincher Creek No. 9", "MD", "48").as_deref(),
@@ -267,11 +375,59 @@ mod tests {
             said("Kananaskis", "ID", "48").as_deref(),
             Some("the Kananaskis Improvement District")
         );
-        // Villages, reserves and unorganized land are recorded, not spoken.
-        assert_eq!(said("Duchess", "VL", "48"), None);
+        assert_eq!(
+            said("Grande Prairie County No. 1", "MD", "48").as_deref(),
+            Some("the County of Grande Prairie")
+        );
+        assert_eq!(
+            said("Lac la Biche County", "SM", "48").as_deref(),
+            Some("Lac La Biche County")
+        );
+        // Every incorporated municipality is named.
+        assert_eq!(
+            said("Beiseker", "VL", "48").as_deref(),
+            Some("the Village of Beiseker")
+        );
+        assert_eq!(
+            said("Kenaston", "VL", "47").as_deref(),
+            Some("the Village of Kenaston")
+        );
+        assert_eq!(
+            said("Ghost Lake", "SV", "48").as_deref(),
+            Some("the Summer Village of Ghost Lake")
+        );
+        assert_eq!(
+            said("Manitou Beach", "RV", "47").as_deref(),
+            Some("the Resort Village of Manitou Beach")
+        );
+        assert_eq!(
+            said("Mystery Lake", "LGD", "46").as_deref(),
+            Some("the Local Government District of Mystery Lake")
+        );
+        // Numbers spelled, no brackets.
+        assert_eq!(
+            said("Improvement District No. 9 Banff", "ID", "48").as_deref(),
+            Some("Improvement District Number 9, Banff")
+        );
+        assert_eq!(
+            said("Improvement District No. 12 Jasper Park", "ID", "48").as_deref(),
+            Some("Improvement District Number 12, Jasper National Park")
+        );
+        assert_eq!(
+            said("Special Area No. 2", "SA", "48").as_deref(),
+            Some("Special Area Number 2")
+        );
+        assert_eq!(
+            said("Mountain (North)", "RM", "46").as_deref(),
+            Some("the Rural Municipality of Mountain")
+        );
+        assert_eq!(
+            said("Mountain (South)", "RM", "46").as_deref(),
+            Some("the Rural Municipality of Mountain")
+        );
+        // Reserves and unorganized land are recorded, not spoken.
         assert_eq!(said("Siksika 146", "IRI", "48"), None);
         assert_eq!(said("Division No. 23, Unorganized", "NO", "46"), None);
-        assert_eq!(said("Pinawa", "LGD", "46"), None);
     }
 
     #[test]
