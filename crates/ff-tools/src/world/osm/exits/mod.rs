@@ -31,6 +31,10 @@
 //!   the street chains are re-baked from the same extract;
 //! * an old exit the read does not find again, when a road stop or a street
 //!   chain is keyed to it, whole (a fresh exit crowding it gives way);
+//! * an old numbered exit the read produced no exit with that number for,
+//!   when the extract still maps a junction with its number within a
+//!   kilometre of its place, whole, the same way: the read lost it, the map
+//!   did not;
 //! * road stops stay linked to their exit (`interchange_mi`): a stop whose
 //!   exit is re-read follows it to its new mile, and one whose exit is gone
 //!   loses the link and keeps its signed number.
@@ -51,6 +55,7 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
+use super::geo::haversine_m;
 use super::pbf;
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Value};
@@ -319,11 +324,24 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &sources,
             &mut ramp_counts,
         );
+        // The old numbered exits whose number a junction still carries
+        // within a kilometre of their place on the line.
+        let still_mapped: Vec<(String, f64)> = record::old_numbered(&old)
+            .into_iter()
+            .filter(|(r, mi)| {
+                let (lat, lon) = line.point_at(*mi, miles);
+                candidates.iter().any(|j| {
+                    j.exit_ref.split_whitespace().collect::<String>() == *r
+                        && haversine_m(lat, lon, j.lat, j.lon) <= record::STILL_MAPPED_M
+                })
+            })
+            .collect();
         let merged = record::merge(
             &old,
             fresh,
             &stop_miles,
             &terminals_in_use,
+            &still_mapped,
             &sources,
             &mut tally.carry,
         );
@@ -446,8 +464,13 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
     println!(
         "Kept: {} ramp facts set by hand; {} ramp ends a street chain starts from, where the \
          new read ends elsewhere; {} exits the read did not find again, whole, because a road \
-         stop or a street chain is keyed to them.",
-        t.carry.hand_set_facts, t.carry.chain_terminals_kept, t.carry.exits_kept_for_links
+         stop or a street chain is keyed to them; {} numbered exits the read did not produce, \
+         whole, because the extract still maps their number within {} m of their place.",
+        t.carry.hand_set_facts,
+        t.carry.chain_terminals_kept,
+        t.carry.exits_kept_for_links,
+        t.carry.exits_kept_still_mapped,
+        record::STILL_MAPPED_M
     );
     println!(
         "Road stops: {} followed their exit to a new mile, {} unchanged, {} lost the link \
