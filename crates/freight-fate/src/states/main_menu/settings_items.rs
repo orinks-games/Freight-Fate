@@ -856,7 +856,7 @@ impl SettingsCategoryState {
             row(
                 dyn_label(|s| format!("Gameplay cues volume: {} percent", pct(s.sfx_volume))),
                 adjust(|s, ctx, d| s.volume(ctx, "sfx_volume", 0.1 * d as f64)),
-                "Horn, alerts, traffic, wipers, the cab fan, facility and other gameplay cue sounds.",
+                "Horn, alerts, traffic, wipers, the cab fan, wind at the open window, facility and other gameplay cue sounds.",
             ),
             touch_help::with_touch(row(
                 dyn_label(|s| format!("Lane and edge cue volume: {}", cue_loudness_label(s))),

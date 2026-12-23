@@ -9030,20 +9030,18 @@ owner listed from it on 2026-12-22 are here.
       cues level, so no mix moves. It never ducks under speech, and the
       closed window still muffles it. Learn game sounds has a "Road noise"
       entry before "Where you sit in the lane". The Gameplay cues and
-      Engine sounds help name what those rows really move.
+      Engine sounds help name what those rows really move, the window wind
+      included.
 - [ ] (Found along the way) Newfoundland and Labrador and Nunavut have no
       home city, because no carrier hires there; Canada's row counts 9
       provinces and 2 territories. Recorded, not a fault.
 - [ ] (Found along the way) Steady textures a new player hears have no
-      Learn game sounds entry: the turbo, the rear axle's whine, the tires'
-      whine on grooved concrete, the grate deck hum, the concrete bridge
-      deck and the distant freeway traffic. The catalog leaves them out as
+      Learn game sounds entry: the turbo, the rear axle's whine, the grate deck
+      hum, the concrete bridge deck and the distant freeway traffic. The catalog leaves them out as
       "texture, not a decision". The stream showed players look a steady
       sound up by name; the owner decides whether they get entries.
-- [ ] (Found along the way) The wind through the open driver window rides
-      Gameplay cues volume, and that row's help does not name it. Road
-      surface volume also moves the concrete bridge deck and the tires'
-      whine on grooved concrete, which its help leaves out.
+- [ ] (Found along the way) Road surface volume also moves the hollow
+      concrete bridge deck, which its help leaves out.
 
 ### Found along the way in 1.9, moved to 2.0
 
