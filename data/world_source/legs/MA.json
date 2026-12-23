@@ -28745,7 +28745,16 @@
             "spoken": "Passing Newington"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W2102515DDOTNBI, read 2026-12-23; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-12-14 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-W2102515DDOTNBI",
+            "agency_feet": 14.57
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.2,
@@ -31081,7 +31090,16 @@
             "source": "derived: name and kind read from the OpenStreetMap tags of way 49991382 (Mill River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W2102515DDOTNBI, read 2026-12-23; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-12-14 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-W2102515DDOTNBI",
+            "agency_feet": 14.57
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.2,
@@ -36863,6 +36881,14 @@
             "kind": "low_clearance",
             "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-12-14 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.83
+          },
+          {
+            "at_mi": 14.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-C060394L3DOTNBI, read 2026-12-23; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-12-14 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "25-C060394L3DOTNBI",
+            "agency_feet": 14.24
           }
         ],
         "lane_segments": [

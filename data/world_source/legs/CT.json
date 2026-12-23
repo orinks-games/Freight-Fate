@@ -16547,7 +16547,14 @@
             "spoken": "Passing Windsor"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 37.2,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: wrong road. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-12-14 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
