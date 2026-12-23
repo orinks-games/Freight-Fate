@@ -12,7 +12,9 @@ use crate::states::city::{CityMenuState, JobBoardState};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{hos_mut_of, hos_of};
 use crate::states::main_menu::{MainMenuState, NameEntryState};
-use crate::states::main_menu_career::{CareerStartState, HomeCityState, HomeTerminalState};
+use crate::states::main_menu_career::{
+    CareerStartState, HomeCityState, HomeCountryState, HomeTerminalState,
+};
 
 use ff_core::models::dispatch_policy::declines_remaining;
 
@@ -29,7 +31,9 @@ pub fn dispatch_decline_budget() -> Outcome {
         harness.key(key_event(Key::from_char(ch), Some(ch)));
     }
     harness.key(key_event(Key::Return, None));
-    harness.expect_state::<HomeTerminalState>("after the name");
+    harness.expect_state::<HomeCountryState>("after the name");
+    harness.key(key_event(Key::Return, None));
+    harness.expect_state::<HomeTerminalState>("after the home country");
     harness.key(key_event(Key::Return, None));
     harness.expect_state::<HomeCityState>("after the home region");
     harness.key(key_event(Key::Return, None));

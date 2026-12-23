@@ -707,8 +707,10 @@ impl PlaytestHarness {
             self.key(key_event(key, Some(ch)));
         }
         self.key(key_event(Key::Return, None));
-        // Home region and home city take their defaults; the career start
-        // is Northstar, the default start, wherever the picker sorts it.
+        // Home country, home region and home city take their defaults; the
+        // career start is Northstar, the default start, wherever the picker
+        // sorts it.
+        self.key(key_event(Key::Return, None));
         self.key(key_event(Key::Return, None));
         self.key(key_event(Key::Return, None));
         self.select_menu_item_starting("Northstar");
