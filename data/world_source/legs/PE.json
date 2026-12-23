@@ -908,13 +908,12 @@
             "exit_ref": "16",
             "name": "",
             "destinations": [
-              "Dieppe Boulevard",
-              "Harrisville Boulevard",
-              "Air Cargo"
+              "Air Cargo",
+              "Dieppe"
             ],
             "via": "Route 132",
             "highway": "Route 15 / Route 16 / Route 1",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English.",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English. Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Dieppe Boulevard: OPP,OPP+; Harrisville Boulevard: OPP,OPP+), OpenStreetMap planet 2026-12-14",
             "ramp_control": "roundabout",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -939,12 +938,11 @@
             "exit_ref": "10",
             "name": "",
             "destinations": [
-              "Paul Street",
               "Lewisville Road"
             ],
             "via": "Route 134",
             "highway": "Route 15 / Route 16 / Route 1",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English.",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English. Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Paul Street: OPP; Lewisville Road: LEG), OpenStreetMap planet 2026-12-14",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -5335,13 +5333,12 @@
             "exit_ref": "16",
             "name": "",
             "destinations": [
-              "Dieppe Boulevard",
-              "Harrisville Boulevard",
-              "Air Cargo"
+              "Air Cargo",
+              "Dieppe"
             ],
             "via": "Route 132",
             "highway": "Route 1A / Route 1 / Route 16 / Route 15",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English.",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English. Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Dieppe Boulevard: OPP,OPP+; Harrisville Boulevard: OPP,OPP+), OpenStreetMap planet 2026-12-14",
             "ramp_control": "roundabout",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -5366,12 +5363,11 @@
             "exit_ref": "10",
             "name": "",
             "destinations": [
-              "Paul Street",
               "Lewisville Road"
             ],
             "via": "Route 134",
             "highway": "Route 1A / Route 1 / Route 16 / Route 15",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English.",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Road kind in via derived: each bare route number matched to the OpenStreetMap road route relation of that number nearest the exit (within 6 km), its network or name giving the kind of road, from the OpenStreetMap planet file of 2026-12-14; French cardinals in English. Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Paul Street: OPP; Lewisville Road: LEG), OpenStreetMap planet 2026-12-14",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",

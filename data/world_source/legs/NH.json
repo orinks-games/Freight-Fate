@@ -4681,12 +4681,12 @@
             "name": "",
             "destinations": [
               "Brattleboro",
-              "Guildford",
+              "Guilford",
               "Vernon"
             ],
             "via": "US 5",
             "highway": "I-91",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp tags, OpenStreetMap planet 2026-12-14; spelling: Guildford is Guilford (an exit 1 ramp reads Guilford (old reading))",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_advisory_forward": 25.0,
@@ -10387,12 +10387,11 @@
             "name": "",
             "destinations": [
               "Derry",
-              "Londonderry",
-              "Nashua"
+              "Londonderry"
             ],
             "via": "NH 102",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Nashua: OPP+), OpenStreetMap planet 2026-12-14",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -10420,12 +10419,11 @@
             "name": "",
             "destinations": [
               "Windham",
-              "North Salem",
-              "Weigh Station"
+              "North Salem"
             ],
             "via": "NH 111",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the new place is signed only on the other carriageway's ramps (Weigh Station: OPP,OPP+), OpenStreetMap planet 2026-12-14",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -10456,9 +10454,9 @@
               "Pelham",
               "Salem"
             ],
-            "via": "NH 38;NH 97",
+            "via": "",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the 2026-12-14 reading is not supported by a source (map refresh brief B2, director ruling 4)",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -10487,12 +10485,11 @@
             "name": "",
             "destinations": [
               "Methuen",
-              "Haverhill",
-              "Boston"
+              "Haverhill"
             ],
             "via": "MA 213 East",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 9072293 destination Methuen;Haverhill, destination:ref MA 213 East (OpenStreetMap planet 2026-12-14); MassDOT I-93 renumbering: exit 46 Jct. Rte 213",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -10513,12 +10510,12 @@
             "exit_ref": "43B",
             "name": "",
             "destinations": [
-              "Dracut",
-              "Lawrence"
+              "Lawrence",
+              "Dracut"
             ],
-            "via": "MA 110 West;MA 113 West",
+            "via": "MA 110;MA 113",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: southbound exit 43 ramp way 9071222 destination Lawrence;Dracut, destination:ref MA 110;MA 113 (OpenStreetMap planet 2026-12-14); MassDOT I-93 renumbering: southbound exit 43, northbound 43A/B; derived: the record's 43B is the northbound number",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -10537,13 +10534,11 @@
             "exit_ref": "40B",
             "name": "",
             "destinations": [
-              "Lowell",
-              "Salem New Hampshire",
-              "Boston"
+              "Lowell"
             ],
             "via": "I 495 South",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 9159966 destination Lowell, destination:ref I 495 South (OpenStreetMap planet 2026-12-14); MassDOT I-93 renumbering: exit 40 Jct. I-495",
             "ramp_control": "none",
             "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
             "ramp_far_end": "motorway",
@@ -10561,12 +10556,12 @@
             "name": "",
             "destinations": [
               "Dascomb Road",
-              "Tewksburry",
+              "Tewksbury",
               "Andover"
             ],
             "via": "",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp ways 9158946 and 9159975 destination Dascomb Road;Tewksbury;Andover (OpenStreetMap planet 2026-12-14); MassDOT I-93 renumbering: exit 38 Dascomb Rd.",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_advisory_backward": 30.0,
@@ -10755,12 +10750,11 @@
             "name": "",
             "destinations": [
               "Medford",
-              "Somerville",
-              "Everett"
+              "Somerville"
             ],
             "via": "MA 38",
             "highway": "I-93",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 9038337 destination Medford;Somerville, destination:ref MA 38 (OpenStreetMap planet 2026-12-14); MassDOT I-93 renumbering: exit 21 Jct. Rte 28 & Rte 38",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",

@@ -3366,13 +3366,11 @@
             "exit_ref": "41B",
             "name": "",
             "destinations": [
-              "School Street",
-              "North Providence",
-              "Pawtucket"
+              "School Street"
             ],
             "via": "RI 114",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 360172316 destination School Street, destination:ref RI 114 (OpenStreetMap planet 2026-12-14); RIDOT I-95 North exit 41B School St.",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -3398,13 +3396,10 @@
             "at_mi": 6.8,
             "exit_ref": "1",
             "name": "",
-            "destinations": [
-              "Broadway",
-              "Pawtucket Rhode Island"
-            ],
-            "via": "US 1 South",
+            "destinations": [],
+            "via": "",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: exit 1 ramp way 9693989 is on the southbound carriageway (OpenStreetMap planet 2026-12-14); MassDOT I-95 renumbering lists exit 1 southbound only; derived: no northbound sign exists",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_length_ft_backward": 1824.0,
@@ -3421,11 +3416,12 @@
             "exit_ref": "4A",
             "name": "",
             "destinations": [
-              "Attleboro"
+              "Attleboro",
+              "Norton"
             ],
-            "via": "MA 123 East",
+            "via": "MA 123",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: northbound exit 4 ramp way 9694527 destination Attleboro;Norton, destination:ref MA 123 (OpenStreetMap planet 2026-12-14); MassDOT I-95 renumbering: exit 4 northbound, 4A/B southbound; derived: the record's 4A is the southbound number",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_advisory_forward": 30.0,
@@ -3485,13 +3481,11 @@
             "exit_ref": "12A",
             "name": "",
             "destinations": [
-              "Cape Cod",
-              "Providence Rhode Island",
-              "Boston"
+              "Cape Cod"
             ],
             "via": "I 495 South",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 8944108 destination Cape Cod, destination:ref I 495 South (OpenStreetMap planet 2026-12-14); MassDOT I-95 renumbering: exit 12A/B Jct. I-495",
             "ramp_control": "none",
             "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
             "ramp_far_end": "motorway",
@@ -3542,13 +3536,11 @@
             "exit_ref": "19",
             "name": "",
             "destinations": [
-              "Foxboro",
-              "Wrentham",
               "Walpole"
             ],
             "via": "US 1",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: ramp way 9637136 destination Walpole, destination:ref US 1, destination:ref:to MA 27 (OpenStreetMap planet 2026-12-14); MassDOT I-95 renumbering: exit 19 Jct. US 1",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_advisory_backward": 40.0,
@@ -3690,11 +3682,11 @@
             "destinations": [
               "Great Plain Avenue",
               "West Roxbury",
-              "Saint Sebastian's School"
+              "Needham"
             ],
             "via": "",
             "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: northbound ramp way 9184517 and its splits, destination Great Plain Avenue;West Roxbury and Great Plain Avenue;Needham (OpenStreetMap planet 2026-12-14); MassDOT I-95 renumbering table (read 2026-12-23): exit 33 Great Plain Ave., no route",
             "ramp_control": "stop",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node on a motorway_link way within 1400 m of this exit's junctions, read from the OpenStreetMap planet file of 2026-12-14; no control stood at a walked terminal: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",

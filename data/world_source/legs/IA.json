@@ -10016,13 +10016,12 @@
             "exit_ref": "13",
             "name": "",
             "destinations": [
-              "The Eastern Iowa Airport",
-              "Ely",
-              "Wright Brothers Boulevard"
+              "Wright Brothers Boulevard",
+              "The Eastern Iowa Airport"
             ],
-            "via": "13",
+            "via": "",
             "highway": "I-80",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: southbound ramp way 15948810 destination Wright Brothers Boulevard;Eastern Iowa (OpenStreetMap planet 2026-12-14); derived: its destination:ref 13 is the exit number, not a road (Iowa DOT TIM plan 3302, read 2026-12-23, names exit 13 E70/Wright Brothers Boulevard); Ely is on the northbound ramp only",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -16227,13 +16226,12 @@
             "exit_ref": "13",
             "name": "",
             "destinations": [
-              "The Eastern Iowa Airport",
-              "Ely",
-              "Wright Brothers Boulevard"
+              "Wright Brothers Boulevard",
+              "The Eastern Iowa Airport"
             ],
-            "via": "13",
+            "via": "",
             "highway": "I-380",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: southbound ramp way 15948810 destination Wright Brothers Boulevard;Eastern Iowa (OpenStreetMap planet 2026-12-14); derived: its destination:ref 13 is the exit number, not a road (Iowa DOT TIM plan 3302, read 2026-12-23, names exit 13 E70/Wright Brothers Boulevard); Ely is on the northbound ramp only",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -31525,14 +31523,10 @@
             "at_mi": 173.0,
             "exit_ref": "20",
             "name": "",
-            "destinations": [
-              "Excelsior Springs",
-              "Lawson",
-              "Liberty"
-            ],
-            "via": "US 69 North",
+            "destinations": [],
+            "via": "",
             "highway": "I-35",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the 2026-12-14 reading is not supported by a source (map refresh brief B2, director ruling 4)",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",

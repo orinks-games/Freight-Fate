@@ -6098,10 +6098,13 @@
             "at_mi": 1.6,
             "exit_ref": "178",
             "name": "",
-            "destinations": [],
-            "via": "",
+            "destinations": [
+              "Downtown",
+              "Lookout Mountain"
+            ],
+            "via": "US 27 North",
             "highway": "I-75",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: TDOT release 2010-08-06 (read 2026-12-23) names I-24 East exit 178 US-27 N/Downtown Chattanooga, Lookout Mtn.; derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; way 38132485 was retagged from motorway_link to motorway on 2026-11-10 and the tool no longer reads its sign",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node on a motorway_link way within 1400 m of this exit's junctions, read from the OpenStreetMap planet file of 2026-12-14; no control stood at a walked terminal: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -7703,10 +7706,13 @@
             "at_mi": 1.6,
             "exit_ref": "178",
             "name": "",
-            "destinations": [],
-            "via": "",
+            "destinations": [
+              "Downtown",
+              "Lookout Mountain"
+            ],
+            "via": "US 27 North",
             "highway": "I-75",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: TDOT release 2010-08-06 (read 2026-12-23) names I-24 East exit 178 US-27 N/Downtown Chattanooga, Lookout Mtn.; derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; way 38132485 was retagged from motorway_link to motorway on 2026-11-10 and the tool no longer reads its sign",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node on a motorway_link way within 1400 m of this exit's junctions, read from the OpenStreetMap planet file of 2026-12-14; no control stood at a walked terminal: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
@@ -63785,12 +63791,11 @@
             "name": "",
             "destinations": [
               "Crossville",
-              "Jamestown",
-              "Pikeville"
+              "Jamestown"
             ],
             "via": "US 127;TN 28",
             "highway": "I-40",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: derived: keeps the wording read from the OpenStreetMap planet 2026-12-07; the 2026-12-14 reading is not supported by a source (map refresh brief B2, director ruling 4)",
             "ramp_control": "signal",
             "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
