@@ -264,6 +264,12 @@ pub struct GameContext {
     /// keys the player presses, and forced lines such as the co-driver's
     /// summon, still speak.
     pub co_driver_away: bool,
+    /// The stack index of a drive running under a screen that keeps it
+    /// running (`State::keeps_drive_running`), set only for the length of
+    /// that drive's update. While set, the player's keys and pads are hidden
+    /// from the truck, and any stack change the drive makes first closes the
+    /// screens over it (see `app::covered_drive`).
+    pub covered_drive: Option<usize>,
     /// The co-driver's shift is being slept through: the app runs the
     /// drive ahead several frames at a time, with the sound down.
     pub co_driver_fast_forward: bool,
@@ -406,6 +412,7 @@ impl GameContext {
             speech_requested: false,
             result_leads: false,
             co_driver_away: false,
+            covered_drive: None,
             co_driver_fast_forward: false,
             copy_focus_key: None,
             copy_mark: 0,
@@ -609,6 +616,58 @@ impl GameContext {
         self.stack.last().is_some_and(|entry| entry.is_driving)
     }
 
+    /// The index of the drive that should run under the screens this frame:
+    /// the topmost drive, covered by at least one screen, with a screen
+    /// above it that keeps it running (`State::keeps_drive_running`).
+    pub(super) fn drive_kept_running(&self) -> Option<usize> {
+        let index = self.stack.iter().rposition(|entry| entry.is_driving)?;
+        self.stack[index + 1..]
+            .iter()
+            .any(|entry| {
+                entry
+                    .state
+                    .try_borrow()
+                    .is_ok_and(|state| state.keeps_drive_running())
+            })
+            .then_some(index)
+    }
+
+    /// The state at `index` on the stack, bottom first.
+    pub(super) fn stack_state(&self, index: usize) -> Option<SharedState> {
+        self.stack.get(index).map(|entry| Rc::clone(&entry.state))
+    }
+
+    /// The state acting right now: the drive while it runs under the
+    /// screens, otherwise the top of the stack. A screen the drive builds
+    /// for itself takes its handle from here.
+    pub fn acting_state(&self) -> Option<SharedState> {
+        self.covered_drive
+            .and_then(|index| self.stack_state(index))
+            .or_else(|| self.state())
+    }
+
+    /// Close every screen over a drive running under them, so the road can
+    /// put its own screen up, or hand a hazard or a nod to a driver at the
+    /// wheel. Nothing when no drive runs covered.
+    pub(crate) fn uncover_drive(&mut self) {
+        let Some(index) = self.covered_drive.take() else {
+            return;
+        };
+        if self.stack.len() <= index + 1 {
+            return;
+        }
+        log::info!(
+            target: super::TRANSCRIPT_TARGET,
+            "[status] the road closes the screens over the drive"
+        );
+        while self.stack.len() > index + 1 {
+            self.take_top(true);
+        }
+        // Keys held on the screens must not land on the truck.
+        self.input.clear();
+        self.audio.play("ui/menu_back");
+    }
+
     fn enter_now_or_later(&mut self, state: &SharedState) {
         match state.try_borrow_mut() {
             Ok(mut s) => s.enter(self),
@@ -692,6 +751,7 @@ impl GameContext {
     }
 
     pub fn push_shared_with(&mut self, shared: SharedState, should_enter: bool) {
+        self.uncover_drive();
         self.release_toggle_pedal();
         let (paces_main_speech, is_driving) = shared
             .try_borrow()
@@ -734,6 +794,7 @@ impl GameContext {
     }
 
     pub fn pop_state_with(&mut self, should_exit: bool, reentry: bool) {
+        self.uncover_drive();
         self.take_top(should_exit);
         if self.top_is_driving() {
             self.input.clear();
@@ -762,6 +823,7 @@ impl GameContext {
     }
 
     pub fn replace_shared_with(&mut self, state: SharedState, should_exit: bool, reentry: bool) {
+        self.uncover_drive();
         self.take_top(should_exit);
         self.push_shared_with(state, reentry);
     }
@@ -780,6 +842,7 @@ impl GameContext {
     }
 
     pub fn reset_shared_with(&mut self, state: SharedState, should_exit: bool, reentry: bool) {
+        self.covered_drive = None;
         while !self.stack.is_empty() {
             self.take_top(should_exit);
         }

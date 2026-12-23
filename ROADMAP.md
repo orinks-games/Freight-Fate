@@ -5166,6 +5166,17 @@ Each release after 2.0 carries one feature.
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
+- The truck keeps driving while the Tab status menu is open (owner,
+  2026-12-23). Built 2026-12-23: the status screens, Driver apps and the
+  newspaper leave the drive running on the assists, and the keys there
+  move only the menu. A screen the road puts up (a planned stop, a
+  border booth, the delivery), a hazard that needs the brakes and a nod
+  at the wheel close the status screens first; a bend call or a new limit
+  is heard over them. The Escape
+  pause menu and the F2 command list still stop the drive.
+- [ ] Found along the way (2026-12-23): a status screen's lines are read
+      when it opens, so miles to go and the clock on an open screen fall
+      behind while the truck drives. Reopening it reads them again.
 - Where you are between drives (owner, 2026-12-22): the Continue row
   names the state or province ("in Halifax, Nova Scotia"), and Career
   stats opens on a Location line. Done 2026-12-22.

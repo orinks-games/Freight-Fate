@@ -54,6 +54,11 @@ impl DrivingState {
     /// silent when the current bed runs out. Day/night flavor stays as it
     /// was when the menu opened; it catches up when driving resumes.
     pub fn tick_drive_music(&mut self, ctx: &mut GameContext, dt: f64) {
+        // A drive running under the status screens turned its radio over
+        // in its own frame; a second tick would play the airtime twice.
+        if std::mem::take(&mut self.ran_under_screen) {
+            return;
+        }
         if ctx.co_driver_fast_forward {
             self.advance_radio_airtime(dt);
             return;

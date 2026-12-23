@@ -108,6 +108,8 @@ impl DrivingState {
 
     /// `update(dt)`: one frame of driving.
     pub fn update_frame(&mut self, ctx: &mut GameContext, dt: f64) {
+        // Set again by the app after a frame run under the status screens.
+        self.ran_under_screen = false;
         // The Python `State.update` this mixin overrode advanced the menu
         // music bed; a drive clears the rotation on entry, so the call is a
         // no-op here and stays only because every `State::update` owes it.
@@ -494,6 +496,7 @@ impl DrivingState {
         // tracker sees the key before any modifier flag, and the harness holds
         // it the same way.
         let clutch_pressed = !self.co_driver_driving()
+            && ctx.covered_drive.is_none()
             && (ctx.input.is_pressed(Key::LShift) || ctx.input.is_pressed(Key::RShift));
         let mut clutch_val: f64 = if clutch_pressed { 1.0 } else { 0.0 };
         if pad_on {

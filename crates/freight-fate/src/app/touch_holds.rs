@@ -67,7 +67,13 @@ impl GameContext {
     }
 
     /// Whether held `action` is down: its key, or a touch hold.
+    ///
+    /// Nothing is held for a drive running under the status screens: the
+    /// keys there move the menu, not the truck.
     pub fn control_held(&self, action: Action) -> bool {
+        if self.covered_drive.is_some() {
+            return false;
+        }
         self.bindings.pressed(&self.input, action)
             || held_control(action).is_some_and(|control| self.touch_holds.holds(control))
     }

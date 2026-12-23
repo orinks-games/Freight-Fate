@@ -752,6 +752,29 @@ fn test_the_hold_prompt_does_not_come_back_once_the_menu_is_open() {
 }
 
 #[test]
+fn test_the_hold_at_the_entrance_closes_the_status_screens() {
+    // The hold asks for Enter at the wheel. With Tab's status menu still
+    // over a running drive, Enter opened Route instead (Devin, PR 1117).
+    use freight_fate::app::share;
+    use freight_fate::states::driving_menu_states::{DriveRef, DrivingStatusState};
+
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    let shared = share(a_drive(&mut app));
+    app.ctx.push_shared_with(Rc::clone(&shared), false);
+    app.ctx
+        .push_state(DrivingStatusState::with_drive(DriveRef::of(&shared)));
+    app.ctx.settings.destination_approach_assist = true;
+    app.clear_speech();
+    at_gate(&mut d, 0.2, false);
+    // As the frame has it while the drive runs under the screens.
+    app.ctx.covered_drive = Some(0);
+    d.handle_arrival_gate(&mut app.ctx);
+    assert!(last_with(&app, "Holding at the entrance").contains("Press Enter"));
+    assert_eq!(app.ctx.stack_len(), 1, "the drive is on top for the Enter");
+}
+
+#[test]
 fn test_a_half_full_tank_is_eased_and_stopped_earlier_than_a_dry_van() {
     // Every CDL manual says the same thing about a liquid load: brake earlier
     // and more smoothly, because the surge gives back some of the rate at the
