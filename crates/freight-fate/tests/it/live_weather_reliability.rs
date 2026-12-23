@@ -272,3 +272,27 @@ fn a_held_reading_keeps_its_last_known_wording_through_a_failed_check() {
         "{lead}"
     );
 }
+
+#[test]
+fn the_first_cell_past_the_border_is_looked_up_on_its_own_side() {
+    // The bake starts a state at the first route point past the line, which
+    // can still be on the far side of the 49th parallel: southbound the
+    // first Washington cell used to ask the Weather Service about a point in
+    // British Columbia, and every check there answered 404.
+    for (origin, destination, north_of_line) in [
+        ("Abbotsford", "Bellingham", false),
+        ("Bellingham", "Abbotsford", true),
+    ] {
+        let mut rig = LiveRig::start(origin, destination);
+        let mile = rig.border_mile();
+        let (key, lat, _) = rig.harness.with_drive(|d, _| {
+            d.trip.position_mi = mile + 0.1;
+            d.trip.weather_location().expect("a weather point")
+        });
+        assert_eq!(
+            lat > 49.0,
+            north_of_line,
+            "{origin} to {destination}: {key} at {lat}"
+        );
+    }
+}

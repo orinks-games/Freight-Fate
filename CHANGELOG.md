@@ -184,6 +184,7 @@
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
 - **A brief network fault no longer makes the game say the live weather check failed.** Each check asks again before it gives up.
 - **After you cross into a new place, the Weather app keeps the last report's age until live weather answers there.** It no longer says the age is unavailable.
+- **Driving from British Columbia into Washington, live weather answers right after the border.** The first stretch no longer stays on the Canadian reading.
 
 - **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
 - **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.

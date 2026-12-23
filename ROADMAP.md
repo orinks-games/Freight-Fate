@@ -8929,6 +8929,18 @@ design, each with the director's pick.
       outage, and only after the retries. After a cell change or the
       border, the held reading's age stays in the Weather app instead of
       "unavailable".
+- [x] (Found along the way, agent drive 2026-12-22) Southbound from
+      Abbotsford, the first Washington weather cell asked the Weather
+      Service about 49.0097, -122.3280, a point in British Columbia, and
+      every check there answered 404 until the next cell. The bake starts
+      a state at the first route point past the line (0.7 miles north of
+      the border here; 0.3 miles south of it northbound). A straddling
+      cell's weather point now sits 2 miles into its state (assumed,
+      `STATE_LINE_MARGIN_MI`).
+- [ ] (Found along the way) The baked state change on the Sumas to
+      Huntingdon legs sits 0.3 to 0.7 miles off the 49th parallel, and the
+      route crosses near -122.34 rather than at the port (-122.265). Check
+      the crossing's geometry and where the bake puts state lines.
 - [ ] (Found along the way) Each drive builds its own live weather
       provider, so the first check of every trip starts cold (the NWS
       point and station lookups, the Canadian site search), and the
