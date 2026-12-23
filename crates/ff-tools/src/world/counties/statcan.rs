@@ -57,26 +57,79 @@ pub fn province(pruid: &str) -> &'static str {
 }
 
 /// The name a driver would say for a division, by its census type
-/// (`CDTYPE`), or None for a division no sign names. Statistics Canada
-/// pads "Division No.  1" with two spaces; a numbered division is silent
-/// whatever its spacing.
-pub fn spoken_division(name: &str, cdtype: &str) -> Option<String> {
+/// (`CDTYPE`), or None for a division the game does not speak.
+///
+/// The division is the spoken level only where the province's own local
+/// level matches it (director's ruling, 2026-12-22): British Columbia's
+/// regional districts, Ontario's counties, regions and districts, and the
+/// counties of New Brunswick, Nova Scotia and Prince Edward Island.
+/// Alberta, Saskatchewan and Manitoba speak their municipalities instead
+/// (`subdivisions`), and Quebec its regional county municipalities from the
+/// province's own file (`quebec`). Numbered divisions, Yukon's single
+/// division, the Northwest Territories' regions, Newfoundland's divisions
+/// and Ontario's single-tier divisions (`CDR`, spoken by their
+/// municipalities) are never spoken here. A name that reads with "the" in
+/// a sentence carries it.
+pub fn spoken_division(name: &str, cdtype: &str, pruid: &str) -> Option<String> {
     let name = name.split_whitespace().collect::<Vec<_>>().join(" ");
+    match pruid {
+        "59" => return british_columbia(&name).map(str::to_string),
+        "11" | "12" | "13" | "35" => {}
+        _ => return None,
+    }
     match cdtype {
         // County (NS, PE, ON) and the New Brunswick county (CT).
         "CTY" | "CT" => Some(format!("{name} County")),
         "RM" => Some(format!("{name} Region")),
         "DIS" => Some(format!("{name} District")),
-        "DM" => Some(format!("District Municipality of {name}")),
-        "UC" => Some(format!("United Counties of {name}")),
-        "MRC" => Some(format!("{name} Regional County Municipality")),
-        "RD" => Some(format!("Regional District of {name}")),
-        // Numbered divisions (prairies, Newfoundland), the NWT's numbered
-        // regions, Yukon's single division, Quebec's cities that stand as
-        // their own division (TÉ), Ontario's single-tier cities (CDR), and
-        // Nunavut's regions: no county a driver would name.
+        "DM" => Some(format!("the District Municipality of {name}")),
+        "UC" => Some(format!("the United Counties of {name}")),
         _ => None,
     }
+}
+
+/// British Columbia's divisions by each one's legal name as the Province
+/// records it: the ABMS Regional Districts layer
+/// (`WHSE_LEGAL_ADMIN_BOUNDARIES.ABMS_REGIONAL_DISTRICTS_SP` on
+/// openmaps.gov.bc.ca, `ADMIN_AREA_NAME`), read 2026-12-22. The census
+/// keeps two old names (Powell River is qathet since 2018, Skeena-Queen
+/// Charlotte is North Coast since 2016) and Greater Vancouver for Metro
+/// Vancouver. Stikine is the Province's "Stikine Region (Unincorporated)";
+/// Northern Rockies is a regional municipality, not in that layer, named as
+/// the Province's municipal list gives it.
+fn british_columbia(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "East Kootenay" => "the Regional District of East Kootenay",
+        "Central Kootenay" => "the Regional District of Central Kootenay",
+        "Kootenay Boundary" => "the Regional District of Kootenay Boundary",
+        "Okanagan-Similkameen" => "the Regional District of Okanagan-Similkameen",
+        "Fraser Valley" => "the Fraser Valley Regional District",
+        "Greater Vancouver" => "the Metro Vancouver Regional District",
+        "Capital" => "the Capital Regional District",
+        "Cowichan Valley" => "the Cowichan Valley Regional District",
+        "Nanaimo" => "the Regional District of Nanaimo",
+        "Alberni-Clayoquot" => "the Regional District of Alberni-Clayoquot",
+        "Strathcona" => "the Strathcona Regional District",
+        "Comox Valley" => "the Comox Valley Regional District",
+        "Powell River" => "the qathet Regional District",
+        "Sunshine Coast" => "the Sunshine Coast Regional District",
+        "Squamish-Lillooet" => "the Squamish-Lillooet Regional District",
+        "Thompson-Nicola" => "the Thompson-Nicola Regional District",
+        "Central Okanagan" => "the Regional District of Central Okanagan",
+        "North Okanagan" => "the Regional District of North Okanagan",
+        "Columbia-Shuswap" => "the Columbia Shuswap Regional District",
+        "Cariboo" => "the Cariboo Regional District",
+        "Mount Waddington" => "the Regional District of Mount Waddington",
+        "Central Coast" => "the Central Coast Regional District",
+        "Skeena-Queen Charlotte" => "the North Coast Regional District",
+        "Kitimat-Stikine" => "the Regional District of Kitimat-Stikine",
+        "Bulkley-Nechako" => "the Regional District of Bulkley-Nechako",
+        "Fraser-Fort George" => "the Regional District of Fraser-Fort George",
+        "Peace River" => "the Peace River Regional District",
+        "Stikine" => "the Stikine Region",
+        "Northern Rockies" => "the Northern Rockies Regional Municipality",
+        _ => return None,
+    })
 }
 
 /// Every division in the file.
@@ -110,7 +163,7 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
                 .split_whitespace()
                 .collect::<Vec<_>>()
                 .join(" "),
-            spoken: spoken_division(&prop("CDNAME"), &prop("CDTYPE")),
+            spoken: spoken_division(&prop("CDNAME"), &prop("CDTYPE"), &prop("PRUID")),
             province: province(&prop("PRUID")),
             shape: Polygon { rings, bbox },
         });
@@ -122,7 +175,7 @@ pub fn read(path: &Path) -> Result<Vec<Division>> {
 }
 
 /// Every ring of a Polygon or MultiPolygon, as `(lon, lat)`.
-fn rings(geometry: Option<&serde_json::Value>) -> Vec<Vec<(f64, f64)>> {
+pub fn rings(geometry: Option<&serde_json::Value>) -> Vec<Vec<(f64, f64)>> {
     let Some(g) = geometry else {
         return Vec::new();
     };
@@ -153,25 +206,41 @@ mod tests {
 
     #[test]
     fn divisions_are_named_by_their_kind_and_numbered_ones_stay_silent() {
+        let said = |n, t, p| spoken_division(n, t, p);
         assert_eq!(
-            spoken_division("Hastings", "CTY").as_deref(),
+            said("Hastings", "CTY", "35").as_deref(),
             Some("Hastings County")
         );
+        assert_eq!(said("Kings", "CT", "13").as_deref(), Some("Kings County"));
+        assert_eq!(said("Durham", "RM", "35").as_deref(), Some("Durham Region"));
         assert_eq!(
-            spoken_division("Kings", "CT").as_deref(),
-            Some("Kings County")
+            said("Leeds and Grenville", "UC", "35").as_deref(),
+            Some("the United Counties of Leeds and Grenville")
         );
         assert_eq!(
-            spoken_division("Durham", "RM").as_deref(),
-            Some("Durham Region")
+            said("East Kootenay", "RD", "59").as_deref(),
+            Some("the Regional District of East Kootenay")
         );
         assert_eq!(
-            spoken_division("East Kootenay", "RD").as_deref(),
-            Some("Regional District of East Kootenay")
+            said("Greater Vancouver", "RD", "59").as_deref(),
+            Some("the Metro Vancouver Regional District")
         );
-        assert_eq!(spoken_division("Division No.  6", "CDR"), None);
-        assert_eq!(spoken_division("Region 5", "REG"), None);
-        assert_eq!(spoken_division("Lévis", "TÉ"), None);
+        assert_eq!(
+            said("Northern Rockies", "RD", "59").as_deref(),
+            Some("the Northern Rockies Regional Municipality")
+        );
+        assert_eq!(
+            said("Stikine", "REG", "59").as_deref(),
+            Some("the Stikine Region")
+        );
+        // Quebec speaks from the province's own file, the prairies their
+        // municipalities, Ontario's single-tier divisions theirs.
+        assert_eq!(said("Témiscouata", "MRC", "24"), None);
+        assert_eq!(said("Division No.  6", "CDR", "48"), None);
+        assert_eq!(said("Toronto", "CDR", "35"), None);
+        assert_eq!(said("Region 5", "REG", "61"), None);
+        assert_eq!(said("Yukon", "TER", "60"), None);
+        assert_eq!(said("Division No.  1", "CDR", "10"), None);
     }
 
     #[test]

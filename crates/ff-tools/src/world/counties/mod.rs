@@ -25,8 +25,10 @@
 //! on each leg in `world_source/`, then `index-world`. Re-bake
 //! `world.ffdata` afterwards.
 
+pub mod quebec;
 pub mod shp;
 pub mod statcan;
+pub mod subdivisions;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
@@ -41,7 +43,8 @@ use crate::util::Result;
 use shp::Polygon;
 
 const USAGE: &str = "usage: census-counties [--shp tl_2021_us_county.shp] \
-                     [--geojson statcan-cd-2021.geojson] [--country CA] \
+                     [--geojson statcan-cd-2021.geojson] [--csd statcan-csd-2021.geojson] \
+                     [--qc-mrc qc-mrc.geojson --qc-munic qc-munic.geojson] [--country CA] \
                      [--only from:to;from:to] [--write]";
 
 /// The sampling step along a leg, in leg miles: the precision `at_mi` is
@@ -55,11 +58,29 @@ const SOURCE: &str = "Derived: the archived route geometry sampled every 0.1 mi 
                       U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); \
                       a county line is placed by bisection between samples.";
 
-const SOURCE_CA: &str = "Derived: the archived route geometry sampled every 0.1 mi against \
-                         Statistics Canada's 2021 Census census division boundaries (Open \
-                         Government Licence - Canada); a division line is placed by bisection \
-                         between samples. A division no sign names (a numbered division, a \
-                         city that is its own division) is kept with spoken false.";
+const SOURCE_CD: &str = "Read: Statistics Canada 2021 Census census divisions (Open Government \
+                         Licence - Canada), the copy Esri Canada republishes as Canadian Census \
+                         Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's \
+                         names as the Province's ABMS Regional Districts layer gives them, read \
+                         2026-12-22. The line is placed where the archived route geometry, \
+                         sampled every 0.1 mi, crosses the boundary (bisection between samples). \
+                         A division no sign names is kept with spoken false.";
+
+const SOURCE_CSD: &str = "Read: Statistics Canada 2021 Census census subdivisions (Open \
+                          Government Licence - Canada), the copy Esri Canada republishes as \
+                          Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; \
+                          Ontario's single-tier names from the Ministry of Municipal Affairs and \
+                          Housing's List of Ontario municipalities, read 2026-12-22. The line is \
+                          placed where the archived route geometry, sampled every 0.1 mi, \
+                          crosses the boundary (bisection between samples). A village, reserve \
+                          or unorganized area is kept with spoken false.";
+
+const SOURCE_QC: &str = "Read: Quebec's Découpages administratifs 1:100 000 (Ministère des \
+                         Ressources naturelles et des Forêts, CC BY 4.0, mrc_s and munic_s dated \
+                         2026-12-15), read 2026-12-22. The line is placed where the archived \
+                         route geometry, sampled every 0.1 mi, crosses the boundary (bisection \
+                         between samples). An Indigenous territory, or a municipality other \
+                         than a city inside an equivalent territory, is kept with spoken false.";
 
 /// One county or census division: its spoken name (None for a division no
 /// sign names), the region it lies in, and its outline.
@@ -68,6 +89,7 @@ struct County {
     record: String,
     name: Option<String>,
     region: &'static str,
+    source: &'static str,
     shape: Polygon,
 }
 
@@ -168,6 +190,12 @@ impl<'a> Walker<'a> {
 #[derive(Default)]
 struct RegionTally {
     miles: f64,
+    /// Miles under a run that is spoken, and under one kept silent.
+    spoken_mi: f64,
+    unspoken_mi: f64,
+    /// Miles on legs with no archived road to read, by the leg's own
+    /// state and province miles.
+    missing_mi: f64,
     spoken_lines: usize,
     silent_lines: usize,
     samples: Vec<String>,
@@ -263,6 +291,7 @@ fn read_tiger(shp_path: &std::path::Path) -> Result<Vec<County>> {
                 record: name.clone(),
                 name: Some(name),
                 region: "United States",
+                source: SOURCE,
                 shape,
             }
         })
@@ -279,7 +308,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["shp", "geojson", "only", "country"],
+            values: &[
+                "shp", "geojson", "csd", "qc-mrc", "qc-munic", "only", "country",
+            ],
             flags: &["write"],
         },
     )
@@ -287,19 +318,57 @@ pub fn main(argv: &[String]) -> Result<i32> {
     if args.value("shp").is_none() && args.value("geojson").is_none() {
         return Err(format!("--shp or --geojson is required\n{USAGE}"));
     }
-    let mut counties: Vec<County> = Vec::new();
-    if let Some(shp) = args.value("shp") {
-        counties.extend(read_tiger(&PathBuf::from(shp))?);
+    // Lookup order is priority: a point takes the first outline that holds
+    // it. Areas that stand for themselves inside a larger one come first
+    // (Ontario's separated cities inside their county, Quebec's cities and
+    // Indigenous territories inside an MRC's outline), then the provincial
+    // levels, then the census divisions for the rest of Canada.
+    let as_county = |source: &'static str| {
+        move |d: statcan::Division| County {
+            record: d.record,
+            name: d.spoken,
+            region: d.province,
+            source,
+            shape: d.shape,
+        }
+    };
+    let mut first: Vec<County> = Vec::new();
+    let mut then: Vec<County> = Vec::new();
+    // Provinces whose census divisions another file replaces.
+    let mut replaced: Vec<&str> = Vec::new();
+    if let (Some(mrc), Some(munic)) = (args.value("qc-mrc"), args.value("qc-munic")) {
+        let areas = quebec::read(&PathBuf::from(mrc), &PathBuf::from(munic))?;
+        println!("{} Quebec areas read from {mrc} and {munic}", areas.len());
+        let (own, mrcs): (Vec<_>, Vec<_>) = areas
+            .into_iter()
+            .partition(|d| !d.record.ends_with("(MRC)"));
+        first.extend(own.into_iter().map(as_county(SOURCE_QC)));
+        then.extend(mrcs.into_iter().map(as_county(SOURCE_QC)));
+        replaced.push("Quebec");
+    }
+    if let Some(path) = args.value("csd") {
+        let areas = subdivisions::read(&PathBuf::from(path))?;
+        println!("{} census subdivisions read from {path}", areas.len());
+        let (ontario, prairies): (Vec<_>, Vec<_>) =
+            areas.into_iter().partition(|d| d.province == "Ontario");
+        first.extend(ontario.into_iter().map(as_county(SOURCE_CSD)));
+        then.extend(prairies.into_iter().map(as_county(SOURCE_CSD)));
+        replaced.extend(["Alberta", "Saskatchewan", "Manitoba"]);
     }
     if let Some(path) = args.value("geojson") {
         let divisions = statcan::read(&PathBuf::from(path))?;
         println!("{} census divisions read from {path}", divisions.len());
-        counties.extend(divisions.into_iter().map(|d| County {
-            record: d.record,
-            name: d.spoken,
-            region: d.province,
-            shape: d.shape,
-        }));
+        then.extend(
+            divisions
+                .into_iter()
+                .filter(|d| !replaced.contains(&d.province))
+                .map(as_county(SOURCE_CD)),
+        );
+    }
+    let mut counties = first;
+    counties.append(&mut then);
+    if let Some(shp) = args.value("shp") {
+        counties.extend(read_tiger(&PathBuf::from(shp))?);
     }
     let lookup = Lookup::new(counties);
 
@@ -352,19 +421,47 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .collect();
     let (mut changed, mut same, mut no_archive, mut no_county) = (0, 0, 0, 0);
     let (mut samples, mut missed, mut runs_total) = (0usize, 0usize, 0usize);
-    let mut tally: BTreeMap<&str, RegionTally> = BTreeMap::new();
+    let mut tally: BTreeMap<String, RegionTally> = BTreeMap::new();
     for ((leg, result), wanted) in legs.iter_mut().zip(computed).zip(wanted) {
         if !wanted {
             continue;
         }
-        let Some((runs, leg_samples, leg_missed)) = result else {
-            no_archive += 1;
-            continue;
+        let had_archive = result.is_some();
+        let runs = match result {
+            Some((runs, leg_samples, leg_missed)) => {
+                samples += leg_samples;
+                missed += leg_missed;
+                runs
+            }
+            None => {
+                no_archive += 1;
+                Vec::new()
+            }
         };
-        samples += leg_samples;
-        missed += leg_missed;
         if runs.is_empty() {
-            no_county += 1;
+            // Nothing to place a line on: the leg's miles count as missing
+            // in the state or province each one lies in.
+            for row in leg
+                .get("corridor")
+                .and_then(|c| c.get("state_miles"))
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+            {
+                let state = row.get("state").map(Value::py_str).unwrap_or_default();
+                let region = if ff_core::data::world_parsing::is_province(&state) {
+                    state
+                } else {
+                    "United States".to_string()
+                };
+                let t = tally.entry(region).or_default();
+                let mi = row.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
+                t.miles += mi;
+                t.missing_mi += mi;
+            }
+            if had_archive {
+                no_county += 1;
+            }
             continue;
         }
         runs_total += runs.len();
@@ -372,8 +469,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
         for (k, (at, i)) in runs.iter().enumerate() {
             let county = &lookup.counties[*i];
             let end = runs.get(k + 1).map_or(leg_mi, |r| r.0);
-            let t = tally.entry(county.region).or_default();
+            let t = tally.entry(county.region.to_string()).or_default();
             t.miles += end - at;
+            if county.name.is_some() {
+                t.spoken_mi += end - at;
+            } else {
+                t.unspoken_mi += end - at;
+            }
             if k > 0 {
                 if county.name.is_some() {
                     t.spoken_lines += 1;
@@ -400,12 +502,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 if county.name.is_none() {
                     row.insert("spoken", Value::Bool(false));
                 }
-                let note = if county.region == "United States" {
-                    SOURCE
-                } else {
-                    SOURCE_CA
-                };
-                row.insert("source", Value::Str(note.to_string()));
+                // A Canadian run names its province, so the game can refuse
+                // it on ground across a provincial line or the border.
+                if county.region != "United States" {
+                    row.insert("province", Value::Str(county.region.to_string()));
+                }
+                row.insert("source", Value::Str(county.source.to_string()));
                 Value::Object(row)
             })
             .collect();
@@ -437,19 +539,52 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
     );
     println!("Lines crossed and miles by region (legs counted in both directions):");
+    let mut provinces = Object::new();
     for (region, t) in &tally {
         let per_100 = if t.miles > 0.0 {
             100.0 * t.spoken_lines as f64 / t.miles
         } else {
             0.0
         };
+        let share = |mi: f64| if t.miles > 0.0 { mi / t.miles } else { 0.0 };
+        let loud = if share(t.spoken_mi) < 0.5 && region != "United States" {
+            "  MOSTLY UNSPOKEN"
+        } else {
+            ""
+        };
         println!(
-            "  {region}: {:.0} mi, {} named lines ({per_100:.2} per 100 mi), {} into unnamed \
-             divisions; e.g. {}",
+            "  {region}: {:.0} mi, {:.0}% spoken, {:.0}% unspoken, {:.0}% missing{loud}; {} named \
+             lines ({per_100:.2} per 100 mi), {} into unnamed areas; e.g. {}",
             t.miles,
+            100.0 * share(t.spoken_mi),
+            100.0 * share(t.unspoken_mi),
+            100.0 * share(t.missing_mi),
             t.spoken_lines,
             t.silent_lines,
             t.samples.join(", ")
+        );
+        if region != "United States" {
+            provinces.insert(
+                region.clone(),
+                Value::Object(crate::pyobj! {
+                    "miles" => crate::world::layers::round(t.miles, 1),
+                    "spoken_share" => crate::world::layers::round(share(t.spoken_mi), 3),
+                    "unspoken_share" => crate::world::layers::round(share(t.unspoken_mi), 3),
+                    "missing_share" => crate::world::layers::round(share(t.missing_mi), 3),
+                }),
+            );
+        }
+    }
+    // The layer's meta row, rewritten by a whole-Canada run only.
+    if country.as_deref() == Some("CA") && only.is_none() && !provinces.is_empty() {
+        world.insert(
+            "ca_regions_bake",
+            Value::Object(crate::pyobj! {
+                "kind" => "read: the local area each Canadian mile lies in, from the \
+                           boundary files named in each run's source",
+                "provinces" => Value::Object(provinces),
+                "accessed" => "2026-12-22",
+            }),
         );
     }
     if !args.flag("write") {
@@ -501,12 +636,14 @@ mod tests {
                 record: "West County".into(),
                 name: Some("West County".into()),
                 region: "United States",
+                source: SOURCE,
                 shape: square(-1.0, 0.0),
             },
             County {
                 record: "East County".into(),
                 name: Some("East County".into()),
                 region: "United States",
+                source: SOURCE,
                 shape: square(0.0, 1.0),
             },
         ]);
