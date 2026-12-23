@@ -8522,6 +8522,12 @@ US-101 now runs all the way round the Olympic Peninsula.
       erased them on 2026-12-22; they are restored as recorded. A run
       limited to a few towns still replaces the file's last-batch record
       with its own, as the endpoint and local-approach files already do.
+- [ ] (Found along the way) A truck delivering into Forks from Aberdeen
+      does not hear the Collection board: it stands 1.9 miles out, inside
+      the last mile before the destination exit, where roadside lines wait
+      out the countdown. Trucks passing through Forks hear it. The city
+      limits leave no earlier legal place; hearing it on arrival needs a
+      rule change for boards inside the destination town.
 - [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
       Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
       the one Humptulips fuel point has no name. Add a stop when a source
