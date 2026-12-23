@@ -123,6 +123,24 @@ pub enum Apply {
     OutsideRefresh,
 }
 
+/// Which gate flags a ledger's records pin. A record holds one stretch of
+/// one layer, so it excuses only that layer's flags there: an exit sign
+/// pin says nothing about a speed limit, nor a village about an exit.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Covers {
+    /// Flags of the rules of this layer (a rule's `layer`), inside the
+    /// record's span or at its mile.
+    Layer(&'static str),
+    /// `name-changed` flags of the record's leg at its exit number
+    /// (`exit_ref`). The record carries no miles.
+    ExitSign,
+    /// `name-changed` flags of the record's leg about a landmark or a
+    /// village, never about an exit.
+    PlaceName,
+    /// No gate flag: the ledger corrects something no rule judges.
+    Nothing,
+}
+
 /// One corrections ledger under `data/world_source/corrections/`.
 #[derive(Debug)]
 pub struct Ledger {
@@ -133,6 +151,8 @@ pub struct Ledger {
     pub apply: Apply,
     /// A command that fails when the ledger no longer applies cleanly.
     pub check: Option<&'static [&'static str]>,
+    /// The flags its records pin.
+    pub covers: Covers,
 }
 
 pub const LEDGERS: &[Ledger] = &[
@@ -141,6 +161,7 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "speed-limits",
         apply: Apply::Command(&["speed-limit-corrections", "--write"]),
         check: Some(&["speed-limit-corrections", "--check"]),
+        covers: Covers::Layer("speed-limits"),
     },
     // Exit signs the exit tools read wrong: `osm-exits` and
     // `osm-exit-routes` rewrite them, so the ledger goes back on after both.
@@ -149,12 +170,14 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "exit-routes",
         apply: Apply::Command(&["exit-sign-corrections", "--write"]),
         check: Some(&["exit-sign-corrections", "--check"]),
+        covers: Covers::ExitSign,
     },
     Ledger {
         file: "restrictions.jsonl",
         layer: "restrictions",
         apply: Apply::ByLayer,
         check: None,
+        covers: Covers::Layer("restrictions"),
     },
     // Villages across wide water: `osm-villages` leaves these out on every
     // run, with or without `--water`, and a `--water` run rewrites them.
@@ -163,6 +186,7 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "villages",
         apply: Apply::ByLayer,
         check: None,
+        covers: Covers::PlaceName,
     },
     // Misspelt water names: `osm-water` reads it on every run. Its
     // rejections (a peak tagged as a pass) are read by `osm-landmarks` on
@@ -172,6 +196,7 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "water",
         apply: Apply::ByLayer,
         check: None,
+        covers: Covers::PlaceName,
     },
     // Spans the elevation mask must treat as a structure although
     // OpenStreetMap tags none: `dem-profile` reads it on every run.
@@ -180,6 +205,7 @@ pub const LEDGERS: &[Ledger] = &[
         layer: "dem-profile",
         apply: Apply::OutsideRefresh,
         check: None,
+        covers: Covers::Nothing,
     },
 ];
 

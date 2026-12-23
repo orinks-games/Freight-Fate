@@ -156,6 +156,9 @@ pub struct Flag {
     pub reading: String,
     /// What the map held there before.
     pub was: String,
+    /// The exit number, when the flag is about one exit's signs or the
+    /// exit itself. A pin from the exit sign ledger covers only its exit.
+    pub exit: Option<String>,
 }
 
 /// Contiguous sample runs that a rule picks out, keyed by the reading they
@@ -198,6 +201,7 @@ fn push(
         found
             .into_iter()
             .map(|(from_mi, to_mi, reading, was)| Flag {
+                exit: None,
                 rule,
                 leg: leg.to_string(),
                 from_mi,
@@ -365,6 +369,7 @@ pub fn restrictions(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
         };
         if !known && closes {
             out.push(Flag {
+                exit: None,
                 rule: &RESTRICTION_ON_NN,
                 leg: id.clone(),
                 from_mi: at,
@@ -442,6 +447,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
             });
         match matched {
             None => out.push(Flag {
+                exit: Some(key.clone()),
                 rule: &EXIT_GONE,
                 leg: id.clone(),
                 from_mi: at_mi(x),
@@ -450,6 +456,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
                 was: format!("exit {key}"),
             }),
             Some(n) if signs(n) != signs(x) => out.push(Flag {
+                exit: Some(key.clone()),
                 rule: if same_sign_words(x, n) {
                     &NAME_RESPELLED
                 } else {
@@ -484,6 +491,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         }
         if let Some(old) = old_marks.iter().find(|m| near(m)) {
             out.push(Flag {
+                exit: None,
                 rule: if place_key(&old.2) == place_key(name) {
                     &NAME_RESPELLED
                 } else {
@@ -509,6 +517,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
     for (at, name) in stop_names(base) {
         if !now.iter().any(|(_, n)| *n == name) {
             out.push(Flag {
+                exit: None,
                 rule: &STOP_GONE,
                 leg: id.clone(),
                 from_mi: at,
@@ -531,6 +540,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
 
 fn name_flag(leg: &str, at: f64, what: &str, name: &str) -> Flag {
     Flag {
+        exit: None,
         rule: &NAME_UNSAYABLE,
         leg: leg.to_string(),
         from_mi: at,

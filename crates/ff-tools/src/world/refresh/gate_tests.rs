@@ -4,6 +4,7 @@
 use serde_json::{json, Value};
 
 use super::gate::{self, Pin, Status};
+use super::layers::LEDGERS;
 use super::resolution::{FlagState, Resolution};
 use super::rules::{self, Flag};
 use super::tree::Tree;
@@ -271,17 +272,116 @@ fn flag(rule: &'static rules::Rule, from: f64, to: f64, reading: &str) -> Flag {
         to_mi: to,
         reading: reading.into(),
         was: "65 mph".into(),
+        exit: None,
+    }
+}
+
+/// A pin of the named ledger, with its row's `covers`.
+fn pin(ledger: &'static str, from_mi: f64, to_mi: f64, exit_ref: Option<&str>) -> Pin {
+    let row = LEDGERS.iter().find(|l| l.file == ledger).unwrap();
+    Pin {
+        ledger: row.file,
+        covers: row.covers,
+        leg: "a_oh_us:b_oh_us".into(),
+        from_mi,
+        to_mi,
+        exit_ref: exit_ref.map(str::to_string),
+    }
+}
+
+fn exit_flag(rule: &'static rules::Rule, at: f64, exit: &str) -> Flag {
+    Flag {
+        exit: Some(exit.into()),
+        ..flag(rule, at, at, &format!("exit {exit}: | Lebanon | OH 48"))
+    }
+}
+
+/// Each ledger row against a flag of every kind: which flags its pin
+/// excuses. A whole-leg pin (no miles) is the hard case.
+#[test]
+fn each_ledger_pins_only_the_flags_of_its_own_layer() {
+    let whole = (f64::NEG_INFINITY, f64::INFINITY);
+    let speed = flag(&rules::LONG_LOW, 20.0, 27.0, "35 mph");
+    let lanes = flag(&rules::ONE_LANE_INTERSTATE, 21.0, 21.5, "1 lane");
+    let low_bridge = flag(&rules::RESTRICTION_ON_NN, 22.0, 22.0, "low clearance 13 ft");
+    let sign = exit_flag(&rules::NAME_CHANGED, 23.0, "12");
+    let other_sign = exit_flag(&rules::NAME_CHANGED, 23.0, "14");
+    let gone = exit_flag(&rules::EXIT_GONE, 23.0, "12");
+    let river = flag(&rules::NAME_CHANGED, 24.0, 24.0, "river: Little Miami");
+    let all = [
+        &speed,
+        &lanes,
+        &low_bridge,
+        &sign,
+        &other_sign,
+        &gone,
+        &river,
+    ];
+    let rows: [(Pin, &[&Flag]); 6] = [
+        (pin("speed_limits.jsonl", 0.0, 60.0, None), &[&speed]),
+        (
+            pin("restrictions.jsonl", 21.75, 22.25, None),
+            &[&low_bridge],
+        ),
+        (
+            pin("exit_signs.jsonl", whole.0, whole.1, Some("12")),
+            &[&sign],
+        ),
+        (
+            pin("landmark_names.jsonl", whole.0, whole.1, None),
+            &[&river],
+        ),
+        (
+            pin("villages_across_water.jsonl", whole.0, whole.1, None),
+            &[&river],
+        ),
+        (pin("structures.jsonl", whole.0, whole.1, None), &[]),
+    ];
+    for (p, pinned) in &rows {
+        for f in all {
+            let want = pinned.iter().any(|g| std::ptr::eq(*g, f));
+            assert_eq!(
+                p.covers(f),
+                want,
+                "{} on {} {:?}",
+                p.ledger,
+                f.rule.name,
+                f.exit
+            );
+        }
+    }
+    assert_eq!(rows.len(), LEDGERS.len(), "a row for every ledger");
+}
+
+/// The two wrong pins the 2026-12-14 dry run showed: an exit sign change
+/// "pinned by villages_across_water.jsonl" and a vanished exit "pinned by
+/// restrictions.jsonl", both from records on the same leg.
+#[test]
+fn a_village_or_a_restriction_does_not_pin_an_exit() {
+    let pins = [
+        pin(
+            "villages_across_water.jsonl",
+            f64::NEG_INFINITY,
+            f64::INFINITY,
+            None,
+        ),
+        pin("restrictions.jsonl", 22.75, 23.25, None),
+    ];
+    let sign = exit_flag(&rules::NAME_CHANGED, 23.0, "12");
+    let gone = exit_flag(&rules::EXIT_GONE, 23.0, "12");
+    for f in [&sign, &gone] {
+        assert_eq!(
+            gate::status(f, &pins, &[]),
+            Status::State(FlagState::Open),
+            "{}",
+            f.rule.name
+        );
     }
 }
 
 #[test]
 fn a_pin_covers_a_flag_inside_its_span_only() {
-    let pins = [Pin {
-        ledger: "speed_limits.jsonl",
-        leg: "a_oh_us:b_oh_us".into(),
-        from_mi: 20.0,
-        to_mi: 27.0,
-    }];
+    let pins = [pin("speed_limits.jsonl", 20.0, 27.0, None)];
     let inside = flag(&rules::LONG_LOW, 20.0, 27.0, "35 mph");
     assert_eq!(
         gate::status(&inside, &pins, &[]),
@@ -301,7 +401,7 @@ fn a_pin_covers_a_flag_inside_its_span_only() {
 }
 
 #[test]
-fn a_rejected_reading_stays_rejected_and_a_new_one_flags() {
+fn a_rejected_reading_found_again_fails_and_a_new_one_flags() {
     let res = Resolution {
         rule: "long-low-posting".into(),
         leg: "a_oh_us:b_oh_us".into(),
@@ -311,10 +411,37 @@ fn a_rejected_reading_stays_rejected_and_a_new_one_flags() {
         state: FlagState::Rejected,
         raw: Default::default(),
     };
+    // Found again, the rejected reading is still in the map: it fails,
+    // and the report names the ledger that can hold the old value.
     let same = flag(&rules::LONG_LOW, 20.2, 27.1, "35 mph");
+    let status = gate::status(&same, &[], std::slice::from_ref(&res));
     assert_eq!(
-        gate::status(&same, &[], std::slice::from_ref(&res)),
-        Status::State(FlagState::Rejected)
+        status,
+        Status::StillShips(FlagState::Rejected, Some("speed_limits.jsonl"))
+    );
+    assert!(status
+        .word()
+        .contains("pin the old value in speed_limits.jsonl"));
+    // Kept with no source on a layer no ledger holds (lanes): it fails, and
+    // says no ledger can keep the old value yet.
+    let lane_res = Resolution {
+        rule: "one-lane-interstate".into(),
+        reading: "1 lane".into(),
+        state: FlagState::KeptNoSource,
+        ..res.clone()
+    };
+    let lane = flag(&rules::ONE_LANE_INTERSTATE, 21.0, 21.5, "1 lane");
+    let status = gate::status(&lane, &[], std::slice::from_ref(&lane_res));
+    assert_eq!(status, Status::StillShips(FlagState::KeptNoSource, None));
+    assert!(status.word().contains("no corrections ledger"));
+    // A confirmed reading ships as read and passes.
+    let confirmed = Resolution {
+        state: FlagState::Confirmed,
+        ..res.clone()
+    };
+    assert_eq!(
+        gate::status(&same, &[], &[confirmed]),
+        Status::State(FlagState::Confirmed)
     );
     let other = flag(&rules::LONG_LOW, 20.2, 27.1, "30 mph");
     assert_eq!(
@@ -350,7 +477,8 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     assert_eq!(result.failing(), 1);
     assert!((result.stats.limit_changed_mi - 7.0).abs() < 0.11);
 
-    // Rejected by a reader and a second reader: the run passes.
+    // Rejected by a reader and a second reader, but the reading is still
+    // in the map: the run still fails, now on the refused reading.
     let line = json!({"rule": "long-low-posting", "leg": "a_oh_us:b_oh_us", "from_mi": 20.0,
         "to_mi": 27.0, "reading": "35 mph", "state": "rejected",
         "reason": "Ohio DOT posts 65 here", "reader": "one", "second_reader": "two"});
@@ -360,7 +488,16 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     )
     .unwrap();
     let result = gate::compare(&Tree::Dir(old.clone()), &Tree::Dir(new.clone())).unwrap();
-    assert_eq!(result.failing(), 0);
+    assert_eq!(result.failing(), 1);
+    assert!(matches!(
+        result.found[0].status,
+        Status::StillShips(FlagState::Rejected, Some("speed_limits.jsonl"))
+    ));
+
+    // A rejected report-only flag that still ships fails too.
+    let mut f = result.found[0].clone();
+    f.flag.rule = &rules::DROP_10;
+    assert!(f.fails());
 
     // A ledger record on the span pins it instead.
     std::fs::remove_file(new.join("corrections/refresh_flags.jsonl")).unwrap();
