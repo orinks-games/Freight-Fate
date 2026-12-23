@@ -13493,6 +13493,11 @@ msgstr ""
 msgid "at {name} in {city}"
 msgstr ""
 
+#. placeholders: {name}, {state}
+#: crates/ff-core/src/models/home_base.rs
+msgid "at {name} in {state}"
+msgstr ""
+
 #. placeholders: {city}
 #: crates/ff-core/src/models/home_base.rs
 msgid "in the {city} service area"
@@ -27521,6 +27526,11 @@ msgstr ""
 #. one clause of a longer line
 #: crates/freight-fate/src/states/career_stats.rs
 msgid "top level"
+msgstr ""
+
+#. placeholders: {city}
+#: crates/freight-fate/src/states/career_stats.rs
+msgid "Location: {city}"
 msgstr ""
 
 #. placeholders: {level}, {f}, {next}

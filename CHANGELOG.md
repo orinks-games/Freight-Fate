@@ -14,6 +14,7 @@
 
 ### Added
 
+- **Career stats now opens on where you are, such as “Location: Halifax, Nova Scotia.”** The Continue row names the state or province too.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
 - **Toggle pedals lets you keep gas or brake on without holding the control.** Press the same pedal again to release it.
 - **Delete account in the Online menu opens the orinks.net account deletion page.**

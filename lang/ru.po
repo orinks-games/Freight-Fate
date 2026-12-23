@@ -12113,6 +12113,10 @@ msgstr "у {name}"
 msgid "at {name} in {city}"
 msgstr "{name}, {city}"
 
+#. placeholders: {name}, {state}
+msgid "at {name} in {state}"
+msgstr "{name}, {state}"
+
 #. placeholders: {city}
 msgid "in the {city} service area"
 msgstr "в зоне обслуживания {city}"
@@ -24442,6 +24446,10 @@ msgstr ", высший уровень"
 #. one clause of a longer line
 msgid "top level"
 msgstr "высший уровень"
+
+#. placeholders: {city}
+msgid "Location: {city}"
+msgstr "Местоположение: {city}"
 
 #. placeholders: {level}, {f}, {next}
 msgid "Level {level} driver, {f} experience{next}"

@@ -5159,6 +5159,9 @@ Each release after 2.0 carries one feature.
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
+- Where you are between drives (owner, 2026-12-22): the Continue row
+  names the state or province ("in Halifax, Nova Scotia"), and Career
+  stats opens on a Location line. Done 2026-12-22.
 
 **After 2.0** (owner, 2026-12-09)
 
