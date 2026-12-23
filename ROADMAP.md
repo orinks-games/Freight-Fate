@@ -62,6 +62,7 @@ bookmarks usable.
 - [x] (Found along the way) Music or a podcast from another app stopped when the game started on iPhone (player report, 2026-12-03). The iPhone and iPad sound session now always mixes with other apps; there is no switch. Android requests no audio focus and desktop shares the device.
 - [x] (Found along the way) iPhone and iPad: the drive and its sound keep running with the screen locked or another app open. Calls, audio interruptions and unplugging headphones still pause the drive. The game checkpoints the background drive for recovery.
 - [ ] (Found along the way) Check background driving on an iPhone: lock the screen, switch to another app, listen to other audio alongside the cab, take a call with VoiceOver on, and reopen after swiping the game away.
+- [ ] (Found along the way) Alt+5 does not name First Nations reserves in Canada, and the census is checked against current lists only on the roads built so far; see [Canadian regions](#december-22-canadian-regions-on-alt5).
 - [x] (Found along the way) A scenario's `market_seed` set the seed but kept the multipliers a fresh career drew from an unseeded one, so one board script paid differently on each run of one build (360 and 392 dollars for the same Haines load). A scenario now builds the market from its seed. Fixed 2026-12-01.
 - [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
 - [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
@@ -5423,16 +5424,25 @@ county lines.
       British Columbia speaks its regional districts by the names the
       Province gives them. Alberta, Saskatchewan and Manitoba speak their
       municipalities: counties, municipal districts, rural municipalities,
-      cities and towns, never a numbered census division. Ontario speaks
+      cities, towns and villages, never a numbered census division. Ontario speaks
       its counties, regions and districts, and its single-tier cities from
       the province's own list ("the City of Toronto", "the City of
       Kingston"). Quebec speaks its regional county municipalities from the
-      province's own boundaries, and a city in an equivalent territory by
-      its name ("Laval", "Montréal"). New Brunswick, Nova Scotia and Prince
+      province's own boundaries, and the municipality inside a territory
+      equivalent to one by its name ("Laval", "Montréal", "Québec City"). New Brunswick, Nova Scotia and Prince
       Edward Island speak their counties. Yukon, the Northwest Territories
       and Newfoundland and Labrador have no county level and say so.
 - [x] Each province has its own line where nothing is known ("No regional
-      district known here.", "No municipality known here.").
+      district known here.", "No municipality known here."). Ground on
+      record with no municipality (a First Nations reserve, unorganized
+      land) is not a gap: "No municipality here.", or in Quebec "No regional
+      county municipality here." (director's rulings, 2026-12-23).
+- [x] Villages are named, checked against Alberta's 2026 municipal codes
+      and Elections Saskatchewan's directory of communities; three villages
+      in the 2021 census have dissolved since (Hythe, Findlater, Plunkett)
+      and read as the municipality that took each in. Alberta's counties use Alberta's own form ("the
+      County of Newell"). Numbers are spelled ("Improvement District
+      Number 9, Banff").
 - [x] A run never answers across the border or a provincial line: each
       Canadian run names its province, and the key checks it against the
       ground under the truck. A load screen refuses a run that contradicts
@@ -5442,18 +5452,20 @@ county lines.
       copies), Quebec's Découpages administratifs 1:100 000, B.C.'s ABMS
       Regional Districts layer for names, and Ontario's list of
       municipalities. B.C.'s census lines were checked against the
-      Province's own layer on 116 legs: the same areas in the same order,
-      and no line more than 1.7 miles apart (the Coquihalla Connector).
-- [x] Spoken share of Canadian miles (`meta.ca_regions_bake`): British
-      Columbia, Ontario, New Brunswick, Nova Scotia and Prince Edward
-      Island 100 percent; Saskatchewan 99; Alberta 98; Quebec 93; Manitoba
-      69. The unspoken rest is villages, First Nations reserves and
-      unorganized land, kept on record (Manitoba's unorganized north on
-      Highway 6 is most of its share). No Canadian mile is missing.
-- [ ] (Found along the way) Villages, summer villages, resort and northern
-      villages, First Nations reserves and settlements, Métis settlements,
-      local government districts and unorganized areas are recorded but
-      silent. They wait for a director's ruling on what to say over them.
+      Province's own layer on 116 legs: the same areas in the same order
+      except on the four Fort Nelson legs, where the Province's layer has no
+      Northern Rockies Regional Municipality, and no line more than 1.7
+      miles apart (Kelowna to Merritt).
+- [x] Named share of Canadian miles (`meta.ca_regions_bake`): British
+      Columbia, Saskatchewan, Ontario, New Brunswick, Nova Scotia and
+      Prince Edward Island 100 percent; Quebec 99; Alberta 98; Manitoba 72.
+      The rest is First Nations reserves and unorganized land (Manitoba's
+      unorganized north on Highway 6 is most of its share).
+- [ ] (Found along the way) First Nations reserves and settlements are
+      on record but not named. Naming them waits for a ruling.
+- [ ] (Found along the way) The 2021 census is checked against current
+      provincial lists only for the villages on the game's roads, and only
+      in Alberta and Saskatchewan. A new road there needs the same check.
 - [ ] (Found along the way) A truck in the first or last tenth of a mile
       past a provincial line or the border can hear the missing line,
       where the crossing and the area line are placed a sample apart.

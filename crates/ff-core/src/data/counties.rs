@@ -30,7 +30,7 @@ pub struct CountyRun {
     /// "Richmond City".
     pub name: String,
     pub source: String,
-    /// False for an area kept on record but not spoken (a prairie village,
+    /// False for an area kept on record but not spoken (an unorganized area,
     /// a First Nations reserve, a numbered census division): the run still
     /// ends the one before it, but the location key has no name to say.
     pub spoken: bool,
@@ -191,8 +191,9 @@ fn has_no_counties(province: &str) -> bool {
 pub enum LocalArea<'a> {
     /// An area by its spoken name: "In {name}."
     Named(&'a str),
-    /// An area on record that is not spoken (a village, a reserve).
-    /// `province` is empty in the United States.
+    /// Ground on record as outside any area at this level (an unorganized
+    /// division, a reserve, Montréal's water territory): "No municipality
+    /// here." `province` is empty in the United States.
     Unspoken { province: &'a str },
     /// The province or territory has no county level.
     NoneAtThisLevel { province: &'a str },
@@ -232,7 +233,14 @@ impl LocalArea<'_> {
                 }
                 _ => "Newfoundland and Labrador has no counties.".to_string(),
             },
-            LocalArea::Unspoken { province } | LocalArea::Missing { province } => match *province {
+            LocalArea::Unspoken { province } => match *province {
+                "Alberta" | "Saskatchewan" | "Manitoba" => "No municipality here.".to_string(),
+                "Quebec" => "No regional county municipality here.".to_string(),
+                // No other province records such ground; if one ever does,
+                // the gap line is still true.
+                _ => LocalArea::Missing { province }.line(),
+            },
+            LocalArea::Missing { province } => match *province {
                 "British Columbia" => "No regional district known here.",
                 "Alberta" | "Saskatchewan" | "Manitoba" => "No municipality known here.",
                 "Ontario" => "No county or district known here.",
@@ -275,7 +283,7 @@ pub fn local_area<'a>(run: Option<&'a CountyRun>, ground: &'a str) -> LocalArea<
 
 /// The local area of a city, from what each of its legs says where it
 /// leaves the city: the answer most of them give. A city on a line can
-/// answer from either side; the majority is its centre, so a village on the
+/// answer from either side; the majority is its centre, so a town on the
 /// map is not named by the rural municipality one road leaves through. The
 /// first answer to reach the top count wins a tie, so the answer follows
 /// the map's leg order and never changes between presses. With no area on
@@ -369,7 +377,8 @@ mod tests {
             "British Columbia",
             true,
         );
-        let village = run("Duchess (VL)", "Alberta", false);
+        let reserve = run("Stoney 142, 143, 144 (IRI)", "Alberta", false);
+        let qc_reserve = run("Pessamit (R)", "Quebec", false);
         let us = run("Whatcom County", "", true);
         let yukon = run("Yukon", "Yukon", false);
         let mut refused = run("Orleans Parish", "Quebec", true);
@@ -411,13 +420,20 @@ mod tests {
                 },
                 "No municipality known here.",
             ),
+            // Ground on record with no municipality is not a gap.
             (
-                Some(&village),
+                Some(&reserve),
                 "Alberta",
                 LocalArea::Unspoken {
                     province: "Alberta",
                 },
-                "No municipality known here.",
+                "No municipality here.",
+            ),
+            (
+                Some(&qc_reserve),
+                "Quebec",
+                LocalArea::Unspoken { province: "Quebec" },
+                "No regional county municipality here.",
             ),
             (
                 Some(&yukon),
@@ -503,13 +519,13 @@ mod tests {
             city_local_area([rocky_view, calgary], "Alberta"),
             rocky_view
         );
-        // A village is not named by the neighbour one road leaves through.
-        let village = LocalArea::Unspoken {
+        // A reserve is not named by the neighbour one road leaves through.
+        let reserve = LocalArea::Unspoken {
             province: "Alberta",
         };
         assert_eq!(
-            city_local_area([village, rocky_view, village], "Alberta"),
-            village
+            city_local_area([reserve, rocky_view, reserve], "Alberta"),
+            reserve
         );
         assert_eq!(
             city_local_area([LocalArea::Missing { province: "Yukon" }], "Yukon"),

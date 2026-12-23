@@ -115,11 +115,65 @@ fn test_county_key_names_a_saskatchewan_rural_municipality() {
 }
 
 #[test]
-fn test_county_key_is_silent_over_a_prairie_village() {
-    // Kenaston, a village, from mile 50.8 to 51.3.
+fn test_county_key_names_a_prairie_village() {
+    // Kenaston, a village, from mile 50.8 to 51.3 (director's ruling,
+    // 2026-12-23: villages are municipalities and are named).
     assert_eq!(
         county_line("saskatoon_sk_ca", "regina_sk_ca", 51.0),
-        "No municipality known here."
+        "In the Village of Kenaston."
+    );
+    // Beiseker on Highway 9.
+    assert_eq!(
+        county_line("calgary_ab_ca", "hanna_ab_ca", 47.5),
+        "In the Village of Beiseker."
+    );
+}
+
+#[test]
+fn test_county_key_says_a_reserve_has_no_municipality() {
+    // Stoney 142, 143, 144 on Highway 1 west of Calgary: on record with no
+    // municipality, which is not a gap in the data.
+    assert_eq!(
+        county_line("calgary_ab_ca", "golden_bc_ca", 40.0),
+        "No municipality here."
+    );
+    // Pessamit on Route 138.
+    assert_eq!(
+        county_line("baie_comeau_qc_ca", "saguenay_qc_ca", 30.0),
+        "No regional county municipality here."
+    );
+}
+
+#[test]
+fn test_county_key_names_the_eeyou_istchee_james_bay_territory() {
+    assert_eq!(
+        county_line("chibougamau_qc_ca", "val_d_or_qc_ca", 90.0),
+        "In the Eeyou Istchee James Bay Territory."
+    );
+}
+
+#[test]
+fn test_county_key_spells_the_number_and_drops_brackets() {
+    assert_eq!(
+        county_line("hanna_ab_ca", "calgary_ab_ca", 4.0),
+        "In Special Area Number 2."
+    );
+    // The census splits the Rural Municipality of Mountain in two.
+    assert_eq!(
+        county_line("dauphin_mb_ca", "swan_river_mb_ca", 60.0),
+        "In the Rural Municipality of Mountain."
+    );
+}
+
+#[test]
+fn test_county_key_names_a_local_government_district_and_senneville() {
+    assert_eq!(
+        county_line("thompson_mb_ca", "grand_rapids_mb_ca", 10.0),
+        "In the Local Government District of Mystery Lake."
+    );
+    assert_eq!(
+        county_line("montreal_qc_ca", "ottawa_on_ca", 23.5),
+        "In Senneville."
     );
 }
 
@@ -193,7 +247,7 @@ fn test_county_key_says_newfoundland_has_none() {
 fn test_county_key_stops_at_the_alberta_line_in_both_directions() {
     let (bc, ab) = (
         "In the Columbia Shuswap Regional District.",
-        "In Improvement District No. 9 Banff.",
+        "In Improvement District Number 9, Banff.",
     );
     assert_eq!(county_line("golden_bc_ca", "calgary_ab_ca", 44.0), bc);
     assert_eq!(county_line("golden_bc_ca", "calgary_ab_ca", 46.0), ab);
