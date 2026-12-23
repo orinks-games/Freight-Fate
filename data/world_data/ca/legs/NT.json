@@ -430,6 +430,22 @@
             "osm": "way/144053103",
             "source": "Name read from the curated sheet (Government of the Northwest Territories, Infrastructure, Deh Cho Bridge (1,045 m)); span derived by projecting its ways (way/144053103) onto the leg's archived road, rescaled to leg miles (curated, 3494 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 73.3,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -877,7 +893,37 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-27.06:1, 27.06-28.52:2, 28.52-33.26:1, 33.26-35.93:2, 35.93-37.96:1, 37.96-38.36:2, 38.36-38.56:1, 38.56-38.86:2, 38.86-54.79:1, 54.79-55.0:2, 55.0-56.28:1, 56.28-57.4:2, 57.4-59.63:1, 59.63-60.14:2, 60.14-68.76:1, 68.76-70.49:2, 70.49-75.71:1, 75.71-76.87:2, 76.87-87.75:1, 87.75-89.86:2, 89.86-91.56:1, 91.56-93.27:2, 93.27-103.59:1, 103.59-105.0:2, 105.0-111.39:1, 111.39-112.71:2, 112.71-114.78:1, 114.78-116.3:2, 116.3-117.21:1, 117.21-120.37:2, 120.37-122.27:3, 122.27-130.2:2, 130.2-140.81:1, 140.81-140.93:2, 140.93-169.88:1, 169.88-171.19:2, 171.19-188.39:1, 188.39-188.71:2, 188.71-189.14:1, 189.14-191.0:2"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 69.8,
+            "name": "Region 6",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 127.3,
+            "name": "Region 3",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 132.9,
+            "name": "Region 6",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -1298,6 +1344,22 @@
             "curated": true,
             "osm": "way/144053103",
             "source": "Name read from the curated sheet (Government of the Northwest Territories, Infrastructure, Deh Cho Bridge (1,045 m)); span derived by projecting its ways (way/144053103) onto the leg's archived road, rescaled to leg miles (curated, 3494 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 30.7,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -1853,7 +1915,175 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-14.95:1, 14.95-21.96:2, 21.96-21.98:1, 21.98-22.08:2, 22.08-22.27:1, 22.27-23.41:2, 23.41-102.15:1, 102.15-103.56:2, 103.56-104.06:1, 104.06-104.16:2, 104.16-111.86:1, 111.86-112.16:2, 112.16-114.8:1, 114.8-116.84:2, 116.84-131.84:1, 131.84-133.27:2, 133.27-137.09:1, 137.09-139.39:2, 139.39-139.59:3, 139.59-140.3:2, 140.3-141.51:1, 141.51-143.02:2, 143.02-143.42:1, 143.42-144.16:2, 144.16-147.84:1, 147.84-148.34:2, 148.34-149.75:1, 149.75-151.6:2, 151.6-158.89:1, 158.89-160.75:2, 160.75-160.95:1, 160.95-164.2:2, 164.2-164.81:1, 164.81-167.14:2, 167.14-168.61:1, 168.61-168.81:2, 168.81-169.42:1, 169.42-178.32:2, 178.32-178.92:1, 178.92-179.02:2, 179.02-179.22:1, 179.22-179.92:2, 179.92-192.0:1"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 38.1,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 38.6,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 39.2,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 40.9,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 41.8,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 42.7,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 43.1,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 43.5,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 43.6,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 44.3,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 49.4,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 49.8,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 51.0,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 51.7,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 55.3,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 55.6,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 61.6,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 62.7,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 67.5,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 69.7,
+            "name": "Region 5",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 70.2,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 72.4,
+            "name": "Mackenzie County",
+            "province": "Alberta",
+            "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
+          },
+          {
+            "at_mi": 188.8,
+            "name": "the Town of High Level",
+            "province": "Alberta",
+            "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -2284,7 +2514,37 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-1.86:2, 1.86-2.28:1, 2.28-2.69:2, 2.69-19.73:1, 19.73-21.13:2, 21.13-49.74:1, 49.74-50.19:2, 50.19-60.8:1, 60.8-64.13:2, 64.13-66.07:1, 66.07-68.65:2, 68.65-70.63:3, 70.63-73.79:2, 73.79-74.7:1, 74.7-76.22:2, 76.22-78.29:1, 78.29-79.51:2, 79.51-86.04:1, 86.04-87.38:2, 87.38-97.73:1, 97.73-99.44:2, 99.44-101.14:1, 101.14-103.25:2, 103.25-114.08:1, 114.08-115.2:2, 115.2-120.51:1, 120.51-122.24:2, 122.24-130.83:1, 130.83-131.46:2, 131.46-133.63:1, 133.63-134.63:2, 134.63-135.99:1, 135.99-136.21:2, 136.21-152.13:1, 152.13-152.43:2, 152.43-152.64:1, 152.64-153.04:2, 153.04-155.04:1, 155.04-157.79:2, 157.79-162.44:1, 162.44-163.92:2, 163.92-191.0:1"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Region 6",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 58.1,
+            "name": "Region 3",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 63.7,
+            "name": "Region 6",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 121.2,
+            "name": "Region 4",
+            "spoken": false,
+            "province": "Northwest Territories",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."

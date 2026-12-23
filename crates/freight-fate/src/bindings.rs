@@ -471,7 +471,7 @@ const TABLE: &[Row] = &[
     (
         Action::PlaceCounty,
         "place_county",
-        "The county",
+        "The county or regional district",
         &[Chord::alt(Key::Num5), Chord::alt(Key::Kp5)],
         &[],
     ),

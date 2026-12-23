@@ -40,6 +40,7 @@
 - **Newfoundland is on the map, with eight towns from Port aux Basques to St. John's.** Marine Atlantic sails from North Sydney all year, and to Argentia in summer.
 - **Canadian ferry fares are spoken in Canadian dollars, then US dollars.** A Canadian crossing over 5 hours is logged as sleeper berth.
 - **Four more border crossings are open: the Peace Bridge, the Seaway International Bridge, Ogdensburg-Prescott and Edmundston-Madawaska.** Fort Erie, Prescott, Massena, Ogdensburg and Madawaska take deliveries.
+- **Alt+5 in Canada names your regional district, municipality, county or regional county municipality.** Yukon, the Northwest Territories and Newfoundland and Labrador have none.
 - **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
 - **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
 - **More than 500 new roads link nearby cities across the lower 48.** Thirty-six towns join the map, including Cape May, Galveston and Joliet.

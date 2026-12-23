@@ -1071,6 +1071,20 @@
             "lanes": 1,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Gloucester County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 25.2,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -1384,6 +1398,12 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Madawaska County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 1.1,
             "name": "Aroostook County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
@@ -3144,6 +3164,26 @@
             "aadt": 12000.0,
             "lanes": 2,
             "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2023 to 2025. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Madawaska County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 12.1,
+            "name": "the T\u00e9miscouata Regional County Municipality",
+            "province": "Quebec",
+            "source": "Read: Quebec's D\u00e9coupages administratifs 1:100 000 (Minist\u00e8re des Ressources naturelles et des For\u00eats, CC BY 4.0, mrc_s and munic_s dated 2026-12-15), read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). An Indigenous territory, or a municipality other than a city inside an equivalent territory, is kept with spoken false."
+          },
+          {
+            "at_mi": 55.9,
+            "name": "the Rivi\u00e8re-du-Loup Regional County Municipality",
+            "province": "Quebec",
+            "source": "Read: Quebec's D\u00e9coupages administratifs 1:100 000 (Minist\u00e8re des Ressources naturelles et des For\u00eats, CC BY 4.0, mrc_s and munic_s dated 2026-12-15), read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). An Indigenous territory, or a municipality other than a city inside an equivalent territory, is kept with spoken false."
           }
         ]
       },
@@ -5386,6 +5426,26 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Madawaska County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 37.0,
+            "name": "Victoria County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 72.4,
+            "name": "Carleton County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -7252,6 +7312,20 @@
             "aadt": 3000.0,
             "lanes": 1,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 30.5,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -9242,6 +9316,38 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 6.8,
+            "name": "Sunbury County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 27.5,
+            "name": "Queens County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 66.7,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 81.2,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -11209,6 +11315,38 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 6.8,
+            "name": "Sunbury County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 28.4,
+            "name": "Queens County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 46.5,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 57.0,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -12532,6 +12670,20 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 49.4,
+            "name": "Carleton County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -13569,6 +13721,20 @@
             "aadt": 4500.0,
             "lanes": 1,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 22.7,
+            "name": "Gloucester County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -15509,6 +15675,20 @@
             "lanes": 1,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 78.6,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -17131,6 +17311,26 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 21.4,
+            "name": "Kent County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 72.4,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -18234,6 +18434,20 @@
             "aadt": 15500.0,
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 36.4,
+            "name": "Cumberland County",
+            "province": "Nova Scotia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -20207,6 +20421,38 @@
             "lanes": 2,
             "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 59.1,
+            "name": "Prince County",
+            "province": "Prince Edward Island",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 78.2,
+            "name": "Queens County",
+            "province": "Prince Edward Island",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 79.4,
+            "name": "Prince County",
+            "province": "Prince Edward Island",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 79.9,
+            "name": "Queens County",
+            "province": "Prince Edward Island",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -22170,6 +22416,38 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 31.5,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 45.9,
+            "name": "Queens County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 85.0,
+            "name": "Sunbury County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 104.7,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -23697,6 +23975,26 @@
             "aadt": 8500.0,
             "lanes": 1,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 18.5,
+            "name": "Kent County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 69.8,
+            "name": "Northumberland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -25806,6 +26104,26 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 34.0,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 91.3,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -27292,6 +27610,20 @@
             "aadt": 8500.0,
             "lanes": 1,
             "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 59.2,
+            "name": "Prince County",
+            "province": "Prince Edward Island",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -29187,6 +29519,38 @@
             "aadt": 28000.0,
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 11.9,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 22.4,
+            "name": "Queens County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 40.5,
+            "name": "Sunbury County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 62.7,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -31249,6 +31613,26 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 6.7,
+            "name": "Kings County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 63.8,
+            "name": "Westmorland County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -32975,6 +33359,20 @@
             "aadt": 4000.0,
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 23.0,
+            "name": "Charlotte County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -35312,6 +35710,12 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Charlotte County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 6.6,
             "name": "Washington County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           },
@@ -37100,6 +37504,20 @@
             "aadt": 27000.0,
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Charlotte County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 47.0,
+            "name": "Saint John County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -39273,6 +39691,12 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Carleton County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 10.1,
             "name": "Aroostook County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           },
@@ -41586,6 +42010,26 @@
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Carleton County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 34.6,
+            "name": "Victoria County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 70.0,
+            "name": "Madawaska County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -42926,6 +43370,20 @@
             "aadt": 9500.0,
             "lanes": 2,
             "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Carleton County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 13.9,
+            "name": "York County",
+            "province": "New Brunswick",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },

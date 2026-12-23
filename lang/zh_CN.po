@@ -4543,6 +4543,123 @@ msgstr "{from_city}到{to_city}：{py_str_float} 处的县段没有名称"
 msgid "source"
 msgstr "source"
 
+# leave empty: a data check or load error message, never spoken
+msgid "province"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Census Area"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " City and Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Parish"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run with a US county form"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run in a province the leg never enters"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a US county on a leg that never leaves Canada"
+msgstr ""
+
+msgid "Alberta"
+msgstr "艾伯塔省"
+
+msgid "British Columbia"
+msgstr "不列颠哥伦比亚省"
+
+msgid "Manitoba"
+msgstr "曼尼托巴省"
+
+msgid "New Brunswick"
+msgstr "新不伦瑞克省"
+
+msgid "Newfoundland and Labrador"
+msgstr "纽芬兰与拉布拉多省"
+
+msgid "Nova Scotia"
+msgstr "新斯科舍省"
+
+msgid "Northwest Territories"
+msgstr "西北地区"
+
+msgid "Ontario"
+msgstr "安大略省"
+
+msgid "Prince Edward Island"
+msgstr "爱德华王子岛省"
+
+msgid "Quebec"
+msgstr "Quebec"
+
+msgid "Saskatchewan"
+msgstr "萨斯喀彻温省"
+
+msgid "Yukon"
+msgstr "育空地区"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "named"
+msgstr ""
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "unspoken"
+msgstr ""
+
+msgid "none"
+msgstr "none"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "missing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "In {name}."
+msgstr "在{name}。"
+
+msgid "Yukon has no counties."
+msgstr "育空地区没有县。"
+
+msgid "The Northwest Territories have no counties."
+msgstr "西北地区没有县。"
+
+msgid "Newfoundland and Labrador has no counties."
+msgstr "纽芬兰与拉布拉多省没有县。"
+
+msgid "No municipality here."
+msgstr "这里不属于任何市镇。"
+
+msgid "No regional county municipality here."
+msgstr "这里不属于任何地区县级市。"
+
+msgid "No regional district known here."
+msgstr "这里不知道是哪个地区区。"
+
+msgid "No municipality known here."
+msgstr "这里不知道是哪个市镇。"
+
+msgid "No county or district known here."
+msgstr "这里不知道是哪个县或区。"
+
+msgid "No regional county municipality known here."
+msgstr "这里不知道是哪个地区县级市。"
+
+msgid "No county known here."
+msgstr "这里不知道是哪个县。"
+
 msgid "motorway"
 msgstr "motorway"
 
@@ -5101,9 +5218,6 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-msgid "Northwest Territories"
-msgstr "西北地区"
-
 msgid "the Northwest Territories"
 msgstr "Northwest Territories"
 
@@ -5176,41 +5290,8 @@ msgstr "西南部沙漠"
 msgid "the Pacific Northwest"
 msgstr "太平洋西北部"
 
-msgid "Alberta"
-msgstr "艾伯塔省"
-
-msgid "British Columbia"
-msgstr "不列颠哥伦比亚省"
-
-msgid "Manitoba"
-msgstr "曼尼托巴省"
-
-msgid "New Brunswick"
-msgstr "新不伦瑞克省"
-
-msgid "Newfoundland and Labrador"
-msgstr "纽芬兰与拉布拉多省"
-
-msgid "Nova Scotia"
-msgstr "新斯科舍省"
-
-msgid "Ontario"
-msgstr "安大略省"
-
-msgid "Prince Edward Island"
-msgstr "爱德华王子岛省"
-
-msgid "Quebec"
-msgstr "Quebec"
-
-msgid "Saskatchewan"
-msgstr "萨斯喀彻温省"
-
 msgid "Nunavut"
 msgstr "努纳武特地区"
-
-msgid "Yukon"
-msgstr "育空地区"
 
 # same as English
 msgid "Richardson Highway"
@@ -5838,9 +5919,6 @@ msgstr "unknown"
 
 msgid "no truck parking"
 msgstr "没有卡车停车位"
-
-msgid "none"
-msgstr "none"
 
 msgid "curated"
 msgstr "curated"
@@ -19669,8 +19747,8 @@ msgstr "所在城镇"
 msgid "The direction"
 msgstr "行驶方向"
 
-msgid "The county"
-msgstr "县"
+msgid "The county or regional district"
+msgstr "县或地区区"
 
 msgid "Engine brake"
 msgstr "发动机制动"
@@ -28436,10 +28514,11 @@ msgstr "{route} 进度、剩余距离和你的位置。"
 #. placeholders: {place_state}, {place_road}, {place_town}, {place_direction}, {place_county}
 msgid ""
 "{place_state} the state, {place_road} the road, {place_town} the town or "
-"the nearest one, {place_direction} the direction, {place_county} the county."
+"the nearest one, {place_direction} the direction, {place_county} the county "
+"or, in Canada, the regional district or municipality."
 msgstr ""
 "{place_state} 州，{place_road} 道路，{place_town} 城镇或最近的城镇，{place_direction} "
-"方向，{place_county} 县。"
+"方向，{place_county} 县，在加拿大则是地区区或市镇。"
 
 msgid "The keypad numbers work the same way."
 msgstr "小键盘数字键也一样。"
@@ -34054,10 +34133,6 @@ msgid "No town near here."
 msgstr "附近没有城镇。"
 
 #. placeholders: {name}
-msgid "In {name}."
-msgstr "在{name}。"
-
-#. placeholders: {name}
 msgid "Nearest town: {name}."
 msgstr "最近的城镇：{name}。"
 
@@ -34066,13 +34141,6 @@ msgstr "在城市街道上。这里没有方向标志。"
 
 msgid "No signed direction here."
 msgstr "这里没有方向标志。"
-
-msgid "No county known here."
-msgstr "这里不知道是哪个县。"
-
-#. placeholders: {county}
-msgid "In {county}."
-msgstr "在{county}。"
 
 #. placeholders: {target}
 msgid "At {target}."
@@ -45014,20 +45082,22 @@ msgstr "小键盘上对应的键也可以用。"
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality."
 msgstr ""
 "{control_place_state}读出州，{control_place_road}读出道路，{control_place_town}读出城镇或最"
-"近的城镇，{control_place_direction}读出方向，{control_place_county}读出县。"
+"近的城镇，{control_place_direction}读出方向，{control_place_county}读出县，在加拿大则读出地区区或市镇。"
 
 #. placeholders: {control_place_state}, {control_place_road}, {control_place_town}, {control_place_direction}, {control_place_county}
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county. Keypad equivalents "
-"work too."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality. Keypad equivalents work too."
 msgstr ""
 "{control_place_state}读出州，{control_place_road}读出道路，{control_place_town}读出城镇或最"
-"近的城镇，{control_place_direction}读出方向，{control_place_county}读出县。小键盘上对应的键也可以用。"
+"近的城镇，{control_place_direction}读出方向，{control_place_county}读出县，在加拿大则读出地区区或市镇。小"
+"键盘上对应的键也可以用。"
 
 #. placeholders: {control_lane}
 #. one sentence of a longer line
@@ -51565,6 +51635,36 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+#~ msgid "The county"
+#~ msgstr "县"
+
+#~ msgid ""
+#~ "{place_state} the state, {place_road} the road, {place_town} the town or "
+#~ "the nearest one, {place_direction} the direction, {place_county} the county."
+#~ msgstr ""
+#~ "{place_state} 州，{place_road} 道路，{place_town} 城镇或最近的城镇，{place_direction} "
+#~ "方向，{place_county} 县。"
+
+#~ msgid "In {county}."
+#~ msgstr "在{county}。"
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county."
+#~ msgstr ""
+#~ "{control_place_state}读出州，{control_place_road}读出道路，{control_place_town}读出城镇或最"
+#~ "近的城镇，{control_place_direction}读出方向，{control_place_county}读出县。"
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county. Keypad equivalents "
+#~ "work too."
+#~ msgstr ""
+#~ "{control_place_state}读出州，{control_place_road}读出道路，{control_place_town}读出城镇或最"
+#~ "近的城镇，{control_place_direction}读出方向，{control_place_county}读出县。小键盘上对应的键也可以用。"
 
 #~ msgid "Every station that comes in here. Double tap one to tune it."
 #~ msgstr "这里能收到的所有电台。双击某个电台收听。"
