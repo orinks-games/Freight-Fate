@@ -99,8 +99,11 @@ fn as_driving(state: &mut dyn State) -> Option<&mut DrivingState> {
 impl DriveRef {
     /// The drive that is pushing this screen: the active state, taken
     /// without borrowing it (the drive is inside its own handler right now).
+    ///
+    /// A drive running under the status screens is acting from below them,
+    /// so its own screens take it, not the screen on top.
     pub fn active(ctx: &GameContext) -> DriveRef {
-        DriveRef(ctx.state())
+        DriveRef(ctx.acting_state())
     }
 
     /// A handle on an already-shared drive (the test rig, and the harness).

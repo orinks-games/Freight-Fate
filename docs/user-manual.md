@@ -1077,7 +1077,7 @@ To drive again sooner, pause and choose Take the wheel back. If you were asleep,
 
 ## Status screens
 
-Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the right bumper and Start on a controller, to open the full status reports by topic.
+Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the right bumper and Start on a controller, to open the full status reports by topic. The truck keeps driving while they are open, with cruise and lane keeping still working, and the arrow keys move only the menu. Reaching a planned stop, the border or your delivery closes the status screens, and so do a hazard in the road and nodding off. Escape's pause menu still stops the truck.
 
 | Key | Controller | Information |
 | --- | --- | --- |

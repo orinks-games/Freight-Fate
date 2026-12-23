@@ -451,6 +451,9 @@ impl DrivingState {
         match outcome {
             NodOutcome::None | NodOutcome::CaughtSilent => {}
             NodOutcome::Began => {
+                // The reaction is a key at the wheel, so a nod under the
+                // status screens closes them.
+                ctx.uncover_drive();
                 ctx.release_toggle_pedal();
                 self.cancel_cruise(ctx, false); // the nod takes your hands off the wheel
                 ctx.audio.play_with("vehicle/rumble_strip", 1.0, 0.0);

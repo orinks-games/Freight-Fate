@@ -111,6 +111,7 @@
 
 ### Changed
 
+- **The truck keeps driving while the Tab status menu is open.** Status screens, Driver apps and the newspaper no longer pause the drive.
 - **Career 2.0 test builds now use the 2.0 tester label.** The Beta channel still receives updates automatically.
 - **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.

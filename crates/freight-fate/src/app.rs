@@ -43,6 +43,7 @@ mod android_touch;
 pub mod boot_timing;
 mod career_badges;
 mod co_driver;
+mod covered_drive;
 pub mod context;
 #[cfg(windows)]
 mod crash_log;
@@ -2189,9 +2190,17 @@ impl App {
             profile.live_calendar = live_calendar;
         }
         self.co_driver_step(dt);
+        let ran_covered = self.run_covered_drive(dt);
         if let Some(state) = self.ctx.state() {
-            state.borrow_mut().update(&mut self.ctx, dt);
-            self.ctx.run_deferred();
+            // A drive that ran under the screens and closed them has had
+            // its frame.
+            if !ran_covered
+                .as_ref()
+                .is_some_and(|drive| std::rc::Rc::ptr_eq(drive, &state))
+            {
+                state.borrow_mut().update(&mut self.ctx, dt);
+                self.ctx.run_deferred();
+            }
             // A screen with no presence of its own (Settings, help, the
             // drivers list over the pause menu) is still wherever the state
             // under it is. Reading the top alone signed a paused driver off
