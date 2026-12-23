@@ -100,6 +100,52 @@ fn an_agency_reading_is_not_a_suspect() {
 }
 
 #[test]
+fn a_rising_limit_is_flagged_once_per_stretch() {
+    let base = leg(
+        "I-35",
+        60.0,
+        vec![posting(0.0, 70.0, false), posting(40.0, 65.0, false)],
+    );
+    let new = leg(
+        "I-35",
+        60.0,
+        vec![
+            // 70 to 75 for 20 miles, then 65 to 75 straight after it: one
+            // stretch, both changes listed.
+            posting(0.0, 70.0, false),
+            posting(20.0, 75.0, false),
+            posting(50.0, 65.0, false),
+            // A 5 mph rise over half a mile is not flagged...
+            posting(52.0, 70.0, false),
+            posting(52.5, 65.0, false),
+            // ...but a 10 mph rise over a third of a mile is.
+            posting(55.0, 75.0, false),
+            posting(55.4, 65.0, false),
+        ],
+    );
+    let mut flags = Vec::new();
+    rules::speed_limits(Some(&base), &new, &mut flags);
+    let hits: Vec<(f64, f64, String, String)> = flags
+        .iter()
+        .filter(|f| f.rule.name == "limit-raised")
+        .map(|f| (f.from_mi, f.to_mi, f.reading.clone(), f.was.clone()))
+        .collect();
+    assert_eq!(
+        hits,
+        [
+            (
+                20.0,
+                50.0,
+                "75 mph".to_string(),
+                "70 mph, 65 mph".to_string()
+            ),
+            (55.0, 55.4, "75 mph".to_string(), "65 mph".to_string()),
+        ]
+    );
+    const { assert!(rules::LIMIT_RAISED.blocking) };
+}
+
+#[test]
 fn an_interstate_under_45_and_a_lost_truck_limit_are_flagged() {
     let base = leg("I-75", 60.0, vec![posting(0.0, 65.0, true)]);
     let new = leg(

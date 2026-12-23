@@ -60,6 +60,20 @@ pub const AGENCY_DIFFERS: Rule = Rule {
     bar: "A hard rule from the plan. The ledger is re-applied after the layer, so a flag \
           here means a pin did not hold.",
 };
+pub const LIMIT_RAISED: Rule = Rule {
+    name: "limit-raised",
+    layer: "speed-limits",
+    blocking: true,
+    says: "A posted limit that rises: by 10 mph or more over a quarter mile or more, or by any \
+           amount over a mile or more. One flag per continuous rising stretch.",
+    bar: "A hard rule from the plan: no limit goes up on a guess. A confirmation needs the \
+          owning agency; a rejection needs the old limit pinned in speed_limits.jsonl.",
+};
+/// The shortest stretch a rise of [`RISE_BIG_MPH`] or more is flagged on.
+pub const RISE_BIG_MIN_MI: f64 = 0.25;
+pub const RISE_BIG_MPH: f64 = 10.0;
+/// The shortest stretch any rise is flagged on.
+pub const RISE_ANY_MIN_MI: f64 = 1.0;
 pub const DROP_10: Rule = Rule {
     name: "drop-10-mph",
     layer: "speed-limits",
@@ -134,6 +148,7 @@ pub const RULES: &[&Rule] = &[
     &INTERSTATE_LOW,
     &TRUCK_LIMIT_LOST,
     &AGENCY_DIFFERS,
+    &LIMIT_RAISED,
     &DROP_10,
     &ONE_LANE_INTERSTATE,
     &LANE_DROP_2,
@@ -281,6 +296,7 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
             _ => None,
         }),
     );
+    limit_raised(total, &at, &id, out);
     push(
         out,
         &DROP_10,
@@ -293,6 +309,58 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
             _ => None,
         }),
     );
+}
+
+/// The rising stretches of one leg: each continuous run of samples where
+/// the new posting is higher than the old, kept when it rises by
+/// [`RISE_BIG_MPH`] somewhere over [`RISE_BIG_MIN_MI`], or runs
+/// [`RISE_ANY_MIN_MI`]. The reading lists the new limits along it in order,
+/// and `was` the old ones.
+fn limit_raised<'a>(
+    total: f64,
+    at: &impl Fn(f64) -> (Option<&'a Posting>, Option<&'a Posting>),
+    id: &str,
+    out: &mut Vec<Flag>,
+) {
+    let rise = |m: f64| match at(m) {
+        (Some(b), Some(n)) => match (b.sample.mph, n.sample.mph) {
+            (Some(x), Some(y)) if y > x => Some(y - x),
+            _ => None,
+        },
+        _ => None,
+    };
+    for (from_mi, to_mi, _, _) in runs(total, RISE_BIG_MIN_MI, |m| {
+        rise(m).map(|_| (String::new(), String::new()))
+    }) {
+        let inside: Vec<f64> = lv::samples(total)
+            .filter(|m| *m >= from_mi - 1e-9 && *m <= to_mi + 1e-9)
+            .collect();
+        let biggest = inside.iter().filter_map(|m| rise(*m)).fold(0.0, f64::max);
+        if biggest < RISE_BIG_MPH && to_mi - from_mi < RISE_ANY_MIN_MI - 1e-9 {
+            continue;
+        }
+        let mut new_values: Vec<String> = Vec::new();
+        let mut old_values: Vec<String> = Vec::new();
+        for m in &inside {
+            if let (Some(b), Some(n)) = at(*m) {
+                if !new_values.contains(&n.reading()) {
+                    new_values.push(n.reading());
+                }
+                if !old_values.contains(&b.reading()) {
+                    old_values.push(b.reading());
+                }
+            }
+        }
+        out.push(Flag {
+            exit: None,
+            rule: &LIMIT_RAISED,
+            leg: id.to_string(),
+            from_mi,
+            to_mi,
+            reading: new_values.join(", "),
+            was: old_values.join(", "),
+        });
+    }
 }
 
 /// The lane rules on one leg.
