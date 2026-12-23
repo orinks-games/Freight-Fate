@@ -2005416,13 +2005416,70 @@
     "corners_angle_read": 8082,
     "corners_angle_read_ratio": 0.97,
     "endpoint_screen_refused": 799,
+    "exit_chains_left_out_no_trip_takes": 18,
+    "exit_chains_left_out_slower_by_the_wheel": 5,
+    "exit_chains_left_out_slower_than_today": 331,
     "facilities": 5694,
     "gate_yard_dock_hints": 0,
     "nearest_road_fallback": 937,
+    "rebaked_chains_kept_as_stored_slower": {
+      "arrival": 46,
+      "departure": 61,
+      "exit": 102
+    },
     "representative_fallback": 2218,
     "road_snapped": 2539,
     "source_backed_endpoints": 3476,
     "stale_chain_kept": 29,
+    "street_limits": {
+      "chains_kept_as_stored": {
+        "chain_moved": 330,
+        "chain_not_rebuilt": 190,
+        "row_unchanged_by_the_run": 133
+      },
+      "chains_reannotated": 9313,
+      "derived_share": 0.0418,
+      "end_gap_cutoffs_mi": {
+        "0_to_21_mph": 1.0,
+        "21_to_32_mph": 2.0,
+        "32_to_47_mph": 2.0,
+        "over_47_mph": 2.0
+      },
+      "end_gaps_longer_than_reading": 2863,
+      "end_gaps_past_cutoff": 370,
+      "end_gaps_to_reading": 6683,
+      "end_gaps_to_statute": 3233,
+      "junction_readings_left_out": 13380,
+      "limit_changes_inside_streets": 27927,
+      "miles_by_kind": {
+        "assumed": 1152.58,
+        "assumed_rural": 127.94,
+        "assumed_town": 3131.43,
+        "derived_end_gap_adjacent_reading": 1165.92,
+        "derived_lower_reading_both_sides": 418.94,
+        "derived_same_reading_both_sides": 442.9,
+        "derived_short_stretch_lower_neighbour": 84.52,
+        "read": 28631.26,
+        "statutory_rural": 2580.94,
+        "statutory_town": 12453.54,
+        "statutory_town_business_assumed": 371.66
+      },
+      "read_share": 0.5663,
+      "short_stretches_folded": 1985,
+      "spoken_limit_changes_per_chain": {
+        "median": 3,
+        "p90": 7,
+        "total": 33944,
+        "worst": 24,
+        "worst_chain": "allentown-pa-us:grocery_retail_dc:allentown-grocery-distribution-center exit3:4332569592"
+      },
+      "street_names_spelled_out": 16,
+      "town_limit_business_district_assumed": [
+        "Alaska",
+        "Iowa",
+        "Oregon"
+      ]
+    },
     "streets": {
       "default_chains": {
         "chains": 2472,
