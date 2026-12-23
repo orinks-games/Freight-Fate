@@ -35,11 +35,13 @@ fn personal_playlists_dir() -> std::path::PathBuf {
     profile::data_dir().join(PLAYLISTS_DIR_NAME)
 }
 
-/// One spoken row: name, band, and how it comes in here.
+/// One spoken row: name, band, and how it comes in here. The favorites
+/// list leaves off "favorite": every row there is one.
 fn hit_label(
     driving: &mut DrivingState,
     station: &RadioStation,
     reception: Option<&RadioReception>,
+    say_favorite: bool,
 ) -> String {
     let band = driving.radio.band_name(station).to_string();
     let mut bits = vec![station.display_name(), band];
@@ -50,7 +52,7 @@ fn hit_label(
     if station.id == driving.radio.current_station().id {
         bits.push("tuned now".to_string());
     }
-    if driving.radio.is_favorite(station) {
+    if say_favorite && driving.radio.is_favorite(station) {
         bits.push("favorite".to_string());
     }
     bits.join(", ")
@@ -60,15 +62,35 @@ fn hit_label(
 pub struct RadioAppState {
     menu: MenuCore<Self>,
     driving: DriveRef,
+    /// Opened by its own key at the wheel rather than from Driver apps:
+    /// Escape and the last row go back to driving.
+    from_wheel: bool,
+    /// Pushed from the drive's own key handler, where the drive is still
+    /// borrowed: the rows are built on the first frame instead.
+    enter_pending: bool,
 }
 
 const RADIO_APP_INTRO_HELP: &str = "Enter on a station tunes it. Escape returns to Driver apps.";
+const RADIO_APP_WHEEL_INTRO_HELP: &str = "Enter on a station tunes it. Escape returns to driving.";
 
 impl RadioAppState {
     pub fn new(driving: DriveRef) -> Self {
         RadioAppState {
             menu: MenuCore::new("Radio").with_intro_help(RADIO_APP_INTRO_HELP),
             driving,
+            from_wheel: false,
+            enter_pending: false,
+        }
+    }
+
+    /// The app from its key at the wheel; push it with `should_enter`
+    /// false, and it enters on its first frame.
+    pub fn from_wheel(driving: DriveRef) -> Self {
+        RadioAppState {
+            menu: MenuCore::new("Radio").with_intro_help(RADIO_APP_WHEEL_INTRO_HELP),
+            driving,
+            from_wheel: true,
+            enter_pending: true,
         }
     }
 
@@ -173,6 +195,21 @@ impl Menu for RadioAppState {
         &mut self.menu
     }
 
+    fn update(&mut self, ctx: &mut GameContext, dt: f64) {
+        if std::mem::take(&mut self.enter_pending) {
+            Menu::enter(self, ctx);
+        }
+        ctx.update_music_rotation(dt);
+    }
+
+    fn go_back(&mut self, ctx: &mut GameContext) {
+        ctx.audio.play("ui/menu_back");
+        ctx.pop_state();
+        if self.from_wheel {
+            ctx.say_with("Back to driving.", Say::queued());
+        }
+    }
+
     fn enter(&mut self, ctx: &mut GameContext) {
         // Opening the app re-reads the Playlists folder: a playlist added or
         // repaired mid-run used to need a whole new drive before the radio
@@ -244,14 +281,9 @@ impl Menu for RadioAppState {
             .help("Enter switches the radio on or off.")
             .touch_help("Double tap switches the radio on or off."),
         ];
-        items.extend(dial_lines.into_iter().map(|line| {
-            let spoken = line.clone();
-            MenuItem::new(line, move |_s: &mut Self, ctx: &mut GameContext| {
-                ctx.say(&spoken)
-            })
-            .help("What is on the dial. Enter repeats it.")
-            .touch_help("What is on the dial. Double tap repeats it.")
-        }));
+        // The rows a driver comes for lead; the dial's state lines follow
+        // them (Liam Erven's stream, 2026-12-20: Favorites sat sixth and
+        // Search seventh, under two or three lines of settings).
         items.extend([
             MenuItem::new(favorite_label, |s: &mut Self, ctx| s.toggle_favorite(ctx))
                 .help("Saves or removes the tuned station in favorites."),
@@ -269,17 +301,6 @@ impl Menu for RadioAppState {
                 ctx.push_state(state);
             })
             .help("Type part of a name, call sign, or format. Stations in range list first."),
-            MenuItem::new("Browse by category", |s: &mut Self, ctx| {
-                if Self::dial_locked(ctx) {
-                    return;
-                }
-                let state = RadioCategoryState::new(s.driving.clone());
-                ctx.push_state(state);
-            })
-            .help(
-                "Browse all stations, or one category such as Terrestrial or Web radio. Stations \
-                 in range list first.",
-            ),
             MenuItem::new(format!("Local stations: {local}"), |s: &mut Self, ctx| {
                 s.open_list(ctx, "local")
             })
@@ -294,12 +315,40 @@ impl Menu for RadioAppState {
                 "Freight Fate stations, your favorites, and stations nearby. Double tap one to \
                  tune it."
             }),
+            MenuItem::new("Browse by category", |s: &mut Self, ctx| {
+                if Self::dial_locked(ctx) {
+                    return;
+                }
+                let state = RadioCategoryState::new(s.driving.clone());
+                ctx.push_state(state);
+            })
+            .help(
+                "Browse all stations, or one category such as Terrestrial or Web radio. Stations \
+                 in range list first.",
+            ),
             MenuItem::new(
                 format!("Stations in range: {in_range}"),
                 |s: &mut Self, ctx| s.open_list(ctx, "range"),
             )
             .help("Every station that comes in here. Enter on one tunes it.")
             .touch_help("Every station that comes in here. Double tap one to tune it."),
+        ]);
+        items.extend(dial_lines.into_iter().map(|line| {
+            let spoken = line.clone();
+            MenuItem::new(line, move |_s: &mut Self, ctx: &mut GameContext| {
+                ctx.say(&spoken)
+            })
+            .help("What is on the dial. Enter repeats it.")
+            .touch_help("What is on the dial. Double tap repeats it.")
+        }));
+        let back = if self.from_wheel {
+            MenuItem::new("Back to driving", |s: &mut Self, ctx| s.go_back(ctx))
+                .help("Close the Radio app and resume driving.")
+        } else {
+            MenuItem::new("Back to Driver apps", |s: &mut Self, ctx| s.go_back(ctx))
+                .help("Return to the driver tablet app list.")
+        };
+        items.extend([
             MenuItem::new("Suggest a station", |_s: &mut Self, ctx| {
                 crate::states::driving_radio_suggest::open_station_suggestion(ctx)
             })
@@ -307,8 +356,7 @@ impl Menu for RadioAppState {
                 "Send a station that is missing from the dial. Accepted stations join the dial \
                  for every driver.",
             ),
-            MenuItem::new("Back to Driver apps", |s: &mut Self, ctx| s.go_back(ctx))
-                .help("Return to the driver tablet app list."),
+            back,
         ]);
         items
     }
@@ -340,12 +388,27 @@ fn list_title(kind: &str, query: &str) -> String {
 
 impl RadioStationListState {
     pub fn new(driving: DriveRef, kind: &str) -> Self {
+        // Stations in range runs to thousands (every web stream is in range
+        // everywhere), so it pages like browse, over the stations as they
+        // came in when the list opened (3,862 rows in one list near Chicago,
+        // 2026-12-22).
+        let hits = (kind == "range").then(|| {
+            driving
+                .read(|d| {
+                    d.radio
+                        .receivable_stations()
+                        .into_iter()
+                        .map(|r| (r.station.clone(), Some(r)))
+                        .collect()
+                })
+                .unwrap_or_default()
+        });
         RadioStationListState {
             menu: MenuCore::new(&list_title(kind, "")).with_intro_help(STATION_LIST_INTRO_HELP),
             driving,
             kind: kind.to_string(),
             query: String::new(),
-            hits: None,
+            hits,
             page: 0,
         }
     }
@@ -362,9 +425,10 @@ impl RadioStationListState {
         }
     }
 
-    /// Search and browse lists page; favorites and in-range lists do not.
+    /// Search, browse and in-range lists page; favorites and local lists
+    /// do not.
     fn paged(&self) -> bool {
-        self.kind == "search" || self.kind == "browse"
+        matches!(self.kind.as_str(), "search" | "browse" | "range")
     }
 
     /// The search variant: a fixed list of hits and how many there were.
@@ -391,16 +455,6 @@ impl RadioStationListState {
                 .read(|d| {
                     d.radio
                         .local_stations()
-                        .into_iter()
-                        .map(|r| (r.station.clone(), Some(r)))
-                        .collect()
-                })
-                .unwrap_or_default(),
-            "range" => self
-                .driving
-                .read(|d| {
-                    d.radio
-                        .receivable_stations()
                         .into_iter()
                         .map(|r| (r.station.clone(), Some(r)))
                         .collect()
@@ -515,7 +569,9 @@ impl Menu for RadioStationListState {
             .map(|(station, reception)| {
                 let mut label = self
                     .driving
-                    .with(ctx, |d, _| hit_label(d, &station, reception.as_ref()))
+                    .with(ctx, |d, _| {
+                        hit_label(d, &station, reception.as_ref(), self.kind != "favorites")
+                    })
                     .unwrap_or_default();
                 // Nearby stations say how far off they are, as the Tab radio
                 // screen this list replaced did.
@@ -601,7 +657,7 @@ impl Menu for RadioStationListState {
             let next_page = ctx
                 .bindings
                 .menu_moved(MenuCommand::TenForward, TouchForm::Opening);
-            ctx.say(&match (self.kind == "browse", ctx.touch_hints()) {
+            ctx.say(&match (self.kind != "search", ctx.touch_hints()) {
                 (browse, true) if next_page.is_some() => {
                     let what = if browse { "stations" } else { "matches" };
                     match next_page.as_deref() {
@@ -642,13 +698,20 @@ impl_state_for_menu!(RadioStationListState);
 pub struct RadioSearchEntryState {
     entry: TextEntryCore,
     driving: DriveRef,
+    /// The results list was opened from here: coming back from it says
+    /// the field and its text, not the whole instruction again.
+    from_results: bool,
 }
 
 impl RadioSearchEntryState {
     pub fn new(driving: DriveRef) -> Self {
         let mut entry = TextEntryCore::new("Search stations", "Search");
         entry.max_len = 40;
-        RadioSearchEntryState { entry, driving }
+        RadioSearchEntryState {
+            entry,
+            driving,
+            from_results: false,
+        }
     }
 }
 
@@ -662,6 +725,10 @@ impl TextEntry for RadioSearchEntryState {
     }
 
     fn enter(&mut self, ctx: &mut GameContext) {
+        if std::mem::take(&mut self.from_results) {
+            ctx.say(&format!("Search stations. {}", self.entry.text()));
+            return;
+        }
         if let Some(help) = crate::states::text_entry::touch_field_help(ctx) {
             ctx.say(&format!(
                 "Search stations. Type part of a name, call sign, or format. {TOUCH_FIELD_HELP}",
@@ -702,6 +769,7 @@ impl TextEntry for RadioSearchEntryState {
             return;
         }
         ctx.audio.play("ui/menu_select");
+        self.from_results = true;
         let state = RadioStationListState::search(self.driving.clone(), &query, hits, total);
         ctx.push_state(state);
     }

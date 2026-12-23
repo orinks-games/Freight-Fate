@@ -1099,6 +1099,7 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | Shift+O | Driving commands | Remove the current station from favorites. |
 | Y | Right bumper plus left stick click | Speak radio station, whether it is a favorite, source, signal or fallback state, volume, and streamer-safe status. |
 | Shift+Y | Right bumper plus Back | Speak what the radio is playing right now. |
+| Shift+M | Driving commands | Open the [Radio app](#radio-app). Escape returns to the road. |
 | Tab | Right bumper plus Start | Grouped driving status screens. |
 
 | Screen | Information |
@@ -1117,7 +1118,9 @@ Press Tab while driving, or the right bumper and Start on a controller, and choo
 
 ### Radio app
 
-Radio opens a menu where you can switch the radio on or off, check whether streamer-safe mode is on, tune a station, save or remove a favorite, browse stations, and suggest a station. Local stations lists every Freight Fate station, your playlists and favorites, and the terrestrial stations in range, with how far off each one is. Stations in range adds the web and satellite streams too. Search stations lets you type part of a name, call sign, or format and press Enter for results. Results show 25 at a time; use the Next page and Previous page rows, or PageDown and PageUp, to reach the rest. Browse by category lists all stations or one category, such as Terrestrial or Web radio, in the same 25-row pages. Stations in range come first, local terrestrial ahead of web radio, and a station that repeats is listed once; out-of-range stations follow. Choose a result and press Enter to tune it. A station marked out of range here cannot be tuned from your current location.
+Shift+M opens the Radio app straight from the wheel, and Escape returns to the road. It is also under Driver apps. The app opens on what is playing and the radio's power. Then come saving or removing the tuned station as a favorite, Favorites, Search stations, Local stations, Browse by category and Stations in range. Below those are the streamer-safe and music source lines, and Suggest a station.
+
+Local stations lists every Freight Fate station, your playlists and favorites, and the terrestrial stations in range, with how far off each one is. Stations in range adds the web and satellite streams too. Search stations lets you type part of a name, call sign, or format and press Enter for results. Results show 25 at a time; use the Next page and Previous page rows, or PageDown and PageUp, to reach the rest. Browse by category and Stations in range use the same 25-row pages. In search and browse results, stations in range come first, local terrestrial ahead of web radio, and a station that repeats is listed once; out-of-range stations follow. Choose a result and press Enter to tune it. A station marked out of range here cannot be tuned from your current location. Escape from the results returns to the search field with your text still in it.
 
 Favorites gives you a shorter list of stations you've saved. The [radio guide](#radio-and-playlists) explains the dial, signal changes, personal music, and music settings.
 
@@ -1420,7 +1423,7 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 ### Finding a station
 
-Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
+Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Where a plain tune crosses into the next category, the radio names that category first, so you hear when you step past your last favorite. Open the [Radio app](#radio-app) with Shift+M if you already know the name or want to browse your favorites.
 
 The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
@@ -1442,7 +1445,7 @@ A station whose pack you have not added is not on the dial. With no pack at all,
 
 ### Playing your own music
 
-To bring your own music, put an M3U, M3U8, or PLS playlist in the Playlists folder inside your saves folder. Radio status tells you where the folder is and reloads it when you open that screen. Playlist entries can point to files, network paths, or stream URLs. Supported formats include mp3, ogg, opus, flac, aac, wma, and tracker .it, .xm, .s3m, .mod, and .mo3.
+To bring your own music, put an M3U, M3U8, or PLS playlist in the Playlists folder inside your saves folder. The Radio app tells you where the folder is and reloads it when you open it. Playlist entries can point to files, network paths, or stream URLs. Supported formats include mp3, ogg, opus, flac, aac, wma, and tracker .it, .xm, .s3m, .mod, and .mo3.
 
 Stations remember their position when you tune away. Your playlists normally play in order and resume where you left them. Turn on Shuffle personal playlists to hear every track once in a random order, with a new order each time through. Unreadable entries are skipped, and slow streams get time to connect. If none can play, the game explains the problem and names the folder.
 
@@ -1554,7 +1557,7 @@ G reads the grade under the wheels and the next grade worth planning for.
 
 ### How do I change stations or play my own music?
 
-With the engine running, M switches the radio on, and Page Up or Page Down tunes. Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder; Radio status says where it is. See [Radio and playlists](#radio-and-playlists).
+With the engine running, M switches the radio on, and Page Up or Page Down tunes. Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder; the Radio app says where it is. See [Radio and playlists](#radio-and-playlists).
 
 ### Can I hear a weather warning again?
 
