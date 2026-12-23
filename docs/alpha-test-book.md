@@ -764,7 +764,7 @@ Known and recorded. Report them only if one costs you a load or a drive.
   truck access is assumed.
 - Kenora, Hearst and Kapuskasing use unnamed industrial land for freight.
 - About 75 Ontario and Quebec exits still sign a bare number.
-- Canada has no county lines, so Alt+5 says less there.
+- Alt+5 in Canada names the province's own local area, such as the Cariboo Regional District, the Rural Municipality of Corman Park or the City of Toronto. Yukon, the Northwest Territories and Newfoundland and Labrador say they have no counties.
 - Canadian traffic is estimated, not read from provincial counts.
 - Canadian diesel prices are fixed 2025 averages.
 - Canada's daily off-duty rules and cycle 2 are not modeled.

@@ -4988,12 +4988,15 @@ What stands between the 1.9.7 tag and 2.0 on the beta channel, on top of
         branch (598 in Spanish), nearly all 2.0's own lines (Alaska,
         Canada, cattle, the home terminal). Translate before the beta.
         Done 2026-12-11 with the release gate.
-  - [ ] 58 of 1,349 legs carry no county lines: the Alaska, British
+  - [x] 58 of 1,349 legs carry no county lines: the Alaska, British
         Columbia and Yukon legs, and Bellingham to Blaine both ways. The
         county layer reads only the archived U.S. route shapes, which these
         2.0 legs do not have (the Alaska legs keep their route points in
         the corridor instead), and Canada needs its census divisions. The
         sync filled the six 2.0 legs that do have an archived route.
+        Done 2026-12-23: every leg that touches Canada carries runs from
+        the archived routes, Canada's at each province's own level
+        ([Canadian regions](#december-22-canadian-regions-on-alt5)).
   - [ ] Four toll legs keep 2.0's researched fares with dev's re-placed
         toll points (Indiana Toll Road legs 8 and 25, Pennsylvania
         Turnpike legs 13 and 19). Check the Pennsylvania entry plaza 2.0
@@ -5150,6 +5153,9 @@ Each release after 2.0 carries one feature.
 - Plain hours of service readouts: one sentence for the limit that comes
   first, "work day" and "weekly hours" in place of duty window and cycle,
   and none of either under Relaxed (owner, 2026-12-09).
+- Alt+5 names the local area in Canada at each province's own level
+  (owner, 2026-12-22, from Liam Erven's stream; built 2026-12-23,
+  [Canadian regions](#december-22-canadian-regions-on-alt5)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
   they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
@@ -5235,8 +5241,11 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
   TWIC drayage and a retail store facility type.
 - Old 1.9 ideas: layered readout keys, a clutchless manual, tracker
   modules, billboards that react to cargo and weather, and Big Buck's.
-- Census divisions as Canadian county lines, and the skipped Canadian
-  billboards (Brock's Monument and the West sheet lines).
+- The skipped Canadian billboards (Brock's Monument and the West sheet
+  lines). Census divisions as Canadian county lines were cut here on
+  2026-12-09; the owner's ask of 2026-12-22 replaces that cut, and the
+  [Canadian regions on Alt+5](#december-22-canadian-regions-on-alt5)
+  are in 2.0.
 - Town limits from land use: judge a business district from the map,
   where a state's town figure needs one (Iowa, Oregon and Alaska assume
   one today; brief C ruling, 2026-12-11).
@@ -5401,6 +5410,53 @@ are built. `docs/eld-home-terminal-design.md` remains a design reference,
 but its Python paths, missing-home-field description, and old migration
 proposal predate the current Rust implementation. Use the status below
 for what is actually on this branch.
+
+### December 22 Canadian regions on Alt+5
+
+Liam Erven's stream of 2026-12-20 pressed Alt+5 in Canada and heard
+nothing useful. The owner asked on 2026-12-22 for proper Canadian
+regional information. That ask replaces his 2026-12-09 cut of Canadian
+county lines.
+
+- [x] Alt+5 names the area at the level people there use where a US driver
+      would say county (director's rulings, 2026-12-22; built 2026-12-23).
+      British Columbia speaks its regional districts by the names the
+      Province gives them. Alberta, Saskatchewan and Manitoba speak their
+      municipalities: counties, municipal districts, rural municipalities,
+      cities and towns, never a numbered census division. Ontario speaks
+      its counties, regions and districts, and its single-tier cities from
+      the province's own list ("the City of Toronto", "the City of
+      Kingston"). Quebec speaks its regional county municipalities from the
+      province's own boundaries, and a city in an equivalent territory by
+      its name ("Laval", "Montréal"). New Brunswick, Nova Scotia and Prince
+      Edward Island speak their counties. Yukon, the Northwest Territories
+      and Newfoundland and Labrador have no county level and say so.
+- [x] Each province has its own line where nothing is known ("No regional
+      district known here.", "No municipality known here.").
+- [x] A run never answers across the border or a provincial line: each
+      Canadian run names its province, and the key checks it against the
+      ground under the truck. A load screen refuses a run that contradicts
+      its leg. Bake format 26.
+- [x] Sources, all kind read, each named in the run's source: Statistics
+      Canada's 2021 census divisions and subdivisions (Esri Canada's
+      copies), Quebec's Découpages administratifs 1:100 000, B.C.'s ABMS
+      Regional Districts layer for names, and Ontario's list of
+      municipalities. B.C.'s census lines were checked against the
+      Province's own layer on 116 legs: the same areas in the same order,
+      and no line more than 1.7 miles apart (the Coquihalla Connector).
+- [x] Spoken share of Canadian miles (`meta.ca_regions_bake`): British
+      Columbia, Ontario, New Brunswick, Nova Scotia and Prince Edward
+      Island 100 percent; Saskatchewan 99; Alberta 98; Quebec 93; Manitoba
+      69. The unspoken rest is villages, First Nations reserves and
+      unorganized land, kept on record (Manitoba's unorganized north on
+      Highway 6 is most of its share). No Canadian mile is missing.
+- [ ] (Found along the way) Villages, summer villages, resort and northern
+      villages, First Nations reserves and settlements, Métis settlements,
+      local government districts and unorganized areas are recorded but
+      silent. They wait for a director's ruling on what to say over them.
+- [ ] (Found along the way) A truck in the first or last tenth of a mile
+      past a provincial line or the border can hear the missing line,
+      where the crossing and the area line are placed a sample apart.
 
 ### September 30 implementation and verification audit
 
