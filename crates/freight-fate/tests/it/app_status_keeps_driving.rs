@@ -13,6 +13,7 @@ use freight_fate::states::base::{Key, Mods};
 use freight_fate::states::driving_menu_states::{
     DriveRef, DriverAppsState, DrivingCommandsState, DrivingStatusState,
 };
+use freight_fate::states::driving_radio_app::RadioAppState;
 
 use crate::states_driving_menus_support::*;
 
@@ -73,6 +74,20 @@ fn screens_opened_from_status_keep_the_truck_driving() {
     frames(&mut app, 120);
     assert!(position(&drive) > before + 0.01);
     assert!(top_is::<DriverAppsState>(&app));
+}
+
+#[test]
+fn the_radio_app_at_the_wheel_keeps_the_truck_driving() {
+    // Shift+M, a controller button bound to Radio app, or Driving commands:
+    // the app goes straight over the drive, with no status menu under it.
+    let mut app = TestApp::new();
+    let drive = a_rolling_drive(&mut app);
+    app.ctx
+        .push_state(RadioAppState::from_wheel(DriveRef::of(&drive)));
+    let before = position(&drive);
+    frames(&mut app, 120);
+    assert!(position(&drive) > before + 0.01);
+    assert!(top_is::<RadioAppState>(&app));
 }
 
 #[test]

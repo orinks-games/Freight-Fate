@@ -116,7 +116,7 @@
 
 ### Changed
 
-- **The truck keeps driving while the Tab status menu is open.** Status screens, Driver apps and the newspaper no longer pause the drive.
+- **The truck keeps driving while the Tab status menu or the Radio app is open.** Status screens, Driver apps, the newspaper and the radio no longer pause the drive.
 - **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** It is also under Radio and CB in Driving commands.
 - **The Radio app lists Favorites, Search stations and the station lists before the streamer-safe and music source lines.**
 - **Stations in range shows 25 stations at a time, like search results.** Page Down moves to the next page.
