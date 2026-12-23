@@ -2624,6 +2624,38 @@ fn browse_lists_in_range_first_terrestrial_before_web_and_dedupes() {
 }
 
 #[test]
+fn search_lists_a_local_station_in_range_ahead_of_web_streams() {
+    // Liam Erven's stream (2026-12-20): searching a format in Chicago listed
+    // 25 web streams, always available everywhere, before any local station
+    // the truck could hear. Web streams sort as full signal, so signal alone
+    // put them first.
+    let mut all = vec![
+        RadioStation {
+            format: "country".to_string(),
+            ..web_fixture("se-web-a", "Aaa Country Web", "https://example.test/a")
+        },
+        RadioStation {
+            format: "country".to_string(),
+            ..web_fixture("se-web-b", "Bbb Country Web", "https://example.test/b")
+        },
+        terrestrial_at("se-near", "KNEA", 0.3),
+        terrestrial_at("se-far", "KFAR", 20.0),
+    ];
+    all.extend(catalog());
+    let radio = RadioState::new(all).with_position(Some(DALLAS));
+    let (hits, _) = radio.search("country", usize::MAX);
+    let pos = |id: &str| hits.iter().position(|(s, _)| s.id == id).unwrap();
+    assert!(pos("se-near") < pos("se-web-a"));
+    assert!(pos("se-web-a") < pos("se-web-b"));
+    // Out of range still comes last, after every web stream.
+    assert!(pos("se-web-b") < pos("se-far"));
+    assert!(hits[pos("se-far")].1.is_none());
+    // A call sign search finds the local station first too.
+    let (hits, _) = radio.search("knea", usize::MAX);
+    assert_eq!(hits[0].0.id, "se-near");
+}
+
+#[test]
 fn browse_by_category_keeps_to_one_group_with_out_of_range_included() {
     let mut all = vec![
         terrestrial_at("br-far", "KFAR", 20.0),
@@ -2670,6 +2702,62 @@ fn test_favoriting_station_does_not_kick_dial_into_favorites_list() {
     // rather than jumping into Favorites and stepping to Terrestrial.
     radio.tune(1, None);
     assert_eq!(radio.current_station().id, "web-b");
+}
+
+#[test]
+fn a_tune_that_leaves_favorites_names_the_category_it_enters() {
+    // Liam Erven's stream (2026-12-20): stepping past the last favorite
+    // into Terrestrial sounded the same as stepping between favorites.
+    let mut all = vec![
+        terrestrial_at("cat-a", "KAAA", 0.0),
+        terrestrial_at("cat-b", "KBBB", 0.1),
+        terrestrial_at("cat-c", "KCCC", 0.2),
+    ];
+    all.extend(catalog());
+    let favorites = vec!["cat-a".to_string()];
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    radio.select_station("cat-a", None);
+    let tuned = radio.current_station();
+    assert_eq!(radio.group(&tuned), FAVORITES_GROUP);
+    let mut lines = Vec::new();
+    let mut groups = Vec::new();
+    for _ in 0..3 {
+        lines.push(radio.tune(1, None).message);
+        let tuned = radio.current_station();
+        groups.push(radio.group(&tuned));
+    }
+    // Every line that lands in a new category leads with its name, and
+    // only those lines do.
+    let mut previous = FAVORITES_GROUP;
+    for (line, group) in lines.iter().zip(&groups) {
+        let named = line.starts_with(&format!("{}. Tuned to", dial_category_name(*group)));
+        assert_eq!(named, *group != previous, "{line}");
+        previous = *group;
+    }
+    assert!(lines[0].starts_with("Terrestrial. Tuned to"), "{}", lines[0]);
+}
+
+#[test]
+fn saving_a_favorite_mid_sweep_does_not_name_a_category_on_the_next_press() {
+    let mut all = vec![
+        terrestrial_at("sw-a", "KAAA", 0.0),
+        terrestrial_at("sw-b", "KBBB", 0.1),
+        terrestrial_at("sw-c", "KCCC", 0.2),
+    ];
+    all.extend(catalog());
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS));
+    radio.select_station("sw-a", None);
+    radio.tune(1, None);
+    let saved = radio.current_station();
+    assert!(radio.toggle_favorite().starts_with("Saved"));
+    let line = radio.tune(1, None).message;
+    assert!(line.starts_with("Tuned to"), "{line}");
+    assert_ne!(radio.current_station().id, saved.id);
 }
 
 #[test]

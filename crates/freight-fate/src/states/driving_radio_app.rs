@@ -268,7 +268,7 @@ impl Menu for RadioAppState {
                 let state = RadioSearchEntryState::new(s.driving.clone());
                 ctx.push_state(state);
             })
-            .help("Type part of a name, call sign, or format. Matches list nearest signal first."),
+            .help("Type part of a name, call sign, or format. Stations in range list first."),
             MenuItem::new("Browse by category", |s: &mut Self, ctx| {
                 if Self::dial_locked(ctx) {
                     return;
