@@ -383,7 +383,7 @@ impl NwsFetcher {
                 continue;
             };
             let fetched = self
-                .get_json(&format!("station {}", station_name(url)), url)
+                .get_json("latest observation", url)
                 .map_err(|e| e.message);
             let parsed = match fetched.and_then(|doc| {
                 let mut parsed = parse_observation(&doc)?;
@@ -840,8 +840,8 @@ pub(crate) use parse::iso_timestamp;
 pub use parse::{parse_observation, temp_to_c, visibility_to_mi, wind_to_kmh};
 
 #[cfg(test)]
+mod reliability_tests;
+#[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod tests_diagnostics;
-#[cfg(test)]
-mod tests_reliability;

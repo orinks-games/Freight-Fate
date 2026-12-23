@@ -17321,16 +17321,16 @@ msgid "forecast only"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
+#. placeholders: {id}
+msgid "station {id}"
+msgstr ""
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "no station near enough has a fresh observation"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
 msgid "nothing decides the sky"
-msgstr ""
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-#. placeholders: {id}
-msgid "station {id}"
 msgstr ""
 
 # leave empty: matched against or logged from the weather service's English text, never spoken
@@ -19392,13 +19392,6 @@ msgstr "Simuliertes Ersatzwetter. Live-Wetter ist nicht verfügbar"
 msgid "Simulated weather"
 msgstr "Simuliertes Wetter"
 
-msgid "The report is less than a minute old"
-msgstr "Die Beobachtung ist weniger als eine Minute alt"
-
-#. placeholders: {minutes}, {unit}
-msgid "The report is {minutes} {unit} old"
-msgstr "Die Beobachtung ist {minutes} {unit} alt"
-
 msgid "Live weather is updating for your current location"
 msgstr "Live-Wetter für deinen aktuellen Ort wird aktualisiert"
 
@@ -19508,6 +19501,13 @@ msgstr "glatte Straßen"
 
 msgid "strong crosswinds"
 msgstr "starker Seitenwind"
+
+msgid "The report is less than a minute old"
+msgstr "Die Beobachtung ist weniger als eine Minute alt"
+
+#. placeholders: {minutes}, {unit}
+msgid "The report is {minutes} {unit} old"
+msgstr "Die Beobachtung ist {minutes} {unit} alt"
 
 msgid "cloudy"
 msgstr "bewölkt"

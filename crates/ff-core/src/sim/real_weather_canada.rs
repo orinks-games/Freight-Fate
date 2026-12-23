@@ -426,7 +426,7 @@ impl EcccFetcher {
             }
         }
         let reading = self
-            .get_json(&format!("city page {id}"), &Self::site_url(id))
+            .get_json("city page", &Self::site_url(id))
             .and_then(|doc| parse_site(&doc))?;
         lock_unpoisoned(&self.page_cache).insert(id.to_string(), (now, reading.clone()));
         Ok(reading)
