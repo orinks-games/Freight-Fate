@@ -355,7 +355,7 @@ fn relane(rows: &[Value], divided: bool, lanes_at: impl Fn(f64) -> i64) -> Vec<V
             last = None;
             continue;
         };
-        let lanes = lanes_at(at_mi).max(lane_floor(aadt as f64, divided)).max(1);
+        let lanes = lanes_at(at_mi).max(lane_floor(aadt, divided)).max(1);
         if last == Some((aadt, lanes)) {
             continue;
         }
