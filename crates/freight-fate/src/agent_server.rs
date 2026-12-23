@@ -432,7 +432,7 @@ fn fatigue_state_line(
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
-         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; weather_source {}; weather_check {}; app {}.",
+         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; weather_source {}; weather_check {}; local_area {}{}; app {}.",
         o.alertness.key(),
         o.nod.key(),
         o.nod.misses,
@@ -496,6 +496,12 @@ fn fatigue_state_line(
         o.weather_station,
         o.weather_source,
         o.weather_check,
+        o.local_area.0,
+        if o.local_area.1.is_empty() {
+            String::new()
+        } else {
+            format!(" ({})", o.local_area.1)
+        },
         place.key()
     )
 }

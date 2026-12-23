@@ -2385,6 +2385,15 @@
             "osm": "way/264403924",
             "source": "Name read from the curated sheet (Yukon Highways and Public Works, Yukon River bridge at Carmacks (North Klondike Highway); the way carries no bridge name in OpenStreetMap); span derived by projecting its ways (way/264403924) onto the leg's archived road, rescaled to leg miles (curated, 730 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -3666,6 +3675,15 @@
             "to_mi": 68.2,
             "name": "Fox Lake Territorial Park",
             "source": "derived 2026-11-22: OpenStreetMap protected-area polygon (Fox Lake Territorial Park) boundary from the planet extract of 2026-11-16 (corridor-5-west-places.md); the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -6176,6 +6194,15 @@
             "osm": "way/264403924",
             "source": "Name read from the curated sheet (Yukon Highways and Public Works, Yukon River bridge at Carmacks (North Klondike Highway); the way carries no bridge name in OpenStreetMap); span derived by projecting its ways (way/264403924) onto the leg's archived road, rescaled to leg miles (curated, 730 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -8126,6 +8153,19 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 62.4,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 108.4,
             "name": "Haines Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           },
@@ -11616,6 +11656,13 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 200.8,
             "name": "Southeast Fairbanks Census Area",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
@@ -12900,7 +12947,16 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-0.27:2, 0.27-1.03:3, 1.03-1.44:2, 1.44-3.41:3, 3.41-3.71:2, 3.71-4.53:3, 4.53-8.45:2, 8.45-10.84:3, 10.84-17.85:2, 17.85-20.67:3, 20.67-25.34:2, 25.34-25.84:3, 25.84-28.4:2, 28.4-29.52:3, 29.52-29.93:2, 29.93-31.26:3, 31.26-34.67:2, 34.67-36.24:3, 36.24-49.5:2, 49.5-50.83:3, 50.83-62.95:2, 62.95-64.28:3, 64.28-75.92:2, 75.92-77.73:3, 77.73-79.19:2, 79.19-80.44:3, 80.44-80.75:2, 80.75-80.97:3, 80.97-81.39:2, 81.39-82.19:3, 82.19-85.57:2, 85.57-87.47:3, 87.47-88.37:2, 88.37-89.75:3, 89.75-92.66:2, 92.66-95.54:3, 95.54-96.0:2"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -14965,6 +15021,27 @@
             "to_mi": 120.3,
             "name": "Chickens Neck Mountain Ecological Reserve",
             "source": "derived 2026-11-22: OpenStreetMap protected-area polygon (Chickens Neck Mountain Ecological Reserve) boundary from the planet extract of 2026-11-16 (corridor-5-west-places.md); the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
+          }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 15.5,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 112.7,
+            "name": "the Regional District of Kitimat-Stikine",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
         ]
       },
@@ -19233,6 +19310,66 @@
             "osm": "way/28808309",
             "source": "Name read from the curated sheet (BC Ministry of Transportation and Infrastructure, Liard River suspension bridge (Alaska Highway, km 765); the way carries no bridge name in OpenStreetMap); span derived by projecting its ways (way/28808309) onto the leg's archived road, rescaled to leg miles (curated, 1127 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 7.3,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 35.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 36.5,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 37.5,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 42.9,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 43.1,
+            "name": "the Northern Rockies Regional Municipality",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 44.5,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 45.3,
+            "name": "the Northern Rockies Regional Municipality",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -22984,7 +23121,29 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-0.9:2, 0.9-7.2:3, 7.2-8.77:2, 8.77-9.73:3, 9.73-10.83:2, 10.83-12.92:3, 12.92-14.61:2, 14.61-14.72:3, 14.72-15.03:2, 15.03-19.85:3, 19.85-20.05:2, 20.05-21.06:3, 21.06-21.36:2, 21.36-25.48:3, 25.48-26.1:2, 26.1-28.24:3, 28.24-31.31:2, 31.31-32.4:3, 32.4-32.92:2, 32.92-36.51:3, 36.51-37.02:2, 37.02-43.06:3, 43.06-43.58:2, 43.58-45.62:3, 45.62-46.23:2, 46.23-46.83:3, 46.83-47.24:2, 47.24-48.67:3, 48.67-48.88:2, 48.88-50.92:3, 50.92-51.02:2, 51.02-53.63:3, 53.63-55.59:2, 55.59-57.36:3, 57.36-58.68:2, 58.68-61.27:3, 61.27-66.17:2, 66.17-67.91:3, 67.91-68.93:2, 68.93-70.23:3, 70.23-80.93:2, 80.93-85.1:3, 85.1-85.55:2, 85.55-87.99:3, 87.99-88.1:2, 88.1-90.34:3, 90.34-92.0:2, 92.0-94.16:3, 94.16-94.48:2, 94.48-96.87:3, 96.87-102.6:2, 102.6-104.78:3, 104.78-111.69:2, 111.69-113.02:3, 113.02-113.43:2, 113.43-115.4:3, 115.4-116.29:2, 116.29-121.33:3, 121.33-124.34:2, 124.34-124.99:3, 124.99-125.33:2, 125.33-126.26:3, 126.26-128.85:2, 128.85-129.16:3, 129.16-129.36:2, 129.36-130.39:3, 130.39-135.14:2, 135.14-141.34:3, 141.34-141.66:2, 141.66-143.41:3, 143.41-146.09:2, 146.09-147.4:3, 147.4-147.76:2, 147.76-149.69:3, 149.69-151.89:2, 151.89-153.49:3, 153.49-154.55:2, 154.55-158.72:3, 158.72-158.94:2, 158.94-162.01:3, 162.01-167.03:2, 167.03-170.3:3, 170.3-170.84:2, 170.84-172.44:3, 172.44-173.33:2, 173.33-173.76:3, 173.76-174.08:2, 174.08-175.84:3, 175.84-177.97:2, 177.97-179.78:3, 179.78-180.12:2, 180.12-181.84:3, 181.84-182.14:2, 182.14-183.36:3, 183.36-184.59:2, 184.59-185.8:3, 185.8-186.05:2, 186.05-186.86:3, 186.86-187.39:2, 187.39-188.31:3, 188.31-190.0:2, 190.0-191.29:3, 191.29-191.6:2, 191.6-196.38:3, 196.38-199.95:2, 199.95-201.8:3, 201.8-203.68:2, 203.68-205.24:3, 205.24-205.45:2, 205.45-207.96:3, 207.96-210.18:2, 210.18-211.47:3, 211.47-211.99:2, 211.99-214.42:3, 214.42-215.46:2, 215.46-216.8:3, 216.8-220.97:2, 220.97-222.61:3, 222.61-229.35:2, 229.35-230.2:3, 230.2-231.95:2, 231.95-235.51:3, 235.51-236.22:2, 236.22-236.72:3, 236.72-253.45:2, 253.45-255.43:3, 255.43-257.92:2, 257.92-258.45:3, 258.45-259.18:2, 259.18-260.93:3, 260.93-263.59:2, 263.59-264.66:3, 264.66-265.48:2, 265.48-265.79:3, 265.79-269.25:2, 269.25-271.45:3, 271.45-273.0:2"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 96.6,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 136.7,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -24299,6 +24458,15 @@
             "name": "Fox Lake Territorial Park",
             "source": "derived 2026-11-22: OpenStreetMap protected-area polygon (Fox Lake Territorial Park) boundary from the planet extract of 2026-11-16 (corridor-5-west-places.md); the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
           }
+        ],
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
         ]
       },
       "rerouted": true,
@@ -25528,7 +25696,16 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-0.39:2, 0.39-3.22:3, 3.22-6.08:2, 6.08-6.52:3, 6.52-6.82:2, 6.82-7.56:3, 7.56-8.48:2, 8.48-10.31:3, 10.31-13.66:2, 13.66-14.5:3, 14.5-14.9:2, 14.9-15.0:3, 15.0-15.41:2, 15.41-16.69:3, 16.69-18.17:2, 18.17-19.98:3, 19.98-31.64:2, 31.64-32.97:3, 32.97-45.1:2, 45.1-46.44:3, 46.44-59.71:2, 59.71-61.29:3, 61.29-64.7:2, 64.7-66.03:3, 66.03-66.44:2, 66.44-67.56:3, 67.56-70.12:2, 70.12-70.63:3, 70.63-75.3:2, 75.3-78.08:3, 78.08-85.14:2, 85.14-87.48:3, 87.48-91.47:2, 91.47-92.28:3, 92.28-92.58:2, 92.58-94.56:3, 94.56-94.97:2, 94.97-95.73:3, 95.73-96.0:2"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -27321,6 +27498,19 @@
         "counties": [
           {
             "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 60.8,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 95.6,
             "name": "Skagway Municipality",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
@@ -31311,7 +31501,29 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi on the leg's own road in OpenStreetMap (on the archived road where none was found; see the grade records for the share). Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile. Stretches: DERIVED for the curve screen. Each tenth of a mile takes the class of its own height range within 1 mi either side along the road (40 ft rolling, 100 ft mountainous), except that a level point is written rolling unless it is plains: under 300 ft of local relief, the range of the ground in a square about 6 mi (9.65 km) on a side, centred on the road and read from the same model on a 11 by 11 grid once a mile. The figure and window are Hammond's (E. H. Hammond, 1964, Classes of land surface form in the forty-eight states, U.S.A., Annals of the Association of American Geographers 54, map supplement 4; plains are relief classes 1 and 2, as grouped in USGS Open-File Report 91-634, Dikau, Brabb and Mark, Table 4). Hammond's second test, that over half the window slopes gently, is not applied. A run of one class is a stretch, written start_mi-end_mi:type and cut halfway between its last point and the next run's first.",
           "stretches": "0.0-1.5:2, 1.5-3.77:3, 3.77-8.48:2, 8.48-9.31:3, 9.31-12.09:2, 12.09-13.84:3, 13.84-14.57:2, 14.57-15.1:3, 15.1-17.59:2, 17.59-19.59:3, 19.59-36.29:2, 36.29-36.79:3, 36.79-37.5:2, 37.5-41.06:3, 41.06-42.81:2, 42.81-43.66:3, 43.66-50.46:2, 50.46-52.04:3, 52.04-56.16:2, 56.16-57.17:3, 57.17-58.54:2, 58.54-61.03:3, 61.03-61.66:2, 61.66-62.66:3, 62.66-65.06:2, 65.06-67.57:3, 67.57-67.78:2, 67.78-69.34:3, 69.34-71.22:2, 71.22-73.06:3, 73.06-76.63:2, 76.63-81.41:3, 81.41-81.72:2, 81.72-83.01:3, 83.01-84.7:2, 84.7-85.62:3, 85.62-86.17:2, 86.17-87.05:3, 87.05-87.26:2, 87.26-88.4:3, 88.4-89.65:2, 89.65-90.87:3, 90.87-91.18:2, 91.18-92.94:3, 92.94-93.15:2, 93.15-95.05:3, 95.05-97.18:2, 97.18-98.94:3, 98.94-99.28:2, 99.28-99.62:3, 99.62-100.57:2, 100.57-102.17:3, 102.17-102.71:2, 102.71-104.11:3, 104.11-104.34:2, 104.34-105.99:3, 105.99-111.01:2, 111.01-114.07:3, 114.07-114.29:2, 114.29-118.48:3, 118.48-119.53:2, 119.53-121.14:3, 121.14-123.29:2, 123.29-125.25:3, 125.25-125.56:2, 125.56-126.92:3, 126.92-129.52:2, 129.52-131.36:3, 131.36-131.69:2, 131.69-137.88:3, 137.88-142.62:2, 142.62-143.63:3, 143.63-143.84:2, 143.84-144.14:3, 144.14-146.71:2, 146.71-147.68:3, 147.68-148.02:2, 148.02-148.66:3, 148.66-151.66:2, 151.66-156.68:3, 156.68-157.6:2, 157.6-159.57:3, 159.57-159.98:2, 159.98-161.31:3, 161.31-168.23:2, 168.23-170.42:3, 170.42-176.15:2, 176.15-178.54:3, 178.54-178.85:2, 178.85-181.02:3, 181.02-182.67:2, 182.67-184.92:3, 184.92-185.02:2, 185.02-187.47:3, 187.47-187.94:2, 187.94-192.15:3, 192.15-202.92:2, 202.92-204.12:3, 204.12-205.07:2, 205.07-206.84:3, 206.84-211.73:2, 211.73-214.32:3, 214.32-215.64:2, 215.64-217.42:3, 217.42-219.37:2, 219.37-221.98:3, 221.98-222.08:2, 222.08-224.12:3, 224.12-224.33:2, 224.33-225.76:3, 225.76-226.17:2, 226.17-226.77:3, 226.77-227.38:2, 227.38-229.42:3, 229.42-229.94:2, 229.94-235.98:3, 235.98-236.49:2, 236.49-239.97:3, 239.97-240.6:2, 240.6-241.69:3, 241.69-244.79:2, 244.79-246.9:3, 246.9-247.52:2, 247.52-251.64:3, 251.64-251.94:2, 251.94-252.96:3, 252.96-253.16:2, 253.16-257.92:3, 257.92-258.16:2, 258.16-258.39:3, 258.39-260.08:2, 260.08-262.17:3, 262.17-263.27:2, 263.27-264.23:3, 264.23-265.8:2, 265.8-272.08:3, 272.08-273.0:2"
-        }
+        },
+        "counties": [
+          {
+            "at_mi": 0.0,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 136.3,
+            "name": "the Stikine Region",
+            "province": "British Columbia",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          },
+          {
+            "at_mi": 176.4,
+            "name": "Yukon",
+            "spoken": false,
+            "province": "Yukon",
+            "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
+          }
+        ]
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."

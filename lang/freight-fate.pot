@@ -5723,6 +5723,147 @@ msgstr ""
 msgid "source"
 msgstr ""
 
+#: crates/ff-core/src/data/counties.rs
+msgid "province"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid " Borough"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid " Census Area"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid " City and Borough"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid " Parish"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "a Canadian run with a US county form"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "a Canadian run in a province the leg never enters"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "a US county on a leg that never leaves Canada"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Alberta"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "British Columbia"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Manitoba"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "New Brunswick"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Newfoundland and Labrador"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Nova Scotia"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/place_article.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs
+msgid "Northwest Territories"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Ontario"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Prince Edward Island"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Quebec"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Saskatchewan"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
+msgid "Yukon"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "named"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "unspoken"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/business.rs crates/ff-core/src/models/destination_goal.rs
+msgid "none"
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "missing"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/counties.rs crates/freight-fate/src/states/driving_location.rs
+msgid "In {name}."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "Yukon has no counties."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "The Northwest Territories have no counties."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "Newfoundland and Labrador has no counties."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No municipality here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No regional county municipality here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No regional district known here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No municipality known here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No county or district known here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No regional county municipality known here."
+msgstr ""
+
+#: crates/ff-core/src/data/counties.rs
+msgid "No county known here."
+msgstr ""
+
 #: crates/ff-core/src/data/curves.rs
 msgid "motorway"
 msgstr ""
@@ -6333,10 +6474,6 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-#: crates/ff-core/src/data/place_article.rs crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Northwest Territories"
-msgstr ""
-
 #: crates/ff-core/src/data/place_article.rs
 msgid "the Northwest Territories"
 msgstr ""
@@ -6433,52 +6570,8 @@ msgstr ""
 msgid "the Pacific Northwest"
 msgstr ""
 
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Alberta"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs crates/freight-fate/src/states/driving_core/constants.rs
-msgid "British Columbia"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Manitoba"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "New Brunswick"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Newfoundland and Labrador"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Nova Scotia"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Ontario"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Prince Edward Island"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs crates/freight-fate/src/online_activation.rs
-msgid "Quebec"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Saskatchewan"
-msgstr ""
-
 #: crates/ff-core/src/data/regions.rs
 msgid "Nunavut"
-msgstr ""
-
-#: crates/ff-core/src/data/regions.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/timezones.rs
-msgid "Yukon"
 msgstr ""
 
 #: crates/ff-core/src/data/seasonal_weight.rs
@@ -7260,10 +7353,6 @@ msgstr ""
 
 #: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/sim/trip_models.rs
 msgid "no truck parking"
-msgstr ""
-
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/business.rs crates/ff-core/src/models/destination_goal.rs crates/ff-core/src/models/settlement.rs
-msgid "none"
 msgstr ""
 
 #: crates/ff-core/src/data/world_constants.rs
@@ -24462,7 +24551,7 @@ msgid "The direction"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
-msgid "The county"
+msgid "The county or regional district"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -35222,7 +35311,8 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
 "{place_state} the state, {place_road} the road, {place_town} the town or "
-"the nearest one, {place_direction} the direction, {place_county} the county."
+"the nearest one, {place_direction} the direction, {place_county} the county "
+"or, in Canada, the regional district or municipality."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -42153,11 +42243,6 @@ msgstr ""
 
 #. placeholders: {name}
 #: crates/freight-fate/src/states/driving_location.rs
-msgid "In {name}."
-msgstr ""
-
-#. placeholders: {name}
-#: crates/freight-fate/src/states/driving_location.rs
 msgid "Nearest town: {name}."
 msgstr ""
 
@@ -42167,15 +42252,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_location.rs
 msgid "No signed direction here."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_location.rs
-msgid "No county known here."
-msgstr ""
-
-#. placeholders: {county}
-#: crates/freight-fate/src/states/driving_location.rs
-msgid "In {county}."
 msgstr ""
 
 #. placeholders: {target}
@@ -55329,7 +55405,8 @@ msgstr ""
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality."
 msgstr ""
 
 #. placeholders: {control_place_state}, {control_place_road}, {control_place_town}, {control_place_direction}, {control_place_county}
@@ -55337,8 +55414,8 @@ msgstr ""
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county. Keypad equivalents "
-"work too."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality. Keypad equivalents work too."
 msgstr ""
 
 #. placeholders: {control_lane}

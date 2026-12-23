@@ -5270,6 +5270,134 @@ msgstr ""
 msgid "source"
 msgstr "Quelle"
 
+# leave empty: a data check or load error message, never spoken
+msgid "province"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Census Area"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " City and Borough"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid " Parish"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run with a US county form"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a Canadian run in a province the leg never enters"
+msgstr ""
+
+# leave empty: a data check or load error message, never spoken
+msgid "a US county on a leg that never leaves Canada"
+msgstr ""
+
+# same as English
+msgid "Alberta"
+msgstr "Alberta"
+
+# same as English
+msgid "British Columbia"
+msgstr "British Columbia"
+
+# same as English
+msgid "Manitoba"
+msgstr "Manitoba"
+
+# same as English
+msgid "New Brunswick"
+msgstr "New Brunswick"
+
+msgid "Newfoundland and Labrador"
+msgstr "Neufundland und Labrador"
+
+# same as English
+msgid "Nova Scotia"
+msgstr "Nova Scotia"
+
+# same as English
+msgid "Northwest Territories"
+msgstr "Northwest Territories"
+
+# same as English
+msgid "Ontario"
+msgstr "Ontario"
+
+# same as English
+msgid "Prince Edward Island"
+msgstr "Prince Edward Island"
+
+msgid "Quebec"
+msgstr "Quebec"
+
+# same as English
+msgid "Saskatchewan"
+msgstr "Saskatchewan"
+
+# same as English
+msgid "Yukon"
+msgstr "Yukon"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "named"
+msgstr ""
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "unspoken"
+msgstr ""
+
+msgid "none"
+msgstr "none"
+
+# leave empty: an internal state name for the agent server and logs, never spoken
+msgid "missing"
+msgstr ""
+
+# same as English
+#. placeholders: {name}
+msgid "In {name}."
+msgstr "In {name}."
+
+msgid "Yukon has no counties."
+msgstr "Yukon hat keine Countys."
+
+msgid "The Northwest Territories have no counties."
+msgstr "Die Northwest Territories haben keine Countys."
+
+msgid "Newfoundland and Labrador has no counties."
+msgstr "Neufundland und Labrador hat keine Countys."
+
+msgid "No municipality here."
+msgstr "Hier gibt es keine Gemeinde."
+
+msgid "No regional county municipality here."
+msgstr "Hier gibt es keine regionale Kreisgemeinde."
+
+msgid "No regional district known here."
+msgstr "Hier ist kein Regionalbezirk bekannt."
+
+msgid "No municipality known here."
+msgstr "Hier ist keine Gemeinde bekannt."
+
+msgid "No county or district known here."
+msgstr "Hier ist kein County und kein Distrikt bekannt."
+
+msgid "No regional county municipality known here."
+msgstr "Hier ist keine regionale Kreisgemeinde bekannt."
+
+msgid "No county known here."
+msgstr "Hier ist kein County bekannt."
+
 msgid "motorway"
 msgstr "motorway"
 
@@ -5850,10 +5978,6 @@ msgid ""
 "Primary bridge decks are grooved longitudinally"
 msgstr ""
 
-# same as English
-msgid "Northwest Territories"
-msgstr "Northwest Territories"
-
 msgid "the Northwest Territories"
 msgstr "Northwest Territories"
 
@@ -5926,50 +6050,8 @@ msgstr "der Wüsten-Südwesten"
 msgid "the Pacific Northwest"
 msgstr "der pazifische Nordwesten"
 
-# same as English
-msgid "Alberta"
-msgstr "Alberta"
-
-# same as English
-msgid "British Columbia"
-msgstr "British Columbia"
-
-# same as English
-msgid "Manitoba"
-msgstr "Manitoba"
-
-# same as English
-msgid "New Brunswick"
-msgstr "New Brunswick"
-
-msgid "Newfoundland and Labrador"
-msgstr "Neufundland und Labrador"
-
-# same as English
-msgid "Nova Scotia"
-msgstr "Nova Scotia"
-
-# same as English
-msgid "Ontario"
-msgstr "Ontario"
-
-# same as English
-msgid "Prince Edward Island"
-msgstr "Prince Edward Island"
-
-msgid "Quebec"
-msgstr "Quebec"
-
-# same as English
-msgid "Saskatchewan"
-msgstr "Saskatchewan"
-
 msgid "Nunavut"
 msgstr "Nunavut"
-
-# same as English
-msgid "Yukon"
-msgstr "Yukon"
 
 # same as English
 msgid "Richardson Highway"
@@ -6710,9 +6792,6 @@ msgstr "unknown"
 
 msgid "no truck parking"
 msgstr "keine Lkw-Parkplätze"
-
-msgid "none"
-msgstr "none"
 
 msgid "curated"
 msgstr "curated"
@@ -21951,8 +22030,8 @@ msgstr "Der Ort"
 msgid "The direction"
 msgstr "Die Richtung"
 
-msgid "The county"
-msgstr "Das County"
+msgid "The county or regional district"
+msgstr "Das County oder der Regionalbezirk"
 
 msgid "Engine brake"
 msgstr "Motorbremse"
@@ -31790,11 +31869,12 @@ msgstr "{route} Fortschritt, verbleibende Strecke und wo du bist."
 #. placeholders: {place_state}, {place_road}, {place_town}, {place_direction}, {place_county}
 msgid ""
 "{place_state} the state, {place_road} the road, {place_town} the town or "
-"the nearest one, {place_direction} the direction, {place_county} the county."
+"the nearest one, {place_direction} the direction, {place_county} the county "
+"or, in Canada, the regional district or municipality."
 msgstr ""
 "{place_state} der Bundesstaat, {place_road} die Straße, {place_town} der "
 "Ort oder der nächste, {place_direction} die Richtung, {place_county} das "
-"County."
+"County oder in Kanada der Regionalbezirk oder die Gemeinde."
 
 msgid "The keypad numbers work the same way."
 msgstr "Die Zahlen auf dem Ziffernblock funktionieren genauso."
@@ -37890,11 +37970,6 @@ msgstr "In {spoken}."
 msgid "No town near here."
 msgstr "Kein Ort in der Nähe."
 
-# same as English
-#. placeholders: {name}
-msgid "In {name}."
-msgstr "In {name}."
-
 #. placeholders: {name}
 msgid "Nearest town: {name}."
 msgstr "Nächster Ort: {name}."
@@ -37904,14 +37979,6 @@ msgstr "In Stadtstraßen. Hier ist keine Richtung ausgeschildert."
 
 msgid "No signed direction here."
 msgstr "Hier ist keine Richtung ausgeschildert."
-
-msgid "No county known here."
-msgstr "Hier ist kein County bekannt."
-
-# same as English
-#. placeholders: {county}
-msgid "In {county}."
-msgstr "In {county}."
 
 #. placeholders: {target}
 msgid "At {target}."
@@ -50456,24 +50523,26 @@ msgstr "Die entsprechenden Tasten auf dem Ziffernblock gehen auch."
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality."
 msgstr ""
 "{control_place_state} liest den Bundesstaat vor, {control_place_road} die "
 "Straße, {control_place_town} den Ort oder den nächsten Ort, "
 "{control_place_direction} die Richtung und {control_place_county} das "
-"County."
+"County oder in Kanada den Regionalbezirk oder die Gemeinde."
 
 #. placeholders: {control_place_state}, {control_place_road}, {control_place_town}, {control_place_direction}, {control_place_county}
 msgid ""
 "{control_place_state} reads the state, {control_place_road} the road, "
 "{control_place_town} the town or nearest town, {control_place_direction} "
-"the direction, and {control_place_county} the county. Keypad equivalents "
-"work too."
+"the direction, and {control_place_county} the county or, in Canada, the "
+"regional district or municipality. Keypad equivalents work too."
 msgstr ""
 "{control_place_state} liest den Bundesstaat vor, {control_place_road} die "
 "Straße, {control_place_town} den Ort oder den nächsten Ort, "
 "{control_place_direction} die Richtung und {control_place_county} das "
-"County. Die entsprechenden Tasten auf dem Ziffernblock gehen auch."
+"County oder in Kanada den Regionalbezirk oder die Gemeinde. Die "
+"entsprechenden Tasten auf dem Ziffernblock gehen auch."
 
 #. placeholders: {control_lane}
 #. one sentence of a longer line
@@ -58096,6 +58165,42 @@ msgstr "Wischen nach rechts"
 
 #~ msgid "Close status and resume driving."
 #~ msgstr "Status schließen und weiterfahren."
+
+#~ msgid "The county"
+#~ msgstr "Das County"
+
+#~ msgid ""
+#~ "{place_state} the state, {place_road} the road, {place_town} the town or "
+#~ "the nearest one, {place_direction} the direction, {place_county} the county."
+#~ msgstr ""
+#~ "{place_state} der Bundesstaat, {place_road} die Straße, {place_town} der "
+#~ "Ort oder der nächste, {place_direction} die Richtung, {place_county} das "
+#~ "County."
+
+# same as English
+#~ msgid "In {county}."
+#~ msgstr "In {county}."
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county."
+#~ msgstr ""
+#~ "{control_place_state} liest den Bundesstaat vor, {control_place_road} die "
+#~ "Straße, {control_place_town} den Ort oder den nächsten Ort, "
+#~ "{control_place_direction} die Richtung und {control_place_county} das "
+#~ "County."
+
+#~ msgid ""
+#~ "{control_place_state} reads the state, {control_place_road} the road, "
+#~ "{control_place_town} the town or nearest town, {control_place_direction} "
+#~ "the direction, and {control_place_county} the county. Keypad equivalents "
+#~ "work too."
+#~ msgstr ""
+#~ "{control_place_state} liest den Bundesstaat vor, {control_place_road} die "
+#~ "Straße, {control_place_town} den Ort oder den nächsten Ort, "
+#~ "{control_place_direction} die Richtung und {control_place_county} das "
+#~ "County. Die entsprechenden Tasten auf dem Ziffernblock gehen auch."
 
 #~ msgid "Every station that comes in here. Double tap one to tune it."
 #~ msgstr ""
