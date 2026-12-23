@@ -30,7 +30,7 @@
 - **The map now follows the Alaska Highway from Blaine through Prince George and Dawson Creek to Whitehorse,** on the real roads, bends and towns.
 - **The map now reaches Fort McMurray, Yellowknife, Prince Rupert, Stewart and Dawson City.** The Deh Cho Bridge charges trucks going north.
 - **Forks, Washington is on the map, and US-101 now runs all the way round the Olympic Peninsula.** Forks ships lumber from its sawmill.
-- **Two Twilight billboards stand on US-101 at Forks.** One points to the film costumes and props, the other to Bella Swan's red pickup.
+- **Three Twilight billboards stand on US-101 at Forks.** Arriving, one points to the film costumes; leaving, you hear Bella Swan's red pickup or the September festival.
 - **The map now crosses western Canada,** from Vancouver to Winnipeg on the Trans-Canada and Yellowhead highways, with six more border crossings.
 - **BC Ferries now carries the truck from Tsawwassen to Duke Point.** Delta, Nanaimo and Port Alberni join the map with their port and mills.
 - **The map now joins Winnipeg to Thunder Bay, Sault Ste. Marie, Timmins and North Bay** on Highways 17 and 11.

@@ -793,6 +793,20 @@ impl RoadsideCallout {
 }
 
 pub const LANDMARK_MIN_SPACING_MI: f64 = 2.0;
+/// Placed billboards closer than this on one leg, read the same way, share a
+/// slot: they are alternates, and a trip hears one of them
+/// ([`alternate_pick`]). The baker writes alternates at the same milepost.
+pub const BILLBOARD_ALTERNATE_SAME_MILE_MI: f64 = 0.05;
+
+/// Which of `count` alternate boards in one slot this trip hears: the trip's
+/// own seed picks it, never the clock, so a replay of a trip hears the same
+/// board. An unseeded trip hears the first.
+pub fn alternate_pick(seed: Option<i64>, count: usize) -> usize {
+    match (seed, count) {
+        (_, 0) | (None, _) => 0,
+        (Some(seed), n) => seed.rem_euclid(n as i64) as usize,
+    }
+}
 /// How close a landmark line and a town's record must stand to be one place:
 /// the billboard baker writes both at the same milepost.
 pub const TOWN_LINE_SAME_MILE_MI: f64 = 0.05;

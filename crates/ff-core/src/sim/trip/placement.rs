@@ -586,6 +586,24 @@ impl Trip {
                 {
                     continue;
                 }
+                if landmark.category == "billboard_sign" {
+                    // Boards sharing a slot take turns: one per trip.
+                    let slot: Vec<&_> = leg
+                        .landmarks()
+                        .iter()
+                        .filter(|other| {
+                            other.category == "billboard_sign"
+                                && other.applies_to_direction(forward)
+                                && (other.at_mi - landmark.at_mi).abs()
+                                    < BILLBOARD_ALTERNATE_SAME_MILE_MI
+                        })
+                        .collect();
+                    if slot.len() > 1
+                        && !std::ptr::eq(slot[alternate_pick(self.seed, slot.len())], landmark)
+                    {
+                        continue;
+                    }
+                }
                 // Water's name comes with its sound (`Trip::check_rivers`),
                 // never thinned like scenery.
                 if landmark.is_water() {

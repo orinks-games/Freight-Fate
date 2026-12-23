@@ -24,10 +24,13 @@
 //! sign law lets one stand (`ff_core::data::billboard_law` and the leg's own
 //! `billboard_bans`), and no other callout heard the same way is within the
 //! landmark spacing, which would silence one of them. Any failure writes
-//! nothing.
+//! nothing. Two billboards given the same milepost are alternates: a trip
+//! hears one of them, so they do not crowd each other.
 
 use ff_core::data::billboard_law::board_law;
-use ff_core::sim::trip_models::{LANDMARK_MIN_SPACING_MI, VILLAGE_PASS_OFF_MI};
+use ff_core::sim::trip_models::{
+    BILLBOARD_ALTERNATE_SAME_MILE_MI, LANDMARK_MIN_SPACING_MI, VILLAGE_PASS_OFF_MI,
+};
 
 use super::layers::{corridor_mut, leg_id, leg_miles, round, Run};
 use crate::cli::{Args, Spec};
@@ -239,6 +242,10 @@ fn build(sign: &Sign, legs: &[Value], errors: &mut Vec<String>) -> Option<Placed
     Some(Placed { leg_index, record })
 }
 
+fn is_board(record: &Value) -> bool {
+    record.get("category").map(Value::py_str).as_deref() == Some("billboard_sign")
+}
+
 /// Callouts heard the same way within the landmark spacing of a new sign.
 fn crowding(placed: &Placed, legs: &[Value], others: &[&Placed]) -> Vec<String> {
     let rec = Value::Object(placed.record.clone());
@@ -266,7 +273,12 @@ fn crowding(placed: &Placed, legs: &[Value], others: &[&Placed]) -> Vec<String> 
         })
         .filter_map(|other| {
             let other_at = other.get("at_mi").and_then(Value::as_f64)?;
-            ((other_at - at).abs() < LANDMARK_MIN_SPACING_MI).then(|| {
+            // Two billboards at one milepost are alternates, not a crowd: a
+            // trip hears one of them (`ff_core` `alternate_pick`).
+            let alternate = is_board(&rec)
+                && is_board(&other)
+                && (other_at - at).abs() < BILLBOARD_ALTERNATE_SAME_MILE_MI;
+            (!alternate && (other_at - at).abs() < LANDMARK_MIN_SPACING_MI).then(|| {
                 format!(
                     "{name} at {at} mile is {:.1} mile from {}",
                     (other_at - at).abs(),
@@ -471,6 +483,49 @@ mod tests {
             law_refuses(&yukon, 40.0),
             None,
             "attractions only lets a placed sign stand"
+        );
+    }
+
+    fn record(name: &str, category: &str, at_mi: f64) -> Object {
+        let mut o = Object::new();
+        o.insert("name", Value::Str(name.into()));
+        o.insert("category", Value::Str(category.into()));
+        o.insert("at_mi", Value::Float(at_mi));
+        o.insert(
+            "directions",
+            Value::Array(vec![Value::Str("forward".into())]),
+        );
+        o
+    }
+
+    #[test]
+    fn two_boards_at_one_milepost_are_alternates_not_a_crowd() {
+        let mut corridor = Object::new();
+        corridor.insert(
+            "landmarks",
+            Value::Array(vec![
+                Value::Object(record("Visitor center", "billboard_sign", 0.2)),
+                Value::Object(record("Bogachiel", "highway_marker", 1.0)),
+            ]),
+        );
+        let mut leg = Object::new();
+        leg.insert("corridor", Value::Object(corridor));
+        let legs = vec![Value::Object(leg)];
+        let festival = Placed {
+            leg_index: 0,
+            record: record("Festival", "billboard_sign", 0.2),
+        };
+        let crowd = crowding(&festival, &legs, &[]);
+        assert_eq!(crowd.len(), 1, "{crowd:?}");
+        assert!(crowd[0].contains("Bogachiel"), "{crowd:?}");
+        let nearby = Placed {
+            leg_index: 0,
+            record: record("Festival", "billboard_sign", 0.5),
+        };
+        assert_eq!(
+            crowding(&nearby, &legs, &[]).len(),
+            2,
+            "a board off the slot still crowds"
         );
     }
 }
