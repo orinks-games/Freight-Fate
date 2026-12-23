@@ -182,6 +182,8 @@
 
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
+- **A brief network fault no longer makes the game say the live weather check failed.** Each check asks again before it gives up.
+- **After you cross into a new place, the Weather app keeps the last report's age until live weather answers there.** It no longer says the age is unavailable.
 
 - **Audio and speech now recover on macOS after your Mac sleeps or your sound device changes.**
 - **Quitting from the main menu on Windows no longer crashes the game.** Speech shuts down cleanly when you exit.

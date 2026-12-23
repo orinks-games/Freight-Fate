@@ -8912,6 +8912,30 @@ design, each with the director's pick.
 - [ ] (Found along the way) A Canadian alert is spoken by its English
       product name in title case; its own short name
       (`alert_short_name_en`) is unused.
+- [x] Live weather rides out a passing network fault (Liam Erven's
+      stream, 2026-12-20: "The latest live weather check failed" near the
+      border, live again five minutes later). A check is a chain of
+      requests (three to five for the Weather Service at a new place, up
+      to eleven for Environment Canada), and one failed link could fail
+      it. Now a
+      timeout, a dropped connection, 408, 429 or a 5xx is asked again up
+      to three times, 2 and 5 seconds apart, inside a 30 second budget per
+      check (measured 2026-12-22: every link answered in under a second).
+      A `Retry-After` up to 10 seconds is waited out; a longer one ends the
+      check and delays the next one, capped at 15 minutes. A 400 or 404 is
+      never asked again. Where a place's checks stand is one enum
+      (`sim/real_weather/check_state.rs`), reported by the agent server's
+      status as `weather_check`. The failure line is still said once per
+      outage, and only after the retries. After a cell change or the
+      border, the held reading's age stays in the Weather app instead of
+      "unavailable".
+- [ ] (Found along the way) Each drive builds its own live weather
+      provider, so the first check of every trip starts cold (the NWS
+      point and station lookups, the Canadian site search), and the
+      reading the city screen warmed is not shared with the drive.
+- [ ] (Found along the way) The NWS weather alert feed is read without
+      the retry the observation checks now have; a failed alert read waits
+      for the next cycle.
 - [ ] Headlights as a control, on the same clarity model (July notes).
 
 ### Personal conveyance and duty-purpose correction
