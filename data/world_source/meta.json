@@ -269,5 +269,83 @@
       }
     },
     "accessed": "2026-12-10"
+  },
+  "ca_regions_bake": {
+    "kind": "read: the local area each Canadian mile lies in, from the boundary files named in each run's source",
+    "provinces": {
+      "Alberta": {
+        "miles": 5892.0,
+        "spoken_share": 0.979,
+        "unspoken_share": 0.021,
+        "missing_share": 0.0
+      },
+      "British Columbia": {
+        "miles": 9414.4,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0
+      },
+      "Manitoba": {
+        "miles": 3038.1,
+        "spoken_share": 0.686,
+        "unspoken_share": 0.314,
+        "missing_share": 0.0
+      },
+      "New Brunswick": {
+        "miles": 1922.3,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0
+      },
+      "Newfoundland and Labrador": {
+        "miles": 1487.0,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0
+      },
+      "Northwest Territories": {
+        "miles": 734.8,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0
+      },
+      "Nova Scotia": {
+        "miles": 918.6,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0
+      },
+      "Ontario": {
+        "miles": 9131.6,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0
+      },
+      "Prince Edward Island": {
+        "miles": 197.4,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0
+      },
+      "Quebec": {
+        "miles": 4999.1,
+        "spoken_share": 0.932,
+        "unspoken_share": 0.068,
+        "missing_share": 0.0
+      },
+      "Saskatchewan": {
+        "miles": 3074.4,
+        "spoken_share": 0.988,
+        "unspoken_share": 0.012,
+        "missing_share": 0.0
+      },
+      "Yukon": {
+        "miles": 2025.8,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0
+      }
+    },
+    "accessed": "2026-12-22"
   }
 }
