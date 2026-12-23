@@ -250,6 +250,10 @@ impl Audio for AudioEngine {
         self.backend.buses().weather
     }
 
+    fn mix(&self) -> Option<Buses> {
+        Some(*self.backend.buses())
+    }
+
     fn engine_volume(&self) -> f64 {
         self.backend.buses().engine
     }

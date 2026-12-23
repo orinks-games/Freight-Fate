@@ -134,6 +134,7 @@ pub(super) fn bus_of(category: Category) -> Bus {
         Category::Engine => Bus("engine"),
         Category::Weather => Bus("weather"),
         Category::Outside => Bus("outside"),
+        Category::RoadNoise => Bus("road_noise"),
         Category::Road => Bus("road"),
         Category::Ui => Bus::UI,
         Category::Siren => Bus("siren"),
