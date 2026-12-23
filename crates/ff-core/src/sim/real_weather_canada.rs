@@ -28,6 +28,7 @@ use std::sync::{Arc, Mutex};
 use serde_json::Value;
 
 use super::real_traffic::{haversine_distance, lock_unpoisoned, wall_clock, Clock, HttpTransport};
+use super::real_weather::retry::{self, RetryPolicy};
 use super::real_weather::{
     iso_timestamp, map_condition, FetchFn, FetchSlot, Observation, FETCH_TIMEOUT_S,
     OBSERVATION_MAX_AGE_S, STATION_WALK_LIMIT, USER_AGENT,
@@ -314,6 +315,7 @@ pub fn pick_sites(sites: &[Site], lat: f64, lon: f64) -> Vec<Site> {
 pub struct EcccFetcher {
     transport: Arc<dyn HttpTransport>,
     wall_clock: Clock,
+    retry: RetryPolicy,
     site_cache: Mutex<HashMap<String, Vec<Site>>>,
     site_pick: Mutex<HashMap<String, usize>>,
     /// City page documents read in the last [`PAGE_CACHE_S`]: (read at,
@@ -329,6 +331,7 @@ impl EcccFetcher {
         Self {
             transport,
             wall_clock: wall_clock(),
+            retry: RetryPolicy::real(),
             site_cache: Mutex::new(HashMap::new()),
             site_pick: Mutex::new(HashMap::new()),
             page_cache: Mutex::new(HashMap::new()),
@@ -338,6 +341,12 @@ impl EcccFetcher {
 
     pub fn with_wall_clock(mut self, clock: Clock) -> Self {
         self.wall_clock = clock;
+        self
+    }
+
+    /// Replace the clock and the sleep a retry inside a check uses.
+    pub fn with_retry_policy(mut self, policy: RetryPolicy) -> Self {
+        self.retry = policy;
         self
     }
 
@@ -352,14 +361,19 @@ impl EcccFetcher {
         Arc::new(move |lat, lon| self.default_fetch(lat, lon))
     }
 
-    fn get_json(&self, url: &str) -> Result<Value, String> {
-        self.transport
-            .get_json(
-                url,
-                &[("User-Agent", USER_AGENT), ("Accept", "application/json")],
-                FETCH_TIMEOUT_S,
-            )
-            .map_err(|e| e.message)
+    /// GET a document, asking again after a passing fault ([`retry`]).
+    /// `link` names the request in the log.
+    fn get_json(&self, link: &str, url: &str) -> Result<Value, String> {
+        retry::get_json(
+            self.transport.as_ref(),
+            &self.retry,
+            "ECCC",
+            link,
+            url,
+            &[("User-Agent", USER_AGENT), ("Accept", "application/json")],
+            FETCH_TIMEOUT_S,
+        )
+        .map_err(|e| e.message)
     }
 
     /// The box search URL around a point.
@@ -392,7 +406,7 @@ impl EcccFetcher {
         }
         for half_deg in SITE_SEARCH_BOXES_DEG {
             let doc = self
-                .get_json(&Self::search_url(lat, lon, half_deg))
+                .get_json("site search", &Self::search_url(lat, lon, half_deg))
                 .map_err(|e| format!("site search: {e}"))?;
             let picked = pick_sites(&parse_site_list(&doc), lat, lon);
             if !picked.is_empty() {
@@ -412,7 +426,7 @@ impl EcccFetcher {
             }
         }
         let reading = self
-            .get_json(&Self::site_url(id))
+            .get_json(&format!("city page {id}"), &Self::site_url(id))
             .and_then(|doc| parse_site(&doc))?;
         lock_unpoisoned(&self.page_cache).insert(id.to_string(), (now, reading.clone()));
         Ok(reading)
