@@ -115,6 +115,60 @@ pub const LAYERS: &[Layer] = &[
     },
 ];
 
+/// A step a layer needs after it that reads the map, not the cut, so it
+/// has no row in [`LAYERS`]. It runs only when its layer ran, and a real
+/// run commits it with that layer.
+#[derive(Debug)]
+pub struct FollowUp {
+    /// The [`LAYERS`] name it follows, or `None` for a check that runs once
+    /// after every layer.
+    pub after: Option<&'static str>,
+    /// The `cargo tools` command line.
+    pub args: &'static [&'static str],
+    /// The command also takes `--pbf` with the cut's roads file.
+    pub roads: bool,
+    /// What it does, for the report.
+    pub says: &'static str,
+}
+
+pub const FOLLOW_UPS: &[FollowUp] = &[
+    FollowUp {
+        after: Some("lanes"),
+        args: &["leg-lanes", "--write"],
+        roads: false,
+        says: "Canadian and Alaska legs' lanes and divided, derived from the lane record \
+               `osm-lanes` just rewrote.",
+    },
+    FollowUp {
+        after: Some("lanes"),
+        args: &["ca-traffic", "--stored", "--write"],
+        roads: false,
+        says: "Canadian count rows' lanes set again from the new lane record. The counts \
+               are the stored ones: no provincial table is read, so a server that is down \
+               cannot fail the run. Counts are re-read yearly, by hand.",
+    },
+    FollowUp {
+        after: None,
+        args: &["audit-routes", "--check"],
+        roads: true,
+        says: "No leg newly leaves the road it is named for, against the baseline in \
+               crates/ff-tools/data/audit_routes_baseline.txt. A check: it writes nothing.",
+    },
+];
+
+/// The follow-ups of the layers that ran, in table order: each layer's own,
+/// then the checks after every layer.
+pub fn follow_ups<'a>(ran: &[&Layer], after: Option<&str>) -> Vec<&'a FollowUp> {
+    FOLLOW_UPS
+        .iter()
+        .filter(|f| f.after == after)
+        .filter(|f| match f.after {
+            Some(name) => ran.iter().any(|l| l.name == name),
+            None => !ran.is_empty(),
+        })
+        .collect()
+}
+
 /// How a ledger gets back into the map after its layer is re-read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Apply {
@@ -312,6 +366,32 @@ mod tests {
             .collect();
         assert_eq!(names, ["landmarks", "water", "villages"]);
         assert!(select(Some("lanes,ferries")).is_err());
+    }
+
+    #[test]
+    fn follow_ups_run_only_after_their_layer() {
+        let lanes = select(Some("lanes")).unwrap();
+        let after_lanes: Vec<&str> = follow_ups(&lanes, Some("lanes"))
+            .iter()
+            .map(|f| f.args[0])
+            .collect();
+        assert_eq!(after_lanes, ["leg-lanes", "ca-traffic"]);
+        let limits = select(Some("speed-limits")).unwrap();
+        assert!(follow_ups(&limits, Some("lanes")).is_empty());
+        assert!(follow_ups(&limits, Some("speed-limits")).is_empty());
+        let checks: Vec<&str> = follow_ups(&limits, None)
+            .iter()
+            .map(|f| f.args[0])
+            .collect();
+        assert_eq!(checks, ["audit-routes"]);
+        assert!(follow_ups(&[], None).is_empty());
+        for f in FOLLOW_UPS {
+            assert!(
+                f.after.is_none_or(|a| LAYERS.iter().any(|l| l.name == a)),
+                "{:?} follows no layer",
+                f.args
+            );
+        }
     }
 
     #[test]
