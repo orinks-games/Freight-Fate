@@ -7409,9 +7409,10 @@ and Alaska after the merge.
       Avenue (Aurora to Milwaukee, miles 28.1 to 28.6, 4 lanes to 2) has no
       Illinois Tollway source. It is a report-only flag, and no ledger
       holds lane counts.
-- [ ] A monthly routine in the project runs the refresh, drives one
-      changed leg on the agent server with Facility streets off, and
-      opens the PR against dev. A GitHub Actions workflow is the later
+- [x] A monthly routine in the project runs the refresh on the 15th,
+      drives one changed leg on the agent server with Facility streets
+      off, and opens the PR against dev (scheduled 2026-12-23; the first
+      monthly run is 2027-01-15). A GitHub Actions workflow is the later
       option; it needs the runner's disk cleared or a streaming reader, and a token whose PRs
       trigger CI.
 
