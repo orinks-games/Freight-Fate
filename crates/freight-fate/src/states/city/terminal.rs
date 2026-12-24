@@ -269,26 +269,48 @@ impl CityMenuState {
             .map(|c| (c.region.clone(), c.state_code.clone()))
             .unwrap_or_default();
         let price = ctx.economy.fuel_price_at(&region, &state_code);
-        let live = if ctx.economy.live_national_price().is_some() {
-            ", this week's price"
-        } else {
-            ""
-        };
+        // Each shape is a whole line, so it translates as one: a trailing
+        // "{live}" hole beside the price split the line in other languages.
+        let live = ctx.economy.live_national_price().is_some();
         let canadian = canada_diesel_usd_per_gal(&state_code).is_some();
         if !ctx.settings.imperial() {
-            return format!(
-                "Garage: fuel {}{live}",
-                ctx.settings.diesel_price_text(price, canadian)
-            );
+            // The same words as `Settings::diesel_price_text`, spelled out so
+            // the currency is part of the line and not of a hole.
+            let per_litre = ctx.settings.per_volume(price);
+            if canadian {
+                let cad = fmt_f(per_litre * enforcement::CAD_PER_USD, 2);
+                return if live {
+                    format!("Garage: fuel {cad} Canadian dollars a liter, this week's price")
+                } else {
+                    format!("Garage: fuel {cad} Canadian dollars a liter")
+                };
+            }
+            let usd = fmt_f(per_litre, 2);
+            return if live {
+                format!("Garage: fuel {usd} dollars a liter, this week's price")
+            } else {
+                format!("Garage: fuel {usd} dollars a liter")
+            };
         }
+        let per_gallon = fmt_f(price, 2);
         if canadian {
-            return format!(
-                "Garage: fuel {} per gallon, {} Canadian dollars a liter{live}",
-                fmt_f(price, 2),
-                fmt_f(cad_per_litre(price), 2)
-            );
+            let per_litre = fmt_f(cad_per_litre(price), 2);
+            return if live {
+                format!(
+                    "Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, \
+                     this week's price"
+                )
+            } else {
+                format!(
+                    "Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+                )
+            };
         }
-        format!("Garage: fuel {} per gallon{live}", fmt_f(price, 2))
+        if live {
+            format!("Garage: fuel {per_gallon} per gallon, this week's price")
+        } else {
+            format!("Garage: fuel {per_gallon} per gallon")
+        }
     }
 
     fn garage(&mut self, ctx: &mut GameContext) {

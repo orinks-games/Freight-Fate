@@ -2274,6 +2274,7 @@ msgstr "Sıralama: Özgün sıra"
 msgid "{key}, sound_taken"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "launching"
 msgstr ""
 
@@ -2406,7 +2407,7 @@ msgstr "{name} zaman diliminde {openers} açılış var"
 
 #. placeholders: {key}
 msgid "both lineups use {key}"
-msgstr ""
+msgstr "iki liste de {key} kullanıyor"
 
 #. placeholders: {path}
 msgid "{path} is missing"
@@ -2929,19 +2930,19 @@ msgid ""
 msgstr "Bedava kahve! Kahve alana. Ek doldurma tanesi elli sent."
 
 msgid "Your wife already knows you bought it, just bring it home!"
-msgstr ""
+msgstr "Eşiniz aldığınızı zaten biliyor, siz sadece eve getirin!"
 
 msgid "Honk if you're bad at decisions."
-msgstr ""
+msgstr "Karar vermekte kötüyseniz korna çalın."
 
 msgid "You would be home by now if you took the other route."
-msgstr ""
+msgstr "Öbür yoldan gitseydiniz şimdiye evde olurdunuz."
 
 msgid "Tell your stomach we're only three miles away."
-msgstr ""
+msgstr "Midenize söyleyin, sadece üç mil kaldı."
 
 msgid "Come to the Eatin hole. The food is good if ya don't ask what it is."
-msgstr ""
+msgstr "Eatin hole'a gelin. Ne olduğunu sormazsanız yemek güzel."
 
 msgid "Next exit: homemade jerky and a gift shop that sells the same jerky."
 msgstr ""
@@ -7686,6 +7687,7 @@ msgstr "{items} ve {items2}"
 msgid "{join}, and {n}"
 msgstr "{join} ve {n}"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
@@ -7698,15 +7700,18 @@ msgstr "Lynden yönünde Guide Meridian kuzey"
 msgid "Highway 10 north"
 msgstr "Highway 10 kuzey"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
 msgstr "Highway 5 doğu"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
@@ -7719,6 +7724,7 @@ msgstr "Route 1A güney"
 msgid "Route 1 west"
 msgstr "Route 1 batı"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
@@ -7728,6 +7734,7 @@ msgstr "Route 2 doğu"
 msgid "Highway 104 west"
 msgstr "Highway 104 batı"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
@@ -7737,6 +7744,7 @@ msgstr "U.S. 95 kuzey"
 msgid "Highway 3 west and Highway 95 south"
 msgstr "Highway 3 batı ve Highway 95 güney"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
@@ -7752,11 +7760,13 @@ msgstr "Trans-Canada Highway batı"
 msgid "Interstate 95 north"
 msgstr "Interstate 95 kuzey"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
 
+# same as English
 msgid "Surrey"
-msgstr ""
+msgstr "Surrey"
 
 msgid "Delta"
 msgstr "Delta"
@@ -13670,6 +13680,10 @@ msgstr "{max} mil"
 msgid "{miles} miles"
 msgstr "{miles} mil"
 
+#. placeholders: {count}
+msgid "{count} kilometers"
+msgstr "{count} kilometre"
+
 msgid "in good shape"
 msgstr "iyi durumda"
 
@@ -18995,6 +19009,27 @@ msgstr "Bilinen son canlı hava durumu"
 msgid "Live weather is unavailable. Simulated weather"
 msgstr "Canlı hava durumu yok. Yedek simüle hava durumu"
 
+#. placeholders: {details}
+msgid "Live weather changing: {details}"
+msgstr "Canlı hava durumu değişiyor: {details}"
+
+#. placeholders: {details}
+msgid "Last-known live weather changing: {details}"
+msgstr "Bilinen son canlı hava durumu değişiyor: {details}"
+
+#. one sentence of a longer line
+msgid "Live weather is unavailable."
+msgstr "Canlı hava durumu kullanılamıyor."
+
+#. placeholders: {details}
+msgid "Live weather is unavailable. Simulated weather changing: {details}"
+msgstr ""
+"Canlı hava durumu kullanılamıyor. Simüle hava durumu değişiyor: {details}"
+
+#. placeholders: {details}
+msgid "Simulated weather changing: {details}"
+msgstr "Simüle hava durumu değişiyor: {details}"
+
 msgid "Live conditions"
 msgstr "Canlı koşullar"
 
@@ -20196,21 +20231,30 @@ msgstr "Fan gibi."
 
 msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
 msgstr ""
+"Manuel 5'ten 6'ya vites geçişlerinin üstüne binen alan bölme anahtarı sesi."
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
+"Kabinde bir anahtar çevrildikten hemen sonra gösterge paneli düğmesinin tık "
+"sesi."
 
 msgid ""
 "Selector detent click right after stepping a multi-position cab switch."
 msgstr ""
+"Çok konumlu bir kabin anahtarı bir kademe çevrildikten hemen sonra seçici "
+"tırnağının tık sesi."
 
 msgid ""
 "Cruise control switch or dial click right after adjusting cruise or high "
 "idle."
 msgstr ""
+"Hız sabitleyici ya da yüksek rölanti ayarlandıktan hemen sonra hız "
+"sabitleyici anahtarının ya da düğmesinin tık sesi."
 
 msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
+"Kabin radyosu kullanıldıktan hemen sonra radyo tuşunun ya da düğmesinin tık "
+"sesi."
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
@@ -20375,7 +20419,7 @@ msgstr "Çıkış için sinyal vermek üzere iki kez dokunun."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal for the exit."
-msgstr ""
+msgstr "Çıkış için sinyal vermek üzere {gesture}."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal for the exit."
@@ -20386,7 +20430,7 @@ msgstr "Sinyal vermek için iki kez dokunun."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal."
-msgstr ""
+msgstr "Sinyal vermek için {gesture}."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal."
@@ -20416,7 +20460,7 @@ msgstr "{terse} Sinyal vermek için iki kez dokunun."
 
 #. placeholders: {terse}, {gesture}
 msgid "{terse} {gesture} to signal."
-msgstr ""
+msgstr "{terse} Sinyal vermek için {gesture}."
 
 #. placeholders: {terse}, {exit_hint}
 msgid "{terse} Press {exit_hint} to signal."
@@ -21028,7 +21072,7 @@ msgid "system"
 msgstr "sistem"
 
 msgid "choose"
-msgstr ""
+msgstr "seç"
 
 msgid "back"
 msgstr "back"
@@ -21049,10 +21093,10 @@ msgid "Driving commands"
 msgstr "Sürüş komutları"
 
 msgid "Toggle gas"
-msgstr ""
+msgstr "Gazı aç veya bırak"
 
 msgid "Toggle brake"
-msgstr ""
+msgstr "Freni aç veya bırak"
 
 #. placeholders: {spacing}
 msgid ", {spacing} ms after the last press"
@@ -21240,13 +21284,13 @@ msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
 
 msgid "Gas released."
-msgstr ""
+msgstr "Gaz bırakıldı."
 
 msgid "Brake released."
 msgstr "Fren bırakıldı."
 
 msgid "Gas latched."
-msgstr ""
+msgstr "Gaz kilitlendi."
 
 msgid "Brake latched."
 msgstr "Fren kilitlendi."
@@ -21588,7 +21632,7 @@ msgid "Start the engine"
 msgstr "Motoru çalıştır"
 
 msgid "Stop the engine"
-msgstr ""
+msgstr "Motoru durdur"
 
 msgid "Set tilt level"
 msgstr "Eğim seviyesini ayarla"
@@ -21598,56 +21642,56 @@ msgstr "Üç parmakla dokunun, sonra iki kez dokunun"
 
 #. placeholders: {instruction}
 msgid "{instruction}, then double tap"
-msgstr ""
+msgstr "{instruction}, sonra iki kez dokunun"
 
 #. placeholders: {instruction}, {choose}
 msgid "{instruction}, then {choose}"
-msgstr ""
+msgstr "{instruction}, sonra {choose}"
 
 msgid "a three-finger tap then a double tap"
 msgstr "üç parmakla bir dokunuş, ardından iki dokunuş"
 
 #. placeholders: {row_noun}
 msgid "{row_noun} then a double tap"
-msgstr ""
+msgstr "{row_noun}, ardından çift dokunma"
 
 #. placeholders: {row_noun}, {choose}
 msgid "{row_noun} then {choose}"
-msgstr ""
+msgstr "{row_noun}, ardından {choose}"
 
 #. placeholders: {touch_noun}, {touch_noun2}
 msgid "{touch_noun} and {touch_noun2}"
 msgstr "{touch_noun} ve {touch_noun2}"
 
 msgid "Next option"
-msgstr ""
+msgstr "Sonraki seçenek"
 
 msgid "Previous option"
-msgstr ""
+msgstr "Önceki seçenek"
 
 msgid "Next value"
-msgstr ""
+msgstr "Sonraki değer"
 
 msgid "Previous value"
-msgstr ""
+msgstr "Önceki değer"
 
 msgid "Choose"
-msgstr ""
+msgstr "Seç"
 
 msgid "Read it again"
-msgstr ""
+msgstr "Yeniden oku"
 
 msgid "Stop speech"
 msgstr "Konuşmayı durdur"
 
 msgid "Resume from pause"
-msgstr ""
+msgstr "Duraklatmadan devam et"
 
 msgid "Help"
 msgstr "Yardım"
 
 msgid "Go back"
-msgstr ""
+msgstr "Geri dön"
 
 msgid "Previous message"
 msgstr "Önceki mesaj"
@@ -21656,25 +21700,25 @@ msgid "Next message"
 msgstr "Sonraki mesaj"
 
 msgid "First option"
-msgstr ""
+msgstr "İlk seçenek"
 
 msgid "Last option"
-msgstr ""
+msgstr "Son seçenek"
 
 msgid "Ten options back"
-msgstr ""
+msgstr "On seçenek geri"
 
 msgid "Ten options forward"
-msgstr ""
+msgstr "On seçenek ileri"
 
 msgid "Screen summary"
-msgstr ""
+msgstr "Ekran özeti"
 
 msgid "Nothing"
 msgstr "Hiçbiri"
 
 msgid "resume"
-msgstr ""
+msgstr "devam"
 
 msgid ""
 "Flick right or left to move and double tap to choose. Flick down with two "
@@ -21683,6 +21727,7 @@ msgstr ""
 "İlerlemek için sağa veya sola kısa kaydırın, seçmek için iki kez dokunun. "
 "Geri dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move and|to move "
 "to the next option|to move to the previous one, and}} {{m:choose}} to "
@@ -21696,6 +21741,7 @@ msgstr ""
 "Satır satır okumak için sağa veya sola kısa kaydırın. Satırı tekrar okumak "
 "için iki kez dokunun. Geri dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read a line at a "
 "time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
@@ -21711,6 +21757,7 @@ msgstr ""
 "gitmek için üç parmakla yukarı veya aşağı kısa kaydırın. İş panosuna dönmek "
 "için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review the "
 "lines|for the next line|for the previous one}}[[, and "
@@ -21728,6 +21775,7 @@ msgstr ""
 "satıra gitmek için üç parmakla yukarı veya aşağı kısa kaydırın. Haritaya "
 "dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review each "
 "line|for the next line|for the previous one}}[[, and "
@@ -21739,6 +21787,7 @@ msgstr ""
 msgid "Double tap repeats this line."
 msgstr "Bu satırı tekrar okumak için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} repeats this line."
 msgstr ""
 
@@ -21749,6 +21798,7 @@ msgstr ""
 "Kabul etmek için iki kez dokunun. İş ayrıntıları için iki parmakla yukarı "
 "kısa kaydırın. Piyasa için üç parmakla dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
 "{{m:screen_summary}} for the market]]."
@@ -21763,6 +21813,7 @@ msgstr ""
 "kaybedersiniz ve bir ret hakkınız gider. Haklarınız bir sonraki terfide "
 "yenilenir. Ayrıntılar için iki parmakla yukarı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
 "one of your declines, which refill at your next promotion.[[ {{m:help}} for "
@@ -21772,6 +21823,7 @@ msgstr ""
 msgid "Already rested. Double tap again to sleep anyway."
 msgstr "Zaten dinlendiniz. Yine de uyumak için yeniden iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Already rested. {{m:choose}} again to sleep anyway."
 msgstr ""
 
@@ -21780,6 +21832,7 @@ msgid ""
 msgstr ""
 "Ayrıntılar, mesafe, tahmini varış ve mola planlama için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} opens details, distance, estimated arrival, and stop planning."
 msgstr ""
@@ -21787,6 +21840,7 @@ msgstr ""
 msgid "Flick up or down to change it."
 msgstr "Değiştirmek için yukarı veya aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down to change it|for the "
 "next value|for the previous one}}."
@@ -21799,6 +21853,7 @@ msgstr ""
 "Kategorilerin ve her kategorideki başarımların sırasını değiştirmek için "
 "yukarı veya aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of the categories and the achievements in each one."
@@ -21809,6 +21864,7 @@ msgstr ""
 "Yalnızca bu kategorideki sıralamayı değiştirmek için yukarı veya aşağı kısa "
 "kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of this category only."
@@ -21822,6 +21878,7 @@ msgstr ""
 "çekmek için yukarı ya da aşağı kısa kaydırın. Sentezlenen her parça onunla "
 "değişir."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} to type a seed, a whole number.[[ "
 "{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
@@ -21839,6 +21896,7 @@ msgstr ""
 "kısa kaydırın. Aşağıdaki anahtarlar her türü seçer. Güvenlik ve navigasyon "
 "asla etkilenmez. Kasaba adları aşağıdaki Yer anonsları satırındadır."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Extra callouts between directions: parks, rivers, mountain passes, museums "
 "and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
@@ -21856,6 +21914,7 @@ msgstr ""
 "sokması için gereken mesafe. Hareket alıştırması, her aşağı kaydırmanın "
 "uzunluğunu okur. Değiştirmek için yukarı veya aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
 "parking brake when stopped. Practice gestures reads the length of each "
@@ -21873,6 +21932,7 @@ msgstr ""
 "değiştirir. Kaydırmalar ve kısa kaydırmalar da direksiyonu çevirir. "
 "Değiştirmek için yukarı ya da aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
@@ -21891,6 +21951,7 @@ msgstr ""
 "sallanmasına ya da kaymasına izin verir. Değiştirmek için yukarı ya da "
 "aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering.[[ "
@@ -21905,6 +21966,7 @@ msgstr ""
 "Tam direksiyon için telefonun ne kadar eğileceği. Daha küçük bir sayı daha "
 "sert çevirir. Değiştirmek için yukarı ya da aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers "
 "harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
@@ -21914,6 +21976,7 @@ msgstr ""
 msgid "Double tap offers to delete this save."
 msgstr "İki kez dokununca bu kaydı silmeyi önerir."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} offers to delete this save."
 msgstr ""
 
@@ -21923,6 +21986,7 @@ msgstr ""
 "Bu kaydı silme seçeneği için iki kez dokunun. Kayıt, Freight Fate 1.8 "
 "sürümünde hâlâ çalışır."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
 msgstr ""
@@ -21934,6 +21998,7 @@ msgstr ""
 "Nasıl oynanır, sürüş hareketleri sayfasında açıldı. Sayfa değiştirmek için "
 "yukarı ya da aşağı, satırları okumak için sağa ya da sola kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How to play, opened at the driving gestures page.[[ "
 "{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
@@ -21945,6 +22010,7 @@ msgstr ""
 msgid "Double tap opens restore choices for this career."
 msgstr "Bu kariyerin geri yükleme seçenekleri için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} opens restore choices for this career."
 msgstr ""
 
@@ -21957,6 +22023,7 @@ msgstr ""
 "en son ne zaman görevde olduğu. Profilini okumak için bir şoföre iki kez "
 "dokunun. Ona bakmak sizinle ilgili hiçbir şey paylaşmaz."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Every driver with a public profile, on duty or not, and when each was last "
 "on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
@@ -21972,6 +22039,7 @@ msgstr ""
 "yukarı, önceki sayfa için aşağı kısa kaydırın. İki kez dokununca tüm sayfa "
 "okunur. Geri dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read one line at "
 "a time|for the next line|for the previous one}}.[[ "
@@ -21984,6 +22052,7 @@ msgid "Double tap a gesture to choose the command it runs while driving."
 msgstr ""
 "Sürerken çalıştıracağı komutu seçmek için bir harekete iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs while driving."
 msgstr ""
 
@@ -21994,6 +22063,7 @@ msgstr ""
 "Harekete atamak için bir komuta, açmak için bir gruba iki kez dokunun. "
 "Mevcut olanı korumak için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture, or a group to open it. "
 "{{m:back}} to keep the one it has."
@@ -22001,7 +22071,9 @@ msgstr ""
 
 msgid "Double tap a gesture to choose the command it runs in menus."
 msgstr ""
+"Menülerde çalıştıracağı komutu seçmek için bir harekete iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs in menus."
 msgstr ""
 
@@ -22009,7 +22081,10 @@ msgid ""
 "Double tap a command to put it on the gesture. Flick down with two fingers "
 "to keep the one it has."
 msgstr ""
+"Komutu harekete atamak için komuta iki kez dokunun. Mevcut komutu korumak "
+"için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
 "it has."
@@ -22019,18 +22094,21 @@ msgid "Now playing on the tuned station. Double tap asks again."
 msgstr ""
 "Açık istasyonda şu anda çalan parça. Tekrar sormak için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Now playing on the tuned station. {{m:choose}} asks again."
 msgstr ""
 
 msgid "Double tap switches the radio on or off."
 msgstr "Radyoyu açmak veya kapatmak için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} switches the radio on or off."
 msgstr ""
 
 msgid "What is on the dial. Double tap repeats it."
 msgstr "Listede neler var. İki kez dokunmak tekrarlar."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "What is on the dial. {{m:choose}} repeats it."
 msgstr ""
 
@@ -22038,6 +22116,7 @@ msgid "Your saved stations. Double tap one to tune it."
 msgstr ""
 "Kaydettiğiniz istasyonlar. Birini açmak için üzerine iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Your saved stations. {{m:choose}} one to tune it."
 msgstr ""
 
@@ -22048,6 +22127,7 @@ msgstr ""
 "Freight Fate istasyonları, çalma listeleriniz ve favorileriniz, ve "
 "yakındaki istasyonlar. Birini açmak için üzerine iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your playlists and favorites, and stations nearby. "
 "{{m:choose}} one to tune it."
@@ -22060,6 +22140,7 @@ msgstr ""
 "Freight Fate istasyonları, favorileriniz ve yakındaki istasyonlar. Birini "
 "açmak için üzerine iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
 "one to tune it."
@@ -22072,6 +22153,7 @@ msgstr ""
 "Yerel istasyonlar, ayrıca her yerde çeken internet, AFN ve uluslararası "
 "istasyonlar. Birini açmak için üzerine iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Local stations, plus the web, AFN and international stations that come in "
 "everywhere. {{m:choose}} one to tune it."
@@ -22080,6 +22162,7 @@ msgstr ""
 msgid "Double tap tunes this station."
 msgstr "Bu istasyonu açmak için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} tunes this station."
 msgstr ""
 
@@ -22088,6 +22171,7 @@ msgstr ""
 "Sonraki sonuçları gösterir. Üç parmakla sağa kısa kaydırmak da aynısını "
 "yapar."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
 msgstr ""
 
@@ -22096,6 +22180,7 @@ msgstr ""
 "Önceki sonuçları gösterir. Üç parmakla sola kısa kaydırmak da aynısını "
 "yapar."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
 msgstr ""
 
@@ -22104,6 +22189,7 @@ msgstr ""
 "Bu kategoriyi listelemek için iki kez dokunun. Önce çekebilen istasyonlar "
 "listelenir."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} lists this category. Stations in range list first."
 msgstr ""
 
@@ -22114,6 +22200,7 @@ msgstr ""
 "Sonraki ya da önceki seçeneğe gitmek için sağa ya da sola kısa kaydırın. "
 "İki kez dokunmak onu seçer. Dokunmak yeniden okur."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move to the next "
 "or previous option|to move to the next option|to move to the previous "
@@ -22127,6 +22214,7 @@ msgstr ""
 "Geri dönmek için iki parmakla aşağı kısa kaydırın. İlk ya da son seçeneğe "
 "atlamak için üç parmakla yukarı ya da aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
 "with three fingers to jump to the first or last option|to jump to the first "
@@ -22139,6 +22227,7 @@ msgstr ""
 "On seçenek geri ya da ileri gitmek için üç parmakla sola ya da sağa kısa "
 "kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
 "ten options back or forward|to move ten options back|to move ten options "
@@ -22150,6 +22239,7 @@ msgid ""
 msgstr ""
 "Bir ayarda sonraki değeri için yukarı, öncekisi için aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On a setting, {{mpair:next_value:previous_value|flick up for its next value "
 "and down for the previous one|for its next value|for the previous one}}."
@@ -22159,6 +22249,7 @@ msgid "Flick up with two fingers to hear what the selected option does."
 msgstr ""
 "Seçili seçeneğin ne yaptığını duymak için iki parmakla yukarı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} to hear what the selected option does."
 msgstr ""
 
@@ -22169,6 +22260,7 @@ msgstr ""
 "Son mesajı tekrarlamak ve sonra geriye gitmek için iki parmakla sola kısa "
 "kaydırın. İleri gitmek için iki parmakla sağa kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
 "{{m:next_message}} to move forward.]]"
@@ -22177,6 +22269,7 @@ msgstr ""
 msgid "Tap with two fingers to stop speech."
 msgstr "Konuşmayı durdurmak için iki parmakla dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:stop_speech}} to stop speech."
 msgstr ""
 
@@ -22189,6 +22282,7 @@ msgstr ""
 "Sonraki sayfa için yukarı, önceki sayfa için aşağı kısa kaydırın. İki kez "
 "dokununca tüm sayfa okunur."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In How to play, {{mpair:next_option:previous_option|flick right or left to "
 "read one line at a time|for the next line|for the previous one}}.[[ "
@@ -22202,6 +22296,7 @@ msgid ""
 msgstr ""
 "İlk sayfa için üç parmakla yukarı, son sayfa için aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:first_option:last_option|Flick up with three fingers for the first "
 "page, and down for the last|for the first page|for the last}}."
@@ -22215,6 +22310,7 @@ msgstr ""
 "ve duraklatma menüsünde bulunur. Çıkmak için iki parmakla iki kez aşağı "
 "kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Practice gestures names each gesture without moving the truck. It is on the "
 "main and pause menus. {{m:back}} twice to leave."
@@ -22227,6 +22323,7 @@ msgstr ""
 "Bir uygulama seçmek için sağa ya da sola kısa kaydırın, açmak için iki kez "
 "dokunun. Geri dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to choose an "
 "app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
@@ -22242,6 +22339,7 @@ msgstr ""
 "seçtiğinizi tekrarlamak için iki kez dokunun. Şoför uygulamaları'na, sonra "
 "sürüş durumuna dönmek için iki parmakla aşağı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In a report, {{mpair:next_option:previous_option|flick right or left to "
 "move through the information|for the next line|for the previous one}}, and "
@@ -22257,6 +22355,7 @@ msgstr ""
 "kısa kaydırın, sonra sonraki değer için yukarı, önceki değer için aşağı "
 "kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Settings save as you change them. {{mpair:next_option:previous_option|Flick "
 "right or left to choose a setting|for the next setting|for the previous "
@@ -22269,6 +22368,7 @@ msgstr ""
 "Bir ayarın ne yaptığını duymak için üzerinde iki parmakla yukarı kısa "
 "kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} on a setting to hear what it does."
 msgstr ""
 
@@ -22281,6 +22381,7 @@ msgstr ""
 "için bir şoföre iki kez dokunun. Şoför dizini şu anda oynamayan şoförleri "
 "de içerir; Yeniden denetle onu yeniler."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
 "their public profile. Driver directory includes drivers who are not "
@@ -22296,6 +22397,7 @@ msgstr ""
 "ya da dorse gerekebilir. Gerekleri için yükün üzerinde iki parmakla yukarı "
 "kısa kaydırın, Ehliyetler ve eğitim de kursları sunar."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Why can I not accept a load? It may need a certificate, endorsement, or "
 "trailer you do not have.[[ {{m:help}} on the load for its requirements, "
@@ -22312,6 +22414,7 @@ msgstr ""
 "kısa kaydırın. Yakıt ağırlık ekler, bu yüzden sınıra yakın bir yükte depoyu "
 "doldurmadan önce ağırlığı kontrol edin."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Jobs name cargo, weight, pay, deadline, facilities, and equipment "
 "requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
@@ -22327,6 +22430,7 @@ msgstr ""
 "için mola yerleri içerir. Kabul etmeden önce gerekleri için bir yükün "
 "üzerinde iki parmakla yukarı kısa kaydırın."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Facilities determine local cargo. Dispatch routes include stops for fuel "
 "and legal rest.[[ {{m:help}} on a load for its requirements before you "
@@ -22340,6 +22444,7 @@ msgstr ""
 "Geri kalan her şey üç parmakla dokunma listesindedir. Üç parmakla dokunun, "
 "bir komuta kısa kaydırın ve çalıştırmak için iki kez dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Everything else is on the three-finger tap list. Tap with three fingers, "
 "flick to a command, and {{m:choose}} to run it."
@@ -22348,25 +22453,31 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "Everything else is on {control_list}."
-msgstr ""
+msgstr "Geri kalan her şey {control_list} içinde."
 
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and double tap to run it."
 msgstr ""
+"Geri kalan her şey {control_list} içinde. {do_command_list}, bir komuta "
+"kısa kaydırın ve çalıştırmak için iki kez dokunun."
 
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and double tap to run it."
 msgstr ""
+"{do_command_list}, bir komuta kısa kaydırın ve çalıştırmak için iki kez "
+"dokunun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and {{m:choose}} to run it."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
@@ -22379,40 +22490,41 @@ msgstr ""
 "Sürüş durumunu üç parmakla dokunup sonra iki kez dokunarak açın ve Şoför "
 "uygulamaları'nı seçin."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
 "Driver apps."
 msgstr ""
 
 msgid " or "
-msgstr ""
+msgstr " veya "
 
 msgid ", or "
-msgstr ""
+msgstr ", veya "
 
 msgid "., and "
-msgstr ""
+msgstr "., ve "
 
 msgid "a two-finger scrub"
-msgstr ""
+msgstr "iki parmakla Z çizme"
 
 msgid "Scrub with two fingers"
-msgstr ""
+msgstr "İki parmağınızla Z çizin"
 
 msgid "One finger"
-msgstr ""
+msgstr "Tek parmak"
 
 msgid "Two fingers"
-msgstr ""
+msgstr "İki parmak"
 
 msgid "Three fingers"
-msgstr ""
+msgstr "Üç parmak"
 
 msgid "Second finger while holding gas"
-msgstr ""
+msgstr "Gaz basılıyken ikinci parmak"
 
 msgid "Second finger while holding brake"
-msgstr ""
+msgstr "Fren basılıyken ikinci parmak"
 
 msgid "Tap"
 msgstr "Dokunma"
@@ -22466,25 +22578,25 @@ msgid "Swipe down and hold: brake."
 msgstr "Aşağı kaydırıp tutun: fren."
 
 msgid "Swipe left and hold"
-msgstr ""
+msgstr "Sola kaydırıp basılı tutun"
 
 msgid "a swipe left and hold"
-msgstr ""
+msgstr "sola kaydırıp basılı tutma"
 
 msgid "Swipe left and hold: steer left."
 msgstr "Sola kaydırıp tutun: sola çevir."
 
 msgid "Swipe right and hold"
-msgstr ""
+msgstr "Sağa kaydırıp basılı tutun"
 
 msgid "a swipe right and hold"
-msgstr ""
+msgstr "sağa kaydırıp basılı tutma"
 
 msgid "Swipe right and hold: steer right."
 msgstr "Sağa kaydırıp tutun: sağa çevir."
 
 msgid "Deep swipe down"
-msgstr ""
+msgstr "Aşağı doğru uzun kaydırma"
 
 msgid "Swipe down deep and hold"
 msgstr "Aşağı doğru uzun kaydırıp basılı tutun"
@@ -22493,7 +22605,7 @@ msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
 msgstr "Derin aşağı kaydırma: acil fren, dururken el freni."
 
 msgid "Hold still"
-msgstr ""
+msgstr "Kıpırdatmadan tutun"
 
 msgid "Hold one finger still for half a second"
 msgstr "Bir parmağınızı yarım saniye kıpırdatmadan tutun"
@@ -22508,7 +22620,7 @@ msgid "Two-finger tap"
 msgstr "İki parmakla dokunma"
 
 msgid "Tap with two fingers"
-msgstr ""
+msgstr "İki parmakla dokunun"
 
 msgid "Two-finger double tap"
 msgstr "İki parmakla çift dokunma"
@@ -22523,34 +22635,34 @@ msgid "Two-finger flick up"
 msgstr "İki parmakla yukarı kısa kaydırma"
 
 msgid "Flick up with two fingers"
-msgstr ""
+msgstr "İki parmakla yukarı kısa kaydırın"
 
 msgid "Two-finger flick down"
-msgstr ""
+msgstr "İki parmakla aşağı kısa kaydırma"
 
 msgid "Flick down with two fingers"
-msgstr ""
+msgstr "İki parmakla aşağı kısa kaydırın"
 
 msgid "Two-finger flick left"
 msgstr "İki parmakla sola kısa kaydırma"
 
 msgid "Flick left with two fingers"
-msgstr ""
+msgstr "İki parmakla sola kısa kaydırın"
 
 msgid "a two-finger flick left"
-msgstr ""
+msgstr "iki parmakla sola kısa kaydırma"
 
 msgid "Two-finger flick right"
 msgstr "İki parmakla sağa kısa kaydırma"
 
 msgid "Flick right with two fingers"
-msgstr ""
+msgstr "İki parmakla sağa kısa kaydırın"
 
 msgid "a two-finger flick right"
-msgstr ""
+msgstr "iki parmakla sağa kısa kaydırma"
 
 msgid "Two-finger hold"
-msgstr ""
+msgstr "İki parmakla basılı tutma"
 
 msgid "Hold two fingers"
 msgstr "İki parmağınızı basılı tutun"
@@ -22559,7 +22671,7 @@ msgid "Two-finger hold: horn."
 msgstr "İki parmakla tutma: korna."
 
 msgid "Two-finger turn right"
-msgstr ""
+msgstr "İki parmakla sağa çevirme"
 
 msgid "Turn two fingers right"
 msgstr "İki parmağınızı sağa çevirin"
@@ -22568,13 +22680,13 @@ msgid "Two-finger turn right: start the engine."
 msgstr "İki parmakla sağa çevirme: motoru çalıştır."
 
 msgid "Two-finger turn left"
-msgstr ""
+msgstr "İki parmakla sola çevirme"
 
 msgid "Turn two fingers left"
-msgstr ""
+msgstr "İki parmağınızı sola çevirin"
 
 msgid "a two-finger turn to the left"
-msgstr ""
+msgstr "iki parmakla sola çevirme"
 
 msgid "Two-finger turn left: stop the engine when the truck is stopped."
 msgstr "İki parmağınızı sola çevirin: Tır dururken motoru kapatır."
@@ -22583,10 +22695,10 @@ msgid "Three-finger tap"
 msgstr "Üç parmakla dokunma"
 
 msgid "Tap with three fingers"
-msgstr ""
+msgstr "Üç parmakla dokunun"
 
 msgid "a three-finger tap"
-msgstr ""
+msgstr "üç parmakla dokunma"
 
 msgid "Three-finger flick up"
 msgstr "Üç parmakla yukarı kısa kaydırma"
@@ -22610,7 +22722,7 @@ msgid "Three-finger flick left"
 msgstr "Üç parmakla sola kısa kaydırma"
 
 msgid "Flick left with three fingers"
-msgstr ""
+msgstr "Üç parmakla sola kısa kaydırın"
 
 msgid "a three-finger flick left"
 msgstr "üç parmakla sola kısa kaydırma"
@@ -22622,7 +22734,7 @@ msgid "Three-finger flick right"
 msgstr "Üç parmakla sağa kısa kaydırma"
 
 msgid "Flick right with three fingers"
-msgstr ""
+msgstr "Üç parmakla sağa kısa kaydırın"
 
 msgid "a three-finger flick right"
 msgstr "üç parmakla sağa kısa kaydırma"
@@ -22631,13 +22743,13 @@ msgid "Next radio station"
 msgstr "Sonraki radyo istasyonu"
 
 msgid "Three-finger hold"
-msgstr ""
+msgstr "Üç parmakla basılı tutma"
 
 msgid "Hold three fingers on the screen"
-msgstr ""
+msgstr "Üç parmağınızı ekranda basılı tutun"
 
 msgid "a three-finger hold"
-msgstr ""
+msgstr "üç parmakla basılı tutma"
 
 msgid "Gas hold, tap with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla dokunma"
@@ -22646,7 +22758,7 @@ msgid "Hold gas and tap with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla dokunun"
 
 msgid "a second-finger tap while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla dokunma"
 
 msgid "Gas hold, double tap with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla çift dokunma"
@@ -22655,7 +22767,7 @@ msgid "Hold gas and double tap with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla iki kez dokunun"
 
 msgid "a second-finger double tap while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla çift dokunma"
 
 msgid "Gas hold, flick up with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla yukarı fiske"
@@ -22664,7 +22776,7 @@ msgid "Hold gas and flick up with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla yukarı kısa kaydırın"
 
 msgid "a second-finger flick up while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla yukarı kısa kaydırma"
 
 msgid "Gas hold, flick down with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla aşağı fiske"
@@ -22673,7 +22785,7 @@ msgid "Hold gas and flick down with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla aşağı kısa kaydırın"
 
 msgid "a second-finger flick down while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla aşağı kısa kaydırma"
 
 msgid "Gas hold, flick left with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla sola fiske"
@@ -22682,7 +22794,7 @@ msgid "Hold gas and flick left with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla sola kısa kaydırın"
 
 msgid "a second-finger flick left while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla sola kısa kaydırma"
 
 msgid "Gas hold, flick right with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla sağa fiske"
@@ -22691,7 +22803,7 @@ msgid "Hold gas and flick right with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla sağa kısa kaydırın"
 
 msgid "a second-finger flick right while holding gas"
-msgstr ""
+msgstr "gaz basılıyken ikinci parmakla sağa kısa kaydırma"
 
 msgid "Brake hold, tap with a second finger"
 msgstr "Frene basılıyken ikinci parmakla dokunma"
@@ -22700,7 +22812,7 @@ msgid "Hold the brake and tap with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla dokunun"
 
 msgid "a second-finger tap while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla dokunma"
 
 msgid "Brake hold, double tap with a second finger"
 msgstr "Frene basılıyken ikinci parmakla çift dokunma"
@@ -22709,7 +22821,7 @@ msgid "Hold the brake and double tap with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla iki kez dokunun"
 
 msgid "a second-finger double tap while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla çift dokunma"
 
 msgid "Brake hold, flick up with a second finger"
 msgstr "Frene basılıyken ikinci parmakla yukarı fiske"
@@ -22718,7 +22830,7 @@ msgid "Hold the brake and flick up with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla yukarı kısa kaydırın"
 
 msgid "a second-finger flick up while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla yukarı kısa kaydırma"
 
 msgid "Brake hold, flick down with a second finger"
 msgstr "Frene basılıyken ikinci parmakla aşağı fiske"
@@ -22727,7 +22839,7 @@ msgid "Hold the brake and flick down with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla aşağı kısa kaydırın"
 
 msgid "a second-finger flick down while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla aşağı kısa kaydırma"
 
 msgid "Brake hold, flick left with a second finger"
 msgstr "Frene basılıyken ikinci parmakla sola fiske"
@@ -22736,7 +22848,7 @@ msgid "Hold the brake and flick left with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla sola kısa kaydırın"
 
 msgid "a second-finger flick left while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla sola kısa kaydırma"
 
 msgid "Brake hold, flick right with a second finger"
 msgstr "Frene basılıyken ikinci parmakla sağa fiske"
@@ -22745,45 +22857,45 @@ msgid "Hold the brake and flick right with a second finger"
 msgstr "Freni basılı tutarken ikinci parmakla sağa kısa kaydırın"
 
 msgid "a second-finger flick right while holding brake"
-msgstr ""
+msgstr "fren basılıyken ikinci parmakla sağa kısa kaydırma"
 
 msgid "Second finger during a swipe up and hold"
-msgstr ""
+msgstr "Yukarı kaydırıp basılı tutarken ikinci parmak"
 
 msgid "Second finger during a swipe down and hold"
-msgstr ""
+msgstr "Aşağı kaydırıp basılı tutarken ikinci parmak"
 
 #. placeholders: {motion}
 msgid "Gas hold, {motion} with a second finger"
-msgstr ""
+msgstr "Gaz basılıyken ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Brake hold, {motion} with a second finger"
-msgstr ""
+msgstr "Fren basılıyken ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Yukarı kaydırıp basılı tutun, ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Aşağı kaydırıp basılı tutun, ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Hold gas and {motion} with a second finger"
-msgstr ""
+msgstr "Gazı basılı tutun ve ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Hold the brake and {motion} with a second finger"
-msgstr ""
+msgstr "Freni basılı tutun ve ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Yukarı kaydırıp basılı tutun, sonra ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Aşağı kaydırıp basılı tutun, sonra ikinci parmakla: {motion}"
 
 #. placeholders: {motion}, {pedal}
 msgid "a second-finger {motion} while holding {pedal}"
@@ -22791,24 +22903,24 @@ msgstr "pedal basılıyken ikinci parmakla hareket: {motion}, pedal: {pedal}"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe up and hold"
-msgstr ""
+msgstr "yukarı kaydırıp basılı tutarken ikinci parmakla: {motion}"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe down and hold"
-msgstr ""
+msgstr "aşağı kaydırıp basılı tutarken ikinci parmakla: {motion}"
 
 msgid "the three-finger tap list"
-msgstr ""
+msgstr "üç parmakla dokunma listesi"
 
 #. placeholders: {gesture}
 msgid "the {gesture} list"
-msgstr ""
+msgstr "{gesture} listesi"
 
 msgid "Driving help"
 msgstr "Sürüş yardımı"
 
 msgid "Driving help from the three-finger tap list"
-msgstr ""
+msgstr "Üç parmakla dokunma listesindeki Sürüş yardımı"
 
 #. placeholders: {label}
 msgid "{label} from the three-finger tap list"
@@ -22816,7 +22928,7 @@ msgstr "üç parmakla dokunma listesindeki {label}"
 
 #. placeholders: {label}, {list}
 msgid "{label} from {list}"
-msgstr ""
+msgstr "{list} içindeki {label}"
 
 #. placeholders: {group}, {label}
 msgid "Tap with three fingers and open {group} for {label}"
@@ -22828,33 +22940,34 @@ msgstr "{label} için üç parmakla dokunun"
 
 #. placeholders: {list}, {group}, {label}
 msgid "{list} and open {group} for {label}"
-msgstr ""
+msgstr "{label} için {list} ve {group} grubunu açın"
 
+# leave empty: two open holes around "for"; it matches any line with "for" in it and leaves half of it English
 #. placeholders: {list}, {label}
 msgid "{list} for {label}"
 msgstr ""
 
 #. placeholders: {left}, {right}
 msgid "{left}, or {right}"
-msgstr ""
+msgstr "{left} veya {right}"
 
 msgid "to change lanes left"
-msgstr ""
+msgstr "sola şerit değiştirmek için"
 
 msgid "to change lanes right"
-msgstr ""
+msgstr "sağa şerit değiştirmek için"
 
 msgid "to steer left"
-msgstr ""
+msgstr "sola çevirmek için"
 
 msgid "to steer right"
-msgstr ""
+msgstr "sağa çevirmek için"
 
 msgid "one finger still"
-msgstr ""
+msgstr "tek parmak kıpırdamadan"
 
 msgid "two fingers"
-msgstr ""
+msgstr "iki parmak"
 
 #. placeholders: {e}
 msgid "cloud save content is not a gzipped profile: {e}"
@@ -23442,26 +23555,27 @@ msgid "{name_list} went off duty."
 msgstr "{name_list} görevi bıraktı."
 
 msgid "Total Miles Driven"
-msgstr ""
+msgstr "Toplam Sürülen Mil"
 
 msgid "Completed Deliveries"
-msgstr ""
+msgstr "Tamamlanan Teslimatlar"
 
 msgid "Lifetime Earnings"
-msgstr ""
+msgstr "Toplam Kazanç"
 
 msgid "Career Level"
-msgstr ""
+msgstr "Kariyer Seviyesi"
 
 msgid "On-Time Delivery Streak"
-msgstr ""
+msgstr "Zamanında Teslimat Serisi"
 
 #. placeholders: {display_name}
 msgid "Signed in to Game Center as {display_name}."
-msgstr ""
+msgstr "Game Center'a giriş yapıldı: {display_name}."
 
 msgid "Could not sign in to Game Center. Check Game Center in iOS Settings."
 msgstr ""
+"Game Center'a giriş yapılamadı. iOS Ayarları'nda Game Center'ı kontrol edin."
 
 #. placeholders: {path}
 msgid "The log is saved as {path}."
@@ -23867,10 +23981,10 @@ msgid "A television channel on 87.7, with shows, sketches and commercials."
 msgstr "87.7'de dizi, skeç ve reklam yayınlayan bir televizyon kanalı."
 
 msgid "Android Text to Speech"
-msgstr ""
+msgstr "Android Metin Okuma"
 
 msgid "Android Text to Speech (events)"
-msgstr ""
+msgstr "Android Metin Okuma (olaylar)"
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -24736,11 +24850,13 @@ msgid ""
 "Needs an extra rest on this shift's hours. {summary} {choose} again to "
 "accept."
 msgstr ""
+"Bu vardiyanın süreleriyle ek bir dinlenme gerekiyor. {summary} Kabul etmek "
+"için yeniden {choose}."
 
 #. placeholders: {summary}, {choose}
 #. one sentence of a longer line
 msgid "{summary} {choose} again to accept."
-msgstr ""
+msgstr "{summary} Kabul etmek için yeniden {choose}."
 
 #. placeholders: {summary}
 msgid ""
@@ -25923,24 +26039,42 @@ msgstr ""
 msgid "No nearby cities are reachable from here."
 msgstr "Buradan ulaşılabilecek yakın şehir yok."
 
-msgid ", this week's price"
-msgstr ", bu haftanın fiyatı"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter, this week's price"
+msgstr "Garaj: yakıtın litresi {cad} Kanada doları, bu haftanın fiyatı"
 
-#. one clause of a longer line
-msgid "this week's price"
-msgstr "bu haftanın fiyatı"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter"
+msgstr "Garaj: yakıtın litresi {cad} Kanada doları"
 
-#. placeholders: {diesel_price_text}, {live}
-msgid "Garage: fuel {diesel_price_text}{live}"
-msgstr "Servis: yakıt {diesel_price_text}{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter, this week's price"
+msgstr "Garaj: yakıtın litresi {usd} dolar, bu haftanın fiyatı"
 
-#. placeholders: {f}, {f2}, {live}
-msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
-msgstr "Servis: yakıt galonu {f}, litresi {f2} Kanada doları{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter"
+msgstr "Garaj: yakıtın litresi {usd} dolar"
 
-#. placeholders: {f}, {live}
-msgid "Garage: fuel {f} per gallon{live}"
-msgstr "Garaj: galonu {f} yakıt{live}"
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, "
+"this week's price"
+msgstr ""
+"Garaj: yakıt galonu {per_gallon}, litresi {per_litre} Kanada doları, bu "
+"haftanın fiyatı"
+
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+msgstr "Garaj: yakıt galonu {per_gallon}, litresi {per_litre} Kanada doları"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon, this week's price"
+msgstr "Garaj: yakıt galonu {per_gallon}, bu haftanın fiyatı"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon"
+msgstr "Garaj: yakıt galonu {per_gallon}"
 
 #. placeholders: {owed}
 msgid "Pay down what you owe: {owed} owed"
@@ -27200,7 +27334,7 @@ msgstr "Firma şoförlüğüne dön: Onaylamak için yeniden iki kez dokunun"
 
 #. placeholders: {choose}
 msgid "Go back to company driving: {choose} again to confirm"
-msgstr ""
+msgstr "Firma şoförlüğüne geri dön: onaylamak için yeniden {choose}"
 
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr "Firma şoförlüğüne dön: onaylamak için yeniden Enter'a basın"
@@ -27526,7 +27660,7 @@ msgstr "Terminal menüsüne dön."
 
 #. placeholders: {rest}, {choose}
 msgid "{rest} {choose} books it."
-msgstr ""
+msgstr "{rest} Ayırtmak için {choose}."
 
 msgid "US authority: active"
 msgstr "ABD yetki belgesi: etkin"
@@ -29270,12 +29404,12 @@ msgstr "Geçtiği yerler: {join}."
 
 #. placeholders: {join}, {words}
 msgid "Via {join}. {words} for weather."
-msgstr ""
+msgstr "Güzergâh: {join}. Hava durumu için {words}."
 
 #. placeholders: {words}
 #. one sentence of a longer line
 msgid "{words} for weather."
-msgstr ""
+msgstr "Hava durumu için {words}."
 
 msgid " Health papers are in the cab."
 msgstr " Sağlık belgeleri kabinde."
@@ -30193,7 +30327,7 @@ msgstr "Motoru çalıştırmak için iki parmağınızı sağa çevirin."
 
 #. placeholders: {gesture}
 msgid "{gesture} to start the engine."
-msgstr ""
+msgstr "Motoru çalıştırmak için {gesture}."
 
 #. placeholders: {control_hint}
 msgid "Press {control_hint} to start the engine."
@@ -30222,7 +30356,7 @@ msgstr "Motoru yeniden çalıştırmak için iki parmağınızı sağa çevirin.
 
 #. placeholders: {gesture}
 msgid "{gesture} to restart the engine."
-msgstr ""
+msgstr "Motoru yeniden çalıştırmak için {gesture}."
 
 msgid "Engine idling."
 msgstr "Motor rölantide."
@@ -30257,6 +30391,7 @@ msgstr ""
 #. placeholders: {gesture}
 msgid "At air ready, {gesture} to release the parking brake and drive."
 msgstr ""
+"Hava basıncı hazır olunca park frenini bırakıp hareket etmek için {gesture}."
 
 #. placeholders: {control_hint}
 msgid "At air ready, {control_hint} releases the parking brake."
@@ -30342,6 +30477,8 @@ msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
 "{now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Devam ediliyor: {drive_name}, varış: {destination}. {progress} Geçen süre: "
+"{hours_used} saat. {now}. {transmission} {report_lead}. {status}"
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -30724,6 +30861,8 @@ msgid ""
 "To change direction, stop and choose Reverse or Shift up from Driving "
 "commands, Gears and engine brake. Gas drives in either direction."
 msgstr ""
+"Yön değiştirmek için durun ve Sürüş komutları, Vites ve motor freni "
+"altından Geri vites veya Vites yükselt'i seçin. Gaz her iki yönde de sürer."
 
 #. placeholders: {pickup_facility_text}
 msgid ""
@@ -30738,16 +30877,17 @@ msgstr "Varış yerinde durun, sonra rampaya yanaşıp teslim edin. "
 
 #. one sentence of a longer line
 msgid "Press again to release."
-msgstr ""
+msgstr "Bırakmak için yeniden basın."
 
 #. placeholders: {up}, {down}
 #. one sentence of a longer line
 msgid "Press {up} for gas or {down} for brake."
-msgstr ""
+msgstr "Gaz için {up}, fren için {down} tuşuna basın."
 
 #. placeholders: {up}, {down}
 msgid "Press {up} for gas or {down} for brake. Press again to release."
 msgstr ""
+"Gaz için {up}, fren için {down} tuşuna basın. Bırakmak için yeniden basın."
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -31292,6 +31432,8 @@ msgstr "Şerit takibi tamdayken sola ya da sağa itmek bir şerit değiştirir."
 msgid ""
 "Pull and release a trigger to latch the pedal; pull again to release it."
 msgstr ""
+"Pedalı kilitlemek için bir tetiği çekip bırakın; bırakmak için yeniden "
+"çekin."
 
 msgid "Hold the right bumper for the clutch."
 msgstr "Debriyaj için sağ omuz tuşunu basılı tutun."
@@ -31455,6 +31597,8 @@ msgid ""
 "Start the gas or brake gesture, then lift. Repeat the gesture to release "
 "the pedal. "
 msgstr ""
+"Gaz ya da fren hareketine başlayın, sonra parmağınızı kaldırın. Pedalı "
+"bırakmak için hareketi tekrarlayın. "
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -31471,17 +31615,23 @@ msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
 "anywhere on the screen. "
 msgstr ""
+"Kısa kaydırma tek adımdır. Kaydırıp basılı tutma süreklidir. Her şey "
+"ekranın her yerinde çalışır. "
 
 msgid "Swipe up and hold for gas. Lift to coast. "
 msgstr ""
+"Gaz için yukarı kaydırıp basılı tutun. Boşta gitmek için parmağınızı "
+"kaldırın. "
 
 msgid "Swipe down and hold to brake. "
-msgstr ""
+msgstr "Fren için aşağı kaydırıp basılı tutun. "
 
 msgid ""
 "Swipe down three times as deep for the emergency brake. Stopped, that sets "
 "the parking brake, and gas releases it. "
 msgstr ""
+"Acil fren için üç kat daha uzun aşağı kaydırın. Dururken bu park frenini "
+"çeker, gaz da onu bırakır. "
 
 msgid ""
 "Flick left or right to change lanes. With lane keeping on full, flicks are "
@@ -31501,7 +31651,7 @@ msgstr ""
 "ya da sağa kaydırıp tutun. "
 
 msgid "Swipe left or right and hold to steer. "
-msgstr ""
+msgstr "Direksiyonu çevirmek için sola ya da sağa kaydırıp basılı tutun. "
 
 msgid ""
 "Tilt the phone left or right to change one lane, and bring it back level "
@@ -31532,41 +31682,52 @@ msgstr ""
 
 msgid "Hold one finger still for half a second to straighten the wheel. "
 msgstr ""
+"Direksiyonu düzeltmek için tek parmağınızı yarım saniye kıpırdatmadan "
+"tutun. "
 
 msgid "With cruise off, flick up to turn it on. "
-msgstr ""
+msgstr "Hız sabitleyici kapalıyken açmak için yukarı kısa kaydırın. "
 
 msgid ""
 "Double tap to take an exit, pull over, or confirm arrival at a gate. "
 msgstr ""
+"Çıkışa girmek, kenara çekmek veya kapıda varışı onaylamak için iki kez "
+"dokunun. "
 
 msgid "Tap with two fingers to stop speech. "
-msgstr ""
+msgstr "Konuşmayı durdurmak için iki parmakla dokunun. "
 
 msgid ""
 "Turn two fingers right to start the engine, and left to stop it once the "
 "truck has stopped. "
 msgstr ""
+"Motoru çalıştırmak için iki parmağınızı sağa, tır durduktan sonra durdurmak "
+"için sola çevirin. "
 
 msgid "Hold two fingers for the horn. "
-msgstr ""
+msgstr "Korna için iki parmağınızı basılı tutun. "
 
 msgid ""
 "While holding a pedal, a second finger's flicks and holds work the same "
 "way. "
 msgstr ""
+"Bir pedal basılıyken ikinci parmağın kısa kaydırmaları ve basılı tutmaları "
+"da aynı şekilde çalışır. "
 
 msgid "Turn two fingers right to start the engine. "
-msgstr ""
+msgstr "Motoru çalıştırmak için iki parmağınızı sağa çevirin. "
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
 msgstr ""
+"Tır durduktan sonra motoru durdurmak için iki parmağınızı sola çevirin. "
 
 msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it. "
 msgstr ""
+"Motor kapalıyken çalıştırmak için iki parmakla sola ya da sağa kısa da "
+"kaydırabilirsiniz. "
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -31582,6 +31743,8 @@ msgid ""
 "In a manual, the shift works the clutch. Slowing in a tall gear takes "
 "neutral, and a shift up from neutral takes the gear that fits your speed. "
 msgstr ""
+"Manuelde vites değiştirme debriyajı da kullanır. Yüksek viteste yavaşlamak "
+"vitesi boşa alır, boştan vites yükseltmek de hızınıza uyan vitese geçirir. "
 
 msgid ""
 "A two-finger flick down pauses, a two-finger flick up is this help, "
@@ -31602,11 +31765,18 @@ msgid ""
 "two-finger flicks left and right review messages, and three-finger flicks "
 "left and right tune the radio. "
 msgstr ""
+"İki parmakla aşağı kısa kaydırma duraklatır, iki parmakla yukarı kısa "
+"kaydırma bu yardımı açar, iki parmakla sola ve sağa kısa kaydırmalar "
+"mesajları gözden geçirir, üç parmakla sola ve sağa kısa kaydırmalar radyoyu "
+"ayarlar. "
 
 msgid ""
 "A three-finger tap lists the driving commands in groups, Status menu first. "
 "Flick to one and double tap to run it or open its group. "
 msgstr ""
+"Üç parmakla dokunma sürüş komutlarını gruplar halinde listeler, önce Durum "
+"menüsü gelir. Birine kısa kaydırın, çalıştırmak ya da grubunu açmak için "
+"iki kez dokunun. "
 
 msgid ""
 "Gestures can be moved in Settings, Gameplay, Controls, Touch gestures."
@@ -32016,10 +32186,10 @@ msgid "Changing to the {lane_label} lane."
 msgstr "{lane_label} şeride geçiliyor."
 
 msgid "Stop before changing direction."
-msgstr ""
+msgstr "Yön değiştirmeden önce durun."
 
 msgid "Reverse selected."
-msgstr ""
+msgstr "Geri vites seçildi."
 
 msgid "Forward gear selected."
 msgstr "İleri vites seçildi."
@@ -32152,6 +32322,10 @@ msgstr "Yorgunluk: yüzde {fatigue}, {band}"
 msgid "Hours of service: paused (personal road trip)."
 msgstr "Çalışma ve dinlenme süreleri: durduruldu (kişisel yolculuk)."
 
+#. placeholders: {summary}
+msgid "HOS: {summary}"
+msgstr "Çalışma ve dinlenme süreleri: {summary}"
+
 #. placeholders: {context}
 msgid "HOS route: {context}"
 msgstr "Çalışma ve dinlenme süreleri, güzergâh: {context}"
@@ -32208,10 +32382,10 @@ msgstr "Şerit takibi tam. Şerit değiştirmek için sola ya da sağa itin."
 
 #. placeholders: {lanes}
 msgid "Lane keeping is on full. {lanes}."
-msgstr ""
+msgstr "Şerit takibi tam. {lanes}."
 
 msgid "Lane keeping is on full."
-msgstr ""
+msgstr "Şerit takibi tam."
 
 msgid "Engine already running."
 msgstr "Motor zaten çalışıyor."
@@ -32224,14 +32398,14 @@ msgstr "Giriş kaydı için iki kez dokunun."
 
 #. placeholders: {gesture}
 msgid "{gesture} to check in."
-msgstr ""
+msgstr "Giriş kaydı için {gesture}."
 
 msgid "Double tap to pull in."
 msgstr "İçeri girmek için iki kez dokunun."
 
 #. placeholders: {gesture}
 msgid "{gesture} to pull in."
-msgstr ""
+msgstr "İçeri girmek için {gesture}."
 
 msgid "Neutral. Hold a pedal and flick up with a second finger for a gear."
 msgstr ""
@@ -32240,12 +32414,12 @@ msgstr ""
 
 #. placeholders: {gear}
 msgid "Neutral. {gear} for a gear."
-msgstr ""
+msgstr "Vites boşta. Vitese geçmek için {gear}."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "{gear} for a gear."
-msgstr ""
+msgstr "Vitese geçmek için {gear}."
 
 msgid "Release the accelerator before turning the jake on."
 msgstr "Motor frenini açmadan önce gazı bırakın."
@@ -32322,12 +32496,12 @@ msgstr ""
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to drive."
-msgstr ""
+msgstr "Hava hazır. Hareket etmek için {gas}."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to drive."
-msgstr ""
+msgstr "Hareket etmek için {gas}."
 
 msgid "Air ready. Swipe up and hold to release the parking brake and drive."
 msgstr ""
@@ -32336,12 +32510,12 @@ msgstr ""
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Hava hazır. Park frenini bırakıp hareket etmek için {gas}."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Park frenini bırakıp hareket etmek için {gas}."
 
 #. placeholders: {psi}
 msgid ""
@@ -32362,11 +32536,13 @@ msgstr ""
 msgid ""
 "Air {psi} psi. At 100 psi, {gas} to release the parking brake and drive."
 msgstr ""
+"Hava {psi} psi. 100 psi olunca park frenini bırakıp hareket etmek için "
+"{gas}."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "At 100 psi, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "100 psi olunca park frenini bırakıp hareket etmek için {gas}."
 
 #. placeholders: {brake_hint}
 msgid "Air ready. {brake_hint} releases the parking brake."
@@ -32616,6 +32792,7 @@ msgstr "Kişisel yolculuk, teslim süresi yok."
 msgid ""
 "Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
 msgstr ""
+"Teslim süresi yüklemeden sonra başlar, teslim için {deadline_game_h} saat."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -32673,36 +32850,44 @@ msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Sahada {duration_text} daha uyudunuz, art arda 10 saat dinlendiniz ve dinç "
+"uyandınız."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Sahada {duration_text} daha uyudunuz, art arda 10 saat dinlendiniz ama hâlâ "
+"yorgun uyandınız."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Sahada {duration_text} daha uyudunuz, art arda 8 saat dinlendiniz ve dinç "
+"uyandınız."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Sahada {duration_text} daha uyudunuz, art arda 8 saat dinlendiniz ama hâlâ "
+"yorgun uyandınız."
 
 msgid "You slept 10 hours in the yard and woke rested."
-msgstr ""
+msgstr "Sahada 10 saat uyudunuz ve dinç uyandınız."
 
 msgid "You slept 10 hours in the yard and woke still tired."
-msgstr ""
+msgstr "Sahada 10 saat uyudunuz ama hâlâ yorgun uyandınız."
 
 msgid "You slept 8 hours in the yard and woke rested."
-msgstr ""
+msgstr "Sahada 8 saat uyudunuz ve dinç uyandınız."
 
 msgid "You slept 8 hours in the yard and woke still tired."
-msgstr ""
+msgstr "Sahada 8 saat uyudunuz ama hâlâ yorgun uyandınız."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -32714,6 +32899,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept} Saat {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -32742,6 +32929,7 @@ msgstr ""
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake and drive."
 msgstr ""
+"Hava basıncı hazır olunca park frenini bırakıp hareket etmek için {gas}."
 
 msgid ""
 "At air ready, swipe up and hold to release the parking brake, then flick up "
@@ -32756,10 +32944,12 @@ msgid ""
 "At air ready, {gas} to release the parking brake, then {gear} for first "
 "gear."
 msgstr ""
+"Hava basıncı hazır olunca park frenini bırakmak için {gas}, sonra birinci "
+"vites için {gear}."
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake."
-msgstr ""
+msgstr "Hava basıncı hazır olunca park frenini bırakmak için {gas}."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -32797,12 +32987,12 @@ msgstr "Vitestesiniz. Hızlanmak için yukarı kaydırıp basılı tutun."
 
 #. placeholders: {gas}
 msgid "In gear. {gas} to accelerate."
-msgstr ""
+msgstr "Viteste. Hızlanmak için {gas}."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to accelerate."
-msgstr ""
+msgstr "Hızlanmak için {gas}."
 
 msgid "In gear."
 msgstr "Viteste."
@@ -32873,32 +33063,32 @@ msgstr "Yoldasınız."
 
 #. placeholders: {speed}
 msgid " {speed} for your speed."
-msgstr ""
+msgstr " Hızınız için {speed}."
 
 #. placeholders: {status}
 msgid " {status} for a full report."
-msgstr ""
+msgstr " Tam rapor için {status}."
 
 #. placeholders: {help}
 msgid " {help} for all the controls."
-msgstr ""
+msgstr " Tüm kontroller için {help}."
 
 msgid " Brake hard at a hazard warning."
-msgstr ""
+msgstr " Tehlike uyarısında sert fren yapın."
 
 #. placeholders: {stop}
 msgid " {stop} to stop fast."
-msgstr ""
+msgstr " Hızla durmak için {stop}."
 
 msgid "Reminder: turn two fingers right to start the engine."
 msgstr "Hatırlatma: Motoru çalıştırmak için iki parmağınızı sağa çevirin."
 
 #. placeholders: {engine}
 msgid "Reminder: {engine} to start the engine."
-msgstr ""
+msgstr "Hatırlatma: motoru çalıştırmak için {engine}."
 
 msgid "Reminder: start the engine."
-msgstr ""
+msgstr "Hatırlatma: motoru çalıştırın."
 
 #. placeholders: {control_hint}
 msgid "Reminder: press {control_hint} to start the engine."
@@ -32919,6 +33109,7 @@ msgstr "Hatırlatma: hava hazır."
 msgid ""
 "Reminder: air is ready. {gas} to release the parking brake and drive."
 msgstr ""
+"Hatırlatma: hava hazır. Park frenini bırakıp hareket etmek için {gas}."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -32944,6 +33135,8 @@ msgid ""
 "Reminder: wait for air pressure to reach 100 psi, then {gas} to release the "
 "parking brake and drive."
 msgstr ""
+"Hatırlatma: hava basıncının 100 psi olmasını bekleyin, sonra park frenini "
+"bırakıp hareket etmek için {gas}."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -32961,10 +33154,10 @@ msgstr ""
 
 #. placeholders: {gear}
 msgid "Reminder: {gear} for first gear."
-msgstr ""
+msgstr "Hatırlatma: birinci vites için {gear}."
 
 msgid "Reminder: shift into first gear."
-msgstr ""
+msgstr "Hatırlatma: birinci vitese geçin."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -32980,12 +33173,12 @@ msgstr ""
 
 #. placeholders: {engine}
 msgid "Your first run. {engine} to start the engine."
-msgstr ""
+msgstr "İlk seferiniz. Motoru çalıştırmak için {engine}."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to start the engine."
-msgstr ""
+msgstr "Motoru çalıştırmak için {engine}."
 
 msgid "Your first run."
 msgstr "İlk seferiniz."
@@ -33858,6 +34051,8 @@ msgid ""
 "{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
 "after loading."
 msgstr ""
+"Yükleme yolunda {used} {unit}; teslim aralığı yüklemeden sonra "
+"{hours_value} saat."
 
 #. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
@@ -33894,7 +34089,7 @@ msgstr "Şoför sevkiyattan yardım istedi."
 
 #. one sentence of a longer line
 msgid "Continue safely to pickup."
-msgstr ""
+msgstr "Yükleme yerine güvenle devam edin."
 
 #. placeholders: {hours_value}
 #. one sentence of a longer line
@@ -33902,16 +34097,20 @@ msgid ""
 "The delivery deadline starts after loading, with {hours_value} hours to "
 "deliver."
 msgstr ""
+"Teslim süresi yüklemeden sonra başlar, teslim için {hours_value} saatiniz "
+"olur."
 
 #. one sentence of a longer line
 msgid "You have not loaded yet."
-msgstr ""
+msgstr "Henüz yükleme yapmadınız."
 
 #. placeholders: {hours_value}
 msgid ""
 "You have not loaded yet. The delivery deadline starts after loading, with "
 "{hours_value} hours to deliver. Continue safely to pickup."
 msgstr ""
+"Henüz yükleme yapmadınız. Teslim süresi yüklemeden sonra başlar, teslim "
+"için {hours_value} saatiniz olur. Yükleme yerine güvenle devam edin."
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -34306,11 +34505,13 @@ msgid ""
 "Lights behind you for a routine inspection. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Arkanızda rutin denetim için ışıklar var. Sinyal vermek için "
+"{touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal, then stop on the shoulder."
-msgstr ""
+msgstr "Sinyal vermek için {touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -34409,15 +34610,15 @@ msgstr ""
 "çevresinde denetim için kenara çekiyor."
 
 msgid "police officer"
-msgstr ""
+msgstr "polis"
 
 msgid "trooper"
-msgstr ""
+msgstr "eyalet polisi"
 
 #. placeholders: {officer}, {detail}
 #. one sentence of a longer line
 msgid "A {officer} saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Bir {officer} şunu gördü: {detail}. Tıra bakmak istiyor."
 
 #. one sentence of a longer line
 msgid "Lights and siren behind you."
@@ -34428,15 +34629,17 @@ msgid ""
 "Lights and siren behind you. A {officer} saw {detail} and wants a look at "
 "the truck."
 msgstr ""
+"Arkanızda ışık ve siren var. Bir {officer} şunu gördü: {detail}. Tıra "
+"bakmak istiyor."
 
 #. placeholders: {officer}, {seen}
 #. one sentence of a longer line
 msgid "A {officer} saw {seen}."
-msgstr ""
+msgstr "Bir {officer} şunu gördü: {seen}."
 
 #. placeholders: {officer}, {seen}
 msgid "Lights and siren behind you. A {officer} saw {seen}."
-msgstr ""
+msgstr "Arkanızda ışık ve siren var. Bir {officer} şunu gördü: {seen}."
 
 msgid "observed"
 msgstr "gözlendi"
@@ -34447,18 +34650,20 @@ msgstr "Kenara çekilme"
 #. placeholders: {prefix}
 msgid "{prefix} Double tap to signal, then stop on the shoulder."
 msgstr ""
+"{prefix} Sinyal vermek için iki kez dokunun, sonra emniyet şeridinde durun."
 
 #. placeholders: {prefix}, {signal}
 msgid "{prefix} {signal} to signal, then stop on the shoulder."
 msgstr ""
+"{prefix} Sinyal vermek için {signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {prefix}, {control_hint}
 msgid "{prefix} Signal with {control_hint} and stop on the shoulder."
-msgstr ""
+msgstr "{prefix} {control_hint} ile sinyal verip emniyet şeridinde durun."
 
 #. placeholders: {prefix}
 msgid "{prefix} Signal and stop on the shoulder."
-msgstr ""
+msgstr "{prefix} Sinyal verip emniyet şeridinde durun."
 
 #. placeholders: {damage_pct}
 msgid ""
@@ -34649,12 +34854,12 @@ msgstr "Varış çıkışı yine ileride. Sinyal vermek için iki kez dokunun."
 
 #. placeholders: {touch_signal}
 msgid "Destination exit ahead again. {touch_signal} to signal."
-msgstr ""
+msgstr "Varış çıkışı yeniden önünüzde. Sinyal vermek için {touch_signal}."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal."
-msgstr ""
+msgstr "Sinyal vermek için {touch_signal}."
 
 #. placeholders: {control_hint}
 msgid "Destination exit ahead again. Press {control_hint} to signal."
@@ -34686,11 +34891,13 @@ msgid ""
 "You turned around, and the destination exit is ahead again. {touch_signal} "
 "to signal for it."
 msgstr ""
+"Geri döndünüz, varış çıkışı yeniden önünüzde. Bu çıkış için sinyal vermek "
+"üzere {touch_signal}."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal for it."
-msgstr ""
+msgstr "Bu çıkış için sinyal vermek üzere {touch_signal}."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -34722,12 +34929,12 @@ msgstr "Girişte bekliyorsunuz. Devam etmek için iki kez dokunun."
 
 #. placeholders: {gesture}
 msgid "Holding at the entrance. {gesture} to continue."
-msgstr ""
+msgstr "Girişte bekleniyor. Devam etmek için {gesture}."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to continue."
-msgstr ""
+msgstr "Devam etmek için {gesture}."
 
 #. placeholders: {control_hint}
 msgid "Holding at the entrance. Press {control_hint} to continue."
@@ -35315,7 +35522,7 @@ msgstr "Hız sabitleyici devam ediyor, {speed_value}{exit_note}."
 
 #. placeholders: {next}
 msgid "High idle {next} RPM."
-msgstr ""
+msgstr "Yüksek rölanti {next} devir."
 
 #. placeholders: {speed_text}, {speed_text2}
 msgid "Cruise speed {speed_text}. Ramp approach {speed_text2}."
@@ -35538,11 +35745,12 @@ msgstr ""
 #. placeholders: {stays}, {touch_signal}
 msgid "Signal stays {stays}. {touch_signal} again to cancel the exit."
 msgstr ""
+"Sinyal {stays} kalıyor. Çıkışı iptal etmek için yeniden {touch_signal}."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "Çıkışı iptal etmek için yeniden {touch_signal}."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -35644,11 +35852,11 @@ msgstr "Park frenini çekip rampaya yanaşmak için aşağı doğru uzun kaydır
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and check in."
-msgstr ""
+msgstr "Park frenini çekip giriş kaydı yapmak için {gesture}."
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and dock."
-msgstr ""
+msgstr "Park frenini çekip rampaya yanaşmak için {gesture}."
 
 #. placeholders: {key}
 #. one sentence of a longer line
@@ -36224,36 +36432,42 @@ msgid "Rest-stop planning unavailable during a police stop."
 msgstr "Polis durdurması sırasında mola planlanamaz."
 
 msgid "trooper stop"
-msgstr ""
+msgstr "eyalet polisi durdurması"
 
 #. placeholders: {stop_kind}
 #. one sentence of a longer line
 msgid "Double tap to signal the {stop_kind}."
-msgstr ""
+msgstr "Sinyal vermek için iki kez dokunun: {stop_kind}."
 
 #. placeholders: {stop_kind}
 msgid "Resolve the police stop first. Double tap to signal the {stop_kind}."
 msgstr ""
+"Önce polis durdurmasını tamamlayın. Sinyal vermek için iki kez dokunun: "
+"{stop_kind}."
 
 #. placeholders: {touch_signal}, {stop_kind}
 msgid ""
 "Resolve the police stop first. {touch_signal} to signal the {stop_kind}."
 msgstr ""
+"Önce polis durdurmasını tamamlayın. Sinyal vermek için {touch_signal}: "
+"{stop_kind}."
 
 #. placeholders: {touch_signal}, {stop_kind}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal the {stop_kind}."
-msgstr ""
+msgstr "Sinyal vermek için {touch_signal}: {stop_kind}."
 
 #. placeholders: {exit_hint}, {stop_kind}
 #. one sentence of a longer line
 msgid "Press {exit_hint} to signal the {stop_kind}."
-msgstr ""
+msgstr "Sinyal vermek için {exit_hint} tuşuna basın: {stop_kind}."
 
 #. placeholders: {exit_hint}, {stop_kind}
 msgid ""
 "Resolve the police stop first. Press {exit_hint} to signal the {stop_kind}."
 msgstr ""
+"Önce polis durdurmasını tamamlayın. Sinyal vermek için {exit_hint} tuşuna "
+"basın: {stop_kind}."
 
 msgid "Resolve the police stop first."
 msgstr "Önce polis durdurmasını tamamlayın."
@@ -36277,11 +36491,12 @@ msgstr "Kantarda durun, sonra giriş kaydı için iki kez dokunun."
 msgid ""
 "On the ramp for {name}. Stop at the scale, then {check_in} to check in."
 msgstr ""
+"Rampadasınız: {name}. Kantarda durun, sonra giriş kaydı için {check_in}."
 
 #. placeholders: {check_in}
 #. one sentence of a longer line
 msgid "Stop at the scale, then {check_in} to check in."
-msgstr ""
+msgstr "Kantarda durun, sonra giriş kaydı için {check_in}."
 
 #. placeholders: {name}, {rest_hint}
 msgid ""
@@ -36461,6 +36676,8 @@ msgid ""
 "Lights and siren behind you for a log check. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Arkanızda seyir defteri kontrolü için ışık ve siren var. Sinyal vermek için "
+"{touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -36659,7 +36876,7 @@ msgstr " İyice yaklaşmadan aşağı kaydırıp basılı tutarak fren yapın."
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before it."
-msgstr ""
+msgstr " Çok önceden fren yapmak için {brake}."
 
 msgid " Brake well before it."
 msgstr " İyice yaklaşmadan fren yapın."
@@ -36735,7 +36952,7 @@ msgstr " Kapıya yaklaşmadan aşağı kaydırıp basılı tutarak fren yapın."
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before the gate."
-msgstr ""
+msgstr " Kapıdan çok önce fren yapmak için {brake}."
 
 msgid " Brake well before the gate."
 msgstr " Kapıya iyice yaklaşmadan fren yapın."
@@ -37212,7 +37429,7 @@ msgstr ""
 
 #. placeholders: {list}
 msgid "ELD commands: {list} and open Hours and clock."
-msgstr ""
+msgstr "ELD komutları: {list} ve Süreler ve saat'i açın."
 
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
@@ -38275,7 +38492,7 @@ msgstr "kişisel yolculuk, teslim süresi yok"
 
 #. placeholders: {f}
 msgid "delivery deadline starts after loading, {f} hours to deliver"
-msgstr ""
+msgstr "teslim süresi yüklemeden sonra başlar, teslim için {f} saat"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
@@ -38604,6 +38821,8 @@ msgstr ""
 msgid ""
 "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
 msgstr ""
+"Zincir kontrol noktasında kötü uyku. Çalışma ve dinlenme sürelerini "
+"sıfırlar. Yorgunluk kalır."
 
 msgid "Emergency shoulder sleep"
 msgstr "Emniyet şeridinde acil uyku"
@@ -38621,6 +38840,8 @@ msgid ""
 "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
 "possible ticket, and possible minor truck damage."
 msgstr ""
+"Emniyet şeridinde kötü uyku. Çalışma ve dinlenme sürelerini sıfırlar. "
+"Yorgunluk kalır, ceza ve tırda hafif hasar olabilir."
 
 msgid "Every driving command by name, in groups."
 msgstr "Her sürüş komutu adıyla, gruplar halinde."
@@ -39155,19 +39376,19 @@ msgid "Go back."
 msgstr "Geri dön."
 
 msgid "matches"
-msgstr ""
+msgstr "eşleşme"
 
 msgid "stations"
-msgstr ""
+msgstr "istasyon"
 
 #. placeholders: {page}, {words}
 #. one sentence of a longer line
 msgid "{page} {words} for the next page."
-msgstr ""
+msgstr "{page} Sonraki sayfa için {words}."
 
 #. placeholders: {title}, {count}, {what}, {page}, {words}
 msgid "{title}. {count} {what}. {page} {words} for the next page."
-msgstr ""
+msgstr "{title}. {count} {what}. {page} Sonraki sayfa için {words}."
 
 #. placeholders: {count}
 #. one sentence of a longer line
@@ -40237,7 +40458,7 @@ msgstr "İş gününüz {hours_text2} sonra, saat {cutoff} itibarıyla biter."
 
 #. placeholders: {f}
 msgid "Delivery deadline starts after loading, {f} hours to deliver."
-msgstr ""
+msgstr "Teslim süresi yüklemeden sonra başlar, teslim için {f} saat."
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -41735,43 +41956,59 @@ msgstr "Önceki kahvenin etkisi sürerken yenisi işe yaramaz."
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
 msgstr ""
+"10 saatlik dinlenmeyi tamamlamak için sahada {duration_text} daha uyuyun"
 
 msgid ""
 "Your rest since you parked counts. Full reset and fresh hours of service in "
 "the yard. Sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Park ettiğinizden beri dinlendiğiniz süre sayılır. Sahada tam sıfırlama ve "
+"yeni çalışma ve dinlenme süreleri. Uyku saatte 8 puan yorgunluk giderir."
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
 msgstr ""
+"8 saatlik dinlenmeyi tamamlamak için sahada {duration_text} daha uyuyun"
 
 msgid "Sleep 10 hours in the yard"
-msgstr ""
+msgstr "Sahada 10 saat uyu"
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
 "hours."
 msgstr ""
+"Yola çıkmadan önce sahada tam 10 saat dinlenme. Çalışma ve dinlenme "
+"sürelerini sıfırlar. Uyku saatte 8 puan yorgunluk giderir. Saat ve teslim "
+"süresi 10 saat ilerler."
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
 msgstr ""
+"Yola çıkmadan önce sahada tam 10 saat dinlenme. Çalışma ve dinlenme "
+"sürelerini sıfırlar. Uyku saatte 8 puan yorgunluk giderir. Saat 10 saat "
+"ilerler."
 
 msgid "Sleep 8 hours in the yard"
-msgstr ""
+msgstr "Sahada 8 saat uyu"
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
 msgstr ""
+"Yola çıkmadan önce sahada tam 8 saat dinlenme. Çalışma ve dinlenme "
+"sürelerini sıfırlar. Uyku saatte 8 puan yorgunluk giderir. Saat ve teslim "
+"süresi 8 saat ilerler."
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
+"Yola çıkmadan önce sahada tam 8 saat dinlenme. Çalışma ve dinlenme "
+"sürelerini sıfırlar. Uyku saatte 8 puan yorgunluk giderir. Saat 8 saat "
+"ilerler."
 
 msgid "Held at the chain control."
 msgstr "Zincir kontrol noktasında tutuluyorsunuz."
@@ -41780,13 +42017,13 @@ msgid "Sleep at the chain control"
 msgstr "Kontrol noktasında uyu"
 
 msgid "You are still parked in the yard."
-msgstr ""
+msgstr "Hâlâ sahada park hâlindesiniz."
 
 msgid "Sleep in the yard"
-msgstr ""
+msgstr "Sahada uyu"
 
 msgid "You have already left the yard."
-msgstr ""
+msgstr "Sahadan zaten ayrıldınız."
 
 msgid "Cancel"
 msgstr "İptal"
@@ -41803,6 +42040,8 @@ msgstr ""
 
 msgid "Poor rest at the chain control. Resets hours of service."
 msgstr ""
+"Zincir kontrol noktasında kötü dinlenme. Çalışma ve dinlenme sürelerini "
+"sıfırlar."
 
 msgid "Cancel and keep looking for a safe stop"
 msgstr "İptal et ve güvenli bir mola yeri aramaya devam et"
@@ -41821,7 +42060,7 @@ msgstr ""
 "kayıp."
 
 msgid "Poor rest, possible ticket, and possible minor truck damage."
-msgstr ""
+msgstr "Kötü dinlenme, olası ceza ve tırda olası hafif hasar."
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -41847,25 +42086,32 @@ msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
 "enforced. {current}"
 msgstr ""
+"{title}. {reason} 10 saat kötü dinlenme, denetim açıksa çalışma ve dinlenme "
+"süreleri sıfırlanır. {current}"
 
 msgid " The deadline keeps running."
-msgstr ""
+msgstr " Teslim süresi işlemeye devam eder."
 
 #. placeholders: {deadline}, {current}
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
-msgstr ""
+msgstr "Uyku saatte 8 puan yorgunluk giderir.{deadline} {current}"
 
 #. placeholders: {reason}, {hours}
 #. one sentence of a longer line
 msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
 msgstr ""
+"{reason} Tam {hours} saat dinlenme, denetim açıksa çalışma ve dinlenme "
+"süreleri sıfırlanır."
 
 #. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
 msgid ""
 "{title}. {reason} Full {hours}-hour rest, hours of service reset if "
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
+"{title}. {reason} Tam {hours} saat dinlenme, denetim açıksa çalışma ve "
+"dinlenme süreleri sıfırlanır. Uyku saatte 8 puan yorgunluk "
+"giderir.{deadline} {current}"
 
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
@@ -41895,38 +42141,43 @@ msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
 "service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
+"{title}. {reason} Emniyet şeridinde acil uyku: 10 saat kötü dinlenme, "
+"denetim açıksa çalışma ve dinlenme süreleri sıfırlanır. Ceza ve hafif hasar "
+"olabilir. {current}"
 
 msgid "Yard sleep canceled."
-msgstr ""
+msgstr "Sahada uyku iptal edildi."
 
 msgid "Shoulder sleep canceled. Back on the road."
-msgstr ""
+msgstr "Emniyet şeridinde uyku iptal edildi. Yeniden yoldasınız."
 
 #. one sentence of a longer line
 msgid "Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "Bırakıp hareket etmek için yukarı kaydırıp basılı tutun."
 
 #. placeholders: {prefix}
 msgid ""
 "{prefix} Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
+"{prefix} Park freni çekildi. Bırakıp hareket etmek için yukarı kaydırıp "
+"basılı tutun."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release it and drive."
-msgstr ""
+msgstr "Bırakıp hareket etmek için {gas}."
 
 #. placeholders: {prefix}, {gas}
 msgid "{prefix} Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "{prefix} Park freni çekildi. Bırakıp hareket etmek için {gas}."
 
 #. placeholders: {prefix}
 msgid "{prefix} Parking brake set."
-msgstr ""
+msgstr "{prefix} Park freni çekildi."
 
 #. placeholders: {prefix}, {hint}
 msgid "{prefix} Parking brake set, {hint} releases it."
-msgstr ""
+msgstr "{prefix} Park freni çekildi, {hint} onu bırakır."
 
 msgid "Ramp curve"
 msgstr "Rampa virajı"
@@ -43175,7 +43426,7 @@ msgstr ""
 
 #. placeholders: {gas}
 msgid "Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "Park freni çekildi. Bırakıp hareket etmek için {gas}."
 
 #. placeholders: {brake_hint}
 msgid "Parking brake set. Press {brake_hint} to release it."
@@ -43242,7 +43493,7 @@ msgid "Engine at redline. Engine wear {wear} percent.{band_clause}"
 msgstr "Motor kırmızı çizgide. Motor aşınması yüzde {wear}.{band_clause}"
 
 msgid "Not enough air for the horn."
-msgstr ""
+msgstr "Korna için yeterli hava yok."
 
 msgid "Horn cut out, low air pressure."
 msgstr "Korna sustu, hava basıncı düşük."
@@ -43669,6 +43920,8 @@ msgid ""
 "Lights and siren behind you. {speed} in a {zone} zone. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Arkanızda ışık ve siren var. {zone} bölgede {speed}. Sinyal vermek için "
+"{touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {speed}, {zone}
 msgid ""
@@ -43751,6 +44004,8 @@ msgid ""
 "Scale bypass enforcement. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Kantarı atlama denetimi. Arkanızda ışık ve siren var. Sinyal vermek için "
+"{touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -43797,6 +44052,8 @@ msgid ""
 "Unsafe equipment stop. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Güvensiz ekipman durdurması. Arkanızda ışık ve siren var. Sinyal vermek "
+"için {touch_signal}, sonra emniyet şeridinde durun."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -43992,12 +44249,12 @@ msgstr ""
 
 #. placeholders: {gesture}
 msgid "Engine stalled. {gesture} to restart."
-msgstr ""
+msgstr "Motor stop etti. Yeniden çalıştırmak için {gesture}."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to restart."
-msgstr ""
+msgstr "Yeniden çalıştırmak için {gesture}."
 
 #. placeholders: {control_hint}
 msgid "Engine stalled. Press {control_hint} to restart."
@@ -44020,29 +44277,32 @@ msgstr ""
 #. placeholders: {engine}, {gear}
 msgid "Engine stalled. {engine} to restart, then {gear} for first gear."
 msgstr ""
+"Motor stop etti. Yeniden çalıştırmak için {engine}, sonra birinci vites "
+"için {gear}."
 
 #. placeholders: {engine}, {gear}
 #. one sentence of a longer line
 msgid "{engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "Yeniden çalıştırmak için {engine}, sonra birinci vites için {gear}."
 
 #. placeholders: {engine}
 msgid "Engine stalled. {engine} to restart."
-msgstr ""
+msgstr "Motor stop etti. Yeniden çalıştırmak için {engine}."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to restart."
-msgstr ""
+msgstr "Yeniden çalıştırmak için {engine}."
 
 #. placeholders: {gear}
 msgid "Engine stalled. Restart, then {gear} for first gear."
 msgstr ""
+"Motor stop etti. Yeniden çalıştırın, sonra birinci vites için {gear}."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "Restart, then {gear} for first gear."
-msgstr ""
+msgstr "Yeniden çalıştırın, sonra birinci vites için {gear}."
 
 #. placeholders: {control_hint}, {control_hint2}, {control_name}
 msgid ""
@@ -44621,6 +44881,8 @@ msgid ""
 "Failure-to-stop warning. {touch_signal} to signal, then stop on the "
 "shoulder."
 msgstr ""
+"Durmama uyarısı. Sinyal vermek için {touch_signal}, sonra emniyet şeridinde "
+"durun."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -44703,70 +44965,84 @@ msgid ""
 "Check your Game Center sign-in, open your Game Center achievements or "
 "leaderboards, or sync your earned progress now."
 msgstr ""
+"Game Center girişinizi kontrol edin, Game Center başarımlarınızı ya da "
+"liderlik tablolarınızı açın veya kazandığınız ilerlemeyi şimdi eşitleyin."
 
+# same as English
 msgid "Game Center"
-msgstr ""
+msgstr "Game Center"
 
 #. placeholders: {display_name}
 msgid "Game Center: signed in as {display_name}"
-msgstr ""
+msgstr "Game Center: giriş yapıldı, {display_name}"
 
 msgid "Game Center: signing in"
-msgstr ""
+msgstr "Game Center: giriş yapılıyor"
 
 msgid "Sign in to Game Center"
-msgstr ""
+msgstr "Game Center'a giriş yap"
 
 msgid "Game Center: unavailable"
-msgstr ""
+msgstr "Game Center: kullanılamıyor"
 
 msgid "Signing in to Game Center."
-msgstr ""
+msgstr "Game Center'a giriş yapılıyor."
 
 msgid "Game Center is only available on iPhone and iPad."
-msgstr ""
+msgstr "Game Center yalnızca iPhone ve iPad'de kullanılabilir."
 
 msgid "Sign in to Game Center first."
+msgstr "Önce Game Center'a giriş yapın."
+
+msgid "Opening Game Center achievements."
 msgstr ""
 
-#. placeholders: {label}
-msgid "Opening {label}."
+msgid "Opening Game Center leaderboards."
+msgstr ""
+
+msgid "Opening Game Center."
 msgstr ""
 
 #. placeholders: {achievements}, {scores}
 msgid ""
 "Sent {achievements} achievements and {scores} leaderboards to Game Center."
 msgstr ""
+"Game Center'a {achievements} başarım ve {scores} liderlik tablosu "
+"gönderildi."
 
 msgid "Your Game Center account status. Activate to sign in."
-msgstr ""
+msgstr "Game Center hesap durumunuz. Giriş yapmak için etkinleştirin."
 
 msgid "Open Game Center"
-msgstr ""
+msgstr "Game Center'ı aç"
 
 msgid "Open the Apple Game Center dashboard."
-msgstr ""
+msgstr "Apple Game Center panosunu açın."
 
 msgid "Game Center achievements"
-msgstr ""
+msgstr "Game Center başarımları"
 
 msgid "View your unlocked Freight Fate achievements in Game Center."
-msgstr ""
+msgstr "Kazandığınız Freight Fate başarımlarını Game Center'da görün."
 
 msgid "Game Center leaderboards"
-msgstr ""
+msgstr "Game Center liderlik tabloları"
 
 msgid "Compare your miles, deliveries, earnings, level, and streaks."
 msgstr ""
+"Millerinizi, teslimatlarınızı, kazancınızı, seviyenizi ve serilerinizi "
+"karşılaştırın."
 
 msgid "Sync progress now"
-msgstr ""
+msgstr "İlerlemeyi şimdi eşitle"
 
 msgid "Send your earned achievements and career stats to Game Center."
 msgstr ""
+"Kazandığınız başarımları ve kariyer istatistiklerinizi Game Center'a "
+"gönderin."
 
 msgid "Return to the main menu."
-msgstr ""
+msgstr "Ana menüye dönün."
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
@@ -44811,12 +45087,12 @@ msgstr "{name} oyunun bu kopyasında yok."
 #. placeholders: {name}, {sentence_start}
 msgid ""
 "{name} is not in this copy of the game. {sentence_start} still explains it."
-msgstr ""
+msgstr "{name} oyunun bu kopyasında yok. {sentence_start} yine de açıklar."
 
 #. placeholders: {sentence_start}
 #. one sentence of a longer line
 msgid "{sentence_start} still explains it."
-msgstr ""
+msgstr "{sentence_start} yine de açıklar."
 
 #. one sentence of a longer line
 msgid "F1 still explains it."
@@ -45477,6 +45753,8 @@ msgstr ""
 
 msgid "Check your Game Center sign-in, achievements, and leaderboards."
 msgstr ""
+"Game Center girişinizi, başarımlarınızı ve liderlik tablolarınızı kontrol "
+"edin."
 
 msgid "How to play"
 msgstr "Nasıl oynanır"
@@ -45671,7 +45949,7 @@ msgstr "Çıkmak için iki parmakla iki kez aşağı kısa kaydırın."
 
 #. placeholders: {back}
 msgid "{back} twice to leave."
-msgstr ""
+msgstr "Çıkmak için iki kez {back}."
 
 msgid "Escape twice within two seconds to leave."
 msgstr "Çıkmak için iki saniye içinde iki kez Escape."
@@ -45983,10 +46261,10 @@ msgstr ""
 
 #. placeholders: {lanes}
 msgid "Lane keeping full: the truck holds the lane, {lanes}."
-msgstr ""
+msgstr "Şerit takibi tam: tır şeridi korur, {lanes}."
 
 msgid "Lane keeping full: the truck holds the lane."
-msgstr ""
+msgstr "Şerit takibi tam: tır şeridi korur."
 
 #. placeholders: {control_name}, {control_name2}
 msgid ""
@@ -46052,15 +46330,15 @@ msgid "Clean"
 msgstr "Temiz"
 
 msgid "Center"
-msgstr ""
+msgstr "Orta"
 
 #. placeholders: {p}
 msgid "{p} percent left"
-msgstr ""
+msgstr "Yüzde {p} sol"
 
 #. placeholders: {p}
 msgid "{p} percent right"
-msgstr ""
+msgstr "Yüzde {p} sağ"
 
 msgid ""
 "Off plays the full dial, including real public streams and personal "
@@ -46253,6 +46531,8 @@ msgid ""
 "With Toggle pedals off, tap the brake, then press it again and hold half a "
 "second."
 msgstr ""
+"Açılıp kapanan pedallar kapalıyken frene hafifçe basın, sonra yeniden basıp "
+"yarım saniye tutun."
 
 #. placeholders: {control_brake}
 msgid ""
@@ -46261,9 +46541,13 @@ msgid ""
 "{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
+"Açılıp kapanan pedallar kapalıyken frene hafifçe basın, sonra yeniden basıp "
+"yarım saniye tutun. Bir tık, frenin artık kendi kendine tuttuğu anlamına "
+"gelir. {control_brake} tuşuna bir kez basmak onu bırakır, gaz pedalı da "
+"bırakır. Ön ayarlar bunu asla değiştirmez."
 
 msgid "Toggle pedals"
-msgstr ""
+msgstr "Açılıp kapanan pedallar"
 
 msgid ""
 "Press and release gas or brake to keep it on. Press it again to let it go, "
@@ -46272,6 +46556,11 @@ msgid ""
 "Reverse or Shift up in Driving commands, Gears and engine brake. This "
 "replaces Latching brake while on."
 msgstr ""
+"Basılı kalması için gaza ya da frene basıp bırakın. Bırakmak için yeniden "
+"basın ya da geçmek için diğer pedala basın. Oyun kumandasında fren tetiğini "
+"sonuna kadar çekmek acil frendir. Yön değiştirmek için durun ve Sürüş "
+"komutları, Vites ve motor freni içinden Geri vites veya Vites yükselt'i "
+"seçin. Açıkken Kilitlenen fren'in yerini alır."
 
 msgid "Predictive cruise"
 msgstr "Öngörülü hız sabitleyici"
@@ -46497,13 +46786,16 @@ msgstr "Sürüş olayı sesi: {event_voice_label}"
 
 #. placeholders: {pan_label}
 msgid "Driving voice pan: {pan_label}"
-msgstr ""
+msgstr "Sürüş sesi konumu: {pan_label}"
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
 "driving voice supports stereo panning."
 msgstr ""
+"Sürüş olayı sesinin stereoda nerede durduğu: yüzde 100 soldan ortadan "
+"geçerek yüzde 100 sağa kadar. Sürüş sesi stereo konumlandırmayı "
+"destekliyorsa sürüş anonslarına uygulanır."
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -47120,15 +47412,21 @@ msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {up} to shift "
 "up."
 msgstr ""
+"Otomatik vitesleri sizin için değiştirir. Manuelde debriyaj kendiliğinden "
+"çalışır. Vites yükseltmek için {up}."
 
 #. placeholders: {down}
 msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {down} to "
 "shift down."
 msgstr ""
+"Otomatik vitesleri sizin için değiştirir. Manuelde debriyaj kendiliğinden "
+"çalışır. Vites düşürmek için {down}."
 
 msgid "Automatic shifts for you. In manual, the clutch works itself."
 msgstr ""
+"Otomatik vitesleri sizin için değiştirir. Manuelde debriyaj kendiliğinden "
+"çalışır."
 
 #. placeholders: {Metric}
 msgid "Units: {Metric}"
@@ -47492,27 +47790,36 @@ msgid ""
 "and sets lane keeping to full: the truck holds the lane,{lanes} and your "
 "destination exit is taken for you."
 msgstr ""
+"Tüm yardımlar her yardımı açar, iniş hız kontrolünü Güçlü yapar ve şerit "
+"takibini tama alır: tır şeridi korur,{lanes} varış çıkışınız da sizin "
+"yerinize alınır."
 
 #. one sentence of a longer line
 msgid ""
 "Balanced adds partial lane keeping, Standard descent speed control, and "
 "facility stopping assistance."
 msgstr ""
+"Dengeli; kısmi şerit takibi, Standart iniş hız kontrolü ve tesiste durma "
+"yardımı ekler."
 
 #. one sentence of a longer line
 msgid "Changing one assist makes this Custom."
-msgstr ""
+msgstr "Tek bir yardımı değiştirmek bunu Özel yapar."
 
 #. one sentence of a longer line
 msgid ""
 "Presets never change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Ön ayarlar tempoyu, süre kurallarını, şanzımanı, havayı ya da tehlikeleri "
+"asla değiştirmez."
 
 #. one sentence of a longer line
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off."
 msgstr ""
+"Gerçekçi, tesiste durma yardımı dışında her yardımı açar, iniş hız "
+"kontrolünü Hafif yapar ve şerit takibini kapalı bırakır."
 
 #. placeholders: {lanes}
 msgid ""
@@ -47525,10 +47832,18 @@ msgid ""
 "Custom. You still choose routes and handle yards and docks. Presets never "
 "change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Gerçekçi, tesiste durma yardımı dışında her yardımı açar, iniş hız "
+"kontrolünü Hafif yapar ve şerit takibini kapalı bırakır. Dengeli; kısmi "
+"şerit takibi, Standart iniş hız kontrolü ve tesiste durma yardımı ekler. "
+"Tüm yardımlar her yardımı açar, iniş hız kontrolünü Güçlü yapar ve şerit "
+"takibini tama alır: tır şeridi korur,{lanes} varış çıkışınız da sizin "
+"yerinize alınır. Tek bir yardımı değiştirmek bunu Özel yapar. Güzergâhları "
+"seçmek, sahalar ve rampalar yine sizdedir. Ön ayarlar tempoyu, süre "
+"kurallarını, şanzımanı, havayı ya da tehlikeleri asla değiştirmez."
 
 #. one sentence of a longer line
 msgid "You still choose routes and handle yards and docks."
-msgstr ""
+msgstr "Güzergâhları seçmek, sahalar ve rampalar yine sizdedir."
 
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -47556,6 +47871,10 @@ msgid ""
 "for half a second. A click means the brake now holds by itself. Brake again "
 "or accelerate to release it. Presets never change this."
 msgstr ""
+"Açılıp kapanan pedallar kapalıyken kısa bir fren yapın, parmağınızı "
+"kaldırın, sonra yeniden aşağı kaydırıp yarım saniye basılı tutun. Bir tık, "
+"frenin artık kendi kendine tuttuğu anlamına gelir. Bırakmak için yeniden "
+"fren yapın ya da gaza basın. Ön ayarlar bunu asla değiştirmez."
 
 #. one sentence of a longer line
 msgid "A click means the brake now holds by itself."
@@ -47563,7 +47882,7 @@ msgstr "Bir tık, frenin artık kendi kendine tuttuğu anlamına gelir."
 
 #. one sentence of a longer line
 msgid "Brake again or accelerate to release it."
-msgstr ""
+msgstr "Bırakmak için yeniden fren yapın ya da gaza basın."
 
 #. one sentence of a longer line
 msgid "Presets never change this."
@@ -47575,6 +47894,8 @@ msgid ""
 "With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
 "second."
 msgstr ""
+"Açılıp kapanan pedallar kapalıyken kısa bir fren yapın, parmağınızı "
+"kaldırın, sonra yarım saniye yeniden {brake}."
 
 #. placeholders: {brake}
 msgid ""
@@ -47582,6 +47903,10 @@ msgid ""
 "second. A click means the brake now holds by itself. Brake again or "
 "accelerate to release it. Presets never change this."
 msgstr ""
+"Açılıp kapanan pedallar kapalıyken kısa bir fren yapın, parmağınızı "
+"kaldırın, sonra yarım saniye yeniden {brake}. Bir tık, frenin artık kendi "
+"kendine tuttuğu anlamına gelir. Bırakmak için yeniden fren yapın ya da gaza "
+"basın. Ön ayarlar bunu asla değiştirmez."
 
 #. one sentence of a longer line
 msgid ""
@@ -47616,6 +47941,9 @@ msgid ""
 "half a mile, advise 35. Bends you are already slow enough for stay silent. "
 "Presets never change this."
 msgstr ""
+"Yavaşlamayı gerektiren virajlar gelmeden önce anons edilir, örneğin Keskin "
+"sol, yarım mil, önerilen 35. Zaten yeterince yavaş olduğunuz virajlar "
+"sessiz kalır. Ön ayarlar bunu asla değiştirmez."
 
 #. one sentence of a longer line
 msgid ""
@@ -47658,6 +47986,11 @@ msgid ""
 "roads. It eases off early for the next turn or the next lower limit. "
 "Braking cancels it. Presets never change this."
 msgstr ""
+"Tesis yolları, kapılar ve yol çalışması bölgeleri gibi düşük hız "
+"bölgelerinde hız sabitleyici mevcut hızınızı tutabilir. Açık yolda normal "
+"hız sabitleyiciye geri bırakır. Sonraki dönüş ya da sonraki düşük hız "
+"sınırı için erkenden yavaşlar. Frenlemek iptal eder. Ön ayarlar bunu asla "
+"değiştirmez."
 
 #. placeholders: {lean}
 msgid ""
@@ -47694,7 +48027,7 @@ msgstr "Tam iken şerit değiştirmek için sola ya da sağa kısa kaydırın."
 
 #. placeholders: {lanes}
 msgid " On full, {lanes}."
-msgstr ""
+msgstr " Tam iken {lanes}."
 
 #. placeholders: {full}
 #. one sentence of a longer line
@@ -47704,6 +48037,10 @@ msgid ""
 "exit.{full} Partial follows bends but lets the truck drift, and lane "
 "changes and speed are yours."
 msgstr ""
+"Tam; şeridi korur, yol çalışmasının kapattığı şeritten çıkar, çıkışlarınızı "
+"ve açık kantar istasyonlarını, varış çıkışı dahil, sinyalsiz alır.{full} "
+"Kısmi virajları izler ama tırın kaymasına izin verir; şerit değiştirmek ve "
+"hız sizdedir."
 
 #. placeholders: {full}, {lean}
 msgid ""
@@ -47719,6 +48056,18 @@ msgid ""
 "under Audio, change which way to steer and what leans. Realistic sets this "
 "off, Balanced partial, All assists full."
 msgstr ""
+"Direksiyonun ne kadarını tırın yaptığı. Tam; şeridi korur, yol çalışmasının "
+"kapattığı şeritten çıkar, çıkışlarınızı ve açık kantar istasyonlarını, "
+"varış çıkışı dahil, sinyalsiz alır.{full} Kısmi virajları izler ama tırın "
+"kaymasına izin verir; şerit değiştirmek ve hız sizdedir. Kapalı, gerçek bir "
+"tır gibi kayar. Viraj yardımı açık değilse virajlar sizdedir ve her çıkış "
+"sinyal ve çıkış şeridi gerektirir. Kısmi ya da kapalıyken {lean}. Yol sesi "
+"şeritte bulunduğunuz yerde duyulur. Şeridin kenarında, lastik titreşim "
+"şeridine değince bir takırtı, tamamen üstüne çıkınca bir vızıltı, asfalttan "
+"çıkınca da çakıl sesi duyarsınız. Ses altındaki Direksiyon kılavuzu ve "
+"Şerit kılavuzu ses satırları, direksiyonun hangi yöne çevrileceğini ve "
+"neyin kaydığını değiştirir. Gerçekçi bunu kapatır, Dengeli kısmi, Tüm "
+"yardımlar tam yapar."
 
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -47730,6 +48079,14 @@ msgid ""
 "your truck. It never buys anything. Hours warnings and readouts work "
 "whether this is on or off."
 msgstr ""
+"Hâlâ vaktiniz varken mola ya da uyku için erken öneri, artı yasal olarak "
+"ulaşabileceğiniz son mola yeri. Sürüş konuşması Standart iken bir sonraki "
+"süre uyarısından önce bir ipucu gelir. Sessiz ya da Yalnızca acil modunda "
+"ipucu yoktur. Zincir kurallarıyla ilgili de uyarır. İş panosunda, yük "
+"zincir gerektiren bir yoldan geçiyorsa ve terminal garajı size hâlâ bir "
+"takım satabiliyorsa uyarır. Yolda, ilan edilmiş bir zincir kuralı tırınızı "
+"kapsıyorsa uyarır. Asla bir şey satın almaz. Süre uyarıları ve okumaları bu "
+"açık da olsa kapalı da olsa çalışır."
 
 #. one sentence of a longer line
 msgid ""
@@ -48051,7 +48408,7 @@ msgid "Driving gestures"
 msgstr "Sürüş hareketleri"
 
 msgid "Back."
-msgstr ""
+msgstr "Geri."
 
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
@@ -48062,16 +48419,17 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Put it on another gesture first."
-msgstr ""
+msgstr "Önce onu başka bir harekete atayın."
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label} needs a gesture."
-msgstr ""
+msgstr "{label} için bir hareket gerekir."
 
 #. placeholders: {label}
 msgid "{label} needs a gesture. Put it on another gesture first."
 msgstr ""
+"{label} için bir hareket gerekir. Önce onu başka bir harekete atayın."
 
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
@@ -48079,11 +48437,11 @@ msgstr "{gesture_name} artık şunu çalıştırıyor: {label}."
 
 #. placeholders: {gesture_name}, {label}
 msgid " {gesture_name} now runs {label}."
-msgstr ""
+msgstr " {gesture_name} artık şunu çalıştırıyor: {label}."
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
-msgstr ""
+msgstr " {label} için artık hareket yok."
 
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
@@ -48183,14 +48541,18 @@ msgid ""
 "Choose the command each gesture runs while driving. The two-finger scrub "
 "always pauses, and cannot be moved."
 msgstr ""
+"Sürüş sırasında her hareketin çalıştıracağı komutu seçin. İki parmakla Z "
+"çizme her zaman duraklatır ve değiştirilemez."
 
 msgid "Menu gestures"
-msgstr ""
+msgstr "Menü hareketleri"
 
 msgid ""
 "Choose the command each gesture runs in menus. The two-finger scrub always "
 "goes back, and cannot be moved."
 msgstr ""
+"Menülerde her hareketin çalıştıracağı komutu seçin. İki parmakla Z çizme "
+"her zaman geri gider ve değiştirilemez."
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -48230,11 +48592,15 @@ msgid ""
 "Move up and down to pick a gesture, then confirm it to choose the command "
 "it runs in menus. Go back to leave."
 msgstr ""
+"Bir hareket seçmek için yukarı ve aşağı gidin, sonra menülerde "
+"çalıştıracağı komutu seçmek için onaylayın. Çıkmak için geri dönün."
 
 msgid ""
 "Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
 "the one it has."
 msgstr ""
+"Up ve Down bir komut seçer, Enter onu harekete atar. Escape mevcut komutu "
+"korur."
 
 msgid "Leaving gesture practice."
 msgstr "Hareket alıştırmasından çıkılıyor."
@@ -48332,11 +48698,11 @@ msgstr "Aşağı kaydırma"
 
 #. placeholders: {label}
 msgid "Second finger, hold left: {label}."
-msgstr ""
+msgstr "İkinci parmak, sola basılı tut: {label}."
 
 #. placeholders: {label}
 msgid "Second finger, hold right: {label}."
-msgstr ""
+msgstr "İkinci parmak, sağa basılı tut: {label}."
 
 msgid "Second finger, hold left: steer left."
 msgstr "İkinci parmak, sola tut: sola çevir."
@@ -51170,18 +51536,20 @@ msgstr ""
 #. placeholders: {do_start_engine}
 #. one sentence of a longer line
 msgid "{do_start_engine} to start the engine."
-msgstr ""
+msgstr "Motoru çalıştırmak için {do_start_engine}."
 
 #. placeholders: {do_start_engine}, {do_stop_engine}
 msgid ""
 "{do_start_engine} to start the engine. {do_stop_engine} to stop it once the "
 "truck has stopped."
 msgstr ""
+"Motoru çalıştırmak için {do_start_engine}. Tır durduktan sonra durdurmak "
+"için {do_stop_engine}."
 
 #. placeholders: {do_stop_engine}
 #. one sentence of a longer line
 msgid "{do_stop_engine} to stop it once the truck has stopped."
-msgstr ""
+msgstr "Tır durduktan sonra durdurmak için {do_stop_engine}."
 
 msgid ""
 "Wait for air pressure to reach 100 psi, then swipe up and hold to release "
@@ -51196,12 +51564,16 @@ msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake."
 msgstr ""
+"Hava basıncının 100 psi olmasını bekleyin, sonra park frenini bırakmak için "
+"{do_accelerate}."
 
 #. placeholders: {do_accelerate}
 msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake. Repeated hard braking uses air."
 msgstr ""
+"Hava basıncının 100 psi olmasını bekleyin, sonra park frenini bırakmak için "
+"{do_accelerate}. Sık sert frenleme hava harcar."
 
 msgid ""
 "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
@@ -51212,21 +51584,23 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Lift to coast."
-msgstr ""
+msgstr "Boşta gitmek için bırakın."
 
 #. placeholders: {do_accelerate}
 #. one sentence of a longer line
 msgid "{do_accelerate} to accelerate."
-msgstr ""
+msgstr "Hızlanmak için {do_accelerate}."
 
 #. placeholders: {do_accelerate}, {do_brake}
 msgid "{do_accelerate} to accelerate. Lift to coast. {do_brake} to brake."
 msgstr ""
+"Hızlanmak için {do_accelerate}. Boşta gitmek için bırakın. Fren için "
+"{do_brake}."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "{do_brake} to brake."
-msgstr ""
+msgstr "Fren için {do_brake}."
 
 msgid ""
 "A deep swipe down, about three flicks long, is the hardest stop. Under one "
@@ -51235,6 +51609,7 @@ msgstr ""
 "Yaklaşık üç kısa kaydırma uzunluğunda derin bir aşağı kaydırma en sert "
 "duruştur. Saatte bir milin altında el frenini çeker."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{a:emergency_brake}} is the hardest stop. Under one mile per hour it sets "
 "the parking brake."
@@ -51252,17 +51627,24 @@ msgstr ""
 msgid ""
 "A quick swipe or a brake held through the stop keeps the truck stopped."
 msgstr ""
+"Hızlı bir kaydırma ya da durana kadar basılı tutulan fren tırı durduğu "
+"yerde tutar."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "In automatic, stop fully, lift, then {do_brake} again to reverse."
 msgstr ""
+"Otomatikte tamamen durun, parmağınızı kaldırın, sonra geri gitmek için "
+"yeniden {do_brake}."
 
 #. placeholders: {do_brake}
 msgid ""
 "In automatic, stop fully, lift, then {do_brake} again to reverse. A quick "
 "swipe or a brake held through the stop keeps the truck stopped."
 msgstr ""
+"Otomatikte tamamen durun, parmağınızı kaldırın, sonra geri gitmek için "
+"yeniden {do_brake}. Hızlı bir kaydırma ya da durana kadar basılı tutulan "
+"fren tırı durduğu yerde tutar."
 
 msgid ""
 "While reversing, stop with a swipe up and hold, lift, then swipe up and "
@@ -51271,6 +51653,7 @@ msgstr ""
 "Geri giderken yukarı kaydırıp basılı tutarak durun, parmağınızı kaldırın, "
 "sonra ileri için yeniden yukarı kaydırıp basılı tutun."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_accelerate}
 msgid ""
 "While reversing, stop with {{a:accelerate}}, lift, then {do_accelerate} "
@@ -51286,7 +51669,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A click and announcement confirm the latch."
-msgstr ""
+msgstr "Bir tık ve anons kilidi onaylar."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
@@ -51294,12 +51677,16 @@ msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second."
 msgstr ""
+"Kilitlenen fren açıkken kısa bir fren yapın, sonra yarım saniye yeniden "
+"{do_brake}."
 
 #. placeholders: {do_brake}
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second. A click and announcement confirm the latch."
 msgstr ""
+"Kilitlenen fren açıkken kısa bir fren yapın, sonra yarım saniye yeniden "
+"{do_brake}. Bir tık ve anons kilidi onaylar."
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -51314,16 +51701,20 @@ msgstr ""
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down."
 msgstr ""
+"Manuelde vites yükseltmek için {do_shift_up}, vites düşürmek için "
+"{do_shift_down}."
 
 #. placeholders: {do_shift_up}, {do_shift_down}
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down. "
 "The shift works the clutch."
 msgstr ""
+"Manuelde vites yükseltmek için {do_shift_up}, vites düşürmek için "
+"{do_shift_down}. Vites değiştirme debriyajı da kullanır."
 
 #. one sentence of a longer line
 msgid "The shift works the clutch."
-msgstr ""
+msgstr "Vites değiştirme debriyajı da kullanır."
 
 msgid ""
 "Slowing in a tall gear takes neutral. A flick up from neutral takes the "
@@ -51332,6 +51723,7 @@ msgstr ""
 "Yüksek viteste yavaşlayınca vites boşa geçer. Boştan yukarı kısa kaydırınca "
 "hızınıza uygun vitese geçersiniz."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Slowing in a tall gear takes neutral. {{a:shift_up}} from neutral takes the "
 "gear that fits your speed."
@@ -51349,13 +51741,15 @@ msgid ""
 "Neutral, Reverse, and Automatic or manual shifting are under Gears and "
 "engine brake on {control_list}."
 msgstr ""
+"Boş, Geri vites ve Otomatik veya manuel vites, {control_list} içinde Vites "
+"ve motor freni altındadır."
 
 msgid "Hold two fingers to sound the horn."
 msgstr "Korna çalmak için iki parmağınızı basılı tutun."
 
 #. placeholders: {do_horn}
 msgid "{do_horn} to sound the horn."
-msgstr ""
+msgstr "Korna çalmak için {do_horn}."
 
 msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
@@ -51369,6 +51763,8 @@ msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
 "under Gears and engine brake on {control_list}."
 msgstr ""
+"Motor freni kademe 1, 2 ve 3 ile Otomatik motor freni açık veya kapalı, "
+"{control_list} içinde Vites ve motor freni altındadır."
 
 msgid "Double tap to signal for an announced exit or cancel the signal."
 msgstr ""
@@ -51378,6 +51774,8 @@ msgstr ""
 #. placeholders: {do_take_exit}
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
 msgstr ""
+"Anons edilen bir çıkış için sinyal vermek ya da sinyali iptal etmek için "
+"{do_take_exit}."
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -51390,23 +51788,25 @@ msgstr ""
 #. placeholders: {do_help}
 #. one sentence of a longer line
 msgid "{do_help} for the wheel's help."
-msgstr ""
+msgstr "Direksiyon yardımı için {do_help}."
 
 #. placeholders: {do_pause}
 #. one sentence of a longer line
 msgid "{do_pause} to pause."
-msgstr ""
+msgstr "Duraklatmak için {do_pause}."
 
 #. placeholders: {do_stop_speech}
 #. one sentence of a longer line
 msgid "{do_stop_speech} to stop the driving event voice."
-msgstr ""
+msgstr "Sürüş olayı sesini durdurmak için {do_stop_speech}."
 
 #. placeholders: {do_stop_speech}, {do_pause}, {do_help}
 msgid ""
 "{do_stop_speech} to stop the driving event voice. {do_pause} to pause. "
 "{do_help} for the wheel's help."
 msgstr ""
+"Sürüş olayı sesini durdurmak için {do_stop_speech}. Duraklatmak için "
+"{do_pause}. Direksiyon yardımı için {do_help}."
 
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
@@ -51421,6 +51821,7 @@ msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next."
 msgstr ""
+"Önceki mesaj için {do_previous_message}, sonraki için {do_next_message}."
 
 #. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 msgid ""
@@ -51428,12 +51829,17 @@ msgid ""
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
 "tune forward."
 msgstr ""
+"Önceki mesaj için {do_previous_message}, sonraki için {do_next_message}. "
+"Geri ayarlamak için {do_radio_tune_prev}, ileri ayarlamak için "
+"{do_radio_tune_next}."
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
 #. one sentence of a longer line
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
 msgstr ""
+"Geri ayarlamak için {do_radio_tune_prev}, ileri ayarlamak için "
+"{do_radio_tune_next}."
 
 msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
@@ -51447,6 +51853,8 @@ msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
 "including the destination. {control_lanes}."
 msgstr ""
+"Tam şerit takibi tırı ortalar, virajları izler ve varış çıkışı dahil "
+"güzergâh çıkışlarını alır. {control_lanes}."
 
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
@@ -51458,17 +51866,19 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Off leaves steering to you unless curve assistance is enabled."
-msgstr ""
+msgstr "Viraj yardımı açık değilse kapalı ayar direksiyonu size bırakır."
 
 #. one sentence of a longer line
 msgid "Partial follows bends with gentle drift."
-msgstr ""
+msgstr "Kısmi, hafif kaymayla virajları izler."
 
 #. placeholders: {control_steer}
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
 "curve assistance is enabled. {control_steer}."
 msgstr ""
+"Kısmi, hafif kaymayla virajları izler. Viraj yardımı açık değilse kapalı "
+"ayar direksiyonu size bırakır. {control_steer}."
 
 msgid ""
 "With partial or off, hold the swipe across the lane line to change lanes. A "
@@ -51481,18 +51891,23 @@ msgstr ""
 #. placeholders: {control_lanes}
 #. one sentence of a longer line
 msgid "With any lane keeping, {control_lanes}."
-msgstr ""
+msgstr "Herhangi bir şerit takibiyle {control_lanes}."
 
 #. one sentence of a longer line
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes."
 msgstr ""
+"Kısmi ya da kapalıyken şerit değiştirmek için şerit çizgisini geçene kadar "
+"direksiyonu çevirmeye devam edin."
 
 #. placeholders: {control_lanes}
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes. "
 "With any lane keeping, {control_lanes}."
 msgstr ""
+"Kısmi ya da kapalıyken şerit değiştirmek için şerit çizgisini geçene kadar "
+"direksiyonu çevirmeye devam edin. Herhangi bir şerit takibiyle "
+"{control_lanes}."
 
 msgid ""
 "Hold one finger still for half a second to straighten the wheel. Your "
@@ -51504,13 +51919,15 @@ msgstr ""
 #. placeholders: {do_straighten}
 #. one sentence of a longer line
 msgid "{do_straighten} to straighten the wheel."
-msgstr ""
+msgstr "Direksiyonu düzeltmek için {do_straighten}."
 
 #. placeholders: {do_straighten}
 msgid ""
 "{do_straighten} to straighten the wheel. Your position within the lane "
 "remains yours to correct."
 msgstr ""
+"Direksiyonu düzeltmek için {do_straighten}. Şerit içindeki konumunuzu "
+"düzeltmek yine size kalır."
 
 msgid ""
 "Lane locator, under Road and stops on the three-finger tap list, is a soft "
@@ -51525,6 +51942,9 @@ msgid ""
 "Lane locator, under Road and stops on {control_list}, is a soft tock that "
 "follows your place in the lane, with lane keeping partial or off."
 msgstr ""
+"{control_list} içinde Yol ve mola yerleri altındaki Şerit bulucu, şerit "
+"takibi kısmi ya da kapalıyken şeritteki yerinizi izleyen yumuşak bir "
+"tıkırtıdır."
 
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
@@ -51538,19 +51958,24 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "It is under Road and stops on {control_list}."
-msgstr ""
+msgstr "{control_list} içinde Yol ve mola yerleri altındadır."
 
 #. one sentence of a longer line
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food."
 msgstr ""
+"Hareket hâlindeyken Mola yeri, molanın ne için olduğunu sorar: yakıt, mola, "
+"uyku, yakıt ve uyku ya da yemek."
 
 #. placeholders: {control_list}
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food. It is under Road and stops on {control_list}."
 msgstr ""
+"Hareket hâlindeyken Mola yeri, molanın ne için olduğunu sorar: yakıt, mola, "
+"uyku, yakıt ve uyku ya da yemek. {control_list} içinde Yol ve mola yerleri "
+"altındadır."
 
 msgid ""
 "Planning a stop does not signal for it. Double tap to signal for the "
@@ -51564,12 +51989,16 @@ msgid ""
 "Planning a stop does not signal for it. {do_take_exit} to signal for the "
 "announced exit or cancel the signal."
 msgstr ""
+"Mola planlamak sinyal vermez. Anons edilen çıkış için sinyal vermek ya da "
+"sinyali iptal etmek için {do_take_exit}."
 
 #. placeholders: {do_take_exit}
 #. one sentence of a longer line
 msgid ""
 "{do_take_exit} to signal for the announced exit or cancel the signal."
 msgstr ""
+"Anons edilen çıkış için sinyal vermek ya da sinyali iptal etmek için "
+"{do_take_exit}."
 
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then double "
@@ -51580,7 +52009,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "At the receiver choose Dock and deliver."
-msgstr ""
+msgstr "Alıcıda Rampaya yanaş ve teslim et'i seçin."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
@@ -51588,6 +52017,8 @@ msgid ""
 "Follow the local street and yard guidance, stop at the gate, then "
 "{do_answer_road} to confirm arrival."
 msgstr ""
+"Yerel sokak ve saha yönlendirmelerini izleyin, kapıda durun, sonra varışı "
+"onaylamak için {do_answer_road}."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -51595,6 +52026,8 @@ msgid ""
 "{do_answer_road} to confirm arrival. At the receiver choose Dock and "
 "deliver."
 msgstr ""
+"Yerel sokak ve saha yönlendirmelerini izleyin, kapıda durun, sonra varışı "
+"onaylamak için {do_answer_road}. Alıcıda Rampaya yanaş ve teslim et'i seçin."
 
 msgid ""
 "Fully stopped at a route stop, double tap to open its services. Fully "
@@ -51610,6 +52043,8 @@ msgstr ""
 msgid ""
 "Fully stopped at a route stop, {do_answer_road} to open its services."
 msgstr ""
+"Bir güzergâh mola yerinde tamamen durunca hizmetlerini açmak için "
+"{do_answer_road}."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -51617,12 +52052,18 @@ msgid ""
 "stopped elsewhere, Rest stop on the list offers emergency sleep on the "
 "shoulder. A nearby stop always comes first."
 msgstr ""
+"Bir güzergâh mola yerinde tamamen durunca hizmetlerini açmak için "
+"{do_answer_road}. Başka bir yerde tamamen durunca listedeki Mola yeri, "
+"emniyet şeridinde acil uyku önerir. Yakındaki mola yeri her zaman önce "
+"gelir."
 
 #. one sentence of a longer line
 msgid ""
 "Fully stopped elsewhere, Rest stop on the list offers emergency sleep on "
 "the shoulder."
 msgstr ""
+"Başka bir yerde tamamen durunca listedeki Mola yeri, emniyet şeridinde acil "
+"uyku önerir."
 
 msgid ""
 "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
@@ -51640,6 +52081,8 @@ msgid ""
 "Lane position, under Road and stops on {control_list}, tells you which "
 "neighboring lanes are available."
 msgstr ""
+"{control_list} içinde Yol ve mola yerleri altındaki Şerit konumu, hangi "
+"komşu şeritlerin uygun olduğunu söyler."
 
 #. placeholders: {control_list}
 msgid ""
@@ -51647,6 +52090,10 @@ msgid ""
 "stops on {control_list}, tells you which neighboring lanes are available. "
 "Check before changing lanes or returning after a pass."
 msgstr ""
+"Yakındaki araçlar şeride girer, yavaşlar, sollar ve sıraya girer. "
+"{control_list} içinde Yol ve mola yerleri altındaki Şerit konumu, hangi "
+"komşu şeritlerin uygun olduğunu söyler. Şerit değiştirmeden ya da "
+"sollamadan sonra dönmeden önce kontrol edin."
 
 msgid ""
 "When a trooper signals you, double tap and brake to a stop for a license "
@@ -51663,6 +52110,8 @@ msgid ""
 "When a trooper signals you, {do_take_exit} and brake to a stop for a "
 "license and logbook check."
 msgstr ""
+"Bir eyalet polisi size işaret verdiğinde {do_take_exit} ve ehliyet ve seyir "
+"defteri kontrolü için fren yapıp durun."
 
 #. placeholders: {do_take_exit}
 msgid ""
@@ -51670,6 +52119,9 @@ msgid ""
 "license and logbook check. Ignoring the lights escalates to a forced stop "
 "or pursuit."
 msgstr ""
+"Bir eyalet polisi size işaret verdiğinde {do_take_exit} ve ehliyet ve seyir "
+"defteri kontrolü için fren yapıp durun. Işıkları görmezden gelmek zorla "
+"durdurmaya ya da kovalamacaya varır."
 
 msgid ""
 "At an open scale, slow into its lane and double tap to signal. Stop on the "
@@ -51682,17 +52134,22 @@ msgstr ""
 #. one sentence of a longer line
 msgid "At an open scale, slow into its lane and {do_take_exit} to signal."
 msgstr ""
+"Açık bir kantarda yavaşlayarak şeridine girin ve sinyal vermek için "
+"{do_take_exit}."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 msgid ""
 "At an open scale, slow into its lane and {do_take_exit} to signal. Stop on "
 "the scale, then {do_answer_road} again to check in."
 msgstr ""
+"Açık bir kantarda yavaşlayarak şeridine girin ve sinyal vermek için "
+"{do_take_exit}. Kantarda durun, sonra giriş kaydı için yeniden "
+"{do_answer_road}."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
 msgid "Stop on the scale, then {do_answer_road} again to check in."
-msgstr ""
+msgstr "Kantarda durun, sonra giriş kaydı için yeniden {do_answer_road}."
 
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
@@ -51709,6 +52166,8 @@ msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
 "under Hours and clock on {control_list}."
 msgstr ""
+"Direksiyonda geçen süre, Mola ne zaman ve Bu vardiyayı ne bitirir, "
+"{control_list} içinde Süreler ve saat altındadır."
 
 #. placeholders: {control_list}
 msgid ""
@@ -51716,7 +52175,11 @@ msgid ""
 "under Hours and clock on {control_list}. Check again as traffic or weather "
 "changes."
 msgstr ""
+"Direksiyonda geçen süre, Mola ne zaman ve Bu vardiyayı ne bitirir, "
+"{control_list} içinde Süreler ve saat altındadır. Trafik ya da hava "
+"değiştikçe yeniden kontrol edin."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
 
@@ -51737,6 +52200,8 @@ msgid ""
 "Repeat the last CB chatter, under Radio and CB on {control_list}, repeats "
 "the last chatter with its distance updated."
 msgstr ""
+"{control_list} içinde Radyo ve telsiz altındaki Son CB sohbetini tekrarla, "
+"son sohbeti güncellenmiş mesafesiyle tekrarlar."
 
 #. placeholders: {control_list}
 msgid ""
@@ -51745,6 +52210,10 @@ msgid ""
 "chatter, under Radio and CB on {control_list}, repeats the last chatter "
 "with its distance updated."
 msgstr ""
+"Yol sohbeti, eskimiş olabilecek gayriresmî şoför raporları verir. Süre "
+"denetimi kapalıyken denetim raporu olmaz. {control_list} içinde Radyo ve "
+"telsiz altındaki Son CB sohbetini tekrarla, son sohbeti güncellenmiş "
+"mesafesiyle tekrarlar."
 
 msgid ""
 "Why did I get a citation at a weigh station? When an open weigh station is "
@@ -51761,6 +52230,9 @@ msgid ""
 "called, every truck must pull in. {do_take_exit} to signal, stop on the "
 "scale, then {do_answer_road} again to check in."
 msgstr ""
+"Kantar istasyonunda neden ceza aldım? Açık bir kantar istasyonu anons "
+"edildiğinde her tır girmek zorundadır. Sinyal vermek için {do_take_exit}, "
+"kantarda durun, sonra giriş kaydı için yeniden {do_answer_road}."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 #. one sentence of a longer line
@@ -51768,6 +52240,8 @@ msgid ""
 "{do_take_exit} to signal, stop on the scale, then {do_answer_road} again to "
 "check in."
 msgstr ""
+"Sinyal vermek için {do_take_exit}, kantarda durun, sonra giriş kaydı için "
+"yeniden {do_answer_road}."
 
 msgid ""
 "Why is the limit 55 on a fast highway? Some states hold trucks below the "
@@ -51784,6 +52258,8 @@ msgid ""
 "Posted speed limit, under Speed and cruise on {control_list}, names the "
 "state when it does."
 msgstr ""
+"{control_list} içinde Hız ve hız sabitleyici altındaki Hız sınırı, böyle "
+"olduğunda eyaleti söyler."
 
 #. placeholders: {control_list}
 msgid ""
@@ -51791,6 +52267,9 @@ msgid ""
 "car limit. Posted speed limit, under Speed and cruise on {control_list}, "
 "names the state when it does."
 msgstr ""
+"Hızlı bir otoyolda sınır neden 55? Bazı eyaletler tırları otomobil "
+"sınırının altında tutar. {control_list} içinde Hız ve hız sabitleyici "
+"altındaki Hız sınırı, böyle olduğunda eyaleti söyler."
 
 #. one sentence of a longer line
 msgid "How do I change stations?"
@@ -51801,11 +52280,15 @@ msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
 "right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
+"İstasyon nasıl değiştirilir? Motor çalışırken üç parmakla sağa ya da sola "
+"kısa kaydırmak radyoyu ayarlar. Radyoyu açıp kapatmak için {do_radio}."
 
 #. one sentence of a longer line
 msgid "With the engine running, a three-finger flick right or left tunes."
 msgstr ""
+"Motor çalışırken üç parmakla sağa ya da sola kısa kaydırmak radyoyu ayarlar."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, {{a:radio_tune_next}} "
@@ -51813,6 +52296,7 @@ msgid ""
 "the radio on or off."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "With the engine running, {{a:radio_tune_next}} tunes forward, and "
@@ -51828,6 +52312,7 @@ msgstr ""
 "uygulamaları altındaki Hava uygulaması etkin uyarıları listeler. İki "
 "parmakla sola kısa kaydırmak da son mesajlarda geriye doğru gider."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Can I hear a weather warning again? With live weather on, the Weather app "
 "under Driver apps lists active alerts. {{a:previous_message}} also steps "
@@ -51839,10 +52324,12 @@ msgid ""
 "A three-finger flick right tunes forward, and a three-finger flick left "
 "tunes backward."
 msgstr ""
+"Üç parmakla sağa kısa kaydırmak ileri, üç parmakla sola kısa kaydırmak geri "
+"ayarlar."
 
 #. one sentence of a longer line
 msgid "The radio plays while the engine runs."
-msgstr ""
+msgstr "Radyo motor çalışırken çalar."
 
 #. placeholders: {do_radio}
 msgid ""
@@ -51850,12 +52337,15 @@ msgid ""
 "three-finger flick right tunes forward, and a three-finger flick left tunes "
 "backward."
 msgstr ""
+"Radyo motor çalışırken çalar. Açıp kapatmak için {do_radio}. Üç parmakla "
+"sağa kısa kaydırmak ileri, üç parmakla sola kısa kaydırmak geri ayarlar."
 
 #. placeholders: {do_radio}
 #. one sentence of a longer line
 msgid "{do_radio} to switch it on or off."
-msgstr ""
+msgstr "Açıp kapatmak için {do_radio}."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
@@ -51863,6 +52353,7 @@ msgid ""
 "backward."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
@@ -51874,12 +52365,18 @@ msgid ""
 "radio volume and category. Categories include route music, Freight Fate "
 "stations, favorites, and broadcast or web stations."
 msgstr ""
+"Üç parmakla dokunma listesindeki Radyo ve telsiz, favorileri kaydeder, "
+"radyo ses düzeyini ve kategorisini değiştirir. Kategoriler arasında "
+"güzergâh müziği, Freight Fate istasyonları, favoriler ve yayın ya da web "
+"istasyonları vardır."
 
 #. one sentence of a longer line
 msgid ""
 "Categories include route music, Freight Fate stations, favorites, and "
 "broadcast or web stations."
 msgstr ""
+"Kategoriler arasında güzergâh müziği, Freight Fate istasyonları, favoriler "
+"ve yayın ya da web istasyonları vardır."
 
 #. placeholders: {control_list}
 #. one sentence of a longer line
@@ -51887,6 +52384,8 @@ msgid ""
 "Radio and CB on {control_list} saves favorites and changes the radio volume "
 "and category."
 msgstr ""
+"{control_list} içindeki Radyo ve telsiz, favorileri kaydeder, radyo ses "
+"düzeyini ve kategorisini değiştirir."
 
 #. placeholders: {control_list}
 msgid ""
@@ -51894,42 +52393,53 @@ msgid ""
 "and category. Categories include route music, Freight Fate stations, "
 "favorites, and broadcast or web stations."
 msgstr ""
+"{control_list} içindeki Radyo ve telsiz, favorileri kaydeder, radyo ses "
+"düzeyini ve kategorisini değiştirir. Kategoriler arasında güzergâh müziği, "
+"Freight Fate istasyonları, favoriler ve yayın ya da web istasyonları vardır."
 
 msgid "flick left or right to change lanes"
-msgstr ""
+msgstr "şerit değiştirmek için sola ya da sağa kısa kaydırın"
 
 msgid "swipe left or right and hold to steer"
-msgstr ""
+msgstr "direksiyonu çevirmek için sola ya da sağa kaydırıp basılı tutun"
 
 #. placeholders: {do_fuel}
 msgid "To hear fuel and remaining range, {do_fuel}."
-msgstr ""
+msgstr "Yakıtı ve kalan menzili duymak için {do_fuel}."
 
 #. placeholders: {do_speed_limit}
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, "
 "{do_speed_limit}."
 msgstr ""
+"Hız sınırını, bölgeyi ve ne kadar aştığınızı duymak için {do_speed_limit}."
 
 #. placeholders: {do_radio}
 msgid "{do_radio} to switch the radio on or off."
-msgstr ""
+msgstr "Radyoyu açıp kapatmak için {do_radio}."
 
 msgid ""
 "To hear fuel and remaining range, scrub with two fingers to pause, then "
 "open Driving commands, Truck, and Fuel."
 msgstr ""
+"Yakıtı ve kalan menzili duymak için duraklatmak üzere iki parmağınızla Z "
+"çizin, sonra Sürüş komutları, Tır ve Yakıt'ı açın."
 
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, scrub with "
 "two fingers to pause, then open Driving commands, Speed and cruise, and "
 "Posted speed limit."
 msgstr ""
+"Hız sınırını, bölgeyi ve ne kadar aştığınızı duymak için duraklatmak üzere "
+"iki parmağınızla Z çizin, sonra Sürüş komutları, Hız ve hız sabitleyici ve "
+"Hız sınırı'nı açın."
 
 msgid ""
 "Scrub with two fingers to pause, then open Driving commands. Flick to a "
 "command and double tap to run it."
 msgstr ""
+"Duraklatmak için iki parmağınızla Z çizin, sonra Sürüş komutları'nı açın. "
+"Bir komuta kısa kaydırın ve çalıştırmak için iki kez dokunun."
 
 msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
@@ -52033,6 +52543,8 @@ msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it."
 msgstr ""
+"Motor kapalıyken çalıştırmak için iki parmakla sola ya da sağa kısa da "
+"kaydırabilirsiniz."
 
 msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
@@ -52173,7 +52685,7 @@ msgstr ""
 "uygulamalarını içerir."
 
 msgid "Safe speed is under Speed and cruise."
-msgstr ""
+msgstr "Güvenli hız, Hız ve hız sabitleyici altındadır."
 
 msgid ""
 "Under Road and stops are Grade, Weather, and Lane position, which also says "
@@ -52393,12 +52905,15 @@ msgstr ""
 
 msgid "Checking whether this computer is still signed in to orinks.net."
 msgstr ""
+"Bu bilgisayarda orinks.net girişinin hâlâ açık olup olmadığı kontrol "
+"ediliyor."
 
+# leave empty: a worker name for the log, never spoken
 msgid "guest-account-check"
 msgstr ""
 
 msgid "Could not check your orinks.net sign-in. Try again."
-msgstr ""
+msgstr "orinks.net girişiniz kontrol edilemedi. Yeniden deneyin."
 
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr "orinks.net hesabınız bağlı, bu yüzden misafir şoför yok."
@@ -52407,9 +52922,11 @@ msgid ""
 "orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
 "or set up your account again."
 msgstr ""
+"orinks.net artık bu girişi kabul etmiyor. Misafir olarak çevrim içi sür'ü "
+"seçin ya da hesabınızı yeniden kurun."
 
 msgid "Could not remove the old sign-in from this computer. Try again."
-msgstr ""
+msgstr "Eski giriş bu bilgisayardan kaldırılamadı. Yeniden deneyin."
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -52654,6 +53171,7 @@ msgstr ""
 
 msgid "Check whether this computer is still signed in to orinks.net."
 msgstr ""
+"Bu bilgisayarda orinks.net girişinin hâlâ açık olup olmadığını kontrol edin."
 
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
@@ -52743,10 +53261,10 @@ msgstr ""
 "şoför profili gerekmez."
 
 msgid "Delete account"
-msgstr ""
+msgstr "Hesabı sil"
 
 msgid "Start deleting your orinks.net account and cloud backups."
-msgstr ""
+msgstr "orinks.net hesabınızı ve bulut yedeklerinizi silmeye başlayın."
 
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
@@ -52786,21 +53304,23 @@ msgstr ""
 
 #. placeholders: {clipboard_note}
 msgid "Opening the account deletion page in your browser.{clipboard_note}"
-msgstr ""
+msgstr "Hesap silme sayfası tarayıcınızda açılıyor.{clipboard_note}"
 
 #. one sentence of a longer line
 msgid "Careers saved on your device stay there."
-msgstr ""
+msgstr "Cihazınızda kayıtlı kariyerler orada kalır."
 
 #. one sentence of a longer line
 msgid "Confirm deletion in your browser."
-msgstr ""
+msgstr "Silme işlemini tarayıcınızda onaylayın."
 
 #. one sentence of a longer line
 msgid ""
 "Deleting your orinks.net account permanently removes its online data, "
 "including your cloud backups."
 msgstr ""
+"orinks.net hesabınızı silmek, bulut yedekleriniz dahil çevrim içi "
+"verilerini kalıcı olarak kaldırır."
 
 #. placeholders: {current}
 msgid ""
@@ -52808,9 +53328,12 @@ msgid ""
 "including your cloud backups. Careers saved on your device stay there. "
 "Confirm deletion in your browser. {current}"
 msgstr ""
+"orinks.net hesabınızı silmek, bulut yedekleriniz dahil çevrim içi "
+"verilerini kalıcı olarak kaldırır. Cihazınızda kayıtlı kariyerler orada "
+"kalır. Silme işlemini tarayıcınızda onaylayın. {current}"
 
 msgid "Open account deletion page"
-msgstr ""
+msgstr "Hesap silme sayfasını aç"
 
 msgid "Connect to orinks.net"
 msgstr "orinks.net'e bağlan"
@@ -54150,21 +54673,27 @@ msgid ""
 "text field: touch it to hear what you typed. Flick up or down anywhere to "
 "move the cursor through it. Flick down with two fingers to cancel."
 msgstr ""
+"Klavye ekranın altında, telefonun kendi klavyesiyle aynı sıralarda, "
+"rakamlar en üstte. Bir tuşu bulmak için parmağınızı kaydırın, yazmak için "
+"kaldırın. Sil dördüncü sıranın sağ ucunda, Bitti en alt sıranın sağ "
+"ucundadır. Klavyenin üstünde metin alanı var: yazdığınızı duymak için ona "
+"dokunun. İmleci metinde hareket ettirmek için herhangi bir yerde yukarı ya "
+"da aşağı kısa kaydırın. İptal etmek için iki parmakla aşağı kısa kaydırın."
 
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 msgid "Symbols"
-msgstr ""
+msgstr "Semboller"
 
 msgid "Letters"
-msgstr ""
+msgstr "Harfler"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Done"
-msgstr ""
+msgstr "Bitti"
 
 msgid ""
 "Type with the on-screen keyboard. In the text field, choose Characters in "
@@ -54232,34 +54761,34 @@ msgid "Empty."
 msgstr "Boş."
 
 msgid "Beginning of field"
-msgstr ""
+msgstr "Alanın başı"
 
 msgid "End of field"
-msgstr ""
+msgstr "Alanın sonu"
 
 #. placeholders: {passed}
 msgid "{passed}, beginning of field"
-msgstr ""
+msgstr "{passed}, alanın başı"
 
 #. placeholders: {passed}
 msgid "{passed}, end of field"
-msgstr ""
+msgstr "{passed}, alanın sonu"
 
 msgid "Text field"
-msgstr ""
+msgstr "Metin alanı"
 
 #. placeholders: {label}
 msgid "{label}, empty"
-msgstr ""
+msgstr "{label}, boş"
 
 msgid "Shift on"
-msgstr ""
+msgstr "Shift açık"
 
 msgid "Shift off"
-msgstr ""
+msgstr "Shift kapalı"
 
 msgid "Numbers and symbols"
-msgstr ""
+msgstr "Rakamlar ve semboller"
 
 msgid ""
 "Left and right arrows review letters, Home and End jump to the ends. Enter "
@@ -54401,6 +54930,7 @@ msgstr "Değişiklik notu verilmedi."
 msgid "What's new in {title}."
 msgstr "Yenilikler: {title}."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {title}, {notes}
 msgid ""
 "What's new in {title}. {notes} lines. "
@@ -54414,10 +54944,12 @@ msgstr ""
 msgid "{notes} lines."
 msgstr "{notes} satır."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read line by "
@@ -54574,11 +55106,13 @@ msgid ""
 "Downloading {title}{size}. The game restarts when the download finishes. "
 "{back} to cancel."
 msgstr ""
+"İndiriliyor: {title}{size}. İndirme bitince oyun yeniden başlar. İptal "
+"etmek için {back}."
 
 #. placeholders: {back}
 #. one sentence of a longer line
 msgid "{back} to cancel."
-msgstr ""
+msgstr "İptal etmek için {back}."
 
 #. placeholders: {title}, {size}
 msgid ""
@@ -55295,9 +55829,6 @@ msgstr "{count} mil"
 
 msgid "{count} mile"
 msgstr "{count} mil"
-
-msgid "{count} kilometers"
-msgstr "{count} kilometre"
 
 msgid "{count} kilometer"
 msgstr "{count} kilometre"
@@ -56398,259 +56929,261 @@ msgstr "{target} kavşağındasınız."
 
 #. Locked dispatch-board row prefix (replaces "Job " on locked loads).
 msgid "Locked job {index} of {count}"
-msgstr ""
+msgstr "Kilitli iş {index} / {count}"
 
 #. Career summary carrier and business status clauses.
 msgid "{carrier} company driver"
-msgstr ""
+msgstr "{carrier} firma şoförü"
 
 msgid "{carrier} leased-on owner-operator"
-msgstr ""
+msgstr "{carrier} bir taşıyıcıya bağlı, kendi tırının sahibi şoför"
 
 msgid "{carrier} own authority"
-msgstr ""
+msgstr "{carrier} kendi yetki belgesiyle"
 
 #. Closing distance to a facility gate on local street approaches.
 msgid "{distance} to the gate at {facility}."
-msgstr ""
+msgstr "{facility} kapısına {distance}."
 
 #. Highway exit announcements assembled from exit ref, route, and destination.
 msgid "Exit {exit} for {route} toward {dest} now."
-msgstr ""
+msgstr "Çıkış {exit}, {route}, {dest} yönünde, şimdi."
 
 msgid "Exit {exit} for {route} now."
-msgstr ""
+msgstr "Çıkış {exit}, {route}, şimdi."
 
 msgid "Exit {exit} toward {dest} now."
-msgstr ""
+msgstr "Çıkış {exit}, {dest} yönünde, şimdi."
 
 msgid "Exit {exit} for {route} toward {dest}"
-msgstr ""
+msgstr "Çıkış {exit}, {route}, {dest} yönünde"
 
 msgid "Exit {exit} for {route}"
-msgstr ""
+msgstr "Çıkış {exit}, {route}"
 
 msgid "Exit {exit} toward {dest}"
-msgstr ""
+msgstr "Çıkış {exit}, {dest} yönünde"
 
 #. Route summary with lane description appended.
 msgid "{distance} via {highway}, {legs} legs, terrain {terrain}, {lanes}"
 msgstr ""
+"{distance}, güzergâh {highway}, {legs} etap, arazi {terrain}, {lanes}"
 
 msgid "{distance} via {highway}, {legs} leg, terrain {terrain}, {lanes}"
 msgstr ""
+"{distance}, güzergâh {highway}, {legs} etap, arazi {terrain}, {lanes}"
 
 #. Owner-operator and settlement charge items.
 msgid "maintenance reserve {amount} dollars"
-msgstr ""
+msgstr "bakım karşılığı {amount} dolar"
 
 msgid "trailer program {amount} dollars"
-msgstr ""
+msgstr "dorse programı {amount} dolar"
 
 msgid "owned trailer reserve {amount} dollars"
-msgstr ""
+msgstr "sahip olunan dorse karşılığı {amount} dolar"
 
 msgid "truck payment reserve {amount} dollars"
-msgstr ""
+msgstr "tır taksidi karşılığı {amount} dolar"
 
 msgid "settlement service fee {amount} dollars"
-msgstr ""
+msgstr "hesap kesimi hizmet bedeli {amount} dolar"
 
 msgid "weigh station transponder subscription {amount} dollars"
-msgstr ""
+msgstr "kantar istasyonu transponder aboneliği {amount} dolar"
 
 msgid "authority compliance reserve {amount} dollars"
-msgstr ""
+msgstr "yetki belgesi uyum karşılığı {amount} dolar"
 
 msgid "billing fee {amount} dollars"
-msgstr ""
+msgstr "faturalama ücreti {amount} dolar"
 
 msgid "insurance reserve {amount} dollars"
-msgstr ""
+msgstr "sigorta karşılığı {amount} dolar"
 
 msgid ""
 "insurance reserve, surcharged for your driving record {amount} dollars"
-msgstr ""
+msgstr "sürüş siciliniz nedeniyle zamlı sigorta karşılığı {amount} dolar"
 
 msgid "carrier-authorized unloading service {amount} dollars"
-msgstr ""
+msgstr "taşıyıcı onaylı boşaltma hizmeti {amount} dolar"
 
 msgid "required trailer washout {amount} dollars"
-msgstr ""
+msgstr "zorunlu dorse yıkama {amount} dolar"
 
 msgid "ferry fare {amount} dollars"
-msgstr ""
+msgstr "feribot ücreti {amount} dolar"
 
 #. Trailer program requirement with two or three alternatives joined by "or".
 msgid "Requires {first}, or {second} trailer program."
-msgstr ""
+msgstr "Gerekli dorse programı: {first} veya {second}."
 
 msgid "Requires {first}, {second}, or {third} trailer program."
-msgstr ""
+msgstr "Gerekli dorse programı: {first}, {second} veya {third}."
 
 #. Truck-stop brand specialty line.
 msgid "{brand} specialty: {items}"
-msgstr ""
+msgstr "{brand} özel ürünleri: {items}"
 
 msgid "game room"
-msgstr ""
+msgstr "oyun odası"
 
 #. Radio selection and format/signal terms.
 msgid "Selected {station}, {format}, {signal}."
-msgstr ""
+msgstr "Seçildi: {station}, {format}, {signal}."
 
 msgid "news"
-msgstr ""
+msgstr "haberler"
 
 msgid "weak signal"
-msgstr ""
+msgstr "zayıf sinyal"
 
 #. Driving record and online profile safety counts.
 msgid "{count} citations"
-msgstr ""
+msgstr "{count} ceza"
 
 msgid "{count} citation"
-msgstr ""
+msgstr "{count} ceza"
 
 msgid "{count} serious violations"
-msgstr ""
+msgstr "{count} ciddi ihlal"
 
 msgid "{count} serious violation"
-msgstr ""
+msgstr "{count} ciddi ihlal"
 
 msgid "{count} major offenses"
-msgstr ""
+msgstr "{count} ağır suç"
 
 msgid "{count} major offense"
-msgstr ""
+msgstr "{count} ağır suç"
 
 msgid "{count} safety incidents"
-msgstr ""
+msgstr "{count} güvenlik olayı"
 
 msgid "{count} safety incident"
-msgstr ""
+msgstr "{count} güvenlik olayı"
 
 msgid "{count} carrier terminations"
-msgstr ""
+msgstr "{count} taşıyıcı firma sözleşmesi feshi"
 
 msgid "{count} carrier termination"
-msgstr ""
+msgstr "{count} taşıyıcı firma sözleşmesi feshi"
 
 msgid "{count} repossessions"
-msgstr ""
+msgstr "{count} haciz"
 
 msgid "{count} repossession"
-msgstr ""
+msgstr "{count} haciz"
 
 msgid "{count} out-of-service orders"
-msgstr ""
+msgstr "{count} hizmet dışı kararı"
 
 msgid "{count} out-of-service order"
-msgstr ""
+msgstr "{count} hizmet dışı kararı"
 
 msgid "{count} crashes"
-msgstr ""
+msgstr "{count} kaza"
 
 msgid "{count} crash"
-msgstr ""
+msgstr "{count} kaza"
 
 msgid "{count} cargo claims"
-msgstr ""
+msgstr "{count} yük hasar talebi"
 
 msgid "{count} cargo claim"
-msgstr ""
+msgstr "{count} yük hasar talebi"
 
 msgid "{count} preventable equipment damage incidents"
-msgstr ""
+msgstr "{count} önlenebilir ekipman hasarı olayı"
 
 msgid "{count} preventable equipment damage incident"
-msgstr ""
+msgstr "{count} önlenebilir ekipman hasarı olayı"
 
 msgid "{first} and {second} in the last 30 days"
-msgstr ""
+msgstr "Son 30 günde {first} ve {second}"
 
 #. Route origin to destination summary.
 msgid "Route: {origin_city} to {destination_city}"
-msgstr ""
+msgstr "Güzergâh: {origin_city} - {destination_city}"
 
 msgid "Route: {origin_city} to {destination_city}."
-msgstr ""
+msgstr "Güzergâh: {origin_city} - {destination_city}."
 
 #. Curve pacenotes and coming-up preview clauses.
 msgid "Hairpin left, {distance}."
-msgstr ""
+msgstr "Firkete sol, {distance}."
 
 msgid "Hairpin right, {distance}."
-msgstr ""
+msgstr "Firkete sağ, {distance}."
 
 msgid "Sharp left, {distance}."
-msgstr ""
+msgstr "Keskin sol, {distance}."
 
 msgid "Sharp right, {distance}."
-msgstr ""
+msgstr "Keskin sağ, {distance}."
 
 msgid "Curve left, {distance}."
-msgstr ""
+msgstr "Viraj sol, {distance}."
 
 msgid "Curve right, {distance}."
-msgstr ""
+msgstr "Viraj sağ, {distance}."
 
 msgid "Gentle bend left, {distance}."
-msgstr ""
+msgstr "Hafif kıvrım sol, {distance}."
 
 msgid "Gentle bend right, {distance}."
-msgstr ""
+msgstr "Hafif kıvrım sağ, {distance}."
 
 msgid "Hairpin left"
-msgstr ""
+msgstr "Firkete sol"
 
 msgid "Hairpin right"
-msgstr ""
+msgstr "Firkete sağ"
 
 msgid "Sharp left"
-msgstr ""
+msgstr "Keskin sol"
 
 msgid "Sharp right"
-msgstr ""
+msgstr "Keskin sağ"
 
 msgid "Curve left"
-msgstr ""
+msgstr "Viraj sol"
 
 msgid "Curve right"
-msgstr ""
+msgstr "Viraj sağ"
 
 msgid "Gentle bend left"
-msgstr ""
+msgstr "Hafif kıvrım sol"
 
 msgid "Gentle bend right"
-msgstr ""
+msgstr "Hafif kıvrım sağ"
 
 msgid "hairpin left in {distance}"
-msgstr ""
+msgstr "{distance} sonra firkete sol"
 
 msgid "hairpin right in {distance}"
-msgstr ""
+msgstr "{distance} sonra firkete sağ"
 
 msgid "sharp left in {distance}"
-msgstr ""
+msgstr "{distance} sonra keskin sol"
 
 msgid "sharp right in {distance}"
-msgstr ""
+msgstr "{distance} sonra keskin sağ"
 
 msgid "curve left in {distance}"
-msgstr ""
+msgstr "{distance} sonra viraj sol"
 
 msgid "curve right in {distance}"
-msgstr ""
+msgstr "{distance} sonra viraj sağ"
 
 msgid "gentle bend left in {distance}"
-msgstr ""
+msgstr "{distance} sonra hafif kıvrım sol"
 
 msgid "gentle bend right in {distance}"
-msgstr ""
+msgstr "{distance} sonra hafif kıvrım sağ"
 
 msgid "advise {speed}"
-msgstr ""
+msgstr "önerilen {speed}"
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
@@ -56658,42 +57191,42 @@ msgstr "{distance} daha {direction}, eğim yüzde {grade}."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
-msgstr ""
+msgstr "Saat {clock} itibarıyla {status}, konum: {location}."
 
 msgid "{status} since {clock}."
-msgstr ""
+msgstr "Saat {clock} itibarıyla {status}."
 
 msgid "{highway} from {origin_city} to {destination_city}"
-msgstr ""
+msgstr "{highway}, {origin_city} - {destination_city}"
 
 msgid "On duty, not driving"
-msgstr ""
+msgstr "Görevde, sürüş dışı"
 
 msgid "not driving"
-msgstr ""
+msgstr "sürüş dışı"
 
 #. Co-driver roadside outcome sentences.
 msgid "The trooper lets {driver} off with a warning."
-msgstr ""
+msgstr "Eyalet polisi {driver} için uyarıyla yetiniyor."
 
 msgid "Police let {driver} off with a warning."
-msgstr ""
+msgstr "Polis {driver} için uyarıyla yetiniyor."
 
 #. Speech verbosity and following-gap setting phrases.
 msgid "urgent only"
-msgstr ""
+msgstr "yalnızca acil"
 
 msgid "1 and a half seconds"
-msgstr ""
+msgstr "1 buçuk saniye"
 
 msgid "2 and a half seconds"
-msgstr ""
+msgstr "2 buçuk saniye"
 
 msgid "3 and a half seconds"
-msgstr ""
+msgstr "3 buçuk saniye"
 
 msgid "4 and a half seconds"
-msgstr ""
+msgstr "4 buçuk saniye"
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
@@ -56709,30 +57242,30 @@ msgid "Westbound."
 msgstr "Batı yönü."
 
 msgid "On {highway} North."
-msgstr ""
+msgstr "{highway} kuzey yönünde."
 
 msgid "On {highway} South."
-msgstr ""
+msgstr "{highway} güney yönünde."
 
 msgid "On {highway} East."
-msgstr ""
+msgstr "{highway} doğu yönünde."
 
 msgid "On {highway} West."
-msgstr ""
+msgstr "{highway} batı yönünde."
 
 #. Live weather observation age.
 msgid "{count} minutes old"
-msgstr ""
+msgstr "{count} dakika önce"
 
 msgid "1 minute old"
-msgstr ""
+msgstr "1 dakika önce"
 
 msgid "less than a minute old"
-msgstr ""
+msgstr "bir dakikadan kısa süre önce"
 
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
-msgstr ""
+msgstr "Yükleme: {facility}, {remaining}."
 
 #. What a second finger does while a pedal is held, as the second-finger
 #. gesture's name fills it into "a second-finger {motion} while holding
@@ -56751,6 +57284,295 @@ msgstr "sola fiske"
 
 msgid "flick right"
 msgstr "sağa fiske"
+
+#. A carrier's longest load in kilometers: the start rows say these with
+#. the miles in the source swapped for the player's unit.
+msgid "Mostly {specialty}, with loads of up to {max} kilometers."
+msgstr "Çoğunlukla {specialty}, {max} kilometreye kadar yükler."
+
+msgid ""
+"Dispatch leans toward {specialty} and offers loads of up to {max} "
+"kilometers.{needs} {equipment}"
+msgstr ""
+"Sevkiyat ağırlıklı olarak {specialty} veriyor ve {max} kilometreye kadar "
+"yük sunuyor.{needs} {equipment}"
+
+msgid ""
+"A national company-driver start. Dispatch leans toward {specialty} and "
+"offers loads of up to {max} kilometers.{needs} {equipment}"
+msgstr ""
+"Ulusal firma şoförü olarak başlangıç. Sevkiyat ağırlıklı olarak {specialty} "
+"veriyor ve {max} kilometreye kadar yük sunuyor.{needs} {equipment}"
+
+msgid "Loads of up to {max} kilometers in {area}."
+msgstr "{area} içinde {max} kilometreye kadar yükler."
+
+msgid ""
+"Loads of up to {max} kilometers in {area}. Longer runs leave {state} by "
+"road as your level rises."
+msgstr ""
+"{area} bölgesinde en fazla {max} kilometrelik yükler. Seviyeniz yükseldikçe "
+"daha uzun seferler karayoluyla {state} dışına çıkar."
+
+msgid "Dispatch offers loads of up to {max} kilometers."
+msgstr "Sevkiyat {max} kilometreye kadar yük sunuyor."
+
+msgid ""
+"Dispatch offers loads of up to {max} kilometers, and longer runs out of "
+"{state} and back as your level rises."
+msgstr ""
+"Sevkiyat en fazla {max} kilometrelik yükler sunar; seviyeniz yükseldikçe "
+"{state} dışına gidip dönen daha uzun seferler de gelir."
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers. {equipment}"
+msgstr ""
+"Firma şoförü olarak başlangıç, {tier}: {area}. Sevkiyat {max} kilometreye "
+"kadar yük sunuyor. {equipment}"
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers, and longer runs out of {state} and back as your level "
+"rises. {equipment}"
+msgstr ""
+"{area} bölgesinde {tier} firma şoförü başlangıcı. Sevkiyat en fazla {max} "
+"kilometrelik yükler sunar; seviyeniz yükseldikçe {state} dışına gidip dönen "
+"daha uzun seferler de gelir. {equipment}"
+
+#. Where a radio station's listing came from, as the radio status reads it.
+msgid "Source: community radio directory."
+msgstr "Kaynak: topluluk radyo dizini."
+
+msgid "Source: community radio directory, FCC transmitter site."
+msgstr "Kaynak: topluluk radyo dizini, FCC verici yeri."
+
+msgid "Source: community radio directory, Canadian transmitter site."
+msgstr "Kaynak: topluluk radyo dizini, Kanada verici yeri."
+
+#. Carrier lane areas and specialty freight, read from the carrier data
+#. into the start rows ("Loads of up to 600 miles in {area}.").
+msgid ""
+"Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, "
+"Fairbanks, Tok, and Deadhorse on the Dalton Highway"
+msgstr ""
+"Anchorage, Mat-Su vadisi, Kenai Yarımadası, Valdez, Fairbanks, Tok ve "
+"Dalton Highway üzerindeki Deadhorse arasındaki Alaska"
+
+msgid "Anchorage, the Mat-Su valley, and Seward"
+msgstr "Anchorage, Mat-Su vadisi ve Seward"
+
+msgid ""
+"California, from the Los Angeles basin through the Central Valley to Reno"
+msgstr ""
+"Los Angeles havzasından Central Valley boyunca Reno'ya kadar California"
+
+# same as English
+msgid "Chicagoland"
+msgstr "Chicagoland"
+
+msgid "Dallas and Fort Worth"
+msgstr "Dallas ve Fort Worth"
+
+msgid ""
+"Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+msgstr ""
+"Savannah Limanı, Atlanta ve Birmingham arasındaki Georgia ve Alabama"
+
+msgid "Hampton Roads"
+msgstr "Hampton Roads bölgesi"
+
+msgid "Iowa, central Illinois and St. Louis"
+msgstr "Iowa, orta Illinois ve St. Louis"
+
+msgid "Laredo and its border crossings"
+msgstr "Laredo ve sınır kapıları"
+
+msgid "Maine, Vermont and upstate New York"
+msgstr "Maine, Vermont ve New York eyaletinin kuzeyi"
+
+# same as English
+msgid "Memphis"
+msgstr "Memphis"
+
+msgid "Michigan, northern Indiana and northwest Ohio"
+msgstr "Michigan, kuzey Indiana ve kuzeybatı Ohio"
+
+msgid "Montana, Wyoming and the Black Hills"
+msgstr "Montana, Wyoming ve Black Hills"
+
+msgid "New England and the upper Hudson"
+msgstr "New England ve yukarı Hudson"
+
+msgid "Saskatchewan and Manitoba"
+msgstr "Saskatchewan ve Manitoba"
+
+msgid "Seattle and Tacoma"
+msgstr "Seattle ve Tacoma"
+
+msgid "Southern California and Arizona"
+msgstr "Güney California ve Arizona"
+
+msgid "West Texas and the Permian Basin"
+msgstr "Batı Texas ve Permiyen Havzası"
+
+msgid "Wisconsin, central Minnesota and the Upper Peninsula"
+msgstr "Wisconsin, orta Minnesota ve Upper Peninsula"
+
+msgid "greater Atlanta"
+msgstr "Atlanta metropol bölgesi"
+
+msgid "greater Detroit"
+msgstr "Detroit metropol bölgesi"
+
+msgid "greater Houston"
+msgstr "Houston metropol bölgesi"
+
+msgid "greater Kansas City"
+msgstr "Kansas City metropol bölgesi"
+
+msgid "greater Miami"
+msgstr "Miami metropol bölgesi"
+
+msgid "greater Montreal"
+msgstr "Montreal metropol bölgesi"
+
+msgid "greater Toronto"
+msgstr "Toronto metropol bölgesi"
+
+msgid "greater Vancouver"
+msgstr "Vancouver metropol bölgesi"
+
+msgid "northern California and northern Nevada"
+msgstr "Kuzey California ve kuzey Nevada"
+
+msgid "northern Ontario"
+msgstr "Kuzey Ontario"
+
+msgid "refrigerated freight"
+msgstr "soğutmalı yük"
+
+msgid "southern Ontario"
+msgstr "Güney Ontario"
+
+msgid "steel, machinery and lumber"
+msgstr "çelik, makine ve kereste"
+
+msgid "the Atlantic provinces"
+msgstr "Atlantik eyaletleri"
+
+msgid "the Carolina and Virginia coast"
+msgstr "Carolina ve Virginia kıyısı"
+
+msgid "the Carolinas and Virginia"
+msgstr "Carolina eyaletleri ve Virginia"
+
+msgid "the Cascades, from Puget Sound to central Oregon"
+msgstr "Puget Sound'dan orta Oregon'a kadar Cascade bölgesi"
+
+msgid "the Dakotas and Nebraska"
+msgstr "Dakota eyaletleri ve Nebraska"
+
+msgid "the Florida Gulf Coast"
+msgstr "Florida Körfez kıyısı"
+
+msgid "the Florida peninsula and south Georgia"
+msgstr "Florida yarımadası ve güney Georgia"
+
+msgid "the Four Corners and southern Colorado"
+msgstr "Four Corners ve güney Colorado"
+
+msgid "the Front Range and the high plains, from Colorado to Montana"
+msgstr "Colorado'dan Montana'ya kadar Front Range ve yüksek ovalar"
+
+msgid "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+msgstr "Salt Lake City, Boise ve Las Vegas arasındaki Büyük Havza"
+
+msgid "the Los Angeles basin and the Inland Empire"
+msgstr "Los Angeles havzası ve Inland Empire"
+
+msgid ""
+"the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the "
+"Chesapeake"
+msgstr ""
+"New Jersey limanlarından Pennsylvania boyunca Chesapeake'e kadar Orta "
+"Atlantik"
+
+msgid "the Mid-South around Memphis, Little Rock, and Nashville"
+msgstr "Memphis, Little Rock ve Nashville çevresindeki Orta Güney"
+
+msgid "the New York and New Jersey port"
+msgstr "New York ve New Jersey limanı"
+
+msgid "the North"
+msgstr "Kuzey"
+
+msgid "the Ohio Valley and the lower Great Lakes"
+msgstr "Ohio Vadisi ve aşağı Büyük Göller"
+
+msgid "the Port of Baltimore"
+msgstr "Baltimore Limanı"
+
+msgid "the Port of Philadelphia and South Jersey"
+msgstr "Philadelphia Limanı ve South Jersey"
+
+msgid "the Port of Savannah"
+msgstr "Savannah Limanı"
+
+msgid "the San Francisco Bay Area"
+msgstr "San Francisco Körfez Bölgesi"
+
+msgid "the Texas Triangle and the Rio Grande Valley"
+msgstr "Texas Üçgeni ve Rio Grande Vadisi"
+
+msgid "the Texas and Louisiana Gulf Coast"
+msgstr "Texas ve Louisiana Körfez kıyısı"
+
+msgid ""
+"the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the "
+"Upper Peninsula"
+msgstr ""
+"Dakota eyaletlerinden Minnesota ve Wisconsin üzerinden Upper Peninsula'ya "
+"kadar Yukarı Ortabatı"
+
+msgid "the central Gulf Coast"
+msgstr "orta Körfez kıyısı"
+
+msgid "the central plains around Kansas City, Omaha, and Wichita"
+msgstr "Kansas City, Omaha ve Wichita çevresindeki orta ovalar"
+
+msgid "the desert Southwest"
+msgstr "Güneybatı çölleri"
+
+msgid "the lower 48"
+msgstr "kıtadaki 48 eyalet"
+
+msgid "the southern plains of Oklahoma and the Texas Panhandle"
+msgstr "Oklahoma'nın güney ovaları ve Texas Panhandle"
+
+#~ msgid "Opening {label}."
+#~ msgstr "Açılıyor: {label}."
+
+#~ msgid "Garage: fuel {price_text}, this week's price"
+#~ msgstr "Garaj: yakıt {price_text}, bu haftanın fiyatı"
+
+#~ msgid "Garage: fuel {price_text}"
+#~ msgstr "Garaj: yakıt {price_text}"
+
+#~ msgid ", this week's price"
+#~ msgstr ", bu haftanın fiyatı"
+
+#~ msgid "this week's price"
+#~ msgstr "bu haftanın fiyatı"
+
+#~ msgid "Garage: fuel {diesel_price_text}{live}"
+#~ msgstr "Servis: yakıt {diesel_price_text}{live}"
+
+#~ msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#~ msgstr "Servis: yakıt galonu {f}, litresi {f2} Kanada doları{live}"
+
+#~ msgid "Garage: fuel {f} per gallon{live}"
+#~ msgstr "Garaj: galonu {f} yakıt{live}"
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "Yüksek rölanti {rpm} devir."
@@ -56867,9 +57689,6 @@ msgstr "sağa fiske"
 
 #~ msgid "Atlantic provinces"
 #~ msgstr "Atlantik eyaletleri"
-
-#~ msgid "Saskatchewan and Manitoba"
-#~ msgstr "Saskatchewan ve Manitoba"
 
 #~ msgid "Yukon and Northwest Territories"
 #~ msgstr "Yukon ve Northwest Territories"
