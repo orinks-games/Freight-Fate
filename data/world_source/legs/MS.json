@@ -6951,18 +6951,16 @@
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 53.8,
+            "at_mi": 53.5,
             "exit_ref": "",
             "name": "",
             "destinations": [
-              "Shannon"
+              "Nettleton"
             ],
-            "via": "MS 145 North",
+            "via": "US 45 South;US 278 East",
             "highway": "US-45",
             "ways": "reverse",
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "yield",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_length_ft_backward": 1379.8,
@@ -6971,8 +6969,8 @@
               "lat": 34.1169949,
               "lon": -88.7020036
             },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/ The backward ramp's length and terminal are kept from the previous bake, not the OpenStreetMap planet file of 2026-12-14: a baked street chain starts at that terminal.",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/ The backward ramp's length and terminal are kept from the previous bake, not the OpenStreetMap planet file of 2026-12-14: a baked street chain starts at that terminal."
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 55.8,
@@ -23615,31 +23613,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 72.5,
-            "exit_ref": "65",
-            "name": "",
-            "destinations": [
-              "Columbia",
-              "Hardy Street"
-            ],
-            "via": "US 98 West",
-            "highway": "US-49",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 1100.9,
-            "ramp_terminal_backward": {
-              "node": 9429605255,
-              "lat": 31.3249573,
-              "lon": -89.3534993
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 74.4,
             "exit_ref": "67A",
             "name": "",
@@ -26134,28 +26107,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 33.4,
-            "exit_ref": "",
-            "name": "",
-            "destinations": [
-              "Rest Area"
-            ],
-            "via": "",
-            "highway": "I-10",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 988.4,
-            "ramp_terminal_forward": {
-              "node": 125331891,
-              "lat": 30.437329,
-              "lon": -88.623593
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 34.1,
             "exit_ref": "",
             "name": "",
@@ -26480,29 +26431,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 65.2,
-            "exit_ref": "17A-B",
-            "name": "",
-            "destinations": [
-              "Dauphin Island",
-              "Tillmans Corner"
-            ],
-            "via": "AL 193",
-            "highway": "I-10",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 4446.8,
-            "ramp_terminal_backward": {
-              "node": 58089205,
-              "lat": 30.5967494,
-              "lon": -88.1598501
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 67.5,
             "exit_ref": "20",
             "name": "",
@@ -26609,30 +26537,25 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 73.3,
-            "exit_ref": "25B",
+            "at_mi": 74.3,
+            "exit_ref": "26B",
             "name": "",
             "destinations": [
-              "Virginia Street"
+              "Water Street",
+              "Downtown"
             ],
             "via": "",
             "highway": "I-10",
             "ways": "reverse",
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node on a motorway_link way within 1400 m of this exit's junctions, read from the OpenStreetMap planet file of 2026-12-14; no control stood at a walked terminal: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
+            "ramp_control": "none",
+            "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
+            "ramp_far_end": "motorway",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_advisory_backward": 35.0,
             "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 992.7,
-            "ramp_terminal_backward": {
-              "node": 4303475757,
-              "lat": 30.67141,
-              "lon": -88.047401
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+            "ramp_length_ft_backward": 1883.2,
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           }
         ],
         "restrictions": [],
@@ -28148,32 +28071,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 65.0,
-            "exit_ref": "248",
-            "name": "",
-            "destinations": [
-              "Michoud Boulevard"
-            ],
-            "via": "",
-            "highway": "I-10",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "stop",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_advisory_backward": 45.0,
-            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 2329.4,
-            "ramp_terminal_backward": {
-              "node": 115884556,
-              "lat": 30.0744169,
-              "lon": -89.9200869
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 65.8,
             "exit_ref": "246A-B",
             "name": "",
@@ -28193,28 +28090,22 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 68.0,
-            "exit_ref": "245",
+            "at_mi": 66.1,
+            "exit_ref": "246B",
             "name": "",
             "destinations": [
-              "Bullard Avenue"
+              "Little Woods"
             ],
-            "via": "",
+            "via": "LA 47 North",
             "highway": "I-10",
             "ways": "reverse",
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
+            "ramp_control": "none",
+            "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
+            "ramp_far_end": "motorway",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 1169.1,
-            "ramp_terminal_backward": {
-              "node": 115954517,
-              "lat": 30.0453054,
-              "lon": -89.9615891
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+            "ramp_length_ft_backward": 1288.5,
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 69.7,
@@ -28314,6 +28205,31 @@
               "node": 115955903,
               "lat": 30.0109312,
               "lon": -90.0108993
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 74.4,
+            "exit_ref": "239A",
+            "name": "",
+            "destinations": [
+              "Louisa Street South",
+              "Almonaster Boulevard East"
+            ],
+            "via": "",
+            "highway": "I-10",
+            "ways": "reverse",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_advisory_backward": 25.0,
+            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_length_ft_backward": 4228.9,
+            "ramp_terminal_backward": {
+              "node": 115881034,
+              "lat": 30.0007623,
+              "lon": -90.0351809
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -32748,28 +32664,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 56.0,
-            "exit_ref": "",
-            "name": "",
-            "destinations": [
-              "Weigh Station"
-            ],
-            "via": "",
-            "highway": "I-59",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 569.4,
-            "ramp_terminal_forward": {
-              "node": 126079421,
-              "lat": 30.6315628,
-              "lon": -89.5949183
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 58.5,
             "exit_ref": "10",
             "name": "",
@@ -33270,6 +33164,30 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
+            "at_mi": 103.4,
+            "exit_ref": "245",
+            "name": "",
+            "destinations": [
+              "Bullard Avenue"
+            ],
+            "via": "",
+            "highway": "I-59",
+            "ways": "forward",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_length_ft_forward": 1228.1,
+            "ramp_terminal_forward": {
+              "node": 115923069,
+              "lat": 30.0469692,
+              "lon": -89.9609028
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
             "at_mi": 104.0,
             "exit_ref": "245",
             "name": "",
@@ -33365,6 +33283,32 @@
               "node": 115911297,
               "lat": 30.0106974,
               "lon": -90.0144165
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 108.4,
+            "exit_ref": "240B",
+            "name": "",
+            "destinations": [
+              "Chef Highway"
+            ],
+            "via": "US 90 East",
+            "highway": "I-59",
+            "ways": "reverse",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_advisory_backward": 40.0,
+            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_length_ft_backward": 1482.4,
+            "ramp_terminal_backward": {
+              "node": 115955903,
+              "lat": 30.0109312,
+              "lon": -90.0108993
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -42252,6 +42196,30 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
+            "at_mi": 13.8,
+            "exit_ref": "56",
+            "name": "",
+            "destinations": [
+              "Downtown Brandon"
+            ],
+            "via": "US 80",
+            "highway": "I-20",
+            "ways": "reverse",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_length_ft_backward": 1357.8,
+            "ramp_terminal_backward": {
+              "node": 2102309773,
+              "lat": 32.2791571,
+              "lon": -90.0016973
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
             "at_mi": 16.4,
             "exit_ref": "59",
             "name": "",
@@ -46781,23 +46749,29 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 170.4,
-            "exit_ref": "220",
+            "at_mi": 171.9,
+            "exit_ref": "221",
             "name": "",
             "destinations": [
-              "Boutte",
-              "Houma"
+              "Loyola Drive",
+              "New Orleans International Airport"
             ],
-            "via": "I 310 South",
+            "via": "",
             "highway": "I-55",
             "ways": "forward",
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "none",
-            "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
-            "ramp_far_end": "motorway",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 2906.3,
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+            "ramp_length_ft_forward": 2771.1,
+            "ramp_terminal_forward": {
+              "node": 11360671187,
+              "lat": 30.0073938,
+              "lon": -90.266373
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 172.7,
@@ -46822,33 +46796,6 @@
               "node": 11360671182,
               "lat": 30.0079208,
               "lon": -90.2661523
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 173.7,
-            "exit_ref": "223A-B",
-            "name": "",
-            "destinations": [
-              "Williams Boulevard",
-              "New Orleans International Airport"
-            ],
-            "via": "LA 49",
-            "highway": "I-55",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_advisory_forward": 45.0,
-            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1387.3,
-            "ramp_terminal_forward": {
-              "node": 115506022,
-              "lat": 30.0090742,
-              "lon": -90.2403444
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -46952,33 +46899,6 @@
               "node": 7025405596,
               "lat": 30.0008559,
               "lon": -90.1550607
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 181.8,
-            "exit_ref": "231B",
-            "name": "",
-            "destinations": [
-              "Florida Boulevard",
-              "West End Boulevard"
-            ],
-            "via": "",
-            "highway": "I-55",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_advisory_backward": 45.0,
-            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 2144.5,
-            "ramp_terminal_backward": {
-              "node": 115911715,
-              "lat": 29.9943144,
-              "lon": -90.1138486
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -49792,53 +49712,6 @@
               "node": 280582864,
               "lat": 32.2972983,
               "lon": -90.17445
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 2.1,
-            "exit_ref": "96B",
-            "name": "",
-            "destinations": [
-              "High Street",
-              "State Capitol"
-            ],
-            "via": "",
-            "highway": "MS-25",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node on a motorway_link way within 1400 m of this exit's junctions, read from the OpenStreetMap planet file of 2026-12-14; no control stood at a walked terminal: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1182.0,
-            "ramp_terminal_forward": {
-              "node": 1229724725,
-              "lat": 32.3025742,
-              "lon": -90.1643598
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 4.1,
-            "exit_ref": "98A",
-            "name": "",
-            "destinations": [],
-            "via": "",
-            "highway": "MS-25",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 1877.2,
-            "ramp_terminal_backward": {
-              "node": 334355573,
-              "lat": 32.3263928,
-              "lon": -90.1642219
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -52821,6 +52694,30 @@
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
         "interchanges": [
           {
+            "at_mi": 2.2,
+            "exit_ref": "45A",
+            "name": "",
+            "destinations": [
+              "Gallatin Street"
+            ],
+            "via": "",
+            "highway": "I-20",
+            "ways": "reverse",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_length_ft_backward": 1345.7,
+            "ramp_terminal_backward": {
+              "node": 125129194,
+              "lat": 32.2772096,
+              "lon": -90.1930721
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
             "at_mi": 2.9,
             "exit_ref": "47A",
             "name": "",
@@ -52841,25 +52738,6 @@
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 3.8,
-            "exit_ref": "46",
-            "name": "",
-            "destinations": [
-              "North Jackson",
-              "Grenada"
-            ],
-            "via": "I 55 North",
-            "highway": "I-20",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "none",
-            "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
-            "ramp_far_end": "motorway",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 4591.0,
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 5.3,
@@ -53027,6 +52905,30 @@
               "node": 2102309761,
               "lat": 32.2783823,
               "lon": -90.000754
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 13.7,
+            "exit_ref": "56",
+            "name": "",
+            "destinations": [
+              "Downtown Brandon"
+            ],
+            "via": "US 80",
+            "highway": "I-20",
+            "ways": "reverse",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_length_ft_backward": 1357.8,
+            "ramp_terminal_backward": {
+              "node": 2102309773,
+              "lat": 32.2791571,
+              "lon": -90.0016973
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -56592,6 +56494,18 @@
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 4.6,
+            "exit_ref": "149",
+            "name": "",
+            "destinations": [
+              "Jackson"
+            ],
+            "via": "I 20 West",
+            "highway": "I-59",
+            "ways": "forward",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 5.1,
@@ -70628,29 +70542,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 29.4,
-            "exit_ref": "17A-B",
-            "name": "",
-            "destinations": [
-              "Dauphin Island",
-              "Tillmans Corner"
-            ],
-            "via": "AL 193",
-            "highway": "I-10",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 4446.8,
-            "ramp_terminal_backward": {
-              "node": 58089205,
-              "lat": 30.5967494,
-              "lon": -88.1598501
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 31.7,
             "exit_ref": "20",
             "name": "",
@@ -72337,28 +72228,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 75.9,
-            "exit_ref": "14",
-            "name": "",
-            "destinations": [
-              "Byhalia"
-            ],
-            "via": "MS 309",
-            "highway": "I-22",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1530.2,
-            "ramp_terminal_forward": {
-              "node": 277338637,
-              "lat": 34.8566132,
-              "lon": -89.6884698
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 76.4,
             "exit_ref": "14",
             "name": "",
@@ -72588,6 +72457,26 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
+            "at_mi": 91.3,
+            "exit_ref": "3",
+            "name": "",
+            "destinations": [],
+            "via": "",
+            "highway": "I-22",
+            "ways": "forward",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_length_ft_forward": 2063.8,
+            "ramp_terminal_forward": {
+              "node": 10873988835,
+              "lat": 34.8709111,
+              "lon": -89.9369136
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
             "at_mi": 92.0,
             "exit_ref": "3",
             "name": "",
@@ -72608,26 +72497,23 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 93.2,
-            "exit_ref": "1",
+            "at_mi": 94.5,
+            "exit_ref": "",
             "name": "",
-            "destinations": [],
-            "via": "",
+            "destinations": [
+              "Southaven",
+              "Memphis"
+            ],
+            "via": "I 55 North;I 69 North",
             "highway": "I-22",
             "ways": "forward",
             "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
+            "ramp_control": "none",
+            "ramp_control_source": "derived from ramp_far_end=motorway: every exit-ramp chain merges onto another motorway, so nothing stops traffic at the far end. Free flow is inferred from read OSM link topology, not from a tag -- OSM does not tag the absence of a control. OpenStreetMap planet file of 2026-12-14",
+            "ramp_far_end": "motorway",
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1945.6,
-            "ramp_terminal_forward": {
-              "node": 10873988732,
-              "lat": 34.8654568,
-              "lon": -89.9691846
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+            "ramp_length_ft_forward": 5243.5,
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 95.3,
@@ -72646,30 +72532,6 @@
             "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
             "ramp_length_ft_backward": 4732.1,
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 96.0,
-            "exit_ref": "284",
-            "name": "",
-            "destinations": [
-              "Nesbit Road",
-              "Pleasant Hill Road",
-              "North Hernando"
-            ],
-            "via": "",
-            "highway": "I-22",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1339.8,
-            "ramp_terminal_forward": {
-              "node": 124880542,
-              "lat": 34.883097,
-              "lon": -89.990337
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
             "at_mi": 99.4,
@@ -72776,31 +72638,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 103.4,
-            "exit_ref": "291",
-            "name": "",
-            "destinations": [
-              "Southaven",
-              "Horn Lake"
-            ],
-            "via": "",
-            "highway": "I-22",
-            "ways": "forward",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 1720.9,
-            "ramp_terminal_forward": {
-              "node": 124887302,
-              "lat": 34.9917856,
-              "lon": -90.0019176
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
             "at_mi": 105.5,
             "exit_ref": "2",
             "name": "",
@@ -72899,6 +72736,32 @@
               "node": 203628897,
               "lat": 35.0625948,
               "lon": -90.0234797
+            },
+            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
+          },
+          {
+            "at_mi": 112.2,
+            "exit_ref": "28A",
+            "name": "",
+            "destinations": [
+              "South Parkway East"
+            ],
+            "via": "",
+            "highway": "I-22",
+            "ways": "forward",
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
+            "ramp_control": "signal",
+            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_far_end": "surface",
+            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
+            "ramp_advisory_forward": 35.0,
+            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
+            "ramp_length_ft_forward": 741.2,
+            "ramp_terminal_forward": {
+              "node": 203615161,
+              "lat": 35.1093763,
+              "lon": -90.0277613
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
@@ -75567,30 +75430,6 @@
               "node": 335923743,
               "lat": 32.3440156,
               "lon": -90.3529977
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 34.4,
-            "exit_ref": "36",
-            "name": "",
-            "destinations": [
-              "Springridge Road"
-            ],
-            "via": "",
-            "highway": "I-20",
-            "ways": "reverse",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes whose ramp leaves in this record's way of travel, in the OpenStreetMap planet file of 2026-12-14. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 2309.5,
-            "ramp_terminal_backward": {
-              "node": 335947210,
-              "lat": 32.3278508,
-              "lon": -90.3257462
             },
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"

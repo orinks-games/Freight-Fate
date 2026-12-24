@@ -96,43 +96,43 @@
       "snapshot": "OpenStreetMap planet file",
       "extract_date": "2026-12-14"
     },
-    "exits": 49812,
-    "exits_with_length": 48239,
-    "coverage_ratio": 0.9684,
-    "exits_with_both_terminals": 247,
-    "both_terminals_ratio": 0.005,
-    "directional_terminals": 45384,
-    "directional_lengths": 48560,
+    "exits": 50136,
+    "exits_with_length": 48437,
+    "coverage_ratio": 0.9661,
+    "exits_with_both_terminals": 198,
+    "both_terminals_ratio": 0.0039,
+    "directional_terminals": 45470,
+    "directional_lengths": 48668,
     "percentiles_ft": {
       "p5": 797.9,
-      "p25": 1197.0,
-      "p50": 1526.4,
-      "p75": 1967.6,
-      "p95": 3656.5
+      "p25": 1195.9,
+      "p50": 1525.0,
+      "p75": 1965.2,
+      "p95": 3648.4
     },
     "screen": {
       "min_ft": 300.0,
       "max_ft": 7920.0,
-      "gores_measured": 48626,
-      "dropped_too_short": 170,
-      "dropped_too_long": 137,
+      "gores_measured": 48848,
+      "dropped_too_short": 201,
+      "dropped_too_long": 148,
       "no_terminal_reached": 0
     },
     "far_end": {
-      "exits_read": 49796,
-      "motorway": 2692,
-      "surface": 45783,
-      "no_gore": 1275,
-      "control_none_derived": 2692,
-      "controls_read_at_terminal": 24624,
-      "controls_read_exit_wide": 2349
+      "exits_read": 50142,
+      "motorway": 2754,
+      "surface": 45964,
+      "no_gore": 1379,
+      "control_none_derived": 2754,
+      "controls_read_at_terminal": 24683,
+      "controls_read_exit_wide": 2420
     },
     "kept": {
       "hand_set_facts": 0,
-      "chain_terminals_kept": 159,
-      "exits_kept_for_links": 250,
-      "chain_ends_kept_one_way": 280,
-      "exits_kept_still_mapped": 177
+      "chain_terminals_kept": 161,
+      "exits_kept_for_links": 236,
+      "chain_ends_kept_one_way": 263,
+      "exits_kept_still_mapped": 6
     },
     "search_m": {
       "junction_corridor": 200.0,
