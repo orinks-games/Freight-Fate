@@ -7,10 +7,13 @@ use std::path::PathBuf;
 use ff_core::data::pavement::Ways;
 use ff_core::pyfmt::round_py_n;
 
-use super::discover::{self, space_out, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
+use super::discover::{self, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
 use super::ramps::{self, ramp_facts, ControlRead, Direction, RampCounts, RampFacts};
 use super::sign_read::{has_own_ramp, signs};
 use super::sign_text::SignLanguage;
+use super::spacing::{
+    settle_both_ways, space_interchanges, Dropped, BY_HAND_SET, BY_KEPT_OLD, NO_RAMP, SPACED,
+};
 use super::topo::Topo;
 use crate::pyjson::{Object, Value};
 
@@ -265,50 +268,12 @@ pub struct LegRoad<'a> {
     pub lang_at: &'a dyn Fn(f64) -> SignLanguage,
 }
 
-/// A numbered junction read as signed both ways (a node where the two
-/// carriageways meet, or one on a two-way stretch) beside a junction of the
-/// same number on one carriageway is the other way's exit; beside one on
-/// each carriageway it is neither's, and goes. Otherwise a driver going the
-/// directed junction's way would hear the exit twice (I-40 exit 447 by
-/// Hartford, Tennessee).
-fn settle_both_ways(exits: Vec<ExitNodes>) -> Vec<ExitNodes> {
-    let directed: Vec<(String, f64, Ways)> = exits
-        .iter()
-        .filter(|e| e.ways != Ways::Both && !e.exit_ref.is_empty())
-        .map(|e| (e.exit_ref.clone(), e.at_mi, e.ways))
-        .collect();
-    exits
-        .into_iter()
-        .filter_map(|mut e| {
-            if e.ways != Ways::Both || e.exit_ref.is_empty() {
-                return Some(e);
-            }
-            let near = |w: Ways| {
-                directed.iter().any(|(r, mi, dw)| {
-                    *dw == w && *r == e.exit_ref && (mi - e.at_mi).abs() < MIN_EXIT_SPACING_MI
-                })
-            };
-            match (near(Ways::Forward), near(Ways::Reverse)) {
-                (true, true) => None,
-                (true, false) => {
-                    e.ways = Ways::Reverse;
-                    Some(e)
-                }
-                (false, true) => {
-                    e.ways = Ways::Forward;
-                    Some(e)
-                }
-                (false, false) => Some(e),
-            }
-        })
-        .collect()
-}
-
 /// Read one leg's exits and ramps, spaced for speech. Where two exits
 /// crowd each other, the one the leg already had wins (`known`: its old
 /// numbered exits, by number, mile and weight: 2 when a road stop or a
 /// street chain is keyed to it), so the spacing does not trade that exit
 /// for its neighbour; then the richer one, as before.
+#[allow(clippy::too_many_arguments)] // the leg's inputs, then its tallies
 pub fn read_leg(
     topo: &Topo,
     snapper: &Snapper,
@@ -317,6 +282,7 @@ pub fn read_leg(
     known: &[(String, f64, usize)],
     sources: &Sources,
     counts: &mut RampCounts,
+    dropped: &mut Vec<Dropped>,
 ) -> Vec<Fresh> {
     let signed: Vec<(ExitNodes, Vec<String>, String)> = settle_both_ways(exits)
         .into_iter()
@@ -328,10 +294,16 @@ pub fn read_leg(
         // A junction with no ramp leaving it this way, and so no sign, is
         // no exit for this way: a numbered node where two motorway ways
         // meet (Minneapolis 9B on I-35W) once borrowed a neighbour's ramps.
-        .filter(|(e, d, via)| !d.is_empty() || !via.is_empty() || has_own_ramp(topo, e, snapper))
+        .filter(|(e, d, via)| {
+            let ramp = !d.is_empty() || !via.is_empty() || has_own_ramp(topo, e, snapper);
+            if !ramp {
+                dropped.push(Dropped::of(e, NO_RAMP));
+            }
+            ramp
+        })
         .collect();
-    // Each way of travel's exits are spaced among themselves: the two
-    // carriageways' records of one interchange do not crowd each other.
+    // A leg's exits are spaced an interchange at a time (see
+    // [`space_interchanges`]), the one the leg already had first.
     let richness = |e: &(ExitNodes, Vec<String>, String)| {
         let weight = known
             .iter()
@@ -343,10 +315,26 @@ pub fn read_leg(
             .unwrap_or(0);
         weight * 100 + usize::from(!e.0.exit_ref.is_empty()) + e.1.len()
     };
+    let old_mile = |e: &(ExitNodes, Vec<String>, String)| {
+        known
+            .iter()
+            .filter(|(r, mi, _)| {
+                !r.is_empty() && *r == e.0.exit_ref && (mi - e.0.at_mi).abs() <= 5.0
+            })
+            .min_by(|a, b| (a.1 - e.0.at_mi).abs().total_cmp(&(b.1 - e.0.at_mi).abs()))
+            .map(|k| k.1)
+    };
+    let kept_sides: HashSet<usize> = space_interchanges(&signed, richness, old_mile)
+        .into_iter()
+        .flatten()
+        .collect();
     let mut kept: Vec<(ExitNodes, Vec<String>, String)> = Vec::new();
-    for way in [Ways::Both, Ways::Forward, Ways::Reverse] {
-        let one_way: Vec<_> = signed.iter().filter(|e| e.0.ways == way).cloned().collect();
-        kept.extend(space_out(one_way, |e| e.0.at_mi, richness));
+    for (i, e) in signed.into_iter().enumerate() {
+        if kept_sides.contains(&i) {
+            kept.push(e);
+        } else {
+            dropped.push(Dropped::of(&e.0, SPACED));
+        }
     }
     kept.sort_by(|a, b| a.0.at_mi.total_cmp(&b.0.at_mi));
     kept.into_iter()
@@ -392,6 +380,8 @@ pub struct Merged {
     /// replaces it (one each way where the carriageways were read apart;
     /// none when it is gone).
     pub moved: Vec<(f64, Vec<(Ways, f64)>)>,
+    /// Fresh numbered exits the merge left out, and why.
+    pub crowded_out: Vec<Dropped>,
 }
 
 /// A leg's old numbered exits read by this tool or the Python, as
@@ -426,7 +416,7 @@ pub fn ways_of(o: &Object) -> Ways {
         .unwrap_or_default()
 }
 
-fn bare_ref(o: &Object) -> String {
+pub(super) fn bare_ref(o: &Object) -> String {
     str_of(o, "exit_ref").split_whitespace().collect()
 }
 
@@ -534,12 +524,17 @@ pub fn merge(
         .iter()
         .filter_map(|o| o.get("at_mi").and_then(Value::as_f64))
         .collect();
+    let mut crowded_out: Vec<Dropped> = Vec::new();
     let fresh: Vec<Fresh> = fresh
         .into_iter()
         .filter(|f| {
-            hand_miles
+            let clear = hand_miles
                 .iter()
-                .all(|m| (m - f.at_mi).abs() >= MIN_EXIT_SPACING_MI)
+                .all(|m| (m - f.at_mi).abs() >= MIN_EXIT_SPACING_MI);
+            if !clear {
+                crowded_out.push(Dropped::from_record(&f.record, f.at_mi, BY_HAND_SET));
+            }
+            clear
         })
         .collect();
     let pairs = match_records(&read, &fresh);
@@ -589,7 +584,7 @@ pub fn merge(
             let chained = terminal_node(o, dir).is_some_and(|n| chain_terminals.contains(&n));
             let read_this_way = pairs
                 .iter()
-                .any(|(p, fi)| p == oi && ways_of(&fresh[*fi].record) == way);
+                .any(|(p, fi)| p == oi && ways_of(&fresh[*fi].record).holds(way == Ways::Forward));
             if chained && !read_this_way {
                 half_kept.push((*oi, *mi, way));
             }
@@ -655,6 +650,7 @@ pub fn merge(
     }
     for (fi, f) in fresh.iter().enumerate() {
         if !keep_fresh[fi] {
+            crowded_out.push(Dropped::from_record(&f.record, f.at_mi, BY_KEPT_OLD));
             continue;
         }
         let mut rec = f.record.clone();
@@ -735,6 +731,7 @@ pub fn merge(
         matched: pairs.len(),
         hand_set: hand.len(),
         moved,
+        crowded_out,
     }
 }
 

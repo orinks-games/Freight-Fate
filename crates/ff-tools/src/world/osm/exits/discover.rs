@@ -19,7 +19,7 @@
 //! had read the other side's numbers, the crossing freeway's own ramps and
 //! the entrance ramps past the crossroad into the sign.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -39,6 +39,10 @@ pub const CORRIDOR_M: f64 = 200.0;
 /// carries the leg's route number ([`own_road`]): I-16 exit 54 eastbound at
 /// Dublin, Georgia, is 443 m from the line.
 pub const FAR_CARRIAGEWAY_M: f64 = 600.0;
+/// A junction carried only by a ramp way counts when the leg's line runs
+/// this near it: the leg drives that connector. Assumed, a lane's width
+/// and the line's drawing error.
+pub const ON_CONNECTOR_M: f64 = 30.0;
 /// Exits closer than this crowd each other's spoken cues; the richer stays.
 pub const MIN_EXIT_SPACING_MI: f64 = 2.0;
 /// Nodes of one exit number farther apart than this are two exits (a leg
@@ -84,11 +88,11 @@ static WORDS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[a-z]+").unwrap())
 /// A sayable place from a tag value, or empty.
 /// Sign text as a voice can say it: a mapper's underscore is a space
 /// ("Rabbit_Valley", "GA_27"), dashes are hyphens ("Joy–Wright Mountain
-/// Road"), a half is "1/2" ("38½ Street"), and a zero-width space or a
-/// trailing "=" goes.
+/// Road"), a half is "1/2" ("38½ Street"), and a zero-width space, a
+/// double quote (Sparrow Lake Route "D") or a trailing "=" goes.
 pub fn sayable(value: &str) -> String {
     value
-        .replace(['\u{200b}', '\u{feff}'], "")
+        .replace(['\u{200b}', '\u{feff}', '"', '“', '”'], "")
         .replace(['–', '—', '‑', '‐'], "-")
         .replace('½', " 1/2")
         .replace('_', " ")
@@ -410,7 +414,39 @@ pub struct DiscoverCounts {
     pub split_numbers: usize,
 }
 
+/// What became of one numbered junction on the leg's road, for the
+/// junction audit (see [`super::audit`]): the way of travel it serves, if
+/// its road runs along the line, and why discovery dropped it, if it did.
+#[derive(Debug, Clone)]
+pub struct Fate {
+    pub exit_ref: String,
+    pub at_mi: f64,
+    pub ways: Option<Ways>,
+    pub dropped: Option<&'static str>,
+}
+
+pub const NO_MAINLINE: &str = "on no motorway or trunk way";
+pub const JOINS_HERE: &str = "the leg joins or leaves the road at this exit";
+pub const CROSSES: &str = "on a road crossing the leg's line";
+pub const NEAR_LEG_END: &str = "within a mile of a leg end";
+pub const BESIDE: &str = "on a numbered road beside the leg's own";
+pub const FAR_OFF: &str = "over 200 m from the line, on a road not the leg's own";
+
+/// Whether the leg changes roads within [`OWN_ROAD_WINDOW_MI`] of `at_mi`,
+/// leaving or joining `roads`: some stretch there carries none of their
+/// numbers.
+fn leg_changes_road(stretches: &[RoadStretch], at_mi: f64, roads: &[&str]) -> bool {
+    let own: Vec<String> = roads.iter().flat_map(|r| road_numbers(r)).collect();
+    stretches
+        .iter()
+        .filter(|s| {
+            s.start_mi <= at_mi + OWN_ROAD_WINDOW_MI && s.end_mi >= at_mi - OWN_ROAD_WINDOW_MI
+        })
+        .any(|s| !road_numbers(&s.road).any(|n| own.contains(&n)))
+}
+
 /// The exits on one leg, ordered by mile, before spacing.
+#[allow(clippy::too_many_arguments)] // the leg's inputs, then its tallies
 pub fn exit_nodes(
     junctions: &[&Junction],
     neighbours: &Neighbours,
@@ -419,10 +455,12 @@ pub fn exit_nodes(
     leg_miles: f64,
     roads: &[RoadStretch],
     counts: &mut DiscoverCounts,
+    fates: &mut Vec<Fate>,
 ) -> Vec<ExitNodes> {
     let cos_max = ALONG_MAX_DEG.to_radians().cos();
     let mut by_key: BTreeMap<String, Vec<(f64, &Junction, Ways)>> = BTreeMap::new();
     let mut kept: Vec<(f64, &Junction, Ways, OwnRoad)> = Vec::new();
+    let mut near_end: Vec<(f64, &Junction, Ways, OwnRoad)> = Vec::new();
     for j in junctions {
         let Some(snap) = snapper.snap(j.lat, j.lon) else {
             continue;
@@ -434,17 +472,38 @@ pub fn exit_nodes(
             .get(&j.id)
             .into_iter()
             .flatten()
+            .filter(|t| !t.link)
             .map(|t| t.road.as_str())
             .collect();
         let road = own_road(roads, snap.at_mi, &through_roads);
+        let numbered = !j.exit_ref.trim().is_empty();
+        let mut fate = |ways: Option<Ways>, dropped: Option<&'static str>| {
+            if numbered {
+                fates.push(Fate {
+                    exit_ref: j.exit_ref.split_whitespace().collect(),
+                    at_mi: snap.at_mi,
+                    ways,
+                    dropped,
+                });
+            }
+        };
         if snap.dist_m > CORRIDOR_M && road != OwnRoad::Same {
+            fate(None, Some(FAR_OFF));
             continue;
         }
         counts.near_line += 1;
+        // A junction on a connector ramp counts only where the leg drives
+        // that ramp itself, and only when no motorway or trunk way carries
+        // the junction.
+        let on_main = neighbours
+            .get(&j.id)
+            .is_some_and(|ts| ts.iter().any(|t| !t.link));
+        let use_links = !on_main && snap.dist_m <= ON_CONNECTOR_M;
         let headings: Vec<((f64, f64), bool)> = neighbours
             .get(&j.id)
             .into_iter()
             .flatten()
+            .filter(|t| !t.link || use_links)
             .filter_map(|t| {
                 let a = t
                     .before
@@ -461,6 +520,7 @@ pub fn exit_nodes(
             .collect();
         if headings.is_empty() {
             counts.off_mainline += 1;
+            fate(None, Some(NO_MAINLINE));
             continue;
         }
         // Which way along the leg the junction's road carries traffic: a
@@ -480,14 +540,58 @@ pub fn exit_nodes(
             (false, true) => Ways::Reverse,
             (false, false) => {
                 counts.crossing_road += 1;
+                if leg_changes_road(roads, snap.at_mi, &through_roads) {
+                    fate(None, Some(JOINS_HERE));
+                } else {
+                    fate(None, Some(CROSSES));
+                }
                 continue;
             }
         };
         if !(1.0 < snap.at_mi && snap.at_mi < leg_miles - 1.0) {
-            counts.at_leg_end += 1;
+            near_end.push((snap.at_mi, *j, ways, road));
             continue;
         }
+        // A junction on another numbered road is settled below, once its
+        // leg-road neighbours are known.
+        if road != OwnRoad::Other {
+            fate(Some(ways), None);
+        }
         kept.push((snap.at_mi, j, ways, road));
+    }
+    // A junction within a mile of a leg end is the exit the leg starts or
+    // ends at, unless the other carriageway's side of the same numbered
+    // interchange lies past that mile: then the leg passes this side too
+    // (US 61 exit 189B leaving Dubuque, I-240 exit 5B leaving Asheville).
+    for (at_mi, j, ways, road) in near_end {
+        let exit_ref: String = j.exit_ref.split_whitespace().collect();
+        let paired = !exit_ref.is_empty()
+            && kept.iter().any(|(mi, k, w, _)| {
+                *w != ways
+                    && k.exit_ref.split_whitespace().collect::<String>() == exit_ref
+                    && (mi - at_mi).abs() <= MIN_EXIT_SPACING_MI
+            });
+        if paired {
+            if road != OwnRoad::Other {
+                fates.push(Fate {
+                    exit_ref,
+                    at_mi,
+                    ways: Some(ways),
+                    dropped: None,
+                });
+            }
+            kept.push((at_mi, j, ways, road));
+            continue;
+        }
+        counts.at_leg_end += 1;
+        if !exit_ref.is_empty() && road != OwnRoad::Other {
+            fates.push(Fate {
+                exit_ref,
+                at_mi,
+                ways: Some(ways),
+                dropped: Some(NEAR_LEG_END),
+            });
+        }
     }
     // A junction on another numbered road goes only where the leg's own road
     // shows a junction of its own nearby, the same way.
@@ -499,7 +603,16 @@ pub fn exit_nodes(
         })
     };
     for &(at_mi, j, ways, road) in &kept {
-        if road == OwnRoad::Other && proven(at_mi, ways) {
+        let beside = road == OwnRoad::Other && proven(at_mi, ways);
+        if road == OwnRoad::Other && !j.exit_ref.trim().is_empty() {
+            fates.push(Fate {
+                exit_ref: j.exit_ref.split_whitespace().collect(),
+                at_mi,
+                ways: Some(ways),
+                dropped: beside.then_some(BESIDE),
+            });
+        }
+        if beside {
             counts.other_road += 1;
             continue;
         }
@@ -605,40 +718,6 @@ pub fn one_letter_apart(a: &str, b: &str) -> bool {
     a.len().max(b.len()) - prefix - suffix <= 1
 }
 
-/// Greedily keep the richest exits (an exit number, then the most signs),
-/// dropping any within [`MIN_EXIT_SPACING_MI`] of one already kept, so the
-/// spoken cues do not crowd each other. `richness` is per exit.
-pub fn space_out<T>(
-    exits: Vec<T>,
-    at_mi: impl Fn(&T) -> f64,
-    richness: impl Fn(&T) -> usize,
-) -> Vec<T> {
-    let mut order: Vec<usize> = (0..exits.len()).collect();
-    order.sort_by(|&a, &b| {
-        richness(&exits[b])
-            .cmp(&richness(&exits[a]))
-            .then(at_mi(&exits[a]).total_cmp(&at_mi(&exits[b])))
-    });
-    let mut keep: Vec<usize> = Vec::new();
-    for i in order {
-        let mi = at_mi(&exits[i]);
-        if keep
-            .iter()
-            .all(|&k| (mi - at_mi(&exits[k])).abs() >= MIN_EXIT_SPACING_MI)
-        {
-            keep.push(i);
-        }
-    }
-    keep.sort_by(|&a, &b| at_mi(&exits[a]).total_cmp(&at_mi(&exits[b])));
-    let keep: HashSet<usize> = keep.into_iter().collect();
-    exits
-        .into_iter()
-        .enumerate()
-        .filter(|(i, _)| keep.contains(i))
-        .map(|(_, e)| e)
-        .collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -691,6 +770,91 @@ mod tests {
         }
     }
 
+    /// A side in a leg's first mile stays when the interchange's other
+    /// side lies past that mile (Dubuque's 189B, Asheville's 5B); a lone
+    /// side there is the exit the leg starts from, and goes. Junctions on a
+    /// connector ramp count only where the line runs on it.
+    #[test]
+    fn a_first_mile_side_stays_beside_its_other_side() {
+        let line = LegLine::new(vec![(30.0, -97.0), (31.0, -97.0)]);
+        let snapper = Snapper::new(&line, 100.0);
+        // Mile 0.5 northbound, mile 1.6 southbound; and a lone 1A at 0.3.
+        let mi = |m: f64| 30.0 + m / 100.0;
+        let js = [
+            junction(1, mi(0.5), "189B"),
+            junction(2, mi(1.6), "189B"),
+            junction(3, mi(0.3), "1A"),
+            junction(4, mi(50.0), "147"),
+        ];
+        let through = |before, after, link| Through {
+            before: Some(before),
+            after: Some(after),
+            two_way: false,
+            road: String::new(),
+            link,
+        };
+        let mut neighbours = HashMap::new();
+        neighbours.insert(1, vec![through(11, 12, false)]);
+        neighbours.insert(2, vec![through(22, 21, false)]);
+        neighbours.insert(3, vec![through(11, 12, false)]);
+        neighbours.insert(4, vec![through(41, 42, true)]);
+        let mut locs = HashMap::new();
+        locs.insert(11, (mi(0.2), -97.0001));
+        locs.insert(12, (mi(0.8), -97.0001));
+        locs.insert(21, (mi(1.3), -97.0001));
+        locs.insert(22, (mi(1.9), -97.0001));
+        locs.insert(41, (mi(49.8), -97.0001));
+        locs.insert(42, (mi(50.2), -97.0001));
+        let refs: Vec<&Junction> = js.iter().collect();
+        let mut counts = DiscoverCounts::default();
+        let mut fates = Vec::new();
+        let exits = exit_nodes(
+            &refs,
+            &neighbours,
+            &locs,
+            &snapper,
+            100.0,
+            &[],
+            &mut counts,
+            &mut fates,
+        );
+        let got: Vec<(&str, Ways)> = exits
+            .iter()
+            .map(|e| (e.exit_ref.as_str(), e.ways))
+            .collect();
+        assert_eq!(
+            got,
+            vec![
+                ("189B", Ways::Forward),
+                ("189B", Ways::Reverse),
+                ("147", Ways::Forward)
+            ]
+        );
+        assert_eq!(counts.at_leg_end, 1);
+        assert!(fates
+            .iter()
+            .any(|f| f.exit_ref == "1A" && f.dropped == Some(NEAR_LEG_END)));
+        // The same connector junction 100 m off the line is not the leg's.
+        let far = [Junction {
+            lon: -96.9989,
+            ..junction(4, mi(50.0), "147")
+        }];
+        let refs: Vec<&Junction> = far.iter().collect();
+        let mut fates = Vec::new();
+        let exits = exit_nodes(
+            &refs,
+            &neighbours,
+            &locs,
+            &snapper,
+            100.0,
+            &[],
+            &mut counts,
+            &mut fates,
+        );
+        assert!(exits.is_empty());
+        assert_eq!(fates[0].dropped, Some(NO_MAINLINE));
+    }
+
     #[test]
     fn each_carriageway_makes_its_own_exit_and_a_crossing_road_none() {
         // A north-south leg, 100 miles over about 69 miles of line.
@@ -709,6 +873,7 @@ mod tests {
             after: Some(after),
             two_way: false,
             road: String::new(),
+            link: false,
         };
         neighbours.insert(1, vec![through(11, 12)]);
         neighbours.insert(2, vec![through(22, 21)]);
@@ -721,7 +886,16 @@ mod tests {
         locs.insert(32, (30.7, -96.99));
         let refs: Vec<&Junction> = js.iter().collect();
         let mut counts = DiscoverCounts::default();
-        let exits = exit_nodes(&refs, &neighbours, &locs, &snapper, 100.0, &[], &mut counts);
+        let exits = exit_nodes(
+            &refs,
+            &neighbours,
+            &locs,
+            &snapper,
+            100.0,
+            &[],
+            &mut counts,
+            &mut Vec::new(),
+        );
         // Junction 1's road carries traffic north, along the leg; 2's south.
         assert_eq!(exits.len(), 2);
         assert!(exits
@@ -748,6 +922,7 @@ mod tests {
             100.0,
             &[],
             &mut counts,
+            &mut Vec::new(),
         );
         assert_eq!(exits[0].ways, Ways::Both);
     }
@@ -780,6 +955,7 @@ mod tests {
                     after: Some(12),
                     two_way: false,
                     road: road.into(),
+                    link: false,
                 }],
             )])
         };
@@ -793,6 +969,7 @@ mod tests {
             100.0,
             &roads,
             &mut counts,
+            &mut Vec::new(),
         );
         assert_eq!(exits.len(), 1);
         assert_eq!(exits[0].ways, Ways::Reverse);
@@ -807,6 +984,7 @@ mod tests {
                 100.0,
                 &roads,
                 &mut counts,
+                &mut Vec::new(),
             );
             assert!(exits.is_empty(), "{road:?}");
         }
@@ -856,13 +1034,6 @@ mod tests {
         ];
         assert_eq!(own_road(&change, 10.8, &["CT 15"]), OwnRoad::Same);
         assert_eq!(own_road(&change, 11.5, &["CT 15"]), OwnRoad::Other);
-    }
-
-    #[test]
-    fn the_richest_exit_keeps_its_place() {
-        let exits = vec![(10.0, 1usize), (11.0, 3), (14.0, 0)];
-        let kept = space_out(exits, |e| e.0, |e| e.1);
-        assert_eq!(kept, vec![(11.0, 3), (14.0, 0)]);
     }
 
     /// Every capital word the 2026-12-14 dry run lowered, and what it

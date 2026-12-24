@@ -364,6 +364,7 @@ fn flag(rule: &'static rules::Rule, from: f64, to: f64, reading: &str) -> Flag {
         reading: reading.into(),
         was: "65 mph".into(),
         exit: None,
+        first_directed: false,
     }
 }
 
@@ -383,6 +384,7 @@ fn pin(ledger: &'static str, from_mi: f64, to_mi: f64, exit_ref: Option<&str>) -
 fn exit_flag(rule: &'static rules::Rule, at: f64, exit: &str) -> Flag {
     Flag {
         exit: Some(exit.into()),
+        first_directed: false,
         ..flag(rule, at, at, &format!("exit {exit}: | Lebanon | OH 48"))
     }
 }
@@ -606,4 +608,50 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     assert_eq!(result.failing(), 0);
     assert_eq!(result.pins, 1);
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// The 2026-12-24 method change speaks only for exit flags whose base
+/// record had no `ways`, and never over a refused reading.
+#[test]
+fn a_method_change_covers_only_the_first_directed_read() {
+    let method = super::method_change::MethodChange {
+        date: "2026-12-24".into(),
+        rules: vec!["name-changed".into(), "exit-gone".into()],
+    };
+    let first = |rule: &'static rules::Rule| Flag {
+        first_directed: true,
+        ..exit_flag(rule, 23.0, "12")
+    };
+    for rule in [&rules::NAME_CHANGED, &rules::EXIT_GONE] {
+        let status = gate::status_with(&first(rule), &[], &[], std::slice::from_ref(&method));
+        assert_eq!(status, Status::MethodChange("2026-12-24".into()));
+        assert!(status.word().contains("method change"));
+        // A later month's change, on records that already carry `ways`.
+        let later = exit_flag(rule, 23.0, "12");
+        assert_eq!(
+            gate::status_with(&later, &[], &[], std::slice::from_ref(&method)),
+            Status::State(FlagState::Open)
+        );
+    }
+    // Another rule on the same exit stays open.
+    let unsayable = first(&rules::NAME_UNSAYABLE);
+    assert_eq!(
+        gate::status_with(&unsayable, &[], &[], std::slice::from_ref(&method)),
+        Status::State(FlagState::Open)
+    );
+    // A refused reading still fails.
+    let flag = first(&rules::NAME_CHANGED);
+    let refused = Resolution {
+        rule: "name-changed".into(),
+        leg: flag.leg.clone(),
+        from_mi: 23.0,
+        to_mi: 23.0,
+        reading: flag.reading.clone(),
+        state: FlagState::Rejected,
+        raw: Default::default(),
+    };
+    assert!(matches!(
+        gate::status_with(&flag, &[], &[refused], &[method]),
+        Status::StillShips(..)
+    ));
 }

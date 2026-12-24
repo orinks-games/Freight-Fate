@@ -39,13 +39,13 @@ fn travel_heading(snapper: &Snapper, ways: Ways, lat: f64, lon: f64) -> Option<(
 
 /// The heading of a ramp from `gore` over its first [`RAMP_HEADING_M`],
 /// following its first edge at each node.
-fn ramp_heading(topo: &Topo, gore: i64, first: &Edge) -> Option<(f64, f64)> {
+fn ramp_heading(topo: &Topo, gore: i64, first: &Edge, over_m: f64) -> Option<(f64, f64)> {
     let start = *topo.locs.get(&gore)?;
     let mut at = first.to;
     let mut seen = HashSet::from([gore]);
     loop {
         let here = *topo.locs.get(&at)?;
-        if haversine_m(start.0, start.1, here.0, here.1) >= RAMP_HEADING_M || !seen.insert(at) {
+        if haversine_m(start.0, start.1, here.0, here.1) >= over_m || !seen.insert(at) {
             return heading(start, here);
         }
         match topo.sign_edges(at).iter().find(|e| !seen.contains(&e.to)) {
@@ -57,14 +57,51 @@ fn ramp_heading(topo: &Topo, gore: i64, first: &Edge) -> Option<(f64, f64)> {
 
 /// Whether a ramp edge leaves the road in the direction of travel (any way
 /// for an exit both ways).
+///
+/// The heading is taken over half of [`RAMP_HEADING_M`] as well as over all
+/// of it: a short ramp that curves hard at once (I-80 exit 206 eastbound by
+/// Rawlins, 120 degrees off the gore turning to 144 within 40 m) leaves
+/// with traffic though its heading 60 m down does not.
 fn leaves_with(topo: &Topo, gore: i64, edge: &Edge, travel: Option<(f64, f64)>) -> bool {
-    let Some(h) = ramp_heading(topo, gore, edge) else {
-        return false;
-    };
     let cos_max = RAMP_LEAVES_MAX_DEG.to_radians().cos();
-    match travel {
-        Some(t) => h.0 * t.0 + h.1 * t.1 >= cos_max,
-        None => true,
+    [RAMP_HEADING_M / 2.0, RAMP_HEADING_M].iter().any(|&over| {
+        let Some(h) = ramp_heading(topo, gore, edge, over) else {
+            return false;
+        };
+        match travel {
+            Some(t) => h.0 * t.0 + h.1 * t.1 >= cos_max,
+            None => true,
+        }
+    })
+}
+
+/// How far down a connector's branch [`off_line_m`] looks: a ramp
+/// leaving a connector parts from it slowly. Assumed.
+const PARTS_FROM_LINE_M: f64 = 200.0;
+
+/// How far from the leg's line a branch from `gore` is
+/// [`PARTS_FROM_LINE_M`] down (or at its end). At a connector's own exit the
+/// branch nearest the line is the connector going on, not the exit's ramp.
+fn off_line_m(topo: &Topo, gore: i64, first: &Edge, snapper: &Snapper) -> f64 {
+    let Some(start) = topo.locs.get(&gore).copied() else {
+        return f64::INFINITY;
+    };
+    let mut at = first.to;
+    let mut seen = HashSet::from([gore]);
+    loop {
+        let Some(here) = topo.locs.get(&at).copied() else {
+            return f64::INFINITY;
+        };
+        let far = haversine_m(start.0, start.1, here.0, here.1) >= PARTS_FROM_LINE_M;
+        let next = topo.sign_edges(at).iter().find(|e| !seen.contains(&e.to));
+        if far || !seen.insert(at) || next.is_none() {
+            return snapper
+                .snap(here.0, here.1)
+                .map_or(f64::INFINITY, |s| s.dist_m);
+        }
+        if let Some(e) = next {
+            at = e.to;
+        }
     }
 }
 
@@ -74,17 +111,28 @@ fn leaves_with(topo: &Topo, gore: i64, edge: &Edge, travel: Option<(f64, f64)>) 
 /// those edges.
 fn own_ramp(
     topo: &Topo,
+    snapper: &Snapper,
     lat: f64,
     lon: f64,
     travel: Option<(f64, f64)>,
 ) -> Option<(i64, Vec<Edge>)> {
     for (_, gore) in topo.sign_gores.near(lat, lon, SIGN_GORE_M) {
-        let edges: Vec<Edge> = topo
+        // At a connector's own exit the connector itself goes on along the
+        // leg's line: only the ramp that leaves the line is the exit's.
+        let mut edges: Vec<Edge> = topo
             .sign_edges(gore)
             .iter()
             .filter(|e| leaves_with(topo, gore, e, travel))
             .copied()
             .collect();
+        if topo.link_junctions.contains(&gore) && edges.len() > 1 {
+            let off = |e: &Edge| off_line_m(topo, gore, e, snapper);
+            if let Some(i) =
+                (0..edges.len()).min_by(|&a, &b| off(&edges[a]).total_cmp(&off(&edges[b])))
+            {
+                edges.remove(i);
+            }
+        }
         if !edges.is_empty() {
             return Some((gore, edges));
         }
@@ -164,7 +212,7 @@ fn sign_ways(topo: &Topo, gore: i64, edges: &[Edge]) -> Vec<u32> {
 pub fn has_own_ramp(topo: &Topo, exit: &ExitNodes, snapper: &Snapper) -> bool {
     exit.nodes.iter().any(|(node, lat, lon)| {
         let travel = travel_heading(snapper, exit.ways, *lat, *lon);
-        own_ramp(topo, *lat, *lon, travel).is_some()
+        own_ramp(topo, snapper, *lat, *lon, travel).is_some()
             || !branch_ramps(topo, *node, snapper).is_empty()
     })
 }
@@ -204,7 +252,7 @@ pub fn signs(
     let mut ramps: Vec<&LinkWay> = Vec::new();
     for (node, lat, lon) in &exit.nodes {
         let travel = travel_heading(snapper, exit.ways, *lat, *lon);
-        match own_ramp(topo, *lat, *lon, travel) {
+        match own_ramp(topo, snapper, *lat, *lon, travel) {
             Some((gore, edges)) => {
                 for w in sign_ways(topo, gore, &edges) {
                     let way = topo.sign_way(w);
@@ -309,6 +357,7 @@ mod tests {
         assert_eq!(sayable("38½ Street"), "38 1/2 Street");
         assert_eq!(sayable("GA_27"), "GA 27");
         assert_eq!(sayable("\u{200b}Saint Cloud"), "Saint Cloud");
+        assert_eq!(sayable("Sparrow Lake Route \"D\""), "Sparrow Lake Route D");
         assert_eq!(sayable("MS 41="), "MS 41");
         assert_eq!(
             split_destinations("Orchard Road South|Batavia"),

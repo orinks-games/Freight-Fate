@@ -177,6 +177,11 @@ pub struct Flag {
     /// The exit number, when the flag is about one exit's signs or the
     /// exit itself. A pin from the exit sign ledger covers only its exit.
     pub exit: Option<String>,
+    /// An exit flag where the base record carries no `ways` (signed both
+    /// ways, read before the carriageways were read apart) and the leg now
+    /// has directed records: the change is the read's method, not the
+    /// map's. A method-change record can speak for these alone.
+    pub first_directed: bool,
 }
 
 /// Contiguous sample runs that a rule picks out, keyed by the reading they
@@ -220,6 +225,7 @@ fn push(
             .into_iter()
             .map(|(from_mi, to_mi, reading, was)| Flag {
                 exit: None,
+                first_directed: false,
                 rule,
                 leg: leg.to_string(),
                 from_mi,
@@ -356,6 +362,7 @@ fn limit_raised<'a>(
         }
         out.push(Flag {
             exit: None,
+            first_directed: false,
             rule: &LIMIT_RAISED,
             leg: id.to_string(),
             from_mi,
@@ -458,6 +465,7 @@ pub fn restrictions(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
         if !known && closes {
             out.push(Flag {
                 exit: None,
+                first_directed: false,
                 rule: &RESTRICTION_ON_NN,
                 leg: id.clone(),
                 from_mi: at,
@@ -481,6 +489,13 @@ fn exit_key(x: &Value) -> Option<String> {
         .and_then(Value::as_str)
         .filter(|s| !s.is_empty())
         .map(str::to_string)
+}
+
+/// Whether a record carries exit number `key`: as its whole number, or as
+/// one of a junction's listed numbers ("877;876" on I-10 by Beaumont is
+/// still exit 877).
+fn same_exit(x: &Value, key: &str) -> bool {
+    exit_key(x).is_some_and(|k| k == key || k.split(';').any(|p| p.trim() == key))
 }
 
 fn signs(x: &Value) -> String {
@@ -536,6 +551,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
     };
     let at_mi = |x: &Value| x.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
     let new_exits = lv::corridor(new, "interchanges");
+    let directed = new_exits.iter().any(|n| n.get("ways").is_some());
     for x in lv::corridor(base, "interchanges") {
         let Some(key) = exit_key(x) else { continue };
         // Matched by way of travel: an exit signed both ways (as every exit
@@ -550,16 +566,18 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         };
         let matched = new_exits
             .iter()
-            .filter(|n| exit_key(n).as_deref() == Some(&key) && (at_mi(n) - at_mi(x)).abs() <= 2.0)
+            .filter(|n| same_exit(n, &key) && (at_mi(n) - at_mi(x)).abs() <= 2.0)
             .filter(|n| matches!(exit_ways(n), Ways::Both) || exit_ways(n) == side)
             .min_by(|a, b| {
                 (at_mi(a) - at_mi(x))
                     .abs()
                     .total_cmp(&(at_mi(b) - at_mi(x)).abs())
             });
+        let first_directed = x.get("ways").is_none() && directed;
         match matched {
             None => out.push(Flag {
                 exit: Some(key.clone()),
+                first_directed,
                 rule: &EXIT_GONE,
                 leg: id.clone(),
                 from_mi: at_mi(x),
@@ -569,6 +587,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
             }),
             Some(n) if signs(n) != signs(x) => out.push(Flag {
                 exit: Some(key.clone()),
+                first_directed: x.get("ways").is_none() && n.get("ways").is_some(),
                 rule: if same_sign_words(x, n) {
                     &NAME_RESPELLED
                 } else {
@@ -604,6 +623,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         if let Some(old) = old_marks.iter().find(|m| near(m)) {
             out.push(Flag {
                 exit: None,
+                first_directed: false,
                 rule: if place_key(&old.2) == place_key(name) {
                     &NAME_RESPELLED
                 } else {
@@ -630,6 +650,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         if !now.iter().any(|(_, n)| *n == name) {
             out.push(Flag {
                 exit: None,
+                first_directed: false,
                 rule: &STOP_GONE,
                 leg: id.clone(),
                 from_mi: at,
@@ -653,11 +674,26 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
 fn name_flag(leg: &str, at: f64, what: &str, name: &str) -> Flag {
     Flag {
         exit: None,
+        first_directed: false,
         rule: &NAME_UNSAYABLE,
         leg: leg.to_string(),
         from_mi: at,
         to_mi: at,
         reading: format!("{what}: {name}"),
         was: String::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_listed_number_is_still_that_exit() {
+        let exit = |r: &str| serde_json::json!({ "exit_ref": r });
+        assert!(same_exit(&exit("877"), "877"));
+        assert!(same_exit(&exit("877;876"), "877"));
+        assert!(!same_exit(&exit("8770"), "877"));
+        assert!(!same_exit(&exit(""), "877"));
     }
 }

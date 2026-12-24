@@ -75,6 +75,9 @@ pub struct Through {
     pub two_way: bool,
     /// The way's `ref` (its road numbers, `;`-separated), or empty.
     pub road: String,
+    /// The way is a `motorway_link`: a junction on a connector the leg
+    /// drives (US 23 to I-96 West by Brighton, exit 147).
+    pub link: bool,
 }
 
 /// Per junction node, each road through it.
@@ -110,6 +113,10 @@ pub struct RawNetwork {
     /// Trunk-link nodes on a motorway or trunk way: where a trunk-link
     /// ramp leaves or rejoins the road.
     pub trunk_link_gores: HashSet<i64>,
+    /// Exit junctions that only ramp ways carry: a connector's own exits,
+    /// whose ramps leave a ramp rather than a motorway (see
+    /// [`Through::link`]).
+    pub link_junctions: HashSet<i64>,
     /// The `ref` of each way asked for by id (the ways the legs' lane
     /// segments say the archived route follows), for telling the leg's own
     /// road from a parallel one.
@@ -425,6 +432,34 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
             match way {
                 MotorwayWay::Link(link) => {
                     if link.refs.len() >= 2 && seen_links.insert(link.refs.clone()) {
+                        // A ramp drawn as one-way runs in its node order
+                        // unless tagged against it.
+                        let reversed = link.oneway == Oneway::Reverse;
+                        let two_way = link.oneway == Oneway::Both;
+                        let refs = &link.refs;
+                        for (i, id) in refs.iter().enumerate() {
+                            if !junction_ids.contains(id) {
+                                continue;
+                            }
+                            let before = i.checked_sub(1).map(|b| refs[b]);
+                            let after = refs.get(i + 1).copied();
+                            let (before, after) = if reversed {
+                                (after, before)
+                            } else {
+                                (before, after)
+                            };
+                            let through = Through {
+                                before,
+                                after,
+                                two_way,
+                                road: String::new(),
+                                link: true,
+                            };
+                            let entry = net.junction_neighbours.entry(*id).or_default();
+                            if !entry.contains(&through) {
+                                entry.push(through);
+                            }
+                        }
                         net.links.push(link);
                     }
                 }
@@ -475,6 +510,7 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
                                 after,
                                 two_way,
                                 road: road.clone(),
+                                link: false,
                             };
                             let entry = net.junction_neighbours.entry(*id).or_default();
                             if !entry.contains(&through) {
@@ -521,6 +557,12 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
         .iter()
         .flat_map(|w| w.refs.iter().copied())
         .filter(|n| motorway_nodes.contains(n) || trunk_nodes.contains(n))
+        .collect();
+    net.link_junctions = net
+        .junction_neighbours
+        .iter()
+        .filter(|(_, ts)| ts.iter().all(|t| t.link))
+        .map(|(id, _)| *id)
         .collect();
     drop(motorway_nodes);
     drop(trunk_nodes);

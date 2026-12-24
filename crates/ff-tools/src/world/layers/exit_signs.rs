@@ -268,7 +268,7 @@ mod tests {
         )
         .unwrap();
         let applied = apply(&mut legs(), &records).unwrap();
-        assert_eq!(applied.unmatched, vec!["a:b exit 79".to_string()]);
+        assert_eq!(applied.unmatched, vec!["a:b exit 79 (forward)".to_string()]);
     }
 
     #[test]

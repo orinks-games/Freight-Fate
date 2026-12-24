@@ -194,6 +194,8 @@ pub struct Topo {
     pub sign_stops: HashSet<i64>,
     /// Motorway-tagged exit ramps by the junction node they leave.
     pub branches: HashMap<i64, Vec<LinkWay>>,
+    /// Exit junctions only ramp ways carry (a connector's own exits).
+    pub link_junctions: HashSet<i64>,
 }
 
 /// The directed edges of each way, in the order `ways` lists them, the
@@ -241,12 +243,16 @@ impl Topo {
             .chain(&net.trunk_link_gores)
             .copied()
             .collect();
+        // A connector's own exit junction is where its ramp leaves, though
+        // a walk does not stop there.
         let mut sign_gore_ids: Vec<i64> = sign_stops
             .iter()
+            .chain(&net.link_junctions)
             .copied()
             .filter(|n| sign_out.get(n).is_some_and(|e| !e.is_empty()))
             .collect();
         sign_gore_ids.sort_unstable();
+        sign_gore_ids.dedup();
         let sign_gores = Grid::new(
             sign_gore_ids
                 .iter()
@@ -293,6 +299,7 @@ impl Topo {
             sign_gores,
             sign_stops,
             branches: net.branches,
+            link_junctions: net.link_junctions,
         }
     }
 

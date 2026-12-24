@@ -7399,17 +7399,13 @@ and Alaska after the merge.
       their own, with the sign from the ramp that leaves that carriageway,
       and the game plays only the exits of the way it is driving. The pins
       that only kept the wording of 2026-12-07 are gone (224 pins to 130).
-- [ ] (Found along the way, 2026-12-24) The per-direction read leaves 2,731
-      exit-gone and 9,456 name-changed gate flags open for a ruling. The
-      exit-gone list is sorted by cause in
-      `first-run/brief-c/exit-gone-by-class.jsonl`: 1,590 numbers are on
-      the other carriageway only, 618 lose to the two-mile spacing, 54 sit
-      where the leg joins its road, and 469 have a ramp this way that the
-      read did not keep.
-- [ ] (Found along the way, 2026-12-24) The two-mile exit spacing now runs
-      per direction and drops about 600 exits a driver passes, where the
-      shared spacing used to keep them. Look at a shorter spacing for
-      exits with their own ramp.
+- [ ] (Found along the way, 2026-12-24) The per-direction read leaves
+      about 2,200 exit-gone and 9,800 name-changed gate flags open, for
+      the owner to accept on a sample or check one by one. Nearly all of
+      the exits are gone from one side only: the number is on the other
+      carriageway (about 1,500), or the leg joins its road at that exit
+      (about 300). A second reader checked 70 and found 4 real losses,
+      now fixed. The causes are in `first-run/brief-c/`.
 - [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
       both ways because a road stop or street chain is keyed to them
       (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled

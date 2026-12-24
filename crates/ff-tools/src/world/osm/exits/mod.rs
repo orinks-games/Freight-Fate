@@ -39,15 +39,25 @@
 //!   exit is re-read follows it to its new mile, and one whose exit is gone
 //!   loses the link and keeps its signed number.
 //!
+//! Exits are spaced for speech an interchange at a time: the two sides of
+//! one numbered interchange are kept or dropped together, at the old exit's
+//! mile where the leg had one ([`spacing`]). The report ends with the
+//! junction audit ([`audit`]): each way of travel's numbered junctions, how
+//! many became records, and the named reason for each that did not; every
+//! junction that is not a record is listed in
+//! `target/osm-exits/junction-audit.jsonl`.
+//!
 //! With `--write` it writes the world source, the `ramp_length_bake` meta
 //! and then runs `index-world`. Re-bake `world.ffdata` afterwards.
 
+pub mod audit;
 pub mod discover;
 pub mod ramps;
 pub mod read;
 pub mod record;
 pub mod sign_read;
 pub mod sign_text;
+pub mod spacing;
 pub mod topo;
 
 use std::collections::HashSet;
@@ -273,6 +283,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut tally = Tally::default();
     let mut found = DiscoverCounts::default();
     let mut ramp_counts = RampCounts::default();
+    let mut audit = audit::Audit::default();
+    // A hand-kept exit stands in for the number it replaces, so that
+    // number's interchange must survive the spacing for the ledger to find.
+    let kept_by_hand = crate::world::layers::exits_kept::load()?;
     let world_view = world.clone();
     let legs = world
         .get_mut("legs")
@@ -325,6 +339,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 })
             })
             .collect();
+        let mut fates = Vec::new();
         let exits = discover::exit_nodes(
             &candidates,
             &neighbours,
@@ -333,6 +348,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             miles,
             &roads,
             &mut found,
+            &mut fates,
         );
         let found_here: Vec<(String, f64, f64)> = exits
             .iter()
@@ -346,7 +362,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .flatten()
             .filter_map(|s| s.get("interchange_mi").and_then(Value::as_f64))
             .collect();
-        let known = record::known_exits(&old, &stop_miles, &terminals_in_use);
+        let mut known = record::known_exits(&old, &stop_miles, &terminals_in_use);
+        known.extend(
+            kept_by_hand
+                .iter()
+                .filter(|k| k.leg == id && !k.replaces.is_empty())
+                .map(|k| (k.replaces.split_whitespace().collect(), k.at_mi, 3)),
+        );
+        let mut dropped = Vec::new();
         let fresh = record::read_leg(
             &topo,
             &snapper,
@@ -358,6 +381,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &known,
             &sources,
             &mut ramp_counts,
+            &mut dropped,
         );
         // The old numbered exits whose number a junction the read took for
         // the leg's own (on its road, with a ramp of its own) still carries
@@ -381,6 +405,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &sources,
             &mut tally.carry,
         );
+        dropped.extend(merged.crowded_out.iter().cloned());
+        audit.leg(&id, &fates, &dropped, &merged.records);
         tally.old_exits += old.len();
         tally.new_exits += merged.records.len();
         tally.matched += merged.matched;
@@ -458,6 +484,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
 
     report(&tally, &found, &ramp_counts);
+    println!("Junction audit, each way of travel:");
+    for line in audit.report() {
+        println!("{line}");
+    }
+    let audit_path = root.join("target/osm-exits/junction-audit.jsonl");
+    if let Some(dir) = audit_path.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    }
+    let mut text = audit.lines.join("\n");
+    text.push('\n');
+    std::fs::write(&audit_path, text).map_err(|e| format!("{}: {e}", audit_path.display()))?;
+    println!(
+        "  every junction that is not a record: {}",
+        audit_path.display()
+    );
     // The meta describes the whole map's ramp read, so a partial run leaves it.
     if only.is_none() {
         let meta = record::layer_meta(&world, &sources, &ramp_counts, &tally.carry, &pbfs);
