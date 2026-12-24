@@ -19,8 +19,15 @@ use ff_core::sim::weather::{effects, WeatherKind};
 /// Route miles just past each on-ramp -- where a merge can come from.
 fn ramp_miles(manager: &TrafficManager) -> Vec<f64> {
     let mut out: Vec<f64> = Vec::new();
-    for (start, leg) in manager.leg_starts.iter().zip(manager.route.legs.iter()) {
-        for interchange in leg.interchanges() {
+    for (i, (start, leg)) in manager
+        .leg_starts
+        .iter()
+        .zip(manager.route.legs.iter())
+        .enumerate()
+    {
+        // Only the exits signed for the way the route drives the leg.
+        let forward = manager.route.cities[i] == leg.a;
+        for interchange in leg.interchanges_toward(forward) {
             out.push(start + interchange.at_mi + 0.1);
         }
     }

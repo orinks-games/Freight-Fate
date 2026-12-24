@@ -484,9 +484,9 @@ fn test_nearest_exit_label_respects_tolerance() {
             },
         ]
     });
-    assert_eq!(nearest_exit_label(&leg, 51.0, 2.0), "exit 7"); // within 2.0 mi
-    assert_eq!(nearest_exit_label(&leg, 55.0, 2.0), ""); // too far
-    assert_eq!(nearest_exit_label(&leg, 80.0, 2.0), ""); // nearest has no ref
+    assert_eq!(nearest_exit_label(&leg, 51.0, true, 2.0), "exit 7"); // within 2.0 mi
+    assert_eq!(nearest_exit_label(&leg, 55.0, true, 2.0), ""); // too far
+    assert_eq!(nearest_exit_label(&leg, 80.0, true, 2.0), ""); // nearest has no ref
 }
 
 #[test]

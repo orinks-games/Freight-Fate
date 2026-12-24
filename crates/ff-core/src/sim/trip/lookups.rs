@@ -621,7 +621,7 @@ impl Trip {
             .enumerate()
         {
             let forward = self.route.cities[i] == leg.a;
-            for ix in leg.interchanges() {
+            for ix in leg.interchanges_toward(forward) {
                 if ix.ramp_control.is_empty() {
                     continue;
                 }
@@ -719,7 +719,7 @@ impl Trip {
             .enumerate()
         {
             let forward = self.route.cities[i] == leg.a;
-            for ix in leg.interchanges() {
+            for ix in leg.interchanges_toward(forward) {
                 let at = start + stop_offset_for_direction(ix.at_mi, leg.miles, forward);
                 let dist = (at - route_mile).abs();
                 if dist <= best_dist {
@@ -1321,7 +1321,7 @@ impl Trip {
         let forward = self.route.cities.get(i).is_none_or(|city| *city == leg.a);
         let native = if forward { offset } else { leg.miles - offset };
         let mut best = (CHAIN_CORRIDOR_EXIT_LOOKBACK_MI, String::new());
-        for ix in leg.interchanges() {
+        for ix in leg.interchanges_toward(forward) {
             let before = if forward {
                 native - ix.at_mi
             } else {
