@@ -7394,12 +7394,31 @@ and Alaska after the merge.
       I-210 is CA-71 in Pomona, US-95 is US-50 at Silver Springs and I-40
       is Business 40 in Amarillo. The Hagerstown stretch read 45 where
       the live map tags 35, a matching error.
-- [ ] (Found along the way, 2026-12-23) Exit signs mix the two directions
-      of a freeway: the exit read pools ramps from both roadways, so a
-      sign can carry the other side's places or an exit number only the
-      other side has. A per-direction read is planned as its own change.
-      It must then drop the pins in `exit_signs.jsonl` that only keep the
-      wording read from the planet of 2026-12-07.
+- [x] (Found along the way, 2026-12-23) Exit signs mix the two directions
+      of a freeway. Done 2026-12-24: each carriageway's exits are read on
+      their own, with the sign from the ramp that leaves that carriageway,
+      and the game plays only the exits of the way it is driving. The pins
+      that only kept the wording of 2026-12-07 are gone (224 pins to 130).
+- [ ] (Found along the way, 2026-12-24) The per-direction read leaves 2,731
+      exit-gone and 9,456 name-changed gate flags open for a ruling. The
+      exit-gone list is sorted by cause in
+      `first-run/brief-c/exit-gone-by-class.jsonl`: 1,590 numbers are on
+      the other carriageway only, 618 lose to the two-mile spacing, 54 sit
+      where the leg joins its road, and 469 have a ramp this way that the
+      read did not keep.
+- [ ] (Found along the way, 2026-12-24) The two-mile exit spacing now runs
+      per direction and drops about 600 exits a driver passes, where the
+      shared spacing used to keep them. Look at a shorter spacing for
+      exits with their own ramp.
+- [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
+      both ways because a road stop or street chain is keyed to them
+      (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
+      sign until those links are re-baked from the same extract.
+- [ ] (Found along the way, 2026-12-24) A few ramps carry no sign tags on
+      one side, so that direction's exit now has an empty sign: I-90 exit
+      248 eastbound (SD 47, Reliance) and A-55 exit 2 northbound (Route
+      143, Stanstead). A sign can also name a town twice in two spellings
+      (I-66 exit 52, Centreville and Centerville).
 - [ ] (Found along the way, 2026-12-23) Five truck restriction readings
       the two readers disagreed on stay "not checked" (Jacksonville 1.3,
       Kalamazoo to Detroit 138.1 and 139.6, New Haven to Hartford 37.2,
