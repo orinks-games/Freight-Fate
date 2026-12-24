@@ -229,7 +229,7 @@ impl DrivingState {
         }
         self.restore_speed_control_session(ctx, true, Some(target));
         ctx.audio
-            .play_with(ff_core::cab_sounds::SWITCH_CRUISE_KEY, 0.50, 0.0);
+            .play_with(ff_core::cab_sounds::SWITCH_CRUISE_KEY, 0.90, 0.0);
         let spoken = ctx.settings.speed_text(target);
         ctx.say_with(format!("Resuming cruise at {spoken}."), Say::new());
         // The per-frame resume helper engages cruise or the keeper as soon as

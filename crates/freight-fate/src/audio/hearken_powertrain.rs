@@ -69,14 +69,14 @@ impl Powertrain {
                     low_shelf_db: 0.5,
                     high_shelf_hz: 1800.0,
                     high_shelf_db: -3.5,
-                    makeup_db: 0.0,
+                    makeup_db: -1.0,
                 },
                 open: CabTone {
                     low_shelf_hz: 150.0,
                     low_shelf_db: 0.0,
                     high_shelf_hz: 3600.0,
                     high_shelf_db: 0.0,
-                    makeup_db: 1.0,
+                    makeup_db: 0.0,
                 },
                 ..direct.clone()
             },
@@ -97,14 +97,14 @@ impl Powertrain {
                     low_shelf_db: 1.0,
                     high_shelf_hz: 1800.0,
                     high_shelf_db: -3.0,
-                    makeup_db: 0.0,
+                    makeup_db: -1.0,
                 },
                 open: CabTone {
                     low_shelf_hz: 150.0,
-                    low_shelf_db: 0.5,
+                    low_shelf_db: 0.0,
                     high_shelf_hz: 3600.0,
-                    high_shelf_db: 0.5,
-                    makeup_db: 1.0,
+                    high_shelf_db: 0.0,
+                    makeup_db: 0.0,
                 },
                 ..direct.clone()
             },
@@ -123,7 +123,7 @@ impl Powertrain {
                 mid_db: 2.0,
                 mid_q: 1.5,
                 sealed: tone(1950.0, -11.0, 0.0),
-                open: tone(3600.0, -1.5, -1.5),
+                open: tone(3600.0, -1.5, -2.5),
                 ..direct.clone()
             },
         );
@@ -137,7 +137,7 @@ impl Powertrain {
                 lowpass_hz: 7200.0,
                 mid_db: 0.0,
                 sealed: tone(1850.0, -11.0, -3.0),
-                open: tone(3200.0, -3.0, -1.5),
+                open: tone(3200.0, -3.0, -2.5),
                 ..direct.clone()
             },
         );
@@ -279,7 +279,7 @@ mod tests {
                 assert!(pull_high < -2.0, "sealed pull 4 kHz: {pull_high}");
             } else if window == 1.0 {
                 assert!(engine_high > -0.5, "open engine 4 kHz: {engine_high}");
-                assert!(pull_high > 0.0, "open pull 4 kHz: {pull_high}");
+                assert!(pull_high > -0.5, "open pull 4 kHz: {pull_high}");
             }
             last_engine_high = engine_high;
             last_pull_high = pull_high;
@@ -616,10 +616,10 @@ mod tests {
             let mut out = Vec::new();
             for tick in 0..100 {
                 match tick {
-                    15 => engine.play(SWITCH_ROCKER_KEY, 0.52, 0.0),
-                    35 => engine.play(SWITCH_DETENT_KEY, 0.50, 0.0),
-                    55 => engine.play(SWITCH_CRUISE_KEY, 0.50, 0.0),
-                    75 => engine.play(SWITCH_RADIO_KEY, 0.48, 0.0),
+                    15 => engine.play(SWITCH_ROCKER_KEY, 0.95, 0.0),
+                    35 => engine.play(SWITCH_DETENT_KEY, 0.92, 0.0),
+                    55 => engine.play(SWITCH_CRUISE_KEY, 0.90, 0.0),
+                    75 => engine.play(SWITCH_RADIO_KEY, 0.88, 0.0),
                     _ => {}
                 }
                 engine.update(dt);

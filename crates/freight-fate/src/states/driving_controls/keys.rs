@@ -268,7 +268,7 @@ impl DrivingState {
                 // setting; the existing manual shift controls take over.
                 ctx.settings.automatic_transmission = !ctx.settings.automatic_transmission;
                 ctx.audio
-                    .play_with(ff_core::cab_sounds::SWITCH_ROCKER_KEY, 0.52, 0.0);
+                    .play_with(ff_core::cab_sounds::SWITCH_ROCKER_KEY, 0.95, 0.0);
             }
             Action::Rest => {
                 if self.manual_facility_arrival_ready(ctx) {

@@ -42,14 +42,14 @@ impl DrivingState {
         if self.trip.truck.engine_brake() || self.auto_jake {
             self.trip.truck.engine_brake_stage = 0;
             self.auto_jake = false;
-            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
             ctx.say("Jake off.");
             return;
         }
         // Turning it on is what retires the downgrade call's "set the engine
         // brake" advice (`descend_advice`).
         self.note_instruction_demonstrated(ctx, "engine_brake");
-        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
         if self.trip.truck.transmission.automatic && self.auto_jake_enabled {
             self.auto_jake = true;
             self.auto_jake_hold_mph = Some(5.0f64.max(self.trip.truck.speed_mph()));
@@ -70,7 +70,7 @@ impl DrivingState {
     pub fn toggle_auto_jake_enabled(&mut self, ctx: &mut GameContext) {
         self.auto_jake_enabled = !self.auto_jake_enabled;
         ctx.settings.automatic_jake = self.auto_jake_enabled;
-        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
         if !self.auto_jake_enabled && self.auto_jake {
             // Managing right now: hand the current stage over to the driver.
             self.auto_jake = false;
@@ -111,7 +111,7 @@ impl DrivingState {
         self.curve_assist_jake = false;
         self.jake_selected_stage = stage;
         self.trip.truck.engine_brake_stage = stage;
-        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.92, 0.0);
         let suffix = if was_auto { ", manual" } else { "" };
         ctx.say(&format!(
             "Jake stage {} selected{suffix}.",
@@ -511,7 +511,7 @@ impl DrivingState {
         }
         if self.trip.truck.reefer_on {
             self.trip.truck.stop_reefer();
-            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
             self.set_status("Reefer off.");
             ctx.say_with(
                 "Reefer off.",
@@ -520,7 +520,7 @@ impl DrivingState {
             return;
         }
         if self.trip.truck.start_reefer() {
-            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
             self.set_status("Reefer on.");
             ctx.say_with(
                 "Reefer on.",
@@ -540,7 +540,7 @@ impl DrivingState {
     pub fn toggle_apu(&mut self, ctx: &mut GameContext) {
         if self.trip.truck.apu_on {
             self.trip.truck.stop_apu();
-            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
             self.set_status("APU off.");
             ctx.say_with(
                 "APU off.",
@@ -549,7 +549,7 @@ impl DrivingState {
             return;
         }
         if self.trip.truck.start_apu() {
-            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
             self.set_status("APU on.");
             ctx.say_with("APU on.", Say::new().category(SpeechCategory::Confirmation));
             return;
