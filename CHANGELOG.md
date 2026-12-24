@@ -117,6 +117,9 @@
 
 ### Changed
 
+- **Missouri's rural Interstates now post 75 mph.** The map follows the state's 2026 change on I-29, I-35, I-49 and I-55.
+- **Interstate 88 in New York uses its new mile-based exit numbers.**
+- **Speed limits, exit signs, lane counts and truck restrictions follow December's road data across the map.**
 - **The truck keeps driving while the Tab status menu or the Radio app is open.** Status screens, Driver apps, the newspaper and the radio no longer pause the drive.
 - **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** It is also under Radio and CB in Driving commands.
 - **The Radio app lists Favorites, Search stations and the station lists before the streamer-safe and music source lines.**

@@ -7361,11 +7361,59 @@ and Alaska after the merge.
 - [ ] (Found along the way, 2026-12-23) `osm-refresh --layers exits` alone
       leaves `exit_signs.jsonl` unapplied, because that ledger goes on after
       `exit-routes`.
-- [ ] Run it once by hand and review the report with the owner, then a
-      monthly routine in the project runs it, drives one changed leg on
-      the agent server with Facility streets off, and opens the PR against
-      dev. A GitHub Actions workflow is the later option; it needs the
-      runner's disk cleared or a streaming reader, and a token whose PRs
+- [x] The first full refresh (2026-12-23, the planet of 2026-12-14): speed
+      limits, exits, lanes, truck restrictions and exit road names re-read
+      over the whole map. The gate raised 686 flags, and two readers
+      checked each against the owning agency. What changed:
+  - Missouri's 75 mph zones on I-29, I-35, I-49 and I-55, held to the ends
+    MoDOT's list of 2026-10-21 gives. Where the two readers placed a zone
+    end differently, the lower limit holds.
+  - I-88 in New York is renumbered by mile (NYSDOT, 2026-09-24), 22 exits.
+  - 70 speed limit lines joined the ledger. 19 of them hold the limit the
+    map had, because no agency source backs the rise: Highway 2 between
+    Ponoka and Wetaskiwin (Alberta's 120 km/h trial), I-80 west of Lincoln
+    (a work zone until 2027), US-50 at Silver Springs and CA-71 in Pomona.
+  - 199 exit signs are pinned, 12 exits keep their old record, and 38
+    truck restriction readings have a verdict (24 confirmed, 6 rejected,
+    8 not checked).
+  - The low open-road baseline fell on US highways, 2586.1 to 2583.7.
+- [ ] (Found along the way, 2026-12-23) Twelve exits keep their old record
+      with no agency list read (`corrections/exits_kept.jsonl`). Read the
+      list for each and drop the record it settles: I-22 exit 89, I-10
+      exit 198 at Casa Grande, I-70 exit 54 at Frederick, I-285 exit 27,
+      I-95 exit 86A in South Carolina, exit 16 at Lake Station on three
+      legs, I-85 exit 36 at Charlotte, the Thruway's exit 35 at Syracuse,
+      I-70 exit 28 at Hagerstown and I-55 exit 202B at St. Louis.
+- [ ] (Found along the way, 2026-12-23) Limits held with no agency source,
+      to settle when one is published: Alberta's 120 km/h trial extents on
+      Highway 2, NDOT's work zone on I-80 west of Lincoln, the 35 on US-50
+      west of Silver Springs (open road, so it may be wrong), CA-71 in
+      Pomona, NY-12 in Utica, and the ends of Missouri's 75 mph zones.
+- [ ] (Found along the way, 2026-12-23) Several legs carry the label of a
+      road they are not on for a stretch: I-270 is US-40 in Hagerstown,
+      I-210 is CA-71 in Pomona, US-95 is US-50 at Silver Springs and I-40
+      is Business 40 in Amarillo. The Hagerstown stretch read 45 where
+      the live map tags 35, a matching error.
+- [ ] (Found along the way, 2026-12-23) Exit signs mix the two directions
+      of a freeway: the exit read pools ramps from both roadways, so a
+      sign can carry the other side's places or an exit number only the
+      other side has. A per-direction read is planned as its own change.
+      It must then drop the pins in `exit_signs.jsonl` that only keep the
+      wording read from the planet of 2026-12-07.
+- [ ] (Found along the way, 2026-12-23) Five truck restriction readings
+      the two readers disagreed on stay "not checked" (Jacksonville 1.3,
+      Kalamazoo to Detroit 138.1 and 139.6, New Haven to Hartford 37.2,
+      Tucumcari to Amarillo 105.0), and the George Washington Bridge
+      clearance needs the deck the leg uses.
+- [ ] (Found along the way, 2026-12-23) The I-294 lane drop at North
+      Avenue (Aurora to Milwaukee, miles 28.1 to 28.6, 4 lanes to 2) has no
+      Illinois Tollway source. It is a report-only flag, and no ledger
+      holds lane counts.
+- [x] A monthly routine in the project runs the refresh on the 15th,
+      drives one changed leg on the agent server with Facility streets
+      off, and opens the PR against dev (scheduled 2026-12-23; the first
+      monthly run is 2027-01-15). A GitHub Actions workflow is the later
+      option; it needs the runner's disk cleared or a streaming reader, and a token whose PRs
       trigger CI.
 
 ### City streets: four slices

@@ -3,7 +3,7 @@
     "CA | state_route": 694.1,
     "US | interstate": 49.6,
     "US | state_route": 1050.1,
-    "US | us_highway": 2586.1,
+    "US | us_highway": 2583.7,
     "border | state_route": 171.5
   },
   "open_road_miles_capped_by_a_first_posting": {
@@ -21,6 +21,7 @@
     "2026-12-10 Vancouver Island legs (PR 1004)": "CA state route +12.2, read with the new sampler: Nanaimo to Port Alberni 5.7 (postings of 50 to 70 km/h on Hwy 19 and Hwy 4), Port Alberni to Nanaimo 0.9, Vancouver to Delta 2.7 and Delta to Vancouver 1.6 (70 km/h postings), Surrey to Delta 1.3 (70 km/h). Delta to Surrey has no low open road.",
     "2026-12-10 stage 3 leg ends": "The stage 3 ledger records (trip starts and ends, and WSDOT's US-2). US Interstate 51.3 to 49.6: Denver to Silverthorne 1.7 to 0 (the derived 45 and 55 end Denver's 30 at mile 2.25). US state route 1051.3 to 1050.1: Orlando to Spring Hill 8.2 to 7.0, of which 0.7 is now an agency reading and so not counted. US highway 2601.3 to 2573.3: Everett to Wenatchee 14.5 to 0 (11.2 of it is WSDOT's own 35, 40 and 45 through Monroe, Sultan, Startup, Gold Bar and Leavenworth, an agency reading and so not counted; the rest now reads 50 and up), Liberal to Stratford 17.3 to 7.1 (0.8 more is an agency reading), Carlsbad to Odessa 1.3 to 0 and Carlsbad to Fort Stockton 0.4 to 0 (the unposted miles past the new span follow its 65), Toledo to Fort Wayne 0.7 to 0, Norfolk to Sioux City 3.2 to 2.7, McKinney to Tyler 4.3 to 3.9. Then 2573.3 to 2575.0 when the records whose 65 ran on over unposted miles were held back: Carlsbad to Odessa 0 to 1.3 and Carlsbad to Fort Stockton 0 to 0.4, the base map's 45 again before the coverage gap.",
     "2026-12-11 Newfoundland re-read": "CA state route 694.7 to 694.1, from Newfoundland's 16 legs re-read with the new sampler and nothing else: Clarenville to St. John's 2.4 to 2.0 and St. John's to Clarenville 2.5 to 2.3. Every other leg measures the same as before.",
-    "2026-12-22 Olympic Peninsula legs": "US highway 2575.0 to 2586.1, from the two new US-101 legs (Port Angeles to Forks and Forks to Aberdeen), the only legs this change adds or edits. Their open road carries OpenStreetMap's postings of 35 along Lake Crescent and 45 at the park line, Kalaloch, Amanda Park, Neilton and Humptulips."
+    "2026-12-22 Olympic Peninsula legs": "US highway 2575.0 to 2586.1, from the two new US-101 legs (Port Angeles to Forks and Forks to Aberdeen), the only legs this change adds or edits. Their open road carries OpenStreetMap's postings of 35 along Lake Crescent and 45 at the park line, Kalaloch, Amanda Park, Neilton and Humptulips.",
+    "2026-12-23 December refresh": "US highway 2586.1 to 2583.7, from the first monthly refresh (OpenStreetMap planet of 2026-12-14) with its ledger lines on. Three legs move and no other: Victoria to Corpus Christi 1.8 to 0 (US-77 through Refugio is now TxDOT's own 35, an agency reading and so not counted), College Station to Victoria 3.6 to 2.8 (the posting before mile 57.9 changed, and the new town postings at La Grange, Schulenburg and Hallettsville are TxDOT readings), Carson City to Fallon 6.5 to 6.7 (the 35 west of Silver Springs, held because NDOT publishes no limits, starts 0.2 mile earlier in the new read). Every other class measures what it did: the A-40 and US-181 readings the refresh brought in are corrected in the ledger, and Highway 17 at Rolphton is an Ontario reading."
   }
 }
