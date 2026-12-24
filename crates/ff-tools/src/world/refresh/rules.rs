@@ -14,6 +14,7 @@
 //! set it (the 10 mph drop, the two-lane drop and the layer change share).
 
 use ff_core::data::grades::road_class;
+use ff_core::data::pavement::Ways;
 use ff_core::data::world_models::LaneSegment;
 use serde_json::Value;
 
@@ -468,6 +469,13 @@ pub fn restrictions(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     }
 }
 
+fn exit_ways(x: &Value) -> Ways {
+    x.get("ways")
+        .and_then(Value::as_str)
+        .and_then(Ways::from_name)
+        .unwrap_or_default()
+}
+
 fn exit_key(x: &Value) -> Option<String> {
     x.get("exit_ref")
         .and_then(Value::as_str)
@@ -530,9 +538,20 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
     let new_exits = lv::corridor(new, "interchanges");
     for x in lv::corridor(base, "interchanges") {
         let Some(key) = exit_key(x) else { continue };
+        // Matched by way of travel: an exit signed both ways (as every exit
+        // was before the carriageways were read apart) is checked against
+        // the leg's own direction, the sign it was read and pinned for. The
+        // drive back's records have no base to check against.
+        let ways = exit_ways(x);
+        let side = if ways == Ways::Both {
+            Ways::Forward
+        } else {
+            ways
+        };
         let matched = new_exits
             .iter()
             .filter(|n| exit_key(n).as_deref() == Some(&key) && (at_mi(n) - at_mi(x)).abs() <= 2.0)
+            .filter(|n| matches!(exit_ways(n), Ways::Both) || exit_ways(n) == side)
             .min_by(|a, b| {
                 (at_mi(a) - at_mi(x))
                     .abs()

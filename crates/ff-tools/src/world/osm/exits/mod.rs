@@ -46,6 +46,7 @@ pub mod discover;
 pub mod ramps;
 pub mod read;
 pub mod record;
+pub mod sign_read;
 pub mod sign_text;
 pub mod topo;
 
@@ -53,6 +54,7 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
+use ff_core::data::pavement::Ways;
 use regex::Regex;
 
 use super::geo::haversine_m;
@@ -239,7 +241,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
         terminals_in_use.len(),
         pbfs.len()
     );
-    let mut net = read::read_network(&pbfs)?;
+    // The OSM ways the legs' lane segments say the archived routes follow:
+    // their road numbers tell the leg's own road from a parallel one.
+    let lane_way = |seg: &Value| seg.get("osm_way").and_then(Value::as_i64);
+    let wanted_ways: HashSet<i64> = world
+        .get("legs")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|leg| leg.get("corridor")?.get("lane_segments")?.as_array())
+        .flatten()
+        .filter_map(lane_way)
+        .collect();
+    let mut net = read::read_network(&pbfs, &wanted_ways)?;
+    let way_roads = std::mem::take(&mut net.way_roads);
     let junctions = std::mem::take(&mut net.junctions);
     let neighbours = std::mem::take(&mut net.junction_neighbours);
     let topo = topo::Topo::build(net);
@@ -296,14 +311,34 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
         let snapper = Snapper::new(line, miles);
         let candidates = index.along(&snapper);
+        let roads: Vec<discover::RoadStretch> = leg
+            .get("corridor")
+            .and_then(|c| c.get("lane_segments"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|seg| {
+                Some(discover::RoadStretch {
+                    start_mi: seg.get("start_mi")?.as_f64()?,
+                    end_mi: seg.get("end_mi")?.as_f64()?,
+                    road: way_roads.get(&lane_way(seg)?)?.clone(),
+                })
+            })
+            .collect();
         let exits = discover::exit_nodes(
             &candidates,
             &neighbours,
             &topo.locs,
             &snapper,
             miles,
+            &roads,
             &mut found,
         );
+        let found_here: Vec<(String, f64, f64)> = exits
+            .iter()
+            .filter(|e| !e.exit_ref.is_empty() && sign_read::has_own_ramp(&topo, e, &snapper))
+            .flat_map(|e| e.nodes.iter().map(|n| (e.exit_ref.clone(), n.1, n.2)))
+            .collect();
         let stop_miles: Vec<f64> = leg
             .get("stops")
             .and_then(Value::as_array)
@@ -324,15 +359,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &sources,
             &mut ramp_counts,
         );
-        // The old numbered exits whose number a junction still carries
-        // within a kilometre of their place on the line.
+        // The old numbered exits whose number a junction the read took for
+        // the leg's own (on its road, with a ramp of its own) still carries
+        // within a kilometre of their place on the line: the read found the
+        // exit, and the spacing or the merge lost it.
         let still_mapped: Vec<(String, f64)> = record::old_numbered(&old)
             .into_iter()
             .filter(|(r, mi)| {
                 let (lat, lon) = line.point_at(*mi, miles);
-                candidates.iter().any(|j| {
-                    j.exit_ref.split_whitespace().collect::<String>() == *r
-                        && haversine_m(lat, lon, j.lat, j.lon) <= record::STILL_MAPPED_M
+                found_here.iter().any(|(n, jlat, jlon)| {
+                    n == r && haversine_m(lat, lon, *jlat, *jlon) <= record::STILL_MAPPED_M
                 })
             })
             .collect();
@@ -365,20 +401,40 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let Some(mi) = stop.get("interchange_mi").and_then(Value::as_f64) else {
                     continue;
                 };
+                // A stop for the drive back follows its exit's reverse
+                // record; any other follows the forward one (the game finds
+                // the other side's record of the interchange from it).
+                let reverse_only = stop
+                    .get("directions")
+                    .and_then(Value::as_array)
+                    .is_some_and(|d| {
+                        d.iter().all(|w| w.as_str() == Some("reverse")) && !d.is_empty()
+                    });
+                let wanted = if reverse_only {
+                    Ways::Reverse
+                } else {
+                    Ways::Forward
+                };
                 match merged
                     .moved
                     .iter()
                     .find(|(old_mi, _)| (old_mi - mi).abs() <= 1e-6)
                 {
-                    Some((_, Some(new_mi))) => {
+                    Some((_, to)) if !to.is_empty() => {
+                        let new_mi = to
+                            .iter()
+                            .find(|(w, _)| *w == wanted)
+                            .or_else(|| to.iter().find(|(w, _)| *w == Ways::Both))
+                            .unwrap_or(&to[0])
+                            .1;
                         if (new_mi - mi).abs() <= 1e-6 {
                             tally.stops_kept += 1;
                         } else {
-                            stop.insert("interchange_mi", Value::Float(*new_mi));
+                            stop.insert("interchange_mi", Value::Float(new_mi));
                             tally.stops_moved += 1;
                         }
                     }
-                    Some((_, None)) => {
+                    Some(_) => {
                         stop.remove("interchange_mi");
                         tally.stops_unlinked += 1;
                     }
@@ -429,13 +485,15 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
         t.old_exits, t.new_exits, t.matched, t.hand_set
     );
     println!(
-        "Junctions: {} within {} m of a leg's road; dropped: {} on no motorway or trunk way, \
-         {} on a crossing road, {} within a mile of a leg end; {} exit numbers seen twice on one leg and kept as two \
-         exits.",
+        "Junctions: {} within {} m of a leg's road ({} m on its own numbered road); dropped: {} on no motorway or trunk way, \
+         {} on a crossing road, {} on a numbered road beside the leg's own, {} within a mile of \
+         a leg end; {} exit numbers seen twice on one leg and kept as two exits.",
         found.near_line,
         discover::CORRIDOR_M,
+        discover::FAR_CARRIAGEWAY_M,
         found.off_mainline,
         found.crossing_road,
+        found.other_road,
         found.at_leg_end,
         found.split_numbers
     );
@@ -463,11 +521,13 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
     );
     println!(
         "Kept: {} ramp facts set by hand; {} ramp ends a street chain starts from, where the \
-         new read ends elsewhere; {} exits the read did not find again, whole, because a road \
+         new read ends elsewhere; {} two-way exits kept for the one way whose ramp end a street \
+         chain starts from; {} exits the read did not find again, whole, because a road \
          stop or a street chain is keyed to them; {} numbered exits the read did not produce, \
          whole, because the extract still maps their number within {} m of their place.",
         t.carry.hand_set_facts,
         t.carry.chain_terminals_kept,
+        t.carry.chain_ends_kept_one_way,
         t.carry.exits_kept_for_links,
         t.carry.exits_kept_still_mapped,
         record::STILL_MAPPED_M

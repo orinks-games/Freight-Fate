@@ -183,37 +183,75 @@ pub struct Topo {
     pub link_controls: Grid<&'static str>,
     pub untagged_oneway: usize,
     pub gore_count: usize,
+    /// The sign read's graph: the ramp ways above, then the trunk links
+    /// (their edges number on from `links.len()`).
+    pub trunk_links: Vec<LinkWay>,
+    pub sign_out: HashMap<i64, Vec<Edge>>,
+    /// Where a ramp of the sign graph leaves a motorway or trunk way.
+    pub sign_gores: Grid<i64>,
+    /// Nodes on a motorway or trunk way: a sign walk that reaches one has
+    /// left its ramp.
+    pub sign_stops: HashSet<i64>,
+    /// Motorway-tagged exit ramps by the junction node they leave.
+    pub branches: HashMap<i64, Vec<LinkWay>>,
+}
+
+/// The directed edges of each way, in the order `ways` lists them, the
+/// way's index offset by `first`; and how many had no `oneway` tag.
+fn edges_of(ways: &[LinkWay], first: usize, out: &mut HashMap<i64, Vec<Edge>>) -> usize {
+    let mut untagged = 0;
+    for (wi, link) in ways.iter().enumerate() {
+        let wi = (first + wi) as u32;
+        let mut push = |a: i64, b: i64, along: bool| {
+            out.entry(a).or_default().push(Edge {
+                to: b,
+                way: wi,
+                along,
+            });
+        };
+        for pair in link.refs.windows(2) {
+            let (a, b) = (pair[0], pair[1]);
+            match link.oneway {
+                Oneway::Forward => push(a, b, true),
+                Oneway::Untagged => push(a, b, true),
+                Oneway::Reverse => push(b, a, false),
+                Oneway::Both => {
+                    push(a, b, true);
+                    push(b, a, false);
+                }
+            }
+        }
+        if link.oneway == Oneway::Untagged {
+            untagged += 1;
+        }
+    }
+    untagged
 }
 
 impl Topo {
     pub fn build(net: RawNetwork) -> Self {
         let mut out: HashMap<i64, Vec<Edge>> = HashMap::new();
-        let mut untagged = 0;
-        for (wi, link) in net.links.iter().enumerate() {
-            let wi = wi as u32;
-            let mut push = |a: i64, b: i64, along: bool| {
-                out.entry(a).or_default().push(Edge {
-                    to: b,
-                    way: wi,
-                    along,
-                });
-            };
-            for pair in link.refs.windows(2) {
-                let (a, b) = (pair[0], pair[1]);
-                match link.oneway {
-                    Oneway::Forward => push(a, b, true),
-                    Oneway::Untagged => push(a, b, true),
-                    Oneway::Reverse => push(b, a, false),
-                    Oneway::Both => {
-                        push(a, b, true);
-                        push(b, a, false);
-                    }
-                }
-            }
-            if link.oneway == Oneway::Untagged {
-                untagged += 1;
-            }
-        }
+        let untagged = edges_of(&net.links, 0, &mut out);
+        let mut sign_out = out.clone();
+        edges_of(&net.trunk_links, net.links.len(), &mut sign_out);
+        let sign_stops: HashSet<i64> = net
+            .mainline
+            .iter()
+            .chain(&net.trunk)
+            .chain(&net.trunk_link_gores)
+            .copied()
+            .collect();
+        let mut sign_gore_ids: Vec<i64> = sign_stops
+            .iter()
+            .copied()
+            .filter(|n| sign_out.get(n).is_some_and(|e| !e.is_empty()))
+            .collect();
+        sign_gore_ids.sort_unstable();
+        let sign_gores = Grid::new(
+            sign_gore_ids
+                .iter()
+                .filter_map(|id| net.locs.get(id).map(|(lat, lon)| (*lat, *lon, *id))),
+        );
         let crossroad: HashSet<i64> = net.crossroad.difference(&net.mainline).copied().collect();
         let mut gore_ids: Vec<i64> = net
             .mainline
@@ -250,11 +288,29 @@ impl Topo {
             link_controls,
             untagged_oneway: untagged,
             gore_count,
+            trunk_links: net.trunk_links,
+            sign_out,
+            sign_gores,
+            sign_stops,
+            branches: net.branches,
         }
     }
 
     fn edges(&self, node: i64) -> &[Edge] {
         self.out.get(&node).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    /// The edges leaving a node in the sign read's graph.
+    pub fn sign_edges(&self, node: i64) -> &[Edge] {
+        self.sign_out.get(&node).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    /// A way of the sign read's graph by its edge index.
+    pub fn sign_way(&self, way: u32) -> &LinkWay {
+        let i = way as usize;
+        self.links
+            .get(i)
+            .unwrap_or_else(|| &self.trunk_links[i - self.links.len()])
     }
 
     /// Where every chain leaving `gore` ends: the terminal kinds, whether a

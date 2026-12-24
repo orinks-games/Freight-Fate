@@ -20,11 +20,16 @@
 //! One JSON record per line, sorted by `leg` then `exit_ref`:
 //! `leg` ("from:to", as stored), `exit_ref`, `via` (the road the exit is
 //! for, or empty), `destinations` (the places and streets it signs) and
-//! `source` (what was read, and where). A record that matches no exit on
-//! its leg is an error: the exit was renumbered or the leg rebuilt, and the
-//! record needs a look.
+//! `source` (what was read, and where), and `ways` when it pins the sign
+//! for the drive back (`reverse`). With no `ways` the record pins the
+//! forward sign, the leg's own direction, as every record did before the
+//! exit tool read the two carriageways apart. A record that matches no exit
+//! on its leg is an error: the exit was renumbered or the leg rebuilt, and
+//! the record needs a look.
 
-use super::{corridor_mut, leg_id, Run};
+use ff_core::data::pavement::Ways;
+
+use super::{corridor_mut, exit_holds, ledger_ways, leg_id, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Value};
 use crate::util::Result;
@@ -45,6 +50,8 @@ pub struct SignRecord {
     pub via: String,
     pub destinations: Vec<String>,
     pub source: String,
+    /// The way of travel the sign is pinned for.
+    pub ways: Ways,
 }
 
 /// The records of a ledger's text, in order. Blank lines are skipped.
@@ -75,6 +82,7 @@ pub fn parse(text: &str) -> Result<Vec<SignRecord>> {
             via: need("via")?,
             destinations,
             source: need("source")?,
+            ways: ledger_ways(&value, &format!("{LEDGER} line {}", n + 1))?,
         });
     }
     Ok(out)
@@ -120,7 +128,7 @@ pub fn apply(legs: &mut [Value], records: &[SignRecord]) -> Result<Applied> {
             };
             for exit in exits.iter_mut() {
                 let exit_ref = exit.get("exit_ref").and_then(Value::as_str).unwrap_or("");
-                if exit_ref != record.exit_ref {
+                if exit_ref != record.exit_ref || !exit_holds(exit, record.ways) {
                     continue;
                 }
                 matched = true;
@@ -157,9 +165,12 @@ pub fn apply(legs: &mut [Value], records: &[SignRecord]) -> Result<Applied> {
             }
         }
         if !matched {
-            applied
-                .unmatched
-                .push(format!("{} exit {}", record.leg, record.exit_ref));
+            applied.unmatched.push(format!(
+                "{} exit {} ({})",
+                record.leg,
+                record.exit_ref,
+                record.ways.name()
+            ));
         }
     }
     Ok(applied)

@@ -4,10 +4,12 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
 
+use ff_core::data::pavement::Ways;
 use ff_core::pyfmt::round_py_n;
 
-use super::discover::{self, signs, space_out, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
+use super::discover::{self, space_out, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
 use super::ramps::{self, ramp_facts, ControlRead, Direction, RampCounts, RampFacts};
+use super::sign_read::{has_own_ramp, signs};
 use super::sign_text::SignLanguage;
 use super::topo::Topo;
 use crate::pyjson::{Object, Value};
@@ -34,11 +36,13 @@ impl Sources {
         Self {
             exit: format!(
                 "Exit ref, name and destination signs read from OpenStreetMap \
-                 highway=motorway_junction nodes on a motorway or trunk way running along the \
-                 leg's archived route, and the destination tags of this exit's own \
-                 motorway_link ramps, {from}. at_mi derived: the mean of the exit's junction \
-                 nodes (one per carriageway) projected onto that route, rescaled to the leg's \
-                 miles: {OSM}"
+                 highway=motorway_junction nodes on the carriageway of a motorway or trunk way \
+                 that carries traffic along the leg's archived route in this record's way of \
+                 travel (`ways`; none means both), and the destination, destination:street, \
+                 destination:ref and destination:ref:to tags of the ramp leaving that \
+                 junction, walked to its first fork, {from}. at_mi derived: the mean of the \
+                 exit's junction nodes on that carriageway projected onto that route, \
+                 rescaled to the leg's miles: {OSM}"
             ),
             control_terminal: format!(
                 "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within \
@@ -60,7 +64,8 @@ impl Sources {
             ),
             far_end: format!(
                 "derived: this exit's motorway_link chains walked from every gore within {:.0} m \
-                 of its junction nodes, both carriageways, in the {from}. 'motorway' means \
+                 of its junction nodes whose ramp leaves in this record's way of travel, in the \
+                 {from}. 'motorway' means \
                  every chain merges onto a highway=motorway way; 'surface' means at least one \
                  chain ends off the motorway network: {OSM}",
                 ramps::FAR_END_M
@@ -142,6 +147,7 @@ const KEY_ORDER: &[&str] = &[
     "destinations",
     "via",
     "highway",
+    "ways",
     "source",
     "ramp_control",
     "ramp_control_source",
@@ -210,6 +216,9 @@ fn to_record(
         "highway" => highway,
         "source" => s.exit.as_str(),
     };
+    if exit.ways != Ways::Both {
+        o.insert("ways", Value::Str(exit.ways.name().to_string()));
+    }
     if let Some((kind, read)) = facts.control {
         o.insert("ramp_control", Value::Str(kind.to_string()));
         let src = match read {
@@ -256,6 +265,45 @@ pub struct LegRoad<'a> {
     pub lang_at: &'a dyn Fn(f64) -> SignLanguage,
 }
 
+/// A numbered junction read as signed both ways (a node where the two
+/// carriageways meet, or one on a two-way stretch) beside a junction of the
+/// same number on one carriageway is the other way's exit; beside one on
+/// each carriageway it is neither's, and goes. Otherwise a driver going the
+/// directed junction's way would hear the exit twice (I-40 exit 447 by
+/// Hartford, Tennessee).
+fn settle_both_ways(exits: Vec<ExitNodes>) -> Vec<ExitNodes> {
+    let directed: Vec<(String, f64, Ways)> = exits
+        .iter()
+        .filter(|e| e.ways != Ways::Both && !e.exit_ref.is_empty())
+        .map(|e| (e.exit_ref.clone(), e.at_mi, e.ways))
+        .collect();
+    exits
+        .into_iter()
+        .filter_map(|mut e| {
+            if e.ways != Ways::Both || e.exit_ref.is_empty() {
+                return Some(e);
+            }
+            let near = |w: Ways| {
+                directed.iter().any(|(r, mi, dw)| {
+                    *dw == w && *r == e.exit_ref && (mi - e.at_mi).abs() < MIN_EXIT_SPACING_MI
+                })
+            };
+            match (near(Ways::Forward), near(Ways::Reverse)) {
+                (true, true) => None,
+                (true, false) => {
+                    e.ways = Ways::Reverse;
+                    Some(e)
+                }
+                (false, true) => {
+                    e.ways = Ways::Forward;
+                    Some(e)
+                }
+                (false, false) => Some(e),
+            }
+        })
+        .collect()
+}
+
 /// Read one leg's exits and ramps, spaced for speech. Where two exits
 /// crowd each other, the one the leg already had wins (`known`: its old
 /// numbered exits, by number, mile and weight: 2 when a road stop or a
@@ -270,29 +318,37 @@ pub fn read_leg(
     sources: &Sources,
     counts: &mut RampCounts,
 ) -> Vec<Fresh> {
-    let signed: Vec<(ExitNodes, Vec<String>, String)> = exits
+    let signed: Vec<(ExitNodes, Vec<String>, String)> = settle_both_ways(exits)
         .into_iter()
         .map(|e| {
-            let (dests, via) = signs(topo, &e, (road.lang_at)(e.at_mi));
+            let (dests, via) = signs(topo, &e, snapper, (road.lang_at)(e.at_mi));
             (e, dests, via)
         })
         .filter(|(e, d, _)| !(e.exit_ref.is_empty() && d.is_empty() && e.name.is_empty()))
+        // A junction with no ramp leaving it this way, and so no sign, is
+        // no exit for this way: a numbered node where two motorway ways
+        // meet (Minneapolis 9B on I-35W) once borrowed a neighbour's ramps.
+        .filter(|(e, d, via)| !d.is_empty() || !via.is_empty() || has_own_ramp(topo, e, snapper))
         .collect();
-    let kept = space_out(
-        signed,
-        |e| e.0.at_mi,
-        |e| {
-            let weight = known
-                .iter()
-                .filter(|(r, mi, _)| {
-                    !r.is_empty() && *r == e.0.exit_ref && (mi - e.0.at_mi).abs() <= 5.0
-                })
-                .map(|k| k.2)
-                .max()
-                .unwrap_or(0);
-            weight * 100 + usize::from(!e.0.exit_ref.is_empty()) + e.1.len()
-        },
-    );
+    // Each way of travel's exits are spaced among themselves: the two
+    // carriageways' records of one interchange do not crowd each other.
+    let richness = |e: &(ExitNodes, Vec<String>, String)| {
+        let weight = known
+            .iter()
+            .filter(|(r, mi, _)| {
+                !r.is_empty() && *r == e.0.exit_ref && (mi - e.0.at_mi).abs() <= 5.0
+            })
+            .map(|k| k.2)
+            .max()
+            .unwrap_or(0);
+        weight * 100 + usize::from(!e.0.exit_ref.is_empty()) + e.1.len()
+    };
+    let mut kept: Vec<(ExitNodes, Vec<String>, String)> = Vec::new();
+    for way in [Ways::Both, Ways::Forward, Ways::Reverse] {
+        let one_way: Vec<_> = signed.iter().filter(|e| e.0.ways == way).cloned().collect();
+        kept.extend(space_out(one_way, |e| e.0.at_mi, richness));
+    }
+    kept.sort_by(|a, b| a.0.at_mi.total_cmp(&b.0.at_mi));
     kept.into_iter()
         .map(|(exit, dests, via)| {
             let facts = ramp_facts(topo, &exit, snapper, counts);
@@ -316,6 +372,9 @@ pub struct Carry {
     pub chain_terminals_kept: usize,
     /// Old exits not read again but kept whole for a stop or chain.
     pub exits_kept_for_links: usize,
+    /// Old two-way exits kept for one way only, where a street chain starts
+    /// at that way's ramp end and the read found no exit there that way.
+    pub chain_ends_kept_one_way: usize,
     /// Old numbered exits the read did not produce, kept whole because the
     /// extract still maps a junction with their number near their place.
     pub exits_kept_still_mapped: usize,
@@ -329,9 +388,10 @@ pub struct Merged {
     pub records: Vec<Value>,
     pub matched: usize,
     pub hand_set: usize,
-    /// Each old record's mile, and the mile of the record that replaces it
-    /// (None when it is gone).
-    pub moved: Vec<(f64, Option<f64>)>,
+    /// Each old record's mile, and the way and mile of each record that
+    /// replaces it (one each way where the carriageways were read apart;
+    /// none when it is gone).
+    pub moved: Vec<(f64, Vec<(Ways, f64)>)>,
 }
 
 /// A leg's old numbered exits read by this tool or the Python, as
@@ -358,6 +418,14 @@ pub fn known_exits(
         .collect()
 }
 
+/// The way of travel a record is signed for; none stored means both.
+pub fn ways_of(o: &Object) -> Ways {
+    o.get("ways")
+        .map(Value::py_str)
+        .and_then(|w| Ways::from_name(&w))
+        .unwrap_or_default()
+}
+
 fn bare_ref(o: &Object) -> String {
     str_of(o, "exit_ref").split_whitespace().collect()
 }
@@ -368,14 +436,21 @@ fn terminal_node(o: &Object, dir: &str) -> Option<i64> {
         .and_then(Value::as_i64)
 }
 
-/// Old records matched to fresh ones, one to one: the same exit number
-/// within 5 miles (a re-derived mile can move that far on a leg rerouted
-/// after its exits were found), or both unnumbered within a mile.
+/// Old records matched to fresh ones: the same exit number within 5 miles
+/// (a re-derived mile can move that far on a leg rerouted after its exits
+/// were found), or both unnumbered within a mile, signed for the same way
+/// of travel. An old record signed both ways (as every record was before
+/// the carriageways were read apart) matches one fresh record each way;
+/// otherwise one to one.
 fn match_records(old: &[(usize, &Object, f64)], fresh: &[Fresh]) -> Vec<(usize, usize)> {
     let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
     for (oi, o, mi) in old {
         let r = bare_ref(o);
+        let ways = ways_of(o);
         for (fi, f) in fresh.iter().enumerate() {
+            if ways != Ways::Both && ways != ways_of(&f.record) {
+                continue;
+            }
             let fr = bare_ref(&f.record);
             let gap = (mi - f.at_mi).abs();
             let ok = if r.is_empty() {
@@ -392,10 +467,11 @@ fn match_records(old: &[(usize, &Object, f64)], fresh: &[Fresh]) -> Vec<(usize, 
     let (mut used_o, mut used_f) = (HashSet::new(), HashSet::new());
     let mut out = Vec::new();
     for (_, oi, fi) in pairs {
-        if used_o.contains(&oi) || used_f.contains(&fi) {
+        let side = (oi, ways_of(&fresh[fi].record).name());
+        if used_o.contains(&side) || used_f.contains(&fi) {
             continue;
         }
-        used_o.insert(oi);
+        used_o.insert(side);
         used_f.insert(fi);
         out.push((oi, fi));
     }
@@ -500,25 +576,49 @@ pub fn merge(
         .iter()
         .filter(|(oi, o, mi)| unpaired(oi) && keyed(o, *mi))
         .count();
+    // An old record signed both ways whose ramp end a street chain starts
+    // from, on a way the fresh read paired nothing to, stays for that way
+    // alone: the chain must still find the ramp it starts at (Moncton's
+    // company yard from exit 3).
+    let mut half_kept: Vec<(usize, f64, Ways)> = Vec::new();
+    for (oi, o, mi) in &read {
+        if unpaired(oi) || ways_of(o) != Ways::Both {
+            continue;
+        }
+        for (dir, way) in [("forward", Ways::Forward), ("backward", Ways::Reverse)] {
+            let chained = terminal_node(o, dir).is_some_and(|n| chain_terminals.contains(&n));
+            let read_this_way = pairs
+                .iter()
+                .any(|(p, fi)| p == oi && ways_of(&fresh[*fi].record) == way);
+            if chained && !read_this_way {
+                half_kept.push((*oi, *mi, way));
+            }
+        }
+    }
     let keep_fresh: Vec<bool> = fresh
         .iter()
         .enumerate()
         .map(|(fi, f)| {
             pairs.iter().any(|(_, p)| *p == fi)
-                || kept_old
+                || (kept_old
                     .iter()
                     .all(|(_, m)| (m - f.at_mi).abs() >= MIN_EXIT_SPACING_MI)
+                    && half_kept.iter().all(|(_, m, w)| {
+                        *w != ways_of(&f.record) || (m - f.at_mi).abs() >= MIN_EXIT_SPACING_MI
+                    }))
         })
         .collect();
-    let mut moved: Vec<(f64, Option<f64>)> = Vec::new();
-    for (oi, _, mi) in &read {
+    carry.chain_ends_kept_one_way += half_kept.len();
+    let mut moved: Vec<(f64, Vec<(Ways, f64)>)> = Vec::new();
+    for (oi, o, mi) in &read {
         let to = if kept_old.iter().any(|(k, _)| k == oi) {
-            Some(*mi)
+            vec![(ways_of(o), *mi)]
         } else {
             pairs
                 .iter()
-                .find(|(p, _)| p == oi)
-                .map(|(_, fi)| fresh[*fi].at_mi)
+                .filter(|(p, _)| p == oi)
+                .map(|(_, fi)| (ways_of(&fresh[*fi].record), fresh[*fi].at_mi))
+                .collect()
         };
         moved.push((*mi, to));
     }
@@ -536,6 +636,21 @@ pub fn merge(
     for (oi, mi) in &kept_old {
         if let Some(o) = old[*oi].as_object() {
             records.push((*mi, o.clone()));
+        }
+    }
+    for (oi, mi, way) in &half_kept {
+        if let Some(o) = old[*oi].as_object() {
+            let mut o = o.clone();
+            o.insert("ways", Value::from(way.name()));
+            let other = if *way == Ways::Forward {
+                "backward"
+            } else {
+                "forward"
+            };
+            for fact in ["ramp_advisory", "ramp_length_ft", "ramp_terminal"] {
+                o.remove(&format!("{fact}_{other}"));
+            }
+            records.push((*mi, ordered(o)));
         }
     }
     for (fi, f) in fresh.iter().enumerate() {
@@ -561,8 +676,18 @@ pub fn merge(
                 }
                 carry.hand_set_facts += 1;
             }
-            // A ramp end a street chain starts from stays where it was.
+            // A ramp end a street chain starts from stays where it was, on
+            // the record for the way of travel that ramp serves.
+            let fresh_ways = ways_of(&f.record);
             for (di, dir) in ["backward", "forward"].iter().enumerate() {
+                let serves = match fresh_ways {
+                    Ways::Both => true,
+                    Ways::Forward => *dir == "forward",
+                    Ways::Reverse => *dir == "backward",
+                };
+                if !serves {
+                    continue;
+                }
                 let Some(node) = terminal_node(o, dir) else {
                     continue;
                 };
@@ -726,6 +851,7 @@ pub fn layer_meta(
             "hand_set_facts" => carry.hand_set_facts,
             "chain_terminals_kept" => carry.chain_terminals_kept,
             "exits_kept_for_links" => carry.exits_kept_for_links,
+            "chain_ends_kept_one_way" => carry.chain_ends_kept_one_way,
             "exits_kept_still_mapped" => carry.exits_kept_still_mapped,
         },
         "search_m" => crate::pyobj! {
@@ -807,7 +933,10 @@ mod tests {
         assert!(str_of(rec, "ramp_terminal_source").contains("kept from the previous bake"));
         assert_eq!(carry.hand_set_facts, 1);
         assert_eq!(carry.chain_terminals_kept, 1);
-        assert_eq!(merged.moved, vec![(20.4, Some(20.6)), (40.0, None)]);
+        assert_eq!(
+            merged.moved,
+            vec![(20.4, vec![(Ways::Both, 20.6)]), (40.0, vec![])]
+        );
     }
 
     /// Fayetteville to Rocky Mount, 2026-12-14: exit 71 lost to the
@@ -869,10 +998,10 @@ mod tests {
         assert_eq!(
             merged.moved,
             vec![
-                (22.3, Some(22.3)),
-                (24.9, Some(24.8)),
-                (27.5, None),
-                (31.0, None)
+                (22.3, vec![(Ways::Both, 22.3)]),
+                (24.9, vec![(Ways::Both, 24.8)]),
+                (27.5, vec![]),
+                (31.0, vec![])
             ]
         );
     }
