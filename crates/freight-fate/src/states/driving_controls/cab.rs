@@ -31,7 +31,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
-        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.92, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -48,7 +48,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
-        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -61,7 +61,7 @@ impl DrivingState {
                 && self.cab.windshield_wet_clarity() < 1.0;
             self.auto_wipers_synced = Some((weather, needs_clear));
         }
-        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.92, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 

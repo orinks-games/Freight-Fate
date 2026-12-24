@@ -35,7 +35,7 @@ const MAX_BLOWOFF_LEVEL: f64 = 0.40;
 /// How much louder the spool and release are with the driver window all the
 /// way down, in decibels, scaled by how far down it is. The audio backend
 /// separately filters the compressor and release through the glass.
-const WINDOW_OPEN_GAIN_DB: f64 = 6.0;
+const WINDOW_OPEN_GAIN_DB: f64 = 3.5;
 /// Loop fade time in milliseconds.
 pub const TURBO_FADE_MS: u32 = 160;
 

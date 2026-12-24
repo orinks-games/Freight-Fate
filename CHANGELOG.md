@@ -192,6 +192,7 @@
 
 ### Fixed
 
+- **Cab switch clicks now cut through the running engine and speech, and open-window turbo stays balanced.** Heavy pulls also keep cleaner headroom.
 - **Engine pitch rises clearly again as revs climb, and the turbo blends into it.** Manual drivers can hear shift points and parked revs more clearly.
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.

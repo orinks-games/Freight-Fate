@@ -1102,7 +1102,7 @@ impl DrivingState {
         // holds the radio on the Roadhouse) -- never speak it.
         if !action.message.is_empty() {
             ctx.audio
-                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
+                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.88, 0.0);
             ctx.say(&action.message);
         }
     }
@@ -1198,7 +1198,7 @@ impl DrivingState {
             return String::new();
         }
         ctx.audio
-            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
+            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.88, 0.0);
         let was_off = !self.radio.enabled;
         self.radio.enabled = true;
         let id = station_id.to_string();
@@ -1299,7 +1299,7 @@ impl DrivingState {
             return;
         }
         ctx.audio
-            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.48, 0.0);
+            .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.88, 0.0);
         if ctx.profile.is_some() && self.radio.favorite_ids.len() != previous_count {
             let mut favorites: Vec<String> = self.radio.favorite_ids.iter().cloned().collect();
             favorites.sort();
@@ -1322,7 +1322,7 @@ impl DrivingState {
         ctx.settings.radio_volume = value;
         if (value - before).abs() > 1e-9 {
             ctx.audio
-                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.45, 0.0);
+                .play_with(ff_core::cab_sounds::SWITCH_RADIO_KEY, 0.85, 0.0);
         }
         let _ = ctx.settings.save();
         self.apply_radio_volume(ctx);
