@@ -26392,24 +26392,20 @@
             "name": "",
             "destinations": [
               "Arlington",
-              "Sunderland",
-              "Manchester"
+              "Sunderland"
             ],
             "via": "VT 313;VT 7A",
             "highway": "US-7",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/"
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: this direction's ramp tags, OpenStreetMap planet 2026-12-14 (Northbound off-ramp w19673319 from junction n204125665 (ref 3, bearing 35): destination=Arlington;Sunderland, destination:ref=VT 313, destination:ref:to=VT 7A. 'Manchester' is on the northbound on-ramp w1046868131 (destination=Manchester;Rutland, destination:ref=US 7 North). Southbound off-ramp w19675400 reads Arlington;Shaftsbury. US 7 at the junction w465208502 oneway=no lanes=2.); two readers agree; the leg's road is one two-way roadway here, and the refreshed reading took a place from the other direction's ramp"
           },
           {
             "at_mi": 57.4,
             "exit_ref": "4",
             "name": "",
-            "destinations": [
-              "Manchester Center",
-              "Manchester"
-            ],
-            "via": "VT 11;VT 30",
+            "destinations": [],
+            "via": "",
             "highway": "US-7",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/"
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: assumed: the wording as it stood (dev 133db9ae) is kept; this direction's ramp in the OpenStreetMap planet of 2026-12-14 does not carry the wording the refresh added, which is on the other direction's ramp only; two readers agree, no agency list found"
           },
           {
             "at_mi": 86.9,

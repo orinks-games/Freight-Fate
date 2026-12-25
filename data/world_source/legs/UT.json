@@ -14340,13 +14340,11 @@
             "exit_ref": "57",
             "name": "",
             "destinations": [
-              "Evanston",
-              "Kemmerer",
-              "Diamondville"
+              "Evanston"
             ],
             "via": "US 189",
             "highway": "US-30",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/"
+            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on the carriageway of a motorway or trunk way that carries traffic along the leg's archived route in this record's way of travel (`ways`; none means both), and the destination, destination:street, destination:ref and destination:ref:to tags of the ramp leaving that junction, walked to its first fork, OpenStreetMap planet file of 2026-12-14. at_mi derived: the mean of the exit's junction nodes on that carriageway projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/ Sign corrected in corrections/exit_signs.jsonl: read: this direction's ramp tags, OpenStreetMap planet 2026-12-14 (Eastbound junction n157478236 (ref 57) on US 30 Bypass w52734205 (trunk, oneway=no); off-ramp w15741209 (junction:ref 57, bearing 127, eastbound): destination=Evanston, destination:ref=US 189. Kemmerer;Diamondville (destination:ref US 30;US 189) is on the westbound ramp w52734208 from n157478230 on US 30 w52734206.); two readers agree; the leg's road is one two-way roadway here, and the refreshed reading took a place from the other direction's ramp"
           },
           {
             "at_mi": 138.3,
