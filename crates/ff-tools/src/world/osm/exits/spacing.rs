@@ -152,8 +152,13 @@ pub fn space_interchanges<T>(
     // passes with no exit that way within two miles (Riverside to
     // Valencia's exit 30 eastbound, 1.8 miles from exit 32's old mile and
     // 2.1 from its eastbound side).
+    // Two interchanges the leg already had, each at its own old mile, stay
+    // as the leg had them (Kernersville's 227B and 224, 1.9 miles apart).
+    let old_at = |u: &Vec<usize>| u.iter().find_map(|&i| anchor(&exits[i]));
     let crowds = |a: &Vec<usize>, b: &Vec<usize>| {
-        (at(a) - at(b)).abs() < MIN_EXIT_SPACING_MI
+        let both_old = matches!((old_at(a), old_at(b)), (Some(x), Some(y)) if (x - y).abs() > 0.05);
+        !both_old
+            && (at(a) - at(b)).abs() < MIN_EXIT_SPACING_MI
             && a.iter().any(|&i| {
                 b.iter().any(|&j| {
                     let (x, y) = (&exits[i].0, &exits[j].0);
@@ -356,6 +361,28 @@ mod tests {
         assert_eq!(
             space_interchanges(&exits, |_| 1, old),
             vec![vec![0, 1], vec![2, 3]]
+        );
+    }
+
+    #[test]
+    fn two_old_exits_under_two_miles_apart_both_stay() {
+        let exits = vec![
+            side(6.8, "227A", Ways::Forward),
+            side(7.3, "227B", Ways::Forward),
+            side(9.2, "224", Ways::Forward),
+        ];
+        let old = |e: &(ExitNodes, usize, String)| match e.0.exit_ref.as_str() {
+            "227A" | "227B" => Some(7.5),
+            "224" => Some(9.4),
+            _ => None,
+        };
+        let rich = |e: &(ExitNodes, usize, String)| match e.0.exit_ref.as_str() {
+            "227A" => 1,
+            _ => 2,
+        };
+        assert_eq!(
+            space_interchanges(&exits, rich, old),
+            vec![vec![1], vec![2]]
         );
     }
 }

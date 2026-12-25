@@ -108,12 +108,14 @@ fn off_line_m(topo: &Topo, gore: i64, first: &Edge, snapper: &Snapper) -> f64 {
 /// The exit's own ramp at one junction: the gore nearest the junction
 /// (itself, when the ramp is drawn leaving the junction node) within
 /// [`SIGN_GORE_M`] with a ramp edge leaving in the direction of travel, and
-/// those edges.
+/// those edges. A ramp drawn leaving the junction node itself leaves with
+/// that carriageway's traffic, however hard it turns (I-25's exit 249
+/// southbound at Kaycee, 45 degrees off within 30 m): the node already
+/// carries this way's traffic.
 fn own_ramp(
     topo: &Topo,
     snapper: &Snapper,
-    lat: f64,
-    lon: f64,
+    (node, lat, lon): (i64, f64, f64),
     travel: Option<(f64, f64)>,
 ) -> Option<(i64, Vec<Edge>)> {
     for (_, gore) in topo.sign_gores.near(lat, lon, SIGN_GORE_M) {
@@ -122,7 +124,7 @@ fn own_ramp(
         let mut edges: Vec<Edge> = topo
             .sign_edges(gore)
             .iter()
-            .filter(|e| leaves_with(topo, gore, e, travel))
+            .filter(|e| gore == node || leaves_with(topo, gore, e, travel))
             .copied()
             .collect();
         if topo.link_junctions.contains(&gore) && edges.len() > 1 {
@@ -212,7 +214,7 @@ fn sign_ways(topo: &Topo, gore: i64, edges: &[Edge]) -> Vec<u32> {
 pub fn has_own_ramp(topo: &Topo, exit: &ExitNodes, snapper: &Snapper) -> bool {
     exit.nodes.iter().any(|(node, lat, lon)| {
         let travel = travel_heading(snapper, exit.ways, *lat, *lon);
-        own_ramp(topo, snapper, *lat, *lon, travel).is_some()
+        own_ramp(topo, snapper, (*node, *lat, *lon), travel).is_some()
             || !branch_ramps(topo, *node, snapper, true).is_empty()
     })
 }
@@ -304,7 +306,7 @@ pub fn signs(
     let mut ramps: Vec<&LinkWay> = Vec::new();
     for (node, lat, lon) in &exit.nodes {
         let travel = travel_heading(snapper, exit.ways, *lat, *lon);
-        match own_ramp(topo, snapper, *lat, *lon, travel) {
+        match own_ramp(topo, snapper, (*node, *lat, *lon), travel) {
             Some((gore, edges)) => {
                 for w in sign_ways(topo, gore, &edges) {
                     let way = topo.sign_way(w);

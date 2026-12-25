@@ -57,6 +57,7 @@ pub mod read;
 pub mod record;
 pub mod sign_read;
 pub mod sign_text;
+pub mod sources;
 pub mod spacing;
 pub mod topo;
 
@@ -267,13 +268,24 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let way_roads = std::mem::take(&mut net.way_roads);
     let junctions = std::mem::take(&mut net.junctions);
     let neighbours = std::mem::take(&mut net.junction_neighbours);
-    let topo = topo::Topo::build(net);
+    let mut topo = topo::Topo::build(net);
+    topo.untagged = junctions
+        .iter()
+        .filter(|j| j.untagged)
+        .map(|j| j.id)
+        .collect();
     let index = JunctionIndex::new(&junctions);
     println!(
-        "Ramp graph: {} gores over {} ramp ways ({} with no oneway tag, read as drawn forward)",
+        "Ramp graph: {} gores over {} ramp ways ({} with no oneway tag, read as drawn forward); \
+         {} ramps leave at a node with no junction tag, {} of them numbered by the ramp",
         topo.gore_count,
         topo.links.len(),
-        topo.untagged_oneway
+        topo.untagged_oneway,
+        topo.untagged.len(),
+        junctions
+            .iter()
+            .filter(|j| j.untagged && !j.exit_ref.is_empty())
+            .count()
     );
     if topo.gore_count == 0 || junctions.is_empty() {
         return Err("no motorway exit in the extracts; is this the right extract?".into());

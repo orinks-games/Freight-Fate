@@ -8,7 +8,7 @@
 //! w/highway n/highway n/barrier=toll_booth`), which makes every pass
 //! several times faster and changes nothing read here.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 use std::time::Instant;
 
@@ -27,6 +27,10 @@ pub struct Junction {
     /// The `ref` tag, the signed exit number ("31B"), trimmed.
     pub exit_ref: String,
     pub name: String,
+    /// Not a tagged junction: a node where a ramp leaves a motorway or
+    /// trunk way with no `highway=motorway_junction` tag (see
+    /// [`untagged_diverges`]). Its number is the ramp's `junction:ref`.
+    pub untagged: bool,
 }
 
 /// One `highway=motorway_link` way.
@@ -49,6 +53,8 @@ pub struct LinkWay {
     /// `destination:ref:to`: the roads a sign marks "To" (reached by way of
     /// the road the ramp lands on).
     pub destination_ref_to: String,
+    /// `junction:ref`: the exit number a ramp carries itself.
+    pub junction_ref: String,
     /// `maxspeed:advisory` resolved for travel along the way's node order,
     /// and against it.
     pub advisory_along: Option<f64>,
@@ -127,6 +133,55 @@ pub struct RawNetwork {
     pub locs: HashMap<i64, (f64, f64)>,
 }
 
+/// Where a one-way ramp leaves a motorway or trunk way at a node with no
+/// junction tag: an exit OpenStreetMap left unmarked (I-84's exit 208
+/// westbound at Burley, A-55's 173 southbound). Each becomes a junction
+/// numbered only from that ramp's own `junction:ref`, never from the other
+/// carriageway; one with no number and no sign is dropped later, with
+/// every exit that says nothing. Located once the node pass has run.
+fn untagged_diverges(ways: &[MotorwayWay], tagged: &HashSet<i64>) -> Vec<Junction> {
+    let main: HashSet<i64> = ways
+        .iter()
+        .filter_map(|w| match w {
+            MotorwayWay::Motorway(m) | MotorwayWay::Trunk(m) => Some(m),
+            _ => None,
+        })
+        .flat_map(|m| m.refs.iter().copied())
+        .collect();
+    let mut found: BTreeMap<i64, String> = BTreeMap::new();
+    for way in ways {
+        let (link, untagged_one_way) = match way {
+            MotorwayWay::Link(l) => (l, true),
+            MotorwayWay::TrunkLink(l) => (l, false),
+            _ => continue,
+        };
+        let start = match link.oneway {
+            Oneway::Forward => link.refs.first(),
+            Oneway::Untagged if untagged_one_way => link.refs.first(),
+            Oneway::Reverse => link.refs.last(),
+            _ => None,
+        };
+        let Some(&start) = start.filter(|n| main.contains(n) && !tagged.contains(n)) else {
+            continue;
+        };
+        let number = found.entry(start).or_default();
+        if number.is_empty() {
+            number.clone_from(&link.junction_ref);
+        }
+    }
+    found
+        .into_iter()
+        .map(|(id, exit_ref)| Junction {
+            id,
+            lat: f64::NAN,
+            lon: f64::NAN,
+            exit_ref,
+            name: String::new(),
+            untagged: true,
+        })
+        .collect()
+}
+
 /// Run `f` over every data block of `path` in parallel and gather the results.
 fn each_block<T: Send>(
     path: &Path,
@@ -186,6 +241,7 @@ fn tagged_node<'a>(
                 lon,
                 exit_ref: exit_ref.trim().to_string(),
                 name: crate::world::spoken_name::spoken_name(name, name_en),
+                untagged: false,
             }))
         }
         "traffic_signals" => "signal",
@@ -264,6 +320,7 @@ fn link_way(refs: Vec<i64>, tags: &[(&str, &str)]) -> LinkWay {
         destination_ref_fr: get("destination:ref:lang:fr").trim().to_string(),
         destination_street: get("destination:street").trim().to_string(),
         destination_ref_to: get("destination:ref:to").trim().to_string(),
+        junction_ref: get("junction:ref").trim().to_string(),
         advisory_along: advisory("forward"),
         advisory_against: advisory("backward"),
     }
@@ -420,7 +477,7 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
     net.junctions.sort_by_key(|j| j.id);
     net.controls.sort_by_key(|c| c.id);
 
-    let junction_ids: HashSet<i64> = net.junctions.iter().map(|j| j.id).collect();
+    let mut junction_ids: HashSet<i64> = net.junctions.iter().map(|j| j.id).collect();
     let mut motorway_nodes: HashSet<i64> = HashSet::new();
     let mut trunk_nodes: HashSet<i64> = HashSet::new();
     let mut seen_links: HashSet<Vec<i64>> = HashSet::new();
@@ -430,6 +487,10 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
         let ways = timed("motorway and ramp ways", path, || {
             each_block(path, |b| motorway_ways_of(b, wanted_ways))
         })?;
+        for j in untagged_diverges(&ways, &junction_ids) {
+            junction_ids.insert(j.id);
+            net.junctions.push(j);
+        }
         for way in ways {
             let motorway = matches!(way, MotorwayWay::Motorway(_));
             match way {
@@ -616,6 +677,13 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
             net.locs.entry(id).or_insert((lat, lon));
         }
     }
+    for j in net.junctions.iter_mut().filter(|j| j.untagged) {
+        if let Some(&(lat, lon)) = net.locs.get(&j.id) {
+            (j.lat, j.lon) = (lat, lon);
+        }
+    }
+    net.junctions.retain(|j| j.lat.is_finite());
+    net.junctions.sort_by_key(|j| j.id);
     println!(
         "  {} exit junctions, {} ramp ways over {} nodes, {} traffic controls, {} toll booths",
         net.junctions.len(),
@@ -625,4 +693,50 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
         net.toll.len()
     );
     Ok(net)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn main_way(refs: &[i64]) -> MotorwayWay {
+        MotorwayWay::Motorway(MainWay {
+            id: 1,
+            road: "I 84".into(),
+            refs: refs.to_vec(),
+            oneway: Oneway::Forward,
+            sign: None,
+        })
+    }
+
+    fn ramp(refs: &[i64], oneway: Oneway, junction_ref: &str) -> MotorwayWay {
+        MotorwayWay::Link(LinkWay {
+            refs: refs.to_vec(),
+            oneway,
+            junction_ref: junction_ref.into(),
+            ..LinkWay::default()
+        })
+    }
+
+    #[test]
+    fn a_ramp_leaving_an_untagged_node_is_a_junction_with_its_own_number() {
+        let ways = [
+            main_way(&[1, 2, 3, 4, 5]),
+            // Leaves at 2, numbered on the ramp; leaves at 4, unnumbered.
+            ramp(&[2, 20, 21], Oneway::Forward, "24"),
+            ramp(&[4, 40], Oneway::Untagged, ""),
+            // An on-ramp ends on the road: no exit.
+            ramp(&[30, 3], Oneway::Forward, "9"),
+            // Tagged oneway=-1, it runs from 5 to 50: it leaves at 5.
+            ramp(&[50, 5], Oneway::Reverse, ""),
+        ];
+        let found = untagged_diverges(&ways, &HashSet::from([1]));
+        let got: Vec<(i64, &str)> = found.iter().map(|j| (j.id, j.exit_ref.as_str())).collect();
+        assert_eq!(got, vec![(2, "24"), (4, ""), (5, "")]);
+        assert!(found.iter().all(|j| j.untagged));
+        // A tagged junction is not read again.
+        assert!(untagged_diverges(&ways, &HashSet::from([2, 4, 5]))
+            .iter()
+            .all(|j| j.id != 2 && j.id != 4));
+    }
 }
