@@ -105,6 +105,48 @@ fn off_line_m(topo: &Topo, gore: i64, first: &Edge, snapper: &Snapper) -> f64 {
     }
 }
 
+/// How far either side of the leg's line a ramp leaving the driver's
+/// roadway can start: the line follows one carriageway, and the other lies
+/// across a median. Assumed, a little over [`super::discover::CORRIDOR_M`].
+const ROADWAY_REACH_M: f64 = 250.0;
+/// A branch that stays this close to the line [`PARTS_FROM_LINE_M`] down
+/// is the leg's own road going on, not a way off it. Assumed.
+const FOLLOWED_M: f64 = 40.0;
+
+/// Whether any ramp leaves the driver's roadway, in `ways`' direction of
+/// travel, within `reach_mi` of `at_mi`, other than one the leg itself
+/// follows. With none, a driver there has no way off, and an exit number
+/// that only the other roadway carries is no exit this way.
+pub fn way_off_near(
+    topo: &Topo,
+    snapper: &Snapper,
+    line: &crate::world::osm::geo::LegLine,
+    leg_miles: f64,
+    (at_mi, reach_mi): (f64, f64),
+    ways: Ways,
+) -> bool {
+    let mut seen: HashSet<i64> = HashSet::new();
+    let steps = (2.0 * reach_mi / 0.05).ceil() as usize;
+    (0..=steps).any(|i| {
+        let mi = (at_mi - reach_mi + i as f64 * 0.05).clamp(0.0, leg_miles);
+        let (lat, lon) = line.point_at(mi, leg_miles);
+        topo.sign_gores
+            .near(lat, lon, ROADWAY_REACH_M)
+            .into_iter()
+            .filter(|(_, gore)| seen.insert(*gore))
+            .any(|(_, gore)| {
+                let Some(&(glat, glon)) = topo.locs.get(&gore) else {
+                    return false;
+                };
+                let travel = travel_heading(snapper, ways, glat, glon);
+                topo.sign_edges(gore).iter().any(|e| {
+                    leaves_with(topo, gore, e, travel)
+                        && off_line_m(topo, gore, e, snapper) > FOLLOWED_M
+                })
+            })
+    })
+}
+
 /// The exit's own ramp at one junction: the gore nearest the junction
 /// (itself, when the ramp is drawn leaving the junction node) within
 /// [`SIGN_GORE_M`] with a ramp edge leaving in the direction of travel, and

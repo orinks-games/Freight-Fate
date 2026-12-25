@@ -52,6 +52,7 @@
 
 pub mod audit;
 pub mod discover;
+pub mod holes;
 pub mod ramps;
 pub mod read;
 pub mod record;
@@ -285,6 +286,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut found = DiscoverCounts::default();
     let mut ramp_counts = RampCounts::default();
     let mut audit = audit::Audit::default();
+    let mut hole_lines: Vec<String> = Vec::new();
+    let mut hole_counts: std::collections::BTreeMap<(&'static str, &'static str), usize> =
+        Default::default();
     // A hand-kept exit stands in for the number it replaces, so that
     // number's interchange must survive the spacing for the ledger to find.
     let kept_by_hand = crate::world::layers::exits_kept::load()?;
@@ -432,6 +436,33 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         dropped.extend(merged.crowded_out.iter().cloned());
         audit.leg(&id, &fates, &dropped, &merged.records);
+        let view = holes::LegView {
+            topo: &topo,
+            snapper: &snapper,
+            line,
+            miles,
+            fates: &fates,
+        };
+        for hole in holes::holes(&old, &merged.records, &view) {
+            let why = hole
+                .proof
+                .unwrap_or("kept: the read cannot show it is gone");
+            *hole_counts.entry((hole.ways.name(), why)).or_default() += 1;
+            let line = crate::pyjson::Object(vec![
+                ("leg".into(), Value::Str(id.clone())),
+                ("ways".into(), Value::Str(hole.ways.name().to_string())),
+                ("at_mi".into(), Value::Float(hole.at_mi)),
+                (
+                    "proof".into(),
+                    hole.proof.map_or(Value::Null, |p| Value::Str(p.into())),
+                ),
+                ("exit".into(), Value::Object(hole.record)),
+            ]);
+            hole_lines.push(crate::pyjson::dumps(
+                &Value::Object(line),
+                &crate::pyjson::Options::compact().unicode(),
+            ));
+        }
         tally.old_exits += old.len();
         tally.new_exits += merged.records.len();
         tally.matched += merged.matched;
@@ -524,6 +555,15 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "  every junction that is not a record: {}",
         audit_path.display()
     );
+    println!("Old exits with no exit for one way within two miles:");
+    for ((ways, why), n) in &hole_counts {
+        println!("  {ways}: {n} {why}");
+    }
+    let holes_path = root.join("target/osm-exits/exit-holes.jsonl");
+    let mut text = hole_lines.join("\n");
+    text.push('\n');
+    std::fs::write(&holes_path, text).map_err(|e| format!("{}: {e}", holes_path.display()))?;
+    println!("  each one: {}", holes_path.display());
     // The meta describes the whole map's ramp read, so a partial run leaves it.
     if only.is_none() {
         let meta = record::layer_meta(&world, &sources, &ramp_counts, &tally.carry, &pbfs);
