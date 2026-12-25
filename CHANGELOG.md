@@ -329,6 +329,7 @@
 
 ### Mobile
 
+- **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
