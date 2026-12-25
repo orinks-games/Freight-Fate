@@ -655,3 +655,28 @@ fn a_method_change_covers_only_the_first_directed_read() {
         Status::StillShips(..)
     ));
 }
+
+/// Only a leg's first read by way counts as the read's doing. Once the
+/// base leg carries `ways` anywhere, an exit signed both ways is checked
+/// like any other, so a monthly run's flags are never the method change's.
+#[test]
+fn a_leg_already_read_by_way_is_never_first_directed() {
+    let both = json!({"at_mi": 5.0, "exit_ref": "12", "name": "", "destinations": ["Lebanon"], "via": "OH 48"});
+    let fwd = json!({"at_mi": 5.0, "exit_ref": "12", "name": "", "destinations": ["Morrow"], "via": "OH 48", "ways": "forward"});
+    let back = json!({"at_mi": 9.0, "exit_ref": "16", "name": "", "destinations": ["Mason"], "via": "", "ways": "reverse"});
+    let flags_for = |base_exits: Value| {
+        let mut base = leg("I-71", 50.0, vec![]);
+        base["corridor"]["interchanges"] = base_exits;
+        let mut now = base.clone();
+        now["corridor"]["interchanges"] = json!([fwd.clone(), back.clone()]);
+        let mut flags = Vec::new();
+        rules::exits_stops_names(Some(&base), &now, &mut flags);
+        flags
+    };
+    let first = flags_for(json!([both.clone()]));
+    assert_eq!(rule_hits(&first, "name-changed").len(), 1);
+    assert!(first.iter().all(|f| f.first_directed));
+    let later = flags_for(json!([both, back.clone()]));
+    assert_eq!(rule_hits(&later, "name-changed").len(), 1);
+    assert!(later.iter().all(|f| !f.first_directed));
+}

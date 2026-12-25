@@ -9,7 +9,7 @@
 //! readers checked them on samples instead.
 //!
 //! The record is narrow by construction. It covers only the exits layer,
-//! only `name-changed` and `exit-gone`, and only flags where the base
+//! only `name-changed`, `exit-gone` and `exit-renumbered`, and only flags where the base
 //! record carries no `ways` key and the refreshed leg reads its exits by
 //! way ([`super::rules::Flag::first_directed`]). Once the map carries
 //! `ways`, no later monthly change can match. A per-flag resolution and a
@@ -24,7 +24,11 @@ use crate::util::Result;
 pub const KIND: &str = "method-change";
 
 /// The rules a method change may speak for.
-const RULES: [&str; 2] = [rules::NAME_CHANGED.name, rules::EXIT_GONE.name];
+const RULES: [&str; 3] = [
+    rules::NAME_CHANGED.name,
+    rules::EXIT_GONE.name,
+    rules::EXIT_RENUMBERED.name,
+];
 
 #[derive(Debug, Clone)]
 pub struct MethodChange {
@@ -96,7 +100,7 @@ mod tests {
 
     fn record() -> Map<String, Value> {
         let Value::Object(o) = json!({
-            "kind": KIND, "layer": "exits", "rules": ["name-changed", "exit-gone"],
+            "kind": KIND, "layer": "exits", "rules": ["name-changed", "exit-gone", "exit-renumbered"],
             "state": "confirmed", "date": "2026-12-24",
             "reason": "Each carriageway's exits read apart for the first time.",
             "ruled_by": "Orinks", "samples": ["brief-c/second-reader.md"],
@@ -121,7 +125,7 @@ mod tests {
     }
 
     #[test]
-    fn a_method_change_stays_on_exits_and_its_two_rules() {
+    fn a_method_change_stays_on_exits_and_its_three_rules() {
         let mut lanes = record();
         lanes.insert("layer".into(), json!("lanes"));
         assert!(parse(&lanes).is_err());

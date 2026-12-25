@@ -132,8 +132,8 @@ rules on it first.
 
 The line is narrow by construction:
 
-- It covers only the exits layer, and only `name-changed` and
-  `exit-gone`.
+- It covers only the exits layer, and only `name-changed`, `exit-gone`
+  and `exit-renumbered`.
 - It covers a flag only where the base record has no `ways` key and the
   refreshed leg's records carry one. Once the map carries `ways`, no later
   monthly change can match.

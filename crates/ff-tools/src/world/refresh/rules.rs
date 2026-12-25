@@ -579,8 +579,13 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
     };
     let at_mi = |x: &Value| x.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
     let new_exits = lv::corridor(new, "interchanges");
-    let directed = new_exits.iter().any(|n| n.get("ways").is_some());
-    for x in lv::corridor(base, "interchanges") {
+    let base_exits = lv::corridor(base, "interchanges");
+    // The first per-way read of this leg: the base carries no `ways` at
+    // all and the refresh does. A leg already read by way never qualifies
+    // again, so a monthly run's flags stay its own.
+    let first_read = !base_exits.iter().any(|x| x.get("ways").is_some());
+    let directed = first_read && new_exits.iter().any(|n| n.get("ways").is_some());
+    for x in base_exits {
         let Some(key) = exit_key(x) else { continue };
         // Matched by way of travel: an exit signed both ways (as every exit
         // was before the carriageways were read apart) is checked against
@@ -618,7 +623,9 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
                 let n = renumbered().unwrap_or(x);
                 out.push(Flag {
                     exit: Some(key.clone()),
-                    first_directed: x.get("ways").is_none() && n.get("ways").is_some(),
+                    first_directed: first_read
+                        && x.get("ways").is_none()
+                        && n.get("ways").is_some(),
                     rule: &EXIT_RENUMBERED,
                     leg: id.clone(),
                     from_mi: at_mi(n),
@@ -639,7 +646,7 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
             }),
             Some(n) if signs(n) != signs(x) => out.push(Flag {
                 exit: Some(key.clone()),
-                first_directed: x.get("ways").is_none() && n.get("ways").is_some(),
+                first_directed: first_read && x.get("ways").is_none() && n.get("ways").is_some(),
                 rule: if same_sign_words(x, n) {
                     &NAME_RESPELLED
                 } else {
