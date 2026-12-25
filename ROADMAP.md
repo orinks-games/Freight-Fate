@@ -2002,9 +2002,8 @@ Everything found before 2026-09-25 moved to
       the Hearken-based tree has run yet; the audio session category is
       Playback since 2026-11-22 and wants the silent switch tried on a
       device), and VoiceOver's scrub and
-      on-screen-keyboard typing on hardware. For the App Store: a real app
-      icon (TestFlight has a placeholder), a privacy manifest, and a title
-      screen or review note for the blank game screen.
+      on-screen-keyboard typing on hardware. For the App Store: a privacy
+      manifest, and a title screen or review note for the blank game screen.
 - [x] Gear skipping follows the load (player report, 2026-10-13): the
       automatic skips a gear when the one two up still pulls the load, so
       an empty or part-loaded truck skips more and a full one takes every
