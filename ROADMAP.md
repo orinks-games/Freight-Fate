@@ -7410,6 +7410,21 @@ and Alaska after the merge.
       both ways because a road stop or street chain is keyed to them
       (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
       sign until those links are re-baked from the same extract.
+- [ ] (Found along the way, 2026-12-25) 316 old exits keep their old
+      record for one way of travel (`corrections/exits_kept.jsonl`): the
+      per-direction read found no exit that way within two miles but could
+      not show the exit is gone. Check each against the live map or an
+      agency exit list, and drop the record where that way has no exit.
+- [ ] (Found along the way, 2026-12-25) Some ramps leave the road at a
+      node OpenStreetMap does not tag as an exit (I-84 exit 208 westbound at
+      Burley, A-55 exit 173 southbound, I-26 exit 24 southbound, whose
+      number is only on the ramp). Reading them would add about 900
+      exits, nearly all unnumbered, and a second reader found only 14 of
+      30 right. The rest were connectors the leg itself drives onward, rest
+      areas, toll ticket lanes, brake-check pull-offs, U-turns across a
+      two-way road, "both ways" records on two-way roads where only one
+      way has the ramp, and signs that took in the ramp back onto the road.
+      Each needs its own rule before this read can ship.
 - [ ] (Found along the way, 2026-12-24) A few ramps carry no sign tags on
       one side, so that direction's exit now has an empty sign: I-90 exit
       248 eastbound (SD 47, Reliance) and A-55 exit 2 northbound (Route
