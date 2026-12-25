@@ -59,7 +59,6 @@ pub const GROUPS: &[(&[&str], &str, &[&str])] = &[
 pub const EXIT_SOURCES: &[&str] = &[
     "OpenStreetMap highway=motorway_junction",
     "Exit ref, name and destination signs read from OpenStreetMap",
-    "Exit found where a motorway_link or trunk_link way leaves",
 ];
 
 /// The record's key order, as the Python wrote it.
@@ -211,11 +210,16 @@ pub fn read_leg(
             (e, dests, via)
         })
         .filter(|(e, d, _)| !(e.exit_ref.is_empty() && d.is_empty() && e.name.is_empty()))
-        // A junction with no ramp leaving it this way, and so no sign, is
-        // no exit for this way: a numbered node where two motorway ways
-        // meet (Minneapolis 9B on I-35W) once borrowed a neighbour's ramps.
+        // A numbered junction on the roadway the driver is on is an exit
+        // that way even where no ramp leaving it is mapped: the record says
+        // its number alone (I-30's exit 73 eastbound by Fate, a lane signed
+        // for it and no ramp drawn). An unnumbered one with no ramp and no
+        // sign has nothing to say.
         .filter(|(e, d, via)| {
-            let ramp = !d.is_empty() || !via.is_empty() || has_own_ramp(topo, e, snapper);
+            let ramp = !e.exit_ref.is_empty()
+                || !d.is_empty()
+                || !via.is_empty()
+                || has_own_ramp(topo, e, snapper);
             if !ramp {
                 dropped.push(Dropped::of(e, NO_RAMP));
             }
@@ -263,10 +267,7 @@ pub fn read_leg(
     kept.into_iter()
         .map(|(exit, dests, via)| {
             let facts = ramp_facts(topo, &exit, snapper, counts);
-            let mut record = to_record(&exit, dests, via, road.highway, &facts, sources);
-            if exit.nodes.iter().all(|n| topo.untagged.contains(&n.0)) {
-                record.insert("source", Value::Str(sources.exit_untagged.clone()));
-            }
+            let record = to_record(&exit, dests, via, road.highway, &facts, sources);
             Fresh {
                 at_mi: round_py_n(exit.at_mi, 1),
                 record,

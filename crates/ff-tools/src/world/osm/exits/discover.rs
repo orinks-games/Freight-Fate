@@ -800,7 +800,6 @@ mod tests {
             lon: -97.0001,
             exit_ref: exit_ref.into(),
             name: String::new(),
-            untagged: false,
         }
     }
 

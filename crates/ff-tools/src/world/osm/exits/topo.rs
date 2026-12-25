@@ -196,9 +196,6 @@ pub struct Topo {
     pub branches: HashMap<i64, Vec<LinkWay>>,
     /// See [`RawNetwork::motorway_onward`].
     pub motorway_onward: HashMap<i64, Vec<Vec<i64>>>,
-    /// Junctions found where a ramp leaves at a node with no junction tag
-    /// (see [`super::read::Junction::untagged`]).
-    pub untagged: HashSet<i64>,
     /// Exit junctions only ramp ways carry (a connector's own exits).
     pub link_junctions: HashSet<i64>,
 }
@@ -305,7 +302,6 @@ impl Topo {
             sign_stops,
             branches: net.branches,
             motorway_onward: net.motorway_onward,
-            untagged: HashSet::new(),
             link_junctions: net.link_junctions,
         }
     }

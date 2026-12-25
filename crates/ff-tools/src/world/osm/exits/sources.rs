@@ -7,8 +7,6 @@ const OSM: &str = "https://www.openstreetmap.org/";
 /// The source notes, worded once per run.
 pub struct Sources {
     pub exit: String,
-    /// For an exit found where its ramp leaves at a node with no junction tag.
-    pub exit_untagged: String,
     pub control_terminal: String,
     pub control_wide: String,
     pub control_none: String,
@@ -33,16 +31,6 @@ impl Sources {
                  junction, walked to its first fork, {from}. at_mi derived: the mean of the \
                  exit's junction nodes on that carriageway projected onto that route, \
                  rescaled to the leg's miles: {OSM}"
-            ),
-            exit_untagged: format!(
-                "Exit found where a motorway_link or trunk_link way leaves, in this record's way \
-                 of travel (`ways`; none means both), the carriageway of a motorway or trunk way \
-                 that carries traffic along the leg's archived route, at a node OpenStreetMap \
-                 does not tag highway=motorway_junction. The exit number, if any, is that \
-                 ramp's own junction:ref; the signs are the destination, destination:street, \
-                 destination:ref and destination:ref:to tags of that ramp, walked to its first \
-                 fork, {from}. at_mi derived: the node projected onto that route, rescaled to \
-                 the leg's miles: {OSM}"
             ),
             control_terminal: format!(
                 "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within \
