@@ -7416,6 +7416,17 @@ and Alaska after the merge.
       per-direction read found no exit that way within two miles but could
       not show the exit is gone. Check each against the live map or an
       agency exit list, and drop the record where that way has no exit.
+- [ ] (Found along the way, 2026-12-25) A ramp reached only through a
+      two-way connector from the other roadway is read as an exit both
+      ways. The known case is exit 6B into Bangor (St. Stephen to Bangor):
+      it leaves only the eastbound I-395 roadway, yet plays westbound beside
+      the real exit 6. The read should give such a ramp to the roadway it
+      leaves.
+- [ ] (Found along the way, 2026-12-25) On a road with one two-way
+      roadway, one record serves both directions, and the refresh can take
+      a place from the other direction's ramp. Two readers checked 49 such
+      flags: 17 needed a pin in `corrections/exit_signs.jsonl`. The read
+      should take each direction's sign from its own ramp there too.
 - [ ] (Found along the way, 2026-12-25) Some ramps leave the road at a
       node OpenStreetMap does not tag as an exit (I-84 exit 208 westbound at
       Burley, A-55 exit 173 southbound, I-26 exit 24 southbound, whose
