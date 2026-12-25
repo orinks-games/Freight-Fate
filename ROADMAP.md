@@ -7400,12 +7400,13 @@ and Alaska after the merge.
       and the game plays only the exits of the way it is driving. The pins
       that only kept the wording of 2026-12-07 are gone (224 pins to 130).
 - [ ] (Found along the way, 2026-12-24) The per-direction read leaves
-      about 2,200 exit-gone and 9,800 name-changed gate flags open, for
-      the owner to accept on a sample or check one by one. Nearly all of
-      the exits are gone from one side only: the number is on the other
-      carriageway (about 1,500), or the leg joins its road at that exit
-      (about 300). A second reader checked 70 and found 4 real losses,
-      now fixed. The causes are in `first-run/brief-c/`.
+      about 1,400 exit-gone, 550 exit-renumbered and 9,900 name-changed
+      gate flags open, for the owner to accept on a sample or check one by
+      one. Nearly every exit gone from one way is gone from that side only:
+      the number is on the other roadway with no way off nearby, or the
+      leg joins its road at that exit. A second reader's last sample of 60
+      such exits found no real loss. The samples and their causes are in
+      `first-run/brief-c/`.
 - [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
       both ways because a road stop or street chain is keyed to them
       (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled

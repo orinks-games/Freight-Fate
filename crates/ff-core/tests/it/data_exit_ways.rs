@@ -205,9 +205,14 @@ fn test_a_junction_off_the_legs_road_is_no_exit_of_it() {
         assert!(signs("new_haven_ct_us", "hartford_ct_us", "64A", forward).is_empty());
     }
     // I-35W's 9B junction joins two motorway ways and has no ramp of its
-    // own; its wording came from I-494's ramps.
+    // own. Its wording once came from I-494's ramps; a numbered junction on
+    // the driver's roadway now says its number alone.
     for forward in [true, false] {
-        assert!(signs("minneapolis_mn_us", "des_moines_ia_us", "9B", forward).is_empty());
+        assert!(
+            signs("minneapolis_mn_us", "des_moines_ia_us", "9B", forward)
+                .iter()
+                .all(|(via, places)| via.is_empty() && places.is_empty())
+        );
     }
 }
 

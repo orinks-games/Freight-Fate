@@ -143,6 +143,19 @@ The line is narrow by construction:
   `ruled_by`, `samples` (the files the readers checked), `reader` and
   `second_reader`.
 
+An exit whose number changed to another letter or form of the same
+number within two miles raises `exit-renumbered`, not `exit-gone`.
+
+### An exit one way of travel lost
+
+The exit read lists every old exit that has no exit for one way of travel
+within two miles (`target/osm-exits/exit-holes.jsonl`). It also says
+whether the drop is proven. A drop is proven in two ways. The leg joins
+or leaves the road at that exit. Or the number is on the other roadway
+only, and no ramp leaves the driver's roadway within a mile. Every other
+one goes into `exits_kept.jsonl` with its `ways` key, and the old record
+stays for that way until someone checks it.
+
 A report-only rule never fails a run. Its bar is not set yet. The first
 three refreshes record what it flags and how each flag ends, and the bar
 is set from that.
