@@ -173,23 +173,21 @@ pub fn space_interchanges<T>(
             .cmp(&rich(&units[a]))
             .then(at(&units[a]).total_cmp(&at(&units[b])))
     });
+    // An interchange that loses on one way still serves the other way when
+    // nothing kept crowds that side (I-205's exit 9 westbound on I-84, whose
+    // eastbound side is within two miles of exit 7). That side keeps its
+    // interchange's place in the order, ahead of poorer rivals (I-205's own
+    // 21B on its ramp onto I-84 westbound).
     let mut keep: Vec<Vec<usize>> = Vec::new();
-    let mut lost: Vec<usize> = Vec::new();
     for u in order {
         if keep.iter().all(|k| !crowds(&units[u], k)) {
             keep.push(units[u].clone());
-        } else {
-            lost.push(u);
-        }
-    }
-    // An interchange that loses on one way still serves the other way when
-    // nothing kept crowds that side (I-205's exit 9 westbound on I-84, whose
-    // eastbound side is within two miles of exit 7).
-    for u in lost {
-        for &side in &units[u] {
-            let alone = vec![side];
-            if units[u].len() > 1 && keep.iter().all(|k| !crowds(&alone, k)) {
-                keep.push(alone);
+        } else if units[u].len() > 1 {
+            for &side in &units[u] {
+                let alone = vec![side];
+                if keep.iter().all(|k| !crowds(&alone, k)) {
+                    keep.push(alone);
+                }
             }
         }
     }

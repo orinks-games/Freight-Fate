@@ -7411,7 +7411,7 @@ and Alaska after the merge.
       both ways because a road stop or street chain is keyed to them
       (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
       sign until those links are re-baked from the same extract.
-- [ ] (Found along the way, 2026-12-25) 316 old exits keep their old
+- [ ] (Found along the way, 2026-12-25) 321 old exits keep their old
       record for one way of travel (`corrections/exits_kept.jsonl`): the
       per-direction read found no exit that way within two miles but could
       not show the exit is gone. Check each against the live map or an

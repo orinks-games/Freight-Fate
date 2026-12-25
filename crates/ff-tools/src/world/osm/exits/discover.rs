@@ -596,21 +596,22 @@ pub fn exit_nodes(
         }
     }
     // A junction on another numbered road goes only where the leg's own road
-    // shows a junction of its own nearby the same way, on both sides of it:
-    // a road the leg only runs beside. Where the leg's own junctions all lie
-    // behind (or all ahead), the leg has changed roads there, and the lane
-    // data's road name is the old one (I-86's exit 37 after the leg leaves
-    // I-390; I-69's exit 2 at Fulton).
+    // shows a junction of its own nearby the same way, and has junctions of
+    // its own on both sides of it, either way: a road the leg only runs
+    // beside (I-205's 21B beside I-84 westbound, between I-84's 7 and 9).
+    // Where the leg's own junctions all lie behind (or all ahead), the leg
+    // has changed roads there, and the lane data's road name is the old one
+    // (I-86's exit 37 after the leg leaves I-390; I-69's exit 2 at Fulton).
     let proven = |at: f64, ways: Ways| {
-        let own = |side: f64| {
+        let own = |side: f64, same_way: bool| {
             kept.iter().any(|(mi, _, w, road)| {
                 *road == OwnRoad::Same
-                    && (*w == ways || *w == Ways::Both || ways == Ways::Both)
+                    && (!same_way || *w == ways || *w == Ways::Both || ways == Ways::Both)
                     && (mi - at).abs() <= OWN_ROAD_PROOF_MI
                     && (mi - at) * side >= 0.0
             })
         };
-        own(1.0) && own(-1.0)
+        (own(1.0, true) || own(-1.0, true)) && own(1.0, false) && own(-1.0, false)
     };
     // Nor where the other way's side of the same number is no such
     // junction: the two are one interchange on the leg's road (I-40 exit

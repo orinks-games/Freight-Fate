@@ -96,48 +96,47 @@
       "snapshot": "OpenStreetMap planet file",
       "extract_date": "2026-12-14"
     },
-    "exits": 52348,
-    "exits_with_length": 50321,
-    "coverage_ratio": 0.9613,
-    "exits_with_both_terminals": 171,
-    "both_terminals_ratio": 0.0033,
-    "directional_terminals": 47095,
-    "directional_lengths": 50518,
+    "exits": 26084,
+    "exits_with_length": 25597,
+    "coverage_ratio": 0.9813,
+    "exits_with_both_terminals": 19150,
+    "both_terminals_ratio": 0.7342,
+    "directional_terminals": 43172,
+    "directional_lengths": 46154,
     "percentiles_ft": {
-      "p5": 794.8,
-      "p25": 1196.3,
-      "p50": 1527.7,
-      "p75": 1970.7,
-      "p95": 3691.8
+      "p5": 803.0,
+      "p25": 1196.0,
+      "p50": 1519.0,
+      "p75": 1949.4,
+      "p95": 3556.4
     },
     "screen": {
       "min_ft": 300.0,
       "max_ft": 7920.0,
-      "gores_measured": 50781,
-      "dropped_too_short": 213,
-      "dropped_too_long": 157,
+      "gores_measured": 46354,
+      "dropped_too_short": 223,
+      "dropped_too_long": 127,
       "no_terminal_reached": 0
     },
     "far_end": {
-      "exits_read": 52381,
-      "motorway": 2960,
-      "surface": 47685,
-      "no_gore": 1687,
-      "control_none_derived": 2960,
-      "controls_read_at_terminal": 25602,
-      "controls_read_exit_wide": 2666
+      "exits_read": 26016,
+      "motorway": 1206,
+      "surface": 24445,
+      "no_gore": 343,
+      "control_none_derived": 1206,
+      "controls_read_at_terminal": 14150,
+      "controls_read_exit_wide": 575
     },
     "kept": {
       "hand_set_facts": 0,
-      "chain_terminals_kept": 175,
-      "exits_kept_for_links": 188,
-      "chain_ends_kept_one_way": 253,
-      "exits_kept_still_mapped": 3
+      "chain_terminals_kept": 183,
+      "exits_kept_for_links": 189,
+      "exits_kept_still_mapped": 20
     },
     "search_m": {
       "junction_corridor": 200.0,
       "gore": 500.0,
-      "sign_gore": 150.0,
+      "sign_gore": 350.0,
       "terminal_control": 120.0,
       "wide_control": 1400.0
     }
