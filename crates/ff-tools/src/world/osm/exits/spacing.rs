@@ -3,8 +3,10 @@
 use ff_core::data::pavement::Ways;
 
 use super::discover::{ExitNodes, MIN_EXIT_SPACING_MI};
-use super::record::{bare_ref, ways_of};
-use crate::pyjson::Object;
+use std::collections::HashSet;
+
+use super::record::{bare_ref, ours, str_of, terminal_node, ways_of, EXIT_SOURCES};
+use crate::pyjson::{Object, Value};
 
 /// A numbered junction read as signed both ways (a node where the two
 /// carriageways meet, or one on a two-way stretch) beside a junction of the
@@ -143,13 +145,22 @@ pub fn space_interchanges<T>(
             .unwrap_or_else(|| u.iter().map(|&i| exits[i].0.at_mi).sum::<f64>() / u.len() as f64)
     };
     let rich = |u: &Vec<usize>| u.iter().map(|&i| richness(&exits[i])).max().unwrap_or(0);
-    let shares_way = |a: &Vec<usize>, b: &Vec<usize>| {
-        a.iter().any(|&i| {
-            b.iter().any(|&j| {
-                let (x, y) = (exits[i].0.ways, exits[j].0.ways);
-                x == Ways::Both || y == Ways::Both || x == y
+    // Two interchanges crowd each other only where a side of one and a side
+    // of the other serve the same way and stand under two miles apart, by
+    // their own places and by the interchanges' places alike: an old mile
+    // keeps an interchange where it was, but never drops a side the driver
+    // passes with no exit that way within two miles (Riverside to
+    // Valencia's exit 30 eastbound, 1.8 miles from exit 32's old mile and
+    // 2.1 from its eastbound side).
+    let crowds = |a: &Vec<usize>, b: &Vec<usize>| {
+        (at(a) - at(b)).abs() < MIN_EXIT_SPACING_MI
+            && a.iter().any(|&i| {
+                b.iter().any(|&j| {
+                    let (x, y) = (&exits[i].0, &exits[j].0);
+                    (x.ways == Ways::Both || y.ways == Ways::Both || x.ways == y.ways)
+                        && (x.at_mi - y.at_mi).abs() < MIN_EXIT_SPACING_MI
+                })
             })
-        })
     };
     let mut order: Vec<usize> = (0..units.len()).collect();
     order.sort_by(|&a, &b| {
@@ -160,11 +171,7 @@ pub fn space_interchanges<T>(
     let mut keep: Vec<Vec<usize>> = Vec::new();
     let mut lost: Vec<usize> = Vec::new();
     for u in order {
-        let mi = at(&units[u]);
-        if keep
-            .iter()
-            .all(|k| !shares_way(&units[u], k) || (mi - at(k)).abs() >= MIN_EXIT_SPACING_MI)
-        {
+        if keep.iter().all(|k| !crowds(&units[u], k)) {
             keep.push(units[u].clone());
         } else {
             lost.push(u);
@@ -174,20 +181,78 @@ pub fn space_interchanges<T>(
     // nothing kept crowds that side (I-205's exit 9 westbound on I-84, whose
     // eastbound side is within two miles of exit 7).
     for u in lost {
-        let mi = at(&units[u]);
         for &side in &units[u] {
             let alone = vec![side];
-            if units[u].len() > 1
-                && keep
-                    .iter()
-                    .all(|k| !shares_way(&alone, k) || (mi - at(k)).abs() >= MIN_EXIT_SPACING_MI)
-            {
+            if units[u].len() > 1 && keep.iter().all(|k| !crowds(&alone, k)) {
                 keep.push(alone);
             }
         }
     }
     keep.sort_by(|a, b| at(a).total_cmp(&at(b)));
     keep
+}
+
+/// Whether a record serves each way `ways` holds within two miles of
+/// `at_mi` (a twentieth over, for records' miles rounded to a tenth).
+pub fn serves_near(records: &[crate::pyjson::Value], ways: Ways, at_mi: f64) -> bool {
+    let near = |forward: bool| {
+        records
+            .iter()
+            .filter_map(crate::pyjson::Value::as_object)
+            .any(|o| {
+                super::record::ways_of(o).holds(forward)
+                    && o.get("at_mi")
+                        .and_then(crate::pyjson::Value::as_f64)
+                        .is_some_and(|m| (m - at_mi).abs() <= MIN_EXIT_SPACING_MI + 0.05)
+            })
+    };
+    [true, false]
+        .into_iter()
+        .filter(|f| ways.holds(*f))
+        .all(near)
+}
+
+/// A leg's old numbered exits read by this tool or the Python, as
+/// (number, mile, weight), for [`super::record::read_leg`]. Weight 2 when a road stop
+/// links to the exit (`stop_miles`) or a street chain starts at one of its
+/// ramp ends.
+pub fn known_exits(
+    old: &[Value],
+    stop_miles: &[f64],
+    chain_terminals: &HashSet<i64>,
+) -> Vec<(String, f64, usize)> {
+    old.iter()
+        .filter_map(Value::as_object)
+        .filter(|o| ours(&str_of(o, "source"), EXIT_SOURCES))
+        .filter_map(|o| {
+            let mi = o.get("at_mi")?.as_f64()?;
+            let keyed = stop_miles.iter().any(|s| (s - mi).abs() <= 1e-6)
+                || ["backward", "forward"]
+                    .iter()
+                    .any(|d| terminal_node(o, d).is_some_and(|n| chain_terminals.contains(&n)));
+            Some((bare_ref(o), mi, 1 + usize::from(keyed)))
+        })
+        .filter(|(r, _, _)| !r.is_empty())
+        .collect()
+}
+
+/// Whether two exit numbers name one interchange: they share a number once
+/// letters and lists are set aside, so the old 647 is the 647A and 647B
+/// of one side, 4A is the other side's 4, and 426 is in "426;428".
+pub fn same_base(a: &str, b: &str) -> bool {
+    let bases = |r: &str| -> Vec<String> {
+        r.split(';')
+            .map(|p| {
+                p.trim()
+                    .chars()
+                    .take_while(char::is_ascii_digit)
+                    .collect::<String>()
+            })
+            .filter(|n| !n.is_empty())
+            .collect()
+    };
+    let (a, b) = (bases(a), bases(b));
+    a.iter().any(|n| b.contains(n))
 }
 
 #[cfg(test)]
@@ -205,6 +270,21 @@ mod tests {
         ];
         let kept = space_interchanges(&exits, |e| usize::from(e.0.exit_ref == "7") * 100, |_| None);
         assert_eq!(kept, vec![vec![0], vec![2]]);
+    }
+
+    /// Exit 32's old both-ways mile is 49.4, but its eastbound side is at
+    /// 49.14: exit 30 eastbound at 51.22 is 2.1 miles from any eastbound
+    /// exit and stays (I-210, Riverside to Valencia).
+    #[test]
+    fn spacing_measures_a_side_from_its_own_place() {
+        let exits = [
+            side(49.14, "32", Ways::Forward),
+            side(49.58, "32", Ways::Reverse),
+            side(51.22, "30", Ways::Forward),
+        ];
+        let old = |e: &(ExitNodes, usize, String)| (e.0.exit_ref == "32").then_some(49.4);
+        let kept = space_interchanges(&exits, |e| usize::from(e.0.exit_ref == "32") * 100, old);
+        assert_eq!(kept, vec![vec![0, 1], vec![2]]);
     }
 
     fn side(at_mi: f64, exit_ref: &str, ways: Ways) -> (ExitNodes, usize, String) {
@@ -267,7 +347,12 @@ mod tests {
             "355" => Some(20.9),
             _ => None,
         };
-        assert_eq!(space_interchanges(&exits, |_| 1, |_| None).len(), 1);
+        // Without them, 355 keeps only its southbound side, which has no
+        // rival that way.
+        assert_eq!(
+            space_interchanges(&exits, |_| 1, |_| None),
+            vec![vec![0, 1], vec![3]]
+        );
         assert_eq!(
             space_interchanges(&exits, |_| 1, old),
             vec![vec![0, 1], vec![2, 3]]

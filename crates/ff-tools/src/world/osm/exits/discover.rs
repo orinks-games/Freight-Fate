@@ -357,11 +357,13 @@ pub const OWN_ROAD_PROOF_MI: f64 = MIN_EXIT_SPACING_MI;
 
 /// A road's route numbers, the kind word and any banner left off, since
 /// tags spell those differently ("PTH 1" and "1", "I 80 BUS"): "I 91;US 5"
-/// to 91 and 5, "I 35W" to 35W. A road with no number has none.
+/// to 91 and 5, "I 35W" to 35W. A ref with no number is its own word
+/// ("GSP", the Garden State Parkway); a road with no ref has none.
 fn road_numbers(road: &str) -> impl Iterator<Item = String> + '_ {
     road.split(';').filter_map(|r| {
         r.split(|c: char| c.is_whitespace() || c == '-')
             .find(|w| w.starts_with(|c: char| c.is_ascii_digit()))
+            .or_else(|| Some(r.trim()).filter(|r| !r.is_empty()))
             .map(str::to_uppercase)
     })
 }
@@ -602,8 +604,31 @@ pub fn exit_nodes(
                 && (mi - at).abs() <= OWN_ROAD_PROOF_MI
         })
     };
+    // Nor where the other way's side of the same number is no such
+    // junction: the two are one interchange on the leg's road (I-40 exit
+    // 268 westbound by Buffalo Valley, its road labelled US 70 in the lane
+    // data; I-74 exit 8 north of Mount Airy).
+    let looks_beside: Vec<bool> = kept
+        .iter()
+        .map(|(mi, _, w, road)| *road == OwnRoad::Other && proven(*mi, *w))
+        .collect();
+    let other_side_on_leg = |at: f64, ways: Ways, exit_ref: &str| {
+        !exit_ref.is_empty()
+            && kept
+                .iter()
+                .zip(&looks_beside)
+                .any(|((mi, k, w, _), beside)| {
+                    !beside
+                        && *w != ways
+                        && k.exit_ref.split_whitespace().collect::<String>() == exit_ref
+                        && (mi - at).abs() <= MIN_EXIT_SPACING_MI
+                })
+    };
     for &(at_mi, j, ways, road) in &kept {
-        let beside = road == OwnRoad::Other && proven(at_mi, ways);
+        let exit_ref: String = j.exit_ref.split_whitespace().collect();
+        let beside = road == OwnRoad::Other
+            && proven(at_mi, ways)
+            && !other_side_on_leg(at_mi, ways, &exit_ref);
         if road == OwnRoad::Other && !j.exit_ref.trim().is_empty() {
             fates.push(Fate {
                 exit_ref: j.exit_ref.split_whitespace().collect(),
@@ -1018,6 +1043,13 @@ mod tests {
             road: "PTH 1".into(),
         }];
         assert_eq!(own_road(&pth, 2.0, &["1"]), OwnRoad::Same);
+        let gsp = [RoadStretch {
+            start_mi: 0.0,
+            end_mi: 44.0,
+            road: "GSP".into(),
+        }];
+        assert_eq!(own_road(&gsp, 42.4, &["GSP"]), OwnRoad::Same);
+        assert_eq!(own_road(&gsp, 42.4, &["NJ 47"]), OwnRoad::Other);
         assert_eq!(own_road(&pth, 2.0, &["I 80 BUS;PTH 1"]), OwnRoad::Same);
         // Within a mile of the leg's own change of road.
         let change = [

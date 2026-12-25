@@ -114,6 +114,14 @@ pub const EXIT_GONE: Rule = Rule {
     says: "A numbered exit the map had is not found within 2 miles any more.",
     bar: "A hard rule from the plan.",
 };
+pub const EXIT_RENUMBERED: Rule = Rule {
+    name: "exit-renumbered",
+    layer: "exits",
+    blocking: true,
+    says: "A numbered exit the map had now carries another letter or list of the same number \
+           (194 to 194A), within 2 miles.",
+    bar: "A hard rule from the plan: a number change is checked like a lost exit.",
+};
 pub const STOP_GONE: Rule = Rule {
     name: "stop-gone",
     layer: "stops",
@@ -157,6 +165,7 @@ pub const RULES: &[&Rule] = &[
     &LANE_DROP_2,
     &RESTRICTION_ON_NN,
     &EXIT_GONE,
+    &EXIT_RENUMBERED,
     &STOP_GONE,
     &NAME_CHANGED,
     &NAME_RESPELLED,
@@ -498,6 +507,25 @@ fn same_exit(x: &Value, key: &str) -> bool {
     exit_key(x).is_some_and(|k| k == key || k.split(';').any(|p| p.trim() == key))
 }
 
+/// Whether a record carries another form of exit number `key`: the same
+/// number with other letters, or in a list ("194A" or "426;428" for 194 and
+/// 426).
+fn same_base(x: &Value, key: &str) -> bool {
+    let bases = |r: &str| -> Vec<String> {
+        r.split(';')
+            .map(|p| {
+                p.trim()
+                    .chars()
+                    .take_while(char::is_ascii_digit)
+                    .collect::<String>()
+            })
+            .filter(|n| !n.is_empty())
+            .collect()
+    };
+    let want = bases(key);
+    exit_key(x).is_some_and(|k| bases(&k).iter().any(|b| want.contains(b)))
+}
+
 fn signs(x: &Value) -> String {
     let text = |k: &str| x.get(k).and_then(Value::as_str).unwrap_or("").to_string();
     let dest: Vec<&str> = x
@@ -574,7 +602,31 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
                     .total_cmp(&(at_mi(b) - at_mi(x)).abs())
             });
         let first_directed = x.get("ways").is_none() && directed;
+        let renumbered = || {
+            new_exits
+                .iter()
+                .filter(|n| same_base(n, &key) && (at_mi(n) - at_mi(x)).abs() <= 2.0)
+                .filter(|n| matches!(exit_ways(n), Ways::Both) || exit_ways(n) == side)
+                .min_by(|a, b| {
+                    (at_mi(a) - at_mi(x))
+                        .abs()
+                        .total_cmp(&(at_mi(b) - at_mi(x)).abs())
+                })
+        };
         match matched {
+            None if renumbered().is_some() => {
+                let n = renumbered().unwrap_or(x);
+                out.push(Flag {
+                    exit: Some(key.clone()),
+                    first_directed: x.get("ways").is_none() && n.get("ways").is_some(),
+                    rule: &EXIT_RENUMBERED,
+                    leg: id.clone(),
+                    from_mi: at_mi(n),
+                    to_mi: at_mi(n),
+                    reading: format!("exit {}", exit_key(n).unwrap_or_default()),
+                    was: format!("exit {key}"),
+                });
+            }
             None => out.push(Flag {
                 exit: Some(key.clone()),
                 first_directed,
@@ -695,5 +747,8 @@ mod tests {
         assert!(same_exit(&exit("877;876"), "877"));
         assert!(!same_exit(&exit("8770"), "877"));
         assert!(!same_exit(&exit(""), "877"));
+        assert!(same_base(&exit("194A"), "194"));
+        assert!(same_base(&exit("426;428"), "426"));
+        assert!(!same_base(&exit("19"), "194"));
     }
 }

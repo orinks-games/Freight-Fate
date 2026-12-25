@@ -374,7 +374,14 @@ fn test_braking_vehicle_in_a_zone_paces_the_zone_speed() {
     // taken away the car had no reason of any kind left to be braking, so
     // what the second half really pinned was a label outliving its cause.
     let route = route_from_cities(world(), &["Chicago", "Indianapolis"]);
-    let at_mi = route.legs[0].interchanges()[0].at_mi + 0.1;
+    // The first exit the drive itself passes: the leg also lists the
+    // other way's exits, which open no merge window this way.
+    let at_mi = route.legs[0]
+        .interchanges_toward(true)
+        .next()
+        .expect("an exit this way")
+        .at_mi
+        + 0.1;
     assert!(
         manager.merge_plausible_at(at_mi),
         "the fixture has to sit in a merge window"
@@ -872,7 +879,8 @@ fn test_merging_only_happens_where_a_ramp_feeds_in() {
             leg.highway.starts_with("I-") && leg.miles > 100.0 && !leg.interchanges().is_empty()
         })
         .expect("an interstate leg with interchanges");
-    let ramps: Vec<f64> = leg.interchanges().iter().map(|i| i.at_mi).collect();
+    // The ramps the drive itself passes, not the other way's.
+    let ramps: Vec<f64> = leg.interchanges_toward(true).map(|i| i.at_mi).collect();
     assert!(!ramps.is_empty());
 
     let route = Route::new(vec![leg.a.clone(), leg.b.clone()], vec![leg.clone()]);

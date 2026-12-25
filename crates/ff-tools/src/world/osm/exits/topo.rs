@@ -194,6 +194,8 @@ pub struct Topo {
     pub sign_stops: HashSet<i64>,
     /// Motorway-tagged exit ramps by the junction node they leave.
     pub branches: HashMap<i64, Vec<LinkWay>>,
+    /// See [`RawNetwork::motorway_onward`].
+    pub motorway_onward: HashMap<i64, Vec<Vec<i64>>>,
     /// Exit junctions only ramp ways carry (a connector's own exits).
     pub link_junctions: HashSet<i64>,
 }
@@ -299,6 +301,7 @@ impl Topo {
             sign_gores,
             sign_stops,
             branches: net.branches,
+            motorway_onward: net.motorway_onward,
             link_junctions: net.link_junctions,
         }
     }

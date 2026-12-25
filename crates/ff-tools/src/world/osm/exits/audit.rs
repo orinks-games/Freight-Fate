@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 use ff_core::data::pavement::Ways;
 
 use super::discover::Fate;
+use super::discover::MIN_EXIT_SPACING_MI;
 use super::record::{bare_ref, ways_of};
 use super::spacing::{Dropped, SIDES_APART_MI};
 use crate::pyjson::{self, Object, Options, Value};
@@ -28,6 +29,10 @@ pub const UNEXPLAINED: &str = "no record and no reason";
 #[derive(Debug, Default)]
 pub struct Audit {
     pub counts: BTreeMap<(&'static str, &'static str), usize>,
+    /// Of those not a record, the ones with no record for their way within
+    /// two miles: the driver passes nothing there, so spacing must never
+    /// be their reason.
+    pub alone: BTreeMap<(&'static str, &'static str), usize>,
     pub lines: Vec<String>,
 }
 
@@ -58,8 +63,11 @@ impl Audit {
                         && ways_of(o).holds(way == Ways::Forward)
                         && o.get("at_mi").and_then(Value::as_f64).is_some_and(near)
                 });
-                let outcome = if recorded {
-                    RECORD
+                // Where a dropped side settles it, distances run from that
+                // side's place (the mean of its junction nodes), as the
+                // spacing measured them.
+                let (outcome, at) = if recorded {
+                    (RECORD, fate.at_mi)
                 } else {
                     dropped
                         .iter()
@@ -68,8 +76,19 @@ impl Audit {
                                 && d.ways.holds(way == Ways::Forward)
                                 && near(d.at_mi)
                         })
-                        .map_or(UNEXPLAINED, |d| d.why)
+                        .map_or((UNEXPLAINED, fate.at_mi), |d| (d.why, d.at_mi))
                 };
+                let nearest = records
+                    .iter()
+                    .filter_map(Value::as_object)
+                    .filter(|o| ways_of(o).holds(way == Ways::Forward))
+                    .filter_map(|o| o.get("at_mi").and_then(Value::as_f64))
+                    .map(|m| (m - at).abs())
+                    .fold(f64::INFINITY, f64::min);
+                // Records keep a tenth of a mile, so a twentieth is rounding.
+                if outcome != RECORD && nearest > MIN_EXIT_SPACING_MI + 0.05 {
+                    *self.alone.entry((name, outcome)).or_default() += 1;
+                }
                 self.count(leg, fate, name, outcome);
             }
         }
@@ -110,6 +129,25 @@ impl Audit {
                     parts.join("; ")
                 ))
             })
+            .chain(["forward", "reverse"].iter().map(|way| {
+                let rows: Vec<String> = self
+                    .alone
+                    .iter()
+                    .filter(|((w, _), _)| w == way)
+                    .map(|((_, o), n)| format!("{n} {o}"))
+                    .collect();
+                let total: usize = self
+                    .alone
+                    .iter()
+                    .filter(|((w, _), _)| w == way)
+                    .map(|(_, n)| n)
+                    .sum();
+                format!(
+                    "  {way}, with no exit that way within two miles: {total}{}{}.",
+                    if rows.is_empty() { "" } else { ": " },
+                    rows.join("; ")
+                )
+            }))
             .collect()
     }
 }

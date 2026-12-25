@@ -362,26 +362,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .flatten()
             .filter_map(|s| s.get("interchange_mi").and_then(Value::as_f64))
             .collect();
-        let mut known = record::known_exits(&old, &stop_miles, &terminals_in_use);
+        let mut known = spacing::known_exits(&old, &stop_miles, &terminals_in_use);
         known.extend(
             kept_by_hand
                 .iter()
                 .filter(|k| k.leg == id && !k.replaces.is_empty())
                 .map(|k| (k.replaces.split_whitespace().collect(), k.at_mi, 3)),
-        );
-        let mut dropped = Vec::new();
-        let fresh = record::read_leg(
-            &topo,
-            &snapper,
-            exits,
-            &record::LegRoad {
-                highway: &highway,
-                lang_at: &|mi| sign_language_at(leg, mi),
-            },
-            &known,
-            &sources,
-            &mut ramp_counts,
-            &mut dropped,
         );
         // The old numbered exits whose number a junction the read took for
         // the leg's own (on its road, with a ramp of its own) still carries
@@ -396,15 +382,53 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 })
             })
             .collect();
-        let merged = record::merge(
-            &old,
-            fresh,
-            &stop_miles,
-            &terminals_in_use,
-            &still_mapped,
-            &sources,
-            &mut tally.carry,
-        );
+        // A side the spacing dropped for a rival that the merge then left
+        // out has no exit that way within two miles: read the leg again
+        // with that side first, until none is left so (at most a few
+        // passes; each pass only adds sides).
+        let (ramps_before, carry_before) = (ramp_counts, tally.carry);
+        let mut dropped;
+        let mut merged;
+        let mut pass = 0;
+        loop {
+            ramp_counts = ramps_before;
+            tally.carry = carry_before;
+            dropped = Vec::new();
+            let fresh = record::read_leg(
+                &topo,
+                &snapper,
+                exits.clone(),
+                &record::LegRoad {
+                    highway: &highway,
+                    lang_at: &|mi| sign_language_at(leg, mi),
+                },
+                &known,
+                &sources,
+                &mut ramp_counts,
+                &mut dropped,
+            );
+            let next = record::merge(
+                &old,
+                fresh,
+                &stop_miles,
+                &terminals_in_use,
+                &still_mapped,
+                &sources,
+                &mut tally.carry,
+            );
+            merged = next;
+            let lonely: Vec<(String, f64, usize)> = dropped
+                .iter()
+                .filter(|d| d.why == spacing::SPACED && !d.exit_ref.is_empty())
+                .filter(|d| !spacing::serves_near(&merged.records, d.ways, d.at_mi))
+                .map(|d| (d.exit_ref.clone(), d.at_mi, 4))
+                .collect();
+            pass += 1;
+            if lonely.is_empty() || pass == 4 {
+                break;
+            }
+            known.extend(lonely);
+        }
         dropped.extend(merged.crowded_out.iter().cloned());
         audit.leg(&id, &fates, &dropped, &merged.records);
         tally.old_exits += old.len();

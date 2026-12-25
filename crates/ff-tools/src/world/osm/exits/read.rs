@@ -110,6 +110,9 @@ pub struct RawNetwork {
     /// tags: an exit ramp tagged `highway=motorway` (I-24 exit 178 at
     /// Chattanooga), keyed by that junction node. Read for its sign only.
     pub branches: HashMap<i64, Vec<LinkWay>>,
+    /// The motorway ways running on from each node where one starts, in
+    /// travel order: how far a branch goes after its first way.
+    pub motorway_onward: HashMap<i64, Vec<Vec<i64>>>,
     /// Trunk-link nodes on a motorway or trunk way: where a trunk-link
     /// ramp leaves or rejoins the road.
     pub trunk_link_gores: HashSet<i64>,
@@ -526,6 +529,13 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
                             }
                         }
                     }
+                    if motorway && refs.len() >= 2 && !two_way {
+                        let mut along = refs.clone();
+                        if reversed {
+                            along.reverse();
+                        }
+                        net.motorway_onward.entry(along[0]).or_default().push(along);
+                    }
                     if motorway {
                         motorway_nodes.extend(refs);
                     } else {
@@ -540,6 +550,10 @@ pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> R
     net.trunk_links.sort_by(|a, b| a.refs.cmp(&b.refs));
     for at in net.branches.values_mut() {
         at.sort_by(|a, b| a.refs.cmp(&b.refs));
+    }
+    for at in net.motorway_onward.values_mut() {
+        at.sort();
+        at.dedup();
     }
     let link_nodes: HashSet<i64> = net.links.iter().flat_map(|w| w.refs.clone()).collect();
     net.mainline = link_nodes

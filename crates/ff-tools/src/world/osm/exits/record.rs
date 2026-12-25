@@ -12,7 +12,8 @@ use super::ramps::{self, ramp_facts, ControlRead, Direction, RampCounts, RampFac
 use super::sign_read::{has_own_ramp, signs};
 use super::sign_text::SignLanguage;
 use super::spacing::{
-    settle_both_ways, space_interchanges, Dropped, BY_HAND_SET, BY_KEPT_OLD, NO_RAMP, SPACED,
+    same_base, settle_both_ways, space_interchanges, Dropped, BY_HAND_SET, BY_KEPT_OLD, NO_RAMP,
+    SPACED,
 };
 use super::topo::Topo;
 use crate::pyjson::{Object, Value};
@@ -167,11 +168,11 @@ const KEY_ORDER: &[&str] = &[
     "ramp_terminal_source",
 ];
 
-fn str_of(o: &Object, key: &str) -> String {
+pub(super) fn str_of(o: &Object, key: &str) -> String {
     o.get(key).map(Value::py_str).unwrap_or_default()
 }
 
-fn ours(source: &str, prefixes: &[&str]) -> bool {
+pub(super) fn ours(source: &str, prefixes: &[&str]) -> bool {
     prefixes.iter().any(|p| source.starts_with(p))
 }
 
@@ -308,7 +309,7 @@ pub fn read_leg(
         let weight = known
             .iter()
             .filter(|(r, mi, _)| {
-                !r.is_empty() && *r == e.0.exit_ref && (mi - e.0.at_mi).abs() <= 5.0
+                !r.is_empty() && same_base(r, &e.0.exit_ref) && (mi - e.0.at_mi).abs() <= 5.0
             })
             .map(|k| k.2)
             .max()
@@ -319,7 +320,7 @@ pub fn read_leg(
         known
             .iter()
             .filter(|(r, mi, _)| {
-                !r.is_empty() && *r == e.0.exit_ref && (mi - e.0.at_mi).abs() <= 5.0
+                !r.is_empty() && same_base(r, &e.0.exit_ref) && (mi - e.0.at_mi).abs() <= 5.0
             })
             .min_by(|a, b| (a.1 - e.0.at_mi).abs().total_cmp(&(b.1 - e.0.at_mi).abs()))
             .map(|k| k.1)
@@ -384,30 +385,6 @@ pub struct Merged {
     pub crowded_out: Vec<Dropped>,
 }
 
-/// A leg's old numbered exits read by this tool or the Python, as
-/// (number, mile, weight), for [`read_leg`]. Weight 2 when a road stop
-/// links to the exit (`stop_miles`) or a street chain starts at one of its
-/// ramp ends.
-pub fn known_exits(
-    old: &[Value],
-    stop_miles: &[f64],
-    chain_terminals: &HashSet<i64>,
-) -> Vec<(String, f64, usize)> {
-    old.iter()
-        .filter_map(Value::as_object)
-        .filter(|o| ours(&str_of(o, "source"), EXIT_SOURCES))
-        .filter_map(|o| {
-            let mi = o.get("at_mi")?.as_f64()?;
-            let keyed = stop_miles.iter().any(|s| (s - mi).abs() <= 1e-6)
-                || ["backward", "forward"]
-                    .iter()
-                    .any(|d| terminal_node(o, d).is_some_and(|n| chain_terminals.contains(&n)));
-            Some((bare_ref(o), mi, 1 + usize::from(keyed)))
-        })
-        .filter(|(r, _, _)| !r.is_empty())
-        .collect()
-}
-
 /// The way of travel a record is signed for; none stored means both.
 pub fn ways_of(o: &Object) -> Ways {
     o.get("ways")
@@ -420,7 +397,7 @@ pub(super) fn bare_ref(o: &Object) -> String {
     str_of(o, "exit_ref").split_whitespace().collect()
 }
 
-fn terminal_node(o: &Object, dir: &str) -> Option<i64> {
+pub(super) fn terminal_node(o: &Object, dir: &str) -> Option<i64> {
     o.get(&format!("ramp_terminal_{dir}"))
         .and_then(|t| t.get("node"))
         .and_then(Value::as_i64)
@@ -432,6 +409,9 @@ fn terminal_node(o: &Object, dir: &str) -> Option<i64> {
 /// of travel. An old record signed both ways (as every record was before
 /// the carriageways were read apart) matches one fresh record each way;
 /// otherwise one to one.
+/// Added to a renumbered pair's gap, so every exact pair is taken first.
+const RENUMBERED: f64 = 100.0;
+
 fn match_records(old: &[(usize, &Object, f64)], fresh: &[Fresh]) -> Vec<(usize, usize)> {
     let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
     for (oi, o, mi) in old {
@@ -443,13 +423,17 @@ fn match_records(old: &[(usize, &Object, f64)], fresh: &[Fresh]) -> Vec<(usize, 
             }
             let fr = bare_ref(&f.record);
             let gap = (mi - f.at_mi).abs();
-            let ok = if r.is_empty() {
-                fr.is_empty() && gap <= 1.0
+            // An exact number first; then a renumbered side of the same
+            // interchange (the old 194 is now 194A), never past the spacing.
+            let rank = if r.is_empty() {
+                (fr.is_empty() && gap <= 1.0).then_some(gap)
+            } else if r == fr {
+                (gap <= 5.0).then_some(gap)
             } else {
-                r == fr && gap <= 5.0
+                (same_base(&r, &fr) && gap <= MIN_EXIT_SPACING_MI).then_some(RENUMBERED + gap)
             };
-            if ok {
-                pairs.push((gap, *oi, fi));
+            if let Some(rank) = rank {
+                pairs.push((rank, *oi, fi));
             }
         }
     }
@@ -537,7 +521,6 @@ pub fn merge(
             clear
         })
         .collect();
-    let pairs = match_records(&read, &fresh);
     // An old exit the read did not find again, but that a road stop or a
     // street chain is keyed to, stays whole until those are re-baked from
     // the same extract; a fresh exit crowding it gives way.
@@ -547,6 +530,15 @@ pub fn merge(
                 .iter()
                 .any(|d| terminal_node(o, d).is_some_and(|n| chain_terminals.contains(&n)))
     };
+    // A renumbered side takes an old exit's place only where nothing is
+    // keyed to the old number: a stop names its exit (Love's by Santa Ana
+    // at 107C is not at 107A).
+    let mut pairs = match_records(&read, &fresh);
+    pairs.retain(|(oi, fi)| {
+        read.iter()
+            .find(|(i, _, _)| i == oi)
+            .is_none_or(|(_, o, mi)| bare_ref(o) == bare_ref(&fresh[*fi].record) || !keyed(o, *mi))
+    });
     // An old numbered exit the read produced no exit for, by number, on the
     // whole leg, while the extract still maps a junction with that number
     // near its place, stays whole too: the read lost it (the 2-mile spacing

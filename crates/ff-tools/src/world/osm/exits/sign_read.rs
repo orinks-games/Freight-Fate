@@ -213,28 +213,80 @@ pub fn has_own_ramp(topo: &Topo, exit: &ExitNodes, snapper: &Snapper) -> bool {
     exit.nodes.iter().any(|(node, lat, lon)| {
         let travel = travel_heading(snapper, exit.ways, *lat, *lon);
         own_ramp(topo, snapper, *lat, *lon, travel).is_some()
-            || !branch_ramps(topo, *node, snapper).is_empty()
+            || !branch_ramps(topo, *node, snapper, true).is_empty()
     })
 }
 
 /// A motorway-tagged branch leaving the junction that is an exit ramp: it
 /// carries sign tags and ends off the leg's line.
-fn branch_ramps<'t>(topo: &'t Topo, node: i64, snapper: &Snapper) -> Vec<&'t LinkWay> {
+/// `onward`: look past the branch's first way into the motorway it runs on
+/// into, to tell an exit is there; the sign is read only off a branch that
+/// parts from the line on its own (a bare "2" off Toronto's Gardiner at
+/// exit 145 is the road the branch becomes, not the sign).
+fn branch_ramps<'t>(
+    topo: &'t Topo,
+    node: i64,
+    snapper: &Snapper,
+    onward: bool,
+) -> Vec<&'t LinkWay> {
     topo.branches
         .get(&node)
         .into_iter()
         .flatten()
         .filter(|b| {
-            b.refs
-                .last()
-                .and_then(|n| topo.locs.get(n))
-                .is_some_and(|(lat, lon)| {
+            // Any node of it, or of the motorway it runs on into, well off
+            // the line: a branch's first way can end before the roads part
+            // far (I-880 leaving I-80 at Council Bluffs, I-84 leaving I-15
+            // at Ogden).
+            let reach = if onward {
+                branch_reach(topo, &b.refs)
+            } else {
+                b.refs.clone()
+            };
+            reach.into_iter().any(|n| {
+                topo.locs.get(&n).is_some_and(|(lat, lon)| {
                     snapper
                         .snap(*lat, *lon)
                         .is_none_or(|s| s.dist_m > BRANCH_LEAVES_M)
                 })
+            })
         })
         .collect()
+}
+
+/// How far along a branch and the motorway it runs on into it is looked
+/// at, in metres: a ramp's length. Farther on, any road leaves a leg's
+/// line somewhere. Assumed: a long ramp.
+const BRANCH_REACH_M: f64 = 1500.0;
+
+/// A branch's nodes, then those of the motorway ways it runs on into, as
+/// far as [`BRANCH_REACH_M`] from its start.
+fn branch_reach(topo: &Topo, refs: &[i64]) -> Vec<i64> {
+    let at = |n: &i64| topo.locs.get(n).copied();
+    let mut out: Vec<i64> = Vec::new();
+    // (node, metres from the branch's start), walked depth first.
+    let mut walk: Vec<(Vec<i64>, f64)> = vec![(refs.to_vec(), 0.0)];
+    let mut seen: HashSet<i64> = HashSet::new();
+    while let Some((way, mut done)) = walk.pop() {
+        let mut prev = way.first().and_then(at);
+        for n in &way {
+            if let (Some(a), Some(b)) = (prev, at(n)) {
+                done += haversine_m(a.0, a.1, b.0, b.1);
+                prev = Some(b);
+            }
+            if done > BRANCH_REACH_M {
+                break;
+            }
+            out.push(*n);
+        }
+        let Some(&last) = way.last() else { continue };
+        if done <= BRANCH_REACH_M && seen.insert(last) {
+            for next in topo.motorway_onward.get(&last).into_iter().flatten() {
+                walk.push((next.clone(), done));
+            }
+        }
+    }
+    out
 }
 
 /// The exit's signs: places from the `destination` and
@@ -261,7 +313,7 @@ pub fn signs(
                     }
                 }
             }
-            None => ramps.extend(branch_ramps(topo, *node, snapper)),
+            None => ramps.extend(branch_ramps(topo, *node, snapper, false)),
         }
     }
     sign_of(&ramps, lang)
