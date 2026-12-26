@@ -1073,25 +1073,71 @@ fn test_hearken_one_shots_play_to_their_end() {
 
 #[test]
 fn test_hearken_fading_loops_stay_alive_during_fade() {
-    let Some(mut r) = recordings_rig() else {
-        return;
-    };
-    r.engine.set_weather_with(Some("weather/rain_light"), 0.8);
-    assert!(!r.hearken().loop_channels().is_empty());
-    let channel = r.channel("weather/rain_light");
-    r.engine.set_weather(None); // 1200 ms fade-out
+    let key = "weather/test_mixer_fade";
+    ff_core::assets_pack::register_generated_sound(key, sine_wav(0.1, 1), "wav");
+    let mut r = hearken_rig();
+    r.engine.set_weather_with(Some(key), 0.8);
+    ff_core::assets_pack::unregister_generated_sound(key);
+    let channel = r.channel(key);
+    let sound = r
+        .hearken()
+        .pool()
+        .live()
+        .into_iter()
+        .find(|live| live.key == key)
+        .expect("weather loop is live")
+        .sound;
+
+    r.engine.update(1.2); // Finish the fade-in before measuring the fade-out.
+    let full_gain = r.rec.last_mix(channel).unwrap().gain;
+    assert!(full_gain > 0.0);
+
+    r.engine.set_weather(None);
     assert!(r.hearken().loop_channels().is_empty());
-    // The device owns the fade: a stop over 1200 ms, never a cut.
-    assert!(r
-        .rec
-        .calls()
-        .iter()
-        .any(|call| matches!(call, Call::Stop { channel: c, fade_ms: 1200 } if *c == channel)));
+    assert!(r.hearken().pool().is_playing(sound));
+    assert_eq!(r.rec.last_mix(channel).unwrap().gain, full_gain);
+
+    let mut previous_gain = full_gain;
+    for frame in 1..=23 {
+        // The game requests no rain every frame. This must leave the
+        // original fade progressing and the outgoing source alive.
+        r.engine.set_weather(None);
+        r.engine.update(0.05);
+        let gain = r.rec.last_mix(channel).unwrap().gain;
+        assert!(gain > 0.0 && gain < previous_gain, "frame {frame}: {gain}");
+        assert!(r.rec.is_playing(channel));
+        assert!(r.hearken().pool().is_playing(sound));
+        if frame == 12 {
+            assert!((gain / full_gain - std::f32::consts::FRAC_1_SQRT_2).abs() < 1e-5);
+        }
+        previous_gain = gain;
+    }
+    let stop_calls = |calls: Vec<Call>| {
+        calls
+            .into_iter()
+            .filter(|call| matches!(call, Call::Stop { channel: c, .. } if *c == channel))
+            .collect::<Vec<_>>()
+    };
+    assert!(stop_calls(r.rec.calls()).is_empty());
+
+    r.engine.set_weather(None);
+    r.engine.update(0.051); // Cross 1200 ms total.
+    assert!(!r.rec.is_playing(channel));
+    assert!(!r.hearken().pool().is_playing(sound));
     assert!(!r
-        .rec
-        .calls()
+        .hearken()
+        .pool()
+        .live()
         .iter()
-        .any(|call| matches!(call, Call::Stop { channel: c, fade_ms: 0 } if *c == channel)));
+        .any(|live| live.sound == sound));
+    assert!(r.rec.last_mix(channel).unwrap().gain < 1e-6);
+    assert_eq!(
+        stop_calls(r.rec.calls()),
+        [Call::Stop {
+            channel,
+            fade_ms: 0,
+        }]
+    );
 }
 
 #[test]
