@@ -175,10 +175,13 @@
 
 ### Improved
 
+- **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
+- **Before you sleep in the cab, you hear how much fuel you’ll use.** Leaving heat or air conditioning off in extreme weather makes sleep less restful.
 - **The APU now runs the cab fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z to change fan speed.
 - **Refrigerated loads warm and cool with the weather.** Hear the trailer unit work behind you and press Tab to check the temperature and whether it’s cooling, heating or holding.
 - **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
-- **Each truck has its own diesel sound at idle and under load.** The starter and shutdown match the engine family.
+- **Each truck has its own diesel sound at idle and under load.** You can hear the starter turn over more clearly before the engine catches.
+- **The tires hum at highway speeds and throw up spray on wet roads.** You can hear distant traffic build on a busy freeway.
 - **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
 
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.

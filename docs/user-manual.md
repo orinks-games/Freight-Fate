@@ -603,11 +603,11 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | 1 / 2 / 3 | Right bumper plus right stick click steps to the next stage | Select the engine brake stage, two, four, or six cylinders of retard, while it is on. With the engine brake off these keys do nothing. |
 | H | Left stick click, hold | Hold to sound the air horn. A long blast uses a little air. At 70 psi the horn cuts out to save air for the brakes. Once pressure builds, press again. |
 | Z | Not on the controller | Lower or raise the driver window. With it down you hear the wind rush in, the road louder, and the birds, insects or river outside clearly on your side; with it up they are muffled. It closes again at the start of every drive. |
-| Alt+Z | Not on the controller | Cycle the cab fan through off, low, medium and high. The engine or the auxiliary power unit (APU) must be running. |
-| Shift+Z | Not on the controller | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
-| Alt+W | Not on the controller | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
-| Alt+R | Not on the controller | Turn the trailer reefer unit on or off. Only cold freight uses it. |
-| Alt+U | Not on the controller | Turn the APU on or off. It can run the cab fan, heat and air conditioning while the main engine is off. |
+| Alt+Z | Pause, Driving commands, Truck | Cycle the cab fan through off, low, medium and high. The engine or the auxiliary power unit (APU) must be running. |
+| Shift+Z | Pause, Driving commands, Truck | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
+| Alt+W | Pause, Driving commands, Truck | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
+| Alt+R | Pause, Driving commands, Truck | Turn the trailer reefer unit on or off. Only cold freight uses it. |
+| Alt+U | Pause, Driving commands, Truck | Turn the APU on or off. It can run the cab fan, heat and air conditioning while the main engine is off. |
 | Space | B | Report speed, gear, and the active speed-control mode and cruise speed when speed control is on. RPM is added with a manual transmission, and air pressure or the parking brake only when they need attention. With the signal set for an exit, it ends with that exit and how far away it is. Tab has the full air and brake readings. |
 | S | Right bumper plus X | Report the posted speed limit here, the zone if any, and how far over you are. In bend country it adds the bend's advisory speed, since the posted limit and the yellow diamond are different numbers on a real road. On a delivery ramp that ends at a traffic light, S answers with the light and the distance to the stop bar instead, since the light is the law there. |
 | D | Driving commands | Report one safe-speed number for right now. Weather grip, a steep downgrade, and the next bend are already baked into the number. On an exit ramp it is the exit speed. |
@@ -762,6 +762,8 @@ With the default steering guide, steer toward the side the engine leans. If lane
 
 The steering guide tells you which way to correct; road noise tells you where the truck sits. Road noise on the right means you're right of center. You can reverse the steering-guide convention in settings or move it from the engine to a soft tone with Lane guide sound. I adds a continuous lane-position tock with partial lane keeping or lane keeping off.
 
+At highway speeds you hear a higher hum over the rumble of the tires. It follows the wheels, so it stays steady when you change gear at the same road speed. On a wet road you can still hear spray for a while after the rain stops.
+
 Listen for warning-bar thuds before a hairpin. A side marker thump means a tire has crossed the line. Rumble-strip stutter, then buzz, then gravel tells you you're moving farther off the road on that side. Correct gently. Hard braking with the trailer wheels in dirt can make recovery worse.
 
 On an undivided road, crossing the centerline puts you into opposing traffic. At the bend's end, the verdict tells you whether you held your line, caught the edge, or entered too fast.
@@ -867,7 +869,9 @@ Local streets have their own limits and corner calls. Each corner is called with
 
 ### Stop services
 
-Once you're fully stopped at a supported stop, T opens its services; on a controller, hold the right bumper and press D-pad down. Depending on the location, you can buy fuel or food, shower, take a break, sleep, arrange repairs, weigh at a CAT Scale, walk around the truck, check in for inspection, request roadside help, or save. Public rest areas often have neither fuel nor repair. Even when a lot is full, you may still be able to buy diesel.
+At a truck stop, travel center, public rest area or truck parking lot, the parking brake sets and you stay in the cab. You can switch off the engine with E, run the APU with Alt+U and check the reefer with Tab under Route. On a controller, open Pause, then Driving commands, then Truck to change the equipment.
+
+Press T when you're ready for services. On a controller, hold the right bumper and press D-pad down. Depending on the location, you can buy fuel or food, shower, take a break, sleep, arrange repairs, weigh at a CAT Scale, walk around the truck, check in for inspection, request roadside help, or save. Public rest areas often have neither fuel nor repair. Even when a lot is full, you may still be able to buy diesel.
 
 A meal or coffee can reduce fatigue for a while. A half-hour meal also meets the break requirement. Fueling may earn a free shower at that visit. Food and showers come out of your own pocket; a company pays for equipment care. Some supported stops offer loyalty rewards you can spend there.
 
@@ -993,6 +997,10 @@ Any 30 minutes in a row away from the wheel meet the break, including loading or
 Time in the truck on the road counts as work, stopped or moving. That includes a wait with the parking brake set. Moving the truck for work counts even when you drive without a trailer. Rest taken from a stop's menu or at the terminal counts toward your 10 hours, and under Realistic toward your restart. In the Relaxed and Standard driving modes, a wait with the parking brake set runs the clock faster. When an hours notice comes due, the clock drops back to normal speed. Set the brake again to resume the wait.
 
 Ten hours of sleep reset your hours. At supported parking you can also use two, three, seven or eight hours in the berth to make an 8 and 2 or a 7 and 3 split. Under Realistic hours of service the long half pauses your work day. The short half counts until you complete the pair, and then the game works out your work day again from the rests. A nap that isn't part of a split doesn't reset your hours. Under Realistic its description says when your work day ends.
+
+Before you sleep in the cab, listen to the equipment and fuel estimate. Confirm to sleep, or go back to change what you leave running. The engine, APU and reefer draw from the same tank. If you run out, the fan and reefer lose power. Cold freight can warm up or freeze.
+
+In very hot or cold weather you recover less from fatigue for the time you spend without cooling or heat. Set the fan speed and mode and leave the engine or APU running to power it. Your hours of service still count the full rest.
 
 If you run out of hours away from a stop, see [emergency shoulder sleep](#fatigue). Check your hours again when traffic or weather slows you down.
 
@@ -1316,7 +1324,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
 | Outside sounds volume | Birds by day, insects at night, and the rivers you pass. Raising the driver window muffles them. |
-| Road noise volume | The steady sound of the tires on the road. It rises with speed. |
+| Road noise volume | The roll of the tires, the hum at highway speeds and the spray on wet pavement. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
 | Engine sound | Truck-specific is the default. It matches the diesel to your truck and blends idle, low revs, pulling and high revs as the load changes. Recorded Mack plays the same stereo Mack cab recordings in every truck. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
