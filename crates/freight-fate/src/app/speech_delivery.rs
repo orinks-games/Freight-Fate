@@ -60,6 +60,11 @@ macro_rules! transcript {
 mod hold;
 pub(crate) use hold::{EventLine, HeldEvent, VoiceWatch};
 
+enum Backlog {
+    FlushIfStale,
+    QueueBehindVoice,
+}
+
 /// How many hand-backs `GameContext::handed_back` keeps. An audit trail for a
 /// bench run, not a history: a long session must not grow it without end.
 const HANDED_BACK_KEPT: usize = 512;
@@ -811,12 +816,12 @@ impl GameContext {
             self.hold_event(line);
             return;
         }
-        self.deliver_event(line);
+        self.deliver_event(line, Backlog::FlushIfStale);
     }
 
     /// Hand a road line to the voice now: the pacer's verdict, the speech
     /// call, the receipt, the duck, the hand-back, and message review.
-    pub(crate) fn deliver_event(&mut self, line: EventLine) {
+    fn deliver_event(&mut self, line: EventLine, backlog: Backlog) {
         let EventLine {
             text,
             priority,
@@ -842,6 +847,9 @@ impl GameContext {
                 cut = self
                     .event_pacer
                     .note_interrupt(&text, priority, protect, valid);
+            } else if matches!(backlog, Backlog::QueueBehindVoice) {
+                self.event_pacer
+                    .note_queued(&text, priority, protect, valid);
             } else if self
                 .event_pacer
                 .should_flush(&text, priority, protect, valid)

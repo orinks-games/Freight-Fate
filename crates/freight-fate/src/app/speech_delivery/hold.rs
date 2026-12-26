@@ -19,7 +19,7 @@ use ff_core::message_log::MessageCategory;
 
 use crate::speech::{Cut, EventPriority, Protect, Valid};
 
-use super::{GameContext, TRANSCRIPT_TARGET};
+use super::{Backlog, GameContext, TRANSCRIPT_TARGET};
 
 /// How long an `Important` line may wait before its moment has passed.
 /// Longer than chatter's budget, so a road instruction outlasts a readout
@@ -145,7 +145,7 @@ impl GameContext {
         }
         if !self.event_pacer.voice_reporting() {
             while let Some(held) = self.held_events.pop_front() {
-                self.deliver_event(held.line);
+                self.deliver_event(held.line, Backlog::FlushIfStale);
             }
             return;
         }
@@ -156,7 +156,7 @@ impl GameContext {
         }
         if let Some(index) = self.next_held_index() {
             if let Some(held) = self.held_events.remove(index) {
-                self.deliver_event(held.line);
+                self.deliver_event(held.line, Backlog::FlushIfStale);
             }
         }
     }
@@ -214,7 +214,8 @@ impl GameContext {
     }
 
     /// A `Critical` or kept line held past `HELD_CRITICAL_MAX_S` goes now,
-    /// queued behind whatever the voice is saying.
+    /// queued behind whatever the voice is saying. Flushing here would cut
+    /// the very speech these overdue lines are meant to wait behind.
     fn release_overdue_critical(&mut self) {
         let now = self.event_pacer.now();
         let overdue = self.held_events.iter().position(|held| {
@@ -223,7 +224,7 @@ impl GameContext {
         });
         if let Some(index) = overdue {
             if let Some(held) = self.held_events.remove(index) {
-                self.deliver_event(held.line);
+                self.deliver_event(held.line, Backlog::QueueBehindVoice);
             }
         }
     }
