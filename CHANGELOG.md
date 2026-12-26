@@ -208,7 +208,7 @@
 - **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
 - **The engine sounds steadier on the highway near 1,850 RPM.** You’ll hear more low rumble pulling a heavy load.
 - **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
-- **The turbo whistle rises under load.** Roll down the driver’s window to hear more air escape on shifts.
+- **Turbocharged trucks have a whistle tuned to their engine and a softer rush of air when you ease off the throttle.** Lower the window to hear more from the driver’s seat. In the outside views, moving the window leaves the engine, tires and weather at the same level.
 - **You can hear the engine rev against the parking brake without the turbo winding up.**
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
 - **Freezing rain makes sharper taps on the glass and roof.** The sound changes smoothly as the storm passes.
