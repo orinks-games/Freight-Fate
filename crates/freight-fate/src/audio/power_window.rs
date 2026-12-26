@@ -7,12 +7,12 @@ use super::hearken_clips::{pcm16_samples, CAB_SAMPLE_RATE};
 use super::WINDOW_TRAVEL_TAIL;
 
 const KEYS: [&str; 6] = [
-    "lower_switch",
-    "lower",
-    "bottom",
-    "raise_switch",
-    "raise",
-    "seal",
+    "cab/window_lower_switch",
+    "cab/window_lower",
+    "cab/window_bottom",
+    "cab/window_raise_switch",
+    "cab/window_raise",
+    "cab/window_seal",
 ];
 
 fn uses_power_window(truck: &str) -> bool {
@@ -32,7 +32,8 @@ impl PowerWindow {
         if !uses_power_window(truck) {
             return None;
         }
-        Self::load_with(|name| {
+        Self::load_with(|key| {
+            let name = key.strip_prefix("cab/window_")?;
             asset_bytes(&format!("controls/power_window/{name}"), &["wav"]).map(|(bytes, _)| bytes)
         })
     }
@@ -42,13 +43,13 @@ impl PowerWindow {
         let tail = WINDOW_TRAVEL_TAIL
             .resolve(Some(f64::from(CAB_SAMPLE_RATE)))
             .ok()?;
-        for name in KEYS {
-            let bytes = read(name)?;
+        for key in KEYS {
+            let bytes = read(key)?;
             let frame_count = [1, 2].into_iter().find_map(|channels| {
                 let samples = pcm16_samples(&bytes, channels)?;
                 Some(samples.len() / (usize::from(channels) * 2))
             })?;
-            if matches!(name, "raise" | "lower")
+            if matches!(key, "cab/window_raise" | "cab/window_lower")
                 && frame_count as f64 / f64::from(CAB_SAMPLE_RATE) < tail.end_s
             {
                 return None;
@@ -61,8 +62,7 @@ impl PowerWindow {
     }
 
     pub(super) fn clip(&self, key: &str) -> Option<&Arc<[u8]>> {
-        let name = key.strip_prefix("cab/window_")?;
-        let index = KEYS.iter().position(|&candidate| candidate == name)?;
+        let index = KEYS.iter().position(|&candidate| candidate == key)?;
         Some(&self.0[index])
     }
 }
@@ -92,7 +92,10 @@ mod tests {
         }
         let long: Arc<[u8]> = ff_core::wav::pcm16_wav(&vec![0; 110_400], 1, CAB_SAMPLE_RATE).into();
         let short: Arc<[u8]> = ff_core::wav::pcm16_wav(&[0; 48], 1, CAB_SAMPLE_RATE).into();
-        assert!(PowerWindow::load_with(|key| (key != "seal").then(|| Arc::clone(&long))).is_none());
+        assert!(
+            PowerWindow::load_with(|key| (key != "cab/window_seal").then(|| Arc::clone(&long)))
+                .is_none()
+        );
         assert!(PowerWindow::load_with(|_| Some(Arc::clone(&short))).is_none());
         assert!(PowerWindow::load_with(|_| Some(Arc::clone(&long))).is_some());
     }

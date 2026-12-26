@@ -27,13 +27,11 @@ pub(super) struct BankTurbo {
 
 impl BankTurbo {
     fn load(bank: Bank) -> Self {
-        let load = |name| {
-            let key = format!("{}/{name}", bank.family());
-            asset_bytes(&key, &["ogg"]).map(|(bytes, _)| bytes)
-        };
+        let family = bank.family();
+        let load = |key: &str| asset_bytes(key, &["ogg"]).map(|(bytes, _)| bytes);
         Self {
-            boost: load("boost"),
-            unload: load("unload"),
+            boost: load(&format!("{family}/boost")),
+            unload: load(&format!("{family}/unload")),
         }
     }
 
