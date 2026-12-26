@@ -67,6 +67,12 @@ impl FfClips {
     /// An effect or loop: the bytes BASS played for `key`, and their
     /// extension.
     pub fn sfx(key: &str) -> Option<AssetBytes> {
+        // Retain the spool channel, window filtering and old-pack fallback.
+        if key == ff_core::sim::turbo::TURBO_SPOOL_KEY {
+            if let Some(clip) = asset_bytes("vehicle/cab_turbine", &["ogg"]) {
+                return Some(clip);
+            }
+        }
         playback_bytes(key, SFX_EXTENSIONS)
     }
 

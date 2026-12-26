@@ -11,7 +11,9 @@ fn test_manual_clutch_out_ducks_load_but_keeps_live_revs() {
     harness.with_drive(|drive, _| {
         let truck = drive.truck_mut();
         truck.set_air_ready(false);
-        truck.velocity_mps = 11.0;
+        truck.engine_on = true;
+        // Fifth at 11 m/s exceeds governed RPM and cuts fuel on engagement.
+        truck.velocity_mps = 6.5;
         truck.transmission.automatic = false;
         truck.transmission.gear = 5;
         truck.transmission.clutch = 1.0; // pedal down
@@ -88,7 +90,34 @@ fn free_revs_in_neutral_or_parked_in_gear_keep_pitch_without_boost() {
     assert!(loops(&log)
         .iter()
         .any(|call| matches!(call, LoopCall::Start(CH_TURBO, ..))));
-    assert_eq!(last_rpm(&log), (1800.0, 1.0));
+    let (rpm, load) = last_rpm(&log);
+    assert_eq!(rpm, 1800.0);
+    assert!(load > 0.0 && load < 1.0, "traction-limited launch: {load}");
+    assert!(close(
+        load,
+        harness.read_drive(|d| d.truck().transmitted_load())
+    ));
+}
+
+#[test]
+fn governor_unloads_engine_at_unchanged_speed_revs_and_pedal() {
+    let (mut harness, log) = a_drive("Governor");
+    harness.with_drive(|drive, _| {
+        let t = drive.truck_mut();
+        t.set_air_ready(false);
+        t.engine_on = true;
+        t.transmission.gear = 9;
+        t.velocity_mps = 20.0;
+        t.rpm = t.specs.peak_torque_rpm;
+        t.throttle = 0.8;
+        t.speed_cap_mph = None;
+    });
+    update_audio(&mut harness, 0.0);
+    let (rpm, pulling) = last_rpm(&log);
+    assert!(close(pulling, 0.8));
+    harness.with_drive(|drive, _| drive.truck_mut().speed_cap_mph = Some(40.0));
+    update_audio(&mut harness, 0.0);
+    assert_eq!(last_rpm(&log), (rpm, 0.0));
 }
 
 #[test]
@@ -97,8 +126,10 @@ fn test_engine_audio_load_tracks_manual_throttle_smoothly() {
     harness.with_drive(|drive, _| {
         let truck = drive.truck_mut();
         truck.set_air_ready(false);
-        truck.velocity_mps = 11.0;
-        truck.transmission.gear = 5;
+        truck.engine_on = true;
+        truck.velocity_mps = 20.0;
+        truck.transmission.gear = 9;
+        truck.rpm = truck.specs.peak_torque_rpm;
         truck.transmission.automatic = false;
         truck.transmission.shift_timer = 0.0;
         drive.engine_audio_throttle = 0.5;
@@ -110,8 +141,7 @@ fn test_engine_audio_load_tracks_manual_throttle_smoothly() {
     update_audio(&mut harness, 0.1);
     let falling = last_rpm(&log).1;
 
-    // Raw throttle still controls audible load, but the filter prevents an
-    // immediate gain step for a cruise correction.
+    // At peak torque with full grip, pedal and transmitted load agree.
     let step = 0.1 / ENGINE_LOAD_SMOOTH_S;
     assert!(close(rising, 0.5 + (0.75 - 0.5) * step), "{rising}");
     assert!(close(falling, rising + (0.25 - rising) * step), "{falling}");

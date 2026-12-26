@@ -260,6 +260,12 @@ impl HearkenBackend {
         true
     }
 
+    fn start_cab_diesel(&mut self) {
+        if self.cab_diesel.is_none() && !self.engine_bands.is_empty() {
+            self.cab_diesel = self.start_engine_loop("cab/diesel");
+        }
+    }
+
     fn start_running_engine(&mut self, entry: EngineLoopEntry) {
         let initial_gain_ms = match entry {
             EngineLoopEntry::AfterIgnition => {
@@ -293,6 +299,7 @@ impl HearkenBackend {
                 self.start_engine_bands(&stereo_bands());
             }
             self.engine_stereo_ring = !self.engine_bands.is_empty();
+            self.start_cab_diesel();
             if !self.engine_stereo_ring {
                 log::error!("Licensed stereo engine ring could not be started");
             }
@@ -326,6 +333,7 @@ impl HearkenBackend {
                 if matches!(self.engine_ignition, IgnitionPlayback::CabIdleRise { .. })
                     && !self.engine_bands.is_empty()
                 {
+                    self.start_cab_diesel();
                     self.set_engine_rpm(rpm, load);
                 } else {
                     // The fallback may also be needed if the device lost a
@@ -374,6 +382,9 @@ impl HearkenBackend {
                 self.audio.stop(band.sound, fade_ms);
             }
         }
+        if let Some(sound) = self.cab_diesel.take() {
+            self.audio.stop(sound, fade_ms);
+        }
         if let Some(sound) = self.engine_sound.take() {
             self.audio.stop(sound, fade_ms);
         }
@@ -407,6 +418,7 @@ impl HearkenBackend {
             .iter()
             .map(|band| band.sound)
             .chain(self.engine_sound)
+            .chain(self.cab_diesel)
             .collect();
         for sound in sounds {
             self.audio.set_pan_over(sound, self.engine_pan as f32, 0);
@@ -452,6 +464,22 @@ impl HearkenBackend {
             } else {
                 STEREO_RATE_SLIDE_MS
             };
+            // Keep the firing rhythm audible for manual shifts. The steadier
+            // cab rumble carries idle, then yields to the recorded pull bands.
+            let mut level = level;
+            if let Some(sound) = self.cab_diesel {
+                if self.audio.is_playing(sound) {
+                    let fade = ((1450.0 - rpm) / 450.0).clamp(0.0, 1.0);
+                    let angle = fade * (1.36 - 0.20 * throttle.clamp(0.0, 1.0));
+                    let rate = (rpm / 850.0).clamp(0.86, 1.35);
+                    self.audio.set_pitch_over(sound, rate as f32, rate_ms);
+                    self.audio
+                        .set_volume_over(sound, (level * angle.sin()) as f32, gain_ms);
+                    level *= angle.cos();
+                } else {
+                    self.cab_diesel = None;
+                }
+            }
             if !self.engine_ladder.is_empty() {
                 self.apply_ladder_rpm(
                     rpm,
@@ -507,6 +535,9 @@ impl HearkenBackend {
                 band.last_volume = volume;
             }
             if failed {
+                if let Some(sound) = self.cab_diesel.take() {
+                    self.audio.stop(sound, 0);
+                }
                 for band in self.engine_bands.drain(..) {
                     self.audio.stop(band.sound, 0);
                 }

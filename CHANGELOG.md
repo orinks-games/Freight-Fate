@@ -175,6 +175,8 @@
 
 ### Improved
 
+- A steadier diesel rumble blends into the cab at low revs. The engine, turbo and rear axle ease off when traction limits the pull or the governor cuts fuel, even with the accelerator held down.
+
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
 - **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
 - **The engine sounds steadier on the highway near 1,850 RPM.** You’ll hear more low rumble pulling a heavy load.

@@ -47,6 +47,32 @@ impl TruckState {
         torque * ratio.abs() * self.specs.driveline_efficiency / self.specs.wheel_radius_m
     }
 
+    /// Fraction of rated crank torque transmitted to the road. Reflect the
+    /// grip-limited wheel force back through the gearbox, including reverse.
+    pub fn transmitted_load(&self) -> f64 {
+        let rated_force = self.specs.max_torque_nm
+            * self.transmission.drive_ratio().abs()
+            * self.specs.driveline_efficiency
+            / self.specs.wheel_radius_m;
+        if rated_force > 0.0 {
+            (self.drive_force().abs() / rated_force).clamp(0.0, 1.0)
+        } else {
+            0.0
+        }
+    }
+
+    /// Steady-speed demand on the same rated-torque scale as transmitted_load.
+    pub fn holding_load(&self) -> f64 {
+        if self.specs.max_torque_nm <= 0.0 {
+            return 0.0;
+        }
+        self.hold_throttle()
+            * self.torque_at(self.rpm)
+            * self.health_factor()
+            * self.engine_wear_factor()
+            / self.specs.max_torque_nm
+    }
+
     pub fn drive_force(&self) -> f64 {
         let force = self.drive_force_demand();
         if force == 0.0 {

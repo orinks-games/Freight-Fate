@@ -628,5 +628,54 @@ mod tests {
             }
             write_wav("03_cab_switches_over_engine.wav", &out);
         }
+
+        // Physics-driven listening pass, isolated from road noise and speech.
+        {
+            use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
+            use ff_core::sim::vehicle::TruckState;
+            let mut truck = TruckState::new(build_truck_specs("heavy_hauler", &NO_UPGRADES));
+            truck.transmission.automatic = true;
+            truck.start_engine();
+            truck.set_air_ready(false);
+            let mut engine = make_engine(0.0);
+            let mut turbo = TurboState::default();
+            let mut out = Vec::new();
+            let mut load = 0.0;
+            for tick in 0..360 {
+                truck.throttle = if (40..300).contains(&tick) { 0.95 } else { 0.0 };
+                truck.auto_shift();
+                truck.update(dt);
+                let torque = truck.transmitted_load();
+                let shifting = truck.transmission.shifting();
+                load += (torque - load) * dt / crate::states::driving_updates::ENGINE_LOAD_SMOOTH_S;
+                engine.update(dt);
+                engine.set_engine_rpm(truck.rpm, load);
+                let boost = turbo.step(TurboInput {
+                    engine_on: truck.engine_on,
+                    rpm: truck.rpm,
+                    idle_rpm: truck.specs.idle_rpm,
+                    max_rpm: truck.specs.max_rpm,
+                    throttle: torque,
+                    hold_throttle: truck.holding_load(),
+                    shifting,
+                    clutch_out: truck.transmission.in_neutral(),
+                    turbo_level: truck.specs.turbo_level,
+                    window_open: 0.0,
+                    dt,
+                });
+                if boost.spool_level > 0.0 {
+                    engine.start_loop(CH_TURBO, TURBO_SPOOL_KEY, boost.spool_level, TURBO_FADE_MS);
+                    engine.set_loop_rate(CH_TURBO, boost.spool_rate);
+                } else {
+                    engine.stop_loop(CH_TURBO, TURBO_FADE_MS);
+                }
+                if let Some(vol) = boost.blowoff_volume {
+                    engine.play(TURBO_BLOWOFF_KEY, vol, 0.0);
+                }
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            assert!(truck.speed_mph() > 5.0);
+            write_wav("04_diesel_launch.wav", &out);
+        }
     }
 }

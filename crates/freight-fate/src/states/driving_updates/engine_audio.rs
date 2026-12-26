@@ -340,7 +340,16 @@ impl DrivingState {
                 self.manual_engage_clunk_pending = false;
             }
         }
-        let target_load = self.trip.truck.throttle.clamp(0.0, 1.0);
+        let truck = &self.trip.truck;
+        let free_rev = truck.transmission.in_neutral() || truck.stationary_on_parking_brake();
+        let transmitted = truck.transmitted_load();
+        // With the clutch open the crank can still accelerate. Preserve
+        // rev-match feedback under the existing unloaded voice cap.
+        let target_load = if free_rev || shifting || manual_clutch_out {
+            truck.throttle.clamp(0.0, 1.0)
+        } else {
+            transmitted
+        };
         if dt <= 0.0 {
             // Direct callers and tests use a zero-length update to request an
             // immediate audio sync.
@@ -352,13 +361,17 @@ impl DrivingState {
         // At rest on the parking brake the simulation lets the engine
         // free-rev, even in gear. Keep the live pitch without a loaded
         // exhaust note or boost when the wheels are disconnected.
-        let truck = &self.trip.truck;
-        let free_rev = truck.transmission.in_neutral() || truck.stationary_on_parking_brake();
         let load_cap = if free_rev { SHIFT_LOAD_CAP } else { cap };
         let engine_load = self.engine_audio_throttle.min(load_cap);
         ctx.audio.set_engine_rpm_with(truck.rpm, engine_load);
-        self.update_turbo_audio(ctx, dt, shifting, manual_clutch_out || free_rev);
-        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out);
+        self.update_turbo_audio(
+            ctx,
+            dt,
+            shifting,
+            manual_clutch_out || free_rev,
+            transmitted,
+        );
+        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out, transmitted);
         ctx.audio.set_road_noise(self.trip.truck.velocity_mps);
 
         self.update_road_texture(ctx, dt);
@@ -519,6 +532,7 @@ impl DrivingState {
         dt: f64,
         shifting: bool,
         clutch_out: bool,
+        transmitted: f64,
     ) {
         let t = &self.trip.truck;
         let out = self.turbo.step(TurboInput {
@@ -526,8 +540,8 @@ impl DrivingState {
             rpm: t.rpm,
             idle_rpm: t.specs.idle_rpm,
             max_rpm: t.specs.max_rpm,
-            throttle: t.throttle,
-            hold_throttle: t.hold_throttle(),
+            throttle: transmitted,
+            hold_throttle: t.holding_load(),
             shifting,
             clutch_out,
             turbo_level: t.specs.turbo_level,
@@ -554,6 +568,7 @@ impl DrivingState {
         dt: f64,
         shifting: bool,
         clutch_out: bool,
+        transmitted: f64,
     ) {
         use ff_core::sim::driveline_whine::{
             DrivelineInput, DRIVELINE_FADE_MS, DRIVELINE_WHINE_KEY,
@@ -563,7 +578,7 @@ impl DrivingState {
             speed_mps: t.velocity_mps,
             wheel_radius_m: t.specs.wheel_radius_m,
             in_gear: !shifting && !clutch_out && !t.transmission.in_neutral(),
-            throttle: if t.engine_on { t.throttle } else { 0.0 },
+            throttle: transmitted,
             engine_brake: t.jake_retard_torque_nm() > 0.0,
             dt,
         });

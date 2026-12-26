@@ -469,7 +469,7 @@ fn turbocharger_spools_under_load_and_stays_silent_on_trainer_day_cab() {
     let (mut drive, log) = a_drive(&mut app, "Jacksonville", "Miami", 10.0);
     drive.trip.truck.specs = heavy;
     drive.trip.truck.set_air_ready(false);
-    drive.trip.truck.velocity_mps = 13.0;
+    drive.trip.truck.velocity_mps = 9.0; // sixth gear, below fuel cutoff
     drive.trip.truck.engine_on = true;
     drive.trip.truck.transmission.gear = 6;
     drive.trip.truck.rpm = 1_650.0;
@@ -490,6 +490,15 @@ fn turbocharger_spools_under_load_and_stays_silent_on_trainer_day_cab() {
         !plays(&log, "vehicle/turbo_blowoff").is_empty(),
         "expected vehicle/turbo_blowoff on lift-off"
     );
+
+    // A held pedal cannot sustain boost through a governor fuel cut.
+    drive.trip.truck.throttle = 0.95;
+    drive.trip.truck.speed_cap_mph = Some(15.0);
+    for _ in 0..40 {
+        drive.update_audio(&mut app.ctx, 0.1);
+    }
+    assert!(!log.borrow().loops.contains_key(&CH_TURBO));
+    drive.trip.truck.speed_cap_mph = None;
 
     // Trainer day cab has no audible turbo.
     drive.trip.truck.specs = trainer;
