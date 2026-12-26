@@ -454,6 +454,15 @@ impl Audio for AudioEngine {
     /// behavior -- on a clean clone.
     fn has_asset(&mut self, key: &str) -> bool {
         let key = Self::route_voice_key(key);
+        if key.starts_with("cab/window_")
+            && self
+                .hearken()
+                .and_then(|backend| backend.power_window.as_ref())
+                .and_then(|window| window.clip(key))
+                .is_some()
+        {
+            return true;
+        }
         if generated_sound(key).is_some() {
             // Synthesized cues are published after this engine was built, so a
             // miss cached before registration must never be the final answer.

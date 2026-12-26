@@ -40,6 +40,10 @@ struct CabAudition {
 
 impl CabAudition {
     fn new(keys: &'static [&'static str]) -> Self {
+        Self::for_truck(keys, None)
+    }
+
+    fn for_truck(keys: &'static [&'static str], truck: Option<&str>) -> Self {
         let (mut app, drive) = stage_drive();
         let (offline, mut backend) = Offline::open(OutputWidth::default());
         let sample = Rc::new(Cell::new(0));
@@ -53,6 +57,9 @@ impl CabAudition {
             true
         })));
         let mut engine = AudioEngine::with_backend(Box::new(backend));
+        if let Some(truck) = truck {
+            engine.select_truck_engine(truck);
+        }
         for key in keys {
             assert!(engine.has_asset(key), "missing cab audit recording {key}");
         }
@@ -101,6 +108,120 @@ impl CabAudition {
             writeln!(map, "{:.3} s  {key}", frame as f64 / f64::from(RATE)).unwrap();
         }
         std::fs::write(dir.join(format!("{stem}.txt")), map).expect("write cab control map");
+    }
+}
+
+const WINDOW_KEYS: &[&str] = &[
+    "cab/window_lower_switch",
+    "cab/window_lower",
+    "cab/window_bottom",
+    "cab/window_raise_switch",
+    "cab/window_raise",
+    "cab/window_seal",
+];
+
+#[test]
+fn modern_and_older_windows_reverse_using_the_selected_mechanism() {
+    use crate::audio::backend::AudioBackend;
+    use crate::audio::hearken_clips::FfClips;
+    use crate::audio::power_window::PowerWindow;
+    use hearken::audio::{Call, RecordingBackend};
+    use std::sync::Arc;
+
+    let modern: Arc<[u8]> = pcm16_wav(&vec![1_000; 110_400], 1, RATE).into();
+    for truck in ["interstate_condo", "old_longnose"] {
+        let (mut app, mut drive) = stage_drive();
+        let (backend, tape) = RecordingBackend::new();
+        let mut backend = HearkenBackend::with_backend(Box::new(backend));
+        backend.select_truck_engine(truck);
+        if truck == "interstate_condo" {
+            backend.power_window = PowerWindow::load_with(|_| Some(Arc::clone(&modern)));
+        }
+        backend.set_engine_voice_mode(ff_core::settings::EngineVoiceMode::Classic);
+        app.ctx.audio = Box::new(AudioEngine::with_backend(Box::new(backend)));
+
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Z));
+        drive.update_cab_audio(&mut app.ctx, 0.65);
+        assert!((0.1..0.9).contains(&drive.cab.glass()));
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Z));
+        drive.update_cab_audio(&mut app.ctx, 0.7);
+        assert_eq!(drive.cab.window(), Window::Up);
+
+        let mut plays = Vec::new();
+        for call in tape.calls() {
+            if let Call::Play {
+                key,
+                clip: Some(bytes),
+                ..
+            } = call
+            {
+                if WINDOW_KEYS.contains(&key.as_str()) {
+                    if truck == "interstate_condo" {
+                        assert_eq!(bytes, modern, "{key}");
+                    } else {
+                        assert_eq!(bytes, FfClips::sfx(&key).unwrap().0, "{key}");
+                    }
+                    plays.push(key);
+                }
+            }
+        }
+        assert_eq!(
+            plays,
+            [
+                "cab/window_lower_switch",
+                "cab/window_lower",
+                "cab/window_raise_switch",
+                "cab/window_raise",
+                "cab/window_seal",
+            ]
+        );
+        let motor = tape.channel_of("cab/window_lower").unwrap();
+        assert!(tape.calls().contains(&Call::Stop {
+            channel: motor,
+            fade_ms: 25
+        }));
+        assert_eq!(tape.last_mix(motor).unwrap().pan, -0.5);
+    }
+}
+
+#[test]
+fn render_window_mechanisms_when_requested() {
+    let Some(dir) = audit_dir() else {
+        return;
+    };
+    let dir = dir.join("window_mechanisms");
+    std::fs::create_dir_all(&dir).unwrap();
+    for (truck, electric) in [("old_longnose", false), ("interstate_condo", true)] {
+        let mut audit = CabAudition::for_truck(WINDOW_KEYS, Some(truck));
+        assert_eq!(
+            crate::audio::power_window::PowerWindow::load(truck).is_some(),
+            electric,
+            "{truck}: install the full recorded window set before this audition",
+        );
+        let update = DrivingState::update_cab_audio;
+        for (time, end) in [(0.5, Window::Down), (3.0, Window::Up)] {
+            audit.until(time, update);
+            audit
+                .drive
+                .handle_key_event(&mut audit.app.ctx, &InputEvent::key(Key::Z));
+            audit.until(time + 2.25, update);
+            assert_eq!(audit.drive.cab.window(), end);
+        }
+        audit.until(5.5, update);
+        audit
+            .drive
+            .handle_key_event(&mut audit.app.ctx, &InputEvent::key(Key::Z));
+        audit.until(6.25, update);
+        audit
+            .drive
+            .handle_key_event(&mut audit.app.ctx, &InputEvent::key(Key::Z));
+        audit.until(8.0, update);
+        assert_eq!(audit.drive.cab.window(), Window::Up);
+        audit.write(
+            &dir,
+            truck,
+            "Full down at 0.50 s, full up at 3.00 s, lower at 5.50 s, reverse at 6.25 s.",
+        );
     }
 }
 

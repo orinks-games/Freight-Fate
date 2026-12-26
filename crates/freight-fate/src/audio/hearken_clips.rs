@@ -158,6 +158,10 @@ impl ClipSource for FfClips {
 /// The cab overlay uses stereo PCM16 at 48 kHz. Read chunks so a WAV
 /// with producer metadata before its samples still works.
 fn cab_wav_samples(bytes: &[u8]) -> Option<&[u8]> {
+    pcm16_samples(bytes, 2)
+}
+
+pub(super) fn pcm16_samples(bytes: &[u8], channels: u16) -> Option<&[u8]> {
     if bytes.get(..4)? != b"RIFF" || bytes.get(8..12)? != b"WAVE" {
         return None;
     }
@@ -169,12 +173,16 @@ fn cab_wav_samples(bytes: &[u8]) -> Option<&[u8]> {
         let chunk = bytes.get(start..start.checked_add(size)?)?;
         match &header[..4] {
             b"fmt " => {
-                pcm = chunk.get(..4)? == [1, 0, 2, 0]
+                pcm = chunk.get(..2)? == [1, 0]
+                    && chunk.get(2..4)? == channels.to_le_bytes()
                     && chunk.get(4..8)? == CAB_SAMPLE_RATE.to_le_bytes()
-                    && chunk.get(12..16)? == [4, 0, 16, 0];
+                    && chunk.get(12..14)? == (channels * 2).to_le_bytes()
+                    && chunk.get(14..16)? == [16, 0];
             }
             b"data" => {
-                return (pcm && !chunk.is_empty() && chunk.len() % CAB_FRAME_BYTES == 0)
+                return (pcm
+                    && !chunk.is_empty()
+                    && chunk.len() % (usize::from(channels) * 2) == 0)
                     .then_some(chunk);
             }
             _ => {}

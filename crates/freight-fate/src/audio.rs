@@ -43,6 +43,7 @@ mod hearken_traffic;
 mod hearken_turbo;
 mod null;
 mod output;
+mod power_window;
 pub(crate) mod tire_bed;
 pub(crate) mod world_view;
 pub mod youtube;

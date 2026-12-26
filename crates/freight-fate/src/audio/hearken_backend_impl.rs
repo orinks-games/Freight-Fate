@@ -178,6 +178,11 @@ impl AudioBackend for HearkenBackend {
 
     fn select_truck_engine(&mut self, truck: &str) {
         let model = ff_core::models::trucks::truck_model(truck);
+        let selected = model.map(|model| model.key);
+        if self.selected_truck.as_deref() != selected {
+            self.stop_loop(super::super::CH_CAB_WINDOW, 25);
+            self.power_window = super::super::power_window::PowerWindow::load(truck);
+        }
         self.selected_truck = model.map(|model| model.key.to_owned());
         let room = super::super::hearken_powertrain::CabRoom::for_truck(model);
         self.powertrain.select(&mut self.audio, room);

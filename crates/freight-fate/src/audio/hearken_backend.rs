@@ -327,6 +327,7 @@ pub struct HearkenBackend {
     pub(super) engine_sound: Option<Sound>,
     pub(super) cab_diesel: Option<Sound>,
     pub(super) selected_truck: Option<String>,
+    pub(super) power_window: Option<super::power_window::PowerWindow>,
     pub(super) selected_bank: Option<super::diesel::Bank>,
     pub(super) running_bank: Option<super::diesel::Bank>,
     pub(super) bank_turbo: super::hearken_turbo::BankTurbo,
@@ -396,6 +397,7 @@ impl HearkenBackend {
             engine_sound: None,
             cab_diesel: None,
             selected_truck: None,
+            power_window: None,
             selected_bank: None,
             running_bank: None,
             bank_turbo: Default::default(),
@@ -509,10 +511,17 @@ impl HearkenBackend {
         if !self.sfx_allowed(key) {
             return None;
         }
-        Self::ordinary_sfx_bytes(key)
+        self.ordinary_sfx_bytes(key)
     }
 
-    fn ordinary_sfx_bytes(key: &str) -> Option<Arc<[u8]>> {
+    fn ordinary_sfx_bytes(&self, key: &str) -> Option<Arc<[u8]>> {
+        if let Some(clip) = self
+            .power_window
+            .as_ref()
+            .and_then(|window| window.clip(key))
+        {
+            return Some(Arc::clone(clip));
+        }
         let Some((data, _ext)) = FfClips::sfx(key) else {
             log::warn!("Missing sound: {key}");
             return None;
@@ -550,7 +559,7 @@ impl HearkenBackend {
                 return Some(sound);
             }
         }
-        let data = Self::ordinary_sfx_bytes(key)?;
+        let data = self.ordinary_sfx_bytes(key)?;
         let sound = self.audio.play_clip(key, data, bus, start);
         if sound == Sound::NONE {
             log::warn!("Could not play {key}");
