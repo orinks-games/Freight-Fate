@@ -12,6 +12,7 @@ use super::backend::Category;
 use super::hearken_backend::{bus_of, level, BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_loop_native, cab_loop_wav, cab_start_frames, CAB_SAMPLE_RATE};
 use super::hearken_ladder::ladder_loops;
+use super::hearken_powertrain::DIESEL_BUS;
 use super::{
     engine_band_weights, engine_load_gain, is_stereo_cab_loop, ENGINE_CLASSIC_LOOP_KEY,
     ENGINE_LOOP_GAIN, ENGINE_RESUME_FADE_S, ENGINE_RPM_IDLE, SFX_EXTENSIONS, STEREO_COAST_NATIVES,
@@ -163,7 +164,7 @@ impl HearkenBackend {
             let start = Start::ONCE.volume(level(&self.buses, Category::Engine, 1.0));
             if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::TruckSpecific
                 && !self.opening
-                && self.start_bank(Some((bus, start)))
+                && self.start_bank(Some(start))
             {
                 self.set_engine_rpm(self.engine_last_rpm, self.engine_last_throttle);
                 return;
@@ -410,12 +411,13 @@ impl HearkenBackend {
         }
         if shutdown_sound {
             if stereo_shutdown {
-                let bus = bus_of(Category::Engine);
+                let bank_bus = DIESEL_BUS;
+                let fallback_bus = bus_of(Category::Engine);
                 let start = Start::ONCE.volume(0.0).pan(self.engine_pan as f32);
-                let bank_sound = bank_stop.and_then(|key| self.start_sfx(key, bus, start));
+                let bank_sound = bank_stop.and_then(|key| self.start_sfx(key, bank_bus, start));
                 let bank_stop_used = bank_sound.is_some();
-                if let Some(sound) =
-                    bank_sound.or_else(|| self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, bus, start))
+                if let Some(sound) = bank_sound
+                    .or_else(|| self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, fallback_bus, start))
                 {
                     self.audio.set_volume_over(
                         sound,

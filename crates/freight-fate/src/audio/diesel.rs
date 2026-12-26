@@ -2,11 +2,11 @@
 //! revolutions at 1,200 rpm. Keep their playheads together through every
 //! shift, including when a layer is inaudible.
 use ff_core::engine_audio::IgnitionEvent;
-use hearken::audio::{Bus, LoopRegion, Sound, Start};
+use hearken::audio::{LoopRegion, Sound, Start};
 
-use super::backend::Category;
-use super::hearken_backend::{bus_of, BandRole, EngineBand, HearkenBackend};
+use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_start_frames, CAB_SAMPLE_RATE};
+use super::hearken_powertrain::DIESEL_BUS;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Bank {
@@ -156,7 +156,7 @@ fn weights(rpm: f64, load: f64) -> [f64; 4] {
 }
 
 impl HearkenBackend {
-    pub(super) fn start_bank(&mut self, starter: Option<(Bus, Start)>) -> bool {
+    pub(super) fn start_bank(&mut self, starter: Option<Start>) -> bool {
         let Some(bank) = self.selected_bank else {
             return false;
         };
@@ -204,10 +204,10 @@ impl HearkenBackend {
                 Some(name)
             });
         let mut starts = Vec::with_capacity(6);
-        if let Some((bus, start)) = starter {
-            starts.push((bank.starter(), bus, start));
+        if let Some(start) = starter {
+            starts.push((bank.starter(), DIESEL_BUS, start));
         }
-        let bus = bus_of(Category::Engine);
+        let bus = DIESEL_BUS;
         starts.extend(names.iter().map(|name| (name.as_str(), bus, config)));
         if let Some(name) = character.as_ref() {
             starts.push((name.as_str(), bus, config));

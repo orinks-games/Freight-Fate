@@ -1,0 +1,403 @@
+use super::*;
+
+#[test]
+fn render_audition_wavs_when_requested() {
+    use crate::audio::backend::AudioBackend;
+    use ff_core::cab_sounds::{
+        register_cab_sounds, SWITCH_CRUISE_KEY, SWITCH_DETENT_KEY, SWITCH_RADIO_KEY,
+        SWITCH_ROCKER_KEY,
+    };
+    use ff_core::sim::turbo::{TurboInput, TurboState, TURBO_FADE_MS, TURBO_SPOOL_KEY};
+
+    let Ok(out_dir) = std::env::var("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    let out_dir = std::path::PathBuf::from(out_dir);
+    std::fs::create_dir_all(&out_dir).expect("create audit dir");
+    register_cab_sounds();
+
+    let sr = 48_000usize;
+    let step_frames = sr / 20; // 50 ms control ticks
+    let dt = step_frames as f64 / sr as f64;
+
+    let write_wav = |name: &str, frames: &[[f32; 2]]| {
+        let mut pcm = Vec::with_capacity(frames.len() * 2);
+        for s in frames {
+            pcm.push((s[0].clamp(-1.0, 1.0) * 32767.0) as i16);
+            pcm.push((s[1].clamp(-1.0, 1.0) * 32767.0) as i16);
+        }
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, sr as u32);
+        std::fs::write(out_dir.join(name), wav).expect("write audition wav");
+    };
+
+    let make_truck = |window: f64, model: &str, crank: bool| {
+        let mut engine =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(sr as u32).unwrap()));
+        engine.set_radio_voicing(Some(RadioVoicing {
+            window,
+            cab_speakers: false,
+        }));
+        engine.select_truck_engine(model);
+        engine.engine_start(crank);
+        engine.engine_intro_gain.set(1.0);
+        engine
+    };
+    let make_engine = |window| make_truck(window, "rig", false);
+
+    let step_turbo = |engine: &mut HearkenBackend,
+                      turbo: &mut TurboState,
+                      rpm: f64,
+                      throttle: f64,
+                      clutch_out: bool,
+                      window: f64| {
+        let out = turbo.step(TurboInput {
+            engine_on: true,
+            rpm,
+            idle_rpm: 650.0,
+            max_rpm: 2100.0,
+            throttle,
+            hold_throttle: 0.25,
+            shifting: false,
+            clutch_out,
+            turbo_level: 0.85,
+            window_open: window,
+            dt,
+        });
+        if out.spool_level > 0.0 {
+            engine.start_loop(CH_TURBO, TURBO_SPOOL_KEY, out.spool_level, TURBO_FADE_MS);
+            engine.set_loop_rate(CH_TURBO, out.spool_rate);
+        } else {
+            engine.stop_loop(CH_TURBO, TURBO_FADE_MS);
+        }
+        if let Some(vol) = out.blowoff_volume {
+            engine.play(TURBO_BLOWOFF_KEY, vol, 0.0);
+        }
+    };
+
+    // 01: idle 1s -> parked free-rev 3s -> loaded pull 3.5s -> lift/blowoff 2.5s (window closed)
+    {
+        let mut engine = make_engine(0.0);
+        let mut turbo = TurboState::default();
+        let mut out = Vec::new();
+        for tick in 0..200 {
+            let t = tick as f64 * dt;
+            let (rpm, load, throttle, clutch_out) = if t < 1.0 {
+                (650.0, 0.0, 0.0, true)
+            } else if t < 4.0 {
+                let frac = (t - 1.0) / 3.0;
+                (650.0 + 1300.0 * frac, 0.58, 1.0, true)
+            } else if t < 7.5 {
+                let frac = (t - 4.0) / 3.5;
+                (1050.0 + 800.0 * frac, 1.0, 1.0, false)
+            } else {
+                let frac = ((t - 7.5) / 2.5).min(1.0);
+                (1850.0 - 550.0 * frac, 0.0, 0.0, false)
+            };
+            engine.update(dt);
+            engine.set_engine_rpm(rpm, load);
+            step_turbo(&mut engine, &mut turbo, rpm, throttle, clutch_out, 0.0);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav("01_parked_rev_and_pull_closed.wav", &out);
+    }
+
+    // 02: loaded pull 3.5s -> shift blowoff + coast 2.5s (window open)
+    {
+        let mut engine = make_engine(1.0);
+        let mut turbo = TurboState::default();
+        let mut out = Vec::new();
+        for tick in 0..120 {
+            let t = tick as f64 * dt;
+            let (rpm, load, throttle) = if t < 3.5 {
+                let frac = t / 3.5;
+                (1050.0 + 800.0 * frac, 1.0, 1.0)
+            } else {
+                let frac = ((t - 3.5) / 2.5).min(1.0);
+                (1850.0 - 550.0 * frac, 0.0, 0.0)
+            };
+            engine.update(dt);
+            engine.set_engine_rpm(rpm, load);
+            step_turbo(&mut engine, &mut turbo, rpm, throttle, false, 1.0);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav("02_pull_window_open.wav", &out);
+    }
+
+    // 03: engine cruise 1350 RPM with the 4 cab switches one second apart
+    {
+        let mut engine = make_engine(0.0);
+        let mut out = Vec::new();
+        for tick in 0..100 {
+            match tick {
+                15 => engine.play(SWITCH_ROCKER_KEY, 0.52, 0.0),
+                35 => engine.play(SWITCH_DETENT_KEY, 0.50, 0.0),
+                55 => engine.play(SWITCH_CRUISE_KEY, 0.50, 0.0),
+                75 => engine.play(SWITCH_RADIO_KEY, 0.48, 0.0),
+                _ => {}
+            }
+            engine.update(dt);
+            engine.set_engine_rpm(1350.0, 0.35);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav("03_cab_switches_over_engine.wav", &out);
+    }
+
+    // 03b: a steady selected rig, so the truck-specific bus can be heard
+    // closed -> open -> closed without an RPM or load change masking it.
+    {
+        let mut engine = make_truck(0.0, "rig", false);
+        let mut out = Vec::new();
+        for tick in 0..120 {
+            let window = if tick < 40 {
+                0.0
+            } else if tick < 80 {
+                1.0
+            } else {
+                0.0
+            };
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+            engine.update(dt);
+            engine.set_engine_rpm(1_350.0, 0.35);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav("03b_rig_diesel_window_closed_open_closed.wav", &out);
+    }
+
+    // Physics-driven listening pass, isolated from road noise and speech.
+    for (label, model) in [
+        ("fleet", "rig"),
+        ("classic", "old_longnose"),
+        ("city", "trainer_day_cab"),
+        ("yard", "yard_mule"),
+        ("mountain", "mountain_spec_hauler"),
+        ("aero", "aero_cruiser"),
+        ("heavy", "heavy_hauler"),
+    ] {
+        use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
+        use ff_core::sim::vehicle::TruckState;
+        let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
+        truck.transmission.automatic = true;
+        truck.start_engine();
+        truck.set_air_ready(false);
+        let mut engine = make_truck(0.0, model, true);
+        assert!(engine.running_bank.is_some());
+        assert!(engine.engine_ignition.starter().is_some());
+        let mut turbo = TurboState::default();
+        let mut out = Vec::new();
+        for _ in 0..100 {
+            engine.update(dt);
+            engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        assert!(engine.engine_ignition.starter().is_none());
+        let mut load = 0.0;
+        let mut recovery: f64 = 1.0;
+        for tick in 0..440 {
+            use crate::states::driving_updates::{
+                shift_recovery_curve, ENGINE_LOAD_SMOOTH_S, SHIFT_DISENGAGE_DUCK, SHIFT_LOAD_CAP,
+                SHIFT_LOAD_RECOVERY_S,
+            };
+            truck.throttle = if (40..370).contains(&tick) { 0.95 } else { 0.0 };
+            truck.auto_shift();
+            truck.update(dt);
+            let torque = truck.transmitted_load();
+            let shifting = truck.transmission.shifting();
+            let demand = if shifting { truck.throttle } else { torque };
+            load += (demand - load) * dt / ENGINE_LOAD_SMOOTH_S;
+            recovery = if shifting {
+                0.0
+            } else {
+                (recovery + dt / SHIFT_LOAD_RECOVERY_S).min(1.0)
+            };
+            let recovered = shift_recovery_curve(recovery);
+            let cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
+            engine.update(dt);
+            engine.set_engine_duck(SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered);
+            engine.set_engine_rpm(truck.rpm, load.min(cap));
+            let boost = turbo.step(TurboInput {
+                engine_on: truck.engine_on,
+                rpm: truck.rpm,
+                idle_rpm: truck.specs.idle_rpm,
+                max_rpm: truck.specs.max_rpm,
+                throttle: torque,
+                hold_throttle: truck.holding_load(),
+                shifting,
+                clutch_out: truck.transmission.in_neutral(),
+                turbo_level: truck.specs.turbo_level,
+                window_open: 0.0,
+                dt,
+            });
+            if boost.spool_level > 0.0 {
+                engine.start_loop(CH_TURBO, TURBO_SPOOL_KEY, boost.spool_level, TURBO_FADE_MS);
+                engine.set_loop_rate(CH_TURBO, boost.spool_rate);
+            } else {
+                engine.stop_loop(CH_TURBO, TURBO_FADE_MS);
+            }
+            if let Some(vol) = boost.blowoff_volume {
+                engine.play(TURBO_BLOWOFF_KEY, vol, 0.0);
+            }
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        assert!(truck.speed_mph() > 5.0);
+        let launch_name = if model == "heavy_hauler" {
+            "04_diesel_launch.wav".to_string()
+        } else {
+            format!("diesel_{label}_physical_launch.wav")
+        };
+        write_wav(&launch_name, &out);
+        let mut idle_stop = Vec::new();
+        for _ in 0..20 {
+            engine.update(dt);
+            engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
+            idle_stop.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        engine.engine_stop(true);
+        for _ in 0..60 {
+            engine.update(dt);
+            idle_stop.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav(&format!("diesel_{label}_idle_stop.wav"), &idle_stop);
+        assert!(engine.running_bank.is_none() && engine.engine_bands.is_empty());
+
+        // Isolate the generated recordings at every crossover. No turbo,
+        // release, gear effects or road layer can hide a rough handoff.
+        let mut solo = make_truck(0.0, model, false);
+        let mut sweep = Vec::new();
+        let idle = truck.specs.idle_rpm;
+        let governed = truck.specs.max_rpm;
+        for tick in 0..400 {
+            let t = tick as f64 * dt;
+            let rise = ((t - 1.5) / 10.0).clamp(0.0, 1.0);
+            let fall = ((t - 12.5) / 6.0).clamp(0.0, 1.0);
+            let rpm = idle + (governed - idle) * (rise - fall);
+            let load = ((t - 1.0) / 1.5).clamp(0.0, 1.0) * ((12.5 - t) / 0.5).clamp(0.0, 1.0);
+            solo.update(dt);
+            solo.set_engine_rpm(rpm, load);
+            sweep.extend_from_slice(&solo.audio.render(step_frames).unwrap());
+        }
+        if model == "heavy_hauler" {
+            write_wav("05_engine_only.wav", &sweep);
+        }
+    }
+
+    // One offline progression pass for listening to the weather state
+    // changes and the one-shot thunder without a road or speech layer.
+    {
+        let mut engine = make_engine(0.0);
+        engine.engine_stop(false);
+        let mut out = Vec::new();
+        let phases = [
+            ("weather/rain_light", 0.25),
+            ("weather/rain_heavy", 0.85),
+            ("weather/rain_heavy", 1.0),
+            ("weather/rain_ice", 0.55),
+            ("weather/snow_wind", 0.75),
+        ];
+        for (index, (key, level)) in phases.into_iter().enumerate() {
+            engine.start_loop(CH_WEATHER, key, level, 1200);
+            engine.start_loop(CH_WEATHER, key, level * 0.98, 1200);
+            engine.start_loop(CH_WEATHER_B, "weather/wind", level * 0.7, 1500);
+            if index == 4 {
+                engine.stop_loop(CH_RAIN_GLASS, 900);
+            } else {
+                let glass_key = match index {
+                    0 => "cab/rain_glass_light",
+                    1 => "cab/rain_glass_medium",
+                    2 => "cab/rain_glass_heavy",
+                    _ => "cab/rain_glass_ice",
+                };
+                engine.start_loop(CH_RAIN_GLASS, glass_key, level * 0.65, 900);
+            }
+            if index == 2 {
+                engine.play("weather/thunder", 0.8, 0.0);
+            }
+            for _ in 0..100 {
+                engine.update(dt);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+        }
+        engine.stop_loop(CH_WEATHER, 1200);
+        engine.stop_loop(CH_WEATHER_B, 1500);
+        engine.stop_loop(CH_RAIN_GLASS, 900);
+        for _ in 0..40 {
+            engine.update(dt);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        write_wav(
+            "weather_progression_dry_light_heavy_ice_thunder_snow.wav",
+            &out,
+        );
+    }
+
+    // Controls are routed through the production AudioEngine facade here,
+    // rather than calling HearkenBackend directly. This keeps the
+    // per-truck optional recordings audible in the same rain/engine bed.
+    {
+        use crate::audio::{Audio as _, AudioEngine};
+        let backend = make_truck(0.0, "heavy_hauler", false);
+        let mut facade = AudioEngine::with_backend(Box::new(backend));
+        facade.select_truck_engine("heavy_hauler");
+        facade.set_weather_with(Some("weather/rain_heavy"), 0.8);
+        facade.start_loop_with(CH_RAIN_GLASS, "cab/rain_glass_medium", 0.52, 900);
+        let mut out = Vec::new();
+        for tick in 0..180 {
+            if tick == 60 {
+                facade.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            } else if tick == 80 {
+                facade.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
+            } else if tick == 100 {
+                facade.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
+            } else if tick == 120 {
+                facade.play_with(SWITCH_RADIO_KEY, 0.48, 0.0);
+            }
+            facade.set_engine_rpm_with(1350.0, 0.35);
+            facade.update(dt);
+            let frames = facade
+                .hearken_mut()
+                .expect("offline audition backend")
+                .audio
+                .render(step_frames)
+                .unwrap();
+            out.extend_from_slice(&frames);
+        }
+        facade.set_weather_with(None, 0.0);
+        write_wav("controls_heavy_in_rain_routed.wav", &out);
+    }
+
+    // A/B the short cab response around the bright engine, turbo and rain
+    // bed: closed glass, open window, then closed again.
+    {
+        let mut engine = make_truck(0.0, "heavy_hauler", false);
+        let mut turbo = TurboState::default();
+        engine.start_loop(CH_WEATHER, "weather/rain_heavy", 0.8, 1200);
+        engine.start_loop(CH_RAIN_GLASS, "cab/rain_glass_heavy", 0.55, 900);
+        let mut out = Vec::new();
+        for tick in 0..240 {
+            let window = if tick < 40 {
+                0.0
+            } else if tick < 80 {
+                f64::from(tick - 40) / 40.0
+            } else if tick < 160 {
+                1.0
+            } else if tick < 200 {
+                1.0 - f64::from(tick - 160) / 40.0
+            } else {
+                0.0
+            };
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+            engine.update(dt);
+            engine.set_engine_rpm(1350.0, 0.35);
+            step_turbo(&mut engine, &mut turbo, 1350.0, 0.55, false, window);
+            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+        }
+        engine.stop_loop(CH_WEATHER, 1200);
+        engine.stop_loop(CH_RAIN_GLASS, 900);
+        write_wav("cab_window_ab_closed_open_closed.wav", &out);
+    }
+}
