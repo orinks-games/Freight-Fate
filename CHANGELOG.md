@@ -181,6 +181,7 @@
 - **Eight more trucks have a different engine sound.** The Yard Mule and three other work trucks have a rougher diesel idle. The Interstate Condo and three other sleepers have a smoother growl under load.
 - **The cab changes what you hear.** In a day cab the engine reflects off the wall just behind you. In a sleeper the bunk softens that reflection.
 - **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
+- **You can hear the cattle shift their weight behind the cab.** Hooves scramble and the gate rattles when they lose their footing. Both spoken warnings stay on. Open The load in Learn game sounds to hear all five cues.
 - **When you refuel the truck, you hear the nozzle click into place, diesel flow into the tank and the pump click off.**
 - **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
 - **You can hear the lot as soon as you park.** The same trucks keep rumbling outside while you use services. Roll down the window to hear more of the yard, warehouse or weigh station. Use Outside sounds volume to turn down the background without quieting the driving cues.
