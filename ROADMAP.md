@@ -5108,7 +5108,10 @@ in the sections below stay open and do not block 2.0.
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)). Done 2026-12-11: 374
       Unreleased bullets folded to 281; later PRs fold their own before the
-      alpha.
+      alpha. Condensed for the stable notes 2026-12-24: 339 bullets to 238
+      under a Highlights block, checked against 1.9.9 so nothing a stable
+      player already has is listed as new. The section stays under
+      Unreleased until the release.
 - [x] A loaded truck that stops on an icy uphill ramp can pull away again,
       or the game says why it cannot (2026-12-11). In the Seattle yard a
       tap on ice left the truck at about 1 mph, under the 2 mph where speed
