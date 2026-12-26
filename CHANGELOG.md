@@ -180,6 +180,7 @@
 - **The automatic gearbox lets out a soft puff of air as each gear engages.** The sound varies from shift to shift. The turbo winds down separately when you lift off under load.
 - **Eight more trucks have a different engine sound.** The Yard Mule and three other work trucks have a rougher diesel idle. The Interstate Condo and three other sleepers have a smoother growl under load.
 - **The cab changes what you hear.** In a day cab the engine reflects off the wall just behind you. In a sleeper the bunk softens that reflection.
+- **Press Z to hear the window motor in modern cabs.** The Old Longnose, Hand-Me-Down Sleeper, Plain Jane Conventional and Yard Mule keep their air-operated windows. Press Z again while the glass is moving to reverse it.
 - **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
 - **You can hear the cattle shift their weight behind the cab.** Hooves scramble and the gate rattles when they lose their footing. Both spoken warnings stay on. Open The load in Learn game sounds to hear all five cues.
 - **When you refuel the truck, you hear the nozzle click into place, diesel flow into the tank and the pump click off.**
