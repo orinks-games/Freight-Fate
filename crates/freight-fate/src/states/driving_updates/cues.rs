@@ -332,6 +332,12 @@ impl DrivingState {
         }
     }
 
+    /// The centered mechanical click as the steering-column switch returns.
+    pub(in crate::states) fn play_signal_cancel(&self, ctx: &mut GameContext) {
+        let volume = 1.0f64.min(STEER_CUE_CANCEL_VOL * self.cue_loudness(ctx));
+        ctx.audio.play_with("vehicle/turn_signal_off", volume, 0.0);
+    }
+
     /// Hear where you are in the lane while you steer across it.
     ///
     /// The lane locator answers "where am I" on demand. This answers it for
@@ -370,9 +376,7 @@ impl DrivingState {
             // pause screen -- the dead man's switch, same as a held alert.
             if ctx.audio.cue_held(STEER_CUE_HOLD) {
                 ctx.audio.release_cue(STEER_CUE_HOLD);
-                let volume = 1.0f64.min(STEER_CUE_CANCEL_VOL * self.cue_loudness(ctx));
-                // centred and quieter: the stalk clicking back, not the signal on
-                ctx.audio.play_with("vehicle/turn_signal_off", volume, 0.0);
+                self.play_signal_cancel(ctx);
             }
             return;
         }

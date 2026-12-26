@@ -815,6 +815,12 @@ fn test_full_lane_changes_use_blinker_and_keep_crossing_confirmation() {
                 .count(),
             1,
         );
+        let cancels: Vec<_> = tape
+            .calls()
+            .into_iter()
+            .filter(|(key, _, _)| key == BLINKER_OFF)
+            .collect();
+        assert_eq!(cancels, [(BLINKER_OFF.to_string(), 0.45, 0.0)]);
         assert!(!tape.keys().contains(&SIGNAL.into()));
         assert!(app.event_lines().iter().any(|line| line.contains("In the")));
         let count = tape.calls().len();

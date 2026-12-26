@@ -6,6 +6,7 @@ use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
+use crate::states::driving_updates::lanes::TAP_SIGNAL_HOLD;
 
 impl DrivingState {
     /// `handle_event(event)`.
@@ -360,6 +361,7 @@ impl DrivingState {
             return;
         }
         if !self.steer_cue_active {
+            ctx.audio.hold_cue(TAP_SIGNAL_HOLD);
             self.play_signal_engage(ctx);
         }
         let pan = if direction > 0 { -0.6 } else { 0.6 };
@@ -385,9 +387,7 @@ impl DrivingState {
                 self.assisted_lane_change = self
                     .assisted_lane_change
                     .next(ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Cancel);
-                if !self.exit_blinker_on() {
-                    ctx.audio.release_cue("vehicle/turn_signal");
-                }
+                self.stop_tap_lane_signal(ctx);
                 ctx.say("Lane change canceled.");
                 return;
             }

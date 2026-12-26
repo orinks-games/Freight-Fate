@@ -223,6 +223,94 @@ fn tap_lane_change_completion_does_not_cut_off_the_exit_blinker() {
 }
 
 #[test]
+fn waiting_lane_signal_cancels_once_unless_expired_or_superseded() {
+    use ff_core::sim::traffic_manager::TrafficVehicle;
+    use freight_fate::states::driving_core::LANE_SIGNAL_CLICK_S;
+
+    for end in ["cancel", "glide", "expired", "exit", "steering"] {
+        let mut app = TestApp::new();
+        let mut d = a_steering_drive(&mut app);
+        let tape = CueAudio::install(&mut app);
+        app.ctx.settings.lane_keeping = "full".into();
+        d.trip.truck.engine_on = true;
+        d.trip.zones.clear();
+        d.trip.position_mi = 20.0;
+        d.lane.lane_count = 2;
+        d.lane.lane = 0;
+        let beside = TrafficVehicle::new(
+            "beside",
+            d.trip.position_mi,
+            60.0,
+            60.0,
+            1,
+            "cruising",
+            "car",
+        )
+        .with_lane(1);
+        d.trip.traffic_manager.vehicles = vec![beside];
+
+        d.tap_lane_change(&mut app.ctx, 1);
+        assert!(d.assisted_lane_change.waiting_target().is_some());
+        assert!(tape.keys().contains(&SIGNAL_ENGAGE.to_owned()));
+        match end {
+            "expired" => app.ctx.audio.update(0.5),
+            "exit" => {
+                signal_for_the_exit(&mut d);
+                d.update_steering_lane_cue(&mut app.ctx, 0.0);
+            }
+            "steering" => {
+                d.steer_cue_active = true;
+                app.ctx.audio.hold_cue("vehicle/turn_signal");
+            }
+            _ => {}
+        }
+        tape.clear();
+        if end == "glide" {
+            d.trip.traffic_manager.vehicles.clear();
+            d.update_tap_lane_change(&mut app.ctx, 0.01);
+            assert_eq!(d.lane_change_target, Some(1));
+            d.update_tap_lane_change(&mut app.ctx, LANE_TAP_CHANGE_S);
+            assert_eq!(d.lane.lane, 1);
+        } else {
+            d.tap_lane_change(&mut app.ctx, -1);
+        }
+        assert!(d.assisted_lane_change.waiting_target().is_none());
+        let cancels: Vec<_> = tape
+            .calls()
+            .into_iter()
+            .filter(|(key, _, _)| key == BLINKER_OFF)
+            .collect();
+        if matches!(end, "cancel" | "glide") {
+            assert_eq!(cancels, [(BLINKER_OFF.to_owned(), 0.45, 0.0)]);
+        } else {
+            assert!(cancels.is_empty(), "{end}: {cancels:?}");
+        }
+        assert_eq!(
+            app.ctx.audio.cue_held("vehicle/turn_signal"),
+            matches!(end, "exit" | "steering"),
+        );
+        tape.clear();
+        d.update_tap_lane_change(&mut app.ctx, LANE_SIGNAL_CLICK_S);
+        assert!(tape.calls().is_empty());
+    }
+}
+
+#[test]
+fn automatic_lane_pass_does_not_play_the_cancel_switch() {
+    let mut app = TestApp::new();
+    let mut d = a_steering_drive(&mut app);
+    let tape = CueAudio::install(&mut app);
+    d.lane.lane_count = 2;
+    d.lane.lane = 0;
+    d.lane_change_target = Some(1);
+    d.lane_change_timer = LANE_TAP_CHANGE_S;
+    d.keeping_lane_change = true;
+    d.update_tap_lane_change(&mut app.ctx, LANE_TAP_CHANGE_S);
+    assert_eq!(d.lane.lane, 1);
+    assert!(!tape.keys().contains(&BLINKER_OFF.to_owned()));
+}
+
+#[test]
 fn exit_blinker_keeps_ticking_after_alignment_and_wheel_release() {
     let mut app = TestApp::new();
     let mut d = a_steering_drive(&mut app);

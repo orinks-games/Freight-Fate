@@ -21,6 +21,8 @@ use crate::states::driving_updates::{
     SIDESWIPE_REPEAT_S,
 };
 
+pub(in crate::states) const TAP_SIGNAL_HOLD: &str = "lane_tap_signal";
+
 impl DrivingState {
     pub fn update_lane(&mut self, ctx: &mut GameContext, dt: f64) {
         let mode = ctx.settings.lane_keeping.clone();
@@ -569,12 +571,38 @@ impl DrivingState {
         self.update_keep_right(ctx, dt);
     }
 
+    /// Finish a tap without disturbing a continuing exit or steering signal.
+    pub(in crate::states) fn stop_tap_lane_signal(&self, ctx: &mut GameContext) {
+        let held = ctx.audio.cue_held(TAP_SIGNAL_HOLD);
+        if held {
+            ctx.audio.release_cue(TAP_SIGNAL_HOLD);
+        }
+        if !self.exit_blinker_on() && !self.steer_cue_active {
+            ctx.audio.release_cue("vehicle/turn_signal");
+            if held {
+                self.play_signal_cancel(ctx);
+            }
+        }
+    }
+
     /// Advance an assist-off tap change: signal clicks, then the flip.
     pub fn update_tap_lane_change(&mut self, ctx: &mut GameContext, dt: f64) {
+        let waiting = self.assisted_lane_change.waiting_target();
+        // Only a driver request sets this latch. Once a menu expires it,
+        // resuming the flasher's cadence does not re-arm the switch click.
+        if ctx.audio.cue_held(TAP_SIGNAL_HOLD)
+            && (waiting.is_some() || self.lane_change_target.is_some())
+        {
+            if self.exit_blinker_on() || self.steer_cue_active {
+                ctx.audio.release_cue(TAP_SIGNAL_HOLD);
+            } else {
+                ctx.audio.hold_cue(TAP_SIGNAL_HOLD);
+            }
+        }
         // Assisted lane change waiting for a safe gap (All assists): keep the
         // turn signal active so PR #789 courtesy yielding opens a gap, then
         // glide smoothly into the target lane as soon as it clears.
-        if let Some((wait_target, _)) = self.assisted_lane_change.waiting_target() {
+        if let Some((wait_target, _)) = waiting {
             let clamped = wait_target.min(self.lane.lane_count - 1);
             if self.ramp_mi.is_some()
                 || clamped == self.lane.lane
@@ -585,9 +613,7 @@ impl DrivingState {
                 self.assisted_lane_change = self
                     .assisted_lane_change
                     .next(ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Cancel);
-                if !self.exit_blinker_on() {
-                    ctx.audio.release_cue("vehicle/turn_signal");
-                }
+                self.stop_tap_lane_signal(ctx);
                 return;
             }
             let pan = if clamped > self.lane.lane { -0.6 } else { 0.6 };
@@ -631,9 +657,7 @@ impl DrivingState {
                     );
                 }
                 ff_core::sim::lane_change_assist::AssistedLaneChange::Idle => {
-                    if !self.exit_blinker_on() {
-                        ctx.audio.release_cue("vehicle/turn_signal");
-                    }
+                    self.stop_tap_lane_signal(ctx);
                     ctx.say_event_with(
                         format!(
                             "No gap opened. Staying in the {} lane.",
@@ -655,9 +679,7 @@ impl DrivingState {
                     glide_complete: true,
                 },
             );
-            if !self.steer_cue_active && !self.exit_blinker_on() {
-                ctx.audio.release_cue("vehicle/turn_signal");
-            }
+            self.stop_tap_lane_signal(ctx);
             return;
         };
         let pan = if target > self.lane.lane { -0.6 } else { 0.6 };
@@ -674,9 +696,7 @@ impl DrivingState {
         self.lane_change_timer -= dt;
         if self.lane_change_timer <= 0.0 {
             self.lane_change_target = None;
-            if !self.exit_blinker_on() {
-                ctx.audio.release_cue("vehicle/turn_signal");
-            }
+            self.stop_tap_lane_signal(ctx);
             target = target.min(self.lane.lane_count - 1);
             if target == self.lane.lane {
                 // The lane it was moving to ended on the way: the truck never
