@@ -12,6 +12,8 @@ use crate::audio::{
     Audio as _, AudioEngine, HearkenBackend, RadioVoicing, VolumeUpdate, CH_TRAFFIC_SOUNDS,
 };
 
+mod traffic_overtakes;
+
 const RATE: u32 = 48_000;
 
 /// Drives the same Kira renderer and main-track chain without a sound device.
