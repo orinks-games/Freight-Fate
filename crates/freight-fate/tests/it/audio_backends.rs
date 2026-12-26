@@ -1065,6 +1065,44 @@ fn test_truck_shift_prefers_the_cab_bank_and_keeps_the_existing_fallbacks() {
 }
 
 #[test]
+fn test_service_brake_prefers_the_new_bank_and_keeps_both_fallbacks() {
+    let new_cuts = [
+        "action/brake_apply_01",
+        "action/brake_apply_02",
+        "action/brake_apply_03",
+        "action/brake_apply_04",
+        "action/brake_apply_05",
+        "action/brake_apply_06",
+    ];
+    let old_cuts = ["vehicle/brake_clunk_01", "vehicle/brake_clunk_02"];
+    let available: Vec<_> = new_cuts.into_iter().chain(old_cuts).collect();
+    let (mut audio, played) = bank_facade(&available);
+    let gain = 0.525;
+    for _ in 0..12 {
+        audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    }
+    let played = played.borrow();
+    for cycle in played.chunks_exact(new_cuts.len()) {
+        let mut keys: Vec<_> = cycle.iter().map(|(key, _)| key.as_str()).collect();
+        keys.sort_unstable();
+        assert_eq!(keys, new_cuts);
+    }
+    assert_eq!(played.len(), 12);
+    assert!(played.windows(2).all(|pair| pair[0].0 != pair[1].0));
+    assert!(played
+        .iter()
+        .all(|(_, volume)| (gain * BANK_JITTER.0..=gain * BANK_JITTER.1).contains(volume)));
+
+    let (mut audio, played) = bank_facade(&old_cuts);
+    audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    assert!(old_cuts.contains(&played.borrow()[0].0.as_str()));
+
+    let (mut audio, played) = bank_facade(&[]);
+    audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    assert_eq!(*played.borrow(), [("vehicle/brake_air".to_owned(), gain)]);
+}
+
+#[test]
 fn test_has_asset_caches_the_lookup() {
     let (mut a, _played) = bank_facade(&["vehicle/ebrake"]);
     assert!(a.has_asset("vehicle/ebrake"));

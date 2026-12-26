@@ -506,6 +506,7 @@ fn render_soundscape_listening_auditions_when_requested() {
 
 #[test]
 fn render_brake_pressure_audition_when_requested() {
+    use super::engine::BRAKE_APPLY_BANK;
     use crate::audio::CH_AIR;
     use crate::states::driving_updates::AIR_FILL_VOLUME;
 
@@ -550,7 +551,26 @@ fn render_brake_pressure_audition_when_requested() {
     audio.play_with("vehicle/brake_release", 0.65, 0.0);
     render_until(&mut audio, &mut frames, 13.4);
     // Half service brake while rolling, then release after stopping.
+    let replacement_present = audio.has_asset(&format!("{BRAKE_APPLY_BANK}_01"));
     audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", 0.525, 0.0);
+    let pedal_key = audio
+        .hearken()
+        .unwrap()
+        .pool()
+        .live()
+        .into_iter()
+        .map(|sound| sound.key)
+        .find(|key| {
+            key.starts_with(BRAKE_APPLY_BANK)
+                || key.starts_with("vehicle/brake_clunk_")
+                || key == "vehicle/brake_air"
+        })
+        .expect("service brake recording started");
+    assert_eq!(
+        pedal_key.starts_with(BRAKE_APPLY_BANK),
+        replacement_present,
+        "service brake selected {pedal_key}",
+    );
     render_until(&mut audio, &mut frames, 14.4);
     start_brake_release(&mut audio, BRAKE_RELEASE_KEY, 0.175);
     render_until(&mut audio, &mut frames, 16.0);
@@ -583,7 +603,7 @@ fn render_brake_pressure_audition_when_requested() {
              0.75 s  Compressor builds pressure\n\
              10.75 s  Cutout and air dryer purge, idle settles\n\
              12.00 s  Parking brake releases\n\
-             13.40 s  Half service brake application\n\
+             13.40 s  Half service brake application ({pedal_key})\n\
              14.40 s  Service brake releases at rest\n\
              16.00 s  Parking brake sets\n\
              {idle_start:.2} to {idle_end:.2} s  Steady 650 RPM idle\n\

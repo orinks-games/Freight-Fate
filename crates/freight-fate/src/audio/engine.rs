@@ -25,6 +25,8 @@ pub const BANK_JITTER: (f64, f64) = (0.85, 1.17);
 
 const SHIFT_AUTO_BANK: &str = "vehicle/shift_auto";
 const SHIFT_CAB_BANK: &str = "vehicle/shift_cab";
+const BRAKE_CLUNK_BANK: &str = "vehicle/brake_clunk";
+pub(super) const BRAKE_APPLY_BANK: &str = "action/brake_apply";
 
 /// Facade over the active backend; the rest of the game talks only to this.
 pub struct AudioEngine {
@@ -333,12 +335,17 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(base) {
             return;
         }
-        let base = if base == SHIFT_AUTO_BANK && !self.bank_keys(SHIFT_CAB_BANK).is_empty() {
-            SHIFT_CAB_BANK
-        } else {
-            base
+        let preferred = match base {
+            SHIFT_AUTO_BANK => SHIFT_CAB_BANK,
+            BRAKE_CLUNK_BANK => BRAKE_APPLY_BANK,
+            _ => base,
         };
-        let keys = self.bank_keys(base);
+        let keys = self.bank_keys(preferred);
+        let (base, keys) = if keys.is_empty() && preferred != base {
+            (base, self.bank_keys(base))
+        } else {
+            (preferred, keys)
+        };
         if keys.is_empty() {
             self.play_with(fallback, volume, pan);
             return;
