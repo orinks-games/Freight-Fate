@@ -192,6 +192,7 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | CB radio chatter | `events/cb_radio_chatter.ogg` | Original synthesized CB squelch tail, the burst a receiver makes when the other driver lets go of the mic, rendered with the genny CLI from `sound-test/cb_squelch.json` (2026-10-01); replaced an ElevenLabs-generated squelch-and-chatter recording |
 | Spike strip | `events/spike_strip.ogg` | ElevenLabs-generated spike-strip puncture/air-hiss for felony stops |
 | Hazard clear | `events/hazard_clear.ogg` | ElevenLabs-generated confirmation cue when a hazard has been safely passed |
+| Dock gate | `facility/dock_gate.ogg` | Gate latch and a short roll of the door, generated with OpenAI Sound for Freight Fate. Edited together with softer peaks for check-in and delivery. |
 | Rest stop at night | `poi/rest_stop_night.ogg` | Generated with OpenAI Sound for Freight Fate. Distant traffic passing the parked trucks at night. Mixed for continuous stereo playback. |
 | Weigh station lane | `poi/weigh_station_lane.ogg` | Generated with OpenAI Sound for Freight Fate. Truck tires rolling across the scale with quieter traffic in the next lane. Mixed for continuous stereo playback. |
 | Facility gate | `poi/facility_gate.ogg` | Generated with OpenAI Sound for Freight Fate. A yard tractor turning on gravel near the gate. Mixed for continuous stereo playback. |

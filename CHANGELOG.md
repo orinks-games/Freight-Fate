@@ -180,7 +180,8 @@
 - **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
 - **When you refuel the truck, you hear the nozzle click into place, diesel flow into the tank and the pump click off.**
 - **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
-- **You can hear the lot as soon as you park.** The same trucks keep rumbling outside while you use services. Roll down the window to hear more of the yard, warehouse or weigh station.
+- **You can hear the lot as soon as you park.** The same trucks keep rumbling outside while you use services. Roll down the window to hear more of the yard, warehouse or weigh station. Use Outside sounds volume to turn down the background without quieting the driving cues.
+- **You hear a quieter gate latch when you check in or deliver a load.**
 - **Before you sleep in the cab, you hear how much fuel you’ll use.** Leaving heat or air conditioning off in extreme weather makes sleep less restful.
 - **The APU now runs the cab fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z to change fan speed.
 - **Refrigerated loads warm and cool with the weather.** Hear the trailer unit work behind you and press Tab to check the temperature and whether it’s cooling, heating or holding.

@@ -1333,7 +1333,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
-| Outside sounds volume | Birds, insects, frogs and rivers. Raising the driver’s window muffles them. |
+| Outside sounds volume | Birds, insects, frogs, rivers and the sounds of truck stops, yards, warehouses and weigh stations heard from the cab. Raise the driver’s window to muffle them. |
 | Road noise volume | The roll of the tires, the hum at highway speeds and the spray on wet pavement. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
