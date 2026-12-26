@@ -2321,6 +2321,7 @@ msgstr "Sortierung: Ursprüngliche Reihenfolge"
 msgid "{key}, sound_taken"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "launching"
 msgstr ""
 
@@ -2454,7 +2455,7 @@ msgstr "Tageszeit {name} hat {openers} Opener"
 
 #. placeholders: {key}
 msgid "both lineups use {key}"
-msgstr ""
+msgstr "beide Senderlisten verwenden {key}"
 
 #. placeholders: {path}
 msgid "{path} is missing"
@@ -2994,18 +2995,22 @@ msgstr ""
 
 msgid "Your wife already knows you bought it, just bring it home!"
 msgstr ""
+"Ihre Frau weiß schon, dass Sie es gekauft haben, bringen Sie es einfach "
+"nach Hause!"
 
 msgid "Honk if you're bad at decisions."
-msgstr ""
+msgstr "Hupen Sie, wenn Sie schlecht im Entscheiden sind."
 
 msgid "You would be home by now if you took the other route."
-msgstr ""
+msgstr "Über die andere Route wären Sie jetzt schon zu Hause."
 
 msgid "Tell your stomach we're only three miles away."
-msgstr ""
+msgstr "Sagen Sie Ihrem Magen, dass es nur noch drei Meilen sind."
 
 msgid "Come to the Eatin hole. The food is good if ya don't ask what it is."
 msgstr ""
+"Kommen Sie ins Eatin Hole. Das Essen ist gut, solange Sie nicht fragen, was "
+"es ist."
 
 msgid "Next exit: homemade jerky and a gift shop that sells the same jerky."
 msgstr ""
@@ -7955,6 +7960,7 @@ msgstr "{items} und {items2}"
 msgid "{join}, and {n}"
 msgstr "{join} und {n}"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
@@ -7967,15 +7973,18 @@ msgstr "Guide Meridian Nord Richtung Lynden"
 msgid "Highway 10 north"
 msgstr "Highway 10 Nord"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
 msgstr "Highway 5 Ost"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
@@ -7988,6 +7997,7 @@ msgstr "Route 1A Süd"
 msgid "Route 1 west"
 msgstr "Route 1 West"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
@@ -7997,6 +8007,7 @@ msgstr "Route 2 Ost"
 msgid "Highway 104 west"
 msgstr "Highway 104 West"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
@@ -8006,6 +8017,7 @@ msgstr "U.S. 95 Nord"
 msgid "Highway 3 west and Highway 95 south"
 msgstr "Highway 3 West und Highway 95 Süd"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
@@ -8021,11 +8033,13 @@ msgstr "Trans-Canada Highway West"
 msgid "Interstate 95 north"
 msgstr "Interstate 95 Nord"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
 
+# same as English
 msgid "Surrey"
-msgstr ""
+msgstr "Surrey"
 
 msgid "Delta"
 msgstr "Delta"
@@ -14140,6 +14154,10 @@ msgstr "{max} Meilen"
 msgid "{miles} miles"
 msgstr "{miles} Meilen"
 
+#. placeholders: {count}
+msgid "{count} kilometers"
+msgstr "{count} Kilometer"
+
 msgid "in good shape"
 msgstr "in gutem Zustand"
 
@@ -19582,6 +19600,27 @@ msgstr "Zuletzt bekanntes Live-Wetter"
 msgid "Live weather is unavailable. Simulated weather"
 msgstr "Live-Wetter ist nicht verfügbar. Simuliertes Ersatzwetter"
 
+#. placeholders: {details}
+msgid "Live weather changing: {details}"
+msgstr "Live-Wetter ändert sich: {details}"
+
+#. placeholders: {details}
+msgid "Last-known live weather changing: {details}"
+msgstr "Zuletzt bekanntes Live-Wetter ändert sich: {details}"
+
+#. one sentence of a longer line
+msgid "Live weather is unavailable."
+msgstr "Live-Wetter ist nicht verfügbar."
+
+#. placeholders: {details}
+msgid "Live weather is unavailable. Simulated weather changing: {details}"
+msgstr ""
+"Live-Wetter ist nicht verfügbar. Simuliertes Wetter ändert sich: {details}"
+
+#. placeholders: {details}
+msgid "Simulated weather changing: {details}"
+msgstr "Simuliertes Wetter ändert sich: {details}"
+
 msgid "Live conditions"
 msgstr "Live-Bedingungen"
 
@@ -20909,18 +20948,26 @@ msgstr "Wie das Gebläse."
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
+"Klick des Wippschalters am Armaturenbrett direkt nach dem Umlegen eines "
+"Schalters im Führerhaus."
 
 msgid ""
 "Selector detent click right after stepping a multi-position cab switch."
 msgstr ""
+"Rastklick des Wahlschalters direkt nach dem Weiterstellen eines "
+"mehrstufigen Schalters im Führerhaus."
 
 msgid ""
 "Cruise control switch or dial click right after adjusting cruise or high "
 "idle."
 msgstr ""
+"Klick von Tempomatschalter oder -regler direkt nach dem Einstellen von "
+"Tempomat oder erhöhtem Leerlauf."
 
 msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
+"Klick von Radiotaste oder -regler direkt nach dem Bedienen des Radios im "
+"Führerhaus."
 
 msgid "The selected truck's own dash control sound."
 msgstr ""
@@ -21083,7 +21130,7 @@ msgstr "Tippe doppelt, um für die Ausfahrt zu blinken."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal for the exit."
-msgstr ""
+msgstr "{gesture}, um für die Ausfahrt zu blinken."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal for the exit."
@@ -21094,7 +21141,7 @@ msgstr "Tippe doppelt, um zu blinken."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal."
-msgstr ""
+msgstr "{gesture}, um zu blinken."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal."
@@ -21125,7 +21172,7 @@ msgstr "{terse} Tippe doppelt, um zu blinken."
 
 #. placeholders: {terse}, {gesture}
 msgid "{terse} {gesture} to signal."
-msgstr ""
+msgstr "{terse} {gesture}, um zu blinken."
 
 #. placeholders: {terse}, {exit_hint}
 msgid "{terse} Press {exit_hint} to signal."
@@ -21745,7 +21792,7 @@ msgid "system"
 msgstr "system"
 
 msgid "choose"
-msgstr ""
+msgstr "auswählen"
 
 msgid "back"
 msgstr "back"
@@ -21767,10 +21814,10 @@ msgid "Driving commands"
 msgstr "Fahrbefehle"
 
 msgid "Toggle gas"
-msgstr ""
+msgstr "Gas umschalten"
 
 msgid "Toggle brake"
-msgstr ""
+msgstr "Bremse umschalten"
 
 #. placeholders: {spacing}
 msgid ", {spacing} ms after the last press"
@@ -21963,13 +22010,13 @@ msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
 
 msgid "Gas released."
-msgstr ""
+msgstr "Gas gelöst."
 
 msgid "Brake released."
 msgstr "Bremse gelöst."
 
 msgid "Gas latched."
-msgstr ""
+msgstr "Gas eingerastet."
 
 msgid "Brake latched."
 msgstr "Bremse eingerastet."
@@ -22398,7 +22445,7 @@ msgid "Start the engine"
 msgstr "Motor starten"
 
 msgid "Stop the engine"
-msgstr ""
+msgstr "Motor abstellen"
 
 msgid "Set tilt level"
 msgstr "Waagerechte für die Neigung setzen"
@@ -22408,56 +22455,56 @@ msgstr "Tippe mit drei Fingern, dann doppelt"
 
 #. placeholders: {instruction}
 msgid "{instruction}, then double tap"
-msgstr ""
+msgstr "{instruction}, dann doppelt tippen"
 
 #. placeholders: {instruction}, {choose}
 msgid "{instruction}, then {choose}"
-msgstr ""
+msgstr "{instruction}, dann {choose}"
 
 msgid "a three-finger tap then a double tap"
 msgstr "ein Tippen mit drei Fingern, dann ein Doppeltippen"
 
 #. placeholders: {row_noun}
 msgid "{row_noun} then a double tap"
-msgstr ""
+msgstr "{row_noun}, dann ein Doppeltippen"
 
 #. placeholders: {row_noun}, {choose}
 msgid "{row_noun} then {choose}"
-msgstr ""
+msgstr "{row_noun}, dann {choose}"
 
 #. placeholders: {touch_noun}, {touch_noun2}
 msgid "{touch_noun} and {touch_noun2}"
 msgstr "{touch_noun} und {touch_noun2}"
 
 msgid "Next option"
-msgstr ""
+msgstr "Nächste Option"
 
 msgid "Previous option"
-msgstr ""
+msgstr "Vorherige Option"
 
 msgid "Next value"
-msgstr ""
+msgstr "Nächster Wert"
 
 msgid "Previous value"
-msgstr ""
+msgstr "Vorheriger Wert"
 
 msgid "Choose"
-msgstr ""
+msgstr "Auswählen"
 
 msgid "Read it again"
-msgstr ""
+msgstr "Noch einmal vorlesen"
 
 msgid "Stop speech"
 msgstr "Sprachausgabe stoppen"
 
 msgid "Resume from pause"
-msgstr ""
+msgstr "Pause beenden"
 
 msgid "Help"
 msgstr "Hilfe"
 
 msgid "Go back"
-msgstr ""
+msgstr "Zurück"
 
 msgid "Previous message"
 msgstr "Vorherige Nachricht"
@@ -22466,25 +22513,25 @@ msgid "Next message"
 msgstr "Nächste Nachricht"
 
 msgid "First option"
-msgstr ""
+msgstr "Erste Option"
 
 msgid "Last option"
-msgstr ""
+msgstr "Letzte Option"
 
 msgid "Ten options back"
-msgstr ""
+msgstr "Zehn Optionen zurück"
 
 msgid "Ten options forward"
-msgstr ""
+msgstr "Zehn Optionen vor"
 
 msgid "Screen summary"
-msgstr ""
+msgstr "Bildschirmübersicht"
 
 msgid "Nothing"
 msgstr "Nichts"
 
 msgid "resume"
-msgstr ""
+msgstr "weiter"
 
 msgid ""
 "Flick right or left to move and double tap to choose. Flick down with two "
@@ -22493,6 +22540,7 @@ msgstr ""
 "Wische nach rechts oder links zum Navigieren und tippe doppelt zum "
 "Auswählen. Wische mit zwei Fingern nach unten, um zurückzugehen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move and|to move "
 "to the next option|to move to the previous one, and}} {{m:choose}} to "
@@ -22506,6 +22554,7 @@ msgstr ""
 "Wische nach rechts oder links, um zeilenweise zu lesen, und tippe doppelt "
 "zum Wiederholen. Wische mit zwei Fingern nach unten, um zurückzugehen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read a line at a "
 "time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
@@ -22521,6 +22570,7 @@ msgstr ""
 "Fingern nach oben oder unten, um zum Anfang oder Ende zu springen. Wische "
 "mit zwei Fingern nach unten, um zur Auftragsbörse zurückzukehren."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review the "
 "lines|for the next line|for the previous one}}[[, and "
@@ -22538,6 +22588,7 @@ msgstr ""
 "Fingern nach oben oder unten, um zur ersten oder letzten zu springen. "
 "Wische mit zwei Fingern nach unten, um zur Karte zurückzukehren."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review each "
 "line|for the next line|for the previous one}}[[, and "
@@ -22549,6 +22600,7 @@ msgstr ""
 msgid "Double tap repeats this line."
 msgstr "Doppeltippen wiederholt diese Zeile."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} repeats this line."
 msgstr ""
 
@@ -22559,6 +22611,7 @@ msgstr ""
 "Doppeltippen nimmt an. Wische mit zwei Fingern nach oben für "
 "Auftragsdetails und tippe mit drei Fingern für den Markt."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
 "{{m:screen_summary}} for the market]]."
@@ -22573,6 +22626,7 @@ msgstr ""
 "verbraucht eine deiner Ablehnungen, die bei deiner nächsten Beförderung "
 "aufgefüllt werden. Wische mit zwei Fingern nach oben für Details."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
 "one of your declines, which refill at your next promotion.[[ {{m:help}} for "
@@ -22583,6 +22637,7 @@ msgid "Already rested. Double tap again to sleep anyway."
 msgstr ""
 "Schon ausgeruht. Tippe noch einmal doppelt, um trotzdem zu schlafen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Already rested. {{m:choose}} again to sleep anyway."
 msgstr ""
 
@@ -22592,6 +22647,7 @@ msgstr ""
 "Doppeltippen öffnet Details, Entfernung, geschätzte Ankunft und "
 "Haltepunktplanung."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} opens details, distance, estimated arrival, and stop planning."
 msgstr ""
@@ -22599,6 +22655,7 @@ msgstr ""
 msgid "Flick up or down to change it."
 msgstr "Wische zum Ändern nach oben oder unten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down to change it|for the "
 "next value|for the previous one}}."
@@ -22611,6 +22668,7 @@ msgstr ""
 "Wische nach oben oder unten, um die Reihenfolge der Kategorien und der "
 "Erfolge darin zu ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of the categories and the achievements in each one."
@@ -22621,6 +22679,7 @@ msgstr ""
 "Wische nach oben oder unten, um nur die Reihenfolge dieser Kategorie zu "
 "ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of this category only."
@@ -22634,6 +22693,7 @@ msgstr ""
 "oder unten, um einen neuen zu würfeln. Jedes synthetisierte Stück ändert "
 "sich damit."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} to type a seed, a whole number.[[ "
 "{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
@@ -22652,6 +22712,7 @@ msgstr ""
 "Art. Sicherheit und Navigation sind nie betroffen. Ortsnamen sind die Zeile "
 "Ortsansagen weiter unten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Extra callouts between directions: parks, rivers, mountain passes, museums "
 "and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
@@ -22669,6 +22730,7 @@ msgstr ""
 "Feststellbremse greift. Gesten üben liest die Länge jedes Wischens nach "
 "unten vor. Wische zum Ändern nach oben oder unten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
 "parking brake when stopped. Practice gestures reads the length of each "
@@ -22686,6 +22748,7 @@ msgstr ""
 "wechselt ein Neigen eine Spur. Wischgesten lenken weiterhin. Wisch nach "
 "oben oder unten, um es zu ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
@@ -22703,6 +22766,7 @@ msgstr ""
 "überhaupt lenkt. Eine größere Zahl lässt das Handy mehr wackeln oder "
 "abdriften, ohne zu lenken. Wisch nach oben oder unten, um es zu ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering.[[ "
@@ -22717,6 +22781,7 @@ msgstr ""
 "Wie weit das Handy für vollen Lenkeinschlag geneigt wird. Eine kleinere "
 "Zahl lenkt stärker. Wisch nach oben oder unten, um es zu ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers "
 "harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
@@ -22726,6 +22791,7 @@ msgstr ""
 msgid "Double tap offers to delete this save."
 msgstr "Doppeltippen bietet an, diesen Spielstand zu löschen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} offers to delete this save."
 msgstr ""
 
@@ -22735,6 +22801,7 @@ msgstr ""
 "Doppeltippen bietet an, diesen Spielstand zu löschen. Er funktioniert noch "
 "in Freight Fate 1.8."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
 msgstr ""
@@ -22747,6 +22814,7 @@ msgstr ""
 "oder unten, um die Seite zu wechseln, und nach rechts oder links, um Zeilen "
 "zu lesen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How to play, opened at the driving gestures page.[[ "
 "{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
@@ -22759,6 +22827,7 @@ msgid "Double tap opens restore choices for this career."
 msgstr ""
 "Doppeltippen öffnet die Wiederherstellungsoptionen für diese Karriere."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} opens restore choices for this career."
 msgstr ""
 
@@ -22771,6 +22840,7 @@ msgstr ""
 "zuletzt im Dienst war. Tippe einen Fahrer doppelt an, um sein Profil zu "
 "lesen. Es anzusehen teilt nichts über dich."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Every driver with a public profile, on duty or not, and when each was last "
 "on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
@@ -22786,6 +22856,7 @@ msgstr ""
 "für die nächste Seite und nach unten für die vorherige. Doppeltippen liest "
 "die ganze Seite, und Wischen mit zwei Fingern nach unten geht zurück."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read one line at "
 "a time|for the next line|for the previous one}}.[[ "
@@ -22799,6 +22870,7 @@ msgstr ""
 "Tippe eine Geste doppelt an, um den Befehl zu wählen, den sie beim Fahren "
 "ausführt."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs while driving."
 msgstr ""
 
@@ -22810,6 +22882,7 @@ msgstr ""
 "Gruppe, um sie zu öffnen. Wisch mit zwei Fingern nach unten, um den "
 "bisherigen zu behalten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture, or a group to open it. "
 "{{m:back}} to keep the one it has."
@@ -22817,7 +22890,10 @@ msgstr ""
 
 msgid "Double tap a gesture to choose the command it runs in menus."
 msgstr ""
+"Tippe eine Geste doppelt an, um den Befehl zu wählen, den sie in Menüs "
+"ausführt."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs in menus."
 msgstr ""
 
@@ -22825,7 +22901,10 @@ msgid ""
 "Double tap a command to put it on the gesture. Flick down with two fingers "
 "to keep the one it has."
 msgstr ""
+"Tippe einen Befehl doppelt an, um ihn auf die Geste zu legen. Wische mit "
+"zwei Fingern nach unten, um den bisherigen zu behalten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
 "it has."
@@ -22835,18 +22914,21 @@ msgid "Now playing on the tuned station. Double tap asks again."
 msgstr ""
 "Das läuft gerade auf dem eingestellten Sender. Doppeltippen fragt erneut ab."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Now playing on the tuned station. {{m:choose}} asks again."
 msgstr ""
 
 msgid "Double tap switches the radio on or off."
 msgstr "Doppeltippen schaltet das Radio ein oder aus."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} switches the radio on or off."
 msgstr ""
 
 msgid "What is on the dial. Double tap repeats it."
 msgstr "Was auf der Skala ist. Doppeltippen wiederholt es."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "What is on the dial. {{m:choose}} repeats it."
 msgstr ""
 
@@ -22854,6 +22936,7 @@ msgid "Your saved stations. Double tap one to tune it."
 msgstr ""
 "Deine gespeicherten Sender. Tippe einen doppelt an, um ihn einzustellen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Your saved stations. {{m:choose}} one to tune it."
 msgstr ""
 
@@ -22864,6 +22947,7 @@ msgstr ""
 "Sender von Freight Fate, deine Playlists und Favoriten und Sender in der "
 "Nähe. Tippe einen doppelt an, um ihn einzustellen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your playlists and favorites, and stations nearby. "
 "{{m:choose}} one to tune it."
@@ -22876,6 +22960,7 @@ msgstr ""
 "Sender von Freight Fate, deine Favoriten und Sender in der Nähe. Tippe "
 "einen doppelt an, um ihn einzustellen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
 "one to tune it."
@@ -22888,6 +22973,7 @@ msgstr ""
 "Lokale Sender, dazu die Web-, AFN- und internationalen Sender, die überall "
 "reinkommen. Tippe einen doppelt an, um ihn einzustellen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Local stations, plus the web, AFN and international stations that come in "
 "everywhere. {{m:choose}} one to tune it."
@@ -22896,6 +22982,7 @@ msgstr ""
 msgid "Double tap tunes this station."
 msgstr "Doppeltippen stellt diesen Sender ein."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} tunes this station."
 msgstr ""
 
@@ -22904,6 +22991,7 @@ msgstr ""
 "Zeigt die nächsten Ergebnisse. Mit drei Fingern nach rechts wischen tut "
 "dasselbe."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
 msgstr ""
 
@@ -22912,6 +23000,7 @@ msgstr ""
 "Zeigt die vorherigen Ergebnisse. Mit drei Fingern nach links wischen tut "
 "dasselbe."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
 msgstr ""
 
@@ -22919,6 +23008,7 @@ msgid "Double tap lists this category. Stations in range list first."
 msgstr ""
 "Doppeltippen listet diese Kategorie auf. Sender in Reichweite stehen zuerst."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} lists this category. Stations in range list first."
 msgstr ""
 
@@ -22929,6 +23019,7 @@ msgstr ""
 "Wisch nach rechts oder links zur nächsten oder vorherigen Option. "
 "Doppeltippen wählt sie aus. Tippen liest sie noch einmal vor."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move to the next "
 "or previous option|to move to the next option|to move to the previous "
@@ -22942,6 +23033,7 @@ msgstr ""
 "Wisch mit zwei Fingern nach unten, um zurückzugehen. Wisch mit drei Fingern "
 "nach oben oder unten, um zur ersten oder letzten Option zu springen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
 "with three fingers to jump to the first or last option|to jump to the first "
@@ -22954,6 +23046,7 @@ msgstr ""
 "Wisch mit drei Fingern nach links oder rechts, um zehn Optionen zurück oder "
 "vor zu springen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
 "ten options back or forward|to move ten options back|to move ten options "
@@ -22966,6 +23059,7 @@ msgstr ""
 "Auf einer Einstellung wisch nach oben für den nächsten Wert und nach unten "
 "für den vorherigen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On a setting, {{mpair:next_value:previous_value|flick up for its next value "
 "and down for the previous one|for its next value|for the previous one}}."
@@ -22976,6 +23070,7 @@ msgstr ""
 "Wisch mit zwei Fingern nach oben, um zu hören, was die ausgewählte Option "
 "macht."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} to hear what the selected option does."
 msgstr ""
 
@@ -22987,6 +23082,7 @@ msgstr ""
 "und dann zurückzugehen. Wisch mit zwei Fingern nach rechts, um "
 "vorwärtszugehen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
 "{{m:next_message}} to move forward.]]"
@@ -22995,6 +23091,7 @@ msgstr ""
 msgid "Tap with two fingers to stop speech."
 msgstr "Tippe mit zwei Fingern, um die Sprachausgabe zu stoppen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:stop_speech}} to stop speech."
 msgstr ""
 
@@ -23007,6 +23104,7 @@ msgstr ""
 "lesen. Wisch nach oben für die nächste Seite und nach unten für die "
 "vorherige. Doppeltippen liest die ganze Seite."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In How to play, {{mpair:next_option:previous_option|flick right or left to "
 "read one line at a time|for the next line|for the previous one}}.[[ "
@@ -23021,6 +23119,7 @@ msgstr ""
 "Wisch mit drei Fingern nach oben für die erste Seite und nach unten für die "
 "letzte."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:first_option:last_option|Flick up with three fingers for the first "
 "page, and down for the last|for the first page|for the last}}."
@@ -23034,6 +23133,7 @@ msgstr ""
 "und im Pausenmenü. Wisch zweimal mit zwei Fingern nach unten, um es zu "
 "verlassen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Practice gestures names each gesture without moving the truck. It is on the "
 "main and pause menus. {{m:back}} twice to leave."
@@ -23046,6 +23146,7 @@ msgstr ""
 "Wisch nach rechts oder links, um eine App zu wählen, und tippe doppelt, um "
 "sie zu öffnen. Wisch mit zwei Fingern nach unten, um zurückzukehren."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to choose an "
 "app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
@@ -23062,6 +23163,7 @@ msgstr ""
 "Wisch mit zwei Fingern nach unten, um zu den Fahrer-Apps und dann zum "
 "Fahrstatus zurückzukehren."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In a report, {{mpair:next_option:previous_option|flick right or left to "
 "move through the information|for the next line|for the previous one}}, and "
@@ -23077,6 +23179,7 @@ msgstr ""
 "um eine Einstellung zu wählen, dann nach oben für den nächsten Wert oder "
 "nach unten für den vorherigen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Settings save as you change them. {{mpair:next_option:previous_option|Flick "
 "right or left to choose a setting|for the next setting|for the previous "
@@ -23089,6 +23192,7 @@ msgstr ""
 "Wisch auf einer Einstellung mit zwei Fingern nach oben, um zu hören, was "
 "sie macht."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} on a setting to hear what it does."
 msgstr ""
 
@@ -23101,6 +23205,7 @@ msgstr ""
 "Fahrer doppelt an für sein öffentliches Profil. Das Fahrerverzeichnis "
 "enthält Fahrer, die gerade nicht spielen; Erneut prüfen aktualisiert es."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
 "their public profile. Driver directory includes drivers who are not "
@@ -23117,6 +23222,7 @@ msgstr ""
 "hast. Wisch auf der Ladung mit zwei Fingern nach oben für ihre "
 "Anforderungen, und Führerscheine und Schulungen bietet die Kurse an."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Why can I not accept a load? It may need a certificate, endorsement, or "
 "trailer you do not have.[[ {{m:help}} on the load for its requirements, "
@@ -23133,6 +23239,7 @@ msgstr ""
 "nach oben für die Details. Kraftstoff bringt Gewicht, also prüf das "
 "Gewicht, bevor du bei einer Ladung nahe der Grenze volltankst."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Jobs name cargo, weight, pay, deadline, facilities, and equipment "
 "requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
@@ -23148,6 +23255,7 @@ msgstr ""
 "enthalten Haltepunkte zum Tanken und für legale Ruhe. Wisch auf einer "
 "Ladung mit zwei Fingern nach oben für ihre Anforderungen, bevor du annimmst."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Facilities determine local cargo. Dispatch routes include stops for fuel "
 "and legal rest.[[ {{m:help}} on a load for its requirements before you "
@@ -23161,6 +23269,7 @@ msgstr ""
 "Alles andere steht in der Liste für Tippen mit drei Fingern. Tippe mit drei "
 "Fingern, wisch zu einem Befehl und tippe doppelt, um ihn auszuführen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Everything else is on the three-finger tap list. Tap with three fingers, "
 "flick to a command, and {{m:choose}} to run it."
@@ -23169,25 +23278,31 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "Everything else is on {control_list}."
-msgstr ""
+msgstr "Alles andere steht in {control_list}."
 
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and double tap to run it."
 msgstr ""
+"Alles andere steht in {control_list}. {do_command_list}, wische zu einem "
+"Befehl und tippe doppelt, um ihn auszuführen."
 
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and double tap to run it."
 msgstr ""
+"{do_command_list}, wische zu einem Befehl und tippe doppelt, um ihn "
+"auszuführen."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and {{m:choose}} to run it."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
@@ -23200,40 +23315,41 @@ msgstr ""
 "Öffne den Fahrstatus mit Tippen mit drei Fingern, dann Doppeltippen, und "
 "wähle Fahrer-Apps."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
 "Driver apps."
 msgstr ""
 
 msgid " or "
-msgstr ""
+msgstr " oder "
 
 msgid ", or "
-msgstr ""
+msgstr ", oder "
 
 msgid "., and "
-msgstr ""
+msgstr "., und "
 
 msgid "a two-finger scrub"
-msgstr ""
+msgstr "ein Z mit zwei Fingern"
 
 msgid "Scrub with two fingers"
-msgstr ""
+msgstr "Zeichne mit zwei Fingern ein Z"
 
 msgid "One finger"
-msgstr ""
+msgstr "Ein Finger"
 
 msgid "Two fingers"
-msgstr ""
+msgstr "Zwei Finger"
 
 msgid "Three fingers"
-msgstr ""
+msgstr "Drei Finger"
 
 msgid "Second finger while holding gas"
-msgstr ""
+msgstr "Zweiter Finger, während du Gas hältst"
 
 msgid "Second finger while holding brake"
-msgstr ""
+msgstr "Zweiter Finger, während du die Bremse hältst"
 
 msgid "Tap"
 msgstr "Tippen"
@@ -23287,25 +23403,25 @@ msgid "Swipe down and hold: brake."
 msgstr "Nach unten wischen und halten: Bremse."
 
 msgid "Swipe left and hold"
-msgstr ""
+msgstr "Wische nach links und halte"
 
 msgid "a swipe left and hold"
-msgstr ""
+msgstr "ein Wischen nach links und Halten"
 
 msgid "Swipe left and hold: steer left."
 msgstr "Nach links wischen und halten: nach links lenken."
 
 msgid "Swipe right and hold"
-msgstr ""
+msgstr "Wische nach rechts und halte"
 
 msgid "a swipe right and hold"
-msgstr ""
+msgstr "ein Wischen nach rechts und Halten"
 
 msgid "Swipe right and hold: steer right."
 msgstr "Nach rechts wischen und halten: nach rechts lenken."
 
 msgid "Deep swipe down"
-msgstr ""
+msgstr "Tiefes Wischen nach unten"
 
 msgid "Swipe down deep and hold"
 msgstr "Wische tief nach unten und halte"
@@ -23315,7 +23431,7 @@ msgstr ""
 "Tief nach unten wischen: Notbremse, oder im Stand die Feststellbremse."
 
 msgid "Hold still"
-msgstr ""
+msgstr "Stillhalten"
 
 msgid "Hold one finger still for half a second"
 msgstr "Einen Finger eine halbe Sekunde ruhig halten"
@@ -23330,7 +23446,7 @@ msgid "Two-finger tap"
 msgstr "Mit zwei Fingern tippen"
 
 msgid "Tap with two fingers"
-msgstr ""
+msgstr "Tippe mit zwei Fingern"
 
 msgid "Two-finger double tap"
 msgstr "Mit zwei Fingern doppelt tippen"
@@ -23345,34 +23461,34 @@ msgid "Two-finger flick up"
 msgstr "Mit zwei Fingern nach oben wischen"
 
 msgid "Flick up with two fingers"
-msgstr ""
+msgstr "Wische mit zwei Fingern nach oben"
 
 msgid "Two-finger flick down"
-msgstr ""
+msgstr "Wischen mit zwei Fingern nach unten"
 
 msgid "Flick down with two fingers"
-msgstr ""
+msgstr "Wische mit zwei Fingern nach unten"
 
 msgid "Two-finger flick left"
 msgstr "Mit zwei Fingern nach links wischen"
 
 msgid "Flick left with two fingers"
-msgstr ""
+msgstr "Wische mit zwei Fingern nach links"
 
 msgid "a two-finger flick left"
-msgstr ""
+msgstr "ein Wischen mit zwei Fingern nach links"
 
 msgid "Two-finger flick right"
 msgstr "Mit zwei Fingern nach rechts wischen"
 
 msgid "Flick right with two fingers"
-msgstr ""
+msgstr "Wische mit zwei Fingern nach rechts"
 
 msgid "a two-finger flick right"
-msgstr ""
+msgstr "ein Wischen mit zwei Fingern nach rechts"
 
 msgid "Two-finger hold"
-msgstr ""
+msgstr "Halten mit zwei Fingern"
 
 msgid "Hold two fingers"
 msgstr "Halte zwei Finger gedrückt"
@@ -23381,7 +23497,7 @@ msgid "Two-finger hold: horn."
 msgstr "Mit zwei Fingern halten: Hupe."
 
 msgid "Two-finger turn right"
-msgstr ""
+msgstr "Drehung mit zwei Fingern nach rechts"
 
 msgid "Turn two fingers right"
 msgstr "Drehe zwei Finger nach rechts"
@@ -23390,13 +23506,13 @@ msgid "Two-finger turn right: start the engine."
 msgstr "Mit zwei Fingern nach rechts drehen: Motor starten."
 
 msgid "Two-finger turn left"
-msgstr ""
+msgstr "Drehung mit zwei Fingern nach links"
 
 msgid "Turn two fingers left"
-msgstr ""
+msgstr "Drehe zwei Finger nach links"
 
 msgid "a two-finger turn to the left"
-msgstr ""
+msgstr "eine Drehung mit zwei Fingern nach links"
 
 msgid "Two-finger turn left: stop the engine when the truck is stopped."
 msgstr ""
@@ -23406,10 +23522,10 @@ msgid "Three-finger tap"
 msgstr "Mit drei Fingern tippen"
 
 msgid "Tap with three fingers"
-msgstr ""
+msgstr "Tippe mit drei Fingern"
 
 msgid "a three-finger tap"
-msgstr ""
+msgstr "ein Tippen mit drei Fingern"
 
 msgid "Three-finger flick up"
 msgstr "Mit drei Fingern nach oben wischen"
@@ -23433,7 +23549,7 @@ msgid "Three-finger flick left"
 msgstr "Mit drei Fingern nach links wischen"
 
 msgid "Flick left with three fingers"
-msgstr ""
+msgstr "Wische mit drei Fingern nach links"
 
 msgid "a three-finger flick left"
 msgstr "ein Wischen mit drei Fingern nach links"
@@ -23445,7 +23561,7 @@ msgid "Three-finger flick right"
 msgstr "Mit drei Fingern nach rechts wischen"
 
 msgid "Flick right with three fingers"
-msgstr ""
+msgstr "Wische mit drei Fingern nach rechts"
 
 msgid "a three-finger flick right"
 msgstr "ein Wischen mit drei Fingern nach rechts"
@@ -23454,13 +23570,13 @@ msgid "Next radio station"
 msgstr "Nächster Radiosender"
 
 msgid "Three-finger hold"
-msgstr ""
+msgstr "Halten mit drei Fingern"
 
 msgid "Hold three fingers on the screen"
-msgstr ""
+msgstr "Halte drei Finger auf dem Bildschirm"
 
 msgid "a three-finger hold"
-msgstr ""
+msgstr "ein Halten mit drei Fingern"
 
 msgid "Gas hold, tap with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger tippen"
@@ -23469,7 +23585,7 @@ msgid "Hold gas and tap with a second finger"
 msgstr "Halte Gas und tippe mit einem zweiten Finger"
 
 msgid "a second-finger tap while holding gas"
-msgstr ""
+msgstr "ein Tippen mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Gas hold, double tap with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger doppelt tippen"
@@ -23478,7 +23594,7 @@ msgid "Hold gas and double tap with a second finger"
 msgstr "Halte Gas und tippe mit einem zweiten Finger doppelt"
 
 msgid "a second-finger double tap while holding gas"
-msgstr ""
+msgstr "ein Doppeltippen mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Gas hold, flick up with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger nach oben wischen"
@@ -23488,6 +23604,7 @@ msgstr "Halte Gas und wische mit einem zweiten Finger nach oben"
 
 msgid "a second-finger flick up while holding gas"
 msgstr ""
+"ein Wischen nach oben mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Gas hold, flick down with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger nach unten wischen"
@@ -23497,6 +23614,7 @@ msgstr "Halte Gas und wische mit einem zweiten Finger nach unten"
 
 msgid "a second-finger flick down while holding gas"
 msgstr ""
+"ein Wischen nach unten mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Gas hold, flick left with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger nach links wischen"
@@ -23506,6 +23624,7 @@ msgstr "Halte Gas und wische mit einem zweiten Finger nach links"
 
 msgid "a second-finger flick left while holding gas"
 msgstr ""
+"ein Wischen nach links mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Gas hold, flick right with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger nach rechts wischen"
@@ -23515,6 +23634,7 @@ msgstr "Halte Gas und wische mit einem zweiten Finger nach rechts"
 
 msgid "a second-finger flick right while holding gas"
 msgstr ""
+"ein Wischen nach rechts mit einem zweiten Finger, während du Gas hältst"
 
 msgid "Brake hold, tap with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger tippen"
@@ -23523,7 +23643,7 @@ msgid "Hold the brake and tap with a second finger"
 msgstr "Halte die Bremse und tippe mit einem zweiten Finger"
 
 msgid "a second-finger tap while holding brake"
-msgstr ""
+msgstr "ein Tippen mit einem zweiten Finger, während du die Bremse hältst"
 
 msgid "Brake hold, double tap with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger doppelt tippen"
@@ -23533,6 +23653,7 @@ msgstr "Halte die Bremse und tippe mit einem zweiten Finger doppelt"
 
 msgid "a second-finger double tap while holding brake"
 msgstr ""
+"ein Doppeltippen mit einem zweiten Finger, während du die Bremse hältst"
 
 msgid "Brake hold, flick up with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger nach oben wischen"
@@ -23542,6 +23663,7 @@ msgstr "Halte die Bremse und wische mit einem zweiten Finger nach oben"
 
 msgid "a second-finger flick up while holding brake"
 msgstr ""
+"ein Wischen nach oben mit einem zweiten Finger, während du die Bremse hältst"
 
 msgid "Brake hold, flick down with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger nach unten wischen"
@@ -23551,6 +23673,8 @@ msgstr "Halte die Bremse und wische mit einem zweiten Finger nach unten"
 
 msgid "a second-finger flick down while holding brake"
 msgstr ""
+"ein Wischen nach unten mit einem zweiten Finger, während du die Bremse "
+"hältst"
 
 msgid "Brake hold, flick left with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger nach links wischen"
@@ -23560,6 +23684,8 @@ msgstr "Halte die Bremse und wische mit einem zweiten Finger nach links"
 
 msgid "a second-finger flick left while holding brake"
 msgstr ""
+"ein Wischen nach links mit einem zweiten Finger, während du die Bremse "
+"hältst"
 
 msgid "Brake hold, flick right with a second finger"
 msgstr "Bremse halten, mit einem zweiten Finger nach rechts wischen"
@@ -23569,44 +23695,46 @@ msgstr "Halte die Bremse und wische mit einem zweiten Finger nach rechts"
 
 msgid "a second-finger flick right while holding brake"
 msgstr ""
+"ein Wischen nach rechts mit einem zweiten Finger, während du die Bremse "
+"hältst"
 
 msgid "Second finger during a swipe up and hold"
-msgstr ""
+msgstr "Zweiter Finger, während du nach oben wischst und hältst"
 
 msgid "Second finger during a swipe down and hold"
-msgstr ""
+msgstr "Zweiter Finger, während du nach unten wischst und hältst"
 
 #. placeholders: {motion}
 msgid "Gas hold, {motion} with a second finger"
-msgstr ""
+msgstr "Gas halten, {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Brake hold, {motion} with a second finger"
-msgstr ""
+msgstr "Bremse halten, {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Nach oben wischen und halten, {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Nach unten wischen und halten, {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Hold gas and {motion} with a second finger"
-msgstr ""
+msgstr "Halte Gas, dabei {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Hold the brake and {motion} with a second finger"
-msgstr ""
+msgstr "Halte die Bremse, dabei {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Wische nach oben und halte, dann {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Wische nach unten und halte, dann {motion} mit einem zweiten Finger"
 
 #. placeholders: {motion}, {pedal}
 msgid "a second-finger {motion} while holding {pedal}"
@@ -23615,23 +23743,25 @@ msgstr "{motion} mit einem zweiten Finger, während du {pedal} hältst"
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe up and hold"
 msgstr ""
+"{motion} mit einem zweiten Finger, während du nach oben wischst und hältst"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe down and hold"
 msgstr ""
+"{motion} mit einem zweiten Finger, während du nach unten wischst und hältst"
 
 msgid "the three-finger tap list"
-msgstr ""
+msgstr "der Liste für Tippen mit drei Fingern"
 
 #. placeholders: {gesture}
 msgid "the {gesture} list"
-msgstr ""
+msgstr "der Liste für {gesture}"
 
 msgid "Driving help"
 msgstr "Fahrhilfe"
 
 msgid "Driving help from the three-finger tap list"
-msgstr ""
+msgstr "Fahrhilfe aus der Liste für Tippen mit drei Fingern"
 
 #. placeholders: {label}
 msgid "{label} from the three-finger tap list"
@@ -23639,7 +23769,7 @@ msgstr "{label} aus der Liste für Tippen mit drei Fingern"
 
 #. placeholders: {label}, {list}
 msgid "{label} from {list}"
-msgstr ""
+msgstr "{label} aus {list}"
 
 #. placeholders: {group}, {label}
 msgid "Tap with three fingers and open {group} for {label}"
@@ -23651,33 +23781,34 @@ msgstr "Tippe mit drei Fingern für {label}"
 
 #. placeholders: {list}, {group}, {label}
 msgid "{list} and open {group} for {label}"
-msgstr ""
+msgstr "{list} und öffne {group} für {label}"
 
+# leave empty: two open holes around "for"; it matches any line with "for" in it and leaves half of it English
 #. placeholders: {list}, {label}
 msgid "{list} for {label}"
 msgstr ""
 
 #. placeholders: {left}, {right}
 msgid "{left}, or {right}"
-msgstr ""
+msgstr "{left} oder {right}"
 
 msgid "to change lanes left"
-msgstr ""
+msgstr "um die Spur nach links zu wechseln"
 
 msgid "to change lanes right"
-msgstr ""
+msgstr "um die Spur nach rechts zu wechseln"
 
 msgid "to steer left"
-msgstr ""
+msgstr "um nach links zu lenken"
 
 msgid "to steer right"
-msgstr ""
+msgstr "um nach rechts zu lenken"
 
 msgid "one finger still"
-msgstr ""
+msgstr "einen Finger still"
 
 msgid "two fingers"
-msgstr ""
+msgstr "zwei Finger"
 
 #. placeholders: {e}
 msgid "cloud save content is not a gzipped profile: {e}"
@@ -24285,26 +24416,28 @@ msgid "{name_list} went off duty."
 msgstr "{name_list} hat den Dienst beendet."
 
 msgid "Total Miles Driven"
-msgstr ""
+msgstr "Gefahrene Meilen gesamt"
 
 msgid "Completed Deliveries"
-msgstr ""
+msgstr "Abgeschlossene Lieferungen"
 
 msgid "Lifetime Earnings"
-msgstr ""
+msgstr "Gesamteinnahmen"
 
 msgid "Career Level"
-msgstr ""
+msgstr "Karrierelevel"
 
 msgid "On-Time Delivery Streak"
-msgstr ""
+msgstr "Serie pünktlicher Lieferungen"
 
 #. placeholders: {display_name}
 msgid "Signed in to Game Center as {display_name}."
-msgstr ""
+msgstr "Bei Game Center angemeldet als {display_name}."
 
 msgid "Could not sign in to Game Center. Check Game Center in iOS Settings."
 msgstr ""
+"Anmeldung bei Game Center fehlgeschlagen. Prüfe Game Center in den "
+"iOS-Einstellungen."
 
 #. placeholders: {path}
 msgid "The log is saved as {path}."
@@ -24713,10 +24846,10 @@ msgid "A television channel on 87.7, with shows, sketches and commercials."
 msgstr "Ein Fernsehsender auf 87.7, mit Shows, Sketchen und Werbung."
 
 msgid "Android Text to Speech"
-msgstr ""
+msgstr "Android-Sprachausgabe"
 
 msgid "Android Text to Speech (events)"
-msgstr ""
+msgstr "Android-Sprachausgabe (Ereignisse)"
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -25614,11 +25747,13 @@ msgid ""
 "Needs an extra rest on this shift's hours. {summary} {choose} again to "
 "accept."
 msgstr ""
+"Braucht mit den Stunden dieser Schicht eine zusätzliche Ruhepause. "
+"{summary} {choose} noch einmal, um anzunehmen."
 
 #. placeholders: {summary}, {choose}
 #. one sentence of a longer line
 msgid "{summary} {choose} again to accept."
-msgstr ""
+msgstr "{summary} {choose} noch einmal, um anzunehmen."
 
 #. placeholders: {summary}
 msgid ""
@@ -26838,25 +26973,45 @@ msgstr ""
 msgid "No nearby cities are reachable from here."
 msgstr "Von hier ist keine nahe Stadt erreichbar."
 
-msgid ", this week's price"
-msgstr ", Preis dieser Woche"
-
-#. one clause of a longer line
-msgid "this week's price"
-msgstr "der Preis dieser Woche"
-
-#. placeholders: {diesel_price_text}, {live}
-msgid "Garage: fuel {diesel_price_text}{live}"
-msgstr "Werkstatt: Kraftstoff {diesel_price_text}{live}"
-
-#. placeholders: {f}, {f2}, {live}
-msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter, this week's price"
 msgstr ""
-"Werkstatt: Diesel {f} pro Gallone, {f2} kanadische Dollar pro Liter{live}"
+"Werkstatt: Kraftstoff {cad} kanadische Dollar pro Liter, Preis dieser Woche"
 
-#. placeholders: {f}, {live}
-msgid "Garage: fuel {f} per gallon{live}"
-msgstr "Werkstatt: Kraftstoff {f} pro Gallone{live}"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter"
+msgstr "Werkstatt: Kraftstoff {cad} kanadische Dollar pro Liter"
+
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter, this week's price"
+msgstr "Werkstatt: Kraftstoff {usd} Dollar pro Liter, Preis dieser Woche"
+
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter"
+msgstr "Werkstatt: Kraftstoff {usd} Dollar pro Liter"
+
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, "
+"this week's price"
+msgstr ""
+"Werkstatt: Kraftstoff {per_gallon} pro Gallone, {per_litre} kanadische "
+"Dollar pro Liter, Preis dieser Woche"
+
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+msgstr ""
+"Werkstatt: Kraftstoff {per_gallon} pro Gallone, {per_litre} kanadische "
+"Dollar pro Liter"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon, this week's price"
+msgstr "Werkstatt: Kraftstoff {per_gallon} pro Gallone, Preis dieser Woche"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon"
+msgstr "Werkstatt: Kraftstoff {per_gallon} pro Gallone"
 
 #. placeholders: {owed}
 msgid "Pay down what you owe: {owed} owed"
@@ -28143,6 +28298,8 @@ msgstr ""
 #. placeholders: {choose}
 msgid "Go back to company driving: {choose} again to confirm"
 msgstr ""
+"Zurück zur Arbeit als angestellter Fahrer: {choose} noch einmal zum "
+"Bestätigen"
 
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr ""
@@ -28482,7 +28639,7 @@ msgstr "Zurück zum Depotmenü."
 
 #. placeholders: {rest}, {choose}
 msgid "{rest} {choose} books it."
-msgstr ""
+msgstr "{rest} {choose} bucht es."
 
 msgid "US authority: active"
 msgstr "US-Lizenz: aktiv"
@@ -30263,12 +30420,12 @@ msgstr "Über {join}."
 
 #. placeholders: {join}, {words}
 msgid "Via {join}. {words} for weather."
-msgstr ""
+msgstr "Über {join}. {words} für das Wetter."
 
 #. placeholders: {words}
 #. one sentence of a longer line
 msgid "{words} for weather."
-msgstr ""
+msgstr "{words} für das Wetter."
 
 msgid " Health papers are in the cab."
 msgstr " Die Gesundheitspapiere liegen in der Kabine."
@@ -31239,7 +31396,7 @@ msgstr "Drehe zwei Finger nach rechts, um den Motor zu starten."
 
 #. placeholders: {gesture}
 msgid "{gesture} to start the engine."
-msgstr ""
+msgstr "{gesture}, um den Motor zu starten."
 
 #. placeholders: {control_hint}
 msgid "Press {control_hint} to start the engine."
@@ -31269,7 +31426,7 @@ msgstr "Drehe zwei Finger nach rechts, um den Motor neu zu starten."
 
 #. placeholders: {gesture}
 msgid "{gesture} to restart the engine."
-msgstr ""
+msgstr "{gesture}, um den Motor neu zu starten."
 
 msgid "Engine idling."
 msgstr "Motor im Leerlauf."
@@ -31304,6 +31461,8 @@ msgstr ""
 #. placeholders: {gesture}
 msgid "At air ready, {gesture} to release the parking brake and drive."
 msgstr ""
+"Sobald der Luftdruck bereit ist, {gesture}, um die Feststellbremse zu lösen "
+"und loszufahren."
 
 #. placeholders: {control_hint}
 msgid "At air ready, {control_hint} releases the parking brake."
@@ -31389,6 +31548,8 @@ msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
 "{now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Weiter mit {drive_name} nach {destination}. {progress} {hours_used} Stunden "
+"unterwegs. {now}. {transmission} {report_lead}. {status}"
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -31785,6 +31946,8 @@ msgid ""
 "To change direction, stop and choose Reverse or Shift up from Driving "
 "commands, Gears and engine brake. Gas drives in either direction."
 msgstr ""
+"Zum Richtungswechsel halt an und wähle Rückwärtsgang oder Hochschalten "
+"unter Fahrbefehle, Gänge und Motorbremse. Gas fährt in beide Richtungen."
 
 #. placeholders: {pickup_facility_text}
 msgid ""
@@ -31799,16 +31962,17 @@ msgstr "Halt am Ziel an, dann an die Rampe fahren und abliefern. "
 
 #. one sentence of a longer line
 msgid "Press again to release."
-msgstr ""
+msgstr "Drück noch einmal zum Lösen."
 
 #. placeholders: {up}, {down}
 #. one sentence of a longer line
 msgid "Press {up} for gas or {down} for brake."
-msgstr ""
+msgstr "Drück {up} für Gas oder {down} für die Bremse."
 
 #. placeholders: {up}, {down}
 msgid "Press {up} for gas or {down} for brake. Press again to release."
 msgstr ""
+"Drück {up} für Gas oder {down} für die Bremse. Drück noch einmal zum Lösen."
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -32361,6 +32525,8 @@ msgstr ""
 msgid ""
 "Pull and release a trigger to latch the pedal; pull again to release it."
 msgstr ""
+"Zieh einen Trigger und lass ihn los, um das Pedal einrasten zu lassen; zieh "
+"noch einmal, um es zu lösen."
 
 msgid "Hold the right bumper for the clutch."
 msgstr "Halte den right bumper für die Kupplung."
@@ -32529,6 +32695,8 @@ msgid ""
 "Start the gas or brake gesture, then lift. Repeat the gesture to release "
 "the pedal. "
 msgstr ""
+"Starte die Gas- oder Bremsgeste und lass dann los. Wiederhole die Geste, um "
+"das Pedal zu lösen. "
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -32546,17 +32714,21 @@ msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
 "anywhere on the screen. "
 msgstr ""
+"Ein kurzes Wischen ist ein Schritt. Wischen und Halten wirkt durchgehend. "
+"Alles funktioniert überall auf dem Bildschirm. "
 
 msgid "Swipe up and hold for gas. Lift to coast. "
-msgstr ""
+msgstr "Wische nach oben und halte für Gas. Lass los, um zu rollen. "
 
 msgid "Swipe down and hold to brake. "
-msgstr ""
+msgstr "Wische nach unten und halte, um zu bremsen. "
 
 msgid ""
 "Swipe down three times as deep for the emergency brake. Stopped, that sets "
 "the parking brake, and gas releases it. "
 msgstr ""
+"Wische dreimal so tief nach unten für die Notbremse. Im Stand zieht das die "
+"Feststellbremse an, und Gas löst sie. "
 
 msgid ""
 "Flick left or right to change lanes. With lane keeping on full, flicks are "
@@ -32576,7 +32748,7 @@ msgstr ""
 "links oder rechts und halte, um zu lenken. "
 
 msgid "Swipe left or right and hold to steer. "
-msgstr ""
+msgstr "Wische nach links oder rechts und halte, um zu lenken. "
 
 msgid ""
 "Tilt the phone left or right to change one lane, and bring it back level "
@@ -32607,41 +32779,54 @@ msgstr ""
 
 msgid "Hold one finger still for half a second to straighten the wheel. "
 msgstr ""
+"Halte einen Finger eine halbe Sekunde still, um das Lenkrad gerade zu "
+"stellen. "
 
 msgid "With cruise off, flick up to turn it on. "
 msgstr ""
+"Bei ausgeschaltetem Tempomat wische nach oben, um ihn einzuschalten. "
 
 msgid ""
 "Double tap to take an exit, pull over, or confirm arrival at a gate. "
 msgstr ""
+"Tippe doppelt, um eine Ausfahrt zu nehmen, rechts ranzufahren oder die "
+"Ankunft an einem Tor zu bestätigen. "
 
 msgid "Tap with two fingers to stop speech. "
-msgstr ""
+msgstr "Tippe mit zwei Fingern, um die Sprachausgabe zu stoppen. "
 
 msgid ""
 "Turn two fingers right to start the engine, and left to stop it once the "
 "truck has stopped. "
 msgstr ""
+"Drehe zwei Finger nach rechts, um den Motor zu starten, und nach links, um "
+"ihn abzustellen, sobald der Lkw steht. "
 
 msgid "Hold two fingers for the horn. "
-msgstr ""
+msgstr "Halte zwei Finger für die Hupe. "
 
 msgid ""
 "While holding a pedal, a second finger's flicks and holds work the same "
 "way. "
 msgstr ""
+"Während du ein Pedal hältst, funktionieren Wischen und Halten mit einem "
+"zweiten Finger genauso. "
 
 msgid "Turn two fingers right to start the engine. "
-msgstr ""
+msgstr "Drehe zwei Finger nach rechts, um den Motor zu starten. "
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
 msgstr ""
+"Drehe zwei Finger nach links, um den Motor abzustellen, sobald der Lkw "
+"steht. "
 
 msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it. "
 msgstr ""
+"Bei abgestelltem Motor kannst du auch mit zwei Fingern nach links oder "
+"rechts wischen, um ihn zu starten. "
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -32658,6 +32843,9 @@ msgid ""
 "In a manual, the shift works the clutch. Slowing in a tall gear takes "
 "neutral, and a shift up from neutral takes the gear that fits your speed. "
 msgstr ""
+"Bei einem Schaltgetriebe betätigt das Schalten die Kupplung. Beim "
+"Verlangsamen in einem hohen Gang wird in den Leerlauf geschaltet, und "
+"Hochschalten aus dem Leerlauf wählt den zur Geschwindigkeit passenden Gang. "
 
 msgid ""
 "A two-finger flick down pauses, a two-finger flick up is this help, "
@@ -32677,11 +32865,18 @@ msgid ""
 "two-finger flicks left and right review messages, and three-finger flicks "
 "left and right tune the radio. "
 msgstr ""
+"Wischen mit zwei Fingern nach unten pausiert, Wischen mit zwei Fingern nach "
+"oben ist diese Hilfe, Wischen mit zwei Fingern nach links und rechts geht "
+"Nachrichten durch, und Wischen mit drei Fingern nach links und rechts "
+"stellt das Radio ein. "
 
 msgid ""
 "A three-finger tap lists the driving commands in groups, Status menu first. "
 "Flick to one and double tap to run it or open its group. "
 msgstr ""
+"Tippen mit drei Fingern listet die Fahrbefehle in Gruppen auf, das "
+"Statusmenü zuerst. Wische zu einem Befehl und tippe doppelt, um ihn "
+"auszuführen oder seine Gruppe zu öffnen. "
 
 msgid ""
 "Gestures can be moved in Settings, Gameplay, Controls, Touch gestures."
@@ -33101,10 +33296,10 @@ msgid "Changing to the {lane_label} lane."
 msgstr "Wechsel auf die Spur {lane_label}."
 
 msgid "Stop before changing direction."
-msgstr ""
+msgstr "Halte an, bevor du die Richtung wechselst."
 
 msgid "Reverse selected."
-msgstr ""
+msgstr "Rückwärtsgang gewählt."
 
 msgid "Forward gear selected."
 msgstr "Vorwärtsgang gewählt."
@@ -33248,6 +33443,10 @@ msgstr "Müdigkeit: {fatigue} Prozent, {band}"
 msgid "Hours of service: paused (personal road trip)."
 msgstr "Lenk- und Ruhezeiten: pausiert (private Spritztour)."
 
+#. placeholders: {summary}
+msgid "HOS: {summary}"
+msgstr "Lenk- und Ruhezeiten: {summary}"
+
 #. placeholders: {context}
 msgid "HOS route: {context}"
 msgstr "Lenkzeit-Route: {context}"
@@ -33306,10 +33505,10 @@ msgstr ""
 
 #. placeholders: {lanes}
 msgid "Lane keeping is on full. {lanes}."
-msgstr ""
+msgstr "Die Spurhaltung steht auf voll. {lanes}."
 
 msgid "Lane keeping is on full."
-msgstr ""
+msgstr "Die Spurhaltung steht auf voll."
 
 msgid "Engine already running."
 msgstr "Motor läuft schon."
@@ -33322,14 +33521,14 @@ msgstr "Tippe zum Anmelden doppelt."
 
 #. placeholders: {gesture}
 msgid "{gesture} to check in."
-msgstr ""
+msgstr "{gesture}, um dich anzumelden."
 
 msgid "Double tap to pull in."
 msgstr "Tippe doppelt, um hineinzufahren."
 
 #. placeholders: {gesture}
 msgid "{gesture} to pull in."
-msgstr ""
+msgstr "{gesture}, um einzufahren."
 
 msgid "Neutral. Hold a pedal and flick up with a second finger for a gear."
 msgstr ""
@@ -33338,12 +33537,12 @@ msgstr ""
 
 #. placeholders: {gear}
 msgid "Neutral. {gear} for a gear."
-msgstr ""
+msgstr "Leerlauf. {gear} für einen Gang."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "{gear} for a gear."
-msgstr ""
+msgstr "{gear} für einen Gang."
 
 msgid "Release the accelerator before turning the jake on."
 msgstr "Geh vom Gas, bevor du die Motorbremse einschaltest."
@@ -33419,12 +33618,12 @@ msgstr "Luftdruck bereit. Wische nach oben und halte, um loszufahren."
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to drive."
-msgstr ""
+msgstr "Luftdruck bereit. {gas}, um loszufahren."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to drive."
-msgstr ""
+msgstr "{gas}, um loszufahren."
 
 msgid "Air ready. Swipe up and hold to release the parking brake and drive."
 msgstr ""
@@ -33434,11 +33633,12 @@ msgstr ""
 #. placeholders: {gas}
 msgid "Air ready. {gas} to release the parking brake and drive."
 msgstr ""
+"Luftdruck bereit. {gas}, um die Feststellbremse zu lösen und loszufahren."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release the parking brake and drive."
-msgstr ""
+msgstr "{gas}, um die Feststellbremse zu lösen und loszufahren."
 
 #. placeholders: {psi}
 msgid ""
@@ -33459,11 +33659,13 @@ msgstr ""
 msgid ""
 "Air {psi} psi. At 100 psi, {gas} to release the parking brake and drive."
 msgstr ""
+"Luftdruck {psi} psi. Bei 100 psi {gas}, um die Feststellbremse zu lösen und "
+"loszufahren."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "At 100 psi, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Bei 100 psi {gas}, um die Feststellbremse zu lösen und loszufahren."
 
 #. placeholders: {brake_hint}
 msgid "Air ready. {brake_hint} releases the parking brake."
@@ -33715,6 +33917,8 @@ msgstr "Private Spritztour, keine Frist."
 msgid ""
 "Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
 msgstr ""
+"Der Liefertermin beginnt nach dem Beladen, {deadline_game_h} Stunden für "
+"die Lieferung."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -33773,36 +33977,48 @@ msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Du hast noch {duration_text} auf dem Hof geschlafen, 10 Stunden Ruhe am "
+"Stück, und bist ausgeruht aufgewacht."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Du hast noch {duration_text} auf dem Hof geschlafen, 10 Stunden Ruhe am "
+"Stück, und bist noch müde aufgewacht."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Du hast noch {duration_text} auf dem Hof geschlafen, 8 Stunden Ruhe am "
+"Stück, und bist ausgeruht aufgewacht."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Du hast noch {duration_text} auf dem Hof geschlafen, 8 Stunden Ruhe am "
+"Stück, und bist noch müde aufgewacht."
 
 msgid "You slept 10 hours in the yard and woke rested."
 msgstr ""
+"Du hast 10 Stunden auf dem Hof geschlafen und bist ausgeruht aufgewacht."
 
 msgid "You slept 10 hours in the yard and woke still tired."
 msgstr ""
+"Du hast 10 Stunden auf dem Hof geschlafen und bist noch müde aufgewacht."
 
 msgid "You slept 8 hours in the yard and woke rested."
 msgstr ""
+"Du hast 8 Stunden auf dem Hof geschlafen und bist ausgeruht aufgewacht."
 
 msgid "You slept 8 hours in the yard and woke still tired."
 msgstr ""
+"Du hast 8 Stunden auf dem Hof geschlafen und bist noch müde aufgewacht."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -33814,6 +34030,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept} Es ist {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -33842,6 +34060,8 @@ msgstr ""
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake and drive."
 msgstr ""
+"Sobald der Luftdruck bereit ist, {gas}, um die Feststellbremse zu lösen und "
+"loszufahren."
 
 msgid ""
 "At air ready, swipe up and hold to release the parking brake, then flick up "
@@ -33856,10 +34076,13 @@ msgid ""
 "At air ready, {gas} to release the parking brake, then {gear} for first "
 "gear."
 msgstr ""
+"Sobald der Luftdruck bereit ist, {gas}, um die Feststellbremse zu lösen, "
+"dann {gear} für den ersten Gang."
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake."
 msgstr ""
+"Sobald der Luftdruck bereit ist, {gas}, um die Feststellbremse zu lösen."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -33896,12 +34119,12 @@ msgstr "Gang eingelegt. Wische nach oben und halte, um Gas zu geben."
 
 #. placeholders: {gas}
 msgid "In gear. {gas} to accelerate."
-msgstr ""
+msgstr "Gang eingelegt. {gas}, um Gas zu geben."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to accelerate."
-msgstr ""
+msgstr "{gas}, um Gas zu geben."
 
 msgid "In gear."
 msgstr "Gang drin."
@@ -33973,22 +34196,22 @@ msgstr "Du rollst."
 
 #. placeholders: {speed}
 msgid " {speed} for your speed."
-msgstr ""
+msgstr " {speed} für deine Geschwindigkeit."
 
 #. placeholders: {status}
 msgid " {status} for a full report."
-msgstr ""
+msgstr " {status} für einen vollständigen Bericht."
 
 #. placeholders: {help}
 msgid " {help} for all the controls."
-msgstr ""
+msgstr " {help} für alle Bedienelemente."
 
 msgid " Brake hard at a hazard warning."
-msgstr ""
+msgstr " Brems bei einer Gefahrenwarnung hart."
 
 #. placeholders: {stop}
 msgid " {stop} to stop fast."
-msgstr ""
+msgstr " {stop}, um schnell anzuhalten."
 
 msgid "Reminder: turn two fingers right to start the engine."
 msgstr ""
@@ -33996,10 +34219,10 @@ msgstr ""
 
 #. placeholders: {engine}
 msgid "Reminder: {engine} to start the engine."
-msgstr ""
+msgstr "Erinnerung: {engine}, um den Motor zu starten."
 
 msgid "Reminder: start the engine."
-msgstr ""
+msgstr "Erinnerung: Starte den Motor."
 
 #. placeholders: {control_hint}
 msgid "Reminder: press {control_hint} to start the engine."
@@ -34020,6 +34243,8 @@ msgstr "Erinnerung: Der Luftdruck ist bereit."
 msgid ""
 "Reminder: air is ready. {gas} to release the parking brake and drive."
 msgstr ""
+"Erinnerung: Der Luftdruck ist bereit. {gas}, um die Feststellbremse zu "
+"lösen und loszufahren."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -34045,6 +34270,8 @@ msgid ""
 "Reminder: wait for air pressure to reach 100 psi, then {gas} to release the "
 "parking brake and drive."
 msgstr ""
+"Erinnerung: Warte, bis der Luftdruck 100 psi erreicht, dann {gas}, um die "
+"Feststellbremse zu lösen und loszufahren."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -34062,10 +34289,10 @@ msgstr ""
 
 #. placeholders: {gear}
 msgid "Reminder: {gear} for first gear."
-msgstr ""
+msgstr "Erinnerung: {gear} für den ersten Gang."
 
 msgid "Reminder: shift into first gear."
-msgstr ""
+msgstr "Erinnerung: Leg den ersten Gang ein."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -34081,12 +34308,12 @@ msgstr ""
 
 #. placeholders: {engine}
 msgid "Your first run. {engine} to start the engine."
-msgstr ""
+msgstr "Deine erste Fahrt. {engine}, um den Motor zu starten."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to start the engine."
-msgstr ""
+msgstr "{engine}, um den Motor zu starten."
 
 msgid "Your first run."
 msgstr "Deine erste Fahrt."
@@ -35003,6 +35230,8 @@ msgid ""
 "{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
 "after loading."
 msgstr ""
+"{used} {unit} auf der Fahrt zur Abholung; das Lieferfenster beträgt "
+"{hours_value} Stunden nach dem Beladen."
 
 #. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
@@ -35038,7 +35267,7 @@ msgstr "Fahrer hat die Disposition um Hilfe gebeten."
 
 #. one sentence of a longer line
 msgid "Continue safely to pickup."
-msgstr ""
+msgstr "Fahr sicher weiter zur Abholung."
 
 #. placeholders: {hours_value}
 #. one sentence of a longer line
@@ -35046,16 +35275,20 @@ msgid ""
 "The delivery deadline starts after loading, with {hours_value} hours to "
 "deliver."
 msgstr ""
+"Der Liefertermin beginnt nach dem Beladen, mit {hours_value} Stunden für "
+"die Lieferung."
 
 #. one sentence of a longer line
 msgid "You have not loaded yet."
-msgstr ""
+msgstr "Du hast noch nicht geladen."
 
 #. placeholders: {hours_value}
 msgid ""
 "You have not loaded yet. The delivery deadline starts after loading, with "
 "{hours_value} hours to deliver. Continue safely to pickup."
 msgstr ""
+"Du hast noch nicht geladen. Der Liefertermin beginnt nach dem Beladen, mit "
+"{hours_value} Stunden für die Lieferung. Fahr sicher weiter zur Abholung."
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -35462,11 +35695,14 @@ msgid ""
 "Lights behind you for a routine inspection. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Blaulicht hinter dir für eine Routinekontrolle. {touch_signal}, um zu "
+"blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal, then stop on the shoulder."
 msgstr ""
+"{touch_signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -35569,15 +35805,15 @@ msgstr ""
 "{detail} bemerkt. Er holt dich für eine Kontrolle rund um den Lkw raus."
 
 msgid "police officer"
-msgstr ""
+msgstr "Polizist"
 
 msgid "trooper"
-msgstr ""
+msgstr "Streifenpolizist"
 
 #. placeholders: {officer}, {detail}
 #. one sentence of a longer line
 msgid "A {officer} saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Ein {officer} hat {detail} bemerkt und will sich den Lkw ansehen."
 
 #. one sentence of a longer line
 msgid "Lights and siren behind you."
@@ -35588,15 +35824,17 @@ msgid ""
 "Lights and siren behind you. A {officer} saw {detail} and wants a look at "
 "the truck."
 msgstr ""
+"Blaulicht und Sirene hinter dir. Ein {officer} hat {detail} bemerkt und "
+"will sich den Lkw ansehen."
 
 #. placeholders: {officer}, {seen}
 #. one sentence of a longer line
 msgid "A {officer} saw {seen}."
-msgstr ""
+msgstr "Ein {officer} hat {seen} bemerkt."
 
 #. placeholders: {officer}, {seen}
 msgid "Lights and siren behind you. A {officer} saw {seen}."
-msgstr ""
+msgstr "Blaulicht und Sirene hinter dir. Ein {officer} hat {seen} bemerkt."
 
 msgid "observed"
 msgstr "observed"
@@ -35607,18 +35845,21 @@ msgstr "Anhalten am Straßenrand"
 #. placeholders: {prefix}
 msgid "{prefix} Double tap to signal, then stop on the shoulder."
 msgstr ""
+"{prefix} Tippe doppelt, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {prefix}, {signal}
 msgid "{prefix} {signal} to signal, then stop on the shoulder."
 msgstr ""
+"{prefix} {signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {prefix}, {control_hint}
 msgid "{prefix} Signal with {control_hint} and stop on the shoulder."
 msgstr ""
+"{prefix} Blink mit {control_hint} und halt auf dem Seitenstreifen an."
 
 #. placeholders: {prefix}
 msgid "{prefix} Signal and stop on the shoulder."
-msgstr ""
+msgstr "{prefix} Blink und halt auf dem Seitenstreifen an."
 
 #. placeholders: {damage_pct}
 msgid ""
@@ -35818,12 +36059,12 @@ msgstr "Zielausfahrt wieder voraus. Tippe doppelt, um zu blinken."
 
 #. placeholders: {touch_signal}
 msgid "Destination exit ahead again. {touch_signal} to signal."
-msgstr ""
+msgstr "Zielausfahrt wieder voraus. {touch_signal}, um zu blinken."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal."
-msgstr ""
+msgstr "{touch_signal}, um zu blinken."
 
 #. placeholders: {control_hint}
 msgid "Destination exit ahead again. Press {control_hint} to signal."
@@ -35855,11 +36096,13 @@ msgid ""
 "You turned around, and the destination exit is ahead again. {touch_signal} "
 "to signal for it."
 msgstr ""
+"Du hast gewendet, und die Zielausfahrt liegt wieder voraus. {touch_signal}, "
+"um dafür zu blinken."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal for it."
-msgstr ""
+msgstr "{touch_signal}, um dafür zu blinken."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -35891,12 +36134,12 @@ msgstr "Warten an der Einfahrt. Tippe doppelt zum Weiterfahren."
 
 #. placeholders: {gesture}
 msgid "Holding at the entrance. {gesture} to continue."
-msgstr ""
+msgstr "Warten an der Einfahrt. {gesture}, um weiterzufahren."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to continue."
-msgstr ""
+msgstr "{gesture}, um weiterzufahren."
 
 #. placeholders: {control_hint}
 msgid "Holding at the entrance. Press {control_hint} to continue."
@@ -36488,7 +36731,7 @@ msgstr "Tempomat wieder aktiv, {speed_value}{exit_note}."
 
 #. placeholders: {next}
 msgid "High idle {next} RPM."
-msgstr ""
+msgstr "Erhöhter Leerlauf {next} Umdrehungen pro Minute."
 
 #. placeholders: {speed_text}, {speed_text2}
 msgid "Cruise speed {speed_text}. Ramp approach {speed_text2}."
@@ -36711,11 +36954,13 @@ msgstr ""
 #. placeholders: {stays}, {touch_signal}
 msgid "Signal stays {stays}. {touch_signal} again to cancel the exit."
 msgstr ""
+"Blinker bleibt {stays}. {touch_signal} noch einmal, um die Ausfahrt "
+"abzubrechen."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "{touch_signal} noch einmal, um die Ausfahrt abzubrechen."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -36820,11 +37065,11 @@ msgstr ""
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and check in."
-msgstr ""
+msgstr "{gesture}, um die Feststellbremse anzuziehen und dich anzumelden."
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and dock."
-msgstr ""
+msgstr "{gesture}, um die Feststellbremse anzuziehen und anzudocken."
 
 #. placeholders: {key}
 #. one sentence of a longer line
@@ -37402,36 +37647,42 @@ msgid "Rest-stop planning unavailable during a police stop."
 msgstr "Während einer Polizeikontrolle ist keine Pausenplanung möglich."
 
 msgid "trooper stop"
-msgstr ""
+msgstr "Streifenkontrolle"
 
 #. placeholders: {stop_kind}
 #. one sentence of a longer line
 msgid "Double tap to signal the {stop_kind}."
-msgstr ""
+msgstr "Tippe doppelt, um für die {stop_kind} zu blinken."
 
 #. placeholders: {stop_kind}
 msgid "Resolve the police stop first. Double tap to signal the {stop_kind}."
 msgstr ""
+"Kümmer dich zuerst um die Polizeikontrolle. Tippe doppelt, um für die "
+"{stop_kind} zu blinken."
 
 #. placeholders: {touch_signal}, {stop_kind}
 msgid ""
 "Resolve the police stop first. {touch_signal} to signal the {stop_kind}."
 msgstr ""
+"Kümmer dich zuerst um die Polizeikontrolle. {touch_signal}, um für die "
+"{stop_kind} zu blinken."
 
 #. placeholders: {touch_signal}, {stop_kind}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal the {stop_kind}."
-msgstr ""
+msgstr "{touch_signal}, um für die {stop_kind} zu blinken."
 
 #. placeholders: {exit_hint}, {stop_kind}
 #. one sentence of a longer line
 msgid "Press {exit_hint} to signal the {stop_kind}."
-msgstr ""
+msgstr "Drück {exit_hint}, um für die {stop_kind} zu blinken."
 
 #. placeholders: {exit_hint}, {stop_kind}
 msgid ""
 "Resolve the police stop first. Press {exit_hint} to signal the {stop_kind}."
 msgstr ""
+"Kümmer dich zuerst um die Polizeikontrolle. Drück {exit_hint}, um für die "
+"{stop_kind} zu blinken."
 
 msgid "Resolve the police stop first."
 msgstr "Kümmer dich zuerst um die Polizeikontrolle."
@@ -37456,11 +37707,13 @@ msgstr "Halte an der Waage und tippe dann zum Anmelden doppelt."
 msgid ""
 "On the ramp for {name}. Stop at the scale, then {check_in} to check in."
 msgstr ""
+"Auf der Rampe zu {name}. Halte an der Waage, dann {check_in}, um dich "
+"anzumelden."
 
 #. placeholders: {check_in}
 #. one sentence of a longer line
 msgid "Stop at the scale, then {check_in} to check in."
-msgstr ""
+msgstr "Halte an der Waage, dann {check_in}, um dich anzumelden."
 
 #. placeholders: {name}, {rest_hint}
 msgid ""
@@ -37667,6 +37920,8 @@ msgid ""
 "Lights and siren behind you for a log check. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Blaulicht und Sirene hinter dir für eine Kontrolle des Fahrtenbuchs. "
+"{touch_signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -37865,7 +38120,7 @@ msgstr " Wische nach unten und halte, um rechtzeitig davor zu bremsen."
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before it."
-msgstr ""
+msgstr " {brake}, um rechtzeitig davor zu bremsen."
 
 msgid " Brake well before it."
 msgstr " Brems weit davor."
@@ -37942,7 +38197,7 @@ msgstr ""
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before the gate."
-msgstr ""
+msgstr " {brake}, um rechtzeitig vor dem Tor zu bremsen."
 
 msgid " Brake well before the gate."
 msgstr " Brems weit vor dem Tor."
@@ -38420,7 +38675,7 @@ msgstr "ELD-Befehle: Tippe mit drei Fingern und öffne Stunden und Uhrzeit."
 
 #. placeholders: {list}
 msgid "ELD commands: {list} and open Hours and clock."
-msgstr ""
+msgstr "ELD-Befehle: {list} und öffne Stunden und Uhrzeit."
 
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
@@ -39514,6 +39769,7 @@ msgstr "private Spritztour, keine Frist"
 #. placeholders: {f}
 msgid "delivery deadline starts after loading, {f} hours to deliver"
 msgstr ""
+"Liefertermin beginnt nach dem Beladen, {f} Stunden für die Lieferung"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
@@ -39851,6 +40107,8 @@ msgstr ""
 msgid ""
 "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
 msgstr ""
+"Schlechter Schlaf an der Kontrollstelle. Setzt die Lenk- und Ruhezeiten "
+"zurück. Die Müdigkeit bleibt."
 
 msgid "Emergency shoulder sleep"
 msgstr "Notschlaf am Seitenstreifen"
@@ -39868,6 +40126,9 @@ msgid ""
 "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
 "possible ticket, and possible minor truck damage."
 msgstr ""
+"Schlechter Schlaf am Seitenstreifen. Setzt die Lenk- und Ruhezeiten zurück. "
+"Die Müdigkeit bleibt, möglicher Strafzettel und möglicher kleiner Schaden "
+"am Lkw."
 
 msgid "Every driving command by name, in groups."
 msgstr "Alle Fahrbefehle mit Namen, in Gruppen."
@@ -40426,11 +40687,11 @@ msgstr "Sender"
 #. placeholders: {page}, {words}
 #. one sentence of a longer line
 msgid "{page} {words} for the next page."
-msgstr ""
+msgstr "{page} {words} für die nächste Seite."
 
 #. placeholders: {title}, {count}, {what}, {page}, {words}
 msgid "{title}. {count} {what}. {page} {words} for the next page."
-msgstr ""
+msgstr "{title}. {count} {what}. {page} {words} für die nächste Seite."
 
 #. placeholders: {count}
 #. one sentence of a longer line
@@ -41599,6 +41860,7 @@ msgstr "Dein Arbeitstag endet in {hours_text2}, um {cutoff}."
 #. placeholders: {f}
 msgid "Delivery deadline starts after loading, {f} hours to deliver."
 msgstr ""
+"Der Liefertermin beginnt nach dem Beladen, {f} Stunden für die Lieferung."
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -43156,43 +43418,61 @@ msgstr "Keine Wirkung, solange der letzte Kaffee noch wirkt."
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
 msgstr ""
+"Schlaf noch {duration_text} auf dem Hof, um eine 10-stündige Ruhezeit "
+"abzuschließen"
 
 msgid ""
 "Your rest since you parked counts. Full reset and fresh hours of service in "
 "the yard. Sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Deine Ruhe seit dem Parken zählt. Volle Ruhezeit und frische Lenk- und "
+"Ruhezeiten auf dem Hof. Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde."
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
 msgstr ""
+"Schlaf noch {duration_text} auf dem Hof, um eine 8-stündige Ruhezeit "
+"abzuschließen"
 
 msgid "Sleep 10 hours in the yard"
-msgstr ""
+msgstr "10 Stunden auf dem Hof schlafen"
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
 "hours."
 msgstr ""
+"Volle 10-stündige Ruhe auf dem Hof vor der Abfahrt. Setzt die Lenk- und "
+"Ruhezeiten zurück. Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde. "
+"Uhrzeit und Liefertermin rücken 10 Stunden vor."
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
 msgstr ""
+"Volle 10-stündige Ruhe auf dem Hof vor der Abfahrt. Setzt die Lenk- und "
+"Ruhezeiten zurück. Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde. Die "
+"Uhrzeit rückt 10 Stunden vor."
 
 msgid "Sleep 8 hours in the yard"
-msgstr ""
+msgstr "8 Stunden auf dem Hof schlafen"
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
 msgstr ""
+"Volle 8-stündige Ruhe auf dem Hof vor der Abfahrt. Setzt die Lenk- und "
+"Ruhezeiten zurück. Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde. "
+"Uhrzeit und Liefertermin rücken 8 Stunden vor."
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
+"Volle 8-stündige Ruhe auf dem Hof vor der Abfahrt. Setzt die Lenk- und "
+"Ruhezeiten zurück. Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde. Die "
+"Uhrzeit rückt 8 Stunden vor."
 
 msgid "Held at the chain control."
 msgstr "An der Kettenkontrolle festgehalten."
@@ -43201,13 +43481,13 @@ msgid "Sleep at the chain control"
 msgstr "An der Kontrollstelle schlafen"
 
 msgid "You are still parked in the yard."
-msgstr ""
+msgstr "Du parkst noch auf dem Hof."
 
 msgid "Sleep in the yard"
-msgstr ""
+msgstr "Auf dem Hof schlafen"
 
 msgid "You have already left the yard."
-msgstr ""
+msgstr "Du hast den Hof schon verlassen."
 
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -43224,6 +43504,7 @@ msgstr ""
 
 msgid "Poor rest at the chain control. Resets hours of service."
 msgstr ""
+"Schlechte Ruhe an der Kontrollstelle. Setzt die Lenk- und Ruhezeiten zurück."
 
 msgid "Cancel and keep looking for a safe stop"
 msgstr "Abbrechen und weiter nach einem sicheren Halt suchen"
@@ -43243,6 +43524,7 @@ msgstr ""
 
 msgid "Poor rest, possible ticket, and possible minor truck damage."
 msgstr ""
+"Schlechte Ruhe, möglicher Strafzettel und möglicher kleiner Schaden am Lkw."
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -43269,25 +43551,33 @@ msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
 "enforced. {current}"
 msgstr ""
+"{title}. {reason} 10 Stunden schlechte Ruhe, Lenk- und Ruhezeiten werden "
+"zurückgesetzt, falls sie überwacht werden. {current}"
 
 msgid " The deadline keeps running."
-msgstr ""
+msgstr " Der Liefertermin läuft weiter."
 
 #. placeholders: {deadline}, {current}
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
+"Schlaf senkt die Müdigkeit um 8 Punkte pro Stunde.{deadline} {current}"
 
 #. placeholders: {reason}, {hours}
 #. one sentence of a longer line
 msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
 msgstr ""
+"{reason} Volle {hours}-stündige Ruhe, Lenk- und Ruhezeiten werden "
+"zurückgesetzt, falls sie überwacht werden."
 
 #. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
 msgid ""
 "{title}. {reason} Full {hours}-hour rest, hours of service reset if "
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
+"{title}. {reason} Volle {hours}-stündige Ruhe, Lenk- und Ruhezeiten werden "
+"zurückgesetzt, falls sie überwacht werden. Schlaf senkt die Müdigkeit um 8 "
+"Punkte pro Stunde.{deadline} {current}"
 
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
@@ -43318,38 +43608,44 @@ msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
 "service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
+"{title}. {reason} Notschlaf auf dem Seitenstreifen: 10 Stunden schlechte "
+"Ruhe, Lenk- und Ruhezeiten werden zurückgesetzt, falls sie überwacht "
+"werden. Strafzettel und leichter Schaden möglich. {current}"
 
 msgid "Yard sleep canceled."
-msgstr ""
+msgstr "Schlafen auf dem Hof abgebrochen."
 
 msgid "Shoulder sleep canceled. Back on the road."
-msgstr ""
+msgstr "Schlafen am Seitenstreifen abgebrochen. Zurück auf der Straße."
 
 #. one sentence of a longer line
 msgid "Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "Wische nach oben und halte, um sie zu lösen und loszufahren."
 
 #. placeholders: {prefix}
 msgid ""
 "{prefix} Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
+"{prefix} Feststellbremse angezogen. Wische nach oben und halte, um sie zu "
+"lösen und loszufahren."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release it and drive."
-msgstr ""
+msgstr "{gas}, um sie zu lösen und loszufahren."
 
 #. placeholders: {prefix}, {gas}
 msgid "{prefix} Parking brake set. {gas} to release it and drive."
 msgstr ""
+"{prefix} Feststellbremse angezogen. {gas}, um sie zu lösen und loszufahren."
 
 #. placeholders: {prefix}
 msgid "{prefix} Parking brake set."
-msgstr ""
+msgstr "{prefix} Feststellbremse angezogen."
 
 #. placeholders: {prefix}, {hint}
 msgid "{prefix} Parking brake set, {hint} releases it."
-msgstr ""
+msgstr "{prefix} Feststellbremse angezogen, {hint} löst sie."
 
 msgid "Ramp curve"
 msgstr "Ausfahrtkurve"
@@ -44618,7 +44914,7 @@ msgstr ""
 
 #. placeholders: {gas}
 msgid "Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "Feststellbremse angezogen. {gas}, um sie zu lösen und loszufahren."
 
 #. placeholders: {brake_hint}
 msgid "Parking brake set. Press {brake_hint} to release it."
@@ -44687,7 +44983,7 @@ msgstr ""
 "Motor im roten Bereich. Motorverschleiß {wear} Prozent.{band_clause}"
 
 msgid "Not enough air for the horn."
-msgstr ""
+msgstr "Nicht genug Luftdruck für die Hupe."
 
 msgid "Horn cut out, low air pressure."
 msgstr "Hupe ausgefallen, wenig Luftdruck."
@@ -45123,6 +45419,8 @@ msgid ""
 "Lights and siren behind you. {speed} in a {zone} zone. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Blaulicht und Sirene hinter dir. {speed} in einer {zone}-Zone. "
+"{touch_signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {speed}, {zone}
 msgid ""
@@ -45205,6 +45503,8 @@ msgid ""
 "Scale bypass enforcement. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Kontrolle wegen Umfahrens der Waage. Blaulicht und Sirene hinter dir. "
+"{touch_signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -45251,6 +45551,8 @@ msgid ""
 "Unsafe equipment stop. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Kontrolle wegen unsicherer Ausrüstung. Blaulicht und Sirene hinter dir. "
+"{touch_signal}, um zu blinken, und halte dann auf dem Standstreifen."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -45447,12 +45749,12 @@ msgstr "Motor abgewürgt. Drehe zwei Finger nach rechts zum Neustarten."
 
 #. placeholders: {gesture}
 msgid "Engine stalled. {gesture} to restart."
-msgstr ""
+msgstr "Motor abgewürgt. {gesture} zum Neustarten."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to restart."
-msgstr ""
+msgstr "{gesture} zum Neustarten."
 
 #. placeholders: {control_hint}
 msgid "Engine stalled. Press {control_hint} to restart."
@@ -45473,29 +45775,30 @@ msgstr ""
 #. placeholders: {engine}, {gear}
 msgid "Engine stalled. {engine} to restart, then {gear} for first gear."
 msgstr ""
+"Motor abgewürgt. {engine} zum Neustarten, dann {gear} für den ersten Gang."
 
 #. placeholders: {engine}, {gear}
 #. one sentence of a longer line
 msgid "{engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "{engine} zum Neustarten, dann {gear} für den ersten Gang."
 
 #. placeholders: {engine}
 msgid "Engine stalled. {engine} to restart."
-msgstr ""
+msgstr "Motor abgewürgt. {engine} zum Neustarten."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to restart."
-msgstr ""
+msgstr "{engine} zum Neustarten."
 
 #. placeholders: {gear}
 msgid "Engine stalled. Restart, then {gear} for first gear."
-msgstr ""
+msgstr "Motor abgewürgt. Starte neu, dann {gear} für den ersten Gang."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "Restart, then {gear} for first gear."
-msgstr ""
+msgstr "Starte neu, dann {gear} für den ersten Gang."
 
 #. placeholders: {control_hint}, {control_hint2}, {control_name}
 msgid ""
@@ -46084,6 +46387,8 @@ msgid ""
 "Failure-to-stop warning. {touch_signal} to signal, then stop on the "
 "shoulder."
 msgstr ""
+"Warnung wegen Nichtanhaltens. {touch_signal}, um zu blinken, und halte dann "
+"auf dem Standstreifen."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -46172,70 +46477,83 @@ msgid ""
 "Check your Game Center sign-in, open your Game Center achievements or "
 "leaderboards, or sync your earned progress now."
 msgstr ""
+"Prüfe deine Anmeldung bei Game Center, öffne deine Erfolge oder "
+"Bestenlisten in Game Center oder synchronisiere jetzt deinen erreichten "
+"Fortschritt."
 
+# same as English
 msgid "Game Center"
-msgstr ""
+msgstr "Game Center"
 
 #. placeholders: {display_name}
 msgid "Game Center: signed in as {display_name}"
-msgstr ""
+msgstr "Game Center: angemeldet als {display_name}"
 
 msgid "Game Center: signing in"
-msgstr ""
+msgstr "Game Center: Anmeldung läuft"
 
 msgid "Sign in to Game Center"
-msgstr ""
+msgstr "Bei Game Center anmelden"
 
 msgid "Game Center: unavailable"
-msgstr ""
+msgstr "Game Center: nicht verfügbar"
 
 msgid "Signing in to Game Center."
-msgstr ""
+msgstr "Anmeldung bei Game Center."
 
 msgid "Game Center is only available on iPhone and iPad."
-msgstr ""
+msgstr "Game Center gibt es nur auf iPhone und iPad."
 
 msgid "Sign in to Game Center first."
-msgstr ""
+msgstr "Melde dich zuerst bei Game Center an."
 
-#. placeholders: {label}
-msgid "Opening {label}."
-msgstr ""
+msgid "Opening Game Center achievements."
+msgstr "Game Center-Erfolge werden geöffnet."
+
+msgid "Opening Game Center leaderboards."
+msgstr "Game Center-Bestenlisten werden geöffnet."
+
+msgid "Opening Game Center."
+msgstr "Game Center wird geöffnet."
 
 #. placeholders: {achievements}, {scores}
 msgid ""
 "Sent {achievements} achievements and {scores} leaderboards to Game Center."
 msgstr ""
+"{achievements} Erfolge und {scores} Bestenlisten an Game Center gesendet."
 
 msgid "Your Game Center account status. Activate to sign in."
-msgstr ""
+msgstr "Dein Kontostatus bei Game Center. Aktivieren, um dich anzumelden."
 
 msgid "Open Game Center"
-msgstr ""
+msgstr "Game Center öffnen"
 
 msgid "Open the Apple Game Center dashboard."
-msgstr ""
+msgstr "Öffne die Übersicht von Apple Game Center."
 
 msgid "Game Center achievements"
-msgstr ""
+msgstr "Game Center-Erfolge"
 
 msgid "View your unlocked Freight Fate achievements in Game Center."
 msgstr ""
+"Sieh dir deine freigeschalteten Erfolge in Freight Fate in Game Center an."
 
 msgid "Game Center leaderboards"
-msgstr ""
+msgstr "Game Center-Bestenlisten"
 
 msgid "Compare your miles, deliveries, earnings, level, and streaks."
 msgstr ""
+"Vergleiche deine Meilen, Lieferungen, Einnahmen, dein Level und deine "
+"Serien."
 
 msgid "Sync progress now"
-msgstr ""
+msgstr "Fortschritt jetzt synchronisieren"
 
 msgid "Send your earned achievements and career stats to Game Center."
-msgstr ""
+msgstr "Sende deine erreichten Erfolge und Karrierewerte an Game Center."
 
 msgid "Return to the main menu."
-msgstr ""
+msgstr "Zurück zum Hauptmenü."
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
@@ -46280,11 +46598,13 @@ msgstr ""
 msgid ""
 "{name} is not in this copy of the game. {sentence_start} still explains it."
 msgstr ""
+"{name} ist in dieser Spielversion nicht enthalten. {sentence_start} erklärt "
+"es weiterhin."
 
 #. placeholders: {sentence_start}
 #. one sentence of a longer line
 msgid "{sentence_start} still explains it."
-msgstr ""
+msgstr "{sentence_start} erklärt es weiterhin."
 
 #. one sentence of a longer line
 msgid "F1 still explains it."
@@ -46964,6 +47284,7 @@ msgstr ""
 
 msgid "Check your Game Center sign-in, achievements, and leaderboards."
 msgstr ""
+"Prüfe deine Anmeldung bei Game Center, deine Erfolge und Bestenlisten."
 
 msgid "How to play"
 msgstr "Spielanleitung"
@@ -47158,7 +47479,7 @@ msgstr "Wische zweimal mit zwei Fingern nach unten, um zu verlassen."
 
 #. placeholders: {back}
 msgid "{back} twice to leave."
-msgstr ""
+msgstr "{back} zweimal, um zu verlassen."
 
 msgid "Escape twice within two seconds to leave."
 msgstr "Zweimal Escape innerhalb von zwei Sekunden, um zu verlassen."
@@ -47485,10 +47806,10 @@ msgstr ""
 
 #. placeholders: {lanes}
 msgid "Lane keeping full: the truck holds the lane, {lanes}."
-msgstr ""
+msgstr "Spurhaltung voll: Der Lkw hält die Spur, {lanes}."
 
 msgid "Lane keeping full: the truck holds the lane."
-msgstr ""
+msgstr "Spurhaltung voll: Der Lkw hält die Spur."
 
 #. placeholders: {control_name}, {control_name2}
 msgid ""
@@ -47548,15 +47869,15 @@ msgid "Clean"
 msgstr "Unverfälscht"
 
 msgid "Center"
-msgstr ""
+msgstr "Mitte"
 
 #. placeholders: {p}
 msgid "{p} percent left"
-msgstr ""
+msgstr "{p} Prozent links"
 
 #. placeholders: {p}
 msgid "{p} percent right"
-msgstr ""
+msgstr "{p} Prozent rechts"
 
 msgid ""
 "Off plays the full dial, including real public streams and personal "
@@ -47753,6 +48074,8 @@ msgid ""
 "With Toggle pedals off, tap the brake, then press it again and hold half a "
 "second."
 msgstr ""
+"Wenn Pedale umschalten aus ist, tipp die Bremse an, dann drück noch einmal "
+"und halte eine halbe Sekunde."
 
 #. placeholders: {control_brake}
 msgid ""
@@ -47761,9 +48084,13 @@ msgid ""
 "{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
+"Wenn Pedale umschalten aus ist, tipp die Bremse an, dann drück noch einmal "
+"und halte eine halbe Sekunde. Ein Klick bedeutet, dass die Bremse jetzt von "
+"selbst hält. Einmal {control_brake} löst sie, und das Gaspedal ebenso. "
+"Voreinstellungen ändern das nie."
 
 msgid "Toggle pedals"
-msgstr ""
+msgstr "Pedale umschalten"
 
 msgid ""
 "Press and release gas or brake to keep it on. Press it again to let it go, "
@@ -47772,6 +48099,12 @@ msgid ""
 "Reverse or Shift up in Driving commands, Gears and engine brake. This "
 "replaces Latching brake while on."
 msgstr ""
+"Drück Gas oder Bremse kurz und lass los, damit es eingeschaltet bleibt. "
+"Drück noch einmal, um es zu lösen, oder drück das andere Pedal, um zu "
+"wechseln. Am Controller ist ein voller Zug am Bremstrigger die Notbremse. "
+"Zum Richtungswechsel halt an und wähle Rückwärtsgang oder Hochschalten "
+"unter Fahrbefehle, Gänge und Motorbremse. Solange das an ist, ersetzt es "
+"Einrastende Bremse."
 
 msgid "Predictive cruise"
 msgstr "Vorausschauender Tempomat"
@@ -48663,15 +48996,20 @@ msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {up} to shift "
 "up."
 msgstr ""
+"Automatik schaltet für dich. Beim manuellen Schalten kuppelt es von selbst. "
+"{up} zum Hochschalten."
 
 #. placeholders: {down}
 msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {down} to "
 "shift down."
 msgstr ""
+"Automatik schaltet für dich. Beim manuellen Schalten kuppelt es von selbst. "
+"{down} zum Runterschalten."
 
 msgid "Automatic shifts for you. In manual, the clutch works itself."
 msgstr ""
+"Automatik schaltet für dich. Beim manuellen Schalten kuppelt es von selbst."
 
 #. placeholders: {Metric}
 msgid "Units: {Metric}"
@@ -49042,27 +49380,36 @@ msgid ""
 "and sets lane keeping to full: the truck holds the lane,{lanes} and your "
 "destination exit is taken for you."
 msgstr ""
+"Alle Fahrhilfen schaltet jede Fahrhilfe ein, stellt den Bergabassistenten "
+"auf Stark und die Spurhaltung auf voll: Der Lkw hält die Spur,{lanes} und "
+"die Ausfahrt zu deinem Ziel wird für dich genommen."
 
 #. one sentence of a longer line
 msgid ""
 "Balanced adds partial lane keeping, Standard descent speed control, and "
 "facility stopping assistance."
 msgstr ""
+"Ausgewogen fügt teilweise Spurhaltung, den Bergabassistenten auf Standard "
+"und den Halteassistenten am Werkstor hinzu."
 
 #. one sentence of a longer line
 msgid "Changing one assist makes this Custom."
-msgstr ""
+msgstr "Änderst du eine Fahrhilfe, wird daraus Benutzerdefiniert."
 
 #. one sentence of a longer line
 msgid ""
 "Presets never change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Voreinstellungen ändern nie Tempo, Stundenregeln, Getriebe, Wetter oder "
+"Gefahren."
 
 #. one sentence of a longer line
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off."
 msgstr ""
+"Realistisch schaltet alle Fahrhilfen außer dem Halteassistenten am Werkstor "
+"ein, stellt den Bergabassistenten auf Leicht und lässt die Spurhaltung aus."
 
 #. placeholders: {lanes}
 msgid ""
@@ -49075,10 +49422,20 @@ msgid ""
 "Custom. You still choose routes and handle yards and docks. Presets never "
 "change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Realistisch schaltet alle Fahrhilfen außer dem Halteassistenten am Werkstor "
+"ein, stellt den Bergabassistenten auf Leicht und lässt die Spurhaltung aus. "
+"Ausgewogen fügt teilweise Spurhaltung, den Bergabassistenten auf Standard "
+"und den Halteassistenten am Werkstor hinzu. Alle Fahrhilfen schaltet jede "
+"Fahrhilfe ein, stellt den Bergabassistenten auf Stark und die Spurhaltung "
+"auf voll: Der Lkw hält die Spur,{lanes} und die Ausfahrt zu deinem Ziel "
+"wird für dich genommen. Änderst du eine Fahrhilfe, wird daraus "
+"Benutzerdefiniert. Routen wählst du weiter selbst, und Höfe und Rampen "
+"übernimmst du. Voreinstellungen ändern nie Tempo, Stundenregeln, Getriebe, "
+"Wetter oder Gefahren."
 
 #. one sentence of a longer line
 msgid "You still choose routes and handle yards and docks."
-msgstr ""
+msgstr "Routen wählst du weiter selbst, und Höfe und Rampen übernimmst du."
 
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -49107,6 +49464,10 @@ msgid ""
 "for half a second. A click means the brake now holds by itself. Brake again "
 "or accelerate to release it. Presets never change this."
 msgstr ""
+"Wenn Pedale umschalten aus ist, brems kurz, lass los, dann wische noch "
+"einmal eine halbe Sekunde nach unten und halte. Ein Klick bedeutet, dass "
+"die Bremse jetzt von selbst hält. Brems noch einmal oder gib Gas, um sie zu "
+"lösen. Voreinstellungen ändern das nie."
 
 #. one sentence of a longer line
 msgid "A click means the brake now holds by itself."
@@ -49114,7 +49475,7 @@ msgstr "Ein Klick bedeutet, dass die Bremse jetzt von selbst hält."
 
 #. one sentence of a longer line
 msgid "Brake again or accelerate to release it."
-msgstr ""
+msgstr "Brems noch einmal oder gib Gas, um sie zu lösen."
 
 #. one sentence of a longer line
 msgid "Presets never change this."
@@ -49126,6 +49487,8 @@ msgid ""
 "With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
 "second."
 msgstr ""
+"Wenn Pedale umschalten aus ist, brems kurz, lass los, dann {brake} noch "
+"einmal eine halbe Sekunde."
 
 #. placeholders: {brake}
 msgid ""
@@ -49133,6 +49496,10 @@ msgid ""
 "second. A click means the brake now holds by itself. Brake again or "
 "accelerate to release it. Presets never change this."
 msgstr ""
+"Wenn Pedale umschalten aus ist, brems kurz, lass los, dann {brake} noch "
+"einmal eine halbe Sekunde. Ein Klick bedeutet, dass die Bremse jetzt von "
+"selbst hält. Brems noch einmal oder gib Gas, um sie zu lösen. "
+"Voreinstellungen ändern das nie."
 
 #. one sentence of a longer line
 msgid ""
@@ -49167,6 +49534,9 @@ msgid ""
 "half a mile, advise 35. Bends you are already slow enough for stay silent. "
 "Presets never change this."
 msgstr ""
+"Kurven, die Abbremsen verlangen, werden angesagt, bevor sie kommen, etwa: "
+"Scharf links, eine halbe Meile, empfohlen 35. Kurven, für die du schon "
+"langsam genug bist, bleiben still. Voreinstellungen ändern das nie."
 
 #. one sentence of a longer line
 msgid ""
@@ -49210,6 +49580,11 @@ msgid ""
 "roads. It eases off early for the next turn or the next lower limit. "
 "Braking cancels it. Presets never change this."
 msgstr ""
+"In Langsamzonen wie Werksstraßen, Toren und Baustellen kann der Tempomat "
+"dein aktuelles Tempo halten. Auf freier Strecke übergibt er wieder an den "
+"normalen Tempomat. Er nimmt früh Gas weg für die nächste Abbiegung oder das "
+"nächste niedrigere Limit. Bremsen bricht ihn ab. Voreinstellungen ändern "
+"das nie."
 
 #. placeholders: {lean}
 msgid ""
@@ -49247,7 +49622,7 @@ msgstr "Bei voll wisch nach links oder rechts, um die Spur zu wechseln."
 
 #. placeholders: {lanes}
 msgid " On full, {lanes}."
-msgstr ""
+msgstr " Bei voll {lanes}."
 
 #. placeholders: {full}
 #. one sentence of a longer line
@@ -49257,6 +49632,10 @@ msgid ""
 "exit.{full} Partial follows bends but lets the truck drift, and lane "
 "changes and speed are yours."
 msgstr ""
+"Voll hält die Spur, wechselt aus einer Spur, die eine Baustelle sperrt, und "
+"nimmt deine Ausfahrten und offene Wiegestationen ohne Blinker, auch die "
+"Zielausfahrt.{full} Teilweise folgt den Kurven, lässt den Lkw aber "
+"abdriften, und Spurwechsel und Tempo sind deine Sache."
 
 #. placeholders: {full}, {lean}
 msgid ""
@@ -49272,6 +49651,19 @@ msgid ""
 "under Audio, change which way to steer and what leans. Realistic sets this "
 "off, Balanced partial, All assists full."
 msgstr ""
+"Wie viel vom Lenken der Lkw übernimmt. Voll hält die Spur, wechselt aus "
+"einer Spur, die eine Baustelle sperrt, und nimmt deine Ausfahrten und "
+"offene Wiegestationen ohne Blinker, auch die Zielausfahrt.{full} Teilweise "
+"folgt den Kurven, lässt den Lkw aber abdriften, und Spurwechsel und Tempo "
+"sind deine Sache. Aus driftet wie ein echter Lkw. Kurven sind deine Sache, "
+"außer der Kurvenassistent ist an, und jede Ausfahrt braucht einen Blinker "
+"und die Ausfahrspur. Bei teilweise oder aus gilt: {lean}. Das Fahrgeräusch "
+"liegt dort, wo du in der Spur bist. Am Rand der Spur hörst du ein Stottern, "
+"wenn ein Reifen den Rüttelstreifen berührt, ein Brummen, wenn er ganz "
+"darauf ist, und Schotter neben der Fahrbahn. Die Zeilen Lenkhilfe und "
+"Spurführungsklang unter Audio ändern, wohin du lenkst und was sich neigt. "
+"Realistisch stellt das auf aus, Ausgewogen auf teilweise, Alle Fahrhilfen "
+"auf voll."
 
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -49283,6 +49675,15 @@ msgid ""
 "your truck. It never buys anything. Hours warnings and readouts work "
 "whether this is on or off."
 msgstr ""
+"Ein früher Rat für eine Pause oder Schlaf, solange du noch Zeit hast, dazu "
+"der letzte Halt, den du legal erreichst. Wenn Fahransagen auf Standard "
+"stehen, kommt ein Hinweis vor der nächsten Lenkzeitwarnung. Bei Leise oder "
+"Nur Dringendes gibt es keinen Hinweis. Er warnt auch vor Kettenpflicht. An "
+"der Auftragsbörse warnt er, wenn die Ladung eine Straße mit Kettenpflicht "
+"kreuzt und die Werkstatt des Terminals dir noch einen Satz verkaufen kann. "
+"Unterwegs warnt er, wenn eine ausgeschilderte Kettenpflicht für deinen Lkw "
+"gilt. Er kauft nie etwas. Lenkzeitwarnungen und -anzeigen funktionieren, ob "
+"das an oder aus ist."
 
 #. one sentence of a longer line
 msgid ""
@@ -49615,7 +50016,7 @@ msgid "Driving gestures"
 msgstr "Fahrgesten"
 
 msgid "Back."
-msgstr ""
+msgstr "Zurück."
 
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
@@ -49627,16 +50028,16 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Put it on another gesture first."
-msgstr ""
+msgstr "Leg ihn zuerst auf eine andere Geste."
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label} needs a gesture."
-msgstr ""
+msgstr "{label} braucht eine Geste."
 
 #. placeholders: {label}
 msgid "{label} needs a gesture. Put it on another gesture first."
-msgstr ""
+msgstr "{label} braucht eine Geste. Leg ihn zuerst auf eine andere Geste."
 
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
@@ -49644,11 +50045,11 @@ msgstr "{gesture_name} führt jetzt {label} aus."
 
 #. placeholders: {gesture_name}, {label}
 msgid " {gesture_name} now runs {label}."
-msgstr ""
+msgstr " {gesture_name} führt jetzt {label} aus."
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
-msgstr ""
+msgstr " {label} hat jetzt keine Geste."
 
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
@@ -49747,14 +50148,18 @@ msgid ""
 "Choose the command each gesture runs while driving. The two-finger scrub "
 "always pauses, and cannot be moved."
 msgstr ""
+"Wähle den Befehl, den jede Geste beim Fahren ausführt. Das Z mit zwei "
+"Fingern pausiert immer und lässt sich nicht verlegen."
 
 msgid "Menu gestures"
-msgstr ""
+msgstr "Menügesten"
 
 msgid ""
 "Choose the command each gesture runs in menus. The two-finger scrub always "
 "goes back, and cannot be moved."
 msgstr ""
+"Wähle den Befehl, den jede Geste in Menüs ausführt. Das Z mit zwei Fingern "
+"geht immer zurück und lässt sich nicht verlegen."
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -49798,11 +50203,16 @@ msgid ""
 "Move up and down to pick a gesture, then confirm it to choose the command "
 "it runs in menus. Go back to leave."
 msgstr ""
+"Geh nach oben und unten, um eine Geste zu wählen, dann bestätige sie, um "
+"den Befehl zu wählen, den sie in Menüs ausführt. Geh zurück, um zu "
+"verlassen."
 
 msgid ""
 "Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
 "the one it has."
 msgstr ""
+"Oben und Unten wählen einen Befehl, und Enter legt ihn auf die Geste. "
+"Escape behält den bisherigen."
 
 msgid "Leaving gesture practice."
 msgstr "Gestenübung wird verlassen."
@@ -49900,11 +50310,11 @@ msgstr "Nach unten wischen"
 
 #. placeholders: {label}
 msgid "Second finger, hold left: {label}."
-msgstr ""
+msgstr "Zweiter Finger, links halten: {label}."
 
 #. placeholders: {label}
 msgid "Second finger, hold right: {label}."
-msgstr ""
+msgstr "Zweiter Finger, rechts halten: {label}."
 
 msgid "Second finger, hold left: steer left."
 msgstr "Zweiter Finger, links halten: nach links lenken."
@@ -52838,18 +53248,20 @@ msgstr ""
 #. placeholders: {do_start_engine}
 #. one sentence of a longer line
 msgid "{do_start_engine} to start the engine."
-msgstr ""
+msgstr "{do_start_engine}, um den Motor zu starten."
 
 #. placeholders: {do_start_engine}, {do_stop_engine}
 msgid ""
 "{do_start_engine} to start the engine. {do_stop_engine} to stop it once the "
 "truck has stopped."
 msgstr ""
+"{do_start_engine}, um den Motor zu starten. {do_stop_engine}, um ihn "
+"abzustellen, sobald der Lkw steht."
 
 #. placeholders: {do_stop_engine}
 #. one sentence of a longer line
 msgid "{do_stop_engine} to stop it once the truck has stopped."
-msgstr ""
+msgstr "{do_stop_engine}, um ihn abzustellen, sobald der Lkw steht."
 
 msgid ""
 "Wait for air pressure to reach 100 psi, then swipe up and hold to release "
@@ -52865,12 +53277,16 @@ msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake."
 msgstr ""
+"Warte, bis der Luftdruck 100 psi erreicht, dann {do_accelerate}, um die "
+"Feststellbremse zu lösen."
 
 #. placeholders: {do_accelerate}
 msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake. Repeated hard braking uses air."
 msgstr ""
+"Warte, bis der Luftdruck 100 psi erreicht, dann {do_accelerate}, um die "
+"Feststellbremse zu lösen. Wiederholtes hartes Bremsen verbraucht Luft."
 
 msgid ""
 "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
@@ -52881,21 +53297,23 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Lift to coast."
-msgstr ""
+msgstr "Lass los, um zu rollen."
 
 #. placeholders: {do_accelerate}
 #. one sentence of a longer line
 msgid "{do_accelerate} to accelerate."
-msgstr ""
+msgstr "{do_accelerate}, um Gas zu geben."
 
 #. placeholders: {do_accelerate}, {do_brake}
 msgid "{do_accelerate} to accelerate. Lift to coast. {do_brake} to brake."
 msgstr ""
+"{do_accelerate}, um Gas zu geben. Lass los, um zu rollen. {do_brake}, um zu "
+"bremsen."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "{do_brake} to brake."
-msgstr ""
+msgstr "{do_brake}, um zu bremsen."
 
 msgid ""
 "A deep swipe down, about three flicks long, is the hardest stop. Under one "
@@ -52904,6 +53322,7 @@ msgstr ""
 "Ein tiefes Wischen nach unten, etwa drei Wischlängen, ist der härteste "
 "Halt. Unter einer Meile pro Stunde zieht es die Feststellbremse an."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{a:emergency_brake}} is the hardest stop. Under one mile per hour it sets "
 "the parking brake."
@@ -52921,17 +53340,24 @@ msgstr ""
 msgid ""
 "A quick swipe or a brake held through the stop keeps the truck stopped."
 msgstr ""
+"Ein kurzes Wischen oder eine durch den Halt gehaltene Bremse hält den Lkw "
+"im Stand."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "In automatic, stop fully, lift, then {do_brake} again to reverse."
 msgstr ""
+"Mit Automatik halt ganz an, lass los, dann {do_brake} noch einmal, um "
+"rückwärts zu fahren."
 
 #. placeholders: {do_brake}
 msgid ""
 "In automatic, stop fully, lift, then {do_brake} again to reverse. A quick "
 "swipe or a brake held through the stop keeps the truck stopped."
 msgstr ""
+"Mit Automatik halt ganz an, lass los, dann {do_brake} noch einmal, um "
+"rückwärts zu fahren. Ein kurzes Wischen oder eine durch den Halt gehaltene "
+"Bremse hält den Lkw im Stand."
 
 msgid ""
 "While reversing, stop with a swipe up and hold, lift, then swipe up and "
@@ -52940,6 +53366,7 @@ msgstr ""
 "Beim Rückwärtsfahren halt mit Wischen nach oben und Halten an, lass los, "
 "dann wisch noch einmal nach oben und halte für vorwärts."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_accelerate}
 msgid ""
 "While reversing, stop with {{a:accelerate}}, lift, then {do_accelerate} "
@@ -52956,7 +53383,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A click and announcement confirm the latch."
-msgstr ""
+msgstr "Ein Klicken und eine Ansage bestätigen das Einrasten."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
@@ -52964,12 +53391,16 @@ msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second."
 msgstr ""
+"Wenn Einrastende Bremse an ist, brems kurz, dann {do_brake} noch einmal "
+"eine halbe Sekunde."
 
 #. placeholders: {do_brake}
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second. A click and announcement confirm the latch."
 msgstr ""
+"Wenn Einrastende Bremse an ist, brems kurz, dann {do_brake} noch einmal "
+"eine halbe Sekunde. Ein Klicken und eine Ansage bestätigen das Einrasten."
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -52983,16 +53414,20 @@ msgstr ""
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down."
 msgstr ""
+"Bei einem Schaltgetriebe {do_shift_up} zum Hochschalten und {do_shift_down} "
+"zum Runterschalten."
 
 #. placeholders: {do_shift_up}, {do_shift_down}
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down. "
 "The shift works the clutch."
 msgstr ""
+"Bei einem Schaltgetriebe {do_shift_up} zum Hochschalten und {do_shift_down} "
+"zum Runterschalten. Das Schalten betätigt die Kupplung."
 
 #. one sentence of a longer line
 msgid "The shift works the clutch."
-msgstr ""
+msgstr "Das Schalten betätigt die Kupplung."
 
 msgid ""
 "Slowing in a tall gear takes neutral. A flick up from neutral takes the "
@@ -53002,6 +53437,7 @@ msgstr ""
 "Wischen nach oben aus dem Leerlauf wählt den zur Geschwindigkeit passenden "
 "Gang."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Slowing in a tall gear takes neutral. {{a:shift_up}} from neutral takes the "
 "gear that fits your speed."
@@ -53019,13 +53455,15 @@ msgid ""
 "Neutral, Reverse, and Automatic or manual shifting are under Gears and "
 "engine brake on {control_list}."
 msgstr ""
+"Leerlauf, Rückwärtsgang und Automatik oder manuelles Schalten stehen unter "
+"Gänge und Motorbremse in {control_list}."
 
 msgid "Hold two fingers to sound the horn."
 msgstr "Halte zwei Finger, um zu hupen."
 
 #. placeholders: {do_horn}
 msgid "{do_horn} to sound the horn."
-msgstr ""
+msgstr "{do_horn}, um zu hupen."
 
 msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
@@ -53039,6 +53477,8 @@ msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
 "under Gears and engine brake on {control_list}."
 msgstr ""
+"Motorbremse Stufe 1, 2 und 3 sowie Automatische Motorbremse an oder aus "
+"stehen unter Gänge und Motorbremse in {control_list}."
 
 msgid "Double tap to signal for an announced exit or cancel the signal."
 msgstr ""
@@ -53048,6 +53488,8 @@ msgstr ""
 #. placeholders: {do_take_exit}
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
 msgstr ""
+"{do_take_exit}, um für eine angesagte Ausfahrt zu blinken oder den Blinker "
+"zurückzunehmen."
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -53060,23 +53502,25 @@ msgstr ""
 #. placeholders: {do_help}
 #. one sentence of a longer line
 msgid "{do_help} for the wheel's help."
-msgstr ""
+msgstr "{do_help} für die Hilfe am Steuer."
 
 #. placeholders: {do_pause}
 #. one sentence of a longer line
 msgid "{do_pause} to pause."
-msgstr ""
+msgstr "{do_pause}, um zu pausieren."
 
 #. placeholders: {do_stop_speech}
 #. one sentence of a longer line
 msgid "{do_stop_speech} to stop the driving event voice."
-msgstr ""
+msgstr "{do_stop_speech}, um die Stimme für Fahrereignisse zu stoppen."
 
 #. placeholders: {do_stop_speech}, {do_pause}, {do_help}
 msgid ""
 "{do_stop_speech} to stop the driving event voice. {do_pause} to pause. "
 "{do_help} for the wheel's help."
 msgstr ""
+"{do_stop_speech}, um die Stimme für Fahrereignisse zu stoppen. {do_pause}, "
+"um zu pausieren. {do_help} für die Hilfe am Steuer."
 
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
@@ -53091,6 +53535,8 @@ msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next."
 msgstr ""
+"{do_previous_message} für die vorherige Nachricht und {do_next_message} für "
+"die nächste."
 
 #. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 msgid ""
@@ -53098,12 +53544,17 @@ msgid ""
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
 "tune forward."
 msgstr ""
+"{do_previous_message} für die vorherige Nachricht und {do_next_message} für "
+"die nächste. {do_radio_tune_prev}, um zurück zu suchen, und "
+"{do_radio_tune_next}, um vorwärts zu suchen."
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
 #. one sentence of a longer line
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
 msgstr ""
+"{do_radio_tune_prev}, um zurück zu suchen, und {do_radio_tune_next}, um "
+"vorwärts zu suchen."
 
 msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
@@ -53118,6 +53569,8 @@ msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
 "including the destination. {control_lanes}."
 msgstr ""
+"Volle Spurhaltung hält den Lkw in der Mitte, folgt Kurven und nimmt die "
+"Ausfahrten der Route, auch die am Ziel. {control_lanes}."
 
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
@@ -53130,16 +53583,19 @@ msgstr ""
 #. one sentence of a longer line
 msgid "Off leaves steering to you unless curve assistance is enabled."
 msgstr ""
+"Aus überlässt dir das Lenken, außer der Kurvenassistent ist eingeschaltet."
 
 #. one sentence of a longer line
 msgid "Partial follows bends with gentle drift."
-msgstr ""
+msgstr "Teilweise folgt Kurven mit sanftem Abdriften."
 
 #. placeholders: {control_steer}
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
 "curve assistance is enabled. {control_steer}."
 msgstr ""
+"Teilweise folgt Kurven mit sanftem Abdriften. Aus überlässt dir das Lenken, "
+"außer der Kurvenassistent ist eingeschaltet. {control_steer}."
 
 msgid ""
 "With partial or off, hold the swipe across the lane line to change lanes. A "
@@ -53152,18 +53608,22 @@ msgstr ""
 #. placeholders: {control_lanes}
 #. one sentence of a longer line
 msgid "With any lane keeping, {control_lanes}."
-msgstr ""
+msgstr "Bei jeder Spurhaltung gilt: {control_lanes}."
 
 #. one sentence of a longer line
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes."
 msgstr ""
+"Bei teilweise oder aus lenk weiter über die Spurlinie hinweg, um die Spur "
+"zu wechseln."
 
 #. placeholders: {control_lanes}
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes. "
 "With any lane keeping, {control_lanes}."
 msgstr ""
+"Bei teilweise oder aus lenk weiter über die Spurlinie hinweg, um die Spur "
+"zu wechseln. Bei jeder Spurhaltung gilt: {control_lanes}."
 
 msgid ""
 "Hold one finger still for half a second to straighten the wheel. Your "
@@ -53175,13 +53635,15 @@ msgstr ""
 #. placeholders: {do_straighten}
 #. one sentence of a longer line
 msgid "{do_straighten} to straighten the wheel."
-msgstr ""
+msgstr "{do_straighten}, um das Lenkrad gerade zu stellen."
 
 #. placeholders: {do_straighten}
 msgid ""
 "{do_straighten} to straighten the wheel. Your position within the lane "
 "remains yours to correct."
 msgstr ""
+"{do_straighten}, um das Lenkrad gerade zu stellen. Deine Position in der "
+"Spur musst du weiter selbst korrigieren."
 
 msgid ""
 "Lane locator, under Road and stops on the three-finger tap list, is a soft "
@@ -53196,6 +53658,9 @@ msgid ""
 "Lane locator, under Road and stops on {control_list}, is a soft tock that "
 "follows your place in the lane, with lane keeping partial or off."
 msgstr ""
+"Spurortung unter Straße und Haltepunkte in {control_list} ist ein leises "
+"Tocken, das deiner Position in der Spur folgt, wenn die Spurhaltung auf "
+"teilweise oder aus steht."
 
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
@@ -53209,19 +53674,24 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "It is under Road and stops on {control_list}."
-msgstr ""
+msgstr "Es steht unter Straße und Haltepunkte in {control_list}."
 
 #. one sentence of a longer line
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food."
 msgstr ""
+"Während der Fahrt fragt Rastpause, wofür der Halt ist: Tanken, eine Pause, "
+"Schlaf, Tanken und Schlaf oder Essen."
 
 #. placeholders: {control_list}
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food. It is under Road and stops on {control_list}."
 msgstr ""
+"Während der Fahrt fragt Rastpause, wofür der Halt ist: Tanken, eine Pause, "
+"Schlaf, Tanken und Schlaf oder Essen. Es steht unter Straße und Haltepunkte "
+"in {control_list}."
 
 msgid ""
 "Planning a stop does not signal for it. Double tap to signal for the "
@@ -53235,12 +53705,16 @@ msgid ""
 "Planning a stop does not signal for it. {do_take_exit} to signal for the "
 "announced exit or cancel the signal."
 msgstr ""
+"Einen Halt zu planen, setzt keinen Blinker. {do_take_exit}, um für die "
+"angesagte Ausfahrt zu blinken oder den Blinker zurückzunehmen."
 
 #. placeholders: {do_take_exit}
 #. one sentence of a longer line
 msgid ""
 "{do_take_exit} to signal for the announced exit or cancel the signal."
 msgstr ""
+"{do_take_exit}, um für die angesagte Ausfahrt zu blinken oder den Blinker "
+"zurückzunehmen."
 
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then double "
@@ -53252,7 +53726,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "At the receiver choose Dock and deliver."
-msgstr ""
+msgstr "Wähle beim Empfänger Andocken und abliefern."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
@@ -53260,6 +53734,8 @@ msgid ""
 "Follow the local street and yard guidance, stop at the gate, then "
 "{do_answer_road} to confirm arrival."
 msgstr ""
+"Folge den Hinweisen für Ortsstraßen und Hof, halte am Tor, dann "
+"{do_answer_road}, um die Ankunft zu bestätigen."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -53267,6 +53743,9 @@ msgid ""
 "{do_answer_road} to confirm arrival. At the receiver choose Dock and "
 "deliver."
 msgstr ""
+"Folge den Hinweisen für Ortsstraßen und Hof, halte am Tor, dann "
+"{do_answer_road}, um die Ankunft zu bestätigen. Wähle beim Empfänger "
+"Andocken und abliefern."
 
 msgid ""
 "Fully stopped at a route stop, double tap to open its services. Fully "
@@ -53282,6 +53761,8 @@ msgstr ""
 msgid ""
 "Fully stopped at a route stop, {do_answer_road} to open its services."
 msgstr ""
+"Wenn du an einem Haltepunkt der Route ganz stehst, {do_answer_road}, um "
+"seine Angebote zu öffnen."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -53289,12 +53770,18 @@ msgid ""
 "stopped elsewhere, Rest stop on the list offers emergency sleep on the "
 "shoulder. A nearby stop always comes first."
 msgstr ""
+"Wenn du an einem Haltepunkt der Route ganz stehst, {do_answer_road}, um "
+"seine Angebote zu öffnen. Stehst du woanders ganz, bietet Rastpause in der "
+"Liste Notschlaf auf dem Seitenstreifen an. Ein Haltepunkt in der Nähe kommt "
+"immer zuerst."
 
 #. one sentence of a longer line
 msgid ""
 "Fully stopped elsewhere, Rest stop on the list offers emergency sleep on "
 "the shoulder."
 msgstr ""
+"Stehst du woanders ganz, bietet Rastpause in der Liste Notschlaf auf dem "
+"Seitenstreifen an."
 
 msgid ""
 "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
@@ -53312,6 +53799,8 @@ msgid ""
 "Lane position, under Road and stops on {control_list}, tells you which "
 "neighboring lanes are available."
 msgstr ""
+"Position in der Spur unter Straße und Haltepunkte in {control_list} sagt "
+"dir, welche Nachbarspuren frei sind."
 
 #. placeholders: {control_list}
 msgid ""
@@ -53319,6 +53808,10 @@ msgid ""
 "stops on {control_list}, tells you which neighboring lanes are available. "
 "Check before changing lanes or returning after a pass."
 msgstr ""
+"Fahrzeuge in der Nähe fädeln ein, bremsen, überholen und stauen sich. "
+"Position in der Spur unter Straße und Haltepunkte in {control_list} sagt "
+"dir, welche Nachbarspuren frei sind. Prüf das, bevor du die Spur wechselst "
+"oder nach dem Überholen zurückfährst."
 
 msgid ""
 "When a trooper signals you, double tap and brake to a stop for a license "
@@ -53335,6 +53828,8 @@ msgid ""
 "When a trooper signals you, {do_take_exit} and brake to a stop for a "
 "license and logbook check."
 msgstr ""
+"Wenn dich ein Streifenpolizist herauswinkt, {do_take_exit} und brems bis "
+"zum Stand für eine Kontrolle von Führerschein und Fahrtenbuch."
 
 #. placeholders: {do_take_exit}
 msgid ""
@@ -53342,6 +53837,9 @@ msgid ""
 "license and logbook check. Ignoring the lights escalates to a forced stop "
 "or pursuit."
 msgstr ""
+"Wenn dich ein Streifenpolizist herauswinkt, {do_take_exit} und brems bis "
+"zum Stand für eine Kontrolle von Führerschein und Fahrtenbuch. Wer das "
+"Blaulicht ignoriert, riskiert einen erzwungenen Halt oder eine Verfolgung."
 
 msgid ""
 "At an open scale, slow into its lane and double tap to signal. Stop on the "
@@ -53355,17 +53853,23 @@ msgstr ""
 #. one sentence of a longer line
 msgid "At an open scale, slow into its lane and {do_take_exit} to signal."
 msgstr ""
+"An einer offenen Waage fahr langsam auf ihre Spur und {do_take_exit}, um zu "
+"blinken."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 msgid ""
 "At an open scale, slow into its lane and {do_take_exit} to signal. Stop on "
 "the scale, then {do_answer_road} again to check in."
 msgstr ""
+"An einer offenen Waage fahr langsam auf ihre Spur und {do_take_exit}, um zu "
+"blinken. Halte auf der Waage, dann {do_answer_road} noch einmal, um dich "
+"anzumelden."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
 msgid "Stop on the scale, then {do_answer_road} again to check in."
 msgstr ""
+"Halte auf der Waage, dann {do_answer_road} noch einmal, um dich anzumelden."
 
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
@@ -53382,6 +53886,8 @@ msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
 "under Hours and clock on {control_list}."
 msgstr ""
+"Zeit am Steuer, Wann die Pause fällig ist und Was diese Schicht beendet "
+"stehen unter Stunden und Uhrzeit in {control_list}."
 
 #. placeholders: {control_list}
 msgid ""
@@ -53389,7 +53895,11 @@ msgid ""
 "under Hours and clock on {control_list}. Check again as traffic or weather "
 "changes."
 msgstr ""
+"Zeit am Steuer, Wann die Pause fällig ist und Was diese Schicht beendet "
+"stehen unter Stunden und Uhrzeit in {control_list}. Prüf erneut, wenn sich "
+"Verkehr oder Wetter ändern."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
 
@@ -53411,6 +53921,8 @@ msgid ""
 "Repeat the last CB chatter, under Radio and CB on {control_list}, repeats "
 "the last chatter with its distance updated."
 msgstr ""
+"Letzten CB-Funk wiederholen unter Radio und CB-Funk in {control_list} "
+"wiederholt den letzten Funkspruch mit aktualisierter Entfernung."
 
 #. placeholders: {control_list}
 msgid ""
@@ -53419,6 +53931,11 @@ msgid ""
 "chatter, under Radio and CB on {control_list}, repeats the last chatter "
 "with its distance updated."
 msgstr ""
+"Streckenfunk gibt inoffizielle Fahrermeldungen, die veraltet sein können. "
+"Wenn die Überwachung der Lenkzeiten aus ist, gibt es keine "
+"Kontrollmeldungen. Letzten CB-Funk wiederholen unter Radio und CB-Funk in "
+"{control_list} wiederholt den letzten Funkspruch mit aktualisierter "
+"Entfernung."
 
 msgid ""
 "Why did I get a citation at a weigh station? When an open weigh station is "
@@ -53436,6 +53953,10 @@ msgid ""
 "called, every truck must pull in. {do_take_exit} to signal, stop on the "
 "scale, then {do_answer_road} again to check in."
 msgstr ""
+"Warum habe ich an einer Wiegestation einen Strafzettel bekommen? Wenn eine "
+"offene Wiegestation angesagt wird, muss jeder Lkw hineinfahren. "
+"{do_take_exit}, um zu blinken, halte auf der Waage, dann {do_answer_road} "
+"noch einmal, um dich anzumelden."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 #. one sentence of a longer line
@@ -53443,6 +53964,8 @@ msgid ""
 "{do_take_exit} to signal, stop on the scale, then {do_answer_road} again to "
 "check in."
 msgstr ""
+"{do_take_exit}, um zu blinken, halte auf der Waage, dann {do_answer_road} "
+"noch einmal, um dich anzumelden."
 
 msgid ""
 "Why is the limit 55 on a fast highway? Some states hold trucks below the "
@@ -53460,6 +53983,8 @@ msgid ""
 "Posted speed limit, under Speed and cruise on {control_list}, names the "
 "state when it does."
 msgstr ""
+"Erlaubte Höchstgeschwindigkeit unter Geschwindigkeit und Tempomat in "
+"{control_list} nennt den Bundesstaat, wenn er das tut."
 
 #. placeholders: {control_list}
 msgid ""
@@ -53467,6 +53992,10 @@ msgid ""
 "car limit. Posted speed limit, under Speed and cruise on {control_list}, "
 "names the state when it does."
 msgstr ""
+"Warum ist das Limit auf einer schnellen Autobahn 55? Manche Bundesstaaten "
+"setzen Lkw unter das Limit für Autos. Erlaubte Höchstgeschwindigkeit unter "
+"Geschwindigkeit und Tempomat in {control_list} nennt den Bundesstaat, wenn "
+"er das tut."
 
 #. one sentence of a longer line
 msgid "How do I change stations?"
@@ -53477,11 +54006,17 @@ msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
 "right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
+"Wie wechsle ich den Sender? Bei laufendem Motor stellt ein Wischen mit drei "
+"Fingern nach rechts oder links den Sender ein. {do_radio}, um das Radio "
+"ein- oder auszuschalten."
 
 #. one sentence of a longer line
 msgid "With the engine running, a three-finger flick right or left tunes."
 msgstr ""
+"Bei laufendem Motor stellt ein Wischen mit drei Fingern nach rechts oder "
+"links den Sender ein."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, {{a:radio_tune_next}} "
@@ -53489,6 +54024,7 @@ msgid ""
 "the radio on or off."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "With the engine running, {{a:radio_tune_next}} tunes forward, and "
@@ -53505,6 +54041,7 @@ msgstr ""
 "Auch Wischen mit zwei Fingern nach links geht durch die letzten Nachrichten "
 "zurück."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Can I hear a weather warning again? With live weather on, the Weather app "
 "under Driver apps lists active alerts. {{a:previous_message}} also steps "
@@ -53516,10 +54053,12 @@ msgid ""
 "A three-finger flick right tunes forward, and a three-finger flick left "
 "tunes backward."
 msgstr ""
+"Ein Wischen mit drei Fingern nach rechts sucht vorwärts, und ein Wischen "
+"mit drei Fingern nach links sucht rückwärts."
 
 #. one sentence of a longer line
 msgid "The radio plays while the engine runs."
-msgstr ""
+msgstr "Das Radio spielt, solange der Motor läuft."
 
 #. placeholders: {do_radio}
 msgid ""
@@ -53527,12 +54066,16 @@ msgid ""
 "three-finger flick right tunes forward, and a three-finger flick left tunes "
 "backward."
 msgstr ""
+"Das Radio spielt, solange der Motor läuft. {do_radio}, um es ein- oder "
+"auszuschalten. Ein Wischen mit drei Fingern nach rechts sucht vorwärts, und "
+"ein Wischen mit drei Fingern nach links sucht rückwärts."
 
 #. placeholders: {do_radio}
 #. one sentence of a longer line
 msgid "{do_radio} to switch it on or off."
-msgstr ""
+msgstr "{do_radio}, um es ein- oder auszuschalten."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
@@ -53540,6 +54083,7 @@ msgid ""
 "backward."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
@@ -53551,12 +54095,18 @@ msgid ""
 "radio volume and category. Categories include route music, Freight Fate "
 "stations, favorites, and broadcast or web stations."
 msgstr ""
+"Radio und CB-Funk in der Liste für Tippen mit drei Fingern speichert "
+"Favoriten und ändert Lautstärke und Kategorie des Radios. Zu den Kategorien "
+"gehören Musik der Route, Sender von Freight Fate, Favoriten sowie Rundfunk- "
+"und Websender."
 
 #. one sentence of a longer line
 msgid ""
 "Categories include route music, Freight Fate stations, favorites, and "
 "broadcast or web stations."
 msgstr ""
+"Zu den Kategorien gehören Musik der Route, Sender von Freight Fate, "
+"Favoriten sowie Rundfunk- und Websender."
 
 #. placeholders: {control_list}
 #. one sentence of a longer line
@@ -53564,6 +54114,8 @@ msgid ""
 "Radio and CB on {control_list} saves favorites and changes the radio volume "
 "and category."
 msgstr ""
+"Radio und CB-Funk in {control_list} speichert Favoriten und ändert "
+"Lautstärke und Kategorie des Radios."
 
 #. placeholders: {control_list}
 msgid ""
@@ -53571,42 +54123,54 @@ msgid ""
 "and category. Categories include route music, Freight Fate stations, "
 "favorites, and broadcast or web stations."
 msgstr ""
+"Radio und CB-Funk in {control_list} speichert Favoriten und ändert "
+"Lautstärke und Kategorie des Radios. Zu den Kategorien gehören Musik der "
+"Route, Sender von Freight Fate, Favoriten sowie Rundfunk- und Websender."
 
 msgid "flick left or right to change lanes"
-msgstr ""
+msgstr "nach links oder rechts wischen, um die Spur zu wechseln"
 
 msgid "swipe left or right and hold to steer"
-msgstr ""
+msgstr "nach links oder rechts wischen und halten, um zu lenken"
 
 #. placeholders: {do_fuel}
 msgid "To hear fuel and remaining range, {do_fuel}."
-msgstr ""
+msgstr "Um Kraftstoff und Reichweite zu hören: {do_fuel}."
 
 #. placeholders: {do_speed_limit}
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, "
 "{do_speed_limit}."
 msgstr ""
+"Um das Tempolimit, die Zone und deine Überschreitung zu hören: "
+"{do_speed_limit}."
 
 #. placeholders: {do_radio}
 msgid "{do_radio} to switch the radio on or off."
-msgstr ""
+msgstr "{do_radio}, um das Radio ein- oder auszuschalten."
 
 msgid ""
 "To hear fuel and remaining range, scrub with two fingers to pause, then "
 "open Driving commands, Truck, and Fuel."
 msgstr ""
+"Um Kraftstoff und Reichweite zu hören, zeichne mit zwei Fingern ein Z, um "
+"zu pausieren, und öffne dann Fahrbefehle, Lkw und Kraftstoff."
 
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, scrub with "
 "two fingers to pause, then open Driving commands, Speed and cruise, and "
 "Posted speed limit."
 msgstr ""
+"Um das Tempolimit, die Zone und deine Überschreitung zu hören, zeichne mit "
+"zwei Fingern ein Z, um zu pausieren, und öffne dann Fahrbefehle, "
+"Geschwindigkeit und Tempomat und Erlaubte Höchstgeschwindigkeit."
 
 msgid ""
 "Scrub with two fingers to pause, then open Driving commands. Flick to a "
 "command and double tap to run it."
 msgstr ""
+"Zeichne mit zwei Fingern ein Z, um zu pausieren, und öffne dann "
+"Fahrbefehle. Wische zu einem Befehl und tippe doppelt, um ihn auszuführen."
 
 msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
@@ -53713,6 +54277,8 @@ msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it."
 msgstr ""
+"Bei abgestelltem Motor kannst du auch mit zwei Fingern nach links oder "
+"rechts wischen, um ihn zu starten."
 
 msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
@@ -53858,7 +54424,7 @@ msgstr ""
 "Karte, dazu die Fahrer-Apps."
 
 msgid "Safe speed is under Speed and cruise."
-msgstr ""
+msgstr "Sichere Geschwindigkeit steht unter Geschwindigkeit und Tempomat."
 
 msgid ""
 "Under Road and stops are Grade, Weather, and Lane position, which also says "
@@ -54082,12 +54648,16 @@ msgstr ""
 
 msgid "Checking whether this computer is still signed in to orinks.net."
 msgstr ""
+"Es wird geprüft, ob dieser Computer noch bei orinks.net angemeldet ist."
 
+# leave empty: a worker name for the log, never spoken
 msgid "guest-account-check"
 msgstr ""
 
 msgid "Could not check your orinks.net sign-in. Try again."
 msgstr ""
+"Deine Anmeldung bei orinks.net konnte nicht geprüft werden. Versuch es noch "
+"einmal."
 
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr ""
@@ -54097,9 +54667,13 @@ msgid ""
 "orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
 "or set up your account again."
 msgstr ""
+"orinks.net akzeptiert diese Anmeldung nicht mehr. Wähle Online als Gast "
+"fahren oder richte dein Konto neu ein."
 
 msgid "Could not remove the old sign-in from this computer. Try again."
 msgstr ""
+"Die alte Anmeldung konnte nicht von diesem Computer entfernt werden. "
+"Versuch es noch einmal."
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -54351,7 +54925,7 @@ msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "Höre deinen Gastnamen oder bitte orinks.net um einen neuen."
 
 msgid "Check whether this computer is still signed in to orinks.net."
-msgstr ""
+msgstr "Prüfen, ob dieser Computer noch bei orinks.net angemeldet ist."
 
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
@@ -54446,10 +55020,12 @@ msgstr ""
 "kein Fahrerprofil."
 
 msgid "Delete account"
-msgstr ""
+msgstr "Konto löschen"
 
 msgid "Start deleting your orinks.net account and cloud backups."
 msgstr ""
+"Beginne mit dem Löschen deines orinks.net-Kontos und deiner "
+"Cloud-Sicherungen."
 
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
@@ -54494,20 +55070,24 @@ msgstr ""
 #. placeholders: {clipboard_note}
 msgid "Opening the account deletion page in your browser.{clipboard_note}"
 msgstr ""
+"Die Seite zum Löschen des Kontos wird in deinem Browser "
+"geöffnet.{clipboard_note}"
 
 #. one sentence of a longer line
 msgid "Careers saved on your device stay there."
-msgstr ""
+msgstr "Auf deinem Gerät gespeicherte Karrieren bleiben dort."
 
 #. one sentence of a longer line
 msgid "Confirm deletion in your browser."
-msgstr ""
+msgstr "Bestätige das Löschen in deinem Browser."
 
 #. one sentence of a longer line
 msgid ""
 "Deleting your orinks.net account permanently removes its online data, "
 "including your cloud backups."
 msgstr ""
+"Wenn du dein orinks.net-Konto löschst, werden seine Online-Daten dauerhaft "
+"entfernt, auch deine Cloud-Sicherungen."
 
 #. placeholders: {current}
 msgid ""
@@ -54515,9 +55095,12 @@ msgid ""
 "including your cloud backups. Careers saved on your device stay there. "
 "Confirm deletion in your browser. {current}"
 msgstr ""
+"Wenn du dein orinks.net-Konto löschst, werden seine Online-Daten dauerhaft "
+"entfernt, auch deine Cloud-Sicherungen. Auf deinem Gerät gespeicherte "
+"Karrieren bleiben dort. Bestätige das Löschen in deinem Browser. {current}"
 
 msgid "Open account deletion page"
-msgstr ""
+msgstr "Seite zum Löschen des Kontos öffnen"
 
 msgid "Connect to orinks.net"
 msgstr "Mit orinks.net verbinden"
@@ -55885,21 +56468,28 @@ msgid ""
 "text field: touch it to hear what you typed. Flick up or down anywhere to "
 "move the cursor through it. Flick down with two fingers to cancel."
 msgstr ""
+"Die Tastatur ist unten auf dem Bildschirm, in denselben Reihen wie die "
+"Tastatur des Handys, mit den Zahlen oben. Schieb einen Finger, um eine "
+"Taste zu finden, und lass los, um sie zu tippen. Löschen ist am rechten "
+"Ende der vierten Reihe, und Fertig am rechten Ende der untersten Reihe. "
+"Über der Tastatur ist das Textfeld: Berühre es, um zu hören, was du getippt "
+"hast. Wische irgendwo nach oben oder unten, um den Cursor darin zu bewegen. "
+"Wische mit zwei Fingern nach unten, um abzubrechen."
 
 msgid "Shift"
-msgstr ""
+msgstr "Umschalt"
 
 msgid "Symbols"
-msgstr ""
+msgstr "Symbole"
 
 msgid "Letters"
-msgstr ""
+msgstr "Buchstaben"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 msgid ""
 "Type with the on-screen keyboard. In the text field, choose Characters in "
@@ -55968,34 +56558,34 @@ msgid "Empty."
 msgstr "Leer."
 
 msgid "Beginning of field"
-msgstr ""
+msgstr "Anfang des Felds"
 
 msgid "End of field"
-msgstr ""
+msgstr "Ende des Felds"
 
 #. placeholders: {passed}
 msgid "{passed}, beginning of field"
-msgstr ""
+msgstr "{passed}, Anfang des Felds"
 
 #. placeholders: {passed}
 msgid "{passed}, end of field"
-msgstr ""
+msgstr "{passed}, Ende des Felds"
 
 msgid "Text field"
-msgstr ""
+msgstr "Textfeld"
 
 #. placeholders: {label}
 msgid "{label}, empty"
-msgstr ""
+msgstr "{label}, leer"
 
 msgid "Shift on"
-msgstr ""
+msgstr "Umschalt an"
 
 msgid "Shift off"
-msgstr ""
+msgstr "Umschalt aus"
 
 msgid "Numbers and symbols"
-msgstr ""
+msgstr "Zahlen und Symbole"
 
 msgid ""
 "Left and right arrows review letters, Home and End jump to the ends. Enter "
@@ -56140,6 +56730,7 @@ msgstr "Es wurden keine Änderungsnotizen mitgeliefert."
 msgid "What's new in {title}."
 msgstr "Neuigkeiten in {title}."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {title}, {notes}
 msgid ""
 "What's new in {title}. {notes} lines. "
@@ -56153,10 +56744,12 @@ msgstr ""
 msgid "{notes} lines."
 msgstr "{notes} {notes:Zeile|Zeilen}."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read line by "
@@ -56318,11 +56911,13 @@ msgid ""
 "Downloading {title}{size}. The game restarts when the download finishes. "
 "{back} to cancel."
 msgstr ""
+"{title}{size} wird heruntergeladen. Das Spiel startet neu, wenn der "
+"Download fertig ist. {back} zum Abbrechen."
 
 #. placeholders: {back}
 #. one sentence of a longer line
 msgid "{back} to cancel."
-msgstr ""
+msgstr "{back} zum Abbrechen."
 
 #. placeholders: {title}, {size}
 msgid ""
@@ -57053,9 +57648,6 @@ msgstr "{count} Meilen"
 
 msgid "{count} mile"
 msgstr "{count} Meile"
-
-msgid "{count} kilometers"
-msgstr "{count} Kilometer"
 
 msgid "{count} kilometer"
 msgstr "{count} Kilometer"
@@ -58154,259 +58746,262 @@ msgstr "An der Abzweigung Richtung {target}."
 
 #. Locked dispatch-board row prefix (replaces "Job " on locked loads).
 msgid "Locked job {index} of {count}"
-msgstr ""
+msgstr "Gesperrter Auftrag {index} von {count}"
 
 #. Career summary carrier and business status clauses.
 msgid "{carrier} company driver"
-msgstr ""
+msgstr "{carrier}, angestellter Fahrer"
 
 msgid "{carrier} leased-on owner-operator"
-msgstr ""
+msgstr "{carrier}, selbstständiger Fahrer unter Vertrag"
 
 msgid "{carrier} own authority"
-msgstr ""
+msgstr "{carrier}, eigene Lizenz"
 
 #. Closing distance to a facility gate on local street approaches.
 msgid "{distance} to the gate at {facility}."
-msgstr ""
+msgstr "{distance} bis zum Tor von {facility}."
 
 #. Highway exit announcements assembled from exit ref, route, and destination.
 msgid "Exit {exit} for {route} toward {dest} now."
-msgstr ""
+msgstr "Jetzt Ausfahrt {exit} auf {route} Richtung {dest}."
 
 msgid "Exit {exit} for {route} now."
-msgstr ""
+msgstr "Jetzt Ausfahrt {exit} auf {route}."
 
 msgid "Exit {exit} toward {dest} now."
-msgstr ""
+msgstr "Jetzt Ausfahrt {exit} Richtung {dest}."
 
 msgid "Exit {exit} for {route} toward {dest}"
-msgstr ""
+msgstr "Ausfahrt {exit} auf {route} Richtung {dest}"
 
 msgid "Exit {exit} for {route}"
-msgstr ""
+msgstr "Ausfahrt {exit} auf {route}"
 
 msgid "Exit {exit} toward {dest}"
-msgstr ""
+msgstr "Ausfahrt {exit} Richtung {dest}"
 
 #. Route summary with lane description appended.
 msgid "{distance} via {highway}, {legs} legs, terrain {terrain}, {lanes}"
 msgstr ""
+"{distance} über {highway}, {legs} Abschnitte, Gelände {terrain}, {lanes}"
 
 msgid "{distance} via {highway}, {legs} leg, terrain {terrain}, {lanes}"
 msgstr ""
+"{distance} über {highway}, {legs} Abschnitt, Gelände {terrain}, {lanes}"
 
 #. Owner-operator and settlement charge items.
 msgid "maintenance reserve {amount} dollars"
-msgstr ""
+msgstr "Wartungsrücklage {amount} Dollar"
 
 msgid "trailer program {amount} dollars"
-msgstr ""
+msgstr "Aufliegerprogramm {amount} Dollar"
 
 msgid "owned trailer reserve {amount} dollars"
-msgstr ""
+msgstr "Rücklage für eigenen Auflieger {amount} Dollar"
 
 msgid "truck payment reserve {amount} dollars"
-msgstr ""
+msgstr "Rücklage für Lkw-Rate {amount} Dollar"
 
 msgid "settlement service fee {amount} dollars"
-msgstr ""
+msgstr "Servicegebühr der Abrechnung {amount} Dollar"
 
 msgid "weigh station transponder subscription {amount} dollars"
-msgstr ""
+msgstr "Abo für Transponder an Wiegestationen {amount} Dollar"
 
 msgid "authority compliance reserve {amount} dollars"
-msgstr ""
+msgstr "Compliance-Rücklage für die Lizenz {amount} Dollar"
 
 msgid "billing fee {amount} dollars"
-msgstr ""
+msgstr "Abrechnungsgebühr {amount} Dollar"
 
 msgid "insurance reserve {amount} dollars"
-msgstr ""
+msgstr "Versicherungsrücklage {amount} Dollar"
 
 msgid ""
 "insurance reserve, surcharged for your driving record {amount} dollars"
 msgstr ""
+"Versicherungsrücklage, mit Aufschlag wegen deiner Fahrerakte {amount} Dollar"
 
 msgid "carrier-authorized unloading service {amount} dollars"
-msgstr ""
+msgstr "von der Spedition genehmigter Entladeservice {amount} Dollar"
 
 msgid "required trailer washout {amount} dollars"
-msgstr ""
+msgstr "vorgeschriebene Aufliegerreinigung {amount} Dollar"
 
 msgid "ferry fare {amount} dollars"
-msgstr ""
+msgstr "Fährgebühr {amount} Dollar"
 
 #. Trailer program requirement with two or three alternatives joined by "or".
 msgid "Requires {first}, or {second} trailer program."
-msgstr ""
+msgstr "Erfordert das Aufliegerprogramm {first} oder {second}."
 
 msgid "Requires {first}, {second}, or {third} trailer program."
-msgstr ""
+msgstr "Erfordert das Aufliegerprogramm {first}, {second} oder {third}."
 
 #. Truck-stop brand specialty line.
 msgid "{brand} specialty: {items}"
-msgstr ""
+msgstr "Spezialität von {brand}: {items}"
 
 msgid "game room"
-msgstr ""
+msgstr "Spielraum"
 
 #. Radio selection and format/signal terms.
 msgid "Selected {station}, {format}, {signal}."
-msgstr ""
+msgstr "{station} gewählt, {format}, {signal}."
 
 msgid "news"
-msgstr ""
+msgstr "Nachrichten"
 
 msgid "weak signal"
-msgstr ""
+msgstr "schwaches Signal"
 
 #. Driving record and online profile safety counts.
 msgid "{count} citations"
-msgstr ""
+msgstr "{count} Strafzettel"
 
 msgid "{count} citation"
-msgstr ""
+msgstr "{count} Strafzettel"
 
 msgid "{count} serious violations"
-msgstr ""
+msgstr "{count} schwere Verstöße"
 
 msgid "{count} serious violation"
-msgstr ""
+msgstr "{count} schwerer Verstoß"
 
 msgid "{count} major offenses"
-msgstr ""
+msgstr "{count} Straftaten"
 
 msgid "{count} major offense"
-msgstr ""
+msgstr "{count} Straftat"
 
 msgid "{count} safety incidents"
-msgstr ""
+msgstr "{count} Sicherheitsvorfälle"
 
 msgid "{count} safety incident"
-msgstr ""
+msgstr "{count} Sicherheitsvorfall"
 
 msgid "{count} carrier terminations"
-msgstr ""
+msgstr "{count} Kündigungen durch Speditionen"
 
 msgid "{count} carrier termination"
-msgstr ""
+msgstr "{count} Kündigung durch eine Spedition"
 
 msgid "{count} repossessions"
-msgstr ""
+msgstr "{count} Pfändungen"
 
 msgid "{count} repossession"
-msgstr ""
+msgstr "{count} Pfändung"
 
 msgid "{count} out-of-service orders"
-msgstr ""
+msgstr "{count} Stilllegungsanordnungen"
 
 msgid "{count} out-of-service order"
-msgstr ""
+msgstr "{count} Stilllegungsanordnung"
 
 msgid "{count} crashes"
-msgstr ""
+msgstr "{count} Unfälle"
 
 msgid "{count} crash"
-msgstr ""
+msgstr "{count} Unfall"
 
 msgid "{count} cargo claims"
-msgstr ""
+msgstr "{count} Ladungsschäden"
 
 msgid "{count} cargo claim"
-msgstr ""
+msgstr "{count} Ladungsschaden"
 
 msgid "{count} preventable equipment damage incidents"
-msgstr ""
+msgstr "{count} vermeidbare Schäden an der Ausrüstung"
 
 msgid "{count} preventable equipment damage incident"
-msgstr ""
+msgstr "{count} vermeidbarer Schaden an der Ausrüstung"
 
 msgid "{first} and {second} in the last 30 days"
-msgstr ""
+msgstr "{first} und {second} in den letzten 30 Tagen"
 
 #. Route origin to destination summary.
 msgid "Route: {origin_city} to {destination_city}"
-msgstr ""
+msgstr "Route: {origin_city} nach {destination_city}"
 
 msgid "Route: {origin_city} to {destination_city}."
-msgstr ""
+msgstr "Route: {origin_city} nach {destination_city}."
 
 #. Curve pacenotes and coming-up preview clauses.
 msgid "Hairpin left, {distance}."
-msgstr ""
+msgstr "Haarnadelkurve links, {distance}."
 
 msgid "Hairpin right, {distance}."
-msgstr ""
+msgstr "Haarnadelkurve rechts, {distance}."
 
 msgid "Sharp left, {distance}."
-msgstr ""
+msgstr "Scharf links, {distance}."
 
 msgid "Sharp right, {distance}."
-msgstr ""
+msgstr "Scharf rechts, {distance}."
 
 msgid "Curve left, {distance}."
-msgstr ""
+msgstr "Kurve links, {distance}."
 
 msgid "Curve right, {distance}."
-msgstr ""
+msgstr "Kurve rechts, {distance}."
 
 msgid "Gentle bend left, {distance}."
-msgstr ""
+msgstr "Leichte Biegung links, {distance}."
 
 msgid "Gentle bend right, {distance}."
-msgstr ""
+msgstr "Leichte Biegung rechts, {distance}."
 
 msgid "Hairpin left"
-msgstr ""
+msgstr "Haarnadelkurve links"
 
 msgid "Hairpin right"
-msgstr ""
+msgstr "Haarnadelkurve rechts"
 
 msgid "Sharp left"
-msgstr ""
+msgstr "Scharf links"
 
 msgid "Sharp right"
-msgstr ""
+msgstr "Scharf rechts"
 
 msgid "Curve left"
-msgstr ""
+msgstr "Kurve links"
 
 msgid "Curve right"
-msgstr ""
+msgstr "Kurve rechts"
 
 msgid "Gentle bend left"
-msgstr ""
+msgstr "Leichte Biegung links"
 
 msgid "Gentle bend right"
-msgstr ""
+msgstr "Leichte Biegung rechts"
 
 msgid "hairpin left in {distance}"
-msgstr ""
+msgstr "Haarnadelkurve links in {distance}"
 
 msgid "hairpin right in {distance}"
-msgstr ""
+msgstr "Haarnadelkurve rechts in {distance}"
 
 msgid "sharp left in {distance}"
-msgstr ""
+msgstr "scharf links in {distance}"
 
 msgid "sharp right in {distance}"
-msgstr ""
+msgstr "scharf rechts in {distance}"
 
 msgid "curve left in {distance}"
-msgstr ""
+msgstr "Kurve links in {distance}"
 
 msgid "curve right in {distance}"
-msgstr ""
+msgstr "Kurve rechts in {distance}"
 
 msgid "gentle bend left in {distance}"
-msgstr ""
+msgstr "leichte Biegung links in {distance}"
 
 msgid "gentle bend right in {distance}"
-msgstr ""
+msgstr "leichte Biegung rechts in {distance}"
 
 msgid "advise {speed}"
-msgstr ""
+msgstr "empfohlen {speed}"
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
@@ -58414,42 +59009,43 @@ msgstr "{grade} Prozent {direction} über weitere {distance}."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
-msgstr ""
+msgstr "{status} seit {clock} in {location}."
 
 msgid "{status} since {clock}."
-msgstr ""
+msgstr "{status} seit {clock}."
 
 msgid "{highway} from {origin_city} to {destination_city}"
-msgstr ""
+msgstr "{highway} von {origin_city} nach {destination_city}"
 
 msgid "On duty, not driving"
-msgstr ""
+msgstr "Im Dienst, nicht am Steuer"
 
 msgid "not driving"
-msgstr ""
+msgstr "nicht am Steuer"
 
 #. Co-driver roadside outcome sentences.
 msgid "The trooper lets {driver} off with a warning."
 msgstr ""
+"Der Streifenpolizist lässt {driver} mit einer Verwarnung davonkommen."
 
 msgid "Police let {driver} off with a warning."
-msgstr ""
+msgstr "Die Polizei lässt {driver} mit einer Verwarnung davonkommen."
 
 #. Speech verbosity and following-gap setting phrases.
 msgid "urgent only"
-msgstr ""
+msgstr "nur Dringendes"
 
 msgid "1 and a half seconds"
-msgstr ""
+msgstr "1,5 Sekunden"
 
 msgid "2 and a half seconds"
-msgstr ""
+msgstr "2,5 Sekunden"
 
 msgid "3 and a half seconds"
-msgstr ""
+msgstr "3,5 Sekunden"
 
 msgid "4 and a half seconds"
-msgstr ""
+msgstr "4,5 Sekunden"
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
@@ -58465,30 +59061,30 @@ msgid "Westbound."
 msgstr "Richtung Westen."
 
 msgid "On {highway} North."
-msgstr ""
+msgstr "Auf der {highway} Richtung Norden."
 
 msgid "On {highway} South."
-msgstr ""
+msgstr "Auf der {highway} Richtung Süden."
 
 msgid "On {highway} East."
-msgstr ""
+msgstr "Auf der {highway} Richtung Osten."
 
 msgid "On {highway} West."
-msgstr ""
+msgstr "Auf der {highway} Richtung Westen."
 
 #. Live weather observation age.
 msgid "{count} minutes old"
-msgstr ""
+msgstr "{count} Minuten alt"
 
 msgid "1 minute old"
-msgstr ""
+msgstr "1 Minute alt"
 
 msgid "less than a minute old"
-msgstr ""
+msgstr "weniger als eine Minute alt"
 
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
-msgstr ""
+msgstr "Abholung {facility}, {remaining}."
 
 #. What a second finger does while a pedal is held, as the second-finger
 #. gesture's name fills it into "a second-finger {motion} while holding
@@ -58508,22 +59104,274 @@ msgstr "Wischen nach links"
 msgid "flick right"
 msgstr "Wischen nach rechts"
 
+#. A carrier's longest load in kilometers: the start rows say these with
+#. the miles in the source swapped for the player's unit.
+msgid "Mostly {specialty}, with loads of up to {max} kilometers."
+msgstr "Überwiegend {specialty}, mit Ladungen bis {max} Kilometer."
+
+msgid ""
+"Dispatch leans toward {specialty} and offers loads of up to {max} "
+"kilometers.{needs} {equipment}"
+msgstr ""
+"Die Disposition setzt auf {specialty} und bietet Ladungen bis {max} "
+"Kilometer.{needs} {equipment}"
+
+msgid ""
+"A national company-driver start. Dispatch leans toward {specialty} and "
+"offers loads of up to {max} kilometers.{needs} {equipment}"
+msgstr ""
+"Ein landesweiter Start als angestellter Fahrer. Die Disposition setzt auf "
+"{specialty} und bietet Ladungen bis {max} Kilometer.{needs} {equipment}"
+
+msgid "Loads of up to {max} kilometers in {area}."
+msgstr "Ladungen bis {max} Kilometer in {area}."
+
+msgid ""
+"Loads of up to {max} kilometers in {area}. Longer runs leave {state} by "
+"road as your level rises."
+msgstr ""
+"Ladungen bis {max} Kilometer in {area}. Mit steigendem Level führen längere "
+"Fahrten auf der Straße aus {state} hinaus."
+
+msgid "Dispatch offers loads of up to {max} kilometers."
+msgstr "Die Disposition bietet Ladungen bis {max} Kilometer."
+
+msgid ""
+"Dispatch offers loads of up to {max} kilometers, and longer runs out of "
+"{state} and back as your level rises."
+msgstr ""
+"Die Disposition bietet Ladungen bis {max} Kilometer an und mit steigendem "
+"Level längere Fahrten aus {state} hinaus und zurück."
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers. {equipment}"
+msgstr ""
+"Ein Start als angestellter Fahrer, {tier}, in {area}. Die Disposition "
+"bietet Ladungen bis {max} Kilometer. {equipment}"
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers, and longer runs out of {state} and back as your level "
+"rises. {equipment}"
+msgstr ""
+"Ein Einstieg als angestellter Fahrer in {area}, {tier}. Die Disposition "
+"bietet Ladungen bis {max} Kilometer an und mit steigendem Level längere "
+"Fahrten aus {state} hinaus und zurück. {equipment}"
+
+#. Where a radio station's listing came from, as the radio status reads it.
+msgid "Source: community radio directory."
+msgstr "Quelle: Verzeichnis von Community-Radios."
+
+msgid "Source: community radio directory, FCC transmitter site."
+msgstr "Quelle: Verzeichnis von Community-Radios, FCC-Senderstandort."
+
+msgid "Source: community radio directory, Canadian transmitter site."
+msgstr ""
+"Quelle: Verzeichnis von Community-Radios, kanadischer Senderstandort."
+
+#. Carrier lane areas and specialty freight, read from the carrier data
+#. into the start rows ("Loads of up to 600 miles in {area}.").
+msgid ""
+"Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, "
+"Fairbanks, Tok, and Deadhorse on the Dalton Highway"
+msgstr ""
+"Alaska, zwischen Anchorage, dem Mat-Su-Tal, der Kenai-Halbinsel, Valdez, "
+"Fairbanks, Tok und Deadhorse am Dalton Highway"
+
+msgid "Anchorage, the Mat-Su valley, and Seward"
+msgstr "Anchorage, dem Mat-Su-Tal und Seward"
+
+msgid ""
+"California, from the Los Angeles basin through the Central Valley to Reno"
+msgstr ""
+"Kalifornien, vom Becken von Los Angeles durch das Central Valley bis Reno"
+
+# same as English
+msgid "Chicagoland"
+msgstr "Chicagoland"
+
+msgid "Dallas and Fort Worth"
+msgstr "Dallas und Fort Worth"
+
+msgid ""
+"Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+msgstr ""
+"Georgia und Alabama, zwischen dem Hafen von Savannah, Atlanta und Birmingham"
+
+msgid "Hampton Roads"
+msgstr "der Region Hampton Roads"
+
+msgid "Iowa, central Illinois and St. Louis"
+msgstr "Iowa, dem mittleren Illinois und St. Louis"
+
+msgid "Laredo and its border crossings"
+msgstr "Laredo und seinen Grenzübergängen"
+
+msgid "Maine, Vermont and upstate New York"
+msgstr "Maine, Vermont und dem Norden des Bundesstaats New York"
+
+# same as English
+msgid "Memphis"
+msgstr "Memphis"
+
+msgid "Michigan, northern Indiana and northwest Ohio"
+msgstr "Michigan, dem nördlichen Indiana und dem Nordwesten von Ohio"
+
+msgid "Montana, Wyoming and the Black Hills"
+msgstr "Montana, Wyoming und den Black Hills"
+
+msgid "New England and the upper Hudson"
+msgstr "Neuengland und dem oberen Hudsontal"
+
+msgid "Saskatchewan and Manitoba"
+msgstr "Saskatchewan und Manitoba"
+
+msgid "Seattle and Tacoma"
+msgstr "Seattle und Tacoma"
+
+msgid "Southern California and Arizona"
+msgstr "Südkalifornien und Arizona"
+
+msgid "West Texas and the Permian Basin"
+msgstr "Westtexas und dem Permian Basin"
+
+msgid "Wisconsin, central Minnesota and the Upper Peninsula"
+msgstr "Wisconsin, dem mittleren Minnesota und der Upper Peninsula"
+
+msgid "greater Atlanta"
+msgstr "dem Großraum Atlanta"
+
+msgid "greater Detroit"
+msgstr "dem Großraum Detroit"
+
+msgid "greater Houston"
+msgstr "dem Großraum Houston"
+
+msgid "greater Kansas City"
+msgstr "dem Großraum Kansas City"
+
+msgid "greater Miami"
+msgstr "dem Großraum Miami"
+
+msgid "greater Montreal"
+msgstr "dem Großraum Montreal"
+
+msgid "greater Toronto"
+msgstr "dem Großraum Toronto"
+
+msgid "greater Vancouver"
+msgstr "dem Großraum Vancouver"
+
+msgid "northern California and northern Nevada"
+msgstr "Nordkalifornien und Nord-Nevada"
+
+msgid "northern Ontario"
+msgstr "Nord-Ontario"
+
+msgid "refrigerated freight"
+msgstr "Kühlfracht"
+
+msgid "southern Ontario"
+msgstr "Süd-Ontario"
+
+msgid "steel, machinery and lumber"
+msgstr "Stahl, Maschinen und Schnittholz"
+
+msgid "the Atlantic provinces"
+msgstr "den Atlantikprovinzen"
+
+msgid "the Carolina and Virginia coast"
+msgstr "der Küste der Carolinas und Virginias"
+
+msgid "the Carolinas and Virginia"
+msgstr "den Carolinas und Virginia"
+
+msgid "the Cascades, from Puget Sound to central Oregon"
+msgstr "den Cascades, vom Puget Sound bis ins mittlere Oregon"
+
+msgid "the Dakotas and Nebraska"
+msgstr "den Dakotas und Nebraska"
+
+msgid "the Florida Gulf Coast"
+msgstr "der Golfküste Floridas"
+
+msgid "the Florida peninsula and south Georgia"
+msgstr "der Halbinsel Florida und dem Süden Georgias"
+
+msgid "the Four Corners and southern Colorado"
+msgstr "den Four Corners und dem südlichen Colorado"
+
+msgid "the Front Range and the high plains, from Colorado to Montana"
+msgstr "der Front Range und den High Plains, von Colorado bis Montana"
+
+msgid "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+msgstr "dem Great Basin, zwischen Salt Lake City, Boise und Las Vegas"
+
+msgid "the Los Angeles basin and the Inland Empire"
+msgstr "dem Becken von Los Angeles und dem Inland Empire"
+
+msgid ""
+"the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the "
+"Chesapeake"
+msgstr ""
+"der Mid-Atlantic-Region, von den Häfen New Jerseys durch Pennsylvania bis "
+"zur Chesapeake Bay"
+
+msgid "the Mid-South around Memphis, Little Rock, and Nashville"
+msgstr "dem Mittleren Süden um Memphis, Little Rock und Nashville"
+
+msgid "the New York and New Jersey port"
+msgstr "dem Hafen von New York und New Jersey"
+
+msgid "the North"
+msgstr "dem Norden"
+
+msgid "the Ohio Valley and the lower Great Lakes"
+msgstr "dem Ohiotal und den unteren Großen Seen"
+
+msgid "the Port of Baltimore"
+msgstr "dem Hafen von Baltimore"
+
+msgid "the Port of Philadelphia and South Jersey"
+msgstr "dem Hafen von Philadelphia und South Jersey"
+
+msgid "the Port of Savannah"
+msgstr "dem Hafen von Savannah"
+
+msgid "the San Francisco Bay Area"
+msgstr "der San Francisco Bay Area"
+
+msgid "the Texas Triangle and the Rio Grande Valley"
+msgstr "dem Texas-Dreieck und dem Rio Grande Valley"
+
+msgid "the Texas and Louisiana Gulf Coast"
+msgstr "der Golfküste von Texas und Louisiana"
+
+msgid ""
+"the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the "
+"Upper Peninsula"
+msgstr ""
+"dem oberen Mittleren Westen, von den Dakotas über Minnesota und Wisconsin "
+"bis zur Upper Peninsula"
+
+msgid "the central Gulf Coast"
+msgstr "der mittleren Golfküste"
+
+msgid "the central plains around Kansas City, Omaha, and Wichita"
+msgstr "den zentralen Plains um Kansas City, Omaha und Wichita"
+
+msgid "the desert Southwest"
+msgstr "dem Wüstensüdwesten"
+
+msgid "the lower 48"
+msgstr "den 48 Kernstaaten"
+
+msgid "the southern plains of Oklahoma and the Texas Panhandle"
+msgstr "den südlichen Plains von Oklahoma und dem Texas Panhandle"
+
 msgid "Double tap to finish now."
 msgstr ""
-
-#~ msgid ""
-#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
-#~ "down, and a hit against the gate."
-#~ msgstr ""
-#~ "Der Tritt der Rinder hinter dem Führerhaus: ruhig, unruhig, rutschend, "
-#~ "eines am Boden, und ein Schlag gegen das Gatter."
-
-#~ msgid ""
-#~ "That clatter is the cattle losing their footing. Brake and steer more "
-#~ "gently."
-#~ msgstr ""
-#~ "Das Poltern kommt von den Rindern, die den Halt verlieren. Bremse und lenke "
-#~ "sanfter."
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "Regen, Wind, Schnee und Donner erklären sich selbst."
@@ -58540,6 +59388,9 @@ msgstr ""
 
 #~ msgid "The fan, right after the key that set it."
 #~ msgstr "Das Gebläse, direkt nach der Taste, die es eingestellt hat."
+
+#~ msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
+#~ msgstr "Klang des Gruppenschalters über manuellen Gangwechseln von 5 auf 6."
 
 #~ msgid ""
 #~ "The wipers at the speed you or Automatic wipers set: texture, not a "
@@ -58573,6 +59424,20 @@ msgstr ""
 #~ msgid "A vehicle near the cab sounds like one, where it is."
 #~ msgstr ""
 #~ "Ein Fahrzeug nahe am Führerhaus klingt auch so, und zwar dort, wo es ist."
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Der Tritt der Rinder hinter dem Führerhaus: ruhig, unruhig, rutschend, "
+#~ "eines am Boden, und ein Schlag gegen das Gatter."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr ""
+#~ "Das Poltern kommt von den Rindern, die den Halt verlieren. Bremse und lenke "
+#~ "sanfter."
 
 #~ msgid ""
 #~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
@@ -58627,6 +59492,18 @@ msgstr ""
 #~ msgid "Units, transmission, volumes, weather, voices, and pacing."
 #~ msgstr "Einheiten, Getriebe, Lautstärken, Wetter, Stimmen und Tempo."
 
+#~ msgid "Driving voice pan: {pan_label}"
+#~ msgstr "Stereoposition der Fahrstimme: {pan_label}"
+
+#~ msgid ""
+#~ "Where the driving event voice sits in stereo, from 100 percent left through "
+#~ "center to 100 percent right. Applies to driving announcements when the "
+#~ "driving voice supports stereo panning."
+#~ msgstr ""
+#~ "Wo die Stimme für Fahrereignisse im Stereobild sitzt, von 100 Prozent links "
+#~ "über die Mitte bis 100 Prozent rechts. Gilt für Fahransagen, wenn die "
+#~ "Fahrstimme Stereo-Panning unterstützt."
+
 #~ msgid "Engine sound: {engine_voice}"
 #~ msgstr "Motorklang: {engine_voice}"
 
@@ -58638,6 +59515,31 @@ msgstr ""
 #~ "Echt ist der Motor, aufgenommen in einem echten Lkw-Führerhaus, der der "
 #~ "Drehzahl folgt. Klassisch ist der ursprüngliche Motorklang. Änderungen "
 #~ "gelten sofort, auch während der Fahrt."
+
+#~ msgid "Opening {label}."
+#~ msgstr "{label} wird geöffnet."
+
+#~ msgid "Garage: fuel {price_text}, this week's price"
+#~ msgstr "Werkstatt: Kraftstoff {price_text}, Preis dieser Woche"
+
+#~ msgid "Garage: fuel {price_text}"
+#~ msgstr "Werkstatt: Kraftstoff {price_text}"
+
+#~ msgid ", this week's price"
+#~ msgstr ", Preis dieser Woche"
+
+#~ msgid "this week's price"
+#~ msgstr "der Preis dieser Woche"
+
+#~ msgid "Garage: fuel {diesel_price_text}{live}"
+#~ msgstr "Werkstatt: Kraftstoff {diesel_price_text}{live}"
+
+#~ msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#~ msgstr ""
+#~ "Werkstatt: Diesel {f} pro Gallone, {f2} kanadische Dollar pro Liter{live}"
+
+#~ msgid "Garage: fuel {f} per gallon{live}"
+#~ msgstr "Werkstatt: Kraftstoff {f} pro Gallone{live}"
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "Erhöhter Leerlauf {rpm} Umdrehungen pro Minute."
@@ -58757,9 +59659,6 @@ msgstr ""
 
 #~ msgid "Atlantic provinces"
 #~ msgstr "Atlantikprovinzen"
-
-#~ msgid "Saskatchewan and Manitoba"
-#~ msgstr "Saskatchewan und Manitoba"
 
 #~ msgid "Yukon and Northwest Territories"
 #~ msgstr "Yukon und Nordwest-Territorien"

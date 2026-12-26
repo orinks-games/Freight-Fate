@@ -8,6 +8,7 @@ use super::{
     get_bool, get_float, get_int, get_str, get_str_list, get_str_raw, py_int_of, py_repr_list,
     py_repr_str, py_repr_value, py_str, req_float, sorted_unique,
 };
+use crate::data::pavement::Ways;
 use crate::data::world_constants::{
     lookup, set_contains, RAW_POI_TEXT_MARKERS, STOP_DIRECTIONS, TOLL_METHOD_LABELS,
 };
@@ -1011,6 +1012,14 @@ pub fn parse_interchange(
             "{from_city} to {to_city} {label} has a ramp terminal without a source"
         )));
     }
+    let ways = match raw.get("ways") {
+        None | Some(Value::Null) => Ways::Both,
+        Some(w) => Ways::from_name(&py_str(w)).ok_or_else(|| {
+            DataError::value(format!(
+                "{from_city} to {to_city} {label} is signed for {w}, not both, forward or reverse"
+            ))
+        })?,
+    };
     Ok(Interchange {
         at_mi,
         exit_ref,
@@ -1031,6 +1040,7 @@ pub fn parse_interchange(
         ramp_terminal_node_backward,
         ramp_terminal_source,
         state: String::new(),
+        ways,
     })
 }
 

@@ -840,6 +840,19 @@ impl WeatherSystem {
         }
     }
 
+    /// The spoken weather change, one whole sentence per source so each
+    /// translates as a line ("Live weather changing: light snow, -3 C").
+    pub fn change_line(&mut self, details: &str) -> String {
+        match self.source_status() {
+            "live" | "loading" => format!("Live weather changing: {details}"),
+            "last_known" => format!("Last-known live weather changing: {details}"),
+            "fallback" => {
+                format!("Live weather is unavailable. Simulated weather changing: {details}")
+            }
+            _ => format!("Simulated weather changing: {details}"),
+        }
+    }
+
     pub fn conditions_label(&mut self) -> &'static str {
         match self.source_status() {
             "live" => "Live conditions",

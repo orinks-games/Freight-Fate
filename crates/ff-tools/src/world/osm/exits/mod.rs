@@ -39,20 +39,34 @@
 //!   exit is re-read follows it to its new mile, and one whose exit is gone
 //!   loses the link and keeps its signed number.
 //!
+//! Exits are spaced for speech an interchange at a time: the two sides of
+//! one numbered interchange are kept or dropped together, at the old exit's
+//! mile where the leg had one ([`spacing`]). The report ends with the
+//! junction audit ([`audit`]): each way of travel's numbered junctions, how
+//! many became records, and the named reason for each that did not; every
+//! junction that is not a record is listed in
+//! `target/osm-exits/junction-audit.jsonl`.
+//!
 //! With `--write` it writes the world source, the `ramp_length_bake` meta
 //! and then runs `index-world`. Re-bake `world.ffdata` afterwards.
 
+pub mod audit;
 pub mod discover;
+pub mod holes;
 pub mod ramps;
 pub mod read;
 pub mod record;
+pub mod sign_read;
 pub mod sign_text;
+pub mod sources;
+pub mod spacing;
 pub mod topo;
 
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
+use ff_core::data::pavement::Ways;
 use regex::Regex;
 
 use super::geo::haversine_m;
@@ -239,7 +253,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
         terminals_in_use.len(),
         pbfs.len()
     );
-    let mut net = read::read_network(&pbfs)?;
+    // The OSM ways the legs' lane segments say the archived routes follow:
+    // their road numbers tell the leg's own road from a parallel one.
+    let lane_way = |seg: &Value| seg.get("osm_way").and_then(Value::as_i64);
+    let wanted_ways: HashSet<i64> = world
+        .get("legs")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|leg| leg.get("corridor")?.get("lane_segments")?.as_array())
+        .flatten()
+        .filter_map(lane_way)
+        .collect();
+    let mut net = read::read_network(&pbfs, &wanted_ways)?;
+    let way_roads = std::mem::take(&mut net.way_roads);
     let junctions = std::mem::take(&mut net.junctions);
     let neighbours = std::mem::take(&mut net.junction_neighbours);
     let topo = topo::Topo::build(net);
@@ -258,6 +285,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut tally = Tally::default();
     let mut found = DiscoverCounts::default();
     let mut ramp_counts = RampCounts::default();
+    let mut audit = audit::Audit::default();
+    let mut hole_lines: Vec<String> = Vec::new();
+    let mut hole_counts: std::collections::BTreeMap<(&'static str, &'static str), usize> =
+        Default::default();
+    // A hand-kept exit stands in for the number it replaces, so that
+    // number's interchange must survive the spacing for the ledger to find.
+    let kept_by_hand = crate::world::layers::exits_kept::load()?;
     let world_view = world.clone();
     let legs = world
         .get_mut("legs")
@@ -296,14 +330,36 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
         let snapper = Snapper::new(line, miles);
         let candidates = index.along(&snapper);
+        let roads: Vec<discover::RoadStretch> = leg
+            .get("corridor")
+            .and_then(|c| c.get("lane_segments"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|seg| {
+                Some(discover::RoadStretch {
+                    start_mi: seg.get("start_mi")?.as_f64()?,
+                    end_mi: seg.get("end_mi")?.as_f64()?,
+                    road: way_roads.get(&lane_way(seg)?)?.clone(),
+                })
+            })
+            .collect();
+        let mut fates = Vec::new();
         let exits = discover::exit_nodes(
             &candidates,
             &neighbours,
             &topo.locs,
             &snapper,
             miles,
+            &roads,
             &mut found,
+            &mut fates,
         );
+        let found_here: Vec<(String, f64, f64)> = exits
+            .iter()
+            .filter(|e| !e.exit_ref.is_empty() && sign_read::has_own_ramp(&topo, e, &snapper))
+            .flat_map(|e| e.nodes.iter().map(|n| (e.exit_ref.clone(), n.1, n.2)))
+            .collect();
         let stop_miles: Vec<f64> = leg
             .get("stops")
             .and_then(Value::as_array)
@@ -311,40 +367,102 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .flatten()
             .filter_map(|s| s.get("interchange_mi").and_then(Value::as_f64))
             .collect();
-        let known = record::known_exits(&old, &stop_miles, &terminals_in_use);
-        let fresh = record::read_leg(
-            &topo,
-            &snapper,
-            exits,
-            &record::LegRoad {
-                highway: &highway,
-                lang_at: &|mi| sign_language_at(leg, mi),
-            },
-            &known,
-            &sources,
-            &mut ramp_counts,
+        let mut known = spacing::known_exits(&old, &stop_miles, &terminals_in_use);
+        known.extend(
+            kept_by_hand
+                .iter()
+                .filter(|k| k.leg == id && !k.replaces.is_empty())
+                .map(|k| (k.replaces.split_whitespace().collect(), k.at_mi, 3)),
         );
-        // The old numbered exits whose number a junction still carries
-        // within a kilometre of their place on the line.
+        // The old numbered exits whose number a junction the read took for
+        // the leg's own (on its road, with a ramp of its own) still carries
+        // within a kilometre of their place on the line: the read found the
+        // exit, and the spacing or the merge lost it.
         let still_mapped: Vec<(String, f64)> = record::old_numbered(&old)
             .into_iter()
             .filter(|(r, mi)| {
                 let (lat, lon) = line.point_at(*mi, miles);
-                candidates.iter().any(|j| {
-                    j.exit_ref.split_whitespace().collect::<String>() == *r
-                        && haversine_m(lat, lon, j.lat, j.lon) <= record::STILL_MAPPED_M
+                found_here.iter().any(|(n, jlat, jlon)| {
+                    n == r && haversine_m(lat, lon, *jlat, *jlon) <= record::STILL_MAPPED_M
                 })
             })
             .collect();
-        let merged = record::merge(
-            &old,
-            fresh,
-            &stop_miles,
-            &terminals_in_use,
-            &still_mapped,
-            &sources,
-            &mut tally.carry,
-        );
+        // A side the spacing dropped for a rival that the merge then left
+        // out has no exit that way within two miles: read the leg again
+        // with that side first, until none is left so (at most a few
+        // passes; each pass only adds sides).
+        let (ramps_before, carry_before) = (ramp_counts, tally.carry);
+        let mut dropped;
+        let mut merged;
+        let mut pass = 0;
+        loop {
+            ramp_counts = ramps_before;
+            tally.carry = carry_before;
+            dropped = Vec::new();
+            let fresh = record::read_leg(
+                &topo,
+                &snapper,
+                exits.clone(),
+                &record::LegRoad {
+                    highway: &highway,
+                    lang_at: &|mi| sign_language_at(leg, mi),
+                },
+                &known,
+                &sources,
+                &mut ramp_counts,
+                &mut dropped,
+            );
+            let next = record::merge(
+                &old,
+                fresh,
+                &stop_miles,
+                &terminals_in_use,
+                &still_mapped,
+                &sources,
+                &mut tally.carry,
+            );
+            merged = next;
+            let lonely: Vec<(String, f64, usize)> = dropped
+                .iter()
+                .filter(|d| d.why == spacing::SPACED && !d.exit_ref.is_empty())
+                .filter(|d| !spacing::serves_near(&merged.records, d.ways, d.at_mi))
+                .map(|d| (d.exit_ref.clone(), d.at_mi, 4))
+                .collect();
+            pass += 1;
+            if lonely.is_empty() || pass == 4 {
+                break;
+            }
+            known.extend(lonely);
+        }
+        dropped.extend(merged.crowded_out.iter().cloned());
+        audit.leg(&id, &fates, &dropped, &merged.records);
+        let view = holes::LegView {
+            topo: &topo,
+            snapper: &snapper,
+            line,
+            miles,
+            fates: &fates,
+        };
+        for hole in holes::holes(&old, &merged.records, &view) {
+            let why = hole
+                .proof
+                .unwrap_or("kept: the read cannot show it is gone");
+            *hole_counts.entry((hole.ways.name(), why)).or_default() += 1;
+            let line = crate::pyjson::Object(vec![
+                ("leg".into(), Value::Str(id.clone())),
+                ("ways".into(), Value::Str(hole.ways.name().to_string())),
+                ("at_mi".into(), Value::Float(hole.at_mi)),
+                (
+                    "proof".into(),
+                    hole.proof.map_or(Value::Null, |p| Value::Str(p.into())),
+                ),
+                ("exit".into(), Value::Object(hole.record)),
+            ]);
+            hole_lines.push(crate::pyjson::dumps(
+                &Value::Object(line),
+                &crate::pyjson::Options::compact().unicode(),
+            ));
+        }
         tally.old_exits += old.len();
         tally.new_exits += merged.records.len();
         tally.matched += merged.matched;
@@ -365,20 +483,40 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let Some(mi) = stop.get("interchange_mi").and_then(Value::as_f64) else {
                     continue;
                 };
+                // A stop for the drive back follows its exit's reverse
+                // record; any other follows the forward one (the game finds
+                // the other side's record of the interchange from it).
+                let reverse_only = stop
+                    .get("directions")
+                    .and_then(Value::as_array)
+                    .is_some_and(|d| {
+                        d.iter().all(|w| w.as_str() == Some("reverse")) && !d.is_empty()
+                    });
+                let wanted = if reverse_only {
+                    Ways::Reverse
+                } else {
+                    Ways::Forward
+                };
                 match merged
                     .moved
                     .iter()
                     .find(|(old_mi, _)| (old_mi - mi).abs() <= 1e-6)
                 {
-                    Some((_, Some(new_mi))) => {
+                    Some((_, to)) if !to.is_empty() => {
+                        let new_mi = to
+                            .iter()
+                            .find(|(w, _)| *w == wanted)
+                            .or_else(|| to.iter().find(|(w, _)| *w == Ways::Both))
+                            .unwrap_or(&to[0])
+                            .1;
                         if (new_mi - mi).abs() <= 1e-6 {
                             tally.stops_kept += 1;
                         } else {
-                            stop.insert("interchange_mi", Value::Float(*new_mi));
+                            stop.insert("interchange_mi", Value::Float(new_mi));
                             tally.stops_moved += 1;
                         }
                     }
-                    Some((_, None)) => {
+                    Some(_) => {
                         stop.remove("interchange_mi");
                         tally.stops_unlinked += 1;
                     }
@@ -402,6 +540,30 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
 
     report(&tally, &found, &ramp_counts);
+    println!("Junction audit, each way of travel:");
+    for line in audit.report() {
+        println!("{line}");
+    }
+    let audit_path = root.join("target/osm-exits/junction-audit.jsonl");
+    if let Some(dir) = audit_path.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    }
+    let mut text = audit.lines.join("\n");
+    text.push('\n');
+    std::fs::write(&audit_path, text).map_err(|e| format!("{}: {e}", audit_path.display()))?;
+    println!(
+        "  every junction that is not a record: {}",
+        audit_path.display()
+    );
+    println!("Old exits with no exit for one way within two miles:");
+    for ((ways, why), n) in &hole_counts {
+        println!("  {ways}: {n} {why}");
+    }
+    let holes_path = root.join("target/osm-exits/exit-holes.jsonl");
+    let mut text = hole_lines.join("\n");
+    text.push('\n');
+    std::fs::write(&holes_path, text).map_err(|e| format!("{}: {e}", holes_path.display()))?;
+    println!("  each one: {}", holes_path.display());
     // The meta describes the whole map's ramp read, so a partial run leaves it.
     if only.is_none() {
         let meta = record::layer_meta(&world, &sources, &ramp_counts, &tally.carry, &pbfs);
@@ -429,13 +591,15 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
         t.old_exits, t.new_exits, t.matched, t.hand_set
     );
     println!(
-        "Junctions: {} within {} m of a leg's road; dropped: {} on no motorway or trunk way, \
-         {} on a crossing road, {} within a mile of a leg end; {} exit numbers seen twice on one leg and kept as two \
-         exits.",
+        "Junctions: {} within {} m of a leg's road ({} m on its own numbered road); dropped: {} on no motorway or trunk way, \
+         {} on a crossing road, {} on a numbered road beside the leg's own, {} within a mile of \
+         a leg end; {} exit numbers seen twice on one leg and kept as two exits.",
         found.near_line,
         discover::CORRIDOR_M,
+        discover::FAR_CARRIAGEWAY_M,
         found.off_mainline,
         found.crossing_road,
+        found.other_road,
         found.at_leg_end,
         found.split_numbers
     );
@@ -463,11 +627,13 @@ fn report(t: &Tally, found: &DiscoverCounts, r: &RampCounts) {
     );
     println!(
         "Kept: {} ramp facts set by hand; {} ramp ends a street chain starts from, where the \
-         new read ends elsewhere; {} exits the read did not find again, whole, because a road \
+         new read ends elsewhere; {} two-way exits kept for the one way whose ramp end a street \
+         chain starts from; {} exits the read did not find again, whole, because a road \
          stop or a street chain is keyed to them; {} numbered exits the read did not produce, \
          whole, because the extract still maps their number within {} m of their place.",
         t.carry.hand_set_facts,
         t.carry.chain_terminals_kept,
+        t.carry.chain_ends_kept_one_way,
         t.carry.exits_kept_for_links,
         t.carry.exits_kept_still_mapped,
         record::STILL_MAPPED_M

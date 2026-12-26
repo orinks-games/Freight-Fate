@@ -2329,6 +2329,7 @@ msgstr "Sắp xếp: Thứ tự gốc"
 msgid "{key}, sound_taken"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "launching"
 msgstr ""
 
@@ -2461,7 +2462,7 @@ msgstr "khung giờ phát {name} có {openers} đoạn mở đầu"
 
 #. placeholders: {key}
 msgid "both lineups use {key}"
-msgstr ""
+msgstr "cả hai danh sách đài đều dùng {key}"
 
 #. placeholders: {path}
 msgid "{path} is missing"
@@ -3000,19 +3001,19 @@ msgid ""
 msgstr "Cà phê miễn phí! Khi mua kèm cà phê. Rót thêm năm mươi xu một lần."
 
 msgid "Your wife already knows you bought it, just bring it home!"
-msgstr ""
+msgstr "Vợ bạn biết bạn mua nó rồi, cứ mang về nhà thôi!"
 
 msgid "Honk if you're bad at decisions."
-msgstr ""
+msgstr "Bấm còi nếu bạn dở việc ra quyết định."
 
 msgid "You would be home by now if you took the other route."
-msgstr ""
+msgstr "Nếu đi đường kia thì giờ này bạn đã về tới nhà."
 
 msgid "Tell your stomach we're only three miles away."
-msgstr ""
+msgstr "Nhắn với cái bụng là chỉ còn ba dặm nữa thôi."
 
 msgid "Come to the Eatin hole. The food is good if ya don't ask what it is."
-msgstr ""
+msgstr "Ghé quán Eatin hole. Đồ ăn ngon, miễn đừng hỏi nó là món gì."
 
 msgid "Next exit: homemade jerky and a gift shop that sells the same jerky."
 msgstr ""
@@ -8031,6 +8032,7 @@ msgstr "{items} và {items2}"
 msgid "{join}, and {n}"
 msgstr "{join} và {n}"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
@@ -8043,15 +8045,18 @@ msgstr "Guide Meridian hướng bắc về Lynden"
 msgid "Highway 10 north"
 msgstr "Highway 10 hướng bắc"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
 msgstr "Highway 5 hướng đông"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
@@ -8064,6 +8069,7 @@ msgstr "Route 1A hướng nam"
 msgid "Route 1 west"
 msgstr "Route 1 hướng tây"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
@@ -8073,6 +8079,7 @@ msgstr "Route 2 hướng đông"
 msgid "Highway 104 west"
 msgstr "Highway 104 hướng tây"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
@@ -8082,6 +8089,7 @@ msgstr "U.S. 95 hướng bắc"
 msgid "Highway 3 west and Highway 95 south"
 msgstr "Highway 3 hướng tây và Highway 95 hướng nam"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
@@ -8097,11 +8105,13 @@ msgstr "Trans-Canada Highway hướng tây"
 msgid "Interstate 95 north"
 msgstr "Interstate 95 hướng bắc"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
 
+# same as English
 msgid "Surrey"
-msgstr ""
+msgstr "Surrey"
 
 msgid "Delta"
 msgstr "Delta"
@@ -14115,6 +14125,10 @@ msgstr "{max} dặm"
 msgid "{miles} miles"
 msgstr "{miles} dặm"
 
+#. placeholders: {count}
+msgid "{count} kilometers"
+msgstr "{count} kilômét"
+
 msgid "in good shape"
 msgstr "tình trạng tốt"
 
@@ -19503,6 +19517,27 @@ msgstr "Thời tiết thực tế ghi nhận gần nhất"
 msgid "Live weather is unavailable. Simulated weather"
 msgstr "Không có dữ liệu thời tiết thực tế. Thời tiết mô phỏng"
 
+#. placeholders: {details}
+msgid "Live weather changing: {details}"
+msgstr "Thời tiết thực tế đang thay đổi: {details}"
+
+#. placeholders: {details}
+msgid "Last-known live weather changing: {details}"
+msgstr "Thời tiết thực tế cập nhật gần nhất đang thay đổi: {details}"
+
+#. one sentence of a longer line
+msgid "Live weather is unavailable."
+msgstr "Không có thời tiết thực tế."
+
+#. placeholders: {details}
+msgid "Live weather is unavailable. Simulated weather changing: {details}"
+msgstr ""
+"Không có thời tiết thực tế. Thời tiết mô phỏng đang thay đổi: {details}"
+
+#. placeholders: {details}
+msgid "Simulated weather changing: {details}"
+msgstr "Thời tiết mô phỏng đang thay đổi: {details}"
+
 msgid "Live conditions"
 msgstr "Điều kiện thực tế"
 
@@ -20815,18 +20850,24 @@ msgstr "Như quạt."
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
+"Tiếng tách công tắc bập bênh trên táp-lô ngay sau khi gạt một công tắc "
+"trong cabin."
 
 msgid ""
 "Selector detent click right after stepping a multi-position cab switch."
 msgstr ""
+"Tiếng khấc của núm chọn ngay sau khi xoay một nấc công tắc nhiều vị trí "
+"trong cabin."
 
 msgid ""
 "Cruise control switch or dial click right after adjusting cruise or high "
 "idle."
 msgstr ""
+"Tiếng tách công tắc hoặc núm ga tự động ngay sau khi chỉnh ga tự động hoặc "
+"ga chờ tua cao."
 
 msgid "Radio button or dial click right after operating the cab radio."
-msgstr ""
+msgstr "Tiếng tách nút hoặc núm đài ngay sau khi thao tác đài trong cabin."
 
 msgid "The selected truck's own dash control sound."
 msgstr ""
@@ -20987,7 +21028,7 @@ msgstr "Chạm đúp để bật xi-nhan vào lối ra."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal for the exit."
-msgstr ""
+msgstr "{gesture} để bật xi-nhan vào lối ra."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal for the exit."
@@ -20998,7 +21039,7 @@ msgstr "Chạm đúp để bật xi-nhan."
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal."
-msgstr ""
+msgstr "{gesture} để bật xi-nhan."
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal."
@@ -21028,7 +21069,7 @@ msgstr "{terse} Chạm đúp để bật xi-nhan."
 
 #. placeholders: {terse}, {gesture}
 msgid "{terse} {gesture} to signal."
-msgstr ""
+msgstr "{terse} {gesture} để bật xi-nhan."
 
 #. placeholders: {terse}, {exit_hint}
 msgid "{terse} Press {exit_hint} to signal."
@@ -21644,7 +21685,7 @@ msgid "system"
 msgstr "hệ thống"
 
 msgid "choose"
-msgstr ""
+msgstr "chọn"
 
 msgid "back"
 msgstr "back"
@@ -21665,10 +21706,10 @@ msgid "Driving commands"
 msgstr "Lệnh lái xe"
 
 msgid "Toggle gas"
-msgstr ""
+msgstr "Bật tắt ga"
 
 msgid "Toggle brake"
-msgstr ""
+msgstr "Bật tắt phanh"
 
 #. placeholders: {spacing}
 msgid ", {spacing} ms after the last press"
@@ -21860,13 +21901,13 @@ msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
 
 msgid "Gas released."
-msgstr ""
+msgstr "Đã nhả ga."
 
 msgid "Brake released."
 msgstr "Đã nhả khóa phanh."
 
 msgid "Gas latched."
-msgstr ""
+msgstr "Đã khóa giữ ga."
 
 msgid "Brake latched."
 msgstr "Đã khóa giữ phanh."
@@ -22296,7 +22337,7 @@ msgid "Start the engine"
 msgstr "Nổ máy"
 
 msgid "Stop the engine"
-msgstr ""
+msgstr "Tắt máy"
 
 msgid "Set tilt level"
 msgstr "Đặt mức cân bằng nghiêng"
@@ -22306,56 +22347,56 @@ msgstr "Chạm ba ngón rồi chạm đúp"
 
 #. placeholders: {instruction}
 msgid "{instruction}, then double tap"
-msgstr ""
+msgstr "{instruction}, rồi chạm đúp"
 
 #. placeholders: {instruction}, {choose}
 msgid "{instruction}, then {choose}"
-msgstr ""
+msgstr "{instruction}, rồi {choose}"
 
 msgid "a three-finger tap then a double tap"
 msgstr "chạm ba ngón rồi chạm đúp"
 
 #. placeholders: {row_noun}
 msgid "{row_noun} then a double tap"
-msgstr ""
+msgstr "{row_noun} rồi chạm đúp"
 
 #. placeholders: {row_noun}, {choose}
 msgid "{row_noun} then {choose}"
-msgstr ""
+msgstr "{row_noun} rồi {choose}"
 
 #. placeholders: {touch_noun}, {touch_noun2}
 msgid "{touch_noun} and {touch_noun2}"
 msgstr "{touch_noun} và {touch_noun2}"
 
 msgid "Next option"
-msgstr ""
+msgstr "Mục tiếp theo"
 
 msgid "Previous option"
-msgstr ""
+msgstr "Mục trước"
 
 msgid "Next value"
-msgstr ""
+msgstr "Giá trị tiếp theo"
 
 msgid "Previous value"
-msgstr ""
+msgstr "Giá trị trước"
 
 msgid "Choose"
-msgstr ""
+msgstr "Chọn"
 
 msgid "Read it again"
-msgstr ""
+msgstr "Đọc lại"
 
 msgid "Stop speech"
 msgstr "Ngắt lời đọc"
 
 msgid "Resume from pause"
-msgstr ""
+msgstr "Tiếp tục sau khi tạm dừng"
 
 msgid "Help"
 msgstr "Trợ giúp"
 
 msgid "Go back"
-msgstr ""
+msgstr "Quay lại"
 
 msgid "Previous message"
 msgstr "Tin nhắn trước"
@@ -22364,25 +22405,25 @@ msgid "Next message"
 msgstr "Tin nhắn tiếp theo"
 
 msgid "First option"
-msgstr ""
+msgstr "Mục đầu tiên"
 
 msgid "Last option"
-msgstr ""
+msgstr "Mục cuối cùng"
 
 msgid "Ten options back"
-msgstr ""
+msgstr "Lùi mười mục"
 
 msgid "Ten options forward"
-msgstr ""
+msgstr "Tiến mười mục"
 
 msgid "Screen summary"
-msgstr ""
+msgstr "Tóm tắt màn hình"
 
 msgid "Nothing"
 msgstr "Không gán"
 
 msgid "resume"
-msgstr ""
+msgstr "tiếp tục"
 
 msgid ""
 "Flick right or left to move and double tap to choose. Flick down with two "
@@ -22391,6 +22432,7 @@ msgstr ""
 "Vuốt nhanh sang phải hoặc trái để di chuyển và chạm đúp để chọn. Vuốt hai "
 "ngón xuống để quay lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move and|to move "
 "to the next option|to move to the previous one, and}} {{m:choose}} to "
@@ -22404,6 +22446,7 @@ msgstr ""
 "Vuốt nhanh sang phải hoặc trái để đọc từng dòng, và chạm đúp để nghe lại. "
 "Vuốt hai ngón xuống để quay lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read a line at a "
 "time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
@@ -22419,6 +22462,7 @@ msgstr ""
 "hoặc xuống để nhảy tới đầu hoặc cuối. Vuốt hai ngón xuống để trở về bảng "
 "đơn hàng."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review the "
 "lines|for the next line|for the previous one}}[[, and "
@@ -22436,6 +22480,7 @@ msgstr ""
 "hoặc xuống để nhảy tới dòng đầu và dòng cuối. Vuốt hai ngón xuống để trở về "
 "bản đồ."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review each "
 "line|for the next line|for the previous one}}[[, and "
@@ -22447,6 +22492,7 @@ msgstr ""
 msgid "Double tap repeats this line."
 msgstr "Chạm đúp để nghe lại dòng này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} repeats this line."
 msgstr ""
 
@@ -22457,6 +22503,7 @@ msgstr ""
 "Chạm đúp để nhận. Vuốt hai ngón lên để xem chi tiết đơn hàng, và chạm ba "
 "ngón để mở thị trường."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
 "{{m:screen_summary}} for the market]]."
@@ -22471,6 +22518,7 @@ msgstr ""
 "lượt từ chối của bạn; số lượt này được nạp lại ở lần thăng cấp kế tiếp. "
 "Vuốt hai ngón lên để xem chi tiết."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
 "one of your declines, which refill at your next promotion.[[ {{m:help}} for "
@@ -22480,6 +22528,7 @@ msgstr ""
 msgid "Already rested. Double tap again to sleep anyway."
 msgstr "Đã nghỉ đủ rồi. Chạm đúp lần nữa để vẫn đi ngủ."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Already rested. {{m:choose}} again to sleep anyway."
 msgstr ""
 
@@ -22488,6 +22537,7 @@ msgid ""
 msgstr ""
 "Chạm đúp để mở chi tiết, khoảng cách, giờ đến dự kiến và lên kế hoạch dừng."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} opens details, distance, estimated arrival, and stop planning."
 msgstr ""
@@ -22495,6 +22545,7 @@ msgstr ""
 msgid "Flick up or down to change it."
 msgstr "Vuốt nhanh lên hoặc xuống để thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down to change it|for the "
 "next value|for the previous one}}."
@@ -22507,6 +22558,7 @@ msgstr ""
 "Vuốt nhanh lên hoặc xuống để đổi thứ tự các nhóm và các thành tích trong "
 "mỗi nhóm."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of the categories and the achievements in each one."
@@ -22515,6 +22567,7 @@ msgstr ""
 msgid "Flick up or down to change the order of this category only."
 msgstr "Vuốt nhanh lên hoặc xuống để chỉ đổi thứ tự của nhóm này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of this category only."
@@ -22527,6 +22580,7 @@ msgstr ""
 "Chạm đúp để nhập một mã là số nguyên. Vuốt nhanh lên hoặc xuống để chọn "
 "ngẫu nhiên mã mới. Mọi bản nhạc tổng hợp sẽ thay đổi theo mã này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} to type a seed, a whole number.[[ "
 "{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
@@ -22544,6 +22598,7 @@ msgstr ""
 "công tắc bên dưới chọn từng loại. An toàn và dẫn đường không bao giờ bị ảnh "
 "hưởng. Tên thị trấn nằm ở dòng Báo tên địa phương bên dưới."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Extra callouts between directions: parks, rivers, mountain passes, museums "
 "and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
@@ -22561,6 +22616,7 @@ msgstr ""
 "đỗ khi xe đã dừng. Luyện tập cử chỉ sẽ đọc độ dài của mỗi lần vuốt xuống. "
 "Vuốt nhanh lên hoặc xuống để thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
 "parking brake when stopped. Practice gestures reads the length of each "
@@ -22578,6 +22634,7 @@ msgstr ""
 "nghiêng chuyển một làn. Vuốt và vuốt nhanh vẫn đánh lái được. Vuốt nhanh "
 "lên hoặc xuống để thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
@@ -22595,6 +22652,7 @@ msgstr ""
 "càng lớn, điện thoại càng rung hoặc lệch được nhiều mà không đánh lái. Vuốt "
 "lên hoặc xuống để thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering.[[ "
@@ -22609,6 +22667,7 @@ msgstr ""
 "Độ nghiêng điện thoại để đánh lái hết cỡ. Số càng nhỏ thì đánh lái càng "
 "gắt. Vuốt nhanh lên hoặc xuống để thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers "
 "harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
@@ -22618,6 +22677,7 @@ msgstr ""
 msgid "Double tap offers to delete this save."
 msgstr "Chạm đúp để chọn xóa bản lưu này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} offers to delete this save."
 msgstr ""
 
@@ -22627,6 +22687,7 @@ msgstr ""
 "Chạm đúp để được hỏi có xóa bản lưu này không. Bản lưu vẫn dùng được trong "
 "Freight Fate 1.8."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
 msgstr ""
@@ -22638,6 +22699,7 @@ msgstr ""
 "Hướng dẫn chơi, mở sẵn ở trang cử chỉ lái xe. Vuốt nhanh lên hoặc xuống để "
 "đổi trang, và sang phải hoặc trái để đọc từng dòng."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How to play, opened at the driving gestures page.[[ "
 "{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
@@ -22649,6 +22711,7 @@ msgstr ""
 msgid "Double tap opens restore choices for this career."
 msgstr "Chạm đúp để mở các lựa chọn khôi phục cho hồ sơ sự nghiệp này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} opens restore choices for this career."
 msgstr ""
 
@@ -22661,6 +22724,7 @@ msgstr ""
 "nhất họ hoạt động. Chạm đúp vào một tài xế để xem hồ sơ của họ. Việc xem "
 "này không chia sẻ bất kỳ thông tin nào về bạn."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Every driver with a public profile, on duty or not, and when each was last "
 "on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
@@ -22676,6 +22740,7 @@ msgstr ""
 "trang sau và xuống để về trang trước. Chạm đúp để đọc cả trang, và vuốt hai "
 "ngón xuống để quay lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read one line at "
 "a time|for the next line|for the previous one}}.[[ "
@@ -22687,6 +22752,7 @@ msgstr ""
 msgid "Double tap a gesture to choose the command it runs while driving."
 msgstr "Chạm đúp vào một cử chỉ để chọn lệnh nó thực hiện khi lái xe."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs while driving."
 msgstr ""
 
@@ -22697,14 +22763,16 @@ msgstr ""
 "Chạm đúp vào một lệnh để gán nó cho cử chỉ, hoặc vào một nhóm để mở nhóm "
 "đó. Vuốt hai ngón xuống để giữ nguyên lệnh đang gán."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture, or a group to open it. "
 "{{m:back}} to keep the one it has."
 msgstr ""
 
 msgid "Double tap a gesture to choose the command it runs in menus."
-msgstr ""
+msgstr "Chạm đúp vào một cử chỉ để chọn lệnh mà cử chỉ đó chạy trong menu."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs in menus."
 msgstr ""
 
@@ -22712,7 +22780,10 @@ msgid ""
 "Double tap a command to put it on the gesture. Flick down with two fingers "
 "to keep the one it has."
 msgstr ""
+"Chạm đúp vào một lệnh để gán nó cho cử chỉ. Vuốt nhanh hai ngón xuống để "
+"giữ lệnh hiện tại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
 "it has."
@@ -22721,24 +22792,28 @@ msgstr ""
 msgid "Now playing on the tuned station. Double tap asks again."
 msgstr "Bài đang phát trên đài đang dò. Chạm đúp để hỏi lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Now playing on the tuned station. {{m:choose}} asks again."
 msgstr ""
 
 msgid "Double tap switches the radio on or off."
 msgstr "Chạm đúp để bật hoặc tắt đài."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} switches the radio on or off."
 msgstr ""
 
 msgid "What is on the dial. Double tap repeats it."
 msgstr "Những gì đang có trên bảng dò đài. Chạm đúp để nghe lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "What is on the dial. {{m:choose}} repeats it."
 msgstr ""
 
 msgid "Your saved stations. Double tap one to tune it."
 msgstr "Các đài bạn đã lưu. Chạm đúp vào một đài để dò tới đài đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Your saved stations. {{m:choose}} one to tune it."
 msgstr ""
 
@@ -22749,6 +22824,7 @@ msgstr ""
 "Các đài Freight Fate, danh sách phát và mục yêu thích của bạn, cùng các đài "
 "ở gần. Chạm đúp vào một đài để dò tới đài đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your playlists and favorites, and stations nearby. "
 "{{m:choose}} one to tune it."
@@ -22761,6 +22837,7 @@ msgstr ""
 "Các đài Freight Fate, mục yêu thích của bạn và các đài ở gần. Chạm đúp vào "
 "một đài để dò tới đài đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
 "one to tune it."
@@ -22773,6 +22850,7 @@ msgstr ""
 "Các đài địa phương, cùng các đài trực tuyến, AFN và quốc tế bắt được sóng ở "
 "mọi nơi. Chạm đúp vào một đài để dò tới đài đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Local stations, plus the web, AFN and international stations that come in "
 "everywhere. {{m:choose}} one to tune it."
@@ -22781,6 +22859,7 @@ msgstr ""
 msgid "Double tap tunes this station."
 msgstr "Chạm đúp để dò tới đài này."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} tunes this station."
 msgstr ""
 
@@ -22789,6 +22868,7 @@ msgstr ""
 "Xem các kết quả tiếp theo. Vuốt nhanh ba ngón sang phải cũng có tác dụng "
 "tương tự."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
 msgstr ""
 
@@ -22797,6 +22877,7 @@ msgstr ""
 "Xem các kết quả trước đó. Vuốt nhanh ba ngón sang trái cũng có tác dụng "
 "tương tự."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
 msgstr ""
 
@@ -22805,6 +22886,7 @@ msgstr ""
 "Chạm đúp để liệt kê nhóm này. Các đài trong vùng phủ sóng được liệt kê "
 "trước."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} lists this category. Stations in range list first."
 msgstr ""
 
@@ -22815,6 +22897,7 @@ msgstr ""
 "Vuốt nhanh sang phải hoặc trái để sang mục sau hoặc mục trước. Chạm đúp để "
 "chọn. Chạm để nghe lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move to the next "
 "or previous option|to move to the next option|to move to the previous "
@@ -22828,6 +22911,7 @@ msgstr ""
 "Vuốt hai ngón xuống để quay lại. Vuốt nhanh ba ngón lên hoặc xuống để nhảy "
 "tới mục đầu hoặc cuối."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
 "with three fingers to jump to the first or last option|to jump to the first "
@@ -22838,6 +22922,7 @@ msgid ""
 "Flick left or right with three fingers to move ten options back or forward."
 msgstr "Vuốt nhanh ba ngón sang trái hoặc phải để lùi hoặc tiến mười mục."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
 "ten options back or forward|to move ten options back|to move ten options "
@@ -22850,6 +22935,7 @@ msgstr ""
 "Trên một mục cài đặt, vuốt nhanh lên để sang giá trị kế tiếp và xuống để về "
 "giá trị trước."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On a setting, {{mpair:next_value:previous_value|flick up for its next value "
 "and down for the previous one|for its next value|for the previous one}}."
@@ -22858,6 +22944,7 @@ msgstr ""
 msgid "Flick up with two fingers to hear what the selected option does."
 msgstr "Vuốt hai ngón lên để nghe mục đang chọn dùng để làm gì."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} to hear what the selected option does."
 msgstr ""
 
@@ -22868,6 +22955,7 @@ msgstr ""
 "Vuốt hai ngón sang trái để nghe lại tin nhắn mới nhất, rồi lùi dần về "
 "trước. Vuốt hai ngón sang phải để đi tới."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
 "{{m:next_message}} to move forward.]]"
@@ -22876,6 +22964,7 @@ msgstr ""
 msgid "Tap with two fingers to stop speech."
 msgstr "Chạm hai ngón để ngắt giọng đọc."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:stop_speech}} to stop speech."
 msgstr ""
 
@@ -22888,6 +22977,7 @@ msgstr ""
 "nhanh lên để sang trang sau và xuống để về trang trước. Chạm đúp để đọc cả "
 "trang."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In How to play, {{mpair:next_option:previous_option|flick right or left to "
 "read one line at a time|for the next line|for the previous one}}.[[ "
@@ -22900,6 +22990,7 @@ msgid ""
 "Flick up with three fingers for the first page, and down for the last."
 msgstr "Vuốt nhanh ba ngón lên để về trang đầu, và xuống để tới trang cuối."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:first_option:last_option|Flick up with three fingers for the first "
 "page, and down for the last|for the first page|for the last}}."
@@ -22912,6 +23003,7 @@ msgstr ""
 "Luyện tập cử chỉ đọc tên từng cử chỉ mà không làm xe di chuyển. Mục này có "
 "trong menu chính và menu tạm dừng. Vuốt hai ngón xuống hai lần để thoát."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Practice gestures names each gesture without moving the truck. It is on the "
 "main and pause menus. {{m:back}} twice to leave."
@@ -22924,6 +23016,7 @@ msgstr ""
 "Vuốt nhanh sang phải hoặc trái để chọn một ứng dụng, và chạm đúp để mở. "
 "Vuốt hai ngón xuống để quay lại."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to choose an "
 "app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
@@ -22939,6 +23032,7 @@ msgstr ""
 "từng dòng thông tin, và chạm đúp để nghe lại dòng đang chọn. Vuốt hai ngón "
 "xuống để quay lại Ứng dụng tài xế, rồi quay tiếp về trạng thái chuyến chạy."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In a report, {{mpair:next_option:previous_option|flick right or left to "
 "move through the information|for the next line|for the previous one}}, and "
@@ -22954,6 +23048,7 @@ msgstr ""
 "trái để chọn mục, rồi vuốt nhanh lên để sang giá trị kế tiếp hoặc xuống để "
 "lùi lại giá trị trước."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Settings save as you change them. {{mpair:next_option:previous_option|Flick "
 "right or left to choose a setting|for the next setting|for the previous "
@@ -22965,6 +23060,7 @@ msgid "Flick up with two fingers on a setting to hear what it does."
 msgstr ""
 "Vuốt hai ngón lên trên một mục cài đặt để nghe mục đó dùng để làm gì."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} on a setting to hear what it does."
 msgstr ""
 
@@ -22977,6 +23073,7 @@ msgstr ""
 "một tài xế để mở hồ sơ công khai của họ. Danh bạ tài xế gồm cả những người "
 "hiện không chạy; chọn Kiểm tra lại để làm mới danh sách."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
 "their public profile. Driver directory includes drivers who are not "
@@ -22993,6 +23090,7 @@ msgstr ""
 "ngón lên trên đơn hàng để nghe yêu cầu, rồi vào Giấy phép và đào tạo để học "
 "bổ sung."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Why can I not accept a load? It may need a certificate, endorsement, or "
 "trailer you do not have.[[ {{m:help}} on the load for its requirements, "
@@ -23009,6 +23107,7 @@ msgstr ""
 "chi tiết. Đổ thêm dầu cũng tăng tải trọng, nên hãy kiểm tra khối lượng "
 "trước khi đổ đầy bình với những lô hàng sát tải."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Jobs name cargo, weight, pay, deadline, facilities, and equipment "
 "requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
@@ -23024,6 +23123,7 @@ msgstr ""
 "phối đã tính sẵn điểm dừng đổ dầu và nghỉ ngơi hợp lệ. Vuốt hai ngón lên "
 "trên một lô hàng để nghe yêu cầu trước khi nhận."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Facilities determine local cargo. Dispatch routes include stops for fuel "
 "and legal rest.[[ {{m:help}} on a load for its requirements before you "
@@ -23037,6 +23137,7 @@ msgstr ""
 "Mọi lệnh khác đều nằm trong danh sách chạm ba ngón. Chạm ba ngón, vuốt "
 "nhanh tới một lệnh, rồi chạm đúp để chạy lệnh đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Everything else is on the three-finger tap list. Tap with three fingers, "
 "flick to a command, and {{m:choose}} to run it."
@@ -23045,25 +23146,30 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "Everything else is on {control_list}."
-msgstr ""
+msgstr "Mọi thứ khác nằm trong {control_list}."
 
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and double tap to run it."
 msgstr ""
+"Mọi thứ khác nằm trong {control_list}. {do_command_list}, vuốt nhanh tới "
+"một lệnh và chạm đúp để chạy lệnh đó."
 
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and double tap to run it."
 msgstr ""
+"{do_command_list}, vuốt nhanh tới một lệnh và chạm đúp để chạy lệnh đó."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and {{m:choose}} to run it."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
@@ -23076,40 +23182,41 @@ msgstr ""
 "Mở trạng thái chuyến chạy bằng cách chạm ba ngón, rồi chạm đúp, sau đó chọn "
 "Ứng dụng tài xế."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
 "Driver apps."
 msgstr ""
 
 msgid " or "
-msgstr ""
+msgstr " hoặc "
 
 msgid ", or "
-msgstr ""
+msgstr ", hoặc "
 
 msgid "., and "
-msgstr ""
+msgstr "., và "
 
 msgid "a two-finger scrub"
-msgstr ""
+msgstr "vẽ chữ Z bằng hai ngón tay"
 
 msgid "Scrub with two fingers"
-msgstr ""
+msgstr "Vẽ chữ Z bằng hai ngón tay"
 
 msgid "One finger"
-msgstr ""
+msgstr "Một ngón"
 
 msgid "Two fingers"
-msgstr ""
+msgstr "Hai ngón"
 
 msgid "Three fingers"
-msgstr ""
+msgstr "Ba ngón"
 
 msgid "Second finger while holding gas"
-msgstr ""
+msgstr "Ngón thứ hai khi đang giữ ga"
 
 msgid "Second finger while holding brake"
-msgstr ""
+msgstr "Ngón thứ hai khi đang giữ phanh"
 
 msgid "Tap"
 msgstr "Chạm"
@@ -23163,25 +23270,25 @@ msgid "Swipe down and hold: brake."
 msgstr "Vuốt xuống và giữ: đạp phanh."
 
 msgid "Swipe left and hold"
-msgstr ""
+msgstr "Vuốt sang trái và giữ"
 
 msgid "a swipe left and hold"
-msgstr ""
+msgstr "vuốt sang trái và giữ"
 
 msgid "Swipe left and hold: steer left."
 msgstr "Vuốt trái và giữ: đánh lái sang trái."
 
 msgid "Swipe right and hold"
-msgstr ""
+msgstr "Vuốt sang phải và giữ"
 
 msgid "a swipe right and hold"
-msgstr ""
+msgstr "vuốt sang phải và giữ"
 
 msgid "Swipe right and hold: steer right."
 msgstr "Vuốt phải và giữ: đánh lái sang phải."
 
 msgid "Deep swipe down"
-msgstr ""
+msgstr "Vuốt mạnh xuống"
 
 msgid "Swipe down deep and hold"
 msgstr "Vuốt sâu xuống và giữ"
@@ -23191,7 +23298,7 @@ msgstr ""
 "Vuốt sâu xuống: phanh khẩn cấp, hoặc cài phanh đỗ khi xe đã dừng hẳn."
 
 msgid "Hold still"
-msgstr ""
+msgstr "Giữ yên"
 
 msgid "Hold one finger still for half a second"
 msgstr "Giữ yên một ngón trong nửa giây"
@@ -23206,7 +23313,7 @@ msgid "Two-finger tap"
 msgstr "Chạm hai ngón"
 
 msgid "Tap with two fingers"
-msgstr ""
+msgstr "Chạm hai ngón"
 
 msgid "Two-finger double tap"
 msgstr "Chạm đúp hai ngón"
@@ -23221,34 +23328,34 @@ msgid "Two-finger flick up"
 msgstr "Vuốt hai ngón lên"
 
 msgid "Flick up with two fingers"
-msgstr ""
+msgstr "Vuốt nhanh hai ngón lên"
 
 msgid "Two-finger flick down"
-msgstr ""
+msgstr "Vuốt nhanh hai ngón xuống"
 
 msgid "Flick down with two fingers"
-msgstr ""
+msgstr "Vuốt nhanh hai ngón xuống"
 
 msgid "Two-finger flick left"
 msgstr "Vuốt hai ngón sang trái"
 
 msgid "Flick left with two fingers"
-msgstr ""
+msgstr "Vuốt nhanh hai ngón sang trái"
 
 msgid "a two-finger flick left"
-msgstr ""
+msgstr "vuốt nhanh hai ngón sang trái"
 
 msgid "Two-finger flick right"
 msgstr "Vuốt hai ngón sang phải"
 
 msgid "Flick right with two fingers"
-msgstr ""
+msgstr "Vuốt nhanh hai ngón sang phải"
 
 msgid "a two-finger flick right"
-msgstr ""
+msgstr "vuốt nhanh hai ngón sang phải"
 
 msgid "Two-finger hold"
-msgstr ""
+msgstr "Chạm giữ hai ngón"
 
 msgid "Hold two fingers"
 msgstr "Chạm giữ hai ngón"
@@ -23257,7 +23364,7 @@ msgid "Two-finger hold: horn."
 msgstr "Chạm giữ hai ngón: bấm còi."
 
 msgid "Two-finger turn right"
-msgstr ""
+msgstr "Xoay hai ngón sang phải"
 
 msgid "Turn two fingers right"
 msgstr "Xoay hai ngón sang phải"
@@ -23266,13 +23373,13 @@ msgid "Two-finger turn right: start the engine."
 msgstr "Xoay hai ngón sang phải: đề máy."
 
 msgid "Two-finger turn left"
-msgstr ""
+msgstr "Xoay hai ngón sang trái"
 
 msgid "Turn two fingers left"
-msgstr ""
+msgstr "Xoay hai ngón sang trái"
 
 msgid "a two-finger turn to the left"
-msgstr ""
+msgstr "xoay hai ngón sang trái"
 
 msgid "Two-finger turn left: stop the engine when the truck is stopped."
 msgstr "Xoay hai ngón sang trái: tắt máy khi xe đã dừng."
@@ -23281,10 +23388,10 @@ msgid "Three-finger tap"
 msgstr "Chạm ba ngón"
 
 msgid "Tap with three fingers"
-msgstr ""
+msgstr "Chạm ba ngón"
 
 msgid "a three-finger tap"
-msgstr ""
+msgstr "chạm ba ngón"
 
 msgid "Three-finger flick up"
 msgstr "Vuốt ba ngón lên"
@@ -23308,7 +23415,7 @@ msgid "Three-finger flick left"
 msgstr "Vuốt ba ngón sang trái"
 
 msgid "Flick left with three fingers"
-msgstr ""
+msgstr "Vuốt nhanh ba ngón sang trái"
 
 msgid "a three-finger flick left"
 msgstr "vuốt ba ngón sang trái"
@@ -23320,7 +23427,7 @@ msgid "Three-finger flick right"
 msgstr "Vuốt ba ngón sang phải"
 
 msgid "Flick right with three fingers"
-msgstr ""
+msgstr "Vuốt nhanh ba ngón sang phải"
 
 msgid "a three-finger flick right"
 msgstr "vuốt ba ngón sang phải"
@@ -23329,13 +23436,13 @@ msgid "Next radio station"
 msgstr "Đài phát thanh tiếp theo"
 
 msgid "Three-finger hold"
-msgstr ""
+msgstr "Chạm giữ ba ngón"
 
 msgid "Hold three fingers on the screen"
-msgstr ""
+msgstr "Giữ ba ngón trên màn hình"
 
 msgid "a three-finger hold"
-msgstr ""
+msgstr "chạm giữ ba ngón"
 
 msgid "Gas hold, tap with a second finger"
 msgstr "Giữ ga, chạm bằng ngón thứ hai"
@@ -23344,7 +23451,7 @@ msgid "Hold gas and tap with a second finger"
 msgstr "Giữ ga và chạm bằng ngón thứ hai"
 
 msgid "a second-finger tap while holding gas"
-msgstr ""
+msgstr "chạm ngón thứ hai khi đang giữ ga"
 
 msgid "Gas hold, double tap with a second finger"
 msgstr "Giữ ga, chạm đúp bằng ngón thứ hai"
@@ -23353,7 +23460,7 @@ msgid "Hold gas and double tap with a second finger"
 msgstr "Giữ ga và chạm đúp bằng ngón thứ hai"
 
 msgid "a second-finger double tap while holding gas"
-msgstr ""
+msgstr "chạm đúp ngón thứ hai khi đang giữ ga"
 
 msgid "Gas hold, flick up with a second finger"
 msgstr "Giữ ga, vuốt nhanh lên bằng ngón thứ hai"
@@ -23362,7 +23469,7 @@ msgid "Hold gas and flick up with a second finger"
 msgstr "Giữ ga và vuốt nhanh lên bằng ngón thứ hai"
 
 msgid "a second-finger flick up while holding gas"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai lên khi đang giữ ga"
 
 msgid "Gas hold, flick down with a second finger"
 msgstr "Giữ ga, vuốt nhanh xuống bằng ngón thứ hai"
@@ -23371,7 +23478,7 @@ msgid "Hold gas and flick down with a second finger"
 msgstr "Giữ ga và vuốt nhanh xuống bằng ngón thứ hai"
 
 msgid "a second-finger flick down while holding gas"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai xuống khi đang giữ ga"
 
 msgid "Gas hold, flick left with a second finger"
 msgstr "Giữ ga, vuốt nhanh sang trái bằng ngón thứ hai"
@@ -23380,7 +23487,7 @@ msgid "Hold gas and flick left with a second finger"
 msgstr "Giữ ga và vuốt nhanh sang trái bằng ngón thứ hai"
 
 msgid "a second-finger flick left while holding gas"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai sang trái khi đang giữ ga"
 
 msgid "Gas hold, flick right with a second finger"
 msgstr "Giữ ga, vuốt nhanh sang phải bằng ngón thứ hai"
@@ -23389,7 +23496,7 @@ msgid "Hold gas and flick right with a second finger"
 msgstr "Giữ ga và vuốt nhanh sang phải bằng ngón thứ hai"
 
 msgid "a second-finger flick right while holding gas"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai sang phải khi đang giữ ga"
 
 msgid "Brake hold, tap with a second finger"
 msgstr "Giữ phanh, chạm bằng ngón thứ hai"
@@ -23398,7 +23505,7 @@ msgid "Hold the brake and tap with a second finger"
 msgstr "Giữ phanh và chạm bằng ngón thứ hai"
 
 msgid "a second-finger tap while holding brake"
-msgstr ""
+msgstr "chạm ngón thứ hai khi đang giữ phanh"
 
 msgid "Brake hold, double tap with a second finger"
 msgstr "Giữ phanh, chạm đúp bằng ngón thứ hai"
@@ -23407,7 +23514,7 @@ msgid "Hold the brake and double tap with a second finger"
 msgstr "Giữ phanh và chạm đúp bằng ngón thứ hai"
 
 msgid "a second-finger double tap while holding brake"
-msgstr ""
+msgstr "chạm đúp ngón thứ hai khi đang giữ phanh"
 
 msgid "Brake hold, flick up with a second finger"
 msgstr "Giữ phanh, vuốt nhanh lên bằng ngón thứ hai"
@@ -23416,7 +23523,7 @@ msgid "Hold the brake and flick up with a second finger"
 msgstr "Giữ phanh và vuốt nhanh lên bằng ngón thứ hai"
 
 msgid "a second-finger flick up while holding brake"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai lên khi đang giữ phanh"
 
 msgid "Brake hold, flick down with a second finger"
 msgstr "Giữ phanh, vuốt nhanh xuống bằng ngón thứ hai"
@@ -23425,7 +23532,7 @@ msgid "Hold the brake and flick down with a second finger"
 msgstr "Giữ phanh và vuốt nhanh xuống bằng ngón thứ hai"
 
 msgid "a second-finger flick down while holding brake"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai xuống khi đang giữ phanh"
 
 msgid "Brake hold, flick left with a second finger"
 msgstr "Giữ phanh, vuốt nhanh sang trái bằng ngón thứ hai"
@@ -23434,7 +23541,7 @@ msgid "Hold the brake and flick left with a second finger"
 msgstr "Giữ phanh và vuốt nhanh sang trái bằng ngón thứ hai"
 
 msgid "a second-finger flick left while holding brake"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai sang trái khi đang giữ phanh"
 
 msgid "Brake hold, flick right with a second finger"
 msgstr "Giữ phanh, vuốt nhanh sang phải bằng ngón thứ hai"
@@ -23443,45 +23550,45 @@ msgid "Hold the brake and flick right with a second finger"
 msgstr "Giữ phanh và vuốt nhanh sang phải bằng ngón thứ hai"
 
 msgid "a second-finger flick right while holding brake"
-msgstr ""
+msgstr "vuốt nhanh ngón thứ hai sang phải khi đang giữ phanh"
 
 msgid "Second finger during a swipe up and hold"
-msgstr ""
+msgstr "Ngón thứ hai trong lúc vuốt lên và giữ"
 
 msgid "Second finger during a swipe down and hold"
-msgstr ""
+msgstr "Ngón thứ hai trong lúc vuốt xuống và giữ"
 
 #. placeholders: {motion}
 msgid "Gas hold, {motion} with a second finger"
-msgstr ""
+msgstr "Giữ ga, {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Brake hold, {motion} with a second finger"
-msgstr ""
+msgstr "Giữ phanh, {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Vuốt lên và giữ, {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, {motion} with a second finger"
-msgstr ""
+msgstr "Vuốt xuống và giữ, {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Hold gas and {motion} with a second finger"
-msgstr ""
+msgstr "Giữ ga và {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Hold the brake and {motion} with a second finger"
-msgstr ""
+msgstr "Giữ phanh và {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Vuốt lên và giữ, rồi {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "Vuốt xuống và giữ, rồi {motion} bằng ngón thứ hai"
 
 #. placeholders: {motion}, {pedal}
 msgid "a second-finger {motion} while holding {pedal}"
@@ -23489,24 +23596,24 @@ msgstr "{motion} bằng ngón thứ hai khi đang giữ {pedal}"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe up and hold"
-msgstr ""
+msgstr "{motion} bằng ngón thứ hai trong lúc vuốt lên và giữ"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe down and hold"
-msgstr ""
+msgstr "{motion} bằng ngón thứ hai trong lúc vuốt xuống và giữ"
 
 msgid "the three-finger tap list"
-msgstr ""
+msgstr "danh sách chạm ba ngón"
 
 #. placeholders: {gesture}
 msgid "the {gesture} list"
-msgstr ""
+msgstr "danh sách {gesture}"
 
 msgid "Driving help"
 msgstr "Trợ giúp lái xe"
 
 msgid "Driving help from the three-finger tap list"
-msgstr ""
+msgstr "Trợ giúp lái xe trong danh sách chạm ba ngón"
 
 #. placeholders: {label}
 msgid "{label} from the three-finger tap list"
@@ -23514,7 +23621,7 @@ msgstr "{label} trong danh sách chạm ba ngón"
 
 #. placeholders: {label}, {list}
 msgid "{label} from {list}"
-msgstr ""
+msgstr "{label} trong {list}"
 
 #. placeholders: {group}, {label}
 msgid "Tap with three fingers and open {group} for {label}"
@@ -23526,33 +23633,34 @@ msgstr "Chạm ba ngón để chọn {label}"
 
 #. placeholders: {list}, {group}, {label}
 msgid "{list} and open {group} for {label}"
-msgstr ""
+msgstr "{list} và mở {group} để chọn {label}"
 
+# leave empty: two open holes around "for"; it matches any line with "for" in it and leaves half of it English
 #. placeholders: {list}, {label}
 msgid "{list} for {label}"
 msgstr ""
 
 #. placeholders: {left}, {right}
 msgid "{left}, or {right}"
-msgstr ""
+msgstr "{left}, hoặc {right}"
 
 msgid "to change lanes left"
-msgstr ""
+msgstr "để chuyển làn sang trái"
 
 msgid "to change lanes right"
-msgstr ""
+msgstr "để chuyển làn sang phải"
 
 msgid "to steer left"
-msgstr ""
+msgstr "để đánh lái sang trái"
 
 msgid "to steer right"
-msgstr ""
+msgstr "để đánh lái sang phải"
 
 msgid "one finger still"
-msgstr ""
+msgstr "giữ yên một ngón"
 
 msgid "two fingers"
-msgstr ""
+msgstr "hai ngón"
 
 #. placeholders: {e}
 msgid "cloud save content is not a gzipped profile: {e}"
@@ -24151,26 +24259,27 @@ msgid "{name_list} went off duty."
 msgstr "{name_list} vừa nghỉ ca."
 
 msgid "Total Miles Driven"
-msgstr ""
+msgstr "Tổng số dặm đã lái"
 
 msgid "Completed Deliveries"
-msgstr ""
+msgstr "Số chuyến giao hàng hoàn tất"
 
 msgid "Lifetime Earnings"
-msgstr ""
+msgstr "Tổng thu nhập"
 
 msgid "Career Level"
-msgstr ""
+msgstr "Cấp độ sự nghiệp"
 
 msgid "On-Time Delivery Streak"
-msgstr ""
+msgstr "Chuỗi giao hàng đúng hạn"
 
 #. placeholders: {display_name}
 msgid "Signed in to Game Center as {display_name}."
-msgstr ""
+msgstr "Đã đăng nhập Game Center với tên {display_name}."
 
 msgid "Could not sign in to Game Center. Check Game Center in iOS Settings."
 msgstr ""
+"Không thể đăng nhập Game Center. Hãy kiểm tra Game Center trong Cài đặt iOS."
 
 #. placeholders: {path}
 msgid "The log is saved as {path}."
@@ -24570,10 +24679,10 @@ msgstr ""
 "Một kênh truyền hình trên 87.7, có chương trình, tiểu phẩm và quảng cáo."
 
 msgid "Android Text to Speech"
-msgstr ""
+msgstr "Chuyển văn bản thành giọng nói Android"
 
 msgid "Android Text to Speech (events)"
-msgstr ""
+msgstr "Chuyển văn bản thành giọng nói Android (sự kiện)"
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -25458,11 +25567,13 @@ msgid ""
 "Needs an extra rest on this shift's hours. {summary} {choose} again to "
 "accept."
 msgstr ""
+"Cần nghỉ thêm một lần với số giờ của ca này. {summary} {choose} lần nữa để "
+"nhận."
 
 #. placeholders: {summary}, {choose}
 #. one sentence of a longer line
 msgid "{summary} {choose} again to accept."
-msgstr ""
+msgstr "{summary} {choose} lần nữa để nhận."
 
 #. placeholders: {summary}
 msgid ""
@@ -26659,25 +26770,43 @@ msgstr ""
 msgid "No nearby cities are reachable from here."
 msgstr "Không có thành phố lân cận nào đi tới được từ đây."
 
-msgid ", this week's price"
-msgstr ", giá tuần này"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter, this week's price"
+msgstr "Gara: nhiên liệu {cad} đô la Canada mỗi lít, giá tuần này"
 
-#. one clause of a longer line
-msgid "this week's price"
-msgstr "giá tuần này"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter"
+msgstr "Gara: nhiên liệu {cad} đô la Canada mỗi lít"
 
-#. placeholders: {diesel_price_text}, {live}
-msgid "Garage: fuel {diesel_price_text}{live}"
-msgstr "Xưởng xe: giá dầu {diesel_price_text}{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter, this week's price"
+msgstr "Gara: nhiên liệu {usd} đô la mỗi lít, giá tuần này"
 
-#. placeholders: {f}, {f2}, {live}
-msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter"
+msgstr "Gara: nhiên liệu {usd} đô la mỗi lít"
+
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, "
+"this week's price"
 msgstr ""
-"Xưởng sửa: nhiên liệu {f} mỗi gallon, {f2} đô la Canada mỗi lít{live}"
+"Gara: nhiên liệu {per_gallon} mỗi gallon, {per_litre} đô la Canada mỗi lít, "
+"giá tuần này"
 
-#. placeholders: {f}, {live}
-msgid "Garage: fuel {f} per gallon{live}"
-msgstr "Xưởng sửa xe: dầu {f} mỗi gallon{live}"
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+msgstr ""
+"Gara: nhiên liệu {per_gallon} mỗi gallon, {per_litre} đô la Canada mỗi lít"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon, this week's price"
+msgstr "Gara: nhiên liệu {per_gallon} mỗi gallon, giá tuần này"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon"
+msgstr "Gara: nhiên liệu {per_gallon} mỗi gallon"
 
 #. placeholders: {owed}
 msgid "Pay down what you owe: {owed} owed"
@@ -27942,7 +28071,7 @@ msgstr "Quay lại làm tài xế hãng: chạm đúp lần nữa để xác nh�
 
 #. placeholders: {choose}
 msgid "Go back to company driving: {choose} again to confirm"
-msgstr ""
+msgstr "Quay lại làm tài xế hãng: {choose} lần nữa để xác nhận"
 
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr "Quay lại làm tài xế hãng: nhấn Enter lần nữa để xác nhận"
@@ -28274,7 +28403,7 @@ msgstr "Quay lại bảng điều khiển trạm chính."
 
 #. placeholders: {rest}, {choose}
 msgid "{rest} {choose} books it."
-msgstr ""
+msgstr "{rest} {choose} để đặt chỗ."
 
 msgid "US authority: active"
 msgstr "Giấy phép vận tải Hoa Kỳ: đang hoạt động"
@@ -30022,12 +30151,12 @@ msgstr "Đi qua {join}."
 
 #. placeholders: {join}, {words}
 msgid "Via {join}. {words} for weather."
-msgstr ""
+msgstr "Qua {join}. {words} để nghe thời tiết."
 
 #. placeholders: {words}
 #. one sentence of a longer line
 msgid "{words} for weather."
-msgstr ""
+msgstr "{words} để nghe thời tiết."
 
 msgid " Health papers are in the cab."
 msgstr " Giấy kiểm dịch sức khỏe có trong cabin."
@@ -30956,7 +31085,7 @@ msgstr "Xoay hai ngón sang phải để nổ máy."
 
 #. placeholders: {gesture}
 msgid "{gesture} to start the engine."
-msgstr ""
+msgstr "{gesture} để nổ máy."
 
 #. placeholders: {control_hint}
 msgid "Press {control_hint} to start the engine."
@@ -30985,7 +31114,7 @@ msgstr "Xoay hai ngón sang phải để nổ máy lại."
 
 #. placeholders: {gesture}
 msgid "{gesture} to restart the engine."
-msgstr ""
+msgstr "{gesture} để nổ máy lại."
 
 msgid "Engine idling."
 msgstr "Động cơ đang nổ cầm chừng."
@@ -31017,7 +31146,7 @@ msgstr "Khi đủ hơi, vuốt lên và giữ để nhả phanh đỗ và lái �
 
 #. placeholders: {gesture}
 msgid "At air ready, {gesture} to release the parking brake and drive."
-msgstr ""
+msgstr "Khi đủ hơi, {gesture} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {control_hint}
 msgid "At air ready, {control_hint} releases the parking brake."
@@ -31102,6 +31231,8 @@ msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
 "{now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"Tiếp tục {drive_name} tới {destination}. {progress} Đã đi {hours_used} giờ. "
+"{now}. {transmission} {report_lead}. {status}"
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -31482,6 +31613,8 @@ msgid ""
 "To change direction, stop and choose Reverse or Shift up from Driving "
 "commands, Gears and engine brake. Gas drives in either direction."
 msgstr ""
+"Để đổi hướng, hãy dừng xe và chọn Số lùi hoặc Lên số trong Lệnh lái xe, Số "
+"và phanh động cơ. Ga chạy được cả hai hướng."
 
 #. placeholders: {pickup_facility_text}
 msgid ""
@@ -31496,16 +31629,16 @@ msgstr "Tới điểm giao, dừng hẳn xe, vào bến bốc dỡ và bàn giao
 
 #. one sentence of a longer line
 msgid "Press again to release."
-msgstr ""
+msgstr "Nhấn lần nữa để nhả."
 
 #. placeholders: {up}, {down}
 #. one sentence of a longer line
 msgid "Press {up} for gas or {down} for brake."
-msgstr ""
+msgstr "Nhấn {up} để tăng ga hoặc {down} để phanh."
 
 #. placeholders: {up}, {down}
 msgid "Press {up} for gas or {down} for brake. Press again to release."
-msgstr ""
+msgstr "Nhấn {up} để tăng ga hoặc {down} để phanh. Nhấn lần nữa để nhả."
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -32050,7 +32183,7 @@ msgstr ""
 
 msgid ""
 "Pull and release a trigger to latch the pedal; pull again to release it."
-msgstr ""
+msgstr "Bóp rồi nhả cò để khóa giữ bàn đạp; bóp lần nữa để nhả."
 
 msgid "Hold the right bumper for the clutch."
 msgstr "Giữ nút vai phải để đạp côn."
@@ -32217,6 +32350,7 @@ msgid ""
 "Start the gas or brake gesture, then lift. Repeat the gesture to release "
 "the pedal. "
 msgstr ""
+"Bắt đầu cử chỉ ga hoặc phanh, rồi nhấc tay. Lặp lại cử chỉ để nhả bàn đạp. "
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -32234,17 +32368,21 @@ msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
 "anywhere on the screen. "
 msgstr ""
+"Vuốt nhanh là một nấc. Vuốt và giữ là liên tục. Mọi thao tác đều dùng được "
+"ở bất kỳ đâu trên màn hình. "
 
 msgid "Swipe up and hold for gas. Lift to coast. "
-msgstr ""
+msgstr "Vuốt lên và giữ để tăng ga. Nhấc tay để thả trôi. "
 
 msgid "Swipe down and hold to brake. "
-msgstr ""
+msgstr "Vuốt xuống và giữ để phanh. "
 
 msgid ""
 "Swipe down three times as deep for the emergency brake. Stopped, that sets "
 "the parking brake, and gas releases it. "
 msgstr ""
+"Vuốt xuống sâu gấp ba để phanh khẩn cấp. Khi xe đã dừng, thao tác này kéo "
+"phanh đỗ, và tăng ga sẽ nhả nó. "
 
 msgid ""
 "Flick left or right to change lanes. With lane keeping on full, flicks are "
@@ -32263,7 +32401,7 @@ msgstr ""
 "Gạt trái hoặc phải để chuyển làn, hoặc vuốt trái phải và giữ để đánh lái. "
 
 msgid "Swipe left or right and hold to steer. "
-msgstr ""
+msgstr "Vuốt sang trái hoặc phải và giữ để đánh lái. "
 
 msgid ""
 "Tilt the phone left or right to change one lane, and bring it back level "
@@ -32291,42 +32429,47 @@ msgstr ""
 "dùng như bình thường. "
 
 msgid "Hold one finger still for half a second to straighten the wheel. "
-msgstr ""
+msgstr "Giữ yên một ngón trong nửa giây để trả thẳng tay lái. "
 
 msgid "With cruise off, flick up to turn it on. "
-msgstr ""
+msgstr "Khi ga tự động đang tắt, vuốt nhanh lên để bật. "
 
 msgid ""
 "Double tap to take an exit, pull over, or confirm arrival at a gate. "
-msgstr ""
+msgstr "Chạm đúp để rẽ vào lối ra, tấp vào lề hoặc xác nhận đã tới cổng. "
 
 msgid "Tap with two fingers to stop speech. "
-msgstr ""
+msgstr "Chạm hai ngón để ngắt giọng đọc. "
 
 msgid ""
 "Turn two fingers right to start the engine, and left to stop it once the "
 "truck has stopped. "
 msgstr ""
+"Xoay hai ngón sang phải để nổ máy, và sang trái để tắt máy khi xe đã dừng. "
 
 msgid "Hold two fingers for the horn. "
-msgstr ""
+msgstr "Chạm giữ hai ngón để bấm còi. "
 
 msgid ""
 "While holding a pedal, a second finger's flicks and holds work the same "
 "way. "
 msgstr ""
+"Khi đang giữ bàn đạp, các thao tác vuốt nhanh và giữ bằng ngón thứ hai cũng "
+"hoạt động như vậy. "
 
 msgid "Turn two fingers right to start the engine. "
-msgstr ""
+msgstr "Xoay hai ngón sang phải để nổ máy. "
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
-msgstr ""
+msgstr "Xoay hai ngón sang trái để tắt máy khi xe đã dừng. "
 
 msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it. "
 msgstr ""
+"Khi máy đang tắt, bạn cũng có thể vuốt nhanh hai ngón sang trái hoặc phải "
+"để nổ máy. "
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -32341,6 +32484,8 @@ msgid ""
 "In a manual, the shift works the clutch. Slowing in a tall gear takes "
 "neutral, and a shift up from neutral takes the gear that fits your speed. "
 msgstr ""
+"Với số sàn, thao tác sang số tự lo côn. Giảm tốc ở số cao sẽ về số mo, và "
+"lên số từ số mo sẽ vào số hợp với tốc độ của bạn. "
 
 msgid ""
 "A two-finger flick down pauses, a two-finger flick up is this help, "
@@ -32360,11 +32505,16 @@ msgid ""
 "two-finger flicks left and right review messages, and three-finger flicks "
 "left and right tune the radio. "
 msgstr ""
+"Vuốt nhanh hai ngón xuống để tạm dừng, vuốt nhanh hai ngón lên để mở trợ "
+"giúp này, vuốt nhanh hai ngón sang trái và phải để xem lại tin nhắn, và "
+"vuốt nhanh ba ngón sang trái và phải để dò đài. "
 
 msgid ""
 "A three-finger tap lists the driving commands in groups, Status menu first. "
 "Flick to one and double tap to run it or open its group. "
 msgstr ""
+"Chạm ba ngón để liệt kê lệnh lái xe theo nhóm, Menu trạng thái đứng đầu. "
+"Vuốt nhanh tới một lệnh và chạm đúp để chạy lệnh hoặc mở nhóm của nó. "
 
 msgid ""
 "Gestures can be moved in Settings, Gameplay, Controls, Touch gestures."
@@ -32779,10 +32929,10 @@ msgid "Changing to the {lane_label} lane."
 msgstr "Đang chuyển sang làn {lane_label}."
 
 msgid "Stop before changing direction."
-msgstr ""
+msgstr "Hãy dừng xe trước khi đổi hướng."
 
 msgid "Reverse selected."
-msgstr ""
+msgstr "Đã vào số lùi."
 
 msgid "Forward gear selected."
 msgstr "Đã vào số tiến."
@@ -32923,6 +33073,10 @@ msgstr "Mệt mỏi: {fatigue} phần trăm, {band}"
 msgid "Hours of service: paused (personal road trip)."
 msgstr "Giờ lái quy định: tạm dừng (chuyến đi riêng)."
 
+#. placeholders: {summary}
+msgid "HOS: {summary}"
+msgstr "Giờ lái quy định: {summary}"
+
 #. placeholders: {context}
 msgid "HOS route: {context}"
 msgstr "Điểm dừng theo giờ lái: {context}"
@@ -32980,10 +33134,10 @@ msgstr ""
 
 #. placeholders: {lanes}
 msgid "Lane keeping is on full. {lanes}."
-msgstr ""
+msgstr "Giữ làn đang ở mức toàn phần. {lanes}."
 
 msgid "Lane keeping is on full."
-msgstr ""
+msgstr "Giữ làn đang ở mức toàn phần."
 
 msgid "Engine already running."
 msgstr "Động cơ đang nổ sẵn rồi."
@@ -32996,26 +33150,26 @@ msgstr "Chạm đúp để làm thủ tục vào."
 
 #. placeholders: {gesture}
 msgid "{gesture} to check in."
-msgstr ""
+msgstr "{gesture} để làm thủ tục vào."
 
 msgid "Double tap to pull in."
 msgstr "Chạm đúp để vào bến."
 
 #. placeholders: {gesture}
 msgid "{gesture} to pull in."
-msgstr ""
+msgstr "{gesture} để vào bến."
 
 msgid "Neutral. Hold a pedal and flick up with a second finger for a gear."
 msgstr "Số mo. Giữ bàn đạp và vuốt nhanh lên bằng ngón thứ hai để vào số."
 
 #. placeholders: {gear}
 msgid "Neutral. {gear} for a gear."
-msgstr ""
+msgstr "Số mo. {gear} để vào số."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "{gear} for a gear."
-msgstr ""
+msgstr "{gear} để vào số."
 
 msgid "Release the accelerator before turning the jake on."
 msgstr "Nhả chân ga trước khi bật phanh động cơ."
@@ -33091,24 +33245,24 @@ msgstr "Đã đủ hơi. Vuốt lên và giữ để lái đi."
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to drive."
-msgstr ""
+msgstr "Đủ hơi. {gas} để lái đi."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to drive."
-msgstr ""
+msgstr "{gas} để lái đi."
 
 msgid "Air ready. Swipe up and hold to release the parking brake and drive."
 msgstr "Đã đủ hơi. Vuốt lên và giữ để nhả phanh đỗ và lái đi."
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Đủ hơi. {gas} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release the parking brake and drive."
-msgstr ""
+msgstr "{gas} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {psi}
 msgid ""
@@ -33127,11 +33281,12 @@ msgstr "Khi đạt 100 psi, vuốt lên và giữ để nhả phanh đỗ và l�
 msgid ""
 "Air {psi} psi. At 100 psi, {gas} to release the parking brake and drive."
 msgstr ""
+"Khí nén {psi} PSI. Khi tới 100 PSI, {gas} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "At 100 psi, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Khi tới 100 PSI, {gas} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {brake_hint}
 msgid "Air ready. {brake_hint} releases the parking brake."
@@ -33376,6 +33531,8 @@ msgstr "Chuyến đi riêng, không có hạn giao hàng."
 msgid ""
 "Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
 msgstr ""
+"Hạn giao hàng bắt đầu tính sau khi bốc hàng, có {deadline_game_h} giờ để "
+"giao."
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -33434,36 +33591,44 @@ msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Bạn đã ngủ thêm {duration_text} trong bãi, đủ 10 giờ nghỉ liên tục, và thức "
+"dậy tỉnh táo."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Bạn đã ngủ thêm {duration_text} trong bãi, đủ 10 giờ nghỉ liên tục, nhưng "
+"thức dậy vẫn còn mệt."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke rested."
 msgstr ""
+"Bạn đã ngủ thêm {duration_text} trong bãi, đủ 8 giờ nghỉ liên tục, và thức "
+"dậy tỉnh táo."
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke still tired."
 msgstr ""
+"Bạn đã ngủ thêm {duration_text} trong bãi, đủ 8 giờ nghỉ liên tục, nhưng "
+"thức dậy vẫn còn mệt."
 
 msgid "You slept 10 hours in the yard and woke rested."
-msgstr ""
+msgstr "Bạn đã ngủ 10 giờ trong bãi và thức dậy tỉnh táo."
 
 msgid "You slept 10 hours in the yard and woke still tired."
-msgstr ""
+msgstr "Bạn đã ngủ 10 giờ trong bãi nhưng thức dậy vẫn còn mệt."
 
 msgid "You slept 8 hours in the yard and woke rested."
-msgstr ""
+msgstr "Bạn đã ngủ 8 giờ trong bãi và thức dậy tỉnh táo."
 
 msgid "You slept 8 hours in the yard and woke still tired."
-msgstr ""
+msgstr "Bạn đã ngủ 8 giờ trong bãi nhưng thức dậy vẫn còn mệt."
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -33475,6 +33640,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept} Bây giờ là {clock_text}. {clocks}{after_clocks} "
+"{deadline_text}{wake_air_instruction}"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -33502,7 +33669,7 @@ msgstr ""
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Khi đủ hơi, {gas} để nhả phanh đỗ và lái đi."
 
 msgid ""
 "At air ready, swipe up and hold to release the parking brake, then flick up "
@@ -33515,11 +33682,11 @@ msgstr ""
 msgid ""
 "At air ready, {gas} to release the parking brake, then {gear} for first "
 "gear."
-msgstr ""
+msgstr "Khi đủ hơi, {gas} để nhả phanh đỗ, rồi {gear} để vào số một."
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake."
-msgstr ""
+msgstr "Khi đủ hơi, {gas} để nhả phanh đỗ."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -33555,12 +33722,12 @@ msgstr "Đã vào số. Vuốt lên và giữ để tăng tốc."
 
 #. placeholders: {gas}
 msgid "In gear. {gas} to accelerate."
-msgstr ""
+msgstr "Đã vào số. {gas} để tăng tốc."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to accelerate."
-msgstr ""
+msgstr "{gas} để tăng tốc."
 
 msgid "In gear."
 msgstr "Đã vào số."
@@ -33631,32 +33798,32 @@ msgstr "Xe đã lăn bánh."
 
 #. placeholders: {speed}
 msgid " {speed} for your speed."
-msgstr ""
+msgstr " {speed} để nghe tốc độ."
 
 #. placeholders: {status}
 msgid " {status} for a full report."
-msgstr ""
+msgstr " {status} để nghe báo cáo đầy đủ."
 
 #. placeholders: {help}
 msgid " {help} for all the controls."
-msgstr ""
+msgstr " {help} để nghe mọi thao tác điều khiển."
 
 msgid " Brake hard at a hazard warning."
-msgstr ""
+msgstr " Khi có cảnh báo chướng ngại vật hãy phanh gấp."
 
 #. placeholders: {stop}
 msgid " {stop} to stop fast."
-msgstr ""
+msgstr " {stop} để dừng gấp."
 
 msgid "Reminder: turn two fingers right to start the engine."
 msgstr "Nhắc nhở: xoay hai ngón sang phải để nổ máy."
 
 #. placeholders: {engine}
 msgid "Reminder: {engine} to start the engine."
-msgstr ""
+msgstr "Nhắc nhở: {engine} để nổ máy."
 
 msgid "Reminder: start the engine."
-msgstr ""
+msgstr "Nhắc nhở: hãy nổ máy."
 
 #. placeholders: {control_hint}
 msgid "Reminder: press {control_hint} to start the engine."
@@ -33674,7 +33841,7 @@ msgstr "Nhắc bạn: khí nén đã đủ."
 #. placeholders: {gas}
 msgid ""
 "Reminder: air is ready. {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "Nhắc nhở: đã đủ hơi. {gas} để nhả phanh đỗ và lái đi."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -33698,6 +33865,8 @@ msgid ""
 "Reminder: wait for air pressure to reach 100 psi, then {gas} to release the "
 "parking brake and drive."
 msgstr ""
+"Nhắc nhở: chờ áp suất khí nén đạt 100 PSI, rồi {gas} để nhả phanh đỗ và lái "
+"đi."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -33714,10 +33883,10 @@ msgstr ""
 
 #. placeholders: {gear}
 msgid "Reminder: {gear} for first gear."
-msgstr ""
+msgstr "Nhắc nhở: {gear} để vào số một."
 
 msgid "Reminder: shift into first gear."
-msgstr ""
+msgstr "Nhắc nhở: hãy vào số một."
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -33730,12 +33899,12 @@ msgstr "Chuyến đầu tiên của bạn. Xoay hai ngón sang phải để nổ
 
 #. placeholders: {engine}
 msgid "Your first run. {engine} to start the engine."
-msgstr ""
+msgstr "Chuyến chạy đầu tiên của bạn. {engine} để nổ máy."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to start the engine."
-msgstr ""
+msgstr "{engine} để nổ máy."
 
 msgid "Your first run."
 msgstr "Chuyến chạy đầu tiên của bạn."
@@ -34635,6 +34804,8 @@ msgid ""
 "{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
 "after loading."
 msgstr ""
+"{used} {unit} cho chặng tới điểm nhận hàng; thời hạn giao là {hours_value} "
+"giờ sau khi bốc hàng."
 
 #. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
@@ -34672,7 +34843,7 @@ msgstr "Tài xế đã yêu cầu điều phối hỗ trợ."
 
 #. one sentence of a longer line
 msgid "Continue safely to pickup."
-msgstr ""
+msgstr "Tiếp tục lái an toàn tới điểm nhận hàng."
 
 #. placeholders: {hours_value}
 #. one sentence of a longer line
@@ -34680,16 +34851,20 @@ msgid ""
 "The delivery deadline starts after loading, with {hours_value} hours to "
 "deliver."
 msgstr ""
+"Hạn giao hàng bắt đầu tính sau khi bốc hàng, bạn có {hours_value} giờ để "
+"giao."
 
 #. one sentence of a longer line
 msgid "You have not loaded yet."
-msgstr ""
+msgstr "Bạn chưa bốc hàng."
 
 #. placeholders: {hours_value}
 msgid ""
 "You have not loaded yet. The delivery deadline starts after loading, with "
 "{hours_value} hours to deliver. Continue safely to pickup."
 msgstr ""
+"Bạn chưa bốc hàng. Hạn giao hàng bắt đầu tính sau khi bốc hàng, bạn có "
+"{hours_value} giờ để giao. Tiếp tục lái an toàn tới điểm nhận hàng."
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -35097,11 +35272,13 @@ msgid ""
 "Lights behind you for a routine inspection. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Có đèn cảnh sát phía sau để kiểm tra định kỳ. {touch_signal} để bật "
+"xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{touch_signal} để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -35201,15 +35378,15 @@ msgstr ""
 "yêu cầu bạn tấp vào để kiểm tra quanh xe."
 
 msgid "police officer"
-msgstr ""
+msgstr "cảnh sát"
 
 msgid "trooper"
-msgstr ""
+msgstr "cảnh sát tuần tra"
 
 #. placeholders: {officer}, {detail}
 #. one sentence of a longer line
 msgid "A {officer} saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "Một {officer} thấy {detail} và muốn kiểm tra xe."
 
 #. one sentence of a longer line
 msgid "Lights and siren behind you."
@@ -35220,15 +35397,17 @@ msgid ""
 "Lights and siren behind you. A {officer} saw {detail} and wants a look at "
 "the truck."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. Một {officer} thấy {detail} và muốn kiểm "
+"tra xe."
 
 #. placeholders: {officer}, {seen}
 #. one sentence of a longer line
 msgid "A {officer} saw {seen}."
-msgstr ""
+msgstr "Một {officer} thấy {seen}."
 
 #. placeholders: {officer}, {seen}
 msgid "Lights and siren behind you. A {officer} saw {seen}."
-msgstr ""
+msgstr "Có đèn và còi cảnh sát phía sau. Một {officer} thấy {seen}."
 
 msgid "observed"
 msgstr "đã ghi nhận"
@@ -35238,19 +35417,19 @@ msgstr "Cảnh sát ra hiệu dừng xe"
 
 #. placeholders: {prefix}
 msgid "{prefix} Double tap to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{prefix} Chạm đúp để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {prefix}, {signal}
 msgid "{prefix} {signal} to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{prefix} {signal} để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {prefix}, {control_hint}
 msgid "{prefix} Signal with {control_hint} and stop on the shoulder."
-msgstr ""
+msgstr "{prefix} Bật xi-nhan bằng {control_hint} và dừng trên lề đường."
 
 #. placeholders: {prefix}
 msgid "{prefix} Signal and stop on the shoulder."
-msgstr ""
+msgstr "{prefix} Bật xi-nhan và dừng trên lề đường."
 
 #. placeholders: {damage_pct}
 msgid ""
@@ -35444,12 +35623,12 @@ msgstr "Lại sắp tới lối ra điểm giao. Chạm đúp để bật xi-nha
 
 #. placeholders: {touch_signal}
 msgid "Destination exit ahead again. {touch_signal} to signal."
-msgstr ""
+msgstr "Lối ra điểm giao lại ở phía trước. {touch_signal} để bật xi-nhan."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal."
-msgstr ""
+msgstr "{touch_signal} để bật xi-nhan."
 
 #. placeholders: {control_hint}
 msgid "Destination exit ahead again. Press {control_hint} to signal."
@@ -35481,11 +35660,13 @@ msgid ""
 "You turned around, and the destination exit is ahead again. {touch_signal} "
 "to signal for it."
 msgstr ""
+"Bạn đã quay đầu, và lối ra điểm giao lại ở phía trước. {touch_signal} để "
+"bật xi-nhan vào đó."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal for it."
-msgstr ""
+msgstr "{touch_signal} để bật xi-nhan vào đó."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -35517,12 +35698,12 @@ msgstr "Đang chờ ở lối vào. Chạm đúp để tiếp tục."
 
 #. placeholders: {gesture}
 msgid "Holding at the entrance. {gesture} to continue."
-msgstr ""
+msgstr "Đang chờ tại lối vào. {gesture} để tiếp tục."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to continue."
-msgstr ""
+msgstr "{gesture} để tiếp tục."
 
 #. placeholders: {control_hint}
 msgid "Holding at the entrance. Press {control_hint} to continue."
@@ -36113,7 +36294,7 @@ msgstr "Ga tự động tiếp tục, {speed_value}{exit_note}."
 
 #. placeholders: {next}
 msgid "High idle {next} RPM."
-msgstr ""
+msgstr "Ga chờ tua cao {next} RPM."
 
 #. placeholders: {speed_text}, {speed_text2}
 msgid "Cruise speed {speed_text}. Ramp approach {speed_text2}."
@@ -36333,12 +36514,12 @@ msgstr "Xi-nhan vẫn {stays}. Chạm đúp lần nữa để hủy rẽ vào l�
 
 #. placeholders: {stays}, {touch_signal}
 msgid "Signal stays {stays}. {touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "Xi-nhan vẫn đang {stays}. {touch_signal} lần nữa để hủy lối ra."
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "{touch_signal} lần nữa để hủy lối ra."
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -36438,11 +36619,11 @@ msgstr "Vuốt sâu xuống để gài phanh đỗ và vào bến."
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and check in."
-msgstr ""
+msgstr "{gesture} để kéo phanh đỗ và làm thủ tục vào."
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and dock."
-msgstr ""
+msgstr "{gesture} để kéo phanh đỗ và vào bến."
 
 #. placeholders: {key}
 #. one sentence of a longer line
@@ -37024,36 +37205,42 @@ msgid "Rest-stop planning unavailable during a police stop."
 msgstr "Không thể lên lịch điểm dừng khi đang bị cảnh sát yêu cầu dừng xe."
 
 msgid "trooper stop"
-msgstr ""
+msgstr "cảnh sát tuần tra dừng xe"
 
 #. placeholders: {stop_kind}
 #. one sentence of a longer line
 msgid "Double tap to signal the {stop_kind}."
-msgstr ""
+msgstr "Chạm đúp để bật xi-nhan cho {stop_kind}."
 
 #. placeholders: {stop_kind}
 msgid "Resolve the police stop first. Double tap to signal the {stop_kind}."
 msgstr ""
+"Giải quyết việc dừng xe với cảnh sát trước đã. Chạm đúp để bật xi-nhan cho "
+"{stop_kind}."
 
 #. placeholders: {touch_signal}, {stop_kind}
 msgid ""
 "Resolve the police stop first. {touch_signal} to signal the {stop_kind}."
 msgstr ""
+"Giải quyết việc dừng xe với cảnh sát trước đã. {touch_signal} để bật "
+"xi-nhan cho {stop_kind}."
 
 #. placeholders: {touch_signal}, {stop_kind}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal the {stop_kind}."
-msgstr ""
+msgstr "{touch_signal} để bật xi-nhan cho {stop_kind}."
 
 #. placeholders: {exit_hint}, {stop_kind}
 #. one sentence of a longer line
 msgid "Press {exit_hint} to signal the {stop_kind}."
-msgstr ""
+msgstr "Nhấn {exit_hint} để bật xi-nhan cho {stop_kind}."
 
 #. placeholders: {exit_hint}, {stop_kind}
 msgid ""
 "Resolve the police stop first. Press {exit_hint} to signal the {stop_kind}."
 msgstr ""
+"Giải quyết việc dừng xe với cảnh sát trước đã. Nhấn {exit_hint} để bật "
+"xi-nhan cho {stop_kind}."
 
 msgid "Resolve the police stop first."
 msgstr "Giải quyết việc dừng xe với cảnh sát trước đã."
@@ -37078,11 +37265,13 @@ msgstr "Dừng tại bàn cân, rồi chạm đúp để làm thủ tục vào."
 msgid ""
 "On the ramp for {name}. Stop at the scale, then {check_in} to check in."
 msgstr ""
+"Đang trên đường dẫn vào {name}. Dừng tại bàn cân, rồi {check_in} để làm thủ "
+"tục vào."
 
 #. placeholders: {check_in}
 #. one sentence of a longer line
 msgid "Stop at the scale, then {check_in} to check in."
-msgstr ""
+msgstr "Dừng tại bàn cân, rồi {check_in} để làm thủ tục vào."
 
 #. placeholders: {name}, {rest_hint}
 msgid ""
@@ -37290,6 +37479,8 @@ msgid ""
 "Lights and siren behind you for a log check. {touch_signal} to signal, then "
 "stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau để kiểm tra sổ nhật trình. {touch_signal} "
+"để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -37488,7 +37679,7 @@ msgstr " Vuốt xuống và giữ để phanh từ sớm."
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before it."
-msgstr ""
+msgstr " {brake} để phanh từ sớm trước khi tới đó."
 
 msgid " Brake well before it."
 msgstr " Nhớ phanh từ sớm trước khi tới nơi."
@@ -37563,7 +37754,7 @@ msgstr " Vuốt xuống và giữ để phanh từ sớm trước cổng."
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before the gate."
-msgstr ""
+msgstr " {brake} để phanh từ sớm trước cổng."
 
 msgid " Brake well before the gate."
 msgstr " Nhớ phanh từ sớm trước khi tới cổng."
@@ -38033,7 +38224,7 @@ msgstr "Lệnh ELD: chạm ba ngón và mở Giờ lái và đồng hồ."
 
 #. placeholders: {list}
 msgid "ELD commands: {list} and open Hours and clock."
-msgstr ""
+msgstr "Lệnh ELD: {list} và mở Giờ lái và đồng hồ."
 
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
@@ -39114,7 +39305,7 @@ msgstr "chuyến đi riêng, không có hạn giao hàng"
 
 #. placeholders: {f}
 msgid "delivery deadline starts after loading, {f} hours to deliver"
-msgstr ""
+msgstr "hạn giao hàng bắt đầu tính sau khi bốc hàng, có {f} giờ để giao"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
@@ -39448,6 +39639,8 @@ msgstr ""
 msgid ""
 "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
 msgstr ""
+"Ngủ không ngon tại chốt kiểm tra xích lốp. Đặt lại giờ lái quy định. Vẫn "
+"còn mệt mỏi."
 
 msgid "Emergency shoulder sleep"
 msgstr "Ngủ khẩn cấp trên lề đường"
@@ -39465,6 +39658,8 @@ msgid ""
 "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
 "possible ticket, and possible minor truck damage."
 msgstr ""
+"Ngủ không ngon trên lề đường. Đặt lại giờ lái quy định. Vẫn còn mệt mỏi, có "
+"thể bị phạt và xe có thể hư hỏng nhẹ."
 
 msgid "Every driving command by name, in groups."
 msgstr "Toàn bộ lệnh lái xe theo tên, chia theo nhóm."
@@ -40007,19 +40202,19 @@ msgid "Go back."
 msgstr "Quay lại."
 
 msgid "matches"
-msgstr ""
+msgstr "kết quả khớp"
 
 msgid "stations"
-msgstr ""
+msgstr "đài"
 
 #. placeholders: {page}, {words}
 #. one sentence of a longer line
 msgid "{page} {words} for the next page."
-msgstr ""
+msgstr "{page} {words} để sang trang tiếp theo."
 
 #. placeholders: {title}, {count}, {what}, {page}, {words}
 msgid "{title}. {count} {what}. {page} {words} for the next page."
-msgstr ""
+msgstr "{title}. {count} {what}. {page} {words} để sang trang tiếp theo."
 
 #. placeholders: {count}
 #. one sentence of a longer line
@@ -41164,7 +41359,7 @@ msgstr "Ngày làm việc kết thúc sau {hours_text2}, lúc {cutoff}."
 
 #. placeholders: {f}
 msgid "Delivery deadline starts after loading, {f} hours to deliver."
-msgstr ""
+msgstr "Hạn giao hàng bắt đầu tính sau khi bốc hàng, có {f} giờ để giao."
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -42677,44 +42872,54 @@ msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
-msgstr ""
+msgstr "Ngủ thêm {duration_text} trong bãi để hoàn tất kỳ nghỉ 10 giờ"
 
 msgid ""
 "Your rest since you parked counts. Full reset and fresh hours of service in "
 "the yard. Sleep takes off 8 points of fatigue an hour."
 msgstr ""
+"Thời gian nghỉ từ lúc bạn đỗ xe được tính. Đặt lại toàn bộ và có giờ lái "
+"quy định mới trong bãi. Mỗi giờ ngủ giảm 8 điểm mệt mỏi."
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
-msgstr ""
+msgstr "Ngủ thêm {duration_text} trong bãi để hoàn tất kỳ nghỉ 8 giờ"
 
 msgid "Sleep 10 hours in the yard"
-msgstr ""
+msgstr "Ngủ 10 giờ trong bãi"
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
 "hours."
 msgstr ""
+"Nghỉ trọn 10 giờ trong bãi trước khi khởi hành. Đặt lại giờ lái quy định. "
+"Mỗi giờ ngủ giảm 8 điểm mệt mỏi. Đồng hồ và hạn giao hàng tiến thêm 10 giờ."
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
 msgstr ""
+"Nghỉ trọn 10 giờ trong bãi trước khi khởi hành. Đặt lại giờ lái quy định. "
+"Mỗi giờ ngủ giảm 8 điểm mệt mỏi. Đồng hồ tiến thêm 10 giờ."
 
 msgid "Sleep 8 hours in the yard"
-msgstr ""
+msgstr "Ngủ 8 giờ trong bãi"
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
 msgstr ""
+"Nghỉ trọn 8 giờ trong bãi trước khi khởi hành. Đặt lại giờ lái quy định. "
+"Mỗi giờ ngủ giảm 8 điểm mệt mỏi. Đồng hồ và hạn giao hàng tiến thêm 8 giờ."
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
 msgstr ""
+"Nghỉ trọn 8 giờ trong bãi trước khi khởi hành. Đặt lại giờ lái quy định. "
+"Mỗi giờ ngủ giảm 8 điểm mệt mỏi. Đồng hồ tiến thêm 8 giờ."
 
 msgid "Held at the chain control."
 msgstr "Đang bị giữ tại chốt kiểm tra xích lốp."
@@ -42723,13 +42928,13 @@ msgid "Sleep at the chain control"
 msgstr "Ngủ tại chốt kiểm tra xích lốp"
 
 msgid "You are still parked in the yard."
-msgstr ""
+msgstr "Bạn vẫn đang đỗ trong bãi."
 
 msgid "Sleep in the yard"
-msgstr ""
+msgstr "Ngủ trong bãi"
 
 msgid "You have already left the yard."
-msgstr ""
+msgstr "Bạn đã rời bãi rồi."
 
 msgid "Cancel"
 msgstr "Hủy"
@@ -42746,6 +42951,7 @@ msgstr ""
 
 msgid "Poor rest at the chain control. Resets hours of service."
 msgstr ""
+"Nghỉ không ngon tại chốt kiểm tra xích lốp. Đặt lại giờ lái quy định."
 
 msgid "Cancel and keep looking for a safe stop"
 msgstr "Hủy và tiếp tục tìm điểm dừng an toàn"
@@ -42764,7 +42970,7 @@ msgstr ""
 "hạn giao hàng."
 
 msgid "Poor rest, possible ticket, and possible minor truck damage."
-msgstr ""
+msgstr "Nghỉ không ngon, có thể bị phạt và xe có thể hư hỏng nhẹ."
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -42791,25 +42997,31 @@ msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
 "enforced. {current}"
 msgstr ""
+"{title}. {reason} 10 giờ nghỉ không ngon, giờ lái quy định được đặt lại nếu "
+"đang áp dụng. {current}"
 
 msgid " The deadline keeps running."
-msgstr ""
+msgstr " Hạn giao hàng vẫn tiếp tục trôi."
 
 #. placeholders: {deadline}, {current}
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
-msgstr ""
+msgstr "Mỗi giờ ngủ giảm 8 điểm mệt mỏi.{deadline} {current}"
 
 #. placeholders: {reason}, {hours}
 #. one sentence of a longer line
 msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
 msgstr ""
+"{reason} Nghỉ trọn {hours} giờ, giờ lái quy định được đặt lại nếu đang áp "
+"dụng."
 
 #. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
 msgid ""
 "{title}. {reason} Full {hours}-hour rest, hours of service reset if "
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
+"{title}. {reason} Nghỉ trọn {hours} giờ, giờ lái quy định được đặt lại nếu "
+"đang áp dụng. Mỗi giờ ngủ giảm 8 điểm mệt mỏi.{deadline} {current}"
 
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
@@ -42839,38 +43051,41 @@ msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
 "service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
+"{title}. {reason} Ngủ khẩn cấp trên lề đường: 10 giờ nghỉ không ngon, giờ "
+"lái quy định được đặt lại nếu đang áp dụng. Có thể bị phạt và hư hỏng nhẹ. "
+"{current}"
 
 msgid "Yard sleep canceled."
-msgstr ""
+msgstr "Đã hủy ngủ trong bãi."
 
 msgid "Shoulder sleep canceled. Back on the road."
-msgstr ""
+msgstr "Đã hủy ngủ trên lề đường. Trở lại đường."
 
 #. one sentence of a longer line
 msgid "Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "Vuốt lên và giữ để nhả phanh và lái đi."
 
 #. placeholders: {prefix}
 msgid ""
 "{prefix} Parking brake set. Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "{prefix} Đã kéo phanh đỗ. Vuốt lên và giữ để nhả phanh và lái đi."
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release it and drive."
-msgstr ""
+msgstr "{gas} để nhả phanh và lái đi."
 
 #. placeholders: {prefix}, {gas}
 msgid "{prefix} Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "{prefix} Đã kéo phanh đỗ. {gas} để nhả phanh và lái đi."
 
 #. placeholders: {prefix}
 msgid "{prefix} Parking brake set."
-msgstr ""
+msgstr "{prefix} Đã kéo phanh đỗ."
 
 #. placeholders: {prefix}, {hint}
 msgid "{prefix} Parking brake set, {hint} releases it."
-msgstr ""
+msgstr "{prefix} Đã kéo phanh đỗ, {hint} để nhả."
 
 msgid "Ramp curve"
 msgstr "Khúc cua đường dẫn"
@@ -44109,7 +44324,7 @@ msgstr "Đã gài phanh đỗ. Vuốt lên và giữ để nhả phanh và lái 
 
 #. placeholders: {gas}
 msgid "Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "Đã kéo phanh đỗ. {gas} để nhả phanh và lái đi."
 
 #. placeholders: {brake_hint}
 msgid "Parking brake set. Press {brake_hint} to release it."
@@ -44179,7 +44394,7 @@ msgstr ""
 "trăm.{band_clause}"
 
 msgid "Not enough air for the horn."
-msgstr ""
+msgstr "Không đủ hơi để bấm còi."
 
 msgid "Horn cut out, low air pressure."
 msgstr "Còi hơi mất tiếng do áp suất hơi thấp."
@@ -44615,6 +44830,8 @@ msgid ""
 "Lights and siren behind you. {speed} in a {zone} zone. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Có đèn và còi cảnh sát phía sau. {speed} trong vùng {zone}. {touch_signal} "
+"để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {speed}, {zone}
 msgid ""
@@ -44697,6 +44914,8 @@ msgid ""
 "Scale bypass enforcement. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Xử lý lỗi bỏ qua trạm cân. Có đèn và còi cảnh sát phía sau. {touch_signal} "
+"để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -44743,6 +44962,8 @@ msgid ""
 "Unsafe equipment stop. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
 msgstr ""
+"Dừng xe vì thiết bị không an toàn. Có đèn và còi cảnh sát phía sau. "
+"{touch_signal} để bật xi-nhan, rồi dừng trên lề đường."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -44933,12 +45154,12 @@ msgstr "Chết máy. Xoay hai ngón sang phải để nổ máy lại."
 
 #. placeholders: {gesture}
 msgid "Engine stalled. {gesture} to restart."
-msgstr ""
+msgstr "Chết máy. {gesture} để nổ máy lại."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to restart."
-msgstr ""
+msgstr "{gesture} để nổ máy lại."
 
 #. placeholders: {control_hint}
 msgid "Engine stalled. Press {control_hint} to restart."
@@ -44958,30 +45179,30 @@ msgstr ""
 
 #. placeholders: {engine}, {gear}
 msgid "Engine stalled. {engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "Chết máy. {engine} để nổ máy lại, rồi {gear} để vào số một."
 
 #. placeholders: {engine}, {gear}
 #. one sentence of a longer line
 msgid "{engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "{engine} để nổ máy lại, rồi {gear} để vào số một."
 
 #. placeholders: {engine}
 msgid "Engine stalled. {engine} to restart."
-msgstr ""
+msgstr "Chết máy. {engine} để nổ máy lại."
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to restart."
-msgstr ""
+msgstr "{engine} để nổ máy lại."
 
 #. placeholders: {gear}
 msgid "Engine stalled. Restart, then {gear} for first gear."
-msgstr ""
+msgstr "Chết máy. Nổ máy lại, rồi {gear} để vào số một."
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "Restart, then {gear} for first gear."
-msgstr ""
+msgstr "Nổ máy lại, rồi {gear} để vào số một."
 
 #. placeholders: {control_hint}, {control_hint2}, {control_name}
 msgid ""
@@ -45558,6 +45779,8 @@ msgid ""
 "Failure-to-stop warning. {touch_signal} to signal, then stop on the "
 "shoulder."
 msgstr ""
+"Cảnh báo không chịu dừng xe. {touch_signal} để bật xi-nhan, rồi dừng trên "
+"lề đường."
 
 #. placeholders: {control_hint}
 msgid ""
@@ -45644,70 +45867,80 @@ msgid ""
 "Check your Game Center sign-in, open your Game Center achievements or "
 "leaderboards, or sync your earned progress now."
 msgstr ""
+"Kiểm tra đăng nhập Game Center, mở thành tích hoặc bảng xếp hạng Game "
+"Center, hoặc đồng bộ tiến độ đã đạt ngay bây giờ."
 
+# same as English
 msgid "Game Center"
-msgstr ""
+msgstr "Game Center"
 
 #. placeholders: {display_name}
 msgid "Game Center: signed in as {display_name}"
-msgstr ""
+msgstr "Game Center: đã đăng nhập với tên {display_name}"
 
 msgid "Game Center: signing in"
-msgstr ""
+msgstr "Game Center: đang đăng nhập"
 
 msgid "Sign in to Game Center"
-msgstr ""
+msgstr "Đăng nhập Game Center"
 
 msgid "Game Center: unavailable"
-msgstr ""
+msgstr "Game Center: không khả dụng"
 
 msgid "Signing in to Game Center."
-msgstr ""
+msgstr "Đang đăng nhập Game Center."
 
 msgid "Game Center is only available on iPhone and iPad."
-msgstr ""
+msgstr "Game Center chỉ có trên iPhone và iPad."
 
 msgid "Sign in to Game Center first."
-msgstr ""
+msgstr "Hãy đăng nhập Game Center trước."
 
-#. placeholders: {label}
-msgid "Opening {label}."
-msgstr ""
+msgid "Opening Game Center achievements."
+msgstr "Đang mở thành tích Game Center."
+
+msgid "Opening Game Center leaderboards."
+msgstr "Đang mở bảng xếp hạng Game Center."
+
+msgid "Opening Game Center."
+msgstr "Đang mở Game Center."
 
 #. placeholders: {achievements}, {scores}
 msgid ""
 "Sent {achievements} achievements and {scores} leaderboards to Game Center."
 msgstr ""
+"Đã gửi {achievements} thành tích và {scores} bảng xếp hạng lên Game Center."
 
 msgid "Your Game Center account status. Activate to sign in."
-msgstr ""
+msgstr "Trạng thái tài khoản Game Center của bạn. Kích hoạt để đăng nhập."
 
 msgid "Open Game Center"
-msgstr ""
+msgstr "Mở Game Center"
 
 msgid "Open the Apple Game Center dashboard."
-msgstr ""
+msgstr "Mở bảng điều khiển Apple Game Center."
 
 msgid "Game Center achievements"
-msgstr ""
+msgstr "Thành tích Game Center"
 
 msgid "View your unlocked Freight Fate achievements in Game Center."
-msgstr ""
+msgstr "Xem các thành tích Freight Fate đã mở khóa trong Game Center."
 
 msgid "Game Center leaderboards"
-msgstr ""
+msgstr "Bảng xếp hạng Game Center"
 
 msgid "Compare your miles, deliveries, earnings, level, and streaks."
 msgstr ""
+"So sánh số dặm, số chuyến giao, thu nhập, cấp độ và chuỗi đúng hạn của bạn."
 
 msgid "Sync progress now"
-msgstr ""
+msgstr "Đồng bộ tiến độ ngay"
 
 msgid "Send your earned achievements and career stats to Game Center."
-msgstr ""
+msgstr "Gửi thành tích đã đạt và số liệu sự nghiệp lên Game Center."
 
 msgid "Return to the main menu."
-msgstr ""
+msgstr "Trở về menu chính."
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
@@ -45752,11 +45985,12 @@ msgstr ""
 msgid ""
 "{name} is not in this copy of the game. {sentence_start} still explains it."
 msgstr ""
+"{name} không có trong bản game này. {sentence_start} vẫn giải thích được."
 
 #. placeholders: {sentence_start}
 #. one sentence of a longer line
 msgid "{sentence_start} still explains it."
-msgstr ""
+msgstr "{sentence_start} vẫn giải thích được."
 
 #. one sentence of a longer line
 msgid "F1 still explains it."
@@ -46424,7 +46658,7 @@ msgstr ""
 "mây, và hiển thị trạng thái Discord."
 
 msgid "Check your Game Center sign-in, achievements, and leaderboards."
-msgstr ""
+msgstr "Kiểm tra đăng nhập, thành tích và bảng xếp hạng Game Center."
 
 msgid "How to play"
 msgstr "Hướng dẫn chơi"
@@ -46616,7 +46850,7 @@ msgstr "Vuốt hai ngón xuống hai lần để thoát."
 
 #. placeholders: {back}
 msgid "{back} twice to leave."
-msgstr ""
+msgstr "{back} hai lần để thoát."
 
 msgid "Escape twice within two seconds to leave."
 msgstr "Nhấn Escape hai lần trong vòng hai giây để thoát."
@@ -46934,10 +47168,10 @@ msgstr ""
 
 #. placeholders: {lanes}
 msgid "Lane keeping full: the truck holds the lane, {lanes}."
-msgstr ""
+msgstr "Giữ làn toàn phần: xe tự giữ làn, {lanes}."
 
 msgid "Lane keeping full: the truck holds the lane."
-msgstr ""
+msgstr "Giữ làn toàn phần: xe tự giữ làn."
 
 #. placeholders: {control_name}, {control_name2}
 msgid ""
@@ -46998,15 +47232,15 @@ msgid "Clean"
 msgstr "Nguyên bản"
 
 msgid "Center"
-msgstr ""
+msgstr "Giữa"
 
 #. placeholders: {p}
 msgid "{p} percent left"
-msgstr ""
+msgstr "Lệch trái {p} phần trăm"
 
 #. placeholders: {p}
 msgid "{p} percent right"
-msgstr ""
+msgstr "Lệch phải {p} phần trăm"
 
 msgid ""
 "Off plays the full dial, including real public streams and personal "
@@ -47194,7 +47428,7 @@ msgstr "Nhấn {control_brake} một lần để nhả phanh, đạp ga cũng nh
 msgid ""
 "With Toggle pedals off, tap the brake, then press it again and hold half a "
 "second."
-msgstr ""
+msgstr "Khi tắt Bàn đạp bật tắt, nhấp phanh, rồi nhấn lại và giữ nửa giây."
 
 #. placeholders: {control_brake}
 msgid ""
@@ -47203,9 +47437,13 @@ msgid ""
 "{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
+"Khi tắt Bàn đạp bật tắt, nhấp phanh, rồi nhấn lại và giữ nửa giây. Tiếng "
+"tạch báo hiệu phanh đã tự giữ nguyên. Nhấn {control_brake} một lần để nhả, "
+"hoặc tăng ga cũng sẽ nhả. Các gói cài đặt sẵn không bao giờ thay đổi mục "
+"này."
 
 msgid "Toggle pedals"
-msgstr ""
+msgstr "Bàn đạp bật tắt"
 
 msgid ""
 "Press and release gas or brake to keep it on. Press it again to let it go, "
@@ -47214,6 +47452,10 @@ msgid ""
 "Reverse or Shift up in Driving commands, Gears and engine brake. This "
 "replaces Latching brake while on."
 msgstr ""
+"Nhấn rồi nhả ga hoặc phanh để giữ nó luôn đạp. Nhấn lần nữa để nhả, hoặc "
+"nhấn bàn đạp kia để chuyển. Trên tay cầm, bóp hết cò phanh là phanh khẩn "
+"cấp. Để đổi hướng, hãy dừng xe và chọn Số lùi hoặc Lên số trong Lệnh lái "
+"xe, Số và phanh động cơ. Khi bật, mục này thay cho Phanh giữ tự động."
 
 msgid "Predictive cruise"
 msgstr "Ga tự động dự báo địa hình"
@@ -48096,15 +48338,17 @@ msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {up} to shift "
 "up."
 msgstr ""
+"Số tự động sang số thay bạn. Với số sàn, côn tự hoạt động. {up} để lên số."
 
 #. placeholders: {down}
 msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {down} to "
 "shift down."
 msgstr ""
+"Số tự động sang số thay bạn. Với số sàn, côn tự hoạt động. {down} để về số."
 
 msgid "Automatic shifts for you. In manual, the clutch works itself."
-msgstr ""
+msgstr "Số tự động sang số thay bạn. Với số sàn, côn tự hoạt động."
 
 #. placeholders: {Metric}
 msgid "Units: {Metric}"
@@ -48473,27 +48717,36 @@ msgid ""
 "and sets lane keeping to full: the truck holds the lane,{lanes} and your "
 "destination exit is taken for you."
 msgstr ""
+"Hỗ trợ toàn bộ bật mọi hỗ trợ, đặt kiểm soát tốc độ đổ đèo ở mức Mạnh và "
+"giữ làn ở mức toàn phần: xe tự giữ làn,{lanes} và tự rẽ vào lối ra điểm "
+"giao thay bạn."
 
 #. one sentence of a longer line
 msgid ""
 "Balanced adds partial lane keeping, Standard descent speed control, and "
 "facility stopping assistance."
 msgstr ""
+"Cân bằng thêm giữ làn một phần, kiểm soát tốc độ đổ đèo Tiêu chuẩn và hỗ "
+"trợ dừng tại cơ sở."
 
 #. one sentence of a longer line
 msgid "Changing one assist makes this Custom."
-msgstr ""
+msgstr "Đổi một hỗ trợ bất kỳ sẽ chuyển gói này thành Tùy chỉnh."
 
 #. one sentence of a longer line
 msgid ""
 "Presets never change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Các gói cài đặt sẵn không bao giờ thay đổi nhịp độ, quy định giờ lái, hộp "
+"số, thời tiết hay chướng ngại vật."
 
 #. one sentence of a longer line
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off."
 msgstr ""
+"Thực tế bật mọi hỗ trợ trừ hỗ trợ dừng tại cơ sở, đặt kiểm soát tốc độ đổ "
+"đèo ở mức Nhẹ và để tắt giữ làn."
 
 #. placeholders: {lanes}
 msgid ""
@@ -48506,10 +48759,18 @@ msgid ""
 "Custom. You still choose routes and handle yards and docks. Presets never "
 "change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"Thực tế bật mọi hỗ trợ trừ hỗ trợ dừng tại cơ sở, đặt kiểm soát tốc độ đổ "
+"đèo ở mức Nhẹ và để tắt giữ làn. Cân bằng thêm giữ làn một phần, kiểm soát "
+"tốc độ đổ đèo Tiêu chuẩn và hỗ trợ dừng tại cơ sở. Hỗ trợ toàn bộ bật mọi "
+"hỗ trợ, đặt kiểm soát tốc độ đổ đèo ở mức Mạnh và giữ làn ở mức toàn phần: "
+"xe tự giữ làn,{lanes} và tự rẽ vào lối ra điểm giao thay bạn. Đổi một hỗ "
+"trợ bất kỳ sẽ chuyển gói này thành Tùy chỉnh. Bạn vẫn tự chọn tuyến và xử "
+"lý bãi xe, bến bốc dỡ. Các gói cài đặt sẵn không bao giờ thay đổi nhịp độ, "
+"quy định giờ lái, hộp số, thời tiết hay chướng ngại vật."
 
 #. one sentence of a longer line
 msgid "You still choose routes and handle yards and docks."
-msgstr ""
+msgstr "Bạn vẫn tự chọn tuyến và xử lý bãi xe, bến bốc dỡ."
 
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -48537,6 +48798,9 @@ msgid ""
 "for half a second. A click means the brake now holds by itself. Brake again "
 "or accelerate to release it. Presets never change this."
 msgstr ""
+"Khi tắt Bàn đạp bật tắt, phanh nhẹ, nhấc tay, rồi vuốt xuống và giữ lại nửa "
+"giây. Tiếng tạch báo hiệu phanh đã tự giữ nguyên. Phanh lại hoặc tăng ga để "
+"nhả. Các gói cài đặt sẵn không bao giờ thay đổi mục này."
 
 #. one sentence of a longer line
 msgid "A click means the brake now holds by itself."
@@ -48544,7 +48808,7 @@ msgstr "Tiếng tạch báo hiệu phanh đã tự giữ nguyên."
 
 #. one sentence of a longer line
 msgid "Brake again or accelerate to release it."
-msgstr ""
+msgstr "Phanh lại hoặc tăng ga để nhả."
 
 #. one sentence of a longer line
 msgid "Presets never change this."
@@ -48556,6 +48820,7 @@ msgid ""
 "With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
 "second."
 msgstr ""
+"Khi tắt Bàn đạp bật tắt, phanh nhẹ, nhấc tay, rồi {brake} lại nửa giây."
 
 #. placeholders: {brake}
 msgid ""
@@ -48563,6 +48828,9 @@ msgid ""
 "second. A click means the brake now holds by itself. Brake again or "
 "accelerate to release it. Presets never change this."
 msgstr ""
+"Khi tắt Bàn đạp bật tắt, phanh nhẹ, nhấc tay, rồi {brake} lại nửa giây. "
+"Tiếng tạch báo hiệu phanh đã tự giữ nguyên. Phanh lại hoặc tăng ga để nhả. "
+"Các gói cài đặt sẵn không bao giờ thay đổi mục này."
 
 #. one sentence of a longer line
 msgid ""
@@ -48597,6 +48865,9 @@ msgid ""
 "half a mile, advise 35. Bends you are already slow enough for stay silent. "
 "Presets never change this."
 msgstr ""
+"Những khúc cua cần giảm tốc được báo trước khi tới, ví dụ Cua gắt trái, nửa "
+"dặm, khuyến nghị 35. Những khúc cua mà bạn đã chạy đủ chậm rồi sẽ không "
+"báo. Các gói cài đặt sẵn không bao giờ thay đổi mục này."
 
 #. one sentence of a longer line
 msgid ""
@@ -48640,6 +48911,11 @@ msgid ""
 "roads. It eases off early for the next turn or the next lower limit. "
 "Braking cancels it. Presets never change this."
 msgstr ""
+"Trong vùng tốc độ thấp, như đường nội bộ cơ sở, cổng và công trường, ga tự "
+"động có thể giữ tốc độ hiện tại. Khi ra đường thoáng, hệ thống tự trả về ga "
+"tự động thường. Nó tự giảm ga sớm trước khúc rẽ tiếp theo hoặc đoạn giới "
+"hạn tốc độ thấp hơn phía trước. Đạp phanh sẽ hủy nó. Các gói cài đặt sẵn "
+"không bao giờ thay đổi mục này."
 
 #. placeholders: {lean}
 msgid ""
@@ -48676,7 +48952,7 @@ msgstr "Ở mức toàn phần, vuốt nhanh sang trái hoặc phải để chuy
 
 #. placeholders: {lanes}
 msgid " On full, {lanes}."
-msgstr ""
+msgstr " Ở mức toàn phần, {lanes}."
 
 #. placeholders: {full}
 #. one sentence of a longer line
@@ -48686,6 +48962,10 @@ msgid ""
 "exit.{full} Partial follows bends but lets the truck drift, and lane "
 "changes and speed are yours."
 msgstr ""
+"Toàn phần tự giữ làn, rời làn bị công trường chắn, và tự rẽ vào các lối ra "
+"cùng trạm cân đang mở mà không cần xi-nhan, kể cả lối ra điểm giao.{full} "
+"Một phần bám theo khúc cua nhưng để xe trôi, còn chuyển làn và tốc độ do "
+"bạn lo."
 
 #. placeholders: {full}, {lean}
 msgid ""
@@ -48701,6 +48981,17 @@ msgid ""
 "under Audio, change which way to steer and what leans. Realistic sets this "
 "off, Balanced partial, All assists full."
 msgstr ""
+"Xe tự đánh lái nhiều hay ít. Toàn phần tự giữ làn, rời làn bị công trường "
+"chắn, và tự rẽ vào các lối ra cùng trạm cân đang mở mà không cần xi-nhan, "
+"kể cả lối ra điểm giao.{full} Một phần bám theo khúc cua nhưng để xe trôi, "
+"còn chuyển làn và tốc độ do bạn lo. Tắt thì xe trôi như xe tải thật. Khúc "
+"cua do bạn lo trừ khi bật hỗ trợ vào cua, và mọi lối ra đều cần xi-nhan và "
+"làn rẽ ra. Ở mức một phần hoặc tắt, {lean}. Tiếng ồn mặt đường phát ra đúng "
+"vị trí của bạn trong làn. Ở mép làn, bạn nghe tiếng lạch cạch khi lốp chạm "
+"gờ giảm tốc, tiếng rung khi lốp nằm hẳn trên đó, và tiếng sỏi khi ra khỏi "
+"mặt đường nhựa. Các dòng âm thanh Dẫn hướng lái và Dẫn hướng làn trong mục "
+"Âm thanh thay đổi hướng cần đánh lái và thứ bị lệch. Thực tế đặt mục này là "
+"tắt, Cân bằng là một phần, Hỗ trợ toàn bộ là toàn phần."
 
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -48712,6 +49003,14 @@ msgid ""
 "your truck. It never buys anything. Hours warnings and readouts work "
 "whether this is on or off."
 msgstr ""
+"Lời khuyên sớm để dừng nghỉ hoặc ngủ khi vẫn còn thời gian, kèm điểm dừng "
+"cuối cùng bạn có thể tới hợp pháp. Khi giọng báo khi lái ở mức Tiêu chuẩn, "
+"một gợi ý phát ra trước cảnh báo giờ lái tiếp theo. Ở mức Ít lời hoặc Chỉ "
+"khẩn cấp thì không có gợi ý. Mục này cũng cảnh báo về luật xích lốp. Tại "
+"bảng đơn hàng, nó cảnh báo khi lô hàng đi qua đường cần xích lốp và gara "
+"của trạm vẫn bán được một bộ cho bạn. Trên đường, nó cảnh báo khi luật xích "
+"lốp đang áp dụng cho xe của bạn. Nó không bao giờ tự mua gì. Cảnh báo và "
+"thông tin giờ lái vẫn hoạt động dù mục này bật hay tắt."
 
 #. one sentence of a longer line
 msgid ""
@@ -49034,7 +49333,7 @@ msgid "Driving gestures"
 msgstr "Cử chỉ khi lái"
 
 msgid "Back."
-msgstr ""
+msgstr "Quay lại."
 
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
@@ -49045,16 +49344,16 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Put it on another gesture first."
-msgstr ""
+msgstr "Hãy gán nó cho một cử chỉ khác trước."
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label} needs a gesture."
-msgstr ""
+msgstr "{label} cần có một cử chỉ."
 
 #. placeholders: {label}
 msgid "{label} needs a gesture. Put it on another gesture first."
-msgstr ""
+msgstr "{label} cần có một cử chỉ. Hãy gán nó cho một cử chỉ khác trước."
 
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
@@ -49062,11 +49361,11 @@ msgstr "{gesture_name} hiện chạy lệnh {label}."
 
 #. placeholders: {gesture_name}, {label}
 msgid " {gesture_name} now runs {label}."
-msgstr ""
+msgstr " {gesture_name} hiện chạy lệnh {label}."
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
-msgstr ""
+msgstr " {label} hiện không có cử chỉ."
 
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
@@ -49165,14 +49464,18 @@ msgid ""
 "Choose the command each gesture runs while driving. The two-finger scrub "
 "always pauses, and cannot be moved."
 msgstr ""
+"Chọn lệnh mà mỗi cử chỉ chạy khi lái xe. Vẽ chữ Z bằng hai ngón tay luôn là "
+"tạm dừng và không đổi được."
 
 msgid "Menu gestures"
-msgstr ""
+msgstr "Cử chỉ trong menu"
 
 msgid ""
 "Choose the command each gesture runs in menus. The two-finger scrub always "
 "goes back, and cannot be moved."
 msgstr ""
+"Chọn lệnh mà mỗi cử chỉ chạy trong menu. Vẽ chữ Z bằng hai ngón tay luôn là "
+"quay lại và không đổi được."
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -49213,11 +49516,15 @@ msgid ""
 "Move up and down to pick a gesture, then confirm it to choose the command "
 "it runs in menus. Go back to leave."
 msgstr ""
+"Di chuyển lên xuống để chọn một cử chỉ, rồi xác nhận để chọn lệnh mà cử chỉ "
+"đó chạy trong menu. Quay lại để thoát."
 
 msgid ""
 "Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
 "the one it has."
 msgstr ""
+"Up và Down để chọn lệnh, Enter để gán lệnh đó cho cử chỉ. Escape giữ lệnh "
+"hiện tại."
 
 msgid "Leaving gesture practice."
 msgstr "Thoát chế độ luyện tập cử chỉ."
@@ -49316,11 +49623,11 @@ msgstr "Vuốt xuống"
 
 #. placeholders: {label}
 msgid "Second finger, hold left: {label}."
-msgstr ""
+msgstr "Ngón thứ hai, giữ bên trái: {label}."
 
 #. placeholders: {label}
 msgid "Second finger, hold right: {label}."
-msgstr ""
+msgstr "Ngón thứ hai, giữ bên phải: {label}."
 
 msgid "Second finger, hold left: steer left."
 msgstr "Ngón thứ hai, giữ bên trái: đánh lái sang trái."
@@ -52207,18 +52514,19 @@ msgstr ""
 #. placeholders: {do_start_engine}
 #. one sentence of a longer line
 msgid "{do_start_engine} to start the engine."
-msgstr ""
+msgstr "{do_start_engine} để nổ máy."
 
 #. placeholders: {do_start_engine}, {do_stop_engine}
 msgid ""
 "{do_start_engine} to start the engine. {do_stop_engine} to stop it once the "
 "truck has stopped."
 msgstr ""
+"{do_start_engine} để nổ máy. {do_stop_engine} để tắt máy khi xe đã dừng."
 
 #. placeholders: {do_stop_engine}
 #. one sentence of a longer line
 msgid "{do_stop_engine} to stop it once the truck has stopped."
-msgstr ""
+msgstr "{do_stop_engine} để tắt máy khi xe đã dừng."
 
 msgid ""
 "Wait for air pressure to reach 100 psi, then swipe up and hold to release "
@@ -52233,12 +52541,15 @@ msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake."
 msgstr ""
+"Chờ áp suất khí nén đạt 100 PSI, rồi {do_accelerate} để nhả phanh đỗ."
 
 #. placeholders: {do_accelerate}
 msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake. Repeated hard braking uses air."
 msgstr ""
+"Chờ áp suất khí nén đạt 100 PSI, rồi {do_accelerate} để nhả phanh đỗ. Phanh "
+"gấp nhiều lần sẽ hao hơi."
 
 msgid ""
 "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
@@ -52249,21 +52560,22 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Lift to coast."
-msgstr ""
+msgstr "Nhấc tay để thả trôi."
 
 #. placeholders: {do_accelerate}
 #. one sentence of a longer line
 msgid "{do_accelerate} to accelerate."
-msgstr ""
+msgstr "{do_accelerate} để tăng tốc."
 
 #. placeholders: {do_accelerate}, {do_brake}
 msgid "{do_accelerate} to accelerate. Lift to coast. {do_brake} to brake."
 msgstr ""
+"{do_accelerate} để tăng tốc. Nhấc tay để thả trôi. {do_brake} để phanh."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "{do_brake} to brake."
-msgstr ""
+msgstr "{do_brake} để phanh."
 
 msgid ""
 "A deep swipe down, about three flicks long, is the hardest stop. Under one "
@@ -52272,6 +52584,7 @@ msgstr ""
 "Vuốt sâu xuống, dài cỡ ba lần vuốt nhanh, là cách dừng gấp nhất. Dưới một "
 "dặm một giờ, thao tác này kéo phanh đỗ."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{a:emergency_brake}} is the hardest stop. Under one mile per hour it sets "
 "the parking brake."
@@ -52288,18 +52601,20 @@ msgstr ""
 #. one sentence of a longer line
 msgid ""
 "A quick swipe or a brake held through the stop keeps the truck stopped."
-msgstr ""
+msgstr "Vuốt nhanh hoặc giữ phanh tới khi xe dừng hẳn sẽ giữ xe đứng yên."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "In automatic, stop fully, lift, then {do_brake} again to reverse."
-msgstr ""
+msgstr "Ở số tự động, dừng hẳn xe, nhấc tay, rồi {do_brake} lại để lùi."
 
 #. placeholders: {do_brake}
 msgid ""
 "In automatic, stop fully, lift, then {do_brake} again to reverse. A quick "
 "swipe or a brake held through the stop keeps the truck stopped."
 msgstr ""
+"Ở số tự động, dừng hẳn xe, nhấc tay, rồi {do_brake} lại để lùi. Vuốt nhanh "
+"hoặc giữ phanh tới khi xe dừng hẳn sẽ giữ xe đứng yên."
 
 msgid ""
 "While reversing, stop with a swipe up and hold, lift, then swipe up and "
@@ -52308,6 +52623,7 @@ msgstr ""
 "Khi đang lùi, dừng lại bằng cách vuốt lên và giữ, nhấc tay, rồi vuốt lên và "
 "giữ lại để tiến tới."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_accelerate}
 msgid ""
 "While reversing, stop with {{a:accelerate}}, lift, then {do_accelerate} "
@@ -52323,20 +52639,22 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "A click and announcement confirm the latch."
-msgstr ""
+msgstr "Tiếng tạch và lời báo xác nhận đã khóa giữ phanh."
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second."
-msgstr ""
+msgstr "Khi bật Phanh giữ tự động, phanh nhẹ, rồi {do_brake} lại nửa giây."
 
 #. placeholders: {do_brake}
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second. A click and announcement confirm the latch."
 msgstr ""
+"Khi bật Phanh giữ tự động, phanh nhẹ, rồi {do_brake} lại nửa giây. Tiếng "
+"tạch và lời báo xác nhận đã khóa giữ phanh."
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -52349,17 +52667,19 @@ msgstr ""
 #. one sentence of a longer line
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down."
-msgstr ""
+msgstr "Với số sàn, {do_shift_up} để lên số, và {do_shift_down} để về số."
 
 #. placeholders: {do_shift_up}, {do_shift_down}
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down. "
 "The shift works the clutch."
 msgstr ""
+"Với số sàn, {do_shift_up} để lên số, và {do_shift_down} để về số. Thao tác "
+"sang số tự lo côn."
 
 #. one sentence of a longer line
 msgid "The shift works the clutch."
-msgstr ""
+msgstr "Thao tác sang số tự lo côn."
 
 msgid ""
 "Slowing in a tall gear takes neutral. A flick up from neutral takes the "
@@ -52368,6 +52688,7 @@ msgstr ""
 "Giảm tốc ở số cao sẽ về số mo. Vuốt nhanh lên từ số mo sẽ vào số hợp với "
 "tốc độ của bạn."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Slowing in a tall gear takes neutral. {{a:shift_up}} from neutral takes the "
 "gear that fits your speed."
@@ -52385,13 +52706,15 @@ msgid ""
 "Neutral, Reverse, and Automatic or manual shifting are under Gears and "
 "engine brake on {control_list}."
 msgstr ""
+"Số mo, Số lùi, và Chuyển số tự động hoặc số sàn nằm trong Số và phanh động "
+"cơ ở {control_list}."
 
 msgid "Hold two fingers to sound the horn."
 msgstr "Chạm giữ hai ngón để bấm còi."
 
 #. placeholders: {do_horn}
 msgid "{do_horn} to sound the horn."
-msgstr ""
+msgstr "{do_horn} để bấm còi."
 
 msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
@@ -52405,13 +52728,15 @@ msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
 "under Gears and engine brake on {control_list}."
 msgstr ""
+"Phanh động cơ mức 1, 2 và 3, cùng Bật hoặc tắt phanh động cơ tự động, nằm "
+"trong Số và phanh động cơ ở {control_list}."
 
 msgid "Double tap to signal for an announced exit or cancel the signal."
 msgstr "Chạm đúp để bật xi-nhan rẽ vào lối ra vừa báo hoặc hủy xi-nhan."
 
 #. placeholders: {do_take_exit}
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
-msgstr ""
+msgstr "{do_take_exit} để bật xi-nhan vào lối ra vừa báo hoặc hủy xi-nhan."
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -52423,23 +52748,25 @@ msgstr ""
 #. placeholders: {do_help}
 #. one sentence of a longer line
 msgid "{do_help} for the wheel's help."
-msgstr ""
+msgstr "{do_help} để nghe trợ giúp tay lái."
 
 #. placeholders: {do_pause}
 #. one sentence of a longer line
 msgid "{do_pause} to pause."
-msgstr ""
+msgstr "{do_pause} để tạm dừng."
 
 #. placeholders: {do_stop_speech}
 #. one sentence of a longer line
 msgid "{do_stop_speech} to stop the driving event voice."
-msgstr ""
+msgstr "{do_stop_speech} để ngắt giọng đọc sự kiện lái xe."
 
 #. placeholders: {do_stop_speech}, {do_pause}, {do_help}
 msgid ""
 "{do_stop_speech} to stop the driving event voice. {do_pause} to pause. "
 "{do_help} for the wheel's help."
 msgstr ""
+"{do_stop_speech} để ngắt giọng đọc sự kiện lái xe. {do_pause} để tạm dừng. "
+"{do_help} để nghe trợ giúp tay lái."
 
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
@@ -52454,6 +52781,8 @@ msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next."
 msgstr ""
+"{do_previous_message} để nghe tin nhắn trước, và {do_next_message} để nghe "
+"tin tiếp theo."
 
 #. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 msgid ""
@@ -52461,12 +52790,16 @@ msgid ""
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
 "tune forward."
 msgstr ""
+"{do_previous_message} để nghe tin nhắn trước, và {do_next_message} để nghe "
+"tin tiếp theo. {do_radio_tune_prev} để dò đài lùi, và {do_radio_tune_next} "
+"để dò đài tới."
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
 #. one sentence of a longer line
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
 msgstr ""
+"{do_radio_tune_prev} để dò đài lùi, và {do_radio_tune_next} để dò đài tới."
 
 msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
@@ -52481,6 +52814,8 @@ msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
 "including the destination. {control_lanes}."
 msgstr ""
+"Giữ làn toàn phần giữ xe ở giữa làn, bám theo khúc cua và tự rẽ vào các lối "
+"ra trên tuyến, kể cả lối ra điểm giao. {control_lanes}."
 
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
@@ -52492,17 +52827,19 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Off leaves steering to you unless curve assistance is enabled."
-msgstr ""
+msgstr "Tắt thì việc đánh lái do bạn lo, trừ khi bật hỗ trợ vào cua."
 
 #. one sentence of a longer line
 msgid "Partial follows bends with gentle drift."
-msgstr ""
+msgstr "Một phần bám theo khúc cua và để xe trôi nhẹ."
 
 #. placeholders: {control_steer}
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
 "curve assistance is enabled. {control_steer}."
 msgstr ""
+"Một phần bám theo khúc cua và để xe trôi nhẹ. Tắt thì việc đánh lái do bạn "
+"lo, trừ khi bật hỗ trợ vào cua. {control_steer}."
 
 msgid ""
 "With partial or off, hold the swipe across the lane line to change lanes. A "
@@ -52514,18 +52851,21 @@ msgstr ""
 #. placeholders: {control_lanes}
 #. one sentence of a longer line
 msgid "With any lane keeping, {control_lanes}."
-msgstr ""
+msgstr "Với mọi mức giữ làn, {control_lanes}."
 
 #. one sentence of a longer line
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes."
 msgstr ""
+"Ở mức một phần hoặc tắt, tiếp tục đánh lái qua vạch kẻ làn để chuyển làn."
 
 #. placeholders: {control_lanes}
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes. "
 "With any lane keeping, {control_lanes}."
 msgstr ""
+"Ở mức một phần hoặc tắt, tiếp tục đánh lái qua vạch kẻ làn để chuyển làn. "
+"Với mọi mức giữ làn, {control_lanes}."
 
 msgid ""
 "Hold one finger still for half a second to straighten the wheel. Your "
@@ -52537,13 +52877,15 @@ msgstr ""
 #. placeholders: {do_straighten}
 #. one sentence of a longer line
 msgid "{do_straighten} to straighten the wheel."
-msgstr ""
+msgstr "{do_straighten} để trả thẳng tay lái."
 
 #. placeholders: {do_straighten}
 msgid ""
 "{do_straighten} to straighten the wheel. Your position within the lane "
 "remains yours to correct."
 msgstr ""
+"{do_straighten} để trả thẳng tay lái. Vị trí của xe trong làn vẫn do bạn tự "
+"chỉnh."
 
 msgid ""
 "Lane locator, under Road and stops on the three-finger tap list, is a soft "
@@ -52558,6 +52900,8 @@ msgid ""
 "Lane locator, under Road and stops on {control_list}, is a soft tock that "
 "follows your place in the lane, with lane keeping partial or off."
 msgstr ""
+"Định vị làn đường, trong Đường và điểm dừng ở {control_list}, là tiếng cốc "
+"nhẹ bám theo vị trí của bạn trong làn khi giữ làn ở mức một phần hoặc tắt."
 
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
@@ -52571,19 +52915,24 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "It is under Road and stops on {control_list}."
-msgstr ""
+msgstr "Mục này nằm trong Đường và điểm dừng ở {control_list}."
 
 #. one sentence of a longer line
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food."
 msgstr ""
+"Khi đang chạy, Điểm dừng nghỉ hỏi bạn dừng để làm gì: đổ nhiên liệu, nghỉ "
+"giải lao, ngủ, đổ nhiên liệu và ngủ, hoặc ăn uống."
 
 #. placeholders: {control_list}
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food. It is under Road and stops on {control_list}."
 msgstr ""
+"Khi đang chạy, Điểm dừng nghỉ hỏi bạn dừng để làm gì: đổ nhiên liệu, nghỉ "
+"giải lao, ngủ, đổ nhiên liệu và ngủ, hoặc ăn uống. Mục này nằm trong Đường "
+"và điểm dừng ở {control_list}."
 
 msgid ""
 "Planning a stop does not signal for it. Double tap to signal for the "
@@ -52597,12 +52946,14 @@ msgid ""
 "Planning a stop does not signal for it. {do_take_exit} to signal for the "
 "announced exit or cancel the signal."
 msgstr ""
+"Lên kế hoạch dừng không tự bật xi-nhan. {do_take_exit} để bật xi-nhan vào "
+"lối ra vừa báo hoặc hủy xi-nhan."
 
 #. placeholders: {do_take_exit}
 #. one sentence of a longer line
 msgid ""
 "{do_take_exit} to signal for the announced exit or cancel the signal."
-msgstr ""
+msgstr "{do_take_exit} để bật xi-nhan vào lối ra vừa báo hoặc hủy xi-nhan."
 
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then double "
@@ -52614,7 +52965,7 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "At the receiver choose Dock and deliver."
-msgstr ""
+msgstr "Tại nơi nhận hàng, chọn Đưa xe vào bến và giao hàng."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
@@ -52622,6 +52973,8 @@ msgid ""
 "Follow the local street and yard guidance, stop at the gate, then "
 "{do_answer_road} to confirm arrival."
 msgstr ""
+"Làm theo chỉ dẫn đường phố và trong bãi, dừng tại cổng, rồi "
+"{do_answer_road} để xác nhận đã tới nơi."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -52629,6 +52982,9 @@ msgid ""
 "{do_answer_road} to confirm arrival. At the receiver choose Dock and "
 "deliver."
 msgstr ""
+"Làm theo chỉ dẫn đường phố và trong bãi, dừng tại cổng, rồi "
+"{do_answer_road} để xác nhận đã tới nơi. Tại nơi nhận hàng, chọn Đưa xe vào "
+"bến và giao hàng."
 
 msgid ""
 "Fully stopped at a route stop, double tap to open its services. Fully "
@@ -52645,6 +53001,8 @@ msgstr ""
 msgid ""
 "Fully stopped at a route stop, {do_answer_road} to open its services."
 msgstr ""
+"Khi đã dừng hẳn tại một điểm dừng trên tuyến, {do_answer_road} để mở các "
+"dịch vụ ở đó."
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -52652,12 +53010,18 @@ msgid ""
 "stopped elsewhere, Rest stop on the list offers emergency sleep on the "
 "shoulder. A nearby stop always comes first."
 msgstr ""
+"Khi đã dừng hẳn tại một điểm dừng trên tuyến, {do_answer_road} để mở các "
+"dịch vụ ở đó. Khi đã dừng hẳn ở nơi khác, Điểm dừng nghỉ trong danh sách "
+"cho phép ngủ khẩn cấp trên lề đường. Điểm dừng gần đó luôn được ưu tiên "
+"trước."
 
 #. one sentence of a longer line
 msgid ""
 "Fully stopped elsewhere, Rest stop on the list offers emergency sleep on "
 "the shoulder."
 msgstr ""
+"Khi đã dừng hẳn ở nơi khác, Điểm dừng nghỉ trong danh sách cho phép ngủ "
+"khẩn cấp trên lề đường."
 
 msgid ""
 "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
@@ -52675,6 +53039,8 @@ msgid ""
 "Lane position, under Road and stops on {control_list}, tells you which "
 "neighboring lanes are available."
 msgstr ""
+"Vị trí làn đường, trong Đường và điểm dừng ở {control_list}, cho biết các "
+"làn bên cạnh có trống hay không."
 
 #. placeholders: {control_list}
 msgid ""
@@ -52682,6 +53048,9 @@ msgid ""
 "stops on {control_list}, tells you which neighboring lanes are available. "
 "Check before changing lanes or returning after a pass."
 msgstr ""
+"Xe xung quanh nhập làn, giảm tốc, vượt và xếp hàng. Vị trí làn đường, trong "
+"Đường và điểm dừng ở {control_list}, cho biết các làn bên cạnh có trống hay "
+"không. Hãy kiểm tra trước khi chuyển làn hoặc trở lại làn sau khi vượt."
 
 msgid ""
 "When a trooper signals you, double tap and brake to a stop for a license "
@@ -52698,6 +53067,8 @@ msgid ""
 "When a trooper signals you, {do_take_exit} and brake to a stop for a "
 "license and logbook check."
 msgstr ""
+"Khi cảnh sát tuần tra ra hiệu cho bạn, {do_take_exit} và phanh dừng xe để "
+"kiểm tra bằng lái và sổ nhật trình."
 
 #. placeholders: {do_take_exit}
 msgid ""
@@ -52705,6 +53076,9 @@ msgid ""
 "license and logbook check. Ignoring the lights escalates to a forced stop "
 "or pursuit."
 msgstr ""
+"Khi cảnh sát tuần tra ra hiệu cho bạn, {do_take_exit} và phanh dừng xe để "
+"kiểm tra bằng lái và sổ nhật trình. Phớt lờ đèn hiệu sẽ dẫn tới bị ép dừng "
+"hoặc bị truy đuổi."
 
 msgid ""
 "At an open scale, slow into its lane and double tap to signal. Stop on the "
@@ -52717,17 +53091,21 @@ msgstr ""
 #. one sentence of a longer line
 msgid "At an open scale, slow into its lane and {do_take_exit} to signal."
 msgstr ""
+"Tại trạm cân đang mở, giảm tốc vào làn của trạm và {do_take_exit} để bật "
+"xi-nhan."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 msgid ""
 "At an open scale, slow into its lane and {do_take_exit} to signal. Stop on "
 "the scale, then {do_answer_road} again to check in."
 msgstr ""
+"Tại trạm cân đang mở, giảm tốc vào làn của trạm và {do_take_exit} để bật "
+"xi-nhan. Dừng trên bàn cân, rồi {do_answer_road} lần nữa để làm thủ tục vào."
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
 msgid "Stop on the scale, then {do_answer_road} again to check in."
-msgstr ""
+msgstr "Dừng trên bàn cân, rồi {do_answer_road} lần nữa để làm thủ tục vào."
 
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
@@ -52744,6 +53122,8 @@ msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
 "under Hours and clock on {control_list}."
 msgstr ""
+"Thời gian đã cầm lái, Khi nào đến giờ nghỉ 30 phút, và Mốc kết thúc ca lái "
+"nằm trong Giờ lái và đồng hồ ở {control_list}."
 
 #. placeholders: {control_list}
 msgid ""
@@ -52751,7 +53131,11 @@ msgid ""
 "under Hours and clock on {control_list}. Check again as traffic or weather "
 "changes."
 msgstr ""
+"Thời gian đã cầm lái, Khi nào đến giờ nghỉ 30 phút, và Mốc kết thúc ca lái "
+"nằm trong Giờ lái và đồng hồ ở {control_list}. Hãy kiểm tra lại khi giao "
+"thông hoặc thời tiết thay đổi."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
 
@@ -52772,6 +53156,8 @@ msgid ""
 "Repeat the last CB chatter, under Radio and CB on {control_list}, repeats "
 "the last chatter with its distance updated."
 msgstr ""
+"Nghe lại tin bộ đàm CB gần nhất, trong Đài phát thanh và CB ở "
+"{control_list}, đọc lại tin gần nhất với khoảng cách đã cập nhật."
 
 #. placeholders: {control_list}
 msgid ""
@@ -52780,6 +53166,10 @@ msgid ""
 "chatter, under Radio and CB on {control_list}, repeats the last chatter "
 "with its distance updated."
 msgstr ""
+"Thuyết minh ven đường là các tin báo không chính thức từ tài xế và có thể "
+"đã cũ. Khi tắt áp dụng giờ lái, sẽ không có tin báo kiểm tra. Nghe lại tin "
+"bộ đàm CB gần nhất, trong Đài phát thanh và CB ở {control_list}, đọc lại "
+"tin gần nhất với khoảng cách đã cập nhật."
 
 msgid ""
 "Why did I get a citation at a weigh station? When an open weigh station is "
@@ -52796,6 +53186,9 @@ msgid ""
 "called, every truck must pull in. {do_take_exit} to signal, stop on the "
 "scale, then {do_answer_road} again to check in."
 msgstr ""
+"Vì sao tôi bị lập biên bản ở trạm cân? Khi có thông báo trạm cân đang mở, "
+"mọi xe tải đều phải vào. {do_take_exit} để bật xi-nhan, dừng trên bàn cân, "
+"rồi {do_answer_road} lần nữa để làm thủ tục vào."
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 #. one sentence of a longer line
@@ -52803,6 +53196,8 @@ msgid ""
 "{do_take_exit} to signal, stop on the scale, then {do_answer_road} again to "
 "check in."
 msgstr ""
+"{do_take_exit} để bật xi-nhan, dừng trên bàn cân, rồi {do_answer_road} lần "
+"nữa để làm thủ tục vào."
 
 msgid ""
 "Why is the limit 55 on a fast highway? Some states hold trucks below the "
@@ -52820,6 +53215,8 @@ msgid ""
 "Posted speed limit, under Speed and cruise on {control_list}, names the "
 "state when it does."
 msgstr ""
+"Giới hạn tốc độ biển báo, trong Tốc độ và ga tự động ở {control_list}, sẽ "
+"nêu tên bang khi có quy định đó."
 
 #. placeholders: {control_list}
 msgid ""
@@ -52827,6 +53224,9 @@ msgid ""
 "car limit. Posted speed limit, under Speed and cruise on {control_list}, "
 "names the state when it does."
 msgstr ""
+"Vì sao giới hạn là 55 trên cao tốc chạy nhanh? Một số bang giữ xe tải dưới "
+"giới hạn của xe con. Giới hạn tốc độ biển báo, trong Tốc độ và ga tự động ở "
+"{control_list}, sẽ nêu tên bang khi có quy định đó."
 
 #. one sentence of a longer line
 msgid "How do I change stations?"
@@ -52837,11 +53237,15 @@ msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
 "right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
+"Làm sao để đổi đài? Khi máy đang chạy, vuốt nhanh ba ngón sang phải hoặc "
+"trái để dò đài. {do_radio} để bật hoặc tắt đài."
 
 #. one sentence of a longer line
 msgid "With the engine running, a three-finger flick right or left tunes."
 msgstr ""
+"Khi máy đang chạy, vuốt nhanh ba ngón sang phải hoặc trái để dò đài."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, {{a:radio_tune_next}} "
@@ -52849,6 +53253,7 @@ msgid ""
 "the radio on or off."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "With the engine running, {{a:radio_tune_next}} tunes forward, and "
@@ -52864,6 +53269,7 @@ msgstr ""
 "dụng Thời tiết trong Ứng dụng tài xế có liệt kê các cảnh báo đang hiệu lực. "
 "Vuốt hai ngón sang trái cũng giúp lùi lại nghe các thông báo gần đây."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Can I hear a weather warning again? With live weather on, the Weather app "
 "under Driver apps lists active alerts. {{a:previous_message}} also steps "
@@ -52875,10 +53281,12 @@ msgid ""
 "A three-finger flick right tunes forward, and a three-finger flick left "
 "tunes backward."
 msgstr ""
+"Vuốt nhanh ba ngón sang phải để dò đài tới, và vuốt nhanh ba ngón sang trái "
+"để dò đài lùi."
 
 #. one sentence of a longer line
 msgid "The radio plays while the engine runs."
-msgstr ""
+msgstr "Đài phát khi máy đang chạy."
 
 #. placeholders: {do_radio}
 msgid ""
@@ -52886,12 +53294,15 @@ msgid ""
 "three-finger flick right tunes forward, and a three-finger flick left tunes "
 "backward."
 msgstr ""
+"Đài phát khi máy đang chạy. {do_radio} để bật hoặc tắt đài. Vuốt nhanh ba "
+"ngón sang phải để dò đài tới, và vuốt nhanh ba ngón sang trái để dò đài lùi."
 
 #. placeholders: {do_radio}
 #. one sentence of a longer line
 msgid "{do_radio} to switch it on or off."
-msgstr ""
+msgstr "{do_radio} để bật hoặc tắt đài."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
@@ -52899,6 +53310,7 @@ msgid ""
 "backward."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
@@ -52910,12 +53322,17 @@ msgid ""
 "radio volume and category. Categories include route music, Freight Fate "
 "stations, favorites, and broadcast or web stations."
 msgstr ""
+"Đài phát thanh và CB trong danh sách chạm ba ngón lưu đài yêu thích và đổi "
+"âm lượng cùng nhóm đài. Các nhóm gồm nhạc theo tuyến, các đài của Freight "
+"Fate, đài yêu thích, và đài phát sóng hoặc đài trên mạng."
 
 #. one sentence of a longer line
 msgid ""
 "Categories include route music, Freight Fate stations, favorites, and "
 "broadcast or web stations."
 msgstr ""
+"Các nhóm gồm nhạc theo tuyến, các đài của Freight Fate, đài yêu thích, và "
+"đài phát sóng hoặc đài trên mạng."
 
 #. placeholders: {control_list}
 #. one sentence of a longer line
@@ -52923,6 +53340,8 @@ msgid ""
 "Radio and CB on {control_list} saves favorites and changes the radio volume "
 "and category."
 msgstr ""
+"Đài phát thanh và CB trong {control_list} lưu đài yêu thích và đổi âm lượng "
+"cùng nhóm đài."
 
 #. placeholders: {control_list}
 msgid ""
@@ -52930,42 +53349,54 @@ msgid ""
 "and category. Categories include route music, Freight Fate stations, "
 "favorites, and broadcast or web stations."
 msgstr ""
+"Đài phát thanh và CB trong {control_list} lưu đài yêu thích và đổi âm lượng "
+"cùng nhóm đài. Các nhóm gồm nhạc theo tuyến, các đài của Freight Fate, đài "
+"yêu thích, và đài phát sóng hoặc đài trên mạng."
 
 msgid "flick left or right to change lanes"
-msgstr ""
+msgstr "vuốt nhanh sang trái hoặc phải để chuyển làn"
 
 msgid "swipe left or right and hold to steer"
-msgstr ""
+msgstr "vuốt sang trái hoặc phải và giữ để đánh lái"
 
 #. placeholders: {do_fuel}
 msgid "To hear fuel and remaining range, {do_fuel}."
-msgstr ""
+msgstr "Để nghe nhiên liệu và tầm chạy còn lại, {do_fuel}."
 
 #. placeholders: {do_speed_limit}
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, "
 "{do_speed_limit}."
 msgstr ""
+"Để nghe giới hạn tốc độ biển báo, vùng tốc độ và bạn đang vượt bao nhiêu, "
+"{do_speed_limit}."
 
 #. placeholders: {do_radio}
 msgid "{do_radio} to switch the radio on or off."
-msgstr ""
+msgstr "{do_radio} để bật hoặc tắt đài."
 
 msgid ""
 "To hear fuel and remaining range, scrub with two fingers to pause, then "
 "open Driving commands, Truck, and Fuel."
 msgstr ""
+"Để nghe nhiên liệu và tầm chạy còn lại, vẽ chữ Z bằng hai ngón tay để tạm "
+"dừng, rồi mở Lệnh lái xe, Xe tải, và Nhiên liệu."
 
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, scrub with "
 "two fingers to pause, then open Driving commands, Speed and cruise, and "
 "Posted speed limit."
 msgstr ""
+"Để nghe giới hạn tốc độ biển báo, vùng tốc độ và bạn đang vượt bao nhiêu, "
+"vẽ chữ Z bằng hai ngón tay để tạm dừng, rồi mở Lệnh lái xe, Tốc độ và ga tự "
+"động, và Giới hạn tốc độ biển báo."
 
 msgid ""
 "Scrub with two fingers to pause, then open Driving commands. Flick to a "
 "command and double tap to run it."
 msgstr ""
+"Vẽ chữ Z bằng hai ngón tay để tạm dừng, rồi mở Lệnh lái xe. Vuốt nhanh tới "
+"một lệnh và chạm đúp để chạy lệnh đó."
 
 msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
@@ -53068,6 +53499,8 @@ msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it."
 msgstr ""
+"Khi máy đang tắt, bạn cũng có thể vuốt nhanh hai ngón sang trái hoặc phải "
+"để nổ máy."
 
 msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
@@ -53215,7 +53648,7 @@ msgstr ""
 "Bản đồ, cùng mục Ứng dụng tài xế."
 
 msgid "Safe speed is under Speed and cruise."
-msgstr ""
+msgstr "Tốc độ an toàn nằm trong Tốc độ và ga tự động."
 
 msgid ""
 "Under Road and stops are Grade, Weather, and Lane position, which also says "
@@ -53438,13 +53871,14 @@ msgstr ""
 "orinks.net trước."
 
 msgid "Checking whether this computer is still signed in to orinks.net."
-msgstr ""
+msgstr "Đang kiểm tra xem máy tính này còn đăng nhập orinks.net không."
 
+# leave empty: a worker name for the log, never spoken
 msgid "guest-account-check"
 msgstr ""
 
 msgid "Could not check your orinks.net sign-in. Try again."
-msgstr ""
+msgstr "Không thể kiểm tra đăng nhập orinks.net của bạn. Hãy thử lại."
 
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr ""
@@ -53454,9 +53888,11 @@ msgid ""
 "orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
 "or set up your account again."
 msgstr ""
+"orinks.net không còn chấp nhận lần đăng nhập này. Hãy chọn Lái trực tuyến "
+"với tư cách khách, hoặc thiết lập lại tài khoản."
 
 msgid "Could not remove the old sign-in from this computer. Try again."
-msgstr ""
+msgstr "Không thể xóa lần đăng nhập cũ khỏi máy tính này. Hãy thử lại."
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -53700,7 +54136,7 @@ msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "Nghe tên khách của bạn hoặc xin orinks.net một tên mới."
 
 msgid "Check whether this computer is still signed in to orinks.net."
-msgstr ""
+msgstr "Kiểm tra xem máy tính này còn đăng nhập orinks.net không."
 
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
@@ -53791,10 +54227,10 @@ msgstr ""
 "cần hồ sơ tài xế."
 
 msgid "Delete account"
-msgstr ""
+msgstr "Xóa tài khoản"
 
 msgid "Start deleting your orinks.net account and cloud backups."
-msgstr ""
+msgstr "Bắt đầu xóa tài khoản orinks.net và các bản sao lưu đám mây."
 
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
@@ -53835,21 +54271,23 @@ msgstr ""
 
 #. placeholders: {clipboard_note}
 msgid "Opening the account deletion page in your browser.{clipboard_note}"
-msgstr ""
+msgstr "Đang mở trang xóa tài khoản trên trình duyệt.{clipboard_note}"
 
 #. one sentence of a longer line
 msgid "Careers saved on your device stay there."
-msgstr ""
+msgstr "Các sự nghiệp lưu trên thiết bị vẫn được giữ lại."
 
 #. one sentence of a longer line
 msgid "Confirm deletion in your browser."
-msgstr ""
+msgstr "Hãy xác nhận việc xóa trên trình duyệt."
 
 #. one sentence of a longer line
 msgid ""
 "Deleting your orinks.net account permanently removes its online data, "
 "including your cloud backups."
 msgstr ""
+"Xóa tài khoản orinks.net sẽ xóa vĩnh viễn dữ liệu trực tuyến của tài khoản, "
+"kể cả các bản sao lưu đám mây."
 
 #. placeholders: {current}
 msgid ""
@@ -53857,9 +54295,12 @@ msgid ""
 "including your cloud backups. Careers saved on your device stay there. "
 "Confirm deletion in your browser. {current}"
 msgstr ""
+"Xóa tài khoản orinks.net sẽ xóa vĩnh viễn dữ liệu trực tuyến của tài khoản, "
+"kể cả các bản sao lưu đám mây. Các sự nghiệp lưu trên thiết bị vẫn được giữ "
+"lại. Hãy xác nhận việc xóa trên trình duyệt. {current}"
 
 msgid "Open account deletion page"
-msgstr ""
+msgstr "Mở trang xóa tài khoản"
 
 msgid "Connect to orinks.net"
 msgstr "Kết nối tới orinks.net"
@@ -55193,21 +55634,27 @@ msgid ""
 "text field: touch it to hear what you typed. Flick up or down anywhere to "
 "move the cursor through it. Flick down with two fingers to cancel."
 msgstr ""
+"Bàn phím nằm ở cuối màn hình, cùng các hàng như bàn phím của điện thoại, "
+"hàng số ở trên cùng. Lướt ngón tay để tìm phím, nhấc tay để gõ phím đó. "
+"Phím Xóa ở cuối bên phải hàng thứ tư, Xong ở cuối bên phải hàng dưới cùng. "
+"Phía trên bàn phím là ô văn bản: chạm vào để nghe những gì bạn đã gõ. Vuốt "
+"nhanh lên hoặc xuống ở bất kỳ đâu để di chuyển con trỏ trong ô. Vuốt nhanh "
+"hai ngón xuống để hủy."
 
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 msgid "Symbols"
-msgstr ""
+msgstr "Ký hiệu"
 
 msgid "Letters"
-msgstr ""
+msgstr "Chữ cái"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Done"
-msgstr ""
+msgstr "Xong"
 
 msgid ""
 "Type with the on-screen keyboard. In the text field, choose Characters in "
@@ -55273,34 +55720,34 @@ msgid "Empty."
 msgstr "Trống."
 
 msgid "Beginning of field"
-msgstr ""
+msgstr "Đầu ô"
 
 msgid "End of field"
-msgstr ""
+msgstr "Cuối ô"
 
 #. placeholders: {passed}
 msgid "{passed}, beginning of field"
-msgstr ""
+msgstr "{passed}, đầu ô"
 
 #. placeholders: {passed}
 msgid "{passed}, end of field"
-msgstr ""
+msgstr "{passed}, cuối ô"
 
 msgid "Text field"
-msgstr ""
+msgstr "Ô văn bản"
 
 #. placeholders: {label}
 msgid "{label}, empty"
-msgstr ""
+msgstr "{label}, trống"
 
 msgid "Shift on"
-msgstr ""
+msgstr "Bật Shift"
 
 msgid "Shift off"
-msgstr ""
+msgstr "Tắt Shift"
 
 msgid "Numbers and symbols"
-msgstr ""
+msgstr "Số và ký hiệu"
 
 msgid ""
 "Left and right arrows review letters, Home and End jump to the ends. Enter "
@@ -55444,6 +55891,7 @@ msgstr "Không có ghi chú thay đổi nào được cung cấp."
 msgid "What's new in {title}."
 msgstr "Có gì mới trong {title}."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {title}, {notes}
 msgid ""
 "What's new in {title}. {notes} lines. "
@@ -55457,10 +55905,12 @@ msgstr ""
 msgid "{notes} lines."
 msgstr "{notes} dòng."
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read line by "
@@ -55619,11 +56069,12 @@ msgid ""
 "Downloading {title}{size}. The game restarts when the download finishes. "
 "{back} to cancel."
 msgstr ""
+"Đang tải {title}{size}. Game sẽ khởi động lại khi tải xong. {back} để hủy."
 
 #. placeholders: {back}
 #. one sentence of a longer line
 msgid "{back} to cancel."
-msgstr ""
+msgstr "{back} để hủy."
 
 #. placeholders: {title}, {size}
 msgid ""
@@ -56338,9 +56789,6 @@ msgstr "{count} dặm"
 
 msgid "{count} mile"
 msgstr "{count} dặm"
-
-msgid "{count} kilometers"
-msgstr "{count} kilômét"
 
 msgid "{count} kilometer"
 msgstr "{count} kilômét"
@@ -57429,259 +57877,259 @@ msgstr "Đã tới nút giao đi {target}."
 
 #. Locked dispatch-board row prefix (replaces "Job " on locked loads).
 msgid "Locked job {index} of {count}"
-msgstr ""
+msgstr "Đơn hàng bị khóa {index} trên {count}"
 
 #. Career summary carrier and business status clauses.
 msgid "{carrier} company driver"
-msgstr ""
+msgstr "tài xế hãng {carrier}"
 
 msgid "{carrier} leased-on owner-operator"
-msgstr ""
+msgstr "chủ xe hợp đồng cho hãng {carrier}"
 
 msgid "{carrier} own authority"
-msgstr ""
+msgstr "{carrier}, giấy phép vận tải riêng"
 
 #. Closing distance to a facility gate on local street approaches.
 msgid "{distance} to the gate at {facility}."
-msgstr ""
+msgstr "Còn {distance} tới cổng {facility}."
 
 #. Highway exit announcements assembled from exit ref, route, and destination.
 msgid "Exit {exit} for {route} toward {dest} now."
-msgstr ""
+msgstr "Lối ra {exit} vào {route} hướng {dest}, ngay bây giờ."
 
 msgid "Exit {exit} for {route} now."
-msgstr ""
+msgstr "Lối ra {exit} vào {route}, ngay bây giờ."
 
 msgid "Exit {exit} toward {dest} now."
-msgstr ""
+msgstr "Lối ra {exit} hướng {dest}, ngay bây giờ."
 
 msgid "Exit {exit} for {route} toward {dest}"
-msgstr ""
+msgstr "Lối ra {exit} vào {route} hướng {dest}"
 
 msgid "Exit {exit} for {route}"
-msgstr ""
+msgstr "Lối ra {exit} vào {route}"
 
 msgid "Exit {exit} toward {dest}"
-msgstr ""
+msgstr "Lối ra {exit} hướng {dest}"
 
 #. Route summary with lane description appended.
 msgid "{distance} via {highway}, {legs} legs, terrain {terrain}, {lanes}"
-msgstr ""
+msgstr "{distance} qua {highway}, {legs} chặng, địa hình {terrain}, {lanes}"
 
 msgid "{distance} via {highway}, {legs} leg, terrain {terrain}, {lanes}"
-msgstr ""
+msgstr "{distance} qua {highway}, {legs} chặng, địa hình {terrain}, {lanes}"
 
 #. Owner-operator and settlement charge items.
 msgid "maintenance reserve {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng bảo dưỡng {amount} đô la"
 
 msgid "trailer program {amount} dollars"
-msgstr ""
+msgstr "chương trình rơ-moóc {amount} đô la"
 
 msgid "owned trailer reserve {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng rơ-moóc sở hữu {amount} đô la"
 
 msgid "truck payment reserve {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng trả góp xe {amount} đô la"
 
 msgid "settlement service fee {amount} dollars"
-msgstr ""
+msgstr "phí dịch vụ quyết toán {amount} đô la"
 
 msgid "weigh station transponder subscription {amount} dollars"
-msgstr ""
+msgstr "thuê bao thiết bị qua trạm tự động {amount} đô la"
 
 msgid "authority compliance reserve {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng tuân thủ giấy phép {amount} đô la"
 
 msgid "billing fee {amount} dollars"
-msgstr ""
+msgstr "phí lập hóa đơn {amount} đô la"
 
 msgid "insurance reserve {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng bảo hiểm {amount} đô la"
 
 msgid ""
 "insurance reserve, surcharged for your driving record {amount} dollars"
-msgstr ""
+msgstr "quỹ dự phòng bảo hiểm, phụ phí do hồ sơ vi phạm {amount} đô la"
 
 msgid "carrier-authorized unloading service {amount} dollars"
-msgstr ""
+msgstr "dịch vụ dỡ hàng được hãng cho phép {amount} đô la"
 
 msgid "required trailer washout {amount} dollars"
-msgstr ""
+msgstr "rửa rơ-moóc bắt buộc {amount} đô la"
 
 msgid "ferry fare {amount} dollars"
-msgstr ""
+msgstr "vé phà {amount} đô la"
 
 #. Trailer program requirement with two or three alternatives joined by "or".
 msgid "Requires {first}, or {second} trailer program."
-msgstr ""
+msgstr "Cần chương trình rơ-moóc {first} hoặc {second}."
 
 msgid "Requires {first}, {second}, or {third} trailer program."
-msgstr ""
+msgstr "Cần chương trình rơ-moóc {first}, {second} hoặc {third}."
 
 #. Truck-stop brand specialty line.
 msgid "{brand} specialty: {items}"
-msgstr ""
+msgstr "Đặc sản của {brand}: {items}"
 
 msgid "game room"
-msgstr ""
+msgstr "phòng trò chơi"
 
 #. Radio selection and format/signal terms.
 msgid "Selected {station}, {format}, {signal}."
-msgstr ""
+msgstr "Đã chọn {station}, {format}, {signal}."
 
 msgid "news"
-msgstr ""
+msgstr "tin tức"
 
 msgid "weak signal"
-msgstr ""
+msgstr "sóng yếu"
 
 #. Driving record and online profile safety counts.
 msgid "{count} citations"
-msgstr ""
+msgstr "{count} biên bản phạt"
 
 msgid "{count} citation"
-msgstr ""
+msgstr "{count} biên bản phạt"
 
 msgid "{count} serious violations"
-msgstr ""
+msgstr "{count} vi phạm nghiêm trọng"
 
 msgid "{count} serious violation"
-msgstr ""
+msgstr "{count} vi phạm nghiêm trọng"
 
 msgid "{count} major offenses"
-msgstr ""
+msgstr "{count} vi phạm đặc biệt nghiêm trọng"
 
 msgid "{count} major offense"
-msgstr ""
+msgstr "{count} vi phạm đặc biệt nghiêm trọng"
 
 msgid "{count} safety incidents"
-msgstr ""
+msgstr "{count} sự cố an toàn"
 
 msgid "{count} safety incident"
-msgstr ""
+msgstr "{count} sự cố an toàn"
 
 msgid "{count} carrier terminations"
-msgstr ""
+msgstr "{count} lần bị hãng chấm dứt hợp đồng"
 
 msgid "{count} carrier termination"
-msgstr ""
+msgstr "{count} lần bị hãng chấm dứt hợp đồng"
 
 msgid "{count} repossessions"
-msgstr ""
+msgstr "{count} lần bị thu hồi xe"
 
 msgid "{count} repossession"
-msgstr ""
+msgstr "{count} lần bị thu hồi xe"
 
 msgid "{count} out-of-service orders"
-msgstr ""
+msgstr "{count} lệnh đình chỉ lưu hành"
 
 msgid "{count} out-of-service order"
-msgstr ""
+msgstr "{count} lệnh đình chỉ lưu hành"
 
 msgid "{count} crashes"
-msgstr ""
+msgstr "{count} tai nạn"
 
 msgid "{count} crash"
-msgstr ""
+msgstr "{count} tai nạn"
 
 msgid "{count} cargo claims"
-msgstr ""
+msgstr "{count} khiếu nại hàng hóa"
 
 msgid "{count} cargo claim"
-msgstr ""
+msgstr "{count} khiếu nại hàng hóa"
 
 msgid "{count} preventable equipment damage incidents"
-msgstr ""
+msgstr "{count} sự cố hư hỏng thiết bị có thể tránh được"
 
 msgid "{count} preventable equipment damage incident"
-msgstr ""
+msgstr "{count} sự cố hư hỏng thiết bị có thể tránh được"
 
 msgid "{first} and {second} in the last 30 days"
-msgstr ""
+msgstr "{first} và {second} trong 30 ngày qua"
 
 #. Route origin to destination summary.
 msgid "Route: {origin_city} to {destination_city}"
-msgstr ""
+msgstr "Tuyến: {origin_city} tới {destination_city}"
 
 msgid "Route: {origin_city} to {destination_city}."
-msgstr ""
+msgstr "Tuyến: {origin_city} tới {destination_city}."
 
 #. Curve pacenotes and coming-up preview clauses.
 msgid "Hairpin left, {distance}."
-msgstr ""
+msgstr "Cua tay áo trái, {distance}."
 
 msgid "Hairpin right, {distance}."
-msgstr ""
+msgstr "Cua tay áo phải, {distance}."
 
 msgid "Sharp left, {distance}."
-msgstr ""
+msgstr "Cua gắt trái, {distance}."
 
 msgid "Sharp right, {distance}."
-msgstr ""
+msgstr "Cua gắt phải, {distance}."
 
 msgid "Curve left, {distance}."
-msgstr ""
+msgstr "Cua vừa trái, {distance}."
 
 msgid "Curve right, {distance}."
-msgstr ""
+msgstr "Cua vừa phải, {distance}."
 
 msgid "Gentle bend left, {distance}."
-msgstr ""
+msgstr "Cua nhẹ trái, {distance}."
 
 msgid "Gentle bend right, {distance}."
-msgstr ""
+msgstr "Cua nhẹ phải, {distance}."
 
 msgid "Hairpin left"
-msgstr ""
+msgstr "Cua tay áo trái"
 
 msgid "Hairpin right"
-msgstr ""
+msgstr "Cua tay áo phải"
 
 msgid "Sharp left"
-msgstr ""
+msgstr "Cua gắt trái"
 
 msgid "Sharp right"
-msgstr ""
+msgstr "Cua gắt phải"
 
 msgid "Curve left"
-msgstr ""
+msgstr "Cua vừa trái"
 
 msgid "Curve right"
-msgstr ""
+msgstr "Cua vừa phải"
 
 msgid "Gentle bend left"
-msgstr ""
+msgstr "Cua nhẹ trái"
 
 msgid "Gentle bend right"
-msgstr ""
+msgstr "Cua nhẹ phải"
 
 msgid "hairpin left in {distance}"
-msgstr ""
+msgstr "cua tay áo trái sau {distance}"
 
 msgid "hairpin right in {distance}"
-msgstr ""
+msgstr "cua tay áo phải sau {distance}"
 
 msgid "sharp left in {distance}"
-msgstr ""
+msgstr "cua gắt trái sau {distance}"
 
 msgid "sharp right in {distance}"
-msgstr ""
+msgstr "cua gắt phải sau {distance}"
 
 msgid "curve left in {distance}"
-msgstr ""
+msgstr "cua vừa trái sau {distance}"
 
 msgid "curve right in {distance}"
-msgstr ""
+msgstr "cua vừa phải sau {distance}"
 
 msgid "gentle bend left in {distance}"
-msgstr ""
+msgstr "cua nhẹ trái sau {distance}"
 
 msgid "gentle bend right in {distance}"
-msgstr ""
+msgstr "cua nhẹ phải sau {distance}"
 
 msgid "advise {speed}"
-msgstr ""
+msgstr "khuyến nghị {speed}"
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
@@ -57689,42 +58137,42 @@ msgstr "Độ dốc {grade} phần trăm, {direction} trong {distance} nữa."
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
-msgstr ""
+msgstr "{status} từ {clock} tại {location}."
 
 msgid "{status} since {clock}."
-msgstr ""
+msgstr "{status} từ {clock}."
 
 msgid "{highway} from {origin_city} to {destination_city}"
-msgstr ""
+msgstr "{highway} từ {origin_city} tới {destination_city}"
 
 msgid "On duty, not driving"
-msgstr ""
+msgstr "Đang làm việc, không lái xe"
 
 msgid "not driving"
-msgstr ""
+msgstr "không lái xe"
 
 #. Co-driver roadside outcome sentences.
 msgid "The trooper lets {driver} off with a warning."
-msgstr ""
+msgstr "Cảnh sát tuần tra chỉ cảnh cáo {driver}."
 
 msgid "Police let {driver} off with a warning."
-msgstr ""
+msgstr "Cảnh sát chỉ cảnh cáo {driver}."
 
 #. Speech verbosity and following-gap setting phrases.
 msgid "urgent only"
-msgstr ""
+msgstr "chỉ khẩn cấp"
 
 msgid "1 and a half seconds"
-msgstr ""
+msgstr "1 giây rưỡi"
 
 msgid "2 and a half seconds"
-msgstr ""
+msgstr "2 giây rưỡi"
 
 msgid "3 and a half seconds"
-msgstr ""
+msgstr "3 giây rưỡi"
 
 msgid "4 and a half seconds"
-msgstr ""
+msgstr "4 giây rưỡi"
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
@@ -57740,30 +58188,30 @@ msgid "Westbound."
 msgstr "Hướng tây."
 
 msgid "On {highway} North."
-msgstr ""
+msgstr "Trên {highway} hướng Bắc."
 
 msgid "On {highway} South."
-msgstr ""
+msgstr "Trên {highway} hướng Nam."
 
 msgid "On {highway} East."
-msgstr ""
+msgstr "Trên {highway} hướng Đông."
 
 msgid "On {highway} West."
-msgstr ""
+msgstr "Trên {highway} hướng Tây."
 
 #. Live weather observation age.
 msgid "{count} minutes old"
-msgstr ""
+msgstr "cách đây {count} phút"
 
 msgid "1 minute old"
-msgstr ""
+msgstr "cách đây 1 phút"
 
 msgid "less than a minute old"
-msgstr ""
+msgstr "cách đây chưa tới một phút"
 
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
-msgstr ""
+msgstr "Nhận hàng tại {facility}, {remaining}."
 
 #. What a second finger does while a pedal is held, as the second-finger
 #. gesture's name fills it into "a second-finger {motion} while holding
@@ -57783,21 +58231,270 @@ msgstr "vuốt nhanh sang trái"
 msgid "flick right"
 msgstr "vuốt nhanh sang phải"
 
+#. A carrier's longest load in kilometers: the start rows say these with
+#. the miles in the source swapped for the player's unit.
+msgid "Mostly {specialty}, with loads of up to {max} kilometers."
+msgstr "Chủ yếu là {specialty}, đơn hàng dài tới {max} kilômét."
+
+msgid ""
+"Dispatch leans toward {specialty} and offers loads of up to {max} "
+"kilometers.{needs} {equipment}"
+msgstr ""
+"Điều phối nghiêng về {specialty} và giao đơn hàng dài tới {max} "
+"kilômét.{needs} {equipment}"
+
+msgid ""
+"A national company-driver start. Dispatch leans toward {specialty} and "
+"offers loads of up to {max} kilometers.{needs} {equipment}"
+msgstr ""
+"Khởi đầu làm tài xế hãng toàn quốc. Điều phối nghiêng về {specialty} và "
+"giao đơn hàng dài tới {max} kilômét.{needs} {equipment}"
+
+msgid "Loads of up to {max} kilometers in {area}."
+msgstr "Đơn hàng dài tới {max} kilômét trong {area}."
+
+msgid ""
+"Loads of up to {max} kilometers in {area}. Longer runs leave {state} by "
+"road as your level rises."
+msgstr ""
+"Lô hàng tối đa {max} kilômét trong {area}. Khi lên cấp, các chuyến dài hơn "
+"sẽ chạy đường bộ ra khỏi {state}."
+
+msgid "Dispatch offers loads of up to {max} kilometers."
+msgstr "Điều phối giao đơn hàng dài tới {max} kilômét."
+
+msgid ""
+"Dispatch offers loads of up to {max} kilometers, and longer runs out of "
+"{state} and back as your level rises."
+msgstr ""
+"Điều phối giao lô hàng tối đa {max} kilômét, và khi lên cấp sẽ có các "
+"chuyến dài hơn ra khỏi {state} rồi quay về."
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers. {equipment}"
+msgstr ""
+"Khởi đầu làm tài xế hãng {tier} tại {area}. Điều phối giao đơn hàng dài tới "
+"{max} kilômét. {equipment}"
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers, and longer runs out of {state} and back as your level "
+"rises. {equipment}"
+msgstr ""
+"Khởi đầu tài xế hãng {tier} tại {area}. Điều phối giao lô hàng tối đa {max} "
+"kilômét, và khi lên cấp sẽ có các chuyến dài hơn ra khỏi {state} rồi quay "
+"về. {equipment}"
+
+#. Where a radio station's listing came from, as the radio status reads it.
+msgid "Source: community radio directory."
+msgstr "Nguồn: danh bạ đài phát thanh cộng đồng."
+
+msgid "Source: community radio directory, FCC transmitter site."
+msgstr "Nguồn: danh bạ đài phát thanh cộng đồng, vị trí máy phát theo FCC."
+
+msgid "Source: community radio directory, Canadian transmitter site."
+msgstr "Nguồn: danh bạ đài phát thanh cộng đồng, vị trí máy phát ở Canada."
+
+#. Carrier lane areas and specialty freight, read from the carrier data
+#. into the start rows ("Loads of up to 600 miles in {area}.").
+msgid ""
+"Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, "
+"Fairbanks, Tok, and Deadhorse on the Dalton Highway"
+msgstr ""
+"Alaska, giữa Anchorage, thung lũng Mat-Su, bán đảo Kenai, Valdez, "
+"Fairbanks, Tok và Deadhorse trên Dalton Highway"
+
+msgid "Anchorage, the Mat-Su valley, and Seward"
+msgstr "Anchorage, thung lũng Mat-Su và Seward"
+
+msgid ""
+"California, from the Los Angeles basin through the Central Valley to Reno"
+msgstr "California, từ lưu vực Los Angeles qua Central Valley tới Reno"
+
+msgid "Chicagoland"
+msgstr "vùng Chicagoland"
+
+msgid "Dallas and Fort Worth"
+msgstr "Dallas và Fort Worth"
+
+msgid ""
+"Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+msgstr "Georgia và Alabama, giữa cảng Savannah, Atlanta và Birmingham"
+
+msgid "Hampton Roads"
+msgstr "vùng Hampton Roads"
+
+msgid "Iowa, central Illinois and St. Louis"
+msgstr "Iowa, miền trung Illinois và St. Louis"
+
+msgid "Laredo and its border crossings"
+msgstr "Laredo và các cửa khẩu biên giới của nó"
+
+msgid "Maine, Vermont and upstate New York"
+msgstr "Maine, Vermont và miền bắc bang New York"
+
+# same as English
+msgid "Memphis"
+msgstr "Memphis"
+
+msgid "Michigan, northern Indiana and northwest Ohio"
+msgstr "Michigan, miền bắc Indiana và tây bắc Ohio"
+
+msgid "Montana, Wyoming and the Black Hills"
+msgstr "Montana, Wyoming và Black Hills"
+
+msgid "New England and the upper Hudson"
+msgstr "New England và thượng lưu Hudson"
+
+msgid "Saskatchewan and Manitoba"
+msgstr "Saskatchewan và Manitoba"
+
+msgid "Seattle and Tacoma"
+msgstr "Seattle và Tacoma"
+
+msgid "Southern California and Arizona"
+msgstr "Nam California và Arizona"
+
+msgid "West Texas and the Permian Basin"
+msgstr "Tây Texas và lưu vực Permian"
+
+msgid "Wisconsin, central Minnesota and the Upper Peninsula"
+msgstr "Wisconsin, miền trung Minnesota và Upper Peninsula"
+
+msgid "greater Atlanta"
+msgstr "vùng đô thị Atlanta"
+
+msgid "greater Detroit"
+msgstr "vùng đô thị Detroit"
+
+msgid "greater Houston"
+msgstr "vùng đô thị Houston"
+
+msgid "greater Kansas City"
+msgstr "vùng đô thị Kansas City"
+
+msgid "greater Miami"
+msgstr "vùng đô thị Miami"
+
+msgid "greater Montreal"
+msgstr "vùng đô thị Montreal"
+
+msgid "greater Toronto"
+msgstr "vùng đô thị Toronto"
+
+msgid "greater Vancouver"
+msgstr "vùng đô thị Vancouver"
+
+msgid "northern California and northern Nevada"
+msgstr "Bắc California và bắc Nevada"
+
+msgid "northern Ontario"
+msgstr "Bắc Ontario"
+
+msgid "refrigerated freight"
+msgstr "hàng đông lạnh"
+
+msgid "southern Ontario"
+msgstr "Nam Ontario"
+
+msgid "steel, machinery and lumber"
+msgstr "thép, máy móc và gỗ xẻ"
+
+msgid "the Atlantic provinces"
+msgstr "các tỉnh vùng Đại Tây Dương"
+
+msgid "the Carolina and Virginia coast"
+msgstr "vùng bờ biển Carolina và Virginia"
+
+msgid "the Carolinas and Virginia"
+msgstr "hai bang Carolina và Virginia"
+
+msgid "the Cascades, from Puget Sound to central Oregon"
+msgstr "vùng Cascades, từ Puget Sound tới miền trung Oregon"
+
+msgid "the Dakotas and Nebraska"
+msgstr "hai bang Dakota và Nebraska"
+
+msgid "the Florida Gulf Coast"
+msgstr "vùng Bờ Vịnh Florida"
+
+msgid "the Florida peninsula and south Georgia"
+msgstr "bán đảo Florida và nam Georgia"
+
+msgid "the Four Corners and southern Colorado"
+msgstr "vùng Four Corners và nam Colorado"
+
+msgid "the Front Range and the high plains, from Colorado to Montana"
+msgstr "vùng Front Range và cao nguyên, từ Colorado tới Montana"
+
+msgid "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+msgstr "Đại Bồn Địa, giữa Salt Lake City, Boise và Las Vegas"
+
+msgid "the Los Angeles basin and the Inland Empire"
+msgstr "lưu vực Los Angeles và Inland Empire"
+
+msgid ""
+"the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the "
+"Chesapeake"
+msgstr ""
+"vùng Trung Đại Tây Dương, từ các cảng New Jersey qua Pennsylvania tới "
+"Chesapeake"
+
+msgid "the Mid-South around Memphis, Little Rock, and Nashville"
+msgstr "vùng Trung Nam quanh Memphis, Little Rock và Nashville"
+
+msgid "the New York and New Jersey port"
+msgstr "cảng New York và New Jersey"
+
+msgid "the North"
+msgstr "miền Bắc"
+
+msgid "the Ohio Valley and the lower Great Lakes"
+msgstr "thung lũng Ohio và vùng hạ Ngũ Đại Hồ"
+
+msgid "the Port of Baltimore"
+msgstr "cảng Baltimore"
+
+msgid "the Port of Philadelphia and South Jersey"
+msgstr "cảng Philadelphia và South Jersey"
+
+msgid "the Port of Savannah"
+msgstr "cảng Savannah"
+
+msgid "the San Francisco Bay Area"
+msgstr "vùng Vịnh San Francisco"
+
+msgid "the Texas Triangle and the Rio Grande Valley"
+msgstr "Tam giác Texas và thung lũng Rio Grande"
+
+msgid "the Texas and Louisiana Gulf Coast"
+msgstr "vùng Bờ Vịnh Texas và Louisiana"
+
+msgid ""
+"the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the "
+"Upper Peninsula"
+msgstr ""
+"vùng Thượng Trung Tây, từ hai bang Dakota qua Minnesota và Wisconsin tới "
+"Upper Peninsula"
+
+msgid "the central Gulf Coast"
+msgstr "vùng giữa Bờ Vịnh"
+
+msgid "the central plains around Kansas City, Omaha, and Wichita"
+msgstr "vùng đồng bằng trung tâm quanh Kansas City, Omaha và Wichita"
+
+msgid "the desert Southwest"
+msgstr "vùng sa mạc Tây Nam"
+
+msgid "the lower 48"
+msgstr "48 bang lục địa"
+
+msgid "the southern plains of Oklahoma and the Texas Panhandle"
+msgstr "vùng đồng bằng phía nam Oklahoma và Texas Panhandle"
+
 msgid "Double tap to finish now."
 msgstr ""
-
-#~ msgid ""
-#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
-#~ "down, and a hit against the gate."
-#~ msgstr ""
-#~ "Tiếng chân đàn bò sau cabin: yên ổn, bồn chồn, giẫm loạn, một con ngã, và "
-#~ "một cú húc vào cửa."
-
-#~ msgid ""
-#~ "That clatter is the cattle losing their footing. Brake and steer more "
-#~ "gently."
-#~ msgstr ""
-#~ "Tiếng lách cách đó là bò đang loạng choạng. Phanh và đánh lái nhẹ nhàng hơn."
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "Tiếng mưa, gió, tuyết và sấm tự nghe là nhận ra ngay."
@@ -57815,6 +58512,10 @@ msgstr ""
 
 #~ msgid "The fan, right after the key that set it."
 #~ msgstr "Quạt, ngay sau phím chỉnh nó."
+
+#~ msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
+#~ msgstr ""
+#~ "Tiếng công tắc chia dải số chồng lên khi sang số tay từ số 5 lên số 6."
 
 #~ msgid ""
 #~ "The wipers at the speed you or Automatic wipers set: texture, not a "
@@ -57846,6 +58547,19 @@ msgstr ""
 
 #~ msgid "A vehicle near the cab sounds like one, where it is."
 #~ msgstr "Xe chạy gần buồng lái phát ra đúng tiếng xe ở hướng đó."
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Tiếng chân đàn bò sau cabin: yên ổn, bồn chồn, giẫm loạn, một con ngã, và "
+#~ "một cú húc vào cửa."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr ""
+#~ "Tiếng lách cách đó là bò đang loạng choạng. Phanh và đánh lái nhẹ nhàng hơn."
 
 #~ msgid ""
 #~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
@@ -57898,6 +58612,18 @@ msgstr ""
 #~ msgid "Units, transmission, volumes, weather, voices, and pacing."
 #~ msgstr "Đơn vị đo, hộp số, âm lượng, thời tiết, giọng đọc và nhịp độ chạy."
 
+#~ msgid "Driving voice pan: {pan_label}"
+#~ msgstr "Vị trí giọng đọc khi lái: {pan_label}"
+
+#~ msgid ""
+#~ "Where the driving event voice sits in stereo, from 100 percent left through "
+#~ "center to 100 percent right. Applies to driving announcements when the "
+#~ "driving voice supports stereo panning."
+#~ msgstr ""
+#~ "Vị trí của giọng đọc sự kiện lái xe trong âm thanh nổi, từ 100 phần trăm "
+#~ "bên trái qua giữa tới 100 phần trăm bên phải. Áp dụng cho thông báo khi lái "
+#~ "nếu giọng đọc khi lái hỗ trợ chỉnh vị trí âm thanh nổi."
+
 #~ msgid "Engine sound: {engine_voice}"
 #~ msgstr "Âm thanh động cơ: {engine_voice}"
 
@@ -57909,6 +58635,31 @@ msgstr ""
 #~ "Thực tế là tiếng động cơ thu từ cabin xe tải đang chạy thật, biến thiên "
 #~ "theo vòng tua máy. Cổ điển là âm thanh động cơ nguyên bản. Thay đổi có tác "
 #~ "dụng ngay lập tức, kể cả khi đang lái."
+
+#~ msgid "Opening {label}."
+#~ msgstr "Đang mở {label}."
+
+#~ msgid "Garage: fuel {price_text}, this week's price"
+#~ msgstr "Gara: nhiên liệu {price_text}, giá tuần này"
+
+#~ msgid "Garage: fuel {price_text}"
+#~ msgstr "Gara: nhiên liệu {price_text}"
+
+#~ msgid ", this week's price"
+#~ msgstr ", giá tuần này"
+
+#~ msgid "this week's price"
+#~ msgstr "giá tuần này"
+
+#~ msgid "Garage: fuel {diesel_price_text}{live}"
+#~ msgstr "Xưởng xe: giá dầu {diesel_price_text}{live}"
+
+#~ msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#~ msgstr ""
+#~ "Xưởng sửa: nhiên liệu {f} mỗi gallon, {f2} đô la Canada mỗi lít{live}"
+
+#~ msgid "Garage: fuel {f} per gallon{live}"
+#~ msgstr "Xưởng sửa xe: dầu {f} mỗi gallon{live}"
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "Ga chờ tua cao {rpm} RPM."
@@ -58025,9 +58776,6 @@ msgstr ""
 
 #~ msgid "Atlantic provinces"
 #~ msgstr "Các tỉnh vùng Đại Tây Dương"
-
-#~ msgid "Saskatchewan and Manitoba"
-#~ msgstr "Saskatchewan và Manitoba"
 
 #~ msgid "Yukon and Northwest Territories"
 #~ msgstr "Yukon và Northwest Territories"

@@ -160,7 +160,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 26: a county run says whether it is spoken (`spoken`) and names the
 /// province a Canadian run lies in (`province`).
-pub const FORMAT_VERSION: u32 = 26;
+///
+/// 27: an interchange says which direction of travel it is signed for
+/// (`ways`).
+pub const FORMAT_VERSION: u32 = 27;
 
 const HEADER_LEN: usize = 32;
 

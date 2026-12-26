@@ -151,12 +151,13 @@ pub fn leg_heading(world: &World, highway: &str, from_city: &str, to_city: &str)
 }
 
 /// Signed exit label of the interchange nearest a stop on the same leg, in
-/// the leg's native (a->b) frame. Empty when none is within `tol_mi` or the
-/// nearest junction carries no exit number.
-pub fn nearest_exit_label(leg: &Leg, at_mi: f64, tol_mi: f64) -> String {
+/// the leg's native (a->b) frame, among the exits a driver travelling the leg
+/// that way passes. Empty when none is within `tol_mi` or the nearest
+/// junction carries no exit number.
+pub fn nearest_exit_label(leg: &Leg, at_mi: f64, forward: bool, tol_mi: f64) -> String {
     let mut best_label = String::new();
     let mut best_dist = tol_mi;
-    for ix in leg.interchanges() {
+    for ix in leg.interchanges_toward(forward) {
         let dist = (ix.at_mi - at_mi).abs();
         let label = ix.exit_label();
         if dist <= best_dist && !label.is_empty() {
@@ -172,13 +173,40 @@ pub fn nearest_exit_label(leg: &Leg, at_mi: f64, tol_mi: f64) -> String {
 /// by float arithmetic on the way to a route mile and by nothing else.
 pub const INTERCHANGE_IDENTITY_MI: f64 = 1e-6;
 
+/// How far the other carriageway's record of one interchange can sit from
+/// the record a stop was matched to. Each side's mile is the mean of its own
+/// junctions, and a split interchange's two sides diverge up to 2 miles
+/// apart (I-65 exit 127 at Louisville), so half of that.
+pub const OTHER_SIDE_MI: f64 = 1.0;
+
 /// The interchange record a stop was matched to at bake time, in the leg's
-/// native frame. None when the stop carries no match or the record is gone.
-pub fn served_interchange<'a>(leg: &'a Leg, stop: &Stop) -> Option<&'a Interchange> {
+/// native frame, for a driver travelling the leg one way. A stop links to
+/// one record; where that record is signed for the other carriageway, the
+/// record of the same number for this way within [`OTHER_SIDE_MI`] is the
+/// same interchange seen from this side. Where this way has none (the leg
+/// starts at that interchange, or the exits' spacing kept a neighbour), the
+/// linked record still answers, as it did before the carriageways were read
+/// apart. None when the stop carries no match or the record is gone.
+pub fn served_interchange<'a>(leg: &'a Leg, stop: &Stop, forward: bool) -> Option<&'a Interchange> {
     let mi = stop.interchange_mi?;
-    leg.interchanges()
+    let linked = leg
+        .interchanges()
         .iter()
-        .find(|ix| (ix.at_mi - mi).abs() <= INTERCHANGE_IDENTITY_MI)
+        .find(|ix| (ix.at_mi - mi).abs() <= INTERCHANGE_IDENTITY_MI)?;
+    if linked.holds(forward) {
+        return Some(linked);
+    }
+    let this_side = leg
+        .interchanges_toward(forward)
+        .filter(|ix| ix.exit_ref == linked.exit_ref && (ix.at_mi - mi).abs() <= OTHER_SIDE_MI)
+        .min_by(|a, b| (a.at_mi - mi).abs().total_cmp(&(b.at_mi - mi).abs()));
+    Some(this_side.unwrap_or(linked))
+}
+
+/// Whether a stop's exit has a record of its own for this way of travel
+/// (see [`served_interchange`]).
+pub fn served_this_way(leg: &Leg, stop: &Stop, forward: bool) -> bool {
+    served_interchange(leg, stop, forward).is_some_and(|ix| ix.holds(forward))
 }
 
 /// A stop's signed exit label. The interchange decided at bake time answers
@@ -186,8 +214,8 @@ pub fn served_interchange<'a>(leg: &'a Leg, stop: &Stop) -> Option<&'a Interchan
 /// falls back to the nearest numbered interchange within `tol_mi`. Where
 /// the exit is known that search named another one 464 times in 1,086
 /// (measured by `tools/snap_stops_to_interchanges.py`, 2026-09-17).
-pub fn stop_exit_label(leg: &Leg, stop: &Stop, tol_mi: f64) -> String {
-    let served = served_interchange(leg, stop)
+pub fn stop_exit_label(leg: &Leg, stop: &Stop, forward: bool, tol_mi: f64) -> String {
+    let served = served_interchange(leg, stop, forward)
         .map(Interchange::exit_label)
         .unwrap_or_default();
     if !served.is_empty() {
@@ -196,7 +224,7 @@ pub fn stop_exit_label(leg: &Leg, stop: &Stop, tol_mi: f64) -> String {
     if !stop.exit_ref.is_empty() {
         return format!("exit {}", stop.exit_ref);
     }
-    nearest_exit_label(leg, stop.at_mi, tol_mi)
+    nearest_exit_label(leg, stop.at_mi, forward, tol_mi)
 }
 
 /// Keyed by place and reason only: a congestion zone's limit_mph is the live

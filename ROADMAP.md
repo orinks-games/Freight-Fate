@@ -2002,9 +2002,8 @@ Everything found before 2026-09-25 moved to
       the Hearken-based tree has run yet; the audio session category is
       Playback since 2026-11-22 and wants the silent switch tried on a
       device), and VoiceOver's scrub and
-      on-screen-keyboard typing on hardware. For the App Store: a real app
-      icon (TestFlight has a placeholder), a privacy manifest, and a title
-      screen or review note for the blank game screen.
+      on-screen-keyboard typing on hardware. For the App Store: a privacy
+      manifest, and a title screen or review note for the blank game screen.
 - [x] Gear skipping follows the load (player report, 2026-10-13): the
       automatic skips a gear when the one two up still pulls the load, so
       an empty or part-loaded truck skips more and a full one takes every
@@ -5097,13 +5096,22 @@ in the sections below stay open and do not block 2.0.
       game never speaks are marked to stay empty: agent status words, data
       check messages, source notes and weather feed keywords. No language
       has an empty spoken line left.
+      Reopened 2026-12-24: 658 lines per language were empty again, about
+      260 of them phone gesture lines, and a Spanish Canadian start spoke
+      six English lines. Refilled the same day: about 600 a language
+      translated, the carrier lane areas and the garage, weather change,
+      hours and radio source lines made whole, and 84 never-matched lines
+      marked to stay empty.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
 - [x] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)). Done 2026-12-11: 374
       Unreleased bullets folded to 281; later PRs fold their own before the
-      alpha.
+      alpha. Condensed for the stable notes 2026-12-24: 339 bullets to 238
+      under a Highlights block, checked against 1.9.9 so nothing a stable
+      player already has is listed as new. The section stays under
+      Unreleased until the release.
 - [x] A loaded truck that stops on an icy uphill ramp can pull away again,
       or the game says why it cannot (2026-12-11). In the Seattle yard a
       tap on ice left the truck at about 1 mph, under the 2 mph where speed
@@ -5189,10 +5197,17 @@ Each release after 2.0 carries one feature.
   ([working week](#working-week-and-home-terminal)).
 - 2.2: each truck's own engine sound, gearing, power curve and top speed
   ([trucks](#trucks-that-drive-differently)).
-- 2.3: ice roads and more winter roads, resting in the cold, and the two
-  northern catalog trucks
+- 2.3: seasonal roads and stops first, then ice roads and more winter
+  roads, resting in the cold, and the two northern catalog trucks
   ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22);
   ice roads are in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09)).
+  Seasonal roads (owner, 2026-12-25) are the Dempster to Inuvik, the
+  Taylor Highway to Eagle and the Top of the World Highway to Dawson City.
+  River ferries run in summer and ice crossings in winter, and lodges and
+  rest areas close for their season. They come before the ice roads
+  because both read the same open and closed dates. What was built before
+  the work was paused on 2026-12-09 is in the
+  [detailed roadmap](docs/roadmap-details.md#seasonal-roads-and-stops-planned-for-23-owner-2026-12-25).
 - 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
   Cycle 1 and 70 hours in 8 days are legal on their own.
@@ -5352,6 +5367,18 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       final." and "En the Abbotsford metro freight market. Detente." The
       countdown and the ramp line are built from pieces with no whole
       template, and the place name keeps its English "the".
+- [ ] (Found along the way) On a phone with a menu gesture moved, the
+      menu and How to play lines that name it stay English in every
+      language (2026-12-24). The game fills the gesture into an English
+      template before the line is spoken, so no translation matches the
+      filled line; the 73 templates are marked to stay empty. Translating
+      them needs the template translated first and the gesture words
+      filled in the player's language.
+- [ ] (Found along the way) A few lines built around a gesture list stay
+      half English (2026-12-24): "the two-finger double tap list" inside
+      "Everything else is on ...", the lane-change gesture clause after
+      "Lane keeping is on full.", and the short curve calls without a
+      period ("Sharp left, half a mile") on the visual display.
 - [ ] (Found along the way) The deadline plan's sleep count stays English
       in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
       plural "s" in a hole of its own, so a translation would end in an
@@ -5877,7 +5904,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Taylor Highway to Eagle and the Top of the World
       Highway to Dawson City are left out until the map has a seasonal road
       rule: both close in winter, and Little Gold Creek and Poker Creek open
-      only in summer.
+      only in summer. Planned for 2.3 with the seasonal roads (owner,
+      2026-12-25).
 - [x] **Stops and fuel on the Alaska routes (2026-11-22).** Brief 5's
       list (`docs/stops/canada-alaska.json`) is placed on the rebuilt and
       split legs, and `docs/stops/alaska-routes.json` adds the town diesel a
@@ -7361,11 +7389,101 @@ and Alaska after the merge.
 - [ ] (Found along the way, 2026-12-23) `osm-refresh --layers exits` alone
       leaves `exit_signs.jsonl` unapplied, because that ledger goes on after
       `exit-routes`.
-- [ ] Run it once by hand and review the report with the owner, then a
-      monthly routine in the project runs it, drives one changed leg on
-      the agent server with Facility streets off, and opens the PR against
-      dev. A GitHub Actions workflow is the later option; it needs the
-      runner's disk cleared or a streaming reader, and a token whose PRs
+- [x] The first full refresh (2026-12-23, the planet of 2026-12-14): speed
+      limits, exits, lanes, truck restrictions and exit road names re-read
+      over the whole map. The gate raised 686 flags, and two readers
+      checked each against the owning agency. What changed:
+  - Missouri's 75 mph zones on I-29, I-35, I-49 and I-55, held to the ends
+    MoDOT's list of 2026-10-21 gives. Where the two readers placed a zone
+    end differently, the lower limit holds.
+  - I-88 in New York is renumbered by mile (NYSDOT, 2026-09-24), 22 exits.
+  - 70 speed limit lines joined the ledger. 19 of them hold the limit the
+    map had, because no agency source backs the rise: Highway 2 between
+    Ponoka and Wetaskiwin (Alberta's 120 km/h trial), I-80 west of Lincoln
+    (a work zone until 2027), US-50 at Silver Springs and CA-71 in Pomona.
+  - 199 exit signs are pinned, 12 exits keep their old record, and 38
+    truck restriction readings have a verdict (24 confirmed, 6 rejected,
+    8 not checked).
+  - The low open-road baseline fell on US highways, 2586.1 to 2583.7.
+- [ ] (Found along the way, 2026-12-23) Twelve exits keep their old record
+      with no agency list read (`corrections/exits_kept.jsonl`). Read the
+      list for each and drop the record it settles: I-22 exit 89, I-10
+      exit 198 at Casa Grande, I-70 exit 54 at Frederick, I-285 exit 27,
+      I-95 exit 86A in South Carolina, exit 16 at Lake Station on three
+      legs, I-85 exit 36 at Charlotte, the Thruway's exit 35 at Syracuse,
+      I-70 exit 28 at Hagerstown and I-55 exit 202B at St. Louis.
+- [ ] (Found along the way, 2026-12-23) Limits held with no agency source,
+      to settle when one is published: Alberta's 120 km/h trial extents on
+      Highway 2, NDOT's work zone on I-80 west of Lincoln, the 35 on US-50
+      west of Silver Springs (open road, so it may be wrong), CA-71 in
+      Pomona, NY-12 in Utica, and the ends of Missouri's 75 mph zones.
+- [ ] (Found along the way, 2026-12-23) Several legs carry the label of a
+      road they are not on for a stretch: I-270 is US-40 in Hagerstown,
+      I-210 is CA-71 in Pomona, US-95 is US-50 at Silver Springs and I-40
+      is Business 40 in Amarillo. The Hagerstown stretch read 45 where
+      the live map tags 35, a matching error.
+- [x] (Found along the way, 2026-12-23) Exit signs mix the two directions
+      of a freeway. Done 2026-12-24: each carriageway's exits are read on
+      their own, with the sign from the ramp that leaves that carriageway,
+      and the game plays only the exits of the way it is driving. The pins
+      that only kept the wording of 2026-12-07 are gone (224 pins to 130).
+- [ ] (Found along the way, 2026-12-24) The per-direction read leaves
+      about 1,400 exit-gone, 550 exit-renumbered and 9,900 name-changed
+      gate flags open, for the owner to accept on a sample or check one by
+      one. Nearly every exit gone from one way is gone from that side only:
+      the number is on the other roadway with no way off nearby, or the
+      leg joins its road at that exit. A second reader's last sample of 60
+      such exits found no real loss. The samples and their causes are in
+      `first-run/brief-c/`.
+- [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
+      both ways because a road stop or street chain is keyed to them
+      (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
+      sign until those links are re-baked from the same extract.
+- [ ] (Found along the way, 2026-12-25) 321 old exits keep their old
+      record for one way of travel (`corrections/exits_kept.jsonl`): the
+      per-direction read found no exit that way within two miles but could
+      not show the exit is gone. Check each against the live map or an
+      agency exit list, and drop the record where that way has no exit.
+- [ ] (Found along the way, 2026-12-25) A ramp reached only through a
+      two-way connector from the other roadway is read as an exit both
+      ways. The known case is exit 6B into Bangor (St. Stephen to Bangor):
+      it leaves only the eastbound I-395 roadway, yet plays westbound beside
+      the real exit 6. The read should give such a ramp to the roadway it
+      leaves.
+- [ ] (Found along the way, 2026-12-25) On a road with one two-way
+      roadway, one record serves both directions, and the refresh can take
+      a place from the other direction's ramp. Two readers checked 49 such
+      flags: 17 needed a pin in `corrections/exit_signs.jsonl`. The read
+      should take each direction's sign from its own ramp there too.
+- [ ] (Found along the way, 2026-12-25) Some ramps leave the road at a
+      node OpenStreetMap does not tag as an exit (I-84 exit 208 westbound at
+      Burley, A-55 exit 173 southbound, I-26 exit 24 southbound, whose
+      number is only on the ramp). Reading them would add about 900
+      exits, nearly all unnumbered, and a second reader found only 14 of
+      30 right. The rest were connectors the leg itself drives onward, rest
+      areas, toll ticket lanes, brake-check pull-offs, U-turns across a
+      two-way road, "both ways" records on two-way roads where only one
+      way has the ramp, and signs that took in the ramp back onto the road.
+      Each needs its own rule before this read can ship.
+- [ ] (Found along the way, 2026-12-24) A few ramps carry no sign tags on
+      one side, so that direction's exit now has an empty sign: I-90 exit
+      248 eastbound (SD 47, Reliance) and A-55 exit 2 northbound (Route
+      143, Stanstead). A sign can also name a town twice in two spellings
+      (I-66 exit 52, Centreville and Centerville).
+- [ ] (Found along the way, 2026-12-23) Five truck restriction readings
+      the two readers disagreed on stay "not checked" (Jacksonville 1.3,
+      Kalamazoo to Detroit 138.1 and 139.6, New Haven to Hartford 37.2,
+      Tucumcari to Amarillo 105.0), and the George Washington Bridge
+      clearance needs the deck the leg uses.
+- [ ] (Found along the way, 2026-12-23) The I-294 lane drop at North
+      Avenue (Aurora to Milwaukee, miles 28.1 to 28.6, 4 lanes to 2) has no
+      Illinois Tollway source. It is a report-only flag, and no ledger
+      holds lane counts.
+- [x] A monthly routine in the project runs the refresh on the 15th,
+      drives one changed leg on the agent server with Facility streets
+      off, and opens the PR against dev (scheduled 2026-12-23; the first
+      monthly run is 2027-01-15). A GitHub Actions workflow is the later
+      option; it needs the runner's disk cleared or a streaming reader, and a token whose PRs
       trigger CI.
 
 ### City streets: four slices
@@ -7505,7 +7623,8 @@ a carrier slice (owner, 2026-10-26).
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
-      let them in for the months they are open.
+      let them in for the months they are open. Planned for 2.3 with the
+      seasonal roads (owner, 2026-12-25).
 - [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
       provincial rest areas with trucks accommodated and open year round,
       the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
@@ -8092,7 +8211,8 @@ a carrier slice (owner, 2026-10-26).
       to Inuvik and the Top of the World Highway (both seasonal, both want
       a seasonal road rule and the Yukon ferry at Dawson), the
       Trans-Labrador Highway, the James Bay Road, and Newfoundland, which
-      needs the Marine Atlantic ferry.
+      needs the Marine Atlantic ferry. The Dempster and the Top of the World
+      are planned for 2.3 with the seasonal roads (owner, 2026-12-25).
 - [x] The north, east half, first pass (2026-11-22): Thompson on Highway 6
       from Winnipeg, with Ashern and Grand Rapids as fuel towns; Baie-Comeau
       and Sept-Îles on Route 138, reached from Saguenay on Route 172 so no

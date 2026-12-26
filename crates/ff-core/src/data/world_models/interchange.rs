@@ -2,6 +2,7 @@
 //! `Interchange` half of `world_models.py`).
 
 use super::roadside_stop_words::signs_a_roadside_stop;
+use crate::data::pavement::Ways;
 use once_cell::sync::Lazy;
 use regex::Regex;
 
@@ -34,6 +35,11 @@ use regex::Regex;
 /// crossroad the ramp hands the truck to, and the key of the facility street
 /// chain that starts there (`World::facility_exit_route`). `None` for a ramp
 /// ending in a merge, or where no length survived the screen.
+///
+/// `ways` is the direction of travel the exit is signed for: `Forward`
+/// (A->B), `Reverse` (B->A), or `Both` when the record carries no `ways`
+/// key. An exit read per carriageway is signed for one way only, since the
+/// two sides of a freeway number and sign the same interchange differently.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Interchange {
     pub at_mi: f64,
@@ -58,9 +64,15 @@ pub struct Interchange {
     /// at load; its route refs are said as words for it
     /// ([`crate::data::route_words`]). Empty keeps them as read.
     pub state: String,
+    pub ways: Ways,
 }
 
 impl Interchange {
+    /// Whether a driver travelling the leg this way passes the exit.
+    pub fn holds(&self, forward: bool) -> bool {
+        self.ways.holds(forward)
+    }
+
     /// Lower-case lead phrase for GPS announcements.
     pub fn spoken_phrase(&self) -> String {
         self.phrase(Some(&self.via), &self.destinations)
