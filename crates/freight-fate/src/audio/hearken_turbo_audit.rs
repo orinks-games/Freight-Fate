@@ -90,7 +90,7 @@ fn capture_pull(model: &str, bank: Bank) -> Vec<[f32; 2]> {
             idle_rpm: truck.specs.idle_rpm,
             max_rpm: truck.specs.max_rpm,
             throttle: load,
-            hold_throttle: truck.holding_load(),
+            hold_throttle: truck.level_cruise_load(),
             shifting: false,
             clutch_out: false,
             turbo_level: truck.specs.turbo_level,

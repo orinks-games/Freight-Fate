@@ -23,7 +23,7 @@ const SILENT_BELOW_MPS: f64 = 5.4;
 const WAKE_ABOVE_MPS: f64 = 6.0;
 /// The whine reaches its full level here (65 mph) and holds above it.
 const FULL_LEVEL_MPS: f64 = 29.06;
-/// Throttle above which the gears carry drive load.
+/// Fraction of rated torque above which the gears carry drive load.
 const DRIVE_THROTTLE: f64 = 0.08;
 /// Peak loop level, well under the engine: in the source recording the
 /// whine carries 16 dB less energy than the whole cab sound, and the engine
@@ -91,6 +91,7 @@ pub struct DrivelineInput {
     pub wheel_radius_m: f64,
     /// A gear is selected, the clutch is in and no shift is under way.
     pub in_gear: bool,
+    /// Delivered torque as a fraction of rated torque, after grip and gearing.
     pub throttle: f64,
     /// The engine brake is retarding through the drive axle.
     pub engine_brake: bool,
@@ -136,13 +137,22 @@ impl DrivelineWhine {
         let by_speed = ((speed - SILENT_BELOW_MPS) / (FULL_LEVEL_MPS - SILENT_BELOW_MPS))
             .clamp(0.0, 1.0)
             .powf(1.5);
+        let load = input.throttle.clamp(0.0, 1.0);
+        let drive = DRIVE_FLOOR + (1.0 - DRIVE_FLOOR) * load;
         let by_load = match self.phase {
             DrivelinePhase::Still => 0.0,
-            DrivelinePhase::Drive => {
-                DRIVE_FLOOR + (1.0 - DRIVE_FLOOR) * input.throttle.clamp(0.0, 1.0)
+            DrivelinePhase::Drive => drive,
+            DrivelinePhase::Coast => {
+                // Ease the teeth off their coast face as power returns. A
+                // small cruise correction across the boundary must not pulse.
+                let coast = if input.engine_brake {
+                    ENGINE_BRAKE_LEVEL
+                } else {
+                    COAST_LEVEL
+                };
+                let t = load / DRIVE_THROTTLE;
+                coast + (drive - coast) * t * t * (3.0 - 2.0 * t)
             }
-            DrivelinePhase::Coast if input.engine_brake => ENGINE_BRAKE_LEVEL,
-            DrivelinePhase::Coast => COAST_LEVEL,
             DrivelinePhase::Float => FLOAT_LEVEL,
         };
         let target = MAX_WHINE_LEVEL * by_speed * by_load;
@@ -229,6 +239,25 @@ mod tests {
         let b = whine.step(input(65.0, false, 0.0)).rate;
         assert_eq!(a, b);
         assert!((whine.step(input(32.5, true, 0.6)).rate * 2.0 - a).abs() < 1e-9);
+    }
+
+    #[test]
+    fn taking_up_power_cannot_step_the_axle_level_at_constant_speed() {
+        for engine_brake in [false, true] {
+            let mut whine = DrivelineWhine::default();
+            let mut previous: Option<f64> = None;
+            for step in (0..=150).chain((0..150).rev()) {
+                let out = whine.step(DrivelineInput {
+                    dt: 0.0, // observe the target, before the time smoother
+                    engine_brake,
+                    ..input(65.0, true, f64::from(step) / 1000.0)
+                });
+                if let Some(prev) = previous {
+                    assert!((out.level - prev).abs() < 0.001);
+                }
+                previous = Some(out.level);
+            }
+        }
     }
 
     #[test]

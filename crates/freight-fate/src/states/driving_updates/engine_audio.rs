@@ -543,7 +543,7 @@ impl DrivingState {
             idle_rpm: t.specs.idle_rpm,
             max_rpm: t.specs.max_rpm,
             throttle: transmitted,
-            hold_throttle: t.holding_load(),
+            hold_throttle: t.level_cruise_load(),
             shifting,
             clutch_out,
             turbo_level: t.specs.turbo_level,

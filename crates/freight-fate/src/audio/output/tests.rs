@@ -15,6 +15,7 @@ use crate::audio::{
 mod cab_controls;
 mod cab_scene;
 mod exterior_mono;
+mod mechanical;
 mod traffic_overtakes;
 
 const RATE: u32 = 48_000;

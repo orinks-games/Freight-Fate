@@ -7,7 +7,7 @@ use hearken::audio::{Bus, LoopRegion, Sound, Start};
 use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_start_frames, diesel_loop_samples, CAB_SAMPLE_RATE};
 use super::hearken_powertrain::{
-    DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, VIEW_RAMP_MS,
+    DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, DIESEL_WORK_BUS, VIEW_RAMP_MS,
 };
 use super::AudioView;
 
@@ -289,8 +289,11 @@ fn weights(rpm: f64, load: f64) -> [f64; 4] {
     let pair = |x: f64| (x * std::f64::consts::FRAC_PI_2).sin_cos();
     let (low, idle) = pair(0.32 + 0.54 * ramp(620.0, 1270.0));
     let (high, pull) = pair(0.70 * ramp(1300.0, 2200.0));
-    let (working, light) =
-        pair((0.10 + 0.90 * ramp(730.0, 1700.0)) * (0.48 + 0.42 * load.clamp(0.0, 1.0)));
+    // The firing note stays present on overrun. A pulling engine can reach
+    // the working recordings by peak torque, well before it revs out.
+    let coast = 0.048 + 0.28 * ramp(730.0, 1900.0);
+    let effort = load.clamp(0.0, 1.0) * (0.04 + 0.62 * ramp(640.0, 1250.0));
+    let (working, light) = pair(coast + effort);
     [idle * light, low * light, pull * working, high * working]
 }
 
@@ -362,10 +365,19 @@ impl HearkenBackend {
         if let Some(start) = starter {
             starts.push((bank.starter(), DIESEL_BUS, start));
         }
+        // Keep the idle and low recordings behind the cab insulation.
+        // The two working recordings carry the loaded engine's body.
+        let buses = [
+            DIESEL_LOOP_BUS,
+            DIESEL_LOOP_BUS,
+            DIESEL_WORK_BUS,
+            DIESEL_WORK_BUS,
+        ];
         starts.extend(
             names
                 .iter()
-                .map(|name| (name.as_str(), DIESEL_LOOP_BUS, config)),
+                .zip(buses)
+                .map(|(name, bus)| (name.as_str(), bus, config)),
         );
         let required = starts.len();
         if let Some(name) = character.as_ref() {
@@ -624,6 +636,26 @@ mod tests {
                 assert!(next.iter().zip(last).all(|(a, b)| (a - b).abs() < 0.004));
                 last = next;
             }
+        }
+    }
+
+    #[test]
+    fn torque_brings_out_the_working_note_without_a_step_or_an_idle_surge() {
+        let working_power = |rpm, load| {
+            let [_, _, pull, high] = weights(rpm, load);
+            pull * pull + high * high
+        };
+        assert!(working_power(620.0, 1.0) < 0.03);
+        for rpm in [950.0, 1200.0, 1450.0, 1900.0] {
+            let mut prev = working_power(rpm, 0.0);
+            for step in 1..=100 {
+                let next = working_power(rpm, f64::from(step) / 100.0);
+                assert!((0.0..0.012).contains(&(next - prev)));
+                prev = next;
+            }
+        }
+        for rpm in [1200.0, 1450.0] {
+            assert!(working_power(rpm, 0.8) - working_power(rpm, 0.22) > 0.45);
         }
     }
 

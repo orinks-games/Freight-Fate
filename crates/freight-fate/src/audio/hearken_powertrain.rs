@@ -15,6 +15,7 @@ pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
 pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
 pub(super) const DIESEL_LOOP_BUS: Bus = Bus("cab_diesel_loops");
+pub(super) const DIESEL_WORK_BUS: Bus = Bus("cab_diesel_work");
 pub(super) const DIESEL_BAY_BUS: Bus = Bus("diesel_engine_bay");
 pub(super) const DIESEL_STACK_BUS: Bus = Bus("diesel_exhaust_stack");
 pub(super) const AUTO_SHIFT_BUS: Bus = Bus("cab_auto_shift");
@@ -292,6 +293,8 @@ impl CabInserts {
             (bus_of(Category::Engine), &self.engine),
             (DIESEL_BUS, &self.diesel),
             (DIESEL_LOOP_BUS, &self.diesel),
+            // Truck-specific voices already apply viewpoint gain per band.
+            (DIESEL_WORK_BUS, &self.pull),
             (PULL_BUS, &self.pull),
             (SPOOL_BUS, &self.spool),
             (RELEASE_BUS, &self.release),
@@ -303,26 +306,20 @@ impl CabInserts {
     }
 
     fn set_view(&self, view: AudioView, glass: f32) {
-        // The exterior views never write the cab's glass state. At the
-        // hood the recording is direct. In chase, blend some darker
-        // forward-engine tone back in to soften high harmonics at distance.
-        let (engine, spool, release, exterior, auto_shift) = match view {
-            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, 1.0),
-            AudioView::Hood => (0.0, 0.0, 0.0, 0.0, 0.15),
-            AudioView::Chase => (0.55, 0.60, 0.0, 0.0, 0.10),
-        };
-        let tone_control = if view == AudioView::Driver {
-            glass
-        } else {
-            0.0
+        // Only the driver hears the glass. The hood recording is direct.
+        // In chase, soften the forward engine's high harmonics at distance.
+        let (engine, spool, cab, auto_shift, tone_control) = match view {
+            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, glass),
+            AudioView::Hood => (0.0, 0.0, 0.0, 0.15, 0.0),
+            AudioView::Chase => (0.55, 0.60, 0.0, 0.10, 0.0),
         };
         self.set_window(tone_control, VIEW_RAMP_MS);
         self.engine.set_amount(engine, VIEW_RAMP_MS);
         self.diesel.set_amount(engine, VIEW_RAMP_MS);
         self.pull.set_amount(engine, VIEW_RAMP_MS);
         self.spool.set_amount(spool, VIEW_RAMP_MS);
-        self.release.set_amount(release, VIEW_RAMP_MS);
-        self.exterior.set_amount(exterior, VIEW_RAMP_MS);
+        self.release.set_amount(cab, VIEW_RAMP_MS);
+        self.exterior.set_amount(cab, VIEW_RAMP_MS);
         self.auto_shift.set_amount(auto_shift, VIEW_RAMP_MS);
     }
     fn set_window(&self, glass: f32, ramp_ms: u32) {

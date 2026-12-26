@@ -25,9 +25,9 @@ const AUDIBLE_BOOST: f64 = 0.12;
 /// Excess throttle above `hold_throttle` ignored so minor cruise-control
 /// speed-hold nudges do not re-trigger the turbo whistle at steady speed.
 const CRUISE_EXCESS_DEADBAND: f64 = 0.10;
-/// `hold_throttle` above which continuous grade-pulling load keeps the turbo
-/// audibly spooled even without net acceleration (steep uphill climbs).
-const CLIMB_HOLD_THRESHOLD: f64 = 0.85;
+/// At high drag, leave room for the last part of the torque curve to
+/// bring up the turbo even when there is little acceleration left.
+const MAX_CRUISE_ONSET: f64 = 0.72;
 /// Peak loop level at full boost and `turbo_level = 1.0`.
 const MAX_SPOOL_LEVEL: f64 = 0.28;
 /// Peak one-shot level for the release cue at full boost and `turbo_level = 1.0`.
@@ -68,9 +68,10 @@ pub struct TurboInput {
     pub rpm: f64,
     pub idle_rpm: f64,
     pub max_rpm: f64,
+    /// Fraction of rated torque actually reaching the driven wheels.
     pub throttle: f64,
-    /// Steady-state throttle required to hold the current speed against grade,
-    /// drag, and rolling resistance (`TruckState::hold_throttle`).
+    /// Level-road drag and rolling resistance at this speed and gear, on
+    /// the same scale as throttle (`TruckState::level_cruise_load`).
     pub hold_throttle: f64,
     pub shifting: bool,
     pub clutch_out: bool,
@@ -140,19 +141,10 @@ impl TurboState {
         let hold_throttle = input.hold_throttle.clamp(0.0, 1.0);
         let unloaded = input.shifting || input.clutch_out;
 
-        // Turbo boost follows power demanded above steady-state cruise
-        // (accelerating) plus continuous heavy climb load on steep grades.
-        // At steady flat-ground cruise (`throttle ≈ hold_throttle`), excess
-        // demand is near zero so the whistle fades completely out.
-        // Keep full pedal at full demand as the grade steepens. Clamping
-        // only the denominator used to drain boost around 88% holding
-        // throttle, before the sustained climb term could take over.
-        let onset = (hold_throttle + CRUISE_EXCESS_DEADBAND).min(CLIMB_HOLD_THRESHOLD);
-        let accel_load = ((throttle - onset) / (1.0 - onset)).clamp(0.0, 1.0);
-        let climb_load = ((hold_throttle - CLIMB_HOLD_THRESHOLD) / (1.0 - CLIMB_HOLD_THRESHOLD))
-            .clamp(0.0, 1.0)
-            * throttle;
-        let load = accel_load.max(climb_load);
+        // Extra torque builds boost whether the truck accelerates or holds
+        // its speed uphill. Full rated torque always reaches full demand.
+        let onset = (hold_throttle + CRUISE_EXCESS_DEADBAND).min(MAX_CRUISE_ONSET);
+        let load = ((throttle - onset) / (1.0 - onset)).clamp(0.0, 1.0);
 
         let target = if unloaded {
             0.0
@@ -375,7 +367,7 @@ mod tests {
     }
 
     #[test]
-    fn full_pedal_keeps_boost_across_the_transition_to_a_steep_climb() {
+    fn full_torque_keeps_boost_as_the_cruise_reference_rises() {
         let mut state = TurboState::default();
         let mut level = None;
         for percent in 0..=100 {
@@ -422,12 +414,12 @@ mod tests {
         assert_eq!(s.phase, TurboPhase::Idle);
         assert_eq!(last.spool_level, 0.0);
 
-        // Pulling up a steep grade (hold_throttle near 1.0) spools again.
+        // A climb costs more torque at the same road speed and gear.
         for _ in 0..25 {
             last = s.step(TurboInput {
                 rpm: 1_550.0,
-                throttle: 1.0,
-                hold_throttle: 0.96,
+                throttle: 0.96,
+                hold_throttle: 0.70,
                 ..base_input()
             });
         }

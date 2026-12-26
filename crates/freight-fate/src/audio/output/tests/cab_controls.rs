@@ -225,7 +225,7 @@ fn render_window_mechanisms_when_requested() {
     }
 }
 
-fn stage_drive() -> (TestApp, DrivingState) {
+pub(super) fn stage_drive() -> (TestApp, DrivingState) {
     let mut app = TestApp::new();
     let mut profile = Profile::named_in("Cab audio audit", "Buffalo");
     profile.tutorial_done = true;

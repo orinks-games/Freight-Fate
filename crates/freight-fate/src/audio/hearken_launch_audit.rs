@@ -105,7 +105,7 @@ fn capture_automatic_launch(
             idle_rpm: truck.specs.idle_rpm,
             max_rpm: truck.specs.max_rpm,
             throttle: torque,
-            hold_throttle: truck.holding_load(),
+            hold_throttle: truck.level_cruise_load(),
             shifting,
             clutch_out: truck.transmission.in_neutral(),
             turbo_level: truck.specs.turbo_level,

@@ -47,13 +47,17 @@ impl TruckState {
         torque * ratio.abs() * self.specs.driveline_efficiency / self.specs.wheel_radius_m
     }
 
+    fn rated_wheel_force(&self) -> f64 {
+        self.specs.max_torque_nm
+            * self.transmission.drive_ratio().abs()
+            * self.specs.driveline_efficiency
+            / self.specs.wheel_radius_m
+    }
+
     /// Fraction of rated crank torque transmitted to the road. Reflect the
     /// grip-limited wheel force back through the gearbox, including reverse.
     pub fn transmitted_load(&self) -> f64 {
-        let rated_force = self.specs.max_torque_nm
-            * self.transmission.drive_ratio().abs()
-            * self.specs.driveline_efficiency
-            / self.specs.wheel_radius_m;
+        let rated_force = self.rated_wheel_force();
         if rated_force > 0.0 {
             (self.drive_force().abs() / rated_force).clamp(0.0, 1.0)
         } else {
@@ -61,16 +65,16 @@ impl TruckState {
         }
     }
 
-    /// Steady-speed demand on the same rated-torque scale as transmitted_load.
-    pub fn holding_load(&self) -> f64 {
-        if self.specs.max_torque_nm <= 0.0 {
-            return 0.0;
+    /// Reference for the turbo sound, in the same units as transmitted_load.
+    /// At a fixed road speed a climb still costs torque. Subtracting the
+    /// full hill-holding demand would silence the turbine during that pull.
+    pub fn level_cruise_load(&self) -> f64 {
+        let rated_force = self.rated_wheel_force();
+        if rated_force > 0.0 {
+            (self.level_resistance_force().abs() / rated_force).clamp(0.0, 1.0)
+        } else {
+            0.0
         }
-        self.hold_throttle()
-            * self.torque_at(self.rpm)
-            * self.health_factor()
-            * self.engine_wear_factor()
-            / self.specs.max_torque_nm
     }
 
     pub fn drive_force(&self) -> f64 {
@@ -113,7 +117,7 @@ impl TruckState {
         self.gross_mass_kg() * G * traction_g * self.effective_grip()
     }
 
-    pub fn resistance_force(&self) -> f64 {
+    fn level_resistance_force(&self) -> f64 {
         let s = &self.specs;
         let v = self.velocity_mps;
         let direction = if v > 0.01 {
@@ -131,8 +135,12 @@ impl TruckState {
             * v
             * v.abs();
         let rolling = self.gross_mass_kg() * G * s.rolling_resistance * direction;
+        drag + rolling
+    }
+
+    pub fn resistance_force(&self) -> f64 {
         let grade_f = self.gross_mass_kg() * G * self.grade.atan().sin();
-        drag + rolling + grade_f
+        self.level_resistance_force() + grade_f
     }
 
     /// The throttle that balances what the truck is fighting right now.
