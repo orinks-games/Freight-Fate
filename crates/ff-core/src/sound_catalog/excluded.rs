@@ -15,7 +15,7 @@ const DRIVER_WINDOW: &str =
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "action/*",
-        "Replacement files for the logical vehicle cues and menu feedback.",
+        "Replacement files for logical driving cues and menu feedback.",
     ),
     (
         "engine_stereo/start",
@@ -223,10 +223,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("vehicle/fuel_pump", "A fuel pump, at a fuel pump."),
     ("vehicle/reverse", "A backup beeper while backing up."),
     ("vehicle/horn", "The player is holding the horn key."),
-    (
-        "vehicle/brake_squeal",
-        "It means you braked hard, which you know.",
-    ),
     (
         "vehicle/brake_clunk",
         "The brake valve as you press the pedal, right after you pressed it.",

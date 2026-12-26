@@ -138,6 +138,27 @@ fn recording_alias(key: &str) -> Option<&'static str> {
         "ui/level_up" => Some("action/ui_level_up"),
         "ui/cash" => Some("action/ui_cash"),
         "ui/job_complete" => Some("action/ui_job_complete"),
+        "events/hazard_warning" => Some("action/hazard_warning"),
+        "events/hazard_clear" => Some("action/hazard_clear"),
+        "events/traffic_slowing" => Some("action/traffic_slowing"),
+        "events/turn_ahead" => Some("action/turn_ahead"),
+        "events/turn_left" => Some("action/turn_left"),
+        "events/turn_right" => Some("action/turn_right"),
+        "events/inspection_warning" => Some("action/inspection_warning"),
+        "events/weigh_station_warning" => Some("action/weigh_station_warning"),
+        "events/scale_green" => Some("action/scale_green"),
+        "events/scale_red" => Some("action/scale_red"),
+        "events/ramp_light_green" => Some("action/ramp_light_green"),
+        "events/ramp_light_red" => Some("action/ramp_light_red"),
+        "events/construction_zone" => Some("action/construction_zone"),
+        "events/spike_strip" => Some("action/spike_strip"),
+        "vehicle/collision" => Some("action/collision"),
+        "vehicle/brake_squeal" => Some("action/brake_squeal"),
+        "vehicle/lane_centered" => Some("action/lane_centered"),
+        "vehicle/overspeed_chime" => Some("action/overspeed_chime"),
+        "vehicle/liquid_wash" => Some("action/liquid_wash"),
+        "vehicle/liquid_hit" => Some("action/liquid_hit"),
+        "vehicle/liquid_hit_lateral" => Some("action/liquid_hit_lateral"),
         _ => None,
     }
 }
@@ -473,6 +494,31 @@ pub fn verify_sound_assets() -> Result<(), AudioError> {
 pub const SOUND_ASSETS_MISSING: &str = "Sound assets are missing or unreadable: ui/menu_select";
 
 #[cfg(test)]
+pub(super) const ALERT_ACTION_KEYS: &[&str] = &[
+    "events/hazard_warning",
+    "events/hazard_clear",
+    "events/traffic_slowing",
+    "events/turn_ahead",
+    "events/turn_left",
+    "events/turn_right",
+    "events/inspection_warning",
+    "events/weigh_station_warning",
+    "events/scale_green",
+    "events/scale_red",
+    "events/ramp_light_green",
+    "events/ramp_light_red",
+    "events/construction_zone",
+    "events/spike_strip",
+    "vehicle/collision",
+    "vehicle/brake_squeal",
+    "vehicle/lane_centered",
+    "vehicle/overspeed_chime",
+    "vehicle/liquid_wash",
+    "vehicle/liquid_hit",
+    "vehicle/liquid_hit_lateral",
+];
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -625,6 +671,37 @@ mod tests {
                 "{logical}"
             );
             assert!(has_shipped_asset_in(None, &roots, &logical, SFX_EXTENSIONS));
+        }
+    }
+
+    #[test]
+    fn alert_recordings_keep_the_logical_keys_and_use_legacy_when_missing() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::create_dir(temp.path().join("events")).unwrap();
+        std::fs::write(temp.path().join("events/inspection_warning.wav"), b"legacy").unwrap();
+        let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(
+            load("events/inspection_warning").unwrap().0.as_ref(),
+            b"legacy"
+        );
+
+        let references = ff_core::sound_catalog::catalog_keys();
+        for &logical in ALERT_ACTION_KEYS {
+            let (_, stem) = logical.split_once('/').unwrap();
+            let filename = format!("action/{stem}.ogg");
+            std::fs::write(temp.path().join(filename), logical.as_bytes()).unwrap();
+            assert_eq!(
+                load(logical).unwrap().0.as_ref(),
+                logical.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+            assert!(
+                references.contains(logical),
+                "missing reference for {logical}"
+            );
         }
     }
 

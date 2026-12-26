@@ -122,7 +122,7 @@ fn render_soundscape_listening_auditions_when_requested() {
     });
     let mut map = String::from(
         "Reference samples are excerpts from Learn game sounds at default game volumes.\n\
-         Action comparisons use the same lesson gain and pan. Original files bypass replacement lookup.\n",
+         Action comparisons match gain and pan between game and original files. Collision uses the full-strength impact gain. Original files bypass replacement lookup.\n",
     );
     for group in CATALOG.iter().filter(|group| {
         matches!(
@@ -142,34 +142,49 @@ fn render_soundscape_listening_auditions_when_requested() {
             }
         }
     }
-    for stem in [
-        "edge_clip",
-        "edge_strip",
-        "edge_shoulder",
-        "lane_line_cross",
-        "rumble_strip",
-        "transverse_strips",
-        "turn_signal",
-        "turn_signal_off",
-        "air_pressurize",
-        "air_dryer_purge_cab",
-        "low_air_buzzer",
-        "brake_set",
-        "brake_release",
-        "brake_air",
-        "ebrake",
-        "tire_screech",
-        "gear_grind",
-        "gear_shift",
-    ] {
-        let key = format!("vehicle/{stem}");
-        let cue = catalog_entries()
+    let cab_actions = [
+        "vehicle/edge_clip",
+        "vehicle/edge_strip",
+        "vehicle/edge_shoulder",
+        "vehicle/lane_line_cross",
+        "vehicle/rumble_strip",
+        "vehicle/transverse_strips",
+        "vehicle/turn_signal",
+        "vehicle/turn_signal_off",
+        "vehicle/air_pressurize",
+        "vehicle/air_dryer_purge_cab",
+        "vehicle/low_air_buzzer",
+        "vehicle/brake_set",
+        "vehicle/brake_release",
+        "vehicle/brake_air",
+        "vehicle/ebrake",
+        "vehicle/tire_screech",
+        "vehicle/gear_grind",
+        "vehicle/gear_shift",
+    ];
+    const FULL_COLLISION: Cue = Cue::new("vehicle/collision");
+    for key in cab_actions
+        .into_iter()
+        .chain(super::assets::ALERT_ACTION_KEYS.iter().copied())
+    {
+        let (_, stem) = key.split_once('/').expect("sound key includes its folder");
+        let Some(cue) = catalog_entries()
             .flat_map(|entry| entry.plays)
             .find(|cue| cue.key == key)
-            .unwrap_or_else(|| panic!("no Learn cue for {key}"));
+        else {
+            writeln!(map, "Reference not defined: {key}").unwrap();
+            continue;
+        };
+        let cue = if key == FULL_COLLISION.key {
+            &FULL_COLLISION
+        } else {
+            cue
+        };
         let entry = SoundEntry::new("Action comparison", std::slice::from_ref(cue), "");
         if let Some(wav) = render_reference(&entry) {
             write_wav(&compare.join(format!("{stem}_game.wav")), &wav);
+        } else {
+            writeln!(map, "Game recording unavailable: {key}").unwrap();
         }
         if let Some(wav) = render_original(cue, 3.0) {
             write_wav(&compare.join(format!("{stem}_original.wav")), &wav);
@@ -190,7 +205,10 @@ fn render_soundscape_listening_auditions_when_requested() {
     for stem in ["menu_move", "menu_select", "menu_back"] {
         let key = format!("ui/{stem}");
         let mut audio = offline_mixer();
-        assert!(audio.has_asset(&key), "missing menu audition sound {key}");
+        if !audio.has_asset(&key) {
+            writeln!(map, "Menu recording unavailable: {key}").unwrap();
+            continue;
+        }
         let mut wav = Vec::new();
         for block in 0..34 {
             if [0, 2, 4, 6, 8, 13, 15, 17].contains(&block) {

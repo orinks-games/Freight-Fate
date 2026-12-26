@@ -423,6 +423,11 @@ const AIR: SoundCategory = SoundCategory {
              adding more of it. On a wet or icy road this arrives at speeds \
              that would be fine on dry pavement.",
         ),
+        SoundEntry::new(
+            "Hot brake squeal",
+            &[Cue::new("vehicle/brake_squeal").volume(0.8)],
+            "The squeal of hot service brakes under pressure.",
+        ),
     ],
 };
 
