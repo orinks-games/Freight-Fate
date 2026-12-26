@@ -191,7 +191,8 @@ impl DrivingState {
                 let mode = ctx.settings.hos_mode.clone();
                 let summary =
                     hos_of(ctx).summary_ahead(&mode, self.trip.road_ahead_stays_in_canada());
-                lines.push(format!("HOS: {}", summary.trim_end_matches('.')));
+                let summary = summary.trim_end_matches('.');
+                lines.push(format!("HOS: {summary}"));
                 let context = self.hos_route_context(ctx);
                 if !context.is_empty() {
                     lines.push(format!("HOS route: {context}"));

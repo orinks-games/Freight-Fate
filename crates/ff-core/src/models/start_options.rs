@@ -498,7 +498,7 @@ pub fn carrier_summary_in(c: &carriers::Carrier, settings: &crate::settings::Set
     }
     summary.replace(
         &format!("{max} miles"),
-        &settings.distance_text(c.run_band.max_mi, false),
+        &run_cap_text(c.run_band.max_mi, settings),
     )
 }
 
@@ -533,9 +533,23 @@ impl CareerStartOption {
         }
         text.replace(
             &format!("{} miles", fmt_miles(self.run_max_mi)),
-            &settings.distance_text(self.run_max_mi, false),
+            &run_cap_text(self.run_max_mi, settings),
         )
     }
+}
+
+/// A run-band cap in the player's units. The caps are round miles (600,
+/// 3,000), so a straight conversion reads as a measurement ("966
+/// kilometers"). Kilometers round to the nearest 50 under 1,000 and the
+/// nearest 100 above: 950 and 4,800.
+fn run_cap_text(miles: f64, settings: &crate::settings::Settings) -> String {
+    if settings.imperial() {
+        return settings.distance_text(miles, false);
+    }
+    let km = miles * crate::units::MILES_TO_KM;
+    let step = if km < 1000.0 { 50.0 } else { 100.0 };
+    let count = ((km / step).round() * step).max(step) as i64;
+    format!("{count} kilometers")
 }
 
 fn fmt_miles(miles: f64) -> String {
