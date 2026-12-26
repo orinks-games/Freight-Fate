@@ -215,7 +215,7 @@ mod tests {
             CARRIER_PAID,
             "held past free time",
         );
-        assert_eq!(wallet_delta(&[detention.clone()], 0.0), 90.0);
+        assert_eq!(wallet_delta(std::slice::from_ref(&detention), 0.0), 90.0);
         assert_eq!(wallet_delta(&[], 0.0), 0.0);
         // Only detention is income; lumpers, washouts and tolls are not.
         assert_eq!(ledger_income(&charges), 0.0);
