@@ -972,51 +972,44 @@ fn test_long_sleeper_period_pauses_duty_window_and_says_so() {
 }
 
 #[test]
-fn test_sleeping_shuts_down_a_running_engine() {
-    // A truck must not idle through a 10-hour sleep (issue #40): sleeping
-    // kills a running engine, says so, and stays quiet when it was already off.
-    let mut harness = a_drive("Engine Off");
+fn bunk_sleep_preserves_an_idling_engine_and_a_driver_can_shut_it_off() {
+    let mut harness = a_drive("Choose Overnight Power");
     sleep_stop_here(&mut harness);
-    harness.with_drive(|d, _| {
-        d.truck_mut().set_air_ready(true);
-        d.truck_mut().start_engine();
+    let starting_fuel = 60.0;
+    let expected_burn = harness.with_drive(|d, _| {
+        let truck = d.truck_mut();
+        truck.fuel_gal = starting_fuel;
+        truck.set_air_ready(true);
+        truck.start_engine();
+        truck.idle_fuel_burn_rate() * 36000.0
     });
     press_t(&mut harness);
     assert!(harness.state_is::<RestStopState>());
     harness.clear_speech();
 
     harness.select_menu_item("Sleep 10 hours");
+    let forecast = harness.transcript_text();
+    assert!(forecast.contains("Running: engine."), "{forecast}");
+    assert!(forecast.contains("Expected diesel use:"), "{forecast}");
+    assert_eq!(harness.read_drive(|d| d.truck().fuel_gal), starting_fuel);
     harness.select_menu_item("Sleep 10 hours");
+    assert!(harness.read_drive(|d| d.truck().engine_on && d.truck().air_ready()));
+    assert!(approx(
+        harness.read_drive(|d| d.truck().fuel_gal),
+        starting_fuel - expected_burn
+    ));
+    assert!(harness.transcript_text().contains("You slept 10 hours"));
 
-    let cold_start_psi = harness.read_drive(|d| d.trip.truck.specs.air_cold_start_psi);
-    harness.with_drive(|d, _| {
-        assert!(!d.trip.truck.engine_on);
-        assert!(approx(d.trip.truck.air_pressure_psi(), cold_start_psi));
-        assert!(d.trip.truck.air_low_warning());
-        assert!(!d.trip.truck.air_ready());
-    });
-    let lines = spoken(&harness);
-    assert!(
-        lines
-            .iter()
-            .any(|l| l.contains("You shut down the engine.")),
-        "{lines:#?}"
-    );
-    let wake = lines
-        .iter()
-        .find(|l| l.contains("You slept 10 hours"))
-        .unwrap_or_else(|| panic!("no wake line: {lines:#?}"));
-    assert!(wake.contains("Engine off, air 55 psi."), "{wake}");
-
+    harness.select_menu_item("Shut down the engine");
+    let remaining = harness.read_drive(|d| d.truck().fuel_gal);
     harness.clear_speech();
     harness.select_menu_item("Sleep 10 hours");
-    assert!(
-        !spoken(&harness)
-            .iter()
-            .any(|l| l.contains("shut down the engine")),
-        "an already-dead engine is not shut down twice: {:#?}",
-        spoken(&harness)
-    );
+    harness.select_menu_item("Sleep 10 hours");
+    let wake = harness.transcript_text();
+    assert!(wake.contains("Engine off, air 55 psi."), "{wake}");
+    assert!(!wake.contains("You shut down the engine."), "{wake}");
+    assert_eq!(harness.read_drive(|d| d.truck().fuel_gal), remaining);
+    assert!(harness.read_drive(|d| !d.truck().engine_on && !d.truck().air_ready()));
 
     harness.select_menu_item("Back to the road");
     assert!(harness.state_is::<DrivingState>());

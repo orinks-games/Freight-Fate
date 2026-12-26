@@ -361,8 +361,9 @@ impl PauseMenuState {
                 }),
             );
         }
-        // A three-finger tap can land as one finger; the list is also here.
-        if InputPracticeState::touch_only(ctx) {
+        // Touch and controller drivers can reach even the cab commands
+        // that have no gesture or default pad button.
+        if InputPracticeState::touch_only(ctx) || ctx.controller.active() {
             items.insert(
                 1,
                 MenuItem::new("Driving commands", |s: &mut Self, ctx| {

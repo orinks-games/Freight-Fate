@@ -1010,6 +1010,19 @@ impl WeatherSystem {
         self.temperature()
     }
 
+    /// Outdoor temperature for a parked, deterministic rest projection.
+    /// Uses the already observed station value or the seasonal model without
+    /// polling a provider or advancing the weather.
+    pub fn parked_temperature_c(&self) -> Option<f64> {
+        if self.live && self.live_city == self.city {
+            if let Some(temperature) = self.last_observed_temperature {
+                return Some(temperature);
+            }
+        }
+        self.temperature_clock()
+            .map(|clock| temperature_c(&self.climate, clock))
+    }
+
     /// Current season (real calendar with live weather, else career clock).
     pub fn season(&self) -> Option<&'static str> {
         self.season_clock().map(season)

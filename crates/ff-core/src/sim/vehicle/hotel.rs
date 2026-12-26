@@ -80,6 +80,16 @@ pub struct HotelEvents {
     pub spoil_tick: bool,
 }
 
+/// Result of advancing a parked truck with a shared tractor and hotel fuel supply.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct ParkedPower {
+    pub fuel_used_gal: f64,
+    /// Game seconds until fuel ran out, or the entire interval when it lasted.
+    pub powered_seconds: f64,
+    pub engine_starved: bool,
+    pub hotel: HotelEvents,
+}
+
 impl TruckState {
     /// Cab blower power is available from the running tractor or a parked APU.
     pub fn cab_blower_powered(&self) -> bool {
@@ -162,21 +172,56 @@ impl TruckState {
     /// advances pass the minutes slept. They are separate arguments so a
     /// caller can advance one without the other.
     pub fn advance_hotel_power(&mut self, burn_seconds: f64, thermo_seconds: f64) -> HotelEvents {
-        let mut events = HotelEvents::default();
-        if burn_seconds <= 0.0 && thermo_seconds <= 0.0 {
-            return events;
-        }
+        self.advance_fuel_and_cargo(burn_seconds, thermo_seconds, 0.0)
+            .hotel
+    }
 
-        let burn = if burn_seconds > 0.0 {
-            let reefer = if self.reefer_on {
-                REEFER_BURN_GAL_PER_S
-            } else {
-                0.0
-            };
-            let apu = if self.apu_on { APU_BURN_GAL_PER_S } else { 0.0 };
-            (reefer + apu) * burn_seconds
+    /// One shared depletion interval while sleeping with the truck parked.
+    /// The air compressor charges only until the engine runs out of fuel.
+    pub fn advance_parked_power(&mut self, game_seconds: f64) -> ParkedPower {
+        if !game_seconds.is_finite() || game_seconds <= 0.0 {
+            return ParkedPower::default();
+        }
+        let engine_on = self.engine_on;
+        let idle_rate = if engine_on {
+            self.idle_fuel_burn_rate()
         } else {
             0.0
+        };
+        let result = self.advance_fuel_and_cargo(game_seconds, game_seconds, idle_rate);
+        let engine_off_seconds = if engine_on {
+            game_seconds - result.powered_seconds
+        } else {
+            game_seconds
+        };
+        self.advance_parked_time(engine_off_seconds / 60.0);
+        result
+    }
+
+    fn advance_fuel_and_cargo(
+        &mut self,
+        burn_seconds: f64,
+        thermo_seconds: f64,
+        idle_rate: f64,
+    ) -> ParkedPower {
+        let reefer_rate = if self.reefer_on {
+            REEFER_BURN_GAL_PER_S
+        } else {
+            0.0
+        };
+        let apu_rate = if self.apu_on { APU_BURN_GAL_PER_S } else { 0.0 };
+        let burn = if burn_seconds > 0.0 {
+            (reefer_rate + apu_rate + idle_rate) * burn_seconds
+        } else {
+            0.0
+        };
+        let available = self.fuel_gal.max(0.0);
+        let emptied = burn > 0.0 && burn >= available;
+        let fraction = if emptied { available / burn } else { 1.0 };
+        let mut result = ParkedPower {
+            fuel_used_gal: if burn > 0.0 { available.min(burn) } else { 0.0 },
+            powered_seconds: burn_seconds.max(0.0) * fraction,
+            ..ParkedPower::default()
         };
 
         let has_reefer_cargo = thermo_seconds.is_finite()
@@ -184,37 +229,37 @@ impl TruckState {
             && self.cargo_needs_reefer
             && self.trailer_attached
             && self.cargo_kg > 0.0;
-        let mut remaining = thermo_seconds;
+        if idle_rate > 0.0 && result.powered_seconds > 0.0 {
+            self.charge_air(result.powered_seconds);
+        }
         if burn > 0.0 {
-            let available = self.fuel_gal.max(0.0);
-            self.fuel_gal = (available - burn).max(0.0);
-            if self.fuel_gal == 0.0 {
-                if self.reefer_on {
-                    // Apply the powered portion before the unit runs out. The
-                    // two clocks cover the same interval when both advance.
-                    if has_reefer_cargo {
-                        let powered = thermo_seconds * (available / burn);
-                        events.spoil_tick = self.advance_cargo_temp(powered);
-                        remaining -= powered;
-                    }
-                    self.stop_reefer();
-                    events.reefer_starved = true;
-                    self.reefer_just_starved = true;
+            self.fuel_gal = available - result.fuel_used_gal;
+        }
+        let mut remaining = thermo_seconds;
+        if emptied {
+            if self.reefer_on {
+                if has_reefer_cargo {
+                    let powered = thermo_seconds * fraction;
+                    result.hotel.spoil_tick = self.advance_cargo_temp(powered);
+                    remaining -= powered;
                 }
-                if self.apu_on {
-                    self.stop_apu();
-                    events.apu_starved = true;
-                }
-                if self.engine_on {
-                    self.stop_engine();
-                }
+                self.stop_reefer();
+                result.hotel.reefer_starved = true;
+                self.reefer_just_starved = true;
+            }
+            if self.apu_on {
+                self.stop_apu();
+                result.hotel.apu_starved = true;
+            }
+            if self.engine_on {
+                self.stop_engine();
+                result.engine_starved = true;
             }
         }
-
         if has_reefer_cargo {
-            events.spoil_tick |= self.advance_cargo_temp(remaining);
+            result.hotel.spoil_tick |= self.advance_cargo_temp(remaining);
         }
-        events
+        result
     }
 
     fn advance_cargo_temp(&mut self, mut remaining: f64) -> bool {
@@ -570,6 +615,36 @@ mod tests {
                 assert_eq!(rest.cargo_damage_pct, 0.0);
             }
         }
+    }
+
+    #[test]
+    fn parked_units_share_the_last_fuel_and_air_only_charges_while_the_engine_runs() {
+        let mut t = truck();
+        t.start_engine();
+        t.start_apu();
+        t.set_cold_air_start();
+        t.ambient_temp_c = 30.0;
+        let rate = t.idle_fuel_burn_rate() + APU_BURN_GAL_PER_S + REEFER_BURN_GAL_PER_S;
+        let initial = rate * 600.0;
+        t.fuel_gal = initial;
+        let mut expected = t.clone();
+        expected.charge_air(600.0);
+        expected.advance_hotel_power(0.0, 600.0);
+        expected.stop_engine();
+        expected.stop_reefer();
+        expected.advance_hotel_power(0.0, 3000.0);
+        expected.advance_parked_time(50.0);
+
+        let result = t.advance_parked_power(3600.0);
+        assert_eq!(result.fuel_used_gal, initial);
+        assert!((result.powered_seconds - 600.0).abs() < 1e-8);
+        assert!(result.engine_starved && result.hotel.apu_starved && result.hotel.reefer_starved);
+        assert!(!t.engine_on && !t.apu_on && !t.reefer_on);
+        assert_eq!(t.fuel_gal, 0.0);
+        assert!((t.air_pressure_psi() - expected.air_pressure_psi()).abs() < 1e-8);
+        assert!((t.cargo_temp_c - expected.cargo_temp_c).abs() < 1e-8);
+        assert!((t.reefer_out_of_range_min - expected.reefer_out_of_range_min).abs() < 1e-8);
+        assert!((t.cargo_damage_pct - expected.cargo_damage_pct).abs() < 1e-8);
     }
 
     #[test]

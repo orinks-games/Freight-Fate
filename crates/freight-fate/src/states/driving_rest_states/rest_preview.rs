@@ -10,6 +10,8 @@ use crate::states::driving_core::{
     clock_text, full_night_of, profile_of, DRIVE_PHASE_PICKUP, MOTEL_COST,
 };
 
+use super::bunk_sleep::BunkSleep;
+
 /// Said in a sleep's forecast when live cattle would pass the 28-hour limit
 /// before the driver wakes.
 pub const CATTLE_LIMIT_IN_SLEEP_TEXT: &str = "The cattle pass the 28-hour limit while you sleep.";
@@ -94,7 +96,7 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
     // as the sleep itself does it.
     let wake_h = d.absolute_game_hour(ctx, None) + minutes / 60.0;
     let lying_down = (profile.fatigue + profile.stimulant_loan().owed_by(wake_h)).min(100.0);
-    let fatigue_after = match choice {
+    let nominal_fatigue_after = match choice {
         SleepChoice::Restart(RestartPlace::Lot) => hos::rest_poor_sleep(lying_down, minutes),
         SleepChoice::Restart(_) => hos::rest_sleep(lying_down, minutes),
         SleepChoice::Sleeper(_) if full_reset => hos::rest_sleep(lying_down, minutes),
@@ -102,6 +104,20 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
         SleepChoice::Lot => hos::rest_poor_sleep(lying_down, minutes),
         SleepChoice::Sleeper(_) => hos::rest_sleeper_split(lying_down, minutes, completed_split),
     };
+    let bunk = if matches!(
+        choice,
+        SleepChoice::Sleeper(_) | SleepChoice::Restart(RestartPlace::Sleeper)
+    ) {
+        BunkSleep::preview(d, minutes)
+    } else {
+        None
+    };
+    let fatigue_after = bunk.as_ref().map_or(nominal_fatigue_after, |result| {
+        result.fatigue_after(lying_down, nominal_fatigue_after)
+    });
+    let bunk_text = bunk
+        .as_ref()
+        .map_or_else(String::new, |result| result.preview_text(ctx));
     let enforces_window = hos::enforces_shift_window(&ctx.settings.hos_mode);
     let full_sleep_line = if !enforces_window {
         if reset_hours == 8 {
@@ -212,7 +228,7 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
     if restart.is_some() {
         return format!(
             "Rest {span}{more} at {}. {effect} {legal} Fatigue {} to {}. Clock moves ahead \
-             {span}. {deadline}{cattle}{cost} Select again to rest.",
+             {span}. {deadline}{cattle}{cost}{bunk_text} Select again to rest.",
             choice.name(),
             fmt_f(profile.fatigue, 0),
             fmt_f(fatigue_after, 0)
@@ -220,7 +236,7 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
     }
     format!(
         "Sleep {span}{more} at {}. {effect} {legal} Fatigue {} to {}. Clock moves ahead {span}. \
-         {deadline}{cattle}{pending}{cost} Select again to sleep.",
+         {deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep.",
         choice.name(),
         fmt_f(profile.fatigue, 0),
         fmt_f(fatigue_after, 0)

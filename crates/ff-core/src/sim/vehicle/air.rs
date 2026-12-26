@@ -228,6 +228,10 @@ impl TruckState {
         if self.spring_brakes_active() {
             self.parking_brake = true;
         }
+        self.charge_air(dt);
+    }
+
+    pub(super) fn charge_air(&mut self, dt: f64) {
         self.sync_air_compressor();
         if self.air_compressor_active && self.engine_on {
             let rpm_span = (self.specs.max_rpm - self.specs.idle_rpm).max(1.0);

@@ -7,6 +7,7 @@ use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::hos::{RestartOffer, RestartPlace};
 
 use super::*;
+use crate::states::driving_rest_states::bunk_sleep::BunkSleep;
 
 impl RestStopState {
     /// The restart row at `place` (the sleeper berth, the lot, or a motel
@@ -86,7 +87,7 @@ pub(in crate::states::driving_rest_states) fn can_pay_for_room(
     false
 }
 
-/// Rest out the restart `offer` at `place` over the drive: the engine off,
+/// Rest out the restart `offer` at `place` over the drive: parked power,
 /// the clock, the logbook and the fatigue, and the room paid at a motel.
 /// Returns the line that says how it went. The caller saves and speaks it.
 pub(in crate::states::driving_rest_states) fn rest_out_restart(
@@ -95,23 +96,30 @@ pub(in crate::states::driving_rest_states) fn rest_out_restart(
     offer: RestartOffer,
     place: RestartPlace,
 ) -> String {
-    let engine_off = shut_down_engine(d, ctx);
     let minutes = offer.minutes();
     let cost = offer.motel_cost();
     if place == RestartPlace::Motel {
         profile_mut_of(ctx).spend(cost);
     }
-    let logged = (place == RestartPlace::Sleeper).then_some("sleeper_berth");
-    advance_rest_clock(d, ctx, minutes, logged, "");
+    let (engine_off, bunk) = if place == RestartPlace::Sleeper {
+        BunkSleep::sleep(d, ctx, minutes)
+    } else {
+        let engine_off = shut_down_engine(d, ctx);
+        advance_rest_clock(d, ctx, minutes, None, "");
+        (engine_off, None)
+    };
     settle_lift_before_sleep(d, ctx);
     hos_mut_of(ctx).finish_restart(place.duty_status());
     let rested = {
         let p = profile_mut_of(ctx);
-        p.fatigue = if place == RestartPlace::Lot {
+        let nominal = if place == RestartPlace::Lot {
             hos::rest_poor_sleep(p.fatigue, minutes)
         } else {
             hos::rest_sleep(p.fatigue, minutes)
         };
+        p.fatigue = bunk
+            .as_ref()
+            .map_or(nominal, |result| result.fatigue_after(p.fatigue, nominal));
         Alertness::from_fatigue(p.fatigue) == Alertness::Rested
     };
     if place == RestartPlace::Motel {
@@ -126,8 +134,11 @@ pub(in crate::states::driving_rest_states) fn rest_out_restart(
             wake_air_instruction(d)
         );
     }
+    let bunk_text = bunk
+        .as_ref()
+        .map_or_else(String::new, |result| result.wake_text(ctx));
     format!(
-        "{engine_off}{} It is {}. {} {}{}",
+        "{engine_off}{} It is {}. {} {}{bunk_text}{}",
         offer.woke_line(rested),
         clock_text(d.trip.local_hour()),
         clocks_reset_text(&ctx.settings.hos_mode, true),

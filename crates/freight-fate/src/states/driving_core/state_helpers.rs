@@ -25,7 +25,7 @@ use super::{
 /// Resting advances game time, so deadlines keep counting.
 ///
 /// A running engine idles through the wait and burns fuel for it, as it
-/// does at the pickup and the dock; every sleep shuts it down first.
+/// does at the pickup and the dock.
 /// `duty_status` (a `hos::DUTY_STATUSES` name) records the rest on the
 /// logbook; `note` defaults to "".
 pub fn advance_rest_clock(
@@ -61,8 +61,6 @@ fn advance_clock(
     sky_moves: bool,
     location_override: Option<&str>,
 ) {
-    let start_hour = driving.absolute_game_hour(ctx, None);
-    let player_in_sleeper_berth = driving.co_driver_driving();
     driving
         .trip
         .truck
@@ -71,6 +69,38 @@ fn advance_clock(
     // Reefer/APU keep burning (and cargo temp keeps drifting) through a rest.
     let rest_s = minutes * 60.0;
     driving.trip.truck.advance_hotel_power(rest_s, rest_s);
+    finish_parked_clock(
+        driving,
+        ctx,
+        minutes,
+        duty_status,
+        note,
+        sky_moves,
+        location_override,
+    );
+}
+
+/// Advance the non-vehicle systems after the bunk sleep has already advanced
+/// the truck's fuel, cargo temperature and air.
+pub(crate) fn advance_sleeper_clock_after_power(
+    driving: &mut DrivingState,
+    ctx: &mut GameContext,
+    minutes: f64,
+) {
+    finish_parked_clock(driving, ctx, minutes, Some("sleeper_berth"), "", true, None);
+}
+
+fn finish_parked_clock(
+    driving: &mut DrivingState,
+    ctx: &mut GameContext,
+    minutes: f64,
+    duty_status: Option<&str>,
+    note: &str,
+    sky_moves: bool,
+    location_override: Option<&str>,
+) {
+    let start_hour = driving.absolute_game_hour(ctx, None);
+    let player_in_sleeper_berth = driving.co_driver_driving();
     driving.trip.game_minutes += minutes;
     if sky_moves {
         driving.trip.weather.update(minutes);

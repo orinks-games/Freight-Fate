@@ -47,8 +47,8 @@ pub use descent::{DESCENT_SPEED_STEP_MPH, GSRS_BRAKE_LIMIT_C};
 pub use doubles::{combination_tare_for_trailer_kg, TrailerSet, REAR_WHIP_MIN_MPH};
 pub use hotel::{
     cargo_needs_reefer_key, reefer_running_announcement, spoken_cargo_temp_degrees, HotelEvents,
-    ReeferMode, APU_BURN_GAL_PER_S, REEFER_BAND_C, REEFER_BURN_GAL_PER_S, REEFER_DRIFT_RATE,
-    REEFER_HOLD_RATE, REEFER_SETPOINT_C, REEFER_SPOIL_GRACE_MIN,
+    ParkedPower, ReeferMode, APU_BURN_GAL_PER_S, REEFER_BAND_C, REEFER_BURN_GAL_PER_S,
+    REEFER_DRIFT_RATE, REEFER_HOLD_RATE, REEFER_SETPOINT_C, REEFER_SPOIL_GRACE_MIN,
 };
 pub use mass::DIESEL_KG_PER_GAL;
 pub use roll::ROLL_WARN_SHARE;
