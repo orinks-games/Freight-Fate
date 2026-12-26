@@ -175,6 +175,8 @@
 
 ### Improved
 
+- **Eight more trucks have a different engine sound.** The Yard Mule and three other work trucks have a rougher diesel idle. The Interstate Condo and three other sleepers have a smoother growl under load.
+- **The cab changes what you hear.** In a day cab the engine reflects off the wall just behind you. In a sleeper the bunk softens that reflection.
 - **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
 - **When you refuel the truck, you hear the nozzle click into place, diesel flow into the tank and the pump click off.**
 - **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
