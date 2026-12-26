@@ -15105,6 +15105,24 @@ msgstr "Описание"
 msgid "chill"
 msgstr ""
 
+msgid "real"
+msgstr "настоящий"
+
+msgid "mack"
+msgstr ""
+
+msgid "classic"
+msgstr "классический"
+
+msgid "Truck-specific"
+msgstr ""
+
+msgid "Recorded Mack"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
 msgid "wilderness"
 msgstr "дикая природа"
 
@@ -15199,6 +15217,24 @@ msgstr "сбалансированно"
 
 msgid "interactive"
 msgstr "интерактивно"
+
+msgid "headphones"
+msgstr ""
+
+msgid "speakers"
+msgstr ""
+
+msgid "mono"
+msgstr ""
+
+msgid "Headphones"
+msgstr ""
+
+msgid "Speakers"
+msgstr ""
+
+msgid "Mono"
+msgstr ""
 
 msgid "mile"
 msgstr "миля"
@@ -19178,6 +19214,12 @@ msgstr ""
 "Общая масса {grouped} {grouped:фунт|фунта|фунтов}, включая оба прицепа и "
 "тележку-долли. {verdict}"
 
+msgid "cooling"
+msgstr ""
+
+msgid "heating"
+msgstr ""
+
 #. placeholders: {cargo_temp_degrees}
 msgid "Cargo temperature {cargo_temp_degrees}"
 msgstr "Температура груза: {cargo_temp_degrees}"
@@ -19903,6 +19945,12 @@ msgstr ""
 "что вы использовали, а не добавляйте ещё. На мокрой или обледенелой дороге "
 "это случается на скоростях, которые были бы нормальными на сухом асфальте."
 
+msgid "Hot brake squeal"
+msgstr ""
+
+msgid "The squeal of hot service brakes under pressure."
+msgstr ""
+
 msgid "Engine brake, speed and shifting"
 msgstr "Моторный тормоз, скорость и передачи"
 
@@ -20050,6 +20098,12 @@ msgstr ""
 "Светофор переключился на красный. Остановитесь у стоп-линии и ждите "
 "зелёного. Проезд накатом вызывает гудки; проезд на скорости означает, что "
 "поперечный поток врежется в прицеп."
+
+msgid "Crossing traffic"
+msgstr ""
+
+msgid "A car engine at the crossroad ahead."
+msgstr ""
 
 msgid "Hazards and the road"
 msgstr "Опасности и дорога"
@@ -20429,6 +20483,45 @@ msgstr ""
 "Шум воздуха и мягкий восходящий двухнотный сигнал. Иней или запотевание "
 "ушли, и дорогу снова хорошо видно."
 
+msgid "Dry wiper squeak"
+msgstr ""
+
+msgid "Slow squeaks from blades moving across dry glass."
+msgstr ""
+
+msgid "Light rain on the windshield"
+msgstr ""
+
+msgid "Light drops tapping the windshield."
+msgstr ""
+
+msgid "Heavy rain on the windshield"
+msgstr ""
+
+msgid "A fast wash of rain across the windshield."
+msgstr ""
+
+msgid "Freezing rain on the windshield"
+msgstr ""
+
+msgid "Sharp ice pellets hitting the windshield."
+msgstr ""
+
+msgid "Mono directions"
+msgstr ""
+
+msgid "Mono direction left"
+msgstr ""
+
+msgid "One centered low tap marks the left side in Mono."
+msgstr ""
+
+msgid "Mono direction right"
+msgstr ""
+
+msgid "Two centered higher taps mark the right side in Mono."
+msgstr ""
+
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
@@ -20436,11 +20529,47 @@ msgstr ""
 "Окно водителя, сразу после клавиши, которая его сдвинула и которая говорит, "
 "что изменилось."
 
+msgid ""
+"Loading, unloading, or swapping a trailer while waiting at a facility."
+msgstr ""
+
+msgid "Ordinary cab or trailer equipment operation."
+msgstr ""
+
+msgid "Routine response to a driving control."
+msgstr ""
+
+msgid "Routine wiper motion or a variation of the dry wiper squeak."
+msgstr ""
+
+msgid ""
+"Ambient road or weather sound. Distinct windshield conditions have their "
+"own entries."
+msgstr ""
+
+msgid "A heavier variation of the windshield rain reference."
+msgstr ""
+
+msgid "Replacement files for logical driving cues and menu feedback."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Запуск двигателя сразу после того, как вы его запустили."
 
 msgid "It is the running engine."
 msgstr "Это работающий двигатель."
+
+msgid "Low-rev layer of the running engine."
+msgstr ""
+
+msgid "The selected truck's running engine."
+msgstr ""
+
+msgid "The turbo spool heard from the cab."
+msgstr ""
+
+msgid "Optional cab turbine pressure-release recording."
+msgstr ""
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Остановка двигателя сразу после того, как вы его заглушили."
@@ -20448,8 +20577,11 @@ msgstr "Остановка двигателя сразу после того, к
 msgid "The same engine, in its earlier sound."
 msgstr "Тот же двигатель, в своём прежнем звучании."
 
-msgid "Rain, wind, snow and thunder name themselves."
-msgstr "Дождь, ветер, снег и гром говорят сами за себя."
+msgid "Legacy rain bed superseded by the named rain cues."
+msgstr ""
+
+msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
+msgstr ""
 
 msgid "Scene, not a cue: no decision attached."
 msgstr "Обстановка, а не подсказка: решения не требует."
@@ -20493,29 +20625,20 @@ msgstr "Шины на стальном решётчатом настиле мо�
 msgid "Hollow resonance of a concrete bridge deck: texture, not a decision."
 msgstr "Гулкий отзвук бетонного настила моста: фактура, а не решение."
 
-msgid "Turbocharger spool under engine load: texture, not a decision."
-msgstr "Раскрутка турбины под нагрузкой двигателя: фактура, а не решение."
-
-msgid ""
-"Turbocharger pressure release on lift-off or shift: texture, not a decision."
-msgstr ""
-"Сброс давления турбины при отпускании газа или переключении: фактура, а не "
-"решение."
-
 msgid "A door."
 msgstr "Дверь."
+
+msgid "Replacement recording for the road noise lesson."
+msgstr ""
 
 msgid "The wind through the open window, same reason."
 msgstr "Ветер в открытом окне, по той же причине."
 
-msgid "The fan, right after the key that set it."
-msgstr "Вентилятор, сразу после клавиши, которая его настроила."
+msgid "Replacement recording for the cab fan."
+msgstr ""
 
 msgid "As the fan."
 msgstr "Как вентилятор."
-
-msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
-msgstr ""
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
@@ -20532,42 +20655,38 @@ msgstr ""
 msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
 
-msgid ""
-"The wipers at the speed you or Automatic wipers set: texture, not a "
-"decision."
+msgid "The selected truck's own dash control sound."
 msgstr ""
-"Дворники на скорости, которую задали вы или автоматические дворники: "
-"фактура, а не решение."
 
-msgid "As the wiper swipe."
-msgstr "Как взмах дворников."
+msgid "Replacement recording for the wiper swipe."
+msgstr ""
 
-msgid "Rain on the glass names itself."
-msgstr "Дождь на стекле говорит сам за себя."
+msgid "Replacement recording for the wiper squeak."
+msgstr ""
+
+msgid "Optional rain-on-glass replacement recording."
+msgstr ""
+
+msgid "Optional thunder replacement recording."
+msgstr ""
+
+msgid "Optional wind replacement recording."
+msgstr ""
+
+msgid "Optional snow-wind replacement recording."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Топливный насос, у топливного насоса."
 
-msgid "A backup beeper while backing up."
-msgstr "Сигнал заднего хода при движении задним ходом."
-
 msgid "The player is holding the horn key."
 msgstr "Игрок держит клавишу гудка."
-
-msgid "It means you braked hard, which you know."
-msgstr "Он означает, что вы резко затормозили, а это вы и так знаете."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Тормозной клапан, когда вы нажимаете педаль, сразу после нажатия."
 
 msgid "The rear axle under load: texture, not a decision."
 msgstr "Задняя ось под нагрузкой: фактура, а не решение."
-
-msgid "The air letting off after you released the brake pedal."
-msgstr "Воздух стравливается после того, как вы отпустили педаль тормоза."
-
-msgid "A gear change in a truck that is changing gear."
-msgstr "Переключение передачи в грузовике, который переключает передачу."
 
 msgid "Banked gear changes, same reason."
 msgstr "Записанные переключения передач, по той же причине."
@@ -20584,17 +20703,18 @@ msgstr ""
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Проезжающая машина звучит как проезжающая машина."
 
+msgid ""
+"Used by Test listening mode to compare output mixes in Audio settings."
+msgstr ""
+
 msgid "As the car pass."
 msgstr "Как и проезд легковушки."
-
-msgid "A vehicle crossing in front sounds like one."
-msgstr "Машина, пересекающая путь впереди, звучит именно так."
 
 msgid "As the car cross."
 msgstr "Как и пересечение легковушкой."
 
-msgid "A vehicle near the cab sounds like one, where it is."
-msgstr "Машина рядом с кабиной звучит так, там, где она есть."
+msgid "A cross-traffic reaction that accompanies a spoken violation report."
+msgstr ""
 
 msgid "As the car loop."
 msgstr "Как и звук легковушки рядом."
@@ -20602,11 +20722,17 @@ msgstr "Как и звук легковушки рядом."
 msgid "Distant freeway traffic: texture, not a decision."
 msgstr "Далёкий шум трассы: фактура, а не решение."
 
+msgid "Replacement recording for the distant freeway traffic bed."
+msgstr ""
+
 msgid "Ambient bed for a place the game has already named."
 msgstr "Звуковой фон для места, которое игра уже назвала."
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Отклик меню на объекте, а не дорожная подсказка."
+
+msgid "The short fallback for older freight handling sound packs."
+msgstr ""
 
 msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
@@ -21350,6 +21476,9 @@ msgstr "smoke-проверки"
 msgid "screen"
 msgstr "экран"
 
+msgid "The listening test sound is unavailable."
+msgstr ""
+
 msgid "system"
 msgstr "system"
 
@@ -21631,11 +21760,89 @@ msgstr "звук отключён"
 msgid "pygame"
 msgstr "pygame"
 
-msgid "dummy"
-msgstr "dummy"
+msgid "rocker"
+msgstr ""
+
+msgid "detent"
+msgstr ""
+
+msgid "radio"
+msgstr "radio"
 
 msgid "hearken"
 msgstr "hearken"
+
+msgid "dummy"
+msgstr "dummy"
+
+msgid "Wet wipers, low"
+msgstr ""
+
+msgid "Wet wipers, high"
+msgstr ""
+
+msgid "Dry wipers, high"
+msgstr ""
+
+msgid "Storm rain on the windshield"
+msgstr ""
+
+msgid "Cab blower speeds"
+msgstr ""
+
+msgid "Auxiliary power unit"
+msgstr ""
+
+msgid "Reefer holding temperature"
+msgstr ""
+
+msgid "Reefer compressor working"
+msgstr ""
+
+msgid "Turbo boost and release"
+msgstr ""
+
+msgid "Tire tread hum"
+msgstr ""
+
+msgid "Tire spray"
+msgstr ""
+
+msgid "Light rain outside"
+msgstr ""
+
+msgid "Heavy rain outside"
+msgstr ""
+
+msgid "Freezing rain outside"
+msgstr ""
+
+msgid "Snow wind"
+msgstr ""
+
+msgid "Strong wind"
+msgstr ""
+
+msgid "Thunder"
+msgstr ""
+
+msgid "Brake pedal air"
+msgstr ""
+
+msgid "Service brake air release"
+msgstr ""
+
+msgid "Gear change"
+msgstr ""
+
+msgid "Cross-traffic violation reaction"
+msgstr ""
+
+msgid "Manual range split"
+msgstr ""
+
+msgid "Reverse beeper"
+msgstr ""
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -21644,6 +21851,10 @@ msgstr "не удалось прочитать {path}"
 #. placeholders: {path}
 msgid "could not decode {path}"
 msgstr "не удалось декодировать {path}"
+
+#. placeholders: {err}
+msgid "no sound device ({err})"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "Газ"
@@ -21822,9 +22033,6 @@ msgstr "Задний ход"
 
 msgid "Automatic or manual shifting"
 msgstr "Автоматическое или ручное переключение передач"
-
-msgid "radio"
-msgstr "radio"
 
 msgid "Radio on or off"
 msgstr "Включить или выключить радио"
@@ -24429,10 +24637,6 @@ msgstr ""
 " Ещё {hidden} {hidden:новое сообщение|новых сообщения|новых сообщений} вне "
 "этого фильтра{plural:||}."
 
-#. placeholders: {remaining}
-msgid "Ready in {remaining} seconds."
-msgstr "Готово через {remaining} {remaining:секунду|секунды|секунд}."
-
 msgid "Back to "
 msgstr "Назад: "
 
@@ -24475,6 +24679,20 @@ msgid ""
 msgstr ""
 "Вверх и вниз читают по одной строке, Enter повторяет её, Escape возвращает "
 "назад."
+
+#. placeholders: {action}
+msgid "{action} to finish now."
+msgstr ""
+
+msgid "Press A to finish now."
+msgstr ""
+
+msgid "Press Enter to finish now."
+msgstr ""
+
+#. placeholders: {remaining}
+msgid "Ready in {remaining} seconds."
+msgstr "Готово через {remaining} {remaining:секунду|секунды|секунд}."
 
 msgid "Your carrier has ended your employment"
 msgstr "Перевозчик уволил вас"
@@ -32789,6 +33007,15 @@ msgstr "Маршрут: {progress}"
 msgid "Fuel: {fuel_fraction} percent"
 msgstr "Топливо: {fuel_fraction} {fuel_fraction:процент|процента|процентов}"
 
+msgid "on, holding"
+msgstr ""
+
+msgid "on, cooling"
+msgstr ""
+
+msgid "on, heating"
+msgstr ""
+
 #. placeholders: {reefer}
 #. one sentence of a longer line
 msgid "Reefer: {reefer}."
@@ -37272,17 +37499,42 @@ msgstr "Сигнал съезда к {name} включён."
 msgid "The exit for {name} is already selected."
 msgstr "Съезд к {name} уже выбран."
 
+#. one sentence of a longer line
+msgid "Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}. Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {gesture}
+msgid "Stopped at {name}. {gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+msgid "{gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}."
+msgstr "Стоим: {name}."
+
+#. placeholders: {rest}
+#. one sentence of a longer line
+msgid "Press {rest} to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {rest}
+msgid "Stopped at {name}. Press {rest} to open stop services."
+msgstr ""
+
 msgid "Pulling into stop"
 msgstr "Заезжаем на остановку"
 
 #. one sentence of a longer line
 msgid "Menu opening."
 msgstr "Открывается меню."
-
-#. placeholders: {name}
-#. one sentence of a longer line
-msgid "Stopped at {name}."
-msgstr "Стоим: {name}."
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Menu opening."
@@ -40861,6 +41113,63 @@ msgstr "{name} пропустил обязательный 30-минутный"
 msgid "you were past the 30-minute"
 msgstr "вы пропустили обязательный 30-минутный"
 
+msgid "Cab heat on."
+msgstr ""
+
+msgid "Air conditioning on."
+msgstr ""
+
+msgid " Truck equipment off."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Expect to use {used} of diesel."
+msgstr ""
+
+msgid " The tank will run dry."
+msgstr ""
+
+msgid " Refrigerated freight will be unprotected."
+msgstr ""
+
+msgid " You'll sleep less soundly in the cold without steady heat."
+msgstr ""
+
+msgid ""
+" You'll sleep less soundly in the heat without steady air conditioning."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Used {used} of diesel."
+msgstr ""
+
+msgid " The tank ran dry while you slept."
+msgstr ""
+
+msgid " Reefer stopped."
+msgstr ""
+
+msgid " You slept less soundly without enough heat."
+msgstr ""
+
+msgid " You slept less soundly without enough air conditioning."
+msgstr ""
+
+#. placeholders: {temperature}
+msgid " Cargo temperature {temperature}."
+msgstr ""
+
+msgid " Less than a tenth of a percent cargo damage."
+msgstr ""
+
+#. placeholders: {amount}
+msgid " {amount} percent cargo damage."
+msgstr ""
+
+#. placeholders: {unit}
+msgid "less than 0.1 {unit}s"
+msgstr ""
+
 msgid "under"
 msgstr "ниже"
 
@@ -41325,19 +41634,17 @@ msgstr "Часы переводятся вперёд на {span}."
 msgid "Rest {span}{more} at {name}."
 msgstr "Отдохнуть {span}{more} у {name}."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}, {bunk_text}
 msgid ""
 "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+"moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
+"rest."
 msgstr ""
-"Отдых {span}{more}: {name}. {effect} {legal} Усталость с {f} до {f2}. Часы "
-"переводятся вперёд на {span}. {deadline}{cattle}{cost} Выберите ещё раз, "
-"чтобы отдохнуть."
 
-#. placeholders: {deadline}, {cattle}, {cost}
+#. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr "{deadline}{cattle}{cost} Выберите ещё раз, чтобы отдохнуть."
+msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
+msgstr ""
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -41349,19 +41656,17 @@ msgstr "{effect} {legal} Усталость с {f} до {f2}."
 msgid "Sleep {span}{more} at {name}."
 msgstr "Сон {span}{more}, место: {name}."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 msgid ""
 "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+"moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
+"again to sleep."
 msgstr ""
-"Сон {span}{more}: {name}. {effect} {legal} Усталость с {f} до {f2}. Часы "
-"переводятся вперёд на {span}. {deadline}{cattle}{pending}{cost} Выберите "
-"ещё раз, чтобы лечь спать."
 
-#. placeholders: {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
-msgstr "{deadline}{cattle}{pending}{cost} Выберите ещё раз, чтобы поспать."
+msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
+msgstr ""
 
 msgid "Select a choice."
 msgstr "Выберите вариант."
@@ -41589,154 +41894,6 @@ msgid ""
 msgstr ""
 "Аванс {grouped} {grouped:доллар|доллара|долларов} под груз в {destination}, "
 "погашается при доставке. У вас {grouped2}, долг {grouped3}."
-
-#. one sentence of a longer line
-msgid "Sleeper split credited."
-msgstr "Разделённый отдых засчитан."
-
-#. placeholders: {summary}
-msgid "Sleeper split credited. {summary} "
-msgstr "Разделённый отдых засчитан. {summary} "
-
-msgid "Sleeper berth rest recorded."
-msgstr "Отдых на спальном месте записан."
-
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "Этот сон НЕ сбросил ваши часы."
-
-#. placeholders: {pending}
-msgid "This sleep did not reset your hours. {pending} "
-msgstr "Этот сон не обнулил ваши часы. {pending} "
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish a 10-hour reset"
-msgstr "поспите здесь ещё {duration_text}, чтобы завершить 10-часовой отдых"
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr "поспать здесь ещё {duration_text}, чтобы завершить 8-часовой отдых"
-
-msgid "take a full 10-hour reset"
-msgstr "сделайте полный 10-часовой отдых"
-
-msgid "take a full 8-hour reset"
-msgstr "взять полный 8-часовой отдых"
-
-#. placeholders: {reset}
-#. one sentence of a longer line
-msgid "Finish the split or {reset} before driving."
-msgstr "Завершите разделённый отдых или {reset}, прежде чем ехать."
-
-#. one sentence of a longer line
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over."
-msgstr "Внимание: этот сон не обнулил ваши часы, а рабочий день окончен."
-
-#. placeholders: {reset}
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over. "
-"Finish the split or {reset} before driving. "
-msgstr ""
-"Внимание: этот сон не обнулил ваши часы, а рабочий день окончен. Завершите "
-"разделённый отдых или {reset}, прежде чем ехать. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "It ends in {hours_text}, at {closes}."
-msgstr "Он закончится через {hours_text}, в {closes}."
-
-#. one sentence of a longer line
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept."
-msgstr ""
-"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
-"спали."
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept. It ends in {hours_text}, at {closes}. "
-msgstr ""
-"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
-"спали. Он закончится через {hours_text}, в {closes}. "
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
-"{closes}. "
-msgstr ""
-"Этот сон не обнулил ваши часы. Рабочий день закончится через {hours_text}, "
-"в {closes}. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "Your work day ends in {hours_text}, at {closes}."
-msgstr "Рабочий день закончится через {hours_text}, в {closes}."
-
-#. placeholders: {engine_off}, {hours}
-#. one sentence of a longer line
-msgid "{engine_off}You slept {hours} hours in the sleeper berth."
-msgstr ""
-"{engine_off}Вы проспали на спальном месте {hours} {hours:час|часа|часов}."
-
-#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}You slept {hours} hours in the sleeper berth. It is "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}Вы проспали на спальном месте {hours} {hours:час|часа|часов}. "
-"Сейчас {clock_text}. {status}{deadline_text}{wake_air_instruction}"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
-msgstr ""
-"Вы проспали ещё {duration_text}, 10 часов отдыха подряд, и проснулись "
-"отдохнувшим."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"Вы проспали ещё {duration_text}, 10 часов отдыха подряд, и проснулись всё "
-"ещё уставшим."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr ""
-"Вы проспали ещё {duration_text}, 8 часов отдыха подряд, и проснулись бодрым."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"Вы проспали ещё {duration_text}, 8 часов отдыха подряд, но усталость "
-"осталась."
-
-msgid "You slept 10 hours and woke rested."
-msgstr "Вы проспали 10 часов и проснулись отдохнувшим."
-
-msgid "You slept 10 hours and woke still tired."
-msgstr "Вы проспали 10 часов и проснулись всё ещё уставшим."
-
-msgid "You slept 8 hours and woke rested."
-msgstr "Вы проспали 8 часов и проснулись бодрым."
-
-msgid "You slept 8 hours and woke still tired."
-msgstr "Вы проспали 8 часов, но усталость осталась."
-
-#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}{slept} It is {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}{slept} Сейчас {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
 
 #. placeholders: {clocks}, {grouped2}
 #. one sentence of a longer line
@@ -41997,13 +42154,11 @@ msgstr "{woke_line} Сейчас {clock_text}."
 msgid "{engine_off}{woke_line} It is {clock_text}."
 msgstr "{engine_off}{woke_line} Сейчас {clock_text}."
 
-#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
+#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {bunk_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
-"{engine_off}{woke_line} Сейчас {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Грузовику не нужен ремонт."
@@ -42329,6 +42484,150 @@ msgid ""
 msgstr ""
 "Осмотр закончен, {f} {f:минута|минуты|минут}. {body} Сейчас {clock_text}. "
 "{deadline_text}"
+
+#. one sentence of a longer line
+msgid "Sleeper split credited."
+msgstr "Разделённый отдых засчитан."
+
+#. placeholders: {summary}
+msgid "Sleeper split credited. {summary} "
+msgstr "Разделённый отдых засчитан. {summary} "
+
+msgid "Sleeper berth rest recorded."
+msgstr "Отдых на спальном месте записан."
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "Этот сон НЕ сбросил ваши часы."
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "Этот сон не обнулил ваши часы. {pending} "
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish a 10-hour reset"
+msgstr "поспите здесь ещё {duration_text}, чтобы завершить 10-часовой отдых"
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish an 8-hour reset"
+msgstr "поспать здесь ещё {duration_text}, чтобы завершить 8-часовой отдых"
+
+msgid "take a full 10-hour reset"
+msgstr "сделайте полный 10-часовой отдых"
+
+msgid "take a full 8-hour reset"
+msgstr "взять полный 8-часовой отдых"
+
+#. placeholders: {reset}
+#. one sentence of a longer line
+msgid "Finish the split or {reset} before driving."
+msgstr "Завершите разделённый отдых или {reset}, прежде чем ехать."
+
+#. one sentence of a longer line
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr "Внимание: этот сон не обнулил ваши часы, а рабочий день окончен."
+
+#. placeholders: {reset}
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr ""
+"Внимание: этот сон не обнулил ваши часы, а рабочий день окончен. Завершите "
+"разделённый отдых или {reset}, прежде чем ехать. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "Он закончится через {hours_text}, в {closes}."
+
+#. one sentence of a longer line
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept."
+msgstr ""
+"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
+"спали."
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr ""
+"Этот сон не обнулил ваши часы, но рабочий день стоял на паузе, пока вы "
+"спали. Он закончится через {hours_text}, в {closes}. "
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr ""
+"Этот сон не обнулил ваши часы. Рабочий день закончится через {hours_text}, "
+"в {closes}. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "Рабочий день закончится через {hours_text}, в {closes}."
+
+#. placeholders: {engine_off}, {hours}
+#. one sentence of a longer line
+msgid "{engine_off}You slept {hours} hours in the sleeper berth."
+msgstr ""
+"{engine_off}Вы проспали на спальном месте {hours} {hours:час|часа|часов}."
+
+#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}You slept {hours} hours in the sleeper berth. It is "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
+msgstr ""
+"Вы проспали ещё {duration_text}, 10 часов отдыха подряд, и проснулись "
+"отдохнувшим."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"Вы проспали ещё {duration_text}, 10 часов отдыха подряд, и проснулись всё "
+"ещё уставшим."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
+msgstr ""
+"Вы проспали ещё {duration_text}, 8 часов отдыха подряд, и проснулись бодрым."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"Вы проспали ещё {duration_text}, 8 часов отдыха подряд, но усталость "
+"осталась."
+
+msgid "You slept 10 hours and woke rested."
+msgstr "Вы проспали 10 часов и проснулись отдохнувшим."
+
+msgid "You slept 10 hours and woke still tired."
+msgstr "Вы проспали 10 часов и проснулись всё ещё уставшим."
+
+msgid "You slept 8 hours and woke rested."
+msgstr "Вы проспали 8 часов и проснулись бодрым."
+
+msgid "You slept 8 hours and woke still tired."
+msgstr "Вы проспали 8 часов, но усталость осталась."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
 
 msgid "Hand the truck to the relief driver"
 msgstr "Передать грузовик сменному водителю"
@@ -46870,6 +47169,9 @@ msgstr ""
 msgid "Try a flick up, then swipe up and hold."
 msgstr "Попробуйте взмах вверх, затем проведите вверх и держите."
 
+msgid "Test listening mode"
+msgstr ""
+
 msgid "Gameplay"
 msgstr "Игровой процесс"
 
@@ -46898,13 +47200,13 @@ msgid "Settings saved."
 msgstr "Настройки сохранены."
 
 msgid ""
-"Units, transmission, volumes, weather, voices, update channel, and pacing."
+"Units, transmission, listening mode, volumes, weather, voices, update "
+"channel, and pacing."
 msgstr ""
-"Единицы, коробка передач, громкость, погода, голоса, канал обновлений и "
-"темп."
 
-msgid "Units, transmission, volumes, weather, voices, and pacing."
-msgstr "Единицы, коробка передач, громкость, погода, голоса и темп."
+msgid ""
+"Units, transmission, listening mode, volumes, weather, voices, and pacing."
+msgstr ""
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -47173,12 +47475,6 @@ msgstr "Набор помощников: свой."
 #. placeholders: {date_text}, {clock_text}
 msgid "Clock aligned to {date_text}, {clock_text}."
 msgstr "Часы выровнены: {date_text}, {clock_text}."
-
-msgid "classic"
-msgstr "классический"
-
-msgid "real"
-msgstr "настоящий"
 
 #. one sentence of a longer line
 msgid "Every synthesized piece is new."
@@ -47667,14 +47963,28 @@ msgstr ""
 msgid "Driving event voice: {event_voice_label}"
 msgstr "Голос дорожных событий: {event_voice_label}"
 
-#. placeholders: {pan_label}
-msgid "Driving voice pan: {pan_label}"
+#. one sentence of a longer line
+msgid "Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#. one sentence of a longer line
+msgid "Driving voice pan: {pan} in stereo."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan}"
 msgstr ""
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
-"driving voice supports stereo panning."
+"driving voice supports stereo panning. Mono centers the voice and remembers "
+"your stereo setting."
 msgstr ""
 
 #. placeholders: {output_label}
@@ -48015,6 +48325,20 @@ msgstr ""
 "Гудок, оповещения, движение, дворники, вентилятор кабины, ветер в открытом "
 "окне, звуки объектов и другие игровые сигналы."
 
+#. placeholders: {label}
+msgid "Listening mode: {label}"
+msgstr ""
+
+msgid ""
+"Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
+"plays the same game sound through both channels."
+msgstr ""
+
+msgid ""
+"Play one vehicle crossing from left to right in front of you, at your "
+"Gameplay cues volume. Mono keeps the vehicle centered."
+msgstr ""
+
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
 msgstr "Громкость сигналов полосы и края: {cue_loudness_label}"
@@ -48139,18 +48463,15 @@ msgstr ""
 "Звуки запуска, остановки и работы двигателя, а также турбина и вой заднего "
 "моста."
 
-#. placeholders: {engine_voice}
-msgid "Engine sound: {engine_voice}"
-msgstr "Звук двигателя: {engine_voice}"
+#. placeholders: {label}
+msgid "Engine sound: {label}"
+msgstr ""
 
 msgid ""
-"Real is the engine recorded from a working truck cab, following the rpm. "
-"Classic is the original engine sound. Changes apply at once, even while "
-"driving."
+"Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
+"recordings from a Mack cab. Classic plays the original engine loop. Changes "
+"apply while driving."
 msgstr ""
-"«Настоящий» это двигатель, записанный в кабине рабочего грузовика, который "
-"следует за оборотами. «Классический» это исходный звук двигателя. Изменения "
-"действуют сразу, даже во время езды."
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -58103,6 +58424,119 @@ msgstr "смахивание влево"
 
 msgid "flick right"
 msgstr "смахивание вправо"
+
+msgid "Double tap to finish now."
+msgstr ""
+
+#~ msgid "Rain, wind, snow and thunder name themselves."
+#~ msgstr "Дождь, ветер, снег и гром говорят сами за себя."
+
+#~ msgid "Turbocharger spool under engine load: texture, not a decision."
+#~ msgstr "Раскрутка турбины под нагрузкой двигателя: фактура, а не решение."
+
+#~ msgid ""
+#~ "Turbocharger pressure release on lift-off or shift: texture, not a decision."
+#~ msgstr ""
+#~ "Сброс давления турбины при отпускании газа или переключении: фактура, а не "
+#~ "решение."
+
+#~ msgid "The fan, right after the key that set it."
+#~ msgstr "Вентилятор, сразу после клавиши, которая его настроила."
+
+#~ msgid ""
+#~ "The wipers at the speed you or Automatic wipers set: texture, not a "
+#~ "decision."
+#~ msgstr ""
+#~ "Дворники на скорости, которую задали вы или автоматические дворники: "
+#~ "фактура, а не решение."
+
+#~ msgid "As the wiper swipe."
+#~ msgstr "Как взмах дворников."
+
+#~ msgid "Rain on the glass names itself."
+#~ msgstr "Дождь на стекле говорит сам за себя."
+
+#~ msgid "A backup beeper while backing up."
+#~ msgstr "Сигнал заднего хода при движении задним ходом."
+
+#~ msgid "It means you braked hard, which you know."
+#~ msgstr "Он означает, что вы резко затормозили, а это вы и так знаете."
+
+#~ msgid "The air letting off after you released the brake pedal."
+#~ msgstr "Воздух стравливается после того, как вы отпустили педаль тормоза."
+
+#~ msgid "A gear change in a truck that is changing gear."
+#~ msgstr "Переключение передачи в грузовике, который переключает передачу."
+
+#~ msgid "A vehicle crossing in front sounds like one."
+#~ msgstr "Машина, пересекающая путь впереди, звучит именно так."
+
+#~ msgid "A vehicle near the cab sounds like one, where it is."
+#~ msgstr "Машина рядом с кабиной звучит так, там, где она есть."
+
+#~ msgid ""
+#~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+#~ msgstr ""
+#~ "Отдых {span}{more}: {name}. {effect} {legal} Усталость с {f} до {f2}. Часы "
+#~ "переводятся вперёд на {span}. {deadline}{cattle}{cost} Выберите ещё раз, "
+#~ "чтобы отдохнуть."
+
+#~ msgid "{deadline}{cattle}{cost} Select again to rest."
+#~ msgstr "{deadline}{cattle}{cost} Выберите ещё раз, чтобы отдохнуть."
+
+#~ msgid ""
+#~ "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr ""
+#~ "Сон {span}{more}: {name}. {effect} {legal} Усталость с {f} до {f2}. Часы "
+#~ "переводятся вперёд на {span}. {deadline}{cattle}{pending}{cost} Выберите "
+#~ "ещё раз, чтобы лечь спать."
+
+#~ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr "{deadline}{cattle}{pending}{cost} Выберите ещё раз, чтобы поспать."
+
+#~ msgid ""
+#~ "{engine_off}You slept {hours} hours in the sleeper berth. It is "
+#~ "{clock_text}. {status}{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}Вы проспали на спальном месте {hours} {hours:час|часа|часов}. "
+#~ "Сейчас {clock_text}. {status}{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{slept} It is {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{slept} Сейчас {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{woke_line} Сейчас {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "Units, transmission, volumes, weather, voices, update channel, and pacing."
+#~ msgstr ""
+#~ "Единицы, коробка передач, громкость, погода, голоса, канал обновлений и "
+#~ "темп."
+
+#~ msgid "Units, transmission, volumes, weather, voices, and pacing."
+#~ msgstr "Единицы, коробка передач, громкость, погода, голоса и темп."
+
+#~ msgid "Engine sound: {engine_voice}"
+#~ msgstr "Звук двигателя: {engine_voice}"
+
+#~ msgid ""
+#~ "Real is the engine recorded from a working truck cab, following the rpm. "
+#~ "Classic is the original engine sound. Changes apply at once, even while "
+#~ "driving."
+#~ msgstr ""
+#~ "«Настоящий» это двигатель, записанный в кабине рабочего грузовика, который "
+#~ "следует за оборотами. «Классический» это исходный звук двигателя. Изменения "
+#~ "действуют сразу, даже во время езды."
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "Повышенные холостые {rpm} {rpm:оборот|оборота|оборотов} в минуту."

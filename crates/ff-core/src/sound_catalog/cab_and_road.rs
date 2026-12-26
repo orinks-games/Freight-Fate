@@ -52,6 +52,7 @@ pub(super) const WINDSHIELD: SoundCategory = SoundCategory {
         SoundEntry::new(
             "Light rain on the windshield",
             &[Cue::new("cab/rain_glass_light")
+                .fallback("cab/drops_light")
                 .volume(0.28)
                 .rate(0.92)
                 .hold_s(3.0)],
@@ -60,6 +61,7 @@ pub(super) const WINDSHIELD: SoundCategory = SoundCategory {
         SoundEntry::new(
             "Heavy rain on the windshield",
             &[Cue::new("cab/rain_glass_medium")
+                .fallback("cab/drops_medium")
                 .volume(0.40)
                 .rate(0.94)
                 .hold_s(3.0)],
@@ -68,6 +70,7 @@ pub(super) const WINDSHIELD: SoundCategory = SoundCategory {
         SoundEntry::new(
             "Freezing rain on the windshield",
             &[Cue::new("cab/rain_glass_ice")
+                .fallback("cab/drops_ice")
                 .volume(0.28)
                 .rate(0.92)
                 .hold_s(3.0)],

@@ -231,20 +231,8 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "Replacement recording for the wiper squeak.",
     ),
     (
-        "cab/drops_light",
-        "Optional rain-on-glass replacement recording.",
-    ),
-    (
-        "cab/drops_medium",
-        "Optional rain-on-glass replacement recording.",
-    ),
-    (
         "cab/drops_heavy",
         "Optional rain-on-glass replacement recording.",
-    ),
-    (
-        "cab/drops_ice",
-        "Optional freezing-rain-on-glass replacement recording.",
     ),
     (
         "weather/distant_roll",

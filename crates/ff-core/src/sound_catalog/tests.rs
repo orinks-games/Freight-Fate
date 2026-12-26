@@ -154,9 +154,6 @@ fn new_actionable_cues_have_playable_reference_samples() {
     let keys = catalog_keys();
     for key in [
         "cab/wiper_squeak_low_a",
-        "cab/rain_glass_light",
-        "cab/rain_glass_medium",
-        "cab/rain_glass_ice",
         "vehicle/brake_squeal",
         "traffic/car_loop",
         "guide/mono_left",
@@ -170,6 +167,36 @@ fn new_actionable_cues_have_playable_reference_samples() {
         assert_eq!(entry.plays.len(), 1);
         assert_eq!(entry.plays[0].pan, 0.0);
         assert_eq!(entry.plays[0].hold_s, 0.0);
+    }
+}
+
+#[test]
+fn windshield_rain_references_use_the_live_keys_and_shipped_recordings() {
+    use crate::sim::weather::WeatherKind;
+    use crate::sim::windshield::rain_glass_bed;
+
+    for (entry, weather, recording) in [
+        (
+            "Light rain on the windshield",
+            WeatherKind::Rain,
+            "cab/drops_light",
+        ),
+        (
+            "Heavy rain on the windshield",
+            WeatherKind::HeavyRain,
+            "cab/drops_medium",
+        ),
+        (
+            "Freezing rain on the windshield",
+            WeatherKind::Ice,
+            "cab/drops_ice",
+        ),
+    ] {
+        let cue = entry_by_name(entry).unwrap().plays[0];
+        let (key, volume, rate) = rain_glass_bed(weather, 0.0).unwrap();
+        assert_eq!((cue.key, cue.volume, cue.rate), (key, volume, rate));
+        assert_eq!(cue.fallback, recording);
+        assert!(cue.hold_s > 0.0);
     }
 }
 

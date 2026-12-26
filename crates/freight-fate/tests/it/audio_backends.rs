@@ -15,9 +15,9 @@ use std::time::Duration;
 
 use ff_core::lane_guide_tone::{register_lane_guide_tone, LANE_GUIDE_TONE_KEY};
 use ff_core::music::ALL_MUSIC_TRACKS;
-use freight_fate::audio::*;
+use freight_fate::audio::{hearken_clips::FfClips, *};
 
-use hearken::audio::Call;
+use hearken::audio::{Call, ClipSource};
 
 use crate::audio_support::{
     hearken_rig, recordings_rig, rig, shipped_music, shipped_sounds, sine_wav,
@@ -235,18 +235,37 @@ fn test_asset_length_matches_a_real_decode_of_the_same_clip() {
     if !shipped_sounds() {
         return;
     }
-    for key in [
-        "driver/yawn",
-        "events/spike_strip",
-        "vehicle/signal_tone",
-        "vehicle/turn_signal_off",
-        "vehicle/bar_solid",
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| has_shipped_asset(key, SFX_EXTENSIONS));
+    let mut clips = FfClips;
+    for (key, recording) in [
+        ("driver/yawn", None),
+        ("events/spike_strip", Some("action/spike_strip")),
+        ("vehicle/signal_tone", None),
+        ("vehicle/turn_signal_off", Some("action/turn_signal_off")),
+        ("vehicle/bar_solid", None),
+        ("cab/rain_glass_light", Some("cab/drops_light")),
+        ("cab/rain_glass_medium", Some("cab/drops_medium")),
+        ("cab/rain_glass_ice", Some("cab/drops_ice")),
     ] {
-        let decoded = shipped_duration_s(key).unwrap();
+        let data = clips
+            .load(key)
+            .unwrap_or_else(|| panic!("missing playback clip for {key}"));
+        // Older packs may still play the legacy clip. When a replacement is
+        // installed, check the actual bytes before decoding the playing time.
+        if let Some((expected, _)) = recording.and_then(|key| asset_bytes(key, &["ogg"])) {
+            assert!(
+                data.as_ref() == expected.as_ref(),
+                "replacement not selected for {key}"
+            );
+        }
+        let decoded = hearken::audio::probe_clip(data)
+            .unwrap_or_else(|error| panic!("decoding {key}: {error}"))
+            .length_s
+            .unwrap_or_else(|| panic!("missing decoded length for {key}"));
+        let measured = asset_length_s(key);
         assert!(
-            (asset_length_s(key) - decoded).abs() <= 0.01,
-            "{key}: header {} vs decode {decoded}",
-            asset_length_s(key)
+            (measured - decoded).abs() <= 0.01,
+            "{key}: header {measured} vs decode {decoded}",
         );
     }
 }

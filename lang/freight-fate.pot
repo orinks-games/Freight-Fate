@@ -2900,7 +2900,7 @@ msgstr ""
 msgid "flac"
 msgstr ""
 
-#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs crates/freight-fate/src/audio/hearken_clips.rs
 msgid "ogg"
 msgstr ""
 
@@ -9003,7 +9003,7 @@ msgstr ""
 msgid "launch"
 msgstr ""
 
-#: crates/ff-core/src/engine_audio.rs crates/freight-fate/src/bindings.rs
+#: crates/ff-core/src/engine_audio.rs crates/freight-fate/src/audio/engine.rs crates/freight-fate/src/bindings.rs
 msgid "cruise"
 msgstr ""
 
@@ -16741,6 +16741,30 @@ msgid "chill"
 msgstr ""
 
 #: crates/ff-core/src/settings.rs
+msgid "real"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
+msgid "mack"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
+msgid "classic"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
+msgid "Truck-specific"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
+msgid "Recorded Mack"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
+msgid "Classic"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
 msgid "wilderness"
 msgstr ""
 
@@ -16865,6 +16889,30 @@ msgstr ""
 msgid "interactive"
 msgstr ""
 
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "headphones"
+msgstr ""
+
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "speakers"
+msgstr ""
+
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "mono"
+msgstr ""
+
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "Headphones"
+msgstr ""
+
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "Speakers"
+msgstr ""
+
+#: crates/ff-core/src/settings/listening_mode.rs
+msgid "Mono"
+msgstr ""
+
 #: crates/ff-core/src/settings/units.rs crates/ff-core/src/settings.rs crates/ff-core/src/sim/trip/placement.rs crates/ff-core/src/sim/trip.rs
 msgid "mile"
 msgstr ""
@@ -16974,7 +17022,7 @@ msgstr ""
 msgid "stopped"
 msgstr ""
 
-#: crates/ff-core/src/sim/arrival_gate.rs crates/freight-fate/src/states/driving_events/cruise_loop.rs
+#: crates/ff-core/src/sim/arrival_gate.rs crates/ff-core/src/sim/vehicle/hotel.rs crates/freight-fate/src/states/driving_events/cruise_loop.rs
 msgid "holding"
 msgstr ""
 
@@ -21711,6 +21759,14 @@ msgid ""
 "{verdict}"
 msgstr ""
 
+#: crates/ff-core/src/sim/vehicle/hotel.rs
+msgid "cooling"
+msgstr ""
+
+#: crates/ff-core/src/sim/vehicle/hotel.rs
+msgid "heating"
+msgstr ""
+
 #. placeholders: {cargo_temp_degrees}
 #: crates/ff-core/src/sim/vehicle/hotel.rs
 msgid "Cargo temperature {cargo_temp_degrees}"
@@ -22488,6 +22544,14 @@ msgid ""
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
+msgid "Hot brake squeal"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "The squeal of hot service brakes under pressure."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
 msgid "Engine brake, speed and shifting"
 msgstr ""
 
@@ -22628,6 +22692,14 @@ msgid ""
 "The signal has gone red. Stop at the bar and wait for green. Rolling "
 "through draws horns; going through at speed means cross traffic hits the "
 "trailer."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Crossing traffic"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "A car engine at the crossroad ahead."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
@@ -22935,55 +23007,138 @@ msgid ""
 "you have already turned or changed lanes."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Windshield"
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Windshield frosting"
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid ""
 "A dry crackle with small icy pings. Frost is forming on the glass, and the "
 "road gets harder to see. Run the heat with the fan on and the window up to "
 "clear it."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid ""
 "Below freezing, with the fan off, on air conditioning, or with the driver "
 "window open. Automatic climate keeps it away."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Windshield fogging"
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid ""
 "A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
 "on, with heat or air conditioning, to clear it."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Windshield clear"
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid ""
 "A rush of air and a gentle rising two-note tone. The frost or fog has "
 "cleared, and the road is easy to see again."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Dry wiper squeak"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Slow squeaks from blades moving across dry glass."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Light rain on the windshield"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Light drops tapping the windshield."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Heavy rain on the windshield"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "A fast wash of rain across the windshield."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Freezing rain on the windshield"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Sharp ice pellets hitting the windshield."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Mono directions"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Mono direction left"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "One centered low tap marks the left side in Mono."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Mono direction right"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/cab_and_road.rs
+msgid "Two centered higher taps mark the right side in Mono."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Loading, unloading, or swapping a trailer while waiting at a facility."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Ordinary cab or trailer equipment operation."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Routine response to a driving control."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Routine wiper motion or a variation of the dry wiper squeak."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Ambient road or weather sound. Distinct windshield conditions have their "
+"own entries."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "A heavier variation of the windshield rain reference."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Replacement files for logical driving cues and menu feedback."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -22995,6 +23150,22 @@ msgid "It is the running engine."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Low-rev layer of the running engine."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The selected truck's running engine."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The turbo spool heard from the cab."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Optional cab turbine pressure-release recording."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "An engine stopping, immediately after you stopped it."
 msgstr ""
 
@@ -23003,7 +23174,11 @@ msgid "The same engine, in its earlier sound."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "Rain, wind, snow and thunder name themselves."
+msgid "Legacy rain bed superseded by the named rain cues."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23057,16 +23232,11 @@ msgid "Hollow resonance of a concrete bridge deck: texture, not a decision."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "Turbocharger spool under engine load: texture, not a decision."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid ""
-"Turbocharger pressure release on lift-off or shift: texture, not a decision."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A door."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Replacement recording for the road noise lesson."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23074,15 +23244,11 @@ msgid "The wind through the open window, same reason."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "The fan, right after the key that set it."
+msgid "Replacement recording for the cab fan."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "As the fan."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23105,17 +23271,31 @@ msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid ""
-"The wipers at the speed you or Automatic wipers set: texture, not a "
-"decision."
+msgid "The selected truck's own dash control sound."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "As the wiper swipe."
+msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "Rain on the glass names itself."
+msgid "Replacement recording for the wiper squeak."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Optional rain-on-glass replacement recording."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Optional thunder replacement recording."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Optional wind replacement recording."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Optional snow-wind replacement recording."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23123,15 +23303,7 @@ msgid "A fuel pump, at a fuel pump."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "A backup beeper while backing up."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The player is holding the horn key."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "It means you braked hard, which you know."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23140,14 +23312,6 @@ msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The rear axle under load: texture, not a decision."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "The air letting off after you released the brake pedal."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "A gear change in a truck that is changing gear."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23166,11 +23330,12 @@ msgid "A vehicle going past sounds like a vehicle going past."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "As the car pass."
+msgid ""
+"Used by Test listening mode to compare output mixes in Audio settings."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "A vehicle crossing in front sounds like one."
+msgid "As the car pass."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23178,7 +23343,7 @@ msgid "As the car cross."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
-msgid "A vehicle near the cab sounds like one, where it is."
+msgid "A cross-traffic reaction that accompanies a spoken violation report."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -23190,11 +23355,19 @@ msgid "Distant freeway traffic: texture, not a decision."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Replacement recording for the distant freeway traffic bed."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Ambient bed for a place the game has already named."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Menu feedback at a facility, not a road cue."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The short fallback for older freight handling sound packs."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -24052,6 +24225,10 @@ msgstr ""
 msgid "screen"
 msgstr ""
 
+#: crates/freight-fate/src/app/context.rs
+msgid "The listening test sound is unavailable."
+msgstr ""
+
 #: crates/freight-fate/src/app/crash_log.rs crates/freight-fate/src/app/win_keys.rs crates/freight-fate/src/online_activation.rs
 msgid "system"
 msgstr ""
@@ -24363,12 +24540,116 @@ msgstr ""
 msgid "pygame"
 msgstr ""
 
-#: crates/freight-fate/src/audio/hearken_backend.rs crates/freight-fate/src/main.rs
-msgid "dummy"
+#: crates/freight-fate/src/audio/engine.rs
+msgid "rocker"
+msgstr ""
+
+#: crates/freight-fate/src/audio/engine.rs
+msgid "detent"
+msgstr ""
+
+#: crates/freight-fate/src/audio/engine.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/apps.rs
+msgid "radio"
 msgstr ""
 
 #: crates/freight-fate/src/audio/hearken_backend_impl.rs
 msgid "hearken"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_device.rs crates/freight-fate/src/main.rs
+msgid "dummy"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Wet wipers, low"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Wet wipers, high"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Dry wipers, high"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Storm rain on the windshield"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Cab blower speeds"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Auxiliary power unit"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Reefer holding temperature"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Reefer compressor working"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Turbo boost and release"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Tire tread hum"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Tire spray"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Light rain outside"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Heavy rain outside"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Freezing rain outside"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Snow wind"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Strong wind"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Thunder"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Brake pedal air"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Service brake air release"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Gear change"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Cross-traffic violation reaction"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Manual range split"
+msgstr ""
+
+#: crates/freight-fate/src/audio/hearken_freight_audit.rs
+msgid "Reverse beeper"
 msgstr ""
 
 #. placeholders: {path}
@@ -24379,6 +24660,11 @@ msgstr ""
 #. placeholders: {path}
 #: crates/freight-fate/src/audio/hearken_music.rs
 msgid "could not decode {path}"
+msgstr ""
+
+#. placeholders: {err}
+#: crates/freight-fate/src/audio/output.rs
+msgid "no sound device ({err})"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -24615,10 +24901,6 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
 msgid "Automatic or manual shifting"
-msgstr ""
-
-#: crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/apps.rs
-msgid "radio"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -27499,11 +27781,6 @@ msgstr ""
 msgid " {hidden} newer {plural} outside this filter."
 msgstr ""
 
-#. placeholders: {remaining}
-#: crates/freight-fate/src/states/base.rs
-msgid "Ready in {remaining} seconds."
-msgstr ""
-
 #: crates/freight-fate/src/states/base/menu.rs
 msgid "Back to "
 msgstr ""
@@ -27554,6 +27831,24 @@ msgstr ""
 #: crates/freight-fate/src/states/base/menu.rs
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
+msgstr ""
+
+#. placeholders: {action}
+#: crates/freight-fate/src/states/base/timed_message.rs
+msgid "{action} to finish now."
+msgstr ""
+
+#: crates/freight-fate/src/states/base/timed_message.rs
+msgid "Press A to finish now."
+msgstr ""
+
+#: crates/freight-fate/src/states/base/timed_message.rs
+msgid "Press Enter to finish now."
+msgstr ""
+
+#. placeholders: {remaining}
+#: crates/freight-fate/src/states/base/timed_message.rs
+msgid "Ready in {remaining} seconds."
 msgstr ""
 
 #: crates/freight-fate/src/states/career_setback.rs
@@ -34453,7 +34748,7 @@ msgstr ""
 msgid "{gesture} to restart the engine."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving/lifecycle.rs
+#: crates/freight-fate/src/states/driving/lifecycle.rs crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
 msgid "Engine idling."
 msgstr ""
 
@@ -36470,6 +36765,18 @@ msgstr ""
 msgid "Fuel: {fuel_fraction} percent"
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_controls/status.rs
+msgid "on, holding"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/status.rs
+msgid "on, cooling"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/status.rs
+msgid "on, heating"
+msgstr ""
+
 #. placeholders: {reefer}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_controls/status.rs
@@ -36964,7 +37271,7 @@ msgstr ""
 msgid "Reefer off."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
 msgid "Reefer on."
 msgstr ""
 
@@ -36980,7 +37287,7 @@ msgstr ""
 msgid "APU off."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
 msgid "APU on."
 msgstr ""
 
@@ -41432,6 +41739,43 @@ msgstr ""
 msgid "The exit for {name} is already selected."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Stopped at {name}. Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {gesture}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Stopped at {name}. {gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "{gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Stopped at {name}."
+msgstr ""
+
+#. placeholders: {rest}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Press {rest} to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {rest}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Stopped at {name}. Press {rest} to open stop services."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_events/stops.rs
 msgid "Pulling into stop"
 msgstr ""
@@ -41439,12 +41783,6 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/stops.rs
 msgid "Menu opening."
-msgstr ""
-
-#. placeholders: {name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_events/stops.rs
-msgid "Stopped at {name}."
 msgstr ""
 
 #. placeholders: {name}
@@ -45426,6 +45764,80 @@ msgstr ""
 msgid "you were past the 30-minute"
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid "Cab heat on."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid "Air conditioning on."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Truck equipment off."
+msgstr ""
+
+#. placeholders: {used}
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Expect to use {used} of diesel."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " The tank will run dry."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Refrigerated freight will be unprotected."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " You'll sleep less soundly in the cold without steady heat."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid ""
+" You'll sleep less soundly in the heat without steady air conditioning."
+msgstr ""
+
+#. placeholders: {used}
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Used {used} of diesel."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " The tank ran dry while you slept."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Reefer stopped."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " You slept less soundly without enough heat."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " You slept less soundly without enough air conditioning."
+msgstr ""
+
+#. placeholders: {temperature}
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Cargo temperature {temperature}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " Less than a tenth of a percent cargo damage."
+msgstr ""
+
+#. placeholders: {amount}
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid " {amount} percent cargo damage."
+msgstr ""
+
+#. placeholders: {unit}
+#: crates/freight-fate/src/states/driving_rest_states/bunk_sleep.rs
+msgid "less than 0.1 {unit}s"
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "under"
 msgstr ""
@@ -45912,17 +46324,18 @@ msgstr ""
 msgid "Rest {span}{more} at {name}."
 msgstr ""
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}, {bunk_text}
 #: crates/freight-fate/src/states/driving_rest_states/rest_preview.rs
 msgid ""
 "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+"moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
+"rest."
 msgstr ""
 
-#. placeholders: {deadline}, {cattle}, {cost}
+#. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/rest_preview.rs
-msgid "{deadline}{cattle}{cost} Select again to rest."
+msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
 msgstr ""
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
@@ -45937,17 +46350,18 @@ msgstr ""
 msgid "Sleep {span}{more} at {name}."
 msgstr ""
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #: crates/freight-fate/src/states/driving_rest_states/rest_preview.rs
 msgid ""
 "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+"moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
+"again to sleep."
 msgstr ""
 
-#. placeholders: {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/rest_preview.rs
-msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
+msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
@@ -46190,162 +46604,6 @@ msgstr ""
 msgid ""
 "Advance {grouped} dollars on the {destination} load, due at delivery. You "
 "have {grouped2}, owe {grouped3}."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Sleeper split credited."
-msgstr ""
-
-#. placeholders: {summary}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Sleeper split credited. {summary} "
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Sleeper berth rest recorded."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "This sleep did not reset your hours."
-msgstr ""
-
-#. placeholders: {pending}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "This sleep did not reset your hours. {pending} "
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "sleep {duration_text} more here to finish a 10-hour reset"
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "take a full 10-hour reset"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "take a full 8-hour reset"
-msgstr ""
-
-#. placeholders: {reset}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Finish the split or {reset} before driving."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over."
-msgstr ""
-
-#. placeholders: {reset}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over. "
-"Finish the split or {reset} before driving. "
-msgstr ""
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "It ends in {hours_text}, at {closes}."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept."
-msgstr ""
-
-#. placeholders: {hours_text}, {closes}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept. It ends in {hours_text}, at {closes}. "
-msgstr ""
-
-#. placeholders: {hours_text}, {closes}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
-"{closes}. "
-msgstr ""
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Your work day ends in {hours_text}, at {closes}."
-msgstr ""
-
-#. placeholders: {engine_off}, {hours}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{engine_off}You slept {hours} hours in the sleeper berth."
-msgstr ""
-
-#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {wake_air_instruction}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"{engine_off}You slept {hours} hours in the sleeper berth. It is "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr ""
-
-#. placeholders: {duration_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "You slept 10 hours and woke rested."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "You slept 10 hours and woke still tired."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "You slept 8 hours and woke rested."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "You slept 8 hours and woke still tired."
-msgstr ""
-
-#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"{engine_off}{slept} It is {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
 msgstr ""
 
 #. placeholders: {clocks}, {grouped2}
@@ -46619,11 +46877,11 @@ msgstr ""
 msgid "{engine_off}{woke_line} It is {clock_text}."
 msgstr ""
 
-#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
+#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {bunk_text}, {wake_air_instruction}
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop/restart.rs
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
@@ -46958,6 +47216,162 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid ""
 "Walk-around done, {f} minutes. {body} It is {clock_text}. {deadline_text}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "Sleeper split credited."
+msgstr ""
+
+#. placeholders: {summary}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "Sleeper split credited. {summary} "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "Sleeper berth rest recorded."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "This sleep did not reset your hours."
+msgstr ""
+
+#. placeholders: {pending}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "This sleep did not reset your hours. {pending} "
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "sleep {duration_text} more here to finish a 10-hour reset"
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "sleep {duration_text} more here to finish an 8-hour reset"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "take a full 10-hour reset"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "take a full 8-hour reset"
+msgstr ""
+
+#. placeholders: {reset}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "Finish the split or {reset} before driving."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr ""
+
+#. placeholders: {reset}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr ""
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "It ends in {hours_text}, at {closes}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept."
+msgstr ""
+
+#. placeholders: {hours_text}, {closes}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr ""
+
+#. placeholders: {hours_text}, {closes}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr ""
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr ""
+
+#. placeholders: {engine_off}, {hours}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "{engine_off}You slept {hours} hours in the sleeper berth."
+msgstr ""
+
+#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"{engine_off}You slept {hours} hours in the sleeper berth. It is "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
+msgstr ""
+
+#. placeholders: {duration_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "You slept 10 hours and woke rested."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "You slept 10 hours and woke still tired."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "You slept 8 hours and woke rested."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid "You slept 8 hours and woke still tired."
+msgstr ""
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/sleeper.rs
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
@@ -51884,6 +52298,10 @@ msgid "Try a flick up, then swipe up and hold."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings.rs
+msgid "Test listening mode"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings.rs
 msgid "Gameplay"
 msgstr ""
 
@@ -51921,11 +52339,13 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings.rs
 msgid ""
-"Units, transmission, volumes, weather, voices, update channel, and pacing."
+"Units, transmission, listening mode, volumes, weather, voices, update "
+"channel, and pacing."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings.rs
-msgid "Units, transmission, volumes, weather, voices, and pacing."
+msgid ""
+"Units, transmission, listening mode, volumes, weather, voices, and pacing."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings.rs
@@ -52214,14 +52634,6 @@ msgstr ""
 #. placeholders: {date_text}, {clock_text}
 #: crates/freight-fate/src/states/main_menu/settings_actions.rs
 msgid "Clock aligned to {date_text}, {clock_text}."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_actions.rs
-msgid "classic"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_actions.rs
-msgid "real"
 msgstr ""
 
 #. one sentence of a longer line
@@ -52688,16 +53100,33 @@ msgstr ""
 msgid "Driving event voice: {event_voice_label}"
 msgstr ""
 
-#. placeholders: {pan_label}
+#. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Driving voice pan: {pan_label}"
+msgid "Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving voice pan: {pan} in stereo."
+msgstr ""
+
+#. placeholders: {pan}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving voice pan: {pan}"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
-"driving voice supports stereo panning."
+"driving voice supports stereo panning. Mono centers the voice and remembers "
+"your stereo setting."
 msgstr ""
 
 #. placeholders: {output_label}
@@ -52986,33 +53415,50 @@ msgid ""
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Master volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Overall game volume."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Gameplay cues volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Horn, alerts, traffic, wipers, the cab fan, wind at the open window, "
 "facility and other gameplay cue sounds."
 msgstr ""
 
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid "Listening mode: {label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid ""
+"Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
+"plays the same game sound through both channels."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid ""
+"Play one vehicle crossing from left to right in front of you, at your "
+"Gameplay cues volume. Mono keeps the vehicle centered."
+msgstr ""
+
 #. placeholders: {cue_loudness_label}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Lane and edge cue volume: {cue_loudness_label}"
 msgstr ""
 
 #. placeholders: {control_lane_locator}
 #. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "How loud the lane and edge cues are next to everything else: the rumble "
 "strip, the gravel off the pavement, the lane locator on "
@@ -53020,7 +53466,7 @@ msgid ""
 msgstr ""
 
 #. placeholders: {control_lane_locator}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "How loud the lane and edge cues are next to everything else: the rumble "
 "strip, the gravel off the pavement, the lane locator on "
@@ -53030,30 +53476,30 @@ msgid ""
 msgstr ""
 
 #. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "It adjusts only these cues, on top of Gameplay cues volume."
 msgstr ""
 
 #. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Quieter sits under the engine, standard matches it, louder cuts through."
 msgstr ""
 
 #. placeholders: {else}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Steering guide: {else}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "steer away from the engine"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "steer toward the engine"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Which way to steer when the engine sound moves to one side. Toward the "
 "engine is the default: the engine moves to the side you have to turn to, "
@@ -53062,15 +53508,15 @@ msgid ""
 msgstr ""
 
 #. placeholders: {else}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Lane guide sound: {else}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "tone"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "What leans toward the side to steer. The engine is the default: the engine "
 "sound moves toward the side you need and comes back to the middle once you "
@@ -53080,89 +53526,89 @@ msgid ""
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Weather sounds volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Rain, wind, thunder, snow, and fog sounds."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Outside sounds volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Road noise volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "The steady sound of the tires on the road. It rises with speed."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Road surface volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "The thump of pavement seams and bridge joints under the wheels, and the "
 "tires' hum on steel grate decks."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Engine sounds volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Engine start, shutdown, and running engine sounds, with the turbo and the "
 "rear axle's whine."
 msgstr ""
 
-#. placeholders: {engine_voice}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Engine sound: {engine_voice}"
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid "Engine sound: {label}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
-"Real is the engine recorded from a working truck cab, following the rpm. "
-"Classic is the original engine sound. Changes apply at once, even while "
-"driving."
+"Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
+"recordings from a Mack cab. Classic plays the original engine loop. Changes "
+"apply while driving."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Music volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Menu and facility background music volume."
 msgstr ""
 
 #. placeholders: {else}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Music source: {else}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Original"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Synthesized"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Synthesized plays menu music and the Roadhouse station made by the game "
 "itself, with no AI-made songs or voices, and takes Freight Fate's other "
@@ -53170,49 +53616,49 @@ msgid ""
 msgstr ""
 
 #. placeholders: {music_seed}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Music seed: {music_seed}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Enter types a seed, a whole number. Left or Right rolls a new one. Every "
 "synthesized piece changes with it."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "In-cab radio volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Radio volume while driving. Low by default so speech, engine, and safety "
 "cues stay clear."
 msgstr ""
 
 #. placeholders: {on_off}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Radio streamer-safe mode: {on_off}"
 msgstr ""
 
 #. placeholders: {on_off}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Shuffle personal playlists: {on_off}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "On plays each of your playlists in a random order, every track once before "
 "any repeats. Off plays the file top to bottom."
 msgstr ""
 
 #. placeholders: {sound}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Radio sound: {sound}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "Cab speakers plays the radio through the truck's door speakers in the small "
 "cab, and lowering the driver window brightens it. Clean plays it exactly as "
@@ -53220,22 +53666,22 @@ msgid ""
 msgstr ""
 
 #. placeholders: {on_off}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Lower game sounds during speech: {on_off}"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid ""
 "While the road voice speaks, the engine, weather, outside sounds, and radio "
 "drop to half volume, then come back."
 msgstr ""
 
 #. placeholders: {pct}
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Menu and UI sounds volume: {pct} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr ""
 
@@ -63309,4 +63755,8 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "flick right"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Double tap to finish now."
 msgstr ""

@@ -15296,6 +15296,24 @@ msgstr "Mô tả"
 msgid "chill"
 msgstr ""
 
+msgid "real"
+msgstr "thực tế"
+
+msgid "mack"
+msgstr ""
+
+msgid "classic"
+msgstr "cổ điển"
+
+msgid "Truck-specific"
+msgstr ""
+
+msgid "Recorded Mack"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
 msgid "wilderness"
 msgstr "vùng hoang dã"
 
@@ -15391,6 +15409,24 @@ msgstr "cân bằng"
 
 msgid "interactive"
 msgstr "tương tác"
+
+msgid "headphones"
+msgstr ""
+
+msgid "speakers"
+msgstr ""
+
+msgid "mono"
+msgstr ""
+
+msgid "Headphones"
+msgstr ""
+
+msgid "Speakers"
+msgstr ""
+
+msgid "Mono"
+msgstr ""
 
 msgid "mile"
 msgstr "dặm"
@@ -19344,6 +19380,12 @@ msgstr ""
 "Tổng trọng lượng {grouped} pound, tính cả hai rơ-moóc và trục chuyển đổi. "
 "{verdict}"
 
+msgid "cooling"
+msgstr ""
+
+msgid "heating"
+msgstr ""
+
 #. placeholders: {cargo_temp_degrees}
 msgid "Cargo temperature {cargo_temp_degrees}"
 msgstr "Nhiệt độ hàng {cargo_temp_degrees}"
@@ -20060,6 +20102,12 @@ msgstr ""
 "thứ bạn đang dùng — thay vì nhấn thêm. Trên mặt đường ướt hay đóng băng, "
 "hiện tượng này xảy ra ngay ở tốc độ vốn an toàn khi đường khô."
 
+msgid "Hot brake squeal"
+msgstr ""
+
+msgid "The squeal of hot service brakes under pressure."
+msgstr ""
+
 msgid "Engine brake, speed and shifting"
 msgstr "Phanh động cơ, tốc độ và sang số"
 
@@ -20204,6 +20252,12 @@ msgid ""
 msgstr ""
 "Đèn đã chuyển đỏ. Dừng lại trước vạch và chờ đèn xanh. Cố trôi qua sẽ bị xe "
 "khác bấm còi; phóng qua luôn là xe cắt ngang đâm thẳng vào rơ-moóc đấy."
+
+msgid "Crossing traffic"
+msgstr ""
+
+msgid "A car engine at the crossroad ahead."
+msgstr ""
 
 msgid "Hazards and the road"
 msgstr "Chướng ngại vật và mặt đường"
@@ -20586,6 +20640,45 @@ msgstr ""
 "Một luồng gió và một âm hai nốt nhẹ đi lên. Băng hoặc hơi nước đã tan, "
 "đường lại dễ nhìn."
 
+msgid "Dry wiper squeak"
+msgstr ""
+
+msgid "Slow squeaks from blades moving across dry glass."
+msgstr ""
+
+msgid "Light rain on the windshield"
+msgstr ""
+
+msgid "Light drops tapping the windshield."
+msgstr ""
+
+msgid "Heavy rain on the windshield"
+msgstr ""
+
+msgid "A fast wash of rain across the windshield."
+msgstr ""
+
+msgid "Freezing rain on the windshield"
+msgstr ""
+
+msgid "Sharp ice pellets hitting the windshield."
+msgstr ""
+
+msgid "Mono directions"
+msgstr ""
+
+msgid "Mono direction left"
+msgstr ""
+
+msgid "One centered low tap marks the left side in Mono."
+msgstr ""
+
+msgid "Mono direction right"
+msgstr ""
+
+msgid "Two centered higher taps mark the right side in Mono."
+msgstr ""
+
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
@@ -20593,11 +20686,47 @@ msgstr ""
 "Cửa kính bên lái, ngay sau phím làm nó chuyển động; phím đó đã nói điều gì "
 "thay đổi."
 
+msgid ""
+"Loading, unloading, or swapping a trailer while waiting at a facility."
+msgstr ""
+
+msgid "Ordinary cab or trailer equipment operation."
+msgstr ""
+
+msgid "Routine response to a driving control."
+msgstr ""
+
+msgid "Routine wiper motion or a variation of the dry wiper squeak."
+msgstr ""
+
+msgid ""
+"Ambient road or weather sound. Distinct windshield conditions have their "
+"own entries."
+msgstr ""
+
+msgid "A heavier variation of the windshield rain reference."
+msgstr ""
+
+msgid "Replacement files for logical driving cues and menu feedback."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Tiếng đề nổ máy, vang lên ngay sau khi bạn khởi động động cơ."
 
 msgid "It is the running engine."
 msgstr "Đây là tiếng động cơ đang nổ máy."
+
+msgid "Low-rev layer of the running engine."
+msgstr ""
+
+msgid "The selected truck's running engine."
+msgstr ""
+
+msgid "The turbo spool heard from the cab."
+msgstr ""
+
+msgid "Optional cab turbine pressure-release recording."
+msgstr ""
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Tiếng tắt máy, vang lên ngay sau khi bạn tắt động cơ."
@@ -20605,8 +20734,11 @@ msgstr "Tiếng tắt máy, vang lên ngay sau khi bạn tắt động cơ."
 msgid "The same engine, in its earlier sound."
 msgstr "Cùng là tiếng động cơ đó, nhưng ở phiên bản âm thanh cũ."
 
-msgid "Rain, wind, snow and thunder name themselves."
-msgstr "Tiếng mưa, gió, tuyết và sấm tự nghe là nhận ra ngay."
+msgid "Legacy rain bed superseded by the named rain cues."
+msgstr ""
+
+msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
+msgstr ""
 
 msgid "Scene, not a cue: no decision attached."
 msgstr ""
@@ -20657,31 +20789,20 @@ msgstr ""
 "Tiếng vang rỗng của mặt cầu bê tông: tạo cảm giác mặt đường, không phải tín "
 "hiệu xử lý."
 
-msgid "Turbocharger spool under engine load: texture, not a decision."
-msgstr ""
-"Tiếng tua-bin tăng áp quay khi động cơ chịu tải: tạo cảm giác mặt đường, "
-"không phải tín hiệu xử lý."
-
-msgid ""
-"Turbocharger pressure release on lift-off or shift: texture, not a decision."
-msgstr ""
-"Tiếng tua-bin tăng áp xả áp khi nhả ga hoặc sang số: tạo cảm giác mặt "
-"đường, không phải tín hiệu xử lý."
-
 msgid "A door."
 msgstr "Tiếng đóng mở cửa xe."
+
+msgid "Replacement recording for the road noise lesson."
+msgstr ""
 
 msgid "The wind through the open window, same reason."
 msgstr "Tiếng gió qua cửa kính mở, cùng lý do."
 
-msgid "The fan, right after the key that set it."
-msgstr "Quạt, ngay sau phím chỉnh nó."
+msgid "Replacement recording for the cab fan."
+msgstr ""
 
 msgid "As the fan."
 msgstr "Như quạt."
-
-msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
-msgstr ""
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
@@ -20698,42 +20819,38 @@ msgstr ""
 msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
 
-msgid ""
-"The wipers at the speed you or Automatic wipers set: texture, not a "
-"decision."
+msgid "The selected truck's own dash control sound."
 msgstr ""
-"Gạt nước ở tốc độ do bạn hoặc Gạt nước tự động đặt: âm nền, không phải "
-"quyết định."
 
-msgid "As the wiper swipe."
-msgstr "Như tiếng gạt nước."
+msgid "Replacement recording for the wiper swipe."
+msgstr ""
 
-msgid "Rain on the glass names itself."
-msgstr "Tiếng mưa trên kính tự nghe là nhận ra."
+msgid "Replacement recording for the wiper squeak."
+msgstr ""
+
+msgid "Optional rain-on-glass replacement recording."
+msgstr ""
+
+msgid "Optional thunder replacement recording."
+msgstr ""
+
+msgid "Optional wind replacement recording."
+msgstr ""
+
+msgid "Optional snow-wind replacement recording."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Tiếng trụ bơm dầu, khi đang ở trụ bơm dầu."
 
-msgid "A backup beeper while backing up."
-msgstr "Tiếng còi lùi tít tít khi đang lùi xe."
-
 msgid "The player is holding the horn key."
 msgstr "Người chơi đang giữ phím bấm còi."
-
-msgid "It means you braked hard, which you know."
-msgstr "Nghĩa là bạn vừa phanh gấp, điều mà chính bạn đã biết rõ."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Van phanh khi bạn đạp bàn đạp, ngay sau khi bạn đạp."
 
 msgid "The rear axle under load: texture, not a decision."
 msgstr "Trục sau khi chịu tải: âm nền, không phải quyết định."
-
-msgid "The air letting off after you released the brake pedal."
-msgstr "Tiếng xì hơi sau khi bạn nhả bàn đạp phanh."
-
-msgid "A gear change in a truck that is changing gear."
-msgstr "Tiếng sang số trên một chiếc xe tải đang chuyển số."
 
 msgid "Banked gear changes, same reason."
 msgstr "Kho mẫu âm thanh sang số, cùng lý do như trên."
@@ -20750,17 +20867,18 @@ msgstr ""
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Xe chạy lướt qua nghe đúng như tiếng xe chạy lướt qua."
 
+msgid ""
+"Used by Test listening mode to compare output mixes in Audio settings."
+msgstr ""
+
 msgid "As the car pass."
 msgstr "Giống như tiếng ô tô chạy lướt qua."
-
-msgid "A vehicle crossing in front sounds like one."
-msgstr "Xe chạy cắt ngang phía trước nghe đúng như vậy."
 
 msgid "As the car cross."
 msgstr "Giống như tiếng ô tô chạy cắt ngang."
 
-msgid "A vehicle near the cab sounds like one, where it is."
-msgstr "Xe chạy gần buồng lái phát ra đúng tiếng xe ở hướng đó."
+msgid "A cross-traffic reaction that accompanies a spoken violation report."
+msgstr ""
 
 msgid "As the car loop."
 msgstr "Giống như tiếng ô tô chạy song song."
@@ -20768,11 +20886,17 @@ msgstr "Giống như tiếng ô tô chạy song song."
 msgid "Distant freeway traffic: texture, not a decision."
 msgstr "Tiếng xe xa lộ ở đằng xa: tạo không khí, không phải tín hiệu xử lý."
 
+msgid "Replacement recording for the distant freeway traffic bed."
+msgstr ""
+
 msgid "Ambient bed for a place the game has already named."
 msgstr "Âm nền khung cảnh cho một địa điểm mà trò chơi đã đọc tên sẵn."
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Âm phản hồi thao tác tại cơ sở, không phải tín hiệu trên đường."
+
+msgid "The short fallback for older freight handling sound packs."
+msgstr ""
 
 msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
@@ -21511,6 +21635,9 @@ msgstr "kiểm tra smoke"
 msgid "screen"
 msgstr "màn hình"
 
+msgid "The listening test sound is unavailable."
+msgstr ""
+
 msgid "system"
 msgstr "hệ thống"
 
@@ -21785,11 +21912,89 @@ msgstr "âm thanh đã tắt"
 msgid "pygame"
 msgstr "pygame"
 
-msgid "dummy"
-msgstr "dummy"
+msgid "rocker"
+msgstr ""
+
+msgid "detent"
+msgstr ""
+
+msgid "radio"
+msgstr "đài phát thanh"
 
 msgid "hearken"
 msgstr "hearken"
+
+msgid "dummy"
+msgstr "dummy"
+
+msgid "Wet wipers, low"
+msgstr ""
+
+msgid "Wet wipers, high"
+msgstr ""
+
+msgid "Dry wipers, high"
+msgstr ""
+
+msgid "Storm rain on the windshield"
+msgstr ""
+
+msgid "Cab blower speeds"
+msgstr ""
+
+msgid "Auxiliary power unit"
+msgstr ""
+
+msgid "Reefer holding temperature"
+msgstr ""
+
+msgid "Reefer compressor working"
+msgstr ""
+
+msgid "Turbo boost and release"
+msgstr ""
+
+msgid "Tire tread hum"
+msgstr ""
+
+msgid "Tire spray"
+msgstr ""
+
+msgid "Light rain outside"
+msgstr ""
+
+msgid "Heavy rain outside"
+msgstr ""
+
+msgid "Freezing rain outside"
+msgstr ""
+
+msgid "Snow wind"
+msgstr ""
+
+msgid "Strong wind"
+msgstr ""
+
+msgid "Thunder"
+msgstr ""
+
+msgid "Brake pedal air"
+msgstr ""
+
+msgid "Service brake air release"
+msgstr ""
+
+msgid "Gear change"
+msgstr ""
+
+msgid "Cross-traffic violation reaction"
+msgstr ""
+
+msgid "Manual range split"
+msgstr ""
+
+msgid "Reverse beeper"
+msgstr ""
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -21798,6 +22003,10 @@ msgstr "không đọc được {path}"
 #. placeholders: {path}
 msgid "could not decode {path}"
 msgstr "không giải mã được {path}"
+
+#. placeholders: {err}
+msgid "no sound device ({err})"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "Tăng ga"
@@ -21977,9 +22186,6 @@ msgstr "Số lùi"
 
 msgid "Automatic or manual shifting"
 msgstr "Chuyển số tự động hoặc số sàn"
-
-msgid "radio"
-msgstr "đài phát thanh"
 
 msgid "Radio on or off"
 msgstr "Bật hoặc tắt radio"
@@ -24552,10 +24758,6 @@ msgstr "tin nhắn"
 msgid " {hidden} newer {plural} outside this filter."
 msgstr " Có {hidden} {plural} mới hơn ngoài bộ lọc này."
 
-#. placeholders: {remaining}
-msgid "Ready in {remaining} seconds."
-msgstr "Sẵn sàng sau {remaining} giây."
-
 msgid "Back to "
 msgstr "Quay lại "
 
@@ -24599,6 +24801,20 @@ msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
 msgstr ""
 "Phím Lên và Xuống đọc từng dòng, Enter đọc lại dòng đó, Escape quay lại."
+
+#. placeholders: {action}
+msgid "{action} to finish now."
+msgstr ""
+
+msgid "Press A to finish now."
+msgstr ""
+
+msgid "Press Enter to finish now."
+msgstr ""
+
+#. placeholders: {remaining}
+msgid "Ready in {remaining} seconds."
+msgstr "Sẵn sàng sau {remaining} giây."
 
 msgid "Your carrier has ended your employment"
 msgstr "Hãng vận tải đã chấm dứt hợp đồng với bạn"
@@ -32599,6 +32815,15 @@ msgstr "Tuyến đường: {progress}"
 msgid "Fuel: {fuel_fraction} percent"
 msgstr "Dầu: {fuel_fraction} phần trăm"
 
+msgid "on, holding"
+msgstr ""
+
+msgid "on, cooling"
+msgstr ""
+
+msgid "on, heating"
+msgstr ""
+
 #. placeholders: {reefer}
 #. one sentence of a longer line
 msgid "Reefer: {reefer}."
@@ -36917,17 +37142,42 @@ msgstr "Xi-nhan lối ra đang bật cho {name}."
 msgid "The exit for {name} is already selected."
 msgstr "Lối ra tới {name} đã được chọn sẵn rồi."
 
+#. one sentence of a longer line
+msgid "Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}. Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {gesture}
+msgid "Stopped at {name}. {gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+msgid "{gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}."
+msgstr "Đã dừng tại {name}."
+
+#. placeholders: {rest}
+#. one sentence of a longer line
+msgid "Press {rest} to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {rest}
+msgid "Stopped at {name}. Press {rest} to open stop services."
+msgstr ""
+
 msgid "Pulling into stop"
 msgstr "Đang tấp vào điểm dừng"
 
 #. one sentence of a longer line
 msgid "Menu opening."
 msgstr "Đang mở menu."
-
-#. placeholders: {name}
-#. one sentence of a longer line
-msgid "Stopped at {name}."
-msgstr "Đã dừng tại {name}."
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Menu opening."
@@ -40436,6 +40686,63 @@ msgstr "{name} đã quá hạn nghỉ 30 phút"
 msgid "you were past the 30-minute"
 msgstr "bạn đã quá hạn nghỉ 30 phút"
 
+msgid "Cab heat on."
+msgstr ""
+
+msgid "Air conditioning on."
+msgstr ""
+
+msgid " Truck equipment off."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Expect to use {used} of diesel."
+msgstr ""
+
+msgid " The tank will run dry."
+msgstr ""
+
+msgid " Refrigerated freight will be unprotected."
+msgstr ""
+
+msgid " You'll sleep less soundly in the cold without steady heat."
+msgstr ""
+
+msgid ""
+" You'll sleep less soundly in the heat without steady air conditioning."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Used {used} of diesel."
+msgstr ""
+
+msgid " The tank ran dry while you slept."
+msgstr ""
+
+msgid " Reefer stopped."
+msgstr ""
+
+msgid " You slept less soundly without enough heat."
+msgstr ""
+
+msgid " You slept less soundly without enough air conditioning."
+msgstr ""
+
+#. placeholders: {temperature}
+msgid " Cargo temperature {temperature}."
+msgstr ""
+
+msgid " Less than a tenth of a percent cargo damage."
+msgstr ""
+
+#. placeholders: {amount}
+msgid " {amount} percent cargo damage."
+msgstr ""
+
+#. placeholders: {unit}
+msgid "less than 0.1 {unit}s"
+msgstr ""
+
 msgid "under"
 msgstr "dưới"
 
@@ -40870,18 +41177,17 @@ msgstr "Đồng hồ chạy thêm {span}."
 msgid "Rest {span}{more} at {name}."
 msgstr "Nghỉ {span}{more} tại {name}."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}, {bunk_text}
 msgid ""
 "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+"moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
+"rest."
 msgstr ""
-"Nghỉ {span}{more} tại {name}. {effect} {legal} Mệt mỏi từ {f} xuống {f2}. "
-"Đồng hồ tiến thêm {span}. {deadline}{cattle}{cost} Chọn lại để nghỉ."
 
-#. placeholders: {deadline}, {cattle}, {cost}
+#. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr "{deadline}{cattle}{cost} Chọn lần nữa để nghỉ."
+msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
+msgstr ""
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -40893,19 +41199,17 @@ msgstr "{effect} {legal} Độ mệt từ {f} xuống {f2}."
 msgid "Sleep {span}{more} at {name}."
 msgstr "Ngủ {span}{more} tại {name}."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 msgid ""
 "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+"moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
+"again to sleep."
 msgstr ""
-"Ngủ {span}{more} tại {name}. {effect} {legal} Độ mệt từ {f} xuống {f2}. "
-"Đồng hồ chạy thêm {span}. {deadline}{cattle}{pending}{cost} Chọn lại lần "
-"nữa để ngủ."
 
-#. placeholders: {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
-msgstr "{deadline}{cattle}{pending}{cost} Chọn lại lần nữa để ngủ."
+msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
+msgstr ""
 
 msgid "Select a choice."
 msgstr "Hãy chọn một mục."
@@ -41134,156 +41438,6 @@ msgid ""
 msgstr ""
 "Ứng trước {grouped} đô la cho lô hàng đi {destination}, trừ lại khi giao "
 "hàng. Bạn đang có {grouped2}, đang nợ {grouped3}."
-
-#. one sentence of a longer line
-msgid "Sleeper split credited."
-msgstr "Đã ghi nhận phần nghỉ tách ca."
-
-#. placeholders: {summary}
-msgid "Sleeper split credited. {summary} "
-msgstr "Đã ghi nhận phần nghỉ tách ca. {summary} "
-
-msgid "Sleeper berth rest recorded."
-msgstr "Đã ghi nhận thời gian nghỉ trong giường cabin."
-
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "Giấc ngủ này chưa đặt lại giờ lái."
-
-#. placeholders: {pending}
-msgid "This sleep did not reset your hours. {pending} "
-msgstr "Giấc ngủ này không đặt lại giờ của bạn. {pending} "
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish a 10-hour reset"
-msgstr "ngủ thêm {duration_text} tại đây để hoàn tất kỳ nghỉ 10 giờ"
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr "ngủ thêm {duration_text} tại đây để hoàn tất đặt lại ca 8 giờ"
-
-msgid "take a full 10-hour reset"
-msgstr "nghỉ đủ 10 giờ trọn vẹn"
-
-msgid "take a full 8-hour reset"
-msgstr "đặt lại ca đủ 8 giờ"
-
-#. placeholders: {reset}
-#. one sentence of a longer line
-msgid "Finish the split or {reset} before driving."
-msgstr "Hãy hoàn tất tách ca hoặc {reset} trước khi lái tiếp."
-
-#. one sentence of a longer line
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over."
-msgstr ""
-"Cảnh báo: giấc ngủ này không đặt lại giờ của bạn, và ngày làm việc của bạn "
-"đã hết."
-
-#. placeholders: {reset}
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over. "
-"Finish the split or {reset} before driving. "
-msgstr ""
-"Cảnh báo: giấc ngủ này không đặt lại giờ của bạn, và ngày làm việc của bạn "
-"đã hết. Hãy hoàn tất tách ca hoặc {reset} trước khi lái tiếp. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "It ends in {hours_text}, at {closes}."
-msgstr "Kết thúc sau {hours_text}, lúc {closes}."
-
-#. one sentence of a longer line
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept."
-msgstr ""
-"Giấc ngủ này không đặt lại giờ của bạn, nhưng ngày làm việc đã tạm dừng khi "
-"bạn ngủ."
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept. It ends in {hours_text}, at {closes}. "
-msgstr ""
-"Giấc ngủ này không đặt lại giờ của bạn, nhưng ngày làm việc đã tạm dừng khi "
-"bạn ngủ. Kết thúc sau {hours_text}, lúc {closes}. "
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
-"{closes}. "
-msgstr ""
-"Giấc ngủ này không đặt lại giờ của bạn. Ngày làm việc kết thúc sau "
-"{hours_text}, lúc {closes}. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "Your work day ends in {hours_text}, at {closes}."
-msgstr "Ngày làm việc của bạn kết thúc sau {hours_text}, lúc {closes}."
-
-#. placeholders: {engine_off}, {hours}
-#. one sentence of a longer line
-msgid "{engine_off}You slept {hours} hours in the sleeper berth."
-msgstr "{engine_off}Bạn đã ngủ {hours} giờ trong giường cabin."
-
-#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}You slept {hours} hours in the sleeper berth. It is "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}Bạn đã ngủ {hours} giờ trong giường cabin. Bây giờ là "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
-msgstr ""
-"Bạn đã ngủ thêm {duration_text}, đủ 10 giờ nghỉ liên tục, và thức dậy tỉnh "
-"táo."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"Bạn ngủ thêm {duration_text}, đủ 10 giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
-"mệt."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr ""
-"Bạn đã ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, và thức dậy tỉnh "
-"táo."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"Bạn ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
-"mệt."
-
-msgid "You slept 10 hours and woke rested."
-msgstr "Bạn đã ngủ đủ 10 tiếng và thức dậy tỉnh táo."
-
-msgid "You slept 10 hours and woke still tired."
-msgstr "Bạn đã ngủ đủ 10 tiếng nhưng thức dậy vẫn thấy mệt."
-
-msgid "You slept 8 hours and woke rested."
-msgstr "Bạn đã ngủ đủ 8 tiếng và thức dậy tỉnh táo."
-
-msgid "You slept 8 hours and woke still tired."
-msgstr "Bạn đã ngủ đủ 8 tiếng nhưng thức dậy vẫn thấy mệt."
-
-#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}{slept} It is {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}{slept} Bây giờ là {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
 
 #. placeholders: {clocks}, {grouped2}
 #. one sentence of a longer line
@@ -41527,13 +41681,11 @@ msgstr "{woke_line} Bây giờ là {clock_text}."
 msgid "{engine_off}{woke_line} It is {clock_text}."
 msgstr "{engine_off}{woke_line} Bây giờ là {clock_text}."
 
-#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
+#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {bunk_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
-"{engine_off}{woke_line} Bây giờ là {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Xe đầu kéo không cần sửa chữa."
@@ -41840,6 +41992,152 @@ msgid ""
 msgstr ""
 "Kiểm tra quanh xe xong, mất {f} phút. {body} Bây giờ là {clock_text}. "
 "{deadline_text}"
+
+#. one sentence of a longer line
+msgid "Sleeper split credited."
+msgstr "Đã ghi nhận phần nghỉ tách ca."
+
+#. placeholders: {summary}
+msgid "Sleeper split credited. {summary} "
+msgstr "Đã ghi nhận phần nghỉ tách ca. {summary} "
+
+msgid "Sleeper berth rest recorded."
+msgstr "Đã ghi nhận thời gian nghỉ trong giường cabin."
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "Giấc ngủ này chưa đặt lại giờ lái."
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "Giấc ngủ này không đặt lại giờ của bạn. {pending} "
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish a 10-hour reset"
+msgstr "ngủ thêm {duration_text} tại đây để hoàn tất kỳ nghỉ 10 giờ"
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish an 8-hour reset"
+msgstr "ngủ thêm {duration_text} tại đây để hoàn tất đặt lại ca 8 giờ"
+
+msgid "take a full 10-hour reset"
+msgstr "nghỉ đủ 10 giờ trọn vẹn"
+
+msgid "take a full 8-hour reset"
+msgstr "đặt lại ca đủ 8 giờ"
+
+#. placeholders: {reset}
+#. one sentence of a longer line
+msgid "Finish the split or {reset} before driving."
+msgstr "Hãy hoàn tất tách ca hoặc {reset} trước khi lái tiếp."
+
+#. one sentence of a longer line
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr ""
+"Cảnh báo: giấc ngủ này không đặt lại giờ của bạn, và ngày làm việc của bạn "
+"đã hết."
+
+#. placeholders: {reset}
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr ""
+"Cảnh báo: giấc ngủ này không đặt lại giờ của bạn, và ngày làm việc của bạn "
+"đã hết. Hãy hoàn tất tách ca hoặc {reset} trước khi lái tiếp. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "Kết thúc sau {hours_text}, lúc {closes}."
+
+#. one sentence of a longer line
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept."
+msgstr ""
+"Giấc ngủ này không đặt lại giờ của bạn, nhưng ngày làm việc đã tạm dừng khi "
+"bạn ngủ."
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr ""
+"Giấc ngủ này không đặt lại giờ của bạn, nhưng ngày làm việc đã tạm dừng khi "
+"bạn ngủ. Kết thúc sau {hours_text}, lúc {closes}. "
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr ""
+"Giấc ngủ này không đặt lại giờ của bạn. Ngày làm việc kết thúc sau "
+"{hours_text}, lúc {closes}. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "Ngày làm việc của bạn kết thúc sau {hours_text}, lúc {closes}."
+
+#. placeholders: {engine_off}, {hours}
+#. one sentence of a longer line
+msgid "{engine_off}You slept {hours} hours in the sleeper berth."
+msgstr "{engine_off}Bạn đã ngủ {hours} giờ trong giường cabin."
+
+#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}You slept {hours} hours in the sleeper berth. It is "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
+msgstr ""
+"Bạn đã ngủ thêm {duration_text}, đủ 10 giờ nghỉ liên tục, và thức dậy tỉnh "
+"táo."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"Bạn ngủ thêm {duration_text}, đủ 10 giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
+"mệt."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
+msgstr ""
+"Bạn đã ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, và thức dậy tỉnh "
+"táo."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"Bạn ngủ thêm {duration_text}, đủ 8 giờ nghỉ liên tục, mà tỉnh dậy vẫn còn "
+"mệt."
+
+msgid "You slept 10 hours and woke rested."
+msgstr "Bạn đã ngủ đủ 10 tiếng và thức dậy tỉnh táo."
+
+msgid "You slept 10 hours and woke still tired."
+msgstr "Bạn đã ngủ đủ 10 tiếng nhưng thức dậy vẫn thấy mệt."
+
+msgid "You slept 8 hours and woke rested."
+msgstr "Bạn đã ngủ đủ 8 tiếng và thức dậy tỉnh táo."
+
+msgid "You slept 8 hours and woke still tired."
+msgstr "Bạn đã ngủ đủ 8 tiếng nhưng thức dậy vẫn thấy mệt."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
 
 msgid "Hand the truck to the relief driver"
 msgstr "Giao xe cho tài xế thay ca"
@@ -46339,6 +46637,9 @@ msgstr ""
 msgid "Try a flick up, then swipe up and hold."
 msgstr "Hãy thử hất nhẹ lên, rồi vuốt lên và giữ."
 
+msgid "Test listening mode"
+msgstr ""
+
 msgid "Gameplay"
 msgstr "Lối chơi"
 
@@ -46367,13 +46668,13 @@ msgid "Settings saved."
 msgstr "Đã lưu cài đặt."
 
 msgid ""
-"Units, transmission, volumes, weather, voices, update channel, and pacing."
+"Units, transmission, listening mode, volumes, weather, voices, update "
+"channel, and pacing."
 msgstr ""
-"Đơn vị đo, hộp số, âm lượng, thời tiết, giọng đọc, kênh cập nhật và nhịp độ "
-"chạy."
 
-msgid "Units, transmission, volumes, weather, voices, and pacing."
-msgstr "Đơn vị đo, hộp số, âm lượng, thời tiết, giọng đọc và nhịp độ chạy."
+msgid ""
+"Units, transmission, listening mode, volumes, weather, voices, and pacing."
+msgstr ""
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -46642,12 +46943,6 @@ msgstr "Gói hỗ trợ lái xe: Tùy chỉnh."
 #. placeholders: {date_text}, {clock_text}
 msgid "Clock aligned to {date_text}, {clock_text}."
 msgstr "Đồng hồ đã đồng bộ sang ngày {date_text}, lúc {clock_text}."
-
-msgid "classic"
-msgstr "cổ điển"
-
-msgid "real"
-msgstr "thực tế"
 
 #. one sentence of a longer line
 msgid "Every synthesized piece is new."
@@ -47127,14 +47422,28 @@ msgstr ""
 msgid "Driving event voice: {event_voice_label}"
 msgstr "Giọng đọc sự kiện khi lái: {event_voice_label}"
 
-#. placeholders: {pan_label}
-msgid "Driving voice pan: {pan_label}"
+#. one sentence of a longer line
+msgid "Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#. one sentence of a longer line
+msgid "Driving voice pan: {pan} in stereo."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan}"
 msgstr ""
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
-"driving voice supports stereo panning."
+"driving voice supports stereo panning. Mono centers the voice and remembers "
+"your stereo setting."
 msgstr ""
 
 #. placeholders: {output_label}
@@ -47475,6 +47784,20 @@ msgstr ""
 "Còi, cảnh báo, xe cộ, gạt nước, quạt cabin, gió lùa qua cửa sổ mở, cơ sở và "
 "các tín hiệu lối chơi khác."
 
+#. placeholders: {label}
+msgid "Listening mode: {label}"
+msgstr ""
+
+msgid ""
+"Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
+"plays the same game sound through both channels."
+msgstr ""
+
+msgid ""
+"Play one vehicle crossing from left to right in front of you, at your "
+"Gameplay cues volume. Mono keeps the vehicle centered."
+msgstr ""
+
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
 msgstr "Âm lượng tín hiệu làn và lề đường: {cue_loudness_label}"
@@ -47603,18 +47926,15 @@ msgstr ""
 "Âm thanh đề máy, tắt máy và tiếng động cơ khi vận hành, cùng tiếng tua-bin "
 "và tiếng rít của cầu sau."
 
-#. placeholders: {engine_voice}
-msgid "Engine sound: {engine_voice}"
-msgstr "Âm thanh động cơ: {engine_voice}"
+#. placeholders: {label}
+msgid "Engine sound: {label}"
+msgstr ""
 
 msgid ""
-"Real is the engine recorded from a working truck cab, following the rpm. "
-"Classic is the original engine sound. Changes apply at once, even while "
-"driving."
+"Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
+"recordings from a Mack cab. Classic plays the original engine loop. Changes "
+"apply while driving."
 msgstr ""
-"Thực tế là tiếng động cơ thu từ cabin xe tải đang chạy thật, biến thiên "
-"theo vòng tua máy. Cổ điển là âm thanh động cơ nguyên bản. Thay đổi có tác "
-"dụng ngay lập tức, kể cả khi đang lái."
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -57448,6 +57768,120 @@ msgstr "vuốt nhanh sang trái"
 
 msgid "flick right"
 msgstr "vuốt nhanh sang phải"
+
+msgid "Double tap to finish now."
+msgstr ""
+
+#~ msgid "Rain, wind, snow and thunder name themselves."
+#~ msgstr "Tiếng mưa, gió, tuyết và sấm tự nghe là nhận ra ngay."
+
+#~ msgid "Turbocharger spool under engine load: texture, not a decision."
+#~ msgstr ""
+#~ "Tiếng tua-bin tăng áp quay khi động cơ chịu tải: tạo cảm giác mặt đường, "
+#~ "không phải tín hiệu xử lý."
+
+#~ msgid ""
+#~ "Turbocharger pressure release on lift-off or shift: texture, not a decision."
+#~ msgstr ""
+#~ "Tiếng tua-bin tăng áp xả áp khi nhả ga hoặc sang số: tạo cảm giác mặt "
+#~ "đường, không phải tín hiệu xử lý."
+
+#~ msgid "The fan, right after the key that set it."
+#~ msgstr "Quạt, ngay sau phím chỉnh nó."
+
+#~ msgid ""
+#~ "The wipers at the speed you or Automatic wipers set: texture, not a "
+#~ "decision."
+#~ msgstr ""
+#~ "Gạt nước ở tốc độ do bạn hoặc Gạt nước tự động đặt: âm nền, không phải "
+#~ "quyết định."
+
+#~ msgid "As the wiper swipe."
+#~ msgstr "Như tiếng gạt nước."
+
+#~ msgid "Rain on the glass names itself."
+#~ msgstr "Tiếng mưa trên kính tự nghe là nhận ra."
+
+#~ msgid "A backup beeper while backing up."
+#~ msgstr "Tiếng còi lùi tít tít khi đang lùi xe."
+
+#~ msgid "It means you braked hard, which you know."
+#~ msgstr "Nghĩa là bạn vừa phanh gấp, điều mà chính bạn đã biết rõ."
+
+#~ msgid "The air letting off after you released the brake pedal."
+#~ msgstr "Tiếng xì hơi sau khi bạn nhả bàn đạp phanh."
+
+#~ msgid "A gear change in a truck that is changing gear."
+#~ msgstr "Tiếng sang số trên một chiếc xe tải đang chuyển số."
+
+#~ msgid "A vehicle crossing in front sounds like one."
+#~ msgstr "Xe chạy cắt ngang phía trước nghe đúng như vậy."
+
+#~ msgid "A vehicle near the cab sounds like one, where it is."
+#~ msgstr "Xe chạy gần buồng lái phát ra đúng tiếng xe ở hướng đó."
+
+#~ msgid ""
+#~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+#~ msgstr ""
+#~ "Nghỉ {span}{more} tại {name}. {effect} {legal} Mệt mỏi từ {f} xuống {f2}. "
+#~ "Đồng hồ tiến thêm {span}. {deadline}{cattle}{cost} Chọn lại để nghỉ."
+
+#~ msgid "{deadline}{cattle}{cost} Select again to rest."
+#~ msgstr "{deadline}{cattle}{cost} Chọn lần nữa để nghỉ."
+
+#~ msgid ""
+#~ "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr ""
+#~ "Ngủ {span}{more} tại {name}. {effect} {legal} Độ mệt từ {f} xuống {f2}. "
+#~ "Đồng hồ chạy thêm {span}. {deadline}{cattle}{pending}{cost} Chọn lại lần "
+#~ "nữa để ngủ."
+
+#~ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr "{deadline}{cattle}{pending}{cost} Chọn lại lần nữa để ngủ."
+
+#~ msgid ""
+#~ "{engine_off}You slept {hours} hours in the sleeper berth. It is "
+#~ "{clock_text}. {status}{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}Bạn đã ngủ {hours} giờ trong giường cabin. Bây giờ là "
+#~ "{clock_text}. {status}{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{slept} It is {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{slept} Bây giờ là {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{woke_line} Bây giờ là {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "Units, transmission, volumes, weather, voices, update channel, and pacing."
+#~ msgstr ""
+#~ "Đơn vị đo, hộp số, âm lượng, thời tiết, giọng đọc, kênh cập nhật và nhịp độ "
+#~ "chạy."
+
+#~ msgid "Units, transmission, volumes, weather, voices, and pacing."
+#~ msgstr "Đơn vị đo, hộp số, âm lượng, thời tiết, giọng đọc và nhịp độ chạy."
+
+#~ msgid "Engine sound: {engine_voice}"
+#~ msgstr "Âm thanh động cơ: {engine_voice}"
+
+#~ msgid ""
+#~ "Real is the engine recorded from a working truck cab, following the rpm. "
+#~ "Classic is the original engine sound. Changes apply at once, even while "
+#~ "driving."
+#~ msgstr ""
+#~ "Thực tế là tiếng động cơ thu từ cabin xe tải đang chạy thật, biến thiên "
+#~ "theo vòng tua máy. Cổ điển là âm thanh động cơ nguyên bản. Thay đổi có tác "
+#~ "dụng ngay lập tức, kể cả khi đang lái."
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "Ga chờ tua cao {rpm} RPM."

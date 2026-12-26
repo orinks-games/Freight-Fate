@@ -13491,6 +13491,24 @@ msgstr "描述"
 msgid "chill"
 msgstr ""
 
+msgid "real"
+msgstr "真实"
+
+msgid "mack"
+msgstr ""
+
+msgid "classic"
+msgstr "经典"
+
+msgid "Truck-specific"
+msgstr ""
+
+msgid "Recorded Mack"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
 msgid "wilderness"
 msgstr "荒野"
 
@@ -13585,6 +13603,24 @@ msgstr "均衡"
 
 msgid "interactive"
 msgstr "互动"
+
+msgid "headphones"
+msgstr ""
+
+msgid "speakers"
+msgstr ""
+
+msgid "mono"
+msgstr ""
+
+msgid "Headphones"
+msgstr ""
+
+msgid "Speakers"
+msgstr ""
+
+msgid "Mono"
+msgstr ""
 
 msgid "mile"
 msgstr "英里"
@@ -17429,6 +17465,12 @@ msgid ""
 "{verdict}"
 msgstr "总重{grouped}磅，含两节挂车和转换台车。{verdict}"
 
+msgid "cooling"
+msgstr ""
+
+msgid "heating"
+msgstr ""
+
 #. placeholders: {cargo_temp_degrees}
 msgid "Cargo temperature {cargo_temp_degrees}"
 msgstr "货物温度{cargo_temp_degrees}"
@@ -18067,6 +18109,12 @@ msgid ""
 msgstr ""
 "轮胎在路面上失去了抓地力。松开刹车、油门或方向，看你刚才用的是哪个，而不是加大力度。在湿滑或结冰的路面上，这会在干燥路面上完全没问题的速度下出现。"
 
+msgid "Hot brake squeal"
+msgstr ""
+
+msgid "The squeal of hot service brakes under pressure."
+msgstr ""
+
 msgid "Engine brake, speed and shifting"
 msgstr "发动机制动、车速与换挡"
 
@@ -18182,6 +18230,12 @@ msgid ""
 "through draws horns; going through at speed means cross traffic hits the "
 "trailer."
 msgstr "信号灯变红了。在停止线停下，等绿灯。慢慢溜过去会招来喇叭声；高速冲过去，横向车流就会撞上挂车。"
+
+msgid "Crossing traffic"
+msgstr ""
+
+msgid "A car engine at the crossroad ahead."
+msgstr ""
 
 msgid "Hazards and the road"
 msgstr "危险与道路"
@@ -18477,10 +18531,73 @@ msgid ""
 "cleared, and the road is easy to see again."
 msgstr "一阵气流声，加上一个轻柔上扬的两音提示。霜或雾已经除掉，路面又看得清了。"
 
+msgid "Dry wiper squeak"
+msgstr ""
+
+msgid "Slow squeaks from blades moving across dry glass."
+msgstr ""
+
+msgid "Light rain on the windshield"
+msgstr ""
+
+msgid "Light drops tapping the windshield."
+msgstr ""
+
+msgid "Heavy rain on the windshield"
+msgstr ""
+
+msgid "A fast wash of rain across the windshield."
+msgstr ""
+
+msgid "Freezing rain on the windshield"
+msgstr ""
+
+msgid "Sharp ice pellets hitting the windshield."
+msgstr ""
+
+msgid "Mono directions"
+msgstr ""
+
+msgid "Mono direction left"
+msgstr ""
+
+msgid "One centered low tap marks the left side in Mono."
+msgstr ""
+
+msgid "Mono direction right"
+msgstr ""
+
+msgid "Two centered higher taps mark the right side in Mono."
+msgstr ""
+
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
 msgstr "驾驶座车窗的声音，紧跟在移动车窗的按键之后，那个按键已经说明了变化。"
+
+msgid ""
+"Loading, unloading, or swapping a trailer while waiting at a facility."
+msgstr ""
+
+msgid "Ordinary cab or trailer equipment operation."
+msgstr ""
+
+msgid "Routine response to a driving control."
+msgstr ""
+
+msgid "Routine wiper motion or a variation of the dry wiper squeak."
+msgstr ""
+
+msgid ""
+"Ambient road or weather sound. Distinct windshield conditions have their "
+"own entries."
+msgstr ""
+
+msgid "A heavier variation of the windshield rain reference."
+msgstr ""
+
+msgid "Replacement files for logical driving cues and menu feedback."
+msgstr ""
 
 msgid "An engine starting, immediately after you started it."
 msgstr "一台发动机启动，就在你启动它之后。"
@@ -18488,14 +18605,29 @@ msgstr "一台发动机启动，就在你启动它之后。"
 msgid "It is the running engine."
 msgstr "这是运转中的发动机。"
 
+msgid "Low-rev layer of the running engine."
+msgstr ""
+
+msgid "The selected truck's running engine."
+msgstr ""
+
+msgid "The turbo spool heard from the cab."
+msgstr ""
+
+msgid "Optional cab turbine pressure-release recording."
+msgstr ""
+
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "一台发动机熄火，就在你关掉它之后。"
 
 msgid "The same engine, in its earlier sound."
 msgstr "同一台发动机，用的是它早期的声音。"
 
-msgid "Rain, wind, snow and thunder name themselves."
-msgstr "雨、风、雪和雷声一听就知道是什么。"
+msgid "Legacy rain bed superseded by the named rain cues."
+msgstr ""
+
+msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
+msgstr ""
 
 msgid "Scene, not a cue: no decision attached."
 msgstr "是场景，不是提示：不需要作出决定。"
@@ -18535,27 +18667,20 @@ msgstr "轮胎压过钢格栅桥面：是质感，不需要作出决定。"
 msgid "Hollow resonance of a concrete bridge deck: texture, not a decision."
 msgstr "混凝土桥面空洞的回响：是质感，不需要作出决定。"
 
-msgid "Turbocharger spool under engine load: texture, not a decision."
-msgstr "发动机负载下涡轮增压器的增压声：是质感，不需要作出决定。"
-
-msgid ""
-"Turbocharger pressure release on lift-off or shift: texture, not a decision."
-msgstr "松油门或换档时涡轮增压器的泄压声：是质感，不需要作出决定。"
-
 msgid "A door."
 msgstr "一扇门。"
+
+msgid "Replacement recording for the road noise lesson."
+msgstr ""
 
 msgid "The wind through the open window, same reason."
 msgstr "从开着的车窗吹进来的风声，理由同上。"
 
-msgid "The fan, right after the key that set it."
-msgstr "风扇的声音，紧跟在设置风扇的按键之后。"
+msgid "Replacement recording for the cab fan."
+msgstr ""
 
 msgid "As the fan."
 msgstr "同风扇。"
-
-msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
-msgstr ""
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
@@ -18572,40 +18697,38 @@ msgstr ""
 msgid "Radio button or dial click right after operating the cab radio."
 msgstr ""
 
-msgid ""
-"The wipers at the speed you or Automatic wipers set: texture, not a "
-"decision."
-msgstr "按你或自动雨刷设定的速度刮动的雨刷：是质感，不需要作出决定。"
+msgid "The selected truck's own dash control sound."
+msgstr ""
 
-msgid "As the wiper swipe."
-msgstr "同雨刷刮动声。"
+msgid "Replacement recording for the wiper swipe."
+msgstr ""
 
-msgid "Rain on the glass names itself."
-msgstr "玻璃上的雨声一听就知道是什么。"
+msgid "Replacement recording for the wiper squeak."
+msgstr ""
+
+msgid "Optional rain-on-glass replacement recording."
+msgstr ""
+
+msgid "Optional thunder replacement recording."
+msgstr ""
+
+msgid "Optional wind replacement recording."
+msgstr ""
+
+msgid "Optional snow-wind replacement recording."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "加油泵，就在加油泵旁边。"
 
-msgid "A backup beeper while backing up."
-msgstr "倒车时的倒车提示音。"
-
 msgid "The player is holding the horn key."
 msgstr "玩家正按着喇叭键。"
-
-msgid "It means you braked hard, which you know."
-msgstr "它表示你猛踩了刹车，这你自己知道。"
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "你踩下踏板时的制动阀声，紧跟在你踩下之后。"
 
 msgid "The rear axle under load: texture, not a decision."
 msgstr "负载下的后桥声：是质感，不需要作出决定。"
-
-msgid "The air letting off after you released the brake pedal."
-msgstr "你松开刹车踏板后的放气声。"
-
-msgid "A gear change in a truck that is changing gear."
-msgstr "卡车换挡时的换挡声。"
 
 msgid "Banked gear changes, same reason."
 msgstr "预录的换挡声，理由相同。"
@@ -18619,17 +18742,18 @@ msgstr "游戏中没有任何情况会让车道保持中断：下雪和冻雨时
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "一辆车驶过的声音，听起来就是一辆车驶过。"
 
+msgid ""
+"Used by Test listening mode to compare output mixes in Audio settings."
+msgstr ""
+
 msgid "As the car pass."
 msgstr "和轿车驶过一样。"
-
-msgid "A vehicle crossing in front sounds like one."
-msgstr "一辆车从前面横穿，听起来就是那样。"
 
 msgid "As the car cross."
 msgstr "和轿车横穿一样。"
 
-msgid "A vehicle near the cab sounds like one, where it is."
-msgstr "驾驶室附近的车辆听起来就是那样，而且就在它所在的位置。"
+msgid "A cross-traffic reaction that accompanies a spoken violation report."
+msgstr ""
 
 msgid "As the car loop."
 msgstr "和轿车循环声一样。"
@@ -18637,11 +18761,17 @@ msgstr "和轿车循环声一样。"
 msgid "Distant freeway traffic: texture, not a decision."
 msgstr "远处高速公路的车流：是质感，不需要作出决定。"
 
+msgid "Replacement recording for the distant freeway traffic bed."
+msgstr ""
+
 msgid "Ambient bed for a place the game has already named."
 msgstr "游戏已经报出名字的地方的环境背景声。"
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "厂区里的菜单反馈，不是道路提示。"
+
+msgid "The short fallback for older freight handling sound packs."
+msgstr ""
 
 msgid ""
 "The cattle's footing behind the cab: settled, restless, scrambling, one "
@@ -19348,6 +19478,9 @@ msgstr "冒烟检查"
 msgid "screen"
 msgstr "界面"
 
+msgid "The listening test sound is unavailable."
+msgstr ""
+
 msgid "system"
 msgstr "system"
 
@@ -19605,11 +19738,89 @@ msgstr "音频已禁用"
 msgid "pygame"
 msgstr "pygame"
 
-msgid "dummy"
-msgstr "dummy"
+msgid "rocker"
+msgstr ""
+
+msgid "detent"
+msgstr ""
+
+msgid "radio"
+msgstr "radio"
 
 msgid "hearken"
 msgstr "hearken"
+
+msgid "dummy"
+msgstr "dummy"
+
+msgid "Wet wipers, low"
+msgstr ""
+
+msgid "Wet wipers, high"
+msgstr ""
+
+msgid "Dry wipers, high"
+msgstr ""
+
+msgid "Storm rain on the windshield"
+msgstr ""
+
+msgid "Cab blower speeds"
+msgstr ""
+
+msgid "Auxiliary power unit"
+msgstr ""
+
+msgid "Reefer holding temperature"
+msgstr ""
+
+msgid "Reefer compressor working"
+msgstr ""
+
+msgid "Turbo boost and release"
+msgstr ""
+
+msgid "Tire tread hum"
+msgstr ""
+
+msgid "Tire spray"
+msgstr ""
+
+msgid "Light rain outside"
+msgstr ""
+
+msgid "Heavy rain outside"
+msgstr ""
+
+msgid "Freezing rain outside"
+msgstr ""
+
+msgid "Snow wind"
+msgstr ""
+
+msgid "Strong wind"
+msgstr ""
+
+msgid "Thunder"
+msgstr ""
+
+msgid "Brake pedal air"
+msgstr ""
+
+msgid "Service brake air release"
+msgstr ""
+
+msgid "Gear change"
+msgstr ""
+
+msgid "Cross-traffic violation reaction"
+msgstr ""
+
+msgid "Manual range split"
+msgstr ""
+
+msgid "Reverse beeper"
+msgstr ""
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -19618,6 +19829,10 @@ msgstr "无法读取{path}"
 #. placeholders: {path}
 msgid "could not decode {path}"
 msgstr "无法解码{path}"
+
+#. placeholders: {err}
+msgid "no sound device ({err})"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "加速"
@@ -19797,9 +20012,6 @@ msgstr "倒档"
 
 msgid "Automatic or manual shifting"
 msgstr "自动或手动换档"
-
-msgid "radio"
-msgstr "radio"
 
 msgid "Radio on or off"
 msgstr "收音机开关"
@@ -22175,10 +22387,6 @@ msgstr "消息"
 msgid " {hidden} newer {plural} outside this filter."
 msgstr " 此筛选之外还有{hidden}条较新的{plural}。"
 
-#. placeholders: {remaining}
-msgid "Ready in {remaining} seconds."
-msgstr "{remaining}秒后就绪。"
-
 msgid "Back to "
 msgstr "返回 "
 
@@ -22218,6 +22426,20 @@ msgstr "重复这一行。"
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
 msgstr "Up和Down一次读一行，Enter重复，Escape返回。"
+
+#. placeholders: {action}
+msgid "{action} to finish now."
+msgstr ""
+
+msgid "Press A to finish now."
+msgstr ""
+
+msgid "Press Enter to finish now."
+msgstr ""
+
+#. placeholders: {remaining}
+msgid "Ready in {remaining} seconds."
+msgstr "{remaining}秒后就绪。"
 
 msgid "Your carrier has ended your employment"
 msgstr "你的承运商已经解雇了你"
@@ -29459,6 +29681,15 @@ msgstr "路线：{progress}"
 msgid "Fuel: {fuel_fraction} percent"
 msgstr "燃油：百分之{fuel_fraction}"
 
+msgid "on, holding"
+msgstr ""
+
+msgid "on, cooling"
+msgstr ""
+
+msgid "on, heating"
+msgstr ""
+
 #. placeholders: {reefer}
 #. one sentence of a longer line
 msgid "Reefer: {reefer}."
@@ -33488,17 +33719,42 @@ msgstr "{name}的出口转向灯已打开。"
 msgid "The exit for {name} is already selected."
 msgstr "已经选定了{name}的出口。"
 
+#. one sentence of a longer line
+msgid "Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}. Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {gesture}
+msgid "Stopped at {name}. {gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+msgid "{gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}."
+msgstr "停在{name}。"
+
+#. placeholders: {rest}
+#. one sentence of a longer line
+msgid "Press {rest} to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {rest}
+msgid "Stopped at {name}. Press {rest} to open stop services."
+msgstr ""
+
 msgid "Pulling into stop"
 msgstr "正在驶入停靠点"
 
 #. one sentence of a longer line
 msgid "Menu opening."
 msgstr "菜单正在打开。"
-
-#. placeholders: {name}
-#. one sentence of a longer line
-msgid "Stopped at {name}."
-msgstr "停在{name}。"
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Menu opening."
@@ -36736,6 +36992,63 @@ msgstr "{name}已超过30分钟"
 msgid "you were past the 30-minute"
 msgstr "你已超过30分钟"
 
+msgid "Cab heat on."
+msgstr ""
+
+msgid "Air conditioning on."
+msgstr ""
+
+msgid " Truck equipment off."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Expect to use {used} of diesel."
+msgstr ""
+
+msgid " The tank will run dry."
+msgstr ""
+
+msgid " Refrigerated freight will be unprotected."
+msgstr ""
+
+msgid " You'll sleep less soundly in the cold without steady heat."
+msgstr ""
+
+msgid ""
+" You'll sleep less soundly in the heat without steady air conditioning."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Used {used} of diesel."
+msgstr ""
+
+msgid " The tank ran dry while you slept."
+msgstr ""
+
+msgid " Reefer stopped."
+msgstr ""
+
+msgid " You slept less soundly without enough heat."
+msgstr ""
+
+msgid " You slept less soundly without enough air conditioning."
+msgstr ""
+
+#. placeholders: {temperature}
+msgid " Cargo temperature {temperature}."
+msgstr ""
+
+msgid " Less than a tenth of a percent cargo damage."
+msgstr ""
+
+#. placeholders: {amount}
+msgid " {amount} percent cargo damage."
+msgstr ""
+
+#. placeholders: {unit}
+msgid "less than 0.1 {unit}s"
+msgstr ""
+
 msgid "under"
 msgstr "低于"
 
@@ -37135,18 +37448,17 @@ msgstr "时钟前进{span}。"
 msgid "Rest {span}{more} at {name}."
 msgstr "在{name}{more}休息{span}。"
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}, {bunk_text}
 msgid ""
 "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+"moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
+"rest."
 msgstr ""
-"在{name}休息{span}{more}。{effect} {legal} "
-"疲劳从{f}降到{f2}。时钟前进{span}。{deadline}{cattle}{cost} 再次选择即可休息。"
 
-#. placeholders: {deadline}, {cattle}, {cost}
+#. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr "{deadline}{cattle}{cost}再选一次开始休息。"
+msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
+msgstr ""
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -37158,18 +37470,17 @@ msgstr "{effect} {legal} 疲劳 {f} 至 {f2}。"
 msgid "Sleep {span}{more} at {name}."
 msgstr "在 {name} 处睡眠 {span}{more}。"
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 msgid ""
 "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+"moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
+"again to sleep."
 msgstr ""
-"在{name}睡{span}{more}。{effect} {legal} "
-"疲劳从{f}降到{f2}。时钟前进{span}。{deadline}{cattle}{pending}{cost} 再选一次即可睡觉。"
 
-#. placeholders: {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
-msgstr "{deadline}{cattle}{pending}{cost} 再次选择睡眠。"
+msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
+msgstr ""
 
 msgid "Select a choice."
 msgstr "请选择一项。"
@@ -37365,138 +37676,6 @@ msgid ""
 "Advance {grouped} dollars on the {destination} load, due at delivery. You "
 "have {grouped2}, owe {grouped3}."
 msgstr "在 {destination} 货物上预付 {grouped} 美元，在交货时到期。你有{grouped2}，欠{grouped3}。"
-
-#. one sentence of a longer line
-msgid "Sleeper split credited."
-msgstr "卧铺分段休息已计入。"
-
-#. placeholders: {summary}
-msgid "Sleeper split credited. {summary} "
-msgstr "卧铺分段休息已计入。{summary} "
-
-msgid "Sleeper berth rest recorded."
-msgstr "卧铺休息已记录。"
-
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "这次睡眠没有重置你的工时。"
-
-#. placeholders: {pending}
-msgid "This sleep did not reset your hours. {pending} "
-msgstr "这次睡眠没有重置你的工时。{pending} "
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish a 10-hour reset"
-msgstr "在这里再睡{duration_text}，完成10小时重置"
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr "在这里再睡{duration_text}，完成8小时重置"
-
-msgid "take a full 10-hour reset"
-msgstr "进行完整的10小时重置"
-
-msgid "take a full 8-hour reset"
-msgstr "进行完整的8小时重置"
-
-#. placeholders: {reset}
-#. one sentence of a longer line
-msgid "Finish the split or {reset} before driving."
-msgstr "开车之前先完成分段休息，或者{reset}。"
-
-#. one sentence of a longer line
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over."
-msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。"
-
-#. placeholders: {reset}
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over. "
-"Finish the split or {reset} before driving. "
-msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。开车之前先完成分段休息，或者{reset}。 "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "It ends in {hours_text}, at {closes}."
-msgstr "它将在{hours_text}后、{closes}结束。"
-
-#. one sentence of a longer line
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept."
-msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。"
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept. It ends in {hours_text}, at {closes}. "
-msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。工作日将在{hours_text}后、{closes}结束。 "
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
-"{closes}. "
-msgstr "这次睡眠没有重置你的工时。你的工作日将在{hours_text}后、{closes}结束。 "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "Your work day ends in {hours_text}, at {closes}."
-msgstr "你的工作日将在{hours_text}后、{closes}结束。"
-
-#. placeholders: {engine_off}, {hours}
-#. one sentence of a longer line
-msgid "{engine_off}You slept {hours} hours in the sleeper berth."
-msgstr "{engine_off}你在卧铺里睡了{hours}小时。"
-
-#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}You slept {hours} hours in the sleeper berth. It is "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}你在卧铺里睡了{hours}小时。现在是{clock_text}。{status}{deadline_text}{wake_ai"
-"r_instruction}"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
-msgstr "你又睡了{duration_text}，连续休息了10小时，醒来精神饱满。"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
-"tired."
-msgstr "你又睡了{duration_text}，连续休息满10小时，醒来仍然疲惫。"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr "你又睡了{duration_text}，连续休息8小时，醒来精神饱满。"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
-"tired."
-msgstr "你又睡了{duration_text}，连续休息8小时，醒来仍然疲惫。"
-
-msgid "You slept 10 hours and woke rested."
-msgstr "你睡了10小时，醒来精神饱满。"
-
-msgid "You slept 10 hours and woke still tired."
-msgstr "你睡了10小时，醒来仍然疲惫。"
-
-msgid "You slept 8 hours and woke rested."
-msgstr "你睡了8小时，醒来精神饱满。"
-
-msgid "You slept 8 hours and woke still tired."
-msgstr "你睡了8小时，醒来仍然疲惫。"
-
-#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}{slept} It is {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}{slept}现在是{clock_text}。{clocks}{deadline_text}{wake_air_instruct"
-"ion}"
 
 #. placeholders: {clocks}, {grouped2}
 #. one sentence of a longer line
@@ -37732,13 +37911,11 @@ msgstr "{woke_line}现在是{clock_text}。"
 msgid "{engine_off}{woke_line} It is {clock_text}."
 msgstr "{engine_off}{woke_line}现在是{clock_text}。"
 
-#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
+#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {bunk_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
-"{engine_off}{woke_line}现在是{clock_text}。{clocks_reset_text}{deadline_text}{wa"
-"ke_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "卡车不需要维修。"
@@ -38016,6 +38193,134 @@ msgstr "{body}现在是{clock_text}。"
 msgid ""
 "Walk-around done, {f} minutes. {body} It is {clock_text}. {deadline_text}"
 msgstr "绕车检查完成，{f}分钟。{body}现在是{clock_text}。{deadline_text}"
+
+#. one sentence of a longer line
+msgid "Sleeper split credited."
+msgstr "卧铺分段休息已计入。"
+
+#. placeholders: {summary}
+msgid "Sleeper split credited. {summary} "
+msgstr "卧铺分段休息已计入。{summary} "
+
+msgid "Sleeper berth rest recorded."
+msgstr "卧铺休息已记录。"
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "这次睡眠没有重置你的工时。"
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "这次睡眠没有重置你的工时。{pending} "
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish a 10-hour reset"
+msgstr "在这里再睡{duration_text}，完成10小时重置"
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish an 8-hour reset"
+msgstr "在这里再睡{duration_text}，完成8小时重置"
+
+msgid "take a full 10-hour reset"
+msgstr "进行完整的10小时重置"
+
+msgid "take a full 8-hour reset"
+msgstr "进行完整的8小时重置"
+
+#. placeholders: {reset}
+#. one sentence of a longer line
+msgid "Finish the split or {reset} before driving."
+msgstr "开车之前先完成分段休息，或者{reset}。"
+
+#. one sentence of a longer line
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。"
+
+#. placeholders: {reset}
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。开车之前先完成分段休息，或者{reset}。 "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "它将在{hours_text}后、{closes}结束。"
+
+#. one sentence of a longer line
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept."
+msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。"
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。工作日将在{hours_text}后、{closes}结束。 "
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr "这次睡眠没有重置你的工时。你的工作日将在{hours_text}后、{closes}结束。 "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "你的工作日将在{hours_text}后、{closes}结束。"
+
+#. placeholders: {engine_off}, {hours}
+#. one sentence of a longer line
+msgid "{engine_off}You slept {hours} hours in the sleeper berth."
+msgstr "{engine_off}你在卧铺里睡了{hours}小时。"
+
+#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}You slept {hours} hours in the sleeper berth. It is "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
+msgstr "你又睡了{duration_text}，连续休息了10小时，醒来精神饱满。"
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
+"tired."
+msgstr "你又睡了{duration_text}，连续休息满10小时，醒来仍然疲惫。"
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
+msgstr "你又睡了{duration_text}，连续休息8小时，醒来精神饱满。"
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
+"tired."
+msgstr "你又睡了{duration_text}，连续休息8小时，醒来仍然疲惫。"
+
+msgid "You slept 10 hours and woke rested."
+msgstr "你睡了10小时，醒来精神饱满。"
+
+msgid "You slept 10 hours and woke still tired."
+msgstr "你睡了10小时，醒来仍然疲惫。"
+
+msgid "You slept 8 hours and woke rested."
+msgstr "你睡了8小时，醒来精神饱满。"
+
+msgid "You slept 8 hours and woke still tired."
+msgstr "你睡了8小时，醒来仍然疲惫。"
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
 
 msgid "Hand the truck to the relief driver"
 msgstr "把卡车交给替班司机"
@@ -42054,6 +42359,9 @@ msgstr "练习手势。轻扫一次是一步。滑动并按住是连续的。先
 msgid "Try a flick up, then swipe up and hold."
 msgstr "先试试向上轻扫，再向上滑动并按住。"
 
+msgid "Test listening mode"
+msgstr ""
+
 msgid "Gameplay"
 msgstr "游戏玩法"
 
@@ -42082,11 +42390,13 @@ msgid "Settings saved."
 msgstr "设置已保存。"
 
 msgid ""
-"Units, transmission, volumes, weather, voices, update channel, and pacing."
-msgstr "单位、变速箱、音量、天气、语音、更新渠道和节奏。"
+"Units, transmission, listening mode, volumes, weather, voices, update "
+"channel, and pacing."
+msgstr ""
 
-msgid "Units, transmission, volumes, weather, voices, and pacing."
-msgstr "单位、变速箱、音量、天气、语音和节奏。"
+msgid ""
+"Units, transmission, listening mode, volumes, weather, voices, and pacing."
+msgstr ""
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -42324,12 +42634,6 @@ msgstr "驾驶辅助预设：自定义。"
 #. placeholders: {date_text}, {clock_text}
 msgid "Clock aligned to {date_text}, {clock_text}."
 msgstr "时钟已对齐到{date_text}，{clock_text}。"
-
-msgid "classic"
-msgstr "经典"
-
-msgid "real"
-msgstr "真实"
 
 #. one sentence of a longer line
 msgid "Every synthesized piece is new."
@@ -42736,14 +43040,28 @@ msgstr "朗读菜单和读数的语音。“自动”在屏幕阅读器运行时
 msgid "Driving event voice: {event_voice_label}"
 msgstr "驾驶事件语音：{event_voice_label}"
 
-#. placeholders: {pan_label}
-msgid "Driving voice pan: {pan_label}"
+#. one sentence of a longer line
+msgid "Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#. one sentence of a longer line
+msgid "Driving voice pan: {pan} in stereo."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan}"
 msgstr ""
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
-"driving voice supports stereo panning."
+"driving voice supports stereo panning. Mono centers the voice and remembers "
+"your stereo setting."
 msgstr ""
 
 #. placeholders: {output_label}
@@ -43018,6 +43336,20 @@ msgid ""
 "facility and other gameplay cue sounds."
 msgstr "喇叭、警报、车流、雨刷、驾驶室风扇、车窗打开时的风声、设施以及其他游戏提示音。"
 
+#. placeholders: {label}
+msgid "Listening mode: {label}"
+msgstr ""
+
+msgid ""
+"Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
+"plays the same game sound through both channels."
+msgstr ""
+
+msgid ""
+"Play one vehicle crossing from left to right in front of you, at your "
+"Gameplay cues volume. Mono keeps the vehicle centered."
+msgstr ""
+
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
 msgstr "车道和路边提示音量：{cue_loudness_label}"
@@ -43125,15 +43457,15 @@ msgid ""
 "rear axle's whine."
 msgstr "发动机启动、熄火和运转的声音，还有涡轮和后桥的啸声。"
 
-#. placeholders: {engine_voice}
-msgid "Engine sound: {engine_voice}"
-msgstr "发动机声音：{engine_voice}"
+#. placeholders: {label}
+msgid "Engine sound: {label}"
+msgstr ""
 
 msgid ""
-"Real is the engine recorded from a working truck cab, following the rpm. "
-"Classic is the original engine sound. Changes apply at once, even while "
-"driving."
-msgstr "“真实”是从一辆正在工作的卡车驾驶室里录下的发动机声音，随转速变化。“经典”是原来的发动机声音。更改立即生效，驾驶中也一样。"
+"Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
+"recordings from a Mack cab. Classic plays the original engine loop. Changes "
+"apply while driving."
+msgstr ""
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -51650,6 +51982,108 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+msgid "Double tap to finish now."
+msgstr ""
+
+#~ msgid "Rain, wind, snow and thunder name themselves."
+#~ msgstr "雨、风、雪和雷声一听就知道是什么。"
+
+#~ msgid "Turbocharger spool under engine load: texture, not a decision."
+#~ msgstr "发动机负载下涡轮增压器的增压声：是质感，不需要作出决定。"
+
+#~ msgid ""
+#~ "Turbocharger pressure release on lift-off or shift: texture, not a decision."
+#~ msgstr "松油门或换档时涡轮增压器的泄压声：是质感，不需要作出决定。"
+
+#~ msgid "The fan, right after the key that set it."
+#~ msgstr "风扇的声音，紧跟在设置风扇的按键之后。"
+
+#~ msgid ""
+#~ "The wipers at the speed you or Automatic wipers set: texture, not a "
+#~ "decision."
+#~ msgstr "按你或自动雨刷设定的速度刮动的雨刷：是质感，不需要作出决定。"
+
+#~ msgid "As the wiper swipe."
+#~ msgstr "同雨刷刮动声。"
+
+#~ msgid "Rain on the glass names itself."
+#~ msgstr "玻璃上的雨声一听就知道是什么。"
+
+#~ msgid "A backup beeper while backing up."
+#~ msgstr "倒车时的倒车提示音。"
+
+#~ msgid "It means you braked hard, which you know."
+#~ msgstr "它表示你猛踩了刹车，这你自己知道。"
+
+#~ msgid "The air letting off after you released the brake pedal."
+#~ msgstr "你松开刹车踏板后的放气声。"
+
+#~ msgid "A gear change in a truck that is changing gear."
+#~ msgstr "卡车换挡时的换挡声。"
+
+#~ msgid "A vehicle crossing in front sounds like one."
+#~ msgstr "一辆车从前面横穿，听起来就是那样。"
+
+#~ msgid "A vehicle near the cab sounds like one, where it is."
+#~ msgstr "驾驶室附近的车辆听起来就是那样，而且就在它所在的位置。"
+
+#~ msgid ""
+#~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+#~ msgstr ""
+#~ "在{name}休息{span}{more}。{effect} {legal} "
+#~ "疲劳从{f}降到{f2}。时钟前进{span}。{deadline}{cattle}{cost} 再次选择即可休息。"
+
+#~ msgid "{deadline}{cattle}{cost} Select again to rest."
+#~ msgstr "{deadline}{cattle}{cost}再选一次开始休息。"
+
+#~ msgid ""
+#~ "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr ""
+#~ "在{name}睡{span}{more}。{effect} {legal} "
+#~ "疲劳从{f}降到{f2}。时钟前进{span}。{deadline}{cattle}{pending}{cost} 再选一次即可睡觉。"
+
+#~ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr "{deadline}{cattle}{pending}{cost} 再次选择睡眠。"
+
+#~ msgid ""
+#~ "{engine_off}You slept {hours} hours in the sleeper berth. It is "
+#~ "{clock_text}. {status}{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}你在卧铺里睡了{hours}小时。现在是{clock_text}。{status}{deadline_text}{wake_ai"
+#~ "r_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{slept} It is {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{slept}现在是{clock_text}。{clocks}{deadline_text}{wake_air_instruct"
+#~ "ion}"
+
+#~ msgid ""
+#~ "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{woke_line}现在是{clock_text}。{clocks_reset_text}{deadline_text}{wa"
+#~ "ke_air_instruction}"
+
+#~ msgid ""
+#~ "Units, transmission, volumes, weather, voices, update channel, and pacing."
+#~ msgstr "单位、变速箱、音量、天气、语音、更新渠道和节奏。"
+
+#~ msgid "Units, transmission, volumes, weather, voices, and pacing."
+#~ msgstr "单位、变速箱、音量、天气、语音和节奏。"
+
+#~ msgid "Engine sound: {engine_voice}"
+#~ msgstr "发动机声音：{engine_voice}"
+
+#~ msgid ""
+#~ "Real is the engine recorded from a working truck cab, following the rpm. "
+#~ "Classic is the original engine sound. Changes apply at once, even while "
+#~ "driving."
+#~ msgstr "“真实”是从一辆正在工作的卡车驾驶室里录下的发动机声音，随转速变化。“经典”是原来的发动机声音。更改立即生效，驾驶中也一样。"
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "高怠速{rpm}转每分钟。"
