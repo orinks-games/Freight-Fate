@@ -10,7 +10,9 @@ use crate::app::testing::TestApp;
 use crate::audio::{Audio, AudioEngine, Buses, CH_TRAFFIC_SOUNDS};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::DRIVE_PHASE_DELIVERY;
-use crate::states::driving_traffic_sounds::{traffic_headphone_gain, HeardVehicle};
+use crate::states::driving_traffic_sounds::{
+    traffic_headphone_gain, HeardVehicle, LANE_WIDTH_FT, TRAFFIC_SOUND_PEAK, TRAFFIC_SOUND_REF_FT,
+};
 use ff_core::settings::ListeningMode;
 use ff_core::wav::pcm16_wav;
 
@@ -121,7 +123,15 @@ fn same_direction_overtakes_keep_their_lane_and_change_front_back() {
     for pass in PASSES {
         let mut drive = pass.drive(&mut app);
         let log = app.record_audio();
-        let [approach, level, depart] = [0.0, 5.0, 10.0].map(|seconds| {
+        let fifty_ft_seconds = 50.0 * 3600.0 / (FT_PER_MILE * (pass.car_mph - TRUCK_MPH).abs());
+        let [approach, near_first, level, near_last, depart] = [
+            0.0,
+            5.0 - fifty_ft_seconds,
+            5.0,
+            5.0 + fifty_ft_seconds,
+            10.0,
+        ]
+        .map(|seconds| {
             let (_, heard) = pass.place(&mut drive, seconds);
             drive.update_traffic_sounds(&mut app.ctx, DT);
             let recorded = log.borrow();
@@ -129,13 +139,28 @@ fn same_direction_overtakes_keep_their_lane_and_change_front_back() {
             assert_eq!(slot.key, CAR_KEY);
             assert_eq!(slot.pan, heard.pan);
             assert_eq!(slot.rate, heard.rate);
-            let gain = heard.volume * traffic_headphone_gain(heard.pan);
+            let gain = heard.effective_gain(1.0);
             assert!((slot.volume - gain).abs() < 1e-9);
             heard
         });
         assert!(approach.rate > level.rate && level.rate > depart.rate);
         assert!(level.distance_ft < approach.distance_ft.min(depart.distance_ft));
-        assert!(level.volume > approach.volume.max(depart.volume));
+        let peak = level.effective_gain(1.0);
+        assert!((peak - TRAFFIC_SOUND_PEAK).abs() < 1e-9);
+        assert!(
+            peak > near_first
+                .effective_gain(1.0)
+                .max(near_last.effective_gain(1.0))
+        );
+        let boundary_ft = (TRAFFIC_SOUND_REF_FT.powi(2) - LANE_WIDTH_FT.powi(2)).sqrt();
+        let boundary_time = boundary_ft * 3600.0 / (FT_PER_MILE * (pass.car_mph - TRUCK_MPH).abs());
+        let (_, boundary) = pass.place(&mut drive, 5.0 + boundary_time);
+        assert!((boundary.distance_ft - TRAFFIC_SOUND_REF_FT).abs() < 1e-8);
+        for distant in [approach, boundary, depart] {
+            let legacy = distant.volume * traffic_headphone_gain(distant.pan);
+            assert!((distant.effective_gain(1.0) - legacy).abs() < 1e-9);
+        }
+        assert!((level.effective_gain(1.1) - peak * 1.1).abs() < 1e-9);
     }
 }
 
@@ -151,7 +176,7 @@ fn render_same_direction_overtakes_when_requested() {
         "10 s continuous overtakes at default master {:.2} and SFX {:.2}.\n\
          Player truck: {TRUCK_MPH:.0} mph. Only the passing car source is enabled.\n\
          Longitudinal distance is positive ahead. Azimuth: 0 front, 180 rear, negative left.\n\
-         Gain is after production distance, rear attenuation and pan-energy compensation; before buses.\n",
+         Gain is after production distance, rear attenuation and close-pass pan compensation; before buses.\n",
         buses.master, buses.sfx,
     );
     for pass in PASSES {
@@ -182,7 +207,7 @@ fn render_same_direction_overtakes_when_requested() {
                 let seconds = step as f64 * DT;
                 let (along_ft, heard) = pass.place(&mut drive, seconds);
                 if mode == ListeningMode::Headphones && step % (FRAME_RATE / 2) == 0 {
-                    let gain = heard.volume * traffic_headphone_gain(heard.pan);
+                    let gain = heard.effective_gain(1.0);
                     writeln!(
                         map,
                         "{seconds:5.2} s  along {along_ft:+6.1} ft  range {:5.1} ft  azimuth {:+6.1}°  pan {:+.3}  gain {gain:.3}  rate {:.3}",

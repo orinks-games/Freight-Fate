@@ -84,6 +84,16 @@ pub struct HeardVehicle {
     /// Degrees clockwise from the windshield, including the rear half.
     pub azimuth: f64,
     pub rate: f64,
+    adjacent_pass_blend: f64,
+}
+
+impl HeardVehicle {
+    /// Source gain after directional compensation and the driver's mirror focus.
+    pub fn effective_gain(&self, glance_gain: f64) -> f64 {
+        let pan_gain = traffic_headphone_gain(self.pan);
+        let directional_gain = pan_gain + (1.0 - pan_gain) * self.adjacent_pass_blend;
+        (self.volume * glance_gain).clamp(0.0, 1.0) * directional_gain
+    }
 }
 
 /// The loop for a traffic class, falling back to the car: the first take of
@@ -194,6 +204,15 @@ pub fn traffic_headphone_gain(pan: f64) -> f64 {
     ((1.0 + far * far) * 0.5).sqrt()
 }
 
+/// Restore the unpanned level beside the cab. Taper through moving lane
+/// positions so a car entering or leaving the adjacent lane has no gain step.
+fn adjacent_pass_blend(across_ft: f64, distance_ft: f64) -> f64 {
+    let adjacent = (1.0 - (across_ft.abs() / LANE_WIDTH_FT - 1.0).abs()).max(0.0);
+    let near = ((TRAFFIC_SOUND_REF_FT - distance_ft) / (TRAFFIC_SOUND_REF_FT - LANE_WIDTH_FT))
+        .clamp(0.0, 1.0);
+    adjacent * near * near
+}
+
 /// Playback rate: a slower vehicle sounds lower, and one closing on the cab
 /// a few percent higher than one pulling away. `approach_mph` is how fast the
 /// distance is shrinking, in real miles per hour.
@@ -300,6 +319,11 @@ impl DrivingState {
                 pan: traffic_sound_pan(across, along),
                 azimuth: traffic_azimuth(across, along),
                 rate: traffic_sound_rate(vehicle.speed_mph, approach),
+                adjacent_pass_blend: if !on_ramp && !vehicle.oncoming {
+                    adjacent_pass_blend(across, distance)
+                } else {
+                    0.0
+                },
             });
         }
         if let (Some(bubble), true) = (self.cross_bubble.as_ref(), self.terminal_live()) {
@@ -329,6 +353,7 @@ impl DrivingState {
                     pan: traffic_sound_pan(across, setback),
                     azimuth: traffic_azimuth(across, setback),
                     rate: traffic_sound_rate(vehicle.speed_mph, approach),
+                    adjacent_pass_blend: 0.0,
                 });
             }
         }
@@ -388,9 +413,12 @@ impl DrivingState {
             // start_loop dedupes on a running key, so this is also the level
             // update, and it restarts the loop if anything stopped it.
             let glance_gain = self.mirror_glance.audio_gain_for_pan(vehicle.pan);
-            let volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0)
-                * traffic_headphone_gain(vehicle.pan);
-            ctx.audio.start_loop_with(channel, vehicle.key, volume, 150);
+            ctx.audio.start_loop_with(
+                channel,
+                vehicle.key,
+                vehicle.effective_gain(glance_gain),
+                150,
+            );
             ctx.audio
                 .set_traffic_position(channel, vehicle.pan, Some(vehicle.azimuth));
             ctx.audio.set_loop_rate(channel, vehicle.rate);

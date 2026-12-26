@@ -121,7 +121,7 @@ fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
         // A backend without headphone processing still gets a left pan.
         assert_eq!(heard[0].pan, v.pan);
         assert!(v.pan < 0.0);
-        let expected_gain = v.volume * traffic_headphone_gain(v.pan);
+        let expected_gain = v.effective_gain(1.0);
         assert!((heard[0].volume - expected_gain).abs() < 0.001);
     }
     assert_eq!(traffic_azimuth(0.0, 0.0), 0.0);
@@ -254,6 +254,9 @@ fn test_on_an_exit_ramp_the_mainline_is_off_to_the_left_and_fades() {
     let at_the_gore = sounds(&log);
     assert_eq!(at_the_gore.len(), 1);
     assert!(at_the_gore[0].pan < -0.5, "{at_the_gore:?}");
+    let vehicle = drive.heard_traffic().remove(0);
+    let legacy_gain = vehicle.volume * traffic_headphone_gain(vehicle.pan);
+    assert!((at_the_gore[0].volume - legacy_gain).abs() < 1e-9);
     // A few hundred feet down the ramp the freeway is fainter...
     for _ in 0..240 {
         drive.update_traffic_sounds(&mut app.ctx, FRAME);
@@ -321,6 +324,11 @@ fn test_cross_traffic_sweeps_from_the_side_it_came_from() {
         .find(|v| v.key == "traffic/pickup_loop")
         .expect("the pickup is heard");
     assert!(from_right.pan > 0.5, "{from_right:?}");
+
+    drive.cross_bubble = Some(a_crossing(-24.0, "left"));
+    let crossing = drive.heard_traffic().remove(0);
+    let legacy_gain = crossing.volume * traffic_headphone_gain(crossing.pan);
+    assert!((crossing.effective_gain(1.0) - legacy_gain).abs() < 1e-9);
 }
 
 #[test]
@@ -440,6 +448,10 @@ fn test_oncoming_vehicle_pans_left_with_combined_closing_speed() {
         "expected Doppler pitch lift on closing oncoming car, got {}",
         live[0].rate
     );
+    drive.trip.traffic_manager.vehicles[0].position_mi = drive.trip.position_mi + 24.0 / 5280.0;
+    let near_oncoming = drive.heard_traffic().remove(0);
+    let legacy_gain = near_oncoming.volume * traffic_headphone_gain(near_oncoming.pan);
+    assert!((near_oncoming.effective_gain(1.0) - legacy_gain).abs() < 1e-9);
 }
 
 #[test]
