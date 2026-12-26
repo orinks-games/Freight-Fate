@@ -13,6 +13,7 @@ use crate::audio::{
 };
 
 mod cab_controls;
+mod cab_scene;
 mod exterior_mono;
 mod traffic_overtakes;
 

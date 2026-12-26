@@ -338,7 +338,7 @@ impl HearkenBackend {
     pub(super) fn update(&mut self, dt: f64) {
         // First, so `is_playing` and every handle below answer for this
         // frame.
-        self.audio.update(&|_| false);
+        self.update_scene();
         self.follow_open();
         self.collect_radio_stream();
         self.retire_outgoing_music();

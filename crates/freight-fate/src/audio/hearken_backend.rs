@@ -283,6 +283,7 @@ pub(super) enum MusicReplay {
 
 pub struct HearkenBackend {
     pub(super) audio: Pool,
+    pub(super) cab_scene: Option<super::hearken_cab::CabScene>,
     pub(super) buses: Buses,
     pub(super) enabled: bool,
     /// The sound device would not open, so the pool plays through
@@ -370,6 +371,7 @@ impl HearkenBackend {
         log::info!("Hearken audio over {}", audio.backend_name());
         Self {
             audio,
+            cab_scene: None,
             buses: Buses::new(),
             enabled: true,
             no_device: false,
@@ -432,6 +434,7 @@ impl HearkenBackend {
             return;
         }
         self.radio_voicing = voicing;
+        self.sync_cab_scene();
         let Some(now) = voicing else {
             self.audio.set_bus_insert(Bus::MUSIC, None);
             self.powertrain.set_window(0.0, 0);
@@ -607,9 +610,11 @@ impl HearkenBackend {
 
     fn start_one_shot(&mut self, key: &str, volume: f64, pan: f64) -> Option<Sound> {
         let category = one_shot_category(key);
-        let start = Start::ONCE
-            .volume(level(&self.buses, category, volume))
-            .pan(self.cue_pan(key, pan));
+        let start = Start::ONCE.volume(level(&self.buses, category, volume));
+        if let Some(pos) = self.cab_position(key, pan) {
+            return self.play_cab_detail(key, pos, start);
+        }
+        let start = start.pan(self.cue_pan(key, pan));
         self.start_sfx_routed(
             key,
             one_shot_bus(key, category),

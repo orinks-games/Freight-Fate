@@ -33,6 +33,7 @@ pub mod classic_music;
 mod diesel;
 mod engine;
 mod hearken_backend;
+mod hearken_cab;
 pub mod hearken_clips;
 mod hearken_engine;
 mod hearken_ladder;

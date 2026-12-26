@@ -1,0 +1,133 @@
+use super::*;
+use crate::audio::backend::AudioBackend;
+use crate::audio::AudioView;
+
+fn drive(engine: &mut HearkenBackend, window: f64) {
+    engine.set_radio_voicing(Some(RadioVoicing {
+        cab_speakers: false,
+        window,
+    }));
+}
+
+#[test]
+fn cab_acoustics_follow_the_driver_and_leave_information_cues_alone() {
+    let (backend, _) = hearken::audio::RecordingBackend::new();
+    let mut engine = HearkenBackend::with_backend(Box::new(backend));
+    assert!(engine.audio.acoustics().is_none());
+    drive(&mut engine, 0.0);
+    assert!(engine.audio.acoustics().unwrap().hrtf);
+    for key in [
+        "vehicle/low_air_buzzer",
+        "vehicle/turn_signal",
+        "cab/frost_cue",
+        "cab/fog_cue",
+        HEADPHONE_PREVIEW,
+    ] {
+        assert!(engine.cab_position(key, 0.0).is_none());
+    }
+    assert!(engine.cab_position("cab/wiper_swipe_high_b", 0.0).is_some());
+    engine.set_listening_mode(ListeningMode::Speakers);
+    assert!(!engine.audio.acoustics().unwrap().hrtf);
+    engine.set_listening_mode(ListeningMode::Mono);
+    assert!(engine.audio.acoustics().is_none());
+    engine.set_listening_mode(ListeningMode::Headphones);
+    for view in [AudioView::Hood, AudioView::Chase] {
+        engine.set_audio_view(view);
+        assert!(engine.audio.acoustics().is_none());
+        engine.set_audio_view(AudioView::Driver);
+        assert!(engine.audio.acoustics().unwrap().hrtf);
+    }
+    engine.set_radio_voicing(None);
+    assert!(engine.audio.acoustics().is_none());
+}
+
+#[test]
+fn cab_details_reach_both_ears_and_the_open_window_changes_the_return() {
+    let key = "controls/probe_cab/radio";
+    let mut pulse = vec![0_i16; 12000];
+    pulse[1200] = 16000;
+    register_generated_sound(key, pcm16_wav(&pulse, 1, RATE), "wav");
+    let render = |mode, window, day| {
+        let (offline, mut engine) = Offline::open(OutputWidth::default());
+        engine.set_listening_mode(mode);
+        drive(&mut engine, window);
+        if day {
+            engine.select_truck_engine("trainer_day_cab");
+        }
+        offline.render(4800);
+        engine.play(key, 0.6, 0.0);
+        let live = engine.audio.live();
+        let detail = live.iter().find(|s| s.key == key).unwrap();
+        assert_eq!(detail.pos.is_some(), mode != ListeningMode::Mono);
+        let audio = offline.render(12000);
+        let power = |i: usize| audio.iter().map(|f| f[i].powi(2)).sum::<f32>();
+        assert!(power(0) > 0.00001 && power(1) > 0.00001);
+        if mode == ListeningMode::Mono {
+            assert!(audio.iter().all(|f| f[0] == f[1]));
+        } else {
+            assert!(power(1) > power(0), "{mode:?}: expected radio to the right");
+        }
+        audio
+    };
+    let closed = render(ListeningMode::Headphones, 0.0, false);
+    let open = render(ListeningMode::Headphones, 1.0, false);
+    let day = render(ListeningMode::Headphones, 0.0, true);
+    let speakers = render(ListeningMode::Speakers, 0.0, false);
+    render(ListeningMode::Mono, 0.0, false);
+    for other in [day, open, speakers] {
+        let delta = closed
+            .iter()
+            .flatten()
+            .zip(other.iter().flatten())
+            .map(|(a, b)| (a - b).powi(2))
+            .sum::<f32>();
+        assert!(delta > 1e-7, "unchanged cab response: {delta}");
+    }
+    unregister_generated_sound(key);
+}
+
+#[test]
+fn render_cab_details_when_requested() {
+    let Some(dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    std::fs::create_dir_all(&dir).unwrap();
+    let (offline, mut engine) = Offline::open(OutputWidth::default());
+    drive(&mut engine, 0.0);
+    let mut samples = Vec::new();
+    for mode in [
+        ListeningMode::Headphones,
+        ListeningMode::Speakers,
+        ListeningMode::Mono,
+    ] {
+        engine.set_listening_mode(mode);
+        offline.render(4800);
+        for (key, seconds) in [
+            ("controls/aero_cruiser/cruise", 0.5),
+            ("controls/aero_cruiser/radio", 0.5),
+            ("vehicle/brake_release", 1.5),
+            ("cab/wiper_swipe_low_a", 2.5),
+        ] {
+            engine.play(key, 0.55, 0.0);
+            assert!(
+                engine.audio.live().iter().any(|s| s.key == key),
+                "missing {key}"
+            );
+            for _ in 0..(seconds * 60.) as usize {
+                engine.update(1.0 / 60.0);
+                samples.extend(
+                    offline
+                        .render(RATE as usize / 60)
+                        .into_iter()
+                        .flatten()
+                        .map(|x| (x.clamp(-1., 1.) * 32767.) as i16),
+                );
+            }
+        }
+    }
+    std::fs::write(
+        Path::new(&dir).join("cab-details.wav"),
+        pcm16_wav(&samples, 2, RATE),
+    )
+    .unwrap();
+}

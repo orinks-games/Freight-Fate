@@ -72,22 +72,22 @@ sdl2 = "0.38"
 #   [patch."https://github.com/orinks-games/hearken"]
 #   hearken = { path = "../hearken/crates/hearken" }
 # to a cargo config (never commit it).
-hearken = { git = "https://github.com/orinks-games/hearken", rev = "138d7a7b9880e221955789b558e84a9e529f8809", default-features = false, features = ["kira", "radio"] }
+hearken = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85", default-features = false, features = ["kira", "hrtf", "radio"] }
 # The engine's signed self-updater, on its own: Freight Fate keeps its own
 # update screens and release tooling, and uses the engine's checks,
 # downloads (only the files that changed, when it can) and swap. The game
 # uses its HTTPS client; ff-tools signs the manifests and writes the file
 # indexes with it.
-hearken-update = { git = "https://github.com/orinks-games/hearken", rev = "138d7a7b9880e221955789b558e84a9e529f8809", default-features = false }
-hearken-seal = { git = "https://github.com/orinks-games/hearken", rev = "138d7a7b9880e221955789b558e84a9e529f8809", default-features = false }
+hearken-update = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85", default-features = false }
+hearken-seal = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85", default-features = false }
 # Keep the standalone report crate on its tested revision.
 # The game posts reports through its own client (see src/problem_reports.rs),
 # so the crate's http feature stays off.
-hearken-report = { git = "https://github.com/orinks-games/hearken", rev = "138d7a7b9880e221955789b558e84a9e529f8809", default-features = false }
+hearken-report = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85", default-features = false }
 # Apple Game Center (GameKit) bridge for iPhone and iPad. Standalone crate
 # from Hearken main; stays dormant off iOS so desktop builds carry no GameKit
 # dependency or runtime overhead.
-hearken-game-center = { git = "https://github.com/orinks-games/hearken", rev = "138d7a7b9880e221955789b558e84a9e529f8809" }
+hearken-game-center = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85" }
 raw-window-handle = "0.6"
 # AppKit's typed `NSWindow`, for asking a Mac whether the game window is
 # covered. Already in the build through `webbrowser`; only the window class

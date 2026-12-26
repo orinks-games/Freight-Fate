@@ -124,6 +124,7 @@ impl AudioBackend for HearkenBackend {
 
     fn set_audio_view(&mut self, view: crate::audio::AudioView) {
         if self.powertrain.set_view(&mut self.audio, view) {
+            self.sync_cab_scene();
             self.apply_diesel_view();
         }
     }
@@ -186,6 +187,7 @@ impl AudioBackend for HearkenBackend {
         self.selected_truck = model.map(|model| model.key.to_owned());
         let room = super::super::hearken_powertrain::CabRoom::for_truck(model);
         self.powertrain.select(&mut self.audio, room);
+        self.sync_cab_scene();
         self.selected_bank = super::super::diesel::Bank::for_truck(truck);
     }
 

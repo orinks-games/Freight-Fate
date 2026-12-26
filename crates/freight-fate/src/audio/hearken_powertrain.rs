@@ -379,6 +379,10 @@ impl Powertrain {
         }
     }
 
+    pub(super) fn room(&self) -> CabRoom {
+        self.selected
+    }
+
     pub(super) fn view(&self) -> AudioView {
         self.view
     }

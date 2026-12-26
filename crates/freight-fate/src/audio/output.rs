@@ -135,6 +135,7 @@ impl super::HearkenBackend {
         }
         self.listening_mode = mode;
         self.output_width.set(mode);
+        self.sync_cab_scene();
 
         let channels: Vec<_> = self.loops.keys().copied().collect();
         for channel in channels {

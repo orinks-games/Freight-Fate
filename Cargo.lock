@@ -159,10 +159,49 @@ dependencies = [
 ]
 
 [[package]]
+name = "arrayvec"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+
+[[package]]
 name = "atomic-arena"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "73e8ed45f88ed32e6827a96b62d8fd4086d72defc754c5c6bd08470c1aaf648e"
+
+[[package]]
+name = "audio-codec-algorithms"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1254ebf6529f3763c491acfb5ab6e960809e3c75a38584cc664f8c5667fb7107"
+
+[[package]]
+name = "audioadapter"
+version = "5.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1292ef9edf681b7426ed089004b021a42896492f58bd0c909ad44e5faec9ac4"
+
+[[package]]
+name = "audioadapter-buffers"
+version = "5.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46289a81a3bfa26d0f8b2415f8ca9decde9a66308a150568af5c102381b3c8ce"
+dependencies = [
+ "audioadapter",
+ "audioadapter-sample",
+ "num-traits",
+]
+
+[[package]]
+name = "audioadapter-sample"
+version = "5.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5258faecf4edbe35ec483bda9b1f7438e6b391891819269c6b5461aeaa0e8d7d"
+dependencies = [
+ "audio-codec-algorithms",
+ "num-traits",
+]
 
 [[package]]
 name = "autocfg"
@@ -1211,7 +1250,7 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 [[package]]
 name = "hearken"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "hearken-app",
  "hearken-band",
@@ -1221,9 +1260,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "hearken-acoustics"
+version = "0.1.0"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
+dependencies = [
+ "libm",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "hearken-app"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "cc",
  "dirs",
@@ -1247,16 +1296,19 @@ dependencies = [
 [[package]]
 name = "hearken-audio"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "cpal",
+ "hearken-acoustics",
  "hearken-pack",
  "hearken-synth",
  "kira",
+ "libm",
  "log",
  "rtrb",
  "serde",
  "serde_json",
+ "sofar",
  "symphonia",
  "symphonia-adapter-libopus",
 ]
@@ -1264,12 +1316,12 @@ dependencies = [
 [[package]]
 name = "hearken-bake"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 
 [[package]]
 name = "hearken-band"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "hearken-audio",
  "log",
@@ -1279,7 +1331,7 @@ dependencies = [
 [[package]]
 name = "hearken-discord"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "log",
  "serde_json",
@@ -1288,7 +1340,7 @@ dependencies = [
 [[package]]
 name = "hearken-game-center"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "cc",
  "log",
@@ -1299,7 +1351,7 @@ dependencies = [
 [[package]]
 name = "hearken-genny"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "flate2",
 ]
@@ -1307,7 +1359,7 @@ dependencies = [
 [[package]]
 name = "hearken-l10n"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "aho-corasick",
  "log",
@@ -1318,7 +1370,7 @@ dependencies = [
 [[package]]
 name = "hearken-pack"
 version = "0.2.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.4.3",
@@ -1330,7 +1382,7 @@ dependencies = [
 [[package]]
 name = "hearken-radio"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "flate2",
  "hearken-audio",
@@ -1353,7 +1405,7 @@ dependencies = [
 [[package]]
 name = "hearken-replay"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "serde",
  "serde_json",
@@ -1363,7 +1415,7 @@ dependencies = [
 [[package]]
 name = "hearken-report"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "log",
  "serde",
@@ -1386,7 +1438,7 @@ dependencies = [
 [[package]]
 name = "hearken-speech"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "cpal",
  "hearken-genny",
@@ -1400,7 +1452,7 @@ dependencies = [
 [[package]]
 name = "hearken-synth"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "fundsp",
  "log",
@@ -1409,7 +1461,7 @@ dependencies = [
 [[package]]
 name = "hearken-update"
 version = "0.1.0"
-source = "git+https://github.com/orinks-games/hearken?rev=138d7a7b9880e221955789b558e84a9e529f8809#138d7a7b9880e221955789b558e84a9e529f8809"
+source = "git+https://github.com/orinks-games/hearken?rev=6bf57fe4934f3c02c96b5c1eef482aa001556d85#6bf57fe4934f3c02c96b5c1eef482aa001556d85"
 dependencies = [
  "ed25519-dalek",
  "flate2",
@@ -2676,10 +2728,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "ringbuf"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c932334ce0e29b10472b78d058c429e0b5540183509af28a9f07405f6198034"
+dependencies = [
+ "crossbeam-utils",
+ "portable-atomic",
+ "portable-atomic-util",
+]
+
+[[package]]
 name = "rtrb"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5974e397833d890f2f74963408e0d4a6cd8eda2f6a445ae06750291b5d7a997e"
+
+[[package]]
+name = "rubato"
+version = "5.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bea0c5a5abf647b38a9b1965cc00189af6a9988721a04e87a71c1721ea2ebff1"
+dependencies = [
+ "audioadapter",
+ "audioadapter-buffers",
+ "num-complex",
+ "num-integer",
+ "num-traits",
+ "realfft",
+ "visibility",
+ "windowfunctions",
+]
 
 [[package]]
 name = "rustc_version"
@@ -3079,6 +3158,23 @@ name = "smallvec"
 version = "1.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0d5d4b1981b8bbbb7aed204cae5726d683d5d6ac7e74ec54122ea28f315e7c8"
+
+[[package]]
+name = "sofar"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e4b4a50d0201bb5e168402c44b8e94bdbbb2a73646c49c6f9d3ad3b50f0e8e1"
+dependencies = [
+ "arrayvec",
+ "bitflags 2.13.2",
+ "log",
+ "miniz_oxide",
+ "realfft",
+ "ringbuf",
+ "rubato",
+ "thiserror 2.0.21",
+ "winnow",
+]
 
 [[package]]
 name = "spki"
@@ -3688,6 +3784,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "051eb1abcf10076295e815102942cc58f9d5e3b4560e46e53c21e8ff6f3af7b1"
 
 [[package]]
+name = "visibility"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d674d135b4a8c1d7e813e2f8d1c9a58308aee4a680323066025e53132218bd91"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "vorbis_rs"
 version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3869,6 +3976,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
  "windows-sys 0.60.2",
+]
+
+[[package]]
+name = "windowfunctions"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "90628d739333b7c5d2ee0b70210b97b8cddc38440c682c96fd9e2c24c2db5f3a"
+dependencies = [
+ "num-traits",
 ]
 
 [[package]]
