@@ -25,6 +25,7 @@ use ff_core::models::border_freight::paperwork_wait_line;
 use ff_core::models::business_constants::is_owner_operator;
 use ff_core::models::dispatch_policy::dispatch_policy;
 use ff_core::models::doubles::{doubles_hook_extra_min, doubles_hook_text, is_doubles_cargo};
+use ff_core::models::freight_handling::FreightHandling;
 use ff_core::models::jobs::{job_from_payload, job_payload, plan_hos, route_drive_hours, Job};
 use ff_core::models::trailer_yard::{
     pickup_plan, replacement_trailer, PickupPlan, TrailerUnit, TRAILER_SWAP_MIN,
@@ -65,7 +66,6 @@ pub const PICKUP_CHECK_IN_MIN: f64 = 15.0;
 pub const PICKUP_LOADING_MIN: f64 = 60.0;
 pub const SEASONAL_WEIGHT_REROUTE_NOTE: &str =
     "Routes where spring weight limits would make this load overweight are not offered.";
-pub const PICKUP_LOADING_WAIT_S: f64 = 1.5;
 
 /// Whether this job's pickup facility is still in the world data.
 ///
@@ -738,6 +738,9 @@ impl PickupFacilityState {
     }
 
     pub fn load(&mut self, ctx: &mut GameContext) {
+        if self.loaded {
+            return;
+        }
         if !self.checked_in {
             ctx.say("Check in at the shipping office before loading.");
             return;
@@ -751,6 +754,7 @@ impl PickupFacilityState {
         self.truck.brake = 1.0;
         self.truck.set_parking_brake();
         let plan = self.pickup_plan(ctx);
+        let handling = FreightHandling::pickup(self.job.cargo, plan.is_drop_hook());
         let facility = self.facility();
         let (title, message, status) = if plan.is_drop_hook() {
             (
@@ -798,17 +802,20 @@ impl PickupFacilityState {
         let pickup = ctx
             .state()
             .expect("the pickup facility is the active state");
-        ctx.push_state(
-            TimedMessageState::new(title, &message, status, PICKUP_LOADING_WAIT_S, move |ctx| {
+        ctx.push_state(TimedMessageState::freight_handling(
+            title,
+            &message,
+            status,
+            handling,
+            move |ctx| {
                 if let Ok(mut state) = pickup.try_borrow_mut() {
                     if let Some(pickup) = state.as_any_mut().downcast_mut::<PickupFacilityState>() {
                         pickup.finish_load(ctx);
                     }
                 }
                 ctx.pop_state();
-            })
-            .sound_key(Some("poi/dock_and_deliver")),
-        );
+            },
+        ));
     }
 
     /// `_finish_load` minus its closing `pop_state`, which the timer's

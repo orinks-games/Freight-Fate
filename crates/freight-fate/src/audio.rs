@@ -572,7 +572,9 @@ pub fn engine_load_gain(throttle: f64) -> f64 {
 /// Whether `key` is one of the game's own cues rather than the road's or the
 /// truck's: what [`Audio::set_cues_muted`] holds back.
 pub fn is_game_cue(key: &str) -> bool {
-    key.starts_with("ui/") || key.starts_with("events/")
+    key.starts_with("ui/")
+        || key.starts_with("events/")
+        || ff_core::models::freight_handling::is_freight_handling_cue(key)
 }
 
 pub trait Audio {
@@ -693,6 +695,9 @@ pub trait Audio {
     fn hold_cue(&mut self, name: &str);
     fn cue_held(&self, name: &str) -> bool;
     fn release_cue(&mut self, name: &str);
+    fn release_cue_with(&mut self, name: &str, _fade_ms: u32) {
+        self.release_cue(name);
+    }
 
     // -- truck engine -----------------------------------------------------------
     fn engine_start_with(&mut self, play_start_sound: bool);

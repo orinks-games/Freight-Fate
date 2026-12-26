@@ -452,6 +452,8 @@ pub struct AudioCalls {
     pub missing_assets: Vec<String>,
     /// `play(key, volume, pan)` in order.
     pub played: Vec<(String, f64, f64)>,
+    /// `release_cue_with(key, fade_ms)` in order.
+    pub released_cues: Vec<(String, u32)>,
     /// `set_speech_duck(level)` in order.
     pub ducks: Vec<f64>,
     pub music: Vec<(String, u32)>,
@@ -637,6 +639,12 @@ impl Audio for RecordingAudio {
         false
     }
     fn release_cue(&mut self, _name: &str) {}
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
+        self.log
+            .borrow_mut()
+            .released_cues
+            .push((name.to_string(), fade_ms));
+    }
     fn engine_start_with(&mut self, _play_start_sound: bool) {}
     fn engine_stop_with(&mut self, _shutdown_sound: bool) {}
     fn update(&mut self, _dt: f64) {}

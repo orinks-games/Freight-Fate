@@ -27,6 +27,8 @@
 
 pub mod demo;
 
+use crate::models::freight_handling::FreightHandling;
+
 /// The stop bar's continuous tone. It has to be unmistakable -- it is the cue a
 /// driver stops the truck by -- but at 0.85 it sat well above every
 /// intermittent cue around it and read as jarring (Darren, 2026-08-15). A
@@ -758,6 +760,46 @@ const ENFORCEMENT: SoundCategory = SoundCategory {
 const LOAD: SoundCategory = SoundCategory {
     name: "The load",
     entries: &[
+        SoundEntry::new(
+            "Drop and hook at pickup",
+            &[Cue::new(FreightHandling::SwapLoaded.cue())],
+            "At the drop yard, you leave an empty trailer and hook the loaded one.",
+        ),
+        SoundEntry::new(
+            "Drop and hook at delivery",
+            &[Cue::new(FreightHandling::SwapEmpty.cue())],
+            "At the receiver's drop yard, you leave the loaded trailer and hook an empty.",
+        ),
+        SoundEntry::new(
+            "Loading at the dock",
+            &[Cue::new(FreightHandling::FreightLoad.cue())],
+            "The shipper puts freight on the trailer while you wait at the dock.",
+        ),
+        SoundEntry::new(
+            "Unloading at the dock",
+            &[Cue::new(FreightHandling::FreightUnload.cue())],
+            "The receiver takes freight off the trailer while you wait at the dock.",
+        ),
+        SoundEntry::new(
+            "Loading a tank trailer",
+            &[Cue::new(FreightHandling::BulkLoad.cue())],
+            "The shipper pumps liquid cargo into the tank trailer.",
+        ),
+        SoundEntry::new(
+            "Unloading a tank trailer",
+            &[Cue::new(FreightHandling::BulkUnload.cue())],
+            "The receiver pumps liquid cargo out of the tank trailer.",
+        ),
+        SoundEntry::new(
+            "Loading cattle",
+            &[Cue::new(FreightHandling::CattleLoad.cue())],
+            "Cattle walk up the chute into the trailer.",
+        ),
+        SoundEntry::new(
+            "Unloading cattle",
+            &[Cue::new(FreightHandling::CattleUnload.cue())],
+            "Cattle walk out of the trailer at the receiver's chute.",
+        ),
         SoundEntry::new(
             "Surge",
             &[Cue::new("vehicle/liquid_wash").volume(0.55).hold_s(3.0)],

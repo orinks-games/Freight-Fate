@@ -477,7 +477,6 @@ pub const RAMP_ARRIVAL_GRACE_MIN_S: f64 = 8.0;
 // record of its own -- one road, described once (``sim.trip_models``).
 pub const DESTINATION_EXIT_BEFORE_END_MI: f64 = DESTINATION_LOCAL_APPROACH_MI;
 pub const UNLOADING_MIN: f64 = 45.0; // receiver dock work before settlement
-pub const UNLOADING_WAIT_S: f64 = 1.5;
 
 // Discrete lanes on top of the LaneKeeping drift model. With steering assist
 // on, holding the wheel across the lane line is the lane change; with assist

@@ -44,8 +44,8 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::update_cue(self, key, volume, pan);
     }
 
-    fn stop_cue(&mut self, key: &str) {
-        HearkenBackend::stop_cue(self, key);
+    fn stop_cue(&mut self, key: &str, fade_ms: u32) {
+        HearkenBackend::stop_cue(self, key, fade_ms);
     }
 
     fn play(&mut self, key: &str, volume: f64, pan: f64) {

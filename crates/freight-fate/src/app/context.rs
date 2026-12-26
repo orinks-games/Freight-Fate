@@ -239,6 +239,7 @@ pub struct GameContext {
     pub clipboard: Box<dyn Clipboard>,
     pub services: Services,
     pub input: HeldKeys,
+    pub(crate) suppress_held_menu_choice: bool,
     /// What the touch holds keep pressed (gas, brake, steering and the
     /// rest), read beside the keys by [`GameContext::control_held`].
     pub touch_holds: ff_core::touch_holds::TouchHolds,
@@ -404,6 +405,7 @@ impl GameContext {
             clipboard: parts.clipboard,
             services: parts.services,
             input: HeldKeys::default(),
+            suppress_held_menu_choice: false,
             touch_holds: Default::default(),
             toggle_pedal: Default::default(),
             toggle_pedal_source: None,

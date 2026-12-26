@@ -345,6 +345,9 @@ impl Audio for TeeAudio {
     // still sounding (owner, 2026-10-01: the blinker "played twice over each
     // other"), and a held cue's pan never followed the move.
     fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
+        if self.cues_muted && crate::audio::is_game_cue(key) {
+            return;
+        }
         let soft = if volume < 0.4 { ", soft" } else { "" };
         self.hear(format!("[sound] {key}{}{soft}", pan_text(pan)));
         self.hold_cue(key);
@@ -472,10 +475,13 @@ impl Audio for TeeAudio {
         self.inner.cue_held(name)
     }
     fn release_cue(&mut self, name: &str) {
+        self.release_cue_with(name, 0);
+    }
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
         if self.inner.cue_held(name) {
             self.hear(format!("[cue] {name} released"));
         }
-        self.inner.release_cue(name);
+        self.inner.release_cue_with(name, fade_ms);
     }
     fn engine_start_with(&mut self, play_start_sound: bool) {
         // A silent start is the loop coming back after a menu or a resumed

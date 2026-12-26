@@ -8,6 +8,7 @@
 
 use ff_core::models::business::{build_business_settlement, SettlementTerms};
 use ff_core::models::doubles::{doubles_break_line, doubles_break_text};
+use ff_core::models::freight_handling::FreightHandling;
 use ff_core::models::trailer_yard::{delivery_plan, DeliveryPlan};
 use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
@@ -23,7 +24,7 @@ use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder, hos,
     hos_mut_of, hos_of, is_owner_operator, profile_of, wallet_delta, FacilityEngine,
-    DOCKING_MAX_MPH, UNLOADING_WAIT_S,
+    DOCKING_MAX_MPH,
 };
 use crate::states::driving_menu_states::{keep_rows, settlement_hours, DriveRef};
 
@@ -189,10 +190,15 @@ impl FacilityArrivalState {
             ctx.say("Stop before docking.");
             return;
         }
-        let (weight_tons, cargo_label) = self
-            .driving
-            .read(|d| (d.job.weight_tons, d.job.spoken_cargo_label().to_string()))
-            .unwrap_or_default();
+        let Some((weight_tons, cargo_label, handling)) = self.driving.read(|d| {
+            (
+                d.job.weight_tons,
+                d.job.spoken_cargo_label().to_string(),
+                FreightHandling::delivery(d.job.cargo, plan.is_drop_hook()),
+            )
+        }) else {
+            return;
+        };
         self.driving.read(|d| {
             d.trip.truck.throttle = 0.0;
             d.trip.truck.brake = 1.0;
@@ -302,10 +308,9 @@ impl FacilityArrivalState {
                 "Unloading cargo.",
             )
         };
-        ctx.replace_state(
-            TimedMessageState::new(title, &message, status, UNLOADING_WAIT_S, complete)
-                .sound_key(Some("poi/dock_and_deliver")),
-        );
+        ctx.replace_state(TimedMessageState::freight_handling(
+            title, &message, status, handling, complete,
+        ));
     }
 
     /// Whether the loaded trailer dropped here still carries its write-up.

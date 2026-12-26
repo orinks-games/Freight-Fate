@@ -355,7 +355,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     (
         "poi/dock_and_deliver",
-        "Menu feedback at a facility, not a road cue.",
+        "The short fallback for older freight handling sound packs.",
     ),
 ];
 

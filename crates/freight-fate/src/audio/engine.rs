@@ -296,6 +296,9 @@ impl Audio for AudioEngine {
     }
 
     fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
+        if self.cues_muted && crate::audio::is_game_cue(key) {
+            return;
+        }
         let key = self.route_voice_key(key);
         self.hold_cue(&key);
         self.backend.play_if_idle(&key, volume, pan);
@@ -535,8 +538,12 @@ impl Audio for AudioEngine {
 
     /// Drop the latch on `name` now, having ended the cue deliberately.
     fn release_cue(&mut self, name: &str) {
+        self.release_cue_with(name, 0);
+    }
+
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
         self.cue_holds.remove(name);
-        self.backend.stop_cue(name);
+        self.backend.stop_cue(name, fade_ms);
     }
 
     /// `play_start_sound` true (a deliberate ignition) plays the ignition
@@ -577,7 +584,7 @@ impl Audio for AudioEngine {
             }
             self.cue_holds.retain(|name, left| {
                 if *left <= 0.0 {
-                    self.backend.stop_cue(name);
+                    self.backend.stop_cue(name, 0);
                     false
                 } else {
                     true
@@ -655,7 +662,7 @@ impl Audio for AudioEngine {
     fn stop_world(&mut self) {
         self.engine_stop_with(false);
         for (key, _) in self.cue_holds.drain() {
-            self.backend.stop_cue(&key);
+            self.backend.stop_cue(&key, 0);
         }
         // A pause or an arrival cuts the alert now, without the watchdog's
         // fraction of a second of tone over the top of the menu.

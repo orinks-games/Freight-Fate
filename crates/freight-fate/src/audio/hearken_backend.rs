@@ -570,10 +570,9 @@ impl HearkenBackend {
             .set_pan_over(sound, pan.clamp(-1.0, 1.0) as f32, 0);
     }
 
-    /// BASS freed the cue's stream, which stopped it at once.
-    pub(super) fn stop_cue(&mut self, key: &str) {
+    pub(super) fn stop_cue(&mut self, key: &str, fade_ms: u32) {
         if let Some(sound) = self.exclusive_cues.remove(key) {
-            self.audio.stop(sound, 0);
+            self.audio.stop(sound, fade_ms);
         }
     }
 

@@ -2090,6 +2090,16 @@ impl App {
             InputEvent::KeyDown {
                 key, mods, repeat, ..
             } => {
+                // A timed freight action can finish while its select key is
+                // still held. Require a new press before the next menu acts.
+                if matches!(key, Key::Return | Key::Space | Key::KpEnter)
+                    && self.ctx.suppress_held_menu_choice
+                {
+                    if *repeat {
+                        return;
+                    }
+                    self.ctx.suppress_held_menu_choice = false;
+                }
                 // After a menu closes, a key held there may still repeat.
                 // The cab needs a fresh press before it can use that key.
                 if *repeat && !self.ctx.input.physically_down(*key) && self.ctx.top_is_driving() {

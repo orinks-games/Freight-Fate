@@ -261,6 +261,11 @@ fn test_facility_menu_waits_for_full_stop() {
             .is_some_and(|line| line.contains("Unloading cargo")),
         "{unloading:#?}"
     );
+    harness.app.tick(6.75);
+    assert_eq!(
+        harness.read_drive(|d| d.trip.game_minutes),
+        minutes_before_unloading
+    );
     harness.finish_timed_state();
     assert!(!harness.state_is::<FacilityArrivalState>());
     assert_eq!(
@@ -286,7 +291,7 @@ fn test_facility_menu_waits_for_full_stop() {
         .iter()
         .map(|(key, ..)| key.clone())
         .collect();
-    for key in ["poi/dock_and_deliver", "ui/job_complete", "ui/cash"] {
+    for key in ["poi/freight_unload", "ui/job_complete", "ui/cash"] {
         assert!(played_keys.iter().any(|k| k == key), "{played_keys:#?}");
     }
     assert!(
