@@ -18,8 +18,11 @@
 //! `leg` ("from:to", as stored), `exit` (the whole interchange record as it
 //! stood), `replaces` (the `exit_ref` the new read put at that spot, or
 //! empty when it put nothing there), `source` (where the old record came
-//! from) and `reason` (why no source settles it). Applying removes the exit
-//! named by `replaces` within [`REPLACES_MI`] of the kept record, then puts
+//! from) and `reason` (why no source settles it), and `ways` when the kept
+//! exit is the drive back's (`reverse`); with no `ways` it is the forward
+//! one, the leg's own direction. The kept record goes back signed for that
+//! way. Applying removes the exit named by `replaces` within
+//! [`REPLACES_MI`] of the kept record and signed for that way, then puts
 //! the kept record in mile order. A `replaces` that matches nothing within
 //! that reach is an error, the way `exit_signs.jsonl` treats a missing exit.
 //! A kept record already in the tree holds.
@@ -27,7 +30,9 @@
 //! The refresh applies it after `osm-exits` and `osm-exit-routes`, and
 //! before `exit_signs.jsonl`, so a sign pinned on a kept exit still goes on.
 
-use super::{corridor_mut, leg_id, Run};
+use ff_core::data::pavement::Ways;
+
+use super::{corridor_mut, exit_holds, ledger_ways, leg_id, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Value};
 use crate::util::Result;
@@ -50,6 +55,8 @@ pub struct KeptRecord {
     pub replaces: String,
     pub source: String,
     pub reason: String,
+    /// The way of travel the kept exit is signed for.
+    pub ways: Ways,
 }
 
 /// The records of a ledger's text, in order. Blank lines are skipped.
@@ -67,11 +74,28 @@ pub fn parse(text: &str) -> Result<Vec<KeptRecord>> {
                 .filter(|v| !v.trim().is_empty())
                 .ok_or_else(|| format!("{}: no {key}", at()))
         };
-        let exit = value
+        let mut exit = value
             .get("exit")
             .filter(|e| e.as_object().is_some())
             .cloned()
             .ok_or_else(|| format!("{}: no exit record", at()))?;
+        let ways = ledger_ways(&value, &at())?;
+        if let Some(o) = exit.as_object_mut() {
+            if o.get("ways").is_none() {
+                o.insert("ways", Value::from(ways.name()));
+            }
+            // A record kept from before the carriageways were read apart
+            // holds both ramps' facts; the other way's ramp is not this
+            // record's.
+            let other = if ways == Ways::Forward {
+                "backward"
+            } else {
+                "forward"
+            };
+            for fact in ["ramp_advisory", "ramp_length_ft", "ramp_terminal"] {
+                o.remove(&format!("{fact}_{other}"));
+            }
+        }
         let at_mi = exit
             .get("at_mi")
             .and_then(Value::as_f64)
@@ -83,6 +107,7 @@ pub fn parse(text: &str) -> Result<Vec<KeptRecord>> {
             replaces: text("replaces").unwrap_or_default(),
             source: need("source")?,
             reason: need("reason")?,
+            ways,
         });
     }
     Ok(out)
@@ -141,7 +166,9 @@ pub fn apply(legs: &mut [Value], records: &[KeptRecord]) -> Result<Applied> {
                 .iter()
                 .enumerate()
                 .filter(|(_, x)| {
-                    exit_ref(x) == record.replaces && (at_mi(x) - record.at_mi).abs() <= REPLACES_MI
+                    exit_ref(x) == record.replaces
+                        && exit_holds(x, record.ways)
+                        && (at_mi(x) - record.at_mi).abs() <= REPLACES_MI
                 })
                 .min_by(|a, b| {
                     (at_mi(a.1) - record.at_mi)

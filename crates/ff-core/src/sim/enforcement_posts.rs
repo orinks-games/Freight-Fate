@@ -523,7 +523,7 @@ impl Trip {
             .enumerate()
         {
             let forward = self.route.cities[i] == leg.a;
-            for ix in leg.interchanges() {
+            for ix in leg.interchanges_toward(forward) {
                 let offset = stop_offset_for_direction(ix.at_mi, leg.miles, forward);
                 let route_mi = start + offset;
                 let d = (route_mi - mile).abs();

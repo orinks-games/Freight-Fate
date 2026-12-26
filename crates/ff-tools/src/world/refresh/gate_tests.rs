@@ -364,6 +364,7 @@ fn flag(rule: &'static rules::Rule, from: f64, to: f64, reading: &str) -> Flag {
         reading: reading.into(),
         was: "65 mph".into(),
         exit: None,
+        first_directed: false,
     }
 }
 
@@ -383,6 +384,7 @@ fn pin(ledger: &'static str, from_mi: f64, to_mi: f64, exit_ref: Option<&str>) -
 fn exit_flag(rule: &'static rules::Rule, at: f64, exit: &str) -> Flag {
     Flag {
         exit: Some(exit.into()),
+        first_directed: false,
         ..flag(rule, at, at, &format!("exit {exit}: | Lebanon | OH 48"))
     }
 }
@@ -606,4 +608,75 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     assert_eq!(result.failing(), 0);
     assert_eq!(result.pins, 1);
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// The 2026-12-24 method change speaks only for exit flags whose base
+/// record had no `ways`, and never over a refused reading.
+#[test]
+fn a_method_change_covers_only_the_first_directed_read() {
+    let method = super::method_change::MethodChange {
+        date: "2026-12-24".into(),
+        rules: vec!["name-changed".into(), "exit-gone".into()],
+    };
+    let first = |rule: &'static rules::Rule| Flag {
+        first_directed: true,
+        ..exit_flag(rule, 23.0, "12")
+    };
+    for rule in [&rules::NAME_CHANGED, &rules::EXIT_GONE] {
+        let status = gate::status_with(&first(rule), &[], &[], std::slice::from_ref(&method));
+        assert_eq!(status, Status::MethodChange("2026-12-24".into()));
+        assert!(status.word().contains("method change"));
+        // A later month's change, on records that already carry `ways`.
+        let later = exit_flag(rule, 23.0, "12");
+        assert_eq!(
+            gate::status_with(&later, &[], &[], std::slice::from_ref(&method)),
+            Status::State(FlagState::Open)
+        );
+    }
+    // Another rule on the same exit stays open.
+    let unsayable = first(&rules::NAME_UNSAYABLE);
+    assert_eq!(
+        gate::status_with(&unsayable, &[], &[], std::slice::from_ref(&method)),
+        Status::State(FlagState::Open)
+    );
+    // A refused reading still fails.
+    let flag = first(&rules::NAME_CHANGED);
+    let refused = Resolution {
+        rule: "name-changed".into(),
+        leg: flag.leg.clone(),
+        from_mi: 23.0,
+        to_mi: 23.0,
+        reading: flag.reading.clone(),
+        state: FlagState::Rejected,
+        raw: Default::default(),
+    };
+    assert!(matches!(
+        gate::status_with(&flag, &[], &[refused], &[method]),
+        Status::StillShips(..)
+    ));
+}
+
+/// Only a leg's first read by way counts as the read's doing. Once the
+/// base leg carries `ways` anywhere, an exit signed both ways is checked
+/// like any other, so a monthly run's flags are never the method change's.
+#[test]
+fn a_leg_already_read_by_way_is_never_first_directed() {
+    let both = json!({"at_mi": 5.0, "exit_ref": "12", "name": "", "destinations": ["Lebanon"], "via": "OH 48"});
+    let fwd = json!({"at_mi": 5.0, "exit_ref": "12", "name": "", "destinations": ["Morrow"], "via": "OH 48", "ways": "forward"});
+    let back = json!({"at_mi": 9.0, "exit_ref": "16", "name": "", "destinations": ["Mason"], "via": "", "ways": "reverse"});
+    let flags_for = |base_exits: Value| {
+        let mut base = leg("I-71", 50.0, vec![]);
+        base["corridor"]["interchanges"] = base_exits;
+        let mut now = base.clone();
+        now["corridor"]["interchanges"] = json!([fwd.clone(), back.clone()]);
+        let mut flags = Vec::new();
+        rules::exits_stops_names(Some(&base), &now, &mut flags);
+        flags
+    };
+    let first = flags_for(json!([both.clone()]));
+    assert_eq!(rule_hits(&first, "name-changed").len(), 1);
+    assert!(first.iter().all(|f| f.first_directed));
+    let later = flags_for(json!([both, back.clone()]));
+    assert_eq!(rule_hits(&later, "name-changed").len(), 1);
+    assert!(later.iter().all(|f| !f.first_directed));
 }

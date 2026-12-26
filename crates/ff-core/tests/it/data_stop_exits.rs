@@ -52,7 +52,10 @@ fn test_every_matched_stop_names_a_record_on_its_own_leg() {
             let Some(mi) = stop.interchange_mi else {
                 continue;
             };
-            let served = served_interchange(leg, stop).unwrap_or_else(|| {
+            // A stop reached only driving the leg backward links to that
+            // carriageway's record.
+            let forward = stop.applies_to_direction(true);
+            let served = served_interchange(leg, stop, forward).unwrap_or_else(|| {
                 panic!(
                     "{} to {}: {} is matched to mile {mi}, where the leg records no interchange",
                     leg.a, leg.b, stop.name
@@ -84,12 +87,15 @@ fn test_the_match_reaches_the_ramps_the_mile_marker_missed() {
         for stop in &leg.stops {
             if !stop.exit_ref.is_empty() {
                 numbered += 1;
-                let by_mile_marker = nearest_exit_label(leg, stop.at_mi, 2.0);
-                if !by_mile_marker.is_empty() && by_mile_marker != stop_exit_label(leg, stop, 2.0) {
+                let by_mile_marker = nearest_exit_label(leg, stop.at_mi, true, 2.0);
+                if !by_mile_marker.is_empty()
+                    && by_mile_marker != stop_exit_label(leg, stop, true, 2.0)
+                {
                     renamed += 1;
                 }
             }
-            let Some(served) = served_interchange(leg, stop) else {
+            let Some(served) = served_interchange(leg, stop, stop.applies_to_direction(true))
+            else {
                 continue;
             };
             matched += 1;
@@ -137,9 +143,9 @@ fn test_the_flying_j_at_albuquerque_exit_153_reads_its_own_light() {
         .iter()
         .find(|stop| stop.name.starts_with("Flying J Travel Center") && stop.at_mi < 10.0)
         .expect("the Albuquerque Flying J");
-    let served = served_interchange(leg, stop).expect("matched to its interchange");
+    let served = served_interchange(leg, stop, true).expect("matched to its interchange");
     assert_eq!(served.exit_ref, "153");
     assert_eq!(served.ramp_control, "signal");
     assert!((served.at_mi - stop.at_mi).abs() > 0.15);
-    assert_eq!(stop_exit_label(leg, stop, 2.0), "exit 153");
+    assert_eq!(stop_exit_label(leg, stop, true, 2.0), "exit 153");
 }

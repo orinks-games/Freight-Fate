@@ -98,11 +98,11 @@ impl Trip {
                 }
                 let offset = stop_offset_for_direction(stop.at_mi, leg.miles, forward);
                 let at = start + offset;
-                let exit_label = stop_exit_label(leg, stop, 2.0);
+                let exit_label = stop_exit_label(leg, stop, forward, 2.0);
                 // The served interchange in the route's frame, by the same
                 // arithmetic the interchange lookups use, so it matches one
                 // exactly.
-                let interchange_mi = served_interchange(leg, stop)
+                let interchange_mi = served_interchange(leg, stop, forward)
                     .map(|ix| start + stop_offset_for_direction(ix.at_mi, leg.miles, forward));
                 out.push(RoadStop {
                     name: stop.name.clone(),
@@ -406,14 +406,13 @@ impl Trip {
             // `leg.restrictions()` (low bridges, weight limits) makes no
             // cue: routing already avoids anything a legal truck cannot pass,
             // so a call about one told the driver nothing (owner, 2026-11-22).
-            for ix in leg.interchanges() {
+            for ix in leg.interchanges_toward(forward) {
                 // Destinations the leg's other exits sign too are the
                 // mainline's own promise, not this exit's: on I-35 south the
                 // merge put "Dallas" on exit 31B while three other exits
                 // signed it for the road the driver is already on.
                 let siblings: Vec<String> = leg
-                    .interchanges()
-                    .iter()
+                    .interchanges_toward(forward)
                     .filter(|other| other.at_mi != ix.at_mi)
                     .flat_map(|other| other.destinations.iter().cloned())
                     .collect();
@@ -434,7 +433,7 @@ impl Trip {
                 // Whole phrases, so a catalog has the exit with its words
                 // ("travel center off exit 50B"); the exit is words to
                 // translate ("exit 50B"), not a name.
-                let interchange = stop_exit_label(leg, stop, 2.0);
+                let interchange = stop_exit_label(leg, stop, forward, 2.0);
                 let label = stop.label();
                 let text = if interchange.is_empty() {
                     label.to_string()

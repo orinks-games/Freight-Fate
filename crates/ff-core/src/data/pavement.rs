@@ -172,7 +172,9 @@ impl StructureKind {
 }
 
 /// Which travel directions along the leg a record holds for.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, Hash, Default, serde::Serialize, serde::Deserialize,
+)]
 pub enum Ways {
     #[default]
     Both,
