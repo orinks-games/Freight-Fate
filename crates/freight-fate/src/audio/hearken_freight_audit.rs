@@ -1,11 +1,17 @@
-//! Opt-in offline audition of the freight clips through the gameplay mixer.
+//! Opt-in offline auditions through the gameplay mixer.
 
+use std::fmt::Write as _;
 use std::path::Path;
 
 use ff_core::models::freight_handling::FreightHandling;
-use hearken::audio::{GainCurve, KiraBackend, PanLaw};
+use ff_core::sound_catalog::demo::SoundDemo;
+use ff_core::sound_catalog::{catalog_entries, Cue, SoundEntry, CATALOG};
+use hearken::audio::{GainCurve, KiraBackend, PanLaw, Sound, Start};
 
-use super::{Audio, AudioEngine, HearkenBackend, VolumeUpdate};
+use super::hearken_backend::{level, one_shot_bus};
+use super::{asset_bytes, asset_length_s, one_shot_category, Audio, AudioEngine, Buses};
+use super::{HearkenBackend, VolumeUpdate, SFX_EXTENSIONS};
+use crate::states::learn_sounds::DemoAudioBridge;
 
 const SAMPLE_RATE: u32 = 48_000;
 const BLOCK: usize = 2432;
@@ -16,18 +22,211 @@ fn frame_count(seconds: f64) -> usize {
     (seconds * f64::from(SAMPLE_RATE)).round() as usize
 }
 
-fn start_cue(key: &str, sfx: f64) -> AudioEngine {
+fn offline_mixer() -> AudioEngine {
     // Match the live Freight Fate backend's gain curve and centered balance.
     let kira = KiraBackend::offline(SAMPLE_RATE)
         .expect("open offline Kira")
         .with_gain_curve(GainCurve::Linear)
         .with_pan_law(PanLaw::Balance);
-    let mut audio =
-        AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(kira))));
+    AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(kira))))
+}
+
+fn start_cue(key: &str, sfx: f64) -> AudioEngine {
+    let mut audio = offline_mixer();
     audio.set_volumes(&VolumeUpdate::default().master(1.0).sfx(sfx));
     assert!(audio.has_asset(key), "missing freight recording {key}");
     audio.play_if_idle(key, 1.0, 0.0);
     audio
+}
+
+fn render_lesson(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
+    let mut audio = offline_mixer();
+    let mut demo = SoundDemo::new(asset_length_s);
+    let mut bridge = DemoAudioBridge::new(&mut audio);
+    if !demo.can_play(&bridge, entry) {
+        return None;
+    }
+    demo.start(&mut bridge, entry);
+    let mut output = render(&mut audio, BLOCK);
+    let max_blocks = frame_count(7.0).div_ceil(BLOCK);
+    for _ in 1..max_blocks {
+        if !demo.running() {
+            break;
+        }
+        audio.update(BLOCK_SECONDS);
+        demo.update(&mut DemoAudioBridge::new(&mut audio), BLOCK_SECONDS);
+        output.extend(render(&mut audio, BLOCK));
+    }
+    demo.stop(&mut DemoAudioBridge::new(&mut audio));
+    output.extend(render(&mut audio, frame_count(0.15)));
+    Some(output)
+}
+
+/// Render the original file from the normal asset reader, before logical
+/// replacement lookup. A legacy clip need not be present in a new pack.
+fn render_original(cue: &Cue) -> Option<Vec<[f32; 2]>> {
+    let (bytes, _) = asset_bytes(cue.key, SFX_EXTENSIONS)?;
+    let seconds = if cue.hold_s > 0.0 {
+        cue.hold_s
+    } else {
+        super::probe_clip(bytes.clone())
+            .ok()?
+            .length_s
+            .unwrap_or(1.0)
+            .clamp(0.05, 3.0)
+    };
+    let mut audio = offline_mixer();
+    let category = one_shot_category(cue.key);
+    let start = if cue.hold_s > 0.0 {
+        Start::LOOP
+    } else {
+        Start::ONCE
+    }
+    .volume(level(&Buses::new(), category, cue.volume))
+    .pan(cue.pan as f32)
+    .pitch(cue.rate as f32);
+    let pool = &mut audio.hearken_mut().unwrap().audio;
+    let sound = pool.play_clip(cue.key, bytes, one_shot_bus(cue.key, category), start);
+    if sound == Sound::NONE {
+        return None;
+    }
+    let mut output = render(&mut audio, frame_count(seconds));
+    if cue.hold_s > 0.0 {
+        audio.hearken_mut().unwrap().audio.stop(sound, 120);
+    }
+    output.extend(render(&mut audio, frame_count(0.15)));
+    Some(output)
+}
+
+fn audition_filename(label: &str) -> String {
+    label
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join("_")
+        .to_ascii_lowercase()
+}
+
+#[test]
+fn render_soundscape_listening_auditions_when_requested() {
+    let Some(out_dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    let out_dir = std::path::PathBuf::from(out_dir).join("learn_game_sounds");
+    let lessons = out_dir.join("lessons");
+    let compare = out_dir.join("action_comparison");
+    let menus = out_dir.join("menu_repeats");
+    for dir in [&lessons, &compare, &menus] {
+        std::fs::create_dir_all(dir).expect("create soundscape audition directory");
+    }
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| {
+        super::has_shipped_asset(key, SFX_EXTENSIONS)
+    });
+    let mut map = String::from(
+        "Lessons are short excerpts from Learn game sounds, at the game's default volumes.\n\
+         Action comparisons use the same lesson gain and pan. Original files bypass replacement lookup.\n",
+    );
+    for group in CATALOG.iter().filter(|group| {
+        matches!(
+            group.name,
+            "Windshield"
+                | "Cab and trailer equipment"
+                | "Weather and road surface"
+                | "Mono directions"
+        )
+    }) {
+        for entry in group.entries {
+            if let Some(wav) = render_lesson(entry) {
+                let name = audition_filename(entry.name);
+                write_wav(&lessons.join(format!("{name}.wav")), &wav);
+            } else {
+                writeln!(map, "Lesson unavailable: {}", entry.name).unwrap();
+            }
+        }
+    }
+    for stem in [
+        "edge_clip",
+        "edge_strip",
+        "edge_shoulder",
+        "lane_line_cross",
+        "rumble_strip",
+        "transverse_strips",
+        "turn_signal",
+        "turn_signal_off",
+        "air_pressurize",
+        "air_dryer_purge_cab",
+        "low_air_buzzer",
+        "brake_set",
+        "brake_release",
+        "brake_air",
+        "ebrake",
+        "tire_screech",
+        "gear_grind",
+        "gear_shift",
+    ] {
+        let key = format!("vehicle/{stem}");
+        let cue = catalog_entries()
+            .flat_map(|entry| entry.plays)
+            .find(|cue| cue.key == key)
+            .unwrap_or_else(|| panic!("no Learn cue for {key}"));
+        let entry = SoundEntry::new("Action comparison", std::slice::from_ref(cue), "");
+        if let Some(wav) = render_lesson(&entry) {
+            write_wav(&compare.join(format!("{stem}_game.wav")), &wav);
+        }
+        if let Some(wav) = render_original(cue) {
+            write_wav(&compare.join(format!("{stem}_original.wav")), &wav);
+        } else {
+            writeln!(map, "Original unavailable: {key}").unwrap();
+        }
+        if asset_bytes(&format!("action/{stem}"), &["ogg"]).is_none() {
+            writeln!(map, "Replacement unavailable, game uses fallback: {key}").unwrap();
+        }
+    }
+
+    writeln!(
+        map,
+        "\nMenu repetitions at default volume, separately for Move, Select, and Back.\n\
+         Tap times in seconds: 0.00, 0.10, 0.20, 0.30, 0.41, then 0.66, 0.76, 0.86."
+    )
+    .unwrap();
+    for stem in ["menu_move", "menu_select", "menu_back"] {
+        let key = format!("ui/{stem}");
+        let mut audio = offline_mixer();
+        assert!(audio.has_asset(&key), "missing menu audition sound {key}");
+        let mut wav = Vec::new();
+        for block in 0..34 {
+            if [0, 2, 4, 6, 8, 13, 15, 17].contains(&block) {
+                audio.play(&key);
+            }
+            audio.update(BLOCK_SECONDS);
+            wav.extend(render(&mut audio, BLOCK));
+        }
+        assert!(peak(&wav) > 0.0001, "menu audition was silent: {key}");
+        write_wav(&menus.join(format!("{stem}.wav")), &wav);
+    }
+
+    writeln!(map, "\nOriginal urgent cues (original_urgent_cues.wav):").unwrap();
+    let mut urgent = Vec::new();
+    for cue in [
+        Cue::new("ui/error"),
+        Cue::new("ui/warning"),
+        Cue::new("vehicle/overspeed_chime").volume(0.65),
+        Cue::new("vehicle/low_air_buzzer").volume(0.70),
+        Cue::new("events/weigh_station_warning").volume(0.70),
+    ] {
+        if let Some(wav) = render_original(&cue) {
+            let start = urgent.len() as f64 / f64::from(SAMPLE_RATE);
+            urgent.extend(wav);
+            let end = urgent.len() as f64 / f64::from(SAMPLE_RATE);
+            writeln!(map, "{start:.2} to {end:.2} s  {}", cue.key).unwrap();
+        } else {
+            writeln!(map, "Original unavailable: {}", cue.key).unwrap();
+        }
+    }
+    if !urgent.is_empty() {
+        write_wav(&out_dir.join("original_urgent_cues.wav"), &urgent);
+    }
+    std::fs::write(out_dir.join("listening_map.txt"), map).expect("write soundscape listening map");
 }
 
 fn render(audio: &mut AudioEngine, frames: usize) -> Vec<[f32; 2]> {
