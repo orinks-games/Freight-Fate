@@ -55,7 +55,8 @@ current idle, start, and shutdown cues.
 | Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
 | Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
 | Low-speed cab rumble and turbo whistle | `cab/diesel.ogg`, `vehicle/cab_turbine.ogg` | Generated with OpenAI Sound for Freight Fate. Filtered, levelled and looped for separate RPM and boost control. |
-| Heavy Hauler start and running engine | `diesel/heavy/{start,idle,low,pull,high}.wav` | Generated with OpenAI Sound for Freight Fate. Two close engine takes add mechanical clatter to four phase-aligned recordings. Each running loop spans 40 crank revolutions at 1,200 RPM, or 96,000 stereo frames at 48 kHz. The starter and idle share a take, with the starter ending on the idle mix at half speed. |
+| Truck-specific diesel engines | `diesel/{fleet,classic,city,mountain,aero,heavy}/{start,idle,low,pull,high}.wav` | Original diesel and starter takes generated with OpenAI Sound for Freight Fate. Each family has four phase-aligned layers. Each loop covers 40 crank revolutions at 1,200 RPM in 96,000 stereo frames at 48 kHz. The starter ends on the idle blend at half speed. The long-nose family uses the directory name `classic`, separate from the original Classic player setting. |
+| Cab switches and knobs | `controls/<model>/{rocker,detent,cruise,radio}.wav` | Mechanical clicks generated with OpenAI Sound for Freight Fate. Each model has its own edits, blending contacts, housings and short reflections from the cab. |
 | Fallback turbo spool and boost release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
 | Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
 | Car, pickup and patrol pass-by | `traffic/car_pass.ogg`, `traffic/pickup_pass.ogg`, `traffic/trooper_pass.ogg` | "Car passing by" by colorsCrimsonTears (https://freesound.org/people/colorsCrimsonTears/sounds/538687/), CC0 1.0; `trooper_pass.ogg` rebuilt on 2026-11-26 from CC0 highway rolling sources (`car_loop.ogg`, `highway_bed.ogg`) with full approach, Doppler peak and receding tail |
@@ -89,7 +90,9 @@ Sixteen of the traffic loops above were trimmed and crossfaded to remove
 dropouts. Each has a short lead-in and tail outside its marked loop.
 In Headphones mode, Hearken positions the nearby vehicles using Bill Gardner
 and Keith Martin's [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html),
-MIT Media Lab, 1994.
+MIT Media Lab, 1994. The same measurements position the truck-specific
+diesel, switches, windshield and roof sounds in the stereo assets.
+The HRTF data is copyright 1994 MIT Media Laboratory.
 
 ## Licensed Driving Sounds
 

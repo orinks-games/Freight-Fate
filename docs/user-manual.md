@@ -1311,7 +1311,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Road noise volume | The steady sound of the tires on the road. It rises with speed. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
-| Engine sound | Real plays the engine recorded from a working truck cab, following the RPM through its range. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
+| Engine sound | Truck-specific is the default. It matches the diesel to your truck and blends idle, low revs, pulling and high revs as the load changes. Recorded Mack plays the same stereo Mack cab recordings in every truck. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
 | Engine brake sound | Recorded, the default, plays the real engine brake growl. Classic plays the synthesized growl from earlier versions. Changes apply at once, even while driving. |
 | Music volume | Menu and facility background music volume. |
 | Music source | Choose Original or Synthesized music. Changes apply immediately. See [Choosing music for your drive](#choosing-music-for-your-drive) for what each plays. |

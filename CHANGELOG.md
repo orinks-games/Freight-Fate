@@ -14,7 +14,7 @@
 
 ### Added
 
-- **Cruise, radio, engine brake, and cab switches now click when you change them.** Each control group has its own switch or dial sound.
+- **Each truck has its own switches and knobs.** Listen for different clicks as you change cruise control, radio and engine brake settings.
 - **Career stats now opens on where you are, such as “Location: Halifax, Nova Scotia.”** The Continue row names the state or province too.
 - **Road noise volume in Settings, Audio sets the steady sound of the tires on the road.** Learn game sounds plays it under Road noise.
 - **Five more roadside billboards are in rotation, including “Honk if you're bad at decisions.”** (Cary and Sarah R.)
@@ -145,7 +145,7 @@
 - **Some deliveries now leave the highway at an exit with no number.** The GPS names it by its sign: "exit for Mississippi 6 East toward Downtown Tupelo".
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
-- **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.
+- **Engine sound now defaults to Truck-specific.** Choose Recorded Mack for the stereo cab recordings or Classic for the original engine.
 - **Automatic trucks now shift the low gears near 1,800 RPM and skip gears pulling away on level ground, as a Mack mDRIVE does.** Gearshifts and the engine brake are real truck recordings.
 - **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
 - **Slick roads, high crosswinds, and tight ramps now trigger ABS, wheelspin, trailer sway, and off-tracking.** Automatic shifts also hold lower gears longer on downgrades.
@@ -175,8 +175,8 @@
 
 ### Improved
 
-- The Heavy Hauler has its own starter, idle and loaded engine sounds. The engine builds revs more gradually as the clutch takes up on launch. Closing the window softens the turbo release between gears.
-- A steadier diesel rumble blends into the cab at low revs. The engine, turbo and rear axle ease off when traction limits the pull or the governor cuts fuel, even with the accelerator held down.
+- **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
+- **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
 
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
 - **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
