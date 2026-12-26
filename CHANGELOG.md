@@ -176,6 +176,7 @@
 ### Improved
 
 - **Press Alt+V to hear the truck from the driver’s seat, over the hood or from behind.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view. Each new drive starts in the cab.
+- **Over the hood, you hear the injectors working.** Switch to the outside chase view to hear the exhaust growl as the truck pulls. Each of the eight truck-specific diesel engines has its own pair of sounds.
 - **The automatic gearbox lets out a soft puff of air as each gear engages.** The sound varies from shift to shift. The turbo winds down separately when you lift off under load.
 - **Eight more trucks have a different engine sound.** The Yard Mule and three other work trucks have a rougher diesel idle. The Interstate Condo and three other sleepers have a smoother growl under load.
 - **The cab changes what you hear.** In a day cab the engine reflects off the wall just behind you. In a sleeper the bunk softens that reflection.
