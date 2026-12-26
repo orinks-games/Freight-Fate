@@ -166,6 +166,7 @@
 
 ### Improved
 
+- **The soundscape alpha has a smaller download.** Each recorded sound ships once, and the sound credits stay available as a text file.
 - **Switching back to the driver's seat is faster on headphones.** The game keeps the cab's binaural filters ready while you listen outside.
 - **You can hear the diesel work harder uphill, even at a steady speed.** The turbo winds down as the road levels out.
 - **Switches and parking brakes sound different in day cabs and sleepers.** Wipers sweep across the windshield and back in stereo.

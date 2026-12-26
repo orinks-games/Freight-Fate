@@ -17,7 +17,7 @@ use crate::util::{self, Result};
 /// station packs beside it (`assets/radio-packs/README.md`). The SHA-256 is
 /// what gates the download.
 const DEFAULT_MUSIC_URL: &str = "https://crisp-crystal-9a9y.here.now/music-cb6ed704.pak";
-const DEFAULT_MUSIC_SHA256: &str =
+pub(super) const DEFAULT_MUSIC_SHA256: &str =
     "cb6ed704fc1cca3a51d9e0bc2cd36105fbc8828e299bb7dbcec15ed2b5b3784d";
 /// The rap station's pack. The game downloads it into the player's data
 /// folder, so it is never in the release archive; it is one of
@@ -306,7 +306,7 @@ fn allow_unlicensed_release() -> bool {
 }
 
 #[cfg(feature = "world")]
-fn verify_staged_engine_pack(path: &Path) -> Result<()> {
+pub(super) fn verify_staged_engine_pack(path: &Path) -> Result<()> {
     if allow_unlicensed_release() {
         return Ok(());
     }

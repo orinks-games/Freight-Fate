@@ -33,6 +33,7 @@ pub mod ios;
 mod macos;
 pub(crate) mod packs;
 pub mod plist;
+mod resources;
 pub mod seal;
 pub mod station_packs;
 pub mod updates;
@@ -50,6 +51,8 @@ use crate::windows_runtime;
 
 pub use archive::verify_archive;
 pub use packs::require_real_pack;
+#[cfg(feature = "world")]
+pub use resources::{prepare_hearken_alpha, verify_hearken_alpha};
 
 pub const APP_NAME: &str = "FreightFate";
 /// The checkout's packs sit under `assets/`; a release puts them in the
@@ -103,8 +106,8 @@ const RUST_BAKED_SOURCE_FILES: &[&str] = &[
 /// does not cover them. Empty today -- everything the game loads is baked --
 /// and kept so a new runtime data file has somewhere to be registered.
 const RUST_DATA_FILES: &[&str] = &[];
-/// The committed loose sound tree travels as editable files: the asset
-/// loader reads it beside the pack. The licensed overlay never ships loose.
+/// The asset loader reads loose fallback files beside the pack.
+/// The licensed overlay never ships loose.
 const LOOSE_SOUND_TREE: &str = "assets/sounds";
 const LICENSED_SOUND_TREE: &str = "sounds-licensed";
 /// Build-only leftovers in the Cargo profile directory that carry a native
@@ -297,60 +300,6 @@ pub fn stamp_build_info(root: &Path, label: &str) -> Result<()> {
     )
 }
 
-/// Copy player-facing release documents into the packaged runtime.
-fn stage_release_docs(root: &Path) -> Result<()> {
-    let repo = util::repo_root();
-    let changelog = repo.join("CHANGELOG.md");
-    if !changelog.exists() {
-        return Err(format!("Changelog was not found: {}", changelog.display()));
-    }
-    let desktop_changelog =
-        crate::release_notes::strip_mobile_sections(&util::read_text(&changelog)?);
-    util::write_text(&root.join("CHANGELOG.md"), &desktop_changelog)?;
-    let license = repo.join("LICENSE");
-    if !license.exists() {
-        return Err(format!("License was not found: {}", license.display()));
-    }
-    // PolyForm's Notices term expects the terms to travel with every copy.
-    util::copy_file(&license, &root.join("LICENSE.txt"))?;
-    let manual = repo.join("docs").join("user-manual.md");
-    if !manual.exists() {
-        return Err(format!("User manual was not found: {}", manual.display()));
-    }
-    util::copy_file(&manual, &root.join("USER_MANUAL.md"))?;
-    // Also ship a browser-friendly, accessible HTML rendering of the manual.
-    let html = crate::manual_html::markdown_to_html(
-        &util::read_text(&manual)?,
-        "Freight Fate Player Manual",
-    );
-    util::write_text(&root.join("USER_MANUAL.html"), &html)
-    // The translator's kit is its own release asset (`translation-kit`),
-    // not part of the game: a player never reads it.
-}
-
-/// The packs copied from `assets/` into a build beside `sounds.pak`. No
-/// radio station pack is one of them, Channel 3000's included: the game
-/// downloads those.
-const STAGED_PACKS: [&str; 1] = ["music.pak"];
-
-/// Stage the approved packs and keep the credits readable.
-fn stage_sound_pack(root: &Path) -> Result<()> {
-    let assets = util::repo_root().join(SOURCE_ASSETS);
-    let package = root.join("freight_fate");
-    packs::stage_effects_pack(&assets, &package.join("sounds.pak"))?;
-    for pack in STAGED_PACKS {
-        util::copy_file(&assets.join(pack), &package.join(pack))?;
-    }
-    let credits = assets.join("sounds").join("CREDITS.md");
-    if !credits.exists() {
-        return Err(format!(
-            "Sound credits were not found: {}",
-            credits.display()
-        ));
-    }
-    util::copy_file(&credits, &root.join("SOUND_CREDITS.md"))
-}
-
 fn cargo_build_command(target_dir: Option<&Path>, label: &str) -> Result<Command> {
     let mut cmd = Command::new("cargo");
     // What the in-game updater knows this build as: its public update key,
@@ -477,42 +426,8 @@ pub fn rust_native_libraries(profile_dir: &Path, exts: &[&str]) -> Vec<PathBuf> 
     libs
 }
 
-/// The COMMITTED loose sound tree, relative to the checkout. Committed means
-/// asked of git, not read off the disk: globbing the working tree once
-/// shipped 254 MB of loose source audio a developer had sitting there.
-fn rust_loose_sound_files(package_dir: &Path) -> Result<Vec<PathBuf>> {
-    let tree = package_dir.join(LOOSE_SOUND_TREE);
-    if !tree.is_dir() {
-        return Err(format!(
-            "Committed sound tree was not found: {}",
-            tree.display()
-        ));
-    }
-    let listed = util::output(
-        Command::new("git")
-            .args(["ls-files", "-z", "--", "."])
-            .current_dir(&tree),
-    )?;
-    let mut tracked: Vec<PathBuf> = listed
-        .split('\0')
-        .filter(|n| !n.is_empty())
-        .map(|n| tree.join(n))
-        .collect();
-    if tracked.is_empty() {
-        return Err(format!(
-            "git lists no committed files under {}",
-            tree.display()
-        ));
-    }
-    util::sort_paths(&mut tracked);
-    Ok(tracked
-        .into_iter()
-        .filter(|p| p.is_file() && !p.components().any(|c| c.as_os_str() == "__pycache__"))
-        .filter_map(|p| p.strip_prefix(package_dir).ok().map(Path::to_path_buf))
-        .collect())
-}
-
-/// Every (source, destination relative to the staged folder) pair.
+/// Source and destination pairs for the executable, libraries and data.
+/// Sound resources are staged together once the pack is known.
 pub fn plan_rust_layout(
     profile_dir: &Path,
     package_dir: &Path,
@@ -549,9 +464,7 @@ pub fn plan_rust_layout(
         }
         plan.push((source, package.join("data").join(relative)));
     }
-    for relative in rust_loose_sound_files(package_dir)? {
-        plan.push((package_dir.join(&relative), package.join(&relative)));
-    }
+
     Ok(plan)
 }
 
@@ -629,7 +542,11 @@ fn stage_rust_build(
     } else {
         make_executable(&executable_root.join(rust_exe_name(platform)))?;
     }
-    stage_sound_pack(&resource_root)?;
+    resources::stage_sound_pack(
+        &resource_root,
+        label,
+        &release_tool(profile_dir, PACK_NAMES_BIN),
+    )?;
     Ok(build)
 }
 
@@ -974,7 +891,7 @@ fn build_rust(
         build.clone()
     };
     stamp_build_info(&resource_root, label)?;
-    stage_release_docs(&resource_root)?;
+    resources::stage_release_docs(&resource_root)?;
     verify_rust_payload(
         &build,
         platform,

@@ -304,7 +304,7 @@ fn stage_app(
     std::fs::create_dir_all(&app).map_err(|e| e.to_string())?;
     let baked = super::bake_world_data(None, Some(&ios_build().join(super::RUST_BAKED_FILE)))?;
     // The desktop layout plan, minus native libraries (there are none to
-    // embed): executable, baked world, data files, loose sounds.
+    // embed): executable, baked world and data files.
     let repo = util::repo_root();
     for (source, relative) in super::plan_rust_layout(profile_dir, &repo, "ios", &baked)? {
         util::copy_file(&source, &app.join(relative))?;
@@ -313,8 +313,7 @@ fn stage_app(
 
     let assets = repo.join(super::SOURCE_ASSETS);
     let package = app.join("freight_fate");
-    super::packs::require_real_pack(&assets.join("sounds.pak"))?;
-    super::packs::stage_effects_pack(&assets, &package.join("sounds.pak"))?;
+    super::resources::stage_mobile_effects(&repo, &package, label)?;
     if music {
         super::packs::ensure_music_pack(None)?;
         util::copy_file(&assets.join("music.pak"), &package.join("music.pak"))?;

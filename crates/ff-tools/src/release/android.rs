@@ -379,7 +379,7 @@ fn stage_game_files(assets: &Path, label: &str, music: bool) -> Result<()> {
         std::fs::remove_dir_all(&game).map_err(|e| e.to_string())?;
     }
     let baked = super::bake_world_data(None, Some(&android_build().join(super::RUST_BAKED_FILE)))?;
-    // The same sources `plan_rust_layout` reads: data files and loose sounds
+    // The same sources `plan_rust_layout` reads: data files and sounds
     // relative to the repository, the packs from `assets/`.
     let repo = util::repo_root();
     let assets_dir = repo.join(super::SOURCE_ASSETS);
@@ -391,11 +391,7 @@ fn stage_game_files(assets: &Path, label: &str, music: bool) -> Result<()> {
             &package.join("data").join(relative),
         )?;
     }
-    for relative in super::rust_loose_sound_files(&repo)? {
-        util::copy_file(&repo.join(&relative), &package.join(&relative))?;
-    }
-    super::packs::require_real_pack(&assets_dir.join("sounds.pak"))?;
-    super::packs::stage_effects_pack(&assets_dir, &package.join("sounds.pak"))?;
+    super::resources::stage_mobile_effects(&repo, &package, label)?;
     if music {
         super::packs::ensure_music_pack(None)?;
         util::copy_file(&assets_dir.join("music.pak"), &package.join("music.pak"))?;

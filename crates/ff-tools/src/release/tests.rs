@@ -67,7 +67,7 @@ fn appimage_launcher_runs_the_staged_executable() {
 #[test]
 fn a_staged_build_never_carries_a_station_pack() {
     for pin in station_packs::STATION_PACKS {
-        assert!(!STAGED_PACKS.contains(&pin.file));
+        assert!(!resources::STAGED_PACKS.contains(&pin.file));
         assert!(!UPDATE_SKIPPED_PACKS.iter().any(|p| p.ends_with(pin.file)));
     }
     let dir = tempfile::tempdir().unwrap();
