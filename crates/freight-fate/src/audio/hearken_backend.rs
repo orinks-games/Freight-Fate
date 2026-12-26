@@ -195,6 +195,7 @@ pub(super) fn level(buses: &Buses, category: Category, volume: f64) -> f32 {
 /// sound, and the last playback rate a slide was sent toward.
 pub(super) struct LoopEntry {
     pub key: String,
+    category: Category,
     pub gain: f64,
     pub sound: Sound,
     pub rate: Option<f64>,
@@ -574,6 +575,7 @@ impl HearkenBackend {
                 channel,
                 LoopEntry {
                     key: key.to_string(),
+                    category: loop_category(loop_mix_channel(channel, key)),
                     gain: volume,
                     sound,
                     rate: None,
@@ -613,11 +615,18 @@ impl HearkenBackend {
                 return;
             }
         }
-        let bus = if self.radio_voicing.is_some() && cab_location_bed(channel, key) {
+        let mix_channel = loop_mix_channel(channel, key);
+        let through_cab = self.radio_voicing.is_some() && cab_location_bed(channel, key);
+        let category = if through_cab {
+            Category::Outside
+        } else {
+            loop_category(mix_channel)
+        };
+        let bus = if through_cab {
             EXTERIOR_BUS
         } else {
             self.new_traffic_bus(channel)
-                .unwrap_or_else(|| loop_bus(loop_mix_channel(channel, key)))
+                .unwrap_or_else(|| loop_bus(mix_channel))
         };
         let pan = if channel == CH_ROAD {
             self.road_pan
@@ -627,7 +636,7 @@ impl HearkenBackend {
         // A brake release starts and fades on the same game frame. Set
         // its starting gain on the source before the fade reaches Kira.
         let initial = if channel == super::CH_BRAKE && fade_ms == 0 {
-            level(&self.buses, loop_category(channel), volume)
+            level(&self.buses, category, volume)
         } else {
             0.0
         };
@@ -661,6 +670,7 @@ impl HearkenBackend {
             channel,
             LoopEntry {
                 key: key.to_string(),
+                category,
                 gain: volume,
                 sound,
                 rate: None,
@@ -788,6 +798,7 @@ impl HearkenBackend {
             channel,
             LoopEntry {
                 key: key.to_string(),
+                category: loop_category(loop_mix_channel(channel, key)),
                 gain: volume,
                 sound,
                 rate: None,
@@ -840,8 +851,7 @@ impl HearkenBackend {
             self.sustains.remove(&channel);
             return;
         }
-        let category = loop_category(loop_mix_channel(channel, &entry.key));
-        let level = level(&self.buses, category, entry.gain);
+        let level = level(&self.buses, entry.category, entry.gain);
         self.audio.set_volume_over(entry.sound, level, fade_ms);
     }
 

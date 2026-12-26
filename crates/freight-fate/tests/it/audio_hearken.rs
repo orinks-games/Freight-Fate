@@ -694,5 +694,107 @@ fn test_hearken_speech_duck_halves_engine_weather_and_music_at_once() {
     }
 }
 
+#[test]
+fn test_hearken_cab_location_beds_follow_outside_volume_and_speech_duck() {
+    use ff_core::settings::ListeningMode;
+
+    if !shipped_sounds() {
+        return;
+    }
+
+    for (slot, key) in [
+        (CH_AMBIENT, "ambient/truck_stop"),
+        (CH_AMBIENT, "ambient/warehouse"),
+        (CH_AMBIENT, "poi/rest_stop_night"),
+        (CH_AMBIENT, "poi/weigh_station_lane"),
+        (CH_AMBIENT, "poi/facility_gate"),
+        (CH_SCALE, "poi/weigh_station_lane"),
+    ] {
+        let mut r = hearken_rig();
+        r.engine
+            .set_volumes(&VolumeUpdate::default().master(0.8).outside(0.6).sfx(0.2));
+        r.engine.set_speech_duck(0.5);
+        r.engine.set_radio_voicing(Some(RadioVoicing {
+            window: 0.5,
+            cab_speakers: false,
+        }));
+        r.engine.start_loop_with(slot, key, 0.75, 400);
+        let channel = r.channel(key);
+        assert!(
+            r.rec.inserted(channel),
+            "{key} should use the exterior insert"
+        );
+        let check = |r: &HearkenRig, outside: f32, duck: f32| {
+            let expected = 0.75 * 0.8 * outside * duck;
+            let (gain, _) = last_gain(r, channel);
+            assert!(
+                (gain - expected).abs() < 1e-6,
+                "{key}: {gain} vs {expected}"
+            );
+        };
+        check(&r, 0.6, 0.5);
+        assert_eq!(last_gain(&r, channel).1, 400);
+
+        for mode in [
+            ListeningMode::Headphones,
+            ListeningMode::Speakers,
+            ListeningMode::Mono,
+        ] {
+            r.engine.set_listening_mode(mode);
+            r.engine
+                .set_volumes(&VolumeUpdate::default().outside(0.3).sfx(0.9));
+            check(&r, 0.3, 0.5);
+            r.engine.set_speech_duck(1.0);
+            check(&r, 0.3, 1.0);
+            r.engine.set_speech_duck(0.5);
+            check(&r, 0.3, 0.5);
+            assert_eq!(r.channel(key), channel, "{key} restarted in {mode:?}");
+        }
+        r.engine.set_volumes(&VolumeUpdate::default().outside(0.0));
+        check(&r, 0.0, 0.5);
+        assert!(r.rec.is_playing(channel), "{key} stopped when muted");
+        r.engine.set_volumes(&VolumeUpdate::default().outside(0.5));
+        check(&r, 0.5, 0.5);
+        assert_eq!(r.channel(key), channel, "{key} restarted after mute");
+    }
+}
+
+#[test]
+fn test_hearken_outside_volume_leaves_terminal_traffic_and_alert_gain_alone() {
+    if !shipped_sounds() {
+        return;
+    }
+
+    let mut r = hearken_rig();
+    r.engine
+        .set_volumes(&VolumeUpdate::default().master(1.0).sfx(0.5));
+    let gate = "poi/facility_gate";
+    r.engine.set_ambient_with(Some(gate), 0.8);
+    let terminal = r.channel(gate);
+    assert!(
+        !r.rec.inserted(terminal),
+        "the out-of-cab terminal is unfiltered"
+    );
+
+    r.engine.set_radio_voicing(Some(RadioVoicing {
+        window: 0.5,
+        cab_speakers: false,
+    }));
+    let traffic = "traffic/car_loop";
+    let alert = "events/hazard_warning";
+    r.engine
+        .start_loop_with(CH_TRAFFIC_SOUNDS[0], traffic, 0.6, 0);
+    r.engine.start_loop_with(CH_ALERT, alert, 0.7, 0);
+    let channels = [terminal, r.channel(traffic), r.channel(alert)];
+    let before = channels.map(|channel| last_gain(&r, channel).0);
+    assert!(before.into_iter().all(|gain| gain > 0.0));
+
+    r.engine.set_volumes(&VolumeUpdate::default().outside(0.0));
+    r.engine.set_speech_duck(0.5);
+    for (channel, expected) in channels.into_iter().zip(before) {
+        assert_eq!(last_gain(&r, channel).0, expected);
+        assert!(r.rec.is_playing(channel));
+    }
+}
 #[path = "audio_hearken_cues.rs"]
 mod cues;
