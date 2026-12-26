@@ -628,6 +628,9 @@ pub trait Audio {
     fn set_engine_duck(&mut self, duck: f64);
     fn set_speech_duck(&mut self, duck: f64);
     fn set_engine_voice(&mut self, classic: bool);
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.set_engine_voice(mode == ff_core::settings::EngineVoiceMode::Classic);
+    }
     /// Select the cab recordings for the next engine start.
     fn select_truck_engine(&mut self, _truck: &str) {}
     /// Whether a sound key resolves (pack, licensed overlay, or loose).

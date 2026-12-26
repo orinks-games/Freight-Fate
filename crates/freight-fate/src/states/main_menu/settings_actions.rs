@@ -502,14 +502,10 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
-    /// Flip between the recorded engine and the classic loop, live.
-    pub(super) fn toggle_engine_voice(&mut self, ctx: &mut GameContext, _d: i64) {
+    /// Cycle the three engine recording modes, live.
+    pub(super) fn toggle_engine_voice(&mut self, ctx: &mut GameContext, direction: i64) {
         let s = &mut ctx.settings;
-        s.engine_voice = if s.engine_voice == "real" {
-            "classic".to_string()
-        } else {
-            "real".to_string()
-        };
+        s.engine_voice = s.engine_voice_mode().next(direction).as_str().to_string();
         ctx.apply_volumes(); // re-voices a running engine in place
         self.announce(ctx);
     }

@@ -985,7 +985,7 @@ impl GameContext {
         };
         self.audio.set_volumes(&update);
         self.audio
-            .set_engine_voice(self.settings.engine_voice == "classic");
+            .set_engine_voice_mode(self.settings.engine_voice_mode());
     }
 
     /// Reflect the Discord presence setting (e.g. after a settings change).

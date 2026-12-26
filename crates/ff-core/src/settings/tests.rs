@@ -591,6 +591,56 @@ fn test_invalid_jake_voice_setting_falls_back_to_real() {
 }
 
 #[test]
+fn engine_voice_modes_keep_legacy_real_and_cycle_both_directions() {
+    use super::EngineVoiceMode;
+
+    assert_eq!(
+        EngineVoiceMode::from_tag("real"),
+        EngineVoiceMode::TruckSpecific
+    );
+    assert_eq!(
+        EngineVoiceMode::from_tag("classic"),
+        EngineVoiceMode::Classic
+    );
+    assert_eq!(EngineVoiceMode::from_tag("mack"), EngineVoiceMode::Mack);
+    assert_eq!(
+        EngineVoiceMode::from_tag("unknown"),
+        EngineVoiceMode::TruckSpecific
+    );
+    assert_eq!(
+        EngineVoiceMode::TruckSpecific.next(1),
+        EngineVoiceMode::Mack
+    );
+    assert_eq!(EngineVoiceMode::Mack.next(1), EngineVoiceMode::Classic);
+    assert_eq!(
+        EngineVoiceMode::Classic.next(1),
+        EngineVoiceMode::TruckSpecific
+    );
+    assert_eq!(
+        EngineVoiceMode::TruckSpecific.next(-1),
+        EngineVoiceMode::Classic
+    );
+    assert_eq!(EngineVoiceMode::TruckSpecific.label(), "Truck-specific");
+    assert_eq!(EngineVoiceMode::Mack.label(), "Recorded Mack");
+    assert_eq!(EngineVoiceMode::Classic.label(), "Classic");
+}
+
+#[test]
+fn recorded_mack_engine_voice_round_trips_through_settings_file() {
+    use super::EngineVoiceMode;
+
+    let mut settings = Settings::default();
+    settings.engine_voice = "mack".to_string();
+    let stored: Value = serde_json::from_str(&settings.to_file_text()).unwrap();
+    assert_eq!(stored["engine_voice"], "mack");
+    assert_eq!(from_json(stored).engine_voice_mode(), EngineVoiceMode::Mack);
+    assert_eq!(
+        from_json(json!({"engine_voice": "classic"})).engine_voice_mode(),
+        EngineVoiceMode::Classic
+    );
+}
+
+#[test]
 fn test_driving_assistance_presets_apply_complete_mappings() {
     let mut settings = Settings::default();
     for (preset, expected) in DRIVING_ASSIST_PRESETS {

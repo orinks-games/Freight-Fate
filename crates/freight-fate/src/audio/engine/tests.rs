@@ -99,6 +99,40 @@ fn play_with_uses_cached_hit_and_semantic_miss_across_truck_changes() {
     );
 }
 
+#[test]
+fn running_truck_switches_all_engine_modes_without_losing_controls() {
+    use ff_core::settings::EngineVoiceMode;
+
+    let (backend, _) = RecordingBackend::new();
+    let mut backend = HearkenBackend::with_backend(Box::new(backend));
+    backend.record_requested_keys(true);
+    let mut engine = AudioEngine::with_backend(Box::new(backend));
+    engine.set_asset_probe(Some(Box::new(|key| key.starts_with("controls/"))));
+    engine.select_truck_engine("heavy_hauler");
+    engine.engine_start_with(false);
+
+    for mode in [
+        EngineVoiceMode::Mack,
+        EngineVoiceMode::Classic,
+        EngineVoiceMode::TruckSpecific,
+    ] {
+        engine.set_engine_voice_mode(mode);
+        assert_eq!(engine.hearken().unwrap().engine_voice_mode, mode);
+        assert!(engine.engine_running());
+        engine.play_with("cab/switch_rocker", 0.5, 0.0);
+        assert_eq!(
+            engine
+                .hearken()
+                .unwrap()
+                .requested_keys()
+                .last()
+                .map(String::as_str),
+            Some("controls/heavy_hauler/rocker")
+        );
+    }
+    engine.engine_stop_with(false);
+}
+
 /// A facade over a Hearken backend whose device is still opening, the
 /// recorder the device will be, and the switch that lets it open.
 fn engine_with_pending_open() -> (AudioEngine, Recorder, mpsc::Sender<()>) {

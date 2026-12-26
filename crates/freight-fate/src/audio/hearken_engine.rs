@@ -161,11 +161,16 @@ impl HearkenBackend {
         if play_start_sound {
             let bus = bus_of(Category::Engine);
             let start = Start::ONCE.volume(level(&self.buses, Category::Engine, 1.0));
-            if !self.engine_voice_classic && !self.opening && self.start_bank(Some((bus, start))) {
+            if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::TruckSpecific
+                && !self.opening
+                && self.start_bank(Some((bus, start)))
+            {
                 self.set_engine_rpm(self.engine_last_rpm, self.engine_last_throttle);
                 return;
             }
-            if !self.engine_voice_classic && stereo_engine_available() {
+            if self.engine_voice_mode != ff_core::settings::EngineVoiceMode::Classic
+                && stereo_engine_available()
+            {
                 if self.start_stereo_ignition(bus, start) {
                     return;
                 }
@@ -178,7 +183,7 @@ impl HearkenBackend {
                     }
                 }
             }
-            if !self.engine_voice_classic {
+            if self.engine_voice_mode != ff_core::settings::EngineVoiceMode::Classic {
                 log::error!(
                     "licensed stereo engine starter is unavailable; starting the engine silently"
                 );
@@ -289,12 +294,14 @@ impl HearkenBackend {
             }
         };
         self.engine_stereo_ring = false;
-        if self.engine_voice_classic {
+        if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::Classic {
             self.engine_sound = self.start_engine_loop(ENGINE_CLASSIC_LOOP_KEY);
             if self.engine_sound.is_none() {
                 log::warn!("Classic engine cut {ENGINE_CLASSIC_LOOP_KEY} is not in this build");
             }
-        } else if self.start_bank(None) {
+        } else if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::TruckSpecific
+            && self.start_bank(None)
+        {
             self.apply_engine_rpm(
                 self.engine_last_rpm,
                 self.engine_last_throttle,

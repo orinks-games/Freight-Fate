@@ -400,6 +400,19 @@ impl Audio for AudioEngine {
         }
     }
 
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        if self.backend.engine_voice_mode() == mode {
+            return;
+        }
+        self.backend.set_engine_voice_mode(mode);
+        if self.backend.engine_running() {
+            let (rpm, throttle) = self.backend.engine_last_rpm_throttle();
+            self.backend.engine_stop(false);
+            self.backend.engine_start(false);
+            self.backend.set_engine_rpm(rpm, throttle);
+        }
+    }
+
     fn select_truck_engine(&mut self, truck: &str) {
         self.selected_truck = ff_core::models::trucks::truck_model(truck).map(|_| truck.to_owned());
         self.resolved_control_keys.clear();

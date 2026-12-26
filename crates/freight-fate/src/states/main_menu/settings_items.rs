@@ -928,11 +928,11 @@ impl SettingsCategoryState {
                 "Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine.",
             ),
             row(
-                dyn_label(|s| format!("Engine sound: {}", s.engine_voice)),
+                dyn_label(|s| format!("Engine sound: {}", s.engine_voice_mode().label())),
                 adjust(|s, ctx, d| s.toggle_engine_voice(ctx, d)),
-                "Real is the engine recorded from a working truck cab, \
-                 following the rpm. Classic is the original engine sound. \
-                 Changes apply at once, even while driving.",
+                "Truck-specific uses the selected truck's recordings. Recorded Mack uses the \
+                 original licensed multisample regardless of truck. Classic is the original \
+                 single engine loop. Changes apply at once, even while driving.",
             ),
             row(
                 dyn_label(|s| format!("Music volume: {} percent", pct(s.music_volume))),

@@ -386,6 +386,16 @@ pub trait AudioBackend {
         None
     }
     fn set_engine_voice_classic(&mut self, _classic: bool) {}
+    fn engine_voice_mode(&self) -> ff_core::settings::EngineVoiceMode {
+        if self.engine_voice_classic().unwrap_or(false) {
+            ff_core::settings::EngineVoiceMode::Classic
+        } else {
+            ff_core::settings::EngineVoiceMode::TruckSpecific
+        }
+    }
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.set_engine_voice_classic(mode == ff_core::settings::EngineVoiceMode::Classic);
+    }
     fn select_truck_engine(&mut self, _truck: &str) {}
     /// The rpm and throttle last applied, for a live re-voice.
     fn engine_last_rpm_throttle(&self) -> (f64, f64) {

@@ -284,7 +284,7 @@ pub struct HearkenBackend {
     /// The stepped engine's loops, one per band; empty for five bands.
     pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
     pub(super) engine_stereo_ring: bool,
-    pub(super) engine_voice_classic: bool,
+    pub(super) engine_voice_mode: ff_core::settings::EngineVoiceMode,
     pub(super) engine_ignition: ff_core::engine_audio::IgnitionPlayback<Sound>,
     pub(super) engine_intro_gain: Rc<Cell<f64>>,
     pub(super) intro_applied: f64,
@@ -392,7 +392,7 @@ impl HearkenBackend {
             engine_bands: Vec::new(),
             engine_ladder: Vec::new(),
             engine_stereo_ring: false,
-            engine_voice_classic: false,
+            engine_voice_mode: ff_core::settings::EngineVoiceMode::TruckSpecific,
             engine_ignition: ff_core::engine_audio::IgnitionPlayback::Inactive,
             engine_intro_gain: Rc::new(Cell::new(1.0)),
             intro_applied: 1.0,

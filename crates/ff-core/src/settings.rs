@@ -40,6 +40,52 @@ impl From<ScoreDisplay> for Value {
 /// Persisted driving-physics modes: Chill (default) vs Realistic.
 pub const DRIVING_PHYSICS_MODES: [&str; 2] = ["chill", "realistic"];
 
+/// Engine recordings available in the cab. `real` remains the persisted
+/// spelling of TruckSpecific for existing settings files.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EngineVoiceMode {
+    TruckSpecific,
+    Mack,
+    Classic,
+}
+
+impl EngineVoiceMode {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::TruckSpecific => "real",
+            Self::Mack => "mack",
+            Self::Classic => "classic",
+        }
+    }
+
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::TruckSpecific => "Truck-specific",
+            Self::Mack => "Recorded Mack",
+            Self::Classic => "Classic",
+        }
+    }
+
+    pub fn from_tag(tag: &str) -> Self {
+        match tag {
+            "mack" => Self::Mack,
+            "classic" => Self::Classic,
+            _ => Self::TruckSpecific,
+        }
+    }
+
+    pub const fn next(self, direction: i64) -> Self {
+        match (self, direction < 0) {
+            (Self::TruckSpecific, true) => Self::Classic,
+            (Self::TruckSpecific, false) => Self::Mack,
+            (Self::Mack, true) => Self::TruckSpecific,
+            (Self::Mack, false) => Self::Classic,
+            (Self::Classic, true) => Self::Mack,
+            (Self::Classic, false) => Self::TruckSpecific,
+        }
+    }
+}
+
 /// Explicit driving-physics mode controlling cargo shifting, rollover,
 /// tanker surge, trailer sway/whip, slick traction, wear, microsleeps, and
 /// cattle footing.
@@ -432,10 +478,9 @@ settings_fields! {
     /// never compare the string. The 1.9 key `imperial_units` is read once
     /// by the loader and still written for a 1.9 build sharing the file.
     units: String = "automatic" => str_checked,
-    /// The engine voice: "real" plays the multisample recorded-cab ring
-    /// (release builds carry the licensed cuts); "classic" keeps the
-    /// original single pitched loop for players who prefer the familiar
-    /// sound.
+    /// The engine voice: "real" selects the truck-specific recordings,
+    /// "mack" selects the recorded Mack multisample, and "classic" keeps the
+    /// original single pitched loop for players who prefer the familiar sound.
     engine_voice: String = "real" => str_plain,
     /// The jake brake voice: "real" plays the recorded 1600 jake (the engine
     /// brake growl players hear today); "classic" swaps in the synthesized
@@ -906,6 +951,9 @@ settings_fields! {
 }
 
 impl Settings {
+    pub fn engine_voice_mode(&self) -> EngineVoiceMode {
+        EngineVoiceMode::from_tag(&self.engine_voice)
+    }
     /// One persisted field by name, as JSON (`getattr(settings, name)`).
     pub fn field_value(&self, name: &str) -> Option<Value> {
         self.ordered_values()

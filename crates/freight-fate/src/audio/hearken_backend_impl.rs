@@ -143,11 +143,23 @@ impl AudioBackend for HearkenBackend {
     }
 
     fn engine_voice_classic(&self) -> Option<bool> {
-        Some(self.engine_voice_classic)
+        Some(self.engine_voice_mode == ff_core::settings::EngineVoiceMode::Classic)
     }
 
     fn set_engine_voice_classic(&mut self, classic: bool) {
-        self.engine_voice_classic = classic;
+        self.engine_voice_mode = if classic {
+            ff_core::settings::EngineVoiceMode::Classic
+        } else {
+            ff_core::settings::EngineVoiceMode::TruckSpecific
+        };
+    }
+
+    fn engine_voice_mode(&self) -> ff_core::settings::EngineVoiceMode {
+        self.engine_voice_mode
+    }
+
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.engine_voice_mode = mode;
     }
 
     fn select_truck_engine(&mut self, truck: &str) {

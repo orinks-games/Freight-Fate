@@ -363,6 +363,9 @@ impl Audio for TeeAudio {
     fn set_engine_voice(&mut self, classic: bool) {
         self.inner.set_engine_voice(classic);
     }
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.inner.set_engine_voice_mode(mode);
+    }
     fn select_truck_engine(&mut self, truck: &str) {
         self.inner.select_truck_engine(truck);
     }
