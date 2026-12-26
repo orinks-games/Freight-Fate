@@ -63,7 +63,7 @@ fn the_turbo_keeps_working_at_constant_speed_on_a_grade() {
     );
 }
 
-fn rolling_mix(
+pub(super) fn rolling_mix(
     mode: ListeningMode,
 ) -> (
     crate::app::testing::TestApp,
@@ -71,6 +71,7 @@ fn rolling_mix(
     Offline,
 ) {
     let (mut app, mut drive) = stage_drive();
+    app.ctx.settings.set_listening_mode(mode);
     let output = OutputWidth::default();
     output.set(mode);
     let (offline, backend) = Offline::open(output);

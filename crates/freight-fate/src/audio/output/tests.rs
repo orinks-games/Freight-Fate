@@ -16,6 +16,7 @@ mod cab_controls;
 mod cab_scene;
 mod exterior_mono;
 mod mechanical;
+mod mixer_profile;
 mod traffic_overtakes;
 
 const RATE: u32 = 48_000;
@@ -57,11 +58,15 @@ impl Offline {
 
     fn render(&self, count: usize) -> Vec<[f32; 2]> {
         let mut interleaved = vec![0.0; count * 2];
+        self.render_into(&mut interleaved);
+        interleaved.as_chunks::<2>().0.to_vec()
+    }
+
+    fn render_into(&self, interleaved: &mut [f32]) {
         let mut renderer = self.0.lock().unwrap();
         let renderer = renderer.as_mut().expect("offline renderer started");
         renderer.on_start_processing();
-        renderer.process(&mut interleaved, 2);
-        interleaved.as_chunks::<2>().0.to_vec()
+        renderer.process(interleaved, 2);
     }
 
     fn change_sample_rate(&self, rate: u32) {

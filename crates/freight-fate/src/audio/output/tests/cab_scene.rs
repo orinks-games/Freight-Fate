@@ -28,15 +28,26 @@ fn cab_acoustics_follow_the_driver_and_leave_information_cues_alone() {
     assert!(engine.cab_position("cab/wiper_swipe_high_b", 0.0).is_none());
     engine.set_listening_mode(ListeningMode::Speakers);
     assert!(!engine.audio.acoustics().unwrap().hrtf);
+    let check_bypass = |engine: &HearkenBackend| {
+        assert!(engine.cab_scene.is_none());
+        let settings = engine
+            .audio
+            .acoustics()
+            .expect("retain the filter set during a drive");
+        assert!(settings.buses.is_empty());
+        assert!(!settings.hrtf && !settings.room && !settings.reflections);
+        assert!(engine.cab_position("vehicle/brake_set", 0.0).is_none());
+    };
     engine.set_listening_mode(ListeningMode::Mono);
-    assert!(engine.audio.acoustics().is_none());
+    check_bypass(&engine);
     engine.set_listening_mode(ListeningMode::Headphones);
     for view in [AudioView::Hood, AudioView::Chase] {
         engine.set_audio_view(view);
-        assert!(engine.audio.acoustics().is_none());
+        check_bypass(&engine);
         engine.set_audio_view(AudioView::Driver);
         assert!(engine.audio.acoustics().unwrap().hrtf);
     }
+    engine.set_audio_view(AudioView::Chase);
     engine.set_radio_voicing(None);
     assert!(engine.audio.acoustics().is_none());
 }
@@ -128,6 +139,56 @@ fn the_recorded_sweep_crosses_the_glass_and_returns() {
                 "{mode:?}"
             );
         }
+    }
+}
+
+#[test]
+fn switching_modes_mid_sweep_keeps_one_direct_blade_and_folds_both_returns() {
+    let key = "cab/wiper_swipe_low_a";
+    if crate::audio::hearken_clips::FfClips::sfx(key).is_none() {
+        return;
+    }
+    let (offline, mut engine) = Offline::open(OutputWidth::default());
+    drive(&mut engine, 0.0);
+    offline.render(4800);
+    engine.play(key, 0.55, 0.0);
+    let mut sweep = Vec::new();
+    for (mode, view) in [
+        (ListeningMode::Headphones, AudioView::Driver),
+        (ListeningMode::Headphones, AudioView::Hood),
+        (ListeningMode::Mono, AudioView::Chase),
+        (ListeningMode::Mono, AudioView::Driver),
+        (ListeningMode::Speakers, AudioView::Driver),
+        (ListeningMode::Headphones, AudioView::Driver),
+    ] {
+        engine.set_listening_mode(mode);
+        engine.set_audio_view(view);
+        engine.update_scene();
+        let frames = offline.render(9600);
+        let steady = &frames[4800..];
+        assert!(steady.iter().flatten().any(|s| s.abs() > 0.001));
+        assert_eq!(
+            steady.iter().all(|[l, r]| l == r),
+            mode == ListeningMode::Mono
+        );
+        let live = engine.audio.live();
+        assert_eq!(
+            live.iter()
+                .filter(|s| s.key == key && s.pos.is_none())
+                .count(),
+            1
+        );
+        sweep.extend(frames);
+    }
+    if let Some(dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") {
+        let dir = std::path::Path::new(&dir);
+        std::fs::create_dir_all(dir).unwrap();
+        let pcm: Vec<_> = sweep
+            .into_iter()
+            .flatten()
+            .map(|v| (v * 32767.0) as i16)
+            .collect();
+        std::fs::write(dir.join("sweep-switches.wav"), pcm16_wav(&pcm, 2, RATE)).unwrap();
     }
 }
 

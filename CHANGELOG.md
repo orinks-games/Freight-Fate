@@ -166,6 +166,7 @@
 
 ### Improved
 
+- **Switching back to the driver's seat is faster on headphones.** The game keeps the cab's binaural filters ready while you listen outside.
 - **You can hear the diesel work harder uphill, even at a steady speed.** The turbo winds down as the road levels out.
 - **Switches and parking brakes sound different in day cabs and sleepers.** Wipers sweep across the windshield and back in stereo.
 - **Press Alt+V to hear the truck from the driver’s seat, over the hood or from behind.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view. Each new drive starts in the cab.

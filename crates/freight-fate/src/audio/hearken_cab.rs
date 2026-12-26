@@ -66,15 +66,30 @@ impl CabScene {
 
 impl HearkenBackend {
     pub(super) fn sync_cab_scene(&mut self) {
-        let Some(voicing) = self.radio_voicing.filter(|_| {
-            self.powertrain.view() == AudioView::Driver
-                && self.listening_mode != ListeningMode::Mono
-        }) else {
-            if self.cab_scene.take().is_some() {
+        let Some(voicing) = self.radio_voicing else {
+            self.cab_scene = None;
+            if self.audio.acoustics().is_some() {
                 self.audio.set_acoustics(None);
             }
             return;
         };
+        if self.powertrain.view() != AudioView::Driver || self.listening_mode == ListeningMode::Mono
+        {
+            if self.cab_scene.take().is_some() {
+                // Hearken drops its decoded headphone filters on set_acoustics(None).
+                // A plain update leaves the room and bypasses live voices without
+                // paying that load cost again when the driver returns to the cab.
+                self.audio.set_acoustics(Some(AcousticSettings {
+                    buses: Vec::new(),
+                    hrtf: false,
+                    room: false,
+                    reflections: false,
+                    ..Default::default()
+                }));
+                self.update_scene();
+            }
+            return;
+        }
         let room = self.powertrain.room();
         // Reuse the same geometry across frames and throughout window travel.
         let open = voicing.window >= 0.5;
