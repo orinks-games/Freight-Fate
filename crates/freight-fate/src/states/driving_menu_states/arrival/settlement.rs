@@ -524,7 +524,7 @@ impl ArrivalState {
         }
         // A team load: the co-driver's share of their miles comes off here.
         let team_xp_rate = self.settle_team_share(ctx, d, &business_status, &mut net_pay);
-        let settled_pay = net_pay;
+        let mut settled_pay = net_pay;
         // Owner-ops ARE the carrier: detention, lumpers, washouts, and tolls
         // already sit on the existing ledger. Apply that ledger to the wallet
         // here. Detention is a negative charge, so this pays them; the rest
@@ -532,6 +532,10 @@ impl ArrivalState {
         // stays put.
         if is_owner_operator(&business_status) {
             net_pay = round_py_n(net_pay + wallet_delta(&accessorials, toll_expense), 2);
+            // Detention is pay for the wait, so lifetime earnings book it.
+            // Left out, it was cash the career could not account for, and
+            // cloud upload screening refused the backup as impossible money.
+            settled_pay = round_py_n(settled_pay + ledger_income(&accessorials), 2);
         }
         // A balance owed and an advance come out of the same capped share, so
         // a driver who is carrying both still finishes the run with money.
