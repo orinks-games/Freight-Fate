@@ -603,11 +603,11 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | 1 / 2 / 3 | Right bumper plus right stick click steps to the next stage | Select the engine brake stage, two, four, or six cylinders of retard, while it is on. With the engine brake off these keys do nothing. |
 | H | Left stick click, hold | Hold to sound the air horn. A long blast uses a little air. At 70 psi the horn cuts out to save air for the brakes. Once pressure builds, press again. |
 | Z | Not on the controller | Lower or raise the driver window. With it down you hear the wind rush in, the road louder, and the birds, insects or river outside clearly on your side; with it up they are muffled. It closes again at the start of every drive. |
-| Alt+Z | Not on the controller | Step the fan: off, low, medium, high. The fan runs while the engine does. |
+| Alt+Z | Not on the controller | Cycle the cab fan through off, low, medium and high. The engine or the auxiliary power unit (APU) must be running. |
 | Shift+Z | Not on the controller | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
 | Alt+W | Not on the controller | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
 | Alt+R | Not on the controller | Turn the trailer reefer unit on or off. Only cold freight uses it. |
-| Alt+U | Not on the controller | Turn the APU on or off for low hotel power while parked. |
+| Alt+U | Not on the controller | Turn the APU on or off. It can run the cab fan, heat and air conditioning while the main engine is off. |
 | Space | B | Report speed, gear, and the active speed-control mode and cruise speed when speed control is on. RPM is added with a manual transmission, and air pressure or the parking brake only when they need attention. With the signal set for an exit, it ends with that exit and how far away it is. Tab has the full air and brake readings. |
 | S | Right bumper plus X | Report the posted speed limit here, the zone if any, and how far over you are. In bend country it adds the bend's advisory speed, since the posted limit and the yellow diamond are different numbers on a real road. On a delivery ramp that ends at a traffic light, S answers with the light and the distance to the stop bar instead, since the light is the law there. |
 | D | Driving commands | Report one safe-speed number for right now. Weather grip, a steep downgrade, and the next bend are already baked into the number. On an exit ramp it is the exit speed. |
@@ -770,24 +770,32 @@ On an undivided road, crossing the centerline puts you into opposing traffic. At
 
 Rain, snow, frost and fog can cloud the windshield. Clouded glass shortens how far you can see, as fog on the road does, and the lane sounds that tell you where you sit become less precise.
 
-Rain and snow wet the outside of the glass. Press Alt+W to cycle through intermittent, low, high and off. Intermittent leaves a longer pause between sweeps when you slow down. If you change speeds mid-sweep, the blades finish their return first. A squeak means the blades are dragging on dry glass.
+Rain and snow wet the outside of the glass. With the engine running, press Alt+W to cycle through intermittent, low, high and off. Intermittent leaves a longer pause between sweeps when you slow down. If you change speeds mid-sweep, the blades finish their return first. A short squeak and a rougher sweep mean the blades are dragging on dry glass.
 
 Below freezing, frost forms on the glass while the heat is off. It forms faster and thicker below 0 degrees Fahrenheit. A truck parked in the cold with the engine off starts the drive frosted. In rain, snow or fog below 50 degrees Fahrenheit, the inside of the glass fogs while the fan is off. Frost and fog take a couple of minutes to build.
 
 To clear frost:
 
-1. Start the engine.
+1. Start the engine or, while parked, turn on the APU with Alt+U.
 2. Set the fan to heat with Shift+Z.
 3. Turn the fan up with Alt+Z.
 4. Keep the driver window up.
 
 A higher fan clears faster. On high, a heavy frost clears in about 15 seconds. Air conditioning doesn't clear frost. Interior fog clears with the fan on either heat or air conditioning. Wipers clear neither.
 
-Below freezing, frost comes back when the driver window is down, even with the heat on. It also comes back when the engine stops.
+Below freezing, frost comes back when the driver window is down, even with the heat on. It also comes back if you turn off both the engine and the APU.
 
 You hear "Windshield frosting." or "Windshield fogging." when the glass starts to cloud, and "Windshield clear." once it is clear again. Each line has its own sound. With driving speech on quiet or urgent only, you hear just the sound. While the glass is clouded, V adds the windshield to the weather report and the Tab status report includes it.
 
 Automatic wipers and Automatic climate are under Settings, Gameplay, Driving assistance. Both are on in All assists and off in Balanced and Realistic. Automatic wipers match the wiper speed to the rain or snow and stop them when it's dry. Automatic climate runs the heat and fan to keep frost and fog off the glass, and doesn't announce its fan changes. If you press Alt+W, Alt+Z or Shift+Z yourself, your choice holds until the conditions change.
+
+### Listening to the cab and the trailer
+
+The cab fan blows from the dash. The APU has a small diesel engine behind you to the right. Turn the fan down with Alt+Z and you can still hear the APU until you switch it off with Alt+U.
+
+On refrigerated loads, a separate unit starts on the front of the trailer. Press Tab, open Route and find the Reefer row to check cargo temperature and hear whether the unit is holding, cooling or heating. The load starts at about 36°F (2°C). The temperature drifts with the weather, and the unit works harder to bring it back to the target. The reading can stay the same for a while because it rounds to whole degrees.
+
+Alt+R turns the trailer unit off or on. It runs independently of the cab fan and APU. Both the trailer unit and APU draw fuel from the truck’s tank, including while you rest.
 
 ## Winter driving
 
@@ -1302,7 +1310,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Setting | Purpose |
 | --- | --- |
 | Master volume | Overall game volume. |
-| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, wind at the open window, facility and other gameplay cue sounds. |
+| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, APU, trailer refrigeration, wind at the open window, facility and other gameplay sounds. |
 | Lane and edge cue volume | Make rumble strips, shoulder sounds, the lane locator, and hairpin warning bars easier to hear. This works alongside Gameplay cues volume and adjusts only these road cues. Quieter keeps them below the engine, Standard brings them to its level, and Louder helps them stand out. Assistance presets leave your choice unchanged. |
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |

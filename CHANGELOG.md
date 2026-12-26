@@ -175,6 +175,8 @@
 
 ### Improved
 
+- **The APU now runs the cab fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z to change fan speed.
+- **Refrigerated loads warm and cool with the weather.** Hear the trailer unit work behind you and press Tab to check the temperature and whether it’s cooling, heating or holding.
 - **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
 - **Each truck has its own diesel sound at idle and under load.** The starter and shutdown match the engine family.
 - **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
@@ -189,7 +191,7 @@
 - **Freezing rain makes sharper taps on the glass and roof.** The sound changes smoothly as the storm passes.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
 - **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
-- **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
+- **Wet blades brush water across the windshield.** On dry glass they drag and squeak. They finish the return stroke before changing speed.
 - **The air horn sounds lower and fuller.** Tap twice for two short blasts or hold for a longer one.
 - **The air horn leaves enough air for the brakes.** If pressure drops too low to sound the horn, you hear why.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
