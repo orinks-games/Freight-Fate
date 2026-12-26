@@ -18472,11 +18472,11 @@ msgstr ""
 msgid "scrambling"
 msgstr ""
 
-#: crates/ff-core/src/sim/livestock/footing.rs
+#: crates/ff-core/src/sim/livestock/footing.rs crates/ff-core/src/sound_catalog.rs
 msgid "Cattle settled"
 msgstr ""
 
-#: crates/ff-core/src/sim/livestock/footing.rs
+#: crates/ff-core/src/sim/livestock/footing.rs crates/ff-core/src/sound_catalog.rs
 msgid "Cattle restless"
 msgstr ""
 
@@ -22971,6 +22971,18 @@ msgid "The load"
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
+msgid "Cattle losing footing"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "One animal down"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Cattle gate hit"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
 msgid "Surge"
 msgstr ""
 
@@ -23368,12 +23380,6 @@ msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The short fallback for older freight handling sound packs."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog/excluded.rs
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
 msgstr ""
 
 #: crates/ff-core/src/speech_pacing.rs
@@ -24534,6 +24540,14 @@ msgstr ""
 
 #: crates/freight-fate/src/audio/backend.rs
 msgid "audio disabled"
+msgstr ""
+
+#: crates/freight-fate/src/audio/diesel.rs
+msgid "bay"
+msgstr ""
+
+#: crates/freight-fate/src/audio/diesel.rs
+msgid "stack"
 msgstr ""
 
 #: crates/freight-fate/src/audio/engine.rs
@@ -42417,12 +42431,6 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_livestock.rs
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_livestock.rs
 msgid "Cattle losing their footing."
 msgstr ""
 
@@ -51279,6 +51287,11 @@ msgid ""
 "finishes on its own."
 msgstr ""
 
+#. placeholders: {name}
+#: crates/freight-fate/src/states/learn_sounds.rs
+msgid "{name} is not in this copy of the game."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/learn_sounds.rs
 msgid "A flick up with two fingers still explains it."
@@ -51289,11 +51302,6 @@ msgstr ""
 msgid ""
 "{name} is not in this copy of the game. A flick up with two fingers still "
 "explains it."
-msgstr ""
-
-#. placeholders: {name}
-#: crates/freight-fate/src/states/learn_sounds.rs
-msgid "{name} is not in this copy of the game."
 msgstr ""
 
 #. placeholders: {name}, {sentence_start}

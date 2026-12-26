@@ -1,21 +1,17 @@
 //! Live cattle from the driver's seat.
 //!
 //! The five machines live in `ff_core::sim::livestock`; this is where the
-//! player meets them. The footing is heard, not announced: each state has
-//! its own sound behind the cab, and the load readout names it on request.
+//! player meets them. Each footing state has its own sound behind the cab,
+//! and dangerous changes also have a spoken warning.
 //! The 28-hour limit, the hours-of-service circles and the first hot stop
 //! each say one line when they change. Every line reports a change that has
 //! just happened.
-//!
-//! The cattle recordings are not in every sound pack yet. Until they are,
-//! the two footing states that cost condition (losing footing, one down)
-//! fall back to one short line each, the way the tank layer falls back when
-//! its surge sounds are missing.
 
 use ff_core::data::world_constants::{lookup, LOCATION_TYPE_LABELS};
 use ff_core::sim::livestock::{
     Exemption, Footing, Heat, LivestockChange, LivestockLoad, LivestockTick, LoadPhase,
 };
+use ff_core::sound_catalog::{CATTLE_BED_GAIN, CATTLE_HIT_GAIN};
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -26,10 +22,17 @@ use crate::states::driving::DrivingState;
 /// The cattle's bed shares the tank's channel: a load is a tank or cattle,
 /// never both.
 const CH_CATTLE: u32 = CH_SURGE;
-const CATTLE_BED_GAIN: f64 = 0.45;
-const CATTLE_HIT_GAIN: f64 = 0.85;
 
-/// The bed for each footing state, and whether a one-shot marks the entry.
+/// The channel is only stopped when cattle currently own it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum CattleBed {
+    #[default]
+    Stopped,
+    Playing(&'static str),
+    Unavailable(&'static str),
+}
+
+/// The bed for each footing state.
 fn bed_for(footing: Footing) -> &'static str {
     match footing {
         Footing::Settled => "livestock/settled_loop",
@@ -49,21 +52,10 @@ impl DrivingState {
         self.trip.truck.livestock.as_ref()
     }
 
-    /// Whether the cattle recordings are in this build, checked once.
-    fn livestock_audio_ready(&mut self, ctx: &mut GameContext) -> bool {
-        match self.livestock_audio_ok {
-            Some(ready) => ready,
-            None => {
-                let ready = ctx.audio.has_asset("livestock/settled_loop");
-                self.livestock_audio_ok = Some(ready);
-                ready
-            }
-        }
-    }
-
     /// One frame of the cattle on the road.
     pub fn update_livestock(&mut self, ctx: &mut GameContext, dt: f64) {
         if self.trip.truck.livestock.is_none() {
+            self.stop_livestock_cues(ctx);
             return;
         }
         if !self.livestock_departure_said {
@@ -153,7 +145,6 @@ impl DrivingState {
         changes: &[LivestockChange],
         parked: bool,
     ) {
-        let audio = self.livestock_audio_ready(ctx);
         // A long rest can pass several limit marks; only the last is news.
         let last_limit = changes.iter().rev().find_map(|change| match change {
             LivestockChange::Limit(mark) => mark.warning(),
@@ -162,22 +153,12 @@ impl DrivingState {
         for change in changes {
             match *change {
                 LivestockChange::Footing { to, .. } => {
-                    if audio && !parked {
-                        if to == Footing::Scrambling {
-                            ctx.audio
-                                .play_with("livestock/gate_hit", CATTLE_HIT_GAIN, 0.0);
-                            if !self.livestock_hint_said {
-                                self.livestock_hint_said = true;
-                                ctx.say_event_with(
-                                    "That clatter is the cattle losing their footing. Brake \
-                                     and steer more gently.",
-                                    SayEvent::queued()
-                                        .interrupt(false)
-                                        .category(SpeechCategory::Coaching),
-                                );
-                            }
-                        }
-                        continue;
+                    if to == Footing::Scrambling
+                        && !parked
+                        && ctx.audio.has_asset("livestock/gate_hit")
+                    {
+                        ctx.audio
+                            .play_with("livestock/gate_hit", CATTLE_HIT_GAIN, 0.0);
                     }
                     let line = match to {
                         Footing::Scrambling => "Cattle losing their footing.",
@@ -250,24 +231,32 @@ impl DrivingState {
 
     /// The bed behind the cab follows the footing.
     fn update_livestock_bed(&mut self, ctx: &mut GameContext) {
-        if !self.livestock_audio_ready(ctx) {
-            return;
-        }
         let Some(footing) = self.livestock().map(|load| load.footing) else {
+            self.stop_livestock_cues(ctx);
             return;
         };
         let key = bed_for(footing);
-        if self.livestock_bed != Some(key) {
+        if matches!(self.livestock_bed, CattleBed::Playing(current) | CattleBed::Unavailable(current) if current == key)
+        {
+            return;
+        }
+        if ctx.audio.has_asset(key) {
             ctx.audio
                 .start_loop_with(CH_CATTLE, key, CATTLE_BED_GAIN, 400);
-            self.livestock_bed = Some(key);
+            self.livestock_bed = CattleBed::Playing(key);
+        } else {
+            self.stop_livestock_cues(ctx);
+            self.livestock_bed = CattleBed::Unavailable(key);
         }
     }
 
     /// Drop the bed on any transition out of driving; the next frame of
     /// driving starts it again.
     pub fn stop_livestock_cues(&mut self, ctx: &mut GameContext) {
-        if self.livestock_bed.take().is_some() {
+        if matches!(
+            std::mem::take(&mut self.livestock_bed),
+            CattleBed::Playing(_)
+        ) {
             ctx.audio.stop_loop_with(CH_CATTLE, 200);
         }
     }

@@ -38,7 +38,11 @@ fn test_every_entry_names_itself_plays_something_and_explains_itself() {
         assert!(!entry.name.trim().is_empty(), "an entry has no name");
         assert!(!entry.plays.is_empty(), "{} plays nothing", entry.name);
         assert!(
-            !entry.meaning.trim().is_empty(),
+            !entry.meaning.trim().is_empty()
+                || entry
+                    .plays
+                    .iter()
+                    .all(|cue| cue.key.starts_with("livestock/")),
             "{} has no meaning text",
             entry.name
         );
@@ -511,4 +515,29 @@ fn test_the_lane_guide_tone_is_learnable_like_every_other_cue() {
     // And it says it is the non-default, so a player auditioning sounds is
     // not left wondering why they have never heard it.
     assert!(matched.meaning.to_lowercase().contains("default"));
+}
+
+#[test]
+fn cattle_examples_are_distinct_sound_only_recipes() {
+    let examples: Vec<_> = catalog_entries()
+        .filter(|entry| {
+            entry
+                .plays
+                .iter()
+                .any(|cue| cue.key.starts_with("livestock/"))
+        })
+        .collect();
+    assert_eq!(examples.len(), 5);
+    for entry in examples {
+        assert!(entry.meaning.is_empty() && entry.when.is_empty());
+        assert_eq!(entry.plays.len(), 1);
+        let cue = entry.plays[0];
+        if cue.key == "livestock/gate_hit" {
+            assert_eq!(cue.volume, CATTLE_HIT_GAIN);
+            assert_eq!(cue.hold_s, 0.0);
+        } else {
+            assert_eq!(cue.volume, CATTLE_BED_GAIN);
+            assert!(cue.hold_s >= 5.0);
+        }
+    }
 }

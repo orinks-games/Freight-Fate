@@ -1224,9 +1224,8 @@ pub struct DrivingState {
 
     // ---- driving_livestock.rs -------------------------------------------------------------
     /// Whether the cattle recordings are in this build, checked once.
-    pub livestock_audio_ok: Option<bool>,
     /// The bed playing behind the cab, by sound key.
-    pub livestock_bed: Option<&'static str>,
+    pub livestock_bed: crate::states::driving_livestock::CattleBed,
     pub livestock_departure_said: bool,
     /// The first scramble's sound has been explained on this load.
     pub livestock_hint_said: bool,

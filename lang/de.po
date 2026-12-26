@@ -20653,6 +20653,15 @@ msgstr ""
 msgid "The load"
 msgstr "Die Ladung"
 
+msgid "Cattle losing footing"
+msgstr "Rinder verlieren den Halt"
+
+msgid "One animal down"
+msgstr "Ein Tier liegt am Boden"
+
+msgid "Cattle gate hit"
+msgstr "Rinder stoßen gegen das Gatter"
+
 msgid "Surge"
 msgstr "Schwappen"
 
@@ -20993,13 +21002,6 @@ msgstr "Menü-Rückmeldung an einem Betrieb, kein Straßenhinweis."
 
 msgid "The short fallback for older freight handling sound packs."
 msgstr ""
-
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
-msgstr ""
-"Der Tritt der Rinder hinter dem Führerhaus: ruhig, unruhig, rutschend, "
-"eines am Boden, und ein Schlag gegen das Gatter."
 
 msgid "safety"
 msgstr "Sicherheit"
@@ -22011,6 +22013,12 @@ msgstr "Radiostream nicht verfügbar"
 
 msgid "audio disabled"
 msgstr "Audio deaktiviert"
+
+msgid "bay"
+msgstr ""
+
+msgid "stack"
+msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
@@ -38077,13 +38085,6 @@ msgstr ""
 "Deine Lenk- und Ruhezeiten zählen nicht im Umkreis von 150 Luftmeilen "
 "({place_label})."
 
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr ""
-"Das Poltern kommt von den Rindern, die den Halt verlieren. Bremse und lenke "
-"sanfter."
-
 msgid "Cattle losing their footing."
 msgstr "Rinder verlieren den Halt."
 
@@ -46259,6 +46260,10 @@ msgstr ""
 "zurück. Wenn du zu einem anderen Geräusch gehst oder zurückgehst, stoppt "
 "ein Geräusch, das weiterläuft. Ein kurzes Geräusch endet von selbst."
 
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name} ist in dieser Kopie des Spiels nicht enthalten."
+
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
 msgstr "Wischen mit zwei Fingern nach oben erklärt es weiterhin."
@@ -46270,10 +46275,6 @@ msgid ""
 msgstr ""
 "{name} ist in dieser Spielversion nicht enthalten. Wischen mit zwei Fingern "
 "nach oben erklärt es weiterhin."
-
-#. placeholders: {name}
-msgid "{name} is not in this copy of the game."
-msgstr "{name} ist in dieser Kopie des Spiels nicht enthalten."
 
 #. placeholders: {name}, {sentence_start}
 msgid ""
@@ -58509,6 +58510,20 @@ msgstr "Wischen nach rechts"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Der Tritt der Rinder hinter dem Führerhaus: ruhig, unruhig, rutschend, "
+#~ "eines am Boden, und ein Schlag gegen das Gatter."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr ""
+#~ "Das Poltern kommt von den Rindern, die den Halt verlieren. Bremse und lenke "
+#~ "sanfter."
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "Regen, Wind, Schnee und Donner erklären sich selbst."

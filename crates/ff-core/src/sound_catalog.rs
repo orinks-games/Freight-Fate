@@ -39,6 +39,10 @@ use cab_and_road::{MONO_DIRECTIONS, WINDSHIELD};
 /// screen play it at one level and cannot drift apart.
 pub const BAR_SOLID_VOLUME: f64 = 0.62;
 
+/// Livestock cue gains shared with the drive.
+pub const CATTLE_BED_GAIN: f64 = 0.45;
+pub const CATTLE_HIT_GAIN: f64 = 0.85;
+
 mod types;
 pub use types::{Cue, SoundCategory, SoundEntry};
 
@@ -774,6 +778,39 @@ const ENFORCEMENT: SoundCategory = SoundCategory {
 const LOAD: SoundCategory = SoundCategory {
     name: "The load",
     entries: &[
+        SoundEntry::new(
+            "Cattle settled",
+            &[Cue::new("livestock/settled_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle restless",
+            &[Cue::new("livestock/restless_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle losing footing",
+            &[Cue::new("livestock/scramble_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "One animal down",
+            &[Cue::new("livestock/down_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle gate hit",
+            &[Cue::new("livestock/gate_hit").volume(CATTLE_HIT_GAIN)],
+            "",
+        ),
         SoundEntry::new(
             "Surge",
             &[Cue::new("vehicle/liquid_wash").volume(0.55).hold_s(3.0)],

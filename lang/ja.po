@@ -18702,6 +18702,15 @@ msgstr ""
 msgid "The load"
 msgstr "積荷"
 
+msgid "Cattle losing footing"
+msgstr "牛が足元を崩す"
+
+msgid "One animal down"
+msgstr "牛が一頭倒れた"
+
+msgid "Cattle gate hit"
+msgstr "牛が柵にぶつかる"
+
 msgid "Surge"
 msgstr "サージ"
 
@@ -19015,11 +19024,6 @@ msgstr "施設でのメニューの反応音で、道路の合図ではありま
 
 msgid "The short fallback for older freight handling sound packs."
 msgstr ""
-
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
-msgstr "運転席の後ろの牛の足元の音：落ち着いている、落ち着かない、もがいている、一頭倒れている、そしてゲートにぶつかる音。"
 
 msgid "safety"
 msgstr "安全"
@@ -19987,6 +19991,12 @@ msgstr "ラジオの配信を受信できません"
 
 msgid "audio disabled"
 msgstr "オーディオは無効です"
+
+msgid "bay"
+msgstr ""
+
+msgid "stack"
+msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
@@ -34647,11 +34657,6 @@ msgid ""
 "{place_label}."
 msgstr "{place_label}から直線で150マイル以内では、運転時間規制の時間はカウントされません。"
 
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr "ガタガタという音は、牛が足を滑らせているからです。ブレーキとハンドルをもっとやさしく。"
-
 msgid "Cattle losing their footing."
 msgstr "牛が足を滑らせています。"
 
@@ -42024,6 +42029,10 @@ msgid ""
 msgstr ""
 "上下で音を選び、Enter で鳴らします。Escape で戻ります。別の音に移るか戻ると、鳴り続ける音は止まります。短い音は自然に終わります。"
 
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name}は、このゲームのコピーには入っていません。"
+
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
 msgstr "2本指で上にフリックすれば、説明は聞けます。"
@@ -42033,10 +42042,6 @@ msgid ""
 "{name} is not in this copy of the game. A flick up with two fingers still "
 "explains it."
 msgstr "{name}はこのゲームには入っていません。2本指で上にフリックすれば、説明は聞けます。"
-
-#. placeholders: {name}
-msgid "{name} is not in this copy of the game."
-msgstr "{name}は、このゲームのコピーには入っていません。"
 
 #. placeholders: {name}, {sentence_start}
 msgid ""
@@ -52850,6 +52855,16 @@ msgstr "右にフリック"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr "運転席の後ろの牛の足元の音：落ち着いている、落ち着かない、もがいている、一頭倒れている、そしてゲートにぶつかる音。"
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr "ガタガタという音は、牛が足を滑らせているからです。ブレーキとハンドルをもっとやさしく。"
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "雨、風、雪、雷は、聞けばそれと分かります。"

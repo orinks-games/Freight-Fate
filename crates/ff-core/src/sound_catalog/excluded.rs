@@ -347,8 +347,4 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
 /// stands a spoken line in for until then. They carry a decision, so they are
 /// taught the day they exist; the coverage test fails once the pack carries
 /// one of them, which is the reminder.
-pub const AWAITING_RECORDINGS: &[(&str, &str)] = &[(
-    "livestock/*",
-    "The cattle's footing behind the cab: settled, restless, scrambling, \
-     one down, and a hit against the gate.",
-)];
+pub const AWAITING_RECORDINGS: &[(&str, &str)] = &[];

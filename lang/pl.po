@@ -20460,6 +20460,15 @@ msgstr ""
 msgid "The load"
 msgstr "Ładunek"
 
+msgid "Cattle losing footing"
+msgstr "Bydło traci równowagę"
+
+msgid "One animal down"
+msgstr "Jedno zwierzę leży"
+
+msgid "Cattle gate hit"
+msgstr "Uderzenie bydła o bramę"
+
 msgid "Surge"
 msgstr "Falowanie"
 
@@ -20794,13 +20803,6 @@ msgstr "Dźwięki menu w zakładzie, nie wskazówka drogowa."
 
 msgid "The short fallback for older freight handling sound packs."
 msgstr ""
-
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
-msgstr ""
-"Kroki bydła za kabiną: spokojne, niespokojne, ślizgające się, jedno leży, i "
-"uderzenie w bramkę."
 
 msgid "safety"
 msgstr "bezpieczeństwo"
@@ -21808,6 +21810,12 @@ msgstr "strumień radia niedostępny"
 
 msgid "audio disabled"
 msgstr "dźwięk wyłączony"
+
+msgid "bay"
+msgstr ""
+
+msgid "stack"
+msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
@@ -37970,12 +37978,6 @@ msgstr ""
 "Twój czas pracy nie liczy się w promieniu 150 mil w linii prostej "
 "({place_label})."
 
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr ""
-"Ten stukot to bydło tracące grunt pod nogami. Hamuj i skręcaj łagodniej."
-
 msgid "Cattle losing their footing."
 msgstr "Bydło traci grunt pod nogami."
 
@@ -46142,6 +46144,10 @@ msgstr ""
 "Przejście do innego dźwięku lub powrót zatrzymuje dźwięk, który gra dalej. "
 "Krótki dźwięk kończy się sam."
 
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name} nie ma w tej kopii gry."
+
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
 msgstr "Przesunięcie dwoma palcami w górę nadal wyjaśnia tę funkcję."
@@ -46153,10 +46159,6 @@ msgid ""
 msgstr ""
 "{name} nie jest dostępne w tej kopii gry. Przesunięcie dwoma palcami w górę "
 "nadal wyjaśnia tę funkcję."
-
-#. placeholders: {name}
-msgid "{name} is not in this copy of the game."
-msgstr "{name} nie ma w tej kopii gry."
 
 #. placeholders: {name}, {sentence_start}
 msgid ""
@@ -58312,6 +58314,19 @@ msgstr "muśnięcie w prawo"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Kroki bydła za kabiną: spokojne, niespokojne, ślizgające się, jedno leży, i "
+#~ "uderzenie w bramkę."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr ""
+#~ "Ten stukot to bydło tracące grunt pod nogami. Hamuj i skręcaj łagodniej."
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "Deszcz, wiatr, śnieg i grzmoty mówią same za siebie."

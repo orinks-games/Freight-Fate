@@ -36,7 +36,15 @@ impl<'a> DemoAudioBridge<'a> {
 
 impl DemoAudio for DemoAudioBridge<'_> {
     fn hold_alert(&mut self, key: &str, volume: f64) {
-        self.0.get_mut().hold_alert_with(key, volume, 60);
+        self.0.get_mut().hold_alert_with(
+            key,
+            volume,
+            if key.starts_with("livestock/") {
+                400
+            } else {
+                60
+            },
+        );
     }
 
     fn release_alert(&mut self) {
@@ -160,6 +168,10 @@ impl LearnSoundCategoryState {
             let audio = DemoAudioBridge::new(ctx.audio.as_mut());
             self.demo.can_play(&audio, entry)
         };
+        if !playable && entry.meaning.is_empty() && entry.when.is_empty() {
+            ctx.say(&format!("{} is not in this copy of the game.", entry.name));
+            return;
+        }
         if !playable && ctx.touch_hints() {
             let line = match ctx.bindings.menu_moved(MenuCommand::Help, TouchForm::Noun) {
                 None => format!(

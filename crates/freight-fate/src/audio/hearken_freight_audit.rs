@@ -365,10 +365,13 @@ fn render_soundscape_listening_auditions_when_requested() {
         .iter()
         .filter(|group| matches!(group.name, "Windshield" | "Mono directions"))
         .flat_map(|group| group.entries)
-        .chain(
-            catalog_entries()
-                .filter(|entry| matches!(entry.name, "Crossing traffic" | "Hot brake squeal")),
-        );
+        .chain(catalog_entries().filter(|entry| {
+            matches!(entry.name, "Crossing traffic" | "Hot brake squeal")
+                || entry
+                    .plays
+                    .iter()
+                    .any(|cue| cue.key.starts_with("livestock/"))
+        }));
     let auditions = reference_entries
         .map(|entry| (&reference, entry))
         .chain(AUDIT_ONLY.iter().map(|entry| (&audit_only, entry)));

@@ -20398,6 +20398,15 @@ msgstr ""
 msgid "The load"
 msgstr "Груз"
 
+msgid "Cattle losing footing"
+msgstr "Скот теряет равновесие"
+
+msgid "One animal down"
+msgstr "Одно животное упало"
+
+msgid "Cattle gate hit"
+msgstr "Удар скота о загородку"
+
 msgid "Surge"
 msgstr "Плескание"
 
@@ -20733,13 +20742,6 @@ msgstr "Отклик меню на объекте, а не дорожная по
 
 msgid "The short fallback for older freight handling sound packs."
 msgstr ""
-
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
-msgstr ""
-"Скот за кабиной: стоит спокойно, беспокоится, скользит, одно животное "
-"упало, и удар в борт."
 
 msgid "safety"
 msgstr "безопасность"
@@ -21756,6 +21758,12 @@ msgstr "радиопоток недоступен"
 
 msgid "audio disabled"
 msgstr "звук отключён"
+
+msgid "bay"
+msgstr ""
+
+msgid "stack"
+msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
@@ -38059,11 +38067,6 @@ msgstr ""
 "В пределах 150 миль по прямой ({place_label}) ваш режим труда и отдыха не "
 "учитывается."
 
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr "Этот грохот — скот теряет опору. Тормозите и поворачивайте плавнее."
-
 msgid "Cattle losing their footing."
 msgstr "Скот теряет опору."
 
@@ -46256,6 +46259,10 @@ msgstr ""
 "Переход к другому звуку или возврат останавливает звук, который продолжает "
 "играть. Короткий звук заканчивается сам."
 
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name} нет в этой копии игры."
+
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
 msgstr "Смахивание двумя пальцами вверх всё равно это объяснит."
@@ -46267,10 +46274,6 @@ msgid ""
 msgstr ""
 "{name} нет в этой копии игры. Смахивание двумя пальцами вверх всё равно это "
 "объяснит."
-
-#. placeholders: {name}
-msgid "{name} is not in this copy of the game."
-msgstr "{name} нет в этой копии игры."
 
 #. placeholders: {name}, {sentence_start}
 msgid ""
@@ -58439,6 +58442,18 @@ msgstr "смахивание вправо"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Скот за кабиной: стоит спокойно, беспокоится, скользит, одно животное "
+#~ "упало, и удар в борт."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr "Этот грохот — скот теряет опору. Тормозите и поворачивайте плавнее."
 
 #~ msgid "Rain, wind, snow and thunder name themselves."
 #~ msgstr "Дождь, ветер, снег и гром говорят сами за себя."
