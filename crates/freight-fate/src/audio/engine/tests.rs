@@ -52,6 +52,53 @@ fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys()
     assert_eq!(probes.load(Ordering::Relaxed), 4, "misses must be cached");
 }
 
+#[test]
+fn play_with_uses_cached_hit_and_semantic_miss_across_truck_changes() {
+    ff_core::cab_sounds::register_cab_sounds();
+    let (backend, _) = RecordingBackend::new();
+    let mut backend = HearkenBackend::with_backend(Box::new(backend));
+    backend.record_requested_keys(true);
+    let mut engine = AudioEngine::with_backend(Box::new(backend));
+    engine.set_asset_probe(Some(Box::new(|key| key.starts_with("controls/"))));
+
+    engine.select_truck_engine("rig");
+    engine.play_with("cab/switch_rocker", 0.5, 0.0);
+    assert_eq!(
+        engine
+            .hearken()
+            .unwrap()
+            .requested_keys()
+            .last()
+            .map(String::as_str),
+        Some("controls/rig/rocker")
+    );
+
+    engine.select_truck_engine("trainer_day_cab");
+    engine.play_with("cab/switch_detent", 0.5, 0.0);
+    assert_eq!(
+        engine
+            .hearken()
+            .unwrap()
+            .requested_keys()
+            .last()
+            .map(String::as_str),
+        Some("controls/trainer_day_cab/detent")
+    );
+
+    engine.set_asset_probe(Some(Box::new(|_| false)));
+    engine.select_truck_engine("heavy_hauler");
+    engine.play_with("cab/switch_radio", 0.5, 0.0);
+    assert_eq!(
+        engine
+            .hearken()
+            .unwrap()
+            .requested_keys()
+            .last()
+            .map(String::as_str),
+        Some("cab/switch_radio")
+    );
+}
+
 /// A facade over a Hearken backend whose device is still opening, the
 /// recorder the device will be, and the switch that lets it open.
 fn engine_with_pending_open() -> (AudioEngine, Recorder, mpsc::Sender<()>) {

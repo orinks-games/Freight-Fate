@@ -363,6 +363,9 @@ impl Audio for TeeAudio {
     fn set_engine_voice(&mut self, classic: bool) {
         self.inner.set_engine_voice(classic);
     }
+    fn select_truck_engine(&mut self, truck: &str) {
+        self.inner.select_truck_engine(truck);
+    }
     fn has_asset(&mut self, key: &str) -> bool {
         self.inner.has_asset(key)
     }

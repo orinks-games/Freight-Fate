@@ -316,7 +316,6 @@ impl Audio for AudioEngine {
         }
         let key = self
             .truck_switch_key(key)
-            .filter(|candidate| self.asset_exists(candidate))
             .unwrap_or_else(|| key.to_string());
         let key = self.route_voice_key(&key);
         self.backend.play(&key, volume, pan);

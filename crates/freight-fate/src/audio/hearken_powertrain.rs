@@ -836,6 +836,7 @@ mod tests {
         // changes and the one-shot thunder without a road or speech layer.
         {
             let mut engine = make_engine(0.0);
+            engine.engine_stop(false);
             let mut out = Vec::new();
             let phases = [
                 ("weather/rain_light", 0.25),
@@ -912,16 +913,20 @@ mod tests {
         // A/B the short cab response around the bright engine, turbo and rain
         // bed: closed glass, open window, then closed again.
         {
-            let mut engine = make_truck(0.0, "heavy_hauler", true);
+            let mut engine = make_truck(0.0, "heavy_hauler", false);
             let mut turbo = TurboState::default();
             engine.start_loop(CH_WEATHER, "weather/rain_heavy", 0.8, 1200);
             engine.start_loop(CH_RAIN_GLASS, "cab/rain_glass_heavy", 0.55, 900);
             let mut out = Vec::new();
             for tick in 0..240 {
-                let window = if tick < 80 {
+                let window = if tick < 40 {
                     0.0
+                } else if tick < 80 {
+                    f64::from(tick - 40) / 40.0
                 } else if tick < 160 {
                     1.0
+                } else if tick < 200 {
+                    1.0 - f64::from(tick - 160) / 40.0
                 } else {
                     0.0
                 };
@@ -929,10 +934,9 @@ mod tests {
                     window,
                     cab_speakers: false,
                 }));
-                let rpm = 900.0 + 900.0 * (f64::from(tick) / 240.0);
                 engine.update(dt);
-                engine.set_engine_rpm(rpm, 0.85);
-                step_turbo(&mut engine, &mut turbo, rpm, 1.0, false, window);
+                engine.set_engine_rpm(1350.0, 0.35);
+                step_turbo(&mut engine, &mut turbo, 1350.0, 0.55, false, window);
                 out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
             }
             engine.stop_loop(CH_WEATHER, 1200);
