@@ -27,6 +27,9 @@ fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys()
     engine.selected_truck = None;
     assert_eq!(engine.truck_switch_key("cab/switch_rocker"), None);
     assert_eq!(engine.truck_switch_key("cab/other"), None);
+    engine.select_truck_engine("not_a_catalogue_truck");
+    assert_eq!(engine.selected_truck, None);
+    assert!(engine.resolved_control_keys.is_empty());
 }
 
 /// A facade over a Hearken backend whose device is still opening, the

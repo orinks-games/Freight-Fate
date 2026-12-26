@@ -71,7 +71,6 @@ impl FfClips {
     fn weather_replacement(key: &str) -> Option<&'static str> {
         match key {
             "weather/rain_light" => Some("weather/cab_roof_light"),
-            "weather/rain_medium" => Some("weather/cab_roof_medium"),
             "weather/rain_heavy" => Some("weather/cab_roof_heavy"),
             "cab/rain_glass_light" => Some("cab/drops_light"),
             "cab/rain_glass_medium" => Some("cab/drops_medium"),

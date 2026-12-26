@@ -575,7 +575,10 @@ impl HearkenBackend {
     pub(super) fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         if let Some(current) = self.loops.get(&channel) {
             if current.key == key {
-                self.set_loop_volume(channel, volume);
+                if let Some(entry) = self.loops.get_mut(&channel) {
+                    entry.gain = volume;
+                }
+                self.apply_loop_volume(channel, fade_ms);
                 return;
             }
             self.stop_loop(channel, fade_ms.min(300));

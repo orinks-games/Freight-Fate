@@ -49,6 +49,7 @@ pub struct AudioEngine {
     // See `Audio::set_cues_muted`.
     cues_muted: bool,
     selected_truck: Option<String>,
+    resolved_control_keys: HashMap<String, String>,
 }
 
 impl Default for AudioEngine {
@@ -93,6 +94,7 @@ impl AudioEngine {
             outside_lift: 1.0,
             cues_muted: false,
             selected_truck: None,
+            resolved_control_keys: HashMap::new(),
         }
     }
 
@@ -177,9 +179,11 @@ impl AudioEngine {
             "cab/switch_radio" => "radio",
             _ => return None,
         };
-        self.selected_truck
-            .as_deref()
-            .map(|truck| format!("controls/{truck}/{kind}"))
+        self.resolved_control_keys.get(key).cloned().or_else(|| {
+            self.selected_truck
+                .as_deref()
+                .map(|truck| format!("controls/{truck}/{kind}"))
+        })
     }
 
     /// Discover a numbered round-robin bank (`base_01`..) once, cached.
@@ -402,7 +406,22 @@ impl Audio for AudioEngine {
     }
 
     fn select_truck_engine(&mut self, truck: &str) {
-        self.selected_truck = Some(truck.to_owned());
+        self.selected_truck = ff_core::models::trucks::truck_model(truck).map(|_| truck.to_owned());
+        self.resolved_control_keys.clear();
+        if self.selected_truck.is_some() {
+            for (semantic, kind) in [
+                ("cab/switch_rocker", "rocker"),
+                ("cab/switch_detent", "detent"),
+                ("cab/switch_cruise", "cruise"),
+                ("cab/switch_radio", "radio"),
+            ] {
+                let candidate = format!("controls/{truck}/{kind}");
+                if self.asset_exists(&candidate) {
+                    self.resolved_control_keys
+                        .insert(semantic.to_string(), candidate);
+                }
+            }
+        }
         self.backend.select_truck_engine(truck);
     }
 
