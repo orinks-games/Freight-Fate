@@ -108,6 +108,11 @@ impl FfClips {
                 return Some(clip);
             }
         }
+        if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
+            if let Some(clip) = asset_bytes("vehicle/cab_turbine_release", &["ogg"]) {
+                return Some(clip);
+            }
+        }
         playback_bytes(key, SFX_EXTENSIONS)
     }
 
@@ -552,6 +557,18 @@ mod tests {
         let wav = hearken::synth::wav_bytes(&[0.0; 10], 44_100);
         ff_core::assets_pack::register_generated_sound(key, wav.clone(), "wav");
         assert_eq!(clips.load(key).as_deref(), Some(&wav[..]));
+    }
+
+    #[test]
+    fn turbo_replacements_resolve_to_ogg_files() {
+        for key in [
+            ff_core::sim::turbo::TURBO_BLOWOFF_KEY,
+            ff_core::sim::turbo::TURBO_SPOOL_KEY,
+        ] {
+            let (bytes, extension) = FfClips::sfx(key).expect("turbo asset");
+            assert_eq!(extension, "ogg");
+            assert!(bytes.starts_with(b"OggS"), "{key} is not an Ogg file");
+        }
     }
 
     #[test]

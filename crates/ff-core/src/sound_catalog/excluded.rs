@@ -21,6 +21,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/diesel", "Low-rev layer of the running engine."),
     ("diesel/*", "The selected truck's running engine."),
     ("vehicle/cab_turbine", "The turbo spool heard from the cab."),
+    (
+        "vehicle/cab_turbine_release",
+        "Optional cab turbine pressure-release recording.",
+    ),
     ("engine_stereo/low", "It is the running engine."),
     ("engine_stereo/midhigh", "It is the running engine."),
     ("engine_stereo/high", "It is the running engine."),
