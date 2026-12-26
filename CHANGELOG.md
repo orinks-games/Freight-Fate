@@ -176,6 +176,7 @@
 ### Improved
 
 - **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
+- **Each truck has its own diesel sound at idle and under load.** The starter and shutdown match the engine family.
 - **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
 
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
